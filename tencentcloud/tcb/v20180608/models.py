@@ -6353,7 +6353,7 @@ class CreatePlatformEnvRequest(AbstractModel):
         :type PlatformId: str
         :param _ReqKey: <p>幂等键</p>
         :type ReqKey: str
-        :param _PGConfig: <p>postgresql可选参数配置，不传默认发货1c2g独享pg</p>
+        :param _PGConfig: <p>postgresql可选参数配置，不传默认发货1c2g标准pg</p>
         :type PGConfig: :class:`tencentcloud.tcb.v20180608.models.PGConfig`
         """
         self._Alias = None
@@ -6396,7 +6396,7 @@ class CreatePlatformEnvRequest(AbstractModel):
 
     @property
     def PGConfig(self):
-        r"""<p>postgresql可选参数配置，不传默认发货1c2g独享pg</p>
+        r"""<p>postgresql可选参数配置，不传默认发货1c2g标准pg</p>
         :rtype: :class:`tencentcloud.tcb.v20180608.models.PGConfig`
         """
         return self._PGConfig
@@ -28078,11 +28078,11 @@ class PGConfig(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PGSpec: <p>规格</p>
+        :param _PGSpec: <p>规格</p><ul><li>pg.it.micro1：0.5核 1 GiB，磁盘 20～16000 GB </li><li>pg.it.small2：1 核 2 GiB，磁盘 20～32000 GB </li><li>pg.it.medium4：2 核 4 GiB，磁盘 20～32000 GB </li><li>pg.it.medium6：2 核 6 GiB，磁盘 20～32000 GB </li><li>pg.it.large8：4 核 8 GiB，磁盘 20～32000 GB </li><li>pg.it.2xlarge16：8 核 16 GiB，磁盘 20～32000 GB </li><li>pg.it.4xlarge32：16 核 32 GiB，磁盘 20～32000 GB </li><li>pg.it.8xlarge64：32 核 64 GiB，磁盘 20～32000 GB</li></ul>
         :type PGSpec: str
         :param _PGStorage: <p>磁盘大小</p><p>单位：GB</p>
         :type PGStorage: int
-        :param _TenantType: <p>实例类型（独享/共享）</p><p>参数格式：SHARED：共享，DEDICATED：独享； 仅满足要求的套餐支持独享；仅有独享pg支持指定pg参数（如规格、磁盘）</p>
+        :param _TenantType: <p>实例类型（微型/标准）</p><p>参数格式：SHARED：微型，DEDICATED：标准； 仅满足要求的套餐支持标准；仅有标准pg支持指定pg参数（如规格、磁盘）</p>
         :type TenantType: str
         """
         self._PGSpec = None
@@ -28091,7 +28091,7 @@ class PGConfig(AbstractModel):
 
     @property
     def PGSpec(self):
-        r"""<p>规格</p>
+        r"""<p>规格</p><ul><li>pg.it.micro1：0.5核 1 GiB，磁盘 20～16000 GB </li><li>pg.it.small2：1 核 2 GiB，磁盘 20～32000 GB </li><li>pg.it.medium4：2 核 4 GiB，磁盘 20～32000 GB </li><li>pg.it.medium6：2 核 6 GiB，磁盘 20～32000 GB </li><li>pg.it.large8：4 核 8 GiB，磁盘 20～32000 GB </li><li>pg.it.2xlarge16：8 核 16 GiB，磁盘 20～32000 GB </li><li>pg.it.4xlarge32：16 核 32 GiB，磁盘 20～32000 GB </li><li>pg.it.8xlarge64：32 核 64 GiB，磁盘 20～32000 GB</li></ul>
         :rtype: str
         """
         return self._PGSpec
@@ -28113,7 +28113,7 @@ class PGConfig(AbstractModel):
 
     @property
     def TenantType(self):
-        r"""<p>实例类型（独享/共享）</p><p>参数格式：SHARED：共享，DEDICATED：独享； 仅满足要求的套餐支持独享；仅有独享pg支持指定pg参数（如规格、磁盘）</p>
+        r"""<p>实例类型（微型/标准）</p><p>参数格式：SHARED：微型，DEDICATED：标准； 仅满足要求的套餐支持标准；仅有标准pg支持指定pg参数（如规格、磁盘）</p>
         :rtype: str
         """
         return self._TenantType
@@ -34421,9 +34421,12 @@ class Variable(AbstractModel):
         :type Key: str
         :param _Value: <p>变量的值</p>
         :type Value: str
+        :param _ValueFrom: <p>环境变量引用来源，用于通过 FieldRef 引用环境级 Secret。仅 CBF 云函数环境支持。</p><p>入参限制：与 Value 字段互斥，指定非空 ValueFrom.FieldRef.FieldPath 时 Value 必须为空；单函数最多支持 100 条 Secret 引用，且全部环境变量（字面量与引用声明）规范化 JSON 总大小不超过 32 KiB。</p><p>查询函数（GetFunction）返回结果中，可通过 ValueFrom.FieldRef.FieldPath 是否非空判断该变量是否为引用变量。</p>
+        :type ValueFrom: :class:`tencentcloud.tcb.v20180608.models.VariableValueFrom`
         """
         self._Key = None
         self._Value = None
+        self._ValueFrom = None
 
     @property
     def Key(self):
@@ -34447,10 +34450,113 @@ class Variable(AbstractModel):
     def Value(self, Value):
         self._Value = Value
 
+    @property
+    def ValueFrom(self):
+        r"""<p>环境变量引用来源，用于通过 FieldRef 引用环境级 Secret。仅 CBF 云函数环境支持。</p><p>入参限制：与 Value 字段互斥，指定非空 ValueFrom.FieldRef.FieldPath 时 Value 必须为空；单函数最多支持 100 条 Secret 引用，且全部环境变量（字面量与引用声明）规范化 JSON 总大小不超过 32 KiB。</p><p>查询函数（GetFunction）返回结果中，可通过 ValueFrom.FieldRef.FieldPath 是否非空判断该变量是否为引用变量。</p>
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.VariableValueFrom`
+        """
+        return self._ValueFrom
+
+    @ValueFrom.setter
+    def ValueFrom(self, ValueFrom):
+        self._ValueFrom = ValueFrom
+
 
     def _deserialize(self, params):
         self._Key = params.get("Key")
         self._Value = params.get("Value")
+        if params.get("ValueFrom") is not None:
+            self._ValueFrom = VariableValueFrom()
+            self._ValueFrom._deserialize(params.get("ValueFrom"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class VariableFieldRef(AbstractModel):
+    r"""环境变量字段引用配置，用于通过字段路径引用环境级 Secret。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _FieldPath: <p>引用的环境级 Secret 字段路径。</p><p>参数格式：cloudbase.env.secrets.&lt;NAME&gt;，例如 cloudbase.env.secrets.DB_PASSWORD。</p><p>入参限制：Secret 名称 &lt;NAME&gt; 长度为 2~64 字节，须以大写字母开头，仅支持大写字母、数字与下划线（正则 ^[A-Z][A-Z0-9_]{1,63}$），不支持多级子路径或通配符。</p>
+        :type FieldPath: str
+        :param _Optional: <p>是否为可选引用。false 表示必需引用，创建或更新函数时校验目标 Secret 必须存在；true 表示可选引用，写入时不校验存在性，运行期目标 Secret 不存在时跳过注入。</p><p>默认值：false</p><p>未指定 FieldPath 时不允许将 Optional 设为 true。</p>
+        :type Optional: bool
+        """
+        self._FieldPath = None
+        self._Optional = None
+
+    @property
+    def FieldPath(self):
+        r"""<p>引用的环境级 Secret 字段路径。</p><p>参数格式：cloudbase.env.secrets.&lt;NAME&gt;，例如 cloudbase.env.secrets.DB_PASSWORD。</p><p>入参限制：Secret 名称 &lt;NAME&gt; 长度为 2~64 字节，须以大写字母开头，仅支持大写字母、数字与下划线（正则 ^[A-Z][A-Z0-9_]{1,63}$），不支持多级子路径或通配符。</p>
+        :rtype: str
+        """
+        return self._FieldPath
+
+    @FieldPath.setter
+    def FieldPath(self, FieldPath):
+        self._FieldPath = FieldPath
+
+    @property
+    def Optional(self):
+        r"""<p>是否为可选引用。false 表示必需引用，创建或更新函数时校验目标 Secret 必须存在；true 表示可选引用，写入时不校验存在性，运行期目标 Secret 不存在时跳过注入。</p><p>默认值：false</p><p>未指定 FieldPath 时不允许将 Optional 设为 true。</p>
+        :rtype: bool
+        """
+        return self._Optional
+
+    @Optional.setter
+    def Optional(self, Optional):
+        self._Optional = Optional
+
+
+    def _deserialize(self, params):
+        self._FieldPath = params.get("FieldPath")
+        self._Optional = params.get("Optional")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class VariableValueFrom(AbstractModel):
+    r"""环境变量引用来源配置，支持通过 FieldRef 引用环境级 Secret。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _FieldRef: <p>引用的字段路径配置对象，用于指定引用的环境级 Secret 路径与是否可选。</p>
+        :type FieldRef: :class:`tencentcloud.tcb.v20180608.models.VariableFieldRef`
+        """
+        self._FieldRef = None
+
+    @property
+    def FieldRef(self):
+        r"""<p>引用的字段路径配置对象，用于指定引用的环境级 Secret 路径与是否可选。</p>
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.VariableFieldRef`
+        """
+        return self._FieldRef
+
+    @FieldRef.setter
+    def FieldRef(self, FieldRef):
+        self._FieldRef = FieldRef
+
+
+    def _deserialize(self, params):
+        if params.get("FieldRef") is not None:
+            self._FieldRef = VariableFieldRef()
+            self._FieldRef._deserialize(params.get("FieldRef"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

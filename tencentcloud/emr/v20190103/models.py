@@ -337,6 +337,150 @@ class AddNodeResourceConfigResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class AddShellScriptTaskRequest(AbstractModel):
+    r"""AddShellScriptTask请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InstanceId: <p>集群实例ID</p>
+        :type InstanceId: str
+        :param _HostUUIDList: <p>执行脚本的节点UUID列表</p>
+        :type HostUUIDList: list of str
+        :param _CustomTaskName: <p>任务名</p>
+        :type CustomTaskName: str
+        :param _ShellFileList: <p>脚本描述信息</p>
+        :type ShellFileList: list of PreExecuteFileSettings
+        :param _TimeOut: <p>单节点的任务超时时间</p>
+        :type TimeOut: int
+        """
+        self._InstanceId = None
+        self._HostUUIDList = None
+        self._CustomTaskName = None
+        self._ShellFileList = None
+        self._TimeOut = None
+
+    @property
+    def InstanceId(self):
+        r"""<p>集群实例ID</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def HostUUIDList(self):
+        r"""<p>执行脚本的节点UUID列表</p>
+        :rtype: list of str
+        """
+        return self._HostUUIDList
+
+    @HostUUIDList.setter
+    def HostUUIDList(self, HostUUIDList):
+        self._HostUUIDList = HostUUIDList
+
+    @property
+    def CustomTaskName(self):
+        r"""<p>任务名</p>
+        :rtype: str
+        """
+        return self._CustomTaskName
+
+    @CustomTaskName.setter
+    def CustomTaskName(self, CustomTaskName):
+        self._CustomTaskName = CustomTaskName
+
+    @property
+    def ShellFileList(self):
+        r"""<p>脚本描述信息</p>
+        :rtype: list of PreExecuteFileSettings
+        """
+        return self._ShellFileList
+
+    @ShellFileList.setter
+    def ShellFileList(self, ShellFileList):
+        self._ShellFileList = ShellFileList
+
+    @property
+    def TimeOut(self):
+        r"""<p>单节点的任务超时时间</p>
+        :rtype: int
+        """
+        return self._TimeOut
+
+    @TimeOut.setter
+    def TimeOut(self, TimeOut):
+        self._TimeOut = TimeOut
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        self._HostUUIDList = params.get("HostUUIDList")
+        self._CustomTaskName = params.get("CustomTaskName")
+        if params.get("ShellFileList") is not None:
+            self._ShellFileList = []
+            for item in params.get("ShellFileList"):
+                obj = PreExecuteFileSettings()
+                obj._deserialize(item)
+                self._ShellFileList.append(obj)
+        self._TimeOut = params.get("TimeOut")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AddShellScriptTaskResponse(AbstractModel):
+    r"""AddShellScriptTask返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _FlowId: <p>流程ID</p>
+        :type FlowId: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._FlowId = None
+        self._RequestId = None
+
+    @property
+    def FlowId(self):
+        r"""<p>流程ID</p>
+        :rtype: int
+        """
+        return self._FlowId
+
+    @FlowId.setter
+    def FlowId(self, FlowId):
+        self._FlowId = FlowId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._FlowId = params.get("FlowId")
+        self._RequestId = params.get("RequestId")
+
+
 class AddUsersForUserManagerRequest(AbstractModel):
     r"""AddUsersForUserManager请求参数结构体
 
@@ -4900,6 +5044,8 @@ class ComputeResourceAdvanceParams(AbstractModel):
         :type TkeClusterNodePool: str
         :param _NodePoolJoinMode: <p>加入节点池的模式</p><p>枚举值：</p><ul><li>Inherit： 从节点池继承配置</li><li>OnlyJoin： 仅加入节点池，不继承配置</li></ul><p>默认值：Inherit</p>
         :type NodePoolJoinMode: str
+        :param _PublicKeyId: <p>SSH密钥ID</p>
+        :type PublicKeyId: str
         """
         self._Labels = None
         self._Taints = None
@@ -4907,6 +5053,7 @@ class ComputeResourceAdvanceParams(AbstractModel):
         self._UserScript = None
         self._TkeClusterNodePool = None
         self._NodePoolJoinMode = None
+        self._PublicKeyId = None
 
     @property
     def Labels(self):
@@ -4976,6 +5123,17 @@ class ComputeResourceAdvanceParams(AbstractModel):
     def NodePoolJoinMode(self, NodePoolJoinMode):
         self._NodePoolJoinMode = NodePoolJoinMode
 
+    @property
+    def PublicKeyId(self):
+        r"""<p>SSH密钥ID</p>
+        :rtype: str
+        """
+        return self._PublicKeyId
+
+    @PublicKeyId.setter
+    def PublicKeyId(self, PublicKeyId):
+        self._PublicKeyId = PublicKeyId
+
 
     def _deserialize(self, params):
         if params.get("Labels") is not None:
@@ -4994,6 +5152,7 @@ class ComputeResourceAdvanceParams(AbstractModel):
         self._UserScript = params.get("UserScript")
         self._TkeClusterNodePool = params.get("TkeClusterNodePool")
         self._NodePoolJoinMode = params.get("NodePoolJoinMode")
+        self._PublicKeyId = params.get("PublicKeyId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -14883,20 +15042,19 @@ class DescribeNodeDataDisksRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: EMR集群实例ID
+        :param _InstanceId: <p>EMR集群实例ID</p>
         :type InstanceId: str
-        :param _CvmInstanceIds: 节点CVM实例Id列表
+        :param _CvmInstanceIds: <p>节点CVM实例Id列表</p>
         :type CvmInstanceIds: list of str
-        :param _Filters: 查询云盘的过滤条件
+        :param _Filters: <p>查询云盘的过滤条件</p>
         :type Filters: list of Filters
-        :param _InnerSearch: 模糊搜索
+        :param _InnerSearch: <p>模糊搜索</p>
         :type InnerSearch: str
-        :param _Limit: 每页返回数量，默认值为100，最大值为100。
+        :param _Limit: <p>每页返回数量，默认值为100，最大值为100。</p>
         :type Limit: int
-        :param _Offset: 数据偏移值
+        :param _Offset: <p>数据偏移值</p>
         :type Offset: int
-        :param _Scene: 场景值：
-ModifyDiskExtraPerformance ：调整数据盘额外性能
+        :param _Scene: <p>场景值：<br>ModifyDiskExtraPerformance ：调整数据盘额外性能</p>
         :type Scene: str
         """
         self._InstanceId = None
@@ -14909,7 +15067,7 @@ ModifyDiskExtraPerformance ：调整数据盘额外性能
 
     @property
     def InstanceId(self):
-        r"""EMR集群实例ID
+        r"""<p>EMR集群实例ID</p>
         :rtype: str
         """
         return self._InstanceId
@@ -14920,7 +15078,7 @@ ModifyDiskExtraPerformance ：调整数据盘额外性能
 
     @property
     def CvmInstanceIds(self):
-        r"""节点CVM实例Id列表
+        r"""<p>节点CVM实例Id列表</p>
         :rtype: list of str
         """
         return self._CvmInstanceIds
@@ -14931,7 +15089,7 @@ ModifyDiskExtraPerformance ：调整数据盘额外性能
 
     @property
     def Filters(self):
-        r"""查询云盘的过滤条件
+        r"""<p>查询云盘的过滤条件</p>
         :rtype: list of Filters
         """
         return self._Filters
@@ -14942,7 +15100,7 @@ ModifyDiskExtraPerformance ：调整数据盘额外性能
 
     @property
     def InnerSearch(self):
-        r"""模糊搜索
+        r"""<p>模糊搜索</p>
         :rtype: str
         """
         return self._InnerSearch
@@ -14953,7 +15111,7 @@ ModifyDiskExtraPerformance ：调整数据盘额外性能
 
     @property
     def Limit(self):
-        r"""每页返回数量，默认值为100，最大值为100。
+        r"""<p>每页返回数量，默认值为100，最大值为100。</p>
         :rtype: int
         """
         return self._Limit
@@ -14964,7 +15122,7 @@ ModifyDiskExtraPerformance ：调整数据盘额外性能
 
     @property
     def Offset(self):
-        r"""数据偏移值
+        r"""<p>数据偏移值</p>
         :rtype: int
         """
         return self._Offset
@@ -14975,8 +15133,7 @@ ModifyDiskExtraPerformance ：调整数据盘额外性能
 
     @property
     def Scene(self):
-        r"""场景值：
-ModifyDiskExtraPerformance ：调整数据盘额外性能
+        r"""<p>场景值：<br>ModifyDiskExtraPerformance ：调整数据盘额外性能</p>
         :rtype: str
         """
         return self._Scene
@@ -15016,15 +15173,17 @@ class DescribeNodeDataDisksResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: 总数量
+        :param _TotalCount: <p>总数量</p>
         :type TotalCount: int
-        :param _CBSList: 云盘列表
+        :param _CBSList: <p>云盘列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type CBSList: list of CBSInstance
-        :param _MaxSize: 云盘最大容量
+        :param _MaxSize: <p>云盘最大容量</p>
         :type MaxSize: int
-        :param _MaxThroughputPerformance: 云硬盘最大额外性能值
+        :param _MaxThroughputPerformance: <p>云硬盘最大额外性能值</p>
         :type MaxThroughputPerformance: int
+        :param _ExtraPerformanceRange: <p>云硬盘可调整额外性能的范围</p>
+        :type ExtraPerformanceRange: list of int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -15032,11 +15191,12 @@ class DescribeNodeDataDisksResponse(AbstractModel):
         self._CBSList = None
         self._MaxSize = None
         self._MaxThroughputPerformance = None
+        self._ExtraPerformanceRange = None
         self._RequestId = None
 
     @property
     def TotalCount(self):
-        r"""总数量
+        r"""<p>总数量</p>
         :rtype: int
         """
         return self._TotalCount
@@ -15047,7 +15207,7 @@ class DescribeNodeDataDisksResponse(AbstractModel):
 
     @property
     def CBSList(self):
-        r"""云盘列表
+        r"""<p>云盘列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of CBSInstance
         """
@@ -15059,7 +15219,7 @@ class DescribeNodeDataDisksResponse(AbstractModel):
 
     @property
     def MaxSize(self):
-        r"""云盘最大容量
+        r"""<p>云盘最大容量</p>
         :rtype: int
         """
         return self._MaxSize
@@ -15070,7 +15230,7 @@ class DescribeNodeDataDisksResponse(AbstractModel):
 
     @property
     def MaxThroughputPerformance(self):
-        r"""云硬盘最大额外性能值
+        r"""<p>云硬盘最大额外性能值</p>
         :rtype: int
         """
         return self._MaxThroughputPerformance
@@ -15078,6 +15238,17 @@ class DescribeNodeDataDisksResponse(AbstractModel):
     @MaxThroughputPerformance.setter
     def MaxThroughputPerformance(self, MaxThroughputPerformance):
         self._MaxThroughputPerformance = MaxThroughputPerformance
+
+    @property
+    def ExtraPerformanceRange(self):
+        r"""<p>云硬盘可调整额外性能的范围</p>
+        :rtype: list of int
+        """
+        return self._ExtraPerformanceRange
+
+    @ExtraPerformanceRange.setter
+    def ExtraPerformanceRange(self, ExtraPerformanceRange):
+        self._ExtraPerformanceRange = ExtraPerformanceRange
 
     @property
     def RequestId(self):
@@ -15101,6 +15272,7 @@ class DescribeNodeDataDisksResponse(AbstractModel):
                 self._CBSList.append(obj)
         self._MaxSize = params.get("MaxSize")
         self._MaxThroughputPerformance = params.get("MaxThroughputPerformance")
+        self._ExtraPerformanceRange = params.get("ExtraPerformanceRange")
         self._RequestId = params.get("RequestId")
 
 
@@ -15111,20 +15283,22 @@ class DescribeNodeResourceConfigFastRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 集群实例Id
+        :param _InstanceId: <p>集群实例Id</p>
         :type InstanceId: str
-        :param _ResourceType: 节点类型 CORE TASK ROUTER ALL
+        :param _ResourceType: <p>节点类型 CORE TASK ROUTER ALL</p>
         :type ResourceType: str
-        :param _PayMode: 计费类型
+        :param _PayMode: <p>计费类型</p>
         :type PayMode: int
-        :param _ZoneId: 可用区ID
+        :param _ZoneId: <p>可用区ID</p>
         :type ZoneId: int
-        :param _ResourceBaseType: 类型为ComputeResource和EMR以及默认，默认为EMR
+        :param _ResourceBaseType: <p>类型为ComputeResource和EMR以及默认，默认为EMR</p>
         :type ResourceBaseType: str
-        :param _ComputeResourceId: 计算资源id
+        :param _ComputeResourceId: <p>计算资源id</p>
         :type ComputeResourceId: str
-        :param _HardwareResourceType: 硬件类型
+        :param _HardwareResourceType: <p>硬件类型</p>
         :type HardwareResourceType: str
+        :param _NodeType: <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+        :type NodeType: str
         """
         self._InstanceId = None
         self._ResourceType = None
@@ -15133,10 +15307,11 @@ class DescribeNodeResourceConfigFastRequest(AbstractModel):
         self._ResourceBaseType = None
         self._ComputeResourceId = None
         self._HardwareResourceType = None
+        self._NodeType = None
 
     @property
     def InstanceId(self):
-        r"""集群实例Id
+        r"""<p>集群实例Id</p>
         :rtype: str
         """
         return self._InstanceId
@@ -15147,7 +15322,7 @@ class DescribeNodeResourceConfigFastRequest(AbstractModel):
 
     @property
     def ResourceType(self):
-        r"""节点类型 CORE TASK ROUTER ALL
+        r"""<p>节点类型 CORE TASK ROUTER ALL</p>
         :rtype: str
         """
         return self._ResourceType
@@ -15158,7 +15333,7 @@ class DescribeNodeResourceConfigFastRequest(AbstractModel):
 
     @property
     def PayMode(self):
-        r"""计费类型
+        r"""<p>计费类型</p>
         :rtype: int
         """
         return self._PayMode
@@ -15169,7 +15344,7 @@ class DescribeNodeResourceConfigFastRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""可用区ID
+        r"""<p>可用区ID</p>
         :rtype: int
         """
         return self._ZoneId
@@ -15180,7 +15355,7 @@ class DescribeNodeResourceConfigFastRequest(AbstractModel):
 
     @property
     def ResourceBaseType(self):
-        r"""类型为ComputeResource和EMR以及默认，默认为EMR
+        r"""<p>类型为ComputeResource和EMR以及默认，默认为EMR</p>
         :rtype: str
         """
         return self._ResourceBaseType
@@ -15191,7 +15366,7 @@ class DescribeNodeResourceConfigFastRequest(AbstractModel):
 
     @property
     def ComputeResourceId(self):
-        r"""计算资源id
+        r"""<p>计算资源id</p>
         :rtype: str
         """
         return self._ComputeResourceId
@@ -15202,7 +15377,7 @@ class DescribeNodeResourceConfigFastRequest(AbstractModel):
 
     @property
     def HardwareResourceType(self):
-        r"""硬件类型
+        r"""<p>硬件类型</p>
         :rtype: str
         """
         return self._HardwareResourceType
@@ -15210,6 +15385,17 @@ class DescribeNodeResourceConfigFastRequest(AbstractModel):
     @HardwareResourceType.setter
     def HardwareResourceType(self, HardwareResourceType):
         self._HardwareResourceType = HardwareResourceType
+
+    @property
+    def NodeType(self):
+        r"""<p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+        :rtype: str
+        """
+        return self._NodeType
+
+    @NodeType.setter
+    def NodeType(self, NodeType):
+        self._NodeType = NodeType
 
 
     def _deserialize(self, params):
@@ -15220,6 +15406,7 @@ class DescribeNodeResourceConfigFastRequest(AbstractModel):
         self._ResourceBaseType = params.get("ResourceBaseType")
         self._ComputeResourceId = params.get("ComputeResourceId")
         self._HardwareResourceType = params.get("HardwareResourceType")
+        self._NodeType = params.get("NodeType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -15237,7 +15424,7 @@ class DescribeNodeResourceConfigFastResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Data: DescribeResourceConfig接口返回值
+        :param _Data: <p>DescribeResourceConfig接口返回值</p>
         :type Data: list of DescribeResourceConfig
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -15247,7 +15434,7 @@ class DescribeNodeResourceConfigFastResponse(AbstractModel):
 
     @property
     def Data(self):
-        r"""DescribeResourceConfig接口返回值
+        r"""<p>DescribeResourceConfig接口返回值</p>
         :rtype: list of DescribeResourceConfig
         """
         return self._Data
@@ -15396,6 +15583,8 @@ class DescribeNodeSpecRequest(AbstractModel):
         :type ResourceBaseType: str
         :param _ComputeResourceId: <p>计算资源id</p>
         :type ComputeResourceId: str
+        :param _NativeNodeType: <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+        :type NativeNodeType: str
         """
         self._ZoneId = None
         self._CvmPayMode = None
@@ -15405,6 +15594,7 @@ class DescribeNodeSpecRequest(AbstractModel):
         self._SceneName = None
         self._ResourceBaseType = None
         self._ComputeResourceId = None
+        self._NativeNodeType = None
 
     @property
     def ZoneId(self):
@@ -15494,6 +15684,17 @@ class DescribeNodeSpecRequest(AbstractModel):
     def ComputeResourceId(self, ComputeResourceId):
         self._ComputeResourceId = ComputeResourceId
 
+    @property
+    def NativeNodeType(self):
+        r"""<p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+        :rtype: str
+        """
+        return self._NativeNodeType
+
+    @NativeNodeType.setter
+    def NativeNodeType(self, NativeNodeType):
+        self._NativeNodeType = NativeNodeType
+
 
     def _deserialize(self, params):
         self._ZoneId = params.get("ZoneId")
@@ -15504,6 +15705,7 @@ class DescribeNodeSpecRequest(AbstractModel):
         self._SceneName = params.get("SceneName")
         self._ResourceBaseType = params.get("ResourceBaseType")
         self._ComputeResourceId = params.get("ComputeResourceId")
+        self._NativeNodeType = params.get("NativeNodeType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -32313,6 +32515,22 @@ class NodeHardwareInfo(AbstractModel):
         :type NodeGroupId: str
         :param _NodeGroupName: <p>所在节点组名称</p>
         :type NodeGroupName: str
+        :param _NodeType: <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+        :type NodeType: str
+        :param _ImageId: <p>镜像ID</p>
+        :type ImageId: str
+        :param _ImageName: <p>镜像名称</p>
+        :type ImageName: str
+        :param _GpuDriverVersion: <p>驱动版本</p>
+        :type GpuDriverVersion: str
+        :param _CUDAVersion: <p>CUDA版本</p>
+        :type CUDAVersion: str
+        :param _CUDNNVersion: <p>CUDNN版本</p>
+        :type CUDNNVersion: str
+        :param _InstanceType: <p>实例规格</p>
+        :type InstanceType: str
+        :param _AgentInstalled: <p>是否已安装EMR Agent</p>
+        :type AgentInstalled: bool
         """
         self._AppId = None
         self._SerialNo = None
@@ -32377,6 +32595,14 @@ class NodeHardwareInfo(AbstractModel):
         self._DiskHealthIssues = None
         self._NodeGroupId = None
         self._NodeGroupName = None
+        self._NodeType = None
+        self._ImageId = None
+        self._ImageName = None
+        self._GpuDriverVersion = None
+        self._CUDAVersion = None
+        self._CUDNNVersion = None
+        self._InstanceType = None
+        self._AgentInstalled = None
 
     @property
     def AppId(self):
@@ -33075,6 +33301,94 @@ class NodeHardwareInfo(AbstractModel):
     def NodeGroupName(self, NodeGroupName):
         self._NodeGroupName = NodeGroupName
 
+    @property
+    def NodeType(self):
+        r"""<p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+        :rtype: str
+        """
+        return self._NodeType
+
+    @NodeType.setter
+    def NodeType(self, NodeType):
+        self._NodeType = NodeType
+
+    @property
+    def ImageId(self):
+        r"""<p>镜像ID</p>
+        :rtype: str
+        """
+        return self._ImageId
+
+    @ImageId.setter
+    def ImageId(self, ImageId):
+        self._ImageId = ImageId
+
+    @property
+    def ImageName(self):
+        r"""<p>镜像名称</p>
+        :rtype: str
+        """
+        return self._ImageName
+
+    @ImageName.setter
+    def ImageName(self, ImageName):
+        self._ImageName = ImageName
+
+    @property
+    def GpuDriverVersion(self):
+        r"""<p>驱动版本</p>
+        :rtype: str
+        """
+        return self._GpuDriverVersion
+
+    @GpuDriverVersion.setter
+    def GpuDriverVersion(self, GpuDriverVersion):
+        self._GpuDriverVersion = GpuDriverVersion
+
+    @property
+    def CUDAVersion(self):
+        r"""<p>CUDA版本</p>
+        :rtype: str
+        """
+        return self._CUDAVersion
+
+    @CUDAVersion.setter
+    def CUDAVersion(self, CUDAVersion):
+        self._CUDAVersion = CUDAVersion
+
+    @property
+    def CUDNNVersion(self):
+        r"""<p>CUDNN版本</p>
+        :rtype: str
+        """
+        return self._CUDNNVersion
+
+    @CUDNNVersion.setter
+    def CUDNNVersion(self, CUDNNVersion):
+        self._CUDNNVersion = CUDNNVersion
+
+    @property
+    def InstanceType(self):
+        r"""<p>实例规格</p>
+        :rtype: str
+        """
+        return self._InstanceType
+
+    @InstanceType.setter
+    def InstanceType(self, InstanceType):
+        self._InstanceType = InstanceType
+
+    @property
+    def AgentInstalled(self):
+        r"""<p>是否已安装EMR Agent</p>
+        :rtype: bool
+        """
+        return self._AgentInstalled
+
+    @AgentInstalled.setter
+    def AgentInstalled(self, AgentInstalled):
+        self._AgentInstalled = AgentInstalled
+
 
     def _deserialize(self, params):
         self._AppId = params.get("AppId")
@@ -33159,6 +33473,14 @@ class NodeHardwareInfo(AbstractModel):
                 self._DiskHealthIssues.append(obj)
         self._NodeGroupId = params.get("NodeGroupId")
         self._NodeGroupName = params.get("NodeGroupName")
+        self._NodeType = params.get("NodeType")
+        self._ImageId = params.get("ImageId")
+        self._ImageName = params.get("ImageName")
+        self._GpuDriverVersion = params.get("GpuDriverVersion")
+        self._CUDAVersion = params.get("CUDAVersion")
+        self._CUDNNVersion = params.get("CUDNNVersion")
+        self._InstanceType = params.get("InstanceType")
+        self._AgentInstalled = params.get("AgentInstalled")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -37611,31 +37933,31 @@ class PreExecuteFileSettings(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Path: 脚本在COS上路径，已废弃
+        :param _Path: <p>脚本在COS上路径，已废弃</p>
         :type Path: str
-        :param _Args: 执行脚本参数
+        :param _Args: <p>执行脚本参数</p>
         :type Args: list of str
-        :param _Bucket: COS的Bucket名称，已废弃
+        :param _Bucket: <p>COS的Bucket名称，已废弃</p>
         :type Bucket: str
-        :param _Region: COS的Region名称，已废弃
+        :param _Region: <p>COS的Region名称，已废弃</p>
         :type Region: str
-        :param _Domain: COS的Domain数据，已废弃
+        :param _Domain: <p>COS的Domain数据，已废弃</p>
         :type Domain: str
-        :param _RunOrder: 执行顺序
+        :param _RunOrder: <p>执行顺序</p>
         :type RunOrder: int
-        :param _WhenRun: resourceAfter 或 clusterAfter
+        :param _WhenRun: <p>resourceAfter 或 clusterAfter</p>
         :type WhenRun: str
-        :param _CosFileName: 脚本文件名，已废弃
+        :param _CosFileName: <p>脚本文件名，已废弃</p>
         :type CosFileName: str
-        :param _CosFileURI: 脚本的cos地址
+        :param _CosFileURI: <p>脚本的cos地址</p>
         :type CosFileURI: str
-        :param _CosSecretId: cos的SecretId
+        :param _CosSecretId: <p>cos的SecretId</p>
         :type CosSecretId: str
-        :param _CosSecretKey: Cos的SecretKey
+        :param _CosSecretKey: <p>Cos的SecretKey</p>
         :type CosSecretKey: str
-        :param _AppId: cos的appid，已废弃
+        :param _AppId: <p>cos的appid，已废弃</p>
         :type AppId: str
-        :param _Remark: 备注
+        :param _Remark: <p>备注</p>
         :type Remark: str
         """
         self._Path = None
@@ -37654,7 +37976,7 @@ class PreExecuteFileSettings(AbstractModel):
 
     @property
     def Path(self):
-        r"""脚本在COS上路径，已废弃
+        r"""<p>脚本在COS上路径，已废弃</p>
         :rtype: str
         """
         return self._Path
@@ -37665,7 +37987,7 @@ class PreExecuteFileSettings(AbstractModel):
 
     @property
     def Args(self):
-        r"""执行脚本参数
+        r"""<p>执行脚本参数</p>
         :rtype: list of str
         """
         return self._Args
@@ -37676,7 +37998,7 @@ class PreExecuteFileSettings(AbstractModel):
 
     @property
     def Bucket(self):
-        r"""COS的Bucket名称，已废弃
+        r"""<p>COS的Bucket名称，已废弃</p>
         :rtype: str
         """
         return self._Bucket
@@ -37687,7 +38009,7 @@ class PreExecuteFileSettings(AbstractModel):
 
     @property
     def Region(self):
-        r"""COS的Region名称，已废弃
+        r"""<p>COS的Region名称，已废弃</p>
         :rtype: str
         """
         return self._Region
@@ -37698,7 +38020,7 @@ class PreExecuteFileSettings(AbstractModel):
 
     @property
     def Domain(self):
-        r"""COS的Domain数据，已废弃
+        r"""<p>COS的Domain数据，已废弃</p>
         :rtype: str
         """
         return self._Domain
@@ -37709,7 +38031,7 @@ class PreExecuteFileSettings(AbstractModel):
 
     @property
     def RunOrder(self):
-        r"""执行顺序
+        r"""<p>执行顺序</p>
         :rtype: int
         """
         return self._RunOrder
@@ -37720,7 +38042,7 @@ class PreExecuteFileSettings(AbstractModel):
 
     @property
     def WhenRun(self):
-        r"""resourceAfter 或 clusterAfter
+        r"""<p>resourceAfter 或 clusterAfter</p>
         :rtype: str
         """
         return self._WhenRun
@@ -37731,7 +38053,7 @@ class PreExecuteFileSettings(AbstractModel):
 
     @property
     def CosFileName(self):
-        r"""脚本文件名，已废弃
+        r"""<p>脚本文件名，已废弃</p>
         :rtype: str
         """
         return self._CosFileName
@@ -37742,7 +38064,7 @@ class PreExecuteFileSettings(AbstractModel):
 
     @property
     def CosFileURI(self):
-        r"""脚本的cos地址
+        r"""<p>脚本的cos地址</p>
         :rtype: str
         """
         return self._CosFileURI
@@ -37753,7 +38075,7 @@ class PreExecuteFileSettings(AbstractModel):
 
     @property
     def CosSecretId(self):
-        r"""cos的SecretId
+        r"""<p>cos的SecretId</p>
         :rtype: str
         """
         return self._CosSecretId
@@ -37764,7 +38086,7 @@ class PreExecuteFileSettings(AbstractModel):
 
     @property
     def CosSecretKey(self):
-        r"""Cos的SecretKey
+        r"""<p>Cos的SecretKey</p>
         :rtype: str
         """
         return self._CosSecretKey
@@ -37775,7 +38097,7 @@ class PreExecuteFileSettings(AbstractModel):
 
     @property
     def AppId(self):
-        r"""cos的appid，已废弃
+        r"""<p>cos的appid，已废弃</p>
         :rtype: str
         """
         return self._AppId
@@ -37786,7 +38108,7 @@ class PreExecuteFileSettings(AbstractModel):
 
     @property
     def Remark(self):
-        r"""备注
+        r"""<p>备注</p>
         :rtype: str
         """
         return self._Remark
@@ -37865,6 +38187,57 @@ class PrePaySetting(AbstractModel):
         if params.get("Period") is not None:
             self._Period = Period()
             self._Period._deserialize(params.get("Period"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PreScaleInScriptConfig(AbstractModel):
+    r"""节点缩容前脚本配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ScriptType: <p>缩容前脚本来源。取值：Custom 使用调用方传入的自定义脚本；Inherit 继承节点组配置的缩容前脚本（默认，空字符串按 Inherit 处理）。</p>
+        :type ScriptType: str
+        :param _Script: <p>Base64 编码的缩容前脚本内容。ScriptType 为 Custom 时必填，解码后大小不超过 16KB；Inherit 模式下忽略。</p>
+        :type Script: str
+        """
+        self._ScriptType = None
+        self._Script = None
+
+    @property
+    def ScriptType(self):
+        r"""<p>缩容前脚本来源。取值：Custom 使用调用方传入的自定义脚本；Inherit 继承节点组配置的缩容前脚本（默认，空字符串按 Inherit 处理）。</p>
+        :rtype: str
+        """
+        return self._ScriptType
+
+    @ScriptType.setter
+    def ScriptType(self, ScriptType):
+        self._ScriptType = ScriptType
+
+    @property
+    def Script(self):
+        r"""<p>Base64 编码的缩容前脚本内容。ScriptType 为 Custom 时必填，解码后大小不超过 16KB；Inherit 模式下忽略。</p>
+        :rtype: str
+        """
+        return self._Script
+
+    @Script.setter
+    def Script(self, Script):
+        self._Script = Script
+
+
+    def _deserialize(self, params):
+        self._ScriptType = params.get("ScriptType")
+        self._Script = params.get("Script")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -41460,6 +41833,8 @@ class ScaleOutInstanceRequest(AbstractModel):
         :type WarehouseName: str
         :param _PartitionNumber: <p>分区置放群组分区</p>
         :type PartitionNumber: int
+        :param _NodeType: <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+        :type NodeType: str
         """
         self._TimeUnit = None
         self._TimeSpan = None
@@ -41493,6 +41868,7 @@ class ScaleOutInstanceRequest(AbstractModel):
         self._NodeMarks = None
         self._WarehouseName = None
         self._PartitionNumber = None
+        self._NodeType = None
 
     @property
     def TimeUnit(self):
@@ -41846,6 +42222,17 @@ class ScaleOutInstanceRequest(AbstractModel):
     def PartitionNumber(self, PartitionNumber):
         self._PartitionNumber = PartitionNumber
 
+    @property
+    def NodeType(self):
+        r"""<p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+        :rtype: str
+        """
+        return self._NodeType
+
+    @NodeType.setter
+    def NodeType(self, NodeType):
+        self._NodeType = NodeType
+
 
     def _deserialize(self, params):
         self._TimeUnit = params.get("TimeUnit")
@@ -41898,6 +42285,7 @@ class ScaleOutInstanceRequest(AbstractModel):
             self._NodeMarks._deserialize(params.get("NodeMarks"))
         self._WarehouseName = params.get("WarehouseName")
         self._PartitionNumber = params.get("PartitionNumber")
+        self._NodeType = params.get("NodeType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -45568,32 +45956,29 @@ class TerminateClusterNodesRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 实例ID
+        :param _InstanceId: <p>实例ID</p>
         :type InstanceId: str
-        :param _CvmInstanceIds: 销毁资源列表
+        :param _CvmInstanceIds: <p>销毁资源列表</p>
         :type CvmInstanceIds: list of str
-        :param _NodeFlag: 销毁节点类型取值范围：
-  <li>MASTER</li>
-  <li>TASK</li>
-  <li>CORE</li>
-  <li>ROUTER</li>
+        :param _NodeFlag: <p>销毁节点类型取值范围：<br>  <li>MASTER</li><br>  <li>TASK</li><br>  <li>CORE</li><br>  <li>ROUTER</li></p>
         :type NodeFlag: str
-        :param _GraceDownFlag: 优雅缩容开关
-  <li>true:开启</li>
-  <li>false:不开启</li>
+        :param _GraceDownFlag: <p>优雅缩容开关<br>  <li>true:开启</li><br>  <li>false:不开启</li></p>
         :type GraceDownFlag: bool
-        :param _GraceDownTime: 优雅缩容等待时间,时间范围60到1800  单位秒
+        :param _GraceDownTime: <p>优雅缩容等待时间,时间范围60到1800  单位秒</p>
         :type GraceDownTime: int
+        :param _PreScaleInScriptConfig: <p>节点缩容前脚本</p>
+        :type PreScaleInScriptConfig: :class:`tencentcloud.emr.v20190103.models.PreScaleInScriptConfig`
         """
         self._InstanceId = None
         self._CvmInstanceIds = None
         self._NodeFlag = None
         self._GraceDownFlag = None
         self._GraceDownTime = None
+        self._PreScaleInScriptConfig = None
 
     @property
     def InstanceId(self):
-        r"""实例ID
+        r"""<p>实例ID</p>
         :rtype: str
         """
         return self._InstanceId
@@ -45604,7 +45989,7 @@ class TerminateClusterNodesRequest(AbstractModel):
 
     @property
     def CvmInstanceIds(self):
-        r"""销毁资源列表
+        r"""<p>销毁资源列表</p>
         :rtype: list of str
         """
         return self._CvmInstanceIds
@@ -45615,11 +46000,7 @@ class TerminateClusterNodesRequest(AbstractModel):
 
     @property
     def NodeFlag(self):
-        r"""销毁节点类型取值范围：
-  <li>MASTER</li>
-  <li>TASK</li>
-  <li>CORE</li>
-  <li>ROUTER</li>
+        r"""<p>销毁节点类型取值范围：<br>  <li>MASTER</li><br>  <li>TASK</li><br>  <li>CORE</li><br>  <li>ROUTER</li></p>
         :rtype: str
         """
         return self._NodeFlag
@@ -45630,9 +46011,7 @@ class TerminateClusterNodesRequest(AbstractModel):
 
     @property
     def GraceDownFlag(self):
-        r"""优雅缩容开关
-  <li>true:开启</li>
-  <li>false:不开启</li>
+        r"""<p>优雅缩容开关<br>  <li>true:开启</li><br>  <li>false:不开启</li></p>
         :rtype: bool
         """
         return self._GraceDownFlag
@@ -45643,7 +46022,7 @@ class TerminateClusterNodesRequest(AbstractModel):
 
     @property
     def GraceDownTime(self):
-        r"""优雅缩容等待时间,时间范围60到1800  单位秒
+        r"""<p>优雅缩容等待时间,时间范围60到1800  单位秒</p>
         :rtype: int
         """
         return self._GraceDownTime
@@ -45652,6 +46031,17 @@ class TerminateClusterNodesRequest(AbstractModel):
     def GraceDownTime(self, GraceDownTime):
         self._GraceDownTime = GraceDownTime
 
+    @property
+    def PreScaleInScriptConfig(self):
+        r"""<p>节点缩容前脚本</p>
+        :rtype: :class:`tencentcloud.emr.v20190103.models.PreScaleInScriptConfig`
+        """
+        return self._PreScaleInScriptConfig
+
+    @PreScaleInScriptConfig.setter
+    def PreScaleInScriptConfig(self, PreScaleInScriptConfig):
+        self._PreScaleInScriptConfig = PreScaleInScriptConfig
+
 
     def _deserialize(self, params):
         self._InstanceId = params.get("InstanceId")
@@ -45659,6 +46049,9 @@ class TerminateClusterNodesRequest(AbstractModel):
         self._NodeFlag = params.get("NodeFlag")
         self._GraceDownFlag = params.get("GraceDownFlag")
         self._GraceDownTime = params.get("GraceDownTime")
+        if params.get("PreScaleInScriptConfig") is not None:
+            self._PreScaleInScriptConfig = PreScaleInScriptConfig()
+            self._PreScaleInScriptConfig._deserialize(params.get("PreScaleInScriptConfig"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -45676,7 +46069,7 @@ class TerminateClusterNodesResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FlowId: 缩容流程ID。
+        :param _FlowId: <p>缩容流程ID。</p>
         :type FlowId: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -45686,7 +46079,7 @@ class TerminateClusterNodesResponse(AbstractModel):
 
     @property
     def FlowId(self):
-        r"""缩容流程ID。
+        r"""<p>缩容流程ID。</p>
         :rtype: int
         """
         return self._FlowId

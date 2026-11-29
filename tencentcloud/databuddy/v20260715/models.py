@@ -721,6 +721,654 @@ class AlarmGroup(AbstractModel):
         
 
 
+class AnalysisSpaceListItem(AbstractModel):
+    r"""分析空间列表项（精简视图；详情请调 GetAnalysisSpace）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AnalysisSpaceId: <p>分析空间唯一标识。由 CreateAnalysisSpace 创建成功后返回；也可从 ListAnalysisSpaces 列表项或 GetAnalysisSpace 返回值获取。</p>
+        :type AnalysisSpaceId: str
+        :param _Name: <p>分析空间名称</p>
+        :type Name: str
+        :param _Description: <p>分析空间描述</p>
+        :type Description: str
+        :param _CreateUserUin: <p>创建人 UIN</p>
+        :type CreateUserUin: str
+        :param _CreateTime: <p>创建时间，毫秒级 Unix 时间戳</p>
+        :type CreateTime: str
+        :param _SpaceType: <p>分析空间类型，枚举值：1=普通空间（默认），2=临时分析空间（DataBuddy 一次性会话等临时场景）</p>
+        :type SpaceType: int
+        :param _ComputeResourceId: <p>分析空间绑定计算资源id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ComputeResourceId: str
+        :param _ClusterType: <p>分析空间绑定计算资源类型标签</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ClusterType: str
+        :param _OwnerName: <p>负责人名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type OwnerName: str
+        :param _Avatar: <p>用户头像</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Avatar: str
+        :param _UpdateUserUin: <p>最新更新人uin</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type UpdateUserUin: str
+        :param _ModifyTime: <p>最新更新时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ModifyTime: str
+        """
+        self._AnalysisSpaceId = None
+        self._Name = None
+        self._Description = None
+        self._CreateUserUin = None
+        self._CreateTime = None
+        self._SpaceType = None
+        self._ComputeResourceId = None
+        self._ClusterType = None
+        self._OwnerName = None
+        self._Avatar = None
+        self._UpdateUserUin = None
+        self._ModifyTime = None
+
+    @property
+    def AnalysisSpaceId(self):
+        r"""<p>分析空间唯一标识。由 CreateAnalysisSpace 创建成功后返回；也可从 ListAnalysisSpaces 列表项或 GetAnalysisSpace 返回值获取。</p>
+        :rtype: str
+        """
+        return self._AnalysisSpaceId
+
+    @AnalysisSpaceId.setter
+    def AnalysisSpaceId(self, AnalysisSpaceId):
+        self._AnalysisSpaceId = AnalysisSpaceId
+
+    @property
+    def Name(self):
+        r"""<p>分析空间名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Description(self):
+        r"""<p>分析空间描述</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def CreateUserUin(self):
+        r"""<p>创建人 UIN</p>
+        :rtype: str
+        """
+        return self._CreateUserUin
+
+    @CreateUserUin.setter
+    def CreateUserUin(self, CreateUserUin):
+        self._CreateUserUin = CreateUserUin
+
+    @property
+    def CreateTime(self):
+        r"""<p>创建时间，毫秒级 Unix 时间戳</p>
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def SpaceType(self):
+        r"""<p>分析空间类型，枚举值：1=普通空间（默认），2=临时分析空间（DataBuddy 一次性会话等临时场景）</p>
+        :rtype: int
+        """
+        return self._SpaceType
+
+    @SpaceType.setter
+    def SpaceType(self, SpaceType):
+        self._SpaceType = SpaceType
+
+    @property
+    def ComputeResourceId(self):
+        r"""<p>分析空间绑定计算资源id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ComputeResourceId
+
+    @ComputeResourceId.setter
+    def ComputeResourceId(self, ComputeResourceId):
+        self._ComputeResourceId = ComputeResourceId
+
+    @property
+    def ClusterType(self):
+        r"""<p>分析空间绑定计算资源类型标签</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ClusterType
+
+    @ClusterType.setter
+    def ClusterType(self, ClusterType):
+        self._ClusterType = ClusterType
+
+    @property
+    def OwnerName(self):
+        r"""<p>负责人名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._OwnerName
+
+    @OwnerName.setter
+    def OwnerName(self, OwnerName):
+        self._OwnerName = OwnerName
+
+    @property
+    def Avatar(self):
+        r"""<p>用户头像</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Avatar
+
+    @Avatar.setter
+    def Avatar(self, Avatar):
+        self._Avatar = Avatar
+
+    @property
+    def UpdateUserUin(self):
+        r"""<p>最新更新人uin</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._UpdateUserUin
+
+    @UpdateUserUin.setter
+    def UpdateUserUin(self, UpdateUserUin):
+        self._UpdateUserUin = UpdateUserUin
+
+    @property
+    def ModifyTime(self):
+        r"""<p>最新更新时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ModifyTime
+
+    @ModifyTime.setter
+    def ModifyTime(self, ModifyTime):
+        self._ModifyTime = ModifyTime
+
+
+    def _deserialize(self, params):
+        self._AnalysisSpaceId = params.get("AnalysisSpaceId")
+        self._Name = params.get("Name")
+        self._Description = params.get("Description")
+        self._CreateUserUin = params.get("CreateUserUin")
+        self._CreateTime = params.get("CreateTime")
+        self._SpaceType = params.get("SpaceType")
+        self._ComputeResourceId = params.get("ComputeResourceId")
+        self._ClusterType = params.get("ClusterType")
+        self._OwnerName = params.get("OwnerName")
+        self._Avatar = params.get("Avatar")
+        self._UpdateUserUin = params.get("UpdateUserUin")
+        self._ModifyTime = params.get("ModifyTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AnalysisSpacePermissionInfo(AbstractModel):
+    r"""分析空间权限信息（仅供 UI 展示，非鉴权依据）。由 ACL v2 实时计算并回填；权限服务异常时为 null，前端应按最小权限兜底。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Permission: 粗粒度权限，取值：USE=使用权限，EDIT=编辑权限，MANAGE=管理权限
+        :type Permission: str
+        :param _AuthList: 细粒度权限点列表（当前通常为空数组）
+        :type AuthList: list of str
+        """
+        self._Permission = None
+        self._AuthList = None
+
+    @property
+    def Permission(self):
+        r"""粗粒度权限，取值：USE=使用权限，EDIT=编辑权限，MANAGE=管理权限
+        :rtype: str
+        """
+        return self._Permission
+
+    @Permission.setter
+    def Permission(self, Permission):
+        self._Permission = Permission
+
+    @property
+    def AuthList(self):
+        r"""细粒度权限点列表（当前通常为空数组）
+        :rtype: list of str
+        """
+        return self._AuthList
+
+    @AuthList.setter
+    def AuthList(self, AuthList):
+        self._AuthList = AuthList
+
+
+    def _deserialize(self, params):
+        self._Permission = params.get("Permission")
+        self._AuthList = params.get("AuthList")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AnalysisSpaceResourceItem(AbstractModel):
+    r"""资源绑定入参项。仅需传入 ResourceType 和 ResourceId；支持 TABLE、 SEMANTIC_MODEL、ENTITY、LOGICAL_VIEW，后端会按类型校验格式并反查对应上游资源。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ResourceType: <p>资源类型枚举：TABLE=数据表；SEMANTIC_MODEL=指标模型；ENTITY=本体实体；LOGICAL_VIEW=逻辑视图。其他值返回 InvalidParameter.InvalidParameter。</p>
+        :type ResourceType: str
+        :param _ResourceId: <p>资源稳定唯一标识。TABLE 时为 catalog.schema.table 三段全名；SEMANTIC_MODEL 时为指标模型 ID 字符串；ENTITY 时为实体名称，例如 order_entity；LOGICAL_VIEW 时为逻辑视图 ID 的 int64 字符串形式。</p>
+        :type ResourceId: str
+        :param _ConnectionId: <p>直连TABLE类型数据的数据源id，非直连TABLE此字段为空</p>
+        :type ConnectionId: str
+        :param _IsExternal: <p>判断是否是外部数据（联邦型/直连型）-表专用</p>
+        :type IsExternal: bool
+        :param _CatalogSource: <p>数据目录来源。METALAKE（专业版tclake）/ CONNECTION（分析版Linked Catalog）/ SETATS（Setats元数据）</p>
+        :type CatalogSource: str
+        """
+        self._ResourceType = None
+        self._ResourceId = None
+        self._ConnectionId = None
+        self._IsExternal = None
+        self._CatalogSource = None
+
+    @property
+    def ResourceType(self):
+        r"""<p>资源类型枚举：TABLE=数据表；SEMANTIC_MODEL=指标模型；ENTITY=本体实体；LOGICAL_VIEW=逻辑视图。其他值返回 InvalidParameter.InvalidParameter。</p>
+        :rtype: str
+        """
+        return self._ResourceType
+
+    @ResourceType.setter
+    def ResourceType(self, ResourceType):
+        self._ResourceType = ResourceType
+
+    @property
+    def ResourceId(self):
+        r"""<p>资源稳定唯一标识。TABLE 时为 catalog.schema.table 三段全名；SEMANTIC_MODEL 时为指标模型 ID 字符串；ENTITY 时为实体名称，例如 order_entity；LOGICAL_VIEW 时为逻辑视图 ID 的 int64 字符串形式。</p>
+        :rtype: str
+        """
+        return self._ResourceId
+
+    @ResourceId.setter
+    def ResourceId(self, ResourceId):
+        self._ResourceId = ResourceId
+
+    @property
+    def ConnectionId(self):
+        r"""<p>直连TABLE类型数据的数据源id，非直连TABLE此字段为空</p>
+        :rtype: str
+        """
+        return self._ConnectionId
+
+    @ConnectionId.setter
+    def ConnectionId(self, ConnectionId):
+        self._ConnectionId = ConnectionId
+
+    @property
+    def IsExternal(self):
+        r"""<p>判断是否是外部数据（联邦型/直连型）-表专用</p>
+        :rtype: bool
+        """
+        return self._IsExternal
+
+    @IsExternal.setter
+    def IsExternal(self, IsExternal):
+        self._IsExternal = IsExternal
+
+    @property
+    def CatalogSource(self):
+        r"""<p>数据目录来源。METALAKE（专业版tclake）/ CONNECTION（分析版Linked Catalog）/ SETATS（Setats元数据）</p>
+        :rtype: str
+        """
+        return self._CatalogSource
+
+    @CatalogSource.setter
+    def CatalogSource(self, CatalogSource):
+        self._CatalogSource = CatalogSource
+
+
+    def _deserialize(self, params):
+        self._ResourceType = params.get("ResourceType")
+        self._ResourceId = params.get("ResourceId")
+        self._ConnectionId = params.get("ConnectionId")
+        self._IsExternal = params.get("IsExternal")
+        self._CatalogSource = params.get("CatalogSource")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AssetFieldTagInfo(AbstractModel):
+    r"""字段级标签打标项
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TagId: 标签ID；特殊值：-1表示清除标记，服务端清除该FieldName下所有字段标签
+        :type TagId: int
+        :param _TagName: 标签名称
+        :type TagName: str
+        :param _Type: 标签类型；枚举值：1-治理标签，2-自定义标签，3-属性标签，4-脱敏标签
+        :type Type: int
+        :param _FieldName: 字段名称
+        :type FieldName: str
+        :param _FieldType: 字段类型，如string、int等
+        :type FieldType: str
+        :param _TagValueId: 标签值ID；属性标签可为0
+        :type TagValueId: int
+        :param _TagValue: 标签值；非脱敏标签必填
+        :type TagValue: str
+        """
+        self._TagId = None
+        self._TagName = None
+        self._Type = None
+        self._FieldName = None
+        self._FieldType = None
+        self._TagValueId = None
+        self._TagValue = None
+
+    @property
+    def TagId(self):
+        r"""标签ID；特殊值：-1表示清除标记，服务端清除该FieldName下所有字段标签
+        :rtype: int
+        """
+        return self._TagId
+
+    @TagId.setter
+    def TagId(self, TagId):
+        self._TagId = TagId
+
+    @property
+    def TagName(self):
+        r"""标签名称
+        :rtype: str
+        """
+        return self._TagName
+
+    @TagName.setter
+    def TagName(self, TagName):
+        self._TagName = TagName
+
+    @property
+    def Type(self):
+        r"""标签类型；枚举值：1-治理标签，2-自定义标签，3-属性标签，4-脱敏标签
+        :rtype: int
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def FieldName(self):
+        r"""字段名称
+        :rtype: str
+        """
+        return self._FieldName
+
+    @FieldName.setter
+    def FieldName(self, FieldName):
+        self._FieldName = FieldName
+
+    @property
+    def FieldType(self):
+        r"""字段类型，如string、int等
+        :rtype: str
+        """
+        return self._FieldType
+
+    @FieldType.setter
+    def FieldType(self, FieldType):
+        self._FieldType = FieldType
+
+    @property
+    def TagValueId(self):
+        r"""标签值ID；属性标签可为0
+        :rtype: int
+        """
+        return self._TagValueId
+
+    @TagValueId.setter
+    def TagValueId(self, TagValueId):
+        self._TagValueId = TagValueId
+
+    @property
+    def TagValue(self):
+        r"""标签值；非脱敏标签必填
+        :rtype: str
+        """
+        return self._TagValue
+
+    @TagValue.setter
+    def TagValue(self, TagValue):
+        self._TagValue = TagValue
+
+
+    def _deserialize(self, params):
+        self._TagId = params.get("TagId")
+        self._TagName = params.get("TagName")
+        self._Type = params.get("Type")
+        self._FieldName = params.get("FieldName")
+        self._FieldType = params.get("FieldType")
+        self._TagValueId = params.get("TagValueId")
+        self._TagValue = params.get("TagValue")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AssetItem(AbstractModel):
+    r"""资产标识项（公共结构，用于标识一个资产）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AssetType: <p>资产类型（必填，大小写不敏感，服务端自动转大写处理）；来源：SearchAsset 返回的 Items[].AssetType</p><p>枚举值：</p><ul><li>CATALOG：目录</li><li>SCHEMA：模式</li><li>VOLUME：卷</li><li>TABLE：表</li><li>VIEW：视图</li><li>FUNCTION：函数</li><li>MODEL：模型</li><li>MODEL_VERSION：模型版本</li><li>NOTEBOOK_FILE：笔记本</li><li>DASHBOARD：仪表板</li><li>CHAT_BI：ChatBI空间</li><li>FILE：文件</li><li>FOLDER：文件夹</li><li>GIT_FOLDER：Git文件夹</li><li>SQL_FILE：SQL文件</li><li>WORKFLOW：工作流</li><li>SCIENCE_EXPERIENCE：实验</li><li>SCIENCE_ML_SERVER：模型服务</li><li>JOB：离线数据接入任务</li><li>STREAM_TASK：实时数据接入任务</li><li>AGENT：智能体</li><li>METRIC：指标</li><li>SEMANTIC_MODEL：语义模型</li></ul>
+        :type AssetType: str
+        :param _AssetGuid: 资产全局ID（必填）；来源：SearchAsset 返回的 Items[].AssetGuid
+        :type AssetGuid: str
+        """
+        self._AssetType = None
+        self._AssetGuid = None
+
+    @property
+    def AssetType(self):
+        r"""<p>资产类型（必填，大小写不敏感，服务端自动转大写处理）；来源：SearchAsset 返回的 Items[].AssetType</p><p>枚举值：</p><ul><li>CATALOG：目录</li><li>SCHEMA：模式</li><li>VOLUME：卷</li><li>TABLE：表</li><li>VIEW：视图</li><li>FUNCTION：函数</li><li>MODEL：模型</li><li>MODEL_VERSION：模型版本</li><li>NOTEBOOK_FILE：笔记本</li><li>DASHBOARD：仪表板</li><li>CHAT_BI：ChatBI空间</li><li>FILE：文件</li><li>FOLDER：文件夹</li><li>GIT_FOLDER：Git文件夹</li><li>SQL_FILE：SQL文件</li><li>WORKFLOW：工作流</li><li>SCIENCE_EXPERIENCE：实验</li><li>SCIENCE_ML_SERVER：模型服务</li><li>JOB：离线数据接入任务</li><li>STREAM_TASK：实时数据接入任务</li><li>AGENT：智能体</li><li>METRIC：指标</li><li>SEMANTIC_MODEL：语义模型</li></ul>
+        :rtype: str
+        """
+        return self._AssetType
+
+    @AssetType.setter
+    def AssetType(self, AssetType):
+        self._AssetType = AssetType
+
+    @property
+    def AssetGuid(self):
+        r"""资产全局ID（必填）；来源：SearchAsset 返回的 Items[].AssetGuid
+        :rtype: str
+        """
+        return self._AssetGuid
+
+    @AssetGuid.setter
+    def AssetGuid(self, AssetGuid):
+        self._AssetGuid = AssetGuid
+
+
+    def _deserialize(self, params):
+        self._AssetType = params.get("AssetType")
+        self._AssetGuid = params.get("AssetGuid")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AssetTagInfo(AbstractModel):
+    r"""资产级标签信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TagId: 标签ID
+        :type TagId: str
+        :param _TagName: 标签名称
+        :type TagName: str
+        :param _TagValueId: 标签值ID，属性标签可为0；TagType=4时非必填
+        :type TagValueId: str
+        :param _TagValue: 标签值；TagType=4时非必填
+        :type TagValue: str
+        :param _IsDeleted: 标签是否已被删除（true=已删除，前端可据此置灰展示）
+        :type IsDeleted: bool
+        :param _Type: 标签类型；枚举值：1-治理标签，2-自定义标签，3-属性标签，4-脱敏标签
+        :type Type: int
+        """
+        self._TagId = None
+        self._TagName = None
+        self._TagValueId = None
+        self._TagValue = None
+        self._IsDeleted = None
+        self._Type = None
+
+    @property
+    def TagId(self):
+        r"""标签ID
+        :rtype: str
+        """
+        return self._TagId
+
+    @TagId.setter
+    def TagId(self, TagId):
+        self._TagId = TagId
+
+    @property
+    def TagName(self):
+        r"""标签名称
+        :rtype: str
+        """
+        return self._TagName
+
+    @TagName.setter
+    def TagName(self, TagName):
+        self._TagName = TagName
+
+    @property
+    def TagValueId(self):
+        r"""标签值ID，属性标签可为0；TagType=4时非必填
+        :rtype: str
+        """
+        return self._TagValueId
+
+    @TagValueId.setter
+    def TagValueId(self, TagValueId):
+        self._TagValueId = TagValueId
+
+    @property
+    def TagValue(self):
+        r"""标签值；TagType=4时非必填
+        :rtype: str
+        """
+        return self._TagValue
+
+    @TagValue.setter
+    def TagValue(self, TagValue):
+        self._TagValue = TagValue
+
+    @property
+    def IsDeleted(self):
+        r"""标签是否已被删除（true=已删除，前端可据此置灰展示）
+        :rtype: bool
+        """
+        return self._IsDeleted
+
+    @IsDeleted.setter
+    def IsDeleted(self, IsDeleted):
+        self._IsDeleted = IsDeleted
+
+    @property
+    def Type(self):
+        r"""标签类型；枚举值：1-治理标签，2-自定义标签，3-属性标签，4-脱敏标签
+        :rtype: int
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+
+    def _deserialize(self, params):
+        self._TagId = params.get("TagId")
+        self._TagName = params.get("TagName")
+        self._TagValueId = params.get("TagValueId")
+        self._TagValue = params.get("TagValue")
+        self._IsDeleted = params.get("IsDeleted")
+        self._Type = params.get("Type")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class AssetTagVote(AbstractModel):
     r"""资产标签投票记录
 
@@ -952,6 +1600,77 @@ class AssetTagVote(AbstractModel):
         
 
 
+class AssetTagsResult(AbstractModel):
+    r"""资产标签查询结果（GetAssetTags 接口 Items 列表的元素）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AssetType: 资产类型；对应 SearchAsset 返回的 Items[].AssetType
+        :type AssetType: str
+        :param _AssetGuid: 资产全局ID；对应 SearchAsset 返回的 Items[].AssetGuid
+        :type AssetGuid: str
+        :param _Tags: 该资产上挂载的资产级标签列表
+        :type Tags: list of AssetTagInfo
+        """
+        self._AssetType = None
+        self._AssetGuid = None
+        self._Tags = None
+
+    @property
+    def AssetType(self):
+        r"""资产类型；对应 SearchAsset 返回的 Items[].AssetType
+        :rtype: str
+        """
+        return self._AssetType
+
+    @AssetType.setter
+    def AssetType(self, AssetType):
+        self._AssetType = AssetType
+
+    @property
+    def AssetGuid(self):
+        r"""资产全局ID；对应 SearchAsset 返回的 Items[].AssetGuid
+        :rtype: str
+        """
+        return self._AssetGuid
+
+    @AssetGuid.setter
+    def AssetGuid(self, AssetGuid):
+        self._AssetGuid = AssetGuid
+
+    @property
+    def Tags(self):
+        r"""该资产上挂载的资产级标签列表
+        :rtype: list of AssetTagInfo
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+
+    def _deserialize(self, params):
+        self._AssetType = params.get("AssetType")
+        self._AssetGuid = params.get("AssetGuid")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = AssetTagInfo()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class AsyncActionRsp(AbstractModel):
     r"""批量异步操作的逐项结果
 
@@ -1074,6 +1793,271 @@ class AsyncOperation(AbstractModel):
         self._JobId = params.get("JobId")
         self._OperationId = params.get("OperationId")
         self._Status = params.get("Status")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AttachAssetTagItem(AbstractModel):
+    r"""单个资产打标项（BatchAttachAssetTag 接口 Items 列表的元素）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AssetType: 资产类型（必填），如 TABLE、VIEW 等；来源：SearchAsset 返回的 Items[].AssetType
+        :type AssetType: str
+        :param _AssetGuid: 资产全局ID（必填）；来源：SearchAsset 返回的 Items[].AssetGuid
+        :type AssetGuid: str
+        :param _Tags: 资产级标签列表（可选），单个资产上限50个
+        :type Tags: list of AttachTagInfo
+        :param _FieldTags: 字段级标签列表（可选），TagId=-1时视为清除标记
+        :type FieldTags: list of AssetFieldTagInfo
+        """
+        self._AssetType = None
+        self._AssetGuid = None
+        self._Tags = None
+        self._FieldTags = None
+
+    @property
+    def AssetType(self):
+        r"""资产类型（必填），如 TABLE、VIEW 等；来源：SearchAsset 返回的 Items[].AssetType
+        :rtype: str
+        """
+        return self._AssetType
+
+    @AssetType.setter
+    def AssetType(self, AssetType):
+        self._AssetType = AssetType
+
+    @property
+    def AssetGuid(self):
+        r"""资产全局ID（必填）；来源：SearchAsset 返回的 Items[].AssetGuid
+        :rtype: str
+        """
+        return self._AssetGuid
+
+    @AssetGuid.setter
+    def AssetGuid(self, AssetGuid):
+        self._AssetGuid = AssetGuid
+
+    @property
+    def Tags(self):
+        r"""资产级标签列表（可选），单个资产上限50个
+        :rtype: list of AttachTagInfo
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+    @property
+    def FieldTags(self):
+        r"""字段级标签列表（可选），TagId=-1时视为清除标记
+        :rtype: list of AssetFieldTagInfo
+        """
+        return self._FieldTags
+
+    @FieldTags.setter
+    def FieldTags(self, FieldTags):
+        self._FieldTags = FieldTags
+
+
+    def _deserialize(self, params):
+        self._AssetType = params.get("AssetType")
+        self._AssetGuid = params.get("AssetGuid")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = AttachTagInfo()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        if params.get("FieldTags") is not None:
+            self._FieldTags = []
+            for item in params.get("FieldTags"):
+                obj = AssetFieldTagInfo()
+                obj._deserialize(item)
+                self._FieldTags.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AttachAssetTagResult(AbstractModel):
+    r"""单个资产打标结果
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Success: 该资产打标是否成功
+        :type Success: bool
+        :param _Message: 失败时的错误信息，成功时为空
+        :type Message: str
+        """
+        self._Success = None
+        self._Message = None
+
+    @property
+    def Success(self):
+        r"""该资产打标是否成功
+        :rtype: bool
+        """
+        return self._Success
+
+    @Success.setter
+    def Success(self, Success):
+        self._Success = Success
+
+    @property
+    def Message(self):
+        r"""失败时的错误信息，成功时为空
+        :rtype: str
+        """
+        return self._Message
+
+    @Message.setter
+    def Message(self, Message):
+        self._Message = Message
+
+
+    def _deserialize(self, params):
+        self._Success = params.get("Success")
+        self._Message = params.get("Message")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AttachTagInfo(AbstractModel):
+    r"""资产级标签打标项（BatchAttachAssetTag 接口 Tags 列表的元素）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TagId: <p>标签ID（必填）；来源：ListTags 返回的 Items[].TagId；Type=2（自定义标签）且 CreateCustomTag=true 时可传 0，服务端按 TagName 自动创建</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TagId: int
+        :param _TagName: <p>标签名称；Type=2 且 CreateCustomTag=true 时必填，服务端按名称 findOrCreate；其他类型可选，仅用于日志/展示</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TagName: str
+        :param _TagValueId: <p>标签值ID；来源：ListTags 返回的 Items[].TagValues[].TagValueId；Type=1 必须已存在；Type=2 可传 0（按 TagValue 自动创建，每次只创建一个）；Type=3 可为 0；Type=4 传 0</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TagValueId: int
+        :param _TagValue: <p>标签值内容；Type=1 必须已存在；Type=2 非空时自动创建对应标签值；Type=3 可为空；Type=4 留空</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TagValue: str
+        :param _Type: <p>标签类型（必填）；枚举值：1-治理标签（标签和标签值必须已存在），2-自定义标签（CreateCustomTag=true 时自动创建），3-属性标签（只校验标签存在），4-脱敏标签（只校验标签存在，无标签值）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Type: int
+        :param _CreateCustomTag: <p>是否自动创建自定义标签（仅 Type=2 有效）；true=TagName 不存在时自动创建，TagValue 非空时自动创建标签值；false=不自动创建，TagId 必须已存在</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CreateCustomTag: bool
+        """
+        self._TagId = None
+        self._TagName = None
+        self._TagValueId = None
+        self._TagValue = None
+        self._Type = None
+        self._CreateCustomTag = None
+
+    @property
+    def TagId(self):
+        r"""<p>标签ID（必填）；来源：ListTags 返回的 Items[].TagId；Type=2（自定义标签）且 CreateCustomTag=true 时可传 0，服务端按 TagName 自动创建</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._TagId
+
+    @TagId.setter
+    def TagId(self, TagId):
+        self._TagId = TagId
+
+    @property
+    def TagName(self):
+        r"""<p>标签名称；Type=2 且 CreateCustomTag=true 时必填，服务端按名称 findOrCreate；其他类型可选，仅用于日志/展示</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TagName
+
+    @TagName.setter
+    def TagName(self, TagName):
+        self._TagName = TagName
+
+    @property
+    def TagValueId(self):
+        r"""<p>标签值ID；来源：ListTags 返回的 Items[].TagValues[].TagValueId；Type=1 必须已存在；Type=2 可传 0（按 TagValue 自动创建，每次只创建一个）；Type=3 可为 0；Type=4 传 0</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._TagValueId
+
+    @TagValueId.setter
+    def TagValueId(self, TagValueId):
+        self._TagValueId = TagValueId
+
+    @property
+    def TagValue(self):
+        r"""<p>标签值内容；Type=1 必须已存在；Type=2 非空时自动创建对应标签值；Type=3 可为空；Type=4 留空</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TagValue
+
+    @TagValue.setter
+    def TagValue(self, TagValue):
+        self._TagValue = TagValue
+
+    @property
+    def Type(self):
+        r"""<p>标签类型（必填）；枚举值：1-治理标签（标签和标签值必须已存在），2-自定义标签（CreateCustomTag=true 时自动创建），3-属性标签（只校验标签存在），4-脱敏标签（只校验标签存在，无标签值）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def CreateCustomTag(self):
+        r"""<p>是否自动创建自定义标签（仅 Type=2 有效）；true=TagName 不存在时自动创建，TagValue 非空时自动创建标签值；false=不自动创建，TagId 必须已存在</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._CreateCustomTag
+
+    @CreateCustomTag.setter
+    def CreateCustomTag(self, CreateCustomTag):
+        self._CreateCustomTag = CreateCustomTag
+
+
+    def _deserialize(self, params):
+        self._TagId = params.get("TagId")
+        self._TagName = params.get("TagName")
+        self._TagValueId = params.get("TagValueId")
+        self._TagValue = params.get("TagValue")
+        self._Type = params.get("Type")
+        self._CreateCustomTag = params.get("CreateCustomTag")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -1293,6 +2277,178 @@ class AutoMlConf(AbstractModel):
         self._MaxRuntimeMinutes = params.get("MaxRuntimeMinutes")
         self._MaxRunCount = params.get("MaxRunCount")
         self._MaxConcurrency = params.get("MaxConcurrency")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class BatchAttachAssetTagRequest(AbstractModel):
+    r"""BatchAttachAssetTag请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WorkspaceId: <p>工作空间ID（必填）</p>
+        :type WorkspaceId: str
+        :param _Items: <p>批量打标请求列表；每项指定一个资产及其标签信息</p>
+        :type Items: list of AttachAssetTagItem
+        """
+        self._WorkspaceId = None
+        self._Items = None
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID（必填）</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def Items(self):
+        r"""<p>批量打标请求列表；每项指定一个资产及其标签信息</p>
+        :rtype: list of AttachAssetTagItem
+        """
+        return self._Items
+
+    @Items.setter
+    def Items(self, Items):
+        self._Items = Items
+
+
+    def _deserialize(self, params):
+        self._WorkspaceId = params.get("WorkspaceId")
+        if params.get("Items") is not None:
+            self._Items = []
+            for item in params.get("Items"):
+                obj = AttachAssetTagItem()
+                obj._deserialize(item)
+                self._Items.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class BatchAttachAssetTagResponse(AbstractModel):
+    r"""BatchAttachAssetTag返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>返回结果</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.BatchAttachAssetTagRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>返回结果</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.BatchAttachAssetTagRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = BatchAttachAssetTagRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class BatchAttachAssetTagRsp(AbstractModel):
+    r"""批量资产打标响应（仅出参）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SuccessCount: 打标成功的资产数量
+        :type SuccessCount: int
+        :param _FailureCount: 打标失败的资产数量
+        :type FailureCount: int
+        :param _Results: 各资产打标详细结果，与入参 Items 顺序一一对应
+        :type Results: list of AttachAssetTagResult
+        """
+        self._SuccessCount = None
+        self._FailureCount = None
+        self._Results = None
+
+    @property
+    def SuccessCount(self):
+        r"""打标成功的资产数量
+        :rtype: int
+        """
+        return self._SuccessCount
+
+    @SuccessCount.setter
+    def SuccessCount(self, SuccessCount):
+        self._SuccessCount = SuccessCount
+
+    @property
+    def FailureCount(self):
+        r"""打标失败的资产数量
+        :rtype: int
+        """
+        return self._FailureCount
+
+    @FailureCount.setter
+    def FailureCount(self, FailureCount):
+        self._FailureCount = FailureCount
+
+    @property
+    def Results(self):
+        r"""各资产打标详细结果，与入参 Items 顺序一一对应
+        :rtype: list of AttachAssetTagResult
+        """
+        return self._Results
+
+    @Results.setter
+    def Results(self, Results):
+        self._Results = Results
+
+
+    def _deserialize(self, params):
+        self._SuccessCount = params.get("SuccessCount")
+        self._FailureCount = params.get("FailureCount")
+        if params.get("Results") is not None:
+            self._Results = []
+            for item in params.get("Results"):
+                obj = AttachAssetTagResult()
+                obj._deserialize(item)
+                self._Results.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -1658,6 +2814,59 @@ class Catalog(AbstractModel):
                 self._Tags.append(obj)
         self._CatalogSource = params.get("CatalogSource")
         self._ConnectionCatalogName = params.get("ConnectionCatalogName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CatalogAutoCollectConfig(AbstractModel):
+    r"""直连目录创建后的自动元数据采集配置。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ResourceGroupId: 计算资源ID，必填；目录落库后由采集编排校验，资源可用性及网络等由采集流程校验。
+        :type ResourceGroupId: str
+        :param _TriggerConfig: 采集调度配置，必填；复用现有 MetaCollectTriggerConfig，目录落库后由既有采集校验。
+        :type TriggerConfig: :class:`tencentcloud.databuddy.v20260715.models.MetaCollectTriggerConfig`
+        """
+        self._ResourceGroupId = None
+        self._TriggerConfig = None
+
+    @property
+    def ResourceGroupId(self):
+        r"""计算资源ID，必填；目录落库后由采集编排校验，资源可用性及网络等由采集流程校验。
+        :rtype: str
+        """
+        return self._ResourceGroupId
+
+    @ResourceGroupId.setter
+    def ResourceGroupId(self, ResourceGroupId):
+        self._ResourceGroupId = ResourceGroupId
+
+    @property
+    def TriggerConfig(self):
+        r"""采集调度配置，必填；复用现有 MetaCollectTriggerConfig，目录落库后由既有采集校验。
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.MetaCollectTriggerConfig`
+        """
+        return self._TriggerConfig
+
+    @TriggerConfig.setter
+    def TriggerConfig(self, TriggerConfig):
+        self._TriggerConfig = TriggerConfig
+
+
+    def _deserialize(self, params):
+        self._ResourceGroupId = params.get("ResourceGroupId")
+        if params.get("TriggerConfig") is not None:
+            self._TriggerConfig = MetaCollectTriggerConfig()
+            self._TriggerConfig._deserialize(params.get("TriggerConfig"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -2674,6 +3883,278 @@ class CosEventSubscription(AbstractModel):
         
 
 
+class CreateAnalysisSpaceRequest(AbstractModel):
+    r"""CreateAnalysisSpace请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WorkspaceId: <p>工作空间 ID。可从当前 DataBuddy 工作空间上下文获取。</p>
+        :type WorkspaceId: str
+        :param _Name: <p>分析空间名称（必填；同企业同 workspace 下唯一；1.UTF-8 不超过255字节（大约85个汉字。2.不含含/或\。3.ASCII 控制字符范围（0-31和 127）。4.去掉首尾空格后不能是.或..）</p>
+        :type Name: str
+        :param _Description: <p>分析空间描述（可选）</p>
+        :type Description: str
+        :param _Resources: <p>创建时同时绑定的资源列表，可选且不超过 30 条。支持 TABLE=数据表、SEMANTIC_MODEL=指标模型、ENTITY=本体实体、LOGICAL_VIEW=逻辑视图；每项传 ResourceType 和 ResourceId。</p>
+        :type Resources: list of AnalysisSpaceResourceItem
+        :param _ExampleQuestions: <p>示例问题列表（可选；最多 20 条，单条长度不超过 500 字符）</p>
+        :type ExampleQuestions: list of str
+        :param _SpaceType: <p>分析空间类型，枚举值：1=普通空间（默认），2=临时分析空间（DataBuddy 一次性会话等临时场景）</p>
+        :type SpaceType: int
+        :param _ComputeResourceId: <p>TC资源选择计算资源id（通过listComputeResources接口获取）</p>
+        :type ComputeResourceId: str
+        :param _ClusterType: <p>计算资源类型标签（通过listComputeResources接口获取）</p>
+        :type ClusterType: str
+        :param _HomepageImage: <p>嵌出页首页图片 URL（可选；华莱士嵌出界面优化需求）。展示位置：嵌出页首页中部品牌图区。前端上传图片后拿到 URL 再传给后端，后端仅做持久化，不校验图片内容。空串=未设置首页图片。</p>
+        :type HomepageImage: str
+        :param _WelcomeMessage: <p>嵌出页首页欢迎语（可选；华莱士嵌出界面优化需求）。展示位置：嵌出页首页顶部标题下方。建议 ≤ 30 字，空串=首页不展示欢迎语。</p>
+        :type WelcomeMessage: str
+        :param _Avatar: <p>用户头像（只接受cos白名单cos.wedata3.hos以及随机头像CDN：cloudcache.tencent-cloud.com/qcloud/ui/static/We_Data/*.png）</p>
+        :type Avatar: str
+        """
+        self._WorkspaceId = None
+        self._Name = None
+        self._Description = None
+        self._Resources = None
+        self._ExampleQuestions = None
+        self._SpaceType = None
+        self._ComputeResourceId = None
+        self._ClusterType = None
+        self._HomepageImage = None
+        self._WelcomeMessage = None
+        self._Avatar = None
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间 ID。可从当前 DataBuddy 工作空间上下文获取。</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def Name(self):
+        r"""<p>分析空间名称（必填；同企业同 workspace 下唯一；1.UTF-8 不超过255字节（大约85个汉字。2.不含含/或\。3.ASCII 控制字符范围（0-31和 127）。4.去掉首尾空格后不能是.或..）</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Description(self):
+        r"""<p>分析空间描述（可选）</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def Resources(self):
+        r"""<p>创建时同时绑定的资源列表，可选且不超过 30 条。支持 TABLE=数据表、SEMANTIC_MODEL=指标模型、ENTITY=本体实体、LOGICAL_VIEW=逻辑视图；每项传 ResourceType 和 ResourceId。</p>
+        :rtype: list of AnalysisSpaceResourceItem
+        """
+        return self._Resources
+
+    @Resources.setter
+    def Resources(self, Resources):
+        self._Resources = Resources
+
+    @property
+    def ExampleQuestions(self):
+        r"""<p>示例问题列表（可选；最多 20 条，单条长度不超过 500 字符）</p>
+        :rtype: list of str
+        """
+        return self._ExampleQuestions
+
+    @ExampleQuestions.setter
+    def ExampleQuestions(self, ExampleQuestions):
+        self._ExampleQuestions = ExampleQuestions
+
+    @property
+    def SpaceType(self):
+        r"""<p>分析空间类型，枚举值：1=普通空间（默认），2=临时分析空间（DataBuddy 一次性会话等临时场景）</p>
+        :rtype: int
+        """
+        return self._SpaceType
+
+    @SpaceType.setter
+    def SpaceType(self, SpaceType):
+        self._SpaceType = SpaceType
+
+    @property
+    def ComputeResourceId(self):
+        r"""<p>TC资源选择计算资源id（通过listComputeResources接口获取）</p>
+        :rtype: str
+        """
+        return self._ComputeResourceId
+
+    @ComputeResourceId.setter
+    def ComputeResourceId(self, ComputeResourceId):
+        self._ComputeResourceId = ComputeResourceId
+
+    @property
+    def ClusterType(self):
+        r"""<p>计算资源类型标签（通过listComputeResources接口获取）</p>
+        :rtype: str
+        """
+        return self._ClusterType
+
+    @ClusterType.setter
+    def ClusterType(self, ClusterType):
+        self._ClusterType = ClusterType
+
+    @property
+    def HomepageImage(self):
+        r"""<p>嵌出页首页图片 URL（可选；华莱士嵌出界面优化需求）。展示位置：嵌出页首页中部品牌图区。前端上传图片后拿到 URL 再传给后端，后端仅做持久化，不校验图片内容。空串=未设置首页图片。</p>
+        :rtype: str
+        """
+        return self._HomepageImage
+
+    @HomepageImage.setter
+    def HomepageImage(self, HomepageImage):
+        self._HomepageImage = HomepageImage
+
+    @property
+    def WelcomeMessage(self):
+        r"""<p>嵌出页首页欢迎语（可选；华莱士嵌出界面优化需求）。展示位置：嵌出页首页顶部标题下方。建议 ≤ 30 字，空串=首页不展示欢迎语。</p>
+        :rtype: str
+        """
+        return self._WelcomeMessage
+
+    @WelcomeMessage.setter
+    def WelcomeMessage(self, WelcomeMessage):
+        self._WelcomeMessage = WelcomeMessage
+
+    @property
+    def Avatar(self):
+        r"""<p>用户头像（只接受cos白名单cos.wedata3.hos以及随机头像CDN：cloudcache.tencent-cloud.com/qcloud/ui/static/We_Data/*.png）</p>
+        :rtype: str
+        """
+        return self._Avatar
+
+    @Avatar.setter
+    def Avatar(self, Avatar):
+        self._Avatar = Avatar
+
+
+    def _deserialize(self, params):
+        self._WorkspaceId = params.get("WorkspaceId")
+        self._Name = params.get("Name")
+        self._Description = params.get("Description")
+        if params.get("Resources") is not None:
+            self._Resources = []
+            for item in params.get("Resources"):
+                obj = AnalysisSpaceResourceItem()
+                obj._deserialize(item)
+                self._Resources.append(obj)
+        self._ExampleQuestions = params.get("ExampleQuestions")
+        self._SpaceType = params.get("SpaceType")
+        self._ComputeResourceId = params.get("ComputeResourceId")
+        self._ClusterType = params.get("ClusterType")
+        self._HomepageImage = params.get("HomepageImage")
+        self._WelcomeMessage = params.get("WelcomeMessage")
+        self._Avatar = params.get("Avatar")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateAnalysisSpaceResponse(AbstractModel):
+    r"""CreateAnalysisSpace返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>返回结果</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.CreateAnalysisSpaceRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>返回结果</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.CreateAnalysisSpaceRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = CreateAnalysisSpaceRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class CreateAnalysisSpaceRsp(AbstractModel):
+    r"""创建分析空间响应（仅返回 Key，详情请调 GetAnalysisSpace）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AnalysisSpaceId: 新建分析空间唯一标识。请保存该值，用于后续 GetAnalysisSpace、UpdateAnalysisSpace、DeleteAnalysisSpace 及资源绑定相关接口。
+        :type AnalysisSpaceId: str
+        """
+        self._AnalysisSpaceId = None
+
+    @property
+    def AnalysisSpaceId(self):
+        r"""新建分析空间唯一标识。请保存该值，用于后续 GetAnalysisSpace、UpdateAnalysisSpace、DeleteAnalysisSpace 及资源绑定相关接口。
+        :rtype: str
+        """
+        return self._AnalysisSpaceId
+
+    @AnalysisSpaceId.setter
+    def AnalysisSpaceId(self, AnalysisSpaceId):
+        self._AnalysisSpaceId = AnalysisSpaceId
+
+
+    def _deserialize(self, params):
+        self._AnalysisSpaceId = params.get("AnalysisSpaceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class CreateCatalogRequest(AbstractModel):
     r"""CreateCatalog请求参数结构体
 
@@ -2695,6 +4176,8 @@ class CreateCatalogRequest(AbstractModel):
         :type CatalogSource: str
         :param _ConnectionCatalogName: <p>连接侧数据目录名或数据库名，三段式数据源必填，二段式数据源（如 MySQL）不填。Doris/StarRocks/TChouse-D 等 MySQL 内核三段式数据源填写 external catalog 名称；PostgreSQL/Tencent PG/GaussDB/Hologres 等 PG 内核三段式数据源填写 databaseName；MySQL 等二段式数据源不填。</p>
         :type ConnectionCatalogName: str
+        :param _AutoCollectConfig: 自动元数据采集配置，可选；仅适用于原接口创建 CONNECTION 直连目录，不参与目录创建逻辑。按外层 message presence 区分行为：未传时保持旧行为，仅创建目录，不创建采集任务；已传且配置合法时，目录创建成功后创建采集任务，并固定立即运行一次；显式传 {} 属于非法配置，但不阻塞目录创建、不回滚目录，目录保留且不创建采集任务。自动采集结果不扩展 CreateCatalogRsp；响应仍只返回 CatalogId。
+        :type AutoCollectConfig: :class:`tencentcloud.databuddy.v20260715.models.CatalogAutoCollectConfig`
         """
         self._Name = None
         self._Type = None
@@ -2703,6 +4186,7 @@ class CreateCatalogRequest(AbstractModel):
         self._ConnectionId = None
         self._CatalogSource = None
         self._ConnectionCatalogName = None
+        self._AutoCollectConfig = None
 
     @property
     def Name(self):
@@ -2781,6 +4265,17 @@ class CreateCatalogRequest(AbstractModel):
     def ConnectionCatalogName(self, ConnectionCatalogName):
         self._ConnectionCatalogName = ConnectionCatalogName
 
+    @property
+    def AutoCollectConfig(self):
+        r"""自动元数据采集配置，可选；仅适用于原接口创建 CONNECTION 直连目录，不参与目录创建逻辑。按外层 message presence 区分行为：未传时保持旧行为，仅创建目录，不创建采集任务；已传且配置合法时，目录创建成功后创建采集任务，并固定立即运行一次；显式传 {} 属于非法配置，但不阻塞目录创建、不回滚目录，目录保留且不创建采集任务。自动采集结果不扩展 CreateCatalogRsp；响应仍只返回 CatalogId。
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.CatalogAutoCollectConfig`
+        """
+        return self._AutoCollectConfig
+
+    @AutoCollectConfig.setter
+    def AutoCollectConfig(self, AutoCollectConfig):
+        self._AutoCollectConfig = AutoCollectConfig
+
 
     def _deserialize(self, params):
         self._Name = params.get("Name")
@@ -2790,6 +4285,9 @@ class CreateCatalogRequest(AbstractModel):
         self._ConnectionId = params.get("ConnectionId")
         self._CatalogSource = params.get("CatalogSource")
         self._ConnectionCatalogName = params.get("ConnectionCatalogName")
+        if params.get("AutoCollectConfig") is not None:
+            self._AutoCollectConfig = CatalogAutoCollectConfig()
+            self._AutoCollectConfig._deserialize(params.get("AutoCollectConfig"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -2857,8 +4355,11 @@ class CreateCatalogRsp(AbstractModel):
         :param _CatalogId: 新创建的数据目录的id
 注意：此字段可能返回 null，表示取不到有效值。
         :type CatalogId: str
+        :param _MetaCollectTaskConfigured: 采集任务是否正常配置：仅确认任务已持久化时为 true；未开启、创建失败或无法确认时为 false。不包含首次执行结果，目录创建结果不受该字段影响。
+        :type MetaCollectTaskConfigured: bool
         """
         self._CatalogId = None
+        self._MetaCollectTaskConfigured = None
 
     @property
     def CatalogId(self):
@@ -2872,9 +4373,21 @@ class CreateCatalogRsp(AbstractModel):
     def CatalogId(self, CatalogId):
         self._CatalogId = CatalogId
 
+    @property
+    def MetaCollectTaskConfigured(self):
+        r"""采集任务是否正常配置：仅确认任务已持久化时为 true；未开启、创建失败或无法确认时为 false。不包含首次执行结果，目录创建结果不受该字段影响。
+        :rtype: bool
+        """
+        return self._MetaCollectTaskConfigured
+
+    @MetaCollectTaskConfigured.setter
+    def MetaCollectTaskConfigured(self, MetaCollectTaskConfigured):
+        self._MetaCollectTaskConfigured = MetaCollectTaskConfigured
+
 
     def _deserialize(self, params):
         self._CatalogId = params.get("CatalogId")
+        self._MetaCollectTaskConfigured = params.get("MetaCollectTaskConfigured")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -4158,6 +5671,421 @@ class CreateModelVersionRsp(AbstractModel):
         
 
 
+class CreateQueryRequest(AbstractModel):
+    r"""CreateQuery请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _QueryName: <p>SQL脚本名称，必填</p>
+        :type QueryName: str
+        :param _WorkspaceId: <p>工作空间ID，必填</p>
+        :type WorkspaceId: str
+        :param _ParentFolderId: <p>父文件夹ID，根目录为空字符串。来源：ListFiles 接口返回的 FileId</p>
+        :type ParentFolderId: str
+        """
+        self._QueryName = None
+        self._WorkspaceId = None
+        self._ParentFolderId = None
+
+    @property
+    def QueryName(self):
+        r"""<p>SQL脚本名称，必填</p>
+        :rtype: str
+        """
+        return self._QueryName
+
+    @QueryName.setter
+    def QueryName(self, QueryName):
+        self._QueryName = QueryName
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID，必填</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def ParentFolderId(self):
+        r"""<p>父文件夹ID，根目录为空字符串。来源：ListFiles 接口返回的 FileId</p>
+        :rtype: str
+        """
+        return self._ParentFolderId
+
+    @ParentFolderId.setter
+    def ParentFolderId(self, ParentFolderId):
+        self._ParentFolderId = ParentFolderId
+
+
+    def _deserialize(self, params):
+        self._QueryName = params.get("QueryName")
+        self._WorkspaceId = params.get("WorkspaceId")
+        self._ParentFolderId = params.get("ParentFolderId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateQueryResponse(AbstractModel):
+    r"""CreateQuery返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>SQL脚本详情返回</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.QueryRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>SQL脚本详情返回</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.QueryRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = QueryRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class CreateScheduledTaskRequest(AbstractModel):
+    r"""CreateScheduledTask请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WorkspaceId: <p>工作空间 ID（通过listWorkSpaces接口获取）</p>
+        :type WorkspaceId: str
+        :param _Name: <p>任务名称，最大 256 字符</p>
+        :type Name: str
+        :param _Prompt: <p>任务提示词</p>
+        :type Prompt: str
+        :param _Schedule: <p>六段 cron 表达式</p>
+        :type Schedule: str
+        :param _SessionType: <p>会话类型：1=数据分析，2=数据工程</p>
+        :type SessionType: int
+        :param _ScheduleType: <p>调度类型：1=每天，2=间隔，3=单次</p>
+        :type ScheduleType: int
+        :param _AnalysisSpaceId: <p>数据分析任务关联的分析空间 ID（通过listAnalysisSpaces接口获取）</p>
+        :type AnalysisSpaceId: str
+        :param _SkillIds: <p>技能 ID 列表（通过listCustomSkills接口获取）</p>
+        :type SkillIds: str
+        :param _ModelId: <p>模型 ID（通过listAIModels接口获取）</p>
+        :type ModelId: str
+        :param _StartTime: <p>上海时区本地零点的毫秒时间戳字符串；0 表示不传</p>
+        :type StartTime: str
+        :param _EndTime: <p>上海时区本地零点的毫秒时间戳字符串；0 表示不传</p>
+        :type EndTime: str
+        :param _MCPIds: <p>mcpid列表（mcpconnectionid），通过listMcpConnectors接口获取</p>
+        :type MCPIds: str
+        :param _Files: <p>本次新上传的文件列表，在 Prompt 中通过占位符 [file:FileId/Name] 引用；创建时一次性写入任务沙箱 /root/uploads/{FileId}/{Name}，不落库。</p>
+        :type Files: list of ScheduledTaskFile
+        """
+        self._WorkspaceId = None
+        self._Name = None
+        self._Prompt = None
+        self._Schedule = None
+        self._SessionType = None
+        self._ScheduleType = None
+        self._AnalysisSpaceId = None
+        self._SkillIds = None
+        self._ModelId = None
+        self._StartTime = None
+        self._EndTime = None
+        self._MCPIds = None
+        self._Files = None
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间 ID（通过listWorkSpaces接口获取）</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def Name(self):
+        r"""<p>任务名称，最大 256 字符</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Prompt(self):
+        r"""<p>任务提示词</p>
+        :rtype: str
+        """
+        return self._Prompt
+
+    @Prompt.setter
+    def Prompt(self, Prompt):
+        self._Prompt = Prompt
+
+    @property
+    def Schedule(self):
+        r"""<p>六段 cron 表达式</p>
+        :rtype: str
+        """
+        return self._Schedule
+
+    @Schedule.setter
+    def Schedule(self, Schedule):
+        self._Schedule = Schedule
+
+    @property
+    def SessionType(self):
+        r"""<p>会话类型：1=数据分析，2=数据工程</p>
+        :rtype: int
+        """
+        return self._SessionType
+
+    @SessionType.setter
+    def SessionType(self, SessionType):
+        self._SessionType = SessionType
+
+    @property
+    def ScheduleType(self):
+        r"""<p>调度类型：1=每天，2=间隔，3=单次</p>
+        :rtype: int
+        """
+        return self._ScheduleType
+
+    @ScheduleType.setter
+    def ScheduleType(self, ScheduleType):
+        self._ScheduleType = ScheduleType
+
+    @property
+    def AnalysisSpaceId(self):
+        r"""<p>数据分析任务关联的分析空间 ID（通过listAnalysisSpaces接口获取）</p>
+        :rtype: str
+        """
+        return self._AnalysisSpaceId
+
+    @AnalysisSpaceId.setter
+    def AnalysisSpaceId(self, AnalysisSpaceId):
+        self._AnalysisSpaceId = AnalysisSpaceId
+
+    @property
+    def SkillIds(self):
+        r"""<p>技能 ID 列表（通过listCustomSkills接口获取）</p>
+        :rtype: str
+        """
+        return self._SkillIds
+
+    @SkillIds.setter
+    def SkillIds(self, SkillIds):
+        self._SkillIds = SkillIds
+
+    @property
+    def ModelId(self):
+        r"""<p>模型 ID（通过listAIModels接口获取）</p>
+        :rtype: str
+        """
+        return self._ModelId
+
+    @ModelId.setter
+    def ModelId(self, ModelId):
+        self._ModelId = ModelId
+
+    @property
+    def StartTime(self):
+        r"""<p>上海时区本地零点的毫秒时间戳字符串；0 表示不传</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>上海时区本地零点的毫秒时间戳字符串；0 表示不传</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def MCPIds(self):
+        r"""<p>mcpid列表（mcpconnectionid），通过listMcpConnectors接口获取</p>
+        :rtype: str
+        """
+        return self._MCPIds
+
+    @MCPIds.setter
+    def MCPIds(self, MCPIds):
+        self._MCPIds = MCPIds
+
+    @property
+    def Files(self):
+        r"""<p>本次新上传的文件列表，在 Prompt 中通过占位符 [file:FileId/Name] 引用；创建时一次性写入任务沙箱 /root/uploads/{FileId}/{Name}，不落库。</p>
+        :rtype: list of ScheduledTaskFile
+        """
+        return self._Files
+
+    @Files.setter
+    def Files(self, Files):
+        self._Files = Files
+
+
+    def _deserialize(self, params):
+        self._WorkspaceId = params.get("WorkspaceId")
+        self._Name = params.get("Name")
+        self._Prompt = params.get("Prompt")
+        self._Schedule = params.get("Schedule")
+        self._SessionType = params.get("SessionType")
+        self._ScheduleType = params.get("ScheduleType")
+        self._AnalysisSpaceId = params.get("AnalysisSpaceId")
+        self._SkillIds = params.get("SkillIds")
+        self._ModelId = params.get("ModelId")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._MCPIds = params.get("MCPIds")
+        if params.get("Files") is not None:
+            self._Files = []
+            for item in params.get("Files"):
+                obj = ScheduledTaskFile()
+                obj._deserialize(item)
+                self._Files.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateScheduledTaskResponse(AbstractModel):
+    r"""CreateScheduledTask返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>返回结果</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.CreateScheduledTaskRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>返回结果</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.CreateScheduledTaskRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = CreateScheduledTaskRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class CreateScheduledTaskRsp(AbstractModel):
+    r"""创建定时任务响应
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Task: 创建的任务详情
+        :type Task: :class:`tencentcloud.databuddy.v20260715.models.ScheduledTaskDetail`
+        """
+        self._Task = None
+
+    @property
+    def Task(self):
+        r"""创建的任务详情
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.ScheduledTaskDetail`
+        """
+        return self._Task
+
+    @Task.setter
+    def Task(self, Task):
+        self._Task = Task
+
+
+    def _deserialize(self, params):
+        if params.get("Task") is not None:
+            self._Task = ScheduledTaskDetail()
+            self._Task._deserialize(params.get("Task"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class CreateSchemaRequest(AbstractModel):
     r"""CreateSchema请求参数结构体
 
@@ -4346,6 +6274,684 @@ class CreateSchemaRsp(AbstractModel):
         if params.get("Schema") is not None:
             self._Schema = Schema()
             self._Schema._deserialize(params.get("Schema"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateTagInfo(AbstractModel):
+    r"""创建标签入参（CreateTags 接口 Tags 列表的元素）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: <p>标签名称（必填，最大长度255）</p>
+        :type Name: str
+        :param _Description: <p>标签描述（可选，最大长度1000）</p>
+        :type Description: str
+        :param _Control: <p>管控状态（可选，默认为 1 未管控）</p><p>枚举值：</p><ul><li>1：UNCONTROLLED：未管控</li><li>2：SYSTEM_CONTROLLED：系统定义已管控</li><li>3：CUSTOMER_CONTROLLED：用户自定义已管控</li></ul>
+        :type Control: int
+        :param _TagValues: <p>标签值列表（可选）；Type=4（脱敏标签）时非必填</p>
+        :type TagValues: list of CreateTagValueInfo
+        :param _Type: <p>标签类型</p><p>枚举值：</p><ul><li>1：治理标签</li><li>2：自定义标签</li><li>3：属性标签</li><li>4：脱敏标签</li></ul>
+        :type Type: int
+        :param _SourceType: <p>标签来源类型</p><p>枚举值：</p><ul><li>1：系统标签</li><li>2：自定义标签</li></ul>
+        :type SourceType: int
+        :param _SecurityTypes: <p>安全规范类型列表，仅对脱敏标签（Type=4）有效</p><p>枚举值：PII / GDPR / HIPAA / PCI-DSS / CCPA / PDPA</p>
+        :type SecurityTypes: list of str
+        :param _PolicyId: <p>关联的脱敏策略ID（仅当 Type=4 脱敏标签时有效，可空）。空字符串=不关联策略，仅创建标签</p>
+        :type PolicyId: str
+        :param _PolicyBindingWorkspaceId: <p>关联调用方的工作空间ID（仅当 PolicyId 非空时有效）</p>
+        :type PolicyBindingWorkspaceId: str
+        """
+        self._Name = None
+        self._Description = None
+        self._Control = None
+        self._TagValues = None
+        self._Type = None
+        self._SourceType = None
+        self._SecurityTypes = None
+        self._PolicyId = None
+        self._PolicyBindingWorkspaceId = None
+
+    @property
+    def Name(self):
+        r"""<p>标签名称（必填，最大长度255）</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Description(self):
+        r"""<p>标签描述（可选，最大长度1000）</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def Control(self):
+        r"""<p>管控状态（可选，默认为 1 未管控）</p><p>枚举值：</p><ul><li>1：UNCONTROLLED：未管控</li><li>2：SYSTEM_CONTROLLED：系统定义已管控</li><li>3：CUSTOMER_CONTROLLED：用户自定义已管控</li></ul>
+        :rtype: int
+        """
+        return self._Control
+
+    @Control.setter
+    def Control(self, Control):
+        self._Control = Control
+
+    @property
+    def TagValues(self):
+        r"""<p>标签值列表（可选）；Type=4（脱敏标签）时非必填</p>
+        :rtype: list of CreateTagValueInfo
+        """
+        return self._TagValues
+
+    @TagValues.setter
+    def TagValues(self, TagValues):
+        self._TagValues = TagValues
+
+    @property
+    def Type(self):
+        r"""<p>标签类型</p><p>枚举值：</p><ul><li>1：治理标签</li><li>2：自定义标签</li><li>3：属性标签</li><li>4：脱敏标签</li></ul>
+        :rtype: int
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def SourceType(self):
+        r"""<p>标签来源类型</p><p>枚举值：</p><ul><li>1：系统标签</li><li>2：自定义标签</li></ul>
+        :rtype: int
+        """
+        return self._SourceType
+
+    @SourceType.setter
+    def SourceType(self, SourceType):
+        self._SourceType = SourceType
+
+    @property
+    def SecurityTypes(self):
+        r"""<p>安全规范类型列表，仅对脱敏标签（Type=4）有效</p><p>枚举值：PII / GDPR / HIPAA / PCI-DSS / CCPA / PDPA</p>
+        :rtype: list of str
+        """
+        return self._SecurityTypes
+
+    @SecurityTypes.setter
+    def SecurityTypes(self, SecurityTypes):
+        self._SecurityTypes = SecurityTypes
+
+    @property
+    def PolicyId(self):
+        r"""<p>关联的脱敏策略ID（仅当 Type=4 脱敏标签时有效，可空）。空字符串=不关联策略，仅创建标签</p>
+        :rtype: str
+        """
+        return self._PolicyId
+
+    @PolicyId.setter
+    def PolicyId(self, PolicyId):
+        self._PolicyId = PolicyId
+
+    @property
+    def PolicyBindingWorkspaceId(self):
+        r"""<p>关联调用方的工作空间ID（仅当 PolicyId 非空时有效）</p>
+        :rtype: str
+        """
+        return self._PolicyBindingWorkspaceId
+
+    @PolicyBindingWorkspaceId.setter
+    def PolicyBindingWorkspaceId(self, PolicyBindingWorkspaceId):
+        self._PolicyBindingWorkspaceId = PolicyBindingWorkspaceId
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Description = params.get("Description")
+        self._Control = params.get("Control")
+        if params.get("TagValues") is not None:
+            self._TagValues = []
+            for item in params.get("TagValues"):
+                obj = CreateTagValueInfo()
+                obj._deserialize(item)
+                self._TagValues.append(obj)
+        self._Type = params.get("Type")
+        self._SourceType = params.get("SourceType")
+        self._SecurityTypes = params.get("SecurityTypes")
+        self._PolicyId = params.get("PolicyId")
+        self._PolicyBindingWorkspaceId = params.get("PolicyBindingWorkspaceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateTagResultItem(AbstractModel):
+    r"""创建标签单条结果
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TagName: 标签名称（回填请求入参 Tags[].Name）
+        :type TagName: str
+        :param _TagId: 标签 ID；Result=1 时非 0，Result=2 时为 0
+        :type TagId: str
+        :param _Result: 处理结果状态码；1-成功（含同名复用），2-失败
+        :type Result: int
+        :param _IsNewAdd: 是否本次新增；true-本次新建，false-同名已存在复用
+        :type IsNewAdd: bool
+        :param _ErrorCode: 失败错误码（Result=2 时非空）
+        :type ErrorCode: str
+        :param _ErrorMessage: 失败错误文案（Result=2 时非空）
+        :type ErrorMessage: str
+        :param _TagValues: 该标签下的标签值创建结果（顺序与请求 Tags[i].TagValues[] 对应）
+        :type TagValues: list of CreateTagValueResultItem
+        """
+        self._TagName = None
+        self._TagId = None
+        self._Result = None
+        self._IsNewAdd = None
+        self._ErrorCode = None
+        self._ErrorMessage = None
+        self._TagValues = None
+
+    @property
+    def TagName(self):
+        r"""标签名称（回填请求入参 Tags[].Name）
+        :rtype: str
+        """
+        return self._TagName
+
+    @TagName.setter
+    def TagName(self, TagName):
+        self._TagName = TagName
+
+    @property
+    def TagId(self):
+        r"""标签 ID；Result=1 时非 0，Result=2 时为 0
+        :rtype: str
+        """
+        return self._TagId
+
+    @TagId.setter
+    def TagId(self, TagId):
+        self._TagId = TagId
+
+    @property
+    def Result(self):
+        r"""处理结果状态码；1-成功（含同名复用），2-失败
+        :rtype: int
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def IsNewAdd(self):
+        r"""是否本次新增；true-本次新建，false-同名已存在复用
+        :rtype: bool
+        """
+        return self._IsNewAdd
+
+    @IsNewAdd.setter
+    def IsNewAdd(self, IsNewAdd):
+        self._IsNewAdd = IsNewAdd
+
+    @property
+    def ErrorCode(self):
+        r"""失败错误码（Result=2 时非空）
+        :rtype: str
+        """
+        return self._ErrorCode
+
+    @ErrorCode.setter
+    def ErrorCode(self, ErrorCode):
+        self._ErrorCode = ErrorCode
+
+    @property
+    def ErrorMessage(self):
+        r"""失败错误文案（Result=2 时非空）
+        :rtype: str
+        """
+        return self._ErrorMessage
+
+    @ErrorMessage.setter
+    def ErrorMessage(self, ErrorMessage):
+        self._ErrorMessage = ErrorMessage
+
+    @property
+    def TagValues(self):
+        r"""该标签下的标签值创建结果（顺序与请求 Tags[i].TagValues[] 对应）
+        :rtype: list of CreateTagValueResultItem
+        """
+        return self._TagValues
+
+    @TagValues.setter
+    def TagValues(self, TagValues):
+        self._TagValues = TagValues
+
+
+    def _deserialize(self, params):
+        self._TagName = params.get("TagName")
+        self._TagId = params.get("TagId")
+        self._Result = params.get("Result")
+        self._IsNewAdd = params.get("IsNewAdd")
+        self._ErrorCode = params.get("ErrorCode")
+        self._ErrorMessage = params.get("ErrorMessage")
+        if params.get("TagValues") is not None:
+            self._TagValues = []
+            for item in params.get("TagValues"):
+                obj = CreateTagValueResultItem()
+                obj._deserialize(item)
+                self._TagValues.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateTagValueInfo(AbstractModel):
+    r"""创建标签值入参（CreateTagValues 接口 TagValues 列表的元素）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TagValue: 标签值内容（必填）
+        :type TagValue: str
+        :param _Weight: 标签值权重（可选，正整数，默认为 1）；值越小排序越靠前；不传或传入小于等于 0 的值时自动取默认值 1
+        :type Weight: int
+        """
+        self._TagValue = None
+        self._Weight = None
+
+    @property
+    def TagValue(self):
+        r"""标签值内容（必填）
+        :rtype: str
+        """
+        return self._TagValue
+
+    @TagValue.setter
+    def TagValue(self, TagValue):
+        self._TagValue = TagValue
+
+    @property
+    def Weight(self):
+        r"""标签值权重（可选，正整数，默认为 1）；值越小排序越靠前；不传或传入小于等于 0 的值时自动取默认值 1
+        :rtype: int
+        """
+        return self._Weight
+
+    @Weight.setter
+    def Weight(self, Weight):
+        self._Weight = Weight
+
+
+    def _deserialize(self, params):
+        self._TagValue = params.get("TagValue")
+        self._Weight = params.get("Weight")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateTagValueResultItem(AbstractModel):
+    r"""创建标签值单条结果
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TagValue: 标签值内容（回填请求入参 TagValues[].TagValue）
+        :type TagValue: str
+        :param _TagValueId: 标签值 ID；Result=1 时非 0，Result=2 时为 0
+        :type TagValueId: str
+        :param _Result: 处理结果状态码；1-成功，2-失败
+        :type Result: int
+        :param _IsNewAdd: 是否本次新增；true-本次新建，false-已存在复用
+        :type IsNewAdd: bool
+        :param _ErrorCode: 失败错误码（Result=2 时非空）
+        :type ErrorCode: str
+        :param _ErrorMessage: 失败错误文案（Result=2 时非空）
+        :type ErrorMessage: str
+        """
+        self._TagValue = None
+        self._TagValueId = None
+        self._Result = None
+        self._IsNewAdd = None
+        self._ErrorCode = None
+        self._ErrorMessage = None
+
+    @property
+    def TagValue(self):
+        r"""标签值内容（回填请求入参 TagValues[].TagValue）
+        :rtype: str
+        """
+        return self._TagValue
+
+    @TagValue.setter
+    def TagValue(self, TagValue):
+        self._TagValue = TagValue
+
+    @property
+    def TagValueId(self):
+        r"""标签值 ID；Result=1 时非 0，Result=2 时为 0
+        :rtype: str
+        """
+        return self._TagValueId
+
+    @TagValueId.setter
+    def TagValueId(self, TagValueId):
+        self._TagValueId = TagValueId
+
+    @property
+    def Result(self):
+        r"""处理结果状态码；1-成功，2-失败
+        :rtype: int
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def IsNewAdd(self):
+        r"""是否本次新增；true-本次新建，false-已存在复用
+        :rtype: bool
+        """
+        return self._IsNewAdd
+
+    @IsNewAdd.setter
+    def IsNewAdd(self, IsNewAdd):
+        self._IsNewAdd = IsNewAdd
+
+    @property
+    def ErrorCode(self):
+        r"""失败错误码（Result=2 时非空）
+        :rtype: str
+        """
+        return self._ErrorCode
+
+    @ErrorCode.setter
+    def ErrorCode(self, ErrorCode):
+        self._ErrorCode = ErrorCode
+
+    @property
+    def ErrorMessage(self):
+        r"""失败错误文案（Result=2 时非空）
+        :rtype: str
+        """
+        return self._ErrorMessage
+
+    @ErrorMessage.setter
+    def ErrorMessage(self, ErrorMessage):
+        self._ErrorMessage = ErrorMessage
+
+
+    def _deserialize(self, params):
+        self._TagValue = params.get("TagValue")
+        self._TagValueId = params.get("TagValueId")
+        self._Result = params.get("Result")
+        self._IsNewAdd = params.get("IsNewAdd")
+        self._ErrorCode = params.get("ErrorCode")
+        self._ErrorMessage = params.get("ErrorMessage")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateTagsRequest(AbstractModel):
+    r"""CreateTags请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WorkspaceId: <p>工作空间ID（必填）</p>
+        :type WorkspaceId: str
+        :param _Tags: <p>要创建的标签列表（必填）</p>
+        :type Tags: list of CreateTagInfo
+        :param _Source: <p>请求来源（可选，内部标识，外部调用无需填写）</p>
+        :type Source: str
+        :param _Shared: <p>是否为租户共享标签（可选，默认false）；true=跨工作空间共享，false=当前工作空间私有</p>
+        :type Shared: bool
+        """
+        self._WorkspaceId = None
+        self._Tags = None
+        self._Source = None
+        self._Shared = None
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID（必填）</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def Tags(self):
+        r"""<p>要创建的标签列表（必填）</p>
+        :rtype: list of CreateTagInfo
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+    @property
+    def Source(self):
+        r"""<p>请求来源（可选，内部标识，外部调用无需填写）</p>
+        :rtype: str
+        """
+        return self._Source
+
+    @Source.setter
+    def Source(self, Source):
+        self._Source = Source
+
+    @property
+    def Shared(self):
+        r"""<p>是否为租户共享标签（可选，默认false）；true=跨工作空间共享，false=当前工作空间私有</p>
+        :rtype: bool
+        """
+        return self._Shared
+
+    @Shared.setter
+    def Shared(self, Shared):
+        self._Shared = Shared
+
+
+    def _deserialize(self, params):
+        self._WorkspaceId = params.get("WorkspaceId")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = CreateTagInfo()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        self._Source = params.get("Source")
+        self._Shared = params.get("Shared")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateTagsResponse(AbstractModel):
+    r"""CreateTags返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>返回结果</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.CreateTagsRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>返回结果</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.CreateTagsRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = CreateTagsRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class CreateTagsRsp(AbstractModel):
+    r"""创建标签响应
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Message: 响应消息
+        :type Message: str
+        :param _TagIds: 创建成功的标签ID列表
+        :type TagIds: list of str
+        :param _Tags: 标签与标签值的关联关系列表
+        :type Tags: list of TagIdRelation
+        :param _Items: 每个标签的创建结果（顺序与请求 Tags[] 一一对应）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Items: list of CreateTagResultItem
+        """
+        self._Message = None
+        self._TagIds = None
+        self._Tags = None
+        self._Items = None
+
+    @property
+    def Message(self):
+        r"""响应消息
+        :rtype: str
+        """
+        return self._Message
+
+    @Message.setter
+    def Message(self, Message):
+        self._Message = Message
+
+    @property
+    def TagIds(self):
+        r"""创建成功的标签ID列表
+        :rtype: list of str
+        """
+        return self._TagIds
+
+    @TagIds.setter
+    def TagIds(self, TagIds):
+        self._TagIds = TagIds
+
+    @property
+    def Tags(self):
+        r"""标签与标签值的关联关系列表
+        :rtype: list of TagIdRelation
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+    @property
+    def Items(self):
+        r"""每个标签的创建结果（顺序与请求 Tags[] 一一对应）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of CreateTagResultItem
+        """
+        return self._Items
+
+    @Items.setter
+    def Items(self, Items):
+        self._Items = Items
+
+
+    def _deserialize(self, params):
+        self._Message = params.get("Message")
+        self._TagIds = params.get("TagIds")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = TagIdRelation()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        if params.get("Items") is not None:
+            self._Items = []
+            for item in params.get("Items"):
+                obj = CreateTagResultItem()
+                obj._deserialize(item)
+                self._Items.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -5495,6 +8101,153 @@ class DataMaskStrategyInfo(AbstractModel):
         
 
 
+class DeleteAnalysisSpaceRequest(AbstractModel):
+    r"""DeleteAnalysisSpace请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AnalysisSpaceId: <p>分析空间唯一标识。可通过 CreateAnalysisSpace 的返回值、ListAnalysisSpaces 列表项或 GetAnalysisSpace 返回值获取。</p>
+        :type AnalysisSpaceId: str
+        :param _WorkspaceId: <p>工作空间 ID。可从当前 DataBuddy 工作空间上下文获取。</p>
+        :type WorkspaceId: str
+        """
+        self._AnalysisSpaceId = None
+        self._WorkspaceId = None
+
+    @property
+    def AnalysisSpaceId(self):
+        r"""<p>分析空间唯一标识。可通过 CreateAnalysisSpace 的返回值、ListAnalysisSpaces 列表项或 GetAnalysisSpace 返回值获取。</p>
+        :rtype: str
+        """
+        return self._AnalysisSpaceId
+
+    @AnalysisSpaceId.setter
+    def AnalysisSpaceId(self, AnalysisSpaceId):
+        self._AnalysisSpaceId = AnalysisSpaceId
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间 ID。可从当前 DataBuddy 工作空间上下文获取。</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+
+    def _deserialize(self, params):
+        self._AnalysisSpaceId = params.get("AnalysisSpaceId")
+        self._WorkspaceId = params.get("WorkspaceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteAnalysisSpaceResponse(AbstractModel):
+    r"""DeleteAnalysisSpace返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>返回结果</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.DeleteAnalysisSpaceRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>返回结果</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.DeleteAnalysisSpaceRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = DeleteAnalysisSpaceRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteAnalysisSpaceRsp(AbstractModel):
+    r"""删除分析空间响应
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AnalysisSpaceId: 已删除的分析空间唯一标识，与请求中的 AnalysisSpaceId 一致。
+        :type AnalysisSpaceId: str
+        :param _Status: 是否删除成功
+        :type Status: bool
+        """
+        self._AnalysisSpaceId = None
+        self._Status = None
+
+    @property
+    def AnalysisSpaceId(self):
+        r"""已删除的分析空间唯一标识，与请求中的 AnalysisSpaceId 一致。
+        :rtype: str
+        """
+        return self._AnalysisSpaceId
+
+    @AnalysisSpaceId.setter
+    def AnalysisSpaceId(self, AnalysisSpaceId):
+        self._AnalysisSpaceId = AnalysisSpaceId
+
+    @property
+    def Status(self):
+        r"""是否删除成功
+        :rtype: bool
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+
+    def _deserialize(self, params):
+        self._AnalysisSpaceId = params.get("AnalysisSpaceId")
+        self._Status = params.get("Status")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class DeleteCatalogRequest(AbstractModel):
     r"""DeleteCatalog请求参数结构体
 
@@ -5651,6 +8404,183 @@ class DeleteCatalogRsp(AbstractModel):
 
     def _deserialize(self, params):
         self._Result = params.get("Result")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteComputeRequest(AbstractModel):
+    r"""DeleteCompute请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WorkspaceId: 工作空间 ID
+        :type WorkspaceId: str
+        :param _ComputeResourceId: 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
+        :type ComputeResourceId: str
+        :param _ResourceId: [已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
+        :type ResourceId: str
+        :param _ForceDelete: 是否强制删除
+        :type ForceDelete: bool
+        """
+        self._WorkspaceId = None
+        self._ComputeResourceId = None
+        self._ResourceId = None
+        self._ForceDelete = None
+
+    @property
+    def WorkspaceId(self):
+        r"""工作空间 ID
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def ComputeResourceId(self):
+        r"""计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
+        :rtype: str
+        """
+        return self._ComputeResourceId
+
+    @ComputeResourceId.setter
+    def ComputeResourceId(self, ComputeResourceId):
+        self._ComputeResourceId = ComputeResourceId
+
+    @property
+    def ResourceId(self):
+        r"""[已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
+        :rtype: str
+        """
+        return self._ResourceId
+
+    @ResourceId.setter
+    def ResourceId(self, ResourceId):
+        self._ResourceId = ResourceId
+
+    @property
+    def ForceDelete(self):
+        r"""是否强制删除
+        :rtype: bool
+        """
+        return self._ForceDelete
+
+    @ForceDelete.setter
+    def ForceDelete(self, ForceDelete):
+        self._ForceDelete = ForceDelete
+
+
+    def _deserialize(self, params):
+        self._WorkspaceId = params.get("WorkspaceId")
+        self._ComputeResourceId = params.get("ComputeResourceId")
+        self._ResourceId = params.get("ResourceId")
+        self._ForceDelete = params.get("ForceDelete")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteComputeResponse(AbstractModel):
+    r"""DeleteCompute返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: 删除计算资源返回结果
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.DeleteComputeRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""删除计算资源返回结果
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.DeleteComputeRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = DeleteComputeRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteComputeRsp(AbstractModel):
+    r"""删除计算资源返回结果
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _HasRunningTasks: 是否存在运行中的任务（强制删除场景下返回）
+        :type HasRunningTasks: bool
+        :param _Status: 操作是否成功
+        :type Status: bool
+        """
+        self._HasRunningTasks = None
+        self._Status = None
+
+    @property
+    def HasRunningTasks(self):
+        r"""是否存在运行中的任务（强制删除场景下返回）
+        :rtype: bool
+        """
+        return self._HasRunningTasks
+
+    @HasRunningTasks.setter
+    def HasRunningTasks(self, HasRunningTasks):
+        self._HasRunningTasks = HasRunningTasks
+
+    @property
+    def Status(self):
+        r"""操作是否成功
+        :rtype: bool
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+
+    def _deserialize(self, params):
+        self._HasRunningTasks = params.get("HasRunningTasks")
+        self._Status = params.get("Status")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -6389,6 +9319,285 @@ class DeleteModelRsp(AbstractModel):
         
 
 
+class DeleteQueryRequest(AbstractModel):
+    r"""DeleteQuery请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _QueryId: <p>SQL脚本ID，必填 来源CreateQuery / ListQueryRuns 接口返回的 QueryId</p>
+        :type QueryId: str
+        :param _WorkspaceId: <p>工作空间ID，必填</p>
+        :type WorkspaceId: str
+        """
+        self._QueryId = None
+        self._WorkspaceId = None
+
+    @property
+    def QueryId(self):
+        r"""<p>SQL脚本ID，必填 来源CreateQuery / ListQueryRuns 接口返回的 QueryId</p>
+        :rtype: str
+        """
+        return self._QueryId
+
+    @QueryId.setter
+    def QueryId(self, QueryId):
+        self._QueryId = QueryId
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID，必填</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+
+    def _deserialize(self, params):
+        self._QueryId = params.get("QueryId")
+        self._WorkspaceId = params.get("WorkspaceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteQueryResponse(AbstractModel):
+    r"""DeleteQuery返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>删除SQL脚本响应</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.DeleteQueryRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>删除SQL脚本响应</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.DeleteQueryRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = DeleteQueryRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteQueryRsp(AbstractModel):
+    r"""删除SQL脚本响应
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _QueryId: SQL脚本ID
+        :type QueryId: str
+        :param _Status: 操作状态：true(成功) 或 false(失败)
+        :type Status: bool
+        """
+        self._QueryId = None
+        self._Status = None
+
+    @property
+    def QueryId(self):
+        r"""SQL脚本ID
+        :rtype: str
+        """
+        return self._QueryId
+
+    @QueryId.setter
+    def QueryId(self, QueryId):
+        self._QueryId = QueryId
+
+    @property
+    def Status(self):
+        r"""操作状态：true(成功) 或 false(失败)
+        :rtype: bool
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+
+    def _deserialize(self, params):
+        self._QueryId = params.get("QueryId")
+        self._Status = params.get("Status")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteScheduledTaskRequest(AbstractModel):
+    r"""DeleteScheduledTask请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WorkspaceId: <p>工作空间 ID</p>
+        :type WorkspaceId: str
+        :param _ScheduledTaskId: <p>定时任务唯一标识；由创建接口返回的 Task.ScheduledTaskId 获取</p>
+        :type ScheduledTaskId: str
+        """
+        self._WorkspaceId = None
+        self._ScheduledTaskId = None
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间 ID</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def ScheduledTaskId(self):
+        r"""<p>定时任务唯一标识；由创建接口返回的 Task.ScheduledTaskId 获取</p>
+        :rtype: str
+        """
+        return self._ScheduledTaskId
+
+    @ScheduledTaskId.setter
+    def ScheduledTaskId(self, ScheduledTaskId):
+        self._ScheduledTaskId = ScheduledTaskId
+
+
+    def _deserialize(self, params):
+        self._WorkspaceId = params.get("WorkspaceId")
+        self._ScheduledTaskId = params.get("ScheduledTaskId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteScheduledTaskResponse(AbstractModel):
+    r"""DeleteScheduledTask返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>返回结果</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.DeleteScheduledTaskRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>返回结果</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.DeleteScheduledTaskRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = DeleteScheduledTaskRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteScheduledTaskRsp(AbstractModel):
+    r"""删除定时任务响应
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Status: 删除是否成功
+        :type Status: bool
+        """
+        self._Status = None
+
+    @property
+    def Status(self):
+        r"""删除是否成功
+        :rtype: bool
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+
+    def _deserialize(self, params):
+        self._Status = params.get("Status")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class DeleteSchemaRequest(AbstractModel):
     r"""DeleteSchema请求参数结构体
 
@@ -6756,6 +9965,153 @@ class DeleteTableRsp(AbstractModel):
 
     def _deserialize(self, params):
         self._Result = params.get("Result")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteTagsRequest(AbstractModel):
+    r"""DeleteTags请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WorkspaceId: 工作空间ID（必填）
+        :type WorkspaceId: str
+        :param _TagIds: 要删除的标签ID列表（必填）；来源：ListTags 返回的 Items[].TagId
+        :type TagIds: list of str
+        """
+        self._WorkspaceId = None
+        self._TagIds = None
+
+    @property
+    def WorkspaceId(self):
+        r"""工作空间ID（必填）
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def TagIds(self):
+        r"""要删除的标签ID列表（必填）；来源：ListTags 返回的 Items[].TagId
+        :rtype: list of str
+        """
+        return self._TagIds
+
+    @TagIds.setter
+    def TagIds(self, TagIds):
+        self._TagIds = TagIds
+
+
+    def _deserialize(self, params):
+        self._WorkspaceId = params.get("WorkspaceId")
+        self._TagIds = params.get("TagIds")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteTagsResponse(AbstractModel):
+    r"""DeleteTags返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: 返回结果
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.DeleteTagsRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""返回结果
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.DeleteTagsRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = DeleteTagsRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteTagsRsp(AbstractModel):
+    r"""删除标签响应
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Message: 响应消息
+        :type Message: str
+        :param _TagIds: 物理删除成功的标签ID列表（治理标签转换为自定义标签，不在此列表中）
+        :type TagIds: list of str
+        """
+        self._Message = None
+        self._TagIds = None
+
+    @property
+    def Message(self):
+        r"""响应消息
+        :rtype: str
+        """
+        return self._Message
+
+    @Message.setter
+    def Message(self, Message):
+        self._Message = Message
+
+    @property
+    def TagIds(self):
+        r"""物理删除成功的标签ID列表（治理标签转换为自定义标签，不在此列表中）
+        :rtype: list of str
+        """
+        return self._TagIds
+
+    @TagIds.setter
+    def TagIds(self, TagIds):
+        self._TagIds = TagIds
+
+
+    def _deserialize(self, params):
+        self._Message = params.get("Message")
+        self._TagIds = params.get("TagIds")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -7633,6 +10989,57 @@ class DictItem(AbstractModel):
     def _deserialize(self, params):
         self._Key = params.get("Key")
         self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EntityTypeMeta(AbstractModel):
+    r"""实体类型元数据
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EntityType: 实体类型，参考 ListEntityTypeMetas 返回值为准
+        :type EntityType: str
+        :param _DisplayName: 显示名称
+        :type DisplayName: str
+        """
+        self._EntityType = None
+        self._DisplayName = None
+
+    @property
+    def EntityType(self):
+        r"""实体类型，参考 ListEntityTypeMetas 返回值为准
+        :rtype: str
+        """
+        return self._EntityType
+
+    @EntityType.setter
+    def EntityType(self, EntityType):
+        self._EntityType = EntityType
+
+    @property
+    def DisplayName(self):
+        r"""显示名称
+        :rtype: str
+        """
+        return self._DisplayName
+
+    @DisplayName.setter
+    def DisplayName(self, DisplayName):
+        self._DisplayName = DisplayName
+
+
+    def _deserialize(self, params):
+        self._EntityType = params.get("EntityType")
+        self._DisplayName = params.get("DisplayName")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -10086,6 +13493,562 @@ class FunctionResource(AbstractModel):
         
 
 
+class GetAnalysisSpaceRequest(AbstractModel):
+    r"""GetAnalysisSpace请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AnalysisSpaceId: <p>分析空间唯一标识。可通过 CreateAnalysisSpace 的返回值、ListAnalysisSpaces 列表项或 GetAnalysisSpace 返回值获取。</p>
+        :type AnalysisSpaceId: str
+        :param _WorkspaceId: <p>工作空间 ID。可从当前 DataBuddy 工作空间上下文获取。</p>
+        :type WorkspaceId: str
+        """
+        self._AnalysisSpaceId = None
+        self._WorkspaceId = None
+
+    @property
+    def AnalysisSpaceId(self):
+        r"""<p>分析空间唯一标识。可通过 CreateAnalysisSpace 的返回值、ListAnalysisSpaces 列表项或 GetAnalysisSpace 返回值获取。</p>
+        :rtype: str
+        """
+        return self._AnalysisSpaceId
+
+    @AnalysisSpaceId.setter
+    def AnalysisSpaceId(self, AnalysisSpaceId):
+        self._AnalysisSpaceId = AnalysisSpaceId
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间 ID。可从当前 DataBuddy 工作空间上下文获取。</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+
+    def _deserialize(self, params):
+        self._AnalysisSpaceId = params.get("AnalysisSpaceId")
+        self._WorkspaceId = params.get("WorkspaceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class GetAnalysisSpaceResponse(AbstractModel):
+    r"""GetAnalysisSpace返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>返回结果</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.GetAnalysisSpaceRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>返回结果</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.GetAnalysisSpaceRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = GetAnalysisSpaceRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class GetAnalysisSpaceRsp(AbstractModel):
+    r"""获取分析空间详情响应（仅基础信息，不含资源列表）。资源列表请调 ListAnalysisSpaceResources。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AnalysisSpaceId: <p>分析空间唯一标识。由 CreateAnalysisSpace 创建成功后返回；也可从 ListAnalysisSpaces 列表项或 GetAnalysisSpace 返回值获取。</p>
+        :type AnalysisSpaceId: str
+        :param _Name: <p>分析空间名称</p>
+        :type Name: str
+        :param _Description: <p>分析空间描述（可能为空串）</p>
+        :type Description: str
+        :param _CreateUserUin: <p>创建人 UIN</p>
+        :type CreateUserUin: str
+        :param _CreateTime: <p>创建时间，毫秒级 Unix 时间戳（如 1784616382163）</p>
+        :type CreateTime: str
+        :param _UpdateUserUin: <p>最近修改人 UIN</p>
+        :type UpdateUserUin: str
+        :param _ModifyTime: <p>最近修改时间，毫秒级 Unix 时间戳（如 1784616382163）</p>
+        :type ModifyTime: str
+        :param _ExampleQuestions: <p>示例问题列表（无示例问题时为空数组 []）</p>
+        :type ExampleQuestions: list of str
+        :param _PermissionInfo: <p>当前用户对该分析空间的权限信息（仅供 UI 展示，非鉴权依据）。权限服务异常时为 null，前端应按最小权限兜底</p>
+        :type PermissionInfo: :class:`tencentcloud.databuddy.v20260715.models.AnalysisSpacePermissionInfo`
+        :param _KbId: <p>绑定的私有知识库 ID（只要分析空间存在，此字段一定非空）</p>
+        :type KbId: str
+        :param _SpaceType: <p>分析空间类型，枚举值：1=普通空间（默认），2=临时分析空间（DataBuddy 一次性会话等临时场景）</p>
+        :type SpaceType: int
+        :param _ComputeResourceId: <p>计算资源id</p>
+        :type ComputeResourceId: str
+        :param _ClusterType: <p>计算资源id类型（SPARK/DORIS）</p>
+        :type ClusterType: str
+        :param _HomepageImage: <p>嵌出页首页图片 URL（华莱士嵌出界面优化需求）；空串表示未设置。DB 直读，展示在嵌出页首页中部品牌图区。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type HomepageImage: str
+        :param _WelcomeMessage: <p>嵌出页首页欢迎语（华莱士嵌出界面优化需求）；空串表示未设置（首页不展示）。DB 直读，展示在嵌出页首页顶部标题下方；建议 ≤ 30 字。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type WelcomeMessage: str
+        :param _ShowSql: <p>sql是否展示（1-展示，0-不展示），默认1</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ShowSql: int
+        :param _OwnerName: <p>负责人名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type OwnerName: str
+        :param _Avatar: <p>用户头像</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Avatar: str
+        """
+        self._AnalysisSpaceId = None
+        self._Name = None
+        self._Description = None
+        self._CreateUserUin = None
+        self._CreateTime = None
+        self._UpdateUserUin = None
+        self._ModifyTime = None
+        self._ExampleQuestions = None
+        self._PermissionInfo = None
+        self._KbId = None
+        self._SpaceType = None
+        self._ComputeResourceId = None
+        self._ClusterType = None
+        self._HomepageImage = None
+        self._WelcomeMessage = None
+        self._ShowSql = None
+        self._OwnerName = None
+        self._Avatar = None
+
+    @property
+    def AnalysisSpaceId(self):
+        r"""<p>分析空间唯一标识。由 CreateAnalysisSpace 创建成功后返回；也可从 ListAnalysisSpaces 列表项或 GetAnalysisSpace 返回值获取。</p>
+        :rtype: str
+        """
+        return self._AnalysisSpaceId
+
+    @AnalysisSpaceId.setter
+    def AnalysisSpaceId(self, AnalysisSpaceId):
+        self._AnalysisSpaceId = AnalysisSpaceId
+
+    @property
+    def Name(self):
+        r"""<p>分析空间名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Description(self):
+        r"""<p>分析空间描述（可能为空串）</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def CreateUserUin(self):
+        r"""<p>创建人 UIN</p>
+        :rtype: str
+        """
+        return self._CreateUserUin
+
+    @CreateUserUin.setter
+    def CreateUserUin(self, CreateUserUin):
+        self._CreateUserUin = CreateUserUin
+
+    @property
+    def CreateTime(self):
+        r"""<p>创建时间，毫秒级 Unix 时间戳（如 1784616382163）</p>
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def UpdateUserUin(self):
+        r"""<p>最近修改人 UIN</p>
+        :rtype: str
+        """
+        return self._UpdateUserUin
+
+    @UpdateUserUin.setter
+    def UpdateUserUin(self, UpdateUserUin):
+        self._UpdateUserUin = UpdateUserUin
+
+    @property
+    def ModifyTime(self):
+        r"""<p>最近修改时间，毫秒级 Unix 时间戳（如 1784616382163）</p>
+        :rtype: str
+        """
+        return self._ModifyTime
+
+    @ModifyTime.setter
+    def ModifyTime(self, ModifyTime):
+        self._ModifyTime = ModifyTime
+
+    @property
+    def ExampleQuestions(self):
+        r"""<p>示例问题列表（无示例问题时为空数组 []）</p>
+        :rtype: list of str
+        """
+        return self._ExampleQuestions
+
+    @ExampleQuestions.setter
+    def ExampleQuestions(self, ExampleQuestions):
+        self._ExampleQuestions = ExampleQuestions
+
+    @property
+    def PermissionInfo(self):
+        r"""<p>当前用户对该分析空间的权限信息（仅供 UI 展示，非鉴权依据）。权限服务异常时为 null，前端应按最小权限兜底</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.AnalysisSpacePermissionInfo`
+        """
+        return self._PermissionInfo
+
+    @PermissionInfo.setter
+    def PermissionInfo(self, PermissionInfo):
+        self._PermissionInfo = PermissionInfo
+
+    @property
+    def KbId(self):
+        r"""<p>绑定的私有知识库 ID（只要分析空间存在，此字段一定非空）</p>
+        :rtype: str
+        """
+        return self._KbId
+
+    @KbId.setter
+    def KbId(self, KbId):
+        self._KbId = KbId
+
+    @property
+    def SpaceType(self):
+        r"""<p>分析空间类型，枚举值：1=普通空间（默认），2=临时分析空间（DataBuddy 一次性会话等临时场景）</p>
+        :rtype: int
+        """
+        return self._SpaceType
+
+    @SpaceType.setter
+    def SpaceType(self, SpaceType):
+        self._SpaceType = SpaceType
+
+    @property
+    def ComputeResourceId(self):
+        r"""<p>计算资源id</p>
+        :rtype: str
+        """
+        return self._ComputeResourceId
+
+    @ComputeResourceId.setter
+    def ComputeResourceId(self, ComputeResourceId):
+        self._ComputeResourceId = ComputeResourceId
+
+    @property
+    def ClusterType(self):
+        r"""<p>计算资源id类型（SPARK/DORIS）</p>
+        :rtype: str
+        """
+        return self._ClusterType
+
+    @ClusterType.setter
+    def ClusterType(self, ClusterType):
+        self._ClusterType = ClusterType
+
+    @property
+    def HomepageImage(self):
+        r"""<p>嵌出页首页图片 URL（华莱士嵌出界面优化需求）；空串表示未设置。DB 直读，展示在嵌出页首页中部品牌图区。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._HomepageImage
+
+    @HomepageImage.setter
+    def HomepageImage(self, HomepageImage):
+        self._HomepageImage = HomepageImage
+
+    @property
+    def WelcomeMessage(self):
+        r"""<p>嵌出页首页欢迎语（华莱士嵌出界面优化需求）；空串表示未设置（首页不展示）。DB 直读，展示在嵌出页首页顶部标题下方；建议 ≤ 30 字。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._WelcomeMessage
+
+    @WelcomeMessage.setter
+    def WelcomeMessage(self, WelcomeMessage):
+        self._WelcomeMessage = WelcomeMessage
+
+    @property
+    def ShowSql(self):
+        r"""<p>sql是否展示（1-展示，0-不展示），默认1</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._ShowSql
+
+    @ShowSql.setter
+    def ShowSql(self, ShowSql):
+        self._ShowSql = ShowSql
+
+    @property
+    def OwnerName(self):
+        r"""<p>负责人名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._OwnerName
+
+    @OwnerName.setter
+    def OwnerName(self, OwnerName):
+        self._OwnerName = OwnerName
+
+    @property
+    def Avatar(self):
+        r"""<p>用户头像</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Avatar
+
+    @Avatar.setter
+    def Avatar(self, Avatar):
+        self._Avatar = Avatar
+
+
+    def _deserialize(self, params):
+        self._AnalysisSpaceId = params.get("AnalysisSpaceId")
+        self._Name = params.get("Name")
+        self._Description = params.get("Description")
+        self._CreateUserUin = params.get("CreateUserUin")
+        self._CreateTime = params.get("CreateTime")
+        self._UpdateUserUin = params.get("UpdateUserUin")
+        self._ModifyTime = params.get("ModifyTime")
+        self._ExampleQuestions = params.get("ExampleQuestions")
+        if params.get("PermissionInfo") is not None:
+            self._PermissionInfo = AnalysisSpacePermissionInfo()
+            self._PermissionInfo._deserialize(params.get("PermissionInfo"))
+        self._KbId = params.get("KbId")
+        self._SpaceType = params.get("SpaceType")
+        self._ComputeResourceId = params.get("ComputeResourceId")
+        self._ClusterType = params.get("ClusterType")
+        self._HomepageImage = params.get("HomepageImage")
+        self._WelcomeMessage = params.get("WelcomeMessage")
+        self._ShowSql = params.get("ShowSql")
+        self._OwnerName = params.get("OwnerName")
+        self._Avatar = params.get("Avatar")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class GetAssetTagsRequest(AbstractModel):
+    r"""GetAssetTags请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WorkspaceId: <p>工作空间ID（必填）</p>
+        :type WorkspaceId: str
+        :param _QueryItems: <p>批量查询项列表（必填），每项指定资产类型和资产ID</p>
+        :type QueryItems: list of AssetItem
+        """
+        self._WorkspaceId = None
+        self._QueryItems = None
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID（必填）</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def QueryItems(self):
+        r"""<p>批量查询项列表（必填），每项指定资产类型和资产ID</p>
+        :rtype: list of AssetItem
+        """
+        return self._QueryItems
+
+    @QueryItems.setter
+    def QueryItems(self, QueryItems):
+        self._QueryItems = QueryItems
+
+
+    def _deserialize(self, params):
+        self._WorkspaceId = params.get("WorkspaceId")
+        if params.get("QueryItems") is not None:
+            self._QueryItems = []
+            for item in params.get("QueryItems"):
+                obj = AssetItem()
+                obj._deserialize(item)
+                self._QueryItems.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class GetAssetTagsResponse(AbstractModel):
+    r"""GetAssetTags返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>返回结果</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.GetAssetTagsRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>返回结果</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.GetAssetTagsRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = GetAssetTagsRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class GetAssetTagsRsp(AbstractModel):
+    r"""根据资产查询标签响应
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Items: 资产标签查询结果列表
+        :type Items: list of AssetTagsResult
+        :param _TotalCount: 总数
+        :type TotalCount: int
+        """
+        self._Items = None
+        self._TotalCount = None
+
+    @property
+    def Items(self):
+        r"""资产标签查询结果列表
+        :rtype: list of AssetTagsResult
+        """
+        return self._Items
+
+    @Items.setter
+    def Items(self, Items):
+        self._Items = Items
+
+    @property
+    def TotalCount(self):
+        r"""总数
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+
+    def _deserialize(self, params):
+        if params.get("Items") is not None:
+            self._Items = []
+            for item in params.get("Items"):
+                obj = AssetTagsResult()
+                obj._deserialize(item)
+                self._Items.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class GetCatalogRequest(AbstractModel):
     r"""GetCatalog请求参数结构体
 
@@ -11313,6 +15276,404 @@ class GetModelVersionRsp(AbstractModel):
         
 
 
+class GetQueryRequest(AbstractModel):
+    r"""GetQuery请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WorkspaceId: <p>工作空间ID，必填</p>
+        :type WorkspaceId: str
+        :param _IncludeContent: <p>是否返回SQL脚本内容，true：返回，false：不返回，默认false</p>
+        :type IncludeContent: bool
+        :param _QueryId: <p>SQL脚本ID，与QueryPath二选一。来源CreateQuery / ListQueryRuns 接口返回的 QueryId</p>
+        :type QueryId: str
+        :param _QueryPath: <p>SQL脚本路径，与QueryId入参二选一</p>
+        :type QueryPath: str
+        :param _VersionId: <p>版本id（不带就读当前版本）来源：ListCodeFileVersions 接口返回的 VersionId。不传则读取最新版本</p>
+        :type VersionId: str
+        """
+        self._WorkspaceId = None
+        self._IncludeContent = None
+        self._QueryId = None
+        self._QueryPath = None
+        self._VersionId = None
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID，必填</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def IncludeContent(self):
+        r"""<p>是否返回SQL脚本内容，true：返回，false：不返回，默认false</p>
+        :rtype: bool
+        """
+        return self._IncludeContent
+
+    @IncludeContent.setter
+    def IncludeContent(self, IncludeContent):
+        self._IncludeContent = IncludeContent
+
+    @property
+    def QueryId(self):
+        r"""<p>SQL脚本ID，与QueryPath二选一。来源CreateQuery / ListQueryRuns 接口返回的 QueryId</p>
+        :rtype: str
+        """
+        return self._QueryId
+
+    @QueryId.setter
+    def QueryId(self, QueryId):
+        self._QueryId = QueryId
+
+    @property
+    def QueryPath(self):
+        r"""<p>SQL脚本路径，与QueryId入参二选一</p>
+        :rtype: str
+        """
+        return self._QueryPath
+
+    @QueryPath.setter
+    def QueryPath(self, QueryPath):
+        self._QueryPath = QueryPath
+
+    @property
+    def VersionId(self):
+        r"""<p>版本id（不带就读当前版本）来源：ListCodeFileVersions 接口返回的 VersionId。不传则读取最新版本</p>
+        :rtype: str
+        """
+        return self._VersionId
+
+    @VersionId.setter
+    def VersionId(self, VersionId):
+        self._VersionId = VersionId
+
+
+    def _deserialize(self, params):
+        self._WorkspaceId = params.get("WorkspaceId")
+        self._IncludeContent = params.get("IncludeContent")
+        self._QueryId = params.get("QueryId")
+        self._QueryPath = params.get("QueryPath")
+        self._VersionId = params.get("VersionId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class GetQueryResponse(AbstractModel):
+    r"""GetQuery返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>SQL脚本详情返回</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.QueryRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>SQL脚本详情返回</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.QueryRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = QueryRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class GetQueryRunRequest(AbstractModel):
+    r"""GetQueryRun请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ExecutionId: <p>子查询执行ID（对应底层 JobExecutionId），必填。来源：ListQueryRuns 接口返回的 ExecutionId</p>
+        :type ExecutionId: str
+        :param _RunId: <p>运行记录ID（对应底层 JobId），必填。来源：ListQueryRuns 接口返回的 RunId</p>
+        :type RunId: str
+        :param _WorkspaceId: <p>工作空间ID，必填</p>
+        :type WorkspaceId: str
+        """
+        self._ExecutionId = None
+        self._RunId = None
+        self._WorkspaceId = None
+
+    @property
+    def ExecutionId(self):
+        r"""<p>子查询执行ID（对应底层 JobExecutionId），必填。来源：ListQueryRuns 接口返回的 ExecutionId</p>
+        :rtype: str
+        """
+        return self._ExecutionId
+
+    @ExecutionId.setter
+    def ExecutionId(self, ExecutionId):
+        self._ExecutionId = ExecutionId
+
+    @property
+    def RunId(self):
+        r"""<p>运行记录ID（对应底层 JobId），必填。来源：ListQueryRuns 接口返回的 RunId</p>
+        :rtype: str
+        """
+        return self._RunId
+
+    @RunId.setter
+    def RunId(self, RunId):
+        self._RunId = RunId
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID，必填</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+
+    def _deserialize(self, params):
+        self._ExecutionId = params.get("ExecutionId")
+        self._RunId = params.get("RunId")
+        self._WorkspaceId = params.get("WorkspaceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class GetQueryRunResponse(AbstractModel):
+    r"""GetQueryRun返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>获取SQL脚本运行记录结果返回</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.GetQueryRunRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>获取SQL脚本运行记录结果返回</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.GetQueryRunRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = GetQueryRunRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class GetQueryRunRsp(AbstractModel):
+    r"""获取SQL脚本运行记录结果返回
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Content: 执行内容
+        :type Content: str
+        :param _CostTime: 执行耗时(毫秒)
+        :type CostTime: str
+        :param _CreateTime: 执行开始时间
+        :type CreateTime: str
+        :param _DashBoardConf: Dashboard 配置
+        :type DashBoardConf: str
+        :param _Data: 结果数据
+        :type Data: str
+        :param _ResultFilePath: 结果文件路径
+        :type ResultFilePath: str
+        :param _ResultSchema: 结果字段列表
+        :type ResultSchema: list of QueryResultColumn
+        :param _TotalCount: 结果总行数
+        :type TotalCount: str
+        """
+        self._Content = None
+        self._CostTime = None
+        self._CreateTime = None
+        self._DashBoardConf = None
+        self._Data = None
+        self._ResultFilePath = None
+        self._ResultSchema = None
+        self._TotalCount = None
+
+    @property
+    def Content(self):
+        r"""执行内容
+        :rtype: str
+        """
+        return self._Content
+
+    @Content.setter
+    def Content(self, Content):
+        self._Content = Content
+
+    @property
+    def CostTime(self):
+        r"""执行耗时(毫秒)
+        :rtype: str
+        """
+        return self._CostTime
+
+    @CostTime.setter
+    def CostTime(self, CostTime):
+        self._CostTime = CostTime
+
+    @property
+    def CreateTime(self):
+        r"""执行开始时间
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def DashBoardConf(self):
+        r"""Dashboard 配置
+        :rtype: str
+        """
+        return self._DashBoardConf
+
+    @DashBoardConf.setter
+    def DashBoardConf(self, DashBoardConf):
+        self._DashBoardConf = DashBoardConf
+
+    @property
+    def Data(self):
+        r"""结果数据
+        :rtype: str
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def ResultFilePath(self):
+        r"""结果文件路径
+        :rtype: str
+        """
+        return self._ResultFilePath
+
+    @ResultFilePath.setter
+    def ResultFilePath(self, ResultFilePath):
+        self._ResultFilePath = ResultFilePath
+
+    @property
+    def ResultSchema(self):
+        r"""结果字段列表
+        :rtype: list of QueryResultColumn
+        """
+        return self._ResultSchema
+
+    @ResultSchema.setter
+    def ResultSchema(self, ResultSchema):
+        self._ResultSchema = ResultSchema
+
+    @property
+    def TotalCount(self):
+        r"""结果总行数
+        :rtype: str
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+
+    def _deserialize(self, params):
+        self._Content = params.get("Content")
+        self._CostTime = params.get("CostTime")
+        self._CreateTime = params.get("CreateTime")
+        self._DashBoardConf = params.get("DashBoardConf")
+        self._Data = params.get("Data")
+        self._ResultFilePath = params.get("ResultFilePath")
+        if params.get("ResultSchema") is not None:
+            self._ResultSchema = []
+            for item in params.get("ResultSchema"):
+                obj = QueryResultColumn()
+                obj._deserialize(item)
+                self._ResultSchema.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class GetSchemaRequest(AbstractModel):
     r"""GetSchema请求参数结构体
 
@@ -12044,6 +16405,163 @@ class GetTablesRsp(AbstractModel):
             self._Items = []
             for item in params.get("Items"):
                 obj = TableInfo()
+                obj._deserialize(item)
+                self._Items.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class GetTagsRequest(AbstractModel):
+    r"""GetTags请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WorkspaceId: <p>工作空间ID（必填）</p>
+        :type WorkspaceId: str
+        :param _QueryItems: <p>查询项列表（必填），每项指定 TagId 和 TagValueIds 的对应关系；来源：ListTags 返回的 Items[].TagId 和 Items[].TagValues[].TagValueId</p>
+        :type QueryItems: list of TagValueQueryItem
+        """
+        self._WorkspaceId = None
+        self._QueryItems = None
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID（必填）</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def QueryItems(self):
+        r"""<p>查询项列表（必填），每项指定 TagId 和 TagValueIds 的对应关系；来源：ListTags 返回的 Items[].TagId 和 Items[].TagValues[].TagValueId</p>
+        :rtype: list of TagValueQueryItem
+        """
+        return self._QueryItems
+
+    @QueryItems.setter
+    def QueryItems(self, QueryItems):
+        self._QueryItems = QueryItems
+
+
+    def _deserialize(self, params):
+        self._WorkspaceId = params.get("WorkspaceId")
+        if params.get("QueryItems") is not None:
+            self._QueryItems = []
+            for item in params.get("QueryItems"):
+                obj = TagValueQueryItem()
+                obj._deserialize(item)
+                self._QueryItems.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class GetTagsResponse(AbstractModel):
+    r"""GetTags返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>返回结果</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.GetTagsRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>返回结果</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.GetTagsRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = GetTagsRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class GetTagsRsp(AbstractModel):
+    r"""批量查询标签名称和值响应
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Message: 响应消息
+        :type Message: str
+        :param _Items: 标签信息结果列表，与请求 QueryItems 保持顺序对应
+        :type Items: list of TagInfoResult
+        """
+        self._Message = None
+        self._Items = None
+
+    @property
+    def Message(self):
+        r"""响应消息
+        :rtype: str
+        """
+        return self._Message
+
+    @Message.setter
+    def Message(self, Message):
+        self._Message = Message
+
+    @property
+    def Items(self):
+        r"""标签信息结果列表，与请求 QueryItems 保持顺序对应
+        :rtype: list of TagInfoResult
+        """
+        return self._Items
+
+    @Items.setter
+    def Items(self, Items):
+        self._Items = Items
+
+
+    def _deserialize(self, params):
+        self._Message = params.get("Message")
+        if params.get("Items") is not None:
+            self._Items = []
+            for item in params.get("Items"):
+                obj = TagInfoResult()
                 obj._deserialize(item)
                 self._Items.append(obj)
         memeber_set = set(params.keys())
@@ -13957,6 +18475,163 @@ class GitRepoConfig(AbstractModel):
         
 
 
+class GrantEntityPermissionRequest(AbstractModel):
+    r"""GrantEntityPermission请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WorkspaceId: <p>工作空间ID</p>
+        :type WorkspaceId: str
+        :param _Grants: <p>授权列表，最多100条</p>
+        :type Grants: list of PermissionGrantItem
+        """
+        self._WorkspaceId = None
+        self._Grants = None
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def Grants(self):
+        r"""<p>授权列表，最多100条</p>
+        :rtype: list of PermissionGrantItem
+        """
+        return self._Grants
+
+    @Grants.setter
+    def Grants(self, Grants):
+        self._Grants = Grants
+
+
+    def _deserialize(self, params):
+        self._WorkspaceId = params.get("WorkspaceId")
+        if params.get("Grants") is not None:
+            self._Grants = []
+            for item in params.get("Grants"):
+                obj = PermissionGrantItem()
+                obj._deserialize(item)
+                self._Grants.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class GrantEntityPermissionResponse(AbstractModel):
+    r"""GrantEntityPermission返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>响应数据</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.GrantEntityPermissionRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>响应数据</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.GrantEntityPermissionRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = GrantEntityPermissionRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class GrantEntityPermissionRsp(AbstractModel):
+    r"""授权实体权限响应
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AllSuccess: 授权是否全部成功
+        :type AllSuccess: bool
+        :param _FailedItems: 授权失败的项
+        :type FailedItems: list of PermissionFailItem
+        """
+        self._AllSuccess = None
+        self._FailedItems = None
+
+    @property
+    def AllSuccess(self):
+        r"""授权是否全部成功
+        :rtype: bool
+        """
+        return self._AllSuccess
+
+    @AllSuccess.setter
+    def AllSuccess(self, AllSuccess):
+        self._AllSuccess = AllSuccess
+
+    @property
+    def FailedItems(self):
+        r"""授权失败的项
+        :rtype: list of PermissionFailItem
+        """
+        return self._FailedItems
+
+    @FailedItems.setter
+    def FailedItems(self, FailedItems):
+        self._FailedItems = FailedItems
+
+
+    def _deserialize(self, params):
+        self._AllSuccess = params.get("AllSuccess")
+        if params.get("FailedItems") is not None:
+            self._FailedItems = []
+            for item in params.get("FailedItems"):
+                obj = PermissionFailItem()
+                obj._deserialize(item)
+                self._FailedItems.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class GroupUserInfo(AbstractModel):
     r"""用户组用户信息
 
@@ -15438,6 +20113,278 @@ class LabelBrief(AbstractModel):
         
 
 
+class ListAnalysisSpacesRequest(AbstractModel):
+    r"""ListAnalysisSpaces请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WorkspaceId: <p>工作空间 ID。可从当前 DataBuddy 工作空间上下文获取。</p>
+        :type WorkspaceId: str
+        :param _SpaceType: <p>分析空间类型过滤，枚举值：1=普通空间（默认），2=临时分析空间；null/0 视为 1</p>
+        :type SpaceType: int
+        :param _PageNumber: <p>页码，从 1 开始；未传默认 1，显式传入必须大于等于 1。</p>
+        :type PageNumber: int
+        :param _PageSize: <p>每页数量；未传默认 10，显式传入必须在 10 到 200 之间。</p>
+        :type PageSize: int
+        :param _Keyword: <p>名称关键字</p>
+        :type Keyword: str
+        :param _AnalysisSpaceIds: <p>分析空间id列表（通过listAnalysisSpace接口获取）</p>
+        :type AnalysisSpaceIds: list of str
+        :param _StartUpdateTime: <p>起始更新时间，毫秒时间戳</p>
+        :type StartUpdateTime: int
+        """
+        self._WorkspaceId = None
+        self._SpaceType = None
+        self._PageNumber = None
+        self._PageSize = None
+        self._Keyword = None
+        self._AnalysisSpaceIds = None
+        self._StartUpdateTime = None
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间 ID。可从当前 DataBuddy 工作空间上下文获取。</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def SpaceType(self):
+        r"""<p>分析空间类型过滤，枚举值：1=普通空间（默认），2=临时分析空间；null/0 视为 1</p>
+        :rtype: int
+        """
+        return self._SpaceType
+
+    @SpaceType.setter
+    def SpaceType(self, SpaceType):
+        self._SpaceType = SpaceType
+
+    @property
+    def PageNumber(self):
+        r"""<p>页码，从 1 开始；未传默认 1，显式传入必须大于等于 1。</p>
+        :rtype: int
+        """
+        return self._PageNumber
+
+    @PageNumber.setter
+    def PageNumber(self, PageNumber):
+        self._PageNumber = PageNumber
+
+    @property
+    def PageSize(self):
+        r"""<p>每页数量；未传默认 10，显式传入必须在 10 到 200 之间。</p>
+        :rtype: int
+        """
+        return self._PageSize
+
+    @PageSize.setter
+    def PageSize(self, PageSize):
+        self._PageSize = PageSize
+
+    @property
+    def Keyword(self):
+        r"""<p>名称关键字</p>
+        :rtype: str
+        """
+        return self._Keyword
+
+    @Keyword.setter
+    def Keyword(self, Keyword):
+        self._Keyword = Keyword
+
+    @property
+    def AnalysisSpaceIds(self):
+        r"""<p>分析空间id列表（通过listAnalysisSpace接口获取）</p>
+        :rtype: list of str
+        """
+        return self._AnalysisSpaceIds
+
+    @AnalysisSpaceIds.setter
+    def AnalysisSpaceIds(self, AnalysisSpaceIds):
+        self._AnalysisSpaceIds = AnalysisSpaceIds
+
+    @property
+    def StartUpdateTime(self):
+        r"""<p>起始更新时间，毫秒时间戳</p>
+        :rtype: int
+        """
+        return self._StartUpdateTime
+
+    @StartUpdateTime.setter
+    def StartUpdateTime(self, StartUpdateTime):
+        self._StartUpdateTime = StartUpdateTime
+
+
+    def _deserialize(self, params):
+        self._WorkspaceId = params.get("WorkspaceId")
+        self._SpaceType = params.get("SpaceType")
+        self._PageNumber = params.get("PageNumber")
+        self._PageSize = params.get("PageSize")
+        self._Keyword = params.get("Keyword")
+        self._AnalysisSpaceIds = params.get("AnalysisSpaceIds")
+        self._StartUpdateTime = params.get("StartUpdateTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ListAnalysisSpacesResponse(AbstractModel):
+    r"""ListAnalysisSpaces返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>返回结果</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.ListAnalysisSpacesRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>返回结果</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.ListAnalysisSpacesRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = ListAnalysisSpacesRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class ListAnalysisSpacesRsp(AbstractModel):
+    r"""查询分析空间列表响应。分页元数据在前。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _PageNumber: 当前页码
+        :type PageNumber: int
+        :param _PageSize: 当前页大小
+        :type PageSize: int
+        :param _TotalCount: 满足条件的总条数
+        :type TotalCount: int
+        :param _TotalPageNumber: 总页数
+        :type TotalPageNumber: int
+        :param _Items: 分析空间列表
+        :type Items: list of AnalysisSpaceListItem
+        """
+        self._PageNumber = None
+        self._PageSize = None
+        self._TotalCount = None
+        self._TotalPageNumber = None
+        self._Items = None
+
+    @property
+    def PageNumber(self):
+        r"""当前页码
+        :rtype: int
+        """
+        return self._PageNumber
+
+    @PageNumber.setter
+    def PageNumber(self, PageNumber):
+        self._PageNumber = PageNumber
+
+    @property
+    def PageSize(self):
+        r"""当前页大小
+        :rtype: int
+        """
+        return self._PageSize
+
+    @PageSize.setter
+    def PageSize(self, PageSize):
+        self._PageSize = PageSize
+
+    @property
+    def TotalCount(self):
+        r"""满足条件的总条数
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def TotalPageNumber(self):
+        r"""总页数
+        :rtype: int
+        """
+        return self._TotalPageNumber
+
+    @TotalPageNumber.setter
+    def TotalPageNumber(self, TotalPageNumber):
+        self._TotalPageNumber = TotalPageNumber
+
+    @property
+    def Items(self):
+        r"""分析空间列表
+        :rtype: list of AnalysisSpaceListItem
+        """
+        return self._Items
+
+    @Items.setter
+    def Items(self, Items):
+        self._Items = Items
+
+
+    def _deserialize(self, params):
+        self._PageNumber = params.get("PageNumber")
+        self._PageSize = params.get("PageSize")
+        self._TotalCount = params.get("TotalCount")
+        self._TotalPageNumber = params.get("TotalPageNumber")
+        if params.get("Items") is not None:
+            self._Items = []
+            for item in params.get("Items"):
+                obj = AnalysisSpaceListItem()
+                obj._deserialize(item)
+                self._Items.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ListCatalogNamesRequest(AbstractModel):
     r"""ListCatalogNames请求参数结构体
 
@@ -16882,6 +21829,517 @@ class ListConsoleUsersRsp(AbstractModel):
         
 
 
+class ListEntityPermissionScopesRequest(AbstractModel):
+    r"""ListEntityPermissionScopes请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EntityType: <p>实体类型</p><p>枚举值：</p><ul><li>WORKFLOW： 工作流</li><li>FOLDER： 文件夹</li><li>FILE： 文件</li><li>DASHBOARD： 仪表盘</li><li>COMPUTE_RESOURCE： 计算资源</li><li>NOTEBOOK_FILE： Notebook</li><li>SQL_FILE： SQL</li><li>JOB： 离线接入</li><li>CONNECTION： 数据连接</li><li>SCIENCE_EXPERIENCE： 模型实验</li><li>SCIENCE_ML_SERVER： 模型服务</li><li>CHAT_BI： 智能分析空间</li><li>STREAM_TASK： 实时接入</li><li>METRIC： 指标</li><li>AGENT： 智能体</li><li>DATABUDDY_BUSINESS_SPACE： Databuddy业务空间</li><li>SEMANTIC_MODEL： 语义模型</li><li>KNOWLEDGE_BASE： 知识库</li></ul>
+        :type EntityType: str
+        :param _WorkspaceId: <p>工作空间ID(建议传)</p>
+        :type WorkspaceId: str
+        """
+        self._EntityType = None
+        self._WorkspaceId = None
+
+    @property
+    def EntityType(self):
+        r"""<p>实体类型</p><p>枚举值：</p><ul><li>WORKFLOW： 工作流</li><li>FOLDER： 文件夹</li><li>FILE： 文件</li><li>DASHBOARD： 仪表盘</li><li>COMPUTE_RESOURCE： 计算资源</li><li>NOTEBOOK_FILE： Notebook</li><li>SQL_FILE： SQL</li><li>JOB： 离线接入</li><li>CONNECTION： 数据连接</li><li>SCIENCE_EXPERIENCE： 模型实验</li><li>SCIENCE_ML_SERVER： 模型服务</li><li>CHAT_BI： 智能分析空间</li><li>STREAM_TASK： 实时接入</li><li>METRIC： 指标</li><li>AGENT： 智能体</li><li>DATABUDDY_BUSINESS_SPACE： Databuddy业务空间</li><li>SEMANTIC_MODEL： 语义模型</li><li>KNOWLEDGE_BASE： 知识库</li></ul>
+        :rtype: str
+        """
+        return self._EntityType
+
+    @EntityType.setter
+    def EntityType(self, EntityType):
+        self._EntityType = EntityType
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID(建议传)</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+
+    def _deserialize(self, params):
+        self._EntityType = params.get("EntityType")
+        self._WorkspaceId = params.get("WorkspaceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ListEntityPermissionScopesResponse(AbstractModel):
+    r"""ListEntityPermissionScopes返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>返回结果</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.ListEntityPermissionScopesRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>返回结果</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.ListEntityPermissionScopesRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = ListEntityPermissionScopesRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class ListEntityPermissionScopesRsp(AbstractModel):
+    r"""查询实体可授权权限范围响应
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Permissions: 可授权的权限类型列表
+        :type Permissions: list of str
+        """
+        self._Permissions = None
+
+    @property
+    def Permissions(self):
+        r"""可授权的权限类型列表
+        :rtype: list of str
+        """
+        return self._Permissions
+
+    @Permissions.setter
+    def Permissions(self, Permissions):
+        self._Permissions = Permissions
+
+
+    def _deserialize(self, params):
+        self._Permissions = params.get("Permissions")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ListEntityPermissionsRequest(AbstractModel):
+    r"""ListEntityPermissions请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WorkspaceId: <p>工作空间ID</p>
+        :type WorkspaceId: str
+        :param _EntityId: <p>实体ID，目标资源的唯一标识，与 EntityType 对应；可通过对应资源类型的列表接口获取，如工作流可通过 ListWorkflows、文件/文件夹可通过 ListFiles、数据连接可通过 ListConnections、仪表盘可通过 ListDashboards、计算资源可通过 ListComputes、离线接入任务可通过 ListBatchIngestionTasks 获取。</p>
+        :type EntityId: str
+        :param _EntityType: <p>实体类型。取值范围可通过 ListEntityTypeMetas 接口查询（返回当前工作空间支持的全部实体类型），常见取值如 WORKFLOW（工作流）、FOLDER（文件夹）、FILE（文件）、DASHBOARD（仪表盘）等。</p><p>传入取值范围外的类型时，接口返回空列表而非报错。</p>
+        :type EntityType: str
+        :param _PageNumber: <p>页码，默认1，小于1时按1处理</p>
+        :type PageNumber: int
+        :param _PageSize: <p>每页数量，默认10，取值范围为 [10,200]，越界时自动收敛到边界值</p>
+        :type PageSize: int
+        """
+        self._WorkspaceId = None
+        self._EntityId = None
+        self._EntityType = None
+        self._PageNumber = None
+        self._PageSize = None
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def EntityId(self):
+        r"""<p>实体ID，目标资源的唯一标识，与 EntityType 对应；可通过对应资源类型的列表接口获取，如工作流可通过 ListWorkflows、文件/文件夹可通过 ListFiles、数据连接可通过 ListConnections、仪表盘可通过 ListDashboards、计算资源可通过 ListComputes、离线接入任务可通过 ListBatchIngestionTasks 获取。</p>
+        :rtype: str
+        """
+        return self._EntityId
+
+    @EntityId.setter
+    def EntityId(self, EntityId):
+        self._EntityId = EntityId
+
+    @property
+    def EntityType(self):
+        r"""<p>实体类型。取值范围可通过 ListEntityTypeMetas 接口查询（返回当前工作空间支持的全部实体类型），常见取值如 WORKFLOW（工作流）、FOLDER（文件夹）、FILE（文件）、DASHBOARD（仪表盘）等。</p><p>传入取值范围外的类型时，接口返回空列表而非报错。</p>
+        :rtype: str
+        """
+        return self._EntityType
+
+    @EntityType.setter
+    def EntityType(self, EntityType):
+        self._EntityType = EntityType
+
+    @property
+    def PageNumber(self):
+        r"""<p>页码，默认1，小于1时按1处理</p>
+        :rtype: int
+        """
+        return self._PageNumber
+
+    @PageNumber.setter
+    def PageNumber(self, PageNumber):
+        self._PageNumber = PageNumber
+
+    @property
+    def PageSize(self):
+        r"""<p>每页数量，默认10，取值范围为 [10,200]，越界时自动收敛到边界值</p>
+        :rtype: int
+        """
+        return self._PageSize
+
+    @PageSize.setter
+    def PageSize(self, PageSize):
+        self._PageSize = PageSize
+
+
+    def _deserialize(self, params):
+        self._WorkspaceId = params.get("WorkspaceId")
+        self._EntityId = params.get("EntityId")
+        self._EntityType = params.get("EntityType")
+        self._PageNumber = params.get("PageNumber")
+        self._PageSize = params.get("PageSize")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ListEntityPermissionsResponse(AbstractModel):
+    r"""ListEntityPermissions返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>查询实体已授权列表返回结果</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.ListEntityPermissionsRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>查询实体已授权列表返回结果</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.ListEntityPermissionsRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = ListEntityPermissionsRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class ListEntityPermissionsRsp(AbstractModel):
+    r"""查询实体已授权列表响应
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Items: 权限授予列表
+        :type Items: list of PermissionGrant
+        :param _PageNumber: 当前页码
+        :type PageNumber: int
+        :param _PageSize: 每页条数
+        :type PageSize: int
+        :param _TotalCount: 总条数
+        :type TotalCount: int
+        :param _TotalPageNumber: 总页数
+        :type TotalPageNumber: int
+        """
+        self._Items = None
+        self._PageNumber = None
+        self._PageSize = None
+        self._TotalCount = None
+        self._TotalPageNumber = None
+
+    @property
+    def Items(self):
+        r"""权限授予列表
+        :rtype: list of PermissionGrant
+        """
+        return self._Items
+
+    @Items.setter
+    def Items(self, Items):
+        self._Items = Items
+
+    @property
+    def PageNumber(self):
+        r"""当前页码
+        :rtype: int
+        """
+        return self._PageNumber
+
+    @PageNumber.setter
+    def PageNumber(self, PageNumber):
+        self._PageNumber = PageNumber
+
+    @property
+    def PageSize(self):
+        r"""每页条数
+        :rtype: int
+        """
+        return self._PageSize
+
+    @PageSize.setter
+    def PageSize(self, PageSize):
+        self._PageSize = PageSize
+
+    @property
+    def TotalCount(self):
+        r"""总条数
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def TotalPageNumber(self):
+        r"""总页数
+        :rtype: int
+        """
+        return self._TotalPageNumber
+
+    @TotalPageNumber.setter
+    def TotalPageNumber(self, TotalPageNumber):
+        self._TotalPageNumber = TotalPageNumber
+
+
+    def _deserialize(self, params):
+        if params.get("Items") is not None:
+            self._Items = []
+            for item in params.get("Items"):
+                obj = PermissionGrant()
+                obj._deserialize(item)
+                self._Items.append(obj)
+        self._PageNumber = params.get("PageNumber")
+        self._PageSize = params.get("PageSize")
+        self._TotalCount = params.get("TotalCount")
+        self._TotalPageNumber = params.get("TotalPageNumber")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ListEntityTypeMetasRequest(AbstractModel):
+    r"""ListEntityTypeMetas请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WorkspaceId: <p>工作空间ID</p>
+        :type WorkspaceId: str
+        :param _SceneType: <p>场景类型</p><p>枚举值：</p><ul><li>0： 未指定（默认，返回空）</li><li>1： 文件系统场景</li><li>2： 最近使用场景</li><li>3： 搜索场景</li><li>4： 收藏场景</li></ul>
+        :type SceneType: int
+        """
+        self._WorkspaceId = None
+        self._SceneType = None
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def SceneType(self):
+        r"""<p>场景类型</p><p>枚举值：</p><ul><li>0： 未指定（默认，返回空）</li><li>1： 文件系统场景</li><li>2： 最近使用场景</li><li>3： 搜索场景</li><li>4： 收藏场景</li></ul>
+        :rtype: int
+        """
+        return self._SceneType
+
+    @SceneType.setter
+    def SceneType(self, SceneType):
+        self._SceneType = SceneType
+
+
+    def _deserialize(self, params):
+        self._WorkspaceId = params.get("WorkspaceId")
+        self._SceneType = params.get("SceneType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ListEntityTypeMetasResponse(AbstractModel):
+    r"""ListEntityTypeMetas返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>查询实体类型元数据返回结果</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.ListEntityTypeMetasRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>查询实体类型元数据返回结果</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.ListEntityTypeMetasRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = ListEntityTypeMetasRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class ListEntityTypeMetasRsp(AbstractModel):
+    r"""查询实体类型元数据列表响应
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Items: 实体类型元数据列表
+        :type Items: list of EntityTypeMeta
+        """
+        self._Items = None
+
+    @property
+    def Items(self):
+        r"""实体类型元数据列表
+        :rtype: list of EntityTypeMeta
+        """
+        return self._Items
+
+    @Items.setter
+    def Items(self, Items):
+        self._Items = Items
+
+
+    def _deserialize(self, params):
+        if params.get("Items") is not None:
+            self._Items = []
+            for item in params.get("Items"):
+                obj = EntityTypeMeta()
+                obj._deserialize(item)
+                self._Items.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ListFeatureTableResp(AbstractModel):
     r"""ListFeatureTableResp返回
 
@@ -18124,6 +23582,781 @@ class ListPartitioning(AbstractModel):
         
 
 
+class ListQueriesRequest(AbstractModel):
+    r"""ListQueries请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WorkspaceId: <p>工作空间ID，必填</p>
+        :type WorkspaceId: str
+        :param _PageNumber: <p>请求的数据页数，默认值为1，取值大于等于1</p>
+        :type PageNumber: int
+        :param _PageSize: <p>每页显示的数据条数，默认值为10，最小值为10，最大值为200</p>
+        :type PageSize: int
+        :param _StartUpdateTime: <p>要查询的起始更新时间戳(毫秒)，可选</p>
+        :type StartUpdateTime: int
+        """
+        self._WorkspaceId = None
+        self._PageNumber = None
+        self._PageSize = None
+        self._StartUpdateTime = None
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID，必填</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def PageNumber(self):
+        r"""<p>请求的数据页数，默认值为1，取值大于等于1</p>
+        :rtype: int
+        """
+        return self._PageNumber
+
+    @PageNumber.setter
+    def PageNumber(self, PageNumber):
+        self._PageNumber = PageNumber
+
+    @property
+    def PageSize(self):
+        r"""<p>每页显示的数据条数，默认值为10，最小值为10，最大值为200</p>
+        :rtype: int
+        """
+        return self._PageSize
+
+    @PageSize.setter
+    def PageSize(self, PageSize):
+        self._PageSize = PageSize
+
+    @property
+    def StartUpdateTime(self):
+        r"""<p>要查询的起始更新时间戳(毫秒)，可选</p>
+        :rtype: int
+        """
+        return self._StartUpdateTime
+
+    @StartUpdateTime.setter
+    def StartUpdateTime(self, StartUpdateTime):
+        self._StartUpdateTime = StartUpdateTime
+
+
+    def _deserialize(self, params):
+        self._WorkspaceId = params.get("WorkspaceId")
+        self._PageNumber = params.get("PageNumber")
+        self._PageSize = params.get("PageSize")
+        self._StartUpdateTime = params.get("StartUpdateTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ListQueriesResponse(AbstractModel):
+    r"""ListQueries返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>获取SQL脚本列表返回结果</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.ListQueriesRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>获取SQL脚本列表返回结果</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.ListQueriesRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = ListQueriesRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class ListQueriesRsp(AbstractModel):
+    r"""获取SQL脚本列表返回结果
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Items: SQL脚本列表
+        :type Items: list of QueryBrief
+        :param _PageNumber: 分页页码
+        :type PageNumber: int
+        :param _PageSize: 分页大小
+        :type PageSize: int
+        :param _TotalCount: 总个数
+        :type TotalCount: str
+        :param _TotalPageNumber: 总分页页码
+        :type TotalPageNumber: str
+        """
+        self._Items = None
+        self._PageNumber = None
+        self._PageSize = None
+        self._TotalCount = None
+        self._TotalPageNumber = None
+
+    @property
+    def Items(self):
+        r"""SQL脚本列表
+        :rtype: list of QueryBrief
+        """
+        return self._Items
+
+    @Items.setter
+    def Items(self, Items):
+        self._Items = Items
+
+    @property
+    def PageNumber(self):
+        r"""分页页码
+        :rtype: int
+        """
+        return self._PageNumber
+
+    @PageNumber.setter
+    def PageNumber(self, PageNumber):
+        self._PageNumber = PageNumber
+
+    @property
+    def PageSize(self):
+        r"""分页大小
+        :rtype: int
+        """
+        return self._PageSize
+
+    @PageSize.setter
+    def PageSize(self, PageSize):
+        self._PageSize = PageSize
+
+    @property
+    def TotalCount(self):
+        r"""总个数
+        :rtype: str
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def TotalPageNumber(self):
+        r"""总分页页码
+        :rtype: str
+        """
+        return self._TotalPageNumber
+
+    @TotalPageNumber.setter
+    def TotalPageNumber(self, TotalPageNumber):
+        self._TotalPageNumber = TotalPageNumber
+
+
+    def _deserialize(self, params):
+        if params.get("Items") is not None:
+            self._Items = []
+            for item in params.get("Items"):
+                obj = QueryBrief()
+                obj._deserialize(item)
+                self._Items.append(obj)
+        self._PageNumber = params.get("PageNumber")
+        self._PageSize = params.get("PageSize")
+        self._TotalCount = params.get("TotalCount")
+        self._TotalPageNumber = params.get("TotalPageNumber")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ListQueryRunsRequest(AbstractModel):
+    r"""ListQueryRuns请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _QueryId: <p>SQL脚本ID，必填。来源：CreateQuery / ListQueries 接口返回的 QueryId</p>
+        :type QueryId: str
+        :param _WorkspaceId: <p>工作空间ID，必填</p>
+        :type WorkspaceId: str
+        :param _EndTime: <p>结束时间戳(毫秒)，可选</p>
+        :type EndTime: int
+        :param _PageNumber: <p>请求的数据页数，默认值为1，取值大于等于1</p>
+        :type PageNumber: int
+        :param _PageSize: <p>每页显示的数据条数，默认值为10，最小值为10，最大值为200</p>
+        :type PageSize: int
+        :param _RunIds: <p>运行记录ID列表，可选（不传返回全部）来源：ListQueryRuns 接口返回的 RunId</p>
+        :type RunIds: list of str
+        :param _StartTime: <p>起始时间戳(毫秒)，可选，默认查询近30天</p>
+        :type StartTime: int
+        :param _VersionId: <p>SQL脚本版本ID，获取指定版本下的运行记录，可选。来源：ListCodeFileVersions 接口返回的 VersionId。不传则读取最新版本</p>
+        :type VersionId: str
+        """
+        self._QueryId = None
+        self._WorkspaceId = None
+        self._EndTime = None
+        self._PageNumber = None
+        self._PageSize = None
+        self._RunIds = None
+        self._StartTime = None
+        self._VersionId = None
+
+    @property
+    def QueryId(self):
+        r"""<p>SQL脚本ID，必填。来源：CreateQuery / ListQueries 接口返回的 QueryId</p>
+        :rtype: str
+        """
+        return self._QueryId
+
+    @QueryId.setter
+    def QueryId(self, QueryId):
+        self._QueryId = QueryId
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID，必填</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def EndTime(self):
+        r"""<p>结束时间戳(毫秒)，可选</p>
+        :rtype: int
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def PageNumber(self):
+        r"""<p>请求的数据页数，默认值为1，取值大于等于1</p>
+        :rtype: int
+        """
+        return self._PageNumber
+
+    @PageNumber.setter
+    def PageNumber(self, PageNumber):
+        self._PageNumber = PageNumber
+
+    @property
+    def PageSize(self):
+        r"""<p>每页显示的数据条数，默认值为10，最小值为10，最大值为200</p>
+        :rtype: int
+        """
+        return self._PageSize
+
+    @PageSize.setter
+    def PageSize(self, PageSize):
+        self._PageSize = PageSize
+
+    @property
+    def RunIds(self):
+        r"""<p>运行记录ID列表，可选（不传返回全部）来源：ListQueryRuns 接口返回的 RunId</p>
+        :rtype: list of str
+        """
+        return self._RunIds
+
+    @RunIds.setter
+    def RunIds(self, RunIds):
+        self._RunIds = RunIds
+
+    @property
+    def StartTime(self):
+        r"""<p>起始时间戳(毫秒)，可选，默认查询近30天</p>
+        :rtype: int
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def VersionId(self):
+        r"""<p>SQL脚本版本ID，获取指定版本下的运行记录，可选。来源：ListCodeFileVersions 接口返回的 VersionId。不传则读取最新版本</p>
+        :rtype: str
+        """
+        return self._VersionId
+
+    @VersionId.setter
+    def VersionId(self, VersionId):
+        self._VersionId = VersionId
+
+
+    def _deserialize(self, params):
+        self._QueryId = params.get("QueryId")
+        self._WorkspaceId = params.get("WorkspaceId")
+        self._EndTime = params.get("EndTime")
+        self._PageNumber = params.get("PageNumber")
+        self._PageSize = params.get("PageSize")
+        self._RunIds = params.get("RunIds")
+        self._StartTime = params.get("StartTime")
+        self._VersionId = params.get("VersionId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ListQueryRunsResponse(AbstractModel):
+    r"""ListQueryRuns返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>获取SQL脚本运行记录列表返回结果</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.ListQueryRunsRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>获取SQL脚本运行记录列表返回结果</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.ListQueryRunsRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = ListQueryRunsRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class ListQueryRunsRsp(AbstractModel):
+    r"""获取SQL脚本运行记录列表返回结果
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Items: 运行记录列表
+        :type Items: list of QueryRun
+        :param _PageNumber: 分页页码
+        :type PageNumber: int
+        :param _PageSize: 分页大小
+        :type PageSize: int
+        :param _TotalCount: 总个数
+        :type TotalCount: str
+        :param _TotalPageNumber: 总分页页码
+        :type TotalPageNumber: str
+        """
+        self._Items = None
+        self._PageNumber = None
+        self._PageSize = None
+        self._TotalCount = None
+        self._TotalPageNumber = None
+
+    @property
+    def Items(self):
+        r"""运行记录列表
+        :rtype: list of QueryRun
+        """
+        return self._Items
+
+    @Items.setter
+    def Items(self, Items):
+        self._Items = Items
+
+    @property
+    def PageNumber(self):
+        r"""分页页码
+        :rtype: int
+        """
+        return self._PageNumber
+
+    @PageNumber.setter
+    def PageNumber(self, PageNumber):
+        self._PageNumber = PageNumber
+
+    @property
+    def PageSize(self):
+        r"""分页大小
+        :rtype: int
+        """
+        return self._PageSize
+
+    @PageSize.setter
+    def PageSize(self, PageSize):
+        self._PageSize = PageSize
+
+    @property
+    def TotalCount(self):
+        r"""总个数
+        :rtype: str
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def TotalPageNumber(self):
+        r"""总分页页码
+        :rtype: str
+        """
+        return self._TotalPageNumber
+
+    @TotalPageNumber.setter
+    def TotalPageNumber(self, TotalPageNumber):
+        self._TotalPageNumber = TotalPageNumber
+
+
+    def _deserialize(self, params):
+        if params.get("Items") is not None:
+            self._Items = []
+            for item in params.get("Items"):
+                obj = QueryRun()
+                obj._deserialize(item)
+                self._Items.append(obj)
+        self._PageNumber = params.get("PageNumber")
+        self._PageSize = params.get("PageSize")
+        self._TotalCount = params.get("TotalCount")
+        self._TotalPageNumber = params.get("TotalPageNumber")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ListReleasedQueriesRequest(AbstractModel):
+    r"""ListReleasedQueries请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WorkspaceId: <p>工作空间ID，必填</p>
+        :type WorkspaceId: str
+        :param _PageNumber: <p>请求的数据页数，默认值为1，取值大于等于1</p>
+        :type PageNumber: int
+        :param _PageSize: <p>每页显示的数据条数，默认值为10，最小值为10，最大值为200</p>
+        :type PageSize: int
+        :param _QueryName: <p>SQL脚本名称，模糊搜索，可选</p>
+        :type QueryName: str
+        """
+        self._WorkspaceId = None
+        self._PageNumber = None
+        self._PageSize = None
+        self._QueryName = None
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID，必填</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def PageNumber(self):
+        r"""<p>请求的数据页数，默认值为1，取值大于等于1</p>
+        :rtype: int
+        """
+        return self._PageNumber
+
+    @PageNumber.setter
+    def PageNumber(self, PageNumber):
+        self._PageNumber = PageNumber
+
+    @property
+    def PageSize(self):
+        r"""<p>每页显示的数据条数，默认值为10，最小值为10，最大值为200</p>
+        :rtype: int
+        """
+        return self._PageSize
+
+    @PageSize.setter
+    def PageSize(self, PageSize):
+        self._PageSize = PageSize
+
+    @property
+    def QueryName(self):
+        r"""<p>SQL脚本名称，模糊搜索，可选</p>
+        :rtype: str
+        """
+        return self._QueryName
+
+    @QueryName.setter
+    def QueryName(self, QueryName):
+        self._QueryName = QueryName
+
+
+    def _deserialize(self, params):
+        self._WorkspaceId = params.get("WorkspaceId")
+        self._PageNumber = params.get("PageNumber")
+        self._PageSize = params.get("PageSize")
+        self._QueryName = params.get("QueryName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ListReleasedQueriesResponse(AbstractModel):
+    r"""ListReleasedQueries返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>获取已发布SQL脚本列表返回结果</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.ListReleasedQueriesRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>获取已发布SQL脚本列表返回结果</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.ListReleasedQueriesRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = ListReleasedQueriesRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class ListReleasedQueriesRsp(AbstractModel):
+    r"""获取已发布SQL脚本列表返回结果
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Items: 已发布SQL脚本列表
+        :type Items: list of ReleasedQuery
+        :param _PageNumber: 分页页码
+        :type PageNumber: int
+        :param _PageSize: 分页大小
+        :type PageSize: int
+        :param _TotalCount: 总个数
+        :type TotalCount: str
+        :param _TotalPageNumber: 总分页页码
+        :type TotalPageNumber: str
+        """
+        self._Items = None
+        self._PageNumber = None
+        self._PageSize = None
+        self._TotalCount = None
+        self._TotalPageNumber = None
+
+    @property
+    def Items(self):
+        r"""已发布SQL脚本列表
+        :rtype: list of ReleasedQuery
+        """
+        return self._Items
+
+    @Items.setter
+    def Items(self, Items):
+        self._Items = Items
+
+    @property
+    def PageNumber(self):
+        r"""分页页码
+        :rtype: int
+        """
+        return self._PageNumber
+
+    @PageNumber.setter
+    def PageNumber(self, PageNumber):
+        self._PageNumber = PageNumber
+
+    @property
+    def PageSize(self):
+        r"""分页大小
+        :rtype: int
+        """
+        return self._PageSize
+
+    @PageSize.setter
+    def PageSize(self, PageSize):
+        self._PageSize = PageSize
+
+    @property
+    def TotalCount(self):
+        r"""总个数
+        :rtype: str
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def TotalPageNumber(self):
+        r"""总分页页码
+        :rtype: str
+        """
+        return self._TotalPageNumber
+
+    @TotalPageNumber.setter
+    def TotalPageNumber(self, TotalPageNumber):
+        self._TotalPageNumber = TotalPageNumber
+
+
+    def _deserialize(self, params):
+        if params.get("Items") is not None:
+            self._Items = []
+            for item in params.get("Items"):
+                obj = ReleasedQuery()
+                obj._deserialize(item)
+                self._Items.append(obj)
+        self._PageNumber = params.get("PageNumber")
+        self._PageSize = params.get("PageSize")
+        self._TotalCount = params.get("TotalCount")
+        self._TotalPageNumber = params.get("TotalPageNumber")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ListScheduledTaskLogsRequest(AbstractModel):
+    r"""ListScheduledTaskLogs请求参数结构体
+
+    """
+
+
+class ListScheduledTaskLogsResponse(AbstractModel):
+    r"""ListScheduledTaskLogs返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class ListScheduledTasksRequest(AbstractModel):
     r"""ListScheduledTasks请求参数结构体
 
@@ -19227,6 +25460,383 @@ class ListTablesRsp(AbstractModel):
                 obj._deserialize(item)
                 self._Items.append(obj)
         self._NextPageToken = params.get("NextPageToken")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ListTagsRequest(AbstractModel):
+    r"""ListTags请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WorkspaceId: <p>工作空间ID（必填）</p>
+        :type WorkspaceId: str
+        :param _TagIds: <p>标签ID列表（可选，精确过滤，多个ID用数组传入）</p><p>来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]</p>
+        :type TagIds: list of str
+        :param _TagNames: <p>标签名称列表（可选，精确查询，多个名称用数组传入；KeyWord 优先级更高）</p>
+        :type TagNames: list of str
+        :param _Control: <p>管控状态过滤（可选，不传则不过滤）</p><p>枚举值：</p><ul><li>1：UNCONTROLLED：未管控</li><li>2：SYSTEM_CONTROLLED：系统定义已管控</li><li>3：CUSTOMER_CONTROLLED：用户自定义已管控</li></ul>
+        :type Control: int
+        :param _Types: <p>标签类型列表（可选，多选，不传默认查询类型1和2）</p><p>枚举值：</p><ul><li>1：GOVERNANCE_LABEL：治理标签</li><li>2：CUSTOM_LABEL：自定义标签</li><li>3：PROPERTY_LABEL：属性标签</li><li>4：DESENSITIZATION_LABEL：脱敏标签</li></ul>
+        :type Types: list of int
+        :param _KeyWord: <p>关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
+        :type KeyWord: str
+        :param _OrderBy: <p>排序方式列表（可选），不传默认按 ID 降序；每项格式为 "字段名 方向"</p><p>支持字段：</p><ul><li>CreateTime：创建时间</li><li>Id：标签ID</li></ul><p>支持方向：asc（升序）、desc（降序），不区分大小写</p><p>⚠️ 字段名或方向非法时返回参数错误</p>
+        :type OrderBy: list of str
+        :param _SourceTypes: <p>来源类型筛选（可选，不传不过滤）</p><p>枚举值：</p><ul><li>1：系统标签（由系统初始化注入）</li><li>2：自定义标签（用户创建）</li></ul>
+        :type SourceTypes: list of int
+        :param _SecurityTypes: <p>安全规范筛选（可选，仅对 Type=4 脱敏标签有效，不传不过滤，大小写敏感）</p><p>枚举值：</p><ul><li>PII：个人身份信息</li><li>GDPR：欧盟通用数据保护条例</li><li>HIPAA：美国健康保险可携性和责任法案</li><li>PCI-DSS：支付卡行业数据安全标准</li><li>CCPA：加州消费者隐私法案</li><li>PDPA：个人数据保护法</li></ul>
+        :type SecurityTypes: list of str
+        :param _PolicyBindStatus: <p>策略关联状态筛选（可选，仅对 Type=4 脱敏标签有效）</p><p>枚举值：</p><ul><li>0：不过滤（默认）</li><li>1：已关联脱敏策略</li><li>2：未关联脱敏策略</li></ul>
+        :type PolicyBindStatus: int
+        :param _Shared: <p>是否查询租户共享标签（可选）：true-跨工作空间共享标签，false-当前工作空间标签</p>
+        :type Shared: bool
+        :param _PageNumber: <p>页码（可选），从1开始，默认为1</p>
+        :type PageNumber: int
+        :param _PageSize: <p>每页返回数量（可选），默认10，最小10，最大200</p>
+        :type PageSize: int
+        """
+        self._WorkspaceId = None
+        self._TagIds = None
+        self._TagNames = None
+        self._Control = None
+        self._Types = None
+        self._KeyWord = None
+        self._OrderBy = None
+        self._SourceTypes = None
+        self._SecurityTypes = None
+        self._PolicyBindStatus = None
+        self._Shared = None
+        self._PageNumber = None
+        self._PageSize = None
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID（必填）</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def TagIds(self):
+        r"""<p>标签ID列表（可选，精确过滤，多个ID用数组传入）</p><p>来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]</p>
+        :rtype: list of str
+        """
+        return self._TagIds
+
+    @TagIds.setter
+    def TagIds(self, TagIds):
+        self._TagIds = TagIds
+
+    @property
+    def TagNames(self):
+        r"""<p>标签名称列表（可选，精确查询，多个名称用数组传入；KeyWord 优先级更高）</p>
+        :rtype: list of str
+        """
+        return self._TagNames
+
+    @TagNames.setter
+    def TagNames(self, TagNames):
+        self._TagNames = TagNames
+
+    @property
+    def Control(self):
+        r"""<p>管控状态过滤（可选，不传则不过滤）</p><p>枚举值：</p><ul><li>1：UNCONTROLLED：未管控</li><li>2：SYSTEM_CONTROLLED：系统定义已管控</li><li>3：CUSTOMER_CONTROLLED：用户自定义已管控</li></ul>
+        :rtype: int
+        """
+        return self._Control
+
+    @Control.setter
+    def Control(self, Control):
+        self._Control = Control
+
+    @property
+    def Types(self):
+        r"""<p>标签类型列表（可选，多选，不传默认查询类型1和2）</p><p>枚举值：</p><ul><li>1：GOVERNANCE_LABEL：治理标签</li><li>2：CUSTOM_LABEL：自定义标签</li><li>3：PROPERTY_LABEL：属性标签</li><li>4：DESENSITIZATION_LABEL：脱敏标签</li></ul>
+        :rtype: list of int
+        """
+        return self._Types
+
+    @Types.setter
+    def Types(self, Types):
+        self._Types = Types
+
+    @property
+    def KeyWord(self):
+        r"""<p>关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
+        :rtype: str
+        """
+        return self._KeyWord
+
+    @KeyWord.setter
+    def KeyWord(self, KeyWord):
+        self._KeyWord = KeyWord
+
+    @property
+    def OrderBy(self):
+        r"""<p>排序方式列表（可选），不传默认按 ID 降序；每项格式为 "字段名 方向"</p><p>支持字段：</p><ul><li>CreateTime：创建时间</li><li>Id：标签ID</li></ul><p>支持方向：asc（升序）、desc（降序），不区分大小写</p><p>⚠️ 字段名或方向非法时返回参数错误</p>
+        :rtype: list of str
+        """
+        return self._OrderBy
+
+    @OrderBy.setter
+    def OrderBy(self, OrderBy):
+        self._OrderBy = OrderBy
+
+    @property
+    def SourceTypes(self):
+        r"""<p>来源类型筛选（可选，不传不过滤）</p><p>枚举值：</p><ul><li>1：系统标签（由系统初始化注入）</li><li>2：自定义标签（用户创建）</li></ul>
+        :rtype: list of int
+        """
+        return self._SourceTypes
+
+    @SourceTypes.setter
+    def SourceTypes(self, SourceTypes):
+        self._SourceTypes = SourceTypes
+
+    @property
+    def SecurityTypes(self):
+        r"""<p>安全规范筛选（可选，仅对 Type=4 脱敏标签有效，不传不过滤，大小写敏感）</p><p>枚举值：</p><ul><li>PII：个人身份信息</li><li>GDPR：欧盟通用数据保护条例</li><li>HIPAA：美国健康保险可携性和责任法案</li><li>PCI-DSS：支付卡行业数据安全标准</li><li>CCPA：加州消费者隐私法案</li><li>PDPA：个人数据保护法</li></ul>
+        :rtype: list of str
+        """
+        return self._SecurityTypes
+
+    @SecurityTypes.setter
+    def SecurityTypes(self, SecurityTypes):
+        self._SecurityTypes = SecurityTypes
+
+    @property
+    def PolicyBindStatus(self):
+        r"""<p>策略关联状态筛选（可选，仅对 Type=4 脱敏标签有效）</p><p>枚举值：</p><ul><li>0：不过滤（默认）</li><li>1：已关联脱敏策略</li><li>2：未关联脱敏策略</li></ul>
+        :rtype: int
+        """
+        return self._PolicyBindStatus
+
+    @PolicyBindStatus.setter
+    def PolicyBindStatus(self, PolicyBindStatus):
+        self._PolicyBindStatus = PolicyBindStatus
+
+    @property
+    def Shared(self):
+        r"""<p>是否查询租户共享标签（可选）：true-跨工作空间共享标签，false-当前工作空间标签</p>
+        :rtype: bool
+        """
+        return self._Shared
+
+    @Shared.setter
+    def Shared(self, Shared):
+        self._Shared = Shared
+
+    @property
+    def PageNumber(self):
+        r"""<p>页码（可选），从1开始，默认为1</p>
+        :rtype: int
+        """
+        return self._PageNumber
+
+    @PageNumber.setter
+    def PageNumber(self, PageNumber):
+        self._PageNumber = PageNumber
+
+    @property
+    def PageSize(self):
+        r"""<p>每页返回数量（可选），默认10，最小10，最大200</p>
+        :rtype: int
+        """
+        return self._PageSize
+
+    @PageSize.setter
+    def PageSize(self, PageSize):
+        self._PageSize = PageSize
+
+
+    def _deserialize(self, params):
+        self._WorkspaceId = params.get("WorkspaceId")
+        self._TagIds = params.get("TagIds")
+        self._TagNames = params.get("TagNames")
+        self._Control = params.get("Control")
+        self._Types = params.get("Types")
+        self._KeyWord = params.get("KeyWord")
+        self._OrderBy = params.get("OrderBy")
+        self._SourceTypes = params.get("SourceTypes")
+        self._SecurityTypes = params.get("SecurityTypes")
+        self._PolicyBindStatus = params.get("PolicyBindStatus")
+        self._Shared = params.get("Shared")
+        self._PageNumber = params.get("PageNumber")
+        self._PageSize = params.get("PageSize")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ListTagsResponse(AbstractModel):
+    r"""ListTags返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>返回结果</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.ListTagsRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>返回结果</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.ListTagsRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = ListTagsRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class ListTagsRsp(AbstractModel):
+    r"""查询标签列表响应
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Message: 响应消息
+        :type Message: str
+        :param _Items: 标签列表
+        :type Items: list of TagItem
+        :param _TotalCount: 满足查询条件的数据总条数
+        :type TotalCount: int
+        :param _PageNumber: 当前请求的数据页数
+        :type PageNumber: int
+        :param _PageSize: 当前请求的数据页条数
+        :type PageSize: int
+        :param _TotalPageNumber: 满足查询条件的数据总页数
+        :type TotalPageNumber: int
+        """
+        self._Message = None
+        self._Items = None
+        self._TotalCount = None
+        self._PageNumber = None
+        self._PageSize = None
+        self._TotalPageNumber = None
+
+    @property
+    def Message(self):
+        r"""响应消息
+        :rtype: str
+        """
+        return self._Message
+
+    @Message.setter
+    def Message(self, Message):
+        self._Message = Message
+
+    @property
+    def Items(self):
+        r"""标签列表
+        :rtype: list of TagItem
+        """
+        return self._Items
+
+    @Items.setter
+    def Items(self, Items):
+        self._Items = Items
+
+    @property
+    def TotalCount(self):
+        r"""满足查询条件的数据总条数
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def PageNumber(self):
+        r"""当前请求的数据页数
+        :rtype: int
+        """
+        return self._PageNumber
+
+    @PageNumber.setter
+    def PageNumber(self, PageNumber):
+        self._PageNumber = PageNumber
+
+    @property
+    def PageSize(self):
+        r"""当前请求的数据页条数
+        :rtype: int
+        """
+        return self._PageSize
+
+    @PageSize.setter
+    def PageSize(self, PageSize):
+        self._PageSize = PageSize
+
+    @property
+    def TotalPageNumber(self):
+        r"""满足查询条件的数据总页数
+        :rtype: int
+        """
+        return self._TotalPageNumber
+
+    @TotalPageNumber.setter
+    def TotalPageNumber(self, TotalPageNumber):
+        self._TotalPageNumber = TotalPageNumber
+
+
+    def _deserialize(self, params):
+        self._Message = params.get("Message")
+        if params.get("Items") is not None:
+            self._Items = []
+            for item in params.get("Items"):
+                obj = TagItem()
+                obj._deserialize(item)
+                self._Items.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        self._PageNumber = params.get("PageNumber")
+        self._PageSize = params.get("PageSize")
+        self._TotalPageNumber = params.get("TotalPageNumber")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -22644,6 +29254,195 @@ class LocationUpdate(AbstractModel):
         
 
 
+class MetaCollectTriggerConfig(AbstractModel):
+    r"""元数据采集调度配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CycleType: <p>周期类型，必填。取值：</p><ul><li>ONE_TIME_CYCLE：一次性（不周期触发，创建时立即运行一次，CrontabExpression 不填）</li><li>HOUR_CYCLE：每小时，CrontabExpression 形如 0 30 * * * ?</li><li>DAY_CYCLE：每天，CrontabExpression 形如 0 0 2 * * ?</li><li>WEEK_CYCLE：每周，CrontabExpression 形如 0 0 2 ? * MON,THU</li><li>MONTH_CYCLE：每月，CrontabExpression 形如 0 0 2 1,15,L * ?</li></ul><p>不支持分钟级、年级周期；最小触发间隔 1 小时</p>
+        :type CycleType: str
+        :param _ConfigMode: <p>配置方式，选填。仅支持 COMMON（常规，按 CycleType 配置周期），不填默认 COMMON</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ConfigMode: str
+        :param _CrontabExpression: <p>Cron 表达式（Quartz 6 段：秒 分 时 日 月 周），CycleType 非 ONE_TIME_CYCLE 时必填；须与 CycleType 及 Minute / Hour / WeekDays / MonthDays 明细一致</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CrontabExpression: str
+        :param _SchedulerTimeZone: <p>调度时区（IANA 时区名），选填，如 Asia/Shanghai、UTC；不填默认 Asia/Shanghai</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SchedulerTimeZone: str
+        :param _StartTime: <p>调度生效起始时间（毫秒时间戳），选填，0 表示不限</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type StartTime: str
+        :param _EndTime: <p>调度生效截止时间（毫秒时间戳），选填，0 表示不限；非 0 时必须大于 StartTime</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EndTime: str
+        :param _Minute: <p>周期明细-分钟（0~59），选填；HOUR_CYCLE 时用于前端回显，须与 CrontabExpression 分钟位一致</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Minute: int
+        :param _Hour: <p>周期明细-小时（0~23），选填；DAY_CYCLE / WEEK_CYCLE / MONTH_CYCLE 时用于前端回显，须与 CrontabExpression 小时位一致</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Hour: int
+        :param _WeekDays: <p>周期明细-星期，选填；WEEK_CYCLE 时用于前端回显。取值 1~7（1=周一 … 7=周日），须与 CrontabExpression 星期位一致</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type WeekDays: list of int
+        :param _MonthDays: <p>周期明细-日期，选填；MONTH_CYCLE 时用于前端回显。取值 1~31，-1 表示月末（Cron 中的 L），须与 CrontabExpression 日期位一致</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MonthDays: list of int
+        """
+        self._CycleType = None
+        self._ConfigMode = None
+        self._CrontabExpression = None
+        self._SchedulerTimeZone = None
+        self._StartTime = None
+        self._EndTime = None
+        self._Minute = None
+        self._Hour = None
+        self._WeekDays = None
+        self._MonthDays = None
+
+    @property
+    def CycleType(self):
+        r"""<p>周期类型，必填。取值：</p><ul><li>ONE_TIME_CYCLE：一次性（不周期触发，创建时立即运行一次，CrontabExpression 不填）</li><li>HOUR_CYCLE：每小时，CrontabExpression 形如 0 30 * * * ?</li><li>DAY_CYCLE：每天，CrontabExpression 形如 0 0 2 * * ?</li><li>WEEK_CYCLE：每周，CrontabExpression 形如 0 0 2 ? * MON,THU</li><li>MONTH_CYCLE：每月，CrontabExpression 形如 0 0 2 1,15,L * ?</li></ul><p>不支持分钟级、年级周期；最小触发间隔 1 小时</p>
+        :rtype: str
+        """
+        return self._CycleType
+
+    @CycleType.setter
+    def CycleType(self, CycleType):
+        self._CycleType = CycleType
+
+    @property
+    def ConfigMode(self):
+        r"""<p>配置方式，选填。仅支持 COMMON（常规，按 CycleType 配置周期），不填默认 COMMON</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ConfigMode
+
+    @ConfigMode.setter
+    def ConfigMode(self, ConfigMode):
+        self._ConfigMode = ConfigMode
+
+    @property
+    def CrontabExpression(self):
+        r"""<p>Cron 表达式（Quartz 6 段：秒 分 时 日 月 周），CycleType 非 ONE_TIME_CYCLE 时必填；须与 CycleType 及 Minute / Hour / WeekDays / MonthDays 明细一致</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CrontabExpression
+
+    @CrontabExpression.setter
+    def CrontabExpression(self, CrontabExpression):
+        self._CrontabExpression = CrontabExpression
+
+    @property
+    def SchedulerTimeZone(self):
+        r"""<p>调度时区（IANA 时区名），选填，如 Asia/Shanghai、UTC；不填默认 Asia/Shanghai</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SchedulerTimeZone
+
+    @SchedulerTimeZone.setter
+    def SchedulerTimeZone(self, SchedulerTimeZone):
+        self._SchedulerTimeZone = SchedulerTimeZone
+
+    @property
+    def StartTime(self):
+        r"""<p>调度生效起始时间（毫秒时间戳），选填，0 表示不限</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>调度生效截止时间（毫秒时间戳），选填，0 表示不限；非 0 时必须大于 StartTime</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def Minute(self):
+        r"""<p>周期明细-分钟（0~59），选填；HOUR_CYCLE 时用于前端回显，须与 CrontabExpression 分钟位一致</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Minute
+
+    @Minute.setter
+    def Minute(self, Minute):
+        self._Minute = Minute
+
+    @property
+    def Hour(self):
+        r"""<p>周期明细-小时（0~23），选填；DAY_CYCLE / WEEK_CYCLE / MONTH_CYCLE 时用于前端回显，须与 CrontabExpression 小时位一致</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Hour
+
+    @Hour.setter
+    def Hour(self, Hour):
+        self._Hour = Hour
+
+    @property
+    def WeekDays(self):
+        r"""<p>周期明细-星期，选填；WEEK_CYCLE 时用于前端回显。取值 1~7（1=周一 … 7=周日），须与 CrontabExpression 星期位一致</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of int
+        """
+        return self._WeekDays
+
+    @WeekDays.setter
+    def WeekDays(self, WeekDays):
+        self._WeekDays = WeekDays
+
+    @property
+    def MonthDays(self):
+        r"""<p>周期明细-日期，选填；MONTH_CYCLE 时用于前端回显。取值 1~31，-1 表示月末（Cron 中的 L），须与 CrontabExpression 日期位一致</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of int
+        """
+        return self._MonthDays
+
+    @MonthDays.setter
+    def MonthDays(self, MonthDays):
+        self._MonthDays = MonthDays
+
+
+    def _deserialize(self, params):
+        self._CycleType = params.get("CycleType")
+        self._ConfigMode = params.get("ConfigMode")
+        self._CrontabExpression = params.get("CrontabExpression")
+        self._SchedulerTimeZone = params.get("SchedulerTimeZone")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._Minute = params.get("Minute")
+        self._Hour = params.get("Hour")
+        self._WeekDays = params.get("WeekDays")
+        self._MonthDays = params.get("MonthDays")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class MetaOwner(AbstractModel):
     r"""元数据责任人信息数据结构
 
@@ -23962,6 +30761,281 @@ class PermissionDetail(AbstractModel):
         
 
 
+class PermissionFailItem(AbstractModel):
+    r"""权限操作失败项（对齐 platform_business.FailItem{UserEntityPermission + FailReason}）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Grant: 失败的授权项
+        :type Grant: :class:`tencentcloud.databuddy.v20260715.models.PermissionGrantItem`
+        :param _FailReason: 失败原因
+        :type FailReason: str
+        """
+        self._Grant = None
+        self._FailReason = None
+
+    @property
+    def Grant(self):
+        r"""失败的授权项
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.PermissionGrantItem`
+        """
+        return self._Grant
+
+    @Grant.setter
+    def Grant(self, Grant):
+        self._Grant = Grant
+
+    @property
+    def FailReason(self):
+        r"""失败原因
+        :rtype: str
+        """
+        return self._FailReason
+
+    @FailReason.setter
+    def FailReason(self, FailReason):
+        self._FailReason = FailReason
+
+
+    def _deserialize(self, params):
+        if params.get("Grant") is not None:
+            self._Grant = PermissionGrantItem()
+            self._Grant._deserialize(params.get("Grant"))
+        self._FailReason = params.get("FailReason")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PermissionGrant(AbstractModel):
+    r"""PermissionGrant 权限授予（OpenAPI 规范字段），对齐 OpenAPI 权限 Grant 标准化格式
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _PrincipalUin: 用户UIN或用户组ID
+        :type PrincipalUin: str
+        :param _PrincipalType: 参考 web_standard_enum.proto -> PrincipalType（User / Group / Owner）
+        :type PrincipalType: str
+        :param _PrincipalName: 用户名或用户组名
+        :type PrincipalName: str
+        :param _Permission: 参考 web_standard_enum.proto -> PermissionType（MANAGE / EDIT / RUN / VIEW / USE）
+        :type Permission: str
+        :param _IsInherit: 是否继承自父级
+        :type IsInherit: bool
+        :param _IsOwner: 是否是实体拥有者
+        :type IsOwner: bool
+        :param _IsAdmin: 是否是系统管理员
+        :type IsAdmin: bool
+        """
+        self._PrincipalUin = None
+        self._PrincipalType = None
+        self._PrincipalName = None
+        self._Permission = None
+        self._IsInherit = None
+        self._IsOwner = None
+        self._IsAdmin = None
+
+    @property
+    def PrincipalUin(self):
+        r"""用户UIN或用户组ID
+        :rtype: str
+        """
+        return self._PrincipalUin
+
+    @PrincipalUin.setter
+    def PrincipalUin(self, PrincipalUin):
+        self._PrincipalUin = PrincipalUin
+
+    @property
+    def PrincipalType(self):
+        r"""参考 web_standard_enum.proto -> PrincipalType（User / Group / Owner）
+        :rtype: str
+        """
+        return self._PrincipalType
+
+    @PrincipalType.setter
+    def PrincipalType(self, PrincipalType):
+        self._PrincipalType = PrincipalType
+
+    @property
+    def PrincipalName(self):
+        r"""用户名或用户组名
+        :rtype: str
+        """
+        return self._PrincipalName
+
+    @PrincipalName.setter
+    def PrincipalName(self, PrincipalName):
+        self._PrincipalName = PrincipalName
+
+    @property
+    def Permission(self):
+        r"""参考 web_standard_enum.proto -> PermissionType（MANAGE / EDIT / RUN / VIEW / USE）
+        :rtype: str
+        """
+        return self._Permission
+
+    @Permission.setter
+    def Permission(self, Permission):
+        self._Permission = Permission
+
+    @property
+    def IsInherit(self):
+        r"""是否继承自父级
+        :rtype: bool
+        """
+        return self._IsInherit
+
+    @IsInherit.setter
+    def IsInherit(self, IsInherit):
+        self._IsInherit = IsInherit
+
+    @property
+    def IsOwner(self):
+        r"""是否是实体拥有者
+        :rtype: bool
+        """
+        return self._IsOwner
+
+    @IsOwner.setter
+    def IsOwner(self, IsOwner):
+        self._IsOwner = IsOwner
+
+    @property
+    def IsAdmin(self):
+        r"""是否是系统管理员
+        :rtype: bool
+        """
+        return self._IsAdmin
+
+    @IsAdmin.setter
+    def IsAdmin(self, IsAdmin):
+        self._IsAdmin = IsAdmin
+
+
+    def _deserialize(self, params):
+        self._PrincipalUin = params.get("PrincipalUin")
+        self._PrincipalType = params.get("PrincipalType")
+        self._PrincipalName = params.get("PrincipalName")
+        self._Permission = params.get("Permission")
+        self._IsInherit = params.get("IsInherit")
+        self._IsOwner = params.get("IsOwner")
+        self._IsAdmin = params.get("IsAdmin")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PermissionGrantItem(AbstractModel):
+    r"""权限授予项（对齐 platform_business.UserEntityPermission{Subject + Entity + Permission}）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _PrincipalUin: 必填，用户UIN或用户组ID，max_len=64
+        :type PrincipalUin: str
+        :param _PrincipalType: 必填，参考 web_standard_enum.proto -> PrincipalType（User / Group / Owner）
+        :type PrincipalType: str
+        :param _EntityId: 必填，实体ID，max_len=128
+        :type EntityId: str
+        :param _EntityType: 必填，实体类型，参考 ListEntityTypeMetas 返回值为准
+        :type EntityType: str
+        :param _Permission: 必填，参考 web_standard_enum.proto -> PermissionType（MANAGE / EDIT / RUN / VIEW / USE）
+        :type Permission: str
+        """
+        self._PrincipalUin = None
+        self._PrincipalType = None
+        self._EntityId = None
+        self._EntityType = None
+        self._Permission = None
+
+    @property
+    def PrincipalUin(self):
+        r"""必填，用户UIN或用户组ID，max_len=64
+        :rtype: str
+        """
+        return self._PrincipalUin
+
+    @PrincipalUin.setter
+    def PrincipalUin(self, PrincipalUin):
+        self._PrincipalUin = PrincipalUin
+
+    @property
+    def PrincipalType(self):
+        r"""必填，参考 web_standard_enum.proto -> PrincipalType（User / Group / Owner）
+        :rtype: str
+        """
+        return self._PrincipalType
+
+    @PrincipalType.setter
+    def PrincipalType(self, PrincipalType):
+        self._PrincipalType = PrincipalType
+
+    @property
+    def EntityId(self):
+        r"""必填，实体ID，max_len=128
+        :rtype: str
+        """
+        return self._EntityId
+
+    @EntityId.setter
+    def EntityId(self, EntityId):
+        self._EntityId = EntityId
+
+    @property
+    def EntityType(self):
+        r"""必填，实体类型，参考 ListEntityTypeMetas 返回值为准
+        :rtype: str
+        """
+        return self._EntityType
+
+    @EntityType.setter
+    def EntityType(self, EntityType):
+        self._EntityType = EntityType
+
+    @property
+    def Permission(self):
+        r"""必填，参考 web_standard_enum.proto -> PermissionType（MANAGE / EDIT / RUN / VIEW / USE）
+        :rtype: str
+        """
+        return self._Permission
+
+    @Permission.setter
+    def Permission(self, Permission):
+        self._Permission = Permission
+
+
+    def _deserialize(self, params):
+        self._PrincipalUin = params.get("PrincipalUin")
+        self._PrincipalType = params.get("PrincipalType")
+        self._EntityId = params.get("EntityId")
+        self._EntityType = params.get("EntityType")
+        self._Permission = params.get("Permission")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class PlatformStatusRsp(AbstractModel):
     r"""通用bool返回
 
@@ -23990,6 +31064,1117 @@ class PlatformStatusRsp(AbstractModel):
 
     def _deserialize(self, params):
         self._Status = params.get("Status")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PublishQueryRequest(AbstractModel):
+    r"""PublishQuery请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _QueryId: <p>SQL脚本ID，必填。来源：CreateQuery / ListQueries 接口返回的 QueryId</p>
+        :type QueryId: str
+        :param _WorkspaceId: <p>工作空间ID，必填</p>
+        :type WorkspaceId: str
+        :param _QueryConfig: <p>SQL脚本配置，可选</p>
+        :type QueryConfig: :class:`tencentcloud.databuddy.v20260715.models.QueryConfig`
+        :param _Storage: <p>SQL脚本存储信息（含脚本内容），可选</p>
+        :type Storage: :class:`tencentcloud.databuddy.v20260715.models.QueryStorage`
+        """
+        self._QueryId = None
+        self._WorkspaceId = None
+        self._QueryConfig = None
+        self._Storage = None
+
+    @property
+    def QueryId(self):
+        r"""<p>SQL脚本ID，必填。来源：CreateQuery / ListQueries 接口返回的 QueryId</p>
+        :rtype: str
+        """
+        return self._QueryId
+
+    @QueryId.setter
+    def QueryId(self, QueryId):
+        self._QueryId = QueryId
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID，必填</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def QueryConfig(self):
+        r"""<p>SQL脚本配置，可选</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.QueryConfig`
+        """
+        return self._QueryConfig
+
+    @QueryConfig.setter
+    def QueryConfig(self, QueryConfig):
+        self._QueryConfig = QueryConfig
+
+    @property
+    def Storage(self):
+        r"""<p>SQL脚本存储信息（含脚本内容），可选</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.QueryStorage`
+        """
+        return self._Storage
+
+    @Storage.setter
+    def Storage(self, Storage):
+        self._Storage = Storage
+
+
+    def _deserialize(self, params):
+        self._QueryId = params.get("QueryId")
+        self._WorkspaceId = params.get("WorkspaceId")
+        if params.get("QueryConfig") is not None:
+            self._QueryConfig = QueryConfig()
+            self._QueryConfig._deserialize(params.get("QueryConfig"))
+        if params.get("Storage") is not None:
+            self._Storage = QueryStorage()
+            self._Storage._deserialize(params.get("Storage"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PublishQueryResponse(AbstractModel):
+    r"""PublishQuery返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>发布SQL脚本返回</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.PublishQueryRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>发布SQL脚本返回</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.PublishQueryRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = PublishQueryRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class PublishQueryRsp(AbstractModel):
+    r"""发布SQL脚本返回
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Status: 发布结果：true(成功) 或 false(失败)
+        :type Status: bool
+        """
+        self._Status = None
+
+    @property
+    def Status(self):
+        r"""发布结果：true(成功) 或 false(失败)
+        :rtype: bool
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+
+    def _deserialize(self, params):
+        self._Status = params.get("Status")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class QueryBrief(AbstractModel):
+    r"""SQL脚本简要信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _QueryId: SQL脚本ID
+        :type QueryId: str
+        :param _UpdateTime: 更新时间戳(毫秒)
+        :type UpdateTime: str
+        """
+        self._QueryId = None
+        self._UpdateTime = None
+
+    @property
+    def QueryId(self):
+        r"""SQL脚本ID
+        :rtype: str
+        """
+        return self._QueryId
+
+    @QueryId.setter
+    def QueryId(self, QueryId):
+        self._QueryId = QueryId
+
+    @property
+    def UpdateTime(self):
+        r"""更新时间戳(毫秒)
+        :rtype: str
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+
+    def _deserialize(self, params):
+        self._QueryId = params.get("QueryId")
+        self._UpdateTime = params.get("UpdateTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class QueryConfig(AbstractModel):
+    r"""SQL脚本配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AdvanceConfig: <p>SQL脚本高级配置，base64</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AdvanceConfig: str
+        :param _DefaultCatalog: <p>SQL脚本默认catalog</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DefaultCatalog: str
+        :param _DefaultSchema: <p>SQL脚本默认schema</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DefaultSchema: str
+        :param _ExtraParams: <p>SQL脚本额外参数，json字符串</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ExtraParams: str
+        :param _Params: <p>SQL脚本参数信息，json字符串</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Params: str
+        :param _ResourceId: <p>SQL脚本绑定的资源组ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ResourceId: str
+        :param _SqlSyntax: <p>SQL脚本语法标记</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SqlSyntax: str
+        :param _ClusterId: <p>平台集群id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ClusterId: str
+        :param _DefaultCatalogSource: <p>默认 Catalog 的来源类型，用于区分默认 Catalog 属于哪一套 Catalog 体系，可选。长度上限 32。取值：METALAKE - TC Catalog（元数据湖 Catalog）；SETATS - Setats Catalog。空值/非法值时后端读取兜底为 METALAKE。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DefaultCatalogSource: str
+        """
+        self._AdvanceConfig = None
+        self._DefaultCatalog = None
+        self._DefaultSchema = None
+        self._ExtraParams = None
+        self._Params = None
+        self._ResourceId = None
+        self._SqlSyntax = None
+        self._ClusterId = None
+        self._DefaultCatalogSource = None
+
+    @property
+    def AdvanceConfig(self):
+        r"""<p>SQL脚本高级配置，base64</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._AdvanceConfig
+
+    @AdvanceConfig.setter
+    def AdvanceConfig(self, AdvanceConfig):
+        self._AdvanceConfig = AdvanceConfig
+
+    @property
+    def DefaultCatalog(self):
+        r"""<p>SQL脚本默认catalog</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DefaultCatalog
+
+    @DefaultCatalog.setter
+    def DefaultCatalog(self, DefaultCatalog):
+        self._DefaultCatalog = DefaultCatalog
+
+    @property
+    def DefaultSchema(self):
+        r"""<p>SQL脚本默认schema</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DefaultSchema
+
+    @DefaultSchema.setter
+    def DefaultSchema(self, DefaultSchema):
+        self._DefaultSchema = DefaultSchema
+
+    @property
+    def ExtraParams(self):
+        r"""<p>SQL脚本额外参数，json字符串</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ExtraParams
+
+    @ExtraParams.setter
+    def ExtraParams(self, ExtraParams):
+        self._ExtraParams = ExtraParams
+
+    @property
+    def Params(self):
+        r"""<p>SQL脚本参数信息，json字符串</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Params
+
+    @Params.setter
+    def Params(self, Params):
+        self._Params = Params
+
+    @property
+    def ResourceId(self):
+        r"""<p>SQL脚本绑定的资源组ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ResourceId
+
+    @ResourceId.setter
+    def ResourceId(self, ResourceId):
+        self._ResourceId = ResourceId
+
+    @property
+    def SqlSyntax(self):
+        r"""<p>SQL脚本语法标记</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SqlSyntax
+
+    @SqlSyntax.setter
+    def SqlSyntax(self, SqlSyntax):
+        self._SqlSyntax = SqlSyntax
+
+    @property
+    def ClusterId(self):
+        r"""<p>平台集群id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ClusterId
+
+    @ClusterId.setter
+    def ClusterId(self, ClusterId):
+        self._ClusterId = ClusterId
+
+    @property
+    def DefaultCatalogSource(self):
+        r"""<p>默认 Catalog 的来源类型，用于区分默认 Catalog 属于哪一套 Catalog 体系，可选。长度上限 32。取值：METALAKE - TC Catalog（元数据湖 Catalog）；SETATS - Setats Catalog。空值/非法值时后端读取兜底为 METALAKE。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DefaultCatalogSource
+
+    @DefaultCatalogSource.setter
+    def DefaultCatalogSource(self, DefaultCatalogSource):
+        self._DefaultCatalogSource = DefaultCatalogSource
+
+
+    def _deserialize(self, params):
+        self._AdvanceConfig = params.get("AdvanceConfig")
+        self._DefaultCatalog = params.get("DefaultCatalog")
+        self._DefaultSchema = params.get("DefaultSchema")
+        self._ExtraParams = params.get("ExtraParams")
+        self._Params = params.get("Params")
+        self._ResourceId = params.get("ResourceId")
+        self._SqlSyntax = params.get("SqlSyntax")
+        self._ClusterId = params.get("ClusterId")
+        self._DefaultCatalogSource = params.get("DefaultCatalogSource")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class QueryResultColumn(AbstractModel):
+    r"""SQL脚本运行结果字段信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ColumnName: 字段名称
+        :type ColumnName: str
+        :param _ColumnType: 字段类型
+        :type ColumnType: str
+        :param _Comment: 字段注释（可选）
+        :type Comment: str
+        """
+        self._ColumnName = None
+        self._ColumnType = None
+        self._Comment = None
+
+    @property
+    def ColumnName(self):
+        r"""字段名称
+        :rtype: str
+        """
+        return self._ColumnName
+
+    @ColumnName.setter
+    def ColumnName(self, ColumnName):
+        self._ColumnName = ColumnName
+
+    @property
+    def ColumnType(self):
+        r"""字段类型
+        :rtype: str
+        """
+        return self._ColumnType
+
+    @ColumnType.setter
+    def ColumnType(self, ColumnType):
+        self._ColumnType = ColumnType
+
+    @property
+    def Comment(self):
+        r"""字段注释（可选）
+        :rtype: str
+        """
+        return self._Comment
+
+    @Comment.setter
+    def Comment(self, Comment):
+        self._Comment = Comment
+
+
+    def _deserialize(self, params):
+        self._ColumnName = params.get("ColumnName")
+        self._ColumnType = params.get("ColumnType")
+        self._Comment = params.get("Comment")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class QueryRsp(AbstractModel):
+    r"""SQL脚本详情返回
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AppId: <p>应用ID</p>
+        :type AppId: str
+        :param _CreateTime: <p>创建时间戳(毫秒)</p>
+        :type CreateTime: str
+        :param _CreateUserUin: <p>SQL脚本创建人UIN</p>
+        :type CreateUserUin: str
+        :param _InchargeUserUin: <p>SQL脚本负责人UIN</p>
+        :type InchargeUserUin: str
+        :param _ParentFolderId: <p>父文件夹ID，根目录为空</p>
+        :type ParentFolderId: str
+        :param _Path: <p>节点全路径，由各节点名称组成，如 /aaa/bbb/ccc.sql</p>
+        :type Path: str
+        :param _Permissions: <p>权限信息</p>
+        :type Permissions: str
+        :param _QueryConfig: <p>SQL脚本配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type QueryConfig: :class:`tencentcloud.databuddy.v20260715.models.QueryConfig`
+        :param _QueryId: <p>SQL脚本ID</p>
+        :type QueryId: str
+        :param _QueryName: <p>SQL脚本名称</p>
+        :type QueryName: str
+        :param _ReleaseStatus: <p>是否已发布</p>
+        :type ReleaseStatus: bool
+        :param _Status: <p>状态：active(活跃) 或 deleted(已删除)</p>
+        :type Status: str
+        :param _Storage: <p>SQL脚本存储信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Storage: :class:`tencentcloud.databuddy.v20260715.models.QueryStorage`
+        :param _UpdateTime: <p>更新时间戳(毫秒)</p>
+        :type UpdateTime: str
+        :param _UpdateUserUin: <p>SQL脚本最近一次操作人UIN</p>
+        :type UpdateUserUin: str
+        :param _WorkspaceId: <p>工作空间ID</p>
+        :type WorkspaceId: str
+        """
+        self._AppId = None
+        self._CreateTime = None
+        self._CreateUserUin = None
+        self._InchargeUserUin = None
+        self._ParentFolderId = None
+        self._Path = None
+        self._Permissions = None
+        self._QueryConfig = None
+        self._QueryId = None
+        self._QueryName = None
+        self._ReleaseStatus = None
+        self._Status = None
+        self._Storage = None
+        self._UpdateTime = None
+        self._UpdateUserUin = None
+        self._WorkspaceId = None
+
+    @property
+    def AppId(self):
+        r"""<p>应用ID</p>
+        :rtype: str
+        """
+        return self._AppId
+
+    @AppId.setter
+    def AppId(self, AppId):
+        self._AppId = AppId
+
+    @property
+    def CreateTime(self):
+        r"""<p>创建时间戳(毫秒)</p>
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def CreateUserUin(self):
+        r"""<p>SQL脚本创建人UIN</p>
+        :rtype: str
+        """
+        return self._CreateUserUin
+
+    @CreateUserUin.setter
+    def CreateUserUin(self, CreateUserUin):
+        self._CreateUserUin = CreateUserUin
+
+    @property
+    def InchargeUserUin(self):
+        r"""<p>SQL脚本负责人UIN</p>
+        :rtype: str
+        """
+        return self._InchargeUserUin
+
+    @InchargeUserUin.setter
+    def InchargeUserUin(self, InchargeUserUin):
+        self._InchargeUserUin = InchargeUserUin
+
+    @property
+    def ParentFolderId(self):
+        r"""<p>父文件夹ID，根目录为空</p>
+        :rtype: str
+        """
+        return self._ParentFolderId
+
+    @ParentFolderId.setter
+    def ParentFolderId(self, ParentFolderId):
+        self._ParentFolderId = ParentFolderId
+
+    @property
+    def Path(self):
+        r"""<p>节点全路径，由各节点名称组成，如 /aaa/bbb/ccc.sql</p>
+        :rtype: str
+        """
+        return self._Path
+
+    @Path.setter
+    def Path(self, Path):
+        self._Path = Path
+
+    @property
+    def Permissions(self):
+        r"""<p>权限信息</p>
+        :rtype: str
+        """
+        return self._Permissions
+
+    @Permissions.setter
+    def Permissions(self, Permissions):
+        self._Permissions = Permissions
+
+    @property
+    def QueryConfig(self):
+        r"""<p>SQL脚本配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.QueryConfig`
+        """
+        return self._QueryConfig
+
+    @QueryConfig.setter
+    def QueryConfig(self, QueryConfig):
+        self._QueryConfig = QueryConfig
+
+    @property
+    def QueryId(self):
+        r"""<p>SQL脚本ID</p>
+        :rtype: str
+        """
+        return self._QueryId
+
+    @QueryId.setter
+    def QueryId(self, QueryId):
+        self._QueryId = QueryId
+
+    @property
+    def QueryName(self):
+        r"""<p>SQL脚本名称</p>
+        :rtype: str
+        """
+        return self._QueryName
+
+    @QueryName.setter
+    def QueryName(self, QueryName):
+        self._QueryName = QueryName
+
+    @property
+    def ReleaseStatus(self):
+        r"""<p>是否已发布</p>
+        :rtype: bool
+        """
+        return self._ReleaseStatus
+
+    @ReleaseStatus.setter
+    def ReleaseStatus(self, ReleaseStatus):
+        self._ReleaseStatus = ReleaseStatus
+
+    @property
+    def Status(self):
+        r"""<p>状态：active(活跃) 或 deleted(已删除)</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Storage(self):
+        r"""<p>SQL脚本存储信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.QueryStorage`
+        """
+        return self._Storage
+
+    @Storage.setter
+    def Storage(self, Storage):
+        self._Storage = Storage
+
+    @property
+    def UpdateTime(self):
+        r"""<p>更新时间戳(毫秒)</p>
+        :rtype: str
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def UpdateUserUin(self):
+        r"""<p>SQL脚本最近一次操作人UIN</p>
+        :rtype: str
+        """
+        return self._UpdateUserUin
+
+    @UpdateUserUin.setter
+    def UpdateUserUin(self, UpdateUserUin):
+        self._UpdateUserUin = UpdateUserUin
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+
+    def _deserialize(self, params):
+        self._AppId = params.get("AppId")
+        self._CreateTime = params.get("CreateTime")
+        self._CreateUserUin = params.get("CreateUserUin")
+        self._InchargeUserUin = params.get("InchargeUserUin")
+        self._ParentFolderId = params.get("ParentFolderId")
+        self._Path = params.get("Path")
+        self._Permissions = params.get("Permissions")
+        if params.get("QueryConfig") is not None:
+            self._QueryConfig = QueryConfig()
+            self._QueryConfig._deserialize(params.get("QueryConfig"))
+        self._QueryId = params.get("QueryId")
+        self._QueryName = params.get("QueryName")
+        self._ReleaseStatus = params.get("ReleaseStatus")
+        self._Status = params.get("Status")
+        if params.get("Storage") is not None:
+            self._Storage = QueryStorage()
+            self._Storage._deserialize(params.get("Storage"))
+        self._UpdateTime = params.get("UpdateTime")
+        self._UpdateUserUin = params.get("UpdateUserUin")
+        self._WorkspaceId = params.get("WorkspaceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class QueryRun(AbstractModel):
+    r"""SQL脚本运行记录
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EndTime: <p>结束时间戳(毫秒)</p>
+        :type EndTime: str
+        :param _ErrorMessage: <p>运行失败的错误信息</p>
+        :type ErrorMessage: str
+        :param _Executions: <p>子查询执行记录</p>
+        :type Executions: list of QueryRunExecution
+        :param _QueryId: <p>SQL脚本ID</p>
+        :type QueryId: str
+        :param _RunId: <p>运行记录ID</p>
+        :type RunId: str
+        :param _RunName: <p>运行记录名称</p>
+        :type RunName: str
+        :param _StartTime: <p>开始时间戳(毫秒)</p>
+        :type StartTime: str
+        :param _Status: <p>运行状态</p><p>枚举值：</p><ul><li>FAILED： 运行失败</li><li>RUNNING： 运行中</li></ul>
+        :type Status: str
+        :param _TimeCost: <p>执行耗时(毫秒)</p>
+        :type TimeCost: str
+        :param _SqlSyntax: <p>SQL语法标记快照：SPARK_SQL-Spark SQL语法(默认)，DORIS_SQL-Doris SQL语法</p><p>枚举值：</p><ul><li>SPARK_SQL： Spark SQL语法</li><li>DORIS_SQL： Doris SQL语法</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SqlSyntax: str
+        """
+        self._EndTime = None
+        self._ErrorMessage = None
+        self._Executions = None
+        self._QueryId = None
+        self._RunId = None
+        self._RunName = None
+        self._StartTime = None
+        self._Status = None
+        self._TimeCost = None
+        self._SqlSyntax = None
+
+    @property
+    def EndTime(self):
+        r"""<p>结束时间戳(毫秒)</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def ErrorMessage(self):
+        r"""<p>运行失败的错误信息</p>
+        :rtype: str
+        """
+        return self._ErrorMessage
+
+    @ErrorMessage.setter
+    def ErrorMessage(self, ErrorMessage):
+        self._ErrorMessage = ErrorMessage
+
+    @property
+    def Executions(self):
+        r"""<p>子查询执行记录</p>
+        :rtype: list of QueryRunExecution
+        """
+        return self._Executions
+
+    @Executions.setter
+    def Executions(self, Executions):
+        self._Executions = Executions
+
+    @property
+    def QueryId(self):
+        r"""<p>SQL脚本ID</p>
+        :rtype: str
+        """
+        return self._QueryId
+
+    @QueryId.setter
+    def QueryId(self, QueryId):
+        self._QueryId = QueryId
+
+    @property
+    def RunId(self):
+        r"""<p>运行记录ID</p>
+        :rtype: str
+        """
+        return self._RunId
+
+    @RunId.setter
+    def RunId(self, RunId):
+        self._RunId = RunId
+
+    @property
+    def RunName(self):
+        r"""<p>运行记录名称</p>
+        :rtype: str
+        """
+        return self._RunName
+
+    @RunName.setter
+    def RunName(self, RunName):
+        self._RunName = RunName
+
+    @property
+    def StartTime(self):
+        r"""<p>开始时间戳(毫秒)</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def Status(self):
+        r"""<p>运行状态</p><p>枚举值：</p><ul><li>FAILED： 运行失败</li><li>RUNNING： 运行中</li></ul>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def TimeCost(self):
+        r"""<p>执行耗时(毫秒)</p>
+        :rtype: str
+        """
+        return self._TimeCost
+
+    @TimeCost.setter
+    def TimeCost(self, TimeCost):
+        self._TimeCost = TimeCost
+
+    @property
+    def SqlSyntax(self):
+        r"""<p>SQL语法标记快照：SPARK_SQL-Spark SQL语法(默认)，DORIS_SQL-Doris SQL语法</p><p>枚举值：</p><ul><li>SPARK_SQL： Spark SQL语法</li><li>DORIS_SQL： Doris SQL语法</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SqlSyntax
+
+    @SqlSyntax.setter
+    def SqlSyntax(self, SqlSyntax):
+        self._SqlSyntax = SqlSyntax
+
+
+    def _deserialize(self, params):
+        self._EndTime = params.get("EndTime")
+        self._ErrorMessage = params.get("ErrorMessage")
+        if params.get("Executions") is not None:
+            self._Executions = []
+            for item in params.get("Executions"):
+                obj = QueryRunExecution()
+                obj._deserialize(item)
+                self._Executions.append(obj)
+        self._QueryId = params.get("QueryId")
+        self._RunId = params.get("RunId")
+        self._RunName = params.get("RunName")
+        self._StartTime = params.get("StartTime")
+        self._Status = params.get("Status")
+        self._TimeCost = params.get("TimeCost")
+        self._SqlSyntax = params.get("SqlSyntax")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class QueryRunExecution(AbstractModel):
+    r"""SQL脚本子查询执行记录
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Content: <p>子查询执行内容</p>
+        :type Content: str
+        :param _EndTime: <p>结束执行时间(秒)</p>
+        :type EndTime: str
+        :param _ErrorMessage: <p>执行失败的错误信息</p>
+        :type ErrorMessage: str
+        :param _ExecutionId: <p>子查询执行ID</p>
+        :type ExecutionId: str
+        :param _ExecutionName: <p>子查询名称</p>
+        :type ExecutionName: str
+        :param _StartTime: <p>开始执行时间(秒)</p>
+        :type StartTime: str
+        :param _Status: <p>子查询状态</p>
+        :type Status: str
+        :param _TimeCost: <p>执行耗时(毫秒)</p>
+        :type TimeCost: str
+        """
+        self._Content = None
+        self._EndTime = None
+        self._ErrorMessage = None
+        self._ExecutionId = None
+        self._ExecutionName = None
+        self._StartTime = None
+        self._Status = None
+        self._TimeCost = None
+
+    @property
+    def Content(self):
+        r"""<p>子查询执行内容</p>
+        :rtype: str
+        """
+        return self._Content
+
+    @Content.setter
+    def Content(self, Content):
+        self._Content = Content
+
+    @property
+    def EndTime(self):
+        r"""<p>结束执行时间(秒)</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def ErrorMessage(self):
+        r"""<p>执行失败的错误信息</p>
+        :rtype: str
+        """
+        return self._ErrorMessage
+
+    @ErrorMessage.setter
+    def ErrorMessage(self, ErrorMessage):
+        self._ErrorMessage = ErrorMessage
+
+    @property
+    def ExecutionId(self):
+        r"""<p>子查询执行ID</p>
+        :rtype: str
+        """
+        return self._ExecutionId
+
+    @ExecutionId.setter
+    def ExecutionId(self, ExecutionId):
+        self._ExecutionId = ExecutionId
+
+    @property
+    def ExecutionName(self):
+        r"""<p>子查询名称</p>
+        :rtype: str
+        """
+        return self._ExecutionName
+
+    @ExecutionName.setter
+    def ExecutionName(self, ExecutionName):
+        self._ExecutionName = ExecutionName
+
+    @property
+    def StartTime(self):
+        r"""<p>开始执行时间(秒)</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def Status(self):
+        r"""<p>子查询状态</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def TimeCost(self):
+        r"""<p>执行耗时(毫秒)</p>
+        :rtype: str
+        """
+        return self._TimeCost
+
+    @TimeCost.setter
+    def TimeCost(self, TimeCost):
+        self._TimeCost = TimeCost
+
+
+    def _deserialize(self, params):
+        self._Content = params.get("Content")
+        self._EndTime = params.get("EndTime")
+        self._ErrorMessage = params.get("ErrorMessage")
+        self._ExecutionId = params.get("ExecutionId")
+        self._ExecutionName = params.get("ExecutionName")
+        self._StartTime = params.get("StartTime")
+        self._Status = params.get("Status")
+        self._TimeCost = params.get("TimeCost")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class QueryStorage(AbstractModel):
+    r"""SQL脚本存储信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Content: <p>SQL脚本内容，Content 必须改传 base64</p>
+        :type Content: str
+        :param _StoragePath: <p>存储path</p>
+        :type StoragePath: str
+        :param _StorageType: <p>存储类型，参考 platform_business.Workspace.StorageType</p><p>枚举值：</p><ul><li>1： 读/写请求中携带文件内容</li><li>2： 存储是cos</li></ul>
+        :type StorageType: int
+        """
+        self._Content = None
+        self._StoragePath = None
+        self._StorageType = None
+
+    @property
+    def Content(self):
+        r"""<p>SQL脚本内容，Content 必须改传 base64</p>
+        :rtype: str
+        """
+        return self._Content
+
+    @Content.setter
+    def Content(self, Content):
+        self._Content = Content
+
+    @property
+    def StoragePath(self):
+        r"""<p>存储path</p>
+        :rtype: str
+        """
+        return self._StoragePath
+
+    @StoragePath.setter
+    def StoragePath(self, StoragePath):
+        self._StoragePath = StoragePath
+
+    @property
+    def StorageType(self):
+        r"""<p>存储类型，参考 platform_business.Workspace.StorageType</p><p>枚举值：</p><ul><li>1： 读/写请求中携带文件内容</li><li>2： 存储是cos</li></ul>
+        :rtype: int
+        """
+        return self._StorageType
+
+    @StorageType.setter
+    def StorageType(self, StorageType):
+        self._StorageType = StorageType
+
+
+    def _deserialize(self, params):
+        self._Content = params.get("Content")
+        self._StoragePath = params.get("StoragePath")
+        self._StorageType = params.get("StorageType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -24353,6 +32538,106 @@ class ReadProductJsonRsp(AbstractModel):
         self._Content = params.get("Content")
         self._ResultCode = params.get("ResultCode")
         self._Message = params.get("Message")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ReleasedQuery(AbstractModel):
+    r"""已发布SQL脚本信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _NodePath: 节点路径，用/分隔
+        :type NodePath: str
+        :param _QueryConfig: SQL脚本配置
+注意：此字段可能返回 null，表示取不到有效值。
+        :type QueryConfig: :class:`tencentcloud.databuddy.v20260715.models.QueryConfig`
+        :param _QueryId: SQL脚本ID
+        :type QueryId: str
+        :param _QueryName: SQL脚本名称
+        :type QueryName: str
+        :param _VersionId: 发布版本ID
+        :type VersionId: str
+        """
+        self._NodePath = None
+        self._QueryConfig = None
+        self._QueryId = None
+        self._QueryName = None
+        self._VersionId = None
+
+    @property
+    def NodePath(self):
+        r"""节点路径，用/分隔
+        :rtype: str
+        """
+        return self._NodePath
+
+    @NodePath.setter
+    def NodePath(self, NodePath):
+        self._NodePath = NodePath
+
+    @property
+    def QueryConfig(self):
+        r"""SQL脚本配置
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.QueryConfig`
+        """
+        return self._QueryConfig
+
+    @QueryConfig.setter
+    def QueryConfig(self, QueryConfig):
+        self._QueryConfig = QueryConfig
+
+    @property
+    def QueryId(self):
+        r"""SQL脚本ID
+        :rtype: str
+        """
+        return self._QueryId
+
+    @QueryId.setter
+    def QueryId(self, QueryId):
+        self._QueryId = QueryId
+
+    @property
+    def QueryName(self):
+        r"""SQL脚本名称
+        :rtype: str
+        """
+        return self._QueryName
+
+    @QueryName.setter
+    def QueryName(self, QueryName):
+        self._QueryName = QueryName
+
+    @property
+    def VersionId(self):
+        r"""发布版本ID
+        :rtype: str
+        """
+        return self._VersionId
+
+    @VersionId.setter
+    def VersionId(self, VersionId):
+        self._VersionId = VersionId
+
+
+    def _deserialize(self, params):
+        self._NodePath = params.get("NodePath")
+        if params.get("QueryConfig") is not None:
+            self._QueryConfig = QueryConfig()
+            self._QueryConfig._deserialize(params.get("QueryConfig"))
+        self._QueryId = params.get("QueryId")
+        self._QueryName = params.get("QueryName")
+        self._VersionId = params.get("VersionId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -25020,6 +33305,163 @@ class ResourceGroupInfo(AbstractModel):
         self._ResourceGroupId = params.get("ResourceGroupId")
         self._ResourceGroupName = params.get("ResourceGroupName")
         self._ResourceGroupStatus = params.get("ResourceGroupStatus")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class RevokeEntityPermissionRequest(AbstractModel):
+    r"""RevokeEntityPermission请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WorkspaceId: <p>工作空间ID</p>
+        :type WorkspaceId: str
+        :param _Grants: <p>回收列表，最多100条</p>
+        :type Grants: list of PermissionGrantItem
+        """
+        self._WorkspaceId = None
+        self._Grants = None
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def Grants(self):
+        r"""<p>回收列表，最多100条</p>
+        :rtype: list of PermissionGrantItem
+        """
+        return self._Grants
+
+    @Grants.setter
+    def Grants(self, Grants):
+        self._Grants = Grants
+
+
+    def _deserialize(self, params):
+        self._WorkspaceId = params.get("WorkspaceId")
+        if params.get("Grants") is not None:
+            self._Grants = []
+            for item in params.get("Grants"):
+                obj = PermissionGrantItem()
+                obj._deserialize(item)
+                self._Grants.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class RevokeEntityPermissionResponse(AbstractModel):
+    r"""RevokeEntityPermission返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>响应数据</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.RevokeEntityPermissionRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>响应数据</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.RevokeEntityPermissionRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = RevokeEntityPermissionRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class RevokeEntityPermissionRsp(AbstractModel):
+    r"""回收实体权限响应
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AllSuccess: 是否全部成功回收
+        :type AllSuccess: bool
+        :param _FailedItems: 回收失败的项
+        :type FailedItems: list of PermissionFailItem
+        """
+        self._AllSuccess = None
+        self._FailedItems = None
+
+    @property
+    def AllSuccess(self):
+        r"""是否全部成功回收
+        :rtype: bool
+        """
+        return self._AllSuccess
+
+    @AllSuccess.setter
+    def AllSuccess(self, AllSuccess):
+        self._AllSuccess = AllSuccess
+
+    @property
+    def FailedItems(self):
+        r"""回收失败的项
+        :rtype: list of PermissionFailItem
+        """
+        return self._FailedItems
+
+    @FailedItems.setter
+    def FailedItems(self, FailedItems):
+        self._FailedItems = FailedItems
+
+
+    def _deserialize(self, params):
+        self._AllSuccess = params.get("AllSuccess")
+        if params.get("FailedItems") is not None:
+            self._FailedItems = []
+            for item in params.get("FailedItems"):
+                obj = PermissionFailItem()
+                obj._deserialize(item)
+                self._FailedItems.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -26002,6 +34444,72 @@ class ScheduledTaskDetail(AbstractModel):
         self._ScheduleType = params.get("ScheduleType")
         self._UpdateUserUin = params.get("UpdateUserUin")
         self._MCPIds = params.get("MCPIds")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ScheduledTaskFile(AbstractModel):
+    r"""定时任务提示词中引用的文件
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _FileId: <p>文件标识，与 Prompt 中占位符 [file:FileId/Name] 的 FileId 一致；仅支持 [A-Za-z0-9._-]</p>
+        :type FileId: str
+        :param _Name: <p>文件名，与 Prompt 中占位符 [file:FileId/Name] 的 Name 一致</p>
+        :type Name: str
+        :param _CosUrl: <p>可下载的 COS 地址（允许携带签名），仅用于一次性写入沙箱</p>
+        :type CosUrl: str
+        """
+        self._FileId = None
+        self._Name = None
+        self._CosUrl = None
+
+    @property
+    def FileId(self):
+        r"""<p>文件标识，与 Prompt 中占位符 [file:FileId/Name] 的 FileId 一致；仅支持 [A-Za-z0-9._-]</p>
+        :rtype: str
+        """
+        return self._FileId
+
+    @FileId.setter
+    def FileId(self, FileId):
+        self._FileId = FileId
+
+    @property
+    def Name(self):
+        r"""<p>文件名，与 Prompt 中占位符 [file:FileId/Name] 的 Name 一致</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def CosUrl(self):
+        r"""<p>可下载的 COS 地址（允许携带签名），仅用于一次性写入沙箱</p>
+        :rtype: str
+        """
+        return self._CosUrl
+
+    @CosUrl.setter
+    def CosUrl(self, CosUrl):
+        self._CosUrl = CosUrl
+
+
+    def _deserialize(self, params):
+        self._FileId = params.get("FileId")
+        self._Name = params.get("Name")
+        self._CosUrl = params.get("CosUrl")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -28076,6 +36584,57 @@ class Tag(AbstractModel):
         
 
 
+class TagIdRelation(AbstractModel):
+    r"""创建标签的单个结果（CreateTags 返回的 Tags[] 元素）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TagId: 创建的标签ID
+        :type TagId: str
+        :param _TagValueIds: 该标签下创建的标签值ID列表
+        :type TagValueIds: list of str
+        """
+        self._TagId = None
+        self._TagValueIds = None
+
+    @property
+    def TagId(self):
+        r"""创建的标签ID
+        :rtype: str
+        """
+        return self._TagId
+
+    @TagId.setter
+    def TagId(self, TagId):
+        self._TagId = TagId
+
+    @property
+    def TagValueIds(self):
+        r"""该标签下创建的标签值ID列表
+        :rtype: list of str
+        """
+        return self._TagValueIds
+
+    @TagValueIds.setter
+    def TagValueIds(self, TagValueIds):
+        self._TagValueIds = TagValueIds
+
+
+    def _deserialize(self, params):
+        self._TagId = params.get("TagId")
+        self._TagValueIds = params.get("TagValueIds")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class TagInfo(AbstractModel):
     r"""标签信息，入参时用于指定打标标签，出参时返回资产已打的标签（入参+出参共用）
 
@@ -28202,6 +36761,381 @@ class TagInfo(AbstractModel):
         
 
 
+class TagInfoResult(AbstractModel):
+    r"""GetTags 出参中标签信息结果
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TagId: 标签ID；对应 ListTags 返回的 Items[].TagId
+        :type TagId: str
+        :param _TagName: 标签名称；对应 ListTags 返回的 Items[].TagName
+        :type TagName: str
+        :param _TagValues: 该标签下的标签值结果列表；请求时传了 TagValueIds 则仅返回对应值，未传则返回空列表
+        :type TagValues: list of TagValueResultItem
+        """
+        self._TagId = None
+        self._TagName = None
+        self._TagValues = None
+
+    @property
+    def TagId(self):
+        r"""标签ID；对应 ListTags 返回的 Items[].TagId
+        :rtype: str
+        """
+        return self._TagId
+
+    @TagId.setter
+    def TagId(self, TagId):
+        self._TagId = TagId
+
+    @property
+    def TagName(self):
+        r"""标签名称；对应 ListTags 返回的 Items[].TagName
+        :rtype: str
+        """
+        return self._TagName
+
+    @TagName.setter
+    def TagName(self, TagName):
+        self._TagName = TagName
+
+    @property
+    def TagValues(self):
+        r"""该标签下的标签值结果列表；请求时传了 TagValueIds 则仅返回对应值，未传则返回空列表
+        :rtype: list of TagValueResultItem
+        """
+        return self._TagValues
+
+    @TagValues.setter
+    def TagValues(self, TagValues):
+        self._TagValues = TagValues
+
+
+    def _deserialize(self, params):
+        self._TagId = params.get("TagId")
+        self._TagName = params.get("TagName")
+        if params.get("TagValues") is not None:
+            self._TagValues = []
+            for item in params.get("TagValues"):
+                obj = TagValueResultItem()
+                obj._deserialize(item)
+                self._TagValues.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class TagItem(AbstractModel):
+    r"""ListTags出参中标签条目
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TagId: 标签主键ID
+        :type TagId: str
+        :param _TagName: 标签名称
+        :type TagName: str
+        :param _Description: 标签描述
+        :type Description: str
+        :param _WorkspaceId: 工作空间：all-跨工作空间，其他值-工作空间隔离
+        :type WorkspaceId: str
+        :param _Control: 管控状态；枚举值：1-UNCONTROLLED:未管控，2-SYSTEM_CONTROLLED:系统定义已管控，3-CUSTOMER_CONTROLLED:用户自定义已管控
+        :type Control: int
+        :param _CreateUserUin: 创建人腾讯云子账号UIN
+        :type CreateUserUin: str
+        :param _UpdateUserUin: 最后修改人腾讯云子账号UIN
+        :type UpdateUserUin: str
+        :param _CreateTime: 创建时间（毫秒时间戳）
+        :type CreateTime: str
+        :param _ModifyTime: 更新时间（毫秒时间戳）
+        :type ModifyTime: str
+        :param _TagValues: 标签值列表；TagType=4（脱敏标签）时可为空
+        :type TagValues: list of TagValueItem
+        :param _Type: 标签类型；枚举值：1-GOVERNANCE_LABEL:治理标签，2-CUSTOM_LABEL:自定义标签，3-PROPERTY_LABEL:属性标签，4-DESENSITIZATION_LABEL:脱敏标签
+        :type Type: int
+        :param _SourceType: 标签来源类型：1-系统，2-自定义
+        :type SourceType: int
+        :param _SecurityTypes: 安全规范类型（仅Type=4有效）；枚举值：PII/GDPR/HIPAA/PCI-DSS/CCPA/PDPA
+        :type SecurityTypes: list of str
+        :param _MaskPolicy: 关联的脱敏策略简要信息（仅Type=4时回填）
+        :type MaskPolicy: :class:`tencentcloud.databuddy.v20260715.models.TagMaskPolicyBrief`
+        """
+        self._TagId = None
+        self._TagName = None
+        self._Description = None
+        self._WorkspaceId = None
+        self._Control = None
+        self._CreateUserUin = None
+        self._UpdateUserUin = None
+        self._CreateTime = None
+        self._ModifyTime = None
+        self._TagValues = None
+        self._Type = None
+        self._SourceType = None
+        self._SecurityTypes = None
+        self._MaskPolicy = None
+
+    @property
+    def TagId(self):
+        r"""标签主键ID
+        :rtype: str
+        """
+        return self._TagId
+
+    @TagId.setter
+    def TagId(self, TagId):
+        self._TagId = TagId
+
+    @property
+    def TagName(self):
+        r"""标签名称
+        :rtype: str
+        """
+        return self._TagName
+
+    @TagName.setter
+    def TagName(self, TagName):
+        self._TagName = TagName
+
+    @property
+    def Description(self):
+        r"""标签描述
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def WorkspaceId(self):
+        r"""工作空间：all-跨工作空间，其他值-工作空间隔离
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def Control(self):
+        r"""管控状态；枚举值：1-UNCONTROLLED:未管控，2-SYSTEM_CONTROLLED:系统定义已管控，3-CUSTOMER_CONTROLLED:用户自定义已管控
+        :rtype: int
+        """
+        return self._Control
+
+    @Control.setter
+    def Control(self, Control):
+        self._Control = Control
+
+    @property
+    def CreateUserUin(self):
+        r"""创建人腾讯云子账号UIN
+        :rtype: str
+        """
+        return self._CreateUserUin
+
+    @CreateUserUin.setter
+    def CreateUserUin(self, CreateUserUin):
+        self._CreateUserUin = CreateUserUin
+
+    @property
+    def UpdateUserUin(self):
+        r"""最后修改人腾讯云子账号UIN
+        :rtype: str
+        """
+        return self._UpdateUserUin
+
+    @UpdateUserUin.setter
+    def UpdateUserUin(self, UpdateUserUin):
+        self._UpdateUserUin = UpdateUserUin
+
+    @property
+    def CreateTime(self):
+        r"""创建时间（毫秒时间戳）
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def ModifyTime(self):
+        r"""更新时间（毫秒时间戳）
+        :rtype: str
+        """
+        return self._ModifyTime
+
+    @ModifyTime.setter
+    def ModifyTime(self, ModifyTime):
+        self._ModifyTime = ModifyTime
+
+    @property
+    def TagValues(self):
+        r"""标签值列表；TagType=4（脱敏标签）时可为空
+        :rtype: list of TagValueItem
+        """
+        return self._TagValues
+
+    @TagValues.setter
+    def TagValues(self, TagValues):
+        self._TagValues = TagValues
+
+    @property
+    def Type(self):
+        r"""标签类型；枚举值：1-GOVERNANCE_LABEL:治理标签，2-CUSTOM_LABEL:自定义标签，3-PROPERTY_LABEL:属性标签，4-DESENSITIZATION_LABEL:脱敏标签
+        :rtype: int
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def SourceType(self):
+        r"""标签来源类型：1-系统，2-自定义
+        :rtype: int
+        """
+        return self._SourceType
+
+    @SourceType.setter
+    def SourceType(self, SourceType):
+        self._SourceType = SourceType
+
+    @property
+    def SecurityTypes(self):
+        r"""安全规范类型（仅Type=4有效）；枚举值：PII/GDPR/HIPAA/PCI-DSS/CCPA/PDPA
+        :rtype: list of str
+        """
+        return self._SecurityTypes
+
+    @SecurityTypes.setter
+    def SecurityTypes(self, SecurityTypes):
+        self._SecurityTypes = SecurityTypes
+
+    @property
+    def MaskPolicy(self):
+        r"""关联的脱敏策略简要信息（仅Type=4时回填）
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.TagMaskPolicyBrief`
+        """
+        return self._MaskPolicy
+
+    @MaskPolicy.setter
+    def MaskPolicy(self, MaskPolicy):
+        self._MaskPolicy = MaskPolicy
+
+
+    def _deserialize(self, params):
+        self._TagId = params.get("TagId")
+        self._TagName = params.get("TagName")
+        self._Description = params.get("Description")
+        self._WorkspaceId = params.get("WorkspaceId")
+        self._Control = params.get("Control")
+        self._CreateUserUin = params.get("CreateUserUin")
+        self._UpdateUserUin = params.get("UpdateUserUin")
+        self._CreateTime = params.get("CreateTime")
+        self._ModifyTime = params.get("ModifyTime")
+        if params.get("TagValues") is not None:
+            self._TagValues = []
+            for item in params.get("TagValues"):
+                obj = TagValueItem()
+                obj._deserialize(item)
+                self._TagValues.append(obj)
+        self._Type = params.get("Type")
+        self._SourceType = params.get("SourceType")
+        self._SecurityTypes = params.get("SecurityTypes")
+        if params.get("MaskPolicy") is not None:
+            self._MaskPolicy = TagMaskPolicyBrief()
+            self._MaskPolicy._deserialize(params.get("MaskPolicy"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class TagMaskPolicyBrief(AbstractModel):
+    r"""标签关联的脱敏策略简要信息（ListTags 返回的 Items[].MaskPolicy）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _PolicyId: 脱敏策略 ID（前端用于跳转脱敏策略详情页）
+        :type PolicyId: str
+        :param _PolicyName: 脱敏策略名称
+        :type PolicyName: str
+        :param _BindTime: 关联建立时间（13位时间戳）
+        :type BindTime: str
+        """
+        self._PolicyId = None
+        self._PolicyName = None
+        self._BindTime = None
+
+    @property
+    def PolicyId(self):
+        r"""脱敏策略 ID（前端用于跳转脱敏策略详情页）
+        :rtype: str
+        """
+        return self._PolicyId
+
+    @PolicyId.setter
+    def PolicyId(self, PolicyId):
+        self._PolicyId = PolicyId
+
+    @property
+    def PolicyName(self):
+        r"""脱敏策略名称
+        :rtype: str
+        """
+        return self._PolicyName
+
+    @PolicyName.setter
+    def PolicyName(self, PolicyName):
+        self._PolicyName = PolicyName
+
+    @property
+    def BindTime(self):
+        r"""关联建立时间（13位时间戳）
+        :rtype: str
+        """
+        return self._BindTime
+
+    @BindTime.setter
+    def BindTime(self, BindTime):
+        self._BindTime = BindTime
+
+
+    def _deserialize(self, params):
+        self._PolicyId = params.get("PolicyId")
+        self._PolicyName = params.get("PolicyName")
+        self._BindTime = params.get("BindTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class TagValueInfo(AbstractModel):
     r"""标签值信息
 
@@ -28273,6 +37207,249 @@ class TagValueInfo(AbstractModel):
         self._TagValue = params.get("TagValue")
         self._Source = params.get("Source")
         self._GroupNames = params.get("GroupNames")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class TagValueItem(AbstractModel):
+    r"""ListTags出参中标签值条目
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TagValueId: 标签值主键ID
+        :type TagValueId: str
+        :param _TagId: 所属标签ID
+        :type TagId: str
+        :param _TagValue: 标签值内容
+        :type TagValue: str
+        :param _Weight: 标签值权重，正整数；值越小排序越靠前，默认为1
+        :type Weight: int
+        :param _CreateUserUin: 创建人腾讯云子账号UIN
+        :type CreateUserUin: str
+        :param _UpdateUserUin: 最后修改人腾讯云子账号UIN
+        :type UpdateUserUin: str
+        :param _CreateTime: 创建时间（毫秒时间戳）
+        :type CreateTime: str
+        :param _ModifyTime: 更新时间（毫秒时间戳）
+        :type ModifyTime: str
+        """
+        self._TagValueId = None
+        self._TagId = None
+        self._TagValue = None
+        self._Weight = None
+        self._CreateUserUin = None
+        self._UpdateUserUin = None
+        self._CreateTime = None
+        self._ModifyTime = None
+
+    @property
+    def TagValueId(self):
+        r"""标签值主键ID
+        :rtype: str
+        """
+        return self._TagValueId
+
+    @TagValueId.setter
+    def TagValueId(self, TagValueId):
+        self._TagValueId = TagValueId
+
+    @property
+    def TagId(self):
+        r"""所属标签ID
+        :rtype: str
+        """
+        return self._TagId
+
+    @TagId.setter
+    def TagId(self, TagId):
+        self._TagId = TagId
+
+    @property
+    def TagValue(self):
+        r"""标签值内容
+        :rtype: str
+        """
+        return self._TagValue
+
+    @TagValue.setter
+    def TagValue(self, TagValue):
+        self._TagValue = TagValue
+
+    @property
+    def Weight(self):
+        r"""标签值权重，正整数；值越小排序越靠前，默认为1
+        :rtype: int
+        """
+        return self._Weight
+
+    @Weight.setter
+    def Weight(self, Weight):
+        self._Weight = Weight
+
+    @property
+    def CreateUserUin(self):
+        r"""创建人腾讯云子账号UIN
+        :rtype: str
+        """
+        return self._CreateUserUin
+
+    @CreateUserUin.setter
+    def CreateUserUin(self, CreateUserUin):
+        self._CreateUserUin = CreateUserUin
+
+    @property
+    def UpdateUserUin(self):
+        r"""最后修改人腾讯云子账号UIN
+        :rtype: str
+        """
+        return self._UpdateUserUin
+
+    @UpdateUserUin.setter
+    def UpdateUserUin(self, UpdateUserUin):
+        self._UpdateUserUin = UpdateUserUin
+
+    @property
+    def CreateTime(self):
+        r"""创建时间（毫秒时间戳）
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def ModifyTime(self):
+        r"""更新时间（毫秒时间戳）
+        :rtype: str
+        """
+        return self._ModifyTime
+
+    @ModifyTime.setter
+    def ModifyTime(self, ModifyTime):
+        self._ModifyTime = ModifyTime
+
+
+    def _deserialize(self, params):
+        self._TagValueId = params.get("TagValueId")
+        self._TagId = params.get("TagId")
+        self._TagValue = params.get("TagValue")
+        self._Weight = params.get("Weight")
+        self._CreateUserUin = params.get("CreateUserUin")
+        self._UpdateUserUin = params.get("UpdateUserUin")
+        self._CreateTime = params.get("CreateTime")
+        self._ModifyTime = params.get("ModifyTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class TagValueQueryItem(AbstractModel):
+    r"""标签和值的查询项，GetTags 接口 QueryItems 列表的元素（仅入参）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TagId: 标签ID（必填）；来源：ListTags 返回的 Items[].TagId
+        :type TagId: str
+        :param _TagValueIds: 该标签下要查询的标签值ID列表（可选，不传则返回 TagValues 为空列表）；来源：ListTags 返回的 Items[].TagValues[].TagValueId
+        :type TagValueIds: list of str
+        """
+        self._TagId = None
+        self._TagValueIds = None
+
+    @property
+    def TagId(self):
+        r"""标签ID（必填）；来源：ListTags 返回的 Items[].TagId
+        :rtype: str
+        """
+        return self._TagId
+
+    @TagId.setter
+    def TagId(self, TagId):
+        self._TagId = TagId
+
+    @property
+    def TagValueIds(self):
+        r"""该标签下要查询的标签值ID列表（可选，不传则返回 TagValues 为空列表）；来源：ListTags 返回的 Items[].TagValues[].TagValueId
+        :rtype: list of str
+        """
+        return self._TagValueIds
+
+    @TagValueIds.setter
+    def TagValueIds(self, TagValueIds):
+        self._TagValueIds = TagValueIds
+
+
+    def _deserialize(self, params):
+        self._TagId = params.get("TagId")
+        self._TagValueIds = params.get("TagValueIds")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class TagValueResultItem(AbstractModel):
+    r"""GetTags 出参中标签值结果项
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TagValueId: 标签值ID；对应 ListTags 返回的 Items[].TagValues[].TagValueId
+        :type TagValueId: str
+        :param _TagValue: 标签值内容；对应 ListTags 返回的 Items[].TagValues[].TagValue
+        :type TagValue: str
+        """
+        self._TagValueId = None
+        self._TagValue = None
+
+    @property
+    def TagValueId(self):
+        r"""标签值ID；对应 ListTags 返回的 Items[].TagValues[].TagValueId
+        :rtype: str
+        """
+        return self._TagValueId
+
+    @TagValueId.setter
+    def TagValueId(self, TagValueId):
+        self._TagValueId = TagValueId
+
+    @property
+    def TagValue(self):
+        r"""标签值内容；对应 ListTags 返回的 Items[].TagValues[].TagValue
+        :rtype: str
+        """
+        return self._TagValue
+
+    @TagValue.setter
+    def TagValue(self, TagValue):
+        self._TagValue = TagValue
+
+
+    def _deserialize(self, params):
+        self._TagValueId = params.get("TagValueId")
+        self._TagValue = params.get("TagValue")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -29389,6 +38566,273 @@ class UnbindWorkflowBundleRsp(AbstractModel):
         
 
 
+class UpdateAnalysisSpaceRequest(AbstractModel):
+    r"""UpdateAnalysisSpace请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AnalysisSpaceId: <p>分析空间唯一标识。可通过 CreateAnalysisSpace 的返回值、ListAnalysisSpaces 列表项或 GetAnalysisSpace 返回值获取。</p>
+        :type AnalysisSpaceId: str
+        :param _WorkspaceId: <p>工作空间 ID。可从当前 DataBuddy 工作空间上下文获取。</p>
+        :type WorkspaceId: str
+        :param _ExampleQuestions: <p>示例问题列表（必填，采用全量覆盖语义）。调用方必须完整回传当前列表；传空数组 [] 表示清空。最多 20 条，单条长度不超过 500 字符。</p>
+        :type ExampleQuestions: list of str
+        :param _Name: <p>分析空间名称（可选；传入则更新；1.UTF-8 不超过255字节（大约85个汉字。2.不含/或\。3.ASCII 控制字符范围（0-31和 127）。4.去掉首尾空格后不能是.或..））</p>
+        :type Name: str
+        :param _Description: <p>分析空间描述（可选；传入则更新）</p>
+        :type Description: str
+        :param _ComputeResourceId: <p>分析空间计算资源id（通过listComputeResources接口获取）</p>
+        :type ComputeResourceId: str
+        :param _ClusterType: <p>计算资源类型标签（SPARK/DORIS）（通过listComputeResources接口获取）</p>
+        :type ClusterType: str
+        :param _HomepageImage: <p>嵌出页首页图片 URL（可选；华莱士嵌出界面优化需求）。proto3 optional PATCH 三态：未传→不修改（保留原值）；显式传空串→清空首页图片（回到未上传态）；显式传非空→更新首页图片 URL。</p>
+        :type HomepageImage: str
+        :param _WelcomeMessage: <p>嵌出页首页欢迎语（可选；华莱士嵌出界面优化需求）。proto3 optional PATCH 三态（语义同 HomepageImage）；建议 ≤ 30 字。</p>
+        :type WelcomeMessage: str
+        :param _ShowSql: <p>是否展示sql（0-不展示，1-展示），默认1</p>
+        :type ShowSql: int
+        :param _Avatar: <p>用户头像（只接受cos白名单cos.wedata3.hos以及随机头像CDN：cloudcache.tencent-cloud.com/qcloud/ui/static/We_Data/*.png）</p>
+        :type Avatar: str
+        """
+        self._AnalysisSpaceId = None
+        self._WorkspaceId = None
+        self._ExampleQuestions = None
+        self._Name = None
+        self._Description = None
+        self._ComputeResourceId = None
+        self._ClusterType = None
+        self._HomepageImage = None
+        self._WelcomeMessage = None
+        self._ShowSql = None
+        self._Avatar = None
+
+    @property
+    def AnalysisSpaceId(self):
+        r"""<p>分析空间唯一标识。可通过 CreateAnalysisSpace 的返回值、ListAnalysisSpaces 列表项或 GetAnalysisSpace 返回值获取。</p>
+        :rtype: str
+        """
+        return self._AnalysisSpaceId
+
+    @AnalysisSpaceId.setter
+    def AnalysisSpaceId(self, AnalysisSpaceId):
+        self._AnalysisSpaceId = AnalysisSpaceId
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间 ID。可从当前 DataBuddy 工作空间上下文获取。</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def ExampleQuestions(self):
+        r"""<p>示例问题列表（必填，采用全量覆盖语义）。调用方必须完整回传当前列表；传空数组 [] 表示清空。最多 20 条，单条长度不超过 500 字符。</p>
+        :rtype: list of str
+        """
+        return self._ExampleQuestions
+
+    @ExampleQuestions.setter
+    def ExampleQuestions(self, ExampleQuestions):
+        self._ExampleQuestions = ExampleQuestions
+
+    @property
+    def Name(self):
+        r"""<p>分析空间名称（可选；传入则更新；1.UTF-8 不超过255字节（大约85个汉字。2.不含/或\。3.ASCII 控制字符范围（0-31和 127）。4.去掉首尾空格后不能是.或..））</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Description(self):
+        r"""<p>分析空间描述（可选；传入则更新）</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def ComputeResourceId(self):
+        r"""<p>分析空间计算资源id（通过listComputeResources接口获取）</p>
+        :rtype: str
+        """
+        return self._ComputeResourceId
+
+    @ComputeResourceId.setter
+    def ComputeResourceId(self, ComputeResourceId):
+        self._ComputeResourceId = ComputeResourceId
+
+    @property
+    def ClusterType(self):
+        r"""<p>计算资源类型标签（SPARK/DORIS）（通过listComputeResources接口获取）</p>
+        :rtype: str
+        """
+        return self._ClusterType
+
+    @ClusterType.setter
+    def ClusterType(self, ClusterType):
+        self._ClusterType = ClusterType
+
+    @property
+    def HomepageImage(self):
+        r"""<p>嵌出页首页图片 URL（可选；华莱士嵌出界面优化需求）。proto3 optional PATCH 三态：未传→不修改（保留原值）；显式传空串→清空首页图片（回到未上传态）；显式传非空→更新首页图片 URL。</p>
+        :rtype: str
+        """
+        return self._HomepageImage
+
+    @HomepageImage.setter
+    def HomepageImage(self, HomepageImage):
+        self._HomepageImage = HomepageImage
+
+    @property
+    def WelcomeMessage(self):
+        r"""<p>嵌出页首页欢迎语（可选；华莱士嵌出界面优化需求）。proto3 optional PATCH 三态（语义同 HomepageImage）；建议 ≤ 30 字。</p>
+        :rtype: str
+        """
+        return self._WelcomeMessage
+
+    @WelcomeMessage.setter
+    def WelcomeMessage(self, WelcomeMessage):
+        self._WelcomeMessage = WelcomeMessage
+
+    @property
+    def ShowSql(self):
+        r"""<p>是否展示sql（0-不展示，1-展示），默认1</p>
+        :rtype: int
+        """
+        return self._ShowSql
+
+    @ShowSql.setter
+    def ShowSql(self, ShowSql):
+        self._ShowSql = ShowSql
+
+    @property
+    def Avatar(self):
+        r"""<p>用户头像（只接受cos白名单cos.wedata3.hos以及随机头像CDN：cloudcache.tencent-cloud.com/qcloud/ui/static/We_Data/*.png）</p>
+        :rtype: str
+        """
+        return self._Avatar
+
+    @Avatar.setter
+    def Avatar(self, Avatar):
+        self._Avatar = Avatar
+
+
+    def _deserialize(self, params):
+        self._AnalysisSpaceId = params.get("AnalysisSpaceId")
+        self._WorkspaceId = params.get("WorkspaceId")
+        self._ExampleQuestions = params.get("ExampleQuestions")
+        self._Name = params.get("Name")
+        self._Description = params.get("Description")
+        self._ComputeResourceId = params.get("ComputeResourceId")
+        self._ClusterType = params.get("ClusterType")
+        self._HomepageImage = params.get("HomepageImage")
+        self._WelcomeMessage = params.get("WelcomeMessage")
+        self._ShowSql = params.get("ShowSql")
+        self._Avatar = params.get("Avatar")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class UpdateAnalysisSpaceResponse(AbstractModel):
+    r"""UpdateAnalysisSpace返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>返回结果</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.UpdateAnalysisSpaceRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>返回结果</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.UpdateAnalysisSpaceRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = UpdateAnalysisSpaceRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class UpdateAnalysisSpaceRsp(AbstractModel):
+    r"""更新分析空间响应
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AnalysisSpaceId: 已更新的分析空间唯一标识，与请求中的 AnalysisSpaceId 一致。
+        :type AnalysisSpaceId: str
+        """
+        self._AnalysisSpaceId = None
+
+    @property
+    def AnalysisSpaceId(self):
+        r"""已更新的分析空间唯一标识，与请求中的 AnalysisSpaceId 一致。
+        :rtype: str
+        """
+        return self._AnalysisSpaceId
+
+    @AnalysisSpaceId.setter
+    def AnalysisSpaceId(self, AnalysisSpaceId):
+        self._AnalysisSpaceId = AnalysisSpaceId
+
+
+    def _deserialize(self, params):
+        self._AnalysisSpaceId = params.get("AnalysisSpaceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class UpdateCatalogRequest(AbstractModel):
     r"""UpdateCatalog请求参数结构体
 
@@ -29880,6 +39324,163 @@ class UpdateConsoleUsersRsp(AbstractModel):
 
     def _deserialize(self, params):
         self._Status = params.get("Status")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class UpdateEntityPermissionRequest(AbstractModel):
+    r"""UpdateEntityPermission请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WorkspaceId: <p>工作空间ID</p>
+        :type WorkspaceId: str
+        :param _Grants: <p>更新列表，最多100条</p>
+        :type Grants: list of PermissionGrantItem
+        """
+        self._WorkspaceId = None
+        self._Grants = None
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def Grants(self):
+        r"""<p>更新列表，最多100条</p>
+        :rtype: list of PermissionGrantItem
+        """
+        return self._Grants
+
+    @Grants.setter
+    def Grants(self, Grants):
+        self._Grants = Grants
+
+
+    def _deserialize(self, params):
+        self._WorkspaceId = params.get("WorkspaceId")
+        if params.get("Grants") is not None:
+            self._Grants = []
+            for item in params.get("Grants"):
+                obj = PermissionGrantItem()
+                obj._deserialize(item)
+                self._Grants.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class UpdateEntityPermissionResponse(AbstractModel):
+    r"""UpdateEntityPermission返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>响应数据</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.UpdateEntityPermissionRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>响应数据</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.UpdateEntityPermissionRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = UpdateEntityPermissionRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class UpdateEntityPermissionRsp(AbstractModel):
+    r"""更新实体权限响应
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AllSuccess: 是否全部成功
+        :type AllSuccess: bool
+        :param _FailedItems: 失败的项
+        :type FailedItems: list of PermissionFailItem
+        """
+        self._AllSuccess = None
+        self._FailedItems = None
+
+    @property
+    def AllSuccess(self):
+        r"""是否全部成功
+        :rtype: bool
+        """
+        return self._AllSuccess
+
+    @AllSuccess.setter
+    def AllSuccess(self, AllSuccess):
+        self._AllSuccess = AllSuccess
+
+    @property
+    def FailedItems(self):
+        r"""失败的项
+        :rtype: list of PermissionFailItem
+        """
+        return self._FailedItems
+
+    @FailedItems.setter
+    def FailedItems(self, FailedItems):
+        self._FailedItems = FailedItems
+
+
+    def _deserialize(self, params):
+        self._AllSuccess = params.get("AllSuccess")
+        if params.get("FailedItems") is not None:
+            self._FailedItems = []
+            for item in params.get("FailedItems"):
+                obj = PermissionFailItem()
+                obj._deserialize(item)
+                self._FailedItems.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -31093,6 +40694,345 @@ class UpdateModelVersionRsp(AbstractModel):
         
 
 
+class UpdatePolicyAttaching(AbstractModel):
+    r"""修改脱敏策略关联的 wrapper（三态语义：不传=保持/PolicyId非空=关联或更换/PolicyId空字符串=解绑）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _PolicyId: 目标策略 ID；非空=关联/更换，空字符串=解绑；来源：ListDataMaskPolicies 返回的 Items[].PolicyId；一个脱敏标签同一时刻只能关联 1 个脱敏策略
+        :type PolicyId: str
+        :param _WorkspaceId: 关联调用方的工作空间 ID；关联/更换场景必填且禁止传 all；解绑场景可选
+        :type WorkspaceId: str
+        """
+        self._PolicyId = None
+        self._WorkspaceId = None
+
+    @property
+    def PolicyId(self):
+        r"""目标策略 ID；非空=关联/更换，空字符串=解绑；来源：ListDataMaskPolicies 返回的 Items[].PolicyId；一个脱敏标签同一时刻只能关联 1 个脱敏策略
+        :rtype: str
+        """
+        return self._PolicyId
+
+    @PolicyId.setter
+    def PolicyId(self, PolicyId):
+        self._PolicyId = PolicyId
+
+    @property
+    def WorkspaceId(self):
+        r"""关联调用方的工作空间 ID；关联/更换场景必填且禁止传 all；解绑场景可选
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+
+    def _deserialize(self, params):
+        self._PolicyId = params.get("PolicyId")
+        self._WorkspaceId = params.get("WorkspaceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class UpdateQueryRequest(AbstractModel):
+    r"""UpdateQuery请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _QueryId: <p>SQL脚本ID，必填 来源CreateQuery / ListQueryRuns 接口返回的 QueryId</p>
+        :type QueryId: str
+        :param _WorkspaceId: <p>工作空间ID，必填</p>
+        :type WorkspaceId: str
+        :param _QueryConfig: <p>SQL脚本配置</p>
+        :type QueryConfig: :class:`tencentcloud.databuddy.v20260715.models.QueryConfig`
+        :param _Storage: <p>SQL脚本存储信息</p>
+        :type Storage: :class:`tencentcloud.databuddy.v20260715.models.QueryStorage`
+        """
+        self._QueryId = None
+        self._WorkspaceId = None
+        self._QueryConfig = None
+        self._Storage = None
+
+    @property
+    def QueryId(self):
+        r"""<p>SQL脚本ID，必填 来源CreateQuery / ListQueryRuns 接口返回的 QueryId</p>
+        :rtype: str
+        """
+        return self._QueryId
+
+    @QueryId.setter
+    def QueryId(self, QueryId):
+        self._QueryId = QueryId
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID，必填</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def QueryConfig(self):
+        r"""<p>SQL脚本配置</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.QueryConfig`
+        """
+        return self._QueryConfig
+
+    @QueryConfig.setter
+    def QueryConfig(self, QueryConfig):
+        self._QueryConfig = QueryConfig
+
+    @property
+    def Storage(self):
+        r"""<p>SQL脚本存储信息</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.QueryStorage`
+        """
+        return self._Storage
+
+    @Storage.setter
+    def Storage(self, Storage):
+        self._Storage = Storage
+
+
+    def _deserialize(self, params):
+        self._QueryId = params.get("QueryId")
+        self._WorkspaceId = params.get("WorkspaceId")
+        if params.get("QueryConfig") is not None:
+            self._QueryConfig = QueryConfig()
+            self._QueryConfig._deserialize(params.get("QueryConfig"))
+        if params.get("Storage") is not None:
+            self._Storage = QueryStorage()
+            self._Storage._deserialize(params.get("Storage"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class UpdateQueryResponse(AbstractModel):
+    r"""UpdateQuery返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>SQL脚本详情返回</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.QueryRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>SQL脚本详情返回</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.QueryRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = QueryRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class UpdateScheduledTaskRequest(AbstractModel):
+    r"""UpdateScheduledTask请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WorkspaceId: <p>工作空间 ID</p>
+        :type WorkspaceId: str
+        :param _ScheduledTaskId: <p>定时任务唯一标识</p>
+        :type ScheduledTaskId: str
+        :param _Files: <p>本次编辑新上传的文件列表，在 Prompt 中通过占位符 [file:FileId/Name] 引用；只需传本次新增的文件，历史文件已在沙箱中无需重传。</p>
+        :type Files: list of ScheduledTaskFile
+        """
+        self._WorkspaceId = None
+        self._ScheduledTaskId = None
+        self._Files = None
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间 ID</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def ScheduledTaskId(self):
+        r"""<p>定时任务唯一标识</p>
+        :rtype: str
+        """
+        return self._ScheduledTaskId
+
+    @ScheduledTaskId.setter
+    def ScheduledTaskId(self, ScheduledTaskId):
+        self._ScheduledTaskId = ScheduledTaskId
+
+    @property
+    def Files(self):
+        r"""<p>本次编辑新上传的文件列表，在 Prompt 中通过占位符 [file:FileId/Name] 引用；只需传本次新增的文件，历史文件已在沙箱中无需重传。</p>
+        :rtype: list of ScheduledTaskFile
+        """
+        return self._Files
+
+    @Files.setter
+    def Files(self, Files):
+        self._Files = Files
+
+
+    def _deserialize(self, params):
+        self._WorkspaceId = params.get("WorkspaceId")
+        self._ScheduledTaskId = params.get("ScheduledTaskId")
+        if params.get("Files") is not None:
+            self._Files = []
+            for item in params.get("Files"):
+                obj = ScheduledTaskFile()
+                obj._deserialize(item)
+                self._Files.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class UpdateScheduledTaskResponse(AbstractModel):
+    r"""UpdateScheduledTask返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>更新后的定时任务详情</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.UpdateScheduledTaskRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>更新后的定时任务详情</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.UpdateScheduledTaskRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = UpdateScheduledTaskRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class UpdateScheduledTaskRsp(AbstractModel):
+    r"""更新定时任务响应
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Task: <p>定时任务</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Task: :class:`tencentcloud.databuddy.v20260715.models.ScheduledTaskDetail`
+        """
+        self._Task = None
+
+    @property
+    def Task(self):
+        r"""<p>定时任务</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.ScheduledTaskDetail`
+        """
+        return self._Task
+
+    @Task.setter
+    def Task(self, Task):
+        self._Task = Task
+
+
+    def _deserialize(self, params):
+        if params.get("Task") is not None:
+            self._Task = ScheduledTaskDetail()
+            self._Task._deserialize(params.get("Task"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class UpdateSchemaRequest(AbstractModel):
     r"""UpdateSchema请求参数结构体
 
@@ -31277,6 +41217,42 @@ class UpdateSchemaRsp(AbstractModel):
         if params.get("Schema") is not None:
             self._Schema = Schema()
             self._Schema._deserialize(params.get("Schema"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class UpdateSecurityTypes(AbstractModel):
+    r"""修改安全规范的 wrapper（区分未传与显式清空）；不传该字段=保持原值；传空数组=显式清空；传非空=覆盖更新
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SecurityTypes: 安全规范列表（覆盖更新；空数组 = 显式清空）；取值范围：PII / GDPR / HIPAA / PCI-DSS / CCPA / PDPA
+        :type SecurityTypes: list of str
+        """
+        self._SecurityTypes = None
+
+    @property
+    def SecurityTypes(self):
+        r"""安全规范列表（覆盖更新；空数组 = 显式清空）；取值范围：PII / GDPR / HIPAA / PCI-DSS / CCPA / PDPA
+        :rtype: list of str
+        """
+        return self._SecurityTypes
+
+    @SecurityTypes.setter
+    def SecurityTypes(self, SecurityTypes):
+        self._SecurityTypes = SecurityTypes
+
+
+    def _deserialize(self, params):
+        self._SecurityTypes = params.get("SecurityTypes")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -31733,6 +41709,374 @@ class UpdateTableRsp(AbstractModel):
         if params.get("Table") is not None:
             self._Table = TableInfo()
             self._Table._deserialize(params.get("Table"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class UpdateTagInfo(AbstractModel):
+    r"""修改标签入参
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TagId: 标签ID（必填）；来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]
+        :type TagId: int
+        :param _Name: 标签名称（可选；系统标签 SourceType=1 不可改）
+        :type Name: str
+        :param _Description: 标签描述（可选）
+        :type Description: str
+        :param _Control: 管控状态（可选，不传则保持原值不变）；枚举值：1-UNCONTROLLED，2-SYSTEM_CONTROLLED，3-CUSTOMER_CONTROLLED
+        :type Control: int
+        :param _TagValues: 标签值列表（可选；系统标签 SourceType=1 不可改）；TagValues[].TagValueId 来源：ListTags 返回的 Items[].TagValues[].TagValueId（0 表示新增）
+        :type TagValues: list of UpdateTagValueInfo
+        :param _SecurityTypes: 安全规范变更（仅 Type=4 脱敏标签有效）；不传=保持原值；传 SecurityTypes.Values=[]（空数组）=显式清空；传非空=覆盖更新；枚举值：PII/GDPR/HIPAA/PCI-DSS/CCPA/PDPA
+        :type SecurityTypes: :class:`tencentcloud.databuddy.v20260715.models.UpdateSecurityTypes`
+        :param _Policy: 脱敏策略关联变更（仅 Type=4 脱敏标签有效）；不传=保持原关联不动；PolicyId 非空=关联/更换；PolicyId 空字符串=解绑；⚠️ 一个脱敏标签同一时刻只能关联 1 个脱敏策略
+        :type Policy: :class:`tencentcloud.databuddy.v20260715.models.UpdatePolicyAttaching`
+        """
+        self._TagId = None
+        self._Name = None
+        self._Description = None
+        self._Control = None
+        self._TagValues = None
+        self._SecurityTypes = None
+        self._Policy = None
+
+    @property
+    def TagId(self):
+        r"""标签ID（必填）；来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]
+        :rtype: int
+        """
+        return self._TagId
+
+    @TagId.setter
+    def TagId(self, TagId):
+        self._TagId = TagId
+
+    @property
+    def Name(self):
+        r"""标签名称（可选；系统标签 SourceType=1 不可改）
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Description(self):
+        r"""标签描述（可选）
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def Control(self):
+        r"""管控状态（可选，不传则保持原值不变）；枚举值：1-UNCONTROLLED，2-SYSTEM_CONTROLLED，3-CUSTOMER_CONTROLLED
+        :rtype: int
+        """
+        return self._Control
+
+    @Control.setter
+    def Control(self, Control):
+        self._Control = Control
+
+    @property
+    def TagValues(self):
+        r"""标签值列表（可选；系统标签 SourceType=1 不可改）；TagValues[].TagValueId 来源：ListTags 返回的 Items[].TagValues[].TagValueId（0 表示新增）
+        :rtype: list of UpdateTagValueInfo
+        """
+        return self._TagValues
+
+    @TagValues.setter
+    def TagValues(self, TagValues):
+        self._TagValues = TagValues
+
+    @property
+    def SecurityTypes(self):
+        r"""安全规范变更（仅 Type=4 脱敏标签有效）；不传=保持原值；传 SecurityTypes.Values=[]（空数组）=显式清空；传非空=覆盖更新；枚举值：PII/GDPR/HIPAA/PCI-DSS/CCPA/PDPA
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.UpdateSecurityTypes`
+        """
+        return self._SecurityTypes
+
+    @SecurityTypes.setter
+    def SecurityTypes(self, SecurityTypes):
+        self._SecurityTypes = SecurityTypes
+
+    @property
+    def Policy(self):
+        r"""脱敏策略关联变更（仅 Type=4 脱敏标签有效）；不传=保持原关联不动；PolicyId 非空=关联/更换；PolicyId 空字符串=解绑；⚠️ 一个脱敏标签同一时刻只能关联 1 个脱敏策略
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.UpdatePolicyAttaching`
+        """
+        return self._Policy
+
+    @Policy.setter
+    def Policy(self, Policy):
+        self._Policy = Policy
+
+
+    def _deserialize(self, params):
+        self._TagId = params.get("TagId")
+        self._Name = params.get("Name")
+        self._Description = params.get("Description")
+        self._Control = params.get("Control")
+        if params.get("TagValues") is not None:
+            self._TagValues = []
+            for item in params.get("TagValues"):
+                obj = UpdateTagValueInfo()
+                obj._deserialize(item)
+                self._TagValues.append(obj)
+        if params.get("SecurityTypes") is not None:
+            self._SecurityTypes = UpdateSecurityTypes()
+            self._SecurityTypes._deserialize(params.get("SecurityTypes"))
+        if params.get("Policy") is not None:
+            self._Policy = UpdatePolicyAttaching()
+            self._Policy._deserialize(params.get("Policy"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class UpdateTagValueInfo(AbstractModel):
+    r"""修改标签值入参
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TagValueId: 标签值ID（必填）；0 表示新增；来源：ListTags 返回的 Items[].TagValues[].TagValueId
+        :type TagValueId: int
+        :param _TagValue: 标签值内容（可选，不传则保持原值）
+        :type TagValue: str
+        :param _Weight: 标签值权重（可选，不传则保持原值）
+        :type Weight: int
+        :param _DeleteFlag: 删除标志：true-删除该标签值，false-保留
+        :type DeleteFlag: bool
+        """
+        self._TagValueId = None
+        self._TagValue = None
+        self._Weight = None
+        self._DeleteFlag = None
+
+    @property
+    def TagValueId(self):
+        r"""标签值ID（必填）；0 表示新增；来源：ListTags 返回的 Items[].TagValues[].TagValueId
+        :rtype: int
+        """
+        return self._TagValueId
+
+    @TagValueId.setter
+    def TagValueId(self, TagValueId):
+        self._TagValueId = TagValueId
+
+    @property
+    def TagValue(self):
+        r"""标签值内容（可选，不传则保持原值）
+        :rtype: str
+        """
+        return self._TagValue
+
+    @TagValue.setter
+    def TagValue(self, TagValue):
+        self._TagValue = TagValue
+
+    @property
+    def Weight(self):
+        r"""标签值权重（可选，不传则保持原值）
+        :rtype: int
+        """
+        return self._Weight
+
+    @Weight.setter
+    def Weight(self, Weight):
+        self._Weight = Weight
+
+    @property
+    def DeleteFlag(self):
+        r"""删除标志：true-删除该标签值，false-保留
+        :rtype: bool
+        """
+        return self._DeleteFlag
+
+    @DeleteFlag.setter
+    def DeleteFlag(self, DeleteFlag):
+        self._DeleteFlag = DeleteFlag
+
+
+    def _deserialize(self, params):
+        self._TagValueId = params.get("TagValueId")
+        self._TagValue = params.get("TagValue")
+        self._Weight = params.get("Weight")
+        self._DeleteFlag = params.get("DeleteFlag")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class UpdateTagsRequest(AbstractModel):
+    r"""UpdateTags请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WorkspaceId: <p>工作空间ID（必填）</p>
+        :type WorkspaceId: str
+        :param _Tags: <p>要修改的标签列表（必填）</p>
+        :type Tags: list of UpdateTagInfo
+        """
+        self._WorkspaceId = None
+        self._Tags = None
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID（必填）</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def Tags(self):
+        r"""<p>要修改的标签列表（必填）</p>
+        :rtype: list of UpdateTagInfo
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+
+    def _deserialize(self, params):
+        self._WorkspaceId = params.get("WorkspaceId")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = UpdateTagInfo()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class UpdateTagsResponse(AbstractModel):
+    r"""UpdateTags返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>返回结果</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.UpdateTagsRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>返回结果</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.UpdateTagsRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = UpdateTagsRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class UpdateTagsRsp(AbstractModel):
+    r"""修改标签响应
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Message: 响应消息
+        :type Message: str
+        :param _TagIds: 受影响的标签ID列表
+        :type TagIds: list of str
+        """
+        self._Message = None
+        self._TagIds = None
+
+    @property
+    def Message(self):
+        r"""响应消息
+        :rtype: str
+        """
+        return self._Message
+
+    @Message.setter
+    def Message(self, Message):
+        self._Message = Message
+
+    @property
+    def TagIds(self):
+        r"""受影响的标签ID列表
+        :rtype: list of str
+        """
+        return self._TagIds
+
+    @TagIds.setter
+    def TagIds(self, TagIds):
+        self._TagIds = TagIds
+
+
+    def _deserialize(self, params):
+        self._Message = params.get("Message")
+        self._TagIds = params.get("TagIds")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

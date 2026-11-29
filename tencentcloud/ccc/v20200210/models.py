@@ -5379,6 +5379,8 @@ class CreateAutoCalloutTaskRequest(AbstractModel):
         :type TriggerStrategy: list of TriggerStrategyItem
         :param _ConcurrencyLimit: <p>智能体并发限制</p>
         :type ConcurrencyLimit: int
+        :param _HolidaySetting: <p>国际节假日设置，暂支持以下18个国家和地区：巴西、美国、日本、埃及、菲律宾、马来西亚、西班牙、墨西哥、中国澳门、沙特阿拉伯、印尼、泰国、越南、新加坡、尼日利亚、中国香港、韩国、葡萄牙，使用此字段时AvailableWorkTimeConfig字段中DayType只能设置为EveryDay或Custom。</p>
+        :type HolidaySetting: :class:`tencentcloud.ccc.v20200210.models.HolidaySetting`
         """
         self._SdkAppId = None
         self._NotBefore = None
@@ -5402,6 +5404,7 @@ class CreateAutoCalloutTaskRequest(AbstractModel):
         self._AvailableWorkTimeConfig = None
         self._TriggerStrategy = None
         self._ConcurrencyLimit = None
+        self._HolidaySetting = None
 
     @property
     def SdkAppId(self):
@@ -5645,6 +5648,17 @@ class CreateAutoCalloutTaskRequest(AbstractModel):
     def ConcurrencyLimit(self, ConcurrencyLimit):
         self._ConcurrencyLimit = ConcurrencyLimit
 
+    @property
+    def HolidaySetting(self):
+        r"""<p>国际节假日设置，暂支持以下18个国家和地区：巴西、美国、日本、埃及、菲律宾、马来西亚、西班牙、墨西哥、中国澳门、沙特阿拉伯、印尼、泰国、越南、新加坡、尼日利亚、中国香港、韩国、葡萄牙，使用此字段时AvailableWorkTimeConfig字段中DayType只能设置为EveryDay或Custom。</p>
+        :rtype: :class:`tencentcloud.ccc.v20200210.models.HolidaySetting`
+        """
+        return self._HolidaySetting
+
+    @HolidaySetting.setter
+    def HolidaySetting(self, HolidaySetting):
+        self._HolidaySetting = HolidaySetting
+
 
     def _deserialize(self, params):
         self._SdkAppId = params.get("SdkAppId")
@@ -5699,6 +5713,9 @@ class CreateAutoCalloutTaskRequest(AbstractModel):
                 obj._deserialize(item)
                 self._TriggerStrategy.append(obj)
         self._ConcurrencyLimit = params.get("ConcurrencyLimit")
+        if params.get("HolidaySetting") is not None:
+            self._HolidaySetting = HolidaySetting()
+            self._HolidaySetting._deserialize(params.get("HolidaySetting"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -7502,6 +7519,57 @@ class CreateUserSigResponse(AbstractModel):
     def _deserialize(self, params):
         self._UserSig = params.get("UserSig")
         self._RequestId = params.get("RequestId")
+
+
+class DateRange(AbstractModel):
+    r"""日期范围，格式为 2027-04-13
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _StartDate: <p>开始日期（包含）</p>
+        :type StartDate: str
+        :param _EndDate: <p>结束日期（包含）</p>
+        :type EndDate: str
+        """
+        self._StartDate = None
+        self._EndDate = None
+
+    @property
+    def StartDate(self):
+        r"""<p>开始日期（包含）</p>
+        :rtype: str
+        """
+        return self._StartDate
+
+    @StartDate.setter
+    def StartDate(self, StartDate):
+        self._StartDate = StartDate
+
+    @property
+    def EndDate(self):
+        r"""<p>结束日期（包含）</p>
+        :rtype: str
+        """
+        return self._EndDate
+
+    @EndDate.setter
+    def EndDate(self, EndDate):
+        self._EndDate = EndDate
+
+
+    def _deserialize(self, params):
+        self._StartDate = params.get("StartDate")
+        self._EndDate = params.get("EndDate")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
 
 
 class DeleteCCCSkillGroupRequest(AbstractModel):
@@ -15138,6 +15206,112 @@ class HeaderParams(AbstractModel):
     def _deserialize(self, params):
         self._Key = params.get("Key")
         self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class HolidaySetting(AbstractModel):
+    r"""节假日设置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Country: <p>节假日国家，支持下面18个国家和地区。此参数不支持中国大陆，中国大陆节假日直接使用（AvailableWorkTimeConfig参数）。</p><p>枚举值：</p><ul><li>VN： 越南</li><li>SG： 新加坡</li><li>NG： 尼日利亚</li><li>HK： 中国香港</li><li>KR： 韩国</li><li>PT： 葡萄牙</li><li>TH： 泰国</li><li>ID： 印尼</li><li>SA： 沙特阿拉伯</li><li>MO： 中国澳门</li><li>MX： 墨西哥</li><li>ES： 西班牙</li><li>MY： 马来西亚</li><li>PH： 菲律宾</li><li>EG： 埃及</li><li>JP： 日本</li><li>BR： 巴西</li></ul>
+        :type Country: str
+        :param _Policy: <p>节假日策略</p><p>枚举值：</p><ul><li>asIs： 不区分节假日，节假日按普通工作时段判断（默认）</li><li>skip： 节假日整天不工作 / 不外呼</li><li>custom： 自定义节假日外呼时段，改用HolidayTimeRanges这套独立时段</li></ul>
+        :type Policy: str
+        :param _HolidayTimeRanges: <p>节假日专用时段，仅 policy=custom 生效，最多 10 段</p>
+        :type HolidayTimeRanges: list of TimeRange
+        :param _CustomHolidayEnabled: <p>是否启用自定义节假日</p>
+        :type CustomHolidayEnabled: bool
+        :param _CustomHolidays: <p>自定义节假日日期区间（含首尾），格式 2006-01-02，最多 50 段</p>
+        :type CustomHolidays: list of DateRange
+        """
+        self._Country = None
+        self._Policy = None
+        self._HolidayTimeRanges = None
+        self._CustomHolidayEnabled = None
+        self._CustomHolidays = None
+
+    @property
+    def Country(self):
+        r"""<p>节假日国家，支持下面18个国家和地区。此参数不支持中国大陆，中国大陆节假日直接使用（AvailableWorkTimeConfig参数）。</p><p>枚举值：</p><ul><li>VN： 越南</li><li>SG： 新加坡</li><li>NG： 尼日利亚</li><li>HK： 中国香港</li><li>KR： 韩国</li><li>PT： 葡萄牙</li><li>TH： 泰国</li><li>ID： 印尼</li><li>SA： 沙特阿拉伯</li><li>MO： 中国澳门</li><li>MX： 墨西哥</li><li>ES： 西班牙</li><li>MY： 马来西亚</li><li>PH： 菲律宾</li><li>EG： 埃及</li><li>JP： 日本</li><li>BR： 巴西</li></ul>
+        :rtype: str
+        """
+        return self._Country
+
+    @Country.setter
+    def Country(self, Country):
+        self._Country = Country
+
+    @property
+    def Policy(self):
+        r"""<p>节假日策略</p><p>枚举值：</p><ul><li>asIs： 不区分节假日，节假日按普通工作时段判断（默认）</li><li>skip： 节假日整天不工作 / 不外呼</li><li>custom： 自定义节假日外呼时段，改用HolidayTimeRanges这套独立时段</li></ul>
+        :rtype: str
+        """
+        return self._Policy
+
+    @Policy.setter
+    def Policy(self, Policy):
+        self._Policy = Policy
+
+    @property
+    def HolidayTimeRanges(self):
+        r"""<p>节假日专用时段，仅 policy=custom 生效，最多 10 段</p>
+        :rtype: list of TimeRange
+        """
+        return self._HolidayTimeRanges
+
+    @HolidayTimeRanges.setter
+    def HolidayTimeRanges(self, HolidayTimeRanges):
+        self._HolidayTimeRanges = HolidayTimeRanges
+
+    @property
+    def CustomHolidayEnabled(self):
+        r"""<p>是否启用自定义节假日</p>
+        :rtype: bool
+        """
+        return self._CustomHolidayEnabled
+
+    @CustomHolidayEnabled.setter
+    def CustomHolidayEnabled(self, CustomHolidayEnabled):
+        self._CustomHolidayEnabled = CustomHolidayEnabled
+
+    @property
+    def CustomHolidays(self):
+        r"""<p>自定义节假日日期区间（含首尾），格式 2006-01-02，最多 50 段</p>
+        :rtype: list of DateRange
+        """
+        return self._CustomHolidays
+
+    @CustomHolidays.setter
+    def CustomHolidays(self, CustomHolidays):
+        self._CustomHolidays = CustomHolidays
+
+
+    def _deserialize(self, params):
+        self._Country = params.get("Country")
+        self._Policy = params.get("Policy")
+        if params.get("HolidayTimeRanges") is not None:
+            self._HolidayTimeRanges = []
+            for item in params.get("HolidayTimeRanges"):
+                obj = TimeRange()
+                obj._deserialize(item)
+                self._HolidayTimeRanges.append(obj)
+        self._CustomHolidayEnabled = params.get("CustomHolidayEnabled")
+        if params.get("CustomHolidays") is not None:
+            self._CustomHolidays = []
+            for item in params.get("CustomHolidays"):
+                obj = DateRange()
+                obj._deserialize(item)
+                self._CustomHolidays.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

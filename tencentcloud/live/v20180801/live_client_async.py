@@ -480,6 +480,24 @@ class LiveClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CreateCustomDictTemplate(
+            self,
+            request: models.CreateCustomDictTemplateRequest,
+            opts: Dict = None,
+    ) -> models.CreateCustomDictTemplateResponse:
+        """
+        创建单个字幕模板。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateCustomDictTemplate"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateCustomDictTemplateResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreateLiveAvatarCloneFigure(
             self,
             request: models.CreateLiveAvatarCloneFigureRequest,
@@ -998,6 +1016,24 @@ class LiveClient(AbstractClient):
         kwargs["action"] = "CreateScreenshotTask"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.CreateScreenshotTaskResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateSubtitleTemplate(
+            self,
+            request: models.CreateSubtitleTemplateRequest,
+            opts: Dict = None,
+    ) -> models.CreateSubtitleTemplateResponse:
+        """
+        创建单个字幕模板。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateSubtitleTemplate"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateSubtitleTemplateResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -2180,6 +2216,42 @@ class LiveClient(AbstractClient):
         kwargs["action"] = "DescribeConcurrentRecordStreamNum"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeConcurrentRecordStreamNumResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCustomDictTemplate(
+            self,
+            request: models.DescribeCustomDictTemplateRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCustomDictTemplateResponse:
+        """
+        获取单个字幕热词模板。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCustomDictTemplate"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCustomDictTemplateResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCustomDictTemplates(
+            self,
+            request: models.DescribeCustomDictTemplatesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCustomDictTemplatesResponse:
+        """
+        返回当前用户的字幕热词模板列表。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCustomDictTemplates"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCustomDictTemplatesResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -3777,6 +3849,42 @@ class LiveClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeSubtitleTemplate(
+            self,
+            request: models.DescribeSubtitleTemplateRequest,
+            opts: Dict = None,
+    ) -> models.DescribeSubtitleTemplateResponse:
+        """
+        获取单个字幕模板。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeSubtitleTemplate"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeSubtitleTemplateResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeSubtitleTemplates(
+            self,
+            request: models.DescribeSubtitleTemplatesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeSubtitleTemplatesResponse:
+        """
+        返回当前用户的字幕模板列表。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeSubtitleTemplates"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeSubtitleTemplatesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeTimeShiftRecordDetail(
             self,
             request: models.DescribeTimeShiftRecordDetailRequest,
@@ -4169,6 +4277,24 @@ class LiveClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyCustomDictTemplate(
+            self,
+            request: models.ModifyCustomDictTemplateRequest,
+            opts: Dict = None,
+    ) -> models.ModifyCustomDictTemplateResponse:
+        """
+        新增自定义词库模板。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyCustomDictTemplate"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyCustomDictTemplateResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyLiveAvatarRoom(
             self,
             request: models.ModifyLiveAvatarRoomRequest,
@@ -4509,6 +4635,24 @@ class LiveClient(AbstractClient):
         kwargs["action"] = "ModifyPullStreamStatus"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyPullStreamStatusResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifySubtitleTemplate(
+            self,
+            request: models.ModifySubtitleTemplateRequest,
+            opts: Dict = None,
+    ) -> models.ModifySubtitleTemplateResponse:
+        """
+        修改字幕模板。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifySubtitleTemplate"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifySubtitleTemplateResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

@@ -95,6 +95,52 @@ class DatabuddyClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def BatchAttachAssetTag(self, request):
+        r"""对多个资产批量打标，按资产维度独立处理，支持资产级标签和字段级标签同时更新。
+
+        :param request: Request instance for BatchAttachAssetTag.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.BatchAttachAssetTagRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.BatchAttachAssetTagResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("BatchAttachAssetTag", params, headers=headers)
+            response = json.loads(body)
+            model = models.BatchAttachAssetTagResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateAnalysisSpace(self, request):
+        r"""创建分析空间，可同时绑定 TABLE、SEMANTIC_MODEL、ENTITY、LOGICAL_VIEW 四类资源。后端会按资源类型校验 ResourceId 格式及上游资源有效性；创建成功后返回 AnalysisSpaceId。
+
+        :param request: Request instance for CreateAnalysisSpace.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.CreateAnalysisSpaceRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.CreateAnalysisSpaceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateAnalysisSpace", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateAnalysisSpaceResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateCatalog(self, request):
         r"""创建数据目录接口
 
@@ -287,6 +333,52 @@ class DatabuddyClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateQuery(self, request):
+        r"""创建SQL脚本
+
+        :param request: Request instance for CreateQuery.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.CreateQueryRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.CreateQueryResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateQuery", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateQueryResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateScheduledTask(self, request):
+        r"""创建定时任务。
+
+        :param request: Request instance for CreateScheduledTask.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.CreateScheduledTaskRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.CreateScheduledTaskResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateScheduledTask", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateScheduledTaskResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateSchema(self, request):
         r"""创建schema
 
@@ -301,6 +393,29 @@ class DatabuddyClient(AbstractClient):
             body = self.call("CreateSchema", params, headers=headers)
             response = json.loads(body)
             model = models.CreateSchemaResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateTags(self, request):
+        r"""创建标签，支持批量创建标签及其标签值。
+
+        :param request: Request instance for CreateTags.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.CreateTagsRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.CreateTagsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateTags", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateTagsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -402,6 +517,29 @@ class DatabuddyClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DeleteAnalysisSpace(self, request):
+        r"""删除分析空间（软删除）。AnalysisSpaceId 可通过 CreateAnalysisSpace、ListAnalysisSpaces 或 GetAnalysisSpace 获取。
+
+        :param request: Request instance for DeleteAnalysisSpace.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.DeleteAnalysisSpaceRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.DeleteAnalysisSpaceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteAnalysisSpace", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteAnalysisSpaceResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DeleteCatalog(self, request):
         r"""删除catalog
 
@@ -416,6 +554,29 @@ class DatabuddyClient(AbstractClient):
             body = self.call("DeleteCatalog", params, headers=headers)
             response = json.loads(body)
             model = models.DeleteCatalogResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteCompute(self, request):
+        r"""删除计算资源
+
+        :param request: Request instance for DeleteCompute.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.DeleteComputeRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.DeleteComputeResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteCompute", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteComputeResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -560,6 +721,52 @@ class DatabuddyClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DeleteQuery(self, request):
+        r"""删除SQL脚本
+
+        :param request: Request instance for DeleteQuery.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.DeleteQueryRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.DeleteQueryResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteQuery", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteQueryResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteScheduledTask(self, request):
+        r"""删除定时任务。
+
+        :param request: Request instance for DeleteScheduledTask.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.DeleteScheduledTaskRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.DeleteScheduledTaskResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteScheduledTask", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteScheduledTaskResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DeleteSchema(self, request):
         r"""删除schema
 
@@ -597,6 +804,29 @@ class DatabuddyClient(AbstractClient):
             body = self.call("DeleteTable", params, headers=headers)
             response = json.loads(body)
             model = models.DeleteTableResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteTags(self, request):
+        r"""批量删除标签。治理标签会转换为自定义标签而非物理删除。
+
+        :param request: Request instance for DeleteTags.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.DeleteTagsRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.DeleteTagsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteTags", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteTagsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -712,6 +942,52 @@ class DatabuddyClient(AbstractClient):
             body = self.call("DeleteWorkspaceRole", params, headers=headers)
             response = json.loads(body)
             model = models.DeleteWorkspaceRoleResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def GetAnalysisSpace(self, request):
+        r"""获取分析空间详情（仅基础信息，不含资源列表）。资源列表请调用 ListAnalysisSpaceResources。
+
+        :param request: Request instance for GetAnalysisSpace.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.GetAnalysisSpaceRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.GetAnalysisSpaceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("GetAnalysisSpace", params, headers=headers)
+            response = json.loads(body)
+            model = models.GetAnalysisSpaceResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def GetAssetTags(self, request):
+        r"""批量查询资产的标签信息。
+
+        :param request: Request instance for GetAssetTags.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.GetAssetTagsRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.GetAssetTagsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("GetAssetTags", params, headers=headers)
+            response = json.loads(body)
+            model = models.GetAssetTagsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -902,6 +1178,52 @@ class DatabuddyClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def GetQuery(self, request):
+        r"""获取SQL脚本详情
+
+        :param request: Request instance for GetQuery.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.GetQueryRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.GetQueryResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("GetQuery", params, headers=headers)
+            response = json.loads(body)
+            model = models.GetQueryResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def GetQueryRun(self, request):
+        r"""获取SQL脚本运行记录的结果
+
+        :param request: Request instance for GetQueryRun.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.GetQueryRunRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.GetQueryRunResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("GetQueryRun", params, headers=headers)
+            response = json.loads(body)
+            model = models.GetQueryRunResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def GetSchema(self, request):
         r"""查询schema详情
 
@@ -985,6 +1307,29 @@ class DatabuddyClient(AbstractClient):
             body = self.call("GetTables", params, headers=headers)
             response = json.loads(body)
             model = models.GetTablesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def GetTags(self, request):
+        r"""根据标签ID和值ID批量查询标签名称和标签值，结果与请求QueryItems保持顺序对应。
+
+        :param request: Request instance for GetTags.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.GetTagsRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.GetTagsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("GetTags", params, headers=headers)
+            response = json.loads(body)
+            model = models.GetTagsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -1132,6 +1477,29 @@ class DatabuddyClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def GrantEntityPermission(self, request):
+        r"""批量授予实体操作权限
+
+        :param request: Request instance for GrantEntityPermission.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.GrantEntityPermissionRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.GrantEntityPermissionResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("GrantEntityPermission", params, headers=headers)
+            response = json.loads(body)
+            model = models.GrantEntityPermissionResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def KillWorkflowRun(self, request):
         r"""终止工作流的运行
 
@@ -1146,6 +1514,29 @@ class DatabuddyClient(AbstractClient):
             body = self.call("KillWorkflowRun", params, headers=headers)
             response = json.loads(body)
             model = models.KillWorkflowRunResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ListAnalysisSpaces(self, request):
+        r"""查询分析空间列表（页码分页）。企业级共享：同企业同工作空间下的成员均可见。按创建时间倒序固定排序。
+
+        :param request: Request instance for ListAnalysisSpaces.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.ListAnalysisSpacesRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.ListAnalysisSpacesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ListAnalysisSpaces", params, headers=headers)
+            response = json.loads(body)
+            model = models.ListAnalysisSpacesResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -1293,6 +1684,75 @@ class DatabuddyClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ListEntityPermissionScopes(self, request):
+        r"""查询实体权限类型
+
+        :param request: Request instance for ListEntityPermissionScopes.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.ListEntityPermissionScopesRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.ListEntityPermissionScopesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ListEntityPermissionScopes", params, headers=headers)
+            response = json.loads(body)
+            model = models.ListEntityPermissionScopesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ListEntityPermissions(self, request):
+        r"""查询实体已授权列表
+
+        :param request: Request instance for ListEntityPermissions.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.ListEntityPermissionsRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.ListEntityPermissionsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ListEntityPermissions", params, headers=headers)
+            response = json.loads(body)
+            model = models.ListEntityPermissionsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ListEntityTypeMetas(self, request):
+        r"""查询所有支持的实体类型及显示名称
+
+        :param request: Request instance for ListEntityTypeMetas.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.ListEntityTypeMetasRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.ListEntityTypeMetasResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ListEntityTypeMetas", params, headers=headers)
+            response = json.loads(body)
+            model = models.ListEntityTypeMetasResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ListFeatureTables(self, request):
         r"""查询特征表列表
 
@@ -1377,6 +1837,98 @@ class DatabuddyClient(AbstractClient):
             body = self.call("ListModels", params, headers=headers)
             response = json.loads(body)
             model = models.ListModelsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ListQueries(self, request):
+        r"""获取SQL脚本列表
+
+        :param request: Request instance for ListQueries.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.ListQueriesRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.ListQueriesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ListQueries", params, headers=headers)
+            response = json.loads(body)
+            model = models.ListQueriesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ListQueryRuns(self, request):
+        r"""获取SQL脚本的所有运行记录
+
+        :param request: Request instance for ListQueryRuns.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.ListQueryRunsRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.ListQueryRunsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ListQueryRuns", params, headers=headers)
+            response = json.loads(body)
+            model = models.ListQueryRunsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ListReleasedQueries(self, request):
+        r"""获取已发布的SQL脚本列表
+
+        :param request: Request instance for ListReleasedQueries.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.ListReleasedQueriesRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.ListReleasedQueriesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ListReleasedQueries", params, headers=headers)
+            response = json.loads(body)
+            model = models.ListReleasedQueriesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ListScheduledTaskLogs(self, request):
+        r"""查询执行记录列表
+
+        :param request: Request instance for ListScheduledTaskLogs.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.ListScheduledTaskLogsRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.ListScheduledTaskLogsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ListScheduledTaskLogs", params, headers=headers)
+            response = json.loads(body)
+            model = models.ListScheduledTaskLogsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -1492,6 +2044,29 @@ class DatabuddyClient(AbstractClient):
             body = self.call("ListTables", params, headers=headers)
             response = json.loads(body)
             model = models.ListTablesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ListTags(self, request):
+        r"""查询标签列表，支持按条件过滤，包含分页功能。
+
+        :param request: Request instance for ListTags.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.ListTagsRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.ListTagsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ListTags", params, headers=headers)
+            response = json.loads(body)
+            model = models.ListTagsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -1754,6 +2329,29 @@ class DatabuddyClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def PublishQuery(self, request):
+        r"""发布SQL脚本
+
+        :param request: Request instance for PublishQuery.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.PublishQueryRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.PublishQueryResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("PublishQuery", params, headers=headers)
+            response = json.loads(body)
+            model = models.PublishQueryResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ReadProductJson(self, request):
         r"""databuddy 产物获取接口
 
@@ -1860,6 +2458,29 @@ class DatabuddyClient(AbstractClient):
             body = self.call("RerunWorkflowRun", params, headers=headers)
             response = json.loads(body)
             model = models.RerunWorkflowRunResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def RevokeEntityPermission(self, request):
+        r"""批量回收实体操作权限
+
+        :param request: Request instance for RevokeEntityPermission.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.RevokeEntityPermissionRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.RevokeEntityPermissionResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("RevokeEntityPermission", params, headers=headers)
+            response = json.loads(body)
+            model = models.RevokeEntityPermissionResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -1985,6 +2606,29 @@ class DatabuddyClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def UpdateAnalysisSpace(self, request):
+        r"""更新分析空间基础信息（名称、描述、示例问题）。Name 和 Description 未传时保持不变；ExampleQuestions 为必填全量覆盖字段。资源绑定更新请调用 UpdateAnalysisSpaceResources。
+
+        :param request: Request instance for UpdateAnalysisSpace.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.UpdateAnalysisSpaceRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.UpdateAnalysisSpaceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("UpdateAnalysisSpace", params, headers=headers)
+            response = json.loads(body)
+            model = models.UpdateAnalysisSpaceResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def UpdateCatalog(self, request):
         r"""修改数据目录信息
         使用场景：修改数据目录的注释，按需传入NewComment字段
@@ -2047,6 +2691,29 @@ class DatabuddyClient(AbstractClient):
             body = self.call("UpdateConsoleUsers", params, headers=headers)
             response = json.loads(body)
             model = models.UpdateConsoleUsersResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def UpdateEntityPermission(self, request):
+        r"""批量更新实体操作权限
+
+        :param request: Request instance for UpdateEntityPermission.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.UpdateEntityPermissionRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.UpdateEntityPermissionResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("UpdateEntityPermission", params, headers=headers)
+            response = json.loads(body)
+            model = models.UpdateEntityPermissionResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -2222,6 +2889,52 @@ class DatabuddyClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def UpdateQuery(self, request):
+        r"""更新SQL脚本
+
+        :param request: Request instance for UpdateQuery.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.UpdateQueryRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.UpdateQueryResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("UpdateQuery", params, headers=headers)
+            response = json.loads(body)
+            model = models.UpdateQueryResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def UpdateScheduledTask(self, request):
+        r"""更新定时任务（PATCH 语义，只传需要更新的字段）。SkillIds/ModelId 变化会在下次执行时重建沙箱 Runtime；MCPIds 变化仅刷新 prompt 软引导，不重建 Runtime。三态字段（SkillIds、MCPIds）：不传保持原值、传空串清空、传非空覆盖。
+
+        :param request: Request instance for UpdateScheduledTask.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.UpdateScheduledTaskRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.UpdateScheduledTaskResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("UpdateScheduledTask", params, headers=headers)
+            response = json.loads(body)
+            model = models.UpdateScheduledTaskResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def UpdateSchema(self, request):
         r"""修改schema信息
         使用场景：修改schema的注释，按需传入NewComment字段
@@ -2288,6 +3001,29 @@ class DatabuddyClient(AbstractClient):
             body = self.call("UpdateTableColumn", params, headers=headers)
             response = json.loads(body)
             model = models.UpdateTableColumnResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def UpdateTags(self, request):
+        r"""修改标签基本信息和标签值。
+
+        :param request: Request instance for UpdateTags.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.UpdateTagsRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.UpdateTagsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("UpdateTags", params, headers=headers)
+            response = json.loads(body)
+            model = models.UpdateTagsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

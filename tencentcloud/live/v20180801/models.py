@@ -9418,6 +9418,87 @@ class CreateCommonMixStreamResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class CreateCustomDictTemplateRequest(AbstractModel):
+    r"""CreateCustomDictTemplate请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CustomDictTemplate: <p>字幕热词模板。</p>
+        :type CustomDictTemplate: :class:`tencentcloud.live.v20180801.models.HotWordsTemplate`
+        """
+        self._CustomDictTemplate = None
+
+    @property
+    def CustomDictTemplate(self):
+        r"""<p>字幕热词模板。</p>
+        :rtype: :class:`tencentcloud.live.v20180801.models.HotWordsTemplate`
+        """
+        return self._CustomDictTemplate
+
+    @CustomDictTemplate.setter
+    def CustomDictTemplate(self, CustomDictTemplate):
+        self._CustomDictTemplate = CustomDictTemplate
+
+
+    def _deserialize(self, params):
+        if params.get("CustomDictTemplate") is not None:
+            self._CustomDictTemplate = HotWordsTemplate()
+            self._CustomDictTemplate._deserialize(params.get("CustomDictTemplate"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateCustomDictTemplateResponse(AbstractModel):
+    r"""CreateCustomDictTemplate返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TemplateId: <p>模板 ID 。</p>
+        :type TemplateId: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TemplateId = None
+        self._RequestId = None
+
+    @property
+    def TemplateId(self):
+        r"""<p>模板 ID 。</p>
+        :rtype: int
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TemplateId = params.get("TemplateId")
+        self._RequestId = params.get("RequestId")
+
+
 class CreateLiveAvatarCloneFigureRequest(AbstractModel):
     r"""CreateLiveAvatarCloneFigure请求参数结构体
 
@@ -14721,6 +14802,87 @@ class CreateScreenshotTaskResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._TaskId = params.get("TaskId")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateSubtitleTemplateRequest(AbstractModel):
+    r"""CreateSubtitleTemplate请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SubtitleTemplate: <p>字幕模板。</p>
+        :type SubtitleTemplate: :class:`tencentcloud.live.v20180801.models.SubtitleTemplate`
+        """
+        self._SubtitleTemplate = None
+
+    @property
+    def SubtitleTemplate(self):
+        r"""<p>字幕模板。</p>
+        :rtype: :class:`tencentcloud.live.v20180801.models.SubtitleTemplate`
+        """
+        return self._SubtitleTemplate
+
+    @SubtitleTemplate.setter
+    def SubtitleTemplate(self, SubtitleTemplate):
+        self._SubtitleTemplate = SubtitleTemplate
+
+
+    def _deserialize(self, params):
+        if params.get("SubtitleTemplate") is not None:
+            self._SubtitleTemplate = SubtitleTemplate()
+            self._SubtitleTemplate._deserialize(params.get("SubtitleTemplate"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateSubtitleTemplateResponse(AbstractModel):
+    r"""CreateSubtitleTemplate返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TemplateId: <p>模板 ID 。</p>
+        :type TemplateId: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TemplateId = None
+        self._RequestId = None
+
+    @property
+    def TemplateId(self):
+        r"""<p>模板 ID 。</p>
+        :rtype: int
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TemplateId = params.get("TemplateId")
         self._RequestId = params.get("RequestId")
 
 
@@ -21317,6 +21479,186 @@ class DescribeConcurrentRecordStreamNumResponse(AbstractModel):
                 obj = ConcurrentRecordStreamNum()
                 obj._deserialize(item)
                 self._DataInfoList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCustomDictTemplateRequest(AbstractModel):
+    r"""DescribeCustomDictTemplate请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TemplateId: <p>模板 ID 。</p>
+        :type TemplateId: int
+        """
+        self._TemplateId = None
+
+    @property
+    def TemplateId(self):
+        r"""<p>模板 ID 。</p>
+        :rtype: int
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+
+    def _deserialize(self, params):
+        self._TemplateId = params.get("TemplateId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCustomDictTemplateResponse(AbstractModel):
+    r"""DescribeCustomDictTemplate返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CustomDictTemplate: <p>字幕模板。</p>
+        :type CustomDictTemplate: :class:`tencentcloud.live.v20180801.models.HotWordsTemplate`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._CustomDictTemplate = None
+        self._RequestId = None
+
+    @property
+    def CustomDictTemplate(self):
+        r"""<p>字幕模板。</p>
+        :rtype: :class:`tencentcloud.live.v20180801.models.HotWordsTemplate`
+        """
+        return self._CustomDictTemplate
+
+    @CustomDictTemplate.setter
+    def CustomDictTemplate(self, CustomDictTemplate):
+        self._CustomDictTemplate = CustomDictTemplate
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("CustomDictTemplate") is not None:
+            self._CustomDictTemplate = HotWordsTemplate()
+            self._CustomDictTemplate._deserialize(params.get("CustomDictTemplate"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCustomDictTemplatesRequest(AbstractModel):
+    r"""DescribeCustomDictTemplates请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _PageNum: <p>页码。</p>
+        :type PageNum: int
+        :param _PageSize: <p>某页大小。</p>
+        :type PageSize: int
+        """
+        self._PageNum = None
+        self._PageSize = None
+
+    @property
+    def PageNum(self):
+        r"""<p>页码。</p>
+        :rtype: int
+        """
+        return self._PageNum
+
+    @PageNum.setter
+    def PageNum(self, PageNum):
+        self._PageNum = PageNum
+
+    @property
+    def PageSize(self):
+        r"""<p>某页大小。</p>
+        :rtype: int
+        """
+        return self._PageSize
+
+    @PageSize.setter
+    def PageSize(self, PageSize):
+        self._PageSize = PageSize
+
+
+    def _deserialize(self, params):
+        self._PageNum = params.get("PageNum")
+        self._PageSize = params.get("PageSize")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCustomDictTemplatesResponse(AbstractModel):
+    r"""DescribeCustomDictTemplates返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CustomDictTemplates: <p>字幕模板列表。</p>
+        :type CustomDictTemplates: list of HotWordsTemplate
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._CustomDictTemplates = None
+        self._RequestId = None
+
+    @property
+    def CustomDictTemplates(self):
+        r"""<p>字幕模板列表。</p>
+        :rtype: list of HotWordsTemplate
+        """
+        return self._CustomDictTemplates
+
+    @CustomDictTemplates.setter
+    def CustomDictTemplates(self, CustomDictTemplates):
+        self._CustomDictTemplates = CustomDictTemplates
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("CustomDictTemplates") is not None:
+            self._CustomDictTemplates = []
+            for item in params.get("CustomDictTemplates"):
+                obj = HotWordsTemplate()
+                obj._deserialize(item)
+                self._CustomDictTemplates.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -33047,6 +33389,141 @@ class DescribeStreamPushInfoListResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeSubtitleTemplateRequest(AbstractModel):
+    r"""DescribeSubtitleTemplate请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TemplateId: <p>模板 ID 。</p>
+        :type TemplateId: int
+        """
+        self._TemplateId = None
+
+    @property
+    def TemplateId(self):
+        r"""<p>模板 ID 。</p>
+        :rtype: int
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+
+    def _deserialize(self, params):
+        self._TemplateId = params.get("TemplateId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeSubtitleTemplateResponse(AbstractModel):
+    r"""DescribeSubtitleTemplate返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SubtitleTemplate: <p>字幕模板。</p>
+        :type SubtitleTemplate: :class:`tencentcloud.live.v20180801.models.SubtitleTemplate`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._SubtitleTemplate = None
+        self._RequestId = None
+
+    @property
+    def SubtitleTemplate(self):
+        r"""<p>字幕模板。</p>
+        :rtype: :class:`tencentcloud.live.v20180801.models.SubtitleTemplate`
+        """
+        return self._SubtitleTemplate
+
+    @SubtitleTemplate.setter
+    def SubtitleTemplate(self, SubtitleTemplate):
+        self._SubtitleTemplate = SubtitleTemplate
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("SubtitleTemplate") is not None:
+            self._SubtitleTemplate = SubtitleTemplate()
+            self._SubtitleTemplate._deserialize(params.get("SubtitleTemplate"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeSubtitleTemplatesRequest(AbstractModel):
+    r"""DescribeSubtitleTemplates请求参数结构体
+
+    """
+
+
+class DescribeSubtitleTemplatesResponse(AbstractModel):
+    r"""DescribeSubtitleTemplates返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SubtitleTemplates: <p>字幕模板列表。</p>
+        :type SubtitleTemplates: list of SubtitleTemplate
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._SubtitleTemplates = None
+        self._RequestId = None
+
+    @property
+    def SubtitleTemplates(self):
+        r"""<p>字幕模板列表。</p>
+        :rtype: list of SubtitleTemplate
+        """
+        return self._SubtitleTemplates
+
+    @SubtitleTemplates.setter
+    def SubtitleTemplates(self, SubtitleTemplates):
+        self._SubtitleTemplates = SubtitleTemplates
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("SubtitleTemplates") is not None:
+            self._SubtitleTemplates = []
+            for item in params.get("SubtitleTemplates"):
+                obj = SubtitleTemplate()
+                obj._deserialize(item)
+                self._SubtitleTemplates.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeTimeShiftRecordDetailRequest(AbstractModel):
     r"""DescribeTimeShiftRecordDetail请求参数结构体
 
@@ -35566,6 +36043,212 @@ class HlsSpecialParam(AbstractModel):
 
     def _deserialize(self, params):
         self._FlowContinueDuration = params.get("FlowContinueDuration")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class HotWordsTemplate(AbstractModel):
+    r"""字幕热词模板。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TemplateId: <p>模板 ID 。 CreateHotWordsTemplate 时，此参数不传。<br>ModifyHotWordsTemplate 时，此参数必传。</p>
+        :type TemplateId: int
+        :param _Name: <p>模板名称。 CreateHotWordsTemplate 必填。</p>
+        :type Name: str
+        :param _Description: <p>描述</p>
+        :type Description: str
+        :param _WordList: <p>热词|权重， 逗号分隔。</p>
+        :type WordList: str
+        :param _CreateTime: <p>创建时间。</p>
+        :type CreateTime: str
+        :param _UpdateTime: <p>更新时间。</p>
+        :type UpdateTime: str
+        :param _Type: <p>词库类型. hotword:热词; term:术语词库。</p>
+        :type Type: str
+        :param _TermBase: <p>术语库id,仅当type为term时有效。</p>
+        :type TermBase: str
+        :param _Source: <p>术语时有效，源语言。</p>
+        :type Source: str
+        :param _Target: <p>术语时有效，目标语言。</p>
+        :type Target: str
+        :param _Reversible: <p>术语时有效，是否双向。</p>
+        :type Reversible: bool
+        :param _TermPhrase: <p>术语时有效，术语对。</p>
+        :type TermPhrase: list of TermPhrase
+        """
+        self._TemplateId = None
+        self._Name = None
+        self._Description = None
+        self._WordList = None
+        self._CreateTime = None
+        self._UpdateTime = None
+        self._Type = None
+        self._TermBase = None
+        self._Source = None
+        self._Target = None
+        self._Reversible = None
+        self._TermPhrase = None
+
+    @property
+    def TemplateId(self):
+        r"""<p>模板 ID 。 CreateHotWordsTemplate 时，此参数不传。<br>ModifyHotWordsTemplate 时，此参数必传。</p>
+        :rtype: int
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+    @property
+    def Name(self):
+        r"""<p>模板名称。 CreateHotWordsTemplate 必填。</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Description(self):
+        r"""<p>描述</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def WordList(self):
+        r"""<p>热词|权重， 逗号分隔。</p>
+        :rtype: str
+        """
+        return self._WordList
+
+    @WordList.setter
+    def WordList(self, WordList):
+        self._WordList = WordList
+
+    @property
+    def CreateTime(self):
+        r"""<p>创建时间。</p>
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def UpdateTime(self):
+        r"""<p>更新时间。</p>
+        :rtype: str
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def Type(self):
+        r"""<p>词库类型. hotword:热词; term:术语词库。</p>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def TermBase(self):
+        r"""<p>术语库id,仅当type为term时有效。</p>
+        :rtype: str
+        """
+        return self._TermBase
+
+    @TermBase.setter
+    def TermBase(self, TermBase):
+        self._TermBase = TermBase
+
+    @property
+    def Source(self):
+        r"""<p>术语时有效，源语言。</p>
+        :rtype: str
+        """
+        return self._Source
+
+    @Source.setter
+    def Source(self, Source):
+        self._Source = Source
+
+    @property
+    def Target(self):
+        r"""<p>术语时有效，目标语言。</p>
+        :rtype: str
+        """
+        return self._Target
+
+    @Target.setter
+    def Target(self, Target):
+        self._Target = Target
+
+    @property
+    def Reversible(self):
+        r"""<p>术语时有效，是否双向。</p>
+        :rtype: bool
+        """
+        return self._Reversible
+
+    @Reversible.setter
+    def Reversible(self, Reversible):
+        self._Reversible = Reversible
+
+    @property
+    def TermPhrase(self):
+        r"""<p>术语时有效，术语对。</p>
+        :rtype: list of TermPhrase
+        """
+        return self._TermPhrase
+
+    @TermPhrase.setter
+    def TermPhrase(self, TermPhrase):
+        self._TermPhrase = TermPhrase
+
+
+    def _deserialize(self, params):
+        self._TemplateId = params.get("TemplateId")
+        self._Name = params.get("Name")
+        self._Description = params.get("Description")
+        self._WordList = params.get("WordList")
+        self._CreateTime = params.get("CreateTime")
+        self._UpdateTime = params.get("UpdateTime")
+        self._Type = params.get("Type")
+        self._TermBase = params.get("TermBase")
+        self._Source = params.get("Source")
+        self._Target = params.get("Target")
+        self._Reversible = params.get("Reversible")
+        if params.get("TermPhrase") is not None:
+            self._TermPhrase = []
+            for item in params.get("TermPhrase"):
+                obj = TermPhrase()
+                obj._deserialize(item)
+                self._TermPhrase.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -38679,6 +39362,87 @@ class ModifyCasterResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyCustomDictTemplateRequest(AbstractModel):
+    r"""ModifyCustomDictTemplate请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CustomDictTemplate: <p>直播字幕模板。</p>
+        :type CustomDictTemplate: :class:`tencentcloud.live.v20180801.models.HotWordsTemplate`
+        """
+        self._CustomDictTemplate = None
+
+    @property
+    def CustomDictTemplate(self):
+        r"""<p>直播字幕模板。</p>
+        :rtype: :class:`tencentcloud.live.v20180801.models.HotWordsTemplate`
+        """
+        return self._CustomDictTemplate
+
+    @CustomDictTemplate.setter
+    def CustomDictTemplate(self, CustomDictTemplate):
+        self._CustomDictTemplate = CustomDictTemplate
+
+
+    def _deserialize(self, params):
+        if params.get("CustomDictTemplate") is not None:
+            self._CustomDictTemplate = HotWordsTemplate()
+            self._CustomDictTemplate._deserialize(params.get("CustomDictTemplate"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyCustomDictTemplateResponse(AbstractModel):
+    r"""ModifyCustomDictTemplate返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TemplateId: <p>模板 ID 。</p>
+        :type TemplateId: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TemplateId = None
+        self._RequestId = None
+
+    @property
+    def TemplateId(self):
+        r"""<p>模板 ID 。</p>
+        :rtype: int
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TemplateId = params.get("TemplateId")
         self._RequestId = params.get("RequestId")
 
 
@@ -42921,6 +43685,87 @@ class ModifyPullStreamStatusResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifySubtitleTemplateRequest(AbstractModel):
+    r"""ModifySubtitleTemplate请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SubtitleTemplate: <p>直播字幕模板。</p>
+        :type SubtitleTemplate: :class:`tencentcloud.live.v20180801.models.SubtitleTemplate`
+        """
+        self._SubtitleTemplate = None
+
+    @property
+    def SubtitleTemplate(self):
+        r"""<p>直播字幕模板。</p>
+        :rtype: :class:`tencentcloud.live.v20180801.models.SubtitleTemplate`
+        """
+        return self._SubtitleTemplate
+
+    @SubtitleTemplate.setter
+    def SubtitleTemplate(self, SubtitleTemplate):
+        self._SubtitleTemplate = SubtitleTemplate
+
+
+    def _deserialize(self, params):
+        if params.get("SubtitleTemplate") is not None:
+            self._SubtitleTemplate = SubtitleTemplate()
+            self._SubtitleTemplate._deserialize(params.get("SubtitleTemplate"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifySubtitleTemplateResponse(AbstractModel):
+    r"""ModifySubtitleTemplate返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TemplateId: <p>模板 ID 。</p>
+        :type TemplateId: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TemplateId = None
+        self._RequestId = None
+
+    @property
+    def TemplateId(self):
+        r"""<p>模板 ID 。</p>
+        :rtype: int
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TemplateId = params.get("TemplateId")
         self._RequestId = params.get("RequestId")
 
 
@@ -50197,6 +51042,621 @@ class StreamOnlineInfo(AbstractModel):
         
 
 
+class SubtitleTemplate(AbstractModel):
+    r"""字幕模板。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TemplateId: <p>模板 ID 。 CreateSubtitleTemplate 时，此参数不传。<br>ModifySubtitleTemplate 时，此参数必传。</p>
+        :type TemplateId: int
+        :param _TemplateName: <p>模板名称。 CreateSubtitleTemplate 必填。前缀必须为subtitle ，名称总长度为9-38字节。</p>
+        :type TemplateName: str
+        :param _Description: <p>字幕描述信息。</p>
+        :type Description: str
+        :param _Font: <p>字体。</p>
+        :type Font: str
+        :param _FontColor: <p>字体颜色。</p>
+        :type FontColor: str
+        :param _DisplayBackgroundBox: <p>是否展示背景框。0：不展示；3：展示。</p>
+        :type DisplayBackgroundBox: int
+        :param _XPositionPercent: <p>水平距离。</p>
+        :type XPositionPercent: int
+        :param _YPositionPercent: <p>垂直距离。</p>
+        :type YPositionPercent: int
+        :param _MaxLines: <p>最大显示行数。</p>
+        :type MaxLines: int
+        :param _MaxWordsPerLine: <p>每行最大字数。</p>
+        :type MaxWordsPerLine: int
+        :param _PreviewContent: <p>预览内容。</p>
+        :type PreviewContent: str
+        :param _PreviewWindowWidth: <p>预览窗口宽。</p>
+        :type PreviewWindowWidth: int
+        :param _PreviewWindowHeight: <p>预览窗口高。</p>
+        :type PreviewWindowHeight: int
+        :param _BackgroundBoxColor: <p>背景框颜色。</p>
+        :type BackgroundBoxColor: int
+        :param _BackgroundBoxAlpha: <p>背景框不透明度：0表示完全透明，100表示完全不透明。</p>
+        :type BackgroundBoxAlpha: int
+        :param _SourceLanguage: <p>音视频源的语言类型。<br>zh（中文）、en（英语）、ja（日语）、ko（韩语）。</p>
+        :type SourceLanguage: str
+        :param _TargetLanguage: <p>目标语言。</p>
+        :type TargetLanguage: list of str
+        :param _Type: <p>int</p><p>默认值：0</p><p>模式：0.字幕、1.字幕+同声传译。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Type: int
+        :param _TranslateSubtitleFont: <p>翻译字幕字体。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TranslateSubtitleFont: str
+        :param _TranslateSubtitleFontColor: <p>翻译字体的颜色。</p>
+        :type TranslateSubtitleFontColor: int
+        :param _DisplayMode: <p>字幕展示效果。1:延时稳态展示; 2.实时动态展示。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DisplayMode: int
+        :param _DelayTimeMS: <p>字幕延迟展示时间,单位毫秒,只当display_mode为1时生效。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DelayTimeMS: int
+        :param _HotWordsConfID: <p>热词 ID 。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type HotWordsConfID: int
+        :param _TermBaseConfID: <p>术语库id。</p>
+        :type TermBaseConfID: int
+        :param _BackgroundType: <p>字幕背景类型, 1:预置样式, 2:自定义上传。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BackgroundType: int
+        :param _TextBoxWidthPercent: <p>文本框的宽度占视频总宽度的百分比，范围是0-100。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TextBoxWidthPercent: int
+        :param _BackgroudPicURL: <p>背景图片的url，图片上传到cos后的地址。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BackgroudPicURL: str
+        :param _BackgroundPicXPositionPercent: <p>背景图片距 字幕内容最左侧的距离 占视频总宽度的百分比 范围是-10000-10000。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BackgroundPicXPositionPercent: int
+        :param _BackgroundPicYPositionPercent: <p>背景图片距 字幕内容最左上角的距离 占视频总高度的百分比 范围是-10000-10000。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BackgroundPicYPositionPercent: int
+        :param _BackgroundPicWidthPercent: <p>背景图片的宽度占字幕总宽度的百分比，范围是0-10000。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BackgroundPicWidthPercent: int
+        :param _BackgroundPicHeightPercent: <p>背景图片的高度占字幕总高度的百分比，范围是0-10000。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BackgroundPicHeightPercent: int
+        :param _TextBoxXPositionPercent: <p>文本框与左侧的距离占视频总宽度的百分比，范围是0-10000</p>
+        :type TextBoxXPositionPercent: int
+        :param _TextBoxYPositionPercent: <p>文本框与底部的距离占视频总高度的百分比，范围是0-10000</p>
+        :type TextBoxYPositionPercent: int
+        :param _AudioTranslationVoiceType: <p>实时声译音色id,具体值需要参考腾讯云语音合成(TTS)服务支持的音色id列表。1代表同声的音色。</p>
+        :type AudioTranslationVoiceType: int
+        :param _AuditConfId: <p>绑定的审核模板id</p><p>默认值：0</p><p>默认为0，代表没有绑定审核模板</p>
+        :type AuditConfId: int
+        :param _AudioTextBizType: <p>绑定的审核模板的biztype</p>
+        :type AudioTextBizType: str
+        :param _Mode: <p>字幕模式</p><p>枚举值：</p><ul><li>hardsub： 压制字幕（硬字幕，默认）</li><li>softsub： 外挂字幕（HLS + WebVTT)</li></ul><p>默认值：hardsub</p>
+        :type Mode: str
+        :param _SubtitleLangType: <p>单语或双语选项</p><p>枚举值：</p><ul><li>mono： 单语字幕</li><li>dual： 双语字幕</li></ul><p>默认值：mono</p>
+        :type SubtitleLangType: str
+        """
+        self._TemplateId = None
+        self._TemplateName = None
+        self._Description = None
+        self._Font = None
+        self._FontColor = None
+        self._DisplayBackgroundBox = None
+        self._XPositionPercent = None
+        self._YPositionPercent = None
+        self._MaxLines = None
+        self._MaxWordsPerLine = None
+        self._PreviewContent = None
+        self._PreviewWindowWidth = None
+        self._PreviewWindowHeight = None
+        self._BackgroundBoxColor = None
+        self._BackgroundBoxAlpha = None
+        self._SourceLanguage = None
+        self._TargetLanguage = None
+        self._Type = None
+        self._TranslateSubtitleFont = None
+        self._TranslateSubtitleFontColor = None
+        self._DisplayMode = None
+        self._DelayTimeMS = None
+        self._HotWordsConfID = None
+        self._TermBaseConfID = None
+        self._BackgroundType = None
+        self._TextBoxWidthPercent = None
+        self._BackgroudPicURL = None
+        self._BackgroundPicXPositionPercent = None
+        self._BackgroundPicYPositionPercent = None
+        self._BackgroundPicWidthPercent = None
+        self._BackgroundPicHeightPercent = None
+        self._TextBoxXPositionPercent = None
+        self._TextBoxYPositionPercent = None
+        self._AudioTranslationVoiceType = None
+        self._AuditConfId = None
+        self._AudioTextBizType = None
+        self._Mode = None
+        self._SubtitleLangType = None
+
+    @property
+    def TemplateId(self):
+        r"""<p>模板 ID 。 CreateSubtitleTemplate 时，此参数不传。<br>ModifySubtitleTemplate 时，此参数必传。</p>
+        :rtype: int
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+    @property
+    def TemplateName(self):
+        r"""<p>模板名称。 CreateSubtitleTemplate 必填。前缀必须为subtitle ，名称总长度为9-38字节。</p>
+        :rtype: str
+        """
+        return self._TemplateName
+
+    @TemplateName.setter
+    def TemplateName(self, TemplateName):
+        self._TemplateName = TemplateName
+
+    @property
+    def Description(self):
+        r"""<p>字幕描述信息。</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def Font(self):
+        r"""<p>字体。</p>
+        :rtype: str
+        """
+        return self._Font
+
+    @Font.setter
+    def Font(self, Font):
+        self._Font = Font
+
+    @property
+    def FontColor(self):
+        r"""<p>字体颜色。</p>
+        :rtype: str
+        """
+        return self._FontColor
+
+    @FontColor.setter
+    def FontColor(self, FontColor):
+        self._FontColor = FontColor
+
+    @property
+    def DisplayBackgroundBox(self):
+        r"""<p>是否展示背景框。0：不展示；3：展示。</p>
+        :rtype: int
+        """
+        return self._DisplayBackgroundBox
+
+    @DisplayBackgroundBox.setter
+    def DisplayBackgroundBox(self, DisplayBackgroundBox):
+        self._DisplayBackgroundBox = DisplayBackgroundBox
+
+    @property
+    def XPositionPercent(self):
+        r"""<p>水平距离。</p>
+        :rtype: int
+        """
+        return self._XPositionPercent
+
+    @XPositionPercent.setter
+    def XPositionPercent(self, XPositionPercent):
+        self._XPositionPercent = XPositionPercent
+
+    @property
+    def YPositionPercent(self):
+        r"""<p>垂直距离。</p>
+        :rtype: int
+        """
+        return self._YPositionPercent
+
+    @YPositionPercent.setter
+    def YPositionPercent(self, YPositionPercent):
+        self._YPositionPercent = YPositionPercent
+
+    @property
+    def MaxLines(self):
+        r"""<p>最大显示行数。</p>
+        :rtype: int
+        """
+        return self._MaxLines
+
+    @MaxLines.setter
+    def MaxLines(self, MaxLines):
+        self._MaxLines = MaxLines
+
+    @property
+    def MaxWordsPerLine(self):
+        r"""<p>每行最大字数。</p>
+        :rtype: int
+        """
+        return self._MaxWordsPerLine
+
+    @MaxWordsPerLine.setter
+    def MaxWordsPerLine(self, MaxWordsPerLine):
+        self._MaxWordsPerLine = MaxWordsPerLine
+
+    @property
+    def PreviewContent(self):
+        r"""<p>预览内容。</p>
+        :rtype: str
+        """
+        return self._PreviewContent
+
+    @PreviewContent.setter
+    def PreviewContent(self, PreviewContent):
+        self._PreviewContent = PreviewContent
+
+    @property
+    def PreviewWindowWidth(self):
+        r"""<p>预览窗口宽。</p>
+        :rtype: int
+        """
+        return self._PreviewWindowWidth
+
+    @PreviewWindowWidth.setter
+    def PreviewWindowWidth(self, PreviewWindowWidth):
+        self._PreviewWindowWidth = PreviewWindowWidth
+
+    @property
+    def PreviewWindowHeight(self):
+        r"""<p>预览窗口高。</p>
+        :rtype: int
+        """
+        return self._PreviewWindowHeight
+
+    @PreviewWindowHeight.setter
+    def PreviewWindowHeight(self, PreviewWindowHeight):
+        self._PreviewWindowHeight = PreviewWindowHeight
+
+    @property
+    def BackgroundBoxColor(self):
+        r"""<p>背景框颜色。</p>
+        :rtype: int
+        """
+        return self._BackgroundBoxColor
+
+    @BackgroundBoxColor.setter
+    def BackgroundBoxColor(self, BackgroundBoxColor):
+        self._BackgroundBoxColor = BackgroundBoxColor
+
+    @property
+    def BackgroundBoxAlpha(self):
+        r"""<p>背景框不透明度：0表示完全透明，100表示完全不透明。</p>
+        :rtype: int
+        """
+        return self._BackgroundBoxAlpha
+
+    @BackgroundBoxAlpha.setter
+    def BackgroundBoxAlpha(self, BackgroundBoxAlpha):
+        self._BackgroundBoxAlpha = BackgroundBoxAlpha
+
+    @property
+    def SourceLanguage(self):
+        r"""<p>音视频源的语言类型。<br>zh（中文）、en（英语）、ja（日语）、ko（韩语）。</p>
+        :rtype: str
+        """
+        return self._SourceLanguage
+
+    @SourceLanguage.setter
+    def SourceLanguage(self, SourceLanguage):
+        self._SourceLanguage = SourceLanguage
+
+    @property
+    def TargetLanguage(self):
+        r"""<p>目标语言。</p>
+        :rtype: list of str
+        """
+        return self._TargetLanguage
+
+    @TargetLanguage.setter
+    def TargetLanguage(self, TargetLanguage):
+        self._TargetLanguage = TargetLanguage
+
+    @property
+    def Type(self):
+        r"""<p>int</p><p>默认值：0</p><p>模式：0.字幕、1.字幕+同声传译。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def TranslateSubtitleFont(self):
+        r"""<p>翻译字幕字体。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TranslateSubtitleFont
+
+    @TranslateSubtitleFont.setter
+    def TranslateSubtitleFont(self, TranslateSubtitleFont):
+        self._TranslateSubtitleFont = TranslateSubtitleFont
+
+    @property
+    def TranslateSubtitleFontColor(self):
+        r"""<p>翻译字体的颜色。</p>
+        :rtype: int
+        """
+        return self._TranslateSubtitleFontColor
+
+    @TranslateSubtitleFontColor.setter
+    def TranslateSubtitleFontColor(self, TranslateSubtitleFontColor):
+        self._TranslateSubtitleFontColor = TranslateSubtitleFontColor
+
+    @property
+    def DisplayMode(self):
+        r"""<p>字幕展示效果。1:延时稳态展示; 2.实时动态展示。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._DisplayMode
+
+    @DisplayMode.setter
+    def DisplayMode(self, DisplayMode):
+        self._DisplayMode = DisplayMode
+
+    @property
+    def DelayTimeMS(self):
+        r"""<p>字幕延迟展示时间,单位毫秒,只当display_mode为1时生效。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._DelayTimeMS
+
+    @DelayTimeMS.setter
+    def DelayTimeMS(self, DelayTimeMS):
+        self._DelayTimeMS = DelayTimeMS
+
+    @property
+    def HotWordsConfID(self):
+        r"""<p>热词 ID 。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._HotWordsConfID
+
+    @HotWordsConfID.setter
+    def HotWordsConfID(self, HotWordsConfID):
+        self._HotWordsConfID = HotWordsConfID
+
+    @property
+    def TermBaseConfID(self):
+        r"""<p>术语库id。</p>
+        :rtype: int
+        """
+        return self._TermBaseConfID
+
+    @TermBaseConfID.setter
+    def TermBaseConfID(self, TermBaseConfID):
+        self._TermBaseConfID = TermBaseConfID
+
+    @property
+    def BackgroundType(self):
+        r"""<p>字幕背景类型, 1:预置样式, 2:自定义上传。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._BackgroundType
+
+    @BackgroundType.setter
+    def BackgroundType(self, BackgroundType):
+        self._BackgroundType = BackgroundType
+
+    @property
+    def TextBoxWidthPercent(self):
+        r"""<p>文本框的宽度占视频总宽度的百分比，范围是0-100。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._TextBoxWidthPercent
+
+    @TextBoxWidthPercent.setter
+    def TextBoxWidthPercent(self, TextBoxWidthPercent):
+        self._TextBoxWidthPercent = TextBoxWidthPercent
+
+    @property
+    def BackgroudPicURL(self):
+        r"""<p>背景图片的url，图片上传到cos后的地址。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._BackgroudPicURL
+
+    @BackgroudPicURL.setter
+    def BackgroudPicURL(self, BackgroudPicURL):
+        self._BackgroudPicURL = BackgroudPicURL
+
+    @property
+    def BackgroundPicXPositionPercent(self):
+        r"""<p>背景图片距 字幕内容最左侧的距离 占视频总宽度的百分比 范围是-10000-10000。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._BackgroundPicXPositionPercent
+
+    @BackgroundPicXPositionPercent.setter
+    def BackgroundPicXPositionPercent(self, BackgroundPicXPositionPercent):
+        self._BackgroundPicXPositionPercent = BackgroundPicXPositionPercent
+
+    @property
+    def BackgroundPicYPositionPercent(self):
+        r"""<p>背景图片距 字幕内容最左上角的距离 占视频总高度的百分比 范围是-10000-10000。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._BackgroundPicYPositionPercent
+
+    @BackgroundPicYPositionPercent.setter
+    def BackgroundPicYPositionPercent(self, BackgroundPicYPositionPercent):
+        self._BackgroundPicYPositionPercent = BackgroundPicYPositionPercent
+
+    @property
+    def BackgroundPicWidthPercent(self):
+        r"""<p>背景图片的宽度占字幕总宽度的百分比，范围是0-10000。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._BackgroundPicWidthPercent
+
+    @BackgroundPicWidthPercent.setter
+    def BackgroundPicWidthPercent(self, BackgroundPicWidthPercent):
+        self._BackgroundPicWidthPercent = BackgroundPicWidthPercent
+
+    @property
+    def BackgroundPicHeightPercent(self):
+        r"""<p>背景图片的高度占字幕总高度的百分比，范围是0-10000。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._BackgroundPicHeightPercent
+
+    @BackgroundPicHeightPercent.setter
+    def BackgroundPicHeightPercent(self, BackgroundPicHeightPercent):
+        self._BackgroundPicHeightPercent = BackgroundPicHeightPercent
+
+    @property
+    def TextBoxXPositionPercent(self):
+        r"""<p>文本框与左侧的距离占视频总宽度的百分比，范围是0-10000</p>
+        :rtype: int
+        """
+        return self._TextBoxXPositionPercent
+
+    @TextBoxXPositionPercent.setter
+    def TextBoxXPositionPercent(self, TextBoxXPositionPercent):
+        self._TextBoxXPositionPercent = TextBoxXPositionPercent
+
+    @property
+    def TextBoxYPositionPercent(self):
+        r"""<p>文本框与底部的距离占视频总高度的百分比，范围是0-10000</p>
+        :rtype: int
+        """
+        return self._TextBoxYPositionPercent
+
+    @TextBoxYPositionPercent.setter
+    def TextBoxYPositionPercent(self, TextBoxYPositionPercent):
+        self._TextBoxYPositionPercent = TextBoxYPositionPercent
+
+    @property
+    def AudioTranslationVoiceType(self):
+        r"""<p>实时声译音色id,具体值需要参考腾讯云语音合成(TTS)服务支持的音色id列表。1代表同声的音色。</p>
+        :rtype: int
+        """
+        return self._AudioTranslationVoiceType
+
+    @AudioTranslationVoiceType.setter
+    def AudioTranslationVoiceType(self, AudioTranslationVoiceType):
+        self._AudioTranslationVoiceType = AudioTranslationVoiceType
+
+    @property
+    def AuditConfId(self):
+        r"""<p>绑定的审核模板id</p><p>默认值：0</p><p>默认为0，代表没有绑定审核模板</p>
+        :rtype: int
+        """
+        return self._AuditConfId
+
+    @AuditConfId.setter
+    def AuditConfId(self, AuditConfId):
+        self._AuditConfId = AuditConfId
+
+    @property
+    def AudioTextBizType(self):
+        r"""<p>绑定的审核模板的biztype</p>
+        :rtype: str
+        """
+        return self._AudioTextBizType
+
+    @AudioTextBizType.setter
+    def AudioTextBizType(self, AudioTextBizType):
+        self._AudioTextBizType = AudioTextBizType
+
+    @property
+    def Mode(self):
+        r"""<p>字幕模式</p><p>枚举值：</p><ul><li>hardsub： 压制字幕（硬字幕，默认）</li><li>softsub： 外挂字幕（HLS + WebVTT)</li></ul><p>默认值：hardsub</p>
+        :rtype: str
+        """
+        return self._Mode
+
+    @Mode.setter
+    def Mode(self, Mode):
+        self._Mode = Mode
+
+    @property
+    def SubtitleLangType(self):
+        r"""<p>单语或双语选项</p><p>枚举值：</p><ul><li>mono： 单语字幕</li><li>dual： 双语字幕</li></ul><p>默认值：mono</p>
+        :rtype: str
+        """
+        return self._SubtitleLangType
+
+    @SubtitleLangType.setter
+    def SubtitleLangType(self, SubtitleLangType):
+        self._SubtitleLangType = SubtitleLangType
+
+
+    def _deserialize(self, params):
+        self._TemplateId = params.get("TemplateId")
+        self._TemplateName = params.get("TemplateName")
+        self._Description = params.get("Description")
+        self._Font = params.get("Font")
+        self._FontColor = params.get("FontColor")
+        self._DisplayBackgroundBox = params.get("DisplayBackgroundBox")
+        self._XPositionPercent = params.get("XPositionPercent")
+        self._YPositionPercent = params.get("YPositionPercent")
+        self._MaxLines = params.get("MaxLines")
+        self._MaxWordsPerLine = params.get("MaxWordsPerLine")
+        self._PreviewContent = params.get("PreviewContent")
+        self._PreviewWindowWidth = params.get("PreviewWindowWidth")
+        self._PreviewWindowHeight = params.get("PreviewWindowHeight")
+        self._BackgroundBoxColor = params.get("BackgroundBoxColor")
+        self._BackgroundBoxAlpha = params.get("BackgroundBoxAlpha")
+        self._SourceLanguage = params.get("SourceLanguage")
+        self._TargetLanguage = params.get("TargetLanguage")
+        self._Type = params.get("Type")
+        self._TranslateSubtitleFont = params.get("TranslateSubtitleFont")
+        self._TranslateSubtitleFontColor = params.get("TranslateSubtitleFontColor")
+        self._DisplayMode = params.get("DisplayMode")
+        self._DelayTimeMS = params.get("DelayTimeMS")
+        self._HotWordsConfID = params.get("HotWordsConfID")
+        self._TermBaseConfID = params.get("TermBaseConfID")
+        self._BackgroundType = params.get("BackgroundType")
+        self._TextBoxWidthPercent = params.get("TextBoxWidthPercent")
+        self._BackgroudPicURL = params.get("BackgroudPicURL")
+        self._BackgroundPicXPositionPercent = params.get("BackgroundPicXPositionPercent")
+        self._BackgroundPicYPositionPercent = params.get("BackgroundPicYPositionPercent")
+        self._BackgroundPicWidthPercent = params.get("BackgroundPicWidthPercent")
+        self._BackgroundPicHeightPercent = params.get("BackgroundPicHeightPercent")
+        self._TextBoxXPositionPercent = params.get("TextBoxXPositionPercent")
+        self._TextBoxYPositionPercent = params.get("TextBoxYPositionPercent")
+        self._AudioTranslationVoiceType = params.get("AudioTranslationVoiceType")
+        self._AuditConfId = params.get("AuditConfId")
+        self._AudioTextBizType = params.get("AudioTextBizType")
+        self._Mode = params.get("Mode")
+        self._SubtitleLangType = params.get("SubtitleLangType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class SwitchAvatarEditingSceneRequest(AbstractModel):
     r"""SwitchAvatarEditingScene请求参数结构体
 
@@ -51155,6 +52615,57 @@ class TemplateInfo(AbstractModel):
                 self._AdaptiveChildren.append(obj)
         self._AudienceDrivenTranscode = params.get("AudienceDrivenTranscode")
         self._AudienceThreshold = params.get("AudienceThreshold")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class TermPhrase(AbstractModel):
+    r"""术语对
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Source: <p>源语言。</p>
+        :type Source: str
+        :param _Target: <p>目标语言。</p>
+        :type Target: str
+        """
+        self._Source = None
+        self._Target = None
+
+    @property
+    def Source(self):
+        r"""<p>源语言。</p>
+        :rtype: str
+        """
+        return self._Source
+
+    @Source.setter
+    def Source(self, Source):
+        self._Source = Source
+
+    @property
+    def Target(self):
+        r"""<p>目标语言。</p>
+        :rtype: str
+        """
+        return self._Target
+
+    @Target.setter
+    def Target(self, Target):
+        self._Target = Target
+
+
+    def _deserialize(self, params):
+        self._Source = params.get("Source")
+        self._Target = params.get("Target")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

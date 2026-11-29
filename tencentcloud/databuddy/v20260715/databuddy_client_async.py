@@ -79,6 +79,42 @@ class DatabuddyClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def BatchAttachAssetTag(
+            self,
+            request: models.BatchAttachAssetTagRequest,
+            opts: Dict = None,
+    ) -> models.BatchAttachAssetTagResponse:
+        """
+        对多个资产批量打标，按资产维度独立处理，支持资产级标签和字段级标签同时更新。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "BatchAttachAssetTag"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.BatchAttachAssetTagResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateAnalysisSpace(
+            self,
+            request: models.CreateAnalysisSpaceRequest,
+            opts: Dict = None,
+    ) -> models.CreateAnalysisSpaceResponse:
+        """
+        创建分析空间，可同时绑定 TABLE、SEMANTIC_MODEL、ENTITY、LOGICAL_VIEW 四类资源。后端会按资源类型校验 ResourceId 格式及上游资源有效性；创建成功后返回 AnalysisSpaceId。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateAnalysisSpace"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateAnalysisSpaceResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreateCatalog(
             self,
             request: models.CreateCatalogRequest,
@@ -231,6 +267,42 @@ class DatabuddyClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CreateQuery(
+            self,
+            request: models.CreateQueryRequest,
+            opts: Dict = None,
+    ) -> models.CreateQueryResponse:
+        """
+        创建SQL脚本
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateQuery"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateQueryResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateScheduledTask(
+            self,
+            request: models.CreateScheduledTaskRequest,
+            opts: Dict = None,
+    ) -> models.CreateScheduledTaskResponse:
+        """
+        创建定时任务。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateScheduledTask"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateScheduledTaskResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreateSchema(
             self,
             request: models.CreateSchemaRequest,
@@ -244,6 +316,24 @@ class DatabuddyClient(AbstractClient):
         kwargs["action"] = "CreateSchema"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.CreateSchemaResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateTags(
+            self,
+            request: models.CreateTagsRequest,
+            opts: Dict = None,
+    ) -> models.CreateTagsResponse:
+        """
+        创建标签，支持批量创建标签及其标签值。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateTags"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateTagsResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -321,6 +411,24 @@ class DatabuddyClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeleteAnalysisSpace(
+            self,
+            request: models.DeleteAnalysisSpaceRequest,
+            opts: Dict = None,
+    ) -> models.DeleteAnalysisSpaceResponse:
+        """
+        删除分析空间（软删除）。AnalysisSpaceId 可通过 CreateAnalysisSpace、ListAnalysisSpaces 或 GetAnalysisSpace 获取。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteAnalysisSpace"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteAnalysisSpaceResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DeleteCatalog(
             self,
             request: models.DeleteCatalogRequest,
@@ -334,6 +442,24 @@ class DatabuddyClient(AbstractClient):
         kwargs["action"] = "DeleteCatalog"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DeleteCatalogResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteCompute(
+            self,
+            request: models.DeleteComputeRequest,
+            opts: Dict = None,
+    ) -> models.DeleteComputeResponse:
+        """
+        删除计算资源
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteCompute"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteComputeResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -449,6 +575,42 @@ class DatabuddyClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeleteQuery(
+            self,
+            request: models.DeleteQueryRequest,
+            opts: Dict = None,
+    ) -> models.DeleteQueryResponse:
+        """
+        删除SQL脚本
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteQuery"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteQueryResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteScheduledTask(
+            self,
+            request: models.DeleteScheduledTaskRequest,
+            opts: Dict = None,
+    ) -> models.DeleteScheduledTaskResponse:
+        """
+        删除定时任务。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteScheduledTask"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteScheduledTaskResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DeleteSchema(
             self,
             request: models.DeleteSchemaRequest,
@@ -480,6 +642,24 @@ class DatabuddyClient(AbstractClient):
         kwargs["action"] = "DeleteTable"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DeleteTableResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteTags(
+            self,
+            request: models.DeleteTagsRequest,
+            opts: Dict = None,
+    ) -> models.DeleteTagsResponse:
+        """
+        批量删除标签。治理标签会转换为自定义标签而非物理删除。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteTags"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteTagsResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -570,6 +750,42 @@ class DatabuddyClient(AbstractClient):
         kwargs["action"] = "DeleteWorkspaceRole"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DeleteWorkspaceRoleResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def GetAnalysisSpace(
+            self,
+            request: models.GetAnalysisSpaceRequest,
+            opts: Dict = None,
+    ) -> models.GetAnalysisSpaceResponse:
+        """
+        获取分析空间详情（仅基础信息，不含资源列表）。资源列表请调用 ListAnalysisSpaceResources。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "GetAnalysisSpace"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.GetAnalysisSpaceResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def GetAssetTags(
+            self,
+            request: models.GetAssetTagsRequest,
+            opts: Dict = None,
+    ) -> models.GetAssetTagsResponse:
+        """
+        批量查询资产的标签信息。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "GetAssetTags"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.GetAssetTagsResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -721,6 +937,42 @@ class DatabuddyClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def GetQuery(
+            self,
+            request: models.GetQueryRequest,
+            opts: Dict = None,
+    ) -> models.GetQueryResponse:
+        """
+        获取SQL脚本详情
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "GetQuery"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.GetQueryResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def GetQueryRun(
+            self,
+            request: models.GetQueryRunRequest,
+            opts: Dict = None,
+    ) -> models.GetQueryRunResponse:
+        """
+        获取SQL脚本运行记录的结果
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "GetQueryRun"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.GetQueryRunResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def GetSchema(
             self,
             request: models.GetSchemaRequest,
@@ -788,6 +1040,24 @@ class DatabuddyClient(AbstractClient):
         kwargs["action"] = "GetTables"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.GetTablesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def GetTags(
+            self,
+            request: models.GetTagsRequest,
+            opts: Dict = None,
+    ) -> models.GetTagsResponse:
+        """
+        根据标签ID和值ID批量查询标签名称和标签值，结果与请求QueryItems保持顺序对应。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "GetTags"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.GetTagsResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -901,6 +1171,24 @@ class DatabuddyClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def GrantEntityPermission(
+            self,
+            request: models.GrantEntityPermissionRequest,
+            opts: Dict = None,
+    ) -> models.GrantEntityPermissionResponse:
+        """
+        批量授予实体操作权限
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "GrantEntityPermission"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.GrantEntityPermissionResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def KillWorkflowRun(
             self,
             request: models.KillWorkflowRunRequest,
@@ -914,6 +1202,24 @@ class DatabuddyClient(AbstractClient):
         kwargs["action"] = "KillWorkflowRun"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.KillWorkflowRunResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ListAnalysisSpaces(
+            self,
+            request: models.ListAnalysisSpacesRequest,
+            opts: Dict = None,
+    ) -> models.ListAnalysisSpacesResponse:
+        """
+        查询分析空间列表（页码分页）。企业级共享：同企业同工作空间下的成员均可见。按创建时间倒序固定排序。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ListAnalysisSpaces"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ListAnalysisSpacesResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -1027,6 +1333,60 @@ class DatabuddyClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ListEntityPermissionScopes(
+            self,
+            request: models.ListEntityPermissionScopesRequest,
+            opts: Dict = None,
+    ) -> models.ListEntityPermissionScopesResponse:
+        """
+        查询实体权限类型
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ListEntityPermissionScopes"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ListEntityPermissionScopesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ListEntityPermissions(
+            self,
+            request: models.ListEntityPermissionsRequest,
+            opts: Dict = None,
+    ) -> models.ListEntityPermissionsResponse:
+        """
+        查询实体已授权列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ListEntityPermissions"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ListEntityPermissionsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ListEntityTypeMetas(
+            self,
+            request: models.ListEntityTypeMetasRequest,
+            opts: Dict = None,
+    ) -> models.ListEntityTypeMetasResponse:
+        """
+        查询所有支持的实体类型及显示名称
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ListEntityTypeMetas"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ListEntityTypeMetasResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ListFeatureTables(
             self,
             request: models.ListFeatureTablesRequest,
@@ -1095,6 +1455,78 @@ class DatabuddyClient(AbstractClient):
         kwargs["action"] = "ListModels"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ListModelsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ListQueries(
+            self,
+            request: models.ListQueriesRequest,
+            opts: Dict = None,
+    ) -> models.ListQueriesResponse:
+        """
+        获取SQL脚本列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ListQueries"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ListQueriesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ListQueryRuns(
+            self,
+            request: models.ListQueryRunsRequest,
+            opts: Dict = None,
+    ) -> models.ListQueryRunsResponse:
+        """
+        获取SQL脚本的所有运行记录
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ListQueryRuns"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ListQueryRunsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ListReleasedQueries(
+            self,
+            request: models.ListReleasedQueriesRequest,
+            opts: Dict = None,
+    ) -> models.ListReleasedQueriesResponse:
+        """
+        获取已发布的SQL脚本列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ListReleasedQueries"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ListReleasedQueriesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ListScheduledTaskLogs(
+            self,
+            request: models.ListScheduledTaskLogsRequest,
+            opts: Dict = None,
+    ) -> models.ListScheduledTaskLogsResponse:
+        """
+        查询执行记录列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ListScheduledTaskLogs"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ListScheduledTaskLogsResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -1185,6 +1617,24 @@ class DatabuddyClient(AbstractClient):
         kwargs["action"] = "ListTables"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ListTablesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ListTags(
+            self,
+            request: models.ListTagsRequest,
+            opts: Dict = None,
+    ) -> models.ListTagsResponse:
+        """
+        查询标签列表，支持按条件过滤，包含分页功能。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ListTags"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ListTagsResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -1388,6 +1838,24 @@ class DatabuddyClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def PublishQuery(
+            self,
+            request: models.PublishQueryRequest,
+            opts: Dict = None,
+    ) -> models.PublishQueryResponse:
+        """
+        发布SQL脚本
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "PublishQuery"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.PublishQueryResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ReadProductJson(
             self,
             request: models.ReadProductJsonRequest,
@@ -1473,6 +1941,24 @@ class DatabuddyClient(AbstractClient):
         kwargs["action"] = "RerunWorkflowRun"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.RerunWorkflowRunResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def RevokeEntityPermission(
+            self,
+            request: models.RevokeEntityPermissionRequest,
+            opts: Dict = None,
+    ) -> models.RevokeEntityPermissionResponse:
+        """
+        批量回收实体操作权限
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "RevokeEntityPermission"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.RevokeEntityPermissionResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -1569,6 +2055,24 @@ class DatabuddyClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def UpdateAnalysisSpace(
+            self,
+            request: models.UpdateAnalysisSpaceRequest,
+            opts: Dict = None,
+    ) -> models.UpdateAnalysisSpaceResponse:
+        """
+        更新分析空间基础信息（名称、描述、示例问题）。Name 和 Description 未传时保持不变；ExampleQuestions 为必填全量覆盖字段。资源绑定更新请调用 UpdateAnalysisSpaceResources。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "UpdateAnalysisSpace"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.UpdateAnalysisSpaceResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def UpdateCatalog(
             self,
             request: models.UpdateCatalogRequest,
@@ -1620,6 +2124,24 @@ class DatabuddyClient(AbstractClient):
         kwargs["action"] = "UpdateConsoleUsers"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.UpdateConsoleUsersResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def UpdateEntityPermission(
+            self,
+            request: models.UpdateEntityPermissionRequest,
+            opts: Dict = None,
+    ) -> models.UpdateEntityPermissionResponse:
+        """
+        批量更新实体操作权限
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "UpdateEntityPermission"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.UpdateEntityPermissionResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -1761,6 +2283,42 @@ class DatabuddyClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def UpdateQuery(
+            self,
+            request: models.UpdateQueryRequest,
+            opts: Dict = None,
+    ) -> models.UpdateQueryResponse:
+        """
+        更新SQL脚本
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "UpdateQuery"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.UpdateQueryResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def UpdateScheduledTask(
+            self,
+            request: models.UpdateScheduledTaskRequest,
+            opts: Dict = None,
+    ) -> models.UpdateScheduledTaskResponse:
+        """
+        更新定时任务（PATCH 语义，只传需要更新的字段）。SkillIds/ModelId 变化会在下次执行时重建沙箱 Runtime；MCPIds 变化仅刷新 prompt 软引导，不重建 Runtime。三态字段（SkillIds、MCPIds）：不传保持原值、传空串清空、传非空覆盖。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "UpdateScheduledTask"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.UpdateScheduledTaskResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def UpdateSchema(
             self,
             request: models.UpdateSchemaRequest,
@@ -1816,6 +2374,24 @@ class DatabuddyClient(AbstractClient):
         kwargs["action"] = "UpdateTableColumn"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.UpdateTableColumnResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def UpdateTags(
+            self,
+            request: models.UpdateTagsRequest,
+            opts: Dict = None,
+    ) -> models.UpdateTagsResponse:
+        """
+        修改标签基本信息和标签值。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "UpdateTags"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.UpdateTagsResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

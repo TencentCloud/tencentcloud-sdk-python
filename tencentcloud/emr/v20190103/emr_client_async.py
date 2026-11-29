@@ -61,6 +61,24 @@ class EmrClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def AddShellScriptTask(
+            self,
+            request: models.AddShellScriptTaskRequest,
+            opts: Dict = None,
+    ) -> models.AddShellScriptTaskResponse:
+        """
+        生成集群脚本任务
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "AddShellScriptTask"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.AddShellScriptTaskResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def AddUsersForUserManager(
             self,
             request: models.AddUsersForUserManagerRequest,

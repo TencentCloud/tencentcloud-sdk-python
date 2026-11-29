@@ -307,8 +307,6 @@ class FaceidClient(AbstractClient):
 
         检测结果默认保留 3 天，超过保留期后无法再查询。
 
-        默认接口请求频率限制：10次/秒。
-
         :param request: Request instance for GetAttackDetail.
         :type request: :class:`tencentcloud.faceid.v20180301.models.GetAttackDetailRequest`
         :rtype: :class:`tencentcloud.faceid.v20180301.models.GetAttackDetailResponse`

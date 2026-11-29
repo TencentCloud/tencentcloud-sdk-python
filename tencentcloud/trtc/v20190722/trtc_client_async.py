@@ -2004,3 +2004,21 @@ class TrtcClient(AbstractClient):
         kwargs["opts"] = opts or {}
         
         return await self.call_and_deserialize(**kwargs)
+        
+    async def VoiceDesign(
+            self,
+            request: models.VoiceDesignRequest,
+            opts: Dict = None,
+    ) -> models.VoiceDesignResponse:
+        """
+        声音设计
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "VoiceDesign"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.VoiceDesignResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)

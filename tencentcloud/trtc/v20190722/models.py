@@ -16361,6 +16361,57 @@ class PresetLayoutConfig(AbstractModel):
         
 
 
+class PreviewVoiceItem(AbstractModel):
+    r"""试听声音信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _VoiceId: <p>音色id</p>
+        :type VoiceId: str
+        :param _PreviewAudio: <p>试听音频url</p>
+        :type PreviewAudio: str
+        """
+        self._VoiceId = None
+        self._PreviewAudio = None
+
+    @property
+    def VoiceId(self):
+        r"""<p>音色id</p>
+        :rtype: str
+        """
+        return self._VoiceId
+
+    @VoiceId.setter
+    def VoiceId(self, VoiceId):
+        self._VoiceId = VoiceId
+
+    @property
+    def PreviewAudio(self):
+        r"""<p>试听音频url</p>
+        :rtype: str
+        """
+        return self._PreviewAudio
+
+    @PreviewAudio.setter
+    def PreviewAudio(self, PreviewAudio):
+        self._PreviewAudio = PreviewAudio
+
+
+    def _deserialize(self, params):
+        self._VoiceId = params.get("VoiceId")
+        self._PreviewAudio = params.get("PreviewAudio")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class PronunciationDict(AbstractModel):
     r"""多音字/生僻字发音纠正词典条目。指定特定词语在本次请求中使用的发音。
 
@@ -26516,6 +26567,165 @@ class VoiceConversationVisionConfig(AbstractModel):
         if len(memeber_set) > 0:
             warnings.warn("%s fileds are useless." % ",".join(memeber_set))
         
+
+
+class VoiceDesignRequest(AbstractModel):
+    r"""VoiceDesign请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SdkAppId: <p>TRTC的SdkAppId</p>
+        :type SdkAppId: int
+        :param _VoiceName: <p>音色名字</p>
+        :type VoiceName: str
+        :param _Prompt: <p>音色描述</p>
+        :type Prompt: str
+        :param _PreviewText: <p>试听文本</p>
+        :type PreviewText: str
+        :param _Model: <p>音色设计模型，目前仅支持flow_01_ex，请传入flow_01_ex</p>
+        :type Model: str
+        :param _ExtraParams: <p>拓展参数</p>
+        :type ExtraParams: str
+        """
+        self._SdkAppId = None
+        self._VoiceName = None
+        self._Prompt = None
+        self._PreviewText = None
+        self._Model = None
+        self._ExtraParams = None
+
+    @property
+    def SdkAppId(self):
+        r"""<p>TRTC的SdkAppId</p>
+        :rtype: int
+        """
+        return self._SdkAppId
+
+    @SdkAppId.setter
+    def SdkAppId(self, SdkAppId):
+        self._SdkAppId = SdkAppId
+
+    @property
+    def VoiceName(self):
+        r"""<p>音色名字</p>
+        :rtype: str
+        """
+        return self._VoiceName
+
+    @VoiceName.setter
+    def VoiceName(self, VoiceName):
+        self._VoiceName = VoiceName
+
+    @property
+    def Prompt(self):
+        r"""<p>音色描述</p>
+        :rtype: str
+        """
+        return self._Prompt
+
+    @Prompt.setter
+    def Prompt(self, Prompt):
+        self._Prompt = Prompt
+
+    @property
+    def PreviewText(self):
+        r"""<p>试听文本</p>
+        :rtype: str
+        """
+        return self._PreviewText
+
+    @PreviewText.setter
+    def PreviewText(self, PreviewText):
+        self._PreviewText = PreviewText
+
+    @property
+    def Model(self):
+        r"""<p>音色设计模型，目前仅支持flow_01_ex，请传入flow_01_ex</p>
+        :rtype: str
+        """
+        return self._Model
+
+    @Model.setter
+    def Model(self, Model):
+        self._Model = Model
+
+    @property
+    def ExtraParams(self):
+        r"""<p>拓展参数</p>
+        :rtype: str
+        """
+        return self._ExtraParams
+
+    @ExtraParams.setter
+    def ExtraParams(self, ExtraParams):
+        self._ExtraParams = ExtraParams
+
+
+    def _deserialize(self, params):
+        self._SdkAppId = params.get("SdkAppId")
+        self._VoiceName = params.get("VoiceName")
+        self._Prompt = params.get("Prompt")
+        self._PreviewText = params.get("PreviewText")
+        self._Model = params.get("Model")
+        self._ExtraParams = params.get("ExtraParams")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class VoiceDesignResponse(AbstractModel):
+    r"""VoiceDesign返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _PreviewVoices: <p>音色预览</p>
+        :type PreviewVoices: list of PreviewVoiceItem
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._PreviewVoices = None
+        self._RequestId = None
+
+    @property
+    def PreviewVoices(self):
+        r"""<p>音色预览</p>
+        :rtype: list of PreviewVoiceItem
+        """
+        return self._PreviewVoices
+
+    @PreviewVoices.setter
+    def PreviewVoices(self, PreviewVoices):
+        self._PreviewVoices = PreviewVoices
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("PreviewVoices") is not None:
+            self._PreviewVoices = []
+            for item in params.get("PreviewVoices"):
+                obj = PreviewVoiceItem()
+                obj._deserialize(item)
+                self._PreviewVoices.append(obj)
+        self._RequestId = params.get("RequestId")
 
 
 class VoicePrint(AbstractModel):

@@ -606,6 +606,29 @@ class LiveClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateCustomDictTemplate(self, request):
+        r"""创建单个字幕模板。
+
+        :param request: Request instance for CreateCustomDictTemplate.
+        :type request: :class:`tencentcloud.live.v20180801.models.CreateCustomDictTemplateRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.CreateCustomDictTemplateResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateCustomDictTemplate", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateCustomDictTemplateResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateLiveAvatarCloneFigure(self, request):
         r"""调用该接口，用于创建数字人直播间/AIGC直播间话术。
 
@@ -1250,6 +1273,29 @@ class LiveClient(AbstractClient):
             body = self.call("CreateScreenshotTask", params, headers=headers)
             response = json.loads(body)
             model = models.CreateScreenshotTaskResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateSubtitleTemplate(self, request):
+        r"""创建单个字幕模板。
+
+        :param request: Request instance for CreateSubtitleTemplate.
+        :type request: :class:`tencentcloud.live.v20180801.models.CreateSubtitleTemplateRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.CreateSubtitleTemplateResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateSubtitleTemplate", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateSubtitleTemplateResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -2757,6 +2803,52 @@ class LiveClient(AbstractClient):
             body = self.call("DescribeConcurrentRecordStreamNum", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeConcurrentRecordStreamNumResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCustomDictTemplate(self, request):
+        r"""获取单个字幕热词模板。
+
+        :param request: Request instance for DescribeCustomDictTemplate.
+        :type request: :class:`tencentcloud.live.v20180801.models.DescribeCustomDictTemplateRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.DescribeCustomDictTemplateResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCustomDictTemplate", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCustomDictTemplateResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCustomDictTemplates(self, request):
+        r"""返回当前用户的字幕热词模板列表。
+
+        :param request: Request instance for DescribeCustomDictTemplates.
+        :type request: :class:`tencentcloud.live.v20180801.models.DescribeCustomDictTemplatesRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.DescribeCustomDictTemplatesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCustomDictTemplates", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCustomDictTemplatesResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -4788,6 +4880,52 @@ class LiveClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeSubtitleTemplate(self, request):
+        r"""获取单个字幕模板。
+
+        :param request: Request instance for DescribeSubtitleTemplate.
+        :type request: :class:`tencentcloud.live.v20180801.models.DescribeSubtitleTemplateRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.DescribeSubtitleTemplateResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeSubtitleTemplate", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeSubtitleTemplateResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeSubtitleTemplates(self, request):
+        r"""返回当前用户的字幕模板列表。
+
+        :param request: Request instance for DescribeSubtitleTemplates.
+        :type request: :class:`tencentcloud.live.v20180801.models.DescribeSubtitleTemplatesRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.DescribeSubtitleTemplatesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeSubtitleTemplates", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeSubtitleTemplatesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeTimeShiftRecordDetail(self, request):
         r"""前提调用 DescribeTimeShiftStreamList 获得请求必要参数。查询指定范围内的时移流录制详情，最大支持24小时范围查询。
 
@@ -5285,6 +5423,29 @@ class LiveClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifyCustomDictTemplate(self, request):
+        r"""新增自定义词库模板。
+
+        :param request: Request instance for ModifyCustomDictTemplate.
+        :type request: :class:`tencentcloud.live.v20180801.models.ModifyCustomDictTemplateRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.ModifyCustomDictTemplateResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyCustomDictTemplate", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyCustomDictTemplateResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyLiveAvatarRoom(self, request):
         r"""调用该接口，用于修改数字人(包括AIGC数字人)直播间。
 
@@ -5716,6 +5877,29 @@ class LiveClient(AbstractClient):
             body = self.call("ModifyPullStreamStatus", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyPullStreamStatusResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifySubtitleTemplate(self, request):
+        r"""修改字幕模板。
+
+        :param request: Request instance for ModifySubtitleTemplate.
+        :type request: :class:`tencentcloud.live.v20180801.models.ModifySubtitleTemplateRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.ModifySubtitleTemplateResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifySubtitleTemplate", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifySubtitleTemplateResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

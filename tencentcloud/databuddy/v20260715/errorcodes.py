@@ -35,11 +35,17 @@ FAILEDOPERATION_CREATEWORKFLOWFAILED = 'FailedOperation.CreateWorkflowFailed'
 # 该数据源连接已关联分析版 catalog，同一工作空间下每个 Connection 只能创建一个分析版 Catalog
 FAILEDOPERATION_DUPLICATEANACATALOG = 'FailedOperation.DuplicateAnaCatalog'
 
+# 该数据源的默认数据目录（{0}）已存在
+FAILEDOPERATION_DUPLICATEDEFAULTANACATALOG = 'FailedOperation.DuplicateDefaultAnaCatalog'
+
 # 存在活跃的工作流运行，无法操作
 FAILEDOPERATION_EXISTWORKFLOWEXECUTIONS = 'FailedOperation.ExistWorkflowExecutions'
 
 # 标签数量已达到最大允许限制
 FAILEDOPERATION_LABELCOUNTLIMIT = 'FailedOperation.LabelCountLimit'
+
+# 标签名称已存在，同工作空间下已存在同名标签
+FAILEDOPERATION_LABELNAMEDUPLICATE = 'FailedOperation.LabelNameDuplicate'
 
 # Mlflow 操作失败，可能由网络异常、权限不足或请求参数不匹配等原因导致。
 FAILEDOPERATION_MLFLOWFAILEDOPERATION = 'FailedOperation.MlflowFailedOperation'
@@ -148,6 +154,9 @@ INVALIDPARAMETERVALUE_GROUPNOTEXIST = 'InvalidParameterValue.GroupNotExist'
 
 # 用户组ID无效
 INVALIDPARAMETERVALUE_INVALIDGROUPID = 'InvalidParameterValue.InvalidGroupId'
+
+# 标签ID无效
+INVALIDPARAMETERVALUE_INVALIDLABELID = 'InvalidParameterValue.InvalidLabelId'
 
 # 参数错误
 INVALIDPARAMETERVALUE_INVALIDPARAMETER = 'InvalidParameterValue.InvalidParameter'
@@ -307,6 +316,9 @@ RESOURCENOTFOUND_CATALOGNOTFOUND = 'ResourceNotFound.CatalogNotFound'
 
 # 文件不存在或已被移入回收站
 RESOURCENOTFOUND_FILE = 'ResourceNotFound.File'
+
+# 标签不存在，请检查标签ID是否正确
+RESOURCENOTFOUND_LABELNOTFOUND = 'ResourceNotFound.LabelNotFound'
 
 # 指定的模型不存在
 RESOURCENOTFOUND_MODELNOTFOUND = 'ResourceNotFound.ModelNotFound'

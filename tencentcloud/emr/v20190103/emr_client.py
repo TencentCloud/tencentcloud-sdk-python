@@ -72,6 +72,29 @@ class EmrClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def AddShellScriptTask(self, request):
+        r"""生成集群脚本任务
+
+        :param request: Request instance for AddShellScriptTask.
+        :type request: :class:`tencentcloud.emr.v20190103.models.AddShellScriptTaskRequest`
+        :rtype: :class:`tencentcloud.emr.v20190103.models.AddShellScriptTaskResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("AddShellScriptTask", params, headers=headers)
+            response = json.loads(body)
+            model = models.AddShellScriptTaskResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def AddUsersForUserManager(self, request):
         r"""该接口支持安装了OpenLdap组件的集群。
         新增用户列表（用户管理）。

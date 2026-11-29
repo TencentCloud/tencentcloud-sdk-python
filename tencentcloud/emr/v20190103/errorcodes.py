@@ -32,6 +32,9 @@ FAILEDOPERATION_DESCRIBERESOURCETAGSFAILED = 'FailedOperation.DescribeResourceTa
 # 重复的订单，请检查emr控制台。
 FAILEDOPERATION_DUPLICATEORDERNOTALLOWED = 'FailedOperation.DuplicateOrderNotAllowed'
 
+# 流程互斥被拒绝
+FAILEDOPERATION_FLOWREJECTED = 'FailedOperation.FlowRejected'
+
 # 获取cam角色失败。
 FAILEDOPERATION_GETCAMROLEFAILED = 'FailedOperation.GetCamRoleFailed'
 

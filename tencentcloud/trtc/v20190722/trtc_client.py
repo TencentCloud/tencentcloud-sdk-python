@@ -2489,3 +2489,26 @@ class TrtcClient(AbstractClient):
                 raise
             else:
                 raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def VoiceDesign(self, request):
+        r"""声音设计
+
+        :param request: Request instance for VoiceDesign.
+        :type request: :class:`tencentcloud.trtc.v20190722.models.VoiceDesignRequest`
+        :rtype: :class:`tencentcloud.trtc.v20190722.models.VoiceDesignResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("VoiceDesign", params, headers=headers)
+            response = json.loads(body)
+            model = models.VoiceDesignResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))

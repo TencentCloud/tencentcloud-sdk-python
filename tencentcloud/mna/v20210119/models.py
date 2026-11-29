@@ -2262,6 +2262,10 @@ class DeviceBaseInfo(AbstractModel):
         :type Vendor: str
         :param _AllowedRegions: <p>可接入地域列表。</p>
         :type AllowedRegions: list of str
+        :param _AllowedClusterIds: <p>设备生效的可接入自有网关集群 ID 列表（已按「分组优先」计算）</p>
+        :type AllowedClusterIds: list of str
+        :param _AccessClustersSource: <p>生效配置来源：Device=设备自身配置；Group=所属分组配置；非客户自有网关设备为空串</p>
+        :type AccessClustersSource: str
         """
         self._DeviceId = None
         self._DeviceName = None
@@ -2277,6 +2281,8 @@ class DeviceBaseInfo(AbstractModel):
         self._Sn = None
         self._Vendor = None
         self._AllowedRegions = None
+        self._AllowedClusterIds = None
+        self._AccessClustersSource = None
 
     @property
     def DeviceId(self):
@@ -2432,6 +2438,28 @@ class DeviceBaseInfo(AbstractModel):
     def AllowedRegions(self, AllowedRegions):
         self._AllowedRegions = AllowedRegions
 
+    @property
+    def AllowedClusterIds(self):
+        r"""<p>设备生效的可接入自有网关集群 ID 列表（已按「分组优先」计算）</p>
+        :rtype: list of str
+        """
+        return self._AllowedClusterIds
+
+    @AllowedClusterIds.setter
+    def AllowedClusterIds(self, AllowedClusterIds):
+        self._AllowedClusterIds = AllowedClusterIds
+
+    @property
+    def AccessClustersSource(self):
+        r"""<p>生效配置来源：Device=设备自身配置；Group=所属分组配置；非客户自有网关设备为空串</p>
+        :rtype: str
+        """
+        return self._AccessClustersSource
+
+    @AccessClustersSource.setter
+    def AccessClustersSource(self, AccessClustersSource):
+        self._AccessClustersSource = AccessClustersSource
+
 
     def _deserialize(self, params):
         self._DeviceId = params.get("DeviceId")
@@ -2448,6 +2476,8 @@ class DeviceBaseInfo(AbstractModel):
         self._Sn = params.get("Sn")
         self._Vendor = params.get("Vendor")
         self._AllowedRegions = params.get("AllowedRegions")
+        self._AllowedClusterIds = params.get("AllowedClusterIds")
+        self._AccessClustersSource = params.get("AccessClustersSource")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -3426,6 +3456,10 @@ class GatewayClusterInfo(AbstractModel):
         :type InstanceCount: int
         :param _GatewayList: <p>网关列表。</p>
         :type GatewayList: list of GatewayInfo
+        :param _ManualIsolated: <p>集群是否被禁用0：正常，1:禁用</p>
+        :type ManualIsolated: int
+        :param _Available: <p>集群是否可用</p><p>枚举值：</p><ul><li>0： 可用</li><li>1： 不可用</li></ul>
+        :type Available: int
         """
         self._ClusterId = None
         self._ClusterName = None
@@ -3433,6 +3467,8 @@ class GatewayClusterInfo(AbstractModel):
         self._PublicIp = None
         self._InstanceCount = None
         self._GatewayList = None
+        self._ManualIsolated = None
+        self._Available = None
 
     @property
     def ClusterId(self):
@@ -3500,6 +3536,28 @@ class GatewayClusterInfo(AbstractModel):
     def GatewayList(self, GatewayList):
         self._GatewayList = GatewayList
 
+    @property
+    def ManualIsolated(self):
+        r"""<p>集群是否被禁用0：正常，1:禁用</p>
+        :rtype: int
+        """
+        return self._ManualIsolated
+
+    @ManualIsolated.setter
+    def ManualIsolated(self, ManualIsolated):
+        self._ManualIsolated = ManualIsolated
+
+    @property
+    def Available(self):
+        r"""<p>集群是否可用</p><p>枚举值：</p><ul><li>0： 可用</li><li>1： 不可用</li></ul>
+        :rtype: int
+        """
+        return self._Available
+
+    @Available.setter
+    def Available(self, Available):
+        self._Available = Available
+
 
     def _deserialize(self, params):
         self._ClusterId = params.get("ClusterId")
@@ -3513,6 +3571,8 @@ class GatewayClusterInfo(AbstractModel):
                 obj = GatewayInfo()
                 obj._deserialize(item)
                 self._GatewayList.append(obj)
+        self._ManualIsolated = params.get("ManualIsolated")
+        self._Available = params.get("Available")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -8171,18 +8231,22 @@ class GroupInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _GroupId: 分组ID
+        :param _GroupId: <p>分组ID</p>
         :type GroupId: str
-        :param _GroupName: 分组名
+        :param _GroupName: <p>分组名</p>
         :type GroupName: str
-        :param _CreateTime: 分组创建的时间，单位：ms	
+        :param _CreateTime: <p>分组创建的时间，单位：ms</p>
         :type CreateTime: str
-        :param _UpdateTime: 分组更新的时间，单位：ms	
+        :param _UpdateTime: <p>分组更新的时间，单位：ms</p>
         :type UpdateTime: str
-        :param _Description: 分组描述
+        :param _Description: <p>分组描述</p>
         :type Description: str
-        :param _DeviceNum: 分组中的设备数量
+        :param _DeviceNum: <p>分组中的设备数量</p>
         :type DeviceNum: int
+        :param _AccessClustersConfigured: <p>分组是否已配置可接入集群。</p><p>枚举值：</p><ul><li>0： 未配置</li><li>1： 已配置</li></ul><p>「未配置」与「已配置为空」两种状态下 AllowedClusterIds 均为空列表，需以本字段区分</p>
+        :type AccessClustersConfigured: int
+        :param _AllowedClusterIds: <p>分组配置的可接入自有网关集群 ID 列表；未配置或已配置为空均返回空列表</p>
+        :type AllowedClusterIds: list of str
         """
         self._GroupId = None
         self._GroupName = None
@@ -8190,10 +8254,12 @@ class GroupInfo(AbstractModel):
         self._UpdateTime = None
         self._Description = None
         self._DeviceNum = None
+        self._AccessClustersConfigured = None
+        self._AllowedClusterIds = None
 
     @property
     def GroupId(self):
-        r"""分组ID
+        r"""<p>分组ID</p>
         :rtype: str
         """
         return self._GroupId
@@ -8204,7 +8270,7 @@ class GroupInfo(AbstractModel):
 
     @property
     def GroupName(self):
-        r"""分组名
+        r"""<p>分组名</p>
         :rtype: str
         """
         return self._GroupName
@@ -8215,7 +8281,7 @@ class GroupInfo(AbstractModel):
 
     @property
     def CreateTime(self):
-        r"""分组创建的时间，单位：ms	
+        r"""<p>分组创建的时间，单位：ms</p>
         :rtype: str
         """
         return self._CreateTime
@@ -8226,7 +8292,7 @@ class GroupInfo(AbstractModel):
 
     @property
     def UpdateTime(self):
-        r"""分组更新的时间，单位：ms	
+        r"""<p>分组更新的时间，单位：ms</p>
         :rtype: str
         """
         return self._UpdateTime
@@ -8237,7 +8303,7 @@ class GroupInfo(AbstractModel):
 
     @property
     def Description(self):
-        r"""分组描述
+        r"""<p>分组描述</p>
         :rtype: str
         """
         return self._Description
@@ -8248,7 +8314,7 @@ class GroupInfo(AbstractModel):
 
     @property
     def DeviceNum(self):
-        r"""分组中的设备数量
+        r"""<p>分组中的设备数量</p>
         :rtype: int
         """
         return self._DeviceNum
@@ -8256,6 +8322,28 @@ class GroupInfo(AbstractModel):
     @DeviceNum.setter
     def DeviceNum(self, DeviceNum):
         self._DeviceNum = DeviceNum
+
+    @property
+    def AccessClustersConfigured(self):
+        r"""<p>分组是否已配置可接入集群。</p><p>枚举值：</p><ul><li>0： 未配置</li><li>1： 已配置</li></ul><p>「未配置」与「已配置为空」两种状态下 AllowedClusterIds 均为空列表，需以本字段区分</p>
+        :rtype: int
+        """
+        return self._AccessClustersConfigured
+
+    @AccessClustersConfigured.setter
+    def AccessClustersConfigured(self, AccessClustersConfigured):
+        self._AccessClustersConfigured = AccessClustersConfigured
+
+    @property
+    def AllowedClusterIds(self):
+        r"""<p>分组配置的可接入自有网关集群 ID 列表；未配置或已配置为空均返回空列表</p>
+        :rtype: list of str
+        """
+        return self._AllowedClusterIds
+
+    @AllowedClusterIds.setter
+    def AllowedClusterIds(self, AllowedClusterIds):
+        self._AllowedClusterIds = AllowedClusterIds
 
 
     def _deserialize(self, params):
@@ -8265,6 +8353,8 @@ class GroupInfo(AbstractModel):
         self._UpdateTime = params.get("UpdateTime")
         self._Description = params.get("Description")
         self._DeviceNum = params.get("DeviceNum")
+        self._AccessClustersConfigured = params.get("AccessClustersConfigured")
+        self._AllowedClusterIds = params.get("AllowedClusterIds")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
