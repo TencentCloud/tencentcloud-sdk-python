@@ -975,6 +975,85 @@ class AvailableZone(AbstractModel):
         
 
 
+class BindAccessCertRequest(AbstractModel):
+    r"""BindAccessCert请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CertId: 访问凭证ID
+        :type CertId: str
+        :param _FileSystemId: 文件系统 ID
+        :type FileSystemId: str
+        """
+        self._CertId = None
+        self._FileSystemId = None
+
+    @property
+    def CertId(self):
+        r"""访问凭证ID
+        :rtype: str
+        """
+        return self._CertId
+
+    @CertId.setter
+    def CertId(self, CertId):
+        self._CertId = CertId
+
+    @property
+    def FileSystemId(self):
+        r"""文件系统 ID
+        :rtype: str
+        """
+        return self._FileSystemId
+
+    @FileSystemId.setter
+    def FileSystemId(self, FileSystemId):
+        self._FileSystemId = FileSystemId
+
+
+    def _deserialize(self, params):
+        self._CertId = params.get("CertId")
+        self._FileSystemId = params.get("FileSystemId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class BindAccessCertResponse(AbstractModel):
+    r"""BindAccessCert返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class BindAutoSnapshotPolicyRequest(AbstractModel):
     r"""BindAutoSnapshotPolicy请求参数结构体
 
@@ -1112,6 +1191,272 @@ class BucketInfo(AbstractModel):
     def _deserialize(self, params):
         self._Name = params.get("Name")
         self._Region = params.get("Region")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CFSCertBindFileSystems(AbstractModel):
+    r"""CFS文件系统访问凭证绑定的文件系统列表
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _FileSystemId: <p>文件系统ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type FileSystemId: str
+        :param _Status: <p>文件系统访问凭证状态</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Status: str
+        :param _CreateTime: <p>创建时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CreateTime: str
+        :param _UpdateTime: <p>更新时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type UpdateTime: str
+        """
+        self._FileSystemId = None
+        self._Status = None
+        self._CreateTime = None
+        self._UpdateTime = None
+
+    @property
+    def FileSystemId(self):
+        r"""<p>文件系统ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._FileSystemId
+
+    @FileSystemId.setter
+    def FileSystemId(self, FileSystemId):
+        self._FileSystemId = FileSystemId
+
+    @property
+    def Status(self):
+        r"""<p>文件系统访问凭证状态</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def CreateTime(self):
+        r"""<p>创建时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def UpdateTime(self):
+        r"""<p>更新时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+
+    def _deserialize(self, params):
+        self._FileSystemId = params.get("FileSystemId")
+        self._Status = params.get("Status")
+        self._CreateTime = params.get("CreateTime")
+        self._UpdateTime = params.get("UpdateTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CFSCerts(AbstractModel):
+    r"""CFS文件系统访问凭证列表
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CertId: <p>访问凭证ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CertId: str
+        :param _CertDesc: <p>访问凭证描述</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CertDesc: str
+        :param _Status: <p>访问凭证状态:<br>Activating<br>Activated<br>Deactivating<br>Deactivated<br>Deleting<br>Deleted<br>Unknown</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Status: str
+        :param _OperatorUin: <p>访问凭证创建人</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type OperatorUin: str
+        :param _CertHash: <p>访问凭证Hash</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CertHash: str
+        :param _CreateTime: <p>创建时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CreateTime: str
+        :param _UpdateTime: <p>更新时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type UpdateTime: str
+        :param _BindFileSystems: <p>访问凭证绑定的文件系统列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BindFileSystems: list of CFSCertBindFileSystems
+        :param _Type: <p>访问凭证类型</p>
+        :type Type: str
+        """
+        self._CertId = None
+        self._CertDesc = None
+        self._Status = None
+        self._OperatorUin = None
+        self._CertHash = None
+        self._CreateTime = None
+        self._UpdateTime = None
+        self._BindFileSystems = None
+        self._Type = None
+
+    @property
+    def CertId(self):
+        r"""<p>访问凭证ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CertId
+
+    @CertId.setter
+    def CertId(self, CertId):
+        self._CertId = CertId
+
+    @property
+    def CertDesc(self):
+        r"""<p>访问凭证描述</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CertDesc
+
+    @CertDesc.setter
+    def CertDesc(self, CertDesc):
+        self._CertDesc = CertDesc
+
+    @property
+    def Status(self):
+        r"""<p>访问凭证状态:<br>Activating<br>Activated<br>Deactivating<br>Deactivated<br>Deleting<br>Deleted<br>Unknown</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def OperatorUin(self):
+        r"""<p>访问凭证创建人</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._OperatorUin
+
+    @OperatorUin.setter
+    def OperatorUin(self, OperatorUin):
+        self._OperatorUin = OperatorUin
+
+    @property
+    def CertHash(self):
+        r"""<p>访问凭证Hash</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CertHash
+
+    @CertHash.setter
+    def CertHash(self, CertHash):
+        self._CertHash = CertHash
+
+    @property
+    def CreateTime(self):
+        r"""<p>创建时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def UpdateTime(self):
+        r"""<p>更新时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def BindFileSystems(self):
+        r"""<p>访问凭证绑定的文件系统列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of CFSCertBindFileSystems
+        """
+        return self._BindFileSystems
+
+    @BindFileSystems.setter
+    def BindFileSystems(self, BindFileSystems):
+        self._BindFileSystems = BindFileSystems
+
+    @property
+    def Type(self):
+        r"""<p>访问凭证类型</p>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+
+    def _deserialize(self, params):
+        self._CertId = params.get("CertId")
+        self._CertDesc = params.get("CertDesc")
+        self._Status = params.get("Status")
+        self._OperatorUin = params.get("OperatorUin")
+        self._CertHash = params.get("CertHash")
+        self._CreateTime = params.get("CreateTime")
+        self._UpdateTime = params.get("UpdateTime")
+        if params.get("BindFileSystems") is not None:
+            self._BindFileSystems = []
+            for item in params.get("BindFileSystems"):
+                obj = CFSCertBindFileSystems()
+                obj._deserialize(item)
+                self._BindFileSystems.append(obj)
+        self._Type = params.get("Type")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -1627,6 +1972,8 @@ class CreateCfsFileSystemRequest(AbstractModel):
         :type FsName: str
         :param _Encrypted: <p>文件系统是否加密，若留空则默认为不加密</p>
         :type Encrypted: bool
+        :param _KmsKeyId: <p>加密密钥 ID</p><p>仅通用系列文件系统加密时必须指定。通用系列文件系统加密为白名单功能，且非所有地域均支持，如需使用请提交工单申请。</p>
+        :type KmsKeyId: str
         :param _ResourceTags: <p>文件系统标签</p>
         :type ResourceTags: list of TagInfo
         :param _ClientToken: <p>用于保证请求幂等性的字符串。该字符串由客户生成，需保证不同请求之间唯一，最大值不超过64个ASCII字符。若不指定该参数，则无法保证请求的幂等性。用于保证请求幂等性的字符串失效时间为2小时。</p>
@@ -1660,6 +2007,7 @@ class CreateCfsFileSystemRequest(AbstractModel):
         self._MountIP = None
         self._FsName = None
         self._Encrypted = None
+        self._KmsKeyId = None
         self._ResourceTags = None
         self._ClientToken = None
         self._CcnId = None
@@ -1781,6 +2129,17 @@ class CreateCfsFileSystemRequest(AbstractModel):
     @Encrypted.setter
     def Encrypted(self, Encrypted):
         self._Encrypted = Encrypted
+
+    @property
+    def KmsKeyId(self):
+        r"""<p>加密密钥 ID</p><p>仅通用系列文件系统加密时必须指定。通用系列文件系统加密为白名单功能，且非所有地域均支持，如需使用请提交工单申请。</p>
+        :rtype: str
+        """
+        return self._KmsKeyId
+
+    @KmsKeyId.setter
+    def KmsKeyId(self, KmsKeyId):
+        self._KmsKeyId = KmsKeyId
 
     @property
     def ResourceTags(self):
@@ -1915,6 +2274,7 @@ class CreateCfsFileSystemRequest(AbstractModel):
         self._MountIP = params.get("MountIP")
         self._FsName = params.get("FsName")
         self._Encrypted = params.get("Encrypted")
+        self._KmsKeyId = params.get("KmsKeyId")
         if params.get("ResourceTags") is not None:
             self._ResourceTags = []
             for item in params.get("ResourceTags"):
@@ -4293,6 +4653,85 @@ class DataRetrievalTaskInfo(AbstractModel):
         
 
 
+class DeleteAccessCertRequest(AbstractModel):
+    r"""DeleteAccessCert请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CertId: 访问凭证ID
+        :type CertId: str
+        """
+        self._CertId = None
+
+    @property
+    def CertId(self):
+        r"""访问凭证ID
+        :rtype: str
+        """
+        return self._CertId
+
+    @CertId.setter
+    def CertId(self, CertId):
+        self._CertId = CertId
+
+
+    def _deserialize(self, params):
+        self._CertId = params.get("CertId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteAccessCertResponse(AbstractModel):
+    r"""DeleteAccessCert返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CertId: 凭证唯一标识
+        :type CertId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._CertId = None
+        self._RequestId = None
+
+    @property
+    def CertId(self):
+        r"""凭证唯一标识
+        :rtype: str
+        """
+        return self._CertId
+
+    @CertId.setter
+    def CertId(self, CertId):
+        self._CertId = CertId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._CertId = params.get("CertId")
+        self._RequestId = params.get("RequestId")
+
+
 class DeleteAutoDeletePolicyRequest(AbstractModel):
     r"""DeleteAutoDeletePolicy请求参数结构体
 
@@ -5191,6 +5630,150 @@ class DeleteUserQuotaResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeAccessCertsRequest(AbstractModel):
+    r"""DescribeAccessCerts请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CertDesc: <p>访问凭证描述</p>
+        :type CertDesc: str
+        :param _CertIds: <p>访问凭证ID列表</p>
+        :type CertIds: list of str
+        :param _Offset: <p>起始位置</p>
+        :type Offset: int
+        :param _Limit: <p>长度</p>
+        :type Limit: int
+        """
+        self._CertDesc = None
+        self._CertIds = None
+        self._Offset = None
+        self._Limit = None
+
+    @property
+    def CertDesc(self):
+        r"""<p>访问凭证描述</p>
+        :rtype: str
+        """
+        return self._CertDesc
+
+    @CertDesc.setter
+    def CertDesc(self, CertDesc):
+        self._CertDesc = CertDesc
+
+    @property
+    def CertIds(self):
+        r"""<p>访问凭证ID列表</p>
+        :rtype: list of str
+        """
+        return self._CertIds
+
+    @CertIds.setter
+    def CertIds(self, CertIds):
+        self._CertIds = CertIds
+
+    @property
+    def Offset(self):
+        r"""<p>起始位置</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""<p>长度</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+
+    def _deserialize(self, params):
+        self._CertDesc = params.get("CertDesc")
+        self._CertIds = params.get("CertIds")
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAccessCertsResponse(AbstractModel):
+    r"""DescribeAccessCerts返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Certs: <p>访问凭证列表</p>
+        :type Certs: list of CFSCerts
+        :param _TotalCount: <p>访问凭证数量</p>
+        :type TotalCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Certs = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def Certs(self):
+        r"""<p>访问凭证列表</p>
+        :rtype: list of CFSCerts
+        """
+        return self._Certs
+
+    @Certs.setter
+    def Certs(self, Certs):
+        self._Certs = Certs
+
+    @property
+    def TotalCount(self):
+        r"""<p>访问凭证数量</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Certs") is not None:
+            self._Certs = []
+            for item in params.get("Certs"):
+                obj = CFSCerts()
+                obj._deserialize(item)
+                self._Certs.append(obj)
+        self._TotalCount = params.get("TotalCount")
         self._RequestId = params.get("RequestId")
 
 
@@ -7998,6 +8581,115 @@ class DoDirectoryOperationResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._Result = params.get("Result")
+        self._RequestId = params.get("RequestId")
+
+
+class DownloadAccessCertRequest(AbstractModel):
+    r"""DownloadAccessCert请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CertId: <p>访问凭证ID</p>
+        :type CertId: str
+        :param _AccessMode: <p>凭证读写类型。其中，通用凭证控制仅支持下载读写凭证，配置 RO 下载将不生效，文件后缀为.pem；Turbo凭证支持下载读写凭证、只读凭证，文件后缀.key。</p><p>枚举值：</p><ul><li>RO： 只读凭证，仅Turbo系列文件系统支持，通用系列文件凭证配置后不生效。</li><li>RW： 读写凭证。</li></ul><p>默认值：RW</p>
+        :type AccessMode: str
+        """
+        self._CertId = None
+        self._AccessMode = None
+
+    @property
+    def CertId(self):
+        r"""<p>访问凭证ID</p>
+        :rtype: str
+        """
+        return self._CertId
+
+    @CertId.setter
+    def CertId(self, CertId):
+        self._CertId = CertId
+
+    @property
+    def AccessMode(self):
+        r"""<p>凭证读写类型。其中，通用凭证控制仅支持下载读写凭证，配置 RO 下载将不生效，文件后缀为.pem；Turbo凭证支持下载读写凭证、只读凭证，文件后缀.key。</p><p>枚举值：</p><ul><li>RO： 只读凭证，仅Turbo系列文件系统支持，通用系列文件凭证配置后不生效。</li><li>RW： 读写凭证。</li></ul><p>默认值：RW</p>
+        :rtype: str
+        """
+        return self._AccessMode
+
+    @AccessMode.setter
+    def AccessMode(self, AccessMode):
+        self._AccessMode = AccessMode
+
+
+    def _deserialize(self, params):
+        self._CertId = params.get("CertId")
+        self._AccessMode = params.get("AccessMode")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DownloadAccessCertResponse(AbstractModel):
+    r"""DownloadAccessCert返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CertData: <p>访问凭证</p>
+        :type CertData: str
+        :param _CertId: <p>访问凭证ID</p>
+        :type CertId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._CertData = None
+        self._CertId = None
+        self._RequestId = None
+
+    @property
+    def CertData(self):
+        r"""<p>访问凭证</p>
+        :rtype: str
+        """
+        return self._CertData
+
+    @CertData.setter
+    def CertData(self, CertData):
+        self._CertData = CertData
+
+    @property
+    def CertId(self):
+        r"""<p>访问凭证ID</p>
+        :rtype: str
+        """
+        return self._CertId
+
+    @CertId.setter
+    def CertId(self, CertId):
+        self._CertId = CertId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._CertData = params.get("CertData")
+        self._CertId = params.get("CertId")
         self._RequestId = params.get("RequestId")
 
 
@@ -12547,6 +13239,85 @@ class TieringDetailInfo(AbstractModel):
         
 
 
+class UnbindAccessCertRequest(AbstractModel):
+    r"""UnbindAccessCert请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CertId: 访问凭证ID
+        :type CertId: str
+        :param _FileSystemId: 文件系统 ID
+        :type FileSystemId: str
+        """
+        self._CertId = None
+        self._FileSystemId = None
+
+    @property
+    def CertId(self):
+        r"""访问凭证ID
+        :rtype: str
+        """
+        return self._CertId
+
+    @CertId.setter
+    def CertId(self, CertId):
+        self._CertId = CertId
+
+    @property
+    def FileSystemId(self):
+        r"""文件系统 ID
+        :rtype: str
+        """
+        return self._FileSystemId
+
+    @FileSystemId.setter
+    def FileSystemId(self, FileSystemId):
+        self._FileSystemId = FileSystemId
+
+
+    def _deserialize(self, params):
+        self._CertId = params.get("CertId")
+        self._FileSystemId = params.get("FileSystemId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class UnbindAccessCertResponse(AbstractModel):
+    r"""UnbindAccessCert返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class UnbindAutoSnapshotPolicyRequest(AbstractModel):
     r"""UnbindAutoSnapshotPolicy请求参数结构体
 
@@ -12638,6 +13409,85 @@ class UnbindAutoSnapshotPolicyResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._AutoSnapshotPolicyId = params.get("AutoSnapshotPolicyId")
+        self._RequestId = params.get("RequestId")
+
+
+class UpdateAccessCertRequest(AbstractModel):
+    r"""UpdateAccessCert请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CertId: <p>访问凭证ID</p>
+        :type CertId: str
+        :param _CertDesc: <p>访问凭证描述</p>
+        :type CertDesc: str
+        """
+        self._CertId = None
+        self._CertDesc = None
+
+    @property
+    def CertId(self):
+        r"""<p>访问凭证ID</p>
+        :rtype: str
+        """
+        return self._CertId
+
+    @CertId.setter
+    def CertId(self, CertId):
+        self._CertId = CertId
+
+    @property
+    def CertDesc(self):
+        r"""<p>访问凭证描述</p>
+        :rtype: str
+        """
+        return self._CertDesc
+
+    @CertDesc.setter
+    def CertDesc(self, CertDesc):
+        self._CertDesc = CertDesc
+
+
+    def _deserialize(self, params):
+        self._CertId = params.get("CertId")
+        self._CertDesc = params.get("CertDesc")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class UpdateAccessCertResponse(AbstractModel):
+    r"""UpdateAccessCert返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
         self._RequestId = params.get("RequestId")
 
 

@@ -6138,23 +6138,26 @@ class AppTriggerGongfengWebhookConfig(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _EventList: 监听的工蜂事件标识，原值传递，1 至 20 个，如 push、merge_request。
+        :param _EventList: <p>监听的工蜂事件标识，原值传递，1 至 20 个，如 push、merge_request。</p>
         :type EventList: list of str
-        :param _ProjectId: 工蜂项目 ID 或项目路径，不能为空。
+        :param _ProjectId: <p>工蜂项目 ID 或项目路径，不能为空。</p>
         :type ProjectId: str
-        :param _BranchRuleList: 分支规则列表，最多 20 个；空表示全部分支。
+        :param _BranchRuleList: <p>分支规则列表，最多 20 个；空表示全部分支。</p>
         :type BranchRuleList: list of str
-        :param _MRActionList: 合并请求动作标识，最多 20 个；监听 merge_request 时必填，如 open、merge。
+        :param _MRActionList: <p>合并请求动作标识，最多 20 个；监听 merge_request 时必填，如 open、merge。</p>
         :type MRActionList: list of str
+        :param _ProjectName: <p>项目名称</p>
+        :type ProjectName: str
         """
         self._EventList = None
         self._ProjectId = None
         self._BranchRuleList = None
         self._MRActionList = None
+        self._ProjectName = None
 
     @property
     def EventList(self):
-        r"""监听的工蜂事件标识，原值传递，1 至 20 个，如 push、merge_request。
+        r"""<p>监听的工蜂事件标识，原值传递，1 至 20 个，如 push、merge_request。</p>
         :rtype: list of str
         """
         return self._EventList
@@ -6165,7 +6168,7 @@ class AppTriggerGongfengWebhookConfig(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""工蜂项目 ID 或项目路径，不能为空。
+        r"""<p>工蜂项目 ID 或项目路径，不能为空。</p>
         :rtype: str
         """
         return self._ProjectId
@@ -6176,7 +6179,7 @@ class AppTriggerGongfengWebhookConfig(AbstractModel):
 
     @property
     def BranchRuleList(self):
-        r"""分支规则列表，最多 20 个；空表示全部分支。
+        r"""<p>分支规则列表，最多 20 个；空表示全部分支。</p>
         :rtype: list of str
         """
         return self._BranchRuleList
@@ -6187,7 +6190,7 @@ class AppTriggerGongfengWebhookConfig(AbstractModel):
 
     @property
     def MRActionList(self):
-        r"""合并请求动作标识，最多 20 个；监听 merge_request 时必填，如 open、merge。
+        r"""<p>合并请求动作标识，最多 20 个；监听 merge_request 时必填，如 open、merge。</p>
         :rtype: list of str
         """
         return self._MRActionList
@@ -6196,12 +6199,24 @@ class AppTriggerGongfengWebhookConfig(AbstractModel):
     def MRActionList(self, MRActionList):
         self._MRActionList = MRActionList
 
+    @property
+    def ProjectName(self):
+        r"""<p>项目名称</p>
+        :rtype: str
+        """
+        return self._ProjectName
+
+    @ProjectName.setter
+    def ProjectName(self, ProjectName):
+        self._ProjectName = ProjectName
+
 
     def _deserialize(self, params):
         self._EventList = params.get("EventList")
         self._ProjectId = params.get("ProjectId")
         self._BranchRuleList = params.get("BranchRuleList")
         self._MRActionList = params.get("MRActionList")
+        self._ProjectName = params.get("ProjectName")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -7407,17 +7422,20 @@ class AppTriggerTAPDWebhookConfig(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _EventList: 监听的 TAPD 事件标识，原值传递，1 至 20 个，如 story::create、bug::update。
+        :param _EventList: <p>监听的 TAPD 事件标识，原值传递，1 至 20 个，如 story::create、bug::update。</p>
         :type EventList: list of str
-        :param _ProjectId: TAPD 项目 ID，不能为空。
+        :param _ProjectId: <p>TAPD 项目 ID，不能为空。</p>
         :type ProjectId: str
+        :param _ProjectName: <p>项目名称</p>
+        :type ProjectName: str
         """
         self._EventList = None
         self._ProjectId = None
+        self._ProjectName = None
 
     @property
     def EventList(self):
-        r"""监听的 TAPD 事件标识，原值传递，1 至 20 个，如 story::create、bug::update。
+        r"""<p>监听的 TAPD 事件标识，原值传递，1 至 20 个，如 story::create、bug::update。</p>
         :rtype: list of str
         """
         return self._EventList
@@ -7428,7 +7446,7 @@ class AppTriggerTAPDWebhookConfig(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""TAPD 项目 ID，不能为空。
+        r"""<p>TAPD 项目 ID，不能为空。</p>
         :rtype: str
         """
         return self._ProjectId
@@ -7437,10 +7455,22 @@ class AppTriggerTAPDWebhookConfig(AbstractModel):
     def ProjectId(self, ProjectId):
         self._ProjectId = ProjectId
 
+    @property
+    def ProjectName(self):
+        r"""<p>项目名称</p>
+        :rtype: str
+        """
+        return self._ProjectName
+
+    @ProjectName.setter
+    def ProjectName(self, ProjectName):
+        self._ProjectName = ProjectName
+
 
     def _deserialize(self, params):
         self._EventList = params.get("EventList")
         self._ProjectId = params.get("ProjectId")
+        self._ProjectName = params.get("ProjectName")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

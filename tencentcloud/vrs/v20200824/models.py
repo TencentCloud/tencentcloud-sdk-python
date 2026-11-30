@@ -168,7 +168,7 @@ class CreateVRSTaskRequest(AbstractModel):
         :type VPRAudioId: str
         :param _EnableVoiceEnhance: <p>是否开启语音增强，0 - 关闭，1 - 开启 。默认关闭<br>语音增强仅适用于一句话复刻场景</p>
         :type EnableVoiceEnhance: int
-        :param _EngineType: <p>模型引擎，可选值：</p><ul><li><p>WXZL（默认）</p></li><li><p>YTLX_V2（新版）</p></li></ul><p>示例：YTLX_V2</p>
+        :param _EngineType: <p>模型引擎，可选值：- WXZL（默认）- YTLX_V2（新版）</p>
         :type EngineType: str
         """
         self._SessionId = None
@@ -319,7 +319,7 @@ class CreateVRSTaskRequest(AbstractModel):
 
     @property
     def EngineType(self):
-        r"""<p>模型引擎，可选值：</p><ul><li><p>WXZL（默认）</p></li><li><p>YTLX_V2（新版）</p></li></ul><p>示例：YTLX_V2</p>
+        r"""<p>模型引擎，可选值：- WXZL（默认）- YTLX_V2（新版）</p>
         :rtype: str
         """
         return self._EngineType

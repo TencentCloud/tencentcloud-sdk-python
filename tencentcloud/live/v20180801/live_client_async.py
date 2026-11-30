@@ -369,6 +369,24 @@ class LiveClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CreateAvatarRealtimeSession(
+            self,
+            request: models.CreateAvatarRealtimeSessionRequest,
+            opts: Dict = None,
+    ) -> models.CreateAvatarRealtimeSessionResponse:
+        """
+        调用该接口，用于创建数字人直播间。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateAvatarRealtimeSession"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateAvatarRealtimeSessionResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreateCaster(
             self,
             request: models.CreateCasterRequest,
@@ -1923,6 +1941,24 @@ class LiveClient(AbstractClient):
         kwargs["action"] = "DescribeAvatarEditingLive"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeAvatarEditingLiveResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeAvatarRealtimeSession(
+            self,
+            request: models.DescribeAvatarRealtimeSessionRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAvatarRealtimeSessionResponse:
+        """
+        调用该接口，查询数字人直播间信息列表。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAvatarRealtimeSession"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAvatarRealtimeSessionResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -4130,6 +4166,24 @@ class LiveClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def InterruptAvatarRealtime(
+            self,
+            request: models.InterruptAvatarRealtimeRequest,
+            opts: Dict = None,
+    ) -> models.InterruptAvatarRealtimeResponse:
+        """
+        调用该接口，用于停止数字人直播间。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "InterruptAvatarRealtime"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.InterruptAvatarRealtimeResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyAuditKeywordLib(
             self,
             request: models.ModifyAuditKeywordLibRequest,
@@ -4735,6 +4789,24 @@ class LiveClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def SendAvatarRealtimeText(
+            self,
+            request: models.SendAvatarRealtimeTextRequest,
+            opts: Dict = None,
+    ) -> models.SendAvatarRealtimeTextResponse:
+        """
+        调用该接口，用于临时驱动数字人播报。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "SendAvatarRealtimeText"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.SendAvatarRealtimeTextResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def SendLiveCloudEffect(
             self,
             request: models.SendLiveCloudEffectRequest,
@@ -4856,6 +4928,24 @@ class LiveClient(AbstractClient):
         kwargs["action"] = "StopAvatarEditingLive"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.StopAvatarEditingLiveResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def StopAvatarRealtimeSession(
+            self,
+            request: models.StopAvatarRealtimeSessionRequest,
+            opts: Dict = None,
+    ) -> models.StopAvatarRealtimeSessionResponse:
+        """
+        调用该接口，用于停止数字人直播间。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "StopAvatarRealtimeSession"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.StopAvatarRealtimeSessionResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -5037,6 +5127,24 @@ class LiveClient(AbstractClient):
         kwargs["action"] = "SwitchAvatarEditingScene"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.SwitchAvatarEditingSceneResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def SwitchAvatarRealtimePrompt(
+            self,
+            request: models.SwitchAvatarRealtimePromptRequest,
+            opts: Dict = None,
+    ) -> models.SwitchAvatarRealtimePromptResponse:
+        """
+        调用该接口，用于临时驱动数字人播报。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "SwitchAvatarRealtimePrompt"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.SwitchAvatarRealtimePromptResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

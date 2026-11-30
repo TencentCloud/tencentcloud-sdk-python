@@ -112,6 +112,117 @@ class BlockProjectResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class CancelDeploymentRequest(AbstractModel):
+    r"""CancelDeployment请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers 站点 ID</p>
+        :type ZoneId: str
+        :param _ProjectId: <p>项目 ID</p>
+        :type ProjectId: str
+        :param _DeploymentId: <p>部署 ID。只能取消 Pending 或 Process 状态的部署</p>
+        :type DeploymentId: str
+        """
+        self._ZoneId = None
+        self._ProjectId = None
+        self._DeploymentId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers 站点 ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def ProjectId(self):
+        r"""<p>项目 ID</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def DeploymentId(self):
+        r"""<p>部署 ID。只能取消 Pending 或 Process 状态的部署</p>
+        :rtype: str
+        """
+        return self._DeploymentId
+
+    @DeploymentId.setter
+    def DeploymentId(self, DeploymentId):
+        self._DeploymentId = DeploymentId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._ProjectId = params.get("ProjectId")
+        self._DeploymentId = params.get("DeploymentId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CancelDeploymentResponse(AbstractModel):
+    r"""CancelDeployment返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DeploymentId: <p>已取消的部署 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DeploymentId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._DeploymentId = None
+        self._RequestId = None
+
+    @property
+    def DeploymentId(self):
+        r"""<p>已取消的部署 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DeploymentId
+
+    @DeploymentId.setter
+    def DeploymentId(self, DeploymentId):
+        self._DeploymentId = DeploymentId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._DeploymentId = params.get("DeploymentId")
+        self._RequestId = params.get("RequestId")
+
+
 class CosCredentials(AbstractModel):
     r"""COS 临时密钥
 
@@ -492,6 +603,8 @@ class CreateProjectRequest(AbstractModel):
         :type Namespace: str
         :param _CodingProjectId: <p>Coding 项目 ID。Provider 为 Coding 时使用</p>
         :type CodingProjectId: int
+        :param _BuildMachine: <p>构建规格</p><p>枚举值：</p><ul><li>standard： 4C6G，默认档，所有套餐可用</li><li>enhanced： 8C14G，专业版及以上可用；低配套餐声明时按 standard 处理并提示升级</li></ul>
+        :type BuildMachine: str
         """
         self._ZoneId = None
         self._Name = None
@@ -513,6 +626,7 @@ class CreateProjectRequest(AbstractModel):
         self._EnvVars = None
         self._Namespace = None
         self._CodingProjectId = None
+        self._BuildMachine = None
 
     @property
     def ZoneId(self):
@@ -734,6 +848,17 @@ class CreateProjectRequest(AbstractModel):
     def CodingProjectId(self, CodingProjectId):
         self._CodingProjectId = CodingProjectId
 
+    @property
+    def BuildMachine(self):
+        r"""<p>构建规格</p><p>枚举值：</p><ul><li>standard： 4C6G，默认档，所有套餐可用</li><li>enhanced： 8C14G，专业版及以上可用；低配套餐声明时按 standard 处理并提示升级</li></ul>
+        :rtype: str
+        """
+        return self._BuildMachine
+
+    @BuildMachine.setter
+    def BuildMachine(self, BuildMachine):
+        self._BuildMachine = BuildMachine
+
 
     def _deserialize(self, params):
         self._ZoneId = params.get("ZoneId")
@@ -761,6 +886,7 @@ class CreateProjectRequest(AbstractModel):
                 self._EnvVars.append(obj)
         self._Namespace = params.get("Namespace")
         self._CodingProjectId = params.get("CodingProjectId")
+        self._BuildMachine = params.get("BuildMachine")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -813,6 +939,185 @@ class CreateProjectResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._ProjectId = params.get("ProjectId")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateTenantTokenRequest(AbstractModel):
+    r"""CreateTenantToken请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers 站点 ID</p>
+        :type ZoneId: str
+        :param _Name: <p>Token 名称，1 到 128 个字符</p>
+        :type Name: str
+        :param _TenantId: <p>租户 ID，最长 64 个字符。子 Token 只能访问用同一 TenantId 创建的项目</p>
+        :type TenantId: str
+        :param _Expired: <p>有效期，从签发时起算</p><p>取值范围：[10, 315360000]</p><p>单位：秒</p>
+        :type Expired: int
+        """
+        self._ZoneId = None
+        self._Name = None
+        self._TenantId = None
+        self._Expired = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers 站点 ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def Name(self):
+        r"""<p>Token 名称，1 到 128 个字符</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def TenantId(self):
+        r"""<p>租户 ID，最长 64 个字符。子 Token 只能访问用同一 TenantId 创建的项目</p>
+        :rtype: str
+        """
+        return self._TenantId
+
+    @TenantId.setter
+    def TenantId(self, TenantId):
+        self._TenantId = TenantId
+
+    @property
+    def Expired(self):
+        r"""<p>有效期，从签发时起算</p><p>取值范围：[10, 315360000]</p><p>单位：秒</p>
+        :rtype: int
+        """
+        return self._Expired
+
+    @Expired.setter
+    def Expired(self, Expired):
+        self._Expired = Expired
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._Name = params.get("Name")
+        self._TenantId = params.get("TenantId")
+        self._Expired = params.get("Expired")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateTenantTokenResponse(AbstractModel):
+    r"""CreateTenantToken返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TokenData: <p>签发的子 Token</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TokenData: :class:`tencentcloud.makers.v20261113.models.TenantTokenData`
+        :param _AppId: <p>账号 AppId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AppId: int
+        :param _Uin: <p>主账号 Uin</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Uin: str
+        :param _SubAccountUin: <p>调用方子账号 Uin</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SubAccountUin: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TokenData = None
+        self._AppId = None
+        self._Uin = None
+        self._SubAccountUin = None
+        self._RequestId = None
+
+    @property
+    def TokenData(self):
+        r"""<p>签发的子 Token</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.makers.v20261113.models.TenantTokenData`
+        """
+        return self._TokenData
+
+    @TokenData.setter
+    def TokenData(self, TokenData):
+        self._TokenData = TokenData
+
+    @property
+    def AppId(self):
+        r"""<p>账号 AppId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._AppId
+
+    @AppId.setter
+    def AppId(self, AppId):
+        self._AppId = AppId
+
+    @property
+    def Uin(self):
+        r"""<p>主账号 Uin</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Uin
+
+    @Uin.setter
+    def Uin(self, Uin):
+        self._Uin = Uin
+
+    @property
+    def SubAccountUin(self):
+        r"""<p>调用方子账号 Uin</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SubAccountUin
+
+    @SubAccountUin.setter
+    def SubAccountUin(self, SubAccountUin):
+        self._SubAccountUin = SubAccountUin
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("TokenData") is not None:
+            self._TokenData = TenantTokenData()
+            self._TokenData._deserialize(params.get("TokenData"))
+        self._AppId = params.get("AppId")
+        self._Uin = params.get("Uin")
+        self._SubAccountUin = params.get("SubAccountUin")
         self._RequestId = params.get("RequestId")
 
 
@@ -1347,6 +1652,117 @@ class DeleteProjectResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteTokensRequest(AbstractModel):
+    r"""DeleteTokens请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers 站点 ID</p>
+        :type ZoneId: str
+        :param _TokenIds: <p>要删除的 Token ID 列表</p>
+        :type TokenIds: list of str
+        :param _TenantId: <p>租户 ID。传了就作废该租户下的全部子 Token</p>
+        :type TenantId: str
+        """
+        self._ZoneId = None
+        self._TokenIds = None
+        self._TenantId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers 站点 ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def TokenIds(self):
+        r"""<p>要删除的 Token ID 列表</p>
+        :rtype: list of str
+        """
+        return self._TokenIds
+
+    @TokenIds.setter
+    def TokenIds(self, TokenIds):
+        self._TokenIds = TokenIds
+
+    @property
+    def TenantId(self):
+        r"""<p>租户 ID。传了就作废该租户下的全部子 Token</p>
+        :rtype: str
+        """
+        return self._TenantId
+
+    @TenantId.setter
+    def TenantId(self, TenantId):
+        self._TenantId = TenantId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._TokenIds = params.get("TokenIds")
+        self._TenantId = params.get("TenantId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteTokensResponse(AbstractModel):
+    r"""DeleteTokens返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DeleteCount: <p>删除的 Token 数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DeleteCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._DeleteCount = None
+        self._RequestId = None
+
+    @property
+    def DeleteCount(self):
+        r"""<p>删除的 Token 数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._DeleteCount
+
+    @DeleteCount.setter
+    def DeleteCount(self, DeleteCount):
+        self._DeleteCount = DeleteCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._DeleteCount = params.get("DeleteCount")
         self._RequestId = params.get("RequestId")
 
 
@@ -3685,6 +4101,8 @@ class ModifyProjectRequest(AbstractModel):
         :type CoverUrl: str
         :param _NodeJsVersion: <p>Node.js 版本</p>
         :type NodeJsVersion: str
+        :param _BuildMachine: <p>构建规格</p><p>枚举值：</p><ul><li>standard： 4C6G，默认档，所有套餐可用</li><li>enhanced： 8C14G，专业版及以上可用；低配套餐声明时按 standard 处理并提示升级</li></ul>
+        :type BuildMachine: str
         """
         self._ZoneId = None
         self._ProjectId = None
@@ -3696,6 +4114,7 @@ class ModifyProjectRequest(AbstractModel):
         self._Framework = None
         self._CoverUrl = None
         self._NodeJsVersion = None
+        self._BuildMachine = None
 
     @property
     def ZoneId(self):
@@ -3807,6 +4226,17 @@ class ModifyProjectRequest(AbstractModel):
     def NodeJsVersion(self, NodeJsVersion):
         self._NodeJsVersion = NodeJsVersion
 
+    @property
+    def BuildMachine(self):
+        r"""<p>构建规格</p><p>枚举值：</p><ul><li>standard： 4C6G，默认档，所有套餐可用</li><li>enhanced： 8C14G，专业版及以上可用；低配套餐声明时按 standard 处理并提示升级</li></ul>
+        :rtype: str
+        """
+        return self._BuildMachine
+
+    @BuildMachine.setter
+    def BuildMachine(self, BuildMachine):
+        self._BuildMachine = BuildMachine
+
 
     def _deserialize(self, params):
         self._ZoneId = params.get("ZoneId")
@@ -3819,6 +4249,7 @@ class ModifyProjectRequest(AbstractModel):
         self._Framework = params.get("Framework")
         self._CoverUrl = params.get("CoverUrl")
         self._NodeJsVersion = params.get("NodeJsVersion")
+        self._BuildMachine = params.get("BuildMachine")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -5079,6 +5510,117 @@ class Regions(AbstractModel):
         
 
 
+class RevertDeploymentRequest(AbstractModel):
+    r"""RevertDeployment请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers 站点 ID</p>
+        :type ZoneId: str
+        :param _ProjectId: <p>项目 ID</p>
+        :type ProjectId: str
+        :param _DeploymentId: <p>目标部署 ID。必须是 Env 为 Production、Status 为 Success 的部署</p>
+        :type DeploymentId: str
+        """
+        self._ZoneId = None
+        self._ProjectId = None
+        self._DeploymentId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers 站点 ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def ProjectId(self):
+        r"""<p>项目 ID</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def DeploymentId(self):
+        r"""<p>目标部署 ID。必须是 Env 为 Production、Status 为 Success 的部署</p>
+        :rtype: str
+        """
+        return self._DeploymentId
+
+    @DeploymentId.setter
+    def DeploymentId(self, DeploymentId):
+        self._DeploymentId = DeploymentId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._ProjectId = params.get("ProjectId")
+        self._DeploymentId = params.get("DeploymentId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class RevertDeploymentResponse(AbstractModel):
+    r"""RevertDeployment返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DeploymentId: <p>切换后的生产部署 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DeploymentId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._DeploymentId = None
+        self._RequestId = None
+
+    @property
+    def DeploymentId(self):
+        r"""<p>切换后的生产部署 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DeploymentId
+
+    @DeploymentId.setter
+    def DeploymentId(self, DeploymentId):
+        self._DeploymentId = DeploymentId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._DeploymentId = params.get("DeploymentId")
+        self._RequestId = params.get("RequestId")
+
+
 class SwitchConfig(AbstractModel):
     r"""开关配置
 
@@ -5107,6 +5649,146 @@ class SwitchConfig(AbstractModel):
 
     def _deserialize(self, params):
         self._Switch = params.get("Switch")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class TenantTokenData(AbstractModel):
+    r"""子 API Token
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TokenId: <p>Token ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TokenId: str
+        :param _Token: <p>Token 明文。沙箱里的 CLI 用它调 Token 网关</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Token: str
+        :param _Name: <p>Token 名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Name: str
+        :param _Type: <p>Token 类型，恒为 tenant</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Type: str
+        :param _Active: <p>最近活跃时间，Unix 秒。从未使用时为空</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Active: int
+        :param _Expired: <p>过期时间，Unix 秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Expired: int
+        :param _CreatedOn: <p>创建时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CreatedOn: str
+        """
+        self._TokenId = None
+        self._Token = None
+        self._Name = None
+        self._Type = None
+        self._Active = None
+        self._Expired = None
+        self._CreatedOn = None
+
+    @property
+    def TokenId(self):
+        r"""<p>Token ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TokenId
+
+    @TokenId.setter
+    def TokenId(self, TokenId):
+        self._TokenId = TokenId
+
+    @property
+    def Token(self):
+        r"""<p>Token 明文。沙箱里的 CLI 用它调 Token 网关</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Token
+
+    @Token.setter
+    def Token(self, Token):
+        self._Token = Token
+
+    @property
+    def Name(self):
+        r"""<p>Token 名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Type(self):
+        r"""<p>Token 类型，恒为 tenant</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def Active(self):
+        r"""<p>最近活跃时间，Unix 秒。从未使用时为空</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Active
+
+    @Active.setter
+    def Active(self, Active):
+        self._Active = Active
+
+    @property
+    def Expired(self):
+        r"""<p>过期时间，Unix 秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Expired
+
+    @Expired.setter
+    def Expired(self, Expired):
+        self._Expired = Expired
+
+    @property
+    def CreatedOn(self):
+        r"""<p>创建时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CreatedOn
+
+    @CreatedOn.setter
+    def CreatedOn(self, CreatedOn):
+        self._CreatedOn = CreatedOn
+
+
+    def _deserialize(self, params):
+        self._TokenId = params.get("TokenId")
+        self._Token = params.get("Token")
+        self._Name = params.get("Name")
+        self._Type = params.get("Type")
+        self._Active = params.get("Active")
+        self._Expired = params.get("Expired")
+        self._CreatedOn = params.get("CreatedOn")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

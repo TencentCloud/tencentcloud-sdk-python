@@ -465,6 +465,29 @@ class LiveClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateAvatarRealtimeSession(self, request):
+        r"""调用该接口，用于创建数字人直播间。
+
+        :param request: Request instance for CreateAvatarRealtimeSession.
+        :type request: :class:`tencentcloud.live.v20180801.models.CreateAvatarRealtimeSessionRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.CreateAvatarRealtimeSessionResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateAvatarRealtimeSession", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateAvatarRealtimeSessionResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateCaster(self, request):
         r"""该接口用来创建新的导播台
 
@@ -2430,6 +2453,29 @@ class LiveClient(AbstractClient):
             body = self.call("DescribeAvatarEditingLive", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeAvatarEditingLiveResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeAvatarRealtimeSession(self, request):
+        r"""调用该接口，查询数字人直播间信息列表。
+
+        :param request: Request instance for DescribeAvatarRealtimeSession.
+        :type request: :class:`tencentcloud.live.v20180801.models.DescribeAvatarRealtimeSessionRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.DescribeAvatarRealtimeSessionResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeAvatarRealtimeSession", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeAvatarRealtimeSessionResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -5236,6 +5282,29 @@ class LiveClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def InterruptAvatarRealtime(self, request):
+        r"""调用该接口，用于停止数字人直播间。
+
+        :param request: Request instance for InterruptAvatarRealtime.
+        :type request: :class:`tencentcloud.live.v20180801.models.InterruptAvatarRealtimeRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.InterruptAvatarRealtimeResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("InterruptAvatarRealtime", params, headers=headers)
+            response = json.loads(body)
+            model = models.InterruptAvatarRealtimeResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyAuditKeywordLib(self, request):
         r"""更新关键词库信息，直播审核功能使用。
 
@@ -6006,6 +6075,29 @@ class LiveClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def SendAvatarRealtimeText(self, request):
+        r"""调用该接口，用于临时驱动数字人播报。
+
+        :param request: Request instance for SendAvatarRealtimeText.
+        :type request: :class:`tencentcloud.live.v20180801.models.SendAvatarRealtimeTextRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.SendAvatarRealtimeTextResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("SendAvatarRealtimeText", params, headers=headers)
+            response = json.loads(body)
+            model = models.SendAvatarRealtimeTextResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def SendLiveCloudEffect(self, request):
         r"""使用该接口发送云端特效到线上正活跃的直播流，观众可在播放端看到特效从直播流画面中展示。
 
@@ -6158,6 +6250,29 @@ class LiveClient(AbstractClient):
             body = self.call("StopAvatarEditingLive", params, headers=headers)
             response = json.loads(body)
             model = models.StopAvatarEditingLiveResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def StopAvatarRealtimeSession(self, request):
+        r"""调用该接口，用于停止数字人直播间。
+
+        :param request: Request instance for StopAvatarRealtimeSession.
+        :type request: :class:`tencentcloud.live.v20180801.models.StopAvatarRealtimeSessionRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.StopAvatarRealtimeSessionResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("StopAvatarRealtimeSession", params, headers=headers)
+            response = json.loads(body)
+            model = models.StopAvatarRealtimeSessionResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -6389,6 +6504,29 @@ class LiveClient(AbstractClient):
             body = self.call("SwitchAvatarEditingScene", params, headers=headers)
             response = json.loads(body)
             model = models.SwitchAvatarEditingSceneResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def SwitchAvatarRealtimePrompt(self, request):
+        r"""调用该接口，用于临时驱动数字人播报。
+
+        :param request: Request instance for SwitchAvatarRealtimePrompt.
+        :type request: :class:`tencentcloud.live.v20180801.models.SwitchAvatarRealtimePromptRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.SwitchAvatarRealtimePromptResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("SwitchAvatarRealtimePrompt", params, headers=headers)
+            response = json.loads(body)
+            model = models.SwitchAvatarRealtimePromptResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

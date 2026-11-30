@@ -138,26 +138,28 @@ class AddNodeResourceConfigRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 集群实例Id
+        :param _InstanceId: <p>集群实例Id</p>
         :type InstanceId: str
-        :param _ResourceType: 节点类型 CORE TASK ROUTER
+        :param _ResourceType: <p>节点类型 CORE TASK ROUTER</p>
         :type ResourceType: str
-        :param _ResourceConfig: 资源详情
+        :param _ResourceConfig: <p>资源详情</p>
         :type ResourceConfig: :class:`tencentcloud.emr.v20190103.models.Resource`
-        :param _PayMode: 付费模式
+        :param _PayMode: <p>付费模式</p>
         :type PayMode: int
-        :param _IsDefault: 是否默认配置,DEFAULT,BACKUP,不填默认不是默认配置
+        :param _IsDefault: <p>是否默认配置,DEFAULT,BACKUP,不填默认不是默认配置</p>
         :type IsDefault: str
-        :param _ZoneId: 地域ID
+        :param _ZoneId: <p>地域ID</p>
         :type ZoneId: int
-        :param _MultipleResourceConfig: 添加多个规格时，第1个规格详情在ResourceConfig参数，第2-n个在MultipleResourceConfig参数
+        :param _MultipleResourceConfig: <p>添加多个规格时，第1个规格详情在ResourceConfig参数，第2-n个在MultipleResourceConfig参数</p>
         :type MultipleResourceConfig: list of Resource
-        :param _ResourceBaseType: 类型为ComputeResource和EMR以及默认，默认为EMR
+        :param _ResourceBaseType: <p>类型为ComputeResource和EMR以及默认，默认为EMR</p>
         :type ResourceBaseType: str
-        :param _ComputeResourceId: 计算资源id
+        :param _ComputeResourceId: <p>计算资源id</p>
         :type ComputeResourceId: str
-        :param _HardwareResourceType: 硬件类型
+        :param _HardwareResourceType: <p>硬件类型</p>
         :type HardwareResourceType: str
+        :param _NodeType: <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+        :type NodeType: str
         """
         self._InstanceId = None
         self._ResourceType = None
@@ -169,10 +171,11 @@ class AddNodeResourceConfigRequest(AbstractModel):
         self._ResourceBaseType = None
         self._ComputeResourceId = None
         self._HardwareResourceType = None
+        self._NodeType = None
 
     @property
     def InstanceId(self):
-        r"""集群实例Id
+        r"""<p>集群实例Id</p>
         :rtype: str
         """
         return self._InstanceId
@@ -183,7 +186,7 @@ class AddNodeResourceConfigRequest(AbstractModel):
 
     @property
     def ResourceType(self):
-        r"""节点类型 CORE TASK ROUTER
+        r"""<p>节点类型 CORE TASK ROUTER</p>
         :rtype: str
         """
         return self._ResourceType
@@ -194,7 +197,7 @@ class AddNodeResourceConfigRequest(AbstractModel):
 
     @property
     def ResourceConfig(self):
-        r"""资源详情
+        r"""<p>资源详情</p>
         :rtype: :class:`tencentcloud.emr.v20190103.models.Resource`
         """
         return self._ResourceConfig
@@ -205,7 +208,7 @@ class AddNodeResourceConfigRequest(AbstractModel):
 
     @property
     def PayMode(self):
-        r"""付费模式
+        r"""<p>付费模式</p>
         :rtype: int
         """
         return self._PayMode
@@ -216,7 +219,7 @@ class AddNodeResourceConfigRequest(AbstractModel):
 
     @property
     def IsDefault(self):
-        r"""是否默认配置,DEFAULT,BACKUP,不填默认不是默认配置
+        r"""<p>是否默认配置,DEFAULT,BACKUP,不填默认不是默认配置</p>
         :rtype: str
         """
         return self._IsDefault
@@ -227,7 +230,7 @@ class AddNodeResourceConfigRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""地域ID
+        r"""<p>地域ID</p>
         :rtype: int
         """
         return self._ZoneId
@@ -238,7 +241,7 @@ class AddNodeResourceConfigRequest(AbstractModel):
 
     @property
     def MultipleResourceConfig(self):
-        r"""添加多个规格时，第1个规格详情在ResourceConfig参数，第2-n个在MultipleResourceConfig参数
+        r"""<p>添加多个规格时，第1个规格详情在ResourceConfig参数，第2-n个在MultipleResourceConfig参数</p>
         :rtype: list of Resource
         """
         return self._MultipleResourceConfig
@@ -249,7 +252,7 @@ class AddNodeResourceConfigRequest(AbstractModel):
 
     @property
     def ResourceBaseType(self):
-        r"""类型为ComputeResource和EMR以及默认，默认为EMR
+        r"""<p>类型为ComputeResource和EMR以及默认，默认为EMR</p>
         :rtype: str
         """
         return self._ResourceBaseType
@@ -260,7 +263,7 @@ class AddNodeResourceConfigRequest(AbstractModel):
 
     @property
     def ComputeResourceId(self):
-        r"""计算资源id
+        r"""<p>计算资源id</p>
         :rtype: str
         """
         return self._ComputeResourceId
@@ -271,7 +274,7 @@ class AddNodeResourceConfigRequest(AbstractModel):
 
     @property
     def HardwareResourceType(self):
-        r"""硬件类型
+        r"""<p>硬件类型</p>
         :rtype: str
         """
         return self._HardwareResourceType
@@ -279,6 +282,17 @@ class AddNodeResourceConfigRequest(AbstractModel):
     @HardwareResourceType.setter
     def HardwareResourceType(self, HardwareResourceType):
         self._HardwareResourceType = HardwareResourceType
+
+    @property
+    def NodeType(self):
+        r"""<p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+        :rtype: str
+        """
+        return self._NodeType
+
+    @NodeType.setter
+    def NodeType(self, NodeType):
+        self._NodeType = NodeType
 
 
     def _deserialize(self, params):
@@ -299,6 +313,7 @@ class AddNodeResourceConfigRequest(AbstractModel):
         self._ResourceBaseType = params.get("ResourceBaseType")
         self._ComputeResourceId = params.get("ComputeResourceId")
         self._HardwareResourceType = params.get("HardwareResourceType")
+        self._NodeType = params.get("NodeType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -25506,6 +25521,8 @@ class InquiryPriceScaleOutInstanceRequest(AbstractModel):
         :type HardwareResourceType: str
         :param _NodeGroupId: <p>节点组ID</p>
         :type NodeGroupId: str
+        :param _NodeType: <p>节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+        :type NodeType: str
         """
         self._TimeUnit = None
         self._TimeSpan = None
@@ -25521,6 +25538,7 @@ class InquiryPriceScaleOutInstanceRequest(AbstractModel):
         self._ComputeResourceId = None
         self._HardwareResourceType = None
         self._NodeGroupId = None
+        self._NodeType = None
 
     @property
     def TimeUnit(self):
@@ -25676,6 +25694,17 @@ class InquiryPriceScaleOutInstanceRequest(AbstractModel):
     def NodeGroupId(self, NodeGroupId):
         self._NodeGroupId = NodeGroupId
 
+    @property
+    def NodeType(self):
+        r"""<p>节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+        :rtype: str
+        """
+        return self._NodeType
+
+    @NodeType.setter
+    def NodeType(self, NodeType):
+        self._NodeType = NodeType
+
 
     def _deserialize(self, params):
         self._TimeUnit = params.get("TimeUnit")
@@ -25692,6 +25721,7 @@ class InquiryPriceScaleOutInstanceRequest(AbstractModel):
         self._ComputeResourceId = params.get("ComputeResourceId")
         self._HardwareResourceType = params.get("HardwareResourceType")
         self._NodeGroupId = params.get("NodeGroupId")
+        self._NodeType = params.get("NodeType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

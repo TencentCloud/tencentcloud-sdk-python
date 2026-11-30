@@ -43,6 +43,24 @@ class MakersClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CancelDeployment(
+            self,
+            request: models.CancelDeploymentRequest,
+            opts: Dict = None,
+    ) -> models.CancelDeploymentResponse:
+        """
+        取消 Pending 或 Process 状态的部署。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CancelDeployment"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CancelDeploymentResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreateDeployment(
             self,
             request: models.CreateDeploymentRequest,
@@ -74,6 +92,24 @@ class MakersClient(AbstractClient):
         kwargs["action"] = "CreateProject"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.CreateProjectResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateTenantToken(
+            self,
+            request: models.CreateTenantTokenRequest,
+            opts: Dict = None,
+    ) -> models.CreateTenantTokenResponse:
+        """
+        为租户签发子 API Token（Type 为 tenant）。子 Token 只能访问 TenantId 相同的项目。同一租户只有一个子 Token，再次签发会按新的 Expired 续期并返回同一个 Token。可用 DeleteTokens 接口按 TenantId 删除。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateTenantToken"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateTenantTokenResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -146,6 +182,24 @@ class MakersClient(AbstractClient):
         kwargs["action"] = "DeleteProjectEnvs"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DeleteProjectEnvsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteTokens(
+            self,
+            request: models.DeleteTokensRequest,
+            opts: Dict = None,
+    ) -> models.DeleteTokensResponse:
+        """
+        按 TokenId 删除 API Token，或按 TenantId 作废该租户下的全部子 Token。TokenIds、TenantId 至少传一个。没有匹配的 Token 时返回 FailedOperation。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteTokens"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteTokensResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -326,6 +380,24 @@ class MakersClient(AbstractClient):
         kwargs["action"] = "ModifyZoneCustomDomainEnv"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyZoneCustomDomainEnvResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def RevertDeployment(
+            self,
+            request: models.RevertDeploymentRequest,
+            opts: Dict = None,
+    ) -> models.RevertDeploymentResponse:
+        """
+        把生产环境切到指定的历史部署：预设域名和 Production 自定义域名指向它，并设为当前生产版本。只能切到 Env 为 Production 且 Status 为 Success 的部署，否则返回 ResourceNotFound。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "RevertDeployment"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.RevertDeploymentResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

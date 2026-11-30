@@ -43,6 +43,24 @@ class CfsClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def BindAccessCert(
+            self,
+            request: models.BindAccessCertRequest,
+            opts: Dict = None,
+    ) -> models.BindAccessCertResponse:
+        """
+        绑定访问凭证
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "BindAccessCert"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.BindAccessCertResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def BindAutoSnapshotPolicy(
             self,
             request: models.BindAutoSnapshotPolicyRequest,
@@ -295,6 +313,24 @@ class CfsClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeleteAccessCert(
+            self,
+            request: models.DeleteAccessCertRequest,
+            opts: Dict = None,
+    ) -> models.DeleteAccessCertResponse:
+        """
+        删除访问凭证
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteAccessCert"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteAccessCertResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DeleteAutoDeletePolicy(
             self,
             request: models.DeleteAutoDeletePolicyRequest,
@@ -490,6 +526,24 @@ class CfsClient(AbstractClient):
         kwargs["action"] = "DeleteUserQuota"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DeleteUserQuotaResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeAccessCerts(
+            self,
+            request: models.DescribeAccessCertsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAccessCertsResponse:
+        """
+        查询访问凭证列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAccessCerts"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAccessCertsResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -876,6 +930,24 @@ class CfsClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DownloadAccessCert(
+            self,
+            request: models.DownloadAccessCertRequest,
+            opts: Dict = None,
+    ) -> models.DownloadAccessCertResponse:
+        """
+        下载访问凭证
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DownloadAccessCert"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DownloadAccessCertResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyAutoDeletePolicy(
             self,
             request: models.ModifyAutoDeletePolicyRequest,
@@ -1094,6 +1166,24 @@ class CfsClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def UnbindAccessCert(
+            self,
+            request: models.UnbindAccessCertRequest,
+            opts: Dict = None,
+    ) -> models.UnbindAccessCertResponse:
+        """
+        解绑访问凭证
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "UnbindAccessCert"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.UnbindAccessCertResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def UnbindAutoSnapshotPolicy(
             self,
             request: models.UnbindAutoSnapshotPolicyRequest,
@@ -1107,6 +1197,24 @@ class CfsClient(AbstractClient):
         kwargs["action"] = "UnbindAutoSnapshotPolicy"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.UnbindAutoSnapshotPolicyResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def UpdateAccessCert(
+            self,
+            request: models.UpdateAccessCertRequest,
+            opts: Dict = None,
+    ) -> models.UpdateAccessCertResponse:
+        """
+        更新访问凭证描述信息
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "UpdateAccessCert"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.UpdateAccessCertResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

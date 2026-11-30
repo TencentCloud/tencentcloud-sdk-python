@@ -27337,7 +27337,7 @@ class ComponentDetailItem(AbstractModel):
 
 
 class ConditionMatch(AbstractModel):
-    r"""高级镜像条件匹配（三个匹配串有且仅有一个非空）
+    r"""高级镜像条件匹配（5个匹配串有且仅有一个非空）
 
     """
 
@@ -27351,11 +27351,17 @@ class ConditionMatch(AbstractModel):
         :type ImageAddressMatchString: str
         :param _MatchType: <p>匹配条件，取值：EQUALS-等于/NOT_EQUALS-不等于/STARTS_WITH-以…开头/NOT_STARTS_WITH-不以…开头/ENDS_WITH-以…结尾/NOT_ENDS_WITH-不以…结尾/CONTAINS-包含/NOT_CONTAINS-不包含</p>
         :type MatchType: str
+        :param _NodeIDMatchString: <p>节点ID匹配字符串</p>
+        :type NodeIDMatchString: str
+        :param _NodeNameMatchString: <p>节点名称匹配字符串</p>
+        :type NodeNameMatchString: str
         """
         self._ImageIDMatchString = None
         self._ImageNameMatchString = None
         self._ImageAddressMatchString = None
         self._MatchType = None
+        self._NodeIDMatchString = None
+        self._NodeNameMatchString = None
 
     @property
     def ImageIDMatchString(self):
@@ -27401,12 +27407,36 @@ class ConditionMatch(AbstractModel):
     def MatchType(self, MatchType):
         self._MatchType = MatchType
 
+    @property
+    def NodeIDMatchString(self):
+        r"""<p>节点ID匹配字符串</p>
+        :rtype: str
+        """
+        return self._NodeIDMatchString
+
+    @NodeIDMatchString.setter
+    def NodeIDMatchString(self, NodeIDMatchString):
+        self._NodeIDMatchString = NodeIDMatchString
+
+    @property
+    def NodeNameMatchString(self):
+        r"""<p>节点名称匹配字符串</p>
+        :rtype: str
+        """
+        return self._NodeNameMatchString
+
+    @NodeNameMatchString.setter
+    def NodeNameMatchString(self, NodeNameMatchString):
+        self._NodeNameMatchString = NodeNameMatchString
+
 
     def _deserialize(self, params):
         self._ImageIDMatchString = params.get("ImageIDMatchString")
         self._ImageNameMatchString = params.get("ImageNameMatchString")
         self._ImageAddressMatchString = params.get("ImageAddressMatchString")
         self._MatchType = params.get("MatchType")
+        self._NodeIDMatchString = params.get("NodeIDMatchString")
+        self._NodeNameMatchString = params.get("NodeNameMatchString")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -67579,6 +67609,399 @@ class DescribeCWPLicenseBindScheduleResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeCWPMachineAppsRequest(AbstractModel):
+    r"""DescribeCWPMachineApps请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>过滤器</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _InstanceId: <p>实例ID</p>
+        :type InstanceId: str
+        """
+        self._MemberId = None
+        self._Filter = None
+        self._InstanceId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>过滤器</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例ID</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._InstanceId = params.get("InstanceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCWPMachineAppsResponse(AbstractModel):
+    r"""DescribeCWPMachineApps返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Apps: <p>软件应用列表</p>
+        :type Apps: list of MachineApp
+        :param _Total: <p>总数</p>
+        :type Total: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Apps = None
+        self._Total = None
+        self._RequestId = None
+
+    @property
+    def Apps(self):
+        r"""<p>软件应用列表</p>
+        :rtype: list of MachineApp
+        """
+        return self._Apps
+
+    @Apps.setter
+    def Apps(self, Apps):
+        self._Apps = Apps
+
+    @property
+    def Total(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._Total
+
+    @Total.setter
+    def Total(self, Total):
+        self._Total = Total
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Apps") is not None:
+            self._Apps = []
+            for item in params.get("Apps"):
+                obj = MachineApp()
+                obj._deserialize(item)
+                self._Apps.append(obj)
+        self._Total = params.get("Total")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCWPMachineCoreModulesRequest(AbstractModel):
+    r"""DescribeCWPMachineCoreModules请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>过滤器</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _InstanceId: <p>实例ID</p>
+        :type InstanceId: str
+        """
+        self._MemberId = None
+        self._Filter = None
+        self._InstanceId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>过滤器</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例ID</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._InstanceId = params.get("InstanceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCWPMachineCoreModulesResponse(AbstractModel):
+    r"""DescribeCWPMachineCoreModules返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CoreModules: <p>内核模块列表</p>
+        :type CoreModules: list of MachineCoreModule
+        :param _Total: <p>总数</p>
+        :type Total: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._CoreModules = None
+        self._Total = None
+        self._RequestId = None
+
+    @property
+    def CoreModules(self):
+        r"""<p>内核模块列表</p>
+        :rtype: list of MachineCoreModule
+        """
+        return self._CoreModules
+
+    @CoreModules.setter
+    def CoreModules(self, CoreModules):
+        self._CoreModules = CoreModules
+
+    @property
+    def Total(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._Total
+
+    @Total.setter
+    def Total(self, Total):
+        self._Total = Total
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("CoreModules") is not None:
+            self._CoreModules = []
+            for item in params.get("CoreModules"):
+                obj = MachineCoreModule()
+                obj._deserialize(item)
+                self._CoreModules.append(obj)
+        self._Total = params.get("Total")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCWPMachineDatabasesRequest(AbstractModel):
+    r"""DescribeCWPMachineDatabases请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>过滤器</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _InstanceId: <p>实例ID</p>
+        :type InstanceId: str
+        """
+        self._MemberId = None
+        self._Filter = None
+        self._InstanceId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>过滤器</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例ID</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._InstanceId = params.get("InstanceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCWPMachineDatabasesResponse(AbstractModel):
+    r"""DescribeCWPMachineDatabases返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Databases: <p>数据库列表</p>
+        :type Databases: list of MachineDatabase
+        :param _Total: <p>总数</p>
+        :type Total: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Databases = None
+        self._Total = None
+        self._RequestId = None
+
+    @property
+    def Databases(self):
+        r"""<p>数据库列表</p>
+        :rtype: list of MachineDatabase
+        """
+        return self._Databases
+
+    @Databases.setter
+    def Databases(self, Databases):
+        self._Databases = Databases
+
+    @property
+    def Total(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._Total
+
+    @Total.setter
+    def Total(self, Total):
+        self._Total = Total
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Databases") is not None:
+            self._Databases = []
+            for item in params.get("Databases"):
+                obj = MachineDatabase()
+                obj._deserialize(item)
+                self._Databases.append(obj)
+        self._Total = params.get("Total")
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeCWPMachineDetailRequest(AbstractModel):
     r"""DescribeCWPMachineDetail请求参数结构体
 
@@ -67675,6 +68098,399 @@ class DescribeCWPMachineDetailResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeCWPMachineEnvsRequest(AbstractModel):
+    r"""DescribeCWPMachineEnvs请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>过滤器</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _InstanceId: <p>实例ID</p>
+        :type InstanceId: str
+        """
+        self._MemberId = None
+        self._Filter = None
+        self._InstanceId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>过滤器</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例ID</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._InstanceId = params.get("InstanceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCWPMachineEnvsResponse(AbstractModel):
+    r"""DescribeCWPMachineEnvs返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Envs: <p>环境变量列表</p>
+        :type Envs: list of MachineEnv
+        :param _Total: <p>总数</p>
+        :type Total: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Envs = None
+        self._Total = None
+        self._RequestId = None
+
+    @property
+    def Envs(self):
+        r"""<p>环境变量列表</p>
+        :rtype: list of MachineEnv
+        """
+        return self._Envs
+
+    @Envs.setter
+    def Envs(self, Envs):
+        self._Envs = Envs
+
+    @property
+    def Total(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._Total
+
+    @Total.setter
+    def Total(self, Total):
+        self._Total = Total
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Envs") is not None:
+            self._Envs = []
+            for item in params.get("Envs"):
+                obj = MachineEnv()
+                obj._deserialize(item)
+                self._Envs.append(obj)
+        self._Total = params.get("Total")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCWPMachineInitServicesRequest(AbstractModel):
+    r"""DescribeCWPMachineInitServices请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>过滤器</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _InstanceId: <p>实例ID</p>
+        :type InstanceId: str
+        """
+        self._MemberId = None
+        self._Filter = None
+        self._InstanceId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>过滤器</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例ID</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._InstanceId = params.get("InstanceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCWPMachineInitServicesResponse(AbstractModel):
+    r"""DescribeCWPMachineInitServices返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InitServices: <p>启动服务列表</p>
+        :type InitServices: list of MachineInitService
+        :param _Total: <p>总数</p>
+        :type Total: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._InitServices = None
+        self._Total = None
+        self._RequestId = None
+
+    @property
+    def InitServices(self):
+        r"""<p>启动服务列表</p>
+        :rtype: list of MachineInitService
+        """
+        return self._InitServices
+
+    @InitServices.setter
+    def InitServices(self, InitServices):
+        self._InitServices = InitServices
+
+    @property
+    def Total(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._Total
+
+    @Total.setter
+    def Total(self, Total):
+        self._Total = Total
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("InitServices") is not None:
+            self._InitServices = []
+            for item in params.get("InitServices"):
+                obj = MachineInitService()
+                obj._deserialize(item)
+                self._InitServices.append(obj)
+        self._Total = params.get("Total")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCWPMachineJarsRequest(AbstractModel):
+    r"""DescribeCWPMachineJars请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>过滤器</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _InstanceId: <p>实例id</p>
+        :type InstanceId: str
+        """
+        self._MemberId = None
+        self._Filter = None
+        self._InstanceId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>过滤器</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例id</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._InstanceId = params.get("InstanceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCWPMachineJarsResponse(AbstractModel):
+    r"""DescribeCWPMachineJars返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Jars: <p>Jar包列表</p>
+        :type Jars: list of MachineJar
+        :param _Total: <p>总数</p>
+        :type Total: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Jars = None
+        self._Total = None
+        self._RequestId = None
+
+    @property
+    def Jars(self):
+        r"""<p>Jar包列表</p>
+        :rtype: list of MachineJar
+        """
+        return self._Jars
+
+    @Jars.setter
+    def Jars(self, Jars):
+        self._Jars = Jars
+
+    @property
+    def Total(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._Total
+
+    @Total.setter
+    def Total(self, Total):
+        self._Total = Total
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Jars") is not None:
+            self._Jars = []
+            for item in params.get("Jars"):
+                obj = MachineJar()
+                obj._deserialize(item)
+                self._Jars.append(obj)
+        self._Total = params.get("Total")
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeCWPMachineOsListRequest(AbstractModel):
     r"""DescribeCWPMachineOsList请求参数结构体
 
@@ -67756,6 +68572,1440 @@ class DescribeCWPMachineOsListResponse(AbstractModel):
                 obj = OsName()
                 obj._deserialize(item)
                 self._List.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCWPMachinePlanTasksRequest(AbstractModel):
+    r"""DescribeCWPMachinePlanTasks请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>过滤器</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _InstanceId: <p>实例ID</p>
+        :type InstanceId: str
+        """
+        self._MemberId = None
+        self._Filter = None
+        self._InstanceId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>过滤器</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例ID</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._InstanceId = params.get("InstanceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCWPMachinePlanTasksResponse(AbstractModel):
+    r"""DescribeCWPMachinePlanTasks返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _PlanTasks: <p>计划任务列表</p>
+        :type PlanTasks: list of MachinePlanTask
+        :param _Total: <p>总数</p>
+        :type Total: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._PlanTasks = None
+        self._Total = None
+        self._RequestId = None
+
+    @property
+    def PlanTasks(self):
+        r"""<p>计划任务列表</p>
+        :rtype: list of MachinePlanTask
+        """
+        return self._PlanTasks
+
+    @PlanTasks.setter
+    def PlanTasks(self, PlanTasks):
+        self._PlanTasks = PlanTasks
+
+    @property
+    def Total(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._Total
+
+    @Total.setter
+    def Total(self, Total):
+        self._Total = Total
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("PlanTasks") is not None:
+            self._PlanTasks = []
+            for item in params.get("PlanTasks"):
+                obj = MachinePlanTask()
+                obj._deserialize(item)
+                self._PlanTasks.append(obj)
+        self._Total = params.get("Total")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCWPMachinePortsRequest(AbstractModel):
+    r"""DescribeCWPMachinePorts请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>过滤器</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _InstanceId: <p>实例ID</p>
+        :type InstanceId: str
+        """
+        self._MemberId = None
+        self._Filter = None
+        self._InstanceId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>过滤器</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例ID</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._InstanceId = params.get("InstanceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCWPMachinePortsResponse(AbstractModel):
+    r"""DescribeCWPMachinePorts返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MachinePorts: <p>端口列表</p>
+        :type MachinePorts: list of MachinePort
+        :param _Total: <p>总数</p>
+        :type Total: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._MachinePorts = None
+        self._Total = None
+        self._RequestId = None
+
+    @property
+    def MachinePorts(self):
+        r"""<p>端口列表</p>
+        :rtype: list of MachinePort
+        """
+        return self._MachinePorts
+
+    @MachinePorts.setter
+    def MachinePorts(self, MachinePorts):
+        self._MachinePorts = MachinePorts
+
+    @property
+    def Total(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._Total
+
+    @Total.setter
+    def Total(self, Total):
+        self._Total = Total
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("MachinePorts") is not None:
+            self._MachinePorts = []
+            for item in params.get("MachinePorts"):
+                obj = MachinePort()
+                obj._deserialize(item)
+                self._MachinePorts.append(obj)
+        self._Total = params.get("Total")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCWPMachineProcessRequest(AbstractModel):
+    r"""DescribeCWPMachineProcess请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>过滤器</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _InstanceId: <p>实例ID</p>
+        :type InstanceId: str
+        """
+        self._MemberId = None
+        self._Filter = None
+        self._InstanceId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>过滤器</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例ID</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._InstanceId = params.get("InstanceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCWPMachineProcessResponse(AbstractModel):
+    r"""DescribeCWPMachineProcess返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Processes: <p>进程列表</p>
+        :type Processes: list of MachineProcess
+        :param _Total: <p>总数</p>
+        :type Total: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Processes = None
+        self._Total = None
+        self._RequestId = None
+
+    @property
+    def Processes(self):
+        r"""<p>进程列表</p>
+        :rtype: list of MachineProcess
+        """
+        return self._Processes
+
+    @Processes.setter
+    def Processes(self, Processes):
+        self._Processes = Processes
+
+    @property
+    def Total(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._Total
+
+    @Total.setter
+    def Total(self, Total):
+        self._Total = Total
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Processes") is not None:
+            self._Processes = []
+            for item in params.get("Processes"):
+                obj = MachineProcess()
+                obj._deserialize(item)
+                self._Processes.append(obj)
+        self._Total = params.get("Total")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCWPMachineSystemPkgsRequest(AbstractModel):
+    r"""DescribeCWPMachineSystemPkgs请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>过滤器</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _InstanceId: <p>实例ID</p>
+        :type InstanceId: str
+        """
+        self._MemberId = None
+        self._Filter = None
+        self._InstanceId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>过滤器</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例ID</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._InstanceId = params.get("InstanceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCWPMachineSystemPkgsResponse(AbstractModel):
+    r"""DescribeCWPMachineSystemPkgs返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SystemPkgs: <p>系统安装包列表</p>
+        :type SystemPkgs: list of MachineSystemPkg
+        :param _Total: <p>总数</p>
+        :type Total: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._SystemPkgs = None
+        self._Total = None
+        self._RequestId = None
+
+    @property
+    def SystemPkgs(self):
+        r"""<p>系统安装包列表</p>
+        :rtype: list of MachineSystemPkg
+        """
+        return self._SystemPkgs
+
+    @SystemPkgs.setter
+    def SystemPkgs(self, SystemPkgs):
+        self._SystemPkgs = SystemPkgs
+
+    @property
+    def Total(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._Total
+
+    @Total.setter
+    def Total(self, Total):
+        self._Total = Total
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("SystemPkgs") is not None:
+            self._SystemPkgs = []
+            for item in params.get("SystemPkgs"):
+                obj = MachineSystemPkg()
+                obj._deserialize(item)
+                self._SystemPkgs.append(obj)
+        self._Total = params.get("Total")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCWPMachineSystemsRequest(AbstractModel):
+    r"""DescribeCWPMachineSystems请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>过滤器</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _InstanceId: <p>实例id</p>
+        :type InstanceId: str
+        """
+        self._MemberId = None
+        self._Filter = None
+        self._InstanceId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>过滤器</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例id</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._InstanceId = params.get("InstanceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCWPMachineSystemsResponse(AbstractModel):
+    r"""DescribeCWPMachineSystems返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Systems: <p>资源监控列表</p>
+        :type Systems: list of MachineSystem
+        :param _Total: <p>总数</p>
+        :type Total: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Systems = None
+        self._Total = None
+        self._RequestId = None
+
+    @property
+    def Systems(self):
+        r"""<p>资源监控列表</p>
+        :rtype: list of MachineSystem
+        """
+        return self._Systems
+
+    @Systems.setter
+    def Systems(self, Systems):
+        self._Systems = Systems
+
+    @property
+    def Total(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._Total
+
+    @Total.setter
+    def Total(self, Total):
+        self._Total = Total
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Systems") is not None:
+            self._Systems = []
+            for item in params.get("Systems"):
+                obj = MachineSystem()
+                obj._deserialize(item)
+                self._Systems.append(obj)
+        self._Total = params.get("Total")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCWPMachineUsersRequest(AbstractModel):
+    r"""DescribeCWPMachineUsers请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>过滤器</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _InstanceId: <p>实例ID</p>
+        :type InstanceId: str
+        """
+        self._MemberId = None
+        self._Filter = None
+        self._InstanceId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>过滤器</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例ID</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._InstanceId = params.get("InstanceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCWPMachineUsersResponse(AbstractModel):
+    r"""DescribeCWPMachineUsers返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Users: <p>账号列表</p>
+        :type Users: list of MachineUser
+        :param _Total: <p>总数</p>
+        :type Total: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Users = None
+        self._Total = None
+        self._RequestId = None
+
+    @property
+    def Users(self):
+        r"""<p>账号列表</p>
+        :rtype: list of MachineUser
+        """
+        return self._Users
+
+    @Users.setter
+    def Users(self, Users):
+        self._Users = Users
+
+    @property
+    def Total(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._Total
+
+    @Total.setter
+    def Total(self, Total):
+        self._Total = Total
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Users") is not None:
+            self._Users = []
+            for item in params.get("Users"):
+                obj = MachineUser()
+                obj._deserialize(item)
+                self._Users.append(obj)
+        self._Total = params.get("Total")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCWPMachineVersionStatisticsRequest(AbstractModel):
+    r"""DescribeCWPMachineVersionStatistics请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        """
+        self._MemberId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCWPMachineVersionStatisticsResponse(AbstractModel):
+    r"""DescribeCWPMachineVersionStatistics返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BasicVersionNum: <p>基础版主机数</p>
+        :type BasicVersionNum: int
+        :param _ProVersionNum: <p>专业版主机数</p>
+        :type ProVersionNum: int
+        :param _FlagshipNum: <p>旗舰版主机数</p>
+        :type FlagshipNum: int
+        :param _GeneralNum: <p>普惠版主机数</p>
+        :type GeneralNum: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._BasicVersionNum = None
+        self._ProVersionNum = None
+        self._FlagshipNum = None
+        self._GeneralNum = None
+        self._RequestId = None
+
+    @property
+    def BasicVersionNum(self):
+        r"""<p>基础版主机数</p>
+        :rtype: int
+        """
+        return self._BasicVersionNum
+
+    @BasicVersionNum.setter
+    def BasicVersionNum(self, BasicVersionNum):
+        self._BasicVersionNum = BasicVersionNum
+
+    @property
+    def ProVersionNum(self):
+        r"""<p>专业版主机数</p>
+        :rtype: int
+        """
+        return self._ProVersionNum
+
+    @ProVersionNum.setter
+    def ProVersionNum(self, ProVersionNum):
+        self._ProVersionNum = ProVersionNum
+
+    @property
+    def FlagshipNum(self):
+        r"""<p>旗舰版主机数</p>
+        :rtype: int
+        """
+        return self._FlagshipNum
+
+    @FlagshipNum.setter
+    def FlagshipNum(self, FlagshipNum):
+        self._FlagshipNum = FlagshipNum
+
+    @property
+    def GeneralNum(self):
+        r"""<p>普惠版主机数</p>
+        :rtype: int
+        """
+        return self._GeneralNum
+
+    @GeneralNum.setter
+    def GeneralNum(self, GeneralNum):
+        self._GeneralNum = GeneralNum
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._BasicVersionNum = params.get("BasicVersionNum")
+        self._ProVersionNum = params.get("ProVersionNum")
+        self._FlagshipNum = params.get("FlagshipNum")
+        self._GeneralNum = params.get("GeneralNum")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCWPMachineWebAppsRequest(AbstractModel):
+    r"""DescribeCWPMachineWebApps请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>过滤器</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _InstanceId: <p>实例ID</p>
+        :type InstanceId: str
+        """
+        self._MemberId = None
+        self._Filter = None
+        self._InstanceId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>过滤器</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例ID</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._InstanceId = params.get("InstanceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCWPMachineWebAppsResponse(AbstractModel):
+    r"""DescribeCWPMachineWebApps返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WebApps: <p>Web应用列表</p>
+        :type WebApps: list of MachineWebApp
+        :param _Total: <p>总数</p>
+        :type Total: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._WebApps = None
+        self._Total = None
+        self._RequestId = None
+
+    @property
+    def WebApps(self):
+        r"""<p>Web应用列表</p>
+        :rtype: list of MachineWebApp
+        """
+        return self._WebApps
+
+    @WebApps.setter
+    def WebApps(self, WebApps):
+        self._WebApps = WebApps
+
+    @property
+    def Total(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._Total
+
+    @Total.setter
+    def Total(self, Total):
+        self._Total = Total
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("WebApps") is not None:
+            self._WebApps = []
+            for item in params.get("WebApps"):
+                obj = MachineWebApp()
+                obj._deserialize(item)
+                self._WebApps.append(obj)
+        self._Total = params.get("Total")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCWPMachineWebFramesRequest(AbstractModel):
+    r"""DescribeCWPMachineWebFrames请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>过滤器</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _InstanceId: <p>实例ID</p>
+        :type InstanceId: str
+        """
+        self._MemberId = None
+        self._Filter = None
+        self._InstanceId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>过滤器</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例ID</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._InstanceId = params.get("InstanceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCWPMachineWebFramesResponse(AbstractModel):
+    r"""DescribeCWPMachineWebFrames返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WebFrames: <p>Web框架列表</p>
+        :type WebFrames: list of MachineWebFrame
+        :param _Total: <p>总数</p>
+        :type Total: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._WebFrames = None
+        self._Total = None
+        self._RequestId = None
+
+    @property
+    def WebFrames(self):
+        r"""<p>Web框架列表</p>
+        :rtype: list of MachineWebFrame
+        """
+        return self._WebFrames
+
+    @WebFrames.setter
+    def WebFrames(self, WebFrames):
+        self._WebFrames = WebFrames
+
+    @property
+    def Total(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._Total
+
+    @Total.setter
+    def Total(self, Total):
+        self._Total = Total
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("WebFrames") is not None:
+            self._WebFrames = []
+            for item in params.get("WebFrames"):
+                obj = MachineWebFrame()
+                obj._deserialize(item)
+                self._WebFrames.append(obj)
+        self._Total = params.get("Total")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCWPMachineWebLocationsRequest(AbstractModel):
+    r"""DescribeCWPMachineWebLocations请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>过滤器</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _InstanceId: <p>实例ID</p>
+        :type InstanceId: str
+        """
+        self._MemberId = None
+        self._Filter = None
+        self._InstanceId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>过滤器</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例ID</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._InstanceId = params.get("InstanceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCWPMachineWebLocationsResponse(AbstractModel):
+    r"""DescribeCWPMachineWebLocations返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WebLocations: <p>Web站点列表</p>
+        :type WebLocations: list of MachineWebLocation
+        :param _Total: <p>总数</p>
+        :type Total: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._WebLocations = None
+        self._Total = None
+        self._RequestId = None
+
+    @property
+    def WebLocations(self):
+        r"""<p>Web站点列表</p>
+        :rtype: list of MachineWebLocation
+        """
+        return self._WebLocations
+
+    @WebLocations.setter
+    def WebLocations(self, WebLocations):
+        self._WebLocations = WebLocations
+
+    @property
+    def Total(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._Total
+
+    @Total.setter
+    def Total(self, Total):
+        self._Total = Total
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("WebLocations") is not None:
+            self._WebLocations = []
+            for item in params.get("WebLocations"):
+                obj = MachineWebLocation()
+                obj._deserialize(item)
+                self._WebLocations.append(obj)
+        self._Total = params.get("Total")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCWPMachineWebServicesRequest(AbstractModel):
+    r"""DescribeCWPMachineWebServices请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>过滤器</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _InstanceId: <p>实例ID</p>
+        :type InstanceId: str
+        """
+        self._MemberId = None
+        self._Filter = None
+        self._InstanceId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>过滤器</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例ID</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._InstanceId = params.get("InstanceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCWPMachineWebServicesResponse(AbstractModel):
+    r"""DescribeCWPMachineWebServices返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WebServices: <p>Web服务列表</p>
+        :type WebServices: list of MachineWebService
+        :param _Total: <p>总数</p>
+        :type Total: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._WebServices = None
+        self._Total = None
+        self._RequestId = None
+
+    @property
+    def WebServices(self):
+        r"""<p>Web服务列表</p>
+        :rtype: list of MachineWebService
+        """
+        return self._WebServices
+
+    @WebServices.setter
+    def WebServices(self, WebServices):
+        self._WebServices = WebServices
+
+    @property
+    def Total(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._Total
+
+    @Total.setter
+    def Total(self, Total):
+        self._Total = Total
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("WebServices") is not None:
+            self._WebServices = []
+            for item in params.get("WebServices"):
+                obj = MachineWebService()
+                obj._deserialize(item)
+                self._WebServices.append(obj)
+        self._Total = params.get("Total")
         self._RequestId = params.get("RequestId")
 
 
@@ -117926,6 +120176,225 @@ class DescribeVulComponentRelateHostResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeVulFixRecommendListRequest(AbstractModel):
+    r"""DescribeVulFixRecommendList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _VulIds: <p>当前待修复的漏洞ID列表。仅在传入 1 个漏洞ID时进行推荐</p>
+        :type VulIds: list of int
+        :param _InstanceIds: <p>用户在修复弹窗中已选中的主机实例ID列表。<br>推荐结果严格限制在该资产范围内。<br>取值范围：[1, 500]，超出返回参数错误</p>
+        :type InstanceIds: list of str
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Offset: <p>分页偏移量<br>取值范围：[0, +∞)<br>默认值：0</p>
+        :type Offset: int
+        :param _Limit: <p>每页返回数量<br>取值范围：[1, 100]<br>默认值：10</p>
+        :type Limit: int
+        """
+        self._VulIds = None
+        self._InstanceIds = None
+        self._MemberId = None
+        self._Offset = None
+        self._Limit = None
+
+    @property
+    def VulIds(self):
+        r"""<p>当前待修复的漏洞ID列表。仅在传入 1 个漏洞ID时进行推荐</p>
+        :rtype: list of int
+        """
+        return self._VulIds
+
+    @VulIds.setter
+    def VulIds(self, VulIds):
+        self._VulIds = VulIds
+
+    @property
+    def InstanceIds(self):
+        r"""<p>用户在修复弹窗中已选中的主机实例ID列表。<br>推荐结果严格限制在该资产范围内。<br>取值范围：[1, 500]，超出返回参数错误</p>
+        :rtype: list of str
+        """
+        return self._InstanceIds
+
+    @InstanceIds.setter
+    def InstanceIds(self, InstanceIds):
+        self._InstanceIds = InstanceIds
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Offset(self):
+        r"""<p>分页偏移量<br>取值范围：[0, +∞)<br>默认值：0</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""<p>每页返回数量<br>取值范围：[1, 100]<br>默认值：10</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+
+    def _deserialize(self, params):
+        self._VulIds = params.get("VulIds")
+        self._InstanceIds = params.get("InstanceIds")
+        self._MemberId = params.get("MemberId")
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeVulFixRecommendListResponse(AbstractModel):
+    r"""DescribeVulFixRecommendList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>漏洞列表。首项固定为当前漏洞（IsCurrent=true），其余为推荐合并修复的漏洞</p>
+        :type Data: list of VulFixRecommendItem
+        :param _TotalCount: <p>总数量，含当前漏洞</p>
+        :type TotalCount: int
+        :param _RecommendCount: <p>推荐漏洞数量，不含当前漏洞</p>
+        :type RecommendCount: int
+        :param _BaseComponents: <p>当前漏洞在所选资产上命中的组件名称列表，用于前端展示「相同资产+相同组件」提示</p>
+        :type BaseComponents: list of str
+        :param _AllVulIds: <p>全量漏洞ID列表（含当前漏洞）。用于前端跨页全选后提交修复任务，避免分页导致漏选</p>
+        :type AllVulIds: list of int
+        :param _Truncated: <p>推荐结果是否被截断。<br>true 表示所选资产数超过 500，或推荐漏洞数超过 50，本次未返回完整推荐</p>
+        :type Truncated: bool
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._TotalCount = None
+        self._RecommendCount = None
+        self._BaseComponents = None
+        self._AllVulIds = None
+        self._Truncated = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>漏洞列表。首项固定为当前漏洞（IsCurrent=true），其余为推荐合并修复的漏洞</p>
+        :rtype: list of VulFixRecommendItem
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数量，含当前漏洞</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RecommendCount(self):
+        r"""<p>推荐漏洞数量，不含当前漏洞</p>
+        :rtype: int
+        """
+        return self._RecommendCount
+
+    @RecommendCount.setter
+    def RecommendCount(self, RecommendCount):
+        self._RecommendCount = RecommendCount
+
+    @property
+    def BaseComponents(self):
+        r"""<p>当前漏洞在所选资产上命中的组件名称列表，用于前端展示「相同资产+相同组件」提示</p>
+        :rtype: list of str
+        """
+        return self._BaseComponents
+
+    @BaseComponents.setter
+    def BaseComponents(self, BaseComponents):
+        self._BaseComponents = BaseComponents
+
+    @property
+    def AllVulIds(self):
+        r"""<p>全量漏洞ID列表（含当前漏洞）。用于前端跨页全选后提交修复任务，避免分页导致漏选</p>
+        :rtype: list of int
+        """
+        return self._AllVulIds
+
+    @AllVulIds.setter
+    def AllVulIds(self, AllVulIds):
+        self._AllVulIds = AllVulIds
+
+    @property
+    def Truncated(self):
+        r"""<p>推荐结果是否被截断。<br>true 表示所选资产数超过 500，或推荐漏洞数超过 50，本次未返回完整推荐</p>
+        :rtype: bool
+        """
+        return self._Truncated
+
+    @Truncated.setter
+    def Truncated(self, Truncated):
+        self._Truncated = Truncated
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = []
+            for item in params.get("Data"):
+                obj = VulFixRecommendItem()
+                obj._deserialize(item)
+                self._Data.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        self._RecommendCount = params.get("RecommendCount")
+        self._BaseComponents = params.get("BaseComponents")
+        self._AllVulIds = params.get("AllVulIds")
+        self._Truncated = params.get("Truncated")
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeVulFixTaskDetailRequest(AbstractModel):
     r"""DescribeVulFixTaskDetail请求参数结构体
 
@@ -132714,6 +135183,16 @@ class EDRRule(AbstractModel):
         :type FileOperationRules: :class:`tencentcloud.csip.v20221121.models.RuleContentFileOperation`
         :param _K8sApiRule: <p>K8s API 规则，ContentType=k8s_api 的自定义规则填充</p>
         :type K8sApiRule: :class:`tencentcloud.csip.v20221121.models.RuleContentK8sAPI`
+        :param _ContainerEscapeRules: <p>容器逃逸白名单规则（ContentType=container_escape 时传入/返回）</p>
+        :type ContainerEscapeRules: :class:`tencentcloud.csip.v20221121.models.RuleContentContainerEscape`
+        :param _MemShellScanRule: <p>内存马扫描白名单内容</p>
+        :type MemShellScanRule: :class:`tencentcloud.csip.v20221121.models.RuleContentMemShellScan`
+        :param _RaspAllowRule: <p>漏洞防御和内存马注入白名单内容</p>
+        :type RaspAllowRule: :class:`tencentcloud.csip.v20221121.models.RuleContentRaspAllow`
+        :param _ContainerNodeInstanceIDs: <p>直接选择的容器节点列表</p>
+        :type ContainerNodeInstanceIDs: list of str
+        :param _SuperNodeUniqueIDs: <p>直接选择的超级节点列表</p>
+        :type SuperNodeUniqueIDs: list of str
         """
         self._RuleID = None
         self._RuleType = None
@@ -132754,6 +135233,11 @@ class EDRRule(AbstractModel):
         self._TagItems = None
         self._FileOperationRules = None
         self._K8sApiRule = None
+        self._ContainerEscapeRules = None
+        self._MemShellScanRule = None
+        self._RaspAllowRule = None
+        self._ContainerNodeInstanceIDs = None
+        self._SuperNodeUniqueIDs = None
 
     @property
     def RuleID(self):
@@ -133184,6 +135668,61 @@ class EDRRule(AbstractModel):
     def K8sApiRule(self, K8sApiRule):
         self._K8sApiRule = K8sApiRule
 
+    @property
+    def ContainerEscapeRules(self):
+        r"""<p>容器逃逸白名单规则（ContentType=container_escape 时传入/返回）</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.RuleContentContainerEscape`
+        """
+        return self._ContainerEscapeRules
+
+    @ContainerEscapeRules.setter
+    def ContainerEscapeRules(self, ContainerEscapeRules):
+        self._ContainerEscapeRules = ContainerEscapeRules
+
+    @property
+    def MemShellScanRule(self):
+        r"""<p>内存马扫描白名单内容</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.RuleContentMemShellScan`
+        """
+        return self._MemShellScanRule
+
+    @MemShellScanRule.setter
+    def MemShellScanRule(self, MemShellScanRule):
+        self._MemShellScanRule = MemShellScanRule
+
+    @property
+    def RaspAllowRule(self):
+        r"""<p>漏洞防御和内存马注入白名单内容</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.RuleContentRaspAllow`
+        """
+        return self._RaspAllowRule
+
+    @RaspAllowRule.setter
+    def RaspAllowRule(self, RaspAllowRule):
+        self._RaspAllowRule = RaspAllowRule
+
+    @property
+    def ContainerNodeInstanceIDs(self):
+        r"""<p>直接选择的容器节点列表</p>
+        :rtype: list of str
+        """
+        return self._ContainerNodeInstanceIDs
+
+    @ContainerNodeInstanceIDs.setter
+    def ContainerNodeInstanceIDs(self, ContainerNodeInstanceIDs):
+        self._ContainerNodeInstanceIDs = ContainerNodeInstanceIDs
+
+    @property
+    def SuperNodeUniqueIDs(self):
+        r"""<p>直接选择的超级节点列表</p>
+        :rtype: list of str
+        """
+        return self._SuperNodeUniqueIDs
+
+    @SuperNodeUniqueIDs.setter
+    def SuperNodeUniqueIDs(self, SuperNodeUniqueIDs):
+        self._SuperNodeUniqueIDs = SuperNodeUniqueIDs
+
 
     def _deserialize(self, params):
         self._RuleID = params.get("RuleID")
@@ -133243,6 +135782,17 @@ class EDRRule(AbstractModel):
         if params.get("K8sApiRule") is not None:
             self._K8sApiRule = RuleContentK8sAPI()
             self._K8sApiRule._deserialize(params.get("K8sApiRule"))
+        if params.get("ContainerEscapeRules") is not None:
+            self._ContainerEscapeRules = RuleContentContainerEscape()
+            self._ContainerEscapeRules._deserialize(params.get("ContainerEscapeRules"))
+        if params.get("MemShellScanRule") is not None:
+            self._MemShellScanRule = RuleContentMemShellScan()
+            self._MemShellScanRule._deserialize(params.get("MemShellScanRule"))
+        if params.get("RaspAllowRule") is not None:
+            self._RaspAllowRule = RuleContentRaspAllow()
+            self._RaspAllowRule._deserialize(params.get("RaspAllowRule"))
+        self._ContainerNodeInstanceIDs = params.get("ContainerNodeInstanceIDs")
+        self._SuperNodeUniqueIDs = params.get("SuperNodeUniqueIDs")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -134180,7 +136730,7 @@ class EdrAlertCategoryCount(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _AlertCategory: <p>告警大类</p>
+        :param _AlertCategory: <p>告警大类（英文枚举：VIRUS_TROJAN/ABNORMAL_LOGIN/HOST_BEHAVIOR/NETWORK_BEHAVIOR/LINK_ENGINE/K8S_API/CONTAINER_ESCAPE）</p>
         :type AlertCategory: str
         :param _Count: <p>告警数量</p>
         :type Count: int
@@ -134190,7 +136740,7 @@ class EdrAlertCategoryCount(AbstractModel):
 
     @property
     def AlertCategory(self):
-        r"""<p>告警大类</p>
+        r"""<p>告警大类（英文枚举：VIRUS_TROJAN/ABNORMAL_LOGIN/HOST_BEHAVIOR/NETWORK_BEHAVIOR/LINK_ENGINE/K8S_API/CONTAINER_ESCAPE）</p>
         :rtype: str
         """
         return self._AlertCategory
@@ -134363,9 +136913,9 @@ class EdrAlertDetail(AbstractModel):
         :type AppId: int
         :param _AlertId: <p>告警唯一标识</p>
         :type AlertId: str
-        :param _AlertCategory: <p>告警大类（英文枚举：VIRUS_TROJAN/ABNORMAL_LOGIN/HOST_BEHAVIOR/NETWORK_BEHAVIOR/LINK_ENGINE/K8S_API）</p>
+        :param _AlertCategory: <p>告警大类（英文枚举：VIRUS_TROJAN/ABNORMAL_LOGIN/HOST_BEHAVIOR/NETWORK_BEHAVIOR/LINK_ENGINE/K8S_API/APP_PROTECTION）</p><p>枚举值：</p><ul><li>VIRUS_TROJAN： 病毒木马</li><li>ABNORMAL_LOGIN： 异常登录</li><li>HOST_BEHAVIOR： 主机行为</li><li>NETWORK_BEHAVIOR： 网络行为</li><li>AI_LINK_ENGINE： 多行为攻击</li><li>K8S_API： K8s API 异常请求</li><li>APP_PROTECTION： 应用防护</li></ul>
         :type AlertCategory: str
-        :param _AlertSubType: <p>告警子类型（英文枚举：MALWARE_FILE/MALWARE_PROCESS/RISK_LOGIN/BRUTE_FORCE/DNS/BASH/PRIV_ESCALATION/REVERSE_SHELL/NET_ATTACK/VUL_DEFENCE/MEMORY_SHELL_INJECT/MEMORY_SHELL_SCAN/MULTI_BEHAVIOR_ATTACK）</p>
+        :param _AlertSubType: <p>告警子类型（英文枚举：MALWARE_FILE/MALWARE_PROCESS/RISK_LOGIN/BRUTE_FORCE/DNS/BASH/PRIV_ESCALATION/REVERSE_SHELL/NET_ATTACK/VUL_DEFENCE/MEMORY_SHELL_INJECT/MEMORY_SHELL_SCAN/MULTI_BEHAVIOR_ATTACK/ABNORMAL_K8S_API_REQUEST）</p><p>枚举值：</p><ul><li>MALWARE_FILE： 恶意文件</li><li>MALWARE_PROCESS： 恶意进程</li><li>RISK_LOGIN： 异常登录</li><li>BRUTE_FORCE： 密码破解</li><li>MALICIOUS_REQUEST： 恶意请求</li><li>HIGH_RISK_COMMAND： 高危命令</li><li>PRIVILEGE_ESCALATION： 本地提权</li><li>REVERSE_SHELL： 反弹Shell</li><li>NETWORK_ATTACK： 网络攻击</li><li>VUL_DEFENSE： 漏洞防御</li><li>MEMORY_SHELL_INJECT： 内存马注入</li><li>MEMORY_SHELL_SCAN： 内存马扫描</li><li>MULTI_BEHAVIOR_ATTACK： 多行为攻击</li><li>ABNORMAL_K8S_API_REQUEST： K8s API 异常请求</li></ul>
         :type AlertSubType: str
         :param _RuleId: <p>关联规则ID</p>
         :type RuleId: str
@@ -134473,6 +137023,10 @@ class EdrAlertDetail(AbstractModel):
         :type ClusterCaMD5: str
         :param _PodUniqueId: <p>POD 唯一 id</p>
         :type PodUniqueId: str
+        :param _RaspAttackType: <p>应用防护漏洞名称/攻击类型</p>
+        :type RaspAttackType: str
+        :param _MemshellTypeName: <p>Java 内存马类型展示名，仅 MEMORY_SHELL_SCAN返回</p>
+        :type MemshellTypeName: str
         """
         self._Id = None
         self._AppId = None
@@ -134532,6 +137086,8 @@ class EdrAlertDetail(AbstractModel):
         self._PodWorkloadType = None
         self._ClusterCaMD5 = None
         self._PodUniqueId = None
+        self._RaspAttackType = None
+        self._MemshellTypeName = None
 
     @property
     def Id(self):
@@ -134568,7 +137124,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def AlertCategory(self):
-        r"""<p>告警大类（英文枚举：VIRUS_TROJAN/ABNORMAL_LOGIN/HOST_BEHAVIOR/NETWORK_BEHAVIOR/LINK_ENGINE/K8S_API）</p>
+        r"""<p>告警大类（英文枚举：VIRUS_TROJAN/ABNORMAL_LOGIN/HOST_BEHAVIOR/NETWORK_BEHAVIOR/LINK_ENGINE/K8S_API/APP_PROTECTION）</p><p>枚举值：</p><ul><li>VIRUS_TROJAN： 病毒木马</li><li>ABNORMAL_LOGIN： 异常登录</li><li>HOST_BEHAVIOR： 主机行为</li><li>NETWORK_BEHAVIOR： 网络行为</li><li>AI_LINK_ENGINE： 多行为攻击</li><li>K8S_API： K8s API 异常请求</li><li>APP_PROTECTION： 应用防护</li></ul>
         :rtype: str
         """
         return self._AlertCategory
@@ -134579,7 +137135,7 @@ class EdrAlertDetail(AbstractModel):
 
     @property
     def AlertSubType(self):
-        r"""<p>告警子类型（英文枚举：MALWARE_FILE/MALWARE_PROCESS/RISK_LOGIN/BRUTE_FORCE/DNS/BASH/PRIV_ESCALATION/REVERSE_SHELL/NET_ATTACK/VUL_DEFENCE/MEMORY_SHELL_INJECT/MEMORY_SHELL_SCAN/MULTI_BEHAVIOR_ATTACK）</p>
+        r"""<p>告警子类型（英文枚举：MALWARE_FILE/MALWARE_PROCESS/RISK_LOGIN/BRUTE_FORCE/DNS/BASH/PRIV_ESCALATION/REVERSE_SHELL/NET_ATTACK/VUL_DEFENCE/MEMORY_SHELL_INJECT/MEMORY_SHELL_SCAN/MULTI_BEHAVIOR_ATTACK/ABNORMAL_K8S_API_REQUEST）</p><p>枚举值：</p><ul><li>MALWARE_FILE： 恶意文件</li><li>MALWARE_PROCESS： 恶意进程</li><li>RISK_LOGIN： 异常登录</li><li>BRUTE_FORCE： 密码破解</li><li>MALICIOUS_REQUEST： 恶意请求</li><li>HIGH_RISK_COMMAND： 高危命令</li><li>PRIVILEGE_ESCALATION： 本地提权</li><li>REVERSE_SHELL： 反弹Shell</li><li>NETWORK_ATTACK： 网络攻击</li><li>VUL_DEFENSE： 漏洞防御</li><li>MEMORY_SHELL_INJECT： 内存马注入</li><li>MEMORY_SHELL_SCAN： 内存马扫描</li><li>MULTI_BEHAVIOR_ATTACK： 多行为攻击</li><li>ABNORMAL_K8S_API_REQUEST： K8s API 异常请求</li></ul>
         :rtype: str
         """
         return self._AlertSubType
@@ -135171,6 +137727,28 @@ class EdrAlertDetail(AbstractModel):
     def PodUniqueId(self, PodUniqueId):
         self._PodUniqueId = PodUniqueId
 
+    @property
+    def RaspAttackType(self):
+        r"""<p>应用防护漏洞名称/攻击类型</p>
+        :rtype: str
+        """
+        return self._RaspAttackType
+
+    @RaspAttackType.setter
+    def RaspAttackType(self, RaspAttackType):
+        self._RaspAttackType = RaspAttackType
+
+    @property
+    def MemshellTypeName(self):
+        r"""<p>Java 内存马类型展示名，仅 MEMORY_SHELL_SCAN返回</p>
+        :rtype: str
+        """
+        return self._MemshellTypeName
+
+    @MemshellTypeName.setter
+    def MemshellTypeName(self, MemshellTypeName):
+        self._MemshellTypeName = MemshellTypeName
+
 
     def _deserialize(self, params):
         self._Id = params.get("Id")
@@ -135238,6 +137816,8 @@ class EdrAlertDetail(AbstractModel):
         self._PodWorkloadType = params.get("PodWorkloadType")
         self._ClusterCaMD5 = params.get("ClusterCaMD5")
         self._PodUniqueId = params.get("PodUniqueId")
+        self._RaspAttackType = params.get("RaspAttackType")
+        self._MemshellTypeName = params.get("MemshellTypeName")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -138228,19 +140808,19 @@ class Filter(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Limit: 查询数量限制
+        :param _Limit: <p>查询数量限制</p>
         :type Limit: int
-        :param _Offset: 查询偏移位置
+        :param _Offset: <p>查询偏移位置</p>
         :type Offset: int
-        :param _Order: 排序采用升序还是降序 升:asc 降 desc
+        :param _Order: <p>排序采用升序还是降序 升:asc 降 desc</p>
         :type Order: str
-        :param _By: 需排序的字段
+        :param _By: <p>需排序的字段</p>
         :type By: str
-        :param _Filters: 过滤的列及内容
+        :param _Filters: <p>过滤的列及内容</p>
         :type Filters: list of WhereFilter
-        :param _StartTime: 可填无， 日志使用查询时间
+        :param _StartTime: <p>可填无， 日志使用查询时间</p>
         :type StartTime: str
-        :param _EndTime: 可填无， 日志使用查询时间
+        :param _EndTime: <p>可填无， 日志使用查询时间</p>
         :type EndTime: str
         """
         self._Limit = None
@@ -138253,7 +140833,7 @@ class Filter(AbstractModel):
 
     @property
     def Limit(self):
-        r"""查询数量限制
+        r"""<p>查询数量限制</p>
         :rtype: int
         """
         return self._Limit
@@ -138264,7 +140844,7 @@ class Filter(AbstractModel):
 
     @property
     def Offset(self):
-        r"""查询偏移位置
+        r"""<p>查询偏移位置</p>
         :rtype: int
         """
         return self._Offset
@@ -138275,7 +140855,7 @@ class Filter(AbstractModel):
 
     @property
     def Order(self):
-        r"""排序采用升序还是降序 升:asc 降 desc
+        r"""<p>排序采用升序还是降序 升:asc 降 desc</p>
         :rtype: str
         """
         return self._Order
@@ -138286,7 +140866,7 @@ class Filter(AbstractModel):
 
     @property
     def By(self):
-        r"""需排序的字段
+        r"""<p>需排序的字段</p>
         :rtype: str
         """
         return self._By
@@ -138297,7 +140877,7 @@ class Filter(AbstractModel):
 
     @property
     def Filters(self):
-        r"""过滤的列及内容
+        r"""<p>过滤的列及内容</p>
         :rtype: list of WhereFilter
         """
         return self._Filters
@@ -138308,7 +140888,7 @@ class Filter(AbstractModel):
 
     @property
     def StartTime(self):
-        r"""可填无， 日志使用查询时间
+        r"""<p>可填无， 日志使用查询时间</p>
         :rtype: str
         """
         return self._StartTime
@@ -138319,7 +140899,7 @@ class Filter(AbstractModel):
 
     @property
     def EndTime(self):
-        r"""可填无， 日志使用查询时间
+        r"""<p>可填无， 日志使用查询时间</p>
         :rtype: str
         """
         return self._EndTime
@@ -153407,6 +155987,320 @@ class Machine(AbstractModel):
         
 
 
+class MachineApp(AbstractModel):
+    r"""主机资产指纹-软件应用
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BinPath: <p>二进制路径</p>
+        :type BinPath: str
+        :param _ConfigPath: <p>配置路径</p>
+        :type ConfigPath: str
+        :param _Desc: <p>描述</p>
+        :type Desc: str
+        :param _FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        :type FirstTime: int
+        :param _IsNew: <p>是否新增</p>
+        :type IsNew: int
+        :param _MachineInfo: <p>主机基本信息</p>
+        :type MachineInfo: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        :param _Name: <p>名称</p>
+        :type Name: str
+        :param _ProcessCount: <p>关联进程数</p>
+        :type ProcessCount: int
+        :param _Type: <p>类型</p>
+        :type Type: str
+        :param _UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        :type UpdateTime: int
+        :param _Version: <p>版本</p>
+        :type Version: str
+        """
+        self._BinPath = None
+        self._ConfigPath = None
+        self._Desc = None
+        self._FirstTime = None
+        self._IsNew = None
+        self._MachineInfo = None
+        self._Name = None
+        self._ProcessCount = None
+        self._Type = None
+        self._UpdateTime = None
+        self._Version = None
+
+    @property
+    def BinPath(self):
+        r"""<p>二进制路径</p>
+        :rtype: str
+        """
+        return self._BinPath
+
+    @BinPath.setter
+    def BinPath(self, BinPath):
+        self._BinPath = BinPath
+
+    @property
+    def ConfigPath(self):
+        r"""<p>配置路径</p>
+        :rtype: str
+        """
+        return self._ConfigPath
+
+    @ConfigPath.setter
+    def ConfigPath(self, ConfigPath):
+        self._ConfigPath = ConfigPath
+
+    @property
+    def Desc(self):
+        r"""<p>描述</p>
+        :rtype: str
+        """
+        return self._Desc
+
+    @Desc.setter
+    def Desc(self, Desc):
+        self._Desc = Desc
+
+    @property
+    def FirstTime(self):
+        r"""<p>首次采集时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._FirstTime
+
+    @FirstTime.setter
+    def FirstTime(self, FirstTime):
+        self._FirstTime = FirstTime
+
+    @property
+    def IsNew(self):
+        r"""<p>是否新增</p>
+        :rtype: int
+        """
+        return self._IsNew
+
+    @IsNew.setter
+    def IsNew(self, IsNew):
+        self._IsNew = IsNew
+
+    @property
+    def MachineInfo(self):
+        r"""<p>主机基本信息</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        """
+        return self._MachineInfo
+
+    @MachineInfo.setter
+    def MachineInfo(self, MachineInfo):
+        self._MachineInfo = MachineInfo
+
+    @property
+    def Name(self):
+        r"""<p>名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def ProcessCount(self):
+        r"""<p>关联进程数</p>
+        :rtype: int
+        """
+        return self._ProcessCount
+
+    @ProcessCount.setter
+    def ProcessCount(self, ProcessCount):
+        self._ProcessCount = ProcessCount
+
+    @property
+    def Type(self):
+        r"""<p>类型</p>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def UpdateTime(self):
+        r"""<p>数据更新时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def Version(self):
+        r"""<p>版本</p>
+        :rtype: str
+        """
+        return self._Version
+
+    @Version.setter
+    def Version(self, Version):
+        self._Version = Version
+
+
+    def _deserialize(self, params):
+        self._BinPath = params.get("BinPath")
+        self._ConfigPath = params.get("ConfigPath")
+        self._Desc = params.get("Desc")
+        self._FirstTime = params.get("FirstTime")
+        self._IsNew = params.get("IsNew")
+        if params.get("MachineInfo") is not None:
+            self._MachineInfo = MachineBaseInfo()
+            self._MachineInfo._deserialize(params.get("MachineInfo"))
+        self._Name = params.get("Name")
+        self._ProcessCount = params.get("ProcessCount")
+        self._Type = params.get("Type")
+        self._UpdateTime = params.get("UpdateTime")
+        self._Version = params.get("Version")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MachineBaseInfo(AbstractModel):
+    r"""机器基本信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AppId: <p>账号AppId</p>
+        :type AppId: int
+        :param _InstanceId: <p>实例ID</p>
+        :type InstanceId: str
+        :param _InstanceName: <p>实例名称</p>
+        :type InstanceName: str
+        :param _OsInfo: <p>操作系统信息</p>
+        :type OsInfo: str
+        :param _PrivateIP: <p>内网IP</p>
+        :type PrivateIP: str
+        :param _Quuid: <p>主机唯一标识</p>
+        :type Quuid: str
+        :param _WanIp: <p>外网IP</p>
+        :type WanIp: str
+        """
+        self._AppId = None
+        self._InstanceId = None
+        self._InstanceName = None
+        self._OsInfo = None
+        self._PrivateIP = None
+        self._Quuid = None
+        self._WanIp = None
+
+    @property
+    def AppId(self):
+        r"""<p>账号AppId</p>
+        :rtype: int
+        """
+        return self._AppId
+
+    @AppId.setter
+    def AppId(self, AppId):
+        self._AppId = AppId
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例ID</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def InstanceName(self):
+        r"""<p>实例名称</p>
+        :rtype: str
+        """
+        return self._InstanceName
+
+    @InstanceName.setter
+    def InstanceName(self, InstanceName):
+        self._InstanceName = InstanceName
+
+    @property
+    def OsInfo(self):
+        r"""<p>操作系统信息</p>
+        :rtype: str
+        """
+        return self._OsInfo
+
+    @OsInfo.setter
+    def OsInfo(self, OsInfo):
+        self._OsInfo = OsInfo
+
+    @property
+    def PrivateIP(self):
+        r"""<p>内网IP</p>
+        :rtype: str
+        """
+        return self._PrivateIP
+
+    @PrivateIP.setter
+    def PrivateIP(self, PrivateIP):
+        self._PrivateIP = PrivateIP
+
+    @property
+    def Quuid(self):
+        r"""<p>主机唯一标识</p>
+        :rtype: str
+        """
+        return self._Quuid
+
+    @Quuid.setter
+    def Quuid(self, Quuid):
+        self._Quuid = Quuid
+
+    @property
+    def WanIp(self):
+        r"""<p>外网IP</p>
+        :rtype: str
+        """
+        return self._WanIp
+
+    @WanIp.setter
+    def WanIp(self, WanIp):
+        self._WanIp = WanIp
+
+
+    def _deserialize(self, params):
+        self._AppId = params.get("AppId")
+        self._InstanceId = params.get("InstanceId")
+        self._InstanceName = params.get("InstanceName")
+        self._OsInfo = params.get("OsInfo")
+        self._PrivateIP = params.get("PrivateIP")
+        self._Quuid = params.get("Quuid")
+        self._WanIp = params.get("WanIp")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class MachineClearHistory(AbstractModel):
     r"""机器清理记录对象
 
@@ -153523,6 +156417,457 @@ class MachineClearHistory(AbstractModel):
         self._PrivateIp = params.get("PrivateIp")
         self._AgentLastOfflineTime = params.get("AgentLastOfflineTime")
         self._CreateTime = params.get("CreateTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MachineCoreModule(AbstractModel):
+    r"""主机资产指纹-内核模块
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Desc: <p>描述</p>
+        :type Desc: str
+        :param _FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        :type FirstTime: int
+        :param _Id: <p>内核模块ID</p>
+        :type Id: str
+        :param _IsNew: <p>是否新增</p>
+        :type IsNew: int
+        :param _MachineInfo: <p>主机基本信息</p>
+        :type MachineInfo: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        :param _ModuleCount: <p>依赖模块数</p>
+        :type ModuleCount: int
+        :param _Name: <p>名称</p>
+        :type Name: str
+        :param _Path: <p>路径</p>
+        :type Path: str
+        :param _ProcessCount: <p>被依赖进程数</p>
+        :type ProcessCount: int
+        :param _Size: <p>大小</p>
+        :type Size: int
+        :param _UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        :type UpdateTime: int
+        :param _Version: <p>版本</p>
+        :type Version: str
+        """
+        self._Desc = None
+        self._FirstTime = None
+        self._Id = None
+        self._IsNew = None
+        self._MachineInfo = None
+        self._ModuleCount = None
+        self._Name = None
+        self._Path = None
+        self._ProcessCount = None
+        self._Size = None
+        self._UpdateTime = None
+        self._Version = None
+
+    @property
+    def Desc(self):
+        r"""<p>描述</p>
+        :rtype: str
+        """
+        return self._Desc
+
+    @Desc.setter
+    def Desc(self, Desc):
+        self._Desc = Desc
+
+    @property
+    def FirstTime(self):
+        r"""<p>首次采集时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._FirstTime
+
+    @FirstTime.setter
+    def FirstTime(self, FirstTime):
+        self._FirstTime = FirstTime
+
+    @property
+    def Id(self):
+        r"""<p>内核模块ID</p>
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def IsNew(self):
+        r"""<p>是否新增</p>
+        :rtype: int
+        """
+        return self._IsNew
+
+    @IsNew.setter
+    def IsNew(self, IsNew):
+        self._IsNew = IsNew
+
+    @property
+    def MachineInfo(self):
+        r"""<p>主机基本信息</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        """
+        return self._MachineInfo
+
+    @MachineInfo.setter
+    def MachineInfo(self, MachineInfo):
+        self._MachineInfo = MachineInfo
+
+    @property
+    def ModuleCount(self):
+        r"""<p>依赖模块数</p>
+        :rtype: int
+        """
+        return self._ModuleCount
+
+    @ModuleCount.setter
+    def ModuleCount(self, ModuleCount):
+        self._ModuleCount = ModuleCount
+
+    @property
+    def Name(self):
+        r"""<p>名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Path(self):
+        r"""<p>路径</p>
+        :rtype: str
+        """
+        return self._Path
+
+    @Path.setter
+    def Path(self, Path):
+        self._Path = Path
+
+    @property
+    def ProcessCount(self):
+        r"""<p>被依赖进程数</p>
+        :rtype: int
+        """
+        return self._ProcessCount
+
+    @ProcessCount.setter
+    def ProcessCount(self, ProcessCount):
+        self._ProcessCount = ProcessCount
+
+    @property
+    def Size(self):
+        r"""<p>大小</p>
+        :rtype: int
+        """
+        return self._Size
+
+    @Size.setter
+    def Size(self, Size):
+        self._Size = Size
+
+    @property
+    def UpdateTime(self):
+        r"""<p>数据更新时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def Version(self):
+        r"""<p>版本</p>
+        :rtype: str
+        """
+        return self._Version
+
+    @Version.setter
+    def Version(self, Version):
+        self._Version = Version
+
+
+    def _deserialize(self, params):
+        self._Desc = params.get("Desc")
+        self._FirstTime = params.get("FirstTime")
+        self._Id = params.get("Id")
+        self._IsNew = params.get("IsNew")
+        if params.get("MachineInfo") is not None:
+            self._MachineInfo = MachineBaseInfo()
+            self._MachineInfo._deserialize(params.get("MachineInfo"))
+        self._ModuleCount = params.get("ModuleCount")
+        self._Name = params.get("Name")
+        self._Path = params.get("Path")
+        self._ProcessCount = params.get("ProcessCount")
+        self._Size = params.get("Size")
+        self._UpdateTime = params.get("UpdateTime")
+        self._Version = params.get("Version")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MachineDatabase(AbstractModel):
+    r"""主机资产指纹-数据库
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BindIp: <p>绑定IP</p>
+        :type BindIp: str
+        :param _ConfigPath: <p>配置文件路径</p>
+        :type ConfigPath: str
+        :param _DataPath: <p>数据路径</p>
+        :type DataPath: str
+        :param _DatabaseId: <p>数据库ID</p>
+        :type DatabaseId: str
+        :param _FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        :type FirstTime: int
+        :param _GroupName: <p>所属分组</p>
+        :type GroupName: str
+        :param _IsNew: <p>是否新增</p>
+        :type IsNew: int
+        :param _LogPath: <p>日志文件路径</p>
+        :type LogPath: str
+        :param _MachineInfo: <p>主机基本信息</p>
+        :type MachineInfo: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        :param _Name: <p>名称</p>
+        :type Name: str
+        :param _Port: <p>端口</p>
+        :type Port: str
+        :param _Proto: <p>协议</p>
+        :type Proto: str
+        :param _UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        :type UpdateTime: int
+        :param _User: <p>运行用户</p>
+        :type User: str
+        :param _Version: <p>版本</p>
+        :type Version: str
+        """
+        self._BindIp = None
+        self._ConfigPath = None
+        self._DataPath = None
+        self._DatabaseId = None
+        self._FirstTime = None
+        self._GroupName = None
+        self._IsNew = None
+        self._LogPath = None
+        self._MachineInfo = None
+        self._Name = None
+        self._Port = None
+        self._Proto = None
+        self._UpdateTime = None
+        self._User = None
+        self._Version = None
+
+    @property
+    def BindIp(self):
+        r"""<p>绑定IP</p>
+        :rtype: str
+        """
+        return self._BindIp
+
+    @BindIp.setter
+    def BindIp(self, BindIp):
+        self._BindIp = BindIp
+
+    @property
+    def ConfigPath(self):
+        r"""<p>配置文件路径</p>
+        :rtype: str
+        """
+        return self._ConfigPath
+
+    @ConfigPath.setter
+    def ConfigPath(self, ConfigPath):
+        self._ConfigPath = ConfigPath
+
+    @property
+    def DataPath(self):
+        r"""<p>数据路径</p>
+        :rtype: str
+        """
+        return self._DataPath
+
+    @DataPath.setter
+    def DataPath(self, DataPath):
+        self._DataPath = DataPath
+
+    @property
+    def DatabaseId(self):
+        r"""<p>数据库ID</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def FirstTime(self):
+        r"""<p>首次采集时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._FirstTime
+
+    @FirstTime.setter
+    def FirstTime(self, FirstTime):
+        self._FirstTime = FirstTime
+
+    @property
+    def GroupName(self):
+        r"""<p>所属分组</p>
+        :rtype: str
+        """
+        return self._GroupName
+
+    @GroupName.setter
+    def GroupName(self, GroupName):
+        self._GroupName = GroupName
+
+    @property
+    def IsNew(self):
+        r"""<p>是否新增</p>
+        :rtype: int
+        """
+        return self._IsNew
+
+    @IsNew.setter
+    def IsNew(self, IsNew):
+        self._IsNew = IsNew
+
+    @property
+    def LogPath(self):
+        r"""<p>日志文件路径</p>
+        :rtype: str
+        """
+        return self._LogPath
+
+    @LogPath.setter
+    def LogPath(self, LogPath):
+        self._LogPath = LogPath
+
+    @property
+    def MachineInfo(self):
+        r"""<p>主机基本信息</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        """
+        return self._MachineInfo
+
+    @MachineInfo.setter
+    def MachineInfo(self, MachineInfo):
+        self._MachineInfo = MachineInfo
+
+    @property
+    def Name(self):
+        r"""<p>名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Port(self):
+        r"""<p>端口</p>
+        :rtype: str
+        """
+        return self._Port
+
+    @Port.setter
+    def Port(self, Port):
+        self._Port = Port
+
+    @property
+    def Proto(self):
+        r"""<p>协议</p>
+        :rtype: str
+        """
+        return self._Proto
+
+    @Proto.setter
+    def Proto(self, Proto):
+        self._Proto = Proto
+
+    @property
+    def UpdateTime(self):
+        r"""<p>数据更新时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def User(self):
+        r"""<p>运行用户</p>
+        :rtype: str
+        """
+        return self._User
+
+    @User.setter
+    def User(self, User):
+        self._User = User
+
+    @property
+    def Version(self):
+        r"""<p>版本</p>
+        :rtype: str
+        """
+        return self._Version
+
+    @Version.setter
+    def Version(self, Version):
+        self._Version = Version
+
+
+    def _deserialize(self, params):
+        self._BindIp = params.get("BindIp")
+        self._ConfigPath = params.get("ConfigPath")
+        self._DataPath = params.get("DataPath")
+        self._DatabaseId = params.get("DatabaseId")
+        self._FirstTime = params.get("FirstTime")
+        self._GroupName = params.get("GroupName")
+        self._IsNew = params.get("IsNew")
+        self._LogPath = params.get("LogPath")
+        if params.get("MachineInfo") is not None:
+            self._MachineInfo = MachineBaseInfo()
+            self._MachineInfo._deserialize(params.get("MachineInfo"))
+        self._Name = params.get("Name")
+        self._Port = params.get("Port")
+        self._Proto = params.get("Proto")
+        self._UpdateTime = params.get("UpdateTime")
+        self._User = params.get("User")
+        self._Version = params.get("Version")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -154345,6 +157690,149 @@ class MachineDetail(AbstractModel):
         
 
 
+class MachineEnv(AbstractModel):
+    r"""主机资产指纹-环境变量
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        :type FirstTime: int
+        :param _IsNew: <p>是否新增</p>
+        :type IsNew: int
+        :param _MachineInfo: <p>主机基本信息</p>
+        :type MachineInfo: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        :param _Name: <p>名称</p>
+        :type Name: str
+        :param _Type: <p>类型</p>
+        :type Type: str
+        :param _UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        :type UpdateTime: int
+        :param _User: <p>用户</p>
+        :type User: str
+        :param _Value: <p>值</p>
+        :type Value: str
+        """
+        self._FirstTime = None
+        self._IsNew = None
+        self._MachineInfo = None
+        self._Name = None
+        self._Type = None
+        self._UpdateTime = None
+        self._User = None
+        self._Value = None
+
+    @property
+    def FirstTime(self):
+        r"""<p>首次采集时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._FirstTime
+
+    @FirstTime.setter
+    def FirstTime(self, FirstTime):
+        self._FirstTime = FirstTime
+
+    @property
+    def IsNew(self):
+        r"""<p>是否新增</p>
+        :rtype: int
+        """
+        return self._IsNew
+
+    @IsNew.setter
+    def IsNew(self, IsNew):
+        self._IsNew = IsNew
+
+    @property
+    def MachineInfo(self):
+        r"""<p>主机基本信息</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        """
+        return self._MachineInfo
+
+    @MachineInfo.setter
+    def MachineInfo(self, MachineInfo):
+        self._MachineInfo = MachineInfo
+
+    @property
+    def Name(self):
+        r"""<p>名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Type(self):
+        r"""<p>类型</p>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def UpdateTime(self):
+        r"""<p>数据更新时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def User(self):
+        r"""<p>用户</p>
+        :rtype: str
+        """
+        return self._User
+
+    @User.setter
+    def User(self, User):
+        self._User = User
+
+    @property
+    def Value(self):
+        r"""<p>值</p>
+        :rtype: str
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+
+    def _deserialize(self, params):
+        self._FirstTime = params.get("FirstTime")
+        self._IsNew = params.get("IsNew")
+        if params.get("MachineInfo") is not None:
+            self._MachineInfo = MachineBaseInfo()
+            self._MachineInfo._deserialize(params.get("MachineInfo"))
+        self._Name = params.get("Name")
+        self._Type = params.get("Type")
+        self._UpdateTime = params.get("UpdateTime")
+        self._User = params.get("User")
+        self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class MachineExtraInfo(AbstractModel):
     r"""机器额外信息
 
@@ -154468,6 +157956,352 @@ class MachineExtraInfo(AbstractModel):
         
 
 
+class MachineInitService(AbstractModel):
+    r"""主机资产指纹-启动服务
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        :type FirstTime: int
+        :param _IsAutoRun: <p>是否开机自启</p>
+        :type IsAutoRun: int
+        :param _IsNew: <p>是否新增</p>
+        :type IsNew: int
+        :param _MachineInfo: <p>主机基本信息</p>
+        :type MachineInfo: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        :param _Name: <p>名称</p>
+        :type Name: str
+        :param _Path: <p>路径</p>
+        :type Path: str
+        :param _Status: <p>状态</p>
+        :type Status: str
+        :param _Type: <p>类型</p>
+        :type Type: str
+        :param _UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        :type UpdateTime: int
+        :param _User: <p>用户</p>
+        :type User: str
+        """
+        self._FirstTime = None
+        self._IsAutoRun = None
+        self._IsNew = None
+        self._MachineInfo = None
+        self._Name = None
+        self._Path = None
+        self._Status = None
+        self._Type = None
+        self._UpdateTime = None
+        self._User = None
+
+    @property
+    def FirstTime(self):
+        r"""<p>首次采集时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._FirstTime
+
+    @FirstTime.setter
+    def FirstTime(self, FirstTime):
+        self._FirstTime = FirstTime
+
+    @property
+    def IsAutoRun(self):
+        r"""<p>是否开机自启</p>
+        :rtype: int
+        """
+        return self._IsAutoRun
+
+    @IsAutoRun.setter
+    def IsAutoRun(self, IsAutoRun):
+        self._IsAutoRun = IsAutoRun
+
+    @property
+    def IsNew(self):
+        r"""<p>是否新增</p>
+        :rtype: int
+        """
+        return self._IsNew
+
+    @IsNew.setter
+    def IsNew(self, IsNew):
+        self._IsNew = IsNew
+
+    @property
+    def MachineInfo(self):
+        r"""<p>主机基本信息</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        """
+        return self._MachineInfo
+
+    @MachineInfo.setter
+    def MachineInfo(self, MachineInfo):
+        self._MachineInfo = MachineInfo
+
+    @property
+    def Name(self):
+        r"""<p>名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Path(self):
+        r"""<p>路径</p>
+        :rtype: str
+        """
+        return self._Path
+
+    @Path.setter
+    def Path(self, Path):
+        self._Path = Path
+
+    @property
+    def Status(self):
+        r"""<p>状态</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Type(self):
+        r"""<p>类型</p>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def UpdateTime(self):
+        r"""<p>数据更新时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def User(self):
+        r"""<p>用户</p>
+        :rtype: str
+        """
+        return self._User
+
+    @User.setter
+    def User(self, User):
+        self._User = User
+
+
+    def _deserialize(self, params):
+        self._FirstTime = params.get("FirstTime")
+        self._IsAutoRun = params.get("IsAutoRun")
+        self._IsNew = params.get("IsNew")
+        if params.get("MachineInfo") is not None:
+            self._MachineInfo = MachineBaseInfo()
+            self._MachineInfo._deserialize(params.get("MachineInfo"))
+        self._Name = params.get("Name")
+        self._Path = params.get("Path")
+        self._Status = params.get("Status")
+        self._Type = params.get("Type")
+        self._UpdateTime = params.get("UpdateTime")
+        self._User = params.get("User")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MachineJar(AbstractModel):
+    r"""主机资产指纹-Jar包
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        :type FirstTime: int
+        :param _Id: <p>Jar包记录ID</p>
+        :type Id: str
+        :param _IsNew: <p>是否新增</p>
+        :type IsNew: int
+        :param _MachineInfo: <p>主机基本信息</p>
+        :type MachineInfo: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        :param _Name: <p>名称</p>
+        :type Name: str
+        :param _Path: <p>路径</p>
+        :type Path: str
+        :param _Status: <p>状态</p>
+        :type Status: str
+        :param _Type: <p>类型</p>
+        :type Type: str
+        :param _UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        :type UpdateTime: int
+        :param _Version: <p>版本</p>
+        :type Version: str
+        """
+        self._FirstTime = None
+        self._Id = None
+        self._IsNew = None
+        self._MachineInfo = None
+        self._Name = None
+        self._Path = None
+        self._Status = None
+        self._Type = None
+        self._UpdateTime = None
+        self._Version = None
+
+    @property
+    def FirstTime(self):
+        r"""<p>首次采集时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._FirstTime
+
+    @FirstTime.setter
+    def FirstTime(self, FirstTime):
+        self._FirstTime = FirstTime
+
+    @property
+    def Id(self):
+        r"""<p>Jar包记录ID</p>
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def IsNew(self):
+        r"""<p>是否新增</p>
+        :rtype: int
+        """
+        return self._IsNew
+
+    @IsNew.setter
+    def IsNew(self, IsNew):
+        self._IsNew = IsNew
+
+    @property
+    def MachineInfo(self):
+        r"""<p>主机基本信息</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        """
+        return self._MachineInfo
+
+    @MachineInfo.setter
+    def MachineInfo(self, MachineInfo):
+        self._MachineInfo = MachineInfo
+
+    @property
+    def Name(self):
+        r"""<p>名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Path(self):
+        r"""<p>路径</p>
+        :rtype: str
+        """
+        return self._Path
+
+    @Path.setter
+    def Path(self, Path):
+        self._Path = Path
+
+    @property
+    def Status(self):
+        r"""<p>状态</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Type(self):
+        r"""<p>类型</p>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def UpdateTime(self):
+        r"""<p>数据更新时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def Version(self):
+        r"""<p>版本</p>
+        :rtype: str
+        """
+        return self._Version
+
+    @Version.setter
+    def Version(self, Version):
+        self._Version = Version
+
+
+    def _deserialize(self, params):
+        self._FirstTime = params.get("FirstTime")
+        self._Id = params.get("Id")
+        self._IsNew = params.get("IsNew")
+        if params.get("MachineInfo") is not None:
+            self._MachineInfo = MachineBaseInfo()
+            self._MachineInfo._deserialize(params.get("MachineInfo"))
+        self._Name = params.get("Name")
+        self._Path = params.get("Path")
+        self._Status = params.get("Status")
+        self._Type = params.get("Type")
+        self._UpdateTime = params.get("UpdateTime")
+        self._Version = params.get("Version")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class MachineLoginType(AbstractModel):
     r"""主机登录方式
 
@@ -154540,6 +158374,1186 @@ class MachineLoginType(AbstractModel):
         
 
 
+class MachinePlanTask(AbstractModel):
+    r"""主机资产指纹-计划任务
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Command: <p>命令</p>
+        :type Command: str
+        :param _ConfigPath: <p>配置路径</p>
+        :type ConfigPath: str
+        :param _Cycle: <p>执行周期</p>
+        :type Cycle: str
+        :param _FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        :type FirstTime: int
+        :param _IsNew: <p>是否新增</p>
+        :type IsNew: int
+        :param _MachineInfo: <p>主机基本信息</p>
+        :type MachineInfo: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        :param _Status: <p>启用状态，取值：0-未启用，1-启用</p>
+        :type Status: str
+        :param _UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        :type UpdateTime: int
+        :param _User: <p>用户</p>
+        :type User: str
+        """
+        self._Command = None
+        self._ConfigPath = None
+        self._Cycle = None
+        self._FirstTime = None
+        self._IsNew = None
+        self._MachineInfo = None
+        self._Status = None
+        self._UpdateTime = None
+        self._User = None
+
+    @property
+    def Command(self):
+        r"""<p>命令</p>
+        :rtype: str
+        """
+        return self._Command
+
+    @Command.setter
+    def Command(self, Command):
+        self._Command = Command
+
+    @property
+    def ConfigPath(self):
+        r"""<p>配置路径</p>
+        :rtype: str
+        """
+        return self._ConfigPath
+
+    @ConfigPath.setter
+    def ConfigPath(self, ConfigPath):
+        self._ConfigPath = ConfigPath
+
+    @property
+    def Cycle(self):
+        r"""<p>执行周期</p>
+        :rtype: str
+        """
+        return self._Cycle
+
+    @Cycle.setter
+    def Cycle(self, Cycle):
+        self._Cycle = Cycle
+
+    @property
+    def FirstTime(self):
+        r"""<p>首次采集时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._FirstTime
+
+    @FirstTime.setter
+    def FirstTime(self, FirstTime):
+        self._FirstTime = FirstTime
+
+    @property
+    def IsNew(self):
+        r"""<p>是否新增</p>
+        :rtype: int
+        """
+        return self._IsNew
+
+    @IsNew.setter
+    def IsNew(self, IsNew):
+        self._IsNew = IsNew
+
+    @property
+    def MachineInfo(self):
+        r"""<p>主机基本信息</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        """
+        return self._MachineInfo
+
+    @MachineInfo.setter
+    def MachineInfo(self, MachineInfo):
+        self._MachineInfo = MachineInfo
+
+    @property
+    def Status(self):
+        r"""<p>启用状态，取值：0-未启用，1-启用</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def UpdateTime(self):
+        r"""<p>数据更新时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def User(self):
+        r"""<p>用户</p>
+        :rtype: str
+        """
+        return self._User
+
+    @User.setter
+    def User(self, User):
+        self._User = User
+
+
+    def _deserialize(self, params):
+        self._Command = params.get("Command")
+        self._ConfigPath = params.get("ConfigPath")
+        self._Cycle = params.get("Cycle")
+        self._FirstTime = params.get("FirstTime")
+        self._IsNew = params.get("IsNew")
+        if params.get("MachineInfo") is not None:
+            self._MachineInfo = MachineBaseInfo()
+            self._MachineInfo._deserialize(params.get("MachineInfo"))
+        self._Status = params.get("Status")
+        self._UpdateTime = params.get("UpdateTime")
+        self._User = params.get("User")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MachinePort(AbstractModel):
+    r"""主机资产指纹-端口
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BindIp: <p>绑定IP</p>
+        :type BindIp: str
+        :param _FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        :type FirstTime: int
+        :param _GroupName: <p>所属分组</p>
+        :type GroupName: str
+        :param _IsNew: <p>是否新增</p>
+        :type IsNew: int
+        :param _MachineInfo: <p>主机基本信息</p>
+        :type MachineInfo: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        :param _Md5: <p>进程MD5</p>
+        :type Md5: str
+        :param _Param: <p>启动参数</p>
+        :type Param: str
+        :param _ParentProcessName: <p>父进程名</p>
+        :type ParentProcessName: str
+        :param _Pid: <p>进程ID</p>
+        :type Pid: str
+        :param _Port: <p>端口</p>
+        :type Port: str
+        :param _Ppid: <p>父进程PID</p>
+        :type Ppid: str
+        :param _ProcessName: <p>进程名称</p>
+        :type ProcessName: str
+        :param _ProcessPath: <p>进程路径</p>
+        :type ProcessPath: str
+        :param _ProcessVersion: <p>进程版本</p>
+        :type ProcessVersion: str
+        :param _Proto: <p>协议</p>
+        :type Proto: str
+        :param _StartTime: <p>启动时间（Unix时间戳）</p>
+        :type StartTime: int
+        :param _Teletype: <p>TTY</p>
+        :type Teletype: str
+        :param _UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        :type UpdateTime: int
+        :param _User: <p>运行用户</p>
+        :type User: str
+        """
+        self._BindIp = None
+        self._FirstTime = None
+        self._GroupName = None
+        self._IsNew = None
+        self._MachineInfo = None
+        self._Md5 = None
+        self._Param = None
+        self._ParentProcessName = None
+        self._Pid = None
+        self._Port = None
+        self._Ppid = None
+        self._ProcessName = None
+        self._ProcessPath = None
+        self._ProcessVersion = None
+        self._Proto = None
+        self._StartTime = None
+        self._Teletype = None
+        self._UpdateTime = None
+        self._User = None
+
+    @property
+    def BindIp(self):
+        r"""<p>绑定IP</p>
+        :rtype: str
+        """
+        return self._BindIp
+
+    @BindIp.setter
+    def BindIp(self, BindIp):
+        self._BindIp = BindIp
+
+    @property
+    def FirstTime(self):
+        r"""<p>首次采集时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._FirstTime
+
+    @FirstTime.setter
+    def FirstTime(self, FirstTime):
+        self._FirstTime = FirstTime
+
+    @property
+    def GroupName(self):
+        r"""<p>所属分组</p>
+        :rtype: str
+        """
+        return self._GroupName
+
+    @GroupName.setter
+    def GroupName(self, GroupName):
+        self._GroupName = GroupName
+
+    @property
+    def IsNew(self):
+        r"""<p>是否新增</p>
+        :rtype: int
+        """
+        return self._IsNew
+
+    @IsNew.setter
+    def IsNew(self, IsNew):
+        self._IsNew = IsNew
+
+    @property
+    def MachineInfo(self):
+        r"""<p>主机基本信息</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        """
+        return self._MachineInfo
+
+    @MachineInfo.setter
+    def MachineInfo(self, MachineInfo):
+        self._MachineInfo = MachineInfo
+
+    @property
+    def Md5(self):
+        r"""<p>进程MD5</p>
+        :rtype: str
+        """
+        return self._Md5
+
+    @Md5.setter
+    def Md5(self, Md5):
+        self._Md5 = Md5
+
+    @property
+    def Param(self):
+        r"""<p>启动参数</p>
+        :rtype: str
+        """
+        return self._Param
+
+    @Param.setter
+    def Param(self, Param):
+        self._Param = Param
+
+    @property
+    def ParentProcessName(self):
+        r"""<p>父进程名</p>
+        :rtype: str
+        """
+        return self._ParentProcessName
+
+    @ParentProcessName.setter
+    def ParentProcessName(self, ParentProcessName):
+        self._ParentProcessName = ParentProcessName
+
+    @property
+    def Pid(self):
+        r"""<p>进程ID</p>
+        :rtype: str
+        """
+        return self._Pid
+
+    @Pid.setter
+    def Pid(self, Pid):
+        self._Pid = Pid
+
+    @property
+    def Port(self):
+        r"""<p>端口</p>
+        :rtype: str
+        """
+        return self._Port
+
+    @Port.setter
+    def Port(self, Port):
+        self._Port = Port
+
+    @property
+    def Ppid(self):
+        r"""<p>父进程PID</p>
+        :rtype: str
+        """
+        return self._Ppid
+
+    @Ppid.setter
+    def Ppid(self, Ppid):
+        self._Ppid = Ppid
+
+    @property
+    def ProcessName(self):
+        r"""<p>进程名称</p>
+        :rtype: str
+        """
+        return self._ProcessName
+
+    @ProcessName.setter
+    def ProcessName(self, ProcessName):
+        self._ProcessName = ProcessName
+
+    @property
+    def ProcessPath(self):
+        r"""<p>进程路径</p>
+        :rtype: str
+        """
+        return self._ProcessPath
+
+    @ProcessPath.setter
+    def ProcessPath(self, ProcessPath):
+        self._ProcessPath = ProcessPath
+
+    @property
+    def ProcessVersion(self):
+        r"""<p>进程版本</p>
+        :rtype: str
+        """
+        return self._ProcessVersion
+
+    @ProcessVersion.setter
+    def ProcessVersion(self, ProcessVersion):
+        self._ProcessVersion = ProcessVersion
+
+    @property
+    def Proto(self):
+        r"""<p>协议</p>
+        :rtype: str
+        """
+        return self._Proto
+
+    @Proto.setter
+    def Proto(self, Proto):
+        self._Proto = Proto
+
+    @property
+    def StartTime(self):
+        r"""<p>启动时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def Teletype(self):
+        r"""<p>TTY</p>
+        :rtype: str
+        """
+        return self._Teletype
+
+    @Teletype.setter
+    def Teletype(self, Teletype):
+        self._Teletype = Teletype
+
+    @property
+    def UpdateTime(self):
+        r"""<p>数据更新时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def User(self):
+        r"""<p>运行用户</p>
+        :rtype: str
+        """
+        return self._User
+
+    @User.setter
+    def User(self, User):
+        self._User = User
+
+
+    def _deserialize(self, params):
+        self._BindIp = params.get("BindIp")
+        self._FirstTime = params.get("FirstTime")
+        self._GroupName = params.get("GroupName")
+        self._IsNew = params.get("IsNew")
+        if params.get("MachineInfo") is not None:
+            self._MachineInfo = MachineBaseInfo()
+            self._MachineInfo._deserialize(params.get("MachineInfo"))
+        self._Md5 = params.get("Md5")
+        self._Param = params.get("Param")
+        self._ParentProcessName = params.get("ParentProcessName")
+        self._Pid = params.get("Pid")
+        self._Port = params.get("Port")
+        self._Ppid = params.get("Ppid")
+        self._ProcessName = params.get("ProcessName")
+        self._ProcessPath = params.get("ProcessPath")
+        self._ProcessVersion = params.get("ProcessVersion")
+        self._Proto = params.get("Proto")
+        self._StartTime = params.get("StartTime")
+        self._Teletype = params.get("Teletype")
+        self._UpdateTime = params.get("UpdateTime")
+        self._User = params.get("User")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MachineProcess(AbstractModel):
+    r"""主机资产指纹-进程
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Desc: <p>进程说明</p>
+        :type Desc: str
+        :param _FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        :type FirstTime: int
+        :param _GroupName: <p>所属分组</p>
+        :type GroupName: str
+        :param _HasSign: <p>数字签名，取值：0-无，1-有</p>
+        :type HasSign: int
+        :param _InstallByPackage: <p>是否包安装，取值：0-否，1-是</p>
+        :type InstallByPackage: int
+        :param _IsNew: <p>是否新增</p>
+        :type IsNew: int
+        :param _MachineInfo: <p>主机基本信息</p>
+        :type MachineInfo: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        :param _Md5: <p>进程MD5</p>
+        :type Md5: str
+        :param _Name: <p>名称</p>
+        :type Name: str
+        :param _PackageName: <p>软件包名</p>
+        :type PackageName: str
+        :param _Param: <p>启动参数</p>
+        :type Param: str
+        :param _ParentProcessName: <p>父进程名</p>
+        :type ParentProcessName: str
+        :param _Path: <p>路径</p>
+        :type Path: str
+        :param _Pid: <p>进程ID</p>
+        :type Pid: str
+        :param _Ppid: <p>父进程PID</p>
+        :type Ppid: str
+        :param _StartTime: <p>启动时间（Unix时间戳）</p>
+        :type StartTime: int
+        :param _Tty: <p>TTY</p>
+        :type Tty: str
+        :param _Type: <p>进程状态</p>
+        :type Type: str
+        :param _UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        :type UpdateTime: int
+        :param _User: <p>用户</p>
+        :type User: str
+        :param _Version: <p>版本</p>
+        :type Version: str
+        """
+        self._Desc = None
+        self._FirstTime = None
+        self._GroupName = None
+        self._HasSign = None
+        self._InstallByPackage = None
+        self._IsNew = None
+        self._MachineInfo = None
+        self._Md5 = None
+        self._Name = None
+        self._PackageName = None
+        self._Param = None
+        self._ParentProcessName = None
+        self._Path = None
+        self._Pid = None
+        self._Ppid = None
+        self._StartTime = None
+        self._Tty = None
+        self._Type = None
+        self._UpdateTime = None
+        self._User = None
+        self._Version = None
+
+    @property
+    def Desc(self):
+        r"""<p>进程说明</p>
+        :rtype: str
+        """
+        return self._Desc
+
+    @Desc.setter
+    def Desc(self, Desc):
+        self._Desc = Desc
+
+    @property
+    def FirstTime(self):
+        r"""<p>首次采集时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._FirstTime
+
+    @FirstTime.setter
+    def FirstTime(self, FirstTime):
+        self._FirstTime = FirstTime
+
+    @property
+    def GroupName(self):
+        r"""<p>所属分组</p>
+        :rtype: str
+        """
+        return self._GroupName
+
+    @GroupName.setter
+    def GroupName(self, GroupName):
+        self._GroupName = GroupName
+
+    @property
+    def HasSign(self):
+        r"""<p>数字签名，取值：0-无，1-有</p>
+        :rtype: int
+        """
+        return self._HasSign
+
+    @HasSign.setter
+    def HasSign(self, HasSign):
+        self._HasSign = HasSign
+
+    @property
+    def InstallByPackage(self):
+        r"""<p>是否包安装，取值：0-否，1-是</p>
+        :rtype: int
+        """
+        return self._InstallByPackage
+
+    @InstallByPackage.setter
+    def InstallByPackage(self, InstallByPackage):
+        self._InstallByPackage = InstallByPackage
+
+    @property
+    def IsNew(self):
+        r"""<p>是否新增</p>
+        :rtype: int
+        """
+        return self._IsNew
+
+    @IsNew.setter
+    def IsNew(self, IsNew):
+        self._IsNew = IsNew
+
+    @property
+    def MachineInfo(self):
+        r"""<p>主机基本信息</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        """
+        return self._MachineInfo
+
+    @MachineInfo.setter
+    def MachineInfo(self, MachineInfo):
+        self._MachineInfo = MachineInfo
+
+    @property
+    def Md5(self):
+        r"""<p>进程MD5</p>
+        :rtype: str
+        """
+        return self._Md5
+
+    @Md5.setter
+    def Md5(self, Md5):
+        self._Md5 = Md5
+
+    @property
+    def Name(self):
+        r"""<p>名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def PackageName(self):
+        r"""<p>软件包名</p>
+        :rtype: str
+        """
+        return self._PackageName
+
+    @PackageName.setter
+    def PackageName(self, PackageName):
+        self._PackageName = PackageName
+
+    @property
+    def Param(self):
+        r"""<p>启动参数</p>
+        :rtype: str
+        """
+        return self._Param
+
+    @Param.setter
+    def Param(self, Param):
+        self._Param = Param
+
+    @property
+    def ParentProcessName(self):
+        r"""<p>父进程名</p>
+        :rtype: str
+        """
+        return self._ParentProcessName
+
+    @ParentProcessName.setter
+    def ParentProcessName(self, ParentProcessName):
+        self._ParentProcessName = ParentProcessName
+
+    @property
+    def Path(self):
+        r"""<p>路径</p>
+        :rtype: str
+        """
+        return self._Path
+
+    @Path.setter
+    def Path(self, Path):
+        self._Path = Path
+
+    @property
+    def Pid(self):
+        r"""<p>进程ID</p>
+        :rtype: str
+        """
+        return self._Pid
+
+    @Pid.setter
+    def Pid(self, Pid):
+        self._Pid = Pid
+
+    @property
+    def Ppid(self):
+        r"""<p>父进程PID</p>
+        :rtype: str
+        """
+        return self._Ppid
+
+    @Ppid.setter
+    def Ppid(self, Ppid):
+        self._Ppid = Ppid
+
+    @property
+    def StartTime(self):
+        r"""<p>启动时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def Tty(self):
+        r"""<p>TTY</p>
+        :rtype: str
+        """
+        return self._Tty
+
+    @Tty.setter
+    def Tty(self, Tty):
+        self._Tty = Tty
+
+    @property
+    def Type(self):
+        r"""<p>进程状态</p>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def UpdateTime(self):
+        r"""<p>数据更新时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def User(self):
+        r"""<p>用户</p>
+        :rtype: str
+        """
+        return self._User
+
+    @User.setter
+    def User(self, User):
+        self._User = User
+
+    @property
+    def Version(self):
+        r"""<p>版本</p>
+        :rtype: str
+        """
+        return self._Version
+
+    @Version.setter
+    def Version(self, Version):
+        self._Version = Version
+
+
+    def _deserialize(self, params):
+        self._Desc = params.get("Desc")
+        self._FirstTime = params.get("FirstTime")
+        self._GroupName = params.get("GroupName")
+        self._HasSign = params.get("HasSign")
+        self._InstallByPackage = params.get("InstallByPackage")
+        self._IsNew = params.get("IsNew")
+        if params.get("MachineInfo") is not None:
+            self._MachineInfo = MachineBaseInfo()
+            self._MachineInfo._deserialize(params.get("MachineInfo"))
+        self._Md5 = params.get("Md5")
+        self._Name = params.get("Name")
+        self._PackageName = params.get("PackageName")
+        self._Param = params.get("Param")
+        self._ParentProcessName = params.get("ParentProcessName")
+        self._Path = params.get("Path")
+        self._Pid = params.get("Pid")
+        self._Ppid = params.get("Ppid")
+        self._StartTime = params.get("StartTime")
+        self._Tty = params.get("Tty")
+        self._Type = params.get("Type")
+        self._UpdateTime = params.get("UpdateTime")
+        self._User = params.get("User")
+        self._Version = params.get("Version")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MachineSystem(AbstractModel):
+    r"""主机资产指纹-资源监控
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Cpu: <p>CPU信息</p>
+        :type Cpu: str
+        :param _CpuLoad: <p>CPU使用率</p>
+        :type CpuLoad: str
+        :param _CpuLoadNum: <p>CPU负载指标</p>
+        :type CpuLoadNum: str
+        :param _CpuSize: <p>CPU核数</p>
+        :type CpuSize: int
+        :param _DiskLoad: <p>磁盘使用率</p>
+        :type DiskLoad: str
+        :param _DiskSize: <p>磁盘大小(MB)</p>
+        :type DiskSize: int
+        :param _FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        :type FirstTime: int
+        :param _IsNew: <p>是否新增</p>
+        :type IsNew: int
+        :param _MachineInfo: <p>主机基本信息</p>
+        :type MachineInfo: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        :param _MemLoad: <p>内存使用率</p>
+        :type MemLoad: str
+        :param _MemSize: <p>内存大小(MB)</p>
+        :type MemSize: int
+        :param _PartitionCount: <p>分区数</p>
+        :type PartitionCount: int
+        :param _UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        :type UpdateTime: int
+        """
+        self._Cpu = None
+        self._CpuLoad = None
+        self._CpuLoadNum = None
+        self._CpuSize = None
+        self._DiskLoad = None
+        self._DiskSize = None
+        self._FirstTime = None
+        self._IsNew = None
+        self._MachineInfo = None
+        self._MemLoad = None
+        self._MemSize = None
+        self._PartitionCount = None
+        self._UpdateTime = None
+
+    @property
+    def Cpu(self):
+        r"""<p>CPU信息</p>
+        :rtype: str
+        """
+        return self._Cpu
+
+    @Cpu.setter
+    def Cpu(self, Cpu):
+        self._Cpu = Cpu
+
+    @property
+    def CpuLoad(self):
+        r"""<p>CPU使用率</p>
+        :rtype: str
+        """
+        return self._CpuLoad
+
+    @CpuLoad.setter
+    def CpuLoad(self, CpuLoad):
+        self._CpuLoad = CpuLoad
+
+    @property
+    def CpuLoadNum(self):
+        r"""<p>CPU负载指标</p>
+        :rtype: str
+        """
+        return self._CpuLoadNum
+
+    @CpuLoadNum.setter
+    def CpuLoadNum(self, CpuLoadNum):
+        self._CpuLoadNum = CpuLoadNum
+
+    @property
+    def CpuSize(self):
+        r"""<p>CPU核数</p>
+        :rtype: int
+        """
+        return self._CpuSize
+
+    @CpuSize.setter
+    def CpuSize(self, CpuSize):
+        self._CpuSize = CpuSize
+
+    @property
+    def DiskLoad(self):
+        r"""<p>磁盘使用率</p>
+        :rtype: str
+        """
+        return self._DiskLoad
+
+    @DiskLoad.setter
+    def DiskLoad(self, DiskLoad):
+        self._DiskLoad = DiskLoad
+
+    @property
+    def DiskSize(self):
+        r"""<p>磁盘大小(MB)</p>
+        :rtype: int
+        """
+        return self._DiskSize
+
+    @DiskSize.setter
+    def DiskSize(self, DiskSize):
+        self._DiskSize = DiskSize
+
+    @property
+    def FirstTime(self):
+        r"""<p>首次采集时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._FirstTime
+
+    @FirstTime.setter
+    def FirstTime(self, FirstTime):
+        self._FirstTime = FirstTime
+
+    @property
+    def IsNew(self):
+        r"""<p>是否新增</p>
+        :rtype: int
+        """
+        return self._IsNew
+
+    @IsNew.setter
+    def IsNew(self, IsNew):
+        self._IsNew = IsNew
+
+    @property
+    def MachineInfo(self):
+        r"""<p>主机基本信息</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        """
+        return self._MachineInfo
+
+    @MachineInfo.setter
+    def MachineInfo(self, MachineInfo):
+        self._MachineInfo = MachineInfo
+
+    @property
+    def MemLoad(self):
+        r"""<p>内存使用率</p>
+        :rtype: str
+        """
+        return self._MemLoad
+
+    @MemLoad.setter
+    def MemLoad(self, MemLoad):
+        self._MemLoad = MemLoad
+
+    @property
+    def MemSize(self):
+        r"""<p>内存大小(MB)</p>
+        :rtype: int
+        """
+        return self._MemSize
+
+    @MemSize.setter
+    def MemSize(self, MemSize):
+        self._MemSize = MemSize
+
+    @property
+    def PartitionCount(self):
+        r"""<p>分区数</p>
+        :rtype: int
+        """
+        return self._PartitionCount
+
+    @PartitionCount.setter
+    def PartitionCount(self, PartitionCount):
+        self._PartitionCount = PartitionCount
+
+    @property
+    def UpdateTime(self):
+        r"""<p>数据更新时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+
+    def _deserialize(self, params):
+        self._Cpu = params.get("Cpu")
+        self._CpuLoad = params.get("CpuLoad")
+        self._CpuLoadNum = params.get("CpuLoadNum")
+        self._CpuSize = params.get("CpuSize")
+        self._DiskLoad = params.get("DiskLoad")
+        self._DiskSize = params.get("DiskSize")
+        self._FirstTime = params.get("FirstTime")
+        self._IsNew = params.get("IsNew")
+        if params.get("MachineInfo") is not None:
+            self._MachineInfo = MachineBaseInfo()
+            self._MachineInfo._deserialize(params.get("MachineInfo"))
+        self._MemLoad = params.get("MemLoad")
+        self._MemSize = params.get("MemSize")
+        self._PartitionCount = params.get("PartitionCount")
+        self._UpdateTime = params.get("UpdateTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MachineSystemPkg(AbstractModel):
+    r"""主机资产指纹-系统安装包
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Desc: <p>描述</p>
+        :type Desc: str
+        :param _FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        :type FirstTime: int
+        :param _InstallTime: <p>安装时间（Unix时间戳）</p>
+        :type InstallTime: int
+        :param _IsNew: <p>是否新增</p>
+        :type IsNew: int
+        :param _MachineInfo: <p>主机基本信息</p>
+        :type MachineInfo: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        :param _Name: <p>名称</p>
+        :type Name: str
+        :param _Type: <p>类型</p>
+        :type Type: str
+        :param _UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        :type UpdateTime: int
+        :param _Version: <p>版本</p>
+        :type Version: str
+        """
+        self._Desc = None
+        self._FirstTime = None
+        self._InstallTime = None
+        self._IsNew = None
+        self._MachineInfo = None
+        self._Name = None
+        self._Type = None
+        self._UpdateTime = None
+        self._Version = None
+
+    @property
+    def Desc(self):
+        r"""<p>描述</p>
+        :rtype: str
+        """
+        return self._Desc
+
+    @Desc.setter
+    def Desc(self, Desc):
+        self._Desc = Desc
+
+    @property
+    def FirstTime(self):
+        r"""<p>首次采集时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._FirstTime
+
+    @FirstTime.setter
+    def FirstTime(self, FirstTime):
+        self._FirstTime = FirstTime
+
+    @property
+    def InstallTime(self):
+        r"""<p>安装时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._InstallTime
+
+    @InstallTime.setter
+    def InstallTime(self, InstallTime):
+        self._InstallTime = InstallTime
+
+    @property
+    def IsNew(self):
+        r"""<p>是否新增</p>
+        :rtype: int
+        """
+        return self._IsNew
+
+    @IsNew.setter
+    def IsNew(self, IsNew):
+        self._IsNew = IsNew
+
+    @property
+    def MachineInfo(self):
+        r"""<p>主机基本信息</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        """
+        return self._MachineInfo
+
+    @MachineInfo.setter
+    def MachineInfo(self, MachineInfo):
+        self._MachineInfo = MachineInfo
+
+    @property
+    def Name(self):
+        r"""<p>名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Type(self):
+        r"""<p>类型</p>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def UpdateTime(self):
+        r"""<p>数据更新时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def Version(self):
+        r"""<p>版本</p>
+        :rtype: str
+        """
+        return self._Version
+
+    @Version.setter
+    def Version(self, Version):
+        self._Version = Version
+
+
+    def _deserialize(self, params):
+        self._Desc = params.get("Desc")
+        self._FirstTime = params.get("FirstTime")
+        self._InstallTime = params.get("InstallTime")
+        self._IsNew = params.get("IsNew")
+        if params.get("MachineInfo") is not None:
+            self._MachineInfo = MachineBaseInfo()
+            self._MachineInfo._deserialize(params.get("MachineInfo"))
+        self._Name = params.get("Name")
+        self._Type = params.get("Type")
+        self._UpdateTime = params.get("UpdateTime")
+        self._Version = params.get("Version")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class MachineTag(AbstractModel):
     r"""服务器标签信息
 
@@ -154596,6 +159610,1201 @@ class MachineTag(AbstractModel):
         self._Rid = params.get("Rid")
         self._Name = params.get("Name")
         self._TagId = params.get("TagId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MachineUser(AbstractModel):
+    r"""主机资产指纹-账号
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        :type FirstTime: int
+        :param _Gid: <p>GID</p>
+        :type Gid: str
+        :param _HomePath: <p>Home目录</p>
+        :type HomePath: str
+        :param _IsDomain: <p>是否域账号</p>
+        :type IsDomain: int
+        :param _IsNew: <p>是否新增</p>
+        :type IsNew: int
+        :param _IsRoot: <p>是否root</p>
+        :type IsRoot: int
+        :param _IsSshLogin: <p>是否允许SSH远程登录</p>
+        :type IsSshLogin: int
+        :param _IsSudo: <p>是否有sudo权限</p>
+        :type IsSudo: int
+        :param _LastLoginTime: <p>最近登录时间（Unix时间戳）</p>
+        :type LastLoginTime: int
+        :param _LoginType: <p>登录方式</p>
+        :type LoginType: str
+        :param _MachineInfo: <p>主机基本信息</p>
+        :type MachineInfo: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        :param _Name: <p>名称</p>
+        :type Name: str
+        :param _PasswordChangeTime: <p>密码修改时间</p>
+        :type PasswordChangeTime: str
+        :param _PasswordDueTime: <p>密码到期时间</p>
+        :type PasswordDueTime: str
+        :param _PasswordLockDays: <p>密码锁定时间（天）</p>
+        :type PasswordLockDays: int
+        :param _PasswordStatus: <p>密码状态</p>
+        :type PasswordStatus: int
+        :param _Shell: <p>默认shell路径</p>
+        :type Shell: str
+        :param _ShellLoginStatus: <p>shell登录性</p>
+        :type ShellLoginStatus: int
+        :param _Status: <p>状态</p>
+        :type Status: str
+        :param _Uid: <p>UID</p>
+        :type Uid: str
+        :param _UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        :type UpdateTime: int
+        :param _UserType: <p>账号类型，取值：0-访客，1-标准，2-管理员</p>
+        :type UserType: int
+        """
+        self._FirstTime = None
+        self._Gid = None
+        self._HomePath = None
+        self._IsDomain = None
+        self._IsNew = None
+        self._IsRoot = None
+        self._IsSshLogin = None
+        self._IsSudo = None
+        self._LastLoginTime = None
+        self._LoginType = None
+        self._MachineInfo = None
+        self._Name = None
+        self._PasswordChangeTime = None
+        self._PasswordDueTime = None
+        self._PasswordLockDays = None
+        self._PasswordStatus = None
+        self._Shell = None
+        self._ShellLoginStatus = None
+        self._Status = None
+        self._Uid = None
+        self._UpdateTime = None
+        self._UserType = None
+
+    @property
+    def FirstTime(self):
+        r"""<p>首次采集时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._FirstTime
+
+    @FirstTime.setter
+    def FirstTime(self, FirstTime):
+        self._FirstTime = FirstTime
+
+    @property
+    def Gid(self):
+        r"""<p>GID</p>
+        :rtype: str
+        """
+        return self._Gid
+
+    @Gid.setter
+    def Gid(self, Gid):
+        self._Gid = Gid
+
+    @property
+    def HomePath(self):
+        r"""<p>Home目录</p>
+        :rtype: str
+        """
+        return self._HomePath
+
+    @HomePath.setter
+    def HomePath(self, HomePath):
+        self._HomePath = HomePath
+
+    @property
+    def IsDomain(self):
+        r"""<p>是否域账号</p>
+        :rtype: int
+        """
+        return self._IsDomain
+
+    @IsDomain.setter
+    def IsDomain(self, IsDomain):
+        self._IsDomain = IsDomain
+
+    @property
+    def IsNew(self):
+        r"""<p>是否新增</p>
+        :rtype: int
+        """
+        return self._IsNew
+
+    @IsNew.setter
+    def IsNew(self, IsNew):
+        self._IsNew = IsNew
+
+    @property
+    def IsRoot(self):
+        r"""<p>是否root</p>
+        :rtype: int
+        """
+        return self._IsRoot
+
+    @IsRoot.setter
+    def IsRoot(self, IsRoot):
+        self._IsRoot = IsRoot
+
+    @property
+    def IsSshLogin(self):
+        r"""<p>是否允许SSH远程登录</p>
+        :rtype: int
+        """
+        return self._IsSshLogin
+
+    @IsSshLogin.setter
+    def IsSshLogin(self, IsSshLogin):
+        self._IsSshLogin = IsSshLogin
+
+    @property
+    def IsSudo(self):
+        r"""<p>是否有sudo权限</p>
+        :rtype: int
+        """
+        return self._IsSudo
+
+    @IsSudo.setter
+    def IsSudo(self, IsSudo):
+        self._IsSudo = IsSudo
+
+    @property
+    def LastLoginTime(self):
+        r"""<p>最近登录时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._LastLoginTime
+
+    @LastLoginTime.setter
+    def LastLoginTime(self, LastLoginTime):
+        self._LastLoginTime = LastLoginTime
+
+    @property
+    def LoginType(self):
+        r"""<p>登录方式</p>
+        :rtype: str
+        """
+        return self._LoginType
+
+    @LoginType.setter
+    def LoginType(self, LoginType):
+        self._LoginType = LoginType
+
+    @property
+    def MachineInfo(self):
+        r"""<p>主机基本信息</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        """
+        return self._MachineInfo
+
+    @MachineInfo.setter
+    def MachineInfo(self, MachineInfo):
+        self._MachineInfo = MachineInfo
+
+    @property
+    def Name(self):
+        r"""<p>名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def PasswordChangeTime(self):
+        r"""<p>密码修改时间</p>
+        :rtype: str
+        """
+        return self._PasswordChangeTime
+
+    @PasswordChangeTime.setter
+    def PasswordChangeTime(self, PasswordChangeTime):
+        self._PasswordChangeTime = PasswordChangeTime
+
+    @property
+    def PasswordDueTime(self):
+        r"""<p>密码到期时间</p>
+        :rtype: str
+        """
+        return self._PasswordDueTime
+
+    @PasswordDueTime.setter
+    def PasswordDueTime(self, PasswordDueTime):
+        self._PasswordDueTime = PasswordDueTime
+
+    @property
+    def PasswordLockDays(self):
+        r"""<p>密码锁定时间（天）</p>
+        :rtype: int
+        """
+        return self._PasswordLockDays
+
+    @PasswordLockDays.setter
+    def PasswordLockDays(self, PasswordLockDays):
+        self._PasswordLockDays = PasswordLockDays
+
+    @property
+    def PasswordStatus(self):
+        r"""<p>密码状态</p>
+        :rtype: int
+        """
+        return self._PasswordStatus
+
+    @PasswordStatus.setter
+    def PasswordStatus(self, PasswordStatus):
+        self._PasswordStatus = PasswordStatus
+
+    @property
+    def Shell(self):
+        r"""<p>默认shell路径</p>
+        :rtype: str
+        """
+        return self._Shell
+
+    @Shell.setter
+    def Shell(self, Shell):
+        self._Shell = Shell
+
+    @property
+    def ShellLoginStatus(self):
+        r"""<p>shell登录性</p>
+        :rtype: int
+        """
+        return self._ShellLoginStatus
+
+    @ShellLoginStatus.setter
+    def ShellLoginStatus(self, ShellLoginStatus):
+        self._ShellLoginStatus = ShellLoginStatus
+
+    @property
+    def Status(self):
+        r"""<p>状态</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Uid(self):
+        r"""<p>UID</p>
+        :rtype: str
+        """
+        return self._Uid
+
+    @Uid.setter
+    def Uid(self, Uid):
+        self._Uid = Uid
+
+    @property
+    def UpdateTime(self):
+        r"""<p>数据更新时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def UserType(self):
+        r"""<p>账号类型，取值：0-访客，1-标准，2-管理员</p>
+        :rtype: int
+        """
+        return self._UserType
+
+    @UserType.setter
+    def UserType(self, UserType):
+        self._UserType = UserType
+
+
+    def _deserialize(self, params):
+        self._FirstTime = params.get("FirstTime")
+        self._Gid = params.get("Gid")
+        self._HomePath = params.get("HomePath")
+        self._IsDomain = params.get("IsDomain")
+        self._IsNew = params.get("IsNew")
+        self._IsRoot = params.get("IsRoot")
+        self._IsSshLogin = params.get("IsSshLogin")
+        self._IsSudo = params.get("IsSudo")
+        self._LastLoginTime = params.get("LastLoginTime")
+        self._LoginType = params.get("LoginType")
+        if params.get("MachineInfo") is not None:
+            self._MachineInfo = MachineBaseInfo()
+            self._MachineInfo._deserialize(params.get("MachineInfo"))
+        self._Name = params.get("Name")
+        self._PasswordChangeTime = params.get("PasswordChangeTime")
+        self._PasswordDueTime = params.get("PasswordDueTime")
+        self._PasswordLockDays = params.get("PasswordLockDays")
+        self._PasswordStatus = params.get("PasswordStatus")
+        self._Shell = params.get("Shell")
+        self._ShellLoginStatus = params.get("ShellLoginStatus")
+        self._Status = params.get("Status")
+        self._Uid = params.get("Uid")
+        self._UpdateTime = params.get("UpdateTime")
+        self._UserType = params.get("UserType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MachineWebApp(AbstractModel):
+    r"""主机资产指纹-Web应用
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Desc: <p>应用描述</p>
+        :type Desc: str
+        :param _Domain: <p>域名</p>
+        :type Domain: str
+        :param _FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        :type FirstTime: int
+        :param _IsNew: <p>是否新增</p>
+        :type IsNew: int
+        :param _MachineInfo: <p>主机基本信息</p>
+        :type MachineInfo: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        :param _Name: <p>名称</p>
+        :type Name: str
+        :param _PluginCount: <p>插件数</p>
+        :type PluginCount: int
+        :param _RootPath: <p>根路径</p>
+        :type RootPath: str
+        :param _ServiceType: <p>服务类型</p>
+        :type ServiceType: str
+        :param _UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        :type UpdateTime: int
+        :param _Version: <p>版本</p>
+        :type Version: str
+        :param _VirtualPath: <p>虚拟路径</p>
+        :type VirtualPath: str
+        """
+        self._Desc = None
+        self._Domain = None
+        self._FirstTime = None
+        self._IsNew = None
+        self._MachineInfo = None
+        self._Name = None
+        self._PluginCount = None
+        self._RootPath = None
+        self._ServiceType = None
+        self._UpdateTime = None
+        self._Version = None
+        self._VirtualPath = None
+
+    @property
+    def Desc(self):
+        r"""<p>应用描述</p>
+        :rtype: str
+        """
+        return self._Desc
+
+    @Desc.setter
+    def Desc(self, Desc):
+        self._Desc = Desc
+
+    @property
+    def Domain(self):
+        r"""<p>域名</p>
+        :rtype: str
+        """
+        return self._Domain
+
+    @Domain.setter
+    def Domain(self, Domain):
+        self._Domain = Domain
+
+    @property
+    def FirstTime(self):
+        r"""<p>首次采集时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._FirstTime
+
+    @FirstTime.setter
+    def FirstTime(self, FirstTime):
+        self._FirstTime = FirstTime
+
+    @property
+    def IsNew(self):
+        r"""<p>是否新增</p>
+        :rtype: int
+        """
+        return self._IsNew
+
+    @IsNew.setter
+    def IsNew(self, IsNew):
+        self._IsNew = IsNew
+
+    @property
+    def MachineInfo(self):
+        r"""<p>主机基本信息</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        """
+        return self._MachineInfo
+
+    @MachineInfo.setter
+    def MachineInfo(self, MachineInfo):
+        self._MachineInfo = MachineInfo
+
+    @property
+    def Name(self):
+        r"""<p>名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def PluginCount(self):
+        r"""<p>插件数</p>
+        :rtype: int
+        """
+        return self._PluginCount
+
+    @PluginCount.setter
+    def PluginCount(self, PluginCount):
+        self._PluginCount = PluginCount
+
+    @property
+    def RootPath(self):
+        r"""<p>根路径</p>
+        :rtype: str
+        """
+        return self._RootPath
+
+    @RootPath.setter
+    def RootPath(self, RootPath):
+        self._RootPath = RootPath
+
+    @property
+    def ServiceType(self):
+        r"""<p>服务类型</p>
+        :rtype: str
+        """
+        return self._ServiceType
+
+    @ServiceType.setter
+    def ServiceType(self, ServiceType):
+        self._ServiceType = ServiceType
+
+    @property
+    def UpdateTime(self):
+        r"""<p>数据更新时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def Version(self):
+        r"""<p>版本</p>
+        :rtype: str
+        """
+        return self._Version
+
+    @Version.setter
+    def Version(self, Version):
+        self._Version = Version
+
+    @property
+    def VirtualPath(self):
+        r"""<p>虚拟路径</p>
+        :rtype: str
+        """
+        return self._VirtualPath
+
+    @VirtualPath.setter
+    def VirtualPath(self, VirtualPath):
+        self._VirtualPath = VirtualPath
+
+
+    def _deserialize(self, params):
+        self._Desc = params.get("Desc")
+        self._Domain = params.get("Domain")
+        self._FirstTime = params.get("FirstTime")
+        self._IsNew = params.get("IsNew")
+        if params.get("MachineInfo") is not None:
+            self._MachineInfo = MachineBaseInfo()
+            self._MachineInfo._deserialize(params.get("MachineInfo"))
+        self._Name = params.get("Name")
+        self._PluginCount = params.get("PluginCount")
+        self._RootPath = params.get("RootPath")
+        self._ServiceType = params.get("ServiceType")
+        self._UpdateTime = params.get("UpdateTime")
+        self._Version = params.get("Version")
+        self._VirtualPath = params.get("VirtualPath")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MachineWebFrame(AbstractModel):
+    r"""主机资产指纹-Web框架
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        :type FirstTime: int
+        :param _IsNew: <p>是否新增</p>
+        :type IsNew: int
+        :param _Lang: <p>语言</p>
+        :type Lang: str
+        :param _MachineInfo: <p>主机基本信息</p>
+        :type MachineInfo: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        :param _Name: <p>名称</p>
+        :type Name: str
+        :param _Path: <p>路径</p>
+        :type Path: str
+        :param _ServiceType: <p>服务类型</p>
+        :type ServiceType: str
+        :param _UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        :type UpdateTime: int
+        :param _Version: <p>版本</p>
+        :type Version: str
+        """
+        self._FirstTime = None
+        self._IsNew = None
+        self._Lang = None
+        self._MachineInfo = None
+        self._Name = None
+        self._Path = None
+        self._ServiceType = None
+        self._UpdateTime = None
+        self._Version = None
+
+    @property
+    def FirstTime(self):
+        r"""<p>首次采集时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._FirstTime
+
+    @FirstTime.setter
+    def FirstTime(self, FirstTime):
+        self._FirstTime = FirstTime
+
+    @property
+    def IsNew(self):
+        r"""<p>是否新增</p>
+        :rtype: int
+        """
+        return self._IsNew
+
+    @IsNew.setter
+    def IsNew(self, IsNew):
+        self._IsNew = IsNew
+
+    @property
+    def Lang(self):
+        r"""<p>语言</p>
+        :rtype: str
+        """
+        return self._Lang
+
+    @Lang.setter
+    def Lang(self, Lang):
+        self._Lang = Lang
+
+    @property
+    def MachineInfo(self):
+        r"""<p>主机基本信息</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        """
+        return self._MachineInfo
+
+    @MachineInfo.setter
+    def MachineInfo(self, MachineInfo):
+        self._MachineInfo = MachineInfo
+
+    @property
+    def Name(self):
+        r"""<p>名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Path(self):
+        r"""<p>路径</p>
+        :rtype: str
+        """
+        return self._Path
+
+    @Path.setter
+    def Path(self, Path):
+        self._Path = Path
+
+    @property
+    def ServiceType(self):
+        r"""<p>服务类型</p>
+        :rtype: str
+        """
+        return self._ServiceType
+
+    @ServiceType.setter
+    def ServiceType(self, ServiceType):
+        self._ServiceType = ServiceType
+
+    @property
+    def UpdateTime(self):
+        r"""<p>数据更新时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def Version(self):
+        r"""<p>版本</p>
+        :rtype: str
+        """
+        return self._Version
+
+    @Version.setter
+    def Version(self, Version):
+        self._Version = Version
+
+
+    def _deserialize(self, params):
+        self._FirstTime = params.get("FirstTime")
+        self._IsNew = params.get("IsNew")
+        self._Lang = params.get("Lang")
+        if params.get("MachineInfo") is not None:
+            self._MachineInfo = MachineBaseInfo()
+            self._MachineInfo._deserialize(params.get("MachineInfo"))
+        self._Name = params.get("Name")
+        self._Path = params.get("Path")
+        self._ServiceType = params.get("ServiceType")
+        self._UpdateTime = params.get("UpdateTime")
+        self._Version = params.get("Version")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MachineWebLocation(AbstractModel):
+    r"""主机资产指纹-Web站点
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Command: <p>启动命令</p>
+        :type Command: str
+        :param _FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        :type FirstTime: int
+        :param _Ip: <p>绑定IP</p>
+        :type Ip: str
+        :param _IsNew: <p>是否新增</p>
+        :type IsNew: int
+        :param _MachineInfo: <p>主机基本信息</p>
+        :type MachineInfo: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        :param _MainPath: <p>主目录</p>
+        :type MainPath: str
+        :param _MainPathOwner: <p>主目录所有者</p>
+        :type MainPathOwner: str
+        :param _Name: <p>域名</p>
+        :type Name: str
+        :param _PathCount: <p>路径数</p>
+        :type PathCount: int
+        :param _Permission: <p>拥有者权限</p>
+        :type Permission: str
+        :param _Port: <p>端口</p>
+        :type Port: str
+        :param _Proto: <p>协议</p>
+        :type Proto: str
+        :param _SafeStatus: <p>安全模块状态，取值：0-未启用，1-启用，999-空（仅nginx）</p>
+        :type SafeStatus: int
+        :param _ServiceType: <p>服务类型</p>
+        :type ServiceType: str
+        :param _UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        :type UpdateTime: int
+        :param _User: <p>运行用户</p>
+        :type User: str
+        :param _WebId: <p>Web站点ID</p>
+        :type WebId: str
+        """
+        self._Command = None
+        self._FirstTime = None
+        self._Ip = None
+        self._IsNew = None
+        self._MachineInfo = None
+        self._MainPath = None
+        self._MainPathOwner = None
+        self._Name = None
+        self._PathCount = None
+        self._Permission = None
+        self._Port = None
+        self._Proto = None
+        self._SafeStatus = None
+        self._ServiceType = None
+        self._UpdateTime = None
+        self._User = None
+        self._WebId = None
+
+    @property
+    def Command(self):
+        r"""<p>启动命令</p>
+        :rtype: str
+        """
+        return self._Command
+
+    @Command.setter
+    def Command(self, Command):
+        self._Command = Command
+
+    @property
+    def FirstTime(self):
+        r"""<p>首次采集时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._FirstTime
+
+    @FirstTime.setter
+    def FirstTime(self, FirstTime):
+        self._FirstTime = FirstTime
+
+    @property
+    def Ip(self):
+        r"""<p>绑定IP</p>
+        :rtype: str
+        """
+        return self._Ip
+
+    @Ip.setter
+    def Ip(self, Ip):
+        self._Ip = Ip
+
+    @property
+    def IsNew(self):
+        r"""<p>是否新增</p>
+        :rtype: int
+        """
+        return self._IsNew
+
+    @IsNew.setter
+    def IsNew(self, IsNew):
+        self._IsNew = IsNew
+
+    @property
+    def MachineInfo(self):
+        r"""<p>主机基本信息</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        """
+        return self._MachineInfo
+
+    @MachineInfo.setter
+    def MachineInfo(self, MachineInfo):
+        self._MachineInfo = MachineInfo
+
+    @property
+    def MainPath(self):
+        r"""<p>主目录</p>
+        :rtype: str
+        """
+        return self._MainPath
+
+    @MainPath.setter
+    def MainPath(self, MainPath):
+        self._MainPath = MainPath
+
+    @property
+    def MainPathOwner(self):
+        r"""<p>主目录所有者</p>
+        :rtype: str
+        """
+        return self._MainPathOwner
+
+    @MainPathOwner.setter
+    def MainPathOwner(self, MainPathOwner):
+        self._MainPathOwner = MainPathOwner
+
+    @property
+    def Name(self):
+        r"""<p>域名</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def PathCount(self):
+        r"""<p>路径数</p>
+        :rtype: int
+        """
+        return self._PathCount
+
+    @PathCount.setter
+    def PathCount(self, PathCount):
+        self._PathCount = PathCount
+
+    @property
+    def Permission(self):
+        r"""<p>拥有者权限</p>
+        :rtype: str
+        """
+        return self._Permission
+
+    @Permission.setter
+    def Permission(self, Permission):
+        self._Permission = Permission
+
+    @property
+    def Port(self):
+        r"""<p>端口</p>
+        :rtype: str
+        """
+        return self._Port
+
+    @Port.setter
+    def Port(self, Port):
+        self._Port = Port
+
+    @property
+    def Proto(self):
+        r"""<p>协议</p>
+        :rtype: str
+        """
+        return self._Proto
+
+    @Proto.setter
+    def Proto(self, Proto):
+        self._Proto = Proto
+
+    @property
+    def SafeStatus(self):
+        r"""<p>安全模块状态，取值：0-未启用，1-启用，999-空（仅nginx）</p>
+        :rtype: int
+        """
+        return self._SafeStatus
+
+    @SafeStatus.setter
+    def SafeStatus(self, SafeStatus):
+        self._SafeStatus = SafeStatus
+
+    @property
+    def ServiceType(self):
+        r"""<p>服务类型</p>
+        :rtype: str
+        """
+        return self._ServiceType
+
+    @ServiceType.setter
+    def ServiceType(self, ServiceType):
+        self._ServiceType = ServiceType
+
+    @property
+    def UpdateTime(self):
+        r"""<p>数据更新时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def User(self):
+        r"""<p>运行用户</p>
+        :rtype: str
+        """
+        return self._User
+
+    @User.setter
+    def User(self, User):
+        self._User = User
+
+    @property
+    def WebId(self):
+        r"""<p>Web站点ID</p>
+        :rtype: str
+        """
+        return self._WebId
+
+    @WebId.setter
+    def WebId(self, WebId):
+        self._WebId = WebId
+
+
+    def _deserialize(self, params):
+        self._Command = params.get("Command")
+        self._FirstTime = params.get("FirstTime")
+        self._Ip = params.get("Ip")
+        self._IsNew = params.get("IsNew")
+        if params.get("MachineInfo") is not None:
+            self._MachineInfo = MachineBaseInfo()
+            self._MachineInfo._deserialize(params.get("MachineInfo"))
+        self._MainPath = params.get("MainPath")
+        self._MainPathOwner = params.get("MainPathOwner")
+        self._Name = params.get("Name")
+        self._PathCount = params.get("PathCount")
+        self._Permission = params.get("Permission")
+        self._Port = params.get("Port")
+        self._Proto = params.get("Proto")
+        self._SafeStatus = params.get("SafeStatus")
+        self._ServiceType = params.get("ServiceType")
+        self._UpdateTime = params.get("UpdateTime")
+        self._User = params.get("User")
+        self._WebId = params.get("WebId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MachineWebService(AbstractModel):
+    r"""主机资产指纹-Web服务
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BinPath: <p>二进制路径</p>
+        :type BinPath: str
+        :param _ConfigPath: <p>配置路径</p>
+        :type ConfigPath: str
+        :param _FirstTime: <p>首次采集时间（Unix时间戳）</p>
+        :type FirstTime: int
+        :param _Id: <p>Web服务ID</p>
+        :type Id: str
+        :param _InstallPath: <p>安装路径</p>
+        :type InstallPath: str
+        :param _IsNew: <p>是否新增</p>
+        :type IsNew: int
+        :param _MachineInfo: <p>主机基本信息</p>
+        :type MachineInfo: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        :param _Name: <p>名称</p>
+        :type Name: str
+        :param _ProcessCount: <p>关联进程数</p>
+        :type ProcessCount: int
+        :param _UpdateTime: <p>数据更新时间（Unix时间戳）</p>
+        :type UpdateTime: int
+        :param _User: <p>用户</p>
+        :type User: str
+        :param _Version: <p>版本</p>
+        :type Version: str
+        """
+        self._BinPath = None
+        self._ConfigPath = None
+        self._FirstTime = None
+        self._Id = None
+        self._InstallPath = None
+        self._IsNew = None
+        self._MachineInfo = None
+        self._Name = None
+        self._ProcessCount = None
+        self._UpdateTime = None
+        self._User = None
+        self._Version = None
+
+    @property
+    def BinPath(self):
+        r"""<p>二进制路径</p>
+        :rtype: str
+        """
+        return self._BinPath
+
+    @BinPath.setter
+    def BinPath(self, BinPath):
+        self._BinPath = BinPath
+
+    @property
+    def ConfigPath(self):
+        r"""<p>配置路径</p>
+        :rtype: str
+        """
+        return self._ConfigPath
+
+    @ConfigPath.setter
+    def ConfigPath(self, ConfigPath):
+        self._ConfigPath = ConfigPath
+
+    @property
+    def FirstTime(self):
+        r"""<p>首次采集时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._FirstTime
+
+    @FirstTime.setter
+    def FirstTime(self, FirstTime):
+        self._FirstTime = FirstTime
+
+    @property
+    def Id(self):
+        r"""<p>Web服务ID</p>
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def InstallPath(self):
+        r"""<p>安装路径</p>
+        :rtype: str
+        """
+        return self._InstallPath
+
+    @InstallPath.setter
+    def InstallPath(self, InstallPath):
+        self._InstallPath = InstallPath
+
+    @property
+    def IsNew(self):
+        r"""<p>是否新增</p>
+        :rtype: int
+        """
+        return self._IsNew
+
+    @IsNew.setter
+    def IsNew(self, IsNew):
+        self._IsNew = IsNew
+
+    @property
+    def MachineInfo(self):
+        r"""<p>主机基本信息</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.MachineBaseInfo`
+        """
+        return self._MachineInfo
+
+    @MachineInfo.setter
+    def MachineInfo(self, MachineInfo):
+        self._MachineInfo = MachineInfo
+
+    @property
+    def Name(self):
+        r"""<p>名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def ProcessCount(self):
+        r"""<p>关联进程数</p>
+        :rtype: int
+        """
+        return self._ProcessCount
+
+    @ProcessCount.setter
+    def ProcessCount(self, ProcessCount):
+        self._ProcessCount = ProcessCount
+
+    @property
+    def UpdateTime(self):
+        r"""<p>数据更新时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def User(self):
+        r"""<p>用户</p>
+        :rtype: str
+        """
+        return self._User
+
+    @User.setter
+    def User(self, User):
+        self._User = User
+
+    @property
+    def Version(self):
+        r"""<p>版本</p>
+        :rtype: str
+        """
+        return self._Version
+
+    @Version.setter
+    def Version(self, Version):
+        self._Version = Version
+
+
+    def _deserialize(self, params):
+        self._BinPath = params.get("BinPath")
+        self._ConfigPath = params.get("ConfigPath")
+        self._FirstTime = params.get("FirstTime")
+        self._Id = params.get("Id")
+        self._InstallPath = params.get("InstallPath")
+        self._IsNew = params.get("IsNew")
+        if params.get("MachineInfo") is not None:
+            self._MachineInfo = MachineBaseInfo()
+            self._MachineInfo._deserialize(params.get("MachineInfo"))
+        self._Name = params.get("Name")
+        self._ProcessCount = params.get("ProcessCount")
+        self._UpdateTime = params.get("UpdateTime")
+        self._User = params.get("User")
+        self._Version = params.get("Version")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -162364,7 +168573,7 @@ class ModifyEDRRuleRequest(AbstractModel):
         :type MemberId: list of str
         :param _Name: <p>策略名称</p>
         :type Name: str
-        :param _ContentType: <p>内容类型 / Content Type: md5-文件MD5/File MD5, cmdline-命令行/Command Line, dns-DNS, ip_inbound-入站IP/Inbound IP, ip_outbound-出站IP/Outbound IP, custom_file-自定义文件/Custom File, process_network-进程网络/Process Network,k8s_api-K8s API/K8s API</p><p>枚举值：</p><ul><li>md5-文件MD5： File MD5</li></ul>
+        :param _ContentType: <p>内容类型 / Content Type: md5-文件MD5/File MD5, cmdline-命令行/Command Line, dns-DNS, ip_inbound-入站IP/Inbound IP, ip_outbound-出站IP/Outbound IP, custom_file-自定义文件/Custom File, process_network-进程网络/Process Network,k8s_api-K8s API/K8s API,vul_def 应用防护-漏洞防御,memshell_inject 应用防护-内存马注入,memshell_scan 应用防护-内存马扫描</p><p>枚举值：</p><ul><li>md5： 文件 MD5，文件查杀-恶意文件</li><li>custom_file：  自定义文件（文件名/目录正则），文件查杀-恶意文件</li><li>cmdline： 高危命令/反弹 Shell/本地提权</li><li>dns： 恶意域名，恶意请求</li><li>ip_inbound： 入站 IP，暴破/网络攻击/异常登录</li><li>ip_outbound： 出站 IP，恶意请求</li><li>process_network： 进程网络（进程 + 目标 IP/端口），反弹shell</li><li>k8s_api： K8s API 异常请求，仅集群范围</li><li>file_operation： 文件操作，高危命令-文件监控</li><li>vul_def： 应用防护-漏洞防御</li><li>memshell_inject： 应用防护-内存马注入</li><li>memshell_scan： 应用防护-内存马扫描</li></ul>
         :type ContentType: str
         :param _Level: <p>告警等级 / Alert Level: 1-高危/High, 2-中危/Medium, 3-低危/Low, 4-提示/Reminder</p>
         :type Level: int
@@ -162418,6 +168627,16 @@ class ModifyEDRRuleRequest(AbstractModel):
         :type FileOperationRules: :class:`tencentcloud.csip.v20221121.models.RuleContentFileOperation`
         :param _K8sApiRule: <p>ContentType=k8s_api 时传入的 K8s API 规则，各非空字段的值需要 Base64 编码，k8s_api 规则只按集群生效</p>
         :type K8sApiRule: :class:`tencentcloud.csip.v20221121.models.RuleContentK8sAPI`
+        :param _ContainerEscapeRules: <p>容器逃逸白名单规则（ContentType=container_escape 时传入/返回）</p>
+        :type ContainerEscapeRules: :class:`tencentcloud.csip.v20221121.models.RuleContentContainerEscape`
+        :param _MemShellScanRule: <p>内存马扫描白名单内容</p>
+        :type MemShellScanRule: :class:`tencentcloud.csip.v20221121.models.RuleContentMemShellScan`
+        :param _RaspAllowRule: <p>漏洞防御和内存马注入白名单内容</p>
+        :type RaspAllowRule: :class:`tencentcloud.csip.v20221121.models.RuleContentRaspAllow`
+        :param _ContainerNodeInstanceIDsWithAppId: <p>容器高级配置-直接选择容器节点</p>
+        :type ContainerNodeInstanceIDsWithAppId: list of InstanceIDWithAppIdItem
+        :param _SuperNodeUniqueIDsWithAppId: <p>容器高级配置-直接选择超级节点</p>
+        :type SuperNodeUniqueIDsWithAppId: list of SuperNodeWithAppIdItem
         """
         self._RuleType = None
         self._AlertAction = None
@@ -162453,6 +168672,11 @@ class ModifyEDRRuleRequest(AbstractModel):
         self._ConditionMatches = None
         self._FileOperationRules = None
         self._K8sApiRule = None
+        self._ContainerEscapeRules = None
+        self._MemShellScanRule = None
+        self._RaspAllowRule = None
+        self._ContainerNodeInstanceIDsWithAppId = None
+        self._SuperNodeUniqueIDsWithAppId = None
 
     @property
     def RuleType(self):
@@ -162533,7 +168757,7 @@ class ModifyEDRRuleRequest(AbstractModel):
 
     @property
     def ContentType(self):
-        r"""<p>内容类型 / Content Type: md5-文件MD5/File MD5, cmdline-命令行/Command Line, dns-DNS, ip_inbound-入站IP/Inbound IP, ip_outbound-出站IP/Outbound IP, custom_file-自定义文件/Custom File, process_network-进程网络/Process Network,k8s_api-K8s API/K8s API</p><p>枚举值：</p><ul><li>md5-文件MD5： File MD5</li></ul>
+        r"""<p>内容类型 / Content Type: md5-文件MD5/File MD5, cmdline-命令行/Command Line, dns-DNS, ip_inbound-入站IP/Inbound IP, ip_outbound-出站IP/Outbound IP, custom_file-自定义文件/Custom File, process_network-进程网络/Process Network,k8s_api-K8s API/K8s API,vul_def 应用防护-漏洞防御,memshell_inject 应用防护-内存马注入,memshell_scan 应用防护-内存马扫描</p><p>枚举值：</p><ul><li>md5： 文件 MD5，文件查杀-恶意文件</li><li>custom_file：  自定义文件（文件名/目录正则），文件查杀-恶意文件</li><li>cmdline： 高危命令/反弹 Shell/本地提权</li><li>dns： 恶意域名，恶意请求</li><li>ip_inbound： 入站 IP，暴破/网络攻击/异常登录</li><li>ip_outbound： 出站 IP，恶意请求</li><li>process_network： 进程网络（进程 + 目标 IP/端口），反弹shell</li><li>k8s_api： K8s API 异常请求，仅集群范围</li><li>file_operation： 文件操作，高危命令-文件监控</li><li>vul_def： 应用防护-漏洞防御</li><li>memshell_inject： 应用防护-内存马注入</li><li>memshell_scan： 应用防护-内存马扫描</li></ul>
         :rtype: str
         """
         return self._ContentType
@@ -162828,6 +169052,61 @@ class ModifyEDRRuleRequest(AbstractModel):
     def K8sApiRule(self, K8sApiRule):
         self._K8sApiRule = K8sApiRule
 
+    @property
+    def ContainerEscapeRules(self):
+        r"""<p>容器逃逸白名单规则（ContentType=container_escape 时传入/返回）</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.RuleContentContainerEscape`
+        """
+        return self._ContainerEscapeRules
+
+    @ContainerEscapeRules.setter
+    def ContainerEscapeRules(self, ContainerEscapeRules):
+        self._ContainerEscapeRules = ContainerEscapeRules
+
+    @property
+    def MemShellScanRule(self):
+        r"""<p>内存马扫描白名单内容</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.RuleContentMemShellScan`
+        """
+        return self._MemShellScanRule
+
+    @MemShellScanRule.setter
+    def MemShellScanRule(self, MemShellScanRule):
+        self._MemShellScanRule = MemShellScanRule
+
+    @property
+    def RaspAllowRule(self):
+        r"""<p>漏洞防御和内存马注入白名单内容</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.RuleContentRaspAllow`
+        """
+        return self._RaspAllowRule
+
+    @RaspAllowRule.setter
+    def RaspAllowRule(self, RaspAllowRule):
+        self._RaspAllowRule = RaspAllowRule
+
+    @property
+    def ContainerNodeInstanceIDsWithAppId(self):
+        r"""<p>容器高级配置-直接选择容器节点</p>
+        :rtype: list of InstanceIDWithAppIdItem
+        """
+        return self._ContainerNodeInstanceIDsWithAppId
+
+    @ContainerNodeInstanceIDsWithAppId.setter
+    def ContainerNodeInstanceIDsWithAppId(self, ContainerNodeInstanceIDsWithAppId):
+        self._ContainerNodeInstanceIDsWithAppId = ContainerNodeInstanceIDsWithAppId
+
+    @property
+    def SuperNodeUniqueIDsWithAppId(self):
+        r"""<p>容器高级配置-直接选择超级节点</p>
+        :rtype: list of SuperNodeWithAppIdItem
+        """
+        return self._SuperNodeUniqueIDsWithAppId
+
+    @SuperNodeUniqueIDsWithAppId.setter
+    def SuperNodeUniqueIDsWithAppId(self, SuperNodeUniqueIDsWithAppId):
+        self._SuperNodeUniqueIDsWithAppId = SuperNodeUniqueIDsWithAppId
+
 
     def _deserialize(self, params):
         self._RuleType = params.get("RuleType")
@@ -162904,6 +169183,27 @@ class ModifyEDRRuleRequest(AbstractModel):
         if params.get("K8sApiRule") is not None:
             self._K8sApiRule = RuleContentK8sAPI()
             self._K8sApiRule._deserialize(params.get("K8sApiRule"))
+        if params.get("ContainerEscapeRules") is not None:
+            self._ContainerEscapeRules = RuleContentContainerEscape()
+            self._ContainerEscapeRules._deserialize(params.get("ContainerEscapeRules"))
+        if params.get("MemShellScanRule") is not None:
+            self._MemShellScanRule = RuleContentMemShellScan()
+            self._MemShellScanRule._deserialize(params.get("MemShellScanRule"))
+        if params.get("RaspAllowRule") is not None:
+            self._RaspAllowRule = RuleContentRaspAllow()
+            self._RaspAllowRule._deserialize(params.get("RaspAllowRule"))
+        if params.get("ContainerNodeInstanceIDsWithAppId") is not None:
+            self._ContainerNodeInstanceIDsWithAppId = []
+            for item in params.get("ContainerNodeInstanceIDsWithAppId"):
+                obj = InstanceIDWithAppIdItem()
+                obj._deserialize(item)
+                self._ContainerNodeInstanceIDsWithAppId.append(obj)
+        if params.get("SuperNodeUniqueIDsWithAppId") is not None:
+            self._SuperNodeUniqueIDsWithAppId = []
+            for item in params.get("SuperNodeUniqueIDsWithAppId"):
+                obj = SuperNodeWithAppIdItem()
+                obj._deserialize(item)
+                self._SuperNodeUniqueIDsWithAppId.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -180145,6 +186445,57 @@ class RuleContentCmdLine(AbstractModel):
         
 
 
+class RuleContentContainerEscape(AbstractModel):
+    r"""容器逃逸白名单规则（ContentType=container_escape）：进程路径 + 进程命令行，命令行必填，仅支持放行
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ProcessPath: <p>进程路径（正则，可选）</p>
+        :type ProcessPath: str
+        :param _CmdLine: <p>进程命令行（正则，必填）</p>
+        :type CmdLine: str
+        """
+        self._ProcessPath = None
+        self._CmdLine = None
+
+    @property
+    def ProcessPath(self):
+        r"""<p>进程路径（正则，可选）</p>
+        :rtype: str
+        """
+        return self._ProcessPath
+
+    @ProcessPath.setter
+    def ProcessPath(self, ProcessPath):
+        self._ProcessPath = ProcessPath
+
+    @property
+    def CmdLine(self):
+        r"""<p>进程命令行（正则，必填）</p>
+        :rtype: str
+        """
+        return self._CmdLine
+
+    @CmdLine.setter
+    def CmdLine(self, CmdLine):
+        self._CmdLine = CmdLine
+
+
+    def _deserialize(self, params):
+        self._ProcessPath = params.get("ProcessPath")
+        self._CmdLine = params.get("CmdLine")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class RuleContentFileOperation(AbstractModel):
     r"""EDR文件操作规则（ContentType=file_operation，高危命令聚合降噪新增）
 
@@ -180416,6 +186767,117 @@ class RuleContentK8sAPI(AbstractModel):
         
 
 
+class RuleContentMemShellScan(AbstractModel):
+    r"""内存马扫描放行规则内容：5 个匹配字段的正则（空表示不限制该字段），字段间按 LogicalSymbol 组合；至少填写一个
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _LogicalSymbol: <p>内存马扫描规则匹配字段逻辑符</p><p>枚举值：</p><ul><li>0： 表示and，已填写的正则全部命中</li><li>1： 表示or，已填写的正则任一命中</li></ul>
+        :type LogicalSymbol: int
+        :param _ClassNameRegexp: <p>类名匹配正则</p>
+        :type ClassNameRegexp: str
+        :param _SuperClassNameRegexp: <p>父类名匹配正则</p>
+        :type SuperClassNameRegexp: str
+        :param _InterfacesRegexp: <p>继承的接口匹配正则</p>
+        :type InterfacesRegexp: str
+        :param _AnnotationsRegexp: <p>注释匹配正则</p>
+        :type AnnotationsRegexp: str
+        :param _LoaderClassNameRegexp: <p>所属类加载器</p>
+        :type LoaderClassNameRegexp: str
+        """
+        self._LogicalSymbol = None
+        self._ClassNameRegexp = None
+        self._SuperClassNameRegexp = None
+        self._InterfacesRegexp = None
+        self._AnnotationsRegexp = None
+        self._LoaderClassNameRegexp = None
+
+    @property
+    def LogicalSymbol(self):
+        r"""<p>内存马扫描规则匹配字段逻辑符</p><p>枚举值：</p><ul><li>0： 表示and，已填写的正则全部命中</li><li>1： 表示or，已填写的正则任一命中</li></ul>
+        :rtype: int
+        """
+        return self._LogicalSymbol
+
+    @LogicalSymbol.setter
+    def LogicalSymbol(self, LogicalSymbol):
+        self._LogicalSymbol = LogicalSymbol
+
+    @property
+    def ClassNameRegexp(self):
+        r"""<p>类名匹配正则</p>
+        :rtype: str
+        """
+        return self._ClassNameRegexp
+
+    @ClassNameRegexp.setter
+    def ClassNameRegexp(self, ClassNameRegexp):
+        self._ClassNameRegexp = ClassNameRegexp
+
+    @property
+    def SuperClassNameRegexp(self):
+        r"""<p>父类名匹配正则</p>
+        :rtype: str
+        """
+        return self._SuperClassNameRegexp
+
+    @SuperClassNameRegexp.setter
+    def SuperClassNameRegexp(self, SuperClassNameRegexp):
+        self._SuperClassNameRegexp = SuperClassNameRegexp
+
+    @property
+    def InterfacesRegexp(self):
+        r"""<p>继承的接口匹配正则</p>
+        :rtype: str
+        """
+        return self._InterfacesRegexp
+
+    @InterfacesRegexp.setter
+    def InterfacesRegexp(self, InterfacesRegexp):
+        self._InterfacesRegexp = InterfacesRegexp
+
+    @property
+    def AnnotationsRegexp(self):
+        r"""<p>注释匹配正则</p>
+        :rtype: str
+        """
+        return self._AnnotationsRegexp
+
+    @AnnotationsRegexp.setter
+    def AnnotationsRegexp(self, AnnotationsRegexp):
+        self._AnnotationsRegexp = AnnotationsRegexp
+
+    @property
+    def LoaderClassNameRegexp(self):
+        r"""<p>所属类加载器</p>
+        :rtype: str
+        """
+        return self._LoaderClassNameRegexp
+
+    @LoaderClassNameRegexp.setter
+    def LoaderClassNameRegexp(self, LoaderClassNameRegexp):
+        self._LoaderClassNameRegexp = LoaderClassNameRegexp
+
+
+    def _deserialize(self, params):
+        self._LogicalSymbol = params.get("LogicalSymbol")
+        self._ClassNameRegexp = params.get("ClassNameRegexp")
+        self._SuperClassNameRegexp = params.get("SuperClassNameRegexp")
+        self._InterfacesRegexp = params.get("InterfacesRegexp")
+        self._AnnotationsRegexp = params.get("AnnotationsRegexp")
+        self._LoaderClassNameRegexp = params.get("LoaderClassNameRegexp")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class RuleContentProcessInfo(AbstractModel):
     r"""EDR命令行规则单规则
 
@@ -180542,6 +187004,102 @@ class RuleContentProcessNetwork(AbstractModel):
             self._ParentProcess = RuleContentProcessInfo()
             self._ParentProcess._deserialize(params.get("ParentProcess"))
         self._DstPorts = params.get("DstPorts")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class RuleContentRaspAllow(AbstractModel):
+    r"""漏洞防御 / 内存马注入放行规则内容，结构对齐 Agent 白名单 INI 段
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _FilterType: <p>加白方式</p><p>枚举值：</p><ul><li>0： 恶意特征加白</li><li>1： 请求URL加白</li><li>2： IP/URL阻断（暂不支持）</li></ul>
+        :type FilterType: int
+        :param _MatchMode: <p>匹配模式</p><p>枚举值：</p><ul><li>0： 完全匹配</li><li>1： 前缀匹配</li><li>2： 后缀匹配</li><li>4： 任意匹配</li><li>5： 部分匹配</li><li>6： 正则匹配</li></ul>
+        :type MatchMode: int
+        :param _Content: <p>匹配内容</p>
+        :type Content: str
+        :param _AttackType: <p>攻击类型id</p>
+        :type AttackType: str
+        :param _IP: <p>来源 IP，IP/IP段，支持ipv4，多个用英文;隔开</p>
+        :type IP: str
+        """
+        self._FilterType = None
+        self._MatchMode = None
+        self._Content = None
+        self._AttackType = None
+        self._IP = None
+
+    @property
+    def FilterType(self):
+        r"""<p>加白方式</p><p>枚举值：</p><ul><li>0： 恶意特征加白</li><li>1： 请求URL加白</li><li>2： IP/URL阻断（暂不支持）</li></ul>
+        :rtype: int
+        """
+        return self._FilterType
+
+    @FilterType.setter
+    def FilterType(self, FilterType):
+        self._FilterType = FilterType
+
+    @property
+    def MatchMode(self):
+        r"""<p>匹配模式</p><p>枚举值：</p><ul><li>0： 完全匹配</li><li>1： 前缀匹配</li><li>2： 后缀匹配</li><li>4： 任意匹配</li><li>5： 部分匹配</li><li>6： 正则匹配</li></ul>
+        :rtype: int
+        """
+        return self._MatchMode
+
+    @MatchMode.setter
+    def MatchMode(self, MatchMode):
+        self._MatchMode = MatchMode
+
+    @property
+    def Content(self):
+        r"""<p>匹配内容</p>
+        :rtype: str
+        """
+        return self._Content
+
+    @Content.setter
+    def Content(self, Content):
+        self._Content = Content
+
+    @property
+    def AttackType(self):
+        r"""<p>攻击类型id</p>
+        :rtype: str
+        """
+        return self._AttackType
+
+    @AttackType.setter
+    def AttackType(self, AttackType):
+        self._AttackType = AttackType
+
+    @property
+    def IP(self):
+        r"""<p>来源 IP，IP/IP段，支持ipv4，多个用英文;隔开</p>
+        :rtype: str
+        """
+        return self._IP
+
+    @IP.setter
+    def IP(self, IP):
+        self._IP = IP
+
+
+    def _deserialize(self, params):
+        self._FilterType = params.get("FilterType")
+        self._MatchMode = params.get("MatchMode")
+        self._Content = params.get("Content")
+        self._AttackType = params.get("AttackType")
+        self._IP = params.get("IP")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -187451,6 +194009,57 @@ class SubnetAsset(AbstractModel):
         self._LastScanTime = params.get("LastScanTime")
         self._IsCore = params.get("IsCore")
         self._IsNewAsset = params.get("IsNewAsset")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SuperNodeWithAppIdItem(AbstractModel):
+    r"""超级节点唯一ID
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AppId: <p>用户ID</p>
+        :type AppId: int
+        :param _NodeUniqueID: <p>超级节点唯一ID</p>
+        :type NodeUniqueID: str
+        """
+        self._AppId = None
+        self._NodeUniqueID = None
+
+    @property
+    def AppId(self):
+        r"""<p>用户ID</p>
+        :rtype: int
+        """
+        return self._AppId
+
+    @AppId.setter
+    def AppId(self, AppId):
+        self._AppId = AppId
+
+    @property
+    def NodeUniqueID(self):
+        r"""<p>超级节点唯一ID</p>
+        :rtype: str
+        """
+        return self._NodeUniqueID
+
+    @NodeUniqueID.setter
+    def NodeUniqueID(self, NodeUniqueID):
+        self._NodeUniqueID = NodeUniqueID
+
+
+    def _deserialize(self, params):
+        self._AppId = params.get("AppId")
+        self._NodeUniqueID = params.get("NodeUniqueID")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -198251,6 +204860,164 @@ class VulFixItem(AbstractModel):
         self._InstanceIds = params.get("InstanceIds")
         self._VulId = params.get("VulId")
         self._KBId = params.get("KBId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class VulFixRecommendItem(AbstractModel):
+    r"""可合并修复的漏洞项
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _VulId: 漏洞ID
+        :type VulId: int
+        :param _VulName: 漏洞名称
+        :type VulName: str
+        :param _CveId: CVE编号
+        :type CveId: str
+        :param _IsCurrent: 是否为当前待修复的漏洞。
+true 时前端展示「当前漏洞」标签，且该行不可取消勾选
+        :type IsCurrent: bool
+        :param _AffectedHostCount: 影响主机数，已与请求参数 InstanceIds 取交集
+        :type AffectedHostCount: int
+        :param _AffectedComponentCount: 影响组件数，已限制在当前漏洞的组件范围内
+        :type AffectedComponentCount: int
+        :param _InstanceIds: 影响主机实例ID列表，已与请求参数 InstanceIds 取交集，调用 CreateVulFixTask 时可直接作为该漏洞的修复资产范围
+        :type InstanceIds: list of str
+        :param _Components: 影响组件名称列表，已限制在当前漏洞的组件范围内
+        :type Components: list of str
+        :param _NeedReboot: 修复后是否需要重启系统
+        :type NeedReboot: bool
+        """
+        self._VulId = None
+        self._VulName = None
+        self._CveId = None
+        self._IsCurrent = None
+        self._AffectedHostCount = None
+        self._AffectedComponentCount = None
+        self._InstanceIds = None
+        self._Components = None
+        self._NeedReboot = None
+
+    @property
+    def VulId(self):
+        r"""漏洞ID
+        :rtype: int
+        """
+        return self._VulId
+
+    @VulId.setter
+    def VulId(self, VulId):
+        self._VulId = VulId
+
+    @property
+    def VulName(self):
+        r"""漏洞名称
+        :rtype: str
+        """
+        return self._VulName
+
+    @VulName.setter
+    def VulName(self, VulName):
+        self._VulName = VulName
+
+    @property
+    def CveId(self):
+        r"""CVE编号
+        :rtype: str
+        """
+        return self._CveId
+
+    @CveId.setter
+    def CveId(self, CveId):
+        self._CveId = CveId
+
+    @property
+    def IsCurrent(self):
+        r"""是否为当前待修复的漏洞。
+true 时前端展示「当前漏洞」标签，且该行不可取消勾选
+        :rtype: bool
+        """
+        return self._IsCurrent
+
+    @IsCurrent.setter
+    def IsCurrent(self, IsCurrent):
+        self._IsCurrent = IsCurrent
+
+    @property
+    def AffectedHostCount(self):
+        r"""影响主机数，已与请求参数 InstanceIds 取交集
+        :rtype: int
+        """
+        return self._AffectedHostCount
+
+    @AffectedHostCount.setter
+    def AffectedHostCount(self, AffectedHostCount):
+        self._AffectedHostCount = AffectedHostCount
+
+    @property
+    def AffectedComponentCount(self):
+        r"""影响组件数，已限制在当前漏洞的组件范围内
+        :rtype: int
+        """
+        return self._AffectedComponentCount
+
+    @AffectedComponentCount.setter
+    def AffectedComponentCount(self, AffectedComponentCount):
+        self._AffectedComponentCount = AffectedComponentCount
+
+    @property
+    def InstanceIds(self):
+        r"""影响主机实例ID列表，已与请求参数 InstanceIds 取交集，调用 CreateVulFixTask 时可直接作为该漏洞的修复资产范围
+        :rtype: list of str
+        """
+        return self._InstanceIds
+
+    @InstanceIds.setter
+    def InstanceIds(self, InstanceIds):
+        self._InstanceIds = InstanceIds
+
+    @property
+    def Components(self):
+        r"""影响组件名称列表，已限制在当前漏洞的组件范围内
+        :rtype: list of str
+        """
+        return self._Components
+
+    @Components.setter
+    def Components(self, Components):
+        self._Components = Components
+
+    @property
+    def NeedReboot(self):
+        r"""修复后是否需要重启系统
+        :rtype: bool
+        """
+        return self._NeedReboot
+
+    @NeedReboot.setter
+    def NeedReboot(self, NeedReboot):
+        self._NeedReboot = NeedReboot
+
+
+    def _deserialize(self, params):
+        self._VulId = params.get("VulId")
+        self._VulName = params.get("VulName")
+        self._CveId = params.get("CveId")
+        self._IsCurrent = params.get("IsCurrent")
+        self._AffectedHostCount = params.get("AffectedHostCount")
+        self._AffectedComponentCount = params.get("AffectedComponentCount")
+        self._InstanceIds = params.get("InstanceIds")
+        self._Components = params.get("Components")
+        self._NeedReboot = params.get("NeedReboot")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

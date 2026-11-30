@@ -3492,6 +3492,12 @@ class DescribeAgentResponse(AbstractModel):
         :type A2AConfig: :class:`tencentcloud.workbuddyenterprise.v20260709.models.A2AConfig`
         :param _AccountId: 绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值
         :type AccountId: str
+        :param _CreatorUin: 创建人 UIN（建号时落库的 SubAccountUin；主账号自建时为主账号 Uin）。未记录时缺省
+        :type CreatorUin: str
+        :param _MemoryEnabled: 记忆开关。读路径恒下发（含 false）；字段缺失 = 状态未知，不得当作关闭。仅 DescribeAgent 读路径填充，CreateAgent / ModifyAgent 回显不下发
+        :type MemoryEnabled: bool
+        :param _MemoryEvolutionEnabled: Agent 进化开关，口径同 MemoryEnabled。当前只存标志，不产生外部副作用
+        :type MemoryEvolutionEnabled: bool
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -3506,6 +3512,9 @@ class DescribeAgentResponse(AbstractModel):
         self._RoutingSet = None
         self._A2AConfig = None
         self._AccountId = None
+        self._CreatorUin = None
+        self._MemoryEnabled = None
+        self._MemoryEvolutionEnabled = None
         self._RequestId = None
 
     @property
@@ -3630,6 +3639,39 @@ class DescribeAgentResponse(AbstractModel):
         self._AccountId = AccountId
 
     @property
+    def CreatorUin(self):
+        r"""创建人 UIN（建号时落库的 SubAccountUin；主账号自建时为主账号 Uin）。未记录时缺省
+        :rtype: str
+        """
+        return self._CreatorUin
+
+    @CreatorUin.setter
+    def CreatorUin(self, CreatorUin):
+        self._CreatorUin = CreatorUin
+
+    @property
+    def MemoryEnabled(self):
+        r"""记忆开关。读路径恒下发（含 false）；字段缺失 = 状态未知，不得当作关闭。仅 DescribeAgent 读路径填充，CreateAgent / ModifyAgent 回显不下发
+        :rtype: bool
+        """
+        return self._MemoryEnabled
+
+    @MemoryEnabled.setter
+    def MemoryEnabled(self, MemoryEnabled):
+        self._MemoryEnabled = MemoryEnabled
+
+    @property
+    def MemoryEvolutionEnabled(self):
+        r"""Agent 进化开关，口径同 MemoryEnabled。当前只存标志，不产生外部副作用
+        :rtype: bool
+        """
+        return self._MemoryEvolutionEnabled
+
+    @MemoryEvolutionEnabled.setter
+    def MemoryEvolutionEnabled(self, MemoryEvolutionEnabled):
+        self._MemoryEvolutionEnabled = MemoryEvolutionEnabled
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -3660,6 +3702,9 @@ class DescribeAgentResponse(AbstractModel):
             self._A2AConfig = A2AConfig()
             self._A2AConfig._deserialize(params.get("A2AConfig"))
         self._AccountId = params.get("AccountId")
+        self._CreatorUin = params.get("CreatorUin")
+        self._MemoryEnabled = params.get("MemoryEnabled")
+        self._MemoryEvolutionEnabled = params.get("MemoryEvolutionEnabled")
         self._RequestId = params.get("RequestId")
 
 
@@ -8459,23 +8504,29 @@ class ModifyAgentRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _AgentId: Agent 业务 ID
+        :param _AgentId: <p>Agent 业务 ID</p>
         :type AgentId: str
-        :param _AgentName: Agent 名称（可选，仅传递需要更新的字段）
+        :param _AgentName: <p>Agent 名称（可选，仅传递需要更新的字段）</p>
         :type AgentName: str
-        :param _Description: Agent 描述（可选）
+        :param _Description: <p>Agent 描述（可选）</p>
         :type Description: str
-        :param _AvatarUrl: 头像 URL（可选）
+        :param _AvatarUrl: <p>头像 URL（可选）</p>
         :type AvatarUrl: str
+        :param _MemoryEnabled: <p>agent记忆功能开关</p>
+        :type MemoryEnabled: bool
+        :param _MemoryEvolutionEnabled: <p>agent记忆进化开关</p>
+        :type MemoryEvolutionEnabled: bool
         """
         self._AgentId = None
         self._AgentName = None
         self._Description = None
         self._AvatarUrl = None
+        self._MemoryEnabled = None
+        self._MemoryEvolutionEnabled = None
 
     @property
     def AgentId(self):
-        r"""Agent 业务 ID
+        r"""<p>Agent 业务 ID</p>
         :rtype: str
         """
         return self._AgentId
@@ -8486,7 +8537,7 @@ class ModifyAgentRequest(AbstractModel):
 
     @property
     def AgentName(self):
-        r"""Agent 名称（可选，仅传递需要更新的字段）
+        r"""<p>Agent 名称（可选，仅传递需要更新的字段）</p>
         :rtype: str
         """
         return self._AgentName
@@ -8497,7 +8548,7 @@ class ModifyAgentRequest(AbstractModel):
 
     @property
     def Description(self):
-        r"""Agent 描述（可选）
+        r"""<p>Agent 描述（可选）</p>
         :rtype: str
         """
         return self._Description
@@ -8508,7 +8559,7 @@ class ModifyAgentRequest(AbstractModel):
 
     @property
     def AvatarUrl(self):
-        r"""头像 URL（可选）
+        r"""<p>头像 URL（可选）</p>
         :rtype: str
         """
         return self._AvatarUrl
@@ -8517,12 +8568,36 @@ class ModifyAgentRequest(AbstractModel):
     def AvatarUrl(self, AvatarUrl):
         self._AvatarUrl = AvatarUrl
 
+    @property
+    def MemoryEnabled(self):
+        r"""<p>agent记忆功能开关</p>
+        :rtype: bool
+        """
+        return self._MemoryEnabled
+
+    @MemoryEnabled.setter
+    def MemoryEnabled(self, MemoryEnabled):
+        self._MemoryEnabled = MemoryEnabled
+
+    @property
+    def MemoryEvolutionEnabled(self):
+        r"""<p>agent记忆进化开关</p>
+        :rtype: bool
+        """
+        return self._MemoryEvolutionEnabled
+
+    @MemoryEvolutionEnabled.setter
+    def MemoryEvolutionEnabled(self, MemoryEvolutionEnabled):
+        self._MemoryEvolutionEnabled = MemoryEvolutionEnabled
+
 
     def _deserialize(self, params):
         self._AgentId = params.get("AgentId")
         self._AgentName = params.get("AgentName")
         self._Description = params.get("Description")
         self._AvatarUrl = params.get("AvatarUrl")
+        self._MemoryEnabled = params.get("MemoryEnabled")
+        self._MemoryEvolutionEnabled = params.get("MemoryEvolutionEnabled")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -8540,25 +8615,25 @@ class ModifyAgentResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _AgentId: Agent 业务 ID
+        :param _AgentId: <p>Agent 业务 ID</p>
         :type AgentId: str
-        :param _AgentName: Agent 名称
+        :param _AgentName: <p>Agent 名称</p>
         :type AgentName: str
-        :param _Description: Agent 描述
+        :param _Description: <p>Agent 描述</p>
         :type Description: str
-        :param _AvatarUrl: 头像 URL
+        :param _AvatarUrl: <p>头像 URL</p>
         :type AvatarUrl: str
-        :param _IsDebug: 是否调试 Agent
+        :param _IsDebug: <p>是否调试 Agent</p>
         :type IsDebug: bool
-        :param _CreatedTime: 创建时间（RFC3339）
+        :param _CreatedTime: <p>创建时间（RFC3339）</p>
         :type CreatedTime: str
-        :param _ModifiedTime: 更新时间（RFC3339）
+        :param _ModifiedTime: <p>更新时间（RFC3339）</p>
         :type ModifiedTime: str
-        :param _RoutingSet: 流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）
+        :param _RoutingSet: <p>流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）</p>
         :type RoutingSet: list of RoutingItem
-        :param _A2AConfig: A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）
+        :param _A2AConfig: <p>A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）</p>
         :type A2AConfig: :class:`tencentcloud.workbuddyenterprise.v20260709.models.A2AConfig`
-        :param _AccountId: 绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值
+        :param _AccountId: <p>绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值</p>
         :type AccountId: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -8577,7 +8652,7 @@ class ModifyAgentResponse(AbstractModel):
 
     @property
     def AgentId(self):
-        r"""Agent 业务 ID
+        r"""<p>Agent 业务 ID</p>
         :rtype: str
         """
         return self._AgentId
@@ -8588,7 +8663,7 @@ class ModifyAgentResponse(AbstractModel):
 
     @property
     def AgentName(self):
-        r"""Agent 名称
+        r"""<p>Agent 名称</p>
         :rtype: str
         """
         return self._AgentName
@@ -8599,7 +8674,7 @@ class ModifyAgentResponse(AbstractModel):
 
     @property
     def Description(self):
-        r"""Agent 描述
+        r"""<p>Agent 描述</p>
         :rtype: str
         """
         return self._Description
@@ -8610,7 +8685,7 @@ class ModifyAgentResponse(AbstractModel):
 
     @property
     def AvatarUrl(self):
-        r"""头像 URL
+        r"""<p>头像 URL</p>
         :rtype: str
         """
         return self._AvatarUrl
@@ -8621,7 +8696,7 @@ class ModifyAgentResponse(AbstractModel):
 
     @property
     def IsDebug(self):
-        r"""是否调试 Agent
+        r"""<p>是否调试 Agent</p>
         :rtype: bool
         """
         return self._IsDebug
@@ -8632,7 +8707,7 @@ class ModifyAgentResponse(AbstractModel):
 
     @property
     def CreatedTime(self):
-        r"""创建时间（RFC3339）
+        r"""<p>创建时间（RFC3339）</p>
         :rtype: str
         """
         return self._CreatedTime
@@ -8643,7 +8718,7 @@ class ModifyAgentResponse(AbstractModel):
 
     @property
     def ModifiedTime(self):
-        r"""更新时间（RFC3339）
+        r"""<p>更新时间（RFC3339）</p>
         :rtype: str
         """
         return self._ModifiedTime
@@ -8654,7 +8729,7 @@ class ModifyAgentResponse(AbstractModel):
 
     @property
     def RoutingSet(self):
-        r"""流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）
+        r"""<p>流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）</p>
         :rtype: list of RoutingItem
         """
         return self._RoutingSet
@@ -8665,7 +8740,7 @@ class ModifyAgentResponse(AbstractModel):
 
     @property
     def A2AConfig(self):
-        r"""A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）
+        r"""<p>A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）</p>
         :rtype: :class:`tencentcloud.workbuddyenterprise.v20260709.models.A2AConfig`
         """
         return self._A2AConfig
@@ -8676,7 +8751,7 @@ class ModifyAgentResponse(AbstractModel):
 
     @property
     def AccountId(self):
-        r"""绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值
+        r"""<p>绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值</p>
         :rtype: str
         """
         return self._AccountId

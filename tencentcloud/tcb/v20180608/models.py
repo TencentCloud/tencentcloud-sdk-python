@@ -33411,8 +33411,6 @@ class UpdateFunctionConfigurationRequest(AbstractModel):
         :type DnsCache: str
         :param _IgnoreSysLog: <p>忽略系统日志上报</p>
         :type IgnoreSysLog: str
-        :param _EipConfig: <p>固定IP配置</p>
-        :type EipConfig: list of FunctionEipConfigFixed
         """
         self._EnvId = None
         self._FunctionName = None
@@ -33433,7 +33431,6 @@ class UpdateFunctionConfigurationRequest(AbstractModel):
         self._InitTimeout = None
         self._DnsCache = None
         self._IgnoreSysLog = None
-        self._EipConfig = None
 
     @property
     def EnvId(self):
@@ -33644,17 +33641,6 @@ class UpdateFunctionConfigurationRequest(AbstractModel):
     def IgnoreSysLog(self, IgnoreSysLog):
         self._IgnoreSysLog = IgnoreSysLog
 
-    @property
-    def EipConfig(self):
-        r"""<p>固定IP配置</p>
-        :rtype: list of FunctionEipConfigFixed
-        """
-        return self._EipConfig
-
-    @EipConfig.setter
-    def EipConfig(self, EipConfig):
-        self._EipConfig = EipConfig
-
 
     def _deserialize(self, params):
         self._EnvId = params.get("EnvId")
@@ -33687,12 +33673,6 @@ class UpdateFunctionConfigurationRequest(AbstractModel):
         self._InitTimeout = params.get("InitTimeout")
         self._DnsCache = params.get("DnsCache")
         self._IgnoreSysLog = params.get("IgnoreSysLog")
-        if params.get("EipConfig") is not None:
-            self._EipConfig = []
-            for item in params.get("EipConfig"):
-                obj = FunctionEipConfigFixed()
-                obj._deserialize(item)
-                self._EipConfig.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

@@ -4636,6 +4636,60 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeCWPMachineApps(
+            self,
+            request: models.DescribeCWPMachineAppsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineAppsResponse:
+        """
+        主机资产指纹-软件应用列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineApps"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineAppsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPMachineCoreModules(
+            self,
+            request: models.DescribeCWPMachineCoreModulesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineCoreModulesResponse:
+        """
+        主机资产指纹-内核模块列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineCoreModules"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineCoreModulesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPMachineDatabases(
+            self,
+            request: models.DescribeCWPMachineDatabasesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineDatabasesResponse:
+        """
+        主机资产指纹-数据库列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineDatabases"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineDatabasesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeCWPMachineDetail(
             self,
             request: models.DescribeCWPMachineDetailRequest,
@@ -4654,6 +4708,60 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeCWPMachineEnvs(
+            self,
+            request: models.DescribeCWPMachineEnvsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineEnvsResponse:
+        """
+        主机资产指纹-环境变量列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineEnvs"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineEnvsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPMachineInitServices(
+            self,
+            request: models.DescribeCWPMachineInitServicesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineInitServicesResponse:
+        """
+        主机资产指纹-启动服务列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineInitServices"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineInitServicesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPMachineJars(
+            self,
+            request: models.DescribeCWPMachineJarsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineJarsResponse:
+        """
+        主机资产指纹-Jar包列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineJars"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineJarsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeCWPMachineOsList(
             self,
             request: models.DescribeCWPMachineOsListRequest,
@@ -4667,6 +4775,204 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeCWPMachineOsList"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeCWPMachineOsListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPMachinePlanTasks(
+            self,
+            request: models.DescribeCWPMachinePlanTasksRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachinePlanTasksResponse:
+        """
+        主机资产指纹-计划任务列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachinePlanTasks"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachinePlanTasksResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPMachinePorts(
+            self,
+            request: models.DescribeCWPMachinePortsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachinePortsResponse:
+        """
+        主机资产指纹-端口
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachinePorts"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachinePortsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPMachineProcess(
+            self,
+            request: models.DescribeCWPMachineProcessRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineProcessResponse:
+        """
+        主机资产指纹-进程列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineProcess"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineProcessResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPMachineSystemPkgs(
+            self,
+            request: models.DescribeCWPMachineSystemPkgsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineSystemPkgsResponse:
+        """
+        主机资产指纹-系统安装包列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineSystemPkgs"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineSystemPkgsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPMachineSystems(
+            self,
+            request: models.DescribeCWPMachineSystemsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineSystemsResponse:
+        """
+        主机资产指纹-资源监控列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineSystems"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineSystemsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPMachineUsers(
+            self,
+            request: models.DescribeCWPMachineUsersRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineUsersResponse:
+        """
+        主机列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineUsers"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineUsersResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPMachineVersionStatistics(
+            self,
+            request: models.DescribeCWPMachineVersionStatisticsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineVersionStatisticsResponse:
+        """
+        统计主机防护版本数量
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineVersionStatistics"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineVersionStatisticsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPMachineWebApps(
+            self,
+            request: models.DescribeCWPMachineWebAppsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineWebAppsResponse:
+        """
+        主机资产指纹-Web应用列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineWebApps"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineWebAppsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPMachineWebFrames(
+            self,
+            request: models.DescribeCWPMachineWebFramesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineWebFramesResponse:
+        """
+        主机资产指纹-Web框架列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineWebFrames"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineWebFramesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPMachineWebLocations(
+            self,
+            request: models.DescribeCWPMachineWebLocationsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineWebLocationsResponse:
+        """
+        主机资产指纹-Web站点列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineWebLocations"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineWebLocationsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCWPMachineWebServices(
+            self,
+            request: models.DescribeCWPMachineWebServicesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPMachineWebServicesResponse:
+        """
+        主机资产指纹-Web应用列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPMachineWebServices"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPMachineWebServicesResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -10500,6 +10806,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeVulComponentRelateHost"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeVulComponentRelateHostResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeVulFixRecommendList(
+            self,
+            request: models.DescribeVulFixRecommendListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeVulFixRecommendListResponse:
+        """
+        查询与当前待修复漏洞处于「相同资产 + 相同组件」范围内、且支持一键修复的其他漏洞，用于在用户提交修复任务前引导其合并下发，减少同一资产重复创建快照与修复任务排队。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeVulFixRecommendList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeVulFixRecommendListResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

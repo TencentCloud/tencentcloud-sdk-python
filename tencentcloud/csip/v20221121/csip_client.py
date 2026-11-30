@@ -5912,6 +5912,75 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeCWPMachineApps(self, request):
+        r"""主机资产指纹-软件应用列表
+
+        :param request: Request instance for DescribeCWPMachineApps.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineAppsRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineAppsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineApps", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineAppsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPMachineCoreModules(self, request):
+        r"""主机资产指纹-内核模块列表
+
+        :param request: Request instance for DescribeCWPMachineCoreModules.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineCoreModulesRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineCoreModulesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineCoreModules", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineCoreModulesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPMachineDatabases(self, request):
+        r"""主机资产指纹-数据库列表
+
+        :param request: Request instance for DescribeCWPMachineDatabases.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineDatabasesRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineDatabasesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineDatabases", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineDatabasesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeCWPMachineDetail(self, request):
         r"""主机详情
 
@@ -5935,6 +6004,75 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeCWPMachineEnvs(self, request):
+        r"""主机资产指纹-环境变量列表
+
+        :param request: Request instance for DescribeCWPMachineEnvs.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineEnvsRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineEnvsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineEnvs", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineEnvsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPMachineInitServices(self, request):
+        r"""主机资产指纹-启动服务列表
+
+        :param request: Request instance for DescribeCWPMachineInitServices.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineInitServicesRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineInitServicesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineInitServices", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineInitServicesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPMachineJars(self, request):
+        r"""主机资产指纹-Jar包列表
+
+        :param request: Request instance for DescribeCWPMachineJars.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineJarsRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineJarsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineJars", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineJarsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeCWPMachineOsList(self, request):
         r"""查询可筛选操作系统列表.
 
@@ -5949,6 +6087,259 @@ class CsipClient(AbstractClient):
             body = self.call("DescribeCWPMachineOsList", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeCWPMachineOsListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPMachinePlanTasks(self, request):
+        r"""主机资产指纹-计划任务列表
+
+        :param request: Request instance for DescribeCWPMachinePlanTasks.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachinePlanTasksRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachinePlanTasksResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachinePlanTasks", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachinePlanTasksResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPMachinePorts(self, request):
+        r"""主机资产指纹-端口
+
+        :param request: Request instance for DescribeCWPMachinePorts.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachinePortsRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachinePortsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachinePorts", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachinePortsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPMachineProcess(self, request):
+        r"""主机资产指纹-进程列表
+
+        :param request: Request instance for DescribeCWPMachineProcess.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineProcessRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineProcessResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineProcess", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineProcessResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPMachineSystemPkgs(self, request):
+        r"""主机资产指纹-系统安装包列表
+
+        :param request: Request instance for DescribeCWPMachineSystemPkgs.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineSystemPkgsRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineSystemPkgsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineSystemPkgs", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineSystemPkgsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPMachineSystems(self, request):
+        r"""主机资产指纹-资源监控列表
+
+        :param request: Request instance for DescribeCWPMachineSystems.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineSystemsRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineSystemsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineSystems", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineSystemsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPMachineUsers(self, request):
+        r"""主机列表
+
+        :param request: Request instance for DescribeCWPMachineUsers.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineUsersRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineUsersResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineUsers", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineUsersResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPMachineVersionStatistics(self, request):
+        r"""统计主机防护版本数量
+
+        :param request: Request instance for DescribeCWPMachineVersionStatistics.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineVersionStatisticsRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineVersionStatisticsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineVersionStatistics", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineVersionStatisticsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPMachineWebApps(self, request):
+        r"""主机资产指纹-Web应用列表
+
+        :param request: Request instance for DescribeCWPMachineWebApps.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineWebAppsRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineWebAppsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineWebApps", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineWebAppsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPMachineWebFrames(self, request):
+        r"""主机资产指纹-Web框架列表
+
+        :param request: Request instance for DescribeCWPMachineWebFrames.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineWebFramesRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineWebFramesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineWebFrames", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineWebFramesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPMachineWebLocations(self, request):
+        r"""主机资产指纹-Web站点列表
+
+        :param request: Request instance for DescribeCWPMachineWebLocations.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineWebLocationsRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineWebLocationsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineWebLocations", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineWebLocationsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCWPMachineWebServices(self, request):
+        r"""主机资产指纹-Web应用列表
+
+        :param request: Request instance for DescribeCWPMachineWebServices.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineWebServicesRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPMachineWebServicesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPMachineWebServices", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPMachineWebServicesResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -13402,6 +13793,29 @@ class CsipClient(AbstractClient):
             body = self.call("DescribeVulComponentRelateHost", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeVulComponentRelateHostResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeVulFixRecommendList(self, request):
+        r"""查询与当前待修复漏洞处于「相同资产 + 相同组件」范围内、且支持一键修复的其他漏洞，用于在用户提交修复任务前引导其合并下发，减少同一资产重复创建快照与修复任务排队。
+
+        :param request: Request instance for DescribeVulFixRecommendList.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeVulFixRecommendListRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeVulFixRecommendListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeVulFixRecommendList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeVulFixRecommendListResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

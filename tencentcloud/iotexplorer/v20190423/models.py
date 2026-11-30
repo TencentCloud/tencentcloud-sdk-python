@@ -10370,17 +10370,20 @@ class CreateTopicRuleRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _RuleName: 规则名称
+        :param _RuleName: <p>规则名称</p>
         :type RuleName: str
-        :param _TopicRulePayload: 规则内容
+        :param _TopicRulePayload: <p>规则内容</p>
         :type TopicRulePayload: :class:`tencentcloud.iotexplorer.v20190423.models.TopicRulePayload`
+        :param _InstanceId: <p>实例id</p>
+        :type InstanceId: str
         """
         self._RuleName = None
         self._TopicRulePayload = None
+        self._InstanceId = None
 
     @property
     def RuleName(self):
-        r"""规则名称
+        r"""<p>规则名称</p>
         :rtype: str
         """
         return self._RuleName
@@ -10391,7 +10394,7 @@ class CreateTopicRuleRequest(AbstractModel):
 
     @property
     def TopicRulePayload(self):
-        r"""规则内容
+        r"""<p>规则内容</p>
         :rtype: :class:`tencentcloud.iotexplorer.v20190423.models.TopicRulePayload`
         """
         return self._TopicRulePayload
@@ -10400,12 +10403,24 @@ class CreateTopicRuleRequest(AbstractModel):
     def TopicRulePayload(self, TopicRulePayload):
         self._TopicRulePayload = TopicRulePayload
 
+    @property
+    def InstanceId(self):
+        r"""<p>实例id</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
 
     def _deserialize(self, params):
         self._RuleName = params.get("RuleName")
         if params.get("TopicRulePayload") is not None:
             self._TopicRulePayload = TopicRulePayload()
             self._TopicRulePayload._deserialize(params.get("TopicRulePayload"))
+        self._InstanceId = params.get("InstanceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -29255,17 +29270,20 @@ class GetTopicRuleListRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PageNum: 请求的页数
+        :param _PageNum: <p>请求的页数</p>
         :type PageNum: int
-        :param _PageSize: 分页的大小
+        :param _PageSize: <p>分页的大小</p>
         :type PageSize: int
+        :param _InstanceId: <p>实例id</p>
+        :type InstanceId: str
         """
         self._PageNum = None
         self._PageSize = None
+        self._InstanceId = None
 
     @property
     def PageNum(self):
-        r"""请求的页数
+        r"""<p>请求的页数</p>
         :rtype: int
         """
         return self._PageNum
@@ -29276,7 +29294,7 @@ class GetTopicRuleListRequest(AbstractModel):
 
     @property
     def PageSize(self):
-        r"""分页的大小
+        r"""<p>分页的大小</p>
         :rtype: int
         """
         return self._PageSize
@@ -29285,10 +29303,22 @@ class GetTopicRuleListRequest(AbstractModel):
     def PageSize(self, PageSize):
         self._PageSize = PageSize
 
+    @property
+    def InstanceId(self):
+        r"""<p>实例id</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
 
     def _deserialize(self, params):
         self._PageNum = params.get("PageNum")
         self._PageSize = params.get("PageSize")
+        self._InstanceId = params.get("InstanceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -29306,9 +29336,9 @@ class GetTopicRuleListResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCnt: 规则总数量
+        :param _TotalCnt: <p>规则总数量</p>
         :type TotalCnt: int
-        :param _Rules: 规则列表
+        :param _Rules: <p>规则列表</p>
         :type Rules: list of TopicRuleInfo
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -29319,7 +29349,7 @@ class GetTopicRuleListResponse(AbstractModel):
 
     @property
     def TotalCnt(self):
-        r"""规则总数量
+        r"""<p>规则总数量</p>
         :rtype: int
         """
         return self._TotalCnt
@@ -29330,7 +29360,7 @@ class GetTopicRuleListResponse(AbstractModel):
 
     @property
     def Rules(self):
-        r"""规则列表
+        r"""<p>规则列表</p>
         :rtype: list of TopicRuleInfo
         """
         return self._Rules
@@ -43523,14 +43553,17 @@ class SearchTopicRuleRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _RuleName: 规则名
+        :param _RuleName: <p>规则名</p>
         :type RuleName: str
+        :param _InstanceId: <p>实例id</p>
+        :type InstanceId: str
         """
         self._RuleName = None
+        self._InstanceId = None
 
     @property
     def RuleName(self):
-        r"""规则名
+        r"""<p>规则名</p>
         :rtype: str
         """
         return self._RuleName
@@ -43539,9 +43572,21 @@ class SearchTopicRuleRequest(AbstractModel):
     def RuleName(self, RuleName):
         self._RuleName = RuleName
 
+    @property
+    def InstanceId(self):
+        r"""<p>实例id</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
 
     def _deserialize(self, params):
         self._RuleName = params.get("RuleName")
+        self._InstanceId = params.get("InstanceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -43559,9 +43604,9 @@ class SearchTopicRuleResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCnt: 搜索到的规则总数
+        :param _TotalCnt: <p>搜索到的规则总数</p>
         :type TotalCnt: int
-        :param _Rules: 规则信息列表
+        :param _Rules: <p>规则信息列表</p>
         :type Rules: list of TopicRuleInfo
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -43572,7 +43617,7 @@ class SearchTopicRuleResponse(AbstractModel):
 
     @property
     def TotalCnt(self):
-        r"""搜索到的规则总数
+        r"""<p>搜索到的规则总数</p>
         :rtype: int
         """
         return self._TotalCnt
@@ -43583,7 +43628,7 @@ class SearchTopicRuleResponse(AbstractModel):
 
     @property
     def Rules(self):
-        r"""规则信息列表
+        r"""<p>规则信息列表</p>
         :rtype: list of TopicRuleInfo
         """
         return self._Rules
@@ -49545,26 +49590,29 @@ class TopicRule(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _RuleName: 规则名称。
+        :param _RuleName: <p>规则名称。</p>
         :type RuleName: str
-        :param _Sql: 规则的SQL语句，如： SELECT * FROM 'pid/dname/event'，然后对其进行base64编码，得：U0VMRUNUICogRlJPTSAncGlkL2RuYW1lL2V2ZW50Jw==
+        :param _Sql: <p>规则的SQL语句，如： SELECT * FROM &#39;pid/dname/event&#39;，然后对其进行base64编码，得：U0VMRUNUICogRlJPTSAncGlkL2RuYW1lL2V2ZW50Jw==</p>
         :type Sql: str
-        :param _Description: 规则描述。
+        :param _Description: <p>规则描述。</p>
         :type Description: str
-        :param _Actions: 行为的JSON字符串。
+        :param _Actions: <p>行为的JSON字符串。</p>
         :type Actions: str
-        :param _RuleDisabled: 是否禁用规则
+        :param _RuleDisabled: <p>是否禁用规则</p>
         :type RuleDisabled: bool
+        :param _InstanceId: <p>实例id</p>
+        :type InstanceId: str
         """
         self._RuleName = None
         self._Sql = None
         self._Description = None
         self._Actions = None
         self._RuleDisabled = None
+        self._InstanceId = None
 
     @property
     def RuleName(self):
-        r"""规则名称。
+        r"""<p>规则名称。</p>
         :rtype: str
         """
         return self._RuleName
@@ -49575,7 +49623,7 @@ class TopicRule(AbstractModel):
 
     @property
     def Sql(self):
-        r"""规则的SQL语句，如： SELECT * FROM 'pid/dname/event'，然后对其进行base64编码，得：U0VMRUNUICogRlJPTSAncGlkL2RuYW1lL2V2ZW50Jw==
+        r"""<p>规则的SQL语句，如： SELECT * FROM &#39;pid/dname/event&#39;，然后对其进行base64编码，得：U0VMRUNUICogRlJPTSAncGlkL2RuYW1lL2V2ZW50Jw==</p>
         :rtype: str
         """
         return self._Sql
@@ -49586,7 +49634,7 @@ class TopicRule(AbstractModel):
 
     @property
     def Description(self):
-        r"""规则描述。
+        r"""<p>规则描述。</p>
         :rtype: str
         """
         return self._Description
@@ -49597,7 +49645,7 @@ class TopicRule(AbstractModel):
 
     @property
     def Actions(self):
-        r"""行为的JSON字符串。
+        r"""<p>行为的JSON字符串。</p>
         :rtype: str
         """
         return self._Actions
@@ -49608,7 +49656,7 @@ class TopicRule(AbstractModel):
 
     @property
     def RuleDisabled(self):
-        r"""是否禁用规则
+        r"""<p>是否禁用规则</p>
         :rtype: bool
         """
         return self._RuleDisabled
@@ -49617,6 +49665,17 @@ class TopicRule(AbstractModel):
     def RuleDisabled(self, RuleDisabled):
         self._RuleDisabled = RuleDisabled
 
+    @property
+    def InstanceId(self):
+        r"""<p>实例id</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
 
     def _deserialize(self, params):
         self._RuleName = params.get("RuleName")
@@ -49624,6 +49683,7 @@ class TopicRule(AbstractModel):
         self._Description = params.get("Description")
         self._Actions = params.get("Actions")
         self._RuleDisabled = params.get("RuleDisabled")
+        self._InstanceId = params.get("InstanceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -49641,23 +49701,26 @@ class TopicRuleInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _RuleName: 规则名称
+        :param _RuleName: <p>规则名称</p>
         :type RuleName: str
-        :param _Description: 规则描述
+        :param _Description: <p>规则描述</p>
         :type Description: str
-        :param _CreatedAt: 创建时间
+        :param _CreatedAt: <p>创建时间</p>
         :type CreatedAt: int
-        :param _RuleDisabled: 规则是否禁用
+        :param _RuleDisabled: <p>规则是否禁用</p>
         :type RuleDisabled: bool
+        :param _InstanceId: <p>实例id</p>
+        :type InstanceId: str
         """
         self._RuleName = None
         self._Description = None
         self._CreatedAt = None
         self._RuleDisabled = None
+        self._InstanceId = None
 
     @property
     def RuleName(self):
-        r"""规则名称
+        r"""<p>规则名称</p>
         :rtype: str
         """
         return self._RuleName
@@ -49668,7 +49731,7 @@ class TopicRuleInfo(AbstractModel):
 
     @property
     def Description(self):
-        r"""规则描述
+        r"""<p>规则描述</p>
         :rtype: str
         """
         return self._Description
@@ -49679,7 +49742,7 @@ class TopicRuleInfo(AbstractModel):
 
     @property
     def CreatedAt(self):
-        r"""创建时间
+        r"""<p>创建时间</p>
         :rtype: int
         """
         return self._CreatedAt
@@ -49690,7 +49753,7 @@ class TopicRuleInfo(AbstractModel):
 
     @property
     def RuleDisabled(self):
-        r"""规则是否禁用
+        r"""<p>规则是否禁用</p>
         :rtype: bool
         """
         return self._RuleDisabled
@@ -49699,12 +49762,24 @@ class TopicRuleInfo(AbstractModel):
     def RuleDisabled(self, RuleDisabled):
         self._RuleDisabled = RuleDisabled
 
+    @property
+    def InstanceId(self):
+        r"""<p>实例id</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
 
     def _deserialize(self, params):
         self._RuleName = params.get("RuleName")
         self._Description = params.get("Description")
         self._CreatedAt = params.get("CreatedAt")
         self._RuleDisabled = params.get("RuleDisabled")
+        self._InstanceId = params.get("InstanceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

@@ -421,6 +421,31 @@ class TokenhubClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeModelCapabilityList(self, request):
+        r"""查询模型能力列表。
+
+        支持查询所有能力或指定模型的能力列表，支持分页。
+
+        :param request: Request instance for DescribeModelCapabilityList.
+        :type request: :class:`tencentcloud.tokenhub.v20260322.models.DescribeModelCapabilityListRequest`
+        :rtype: :class:`tencentcloud.tokenhub.v20260322.models.DescribeModelCapabilityListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeModelCapabilityList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeModelCapabilityListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeModelEndpointList(self, request):
         r"""查询模型接入点列表。
 

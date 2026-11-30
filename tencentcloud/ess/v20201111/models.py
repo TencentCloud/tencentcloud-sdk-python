@@ -9580,7 +9580,7 @@ class CreateFileConvertTaskResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TaskId: <p>接口返回的文件转换任务Id，可以调用接口<a href="https://qian.tencent.com/developers/companyApis/templatesAndFiles/GetTaskResultApi" target="_blank">查询转换任务状态</a>获取转换任务的状态和转换后的文件资源Id。</p>
+        :param _TaskId: <p>接口返回的文件转换任务Id，可以调用接口<a href="https://qian.tencent.com/developers/companyApis/templatesAndFiles/DescribeFileConvertTask" target="_blank">查询转换任务状态</a>，获取转换任务的状态和转换后的文件资源Id。</p>
         :type TaskId: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -9590,7 +9590,7 @@ class CreateFileConvertTaskResponse(AbstractModel):
 
     @property
     def TaskId(self):
-        r"""<p>接口返回的文件转换任务Id，可以调用接口<a href="https://qian.tencent.com/developers/companyApis/templatesAndFiles/GetTaskResultApi" target="_blank">查询转换任务状态</a>获取转换任务的状态和转换后的文件资源Id。</p>
+        r"""<p>接口返回的文件转换任务Id，可以调用接口<a href="https://qian.tencent.com/developers/companyApis/templatesAndFiles/DescribeFileConvertTask" target="_blank">查询转换任务状态</a>，获取转换任务的状态和转换后的文件资源Id。</p>
         :rtype: str
         """
         return self._TaskId
@@ -43150,13 +43150,11 @@ class RemindFlowRecords(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CanRemind: 合同流程是否可以催办：
-true - 可以，false - 不可以。
-若无法催办，将返回RemindMessage以解释原因。
+        :param _CanRemind: <p>合同流程是否可以催办：<br>true - 可以，false - 不可以。<br>若无法催办，将返回RemindMessage以解释原因。</p>
         :type CanRemind: bool
-        :param _FlowId: 合同流程ID，为32位字符串。
+        :param _FlowId: <p>合同流程ID，为32位字符串。</p>
         :type FlowId: str
-        :param _RemindMessage: 在合同流程无法催办的情况下，系统将返回RemindMessage以阐述原因。
+        :param _RemindMessage: <p>在合同流程无法催办的情况下，系统将返回RemindMessage以阐述原因。</p>
         :type RemindMessage: str
         """
         self._CanRemind = None
@@ -43165,9 +43163,7 @@ true - 可以，false - 不可以。
 
     @property
     def CanRemind(self):
-        r"""合同流程是否可以催办：
-true - 可以，false - 不可以。
-若无法催办，将返回RemindMessage以解释原因。
+        r"""<p>合同流程是否可以催办：<br>true - 可以，false - 不可以。<br>若无法催办，将返回RemindMessage以解释原因。</p>
         :rtype: bool
         """
         return self._CanRemind
@@ -43178,7 +43174,7 @@ true - 可以，false - 不可以。
 
     @property
     def FlowId(self):
-        r"""合同流程ID，为32位字符串。
+        r"""<p>合同流程ID，为32位字符串。</p>
         :rtype: str
         """
         return self._FlowId
@@ -43189,7 +43185,7 @@ true - 可以，false - 不可以。
 
     @property
     def RemindMessage(self):
-        r"""在合同流程无法催办的情况下，系统将返回RemindMessage以阐述原因。
+        r"""<p>在合同流程无法催办的情况下，系统将返回RemindMessage以阐述原因。</p>
         :rtype: str
         """
         return self._RemindMessage

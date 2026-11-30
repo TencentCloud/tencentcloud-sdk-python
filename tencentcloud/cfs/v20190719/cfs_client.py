@@ -49,6 +49,29 @@ class CfsClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def BindAccessCert(self, request):
+        r"""绑定访问凭证
+
+        :param request: Request instance for BindAccessCert.
+        :type request: :class:`tencentcloud.cfs.v20190719.models.BindAccessCertRequest`
+        :rtype: :class:`tencentcloud.cfs.v20190719.models.BindAccessCertResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("BindAccessCert", params, headers=headers)
+            response = json.loads(body)
+            model = models.BindAccessCertResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def BindAutoSnapshotPolicy(self, request):
         r"""文件系统绑定快照策略，可以同时绑定多个fs，一个fs 只能跟一个策略绑定
 
@@ -371,6 +394,29 @@ class CfsClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DeleteAccessCert(self, request):
+        r"""删除访问凭证
+
+        :param request: Request instance for DeleteAccessCert.
+        :type request: :class:`tencentcloud.cfs.v20190719.models.DeleteAccessCertRequest`
+        :rtype: :class:`tencentcloud.cfs.v20190719.models.DeleteAccessCertResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteAccessCert", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteAccessCertResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DeleteAutoDeletePolicy(self, request):
         r"""删除指定自动删除策略
 
@@ -617,6 +663,29 @@ class CfsClient(AbstractClient):
             body = self.call("DeleteUserQuota", params, headers=headers)
             response = json.loads(body)
             model = models.DeleteUserQuotaResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeAccessCerts(self, request):
+        r"""查询访问凭证列表
+
+        :param request: Request instance for DescribeAccessCerts.
+        :type request: :class:`tencentcloud.cfs.v20190719.models.DescribeAccessCertsRequest`
+        :rtype: :class:`tencentcloud.cfs.v20190719.models.DescribeAccessCertsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeAccessCerts", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeAccessCertsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -1112,6 +1181,29 @@ class CfsClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DownloadAccessCert(self, request):
+        r"""下载访问凭证
+
+        :param request: Request instance for DownloadAccessCert.
+        :type request: :class:`tencentcloud.cfs.v20190719.models.DownloadAccessCertRequest`
+        :rtype: :class:`tencentcloud.cfs.v20190719.models.DownloadAccessCertResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DownloadAccessCert", params, headers=headers)
+            response = json.loads(body)
+            model = models.DownloadAccessCertResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyAutoDeletePolicy(self, request):
         r"""修改自动删除策略名称或清理路径
 
@@ -1390,6 +1482,29 @@ class CfsClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def UnbindAccessCert(self, request):
+        r"""解绑访问凭证
+
+        :param request: Request instance for UnbindAccessCert.
+        :type request: :class:`tencentcloud.cfs.v20190719.models.UnbindAccessCertRequest`
+        :rtype: :class:`tencentcloud.cfs.v20190719.models.UnbindAccessCertResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("UnbindAccessCert", params, headers=headers)
+            response = json.loads(body)
+            model = models.UnbindAccessCertResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def UnbindAutoSnapshotPolicy(self, request):
         r"""解除文件系统绑定的快照策略
 
@@ -1404,6 +1519,29 @@ class CfsClient(AbstractClient):
             body = self.call("UnbindAutoSnapshotPolicy", params, headers=headers)
             response = json.loads(body)
             model = models.UnbindAutoSnapshotPolicyResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def UpdateAccessCert(self, request):
+        r"""更新访问凭证描述信息
+
+        :param request: Request instance for UpdateAccessCert.
+        :type request: :class:`tencentcloud.cfs.v20190719.models.UpdateAccessCertRequest`
+        :rtype: :class:`tencentcloud.cfs.v20190719.models.UpdateAccessCertResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("UpdateAccessCert", params, headers=headers)
+            response = json.loads(body)
+            model = models.UpdateAccessCertResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

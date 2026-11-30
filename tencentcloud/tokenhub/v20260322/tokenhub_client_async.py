@@ -340,6 +340,26 @@ class TokenhubClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeModelCapabilityList(
+            self,
+            request: models.DescribeModelCapabilityListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeModelCapabilityListResponse:
+        """
+        查询模型能力列表。
+
+        支持查询所有能力或指定模型的能力列表，支持分页。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeModelCapabilityList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeModelCapabilityListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeModelEndpointList(
             self,
             request: models.DescribeModelEndpointListRequest,

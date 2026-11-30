@@ -13243,6 +13243,8 @@ class DisplayApiSec(AbstractModel):
         :type IsRiskAPI: bool
         :param _AggregationCount: <p>聚合视角下该组真实子项总数；非聚合视角为 0</p>
         :type AggregationCount: int
+        :param _LastCheckTime: <p>最近复测时间</p>
+        :type LastCheckTime: str
         """
         self._Id = None
         self._DisplayToolCommon = None
@@ -13256,6 +13258,7 @@ class DisplayApiSec(AbstractModel):
         self._Response = None
         self._IsRiskAPI = None
         self._AggregationCount = None
+        self._LastCheckTime = None
 
     @property
     def Id(self):
@@ -13389,6 +13392,17 @@ class DisplayApiSec(AbstractModel):
     def AggregationCount(self, AggregationCount):
         self._AggregationCount = AggregationCount
 
+    @property
+    def LastCheckTime(self):
+        r"""<p>最近复测时间</p>
+        :rtype: str
+        """
+        return self._LastCheckTime
+
+    @LastCheckTime.setter
+    def LastCheckTime(self, LastCheckTime):
+        self._LastCheckTime = LastCheckTime
+
 
     def _deserialize(self, params):
         self._Id = params.get("Id")
@@ -13405,6 +13419,7 @@ class DisplayApiSec(AbstractModel):
         self._Response = params.get("Response")
         self._IsRiskAPI = params.get("IsRiskAPI")
         self._AggregationCount = params.get("AggregationCount")
+        self._LastCheckTime = params.get("LastCheckTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

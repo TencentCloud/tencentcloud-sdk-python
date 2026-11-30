@@ -18540,6 +18540,10 @@ class DescribeUpperModelsRequest(AbstractModel):
         :type ServiceProviderId: str
         :param _CMRPrivateNetworkTunnelId: <p>    CMR 私网管道ID </p>
         :type CMRPrivateNetworkTunnelId: str
+        :param _ConnectionType: <p>连接方式。可选值：Public（沿用原有接入方式）、IntranetAccess（内网接入 / Intranet Access）。内网接入当前仅适用于TokenHub按量服务，不支持Token Plan。内网地址及文本请求路径由平台确定，不传ApiBase、HostHeader、VerifySSL或私网管道参数。</p><p>通过ServiceProviderId读取已有接入时，不传则使用已保存的连接方式，显式传入必须与实例一致；其他情况不传默认Public。创建前查询内网模型时，须提供ModelProvider=tokenhub、ModelProtocol=tokenhub、ApiKey及IntranetSite。服务端根据IntranetSite选择的站点与地域确定目标，目录路径固定，无需提供ModelPath。</p>
+        :type ConnectionType: str
+        :param _IntranetSite: <p>内网接入站点，标识用户选择的账号站点及地域，取值与CreateModel的IntranetSite一致。仅ConnectionType=IntranetAccess时有效；Public时不允许传入。</p><p>支持中英文输入，取值须与下列文案之一完全一致（英文 / 中文等价）：</p><ul><li>Mainland Account (Guangzhou) - Pay-as-you-go / 国内站（广州）· 按量计费：国内站账号，广州地域</li><li>Mainland Account (Singapore) - Pay-as-you-go / 国内站（新加坡）· 按量计费：国内站账号，新加坡地域</li><li>International Account (Guangzhou) - Pay-as-you-go / 国际站（广州）· 按量计费：国际站账号，广州地域</li><li>International Account (Singapore) - Pay-as-you-go / 国际站（新加坡）· 按量计费：国际站账号，新加坡地域</li></ul><p>创建前测试/查询内网时必填，服务端按该站点地域确定内网目标，不再按主账号站点及公共参数Region推断，以保证测试目标与CreateModel最终创建的目标一致。通过ServiceProviderId读取已有内网接入时可不传，使用实例已保存的站点；显式传入必须与实例一致。取值不在上述范围内或该站点地域未配置内网目标时返回InvalidParameter。</p>
+        :type IntranetSite: str
         """
         self._AccessType = None
         self._ApiBase = None
@@ -18551,6 +18555,8 @@ class DescribeUpperModelsRequest(AbstractModel):
         self._ModelProvider = None
         self._ServiceProviderId = None
         self._CMRPrivateNetworkTunnelId = None
+        self._ConnectionType = None
+        self._IntranetSite = None
 
     @property
     def AccessType(self):
@@ -18662,6 +18668,28 @@ class DescribeUpperModelsRequest(AbstractModel):
     def CMRPrivateNetworkTunnelId(self, CMRPrivateNetworkTunnelId):
         self._CMRPrivateNetworkTunnelId = CMRPrivateNetworkTunnelId
 
+    @property
+    def ConnectionType(self):
+        r"""<p>连接方式。可选值：Public（沿用原有接入方式）、IntranetAccess（内网接入 / Intranet Access）。内网接入当前仅适用于TokenHub按量服务，不支持Token Plan。内网地址及文本请求路径由平台确定，不传ApiBase、HostHeader、VerifySSL或私网管道参数。</p><p>通过ServiceProviderId读取已有接入时，不传则使用已保存的连接方式，显式传入必须与实例一致；其他情况不传默认Public。创建前查询内网模型时，须提供ModelProvider=tokenhub、ModelProtocol=tokenhub、ApiKey及IntranetSite。服务端根据IntranetSite选择的站点与地域确定目标，目录路径固定，无需提供ModelPath。</p>
+        :rtype: str
+        """
+        return self._ConnectionType
+
+    @ConnectionType.setter
+    def ConnectionType(self, ConnectionType):
+        self._ConnectionType = ConnectionType
+
+    @property
+    def IntranetSite(self):
+        r"""<p>内网接入站点，标识用户选择的账号站点及地域，取值与CreateModel的IntranetSite一致。仅ConnectionType=IntranetAccess时有效；Public时不允许传入。</p><p>支持中英文输入，取值须与下列文案之一完全一致（英文 / 中文等价）：</p><ul><li>Mainland Account (Guangzhou) - Pay-as-you-go / 国内站（广州）· 按量计费：国内站账号，广州地域</li><li>Mainland Account (Singapore) - Pay-as-you-go / 国内站（新加坡）· 按量计费：国内站账号，新加坡地域</li><li>International Account (Guangzhou) - Pay-as-you-go / 国际站（广州）· 按量计费：国际站账号，广州地域</li><li>International Account (Singapore) - Pay-as-you-go / 国际站（新加坡）· 按量计费：国际站账号，新加坡地域</li></ul><p>创建前测试/查询内网时必填，服务端按该站点地域确定内网目标，不再按主账号站点及公共参数Region推断，以保证测试目标与CreateModel最终创建的目标一致。通过ServiceProviderId读取已有内网接入时可不传，使用实例已保存的站点；显式传入必须与实例一致。取值不在上述范围内或该站点地域未配置内网目标时返回InvalidParameter。</p>
+        :rtype: str
+        """
+        return self._IntranetSite
+
+    @IntranetSite.setter
+    def IntranetSite(self, IntranetSite):
+        self._IntranetSite = IntranetSite
+
 
     def _deserialize(self, params):
         self._AccessType = params.get("AccessType")
@@ -18674,6 +18702,8 @@ class DescribeUpperModelsRequest(AbstractModel):
         self._ModelProvider = params.get("ModelProvider")
         self._ServiceProviderId = params.get("ServiceProviderId")
         self._CMRPrivateNetworkTunnelId = params.get("CMRPrivateNetworkTunnelId")
+        self._ConnectionType = params.get("ConnectionType")
+        self._IntranetSite = params.get("IntranetSite")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -26054,6 +26084,11 @@ class ModelKeyInfoItem(AbstractModel):
         :param _EndpointPath: <p>请求后缀</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type EndpointPath: str
+        :param _ConnectionType: <p>连接方式。Public表示沿用原有接入方式；IntranetAccess表示内网接入（Intranet Access）。用于实例列表展示及连接方式回显，存量接入返回Public。该字段与AccessType分别表示连接方式和接入类型。</p>
+        :type ConnectionType: str
+        :param _IntranetSite: <p>内网接入站点，即CreateModel时选择的IntranetSite。仅ConnectionType=IntranetAccess时返回；Public接入及未保存站点的存量内网接入返回空。</p><p>按公共参数Language返回对应语言文案：zh-CN返回中文（如 国内站（广州）· 按量计费），其他返回英文（如 Mainland Account (Guangzhou) - Pay-as-you-go）。返回值可直接作为TestServiceProviderConnection / DescribeUpperModels 的IntranetSite入参。</p><ul><li>Mainland Account (Guangzhou) - Pay-as-you-go / 国内站（广州）· 按量计费：国内站账号，广州地域</li><li>Mainland Account (Singapore) - Pay-as-you-go / 国内站（新加坡）· 按量计费：国内站账号，新加坡地域</li><li>International Account (Guangzhou) - Pay-as-you-go / 国际站（广州）· 按量计费：国际站账号，广州地域</li><li>International Account (Singapore) - Pay-as-you-go / 国际站（新加坡）· 按量计费：国际站账号，新加坡地域</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type IntranetSite: str
         """
         self._AccessType = None
         self._ApiBase = None
@@ -26079,6 +26114,8 @@ class ModelKeyInfoItem(AbstractModel):
         self._HealthCheckConfigs = None
         self._Capability = None
         self._EndpointPath = None
+        self._ConnectionType = None
+        self._IntranetSite = None
 
     @property
     def AccessType(self):
@@ -26355,6 +26392,29 @@ class ModelKeyInfoItem(AbstractModel):
     def EndpointPath(self, EndpointPath):
         self._EndpointPath = EndpointPath
 
+    @property
+    def ConnectionType(self):
+        r"""<p>连接方式。Public表示沿用原有接入方式；IntranetAccess表示内网接入（Intranet Access）。用于实例列表展示及连接方式回显，存量接入返回Public。该字段与AccessType分别表示连接方式和接入类型。</p>
+        :rtype: str
+        """
+        return self._ConnectionType
+
+    @ConnectionType.setter
+    def ConnectionType(self, ConnectionType):
+        self._ConnectionType = ConnectionType
+
+    @property
+    def IntranetSite(self):
+        r"""<p>内网接入站点，即CreateModel时选择的IntranetSite。仅ConnectionType=IntranetAccess时返回；Public接入及未保存站点的存量内网接入返回空。</p><p>按公共参数Language返回对应语言文案：zh-CN返回中文（如 国内站（广州）· 按量计费），其他返回英文（如 Mainland Account (Guangzhou) - Pay-as-you-go）。返回值可直接作为TestServiceProviderConnection / DescribeUpperModels 的IntranetSite入参。</p><ul><li>Mainland Account (Guangzhou) - Pay-as-you-go / 国内站（广州）· 按量计费：国内站账号，广州地域</li><li>Mainland Account (Singapore) - Pay-as-you-go / 国内站（新加坡）· 按量计费：国内站账号，新加坡地域</li><li>International Account (Guangzhou) - Pay-as-you-go / 国际站（广州）· 按量计费：国际站账号，广州地域</li><li>International Account (Singapore) - Pay-as-you-go / 国际站（新加坡）· 按量计费：国际站账号，新加坡地域</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._IntranetSite
+
+    @IntranetSite.setter
+    def IntranetSite(self, IntranetSite):
+        self._IntranetSite = IntranetSite
+
 
     def _deserialize(self, params):
         self._AccessType = params.get("AccessType")
@@ -26408,6 +26468,8 @@ class ModelKeyInfoItem(AbstractModel):
                 self._HealthCheckConfigs.append(obj)
         self._Capability = params.get("Capability")
         self._EndpointPath = params.get("EndpointPath")
+        self._ConnectionType = params.get("ConnectionType")
+        self._IntranetSite = params.get("IntranetSite")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -39822,18 +39884,22 @@ class TestModelInputModalitiesRequest(AbstractModel):
         :type ModelProtocol: str
         :param _ModelProvider: <p>模型的厂商</p>
         :type ModelProvider: str
-        :param _ApiBase: <p>自定义ApiBase，当ProviderKey传入且AccessType且PrivateCustom/PublicCustom时必填</p>
+        :param _ApiBase: <p>自定义ApiBase，当ProviderKey传入且AccessType且PrivateCustom/PublicCustom时必填</p><p>ConnectionType为IntranetAccess时省略，由平台确定内网地址，传入将被拒绝。</p>
         :type ApiBase: str
-        :param _HostHeader: <p>请求携带的Host头部，当AccessType为PrivateCustom时生效</p>
+        :param _HostHeader: <p>请求携带的Host头部，当AccessType为PrivateCustom时生效</p><p>ConnectionType为IntranetAccess时省略，传入将被拒绝。</p>
         :type HostHeader: str
         :param _ServiceProviderId: <p>BYOK实例ID，当AccessType为PrivateCustom时生效，ProviderKey传入时必填</p>
         :type ServiceProviderId: str
-        :param _VerifySSL: <p>是否校验服务提供商的SSL证书</p><p>PublicBYOK时为True且禁止传入；若传入VerifySSL，则优先同步入参逻辑；若传入了ServiceProviderId则同步已创建的Byok实例该Model的逻辑；否则PublicCustom模式下为True，PrivateCustom模式下为False。</p>
+        :param _VerifySSL: <p>是否校验服务提供商的SSL证书</p><p>PublicBYOK时为True且禁止传入；若传入VerifySSL，则优先同步入参逻辑；若传入了ServiceProviderId则同步已创建的Byok实例该Model的逻辑；否则PublicCustom模式下为True，PrivateCustom模式下为False。</p><p>ConnectionType为IntranetAccess时省略，传入将被拒绝。</p>
         :type VerifySSL: bool
         :param _HealthCheckProtocol: <p>健康检查协议</p><p>枚举值：</p><ul><li>chat： 表示/chat/completion协议</li><li>messages： 表示/v1/messages协议</li><li>responses： 表示/responses协议</li></ul>
         :type HealthCheckProtocol: str
-        :param _CMRPrivateNetworkTunnelId: <p>CMR私网管道ID</p>
+        :param _CMRPrivateNetworkTunnelId: <p>CMR私网管道ID</p><p>ConnectionType为IntranetAccess时省略，传入将被拒绝。</p>
         :type CMRPrivateNetworkTunnelId: str
+        :param _ConnectionType: <p>连接方式。可选值：Public（沿用原有接入方式）、IntranetAccess（内网接入 / Intranet Access）。内网接入当前仅适用于TokenHub按量服务的生文模型，不支持Token Plan。内网地址及请求路径由平台确定，不传ApiBase、HostHeader、VerifySSL或私网管道参数。</p><p>通过ProviderKeyId或ServiceProviderId读取已有接入时，不传则使用已保存的连接方式，显式传入必须与实例一致；其他情况不传默认Public。创建前内网探测须提供AccessType=PublicCustom、ModelProvider=tokenhub、ModelProtocol（如tokenhub-chat）、ProviderKey、Model及IntranetSite。</p><p>内网接入的探测协议取实例协议，显式传入的HealthCheckProtocol必须一致。内网接入的探测结果仅随本次响应返回，不更新模型已记录的多模态能力。</p>
+        :type ConnectionType: str
+        :param _IntranetSite: <p>内网接入站点，标识用户选择的账号站点及地域，取值与CreateModel的IntranetSite一致。仅ConnectionType=IntranetAccess时有效；Public时不允许传入。</p><p>支持中英文输入，取值须与下列文案之一完全一致（英文 / 中文等价）：</p><ul><li>Mainland Account (Guangzhou) - Pay-as-you-go / 国内站（广州）· 按量计费：国内站账号，广州地域</li><li>Mainland Account (Singapore) - Pay-as-you-go / 国内站（新加坡）· 按量计费：国内站账号，新加坡地域</li><li>International Account (Guangzhou) - Pay-as-you-go / 国际站（广州）· 按量计费：国际站账号，广州地域</li><li>International Account (Singapore) - Pay-as-you-go / 国际站（新加坡）· 按量计费：国际站账号，新加坡地域</li></ul><p>创建前测试/查询内网时必填，服务端按该站点地域确定内网目标，不再按主账号站点及公共参数Region推断，以保证测试目标与CreateModel最终创建的目标一致。通过ProviderKeyId或ServiceProviderId读取已有内网接入时可不传，使用实例已保存的站点；显式传入必须与实例一致。取值不在上述范围内或该站点地域未配置内网目标时返回InvalidParameter。</p>
+        :type IntranetSite: str
         """
         self._Model = None
         self._ProviderKey = None
@@ -39847,6 +39913,8 @@ class TestModelInputModalitiesRequest(AbstractModel):
         self._VerifySSL = None
         self._HealthCheckProtocol = None
         self._CMRPrivateNetworkTunnelId = None
+        self._ConnectionType = None
+        self._IntranetSite = None
 
     @property
     def Model(self):
@@ -39916,7 +39984,7 @@ class TestModelInputModalitiesRequest(AbstractModel):
 
     @property
     def ApiBase(self):
-        r"""<p>自定义ApiBase，当ProviderKey传入且AccessType且PrivateCustom/PublicCustom时必填</p>
+        r"""<p>自定义ApiBase，当ProviderKey传入且AccessType且PrivateCustom/PublicCustom时必填</p><p>ConnectionType为IntranetAccess时省略，由平台确定内网地址，传入将被拒绝。</p>
         :rtype: str
         """
         return self._ApiBase
@@ -39927,7 +39995,7 @@ class TestModelInputModalitiesRequest(AbstractModel):
 
     @property
     def HostHeader(self):
-        r"""<p>请求携带的Host头部，当AccessType为PrivateCustom时生效</p>
+        r"""<p>请求携带的Host头部，当AccessType为PrivateCustom时生效</p><p>ConnectionType为IntranetAccess时省略，传入将被拒绝。</p>
         :rtype: str
         """
         return self._HostHeader
@@ -39949,7 +40017,7 @@ class TestModelInputModalitiesRequest(AbstractModel):
 
     @property
     def VerifySSL(self):
-        r"""<p>是否校验服务提供商的SSL证书</p><p>PublicBYOK时为True且禁止传入；若传入VerifySSL，则优先同步入参逻辑；若传入了ServiceProviderId则同步已创建的Byok实例该Model的逻辑；否则PublicCustom模式下为True，PrivateCustom模式下为False。</p>
+        r"""<p>是否校验服务提供商的SSL证书</p><p>PublicBYOK时为True且禁止传入；若传入VerifySSL，则优先同步入参逻辑；若传入了ServiceProviderId则同步已创建的Byok实例该Model的逻辑；否则PublicCustom模式下为True，PrivateCustom模式下为False。</p><p>ConnectionType为IntranetAccess时省略，传入将被拒绝。</p>
         :rtype: bool
         """
         return self._VerifySSL
@@ -39971,7 +40039,7 @@ class TestModelInputModalitiesRequest(AbstractModel):
 
     @property
     def CMRPrivateNetworkTunnelId(self):
-        r"""<p>CMR私网管道ID</p>
+        r"""<p>CMR私网管道ID</p><p>ConnectionType为IntranetAccess时省略，传入将被拒绝。</p>
         :rtype: str
         """
         return self._CMRPrivateNetworkTunnelId
@@ -39979,6 +40047,28 @@ class TestModelInputModalitiesRequest(AbstractModel):
     @CMRPrivateNetworkTunnelId.setter
     def CMRPrivateNetworkTunnelId(self, CMRPrivateNetworkTunnelId):
         self._CMRPrivateNetworkTunnelId = CMRPrivateNetworkTunnelId
+
+    @property
+    def ConnectionType(self):
+        r"""<p>连接方式。可选值：Public（沿用原有接入方式）、IntranetAccess（内网接入 / Intranet Access）。内网接入当前仅适用于TokenHub按量服务的生文模型，不支持Token Plan。内网地址及请求路径由平台确定，不传ApiBase、HostHeader、VerifySSL或私网管道参数。</p><p>通过ProviderKeyId或ServiceProviderId读取已有接入时，不传则使用已保存的连接方式，显式传入必须与实例一致；其他情况不传默认Public。创建前内网探测须提供AccessType=PublicCustom、ModelProvider=tokenhub、ModelProtocol（如tokenhub-chat）、ProviderKey、Model及IntranetSite。</p><p>内网接入的探测协议取实例协议，显式传入的HealthCheckProtocol必须一致。内网接入的探测结果仅随本次响应返回，不更新模型已记录的多模态能力。</p>
+        :rtype: str
+        """
+        return self._ConnectionType
+
+    @ConnectionType.setter
+    def ConnectionType(self, ConnectionType):
+        self._ConnectionType = ConnectionType
+
+    @property
+    def IntranetSite(self):
+        r"""<p>内网接入站点，标识用户选择的账号站点及地域，取值与CreateModel的IntranetSite一致。仅ConnectionType=IntranetAccess时有效；Public时不允许传入。</p><p>支持中英文输入，取值须与下列文案之一完全一致（英文 / 中文等价）：</p><ul><li>Mainland Account (Guangzhou) - Pay-as-you-go / 国内站（广州）· 按量计费：国内站账号，广州地域</li><li>Mainland Account (Singapore) - Pay-as-you-go / 国内站（新加坡）· 按量计费：国内站账号，新加坡地域</li><li>International Account (Guangzhou) - Pay-as-you-go / 国际站（广州）· 按量计费：国际站账号，广州地域</li><li>International Account (Singapore) - Pay-as-you-go / 国际站（新加坡）· 按量计费：国际站账号，新加坡地域</li></ul><p>创建前测试/查询内网时必填，服务端按该站点地域确定内网目标，不再按主账号站点及公共参数Region推断，以保证测试目标与CreateModel最终创建的目标一致。通过ProviderKeyId或ServiceProviderId读取已有内网接入时可不传，使用实例已保存的站点；显式传入必须与实例一致。取值不在上述范围内或该站点地域未配置内网目标时返回InvalidParameter。</p>
+        :rtype: str
+        """
+        return self._IntranetSite
+
+    @IntranetSite.setter
+    def IntranetSite(self, IntranetSite):
+        self._IntranetSite = IntranetSite
 
 
     def _deserialize(self, params):
@@ -39994,6 +40084,8 @@ class TestModelInputModalitiesRequest(AbstractModel):
         self._VerifySSL = params.get("VerifySSL")
         self._HealthCheckProtocol = params.get("HealthCheckProtocol")
         self._CMRPrivateNetworkTunnelId = params.get("CMRPrivateNetworkTunnelId")
+        self._ConnectionType = params.get("ConnectionType")
+        self._IntranetSite = params.get("IntranetSite")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -40101,7 +40193,7 @@ class TestServiceProviderConnectionRequest(AbstractModel):
         :type ModelProvider: str
         :param _ModelProtocol: <p>模型厂商协议，当ProviderKey存在时必传</p>
         :type ModelProtocol: str
-        :param _ApiBase: <p>BYOK类型，当AccessType为PublicCustom时生效</p>
+        :param _ApiBase: <p>BYOK类型，当AccessType为PublicCustom时生效</p><p>ConnectionType为IntranetAccess时不传，由平台确定内网地址。</p>
         :type ApiBase: str
         :param _HostHeader: <p>请求携带的Host头部，当AccessType为PrivateCustom时生效</p>
         :type HostHeader: str
@@ -40113,7 +40205,7 @@ class TestServiceProviderConnectionRequest(AbstractModel):
         :type HealthCheckProtocol: str
         :param _CMRPrivateNetworkTunnelId: <p>    CMR 私网管道ID </p>
         :type CMRPrivateNetworkTunnelId: str
-        :param _Capability: <p>对应模型的能力</p><p>枚举值：</p><ul><li>chat： 生文能力</li><li>embedding： 向量能力</li><li>rerank： 重排序能力</li><li>video： 生视频能力</li></ul>
+        :param _Capability: <p>对应模型的能力</p><p>枚举值：</p><ul><li>chat： 生文能力</li><li>embedding： 向量能力</li><li>rerank： 重排序能力</li><li>video： 生视频能力</li><li>realtime： 实时语音能力</li></ul><p>realtime 使用 ApiBase 与 EndpointPath 单端点配置，EndpointPath 必填，不支持 HealthCheckProtocol。默认采用 Model 健康检查，也可采用 Service 方式。</p>
         :type Capability: str
         :param _EndpointPath: <p>端点路径</p>
         :type EndpointPath: str
@@ -40121,6 +40213,10 @@ class TestServiceProviderConnectionRequest(AbstractModel):
         :type HealthCheckMethod: str
         :param _HealthCheckPath: <p>健康检查路径。仅HealthCheckMethod为Service时生效。</p>
         :type HealthCheckPath: str
+        :param _ConnectionType: <p>连接方式。可选值：Public（沿用原有接入方式）、IntranetAccess（内网接入 / Intranet Access）。内网接入当前仅适用于TokenHub按量服务，不支持Token Plan。内网地址及文本请求路径由平台确定，不传ApiBase、HostHeader、VerifySSL或私网管道参数。</p><p>通过ProviderKeyId读取已有接入时，不传则使用已保存的连接方式，显式传入必须与实例一致；其他情况不传默认Public。创建前内网测试须提供ModelProvider=tokenhub、ModelProtocol=tokenhub、ProviderKey、Models及IntranetSite；文本协议通过已有HealthCheckProtocol选择，无需填写EndpointPath。Service探测路径由平台确定，无需填写HealthCheckPath。</p>
+        :type ConnectionType: str
+        :param _IntranetSite: <p>内网接入站点，标识用户选择的账号站点及地域，取值与CreateModel的IntranetSite一致。仅ConnectionType=IntranetAccess时有效；Public时不允许传入。</p><p>支持中英文输入，取值须与下列文案之一完全一致（英文 / 中文等价）：</p><ul><li>Mainland Account (Guangzhou) - Pay-as-you-go / 国内站（广州）· 按量计费：国内站账号，广州地域</li><li>Mainland Account (Singapore) - Pay-as-you-go / 国内站（新加坡）· 按量计费：国内站账号，新加坡地域</li><li>International Account (Guangzhou) - Pay-as-you-go / 国际站（广州）· 按量计费：国际站账号，广州地域</li><li>International Account (Singapore) - Pay-as-you-go / 国际站（新加坡）· 按量计费：国际站账号，新加坡地域</li></ul><p>创建前测试/查询内网时必填，服务端按该站点地域确定内网目标，不再按主账号站点及公共参数Region推断，以保证测试目标与CreateModel最终创建的目标一致。通过ServiceProviderId或ProviderKeyId读取已有内网接入时可不传，使用实例已保存的站点；显式传入必须与实例一致。取值不在上述范围内或该站点地域未配置内网目标时返回InvalidParameter。</p>
+        :type IntranetSite: str
         """
         self._Models = None
         self._ProviderKey = None
@@ -40138,6 +40234,8 @@ class TestServiceProviderConnectionRequest(AbstractModel):
         self._EndpointPath = None
         self._HealthCheckMethod = None
         self._HealthCheckPath = None
+        self._ConnectionType = None
+        self._IntranetSite = None
 
     @property
     def Models(self):
@@ -40207,7 +40305,7 @@ class TestServiceProviderConnectionRequest(AbstractModel):
 
     @property
     def ApiBase(self):
-        r"""<p>BYOK类型，当AccessType为PublicCustom时生效</p>
+        r"""<p>BYOK类型，当AccessType为PublicCustom时生效</p><p>ConnectionType为IntranetAccess时不传，由平台确定内网地址。</p>
         :rtype: str
         """
         return self._ApiBase
@@ -40273,7 +40371,7 @@ class TestServiceProviderConnectionRequest(AbstractModel):
 
     @property
     def Capability(self):
-        r"""<p>对应模型的能力</p><p>枚举值：</p><ul><li>chat： 生文能力</li><li>embedding： 向量能力</li><li>rerank： 重排序能力</li><li>video： 生视频能力</li></ul>
+        r"""<p>对应模型的能力</p><p>枚举值：</p><ul><li>chat： 生文能力</li><li>embedding： 向量能力</li><li>rerank： 重排序能力</li><li>video： 生视频能力</li><li>realtime： 实时语音能力</li></ul><p>realtime 使用 ApiBase 与 EndpointPath 单端点配置，EndpointPath 必填，不支持 HealthCheckProtocol。默认采用 Model 健康检查，也可采用 Service 方式。</p>
         :rtype: str
         """
         return self._Capability
@@ -40315,6 +40413,28 @@ class TestServiceProviderConnectionRequest(AbstractModel):
     def HealthCheckPath(self, HealthCheckPath):
         self._HealthCheckPath = HealthCheckPath
 
+    @property
+    def ConnectionType(self):
+        r"""<p>连接方式。可选值：Public（沿用原有接入方式）、IntranetAccess（内网接入 / Intranet Access）。内网接入当前仅适用于TokenHub按量服务，不支持Token Plan。内网地址及文本请求路径由平台确定，不传ApiBase、HostHeader、VerifySSL或私网管道参数。</p><p>通过ProviderKeyId读取已有接入时，不传则使用已保存的连接方式，显式传入必须与实例一致；其他情况不传默认Public。创建前内网测试须提供ModelProvider=tokenhub、ModelProtocol=tokenhub、ProviderKey、Models及IntranetSite；文本协议通过已有HealthCheckProtocol选择，无需填写EndpointPath。Service探测路径由平台确定，无需填写HealthCheckPath。</p>
+        :rtype: str
+        """
+        return self._ConnectionType
+
+    @ConnectionType.setter
+    def ConnectionType(self, ConnectionType):
+        self._ConnectionType = ConnectionType
+
+    @property
+    def IntranetSite(self):
+        r"""<p>内网接入站点，标识用户选择的账号站点及地域，取值与CreateModel的IntranetSite一致。仅ConnectionType=IntranetAccess时有效；Public时不允许传入。</p><p>支持中英文输入，取值须与下列文案之一完全一致（英文 / 中文等价）：</p><ul><li>Mainland Account (Guangzhou) - Pay-as-you-go / 国内站（广州）· 按量计费：国内站账号，广州地域</li><li>Mainland Account (Singapore) - Pay-as-you-go / 国内站（新加坡）· 按量计费：国内站账号，新加坡地域</li><li>International Account (Guangzhou) - Pay-as-you-go / 国际站（广州）· 按量计费：国际站账号，广州地域</li><li>International Account (Singapore) - Pay-as-you-go / 国际站（新加坡）· 按量计费：国际站账号，新加坡地域</li></ul><p>创建前测试/查询内网时必填，服务端按该站点地域确定内网目标，不再按主账号站点及公共参数Region推断，以保证测试目标与CreateModel最终创建的目标一致。通过ServiceProviderId或ProviderKeyId读取已有内网接入时可不传，使用实例已保存的站点；显式传入必须与实例一致。取值不在上述范围内或该站点地域未配置内网目标时返回InvalidParameter。</p>
+        :rtype: str
+        """
+        return self._IntranetSite
+
+    @IntranetSite.setter
+    def IntranetSite(self, IntranetSite):
+        self._IntranetSite = IntranetSite
+
 
     def _deserialize(self, params):
         self._Models = params.get("Models")
@@ -40333,6 +40453,8 @@ class TestServiceProviderConnectionRequest(AbstractModel):
         self._EndpointPath = params.get("EndpointPath")
         self._HealthCheckMethod = params.get("HealthCheckMethod")
         self._HealthCheckPath = params.get("HealthCheckPath")
+        self._ConnectionType = params.get("ConnectionType")
+        self._IntranetSite = params.get("IntranetSite")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

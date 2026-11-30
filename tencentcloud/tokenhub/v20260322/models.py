@@ -692,6 +692,8 @@ class CreateEndpointRequest(AbstractModel):
         :type EndpointName: str
         :param _ModelId: <p>模型 ID。可通过 DescribeModelList 接口获取。</p>
         :type ModelId: str
+        :param _ServiceType: <p>服务类型。取值：TEXT_GENERATION（文本生成）、IMAGE_GENERATION（图片生成）、VIDEO_GENERATION（视频生成）。</p>
+        :type ServiceType: str
         :param _ChargeType: <p>计费方式。取值：FREE（免费体验）、TOKEN（按 Token 计费）、TPM（TPM 保障）、COMPUTE_UNIT（按算力单元计费）。</p>
         :type ChargeType: str
         :param _RPM: <p>RPM（每分钟请求数）限流上限。可选。必须大于 0，且不能超过用户在该模型上的 RPM 上限。不传则使用默认值（60）。</p>
@@ -705,6 +707,7 @@ class CreateEndpointRequest(AbstractModel):
         """
         self._EndpointName = None
         self._ModelId = None
+        self._ServiceType = None
         self._ChargeType = None
         self._RPM = None
         self._TPM = None
@@ -732,6 +735,17 @@ class CreateEndpointRequest(AbstractModel):
     @ModelId.setter
     def ModelId(self, ModelId):
         self._ModelId = ModelId
+
+    @property
+    def ServiceType(self):
+        r"""<p>服务类型。取值：TEXT_GENERATION（文本生成）、IMAGE_GENERATION（图片生成）、VIDEO_GENERATION（视频生成）。</p>
+        :rtype: str
+        """
+        return self._ServiceType
+
+    @ServiceType.setter
+    def ServiceType(self, ServiceType):
+        self._ServiceType = ServiceType
 
     @property
     def ChargeType(self):
@@ -792,6 +806,7 @@ class CreateEndpointRequest(AbstractModel):
     def _deserialize(self, params):
         self._EndpointName = params.get("EndpointName")
         self._ModelId = params.get("ModelId")
+        self._ServiceType = params.get("ServiceType")
         self._ChargeType = params.get("ChargeType")
         self._RPM = params.get("RPM")
         self._TPM = params.get("TPM")
@@ -2843,6 +2858,190 @@ class DescribeGlossaryEntriesResponse(AbstractModel):
         self._Total = params.get("Total")
         self._Page = params.get("Page")
         self._PageSize = params.get("PageSize")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeModelCapabilityListRequest(AbstractModel):
+    r"""DescribeModelCapabilityList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Source: <p>API 来源。取值：Model（模型广场）、ApiKey（推理服务）。默认值为 Model。</p>
+        :type Source: str
+        :param _ModelId: <p>模型 ID，不传则查询所有能力，传入则查询指定模型的能力。可通过 DescribeModelList 接口获取。</p>
+        :type ModelId: str
+        :param _Limit: <p>返回数量，默认为 20，最大值为 100。</p>
+        :type Limit: int
+        :param _Offset: <p>偏移量，默认为 0。</p>
+        :type Offset: int
+        :param _Filters: <p>过滤条件列表。支持的过滤字段：CapabilityName。</p>
+        :type Filters: list of RequestFilter
+        :param _Sorts: <p>排序条件列表。</p>
+        :type Sorts: list of RequestSort
+        """
+        self._Source = None
+        self._ModelId = None
+        self._Limit = None
+        self._Offset = None
+        self._Filters = None
+        self._Sorts = None
+
+    @property
+    def Source(self):
+        r"""<p>API 来源。取值：Model（模型广场）、ApiKey（推理服务）。默认值为 Model。</p>
+        :rtype: str
+        """
+        return self._Source
+
+    @Source.setter
+    def Source(self, Source):
+        self._Source = Source
+
+    @property
+    def ModelId(self):
+        r"""<p>模型 ID，不传则查询所有能力，传入则查询指定模型的能力。可通过 DescribeModelList 接口获取。</p>
+        :rtype: str
+        """
+        return self._ModelId
+
+    @ModelId.setter
+    def ModelId(self, ModelId):
+        self._ModelId = ModelId
+
+    @property
+    def Limit(self):
+        r"""<p>返回数量，默认为 20，最大值为 100。</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def Offset(self):
+        r"""<p>偏移量，默认为 0。</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Filters(self):
+        r"""<p>过滤条件列表。支持的过滤字段：CapabilityName。</p>
+        :rtype: list of RequestFilter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Sorts(self):
+        r"""<p>排序条件列表。</p>
+        :rtype: list of RequestSort
+        """
+        return self._Sorts
+
+    @Sorts.setter
+    def Sorts(self, Sorts):
+        self._Sorts = Sorts
+
+
+    def _deserialize(self, params):
+        self._Source = params.get("Source")
+        self._ModelId = params.get("ModelId")
+        self._Limit = params.get("Limit")
+        self._Offset = params.get("Offset")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = RequestFilter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        if params.get("Sorts") is not None:
+            self._Sorts = []
+            for item in params.get("Sorts"):
+                obj = RequestSort()
+                obj._deserialize(item)
+                self._Sorts.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeModelCapabilityListResponse(AbstractModel):
+    r"""DescribeModelCapabilityList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CapabilitySet: <p>能力列表。</p>
+        :type CapabilitySet: list of ModelCapability
+        :param _TotalCount: <p>符合条件的能力总数。</p>
+        :type TotalCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._CapabilitySet = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def CapabilitySet(self):
+        r"""<p>能力列表。</p>
+        :rtype: list of ModelCapability
+        """
+        return self._CapabilitySet
+
+    @CapabilitySet.setter
+    def CapabilitySet(self, CapabilitySet):
+        self._CapabilitySet = CapabilitySet
+
+    @property
+    def TotalCount(self):
+        r"""<p>符合条件的能力总数。</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("CapabilitySet") is not None:
+            self._CapabilitySet = []
+            for item in params.get("CapabilitySet"):
+                obj = ModelCapability()
+                obj._deserialize(item)
+                self._CapabilitySet.append(obj)
+        self._TotalCount = params.get("TotalCount")
         self._RequestId = params.get("RequestId")
 
 
@@ -6132,6 +6331,87 @@ class ModelAccessInfo(AbstractModel):
                 obj = ModelSiteRegion()
                 obj._deserialize(item)
                 self._ModelSiteRegions.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModelCapability(AbstractModel):
+    r"""模型能力信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CapabilityName: <p>能力标识。</p><p>枚举值：</p><ul><li>DeepThink： 深度思考</li><li>StructOutput： 结构化输出</li><li>WebSearch： 联网搜索</li><li>FunctionCall： Function Calling</li><li>InputText： 文本输入</li><li>InputImage： 图片输入</li><li>InputVideo： 视频输入</li><li>InputAudio： 音频输入</li><li>Input3DModelFile： 3D模型文件输入</li><li>InputFile： 文件输入</li><li>OutputText： 文本输出</li><li>OutputImage： 图片输出</li><li>OutputVideo： 视频输出</li><li>OutputAudio： 音频输出</li><li>Output3DModelFile： 3D模型文件输出</li><li>CompletionsAPI： Completions API</li><li>AnthropicAPI： Anthropic API</li><li>ResponsesAPI： Response API</li></ul>
+        :type CapabilityName: str
+        :param _CapabilityValue: <p>能力值。</p><p>枚举值：</p><ul><li>true： 支持</li></ul>
+        :type CapabilityValue: str
+        :param _DisplayName: <p>能力显示名称。</p>
+        :type DisplayName: str
+        :param _Description: <p>能力描述。</p>
+        :type Description: str
+        """
+        self._CapabilityName = None
+        self._CapabilityValue = None
+        self._DisplayName = None
+        self._Description = None
+
+    @property
+    def CapabilityName(self):
+        r"""<p>能力标识。</p><p>枚举值：</p><ul><li>DeepThink： 深度思考</li><li>StructOutput： 结构化输出</li><li>WebSearch： 联网搜索</li><li>FunctionCall： Function Calling</li><li>InputText： 文本输入</li><li>InputImage： 图片输入</li><li>InputVideo： 视频输入</li><li>InputAudio： 音频输入</li><li>Input3DModelFile： 3D模型文件输入</li><li>InputFile： 文件输入</li><li>OutputText： 文本输出</li><li>OutputImage： 图片输出</li><li>OutputVideo： 视频输出</li><li>OutputAudio： 音频输出</li><li>Output3DModelFile： 3D模型文件输出</li><li>CompletionsAPI： Completions API</li><li>AnthropicAPI： Anthropic API</li><li>ResponsesAPI： Response API</li></ul>
+        :rtype: str
+        """
+        return self._CapabilityName
+
+    @CapabilityName.setter
+    def CapabilityName(self, CapabilityName):
+        self._CapabilityName = CapabilityName
+
+    @property
+    def CapabilityValue(self):
+        r"""<p>能力值。</p><p>枚举值：</p><ul><li>true： 支持</li></ul>
+        :rtype: str
+        """
+        return self._CapabilityValue
+
+    @CapabilityValue.setter
+    def CapabilityValue(self, CapabilityValue):
+        self._CapabilityValue = CapabilityValue
+
+    @property
+    def DisplayName(self):
+        r"""<p>能力显示名称。</p>
+        :rtype: str
+        """
+        return self._DisplayName
+
+    @DisplayName.setter
+    def DisplayName(self, DisplayName):
+        self._DisplayName = DisplayName
+
+    @property
+    def Description(self):
+        r"""<p>能力描述。</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+
+    def _deserialize(self, params):
+        self._CapabilityName = params.get("CapabilityName")
+        self._CapabilityValue = params.get("CapabilityValue")
+        self._DisplayName = params.get("DisplayName")
+        self._Description = params.get("Description")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

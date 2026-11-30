@@ -49,6 +49,29 @@ class MakersClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CancelDeployment(self, request):
+        r"""取消 Pending 或 Process 状态的部署。
+
+        :param request: Request instance for CancelDeployment.
+        :type request: :class:`tencentcloud.makers.v20261113.models.CancelDeploymentRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.CancelDeploymentResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CancelDeployment", params, headers=headers)
+            response = json.loads(body)
+            model = models.CancelDeploymentResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateDeployment(self, request):
         r"""创建部署。上传制品时 ViaMeta 和 Provider 传 Upload，TempBucketPath 传已上传对象的路径。
 
@@ -86,6 +109,29 @@ class MakersClient(AbstractClient):
             body = self.call("CreateProject", params, headers=headers)
             response = json.loads(body)
             model = models.CreateProjectResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateTenantToken(self, request):
+        r"""为租户签发子 API Token（Type 为 tenant）。子 Token 只能访问 TenantId 相同的项目。同一租户只有一个子 Token，再次签发会按新的 Expired 续期并返回同一个 Token。可用 DeleteTokens 接口按 TenantId 删除。
+
+        :param request: Request instance for CreateTenantToken.
+        :type request: :class:`tencentcloud.makers.v20261113.models.CreateTenantTokenRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.CreateTenantTokenResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateTenantToken", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateTenantTokenResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -178,6 +224,29 @@ class MakersClient(AbstractClient):
             body = self.call("DeleteProjectEnvs", params, headers=headers)
             response = json.loads(body)
             model = models.DeleteProjectEnvsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteTokens(self, request):
+        r"""按 TokenId 删除 API Token，或按 TenantId 作废该租户下的全部子 Token。TokenIds、TenantId 至少传一个。没有匹配的 Token 时返回 FailedOperation。
+
+        :param request: Request instance for DeleteTokens.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DeleteTokensRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DeleteTokensResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteTokens", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteTokensResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -408,6 +477,29 @@ class MakersClient(AbstractClient):
             body = self.call("ModifyZoneCustomDomainEnv", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyZoneCustomDomainEnvResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def RevertDeployment(self, request):
+        r"""把生产环境切到指定的历史部署：预设域名和 Production 自定义域名指向它，并设为当前生产版本。只能切到 Env 为 Production 且 Status 为 Success 的部署，否则返回 ResourceNotFound。
+
+        :param request: Request instance for RevertDeployment.
+        :type request: :class:`tencentcloud.makers.v20261113.models.RevertDeploymentRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.RevertDeploymentResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("RevertDeployment", params, headers=headers)
+            response = json.loads(body)
+            model = models.RevertDeploymentResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

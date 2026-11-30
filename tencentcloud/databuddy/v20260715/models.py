@@ -721,6 +721,132 @@ class AlarmGroup(AbstractModel):
         
 
 
+class AnalysisAgentHealth(AbstractModel):
+    r"""分析智能体健康度汇总（列表页、详情页、检查页共用）。HealthStatus 由计数推导：Stale 或从未成功检查过返回 UNCHECKED；BlockerCount>0 返回 NEEDS_ACTION；SuggestionCount>0 返回 IMPROVABLE；否则 GOOD。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _HealthStatus: 健康状态。取值：NEEDS_ACTION / IMPROVABLE / GOOD / UNCHECKED
+        :type HealthStatus: str
+        :param _Stale: 检查后智能体配置或绑定资产有变化，结果已过期
+        :type Stale: bool
+        :param _BlockerCount: BLOCKER 级别结论数
+        :type BlockerCount: int
+        :param _SuggestionCount: SUGGESTION 级别结论数
+        :type SuggestionCount: int
+        :param _HintCount: HINT 级别结论数
+        :type HintCount: int
+        :param _LastCheckTime: 最近一次成功检查的完成时间，毫秒时间戳；从未成功检查过为 0
+        :type LastCheckTime: str
+        :param _RunningCheckId: 进行中的检查 ID；空串表示没有进行中的检查
+        :type RunningCheckId: str
+        """
+        self._HealthStatus = None
+        self._Stale = None
+        self._BlockerCount = None
+        self._SuggestionCount = None
+        self._HintCount = None
+        self._LastCheckTime = None
+        self._RunningCheckId = None
+
+    @property
+    def HealthStatus(self):
+        r"""健康状态。取值：NEEDS_ACTION / IMPROVABLE / GOOD / UNCHECKED
+        :rtype: str
+        """
+        return self._HealthStatus
+
+    @HealthStatus.setter
+    def HealthStatus(self, HealthStatus):
+        self._HealthStatus = HealthStatus
+
+    @property
+    def Stale(self):
+        r"""检查后智能体配置或绑定资产有变化，结果已过期
+        :rtype: bool
+        """
+        return self._Stale
+
+    @Stale.setter
+    def Stale(self, Stale):
+        self._Stale = Stale
+
+    @property
+    def BlockerCount(self):
+        r"""BLOCKER 级别结论数
+        :rtype: int
+        """
+        return self._BlockerCount
+
+    @BlockerCount.setter
+    def BlockerCount(self, BlockerCount):
+        self._BlockerCount = BlockerCount
+
+    @property
+    def SuggestionCount(self):
+        r"""SUGGESTION 级别结论数
+        :rtype: int
+        """
+        return self._SuggestionCount
+
+    @SuggestionCount.setter
+    def SuggestionCount(self, SuggestionCount):
+        self._SuggestionCount = SuggestionCount
+
+    @property
+    def HintCount(self):
+        r"""HINT 级别结论数
+        :rtype: int
+        """
+        return self._HintCount
+
+    @HintCount.setter
+    def HintCount(self, HintCount):
+        self._HintCount = HintCount
+
+    @property
+    def LastCheckTime(self):
+        r"""最近一次成功检查的完成时间，毫秒时间戳；从未成功检查过为 0
+        :rtype: str
+        """
+        return self._LastCheckTime
+
+    @LastCheckTime.setter
+    def LastCheckTime(self, LastCheckTime):
+        self._LastCheckTime = LastCheckTime
+
+    @property
+    def RunningCheckId(self):
+        r"""进行中的检查 ID；空串表示没有进行中的检查
+        :rtype: str
+        """
+        return self._RunningCheckId
+
+    @RunningCheckId.setter
+    def RunningCheckId(self, RunningCheckId):
+        self._RunningCheckId = RunningCheckId
+
+
+    def _deserialize(self, params):
+        self._HealthStatus = params.get("HealthStatus")
+        self._Stale = params.get("Stale")
+        self._BlockerCount = params.get("BlockerCount")
+        self._SuggestionCount = params.get("SuggestionCount")
+        self._HintCount = params.get("HintCount")
+        self._LastCheckTime = params.get("LastCheckTime")
+        self._RunningCheckId = params.get("RunningCheckId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class AnalysisSpaceListItem(AbstractModel):
     r"""分析空间列表项（精简视图；详情请调 GetAnalysisSpace）
 
@@ -758,6 +884,12 @@ class AnalysisSpaceListItem(AbstractModel):
         :param _ModifyTime: <p>最新更新时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ModifyTime: str
+        :param _Health: 健康度汇总（2026-11），用于列表页健康状态标签。
+        :type Health: :class:`tencentcloud.databuddy.v20260715.models.AnalysisAgentHealth`
+        :param _PrepareStatus: <p>数据资产准备状态：READY / PREPARING / FAILED；PREPARING 时前端应禁用对话等入口</p>
+        :type PrepareStatus: str
+        :param _PrepareError: <p>最近一次准备失败的原因，仅 FAILED 时有值</p>
+        :type PrepareError: str
         """
         self._AnalysisSpaceId = None
         self._Name = None
@@ -771,6 +903,9 @@ class AnalysisSpaceListItem(AbstractModel):
         self._Avatar = None
         self._UpdateUserUin = None
         self._ModifyTime = None
+        self._Health = None
+        self._PrepareStatus = None
+        self._PrepareError = None
 
     @property
     def AnalysisSpaceId(self):
@@ -910,6 +1045,39 @@ class AnalysisSpaceListItem(AbstractModel):
     def ModifyTime(self, ModifyTime):
         self._ModifyTime = ModifyTime
 
+    @property
+    def Health(self):
+        r"""健康度汇总（2026-11），用于列表页健康状态标签。
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.AnalysisAgentHealth`
+        """
+        return self._Health
+
+    @Health.setter
+    def Health(self, Health):
+        self._Health = Health
+
+    @property
+    def PrepareStatus(self):
+        r"""<p>数据资产准备状态：READY / PREPARING / FAILED；PREPARING 时前端应禁用对话等入口</p>
+        :rtype: str
+        """
+        return self._PrepareStatus
+
+    @PrepareStatus.setter
+    def PrepareStatus(self, PrepareStatus):
+        self._PrepareStatus = PrepareStatus
+
+    @property
+    def PrepareError(self):
+        r"""<p>最近一次准备失败的原因，仅 FAILED 时有值</p>
+        :rtype: str
+        """
+        return self._PrepareError
+
+    @PrepareError.setter
+    def PrepareError(self, PrepareError):
+        self._PrepareError = PrepareError
+
 
     def _deserialize(self, params):
         self._AnalysisSpaceId = params.get("AnalysisSpaceId")
@@ -924,6 +1092,11 @@ class AnalysisSpaceListItem(AbstractModel):
         self._Avatar = params.get("Avatar")
         self._UpdateUserUin = params.get("UpdateUserUin")
         self._ModifyTime = params.get("ModifyTime")
+        if params.get("Health") is not None:
+            self._Health = AnalysisAgentHealth()
+            self._Health._deserialize(params.get("Health"))
+        self._PrepareStatus = params.get("PrepareStatus")
+        self._PrepareError = params.get("PrepareError")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -3912,6 +4085,10 @@ class CreateAnalysisSpaceRequest(AbstractModel):
         :type WelcomeMessage: str
         :param _Avatar: <p>用户头像（只接受cos白名单cos.wedata3.hos以及随机头像CDN：cloudcache.tencent-cloud.com/qcloud/ui/static/We_Data/*.png）</p>
         :type Avatar: str
+        :param _AsyncPrepare: <p>是否在后台准备数据资产（可选，默认 false）：true 时请求内只做参数校验，智能体置为 PREPARING 后立即返回，资源校验、写入和知识库同步在后台完成，前端轮询 GetAnalysisSpace 的 PrepareStatus；不传保持同步行为</p>
+        :type AsyncPrepare: bool
+        :param _ReportStyle: <p>分析报告偏好：TRACEABLE=分析溯源，PRESENTATION=汇报与分享。不传时按当前租户默认规则处理。</p>
+        :type ReportStyle: str
         """
         self._WorkspaceId = None
         self._Name = None
@@ -3924,6 +4101,8 @@ class CreateAnalysisSpaceRequest(AbstractModel):
         self._HomepageImage = None
         self._WelcomeMessage = None
         self._Avatar = None
+        self._AsyncPrepare = None
+        self._ReportStyle = None
 
     @property
     def WorkspaceId(self):
@@ -4046,6 +4225,28 @@ class CreateAnalysisSpaceRequest(AbstractModel):
     def Avatar(self, Avatar):
         self._Avatar = Avatar
 
+    @property
+    def AsyncPrepare(self):
+        r"""<p>是否在后台准备数据资产（可选，默认 false）：true 时请求内只做参数校验，智能体置为 PREPARING 后立即返回，资源校验、写入和知识库同步在后台完成，前端轮询 GetAnalysisSpace 的 PrepareStatus；不传保持同步行为</p>
+        :rtype: bool
+        """
+        return self._AsyncPrepare
+
+    @AsyncPrepare.setter
+    def AsyncPrepare(self, AsyncPrepare):
+        self._AsyncPrepare = AsyncPrepare
+
+    @property
+    def ReportStyle(self):
+        r"""<p>分析报告偏好：TRACEABLE=分析溯源，PRESENTATION=汇报与分享。不传时按当前租户默认规则处理。</p>
+        :rtype: str
+        """
+        return self._ReportStyle
+
+    @ReportStyle.setter
+    def ReportStyle(self, ReportStyle):
+        self._ReportStyle = ReportStyle
+
 
     def _deserialize(self, params):
         self._WorkspaceId = params.get("WorkspaceId")
@@ -4064,6 +4265,8 @@ class CreateAnalysisSpaceRequest(AbstractModel):
         self._HomepageImage = params.get("HomepageImage")
         self._WelcomeMessage = params.get("WelcomeMessage")
         self._Avatar = params.get("Avatar")
+        self._AsyncPrepare = params.get("AsyncPrepare")
+        self._ReportStyle = params.get("ReportStyle")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -4128,8 +4331,11 @@ class CreateAnalysisSpaceRsp(AbstractModel):
         r"""
         :param _AnalysisSpaceId: 新建分析空间唯一标识。请保存该值，用于后续 GetAnalysisSpace、UpdateAnalysisSpace、DeleteAnalysisSpace 及资源绑定相关接口。
         :type AnalysisSpaceId: str
+        :param _PrepareStatus: <p>数据资产准备状态：同步执行时为 READY，后台准备时为 PREPARING</p>
+        :type PrepareStatus: str
         """
         self._AnalysisSpaceId = None
+        self._PrepareStatus = None
 
     @property
     def AnalysisSpaceId(self):
@@ -4142,9 +4348,21 @@ class CreateAnalysisSpaceRsp(AbstractModel):
     def AnalysisSpaceId(self, AnalysisSpaceId):
         self._AnalysisSpaceId = AnalysisSpaceId
 
+    @property
+    def PrepareStatus(self):
+        r"""<p>数据资产准备状态：同步执行时为 READY，后台准备时为 PREPARING</p>
+        :rtype: str
+        """
+        return self._PrepareStatus
+
+    @PrepareStatus.setter
+    def PrepareStatus(self, PrepareStatus):
+        self._PrepareStatus = PrepareStatus
+
 
     def _deserialize(self, params):
         self._AnalysisSpaceId = params.get("AnalysisSpaceId")
+        self._PrepareStatus = params.get("PrepareStatus")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -38595,6 +38813,8 @@ class UpdateAnalysisSpaceRequest(AbstractModel):
         :type ShowSql: int
         :param _Avatar: <p>用户头像（只接受cos白名单cos.wedata3.hos以及随机头像CDN：cloudcache.tencent-cloud.com/qcloud/ui/static/We_Data/*.png）</p>
         :type Avatar: str
+        :param _ReportStyle: <p>分析报告偏好（可选）：TRACEABLE=分析溯源，PRESENTATION=汇报与分享；未传表示不修改。</p>
+        :type ReportStyle: str
         """
         self._AnalysisSpaceId = None
         self._WorkspaceId = None
@@ -38607,6 +38827,7 @@ class UpdateAnalysisSpaceRequest(AbstractModel):
         self._WelcomeMessage = None
         self._ShowSql = None
         self._Avatar = None
+        self._ReportStyle = None
 
     @property
     def AnalysisSpaceId(self):
@@ -38729,6 +38950,17 @@ class UpdateAnalysisSpaceRequest(AbstractModel):
     def Avatar(self, Avatar):
         self._Avatar = Avatar
 
+    @property
+    def ReportStyle(self):
+        r"""<p>分析报告偏好（可选）：TRACEABLE=分析溯源，PRESENTATION=汇报与分享；未传表示不修改。</p>
+        :rtype: str
+        """
+        return self._ReportStyle
+
+    @ReportStyle.setter
+    def ReportStyle(self, ReportStyle):
+        self._ReportStyle = ReportStyle
+
 
     def _deserialize(self, params):
         self._AnalysisSpaceId = params.get("AnalysisSpaceId")
@@ -38742,6 +38974,7 @@ class UpdateAnalysisSpaceRequest(AbstractModel):
         self._WelcomeMessage = params.get("WelcomeMessage")
         self._ShowSql = params.get("ShowSql")
         self._Avatar = params.get("Avatar")
+        self._ReportStyle = params.get("ReportStyle")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
