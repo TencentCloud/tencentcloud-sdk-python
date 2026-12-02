@@ -13,7 +13,7 @@ def proxy_environment(monkeypatch):
     monkeypatch.setattr(os, "environ", {})
 
 
-def request_proxy(monkeypatch, host, is_http=False, proxy=None):
+def request_proxy(monkeypatch, host, is_http=False, proxy=None, request_url=None):
     sent = {}
 
     def send(request, **kwargs):
@@ -24,7 +24,7 @@ def request_proxy(monkeypatch, host, is_http=False, proxy=None):
     monkeypatch.setattr(connection._session, "send", send)
     scheme = "http" if is_http else "https"
     try:
-        connection.request("GET", "%s://%s/" % (scheme, host), headers={})
+        connection.request("GET", request_url or "%s://%s/" % (scheme, host), headers={})
     finally:
         connection._session.close()
     return sent["proxies"].get(scheme)
@@ -50,14 +50,28 @@ def test_no_proxy_bypasses_environment_proxy(monkeypatch, is_http, no_proxy_name
 
 
 @pytest.mark.parametrize("is_http", [False, True])
-@pytest.mark.parametrize("no_proxy", ["localhost", "cvm.tencentcloudapi.com.other.example", "192.0.2.0/24"])
+@pytest.mark.parametrize("no_proxy", [None, "", "localhost", "cvm.tencentcloudapi.com.other.example", "192.0.2.0/24"])
 def test_unmatched_host_uses_environment_proxy(monkeypatch, is_http, no_proxy):
     name = "HTTP_PROXY" if is_http else "HTTPS_PROXY"
     proxy = "http://proxy.example:8080"
     monkeypatch.setenv(name, proxy)
-    monkeypatch.setenv("NO_PROXY", no_proxy)
+    if no_proxy is not None:
+        monkeypatch.setenv("NO_PROXY", no_proxy)
 
     assert request_proxy(monkeypatch, "cvm.tencentcloudapi.com", is_http=is_http) == proxy
+
+
+@pytest.mark.parametrize("is_http", [False, True])
+@pytest.mark.parametrize("no_proxy,bypass", [(".tencentcloudapi.com", True), ("localhost", False)])
+def test_url_host_proxy_bypass(monkeypatch, is_http, no_proxy, bypass):
+    name = "HTTP_PROXY" if is_http else "HTTPS_PROXY"
+    scheme = "http" if is_http else "https"
+    url = "%s://cvm.tencentcloudapi.com:8443/" % scheme
+    proxy = "http://proxy.example:8080"
+    monkeypatch.setenv(name, proxy)
+    monkeypatch.setenv("NO_PROXY", no_proxy)
+
+    assert request_proxy(monkeypatch, url, is_http=is_http, request_url=url) == (None if bypass else proxy)
 
 
 @pytest.mark.parametrize("is_http", [False, True])
