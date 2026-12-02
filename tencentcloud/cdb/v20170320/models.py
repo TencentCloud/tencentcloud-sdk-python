@@ -8103,6 +8103,8 @@ class CreateCloneInstanceRequest(AbstractModel):
         :type FourthZone: str
         :param _UseLatestMinorVersion: <p>是否使用最新小版本号进行克隆。</p><p>枚举值：</p><ul><li>1： 是</li><li>0： 否</li></ul><p>默认值：0</p><p>默认和源实例的小版本号对齐</p>
         :type UseLatestMinorVersion: int
+        :param _SemiSyncAutoDegrade: <p>支持半同步自定义降级</p>
+        :type SemiSyncAutoDegrade: bool
         """
         self._InstanceId = None
         self._SpecifiedRollbackTime = None
@@ -8134,6 +8136,7 @@ class CreateCloneInstanceRequest(AbstractModel):
         self._Zone = None
         self._FourthZone = None
         self._UseLatestMinorVersion = None
+        self._SemiSyncAutoDegrade = None
 
     @property
     def InstanceId(self):
@@ -8469,6 +8472,17 @@ class CreateCloneInstanceRequest(AbstractModel):
     def UseLatestMinorVersion(self, UseLatestMinorVersion):
         self._UseLatestMinorVersion = UseLatestMinorVersion
 
+    @property
+    def SemiSyncAutoDegrade(self):
+        r"""<p>支持半同步自定义降级</p>
+        :rtype: bool
+        """
+        return self._SemiSyncAutoDegrade
+
+    @SemiSyncAutoDegrade.setter
+    def SemiSyncAutoDegrade(self, SemiSyncAutoDegrade):
+        self._SemiSyncAutoDegrade = SemiSyncAutoDegrade
+
 
     def _deserialize(self, params):
         self._InstanceId = params.get("InstanceId")
@@ -8508,6 +8522,7 @@ class CreateCloneInstanceRequest(AbstractModel):
         self._Zone = params.get("Zone")
         self._FourthZone = params.get("FourthZone")
         self._UseLatestMinorVersion = params.get("UseLatestMinorVersion")
+        self._SemiSyncAutoDegrade = params.get("SemiSyncAutoDegrade")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -8882,6 +8897,8 @@ class CreateDBInstanceHourRequest(AbstractModel):
         :type FourthZone: str
         :param _AutoStrategy: <p>弹性扩容参数（如果不传，则不开启）</p>
         :type AutoStrategy: :class:`tencentcloud.cdb.v20170320.models.AutoStrategy`
+        :param _SemiSyncAutoDegrade: <p>支持半同步自定义降级</p>
+        :type SemiSyncAutoDegrade: bool
         """
         self._GoodsNum = None
         self._Memory = None
@@ -8929,6 +8946,7 @@ class CreateDBInstanceHourRequest(AbstractModel):
         self._DestroyProtect = None
         self._FourthZone = None
         self._AutoStrategy = None
+        self._SemiSyncAutoDegrade = None
 
     @property
     def GoodsNum(self):
@@ -9436,6 +9454,17 @@ class CreateDBInstanceHourRequest(AbstractModel):
     def AutoStrategy(self, AutoStrategy):
         self._AutoStrategy = AutoStrategy
 
+    @property
+    def SemiSyncAutoDegrade(self):
+        r"""<p>支持半同步自定义降级</p>
+        :rtype: bool
+        """
+        return self._SemiSyncAutoDegrade
+
+    @SemiSyncAutoDegrade.setter
+    def SemiSyncAutoDegrade(self, SemiSyncAutoDegrade):
+        self._SemiSyncAutoDegrade = SemiSyncAutoDegrade
+
 
     def _deserialize(self, params):
         self._GoodsNum = params.get("GoodsNum")
@@ -9500,6 +9529,7 @@ class CreateDBInstanceHourRequest(AbstractModel):
         if params.get("AutoStrategy") is not None:
             self._AutoStrategy = AutoStrategy()
             self._AutoStrategy._deserialize(params.get("AutoStrategy"))
+        self._SemiSyncAutoDegrade = params.get("SemiSyncAutoDegrade")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -9665,6 +9695,8 @@ class CreateDBInstanceRequest(AbstractModel):
         :type FourthZone: str
         :param _AutoStrategy: <p>弹性扩容参数（如果不传，则不开启）</p>
         :type AutoStrategy: :class:`tencentcloud.cdb.v20170320.models.AutoStrategy`
+        :param _SemiSyncAutoDegrade: <p>支持半同步自定义降级</p>
+        :type SemiSyncAutoDegrade: bool
         """
         self._Memory = None
         self._Volume = None
@@ -9711,6 +9743,7 @@ class CreateDBInstanceRequest(AbstractModel):
         self._DestroyProtect = None
         self._FourthZone = None
         self._AutoStrategy = None
+        self._SemiSyncAutoDegrade = None
 
     @property
     def Memory(self):
@@ -10207,6 +10240,17 @@ class CreateDBInstanceRequest(AbstractModel):
     def AutoStrategy(self, AutoStrategy):
         self._AutoStrategy = AutoStrategy
 
+    @property
+    def SemiSyncAutoDegrade(self):
+        r"""<p>支持半同步自定义降级</p>
+        :rtype: bool
+        """
+        return self._SemiSyncAutoDegrade
+
+    @SemiSyncAutoDegrade.setter
+    def SemiSyncAutoDegrade(self, SemiSyncAutoDegrade):
+        self._SemiSyncAutoDegrade = SemiSyncAutoDegrade
+
 
     def _deserialize(self, params):
         self._Memory = params.get("Memory")
@@ -10270,6 +10314,7 @@ class CreateDBInstanceRequest(AbstractModel):
         if params.get("AutoStrategy") is not None:
             self._AutoStrategy = AutoStrategy()
             self._AutoStrategy._deserialize(params.get("AutoStrategy"))
+        self._SemiSyncAutoDegrade = params.get("SemiSyncAutoDegrade")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -16796,6 +16841,8 @@ class DescribeDBFeaturesResponse(AbstractModel):
         :type CurrentSubVersion: str
         :param _TargetSubVersion: <p>可供升级的内核版本。</p>
         :type TargetSubVersion: str
+        :param _SemiSyncAuto: <p>单点故障时是否自动从半同步降级成异步</p>
+        :type SemiSyncAuto: bool
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -16808,6 +16855,7 @@ class DescribeDBFeaturesResponse(AbstractModel):
         self._IsSupportUpdateSubVersion = None
         self._CurrentSubVersion = None
         self._TargetSubVersion = None
+        self._SemiSyncAuto = None
         self._RequestId = None
 
     @property
@@ -16910,6 +16958,17 @@ class DescribeDBFeaturesResponse(AbstractModel):
         self._TargetSubVersion = TargetSubVersion
 
     @property
+    def SemiSyncAuto(self):
+        r"""<p>单点故障时是否自动从半同步降级成异步</p>
+        :rtype: bool
+        """
+        return self._SemiSyncAuto
+
+    @SemiSyncAuto.setter
+    def SemiSyncAuto(self, SemiSyncAuto):
+        self._SemiSyncAuto = SemiSyncAuto
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -16931,6 +16990,7 @@ class DescribeDBFeaturesResponse(AbstractModel):
         self._IsSupportUpdateSubVersion = params.get("IsSupportUpdateSubVersion")
         self._CurrentSubVersion = params.get("CurrentSubVersion")
         self._TargetSubVersion = params.get("TargetSubVersion")
+        self._SemiSyncAuto = params.get("SemiSyncAuto")
         self._RequestId = params.get("RequestId")
 
 
@@ -30359,10 +30419,13 @@ class ModifyDBInstanceModesRequest(AbstractModel):
         :type Mode: str
         :param _ProtectMode: <p>数据同步方式，可选值：0-异步复制，1-半同步复制，2-强同步复制。</p>
         :type ProtectMode: int
+        :param _SemiSyncAutoDegrade: <p>支持半同步自定义降级</p>
+        :type SemiSyncAutoDegrade: bool
         """
         self._InstanceId = None
         self._Mode = None
         self._ProtectMode = None
+        self._SemiSyncAutoDegrade = None
 
     @property
     def InstanceId(self):
@@ -30397,11 +30460,23 @@ class ModifyDBInstanceModesRequest(AbstractModel):
     def ProtectMode(self, ProtectMode):
         self._ProtectMode = ProtectMode
 
+    @property
+    def SemiSyncAutoDegrade(self):
+        r"""<p>支持半同步自定义降级</p>
+        :rtype: bool
+        """
+        return self._SemiSyncAutoDegrade
+
+    @SemiSyncAutoDegrade.setter
+    def SemiSyncAutoDegrade(self, SemiSyncAutoDegrade):
+        self._SemiSyncAutoDegrade = SemiSyncAutoDegrade
+
 
     def _deserialize(self, params):
         self._InstanceId = params.get("InstanceId")
         self._Mode = params.get("Mode")
         self._ProtectMode = params.get("ProtectMode")
+        self._SemiSyncAutoDegrade = params.get("SemiSyncAutoDegrade")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -40838,6 +40913,8 @@ class UpgradeDBInstanceRequest(AbstractModel):
         :type DataCheckSensitive: str
         :param _FourthZone: <p>备库 3 的可用区信息，默认为空，购买四节点主实例时可指定该参数。</p>
         :type FourthZone: str
+        :param _SemiSyncAutoDegrade: <p>支持半同步自定义降级</p>
+        :type SemiSyncAutoDegrade: bool
         """
         self._InstanceId = None
         self._Memory = None
@@ -40860,6 +40937,7 @@ class UpgradeDBInstanceRequest(AbstractModel):
         self._CheckFastUpgradeReboot = None
         self._DataCheckSensitive = None
         self._FourthZone = None
+        self._SemiSyncAutoDegrade = None
 
     @property
     def InstanceId(self):
@@ -41092,6 +41170,17 @@ class UpgradeDBInstanceRequest(AbstractModel):
     def FourthZone(self, FourthZone):
         self._FourthZone = FourthZone
 
+    @property
+    def SemiSyncAutoDegrade(self):
+        r"""<p>支持半同步自定义降级</p>
+        :rtype: bool
+        """
+        return self._SemiSyncAutoDegrade
+
+    @SemiSyncAutoDegrade.setter
+    def SemiSyncAutoDegrade(self, SemiSyncAutoDegrade):
+        self._SemiSyncAutoDegrade = SemiSyncAutoDegrade
+
 
     def _deserialize(self, params):
         self._InstanceId = params.get("InstanceId")
@@ -41117,6 +41206,7 @@ class UpgradeDBInstanceRequest(AbstractModel):
         self._CheckFastUpgradeReboot = params.get("CheckFastUpgradeReboot")
         self._DataCheckSensitive = params.get("DataCheckSensitive")
         self._FourthZone = params.get("FourthZone")
+        self._SemiSyncAutoDegrade = params.get("SemiSyncAutoDegrade")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

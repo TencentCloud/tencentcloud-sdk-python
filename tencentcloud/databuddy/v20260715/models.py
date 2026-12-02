@@ -3050,6 +3050,265 @@ class CatalogAutoCollectConfig(AbstractModel):
         
 
 
+class ColVO(AbstractModel):
+    r"""字段信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ColName: 字段名
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ColName: str
+        :param _ColAttributeType: 字段属性类型: 0-DIMENSION 1-MEASURE
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ColAttributeType: int
+        :param _ColType: 字段类型
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ColType: str
+        :param _ColDesc: 字段描述
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ColDesc: str
+        :param _PartitionCol: 是否分区字段
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PartitionCol: bool
+        :param _DictCodeId: 字典表ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DictCodeId: str
+        :param _DictCodeName: 字典表中文名
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DictCodeName: str
+        :param _TimePrecision: 时间精度: 1-YEAR 2-MONTH 3-DAY 4-HOUR 5-MINUTE 6-SECOND 7-MILLISECOND 8-WEEK 9-QUARTER -999-UNKNOW
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TimePrecision: int
+        :param _DimensionName: 关联维度标识
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DimensionName: str
+        :param _DimensionLabel: 关联维度名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DimensionLabel: str
+        :param _Selected: 是否选中
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Selected: bool
+        :param _IsExpression: 是否表达式字段
+注意：此字段可能返回 null，表示取不到有效值。
+        :type IsExpression: bool
+        :param _Expression: 表达式
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Expression: str
+        :param _ExpressionId: 表达式字段ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ExpressionId: str
+        """
+        self._ColName = None
+        self._ColAttributeType = None
+        self._ColType = None
+        self._ColDesc = None
+        self._PartitionCol = None
+        self._DictCodeId = None
+        self._DictCodeName = None
+        self._TimePrecision = None
+        self._DimensionName = None
+        self._DimensionLabel = None
+        self._Selected = None
+        self._IsExpression = None
+        self._Expression = None
+        self._ExpressionId = None
+
+    @property
+    def ColName(self):
+        r"""字段名
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ColName
+
+    @ColName.setter
+    def ColName(self, ColName):
+        self._ColName = ColName
+
+    @property
+    def ColAttributeType(self):
+        r"""字段属性类型: 0-DIMENSION 1-MEASURE
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._ColAttributeType
+
+    @ColAttributeType.setter
+    def ColAttributeType(self, ColAttributeType):
+        self._ColAttributeType = ColAttributeType
+
+    @property
+    def ColType(self):
+        r"""字段类型
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ColType
+
+    @ColType.setter
+    def ColType(self, ColType):
+        self._ColType = ColType
+
+    @property
+    def ColDesc(self):
+        r"""字段描述
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ColDesc
+
+    @ColDesc.setter
+    def ColDesc(self, ColDesc):
+        self._ColDesc = ColDesc
+
+    @property
+    def PartitionCol(self):
+        r"""是否分区字段
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._PartitionCol
+
+    @PartitionCol.setter
+    def PartitionCol(self, PartitionCol):
+        self._PartitionCol = PartitionCol
+
+    @property
+    def DictCodeId(self):
+        r"""字典表ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DictCodeId
+
+    @DictCodeId.setter
+    def DictCodeId(self, DictCodeId):
+        self._DictCodeId = DictCodeId
+
+    @property
+    def DictCodeName(self):
+        r"""字典表中文名
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DictCodeName
+
+    @DictCodeName.setter
+    def DictCodeName(self, DictCodeName):
+        self._DictCodeName = DictCodeName
+
+    @property
+    def TimePrecision(self):
+        r"""时间精度: 1-YEAR 2-MONTH 3-DAY 4-HOUR 5-MINUTE 6-SECOND 7-MILLISECOND 8-WEEK 9-QUARTER -999-UNKNOW
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._TimePrecision
+
+    @TimePrecision.setter
+    def TimePrecision(self, TimePrecision):
+        self._TimePrecision = TimePrecision
+
+    @property
+    def DimensionName(self):
+        r"""关联维度标识
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DimensionName
+
+    @DimensionName.setter
+    def DimensionName(self, DimensionName):
+        self._DimensionName = DimensionName
+
+    @property
+    def DimensionLabel(self):
+        r"""关联维度名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DimensionLabel
+
+    @DimensionLabel.setter
+    def DimensionLabel(self, DimensionLabel):
+        self._DimensionLabel = DimensionLabel
+
+    @property
+    def Selected(self):
+        r"""是否选中
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._Selected
+
+    @Selected.setter
+    def Selected(self, Selected):
+        self._Selected = Selected
+
+    @property
+    def IsExpression(self):
+        r"""是否表达式字段
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._IsExpression
+
+    @IsExpression.setter
+    def IsExpression(self, IsExpression):
+        self._IsExpression = IsExpression
+
+    @property
+    def Expression(self):
+        r"""表达式
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Expression
+
+    @Expression.setter
+    def Expression(self, Expression):
+        self._Expression = Expression
+
+    @property
+    def ExpressionId(self):
+        r"""表达式字段ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ExpressionId
+
+    @ExpressionId.setter
+    def ExpressionId(self, ExpressionId):
+        self._ExpressionId = ExpressionId
+
+
+    def _deserialize(self, params):
+        self._ColName = params.get("ColName")
+        self._ColAttributeType = params.get("ColAttributeType")
+        self._ColType = params.get("ColType")
+        self._ColDesc = params.get("ColDesc")
+        self._PartitionCol = params.get("PartitionCol")
+        self._DictCodeId = params.get("DictCodeId")
+        self._DictCodeName = params.get("DictCodeName")
+        self._TimePrecision = params.get("TimePrecision")
+        self._DimensionName = params.get("DimensionName")
+        self._DimensionLabel = params.get("DimensionLabel")
+        self._Selected = params.get("Selected")
+        self._IsExpression = params.get("IsExpression")
+        self._Expression = params.get("Expression")
+        self._ExpressionId = params.get("ExpressionId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ColumnBrief(AbstractModel):
     r"""字段简要信息，用于批量修改表字段描述时传入
 
@@ -9997,6 +10256,102 @@ class DeleteSchemaRsp(AbstractModel):
         
 
 
+class DeleteSemanticModelRequest(AbstractModel):
+    r"""DeleteSemanticModel请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _YamlContent: <p>YAML</p>
+        :type YamlContent: str
+        :param _WorkspaceId: <p>工作空间ID</p>
+        :type WorkspaceId: str
+        """
+        self._YamlContent = None
+        self._WorkspaceId = None
+
+    @property
+    def YamlContent(self):
+        r"""<p>YAML</p>
+        :rtype: str
+        """
+        return self._YamlContent
+
+    @YamlContent.setter
+    def YamlContent(self, YamlContent):
+        self._YamlContent = YamlContent
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+
+    def _deserialize(self, params):
+        self._YamlContent = params.get("YamlContent")
+        self._WorkspaceId = params.get("WorkspaceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteSemanticModelResponse(AbstractModel):
+    r"""DeleteSemanticModel返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>返回结果</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.YamlOpRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>返回结果</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.YamlOpRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = YamlOpRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
 class DeleteTableRequest(AbstractModel):
     r"""DeleteTable请求参数结构体
 
@@ -11217,6 +11572,859 @@ class DictItem(AbstractModel):
         
 
 
+class DictItemVO(AbstractModel):
+    r"""字典项
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Key: 字典键
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Key: str
+        :param _Value: 字典值
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Value: str
+        """
+        self._Key = None
+        self._Value = None
+
+    @property
+    def Key(self):
+        r"""字典键
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def Value(self):
+        r"""字典值
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+
+    def _deserialize(self, params):
+        self._Key = params.get("Key")
+        self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DimensionSourceVO(AbstractModel):
+    r"""维度来源绑定。一个维度可关联多个表/逻辑视图字段，每条绑定描述该来源下的字段信息；物理表和逻辑视图均支持多个、可混合。多来源必须在同一个目录（catalog）下，数据源与目录来源统一取顶层 DimensionVO 对应字段
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: 绑定记录 ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Id: str
+        :param _SourceCategory: 来源类型：0-数据表 1-逻辑视图
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SourceCategory: int
+        :param _Source: 来源表信息（SourceCategory=0 时有值），含库名/表名/catalog
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Source: :class:`tencentcloud.databuddy.v20260715.models.SourceVO`
+        :param _LogicalViewId: 逻辑视图 ID（SourceCategory=1 时有值）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LogicalViewId: str
+        :param _LogicalViewName: 逻辑视图名称（SourceCategory=1 时有值）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LogicalViewName: str
+        :param _ColName: 该来源下的维度字段名（各来源的列名可以不同）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ColName: str
+        :param _ColType: 该来源下的字段类型
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ColType: str
+        :param _ColDesc: 该来源下的字段描述
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ColDesc: str
+        :param _Expression: 该来源下的虚拟字段表达式；非空即虚拟字段；多来源限定同一目录，数据源/目录来源见顶层 DimensionVO 对应字段
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Expression: str
+        :param _PartitionCol: 该来源下是否分区字段
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PartitionCol: bool
+        :param _PrimaryBinding: 是否主绑定：字典取值来源、旧协议单值字段（ColName、Source）的取值来源；SourceList 中恰有一条为 true
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PrimaryBinding: bool
+        """
+        self._Id = None
+        self._SourceCategory = None
+        self._Source = None
+        self._LogicalViewId = None
+        self._LogicalViewName = None
+        self._ColName = None
+        self._ColType = None
+        self._ColDesc = None
+        self._Expression = None
+        self._PartitionCol = None
+        self._PrimaryBinding = None
+
+    @property
+    def Id(self):
+        r"""绑定记录 ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def SourceCategory(self):
+        r"""来源类型：0-数据表 1-逻辑视图
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._SourceCategory
+
+    @SourceCategory.setter
+    def SourceCategory(self, SourceCategory):
+        self._SourceCategory = SourceCategory
+
+    @property
+    def Source(self):
+        r"""来源表信息（SourceCategory=0 时有值），含库名/表名/catalog
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.SourceVO`
+        """
+        return self._Source
+
+    @Source.setter
+    def Source(self, Source):
+        self._Source = Source
+
+    @property
+    def LogicalViewId(self):
+        r"""逻辑视图 ID（SourceCategory=1 时有值）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._LogicalViewId
+
+    @LogicalViewId.setter
+    def LogicalViewId(self, LogicalViewId):
+        self._LogicalViewId = LogicalViewId
+
+    @property
+    def LogicalViewName(self):
+        r"""逻辑视图名称（SourceCategory=1 时有值）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._LogicalViewName
+
+    @LogicalViewName.setter
+    def LogicalViewName(self, LogicalViewName):
+        self._LogicalViewName = LogicalViewName
+
+    @property
+    def ColName(self):
+        r"""该来源下的维度字段名（各来源的列名可以不同）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ColName
+
+    @ColName.setter
+    def ColName(self, ColName):
+        self._ColName = ColName
+
+    @property
+    def ColType(self):
+        r"""该来源下的字段类型
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ColType
+
+    @ColType.setter
+    def ColType(self, ColType):
+        self._ColType = ColType
+
+    @property
+    def ColDesc(self):
+        r"""该来源下的字段描述
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ColDesc
+
+    @ColDesc.setter
+    def ColDesc(self, ColDesc):
+        self._ColDesc = ColDesc
+
+    @property
+    def Expression(self):
+        r"""该来源下的虚拟字段表达式；非空即虚拟字段；多来源限定同一目录，数据源/目录来源见顶层 DimensionVO 对应字段
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Expression
+
+    @Expression.setter
+    def Expression(self, Expression):
+        self._Expression = Expression
+
+    @property
+    def PartitionCol(self):
+        r"""该来源下是否分区字段
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._PartitionCol
+
+    @PartitionCol.setter
+    def PartitionCol(self, PartitionCol):
+        self._PartitionCol = PartitionCol
+
+    @property
+    def PrimaryBinding(self):
+        r"""是否主绑定：字典取值来源、旧协议单值字段（ColName、Source）的取值来源；SourceList 中恰有一条为 true
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._PrimaryBinding
+
+    @PrimaryBinding.setter
+    def PrimaryBinding(self, PrimaryBinding):
+        self._PrimaryBinding = PrimaryBinding
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._SourceCategory = params.get("SourceCategory")
+        if params.get("Source") is not None:
+            self._Source = SourceVO()
+            self._Source._deserialize(params.get("Source"))
+        self._LogicalViewId = params.get("LogicalViewId")
+        self._LogicalViewName = params.get("LogicalViewName")
+        self._ColName = params.get("ColName")
+        self._ColType = params.get("ColType")
+        self._ColDesc = params.get("ColDesc")
+        self._Expression = params.get("Expression")
+        self._PartitionCol = params.get("PartitionCol")
+        self._PrimaryBinding = params.get("PrimaryBinding")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DimensionTypeParamVO(AbstractModel):
+    r"""维度类型参数
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WindowUnit: 时间单位: 1-NANOSECOND 2-MICROSECOND 3-MILLISECOND 4-SECOND 5-MINUTE 6-HOUR 7-DAY 8-WEEK 9-MONTH 10-QUARTER 11-YEAR -999-UNKNOW
+注意：此字段可能返回 null，表示取不到有效值。
+        :type WindowUnit: int
+        :param _TimeFormat: 时间格式
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TimeFormat: str
+        :param _TimePrecision: 时间精度: 1-YEAR 2-MONTH 3-DAY 4-HOUR 5-MINUTE 6-SECOND 7-MILLISECOND 8-WEEK 9-QUARTER -999-UNKNOW
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TimePrecision: int
+        :param _DictCodeId: 字典表ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DictCodeId: str
+        :param _IsStart: 是否开始时间
+注意：此字段可能返回 null，表示取不到有效值。
+        :type IsStart: bool
+        :param _IsEnd: 是否结束时间
+注意：此字段可能返回 null，表示取不到有效值。
+        :type IsEnd: bool
+        :param _DictItems: 字典项列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DictItems: list of DictItemVO
+        """
+        self._WindowUnit = None
+        self._TimeFormat = None
+        self._TimePrecision = None
+        self._DictCodeId = None
+        self._IsStart = None
+        self._IsEnd = None
+        self._DictItems = None
+
+    @property
+    def WindowUnit(self):
+        r"""时间单位: 1-NANOSECOND 2-MICROSECOND 3-MILLISECOND 4-SECOND 5-MINUTE 6-HOUR 7-DAY 8-WEEK 9-MONTH 10-QUARTER 11-YEAR -999-UNKNOW
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._WindowUnit
+
+    @WindowUnit.setter
+    def WindowUnit(self, WindowUnit):
+        self._WindowUnit = WindowUnit
+
+    @property
+    def TimeFormat(self):
+        r"""时间格式
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TimeFormat
+
+    @TimeFormat.setter
+    def TimeFormat(self, TimeFormat):
+        self._TimeFormat = TimeFormat
+
+    @property
+    def TimePrecision(self):
+        r"""时间精度: 1-YEAR 2-MONTH 3-DAY 4-HOUR 5-MINUTE 6-SECOND 7-MILLISECOND 8-WEEK 9-QUARTER -999-UNKNOW
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._TimePrecision
+
+    @TimePrecision.setter
+    def TimePrecision(self, TimePrecision):
+        self._TimePrecision = TimePrecision
+
+    @property
+    def DictCodeId(self):
+        r"""字典表ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DictCodeId
+
+    @DictCodeId.setter
+    def DictCodeId(self, DictCodeId):
+        self._DictCodeId = DictCodeId
+
+    @property
+    def IsStart(self):
+        r"""是否开始时间
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._IsStart
+
+    @IsStart.setter
+    def IsStart(self, IsStart):
+        self._IsStart = IsStart
+
+    @property
+    def IsEnd(self):
+        r"""是否结束时间
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._IsEnd
+
+    @IsEnd.setter
+    def IsEnd(self, IsEnd):
+        self._IsEnd = IsEnd
+
+    @property
+    def DictItems(self):
+        r"""字典项列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of DictItemVO
+        """
+        return self._DictItems
+
+    @DictItems.setter
+    def DictItems(self, DictItems):
+        self._DictItems = DictItems
+
+
+    def _deserialize(self, params):
+        self._WindowUnit = params.get("WindowUnit")
+        self._TimeFormat = params.get("TimeFormat")
+        self._TimePrecision = params.get("TimePrecision")
+        self._DictCodeId = params.get("DictCodeId")
+        self._IsStart = params.get("IsStart")
+        self._IsEnd = params.get("IsEnd")
+        if params.get("DictItems") is not None:
+            self._DictItems = []
+            for item in params.get("DictItems"):
+                obj = DictItemVO()
+                obj._deserialize(item)
+                self._DictItems.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DisableSemanticModelRequest(AbstractModel):
+    r"""DisableSemanticModel请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _YamlContent: <p>YAML</p>
+        :type YamlContent: str
+        :param _WorkspaceId: <p>工作空间ID</p>
+        :type WorkspaceId: str
+        """
+        self._YamlContent = None
+        self._WorkspaceId = None
+
+    @property
+    def YamlContent(self):
+        r"""<p>YAML</p>
+        :rtype: str
+        """
+        return self._YamlContent
+
+    @YamlContent.setter
+    def YamlContent(self, YamlContent):
+        self._YamlContent = YamlContent
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+
+    def _deserialize(self, params):
+        self._YamlContent = params.get("YamlContent")
+        self._WorkspaceId = params.get("WorkspaceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DisableSemanticModelResponse(AbstractModel):
+    r"""DisableSemanticModel返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>返回结果</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.YamlOpRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>返回结果</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.YamlOpRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = YamlOpRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class EdgeRelationVO(AbstractModel):
+    r"""节点关系
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SourceNodeColName: 来源字段名
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SourceNodeColName: str
+        :param _TargetNodeColName: 目标字段名
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TargetNodeColName: str
+        :param _RelationType: 关系类型
+注意：此字段可能返回 null，表示取不到有效值。
+        :type RelationType: str
+        """
+        self._SourceNodeColName = None
+        self._TargetNodeColName = None
+        self._RelationType = None
+
+    @property
+    def SourceNodeColName(self):
+        r"""来源字段名
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SourceNodeColName
+
+    @SourceNodeColName.setter
+    def SourceNodeColName(self, SourceNodeColName):
+        self._SourceNodeColName = SourceNodeColName
+
+    @property
+    def TargetNodeColName(self):
+        r"""目标字段名
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TargetNodeColName
+
+    @TargetNodeColName.setter
+    def TargetNodeColName(self, TargetNodeColName):
+        self._TargetNodeColName = TargetNodeColName
+
+    @property
+    def RelationType(self):
+        r"""关系类型
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._RelationType
+
+    @RelationType.setter
+    def RelationType(self, RelationType):
+        self._RelationType = RelationType
+
+
+    def _deserialize(self, params):
+        self._SourceNodeColName = params.get("SourceNodeColName")
+        self._TargetNodeColName = params.get("TargetNodeColName")
+        self._RelationType = params.get("RelationType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EdgeVO(AbstractModel):
+    r"""节点连接
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EdgeId: 连接ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EdgeId: str
+        :param _SourceNodeId: 来源节点ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SourceNodeId: str
+        :param _SourceHandle: 来源handle
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SourceHandle: str
+        :param _TargetNodeId: 目标节点ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TargetNodeId: str
+        :param _TargetHandle: 目标handle
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TargetHandle: str
+        :param _EdgeRelationList: 关系列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EdgeRelationList: list of EdgeRelationVO
+        :param _EdgeType: 连接类型
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EdgeType: str
+        :param _JoinName: join别名（YAML模型中joins[].name物化到edge的值；本体关系join_ref.name按此引用。非YAML创建或未命名时为空串）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type JoinName: str
+        :param _JoinDescription: join描述（YAML模型中joins[].description物化到edge的值，可为空串）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type JoinDescription: str
+        """
+        self._EdgeId = None
+        self._SourceNodeId = None
+        self._SourceHandle = None
+        self._TargetNodeId = None
+        self._TargetHandle = None
+        self._EdgeRelationList = None
+        self._EdgeType = None
+        self._JoinName = None
+        self._JoinDescription = None
+
+    @property
+    def EdgeId(self):
+        r"""连接ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._EdgeId
+
+    @EdgeId.setter
+    def EdgeId(self, EdgeId):
+        self._EdgeId = EdgeId
+
+    @property
+    def SourceNodeId(self):
+        r"""来源节点ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SourceNodeId
+
+    @SourceNodeId.setter
+    def SourceNodeId(self, SourceNodeId):
+        self._SourceNodeId = SourceNodeId
+
+    @property
+    def SourceHandle(self):
+        r"""来源handle
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SourceHandle
+
+    @SourceHandle.setter
+    def SourceHandle(self, SourceHandle):
+        self._SourceHandle = SourceHandle
+
+    @property
+    def TargetNodeId(self):
+        r"""目标节点ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TargetNodeId
+
+    @TargetNodeId.setter
+    def TargetNodeId(self, TargetNodeId):
+        self._TargetNodeId = TargetNodeId
+
+    @property
+    def TargetHandle(self):
+        r"""目标handle
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TargetHandle
+
+    @TargetHandle.setter
+    def TargetHandle(self, TargetHandle):
+        self._TargetHandle = TargetHandle
+
+    @property
+    def EdgeRelationList(self):
+        r"""关系列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of EdgeRelationVO
+        """
+        return self._EdgeRelationList
+
+    @EdgeRelationList.setter
+    def EdgeRelationList(self, EdgeRelationList):
+        self._EdgeRelationList = EdgeRelationList
+
+    @property
+    def EdgeType(self):
+        r"""连接类型
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._EdgeType
+
+    @EdgeType.setter
+    def EdgeType(self, EdgeType):
+        self._EdgeType = EdgeType
+
+    @property
+    def JoinName(self):
+        r"""join别名（YAML模型中joins[].name物化到edge的值；本体关系join_ref.name按此引用。非YAML创建或未命名时为空串）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._JoinName
+
+    @JoinName.setter
+    def JoinName(self, JoinName):
+        self._JoinName = JoinName
+
+    @property
+    def JoinDescription(self):
+        r"""join描述（YAML模型中joins[].description物化到edge的值，可为空串）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._JoinDescription
+
+    @JoinDescription.setter
+    def JoinDescription(self, JoinDescription):
+        self._JoinDescription = JoinDescription
+
+
+    def _deserialize(self, params):
+        self._EdgeId = params.get("EdgeId")
+        self._SourceNodeId = params.get("SourceNodeId")
+        self._SourceHandle = params.get("SourceHandle")
+        self._TargetNodeId = params.get("TargetNodeId")
+        self._TargetHandle = params.get("TargetHandle")
+        if params.get("EdgeRelationList") is not None:
+            self._EdgeRelationList = []
+            for item in params.get("EdgeRelationList"):
+                obj = EdgeRelationVO()
+                obj._deserialize(item)
+                self._EdgeRelationList.append(obj)
+        self._EdgeType = params.get("EdgeType")
+        self._JoinName = params.get("JoinName")
+        self._JoinDescription = params.get("JoinDescription")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EnableSemanticModelRequest(AbstractModel):
+    r"""EnableSemanticModel请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _YamlContent: <p>YAML</p>
+        :type YamlContent: str
+        :param _WorkspaceId: <p>工作空间ID</p>
+        :type WorkspaceId: str
+        """
+        self._YamlContent = None
+        self._WorkspaceId = None
+
+    @property
+    def YamlContent(self):
+        r"""<p>YAML</p>
+        :rtype: str
+        """
+        return self._YamlContent
+
+    @YamlContent.setter
+    def YamlContent(self, YamlContent):
+        self._YamlContent = YamlContent
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+
+    def _deserialize(self, params):
+        self._YamlContent = params.get("YamlContent")
+        self._WorkspaceId = params.get("WorkspaceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EnableSemanticModelResponse(AbstractModel):
+    r"""EnableSemanticModel返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>返回结果</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.YamlOpRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>返回结果</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.YamlOpRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = YamlOpRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
 class EntityTypeMeta(AbstractModel):
     r"""实体类型元数据
 
@@ -11309,6 +12517,345 @@ class ExperimentTag(AbstractModel):
     def _deserialize(self, params):
         self._Key = params.get("Key")
         self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ExportSemanticModelRequest(AbstractModel):
+    r"""ExportSemanticModel请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WorkspaceId: <p>工作空间ID</p>
+        :type WorkspaceId: str
+        :param _SemanticModelId: <p>语义模型 ID，可通过 ListSemanticModels 接口获取</p>
+        :type SemanticModelId: str
+        :param _MetricId: <p>指标 ID，可通过 ListMetrics 接口获取</p>
+        :type MetricId: str
+        :param _DimensionId: <p>维度 ID，可通过 ListDimensions 接口获取</p>
+        :type DimensionId: str
+        :param _SemanticModelName: <p>语义模型名称</p>
+        :type SemanticModelName: str
+        :param _MetricName: <p>指标名称</p>
+        :type MetricName: str
+        :param _DimensionName: <p>维度名称</p>
+        :type DimensionName: str
+        :param _EntityId: <p>实体 ID，可通过 wedata 云 API 的 ListEntities 接口获取，也可改传 EntityName（实体英文名称）</p>
+        :type EntityId: str
+        :param _EntityName: <p>实体名称</p>
+        :type EntityName: str
+        """
+        self._WorkspaceId = None
+        self._SemanticModelId = None
+        self._MetricId = None
+        self._DimensionId = None
+        self._SemanticModelName = None
+        self._MetricName = None
+        self._DimensionName = None
+        self._EntityId = None
+        self._EntityName = None
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def SemanticModelId(self):
+        r"""<p>语义模型 ID，可通过 ListSemanticModels 接口获取</p>
+        :rtype: str
+        """
+        return self._SemanticModelId
+
+    @SemanticModelId.setter
+    def SemanticModelId(self, SemanticModelId):
+        self._SemanticModelId = SemanticModelId
+
+    @property
+    def MetricId(self):
+        r"""<p>指标 ID，可通过 ListMetrics 接口获取</p>
+        :rtype: str
+        """
+        return self._MetricId
+
+    @MetricId.setter
+    def MetricId(self, MetricId):
+        self._MetricId = MetricId
+
+    @property
+    def DimensionId(self):
+        r"""<p>维度 ID，可通过 ListDimensions 接口获取</p>
+        :rtype: str
+        """
+        return self._DimensionId
+
+    @DimensionId.setter
+    def DimensionId(self, DimensionId):
+        self._DimensionId = DimensionId
+
+    @property
+    def SemanticModelName(self):
+        r"""<p>语义模型名称</p>
+        :rtype: str
+        """
+        return self._SemanticModelName
+
+    @SemanticModelName.setter
+    def SemanticModelName(self, SemanticModelName):
+        self._SemanticModelName = SemanticModelName
+
+    @property
+    def MetricName(self):
+        r"""<p>指标名称</p>
+        :rtype: str
+        """
+        return self._MetricName
+
+    @MetricName.setter
+    def MetricName(self, MetricName):
+        self._MetricName = MetricName
+
+    @property
+    def DimensionName(self):
+        r"""<p>维度名称</p>
+        :rtype: str
+        """
+        return self._DimensionName
+
+    @DimensionName.setter
+    def DimensionName(self, DimensionName):
+        self._DimensionName = DimensionName
+
+    @property
+    def EntityId(self):
+        r"""<p>实体 ID，可通过 wedata 云 API 的 ListEntities 接口获取，也可改传 EntityName（实体英文名称）</p>
+        :rtype: str
+        """
+        return self._EntityId
+
+    @EntityId.setter
+    def EntityId(self, EntityId):
+        self._EntityId = EntityId
+
+    @property
+    def EntityName(self):
+        r"""<p>实体名称</p>
+        :rtype: str
+        """
+        return self._EntityName
+
+    @EntityName.setter
+    def EntityName(self, EntityName):
+        self._EntityName = EntityName
+
+
+    def _deserialize(self, params):
+        self._WorkspaceId = params.get("WorkspaceId")
+        self._SemanticModelId = params.get("SemanticModelId")
+        self._MetricId = params.get("MetricId")
+        self._DimensionId = params.get("DimensionId")
+        self._SemanticModelName = params.get("SemanticModelName")
+        self._MetricName = params.get("MetricName")
+        self._DimensionName = params.get("DimensionName")
+        self._EntityId = params.get("EntityId")
+        self._EntityName = params.get("EntityName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ExportSemanticModelResponse(AbstractModel):
+    r"""ExportSemanticModel返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>返回结果</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.ExportYamlRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>返回结果</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.ExportYamlRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = ExportYamlRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class ExportYamlRsp(AbstractModel):
+    r"""ExportYaml响应
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _YamlContent: <p>YAML</p>
+        :type YamlContent: str
+        :param _AssetType: <p>类型</p>
+        :type AssetType: str
+        :param _AssetName: <p>名称</p>
+        :type AssetName: str
+        """
+        self._YamlContent = None
+        self._AssetType = None
+        self._AssetName = None
+
+    @property
+    def YamlContent(self):
+        r"""<p>YAML</p>
+        :rtype: str
+        """
+        return self._YamlContent
+
+    @YamlContent.setter
+    def YamlContent(self, YamlContent):
+        self._YamlContent = YamlContent
+
+    @property
+    def AssetType(self):
+        r"""<p>类型</p>
+        :rtype: str
+        """
+        return self._AssetType
+
+    @AssetType.setter
+    def AssetType(self, AssetType):
+        self._AssetType = AssetType
+
+    @property
+    def AssetName(self):
+        r"""<p>名称</p>
+        :rtype: str
+        """
+        return self._AssetName
+
+    @AssetName.setter
+    def AssetName(self, AssetName):
+        self._AssetName = AssetName
+
+
+    def _deserialize(self, params):
+        self._YamlContent = params.get("YamlContent")
+        self._AssetType = params.get("AssetType")
+        self._AssetName = params.get("AssetName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ExpressionVO(AbstractModel):
+    r"""表达式字段
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ColName: 字段名
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ColName: str
+        :param _ColType: 字段类型
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ColType: str
+        :param _Expression: 表达式
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Expression: str
+        """
+        self._ColName = None
+        self._ColType = None
+        self._Expression = None
+
+    @property
+    def ColName(self):
+        r"""字段名
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ColName
+
+    @ColName.setter
+    def ColName(self, ColName):
+        self._ColName = ColName
+
+    @property
+    def ColType(self):
+        r"""字段类型
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ColType
+
+    @ColType.setter
+    def ColType(self, ColType):
+        self._ColType = ColType
+
+    @property
+    def Expression(self):
+        r"""表达式
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Expression
+
+    @Expression.setter
+    def Expression(self, Expression):
+        self._Expression = Expression
+
+
+    def _deserialize(self, params):
+        self._ColName = params.get("ColName")
+        self._ColType = params.get("ColType")
+        self._Expression = params.get("Expression")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -16082,6 +17629,157 @@ class GetSchemaRsp(AbstractModel):
         if params.get("Schema") is not None:
             self._Schema = Schema()
             self._Schema._deserialize(params.get("Schema"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class GetSemanticModelRequest(AbstractModel):
+    r"""GetSemanticModel请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WorkspaceId: <p>工作空间ID</p>
+        :type WorkspaceId: str
+        :param _Id: <p>模型ID，可通过ListSemanticModel接口获取</p>
+        :type Id: str
+        :param _Name: <p>模型名称</p>
+        :type Name: str
+        """
+        self._WorkspaceId = None
+        self._Id = None
+        self._Name = None
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def Id(self):
+        r"""<p>模型ID，可通过ListSemanticModel接口获取</p>
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Name(self):
+        r"""<p>模型名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+
+    def _deserialize(self, params):
+        self._WorkspaceId = params.get("WorkspaceId")
+        self._Id = params.get("Id")
+        self._Name = params.get("Name")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class GetSemanticModelResponse(AbstractModel):
+    r"""GetSemanticModel返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>返回结果</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.GetSemanticModelRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>返回结果</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.GetSemanticModelRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = GetSemanticModelRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class GetSemanticModelRsp(AbstractModel):
+    r"""GetSemanticModel响应V4
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Model: 语义模型详情
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Model: :class:`tencentcloud.databuddy.v20260715.models.SemanticModelVO`
+        """
+        self._Model = None
+
+    @property
+    def Model(self):
+        r"""语义模型详情
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.SemanticModelVO`
+        """
+        return self._Model
+
+    @Model.setter
+    def Model(self, Model):
+        self._Model = Model
+
+
+    def _deserialize(self, params):
+        if params.get("Model") is not None:
+            self._Model = SemanticModelVO()
+            self._Model._deserialize(params.get("Model"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -25205,6 +26903,457 @@ class ListSchemasRsp(AbstractModel):
         
 
 
+class ListSemanticModelsRequest(AbstractModel):
+    r"""ListSemanticModels请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WorkspaceId: <p>工作空间ID</p>
+        :type WorkspaceId: str
+        :param _IdList: <p>模型ID列表，通过ListSemanticModels接口获取</p>
+        :type IdList: list of str
+        :param _KeyWord: <p>关键词</p>
+        :type KeyWord: str
+        :param _OwnerList: <p>负责人列表</p>
+        :type OwnerList: list of str
+        :param _UpdateUserList: <p>更新人列表</p>
+        :type UpdateUserList: list of str
+        :param _StartUpdateTime: <p>开始更新时间</p>
+        :type StartUpdateTime: str
+        :param _EndUpdateTime: <p>结束更新时间</p>
+        :type EndUpdateTime: str
+        :param _MetadataStatusList: <p>元数据状态列表</p>
+        :type MetadataStatusList: list of int
+        :param _OrderByUpdateTime: <p>排序方式</p>
+        :type OrderByUpdateTime: str
+        :param _PageNumber: <p>页码</p><p>页码，从 1 开始</p>
+        :type PageNumber: int
+        :param _PageSize: <p>每页大小</p><p>每页返回条数，取值范围 [10, 200]，默认 10</p>
+        :type PageSize: int
+        :param _DatasourceId: <p>数据源 ID 筛选，关联 t_source.datasource_id（不传=不参与筛选），可通过ListConnections接口获取</p>
+        :type DatasourceId: str
+        :param _FilterNullDatasource: <p>筛选未关联任何数据源的语义模型（DatasourceId 为空且 FilterNullDatasource=true 时生效）</p>
+        :type FilterNullDatasource: bool
+        :param _CatalogSource: <p>目录来源筛选，可选，取值: METALAKE / SETATS（非法取值报 InvalidParameterValue）。按语义模型主表（main_source_id 对应 t_source 行）的 table_type 过滤，与 SemanticModelVO.CatalogSource 归一规则一致：SETATS 仅匹配主表非直连且 table_type = 'SETATS' 的模型；METALAKE 匹配主表非直连且 table_type 非 'SETATS'（含存量空/脏 table_type 兜底）的模型；直连主表 / 无主表（含主表为逻辑视图）的模型不匹配任何 CatalogSource 筛选值。不传或空串表示不参与筛选</p>
+        :type CatalogSource: str
+        :param _OrphanOnly: <p>仅筛选未关联任何业务域的语义模型，默认 false。模型标签未命中任何存活业务域标签。true 时忽略 DomainIdList（两者互斥）</p>
+        :type OrphanOnly: bool
+        :param _DomainIdList: <p>业务域 ID 列表，按业务域筛选。传入后通过业务域关联的标签反查命中的语义模型 ID 集合，与入参的 IdList 取并集进行查询。业务域 ID 可通过 wedata 云 API 的 ListOntologyDomains 接口获取</p>
+        :type DomainIdList: list of int
+        """
+        self._WorkspaceId = None
+        self._IdList = None
+        self._KeyWord = None
+        self._OwnerList = None
+        self._UpdateUserList = None
+        self._StartUpdateTime = None
+        self._EndUpdateTime = None
+        self._MetadataStatusList = None
+        self._OrderByUpdateTime = None
+        self._PageNumber = None
+        self._PageSize = None
+        self._DatasourceId = None
+        self._FilterNullDatasource = None
+        self._CatalogSource = None
+        self._OrphanOnly = None
+        self._DomainIdList = None
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def IdList(self):
+        r"""<p>模型ID列表，通过ListSemanticModels接口获取</p>
+        :rtype: list of str
+        """
+        return self._IdList
+
+    @IdList.setter
+    def IdList(self, IdList):
+        self._IdList = IdList
+
+    @property
+    def KeyWord(self):
+        r"""<p>关键词</p>
+        :rtype: str
+        """
+        return self._KeyWord
+
+    @KeyWord.setter
+    def KeyWord(self, KeyWord):
+        self._KeyWord = KeyWord
+
+    @property
+    def OwnerList(self):
+        r"""<p>负责人列表</p>
+        :rtype: list of str
+        """
+        return self._OwnerList
+
+    @OwnerList.setter
+    def OwnerList(self, OwnerList):
+        self._OwnerList = OwnerList
+
+    @property
+    def UpdateUserList(self):
+        r"""<p>更新人列表</p>
+        :rtype: list of str
+        """
+        return self._UpdateUserList
+
+    @UpdateUserList.setter
+    def UpdateUserList(self, UpdateUserList):
+        self._UpdateUserList = UpdateUserList
+
+    @property
+    def StartUpdateTime(self):
+        r"""<p>开始更新时间</p>
+        :rtype: str
+        """
+        return self._StartUpdateTime
+
+    @StartUpdateTime.setter
+    def StartUpdateTime(self, StartUpdateTime):
+        self._StartUpdateTime = StartUpdateTime
+
+    @property
+    def EndUpdateTime(self):
+        r"""<p>结束更新时间</p>
+        :rtype: str
+        """
+        return self._EndUpdateTime
+
+    @EndUpdateTime.setter
+    def EndUpdateTime(self, EndUpdateTime):
+        self._EndUpdateTime = EndUpdateTime
+
+    @property
+    def MetadataStatusList(self):
+        r"""<p>元数据状态列表</p>
+        :rtype: list of int
+        """
+        return self._MetadataStatusList
+
+    @MetadataStatusList.setter
+    def MetadataStatusList(self, MetadataStatusList):
+        self._MetadataStatusList = MetadataStatusList
+
+    @property
+    def OrderByUpdateTime(self):
+        r"""<p>排序方式</p>
+        :rtype: str
+        """
+        return self._OrderByUpdateTime
+
+    @OrderByUpdateTime.setter
+    def OrderByUpdateTime(self, OrderByUpdateTime):
+        self._OrderByUpdateTime = OrderByUpdateTime
+
+    @property
+    def PageNumber(self):
+        r"""<p>页码</p><p>页码，从 1 开始</p>
+        :rtype: int
+        """
+        return self._PageNumber
+
+    @PageNumber.setter
+    def PageNumber(self, PageNumber):
+        self._PageNumber = PageNumber
+
+    @property
+    def PageSize(self):
+        r"""<p>每页大小</p><p>每页返回条数，取值范围 [10, 200]，默认 10</p>
+        :rtype: int
+        """
+        return self._PageSize
+
+    @PageSize.setter
+    def PageSize(self, PageSize):
+        self._PageSize = PageSize
+
+    @property
+    def DatasourceId(self):
+        r"""<p>数据源 ID 筛选，关联 t_source.datasource_id（不传=不参与筛选），可通过ListConnections接口获取</p>
+        :rtype: str
+        """
+        return self._DatasourceId
+
+    @DatasourceId.setter
+    def DatasourceId(self, DatasourceId):
+        self._DatasourceId = DatasourceId
+
+    @property
+    def FilterNullDatasource(self):
+        r"""<p>筛选未关联任何数据源的语义模型（DatasourceId 为空且 FilterNullDatasource=true 时生效）</p>
+        :rtype: bool
+        """
+        return self._FilterNullDatasource
+
+    @FilterNullDatasource.setter
+    def FilterNullDatasource(self, FilterNullDatasource):
+        self._FilterNullDatasource = FilterNullDatasource
+
+    @property
+    def CatalogSource(self):
+        r"""<p>目录来源筛选，可选，取值: METALAKE / SETATS（非法取值报 InvalidParameterValue）。按语义模型主表（main_source_id 对应 t_source 行）的 table_type 过滤，与 SemanticModelVO.CatalogSource 归一规则一致：SETATS 仅匹配主表非直连且 table_type = 'SETATS' 的模型；METALAKE 匹配主表非直连且 table_type 非 'SETATS'（含存量空/脏 table_type 兜底）的模型；直连主表 / 无主表（含主表为逻辑视图）的模型不匹配任何 CatalogSource 筛选值。不传或空串表示不参与筛选</p>
+        :rtype: str
+        """
+        return self._CatalogSource
+
+    @CatalogSource.setter
+    def CatalogSource(self, CatalogSource):
+        self._CatalogSource = CatalogSource
+
+    @property
+    def OrphanOnly(self):
+        r"""<p>仅筛选未关联任何业务域的语义模型，默认 false。模型标签未命中任何存活业务域标签。true 时忽略 DomainIdList（两者互斥）</p>
+        :rtype: bool
+        """
+        return self._OrphanOnly
+
+    @OrphanOnly.setter
+    def OrphanOnly(self, OrphanOnly):
+        self._OrphanOnly = OrphanOnly
+
+    @property
+    def DomainIdList(self):
+        r"""<p>业务域 ID 列表，按业务域筛选。传入后通过业务域关联的标签反查命中的语义模型 ID 集合，与入参的 IdList 取并集进行查询。业务域 ID 可通过 wedata 云 API 的 ListOntologyDomains 接口获取</p>
+        :rtype: list of int
+        """
+        return self._DomainIdList
+
+    @DomainIdList.setter
+    def DomainIdList(self, DomainIdList):
+        self._DomainIdList = DomainIdList
+
+
+    def _deserialize(self, params):
+        self._WorkspaceId = params.get("WorkspaceId")
+        self._IdList = params.get("IdList")
+        self._KeyWord = params.get("KeyWord")
+        self._OwnerList = params.get("OwnerList")
+        self._UpdateUserList = params.get("UpdateUserList")
+        self._StartUpdateTime = params.get("StartUpdateTime")
+        self._EndUpdateTime = params.get("EndUpdateTime")
+        self._MetadataStatusList = params.get("MetadataStatusList")
+        self._OrderByUpdateTime = params.get("OrderByUpdateTime")
+        self._PageNumber = params.get("PageNumber")
+        self._PageSize = params.get("PageSize")
+        self._DatasourceId = params.get("DatasourceId")
+        self._FilterNullDatasource = params.get("FilterNullDatasource")
+        self._CatalogSource = params.get("CatalogSource")
+        self._OrphanOnly = params.get("OrphanOnly")
+        self._DomainIdList = params.get("DomainIdList")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ListSemanticModelsResponse(AbstractModel):
+    r"""ListSemanticModels返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>返回结果</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.ListSemanticModelsRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>返回结果</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.ListSemanticModelsRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = ListSemanticModelsRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class ListSemanticModelsRsp(AbstractModel):
+    r"""ListSemanticModels响应
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Models: 模型列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Models: list of SemanticModelVO
+        :param _TotalCount: 总数
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TotalCount: int
+        :param _PageNumber: 页码
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PageNumber: int
+        :param _PageSize: 每页大小
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PageSize: int
+        :param _PublishTotalCount: 已发布总数
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PublishTotalCount: int
+        :param _DisableTotalCount: 已下线总数
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DisableTotalCount: int
+        :param _TotalPageNumber: 满足查询条件的数据总页数
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TotalPageNumber: int
+        """
+        self._Models = None
+        self._TotalCount = None
+        self._PageNumber = None
+        self._PageSize = None
+        self._PublishTotalCount = None
+        self._DisableTotalCount = None
+        self._TotalPageNumber = None
+
+    @property
+    def Models(self):
+        r"""模型列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of SemanticModelVO
+        """
+        return self._Models
+
+    @Models.setter
+    def Models(self, Models):
+        self._Models = Models
+
+    @property
+    def TotalCount(self):
+        r"""总数
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def PageNumber(self):
+        r"""页码
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._PageNumber
+
+    @PageNumber.setter
+    def PageNumber(self, PageNumber):
+        self._PageNumber = PageNumber
+
+    @property
+    def PageSize(self):
+        r"""每页大小
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._PageSize
+
+    @PageSize.setter
+    def PageSize(self, PageSize):
+        self._PageSize = PageSize
+
+    @property
+    def PublishTotalCount(self):
+        r"""已发布总数
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._PublishTotalCount
+
+    @PublishTotalCount.setter
+    def PublishTotalCount(self, PublishTotalCount):
+        self._PublishTotalCount = PublishTotalCount
+
+    @property
+    def DisableTotalCount(self):
+        r"""已下线总数
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._DisableTotalCount
+
+    @DisableTotalCount.setter
+    def DisableTotalCount(self, DisableTotalCount):
+        self._DisableTotalCount = DisableTotalCount
+
+    @property
+    def TotalPageNumber(self):
+        r"""满足查询条件的数据总页数
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._TotalPageNumber
+
+    @TotalPageNumber.setter
+    def TotalPageNumber(self, TotalPageNumber):
+        self._TotalPageNumber = TotalPageNumber
+
+
+    def _deserialize(self, params):
+        if params.get("Models") is not None:
+            self._Models = []
+            for item in params.get("Models"):
+                obj = SemanticModelVO()
+                obj._deserialize(item)
+                self._Models.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        self._PageNumber = params.get("PageNumber")
+        self._PageSize = params.get("PageSize")
+        self._PublishTotalCount = params.get("PublishTotalCount")
+        self._DisableTotalCount = params.get("DisableTotalCount")
+        self._TotalPageNumber = params.get("TotalPageNumber")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ListTableNamesRequest(AbstractModel):
     r"""ListTableNames请求参数结构体
 
@@ -30461,6 +32610,520 @@ class NameIdentifier(AbstractModel):
         self._Status = params.get("Status")
         self._ConnectionId = params.get("ConnectionId")
         self._ConnectionName = params.get("ConnectionName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class NodeDataVO(AbstractModel):
+    r"""节点数据
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatasourceId: 数据源ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DatasourceId: str
+        :param _DatasourceName: 数据源名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DatasourceName: str
+        :param _CatalogName: 数据目录名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CatalogName: str
+        :param _DatabaseId: 库ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DatabaseId: str
+        :param _DatabaseName: 库名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DatabaseName: str
+        :param _TableId: 表ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TableId: str
+        :param _TableName: 表名
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TableName: str
+        :param _TableNameCn: 表中文名
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TableNameCn: str
+        :param _TableDesc: 表描述
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TableDesc: str
+        :param _TableType: 表类型
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TableType: str
+        :param _MainNode: 是否主表
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MainNode: bool
+        :param _ColList: 字段列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ColList: list of ColVO
+        :param _ExpressionList: 表达式列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ExpressionList: list of ExpressionVO
+        :param _AccessType: 接入类型: 0-PLATFORM
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AccessType: int
+        :param _SourceCategory: 来源类型: 0-数据表 1-逻辑视图
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SourceCategory: int
+        :param _LogicalViewId: 逻辑视图ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LogicalViewId: str
+        """
+        self._DatasourceId = None
+        self._DatasourceName = None
+        self._CatalogName = None
+        self._DatabaseId = None
+        self._DatabaseName = None
+        self._TableId = None
+        self._TableName = None
+        self._TableNameCn = None
+        self._TableDesc = None
+        self._TableType = None
+        self._MainNode = None
+        self._ColList = None
+        self._ExpressionList = None
+        self._AccessType = None
+        self._SourceCategory = None
+        self._LogicalViewId = None
+
+    @property
+    def DatasourceId(self):
+        r"""数据源ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DatasourceId
+
+    @DatasourceId.setter
+    def DatasourceId(self, DatasourceId):
+        self._DatasourceId = DatasourceId
+
+    @property
+    def DatasourceName(self):
+        r"""数据源名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DatasourceName
+
+    @DatasourceName.setter
+    def DatasourceName(self, DatasourceName):
+        self._DatasourceName = DatasourceName
+
+    @property
+    def CatalogName(self):
+        r"""数据目录名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CatalogName
+
+    @CatalogName.setter
+    def CatalogName(self, CatalogName):
+        self._CatalogName = CatalogName
+
+    @property
+    def DatabaseId(self):
+        r"""库ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def DatabaseName(self):
+        r"""库名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DatabaseName
+
+    @DatabaseName.setter
+    def DatabaseName(self, DatabaseName):
+        self._DatabaseName = DatabaseName
+
+    @property
+    def TableId(self):
+        r"""表ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TableId
+
+    @TableId.setter
+    def TableId(self, TableId):
+        self._TableId = TableId
+
+    @property
+    def TableName(self):
+        r"""表名
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TableName
+
+    @TableName.setter
+    def TableName(self, TableName):
+        self._TableName = TableName
+
+    @property
+    def TableNameCn(self):
+        r"""表中文名
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TableNameCn
+
+    @TableNameCn.setter
+    def TableNameCn(self, TableNameCn):
+        self._TableNameCn = TableNameCn
+
+    @property
+    def TableDesc(self):
+        r"""表描述
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TableDesc
+
+    @TableDesc.setter
+    def TableDesc(self, TableDesc):
+        self._TableDesc = TableDesc
+
+    @property
+    def TableType(self):
+        r"""表类型
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TableType
+
+    @TableType.setter
+    def TableType(self, TableType):
+        self._TableType = TableType
+
+    @property
+    def MainNode(self):
+        r"""是否主表
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._MainNode
+
+    @MainNode.setter
+    def MainNode(self, MainNode):
+        self._MainNode = MainNode
+
+    @property
+    def ColList(self):
+        r"""字段列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ColVO
+        """
+        return self._ColList
+
+    @ColList.setter
+    def ColList(self, ColList):
+        self._ColList = ColList
+
+    @property
+    def ExpressionList(self):
+        r"""表达式列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ExpressionVO
+        """
+        return self._ExpressionList
+
+    @ExpressionList.setter
+    def ExpressionList(self, ExpressionList):
+        self._ExpressionList = ExpressionList
+
+    @property
+    def AccessType(self):
+        r"""接入类型: 0-PLATFORM
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._AccessType
+
+    @AccessType.setter
+    def AccessType(self, AccessType):
+        self._AccessType = AccessType
+
+    @property
+    def SourceCategory(self):
+        r"""来源类型: 0-数据表 1-逻辑视图
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._SourceCategory
+
+    @SourceCategory.setter
+    def SourceCategory(self, SourceCategory):
+        self._SourceCategory = SourceCategory
+
+    @property
+    def LogicalViewId(self):
+        r"""逻辑视图ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._LogicalViewId
+
+    @LogicalViewId.setter
+    def LogicalViewId(self, LogicalViewId):
+        self._LogicalViewId = LogicalViewId
+
+
+    def _deserialize(self, params):
+        self._DatasourceId = params.get("DatasourceId")
+        self._DatasourceName = params.get("DatasourceName")
+        self._CatalogName = params.get("CatalogName")
+        self._DatabaseId = params.get("DatabaseId")
+        self._DatabaseName = params.get("DatabaseName")
+        self._TableId = params.get("TableId")
+        self._TableName = params.get("TableName")
+        self._TableNameCn = params.get("TableNameCn")
+        self._TableDesc = params.get("TableDesc")
+        self._TableType = params.get("TableType")
+        self._MainNode = params.get("MainNode")
+        if params.get("ColList") is not None:
+            self._ColList = []
+            for item in params.get("ColList"):
+                obj = ColVO()
+                obj._deserialize(item)
+                self._ColList.append(obj)
+        if params.get("ExpressionList") is not None:
+            self._ExpressionList = []
+            for item in params.get("ExpressionList"):
+                obj = ExpressionVO()
+                obj._deserialize(item)
+                self._ExpressionList.append(obj)
+        self._AccessType = params.get("AccessType")
+        self._SourceCategory = params.get("SourceCategory")
+        self._LogicalViewId = params.get("LogicalViewId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class NodeTreeVO(AbstractModel):
+    r"""节点树
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _NodeList: 节点列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :type NodeList: list of NodeVO
+        :param _EdgeList: 连接列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EdgeList: list of EdgeVO
+        """
+        self._NodeList = None
+        self._EdgeList = None
+
+    @property
+    def NodeList(self):
+        r"""节点列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of NodeVO
+        """
+        return self._NodeList
+
+    @NodeList.setter
+    def NodeList(self, NodeList):
+        self._NodeList = NodeList
+
+    @property
+    def EdgeList(self):
+        r"""连接列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of EdgeVO
+        """
+        return self._EdgeList
+
+    @EdgeList.setter
+    def EdgeList(self, EdgeList):
+        self._EdgeList = EdgeList
+
+
+    def _deserialize(self, params):
+        if params.get("NodeList") is not None:
+            self._NodeList = []
+            for item in params.get("NodeList"):
+                obj = NodeVO()
+                obj._deserialize(item)
+                self._NodeList.append(obj)
+        if params.get("EdgeList") is not None:
+            self._EdgeList = []
+            for item in params.get("EdgeList"):
+                obj = EdgeVO()
+                obj._deserialize(item)
+                self._EdgeList.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class NodeVO(AbstractModel):
+    r"""节点
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _NodeId: 节点ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type NodeId: str
+        :param _NodeType: 节点类型
+注意：此字段可能返回 null，表示取不到有效值。
+        :type NodeType: str
+        :param _Position: 节点坐标
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Position: str
+        :param _NodeData: 节点数据
+注意：此字段可能返回 null，表示取不到有效值。
+        :type NodeData: :class:`tencentcloud.databuddy.v20260715.models.NodeDataVO`
+        """
+        self._NodeId = None
+        self._NodeType = None
+        self._Position = None
+        self._NodeData = None
+
+    @property
+    def NodeId(self):
+        r"""节点ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._NodeId
+
+    @NodeId.setter
+    def NodeId(self, NodeId):
+        self._NodeId = NodeId
+
+    @property
+    def NodeType(self):
+        r"""节点类型
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._NodeType
+
+    @NodeType.setter
+    def NodeType(self, NodeType):
+        self._NodeType = NodeType
+
+    @property
+    def Position(self):
+        r"""节点坐标
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Position
+
+    @Position.setter
+    def Position(self, Position):
+        self._Position = Position
+
+    @property
+    def NodeData(self):
+        r"""节点数据
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.NodeDataVO`
+        """
+        return self._NodeData
+
+    @NodeData.setter
+    def NodeData(self, NodeData):
+        self._NodeData = NodeData
+
+
+    def _deserialize(self, params):
+        self._NodeId = params.get("NodeId")
+        self._NodeType = params.get("NodeType")
+        self._Position = params.get("Position")
+        if params.get("NodeData") is not None:
+            self._NodeData = NodeDataVO()
+            self._NodeData._deserialize(params.get("NodeData"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class OffsetWindowVO(AbstractModel):
+    r"""偏移窗口
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _OffsetWindowValue: 偏移窗口值
+注意：此字段可能返回 null，表示取不到有效值。
+        :type OffsetWindowValue: str
+        :param _OffsetWindowUnit: 时间单位: 1-NANOSECOND 2-MICROSECOND 3-MILLISECOND 4-SECOND 5-MINUTE 6-HOUR 7-DAY 8-WEEK 9-MONTH 10-QUARTER 11-YEAR -999-UNKNOW
+注意：此字段可能返回 null，表示取不到有效值。
+        :type OffsetWindowUnit: int
+        """
+        self._OffsetWindowValue = None
+        self._OffsetWindowUnit = None
+
+    @property
+    def OffsetWindowValue(self):
+        r"""偏移窗口值
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._OffsetWindowValue
+
+    @OffsetWindowValue.setter
+    def OffsetWindowValue(self, OffsetWindowValue):
+        self._OffsetWindowValue = OffsetWindowValue
+
+    @property
+    def OffsetWindowUnit(self):
+        r"""时间单位: 1-NANOSECOND 2-MICROSECOND 3-MILLISECOND 4-SECOND 5-MINUTE 6-HOUR 7-DAY 8-WEEK 9-MONTH 10-QUARTER 11-YEAR -999-UNKNOW
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._OffsetWindowUnit
+
+    @OffsetWindowUnit.setter
+    def OffsetWindowUnit(self, OffsetWindowUnit):
+        self._OffsetWindowUnit = OffsetWindowUnit
+
+
+    def _deserialize(self, params):
+        self._OffsetWindowValue = params.get("OffsetWindowValue")
+        self._OffsetWindowUnit = params.get("OffsetWindowUnit")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -35789,6 +38452,783 @@ class SearchResult(AbstractModel):
         
 
 
+class SemanticModelVO(AbstractModel):
+    r"""语义模型
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Id: str
+        :param _Name: 标识
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Name: str
+        :param _Description: 描述
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Description: str
+        :param _Label: 名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Label: str
+        :param _MetadataStatus: 元数据状态: 3-草稿 1-已发布 2-已下线
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MetadataStatus: int
+        :param _OwnerId: 负责人ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type OwnerId: str
+        :param _OwnerName: 负责人
+注意：此字段可能返回 null，表示取不到有效值。
+        :type OwnerName: str
+        :param _RelatedMetricIdList: 关联指标ID列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :type RelatedMetricIdList: list of str
+        :param _RelatedMetricList: 关联指标列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :type RelatedMetricList: list of SimpleMetricVO
+        :param _MainNode: 主节点
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MainNode: :class:`tencentcloud.databuddy.v20260715.models.SourceVO`
+        :param _NodeTree: 节点树
+注意：此字段可能返回 null，表示取不到有效值。
+        :type NodeTree: :class:`tencentcloud.databuddy.v20260715.models.NodeTreeVO`
+        :param _PublishUserId: 发布人ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PublishUserId: str
+        :param _PublishUserName: 发布人
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PublishUserName: str
+        :param _PublishTime: 发布时间（毫秒时间戳）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PublishTime: str
+        :param _TenantId: 应用ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TenantId: str
+        :param _OwnerUserId: 主账号ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type OwnerUserId: str
+        :param _UserId: 子账号ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type UserId: str
+        :param _UniqueId: 唯一ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type UniqueId: str
+        :param _PermissionStatus: 读写权限: 0-只读 1-可读写
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PermissionStatus: int
+        :param _TableList: 表列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TableList: list of SourceVO
+        :param _YamlId: YAML ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type YamlId: str
+        :param _CreateSourceType: 创建来源类型: 0-表单创建 1-YAML创建
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CreateSourceType: int
+        :param _CreateUserId: 创建人ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CreateUserId: str
+        :param _CreateUserName: 创建人
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CreateUserName: str
+        :param _CreateTime: 创建时间（毫秒时间戳）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CreateTime: str
+        :param _UpdateUserId: 更新人ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type UpdateUserId: str
+        :param _UpdateUserName: 更新人
+注意：此字段可能返回 null，表示取不到有效值。
+        :type UpdateUserName: str
+        :param _UpdateTime: 更新时间（毫秒时间戳）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type UpdateTime: str
+        :param _WorkspaceId: 工作空间ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type WorkspaceId: str
+        :param _WorkspaceName: 工作空间名
+注意：此字段可能返回 null，表示取不到有效值。
+        :type WorkspaceName: str
+        :param _CatalogId: 目录ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CatalogId: str
+        :param _CatalogName: 目录名
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CatalogName: str
+        :param _PermissionPoints: 权限点列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PermissionPoints: list of int
+        :param _RelatedDimensionList: 关联维度列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :type RelatedDimensionList: list of SimpleDimensionVO
+        :param _Tags: 标签列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Tags: list of TagRefVO
+        :param _LogicalViewList: 逻辑视图列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LogicalViewList: list of SimpleLogicalViewVO
+        :param _CatalogSource: <p>目录来源：TCC / SETATS；直连场景为空串</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CatalogSource: str
+        :param _DatasourceType: 主表数据源类型：主表直连时为主表数据源类型（如 MYSQL / DORIS）；主表为逻辑视图时取主逻辑视图的数据源类型；平台接入（METALAKE / SETATS）或无主表时为空串
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DatasourceType: str
+        """
+        self._Id = None
+        self._Name = None
+        self._Description = None
+        self._Label = None
+        self._MetadataStatus = None
+        self._OwnerId = None
+        self._OwnerName = None
+        self._RelatedMetricIdList = None
+        self._RelatedMetricList = None
+        self._MainNode = None
+        self._NodeTree = None
+        self._PublishUserId = None
+        self._PublishUserName = None
+        self._PublishTime = None
+        self._TenantId = None
+        self._OwnerUserId = None
+        self._UserId = None
+        self._UniqueId = None
+        self._PermissionStatus = None
+        self._TableList = None
+        self._YamlId = None
+        self._CreateSourceType = None
+        self._CreateUserId = None
+        self._CreateUserName = None
+        self._CreateTime = None
+        self._UpdateUserId = None
+        self._UpdateUserName = None
+        self._UpdateTime = None
+        self._WorkspaceId = None
+        self._WorkspaceName = None
+        self._CatalogId = None
+        self._CatalogName = None
+        self._PermissionPoints = None
+        self._RelatedDimensionList = None
+        self._Tags = None
+        self._LogicalViewList = None
+        self._CatalogSource = None
+        self._DatasourceType = None
+
+    @property
+    def Id(self):
+        r"""ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Name(self):
+        r"""标识
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Description(self):
+        r"""描述
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def Label(self):
+        r"""名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Label
+
+    @Label.setter
+    def Label(self, Label):
+        self._Label = Label
+
+    @property
+    def MetadataStatus(self):
+        r"""元数据状态: 3-草稿 1-已发布 2-已下线
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._MetadataStatus
+
+    @MetadataStatus.setter
+    def MetadataStatus(self, MetadataStatus):
+        self._MetadataStatus = MetadataStatus
+
+    @property
+    def OwnerId(self):
+        r"""负责人ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._OwnerId
+
+    @OwnerId.setter
+    def OwnerId(self, OwnerId):
+        self._OwnerId = OwnerId
+
+    @property
+    def OwnerName(self):
+        r"""负责人
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._OwnerName
+
+    @OwnerName.setter
+    def OwnerName(self, OwnerName):
+        self._OwnerName = OwnerName
+
+    @property
+    def RelatedMetricIdList(self):
+        r"""关联指标ID列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._RelatedMetricIdList
+
+    @RelatedMetricIdList.setter
+    def RelatedMetricIdList(self, RelatedMetricIdList):
+        self._RelatedMetricIdList = RelatedMetricIdList
+
+    @property
+    def RelatedMetricList(self):
+        r"""关联指标列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of SimpleMetricVO
+        """
+        return self._RelatedMetricList
+
+    @RelatedMetricList.setter
+    def RelatedMetricList(self, RelatedMetricList):
+        self._RelatedMetricList = RelatedMetricList
+
+    @property
+    def MainNode(self):
+        r"""主节点
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.SourceVO`
+        """
+        return self._MainNode
+
+    @MainNode.setter
+    def MainNode(self, MainNode):
+        self._MainNode = MainNode
+
+    @property
+    def NodeTree(self):
+        r"""节点树
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.NodeTreeVO`
+        """
+        return self._NodeTree
+
+    @NodeTree.setter
+    def NodeTree(self, NodeTree):
+        self._NodeTree = NodeTree
+
+    @property
+    def PublishUserId(self):
+        r"""发布人ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._PublishUserId
+
+    @PublishUserId.setter
+    def PublishUserId(self, PublishUserId):
+        self._PublishUserId = PublishUserId
+
+    @property
+    def PublishUserName(self):
+        r"""发布人
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._PublishUserName
+
+    @PublishUserName.setter
+    def PublishUserName(self, PublishUserName):
+        self._PublishUserName = PublishUserName
+
+    @property
+    def PublishTime(self):
+        r"""发布时间（毫秒时间戳）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._PublishTime
+
+    @PublishTime.setter
+    def PublishTime(self, PublishTime):
+        self._PublishTime = PublishTime
+
+    @property
+    def TenantId(self):
+        r"""应用ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TenantId
+
+    @TenantId.setter
+    def TenantId(self, TenantId):
+        self._TenantId = TenantId
+
+    @property
+    def OwnerUserId(self):
+        r"""主账号ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._OwnerUserId
+
+    @OwnerUserId.setter
+    def OwnerUserId(self, OwnerUserId):
+        self._OwnerUserId = OwnerUserId
+
+    @property
+    def UserId(self):
+        r"""子账号ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._UserId
+
+    @UserId.setter
+    def UserId(self, UserId):
+        self._UserId = UserId
+
+    @property
+    def UniqueId(self):
+        r"""唯一ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._UniqueId
+
+    @UniqueId.setter
+    def UniqueId(self, UniqueId):
+        self._UniqueId = UniqueId
+
+    @property
+    def PermissionStatus(self):
+        r"""读写权限: 0-只读 1-可读写
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._PermissionStatus
+
+    @PermissionStatus.setter
+    def PermissionStatus(self, PermissionStatus):
+        self._PermissionStatus = PermissionStatus
+
+    @property
+    def TableList(self):
+        r"""表列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of SourceVO
+        """
+        return self._TableList
+
+    @TableList.setter
+    def TableList(self, TableList):
+        self._TableList = TableList
+
+    @property
+    def YamlId(self):
+        r"""YAML ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._YamlId
+
+    @YamlId.setter
+    def YamlId(self, YamlId):
+        self._YamlId = YamlId
+
+    @property
+    def CreateSourceType(self):
+        r"""创建来源类型: 0-表单创建 1-YAML创建
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._CreateSourceType
+
+    @CreateSourceType.setter
+    def CreateSourceType(self, CreateSourceType):
+        self._CreateSourceType = CreateSourceType
+
+    @property
+    def CreateUserId(self):
+        r"""创建人ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CreateUserId
+
+    @CreateUserId.setter
+    def CreateUserId(self, CreateUserId):
+        self._CreateUserId = CreateUserId
+
+    @property
+    def CreateUserName(self):
+        r"""创建人
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CreateUserName
+
+    @CreateUserName.setter
+    def CreateUserName(self, CreateUserName):
+        self._CreateUserName = CreateUserName
+
+    @property
+    def CreateTime(self):
+        r"""创建时间（毫秒时间戳）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def UpdateUserId(self):
+        r"""更新人ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._UpdateUserId
+
+    @UpdateUserId.setter
+    def UpdateUserId(self, UpdateUserId):
+        self._UpdateUserId = UpdateUserId
+
+    @property
+    def UpdateUserName(self):
+        r"""更新人
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._UpdateUserName
+
+    @UpdateUserName.setter
+    def UpdateUserName(self, UpdateUserName):
+        self._UpdateUserName = UpdateUserName
+
+    @property
+    def UpdateTime(self):
+        r"""更新时间（毫秒时间戳）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def WorkspaceId(self):
+        r"""工作空间ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def WorkspaceName(self):
+        r"""工作空间名
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._WorkspaceName
+
+    @WorkspaceName.setter
+    def WorkspaceName(self, WorkspaceName):
+        self._WorkspaceName = WorkspaceName
+
+    @property
+    def CatalogId(self):
+        r"""目录ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CatalogId
+
+    @CatalogId.setter
+    def CatalogId(self, CatalogId):
+        self._CatalogId = CatalogId
+
+    @property
+    def CatalogName(self):
+        r"""目录名
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CatalogName
+
+    @CatalogName.setter
+    def CatalogName(self, CatalogName):
+        self._CatalogName = CatalogName
+
+    @property
+    def PermissionPoints(self):
+        r"""权限点列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of int
+        """
+        return self._PermissionPoints
+
+    @PermissionPoints.setter
+    def PermissionPoints(self, PermissionPoints):
+        self._PermissionPoints = PermissionPoints
+
+    @property
+    def RelatedDimensionList(self):
+        r"""关联维度列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of SimpleDimensionVO
+        """
+        return self._RelatedDimensionList
+
+    @RelatedDimensionList.setter
+    def RelatedDimensionList(self, RelatedDimensionList):
+        self._RelatedDimensionList = RelatedDimensionList
+
+    @property
+    def Tags(self):
+        r"""标签列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of TagRefVO
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+    @property
+    def LogicalViewList(self):
+        r"""逻辑视图列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of SimpleLogicalViewVO
+        """
+        return self._LogicalViewList
+
+    @LogicalViewList.setter
+    def LogicalViewList(self, LogicalViewList):
+        self._LogicalViewList = LogicalViewList
+
+    @property
+    def CatalogSource(self):
+        r"""<p>目录来源：TCC / SETATS；直连场景为空串</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CatalogSource
+
+    @CatalogSource.setter
+    def CatalogSource(self, CatalogSource):
+        self._CatalogSource = CatalogSource
+
+    @property
+    def DatasourceType(self):
+        r"""主表数据源类型：主表直连时为主表数据源类型（如 MYSQL / DORIS）；主表为逻辑视图时取主逻辑视图的数据源类型；平台接入（METALAKE / SETATS）或无主表时为空串
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DatasourceType
+
+    @DatasourceType.setter
+    def DatasourceType(self, DatasourceType):
+        self._DatasourceType = DatasourceType
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._Name = params.get("Name")
+        self._Description = params.get("Description")
+        self._Label = params.get("Label")
+        self._MetadataStatus = params.get("MetadataStatus")
+        self._OwnerId = params.get("OwnerId")
+        self._OwnerName = params.get("OwnerName")
+        self._RelatedMetricIdList = params.get("RelatedMetricIdList")
+        if params.get("RelatedMetricList") is not None:
+            self._RelatedMetricList = []
+            for item in params.get("RelatedMetricList"):
+                obj = SimpleMetricVO()
+                obj._deserialize(item)
+                self._RelatedMetricList.append(obj)
+        if params.get("MainNode") is not None:
+            self._MainNode = SourceVO()
+            self._MainNode._deserialize(params.get("MainNode"))
+        if params.get("NodeTree") is not None:
+            self._NodeTree = NodeTreeVO()
+            self._NodeTree._deserialize(params.get("NodeTree"))
+        self._PublishUserId = params.get("PublishUserId")
+        self._PublishUserName = params.get("PublishUserName")
+        self._PublishTime = params.get("PublishTime")
+        self._TenantId = params.get("TenantId")
+        self._OwnerUserId = params.get("OwnerUserId")
+        self._UserId = params.get("UserId")
+        self._UniqueId = params.get("UniqueId")
+        self._PermissionStatus = params.get("PermissionStatus")
+        if params.get("TableList") is not None:
+            self._TableList = []
+            for item in params.get("TableList"):
+                obj = SourceVO()
+                obj._deserialize(item)
+                self._TableList.append(obj)
+        self._YamlId = params.get("YamlId")
+        self._CreateSourceType = params.get("CreateSourceType")
+        self._CreateUserId = params.get("CreateUserId")
+        self._CreateUserName = params.get("CreateUserName")
+        self._CreateTime = params.get("CreateTime")
+        self._UpdateUserId = params.get("UpdateUserId")
+        self._UpdateUserName = params.get("UpdateUserName")
+        self._UpdateTime = params.get("UpdateTime")
+        self._WorkspaceId = params.get("WorkspaceId")
+        self._WorkspaceName = params.get("WorkspaceName")
+        self._CatalogId = params.get("CatalogId")
+        self._CatalogName = params.get("CatalogName")
+        self._PermissionPoints = params.get("PermissionPoints")
+        if params.get("RelatedDimensionList") is not None:
+            self._RelatedDimensionList = []
+            for item in params.get("RelatedDimensionList"):
+                obj = SimpleDimensionVO()
+                obj._deserialize(item)
+                self._RelatedDimensionList.append(obj)
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = TagRefVO()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        if params.get("LogicalViewList") is not None:
+            self._LogicalViewList = []
+            for item in params.get("LogicalViewList"):
+                obj = SimpleLogicalViewVO()
+                obj._deserialize(item)
+                self._LogicalViewList.append(obj)
+        self._CatalogSource = params.get("CatalogSource")
+        self._DatasourceType = params.get("DatasourceType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SemanticSkippedOfflineItem(AbstractModel):
+    r"""Force级联下线时因无权限等原因被跳过下线的对象明细（design §3.6）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ItemType: <p>对象类型：METRIC / MODEL / DIMENSION / ENTITY</p>
+        :type ItemType: str
+        :param _ItemId: <p>对象ID</p>
+        :type ItemId: int
+        :param _ItemName: <p>对象名称（label优先，name兜底），用于前端展示</p>
+        :type ItemName: str
+        :param _Reason: <p>跳过原因（如「当前用户没有该指标的Manage权限，已跳过下线」），面向前端提示的可读文案</p>
+        :type Reason: str
+        """
+        self._ItemType = None
+        self._ItemId = None
+        self._ItemName = None
+        self._Reason = None
+
+    @property
+    def ItemType(self):
+        r"""<p>对象类型：METRIC / MODEL / DIMENSION / ENTITY</p>
+        :rtype: str
+        """
+        return self._ItemType
+
+    @ItemType.setter
+    def ItemType(self, ItemType):
+        self._ItemType = ItemType
+
+    @property
+    def ItemId(self):
+        r"""<p>对象ID</p>
+        :rtype: int
+        """
+        return self._ItemId
+
+    @ItemId.setter
+    def ItemId(self, ItemId):
+        self._ItemId = ItemId
+
+    @property
+    def ItemName(self):
+        r"""<p>对象名称（label优先，name兜底），用于前端展示</p>
+        :rtype: str
+        """
+        return self._ItemName
+
+    @ItemName.setter
+    def ItemName(self, ItemName):
+        self._ItemName = ItemName
+
+    @property
+    def Reason(self):
+        r"""<p>跳过原因（如「当前用户没有该指标的Manage权限，已跳过下线」），面向前端提示的可读文案</p>
+        :rtype: str
+        """
+        return self._Reason
+
+    @Reason.setter
+    def Reason(self, Reason):
+        self._Reason = Reason
+
+
+    def _deserialize(self, params):
+        self._ItemType = params.get("ItemType")
+        self._ItemId = params.get("ItemId")
+        self._ItemName = params.get("ItemName")
+        self._Reason = params.get("Reason")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class SessionStatusItem(AbstractModel):
     r"""会话任务状态单条结果
 
@@ -35906,6 +39346,811 @@ class SessionStatusQueryItem(AbstractModel):
         
 
 
+class SimpleDimensionVO(AbstractModel):
+    r"""维度简要信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>维度ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Id: str
+        :param _Name: <p>维度标识</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Name: str
+        :param _Label: <p>维度标签</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Label: str
+        :param _Type: <p>维度类型: 0-普通维度 1-时间维度 2-字典维度</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Type: int
+        :param _Description: <p>维度描述</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Description: str
+        :param _ColName: <p>维度字段名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ColName: str
+        :param _TypeParam: <p>维度参数JSON</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TypeParam: :class:`tencentcloud.databuddy.v20260715.models.DimensionTypeParamVO`
+        :param _DictCodeId: <p>字典编码ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DictCodeId: str
+        :param _SourceId: <p>来源ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SourceId: str
+        :param _Source: <p>来源表信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Source: :class:`tencentcloud.databuddy.v20260715.models.SourceVO`
+        :param _OwnerId: <p>负责人ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type OwnerId: str
+        :param _Owner: <p>负责人名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Owner: str
+        :param _UpdateTime: <p>更新时间（毫秒时间戳）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type UpdateTime: str
+        :param _LogicalViewId: <p>逻辑视图ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LogicalViewId: str
+        :param _LogicalViewName: <p>逻辑视图名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LogicalViewName: str
+        :param _SourceCategory: <p>来源类型: 0-数据表 1-逻辑视图</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SourceCategory: int
+        :param _HasColumnPermission: <p>是否有该维度的查询权限</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type HasColumnPermission: bool
+        :param _SourceList: 维度关联的全部来源字段（指标详情/模型详情的维度展示用），物理表和逻辑视图均支持多个、可混合
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SourceList: list of DimensionSourceVO
+        :param _SourceCount: 关联来源数量（= SourceList 长度，单来源维度为 1）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SourceCount: int
+        """
+        self._Id = None
+        self._Name = None
+        self._Label = None
+        self._Type = None
+        self._Description = None
+        self._ColName = None
+        self._TypeParam = None
+        self._DictCodeId = None
+        self._SourceId = None
+        self._Source = None
+        self._OwnerId = None
+        self._Owner = None
+        self._UpdateTime = None
+        self._LogicalViewId = None
+        self._LogicalViewName = None
+        self._SourceCategory = None
+        self._HasColumnPermission = None
+        self._SourceList = None
+        self._SourceCount = None
+
+    @property
+    def Id(self):
+        r"""<p>维度ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Name(self):
+        r"""<p>维度标识</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Label(self):
+        r"""<p>维度标签</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Label
+
+    @Label.setter
+    def Label(self, Label):
+        self._Label = Label
+
+    @property
+    def Type(self):
+        r"""<p>维度类型: 0-普通维度 1-时间维度 2-字典维度</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def Description(self):
+        r"""<p>维度描述</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def ColName(self):
+        r"""<p>维度字段名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ColName
+
+    @ColName.setter
+    def ColName(self, ColName):
+        self._ColName = ColName
+
+    @property
+    def TypeParam(self):
+        r"""<p>维度参数JSON</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.DimensionTypeParamVO`
+        """
+        return self._TypeParam
+
+    @TypeParam.setter
+    def TypeParam(self, TypeParam):
+        self._TypeParam = TypeParam
+
+    @property
+    def DictCodeId(self):
+        r"""<p>字典编码ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DictCodeId
+
+    @DictCodeId.setter
+    def DictCodeId(self, DictCodeId):
+        self._DictCodeId = DictCodeId
+
+    @property
+    def SourceId(self):
+        r"""<p>来源ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SourceId
+
+    @SourceId.setter
+    def SourceId(self, SourceId):
+        self._SourceId = SourceId
+
+    @property
+    def Source(self):
+        r"""<p>来源表信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.SourceVO`
+        """
+        return self._Source
+
+    @Source.setter
+    def Source(self, Source):
+        self._Source = Source
+
+    @property
+    def OwnerId(self):
+        r"""<p>负责人ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._OwnerId
+
+    @OwnerId.setter
+    def OwnerId(self, OwnerId):
+        self._OwnerId = OwnerId
+
+    @property
+    def Owner(self):
+        r"""<p>负责人名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Owner
+
+    @Owner.setter
+    def Owner(self, Owner):
+        self._Owner = Owner
+
+    @property
+    def UpdateTime(self):
+        r"""<p>更新时间（毫秒时间戳）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def LogicalViewId(self):
+        r"""<p>逻辑视图ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._LogicalViewId
+
+    @LogicalViewId.setter
+    def LogicalViewId(self, LogicalViewId):
+        self._LogicalViewId = LogicalViewId
+
+    @property
+    def LogicalViewName(self):
+        r"""<p>逻辑视图名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._LogicalViewName
+
+    @LogicalViewName.setter
+    def LogicalViewName(self, LogicalViewName):
+        self._LogicalViewName = LogicalViewName
+
+    @property
+    def SourceCategory(self):
+        r"""<p>来源类型: 0-数据表 1-逻辑视图</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._SourceCategory
+
+    @SourceCategory.setter
+    def SourceCategory(self, SourceCategory):
+        self._SourceCategory = SourceCategory
+
+    @property
+    def HasColumnPermission(self):
+        r"""<p>是否有该维度的查询权限</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._HasColumnPermission
+
+    @HasColumnPermission.setter
+    def HasColumnPermission(self, HasColumnPermission):
+        self._HasColumnPermission = HasColumnPermission
+
+    @property
+    def SourceList(self):
+        r"""维度关联的全部来源字段（指标详情/模型详情的维度展示用），物理表和逻辑视图均支持多个、可混合
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of DimensionSourceVO
+        """
+        return self._SourceList
+
+    @SourceList.setter
+    def SourceList(self, SourceList):
+        self._SourceList = SourceList
+
+    @property
+    def SourceCount(self):
+        r"""关联来源数量（= SourceList 长度，单来源维度为 1）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._SourceCount
+
+    @SourceCount.setter
+    def SourceCount(self, SourceCount):
+        self._SourceCount = SourceCount
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._Name = params.get("Name")
+        self._Label = params.get("Label")
+        self._Type = params.get("Type")
+        self._Description = params.get("Description")
+        self._ColName = params.get("ColName")
+        if params.get("TypeParam") is not None:
+            self._TypeParam = DimensionTypeParamVO()
+            self._TypeParam._deserialize(params.get("TypeParam"))
+        self._DictCodeId = params.get("DictCodeId")
+        self._SourceId = params.get("SourceId")
+        if params.get("Source") is not None:
+            self._Source = SourceVO()
+            self._Source._deserialize(params.get("Source"))
+        self._OwnerId = params.get("OwnerId")
+        self._Owner = params.get("Owner")
+        self._UpdateTime = params.get("UpdateTime")
+        self._LogicalViewId = params.get("LogicalViewId")
+        self._LogicalViewName = params.get("LogicalViewName")
+        self._SourceCategory = params.get("SourceCategory")
+        self._HasColumnPermission = params.get("HasColumnPermission")
+        if params.get("SourceList") is not None:
+            self._SourceList = []
+            for item in params.get("SourceList"):
+                obj = DimensionSourceVO()
+                obj._deserialize(item)
+                self._SourceList.append(obj)
+        self._SourceCount = params.get("SourceCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SimpleLogicalViewVO(AbstractModel):
+    r"""简要逻辑视图信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>逻辑视图ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Id: str
+        :param _Name: <p>逻辑视图名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Name: str
+        :param _Description: <p>逻辑视图描述</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Description: str
+        """
+        self._Id = None
+        self._Name = None
+        self._Description = None
+
+    @property
+    def Id(self):
+        r"""<p>逻辑视图ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Name(self):
+        r"""<p>逻辑视图名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Description(self):
+        r"""<p>逻辑视图描述</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._Name = params.get("Name")
+        self._Description = params.get("Description")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SimpleMetricVO(AbstractModel):
+    r"""简要指标
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: 指标ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Id: str
+        :param _Name: 指标英文名
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Name: str
+        :param _Label: 指标标签
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Label: str
+        :param _Description: 指标业务口径
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Description: str
+        :param _CalculateDescription: 指标技术口径
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CalculateDescription: str
+        :param _Note: 指标备注
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Note: str
+        :param _MetricLevel: 指标等级: 0-未定义 1-T1 2-T2 3-T3
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MetricLevel: int
+        :param _Type: 指标类型: 0-简单指标 1-派生指标 2-转化指标 3-比例指标 4-累积指标等
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Type: int
+        :param _DevelopOwnerId: 技术负责人ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DevelopOwnerId: str
+        :param _DevelopOwnerName: 技术负责人名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DevelopOwnerName: str
+        :param _BusinessOwnerId: 业务负责人ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BusinessOwnerId: str
+        :param _BusinessOwnerName: 业务负责人名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BusinessOwnerName: str
+        :param _MetadataStatus: 元数据状态: 3-草稿 1-已发布 2-已下线
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MetadataStatus: int
+        :param _Index: 指标首字母索引
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Index: str
+        :param _OffsetWindow: 偏移窗口
+注意：此字段可能返回 null，表示取不到有效值。
+        :type OffsetWindow: :class:`tencentcloud.databuddy.v20260715.models.OffsetWindowVO`
+        :param _Filter: 指标过滤条件
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Filter: str
+        :param _SourceId: 来源ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SourceId: str
+        :param _RelatedSourceIdList: 依赖指标SourceId列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :type RelatedSourceIdList: list of str
+        :param _LogicalViewId: <p>逻辑视图 ID（与 SourceId 二选一，SourceCategory=1 时有值）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LogicalViewId: str
+        :param _SourceCategory: <p>来源类型：0-数据源表 1-逻辑视图</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SourceCategory: int
+        :param _RelatedLogicalViewIdList: <p>依赖的简单指标的 LogicalViewId 列表（仅衍生指标有值，与 RelatedSourceIdList 互补：衍生指标可同时依赖数据表指标和逻辑视图指标，前端需两个列表都读取才能拿到完整的依赖来源集合）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type RelatedLogicalViewIdList: list of str
+        """
+        self._Id = None
+        self._Name = None
+        self._Label = None
+        self._Description = None
+        self._CalculateDescription = None
+        self._Note = None
+        self._MetricLevel = None
+        self._Type = None
+        self._DevelopOwnerId = None
+        self._DevelopOwnerName = None
+        self._BusinessOwnerId = None
+        self._BusinessOwnerName = None
+        self._MetadataStatus = None
+        self._Index = None
+        self._OffsetWindow = None
+        self._Filter = None
+        self._SourceId = None
+        self._RelatedSourceIdList = None
+        self._LogicalViewId = None
+        self._SourceCategory = None
+        self._RelatedLogicalViewIdList = None
+
+    @property
+    def Id(self):
+        r"""指标ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Name(self):
+        r"""指标英文名
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Label(self):
+        r"""指标标签
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Label
+
+    @Label.setter
+    def Label(self, Label):
+        self._Label = Label
+
+    @property
+    def Description(self):
+        r"""指标业务口径
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def CalculateDescription(self):
+        r"""指标技术口径
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CalculateDescription
+
+    @CalculateDescription.setter
+    def CalculateDescription(self, CalculateDescription):
+        self._CalculateDescription = CalculateDescription
+
+    @property
+    def Note(self):
+        r"""指标备注
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Note
+
+    @Note.setter
+    def Note(self, Note):
+        self._Note = Note
+
+    @property
+    def MetricLevel(self):
+        r"""指标等级: 0-未定义 1-T1 2-T2 3-T3
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._MetricLevel
+
+    @MetricLevel.setter
+    def MetricLevel(self, MetricLevel):
+        self._MetricLevel = MetricLevel
+
+    @property
+    def Type(self):
+        r"""指标类型: 0-简单指标 1-派生指标 2-转化指标 3-比例指标 4-累积指标等
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def DevelopOwnerId(self):
+        r"""技术负责人ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DevelopOwnerId
+
+    @DevelopOwnerId.setter
+    def DevelopOwnerId(self, DevelopOwnerId):
+        self._DevelopOwnerId = DevelopOwnerId
+
+    @property
+    def DevelopOwnerName(self):
+        r"""技术负责人名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DevelopOwnerName
+
+    @DevelopOwnerName.setter
+    def DevelopOwnerName(self, DevelopOwnerName):
+        self._DevelopOwnerName = DevelopOwnerName
+
+    @property
+    def BusinessOwnerId(self):
+        r"""业务负责人ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._BusinessOwnerId
+
+    @BusinessOwnerId.setter
+    def BusinessOwnerId(self, BusinessOwnerId):
+        self._BusinessOwnerId = BusinessOwnerId
+
+    @property
+    def BusinessOwnerName(self):
+        r"""业务负责人名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._BusinessOwnerName
+
+    @BusinessOwnerName.setter
+    def BusinessOwnerName(self, BusinessOwnerName):
+        self._BusinessOwnerName = BusinessOwnerName
+
+    @property
+    def MetadataStatus(self):
+        r"""元数据状态: 3-草稿 1-已发布 2-已下线
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._MetadataStatus
+
+    @MetadataStatus.setter
+    def MetadataStatus(self, MetadataStatus):
+        self._MetadataStatus = MetadataStatus
+
+    @property
+    def Index(self):
+        r"""指标首字母索引
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Index
+
+    @Index.setter
+    def Index(self, Index):
+        self._Index = Index
+
+    @property
+    def OffsetWindow(self):
+        r"""偏移窗口
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.OffsetWindowVO`
+        """
+        return self._OffsetWindow
+
+    @OffsetWindow.setter
+    def OffsetWindow(self, OffsetWindow):
+        self._OffsetWindow = OffsetWindow
+
+    @property
+    def Filter(self):
+        r"""指标过滤条件
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def SourceId(self):
+        r"""来源ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SourceId
+
+    @SourceId.setter
+    def SourceId(self, SourceId):
+        self._SourceId = SourceId
+
+    @property
+    def RelatedSourceIdList(self):
+        r"""依赖指标SourceId列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._RelatedSourceIdList
+
+    @RelatedSourceIdList.setter
+    def RelatedSourceIdList(self, RelatedSourceIdList):
+        self._RelatedSourceIdList = RelatedSourceIdList
+
+    @property
+    def LogicalViewId(self):
+        r"""<p>逻辑视图 ID（与 SourceId 二选一，SourceCategory=1 时有值）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._LogicalViewId
+
+    @LogicalViewId.setter
+    def LogicalViewId(self, LogicalViewId):
+        self._LogicalViewId = LogicalViewId
+
+    @property
+    def SourceCategory(self):
+        r"""<p>来源类型：0-数据源表 1-逻辑视图</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._SourceCategory
+
+    @SourceCategory.setter
+    def SourceCategory(self, SourceCategory):
+        self._SourceCategory = SourceCategory
+
+    @property
+    def RelatedLogicalViewIdList(self):
+        r"""<p>依赖的简单指标的 LogicalViewId 列表（仅衍生指标有值，与 RelatedSourceIdList 互补：衍生指标可同时依赖数据表指标和逻辑视图指标，前端需两个列表都读取才能拿到完整的依赖来源集合）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._RelatedLogicalViewIdList
+
+    @RelatedLogicalViewIdList.setter
+    def RelatedLogicalViewIdList(self, RelatedLogicalViewIdList):
+        self._RelatedLogicalViewIdList = RelatedLogicalViewIdList
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._Name = params.get("Name")
+        self._Label = params.get("Label")
+        self._Description = params.get("Description")
+        self._CalculateDescription = params.get("CalculateDescription")
+        self._Note = params.get("Note")
+        self._MetricLevel = params.get("MetricLevel")
+        self._Type = params.get("Type")
+        self._DevelopOwnerId = params.get("DevelopOwnerId")
+        self._DevelopOwnerName = params.get("DevelopOwnerName")
+        self._BusinessOwnerId = params.get("BusinessOwnerId")
+        self._BusinessOwnerName = params.get("BusinessOwnerName")
+        self._MetadataStatus = params.get("MetadataStatus")
+        self._Index = params.get("Index")
+        if params.get("OffsetWindow") is not None:
+            self._OffsetWindow = OffsetWindowVO()
+            self._OffsetWindow._deserialize(params.get("OffsetWindow"))
+        self._Filter = params.get("Filter")
+        self._SourceId = params.get("SourceId")
+        self._RelatedSourceIdList = params.get("RelatedSourceIdList")
+        self._LogicalViewId = params.get("LogicalViewId")
+        self._SourceCategory = params.get("SourceCategory")
+        self._RelatedLogicalViewIdList = params.get("RelatedLogicalViewIdList")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class SingleFieldPartitioning(AbstractModel):
     r"""单字段分区
 
@@ -35932,6 +40177,149 @@ class SingleFieldPartitioning(AbstractModel):
 
     def _deserialize(self, params):
         self._FieldName = params.get("FieldName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SourceVO(AbstractModel):
+    r"""数据源
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>ID</p>
+        :type Id: str
+        :param _CatalogName: <p>目录名</p>
+        :type CatalogName: str
+        :param _DatabaseName: <p>库名</p>
+        :type DatabaseName: str
+        :param _TableName: <p>表名</p>
+        :type TableName: str
+        :param _DatasourceId: <p>数据源 ID</p>
+        :type DatasourceId: str
+        :param _TableType: <p>表类型。直连（AccessType=1）：数据源 ConnectionType（MYSQL / DORIS / ...）；非直连（AccessType=2）：TCC / SETATS</p>
+        :type TableType: str
+        :param _AccessType: <p>接入类型：1=DIRECT（直连数据源）2=PLATFORM（非直连 / 平台接入）</p>
+        :type AccessType: int
+        :param _DatasourceName: <p>数据源名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DatasourceName: str
+        """
+        self._Id = None
+        self._CatalogName = None
+        self._DatabaseName = None
+        self._TableName = None
+        self._DatasourceId = None
+        self._TableType = None
+        self._AccessType = None
+        self._DatasourceName = None
+
+    @property
+    def Id(self):
+        r"""<p>ID</p>
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def CatalogName(self):
+        r"""<p>目录名</p>
+        :rtype: str
+        """
+        return self._CatalogName
+
+    @CatalogName.setter
+    def CatalogName(self, CatalogName):
+        self._CatalogName = CatalogName
+
+    @property
+    def DatabaseName(self):
+        r"""<p>库名</p>
+        :rtype: str
+        """
+        return self._DatabaseName
+
+    @DatabaseName.setter
+    def DatabaseName(self, DatabaseName):
+        self._DatabaseName = DatabaseName
+
+    @property
+    def TableName(self):
+        r"""<p>表名</p>
+        :rtype: str
+        """
+        return self._TableName
+
+    @TableName.setter
+    def TableName(self, TableName):
+        self._TableName = TableName
+
+    @property
+    def DatasourceId(self):
+        r"""<p>数据源 ID</p>
+        :rtype: str
+        """
+        return self._DatasourceId
+
+    @DatasourceId.setter
+    def DatasourceId(self, DatasourceId):
+        self._DatasourceId = DatasourceId
+
+    @property
+    def TableType(self):
+        r"""<p>表类型。直连（AccessType=1）：数据源 ConnectionType（MYSQL / DORIS / ...）；非直连（AccessType=2）：TCC / SETATS</p>
+        :rtype: str
+        """
+        return self._TableType
+
+    @TableType.setter
+    def TableType(self, TableType):
+        self._TableType = TableType
+
+    @property
+    def AccessType(self):
+        r"""<p>接入类型：1=DIRECT（直连数据源）2=PLATFORM（非直连 / 平台接入）</p>
+        :rtype: int
+        """
+        return self._AccessType
+
+    @AccessType.setter
+    def AccessType(self, AccessType):
+        self._AccessType = AccessType
+
+    @property
+    def DatasourceName(self):
+        r"""<p>数据源名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DatasourceName
+
+    @DatasourceName.setter
+    def DatasourceName(self, DatasourceName):
+        self._DatasourceName = DatasourceName
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._CatalogName = params.get("CatalogName")
+        self._DatabaseName = params.get("DatabaseName")
+        self._TableName = params.get("TableName")
+        self._DatasourceId = params.get("DatasourceId")
+        self._TableType = params.get("TableType")
+        self._AccessType = params.get("AccessType")
+        self._DatasourceName = params.get("DatasourceName")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -37344,6 +41732,112 @@ class TagMaskPolicyBrief(AbstractModel):
         self._PolicyId = params.get("PolicyId")
         self._PolicyName = params.get("PolicyName")
         self._BindTime = params.get("BindTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class TagRefVO(AbstractModel):
+    r"""标签引用
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _LabelId: 标签ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LabelId: str
+        :param _LabelValueId: 标签值ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LabelValueId: str
+        :param _LabelName: 标签名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LabelName: str
+        :param _LabelValue: 标签值
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LabelValue: str
+        :param _Stale: 是否已失效
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Stale: bool
+        """
+        self._LabelId = None
+        self._LabelValueId = None
+        self._LabelName = None
+        self._LabelValue = None
+        self._Stale = None
+
+    @property
+    def LabelId(self):
+        r"""标签ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._LabelId
+
+    @LabelId.setter
+    def LabelId(self, LabelId):
+        self._LabelId = LabelId
+
+    @property
+    def LabelValueId(self):
+        r"""标签值ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._LabelValueId
+
+    @LabelValueId.setter
+    def LabelValueId(self, LabelValueId):
+        self._LabelValueId = LabelValueId
+
+    @property
+    def LabelName(self):
+        r"""标签名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._LabelName
+
+    @LabelName.setter
+    def LabelName(self, LabelName):
+        self._LabelName = LabelName
+
+    @property
+    def LabelValue(self):
+        r"""标签值
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._LabelValue
+
+    @LabelValue.setter
+    def LabelValue(self, LabelValue):
+        self._LabelValue = LabelValue
+
+    @property
+    def Stale(self):
+        r"""是否已失效
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._Stale
+
+    @Stale.setter
+    def Stale(self, Stale):
+        self._Stale = Stale
+
+
+    def _deserialize(self, params):
+        self._LabelId = params.get("LabelId")
+        self._LabelValueId = params.get("LabelValueId")
+        self._LabelName = params.get("LabelName")
+        self._LabelValue = params.get("LabelValue")
+        self._Stale = params.get("Stale")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -48185,6 +52679,428 @@ class WorkspaceUserInfo(AbstractModel):
                 obj = UserTagInfo()
                 obj._deserialize(item)
                 self._Tags.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class YamlDetail(AbstractModel):
+    r"""YAML操作详情
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: 名称
+        :type Name: str
+        :param _ItemType: 类型
+        :type ItemType: str
+        :param _OperationType: 操作
+        :type OperationType: str
+        :param _Success: 成功
+        :type Success: bool
+        :param _ErrorMessage: 错误
+        :type ErrorMessage: str
+        :param _Id: ID
+        :type Id: str
+        """
+        self._Name = None
+        self._ItemType = None
+        self._OperationType = None
+        self._Success = None
+        self._ErrorMessage = None
+        self._Id = None
+
+    @property
+    def Name(self):
+        r"""名称
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def ItemType(self):
+        r"""类型
+        :rtype: str
+        """
+        return self._ItemType
+
+    @ItemType.setter
+    def ItemType(self, ItemType):
+        self._ItemType = ItemType
+
+    @property
+    def OperationType(self):
+        r"""操作
+        :rtype: str
+        """
+        return self._OperationType
+
+    @OperationType.setter
+    def OperationType(self, OperationType):
+        self._OperationType = OperationType
+
+    @property
+    def Success(self):
+        r"""成功
+        :rtype: bool
+        """
+        return self._Success
+
+    @Success.setter
+    def Success(self, Success):
+        self._Success = Success
+
+    @property
+    def ErrorMessage(self):
+        r"""错误
+        :rtype: str
+        """
+        return self._ErrorMessage
+
+    @ErrorMessage.setter
+    def ErrorMessage(self, ErrorMessage):
+        self._ErrorMessage = ErrorMessage
+
+    @property
+    def Id(self):
+        r"""ID
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._ItemType = params.get("ItemType")
+        self._OperationType = params.get("OperationType")
+        self._Success = params.get("Success")
+        self._ErrorMessage = params.get("ErrorMessage")
+        self._Id = params.get("Id")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class YamlOpRsp(AbstractModel):
+    r"""YAML操作响应
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Success: <p>成功</p>
+        :type Success: bool
+        :param _Message: <p>消息</p>
+        :type Message: str
+        :param _Summary: <p>汇总</p>
+        :type Summary: :class:`tencentcloud.databuddy.v20260715.models.YamlSummary`
+        :param _Model: <p>模型</p>
+        :type Model: :class:`tencentcloud.databuddy.v20260715.models.YamlDetail`
+        :param _Dimensions: <p>维度</p>
+        :type Dimensions: list of YamlDetail
+        :param _Metrics: <p>指标</p>
+        :type Metrics: list of YamlDetail
+        :param _Models: <p>模型操作结果列表（YAML 用 models 数组写法时回填；YAML 用 model 单数写法时该字段为空，请读 Model）。model 与 models 在同一 YAML 内互斥；多 models 允许同时携带 metrics（通过 model_ref 归属）/ dimensions（与 model 解耦）</p>
+        :type Models: list of YamlDetail
+        :param _Entities: <p>实体操作结果列表（YAML 用 entities 数组写法时回填；YAML 用 entity 单数写法时该字段为空）。entity 与 entities 在同一 YAML 内互斥，不会同时出现</p>
+        :type Entities: list of YamlDetail
+        :param _TaskId: <p>异步任务ID(Async=true时返回,同步为0)</p>
+        :type TaskId: str
+        :param _TaskStatus: <p>任务状态 PENDING/RUNNING/SUCCESS/FAILED</p>
+        :type TaskStatus: str
+        :param _ErrorMessage: <p>错误摘要(仅FAILED时非空)</p>
+        :type ErrorMessage: str
+        :param _SkippedOfflineItems: <p>Force级联下线时因无权限等原因被跳过下线的对象明细（design §3.6）。整体仍Success，这些对象未下线并在此逐项列出（含可读Reason）。同步/预算内异步等价响应均回填此字段。</p>
+        :type SkippedOfflineItems: list of SemanticSkippedOfflineItem
+        """
+        self._Success = None
+        self._Message = None
+        self._Summary = None
+        self._Model = None
+        self._Dimensions = None
+        self._Metrics = None
+        self._Models = None
+        self._Entities = None
+        self._TaskId = None
+        self._TaskStatus = None
+        self._ErrorMessage = None
+        self._SkippedOfflineItems = None
+
+    @property
+    def Success(self):
+        r"""<p>成功</p>
+        :rtype: bool
+        """
+        return self._Success
+
+    @Success.setter
+    def Success(self, Success):
+        self._Success = Success
+
+    @property
+    def Message(self):
+        r"""<p>消息</p>
+        :rtype: str
+        """
+        return self._Message
+
+    @Message.setter
+    def Message(self, Message):
+        self._Message = Message
+
+    @property
+    def Summary(self):
+        r"""<p>汇总</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.YamlSummary`
+        """
+        return self._Summary
+
+    @Summary.setter
+    def Summary(self, Summary):
+        self._Summary = Summary
+
+    @property
+    def Model(self):
+        r"""<p>模型</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.YamlDetail`
+        """
+        return self._Model
+
+    @Model.setter
+    def Model(self, Model):
+        self._Model = Model
+
+    @property
+    def Dimensions(self):
+        r"""<p>维度</p>
+        :rtype: list of YamlDetail
+        """
+        return self._Dimensions
+
+    @Dimensions.setter
+    def Dimensions(self, Dimensions):
+        self._Dimensions = Dimensions
+
+    @property
+    def Metrics(self):
+        r"""<p>指标</p>
+        :rtype: list of YamlDetail
+        """
+        return self._Metrics
+
+    @Metrics.setter
+    def Metrics(self, Metrics):
+        self._Metrics = Metrics
+
+    @property
+    def Models(self):
+        r"""<p>模型操作结果列表（YAML 用 models 数组写法时回填；YAML 用 model 单数写法时该字段为空，请读 Model）。model 与 models 在同一 YAML 内互斥；多 models 允许同时携带 metrics（通过 model_ref 归属）/ dimensions（与 model 解耦）</p>
+        :rtype: list of YamlDetail
+        """
+        return self._Models
+
+    @Models.setter
+    def Models(self, Models):
+        self._Models = Models
+
+    @property
+    def Entities(self):
+        r"""<p>实体操作结果列表（YAML 用 entities 数组写法时回填；YAML 用 entity 单数写法时该字段为空）。entity 与 entities 在同一 YAML 内互斥，不会同时出现</p>
+        :rtype: list of YamlDetail
+        """
+        return self._Entities
+
+    @Entities.setter
+    def Entities(self, Entities):
+        self._Entities = Entities
+
+    @property
+    def TaskId(self):
+        r"""<p>异步任务ID(Async=true时返回,同步为0)</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def TaskStatus(self):
+        r"""<p>任务状态 PENDING/RUNNING/SUCCESS/FAILED</p>
+        :rtype: str
+        """
+        return self._TaskStatus
+
+    @TaskStatus.setter
+    def TaskStatus(self, TaskStatus):
+        self._TaskStatus = TaskStatus
+
+    @property
+    def ErrorMessage(self):
+        r"""<p>错误摘要(仅FAILED时非空)</p>
+        :rtype: str
+        """
+        return self._ErrorMessage
+
+    @ErrorMessage.setter
+    def ErrorMessage(self, ErrorMessage):
+        self._ErrorMessage = ErrorMessage
+
+    @property
+    def SkippedOfflineItems(self):
+        r"""<p>Force级联下线时因无权限等原因被跳过下线的对象明细（design §3.6）。整体仍Success，这些对象未下线并在此逐项列出（含可读Reason）。同步/预算内异步等价响应均回填此字段。</p>
+        :rtype: list of SemanticSkippedOfflineItem
+        """
+        return self._SkippedOfflineItems
+
+    @SkippedOfflineItems.setter
+    def SkippedOfflineItems(self, SkippedOfflineItems):
+        self._SkippedOfflineItems = SkippedOfflineItems
+
+
+    def _deserialize(self, params):
+        self._Success = params.get("Success")
+        self._Message = params.get("Message")
+        if params.get("Summary") is not None:
+            self._Summary = YamlSummary()
+            self._Summary._deserialize(params.get("Summary"))
+        if params.get("Model") is not None:
+            self._Model = YamlDetail()
+            self._Model._deserialize(params.get("Model"))
+        if params.get("Dimensions") is not None:
+            self._Dimensions = []
+            for item in params.get("Dimensions"):
+                obj = YamlDetail()
+                obj._deserialize(item)
+                self._Dimensions.append(obj)
+        if params.get("Metrics") is not None:
+            self._Metrics = []
+            for item in params.get("Metrics"):
+                obj = YamlDetail()
+                obj._deserialize(item)
+                self._Metrics.append(obj)
+        if params.get("Models") is not None:
+            self._Models = []
+            for item in params.get("Models"):
+                obj = YamlDetail()
+                obj._deserialize(item)
+                self._Models.append(obj)
+        if params.get("Entities") is not None:
+            self._Entities = []
+            for item in params.get("Entities"):
+                obj = YamlDetail()
+                obj._deserialize(item)
+                self._Entities.append(obj)
+        self._TaskId = params.get("TaskId")
+        self._TaskStatus = params.get("TaskStatus")
+        self._ErrorMessage = params.get("ErrorMessage")
+        if params.get("SkippedOfflineItems") is not None:
+            self._SkippedOfflineItems = []
+            for item in params.get("SkippedOfflineItems"):
+                obj = SemanticSkippedOfflineItem()
+                obj._deserialize(item)
+                self._SkippedOfflineItems.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class YamlSummary(AbstractModel):
+    r"""YAML操作汇总
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalItems: 总数
+        :type TotalItems: int
+        :param _SuccessCount: 成功
+        :type SuccessCount: int
+        :param _FailedCount: 失败
+        :type FailedCount: int
+        :param _OperationType: 操作类型
+        :type OperationType: str
+        """
+        self._TotalItems = None
+        self._SuccessCount = None
+        self._FailedCount = None
+        self._OperationType = None
+
+    @property
+    def TotalItems(self):
+        r"""总数
+        :rtype: int
+        """
+        return self._TotalItems
+
+    @TotalItems.setter
+    def TotalItems(self, TotalItems):
+        self._TotalItems = TotalItems
+
+    @property
+    def SuccessCount(self):
+        r"""成功
+        :rtype: int
+        """
+        return self._SuccessCount
+
+    @SuccessCount.setter
+    def SuccessCount(self, SuccessCount):
+        self._SuccessCount = SuccessCount
+
+    @property
+    def FailedCount(self):
+        r"""失败
+        :rtype: int
+        """
+        return self._FailedCount
+
+    @FailedCount.setter
+    def FailedCount(self, FailedCount):
+        self._FailedCount = FailedCount
+
+    @property
+    def OperationType(self):
+        r"""操作类型
+        :rtype: str
+        """
+        return self._OperationType
+
+    @OperationType.setter
+    def OperationType(self, OperationType):
+        self._OperationType = OperationType
+
+
+    def _deserialize(self, params):
+        self._TotalItems = params.get("TotalItems")
+        self._SuccessCount = params.get("SuccessCount")
+        self._FailedCount = params.get("FailedCount")
+        self._OperationType = params.get("OperationType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

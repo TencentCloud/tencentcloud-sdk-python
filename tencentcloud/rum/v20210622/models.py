@@ -39206,6 +39206,9 @@ class ExplorationEventItem(AbstractModel):
         :type PageUrl: str
         :param _NormalizedPageUrl: <p>归一化页面 URL</p>
         :type NormalizedPageUrl: str
+        :param _Referrer: <p>来源页 URL；无来源页时省略</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Referrer: str
         :param _PageTitle: <p>页面标题</p>
         :type PageTitle: str
         :param _Platform: <p>平台</p>
@@ -39267,6 +39270,7 @@ class ExplorationEventItem(AbstractModel):
         self._DeviceId = None
         self._PageUrl = None
         self._NormalizedPageUrl = None
+        self._Referrer = None
         self._PageTitle = None
         self._Platform = None
         self._AppVersion = None
@@ -39411,6 +39415,18 @@ class ExplorationEventItem(AbstractModel):
     @NormalizedPageUrl.setter
     def NormalizedPageUrl(self, NormalizedPageUrl):
         self._NormalizedPageUrl = NormalizedPageUrl
+
+    @property
+    def Referrer(self):
+        r"""<p>来源页 URL；无来源页时省略</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Referrer
+
+    @Referrer.setter
+    def Referrer(self, Referrer):
+        self._Referrer = Referrer
 
     @property
     def PageTitle(self):
@@ -39681,6 +39697,7 @@ class ExplorationEventItem(AbstractModel):
         self._DeviceId = params.get("DeviceId")
         self._PageUrl = params.get("PageUrl")
         self._NormalizedPageUrl = params.get("NormalizedPageUrl")
+        self._Referrer = params.get("Referrer")
         self._PageTitle = params.get("PageTitle")
         self._Platform = params.get("Platform")
         self._AppVersion = params.get("AppVersion")

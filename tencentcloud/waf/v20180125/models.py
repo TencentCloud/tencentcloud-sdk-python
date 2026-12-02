@@ -3823,6 +3823,8 @@ class AfterPayInstanceInfo(AbstractModel):
         :type DedicatedIPCount: int
         :param _TagInfos: <p>标签结构体</p>
         :type TagInfos: list of TagInfo
+        :param _RCEExtendPkg: <p>RCE QPS扩展包</p>
+        :type RCEExtendPkg: :class:`tencentcloud.waf.v20180125.models.RCEExtendPkg`
         """
         self._AppId = None
         self._InstanceId = None
@@ -3887,6 +3889,7 @@ class AfterPayInstanceInfo(AbstractModel):
         self._DedicatedIPPkg = None
         self._DedicatedIPCount = None
         self._TagInfos = None
+        self._RCEExtendPkg = None
 
     @property
     def AppId(self):
@@ -4581,6 +4584,17 @@ class AfterPayInstanceInfo(AbstractModel):
     def TagInfos(self, TagInfos):
         self._TagInfos = TagInfos
 
+    @property
+    def RCEExtendPkg(self):
+        r"""<p>RCE QPS扩展包</p>
+        :rtype: :class:`tencentcloud.waf.v20180125.models.RCEExtendPkg`
+        """
+        return self._RCEExtendPkg
+
+    @RCEExtendPkg.setter
+    def RCEExtendPkg(self, RCEExtendPkg):
+        self._RCEExtendPkg = RCEExtendPkg
+
 
     def _deserialize(self, params):
         self._AppId = params.get("AppId")
@@ -4689,6 +4703,9 @@ class AfterPayInstanceInfo(AbstractModel):
                 obj = TagInfo()
                 obj._deserialize(item)
                 self._TagInfos.append(obj)
+        if params.get("RCEExtendPkg") is not None:
+            self._RCEExtendPkg = RCEExtendPkg()
+            self._RCEExtendPkg._deserialize(params.get("RCEExtendPkg"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

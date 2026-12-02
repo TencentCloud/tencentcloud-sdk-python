@@ -700,7 +700,7 @@ class CreateBatchVideoAnnotationJobRequest(AbstractModel):
         r"""
         :param _InputStorage: <p>批量输入源信息（目录前缀）</p>
         :type InputStorage: :class:`tencentcloud.trro.v20220325.models.BatchS3SourceInfo`
-        :param _AnnotationType: <p>标注模式（当前仅开放精标注）</p><p>枚举值：</p><ul><li>3： 精标注</li></ul>
+        :param _AnnotationType: <p>标注模式（当前仅开放精标注）</p><p>枚举值：</p><ul><li>3： 精标注</li><li>2： 粗标注</li></ul>
         :type AnnotationType: int
         :param _AnnotationContext: <p>标注上下文信息</p>
         :type AnnotationContext: :class:`tencentcloud.trro.v20220325.models.AnnotationContext`
@@ -734,7 +734,7 @@ class CreateBatchVideoAnnotationJobRequest(AbstractModel):
 
     @property
     def AnnotationType(self):
-        r"""<p>标注模式（当前仅开放精标注）</p><p>枚举值：</p><ul><li>3： 精标注</li></ul>
+        r"""<p>标注模式（当前仅开放精标注）</p><p>枚举值：</p><ul><li>3： 精标注</li><li>2： 粗标注</li></ul>
         :rtype: int
         """
         return self._AnnotationType
@@ -7176,14 +7176,14 @@ class RetryAnnotationTaskRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TaskId: <p>处理项 ID，仅超时（3）或异常（4）状态可重试</p>
+        :param _TaskId: <p>处理项 ID</p><p>取值参考：</p><ul><li><a href="https://cloud.tencent.com/document/api/1584/137347">CreateVideoAnnotationJob</a></li><li><a href="https://cloud.tencent.com/document/api/1584/137348">CreateBatchVideoAnnotationJob</a></li></ul><p>仅超时（3）或异常（4）状态可重试</p>
         :type TaskId: str
         """
         self._TaskId = None
 
     @property
     def TaskId(self):
-        r"""<p>处理项 ID，仅超时（3）或异常（4）状态可重试</p>
+        r"""<p>处理项 ID</p><p>取值参考：</p><ul><li><a href="https://cloud.tencent.com/document/api/1584/137347">CreateVideoAnnotationJob</a></li><li><a href="https://cloud.tencent.com/document/api/1584/137348">CreateBatchVideoAnnotationJob</a></li></ul><p>仅超时（3）或异常（4）状态可重试</p>
         :rtype: str
         """
         return self._TaskId

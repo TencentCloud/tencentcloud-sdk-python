@@ -3746,7 +3746,7 @@ class CreateSubdomainValidateTXTValueResponse(AbstractModel):
         r"""
         :param _Domain: <p>需要添加 TXT 记录的主域名。</p>
         :type Domain: str
-        :param _Subdomain: <p>需要添加 TXT 记录的主机记录。</p>
+        :param _Subdomain: <p>需要添加 TXT 记录的主机记录。</p><p>新增规范参数，建议优先使用SubDomain参数</p>
         :type Subdomain: str
         :param _RecordType: <p>需要添加记录类型。</p>
         :type RecordType: str
@@ -3756,6 +3756,8 @@ class CreateSubdomainValidateTXTValueResponse(AbstractModel):
         :type ParentDomain: str
         :param _SubDomain: <p>需要添加 TXT 记录的主机记录。</p><p>新增规范参数，建议优先使用SubDomain参数</p>
         :type SubDomain: str
+        :param _ExpireTime: <p>TXT 记录到期时间</p><p>参数格式：时间格式：Y-m-d H:i</p>
+        :type ExpireTime: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -3765,6 +3767,7 @@ class CreateSubdomainValidateTXTValueResponse(AbstractModel):
         self._Value = None
         self._ParentDomain = None
         self._SubDomain = None
+        self._ExpireTime = None
         self._RequestId = None
 
     @property
@@ -3782,7 +3785,7 @@ class CreateSubdomainValidateTXTValueResponse(AbstractModel):
     def Subdomain(self):
         warnings.warn("parameter `Subdomain` is deprecated", DeprecationWarning) 
 
-        r"""<p>需要添加 TXT 记录的主机记录。</p>
+        r"""<p>需要添加 TXT 记录的主机记录。</p><p>新增规范参数，建议优先使用SubDomain参数</p>
         :rtype: str
         """
         return self._Subdomain
@@ -3838,6 +3841,17 @@ class CreateSubdomainValidateTXTValueResponse(AbstractModel):
         self._SubDomain = SubDomain
 
     @property
+    def ExpireTime(self):
+        r"""<p>TXT 记录到期时间</p><p>参数格式：时间格式：Y-m-d H:i</p>
+        :rtype: str
+        """
+        return self._ExpireTime
+
+    @ExpireTime.setter
+    def ExpireTime(self, ExpireTime):
+        self._ExpireTime = ExpireTime
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -3856,6 +3870,7 @@ class CreateSubdomainValidateTXTValueResponse(AbstractModel):
         self._Value = params.get("Value")
         self._ParentDomain = params.get("ParentDomain")
         self._SubDomain = params.get("SubDomain")
+        self._ExpireTime = params.get("ExpireTime")
         self._RequestId = params.get("RequestId")
 
 

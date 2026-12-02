@@ -2364,17 +2364,17 @@ class LookUpEventsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _StartTime: 开始时间
+        :param _StartTime: <p>开始时间</p>
         :type StartTime: int
-        :param _EndTime: 结束时间
+        :param _EndTime: <p>结束时间</p>
         :type EndTime: int
-        :param _LookupAttributes: 检索条件
+        :param _LookupAttributes: <p>检索条件</p>
         :type LookupAttributes: list of LookupAttribute
-        :param _NextToken: 查看更多日志的凭证
+        :param _NextToken: <p>查看更多日志的凭证</p>
         :type NextToken: str
-        :param _MaxResults: 返回日志的最大条数
+        :param _MaxResults: <p>返回日志的最大条数</p>
         :type MaxResults: int
-        :param _Mode: 操作审计模式，有效值：standard | quick，其中standard是标准模式，quick是极速模式。默认为标准模式
+        :param _Mode: <p>操作审计模式，有效值：standard | quick，其中standard是标准模式，quick是极速模式。默认为标准模式</p>
         :type Mode: str
         """
         self._StartTime = None
@@ -2386,7 +2386,7 @@ class LookUpEventsRequest(AbstractModel):
 
     @property
     def StartTime(self):
-        r"""开始时间
+        r"""<p>开始时间</p>
         :rtype: int
         """
         return self._StartTime
@@ -2397,7 +2397,7 @@ class LookUpEventsRequest(AbstractModel):
 
     @property
     def EndTime(self):
-        r"""结束时间
+        r"""<p>结束时间</p>
         :rtype: int
         """
         return self._EndTime
@@ -2408,7 +2408,7 @@ class LookUpEventsRequest(AbstractModel):
 
     @property
     def LookupAttributes(self):
-        r"""检索条件
+        r"""<p>检索条件</p>
         :rtype: list of LookupAttribute
         """
         return self._LookupAttributes
@@ -2419,7 +2419,7 @@ class LookUpEventsRequest(AbstractModel):
 
     @property
     def NextToken(self):
-        r"""查看更多日志的凭证
+        r"""<p>查看更多日志的凭证</p>
         :rtype: str
         """
         return self._NextToken
@@ -2430,7 +2430,7 @@ class LookUpEventsRequest(AbstractModel):
 
     @property
     def MaxResults(self):
-        r"""返回日志的最大条数
+        r"""<p>返回日志的最大条数</p>
         :rtype: int
         """
         return self._MaxResults
@@ -2441,7 +2441,7 @@ class LookUpEventsRequest(AbstractModel):
 
     @property
     def Mode(self):
-        r"""操作审计模式，有效值：standard | quick，其中standard是标准模式，quick是极速模式。默认为标准模式
+        r"""<p>操作审计模式，有效值：standard | quick，其中standard是标准模式，quick是极速模式。默认为标准模式</p>
         :rtype: str
         """
         return self._Mode
@@ -2480,13 +2480,13 @@ class LookUpEventsResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _NextToken: 查看更多日志的凭证
+        :param _NextToken: <p>查看更多日志的凭证</p>
         :type NextToken: str
-        :param _Events: 日志集合
+        :param _Events: <p>日志集合</p>
         :type Events: list of Event
-        :param _ListOver: 日志集合是否结束
+        :param _ListOver: <p>日志集合是否结束</p>
         :type ListOver: bool
-        :param _TotalCount: 数量
+        :param _TotalCount: <p>数量</p>
         :type TotalCount: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -2499,7 +2499,7 @@ class LookUpEventsResponse(AbstractModel):
 
     @property
     def NextToken(self):
-        r"""查看更多日志的凭证
+        r"""<p>查看更多日志的凭证</p>
         :rtype: str
         """
         return self._NextToken
@@ -2510,7 +2510,7 @@ class LookUpEventsResponse(AbstractModel):
 
     @property
     def Events(self):
-        r"""日志集合
+        r"""<p>日志集合</p>
         :rtype: list of Event
         """
         return self._Events
@@ -2521,7 +2521,7 @@ class LookUpEventsResponse(AbstractModel):
 
     @property
     def ListOver(self):
-        r"""日志集合是否结束
+        r"""<p>日志集合是否结束</p>
         :rtype: bool
         """
         return self._ListOver
@@ -2532,7 +2532,7 @@ class LookUpEventsResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""数量
+        r"""<p>数量</p>
         :rtype: int
         """
         return self._TotalCount

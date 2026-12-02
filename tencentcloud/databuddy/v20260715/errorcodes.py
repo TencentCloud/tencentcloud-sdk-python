@@ -29,8 +29,20 @@ FAILEDOPERATION = 'FailedOperation'
 # 调用 <serviceName> 服务的接口 <apiName> 失败：<message>。
 FAILEDOPERATION_CALLTHIRDPARTAPIERROR = 'FailedOperation.CallThirdPartApiError'
 
+# CommonUnknown
+FAILEDOPERATION_COMMONUNKNOWN = 'FailedOperation.CommonUnknown'
+
 # 创建工作流失败
 FAILEDOPERATION_CREATEWORKFLOWFAILED = 'FailedOperation.CreateWorkflowFailed'
+
+# 维度存在依赖指标，无法删除
+FAILEDOPERATION_DIMENSIONDEPENDENCYERROR = 'FailedOperation.DimensionDependencyError'
+
+# 维度被实体引用，无法删除
+FAILEDOPERATION_DIMENSIONINUSEBYENTITY = 'FailedOperation.DimensionInUseByEntity'
+
+# 维度不存在
+FAILEDOPERATION_DIMENSIONNOTFOUND = 'FailedOperation.DimensionNotFound'
 
 # 该数据源连接已关联分析版 catalog，同一工作空间下每个 Connection 只能创建一个分析版 Catalog
 FAILEDOPERATION_DUPLICATEANACATALOG = 'FailedOperation.DuplicateAnaCatalog'
@@ -47,6 +59,9 @@ FAILEDOPERATION_LABELCOUNTLIMIT = 'FailedOperation.LabelCountLimit'
 # 标签名称已存在，同工作空间下已存在同名标签
 FAILEDOPERATION_LABELNAMEDUPLICATE = 'FailedOperation.LabelNameDuplicate'
 
+# 指标被实体引用，无法删除
+FAILEDOPERATION_METRICINUSEBYENTITYDELETE = 'FailedOperation.MetricInUseByEntityDelete'
+
 # Mlflow 操作失败，可能由网络异常、权限不足或请求参数不匹配等原因导致。
 FAILEDOPERATION_MLFLOWFAILEDOPERATION = 'FailedOperation.MlflowFailedOperation'
 
@@ -61,6 +76,9 @@ FAILEDOPERATION_RUNWORKFLOWFAIL = 'FailedOperation.RunWorkflowFail'
 
 # 运行工作流返回的执行ID为空
 FAILEDOPERATION_RUNWORKFLOWFAILEXECUTIONIDEMPTY = 'FailedOperation.RunWorkflowFailExecutionIdEmpty'
+
+# 已发布模型不允许删除,请先下线
+FAILEDOPERATION_SEMANTICMODELPUBLISHEDCANNOTDELETE = 'FailedOperation.SemanticModelPublishedCannotDelete'
 
 # 服务内部错误
 FAILEDOPERATION_SERVICEERROR = 'FailedOperation.ServiceError'
@@ -85,6 +103,9 @@ FAILEDOPERATION_WORKFLOWEXECUTIONHASBEENDELETED = 'FailedOperation.WorkflowExecu
 
 # 无操作权限
 FAILEDOPERATION_WORKFLOWNOPERMISSION = 'FailedOperation.WorkflowNoPermission'
+
+# YamlConfigDeleteFailed
+FAILEDOPERATION_YAMLCONFIGDELETEFAILED = 'FailedOperation.YamlConfigDeleteFailed'
 
 # 内部错误。
 INTERNALERROR = 'InternalError'
@@ -119,6 +140,12 @@ INTERNALERROR_UNKNOWNERROR = 'InternalError.UnknownError'
 # 参数错误。
 INVALIDPARAMETER = 'InvalidParameter'
 
+# CommonInvalidArgument
+INVALIDPARAMETER_COMMONINVALIDARGUMENT = 'InvalidParameter.CommonInvalidArgument'
+
+# DimensionNotFound
+INVALIDPARAMETER_DIMENSIONNOTFOUND = 'InvalidParameter.DimensionNotFound'
+
 # 实验类型无效
 INVALIDPARAMETER_EXPERIMENTTYPEINVALID = 'InvalidParameter.ExperimentTypeInvalid'
 
@@ -130,6 +157,15 @@ INVALIDPARAMETER_INVALIDPARAMSERROR = 'InvalidParameter.InvalidParamsError'
 
 # JWT认证失败
 INVALIDPARAMETER_JWTAUTHFAILURE = 'InvalidParameter.JWTAuthFailure'
+
+# MetricInvalidStatus
+INVALIDPARAMETER_METRICINVALIDSTATUS = 'InvalidParameter.MetricInvalidStatus'
+
+# MetricNotFound
+INVALIDPARAMETER_METRICNOTFOUND = 'InvalidParameter.MetricNotFound'
+
+# SemanticModelNotFound
+INVALIDPARAMETER_SEMANTICMODELNOTFOUND = 'InvalidParameter.SemanticModelNotFound'
 
 # 用户不存在
 INVALIDPARAMETER_UGRUSERNOTEXIST = 'InvalidParameter.UGRUserNotExist'
@@ -260,6 +296,9 @@ INVALIDPARAMETERVALUE_WORKFLOWSTARTTIMEAFTERENDTIMEERROR = 'InvalidParameterValu
 # 请检查工作流触发器高级配置，修正非法的 JSON 内容
 INVALIDPARAMETERVALUE_WORKFLOWTRIGGERADVANCEDCONFIGERROR = 'InvalidParameterValue.WorkflowTriggerAdvancedConfigError'
 
+# YamlConfigInvalidFormat
+INVALIDPARAMETERVALUE_YAMLCONFIGINVALIDFORMAT = 'InvalidParameterValue.YamlConfigInvalidFormat'
+
 # 已达自定义角色数量上限
 LIMITEXCEEDED_CUSTOMROLEQUOTA = 'LimitExceeded.CustomRoleQuota'
 
@@ -280,6 +319,9 @@ LIMITEXCEEDED_WORKSPACEUSERQUOTA = 'LimitExceeded.WorkspaceUserQuota'
 
 # 缺少参数错误。
 MISSINGPARAMETER = 'MissingParameter'
+
+# MetricViewConfigNotFound
+MISSINGPARAMETER_METRICVIEWCONFIGNOTFOUND = 'MissingParameter.MetricViewConfigNotFound'
 
 # Required parameter is missing
 MISSINGPARAMETER_MISSINGPARAMETER = 'MissingParameter.MissingParameter'
@@ -304,6 +346,9 @@ RESOURCEINUSE_MODELVERSIONALREADYEXISTS = 'ResourceInUse.ModelVersionAlreadyExis
 
 # Schema 已存在
 RESOURCEINUSE_SCHEMAALREADYEXISTS = 'ResourceInUse.SchemaAlreadyExists'
+
+# 关系模型被实体关系引用，无法删除
+RESOURCEINUSE_SEMANTICMODELINUSEBYENTITY = 'ResourceInUse.SemanticModelInUseByEntity'
 
 # 数据卷已存在
 RESOURCEINUSE_VOLUMEALREADYEXISTS = 'ResourceInUse.VolumeAlreadyExists'

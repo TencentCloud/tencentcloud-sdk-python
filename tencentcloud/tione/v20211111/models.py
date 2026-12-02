@@ -1675,23 +1675,26 @@ class CosPathInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Bucket: 存储桶
+        :param _Bucket: <p>存储桶</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Bucket: str
-        :param _Region: 所在地域
+        :param _Region: <p>所在地域</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Region: str
-        :param _Paths: 路径列表，目前只支持单个
+        :param _Paths: <p>路径列表，目前只支持单个</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Paths: list of str
+        :param _MountParams: <p>COSFS 自定义挂载参数，用于覆盖 cosfs2 默认配置。</p>
+        :type MountParams: str
         """
         self._Bucket = None
         self._Region = None
         self._Paths = None
+        self._MountParams = None
 
     @property
     def Bucket(self):
-        r"""存储桶
+        r"""<p>存储桶</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -1703,7 +1706,7 @@ class CosPathInfo(AbstractModel):
 
     @property
     def Region(self):
-        r"""所在地域
+        r"""<p>所在地域</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -1715,7 +1718,7 @@ class CosPathInfo(AbstractModel):
 
     @property
     def Paths(self):
-        r"""路径列表，目前只支持单个
+        r"""<p>路径列表，目前只支持单个</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of str
         """
@@ -1725,11 +1728,23 @@ class CosPathInfo(AbstractModel):
     def Paths(self, Paths):
         self._Paths = Paths
 
+    @property
+    def MountParams(self):
+        r"""<p>COSFS 自定义挂载参数，用于覆盖 cosfs2 默认配置。</p>
+        :rtype: str
+        """
+        return self._MountParams
+
+    @MountParams.setter
+    def MountParams(self, MountParams):
+        self._MountParams = MountParams
+
 
     def _deserialize(self, params):
         self._Bucket = params.get("Bucket")
         self._Region = params.get("Region")
         self._Paths = params.get("Paths")
+        self._MountParams = params.get("MountParams")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

@@ -234,11 +234,11 @@ class ActivateTWeCallLicenseRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PkgType: TWecall类型：0-体验套餐；1-基础版；3-高级版；
+        :param _PkgType: <p>微信通话(TWeCall)激活码规格：0-体验套餐；1-基础版；3-高级版；5-纯音频</p><p>枚举值：</p><ul><li>0： 体验套餐</li><li>1： 基础版</li><li>2： 高级版</li><li>5： 纯音频</li></ul>
         :type PkgType: int
-        :param _MiniProgramAppId: 参数已弃用，不用传参
+        :param _MiniProgramAppId: <p>参数已弃用，不用传参</p>
         :type MiniProgramAppId: str
-        :param _DeviceList: 设备列表
+        :param _DeviceList: <p>待激活的微信通话服务设备列表。每一个Sn必须是在平台创建的产品ID_设备名称的组合</p>
         :type DeviceList: list of TWeCallInfo
         """
         self._PkgType = None
@@ -247,7 +247,7 @@ class ActivateTWeCallLicenseRequest(AbstractModel):
 
     @property
     def PkgType(self):
-        r"""TWecall类型：0-体验套餐；1-基础版；3-高级版；
+        r"""<p>微信通话(TWeCall)激活码规格：0-体验套餐；1-基础版；3-高级版；5-纯音频</p><p>枚举值：</p><ul><li>0： 体验套餐</li><li>1： 基础版</li><li>2： 高级版</li><li>5： 纯音频</li></ul>
         :rtype: int
         """
         return self._PkgType
@@ -260,7 +260,7 @@ class ActivateTWeCallLicenseRequest(AbstractModel):
     def MiniProgramAppId(self):
         warnings.warn("parameter `MiniProgramAppId` is deprecated", DeprecationWarning) 
 
-        r"""参数已弃用，不用传参
+        r"""<p>参数已弃用，不用传参</p>
         :rtype: str
         """
         return self._MiniProgramAppId
@@ -273,7 +273,7 @@ class ActivateTWeCallLicenseRequest(AbstractModel):
 
     @property
     def DeviceList(self):
-        r"""设备列表
+        r"""<p>待激活的微信通话服务设备列表。每一个Sn必须是在平台创建的产品ID_设备名称的组合</p>
         :rtype: list of TWeCallInfo
         """
         return self._DeviceList
@@ -309,11 +309,11 @@ class ActivateTWeCallLicenseResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DeviceList: 设备激活返回数据
+        :param _DeviceList: <p>设备激活返回数据</p>
         :type DeviceList: list of DeviceActiveResult
-        :param _FailureList: 设备激活失败返回数据
+        :param _FailureList: <p>设备激活失败返回数据</p>
         :type FailureList: list of DeviceActiveResult
-        :param _SuccessList: 设备激活成功返回数据
+        :param _SuccessList: <p>设备激活成功返回数据</p>
         :type SuccessList: list of DeviceActiveResult
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -327,7 +327,7 @@ class ActivateTWeCallLicenseResponse(AbstractModel):
     def DeviceList(self):
         warnings.warn("parameter `DeviceList` is deprecated", DeprecationWarning) 
 
-        r"""设备激活返回数据
+        r"""<p>设备激活返回数据</p>
         :rtype: list of DeviceActiveResult
         """
         return self._DeviceList
@@ -340,7 +340,7 @@ class ActivateTWeCallLicenseResponse(AbstractModel):
 
     @property
     def FailureList(self):
-        r"""设备激活失败返回数据
+        r"""<p>设备激活失败返回数据</p>
         :rtype: list of DeviceActiveResult
         """
         return self._FailureList
@@ -351,7 +351,7 @@ class ActivateTWeCallLicenseResponse(AbstractModel):
 
     @property
     def SuccessList(self):
-        r"""设备激活成功返回数据
+        r"""<p>设备激活成功返回数据</p>
         :rtype: list of DeviceActiveResult
         """
         return self._SuccessList
@@ -24189,16 +24189,16 @@ class DeviceActiveResult(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ModelId: 模板ID
+        :param _ModelId: <p>模板ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ModelId: str
-        :param _Sn: SN信息
+        :param _Sn: <p>SN信息</p>
         :type Sn: str
-        :param _ErrCode: 设备激活状态，0：激活成功；50011：系统错误；50012：产品不存在；50013：设备不存在；50014：产品无权限；50015：不是音视频产品；50016：SN格式错误；50017：激活码类型错误；50018：激活次数限频；50019：激活码不足；50020：SN已暂停；
+        :param _ErrCode: <p>设备激活结果（错误码）</p><p>枚举值：</p><ul><li>0： 激活成功</li><li>50011： 系统错误</li><li>50012： 产品不存在</li><li>50013： 设备不存在</li><li>50014： 产品无权限</li><li>50015： 不是音视频产品</li><li>50016： SN格式错误</li><li>50017： 激活码类型错误</li><li>50018： 激活次数限频</li><li>50019： 激活码不足</li><li>50020： SN已暂停</li></ul>
         :type ErrCode: int
-        :param _ErrMessage: 错误信息
+        :param _ErrMessage: <p>错误信息</p>
         :type ErrMessage: str
-        :param _ExpireTime: 过期时间
+        :param _ExpireTime: <p>过期时间</p>
         :type ExpireTime: int
         """
         self._ModelId = None
@@ -24211,7 +24211,7 @@ class DeviceActiveResult(AbstractModel):
     def ModelId(self):
         warnings.warn("parameter `ModelId` is deprecated", DeprecationWarning) 
 
-        r"""模板ID
+        r"""<p>模板ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -24225,7 +24225,7 @@ class DeviceActiveResult(AbstractModel):
 
     @property
     def Sn(self):
-        r"""SN信息
+        r"""<p>SN信息</p>
         :rtype: str
         """
         return self._Sn
@@ -24236,7 +24236,7 @@ class DeviceActiveResult(AbstractModel):
 
     @property
     def ErrCode(self):
-        r"""设备激活状态，0：激活成功；50011：系统错误；50012：产品不存在；50013：设备不存在；50014：产品无权限；50015：不是音视频产品；50016：SN格式错误；50017：激活码类型错误；50018：激活次数限频；50019：激活码不足；50020：SN已暂停；
+        r"""<p>设备激活结果（错误码）</p><p>枚举值：</p><ul><li>0： 激活成功</li><li>50011： 系统错误</li><li>50012： 产品不存在</li><li>50013： 设备不存在</li><li>50014： 产品无权限</li><li>50015： 不是音视频产品</li><li>50016： SN格式错误</li><li>50017： 激活码类型错误</li><li>50018： 激活次数限频</li><li>50019： 激活码不足</li><li>50020： SN已暂停</li></ul>
         :rtype: int
         """
         return self._ErrCode
@@ -24247,7 +24247,7 @@ class DeviceActiveResult(AbstractModel):
 
     @property
     def ErrMessage(self):
-        r"""错误信息
+        r"""<p>错误信息</p>
         :rtype: str
         """
         return self._ErrMessage
@@ -24258,7 +24258,7 @@ class DeviceActiveResult(AbstractModel):
 
     @property
     def ExpireTime(self):
-        r"""过期时间
+        r"""<p>过期时间</p>
         :rtype: int
         """
         return self._ExpireTime

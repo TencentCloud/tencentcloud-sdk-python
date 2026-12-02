@@ -790,6 +790,29 @@ class DatabuddyClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DeleteSemanticModel(self, request):
+        r"""删除语义实体（YAML格式）
+
+        :param request: Request instance for DeleteSemanticModel.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.DeleteSemanticModelRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.DeleteSemanticModelResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteSemanticModel", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteSemanticModelResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DeleteTable(self, request):
         r"""删除table
 
@@ -942,6 +965,75 @@ class DatabuddyClient(AbstractClient):
             body = self.call("DeleteWorkspaceRole", params, headers=headers)
             response = json.loads(body)
             model = models.DeleteWorkspaceRoleResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DisableSemanticModel(self, request):
+        r"""下线语义实体（YAML格式）
+
+        :param request: Request instance for DisableSemanticModel.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.DisableSemanticModelRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.DisableSemanticModelResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DisableSemanticModel", params, headers=headers)
+            response = json.loads(body)
+            model = models.DisableSemanticModelResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def EnableSemanticModel(self, request):
+        r"""上线语义实体（YAML格式）
+
+        :param request: Request instance for EnableSemanticModel.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.EnableSemanticModelRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.EnableSemanticModelResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("EnableSemanticModel", params, headers=headers)
+            response = json.loads(body)
+            model = models.EnableSemanticModelResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ExportSemanticModel(self, request):
+        r"""导出语义资产（YAML格式）
+
+        :param request: Request instance for ExportSemanticModel.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.ExportSemanticModelRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.ExportSemanticModelResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ExportSemanticModel", params, headers=headers)
+            response = json.loads(body)
+            model = models.ExportSemanticModelResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -1238,6 +1330,29 @@ class DatabuddyClient(AbstractClient):
             body = self.call("GetSchema", params, headers=headers)
             response = json.loads(body)
             model = models.GetSchemaResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def GetSemanticModel(self, request):
+        r"""查询单个语义模型详情
+
+        :param request: Request instance for GetSemanticModel.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.GetSemanticModelRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.GetSemanticModelResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("GetSemanticModel", params, headers=headers)
+            response = json.loads(body)
+            model = models.GetSemanticModelResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -1998,6 +2113,29 @@ class DatabuddyClient(AbstractClient):
             body = self.call("ListSchemas", params, headers=headers)
             response = json.loads(body)
             model = models.ListSchemasResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ListSemanticModels(self, request):
+        r"""查询语义模型列表
+
+        :param request: Request instance for ListSemanticModels.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.ListSemanticModelsRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.ListSemanticModelsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ListSemanticModels", params, headers=headers)
+            response = json.loads(body)
+            model = models.ListSemanticModelsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

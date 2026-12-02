@@ -9835,12 +9835,18 @@ class NodeOverview(AbstractModel):
         :param _InstanceId: 节点实例ID。
 注意：此字段可能返回 null，表示取不到有效值。
         :type InstanceId: str
+        :param _PrivateIp: 节点内网IP。
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PrivateIp: str
         :param _Zone: 节点所在可用区信息。
 注意：此字段可能返回 null，表示取不到有效值。
         :type Zone: str
         :param _NodeState: 节点状态。<li>SUBMITTED：已完成提交。</li><li>CREATING：创建中。</li><li>CREATED：完成创建。</li><li>INITING：初始化中。</li><li>INIT_FAILED：初始化失败。</li><li>RUNNING：运行中。</li><li>DELETING：销毁中。</li>
 注意：此字段可能返回 null，表示取不到有效值。
         :type NodeState: str
+        :param _HealthStatus: 节点巡检健康态(集群一致性巡检落库核销, 独立于 NodeState 生命周期态)。<li>HEALTHY：健康。</li><li>ABNORMAL：异常。</li><li>UNKNOWN：未知(从未被巡检覆盖/新加入节点)。</li>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type HealthStatus: str
         :param _ImageId: 镜像ID。
 注意：此字段可能返回 null，表示取不到有效值。
         :type ImageId: str
@@ -9865,8 +9871,10 @@ class NodeOverview(AbstractModel):
         """
         self._ClusterId = None
         self._InstanceId = None
+        self._PrivateIp = None
         self._Zone = None
         self._NodeState = None
+        self._HealthStatus = None
         self._ImageId = None
         self._QueueName = None
         self._NodeRole = None
@@ -9900,6 +9908,18 @@ class NodeOverview(AbstractModel):
         self._InstanceId = InstanceId
 
     @property
+    def PrivateIp(self):
+        r"""节点内网IP。
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._PrivateIp
+
+    @PrivateIp.setter
+    def PrivateIp(self, PrivateIp):
+        self._PrivateIp = PrivateIp
+
+    @property
     def Zone(self):
         r"""节点所在可用区信息。
 注意：此字段可能返回 null，表示取不到有效值。
@@ -9922,6 +9942,18 @@ class NodeOverview(AbstractModel):
     @NodeState.setter
     def NodeState(self, NodeState):
         self._NodeState = NodeState
+
+    @property
+    def HealthStatus(self):
+        r"""节点巡检健康态(集群一致性巡检落库核销, 独立于 NodeState 生命周期态)。<li>HEALTHY：健康。</li><li>ABNORMAL：异常。</li><li>UNKNOWN：未知(从未被巡检覆盖/新加入节点)。</li>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._HealthStatus
+
+    @HealthStatus.setter
+    def HealthStatus(self, HealthStatus):
+        self._HealthStatus = HealthStatus
 
     @property
     def ImageId(self):
@@ -10020,8 +10052,10 @@ class NodeOverview(AbstractModel):
     def _deserialize(self, params):
         self._ClusterId = params.get("ClusterId")
         self._InstanceId = params.get("InstanceId")
+        self._PrivateIp = params.get("PrivateIp")
         self._Zone = params.get("Zone")
         self._NodeState = params.get("NodeState")
+        self._HealthStatus = params.get("HealthStatus")
         self._ImageId = params.get("ImageId")
         self._QueueName = params.get("QueueName")
         self._NodeRole = params.get("NodeRole")

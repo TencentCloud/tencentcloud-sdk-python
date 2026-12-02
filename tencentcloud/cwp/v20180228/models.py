@@ -14814,74 +14814,64 @@ class BruteAttackInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Id: 唯一Id
+        :param _Id: <p>唯一Id</p>
         :type Id: int
-        :param _Uuid: 主机安全客户端唯一标识UUID
+        :param _Uuid: <p>主机安全客户端唯一标识UUID</p>
         :type Uuid: str
-        :param _MachineIp: 主机ip
+        :param _MachineIp: <p>主机ip</p>
         :type MachineIp: str
-        :param _MachineName: 主机名
+        :param _MachineName: <p>主机名</p>
         :type MachineName: str
-        :param _UserName: 用户名
+        :param _UserName: <p>用户名</p>
         :type UserName: str
-        :param _SrcIp: 来源ip
+        :param _SrcIp: <p>来源ip</p>
         :type SrcIp: str
-        :param _Status: SUCCESS：破解成功；FAILED：破解失败
+        :param _Status: <p>SUCCESS：破解成功；FAILED：破解失败</p>
         :type Status: str
-        :param _Country: 国家id
+        :param _Country: <p>国家id</p>
         :type Country: int
-        :param _City: 城市id
+        :param _City: <p>城市id</p>
         :type City: int
-        :param _Province: 省份id
+        :param _Province: <p>省份id</p>
         :type Province: int
-        :param _CreateTime: 创建时间
+        :param _CreateTime: <p>创建时间</p>
         :type CreateTime: str
-        :param _BanStatus: 0 -不阻断(客户端版本不支持)
-1 -已阻断
-2 -阻断失败(程序异常)
-3 -不阻断(内网不阻断)
-4 -可用区不支持阻断
-10-阻断中
-81-不阻断(未开启阻断)
-82-不阻断(非专业版)
-83-不阻断(已加白名单)
-86-不阻断(系统白名单)
-87-不阻断(客户端离线)
-88-不阻断(来源Ip归属相同客户)
-89-不阻断(ipv6不支持阻断)
+        :param _BanStatus: <p>0 -未阻断(客户端版本过低或阻断尝试下发中（10秒内会更新阻断状态）。)<br>1 -阻断(本次已完成。)<br>2 -阻断失败(服务暂不可用，本次未成功阻断。)<br>3 -不阻断(来源 IP 为内网 IP，为降低误拦本次未阻断。)<br>4 -不阻断(可用区不支持阻断)<br>10-阻断中<br>81-不阻断(未开启自动阻断。)<br>82-不阻断(主机防护版本不支持阻断。)<br>83-不阻断(来源 IP 命中用户白名单。)<br>86-不阻断(来源 IP 命中智能过白（威胁情报白名单），为降低误拦本次未阻断。)<br>87-不阻断(客户端离线，无法下发阻断。)<br>88-不阻断(来源 IP 命中智能过白（归属于本账号下的公网IP），为降低误拦本次未阻断。)<br>89-不阻断(来源 IP 为 IPv6，暂不支持阻断。)<br>90-不阻断(来源 IP 命中智能过白（影响客户广度较低），为降低误拦本次未阻断。)</p>
         :type BanStatus: int
-        :param _EventType: 事件类型：200-暴力破解事件，300-暴力破解成功事件（页面展示），400-暴力破解不存在的账号事件
+        :param _EventType: <p>事件类型：200-暴力破解事件，300-暴力破解成功事件（页面展示），400-暴力破解不存在的账号事件</p>
         :type EventType: int
-        :param _Count: 发生次数
+        :param _Count: <p>发生次数</p>
         :type Count: int
-        :param _Quuid: 机器UUID
+        :param _Quuid: <p>机器UUID</p>
         :type Quuid: str
-        :param _IsProVersion: 是否为专业版（true/false）
+        :param _IsProVersion: <p>是否为专业版（true/false）</p>
         :type IsProVersion: bool
-        :param _Protocol: 被攻击的服务的用户名
+        :param _Protocol: <p>被攻击的服务的用户名</p>
         :type Protocol: str
-        :param _Port: 端口
+        :param _Port: <p>端口</p>
         :type Port: int
-        :param _ModifyTime: 最近攻击时间
+        :param _ModifyTime: <p>最近攻击时间</p>
         :type ModifyTime: str
-        :param _InstanceId: 实例ID
+        :param _InstanceId: <p>实例ID</p>
         :type InstanceId: str
-        :param _DataStatus: 0：待处理，1：忽略，5：已处理，6：加入白名单
+        :param _DataStatus: <p>0：待处理，1：忽略，5：已处理，6：加入白名单</p>
         :type DataStatus: int
-        :param _MachineExtraInfo: 附加信息
+        :param _MachineExtraInfo: <p>附加信息</p>
         :type MachineExtraInfo: :class:`tencentcloud.cwp.v20180228.models.MachineExtraInfo`
-        :param _Location: 地理位置中文名
+        :param _Location: <p>地理位置中文名</p>
         :type Location: str
-        :param _RiskLevel: 威胁等级：0低危，1中危，2高危
+        :param _RiskLevel: <p>威胁等级：0低危，1中危，2高危</p>
         :type RiskLevel: int
-        :param _DataFrom: 事件来源：0--阻断规则，1--威胁情报
+        :param _DataFrom: <p>事件来源：0--阻断规则，1--威胁情报</p>
         :type DataFrom: int
-        :param _AttackStatusDesc: 破解状态说明
+        :param _AttackStatusDesc: <p>破解状态说明</p>
         :type AttackStatusDesc: str
-        :param _BanExpiredTime: 阻断过期时间（仅阻断中事件有效）
+        :param _BanExpiredTime: <p>阻断过期时间（仅阻断中事件有效）</p>
         :type BanExpiredTime: str
-        :param _IPAnalyse: IP分析
+        :param _IPAnalyse: <p>IP分析</p>
         :type IPAnalyse: :class:`tencentcloud.cwp.v20180228.models.IPAnalyse`
+        :param _MachineType: <p>机器类型</p>
+        :type MachineType: str
         """
         self._Id = None
         self._Uuid = None
@@ -14911,10 +14901,11 @@ class BruteAttackInfo(AbstractModel):
         self._AttackStatusDesc = None
         self._BanExpiredTime = None
         self._IPAnalyse = None
+        self._MachineType = None
 
     @property
     def Id(self):
-        r"""唯一Id
+        r"""<p>唯一Id</p>
         :rtype: int
         """
         return self._Id
@@ -14925,7 +14916,7 @@ class BruteAttackInfo(AbstractModel):
 
     @property
     def Uuid(self):
-        r"""主机安全客户端唯一标识UUID
+        r"""<p>主机安全客户端唯一标识UUID</p>
         :rtype: str
         """
         return self._Uuid
@@ -14936,7 +14927,7 @@ class BruteAttackInfo(AbstractModel):
 
     @property
     def MachineIp(self):
-        r"""主机ip
+        r"""<p>主机ip</p>
         :rtype: str
         """
         return self._MachineIp
@@ -14947,7 +14938,7 @@ class BruteAttackInfo(AbstractModel):
 
     @property
     def MachineName(self):
-        r"""主机名
+        r"""<p>主机名</p>
         :rtype: str
         """
         return self._MachineName
@@ -14958,7 +14949,7 @@ class BruteAttackInfo(AbstractModel):
 
     @property
     def UserName(self):
-        r"""用户名
+        r"""<p>用户名</p>
         :rtype: str
         """
         return self._UserName
@@ -14969,7 +14960,7 @@ class BruteAttackInfo(AbstractModel):
 
     @property
     def SrcIp(self):
-        r"""来源ip
+        r"""<p>来源ip</p>
         :rtype: str
         """
         return self._SrcIp
@@ -14980,7 +14971,7 @@ class BruteAttackInfo(AbstractModel):
 
     @property
     def Status(self):
-        r"""SUCCESS：破解成功；FAILED：破解失败
+        r"""<p>SUCCESS：破解成功；FAILED：破解失败</p>
         :rtype: str
         """
         return self._Status
@@ -14991,7 +14982,7 @@ class BruteAttackInfo(AbstractModel):
 
     @property
     def Country(self):
-        r"""国家id
+        r"""<p>国家id</p>
         :rtype: int
         """
         return self._Country
@@ -15002,7 +14993,7 @@ class BruteAttackInfo(AbstractModel):
 
     @property
     def City(self):
-        r"""城市id
+        r"""<p>城市id</p>
         :rtype: int
         """
         return self._City
@@ -15013,7 +15004,7 @@ class BruteAttackInfo(AbstractModel):
 
     @property
     def Province(self):
-        r"""省份id
+        r"""<p>省份id</p>
         :rtype: int
         """
         return self._Province
@@ -15024,7 +15015,7 @@ class BruteAttackInfo(AbstractModel):
 
     @property
     def CreateTime(self):
-        r"""创建时间
+        r"""<p>创建时间</p>
         :rtype: str
         """
         return self._CreateTime
@@ -15035,19 +15026,7 @@ class BruteAttackInfo(AbstractModel):
 
     @property
     def BanStatus(self):
-        r"""0 -不阻断(客户端版本不支持)
-1 -已阻断
-2 -阻断失败(程序异常)
-3 -不阻断(内网不阻断)
-4 -可用区不支持阻断
-10-阻断中
-81-不阻断(未开启阻断)
-82-不阻断(非专业版)
-83-不阻断(已加白名单)
-86-不阻断(系统白名单)
-87-不阻断(客户端离线)
-88-不阻断(来源Ip归属相同客户)
-89-不阻断(ipv6不支持阻断)
+        r"""<p>0 -未阻断(客户端版本过低或阻断尝试下发中（10秒内会更新阻断状态）。)<br>1 -阻断(本次已完成。)<br>2 -阻断失败(服务暂不可用，本次未成功阻断。)<br>3 -不阻断(来源 IP 为内网 IP，为降低误拦本次未阻断。)<br>4 -不阻断(可用区不支持阻断)<br>10-阻断中<br>81-不阻断(未开启自动阻断。)<br>82-不阻断(主机防护版本不支持阻断。)<br>83-不阻断(来源 IP 命中用户白名单。)<br>86-不阻断(来源 IP 命中智能过白（威胁情报白名单），为降低误拦本次未阻断。)<br>87-不阻断(客户端离线，无法下发阻断。)<br>88-不阻断(来源 IP 命中智能过白（归属于本账号下的公网IP），为降低误拦本次未阻断。)<br>89-不阻断(来源 IP 为 IPv6，暂不支持阻断。)<br>90-不阻断(来源 IP 命中智能过白（影响客户广度较低），为降低误拦本次未阻断。)</p>
         :rtype: int
         """
         return self._BanStatus
@@ -15058,7 +15037,7 @@ class BruteAttackInfo(AbstractModel):
 
     @property
     def EventType(self):
-        r"""事件类型：200-暴力破解事件，300-暴力破解成功事件（页面展示），400-暴力破解不存在的账号事件
+        r"""<p>事件类型：200-暴力破解事件，300-暴力破解成功事件（页面展示），400-暴力破解不存在的账号事件</p>
         :rtype: int
         """
         return self._EventType
@@ -15069,7 +15048,7 @@ class BruteAttackInfo(AbstractModel):
 
     @property
     def Count(self):
-        r"""发生次数
+        r"""<p>发生次数</p>
         :rtype: int
         """
         return self._Count
@@ -15080,7 +15059,7 @@ class BruteAttackInfo(AbstractModel):
 
     @property
     def Quuid(self):
-        r"""机器UUID
+        r"""<p>机器UUID</p>
         :rtype: str
         """
         return self._Quuid
@@ -15091,7 +15070,7 @@ class BruteAttackInfo(AbstractModel):
 
     @property
     def IsProVersion(self):
-        r"""是否为专业版（true/false）
+        r"""<p>是否为专业版（true/false）</p>
         :rtype: bool
         """
         return self._IsProVersion
@@ -15102,7 +15081,7 @@ class BruteAttackInfo(AbstractModel):
 
     @property
     def Protocol(self):
-        r"""被攻击的服务的用户名
+        r"""<p>被攻击的服务的用户名</p>
         :rtype: str
         """
         return self._Protocol
@@ -15113,7 +15092,7 @@ class BruteAttackInfo(AbstractModel):
 
     @property
     def Port(self):
-        r"""端口
+        r"""<p>端口</p>
         :rtype: int
         """
         return self._Port
@@ -15124,7 +15103,7 @@ class BruteAttackInfo(AbstractModel):
 
     @property
     def ModifyTime(self):
-        r"""最近攻击时间
+        r"""<p>最近攻击时间</p>
         :rtype: str
         """
         return self._ModifyTime
@@ -15135,7 +15114,7 @@ class BruteAttackInfo(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""实例ID
+        r"""<p>实例ID</p>
         :rtype: str
         """
         return self._InstanceId
@@ -15146,7 +15125,7 @@ class BruteAttackInfo(AbstractModel):
 
     @property
     def DataStatus(self):
-        r"""0：待处理，1：忽略，5：已处理，6：加入白名单
+        r"""<p>0：待处理，1：忽略，5：已处理，6：加入白名单</p>
         :rtype: int
         """
         return self._DataStatus
@@ -15157,7 +15136,7 @@ class BruteAttackInfo(AbstractModel):
 
     @property
     def MachineExtraInfo(self):
-        r"""附加信息
+        r"""<p>附加信息</p>
         :rtype: :class:`tencentcloud.cwp.v20180228.models.MachineExtraInfo`
         """
         return self._MachineExtraInfo
@@ -15168,7 +15147,7 @@ class BruteAttackInfo(AbstractModel):
 
     @property
     def Location(self):
-        r"""地理位置中文名
+        r"""<p>地理位置中文名</p>
         :rtype: str
         """
         return self._Location
@@ -15179,7 +15158,7 @@ class BruteAttackInfo(AbstractModel):
 
     @property
     def RiskLevel(self):
-        r"""威胁等级：0低危，1中危，2高危
+        r"""<p>威胁等级：0低危，1中危，2高危</p>
         :rtype: int
         """
         return self._RiskLevel
@@ -15190,7 +15169,7 @@ class BruteAttackInfo(AbstractModel):
 
     @property
     def DataFrom(self):
-        r"""事件来源：0--阻断规则，1--威胁情报
+        r"""<p>事件来源：0--阻断规则，1--威胁情报</p>
         :rtype: int
         """
         return self._DataFrom
@@ -15201,7 +15180,7 @@ class BruteAttackInfo(AbstractModel):
 
     @property
     def AttackStatusDesc(self):
-        r"""破解状态说明
+        r"""<p>破解状态说明</p>
         :rtype: str
         """
         return self._AttackStatusDesc
@@ -15212,7 +15191,7 @@ class BruteAttackInfo(AbstractModel):
 
     @property
     def BanExpiredTime(self):
-        r"""阻断过期时间（仅阻断中事件有效）
+        r"""<p>阻断过期时间（仅阻断中事件有效）</p>
         :rtype: str
         """
         return self._BanExpiredTime
@@ -15223,7 +15202,7 @@ class BruteAttackInfo(AbstractModel):
 
     @property
     def IPAnalyse(self):
-        r"""IP分析
+        r"""<p>IP分析</p>
         :rtype: :class:`tencentcloud.cwp.v20180228.models.IPAnalyse`
         """
         return self._IPAnalyse
@@ -15231,6 +15210,17 @@ class BruteAttackInfo(AbstractModel):
     @IPAnalyse.setter
     def IPAnalyse(self, IPAnalyse):
         self._IPAnalyse = IPAnalyse
+
+    @property
+    def MachineType(self):
+        r"""<p>机器类型</p>
+        :rtype: str
+        """
+        return self._MachineType
+
+    @MachineType.setter
+    def MachineType(self, MachineType):
+        self._MachineType = MachineType
 
 
     def _deserialize(self, params):
@@ -15266,6 +15256,7 @@ class BruteAttackInfo(AbstractModel):
         if params.get("IPAnalyse") is not None:
             self._IPAnalyse = IPAnalyse()
             self._IPAnalyse._deserialize(params.get("IPAnalyse"))
+        self._MachineType = params.get("MachineType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -77344,6 +77335,8 @@ class HostLoginList(AbstractModel):
         :type SuggestScheme: str
         :param _RecentLoginList: <p>最近登录历史</p>
         :type RecentLoginList: list of RecentLoginItem
+        :param _MachineType: <p>机器类型</p>
+        :type MachineType: str
         """
         self._Id = None
         self._Uuid = None
@@ -77376,6 +77369,7 @@ class HostLoginList(AbstractModel):
         self._HarmDescribe = None
         self._SuggestScheme = None
         self._RecentLoginList = None
+        self._MachineType = None
 
     @property
     def Id(self):
@@ -77718,6 +77712,17 @@ class HostLoginList(AbstractModel):
     def RecentLoginList(self, RecentLoginList):
         self._RecentLoginList = RecentLoginList
 
+    @property
+    def MachineType(self):
+        r"""<p>机器类型</p>
+        :rtype: str
+        """
+        return self._MachineType
+
+    @MachineType.setter
+    def MachineType(self, MachineType):
+        self._MachineType = MachineType
+
 
     def _deserialize(self, params):
         self._Id = params.get("Id")
@@ -77760,6 +77765,7 @@ class HostLoginList(AbstractModel):
                 obj = RecentLoginItem()
                 obj._deserialize(item)
                 self._RecentLoginList.append(obj)
+        self._MachineType = params.get("MachineType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

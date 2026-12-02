@@ -629,6 +629,24 @@ class DatabuddyClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeleteSemanticModel(
+            self,
+            request: models.DeleteSemanticModelRequest,
+            opts: Dict = None,
+    ) -> models.DeleteSemanticModelResponse:
+        """
+        删除语义实体（YAML格式）
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteSemanticModel"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteSemanticModelResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DeleteTable(
             self,
             request: models.DeleteTableRequest,
@@ -750,6 +768,60 @@ class DatabuddyClient(AbstractClient):
         kwargs["action"] = "DeleteWorkspaceRole"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DeleteWorkspaceRoleResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DisableSemanticModel(
+            self,
+            request: models.DisableSemanticModelRequest,
+            opts: Dict = None,
+    ) -> models.DisableSemanticModelResponse:
+        """
+        下线语义实体（YAML格式）
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DisableSemanticModel"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DisableSemanticModelResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def EnableSemanticModel(
+            self,
+            request: models.EnableSemanticModelRequest,
+            opts: Dict = None,
+    ) -> models.EnableSemanticModelResponse:
+        """
+        上线语义实体（YAML格式）
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "EnableSemanticModel"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.EnableSemanticModelResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ExportSemanticModel(
+            self,
+            request: models.ExportSemanticModelRequest,
+            opts: Dict = None,
+    ) -> models.ExportSemanticModelResponse:
+        """
+        导出语义资产（YAML格式）
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ExportSemanticModel"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ExportSemanticModelResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -986,6 +1058,24 @@ class DatabuddyClient(AbstractClient):
         kwargs["action"] = "GetSchema"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.GetSchemaResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def GetSemanticModel(
+            self,
+            request: models.GetSemanticModelRequest,
+            opts: Dict = None,
+    ) -> models.GetSemanticModelResponse:
+        """
+        查询单个语义模型详情
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "GetSemanticModel"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.GetSemanticModelResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -1581,6 +1671,24 @@ class DatabuddyClient(AbstractClient):
         kwargs["action"] = "ListSchemas"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ListSchemasResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ListSemanticModels(
+            self,
+            request: models.ListSemanticModelsRequest,
+            opts: Dict = None,
+    ) -> models.ListSemanticModelsResponse:
+        """
+        查询语义模型列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ListSemanticModels"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ListSemanticModelsResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
