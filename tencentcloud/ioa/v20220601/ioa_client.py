@@ -279,6 +279,29 @@ class IoaClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DeleteBusinessResource(self, request):
+        r"""删除对应的业务资源，会进行权限校验,私有化调用path为：capi/GatewayResource/DeleteBusinessResource
+
+        :param request: Request instance for DeleteBusinessResource.
+        :type request: :class:`tencentcloud.ioa.v20220601.models.DeleteBusinessResourceRequest`
+        :rtype: :class:`tencentcloud.ioa.v20220601.models.DeleteBusinessResourceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteBusinessResource", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteBusinessResourceResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DeleteDeliveryServer(self, request):
         r"""删除转发服务器，私有化调用path为：capi/LogCenter/DeliveryLog/DeleteDeliveryServer
 

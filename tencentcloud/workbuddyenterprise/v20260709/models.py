@@ -1685,21 +1685,21 @@ class CreateAgentRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _AgentName: Agent 名称
+        :param _AgentName: <p>Agent 名称</p>
         :type AgentName: str
-        :param _Description: Agent 描述
+        :param _Description: <p>Agent 描述</p>
         :type Description: str
-        :param _AvatarUrl: 头像 URL
+        :param _AvatarUrl: <p>头像 URL</p>
         :type AvatarUrl: str
-        :param _Model: 模型标识
+        :param _Model: <p>模型标识</p>
         :type Model: str
-        :param _Manifest: Manifest v2.0 原文（JSON 字符串），作为 default 版本初始内容。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter
+        :param _Manifest: <p>Manifest v2.0 原文（JSON 字符串），作为 default 版本初始内容。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter</p>
         :type Manifest: str
-        :param _ConnectorSet: 该 Agent 最终绑定的连接器集合（全量覆盖语义）：缺省 = 不绑定连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter
+        :param _ConnectorSet: <p>该 Agent 最终绑定的连接器集合（全量覆盖语义）：缺省 = 不绑定连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter</p>
         :type ConnectorSet: list of ConnectorRefInput
-        :param _AccountId: 绑定的 OneID 企业账号 ID。非空时必须是当前主账号已在企业授权表（t_managed_agent_enterprise_authorization）中授权的租户，否则返回 UnauthorizedOperation.AccountNotAuthorized。绑定后不可修改。TrimSpace 后长度 1~64 字符
+        :param _AccountId: <p>绑定的 OneID 企业账号 ID。非空时必须是当前主账号已在企业授权表（t_managed_agent_enterprise_authorization）中授权的租户，否则返回 UnauthorizedOperation.AccountNotAuthorized。绑定后不可修改。TrimSpace 后长度 1~64 字符</p>
         :type AccountId: str
-        :param _MemoryEnabled: 
+        :param _MemoryEnabled: <p>记忆开关</p>
         :type MemoryEnabled: bool
         """
         self._AgentName = None
@@ -1713,7 +1713,7 @@ class CreateAgentRequest(AbstractModel):
 
     @property
     def AgentName(self):
-        r"""Agent 名称
+        r"""<p>Agent 名称</p>
         :rtype: str
         """
         return self._AgentName
@@ -1724,7 +1724,7 @@ class CreateAgentRequest(AbstractModel):
 
     @property
     def Description(self):
-        r"""Agent 描述
+        r"""<p>Agent 描述</p>
         :rtype: str
         """
         return self._Description
@@ -1735,7 +1735,7 @@ class CreateAgentRequest(AbstractModel):
 
     @property
     def AvatarUrl(self):
-        r"""头像 URL
+        r"""<p>头像 URL</p>
         :rtype: str
         """
         return self._AvatarUrl
@@ -1746,7 +1746,7 @@ class CreateAgentRequest(AbstractModel):
 
     @property
     def Model(self):
-        r"""模型标识
+        r"""<p>模型标识</p>
         :rtype: str
         """
         return self._Model
@@ -1757,7 +1757,7 @@ class CreateAgentRequest(AbstractModel):
 
     @property
     def Manifest(self):
-        r"""Manifest v2.0 原文（JSON 字符串），作为 default 版本初始内容。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter
+        r"""<p>Manifest v2.0 原文（JSON 字符串），作为 default 版本初始内容。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter</p>
         :rtype: str
         """
         return self._Manifest
@@ -1768,7 +1768,7 @@ class CreateAgentRequest(AbstractModel):
 
     @property
     def ConnectorSet(self):
-        r"""该 Agent 最终绑定的连接器集合（全量覆盖语义）：缺省 = 不绑定连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter
+        r"""<p>该 Agent 最终绑定的连接器集合（全量覆盖语义）：缺省 = 不绑定连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter</p>
         :rtype: list of ConnectorRefInput
         """
         return self._ConnectorSet
@@ -1779,7 +1779,7 @@ class CreateAgentRequest(AbstractModel):
 
     @property
     def AccountId(self):
-        r"""绑定的 OneID 企业账号 ID。非空时必须是当前主账号已在企业授权表（t_managed_agent_enterprise_authorization）中授权的租户，否则返回 UnauthorizedOperation.AccountNotAuthorized。绑定后不可修改。TrimSpace 后长度 1~64 字符
+        r"""<p>绑定的 OneID 企业账号 ID。非空时必须是当前主账号已在企业授权表（t_managed_agent_enterprise_authorization）中授权的租户，否则返回 UnauthorizedOperation.AccountNotAuthorized。绑定后不可修改。TrimSpace 后长度 1~64 字符</p>
         :rtype: str
         """
         return self._AccountId
@@ -1790,7 +1790,7 @@ class CreateAgentRequest(AbstractModel):
 
     @property
     def MemoryEnabled(self):
-        r"""
+        r"""<p>记忆开关</p>
         :rtype: bool
         """
         return self._MemoryEnabled
@@ -1831,25 +1831,25 @@ class CreateAgentResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _AgentId: Agent 业务 ID
+        :param _AgentId: <p>Agent 业务 ID</p>
         :type AgentId: str
-        :param _AgentName: Agent 名称
+        :param _AgentName: <p>Agent 名称</p>
         :type AgentName: str
-        :param _Description: Agent 描述
+        :param _Description: <p>Agent 描述</p>
         :type Description: str
-        :param _AvatarUrl: 头像 URL
+        :param _AvatarUrl: <p>头像 URL</p>
         :type AvatarUrl: str
-        :param _IsDebug: 是否调试 Agent
+        :param _IsDebug: <p>是否调试 Agent</p>
         :type IsDebug: bool
-        :param _CreatedTime: 创建时间（RFC3339）
+        :param _CreatedTime: <p>创建时间（RFC3339）</p>
         :type CreatedTime: str
-        :param _ModifiedTime: 更新时间（RFC3339）
+        :param _ModifiedTime: <p>更新时间（RFC3339）</p>
         :type ModifiedTime: str
-        :param _RoutingSet: 流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）
+        :param _RoutingSet: <p>流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）</p>
         :type RoutingSet: list of RoutingItem
-        :param _A2AConfig: A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）
+        :param _A2AConfig: <p>A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）</p>
         :type A2AConfig: :class:`tencentcloud.workbuddyenterprise.v20260709.models.A2AConfig`
-        :param _AccountId: 绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值
+        :param _AccountId: <p>绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值</p>
         :type AccountId: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -1868,7 +1868,7 @@ class CreateAgentResponse(AbstractModel):
 
     @property
     def AgentId(self):
-        r"""Agent 业务 ID
+        r"""<p>Agent 业务 ID</p>
         :rtype: str
         """
         return self._AgentId
@@ -1879,7 +1879,7 @@ class CreateAgentResponse(AbstractModel):
 
     @property
     def AgentName(self):
-        r"""Agent 名称
+        r"""<p>Agent 名称</p>
         :rtype: str
         """
         return self._AgentName
@@ -1890,7 +1890,7 @@ class CreateAgentResponse(AbstractModel):
 
     @property
     def Description(self):
-        r"""Agent 描述
+        r"""<p>Agent 描述</p>
         :rtype: str
         """
         return self._Description
@@ -1901,7 +1901,7 @@ class CreateAgentResponse(AbstractModel):
 
     @property
     def AvatarUrl(self):
-        r"""头像 URL
+        r"""<p>头像 URL</p>
         :rtype: str
         """
         return self._AvatarUrl
@@ -1912,7 +1912,7 @@ class CreateAgentResponse(AbstractModel):
 
     @property
     def IsDebug(self):
-        r"""是否调试 Agent
+        r"""<p>是否调试 Agent</p>
         :rtype: bool
         """
         return self._IsDebug
@@ -1923,7 +1923,7 @@ class CreateAgentResponse(AbstractModel):
 
     @property
     def CreatedTime(self):
-        r"""创建时间（RFC3339）
+        r"""<p>创建时间（RFC3339）</p>
         :rtype: str
         """
         return self._CreatedTime
@@ -1934,7 +1934,7 @@ class CreateAgentResponse(AbstractModel):
 
     @property
     def ModifiedTime(self):
-        r"""更新时间（RFC3339）
+        r"""<p>更新时间（RFC3339）</p>
         :rtype: str
         """
         return self._ModifiedTime
@@ -1945,7 +1945,7 @@ class CreateAgentResponse(AbstractModel):
 
     @property
     def RoutingSet(self):
-        r"""流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）
+        r"""<p>流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）</p>
         :rtype: list of RoutingItem
         """
         return self._RoutingSet
@@ -1956,7 +1956,7 @@ class CreateAgentResponse(AbstractModel):
 
     @property
     def A2AConfig(self):
-        r"""A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）
+        r"""<p>A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）</p>
         :rtype: :class:`tencentcloud.workbuddyenterprise.v20260709.models.A2AConfig`
         """
         return self._A2AConfig
@@ -1967,7 +1967,7 @@ class CreateAgentResponse(AbstractModel):
 
     @property
     def AccountId(self):
-        r"""绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值
+        r"""<p>绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值</p>
         :rtype: str
         """
         return self._AccountId
@@ -9041,19 +9041,19 @@ class ModifyAgentVersionRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _AgentId: Agent 业务 ID
+        :param _AgentId: <p>Agent 业务 ID</p>
         :type AgentId: str
-        :param _VersionId: 版本 ID（仅 default 或 test 版本可原地更新，prod 拒绝）
+        :param _VersionId: <p>版本 ID（仅 default 或 test 版本可原地更新，prod 拒绝）</p>
         :type VersionId: str
-        :param _Manifest: Manifest v2.0 原文（可选；Manifest / Model / Description / SandboxTemplateId / ConnectorSet 五个可选字段至少提供一个）
+        :param _Manifest: <p>Manifest v2.0 原文（可选；Manifest / Model / Description / SandboxTemplateId / ConnectorSet 五个可选字段至少提供一个）</p>
         :type Manifest: str
-        :param _Model: 模型标识（可选）
+        :param _Model: <p>模型标识（可选）</p>
         :type Model: str
-        :param _Description: 版本变更说明（可选）
+        :param _Description: <p>版本变更说明（可选）</p>
         :type Description: str
-        :param _SandboxTemplateId: 沙箱模板 ID。可选，patch 语义：null 不修改；空串解绑（恢复系统默认模板）；非空时模板须属于当前企业且可用（未删除、状态正常）。
+        :param _SandboxTemplateId: <p>沙箱模板 ID。可选，patch 语义：null 不修改；空串解绑（恢复系统默认模板）；非空时模板须属于当前企业且可用（未删除、状态正常）。</p>
         :type SandboxTemplateId: str
-        :param _ConnectorSet: 该版本最终绑定的连接器集合（全量覆盖语义）：缺省 = 本次不改动连接器绑定；空数组 = 解绑全部连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目，manifest 中不在本集合内的连接器条目会被移除（解绑在服务端闭环，无需调用方改写 Manifest）
+        :param _ConnectorSet: <p>该版本最终绑定的连接器集合（全量覆盖语义）：缺省 = 本次不改动连接器绑定；空数组 = 解绑全部连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目，manifest 中不在本集合内的连接器条目会被移除（解绑在服务端闭环，无需调用方改写 Manifest）</p>
         :type ConnectorSet: list of ConnectorRefInput
         """
         self._AgentId = None
@@ -9066,7 +9066,7 @@ class ModifyAgentVersionRequest(AbstractModel):
 
     @property
     def AgentId(self):
-        r"""Agent 业务 ID
+        r"""<p>Agent 业务 ID</p>
         :rtype: str
         """
         return self._AgentId
@@ -9077,7 +9077,7 @@ class ModifyAgentVersionRequest(AbstractModel):
 
     @property
     def VersionId(self):
-        r"""版本 ID（仅 default 或 test 版本可原地更新，prod 拒绝）
+        r"""<p>版本 ID（仅 default 或 test 版本可原地更新，prod 拒绝）</p>
         :rtype: str
         """
         return self._VersionId
@@ -9088,7 +9088,7 @@ class ModifyAgentVersionRequest(AbstractModel):
 
     @property
     def Manifest(self):
-        r"""Manifest v2.0 原文（可选；Manifest / Model / Description / SandboxTemplateId / ConnectorSet 五个可选字段至少提供一个）
+        r"""<p>Manifest v2.0 原文（可选；Manifest / Model / Description / SandboxTemplateId / ConnectorSet 五个可选字段至少提供一个）</p>
         :rtype: str
         """
         return self._Manifest
@@ -9099,7 +9099,7 @@ class ModifyAgentVersionRequest(AbstractModel):
 
     @property
     def Model(self):
-        r"""模型标识（可选）
+        r"""<p>模型标识（可选）</p>
         :rtype: str
         """
         return self._Model
@@ -9110,7 +9110,7 @@ class ModifyAgentVersionRequest(AbstractModel):
 
     @property
     def Description(self):
-        r"""版本变更说明（可选）
+        r"""<p>版本变更说明（可选）</p>
         :rtype: str
         """
         return self._Description
@@ -9121,7 +9121,7 @@ class ModifyAgentVersionRequest(AbstractModel):
 
     @property
     def SandboxTemplateId(self):
-        r"""沙箱模板 ID。可选，patch 语义：null 不修改；空串解绑（恢复系统默认模板）；非空时模板须属于当前企业且可用（未删除、状态正常）。
+        r"""<p>沙箱模板 ID。可选，patch 语义：null 不修改；空串解绑（恢复系统默认模板）；非空时模板须属于当前企业且可用（未删除、状态正常）。</p>
         :rtype: str
         """
         return self._SandboxTemplateId
@@ -9132,7 +9132,7 @@ class ModifyAgentVersionRequest(AbstractModel):
 
     @property
     def ConnectorSet(self):
-        r"""该版本最终绑定的连接器集合（全量覆盖语义）：缺省 = 本次不改动连接器绑定；空数组 = 解绑全部连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目，manifest 中不在本集合内的连接器条目会被移除（解绑在服务端闭环，无需调用方改写 Manifest）
+        r"""<p>该版本最终绑定的连接器集合（全量覆盖语义）：缺省 = 本次不改动连接器绑定；空数组 = 解绑全部连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目，manifest 中不在本集合内的连接器条目会被移除（解绑在服务端闭环，无需调用方改写 Manifest）</p>
         :rtype: list of ConnectorRefInput
         """
         return self._ConnectorSet
@@ -9172,27 +9172,27 @@ class ModifyAgentVersionResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _VersionId: 版本 ID
+        :param _VersionId: <p>版本 ID</p>
         :type VersionId: str
-        :param _AgentId: Agent 业务 ID
+        :param _AgentId: <p>Agent 业务 ID</p>
         :type AgentId: str
-        :param _VersionName: 版本名称
+        :param _VersionName: <p>版本名称</p>
         :type VersionName: str
-        :param _VersionType: 版本类型：DEFAULT / TEST / PROD
+        :param _VersionType: <p>版本类型：DEFAULT / TEST / PROD</p>
         :type VersionType: str
-        :param _Description: 版本变更说明
+        :param _Description: <p>版本变更说明</p>
         :type Description: str
-        :param _Model: 模型标识
+        :param _Model: <p>模型标识</p>
         :type Model: str
-        :param _Manifest: Manifest v2.0 精简 manifest 原文（JSON 字符串）
+        :param _Manifest: <p>Manifest v2.0 精简 manifest 原文（JSON 字符串）</p>
         :type Manifest: str
-        :param _Status: 版本状态：DRAFT / ENABLED / DISABLED
+        :param _Status: <p>版本状态：DRAFT / ENABLED / DISABLED</p>
         :type Status: str
-        :param _CreatedTime: 创建时间
+        :param _CreatedTime: <p>创建时间</p>
         :type CreatedTime: str
-        :param _ModifiedTime: 更新时间
+        :param _ModifiedTime: <p>更新时间</p>
         :type ModifiedTime: str
-        :param _SandboxTemplateId: 绑定的沙箱模板 ID；未绑定时为空，创建会话沙箱使用系统默认模板。
+        :param _SandboxTemplateId: <p>绑定的沙箱模板 ID；未绑定时为空，创建会话沙箱使用系统默认模板。</p>
         :type SandboxTemplateId: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -9212,7 +9212,7 @@ class ModifyAgentVersionResponse(AbstractModel):
 
     @property
     def VersionId(self):
-        r"""版本 ID
+        r"""<p>版本 ID</p>
         :rtype: str
         """
         return self._VersionId
@@ -9223,7 +9223,7 @@ class ModifyAgentVersionResponse(AbstractModel):
 
     @property
     def AgentId(self):
-        r"""Agent 业务 ID
+        r"""<p>Agent 业务 ID</p>
         :rtype: str
         """
         return self._AgentId
@@ -9234,7 +9234,7 @@ class ModifyAgentVersionResponse(AbstractModel):
 
     @property
     def VersionName(self):
-        r"""版本名称
+        r"""<p>版本名称</p>
         :rtype: str
         """
         return self._VersionName
@@ -9245,7 +9245,7 @@ class ModifyAgentVersionResponse(AbstractModel):
 
     @property
     def VersionType(self):
-        r"""版本类型：DEFAULT / TEST / PROD
+        r"""<p>版本类型：DEFAULT / TEST / PROD</p>
         :rtype: str
         """
         return self._VersionType
@@ -9256,7 +9256,7 @@ class ModifyAgentVersionResponse(AbstractModel):
 
     @property
     def Description(self):
-        r"""版本变更说明
+        r"""<p>版本变更说明</p>
         :rtype: str
         """
         return self._Description
@@ -9267,7 +9267,7 @@ class ModifyAgentVersionResponse(AbstractModel):
 
     @property
     def Model(self):
-        r"""模型标识
+        r"""<p>模型标识</p>
         :rtype: str
         """
         return self._Model
@@ -9278,7 +9278,7 @@ class ModifyAgentVersionResponse(AbstractModel):
 
     @property
     def Manifest(self):
-        r"""Manifest v2.0 精简 manifest 原文（JSON 字符串）
+        r"""<p>Manifest v2.0 精简 manifest 原文（JSON 字符串）</p>
         :rtype: str
         """
         return self._Manifest
@@ -9289,7 +9289,7 @@ class ModifyAgentVersionResponse(AbstractModel):
 
     @property
     def Status(self):
-        r"""版本状态：DRAFT / ENABLED / DISABLED
+        r"""<p>版本状态：DRAFT / ENABLED / DISABLED</p>
         :rtype: str
         """
         return self._Status
@@ -9300,7 +9300,7 @@ class ModifyAgentVersionResponse(AbstractModel):
 
     @property
     def CreatedTime(self):
-        r"""创建时间
+        r"""<p>创建时间</p>
         :rtype: str
         """
         return self._CreatedTime
@@ -9311,7 +9311,7 @@ class ModifyAgentVersionResponse(AbstractModel):
 
     @property
     def ModifiedTime(self):
-        r"""更新时间
+        r"""<p>更新时间</p>
         :rtype: str
         """
         return self._ModifiedTime
@@ -9322,7 +9322,7 @@ class ModifyAgentVersionResponse(AbstractModel):
 
     @property
     def SandboxTemplateId(self):
-        r"""绑定的沙箱模板 ID；未绑定时为空，创建会话沙箱使用系统默认模板。
+        r"""<p>绑定的沙箱模板 ID；未绑定时为空，创建会话沙箱使用系统默认模板。</p>
         :rtype: str
         """
         return self._SandboxTemplateId

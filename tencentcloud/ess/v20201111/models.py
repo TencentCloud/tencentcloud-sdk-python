@@ -18648,82 +18648,44 @@ class CreateSchemeUrlRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Operator: 执行本接口操作的员工信息, userId 必填。
-注: `在调用此接口时，请确保指定的员工已获得所需的接口调用权限，并具备接口传入的相应资源的数据权限。`
+        :param _Operator: <p>执行本接口操作的员工信息, userId 必填。<br>注: <code>在调用此接口时，请确保指定的员工已获得所需的接口调用权限，并具备接口传入的相应资源的数据权限。</code></p>
         :type Operator: :class:`tencentcloud.ess.v20201111.models.UserInfo`
-        :param _OrganizationName: 合同流程签署方的组织机构名称。如果名称中包含英文括号()，请使用中文括号（）代替。注: `获取B端动态签署人领取链接时,可指定此字段来预先设定签署人的企业,预设后只能以该企业身份去领取合同并完成签署`
+        :param _OrganizationName: <p>合同流程签署方的组织机构名称。如果名称中包含英文括号()，请使用中文括号（）代替。注: <code>获取B端动态签署人领取链接时,可指定此字段来预先设定签署人的企业,预设后只能以该企业身份去领取合同并完成签署</code></p>
         :type OrganizationName: str
-        :param _Name: 合同流程里边签署方经办人的姓名。
-
-`注：在动态签署人补充链接场景中，可以通过传入这个值，对补充的个人参与方信息进行限制。仅匹配传入姓名的参与方才能补充合同。此参数预设信息功能暂时仅支持个人动态参与方。`
-
+        :param _Name: <p>合同流程里边签署方经办人的姓名。</p><p><code>注：在动态签署人补充链接场景中，可以通过传入这个值，对补充的个人参与方信息进行限制。仅匹配传入姓名的参与方才能补充合同。此参数预设信息功能暂时仅支持个人动态参与方。</code></p>
         :type Name: str
-        :param _Mobile: 合同流程里边签署方经办人手机号码， 支持中国大陆手机号11位数字(无需加+86前缀或其他字符)。`注：在动态签署人补充链接场景中，可以通过传入此值，对补充的个人参与方信息进行限制。仅匹配传入手机号的参与方才能补充合同。此参数预设信息功能暂时仅支持个人动态参与方。`
+        :param _Mobile: <p>合同流程里边签署方经办人手机号码， 支持中国大陆手机号11位数字(无需加+86前缀或其他字符)。<code>注：在动态签署人补充链接场景中，可以通过传入此值，对补充的个人参与方信息进行限制。仅匹配传入手机号的参与方才能补充合同。此参数预设信息功能暂时仅支持个人动态参与方。</code></p>
         :type Mobile: str
-        :param _IdCardType: 证件类型，支持以下类型
-<ul><li>ID_CARD : 中国大陆居民身份证</li>
-<li>HONGKONG_AND_MACAO : 中国港澳居民来往内地通行证</li>
-<li>HONGKONG_MACAO_AND_TAIWAN : 中国港澳台居民居住证(格式同中国大陆居民身份证)</li></ul>
-
-`注：在动态签署人补充链接场景中，可以通过传入此值，对补充的个人参与方信息进行限制。仅匹配传入证件类型的参与方才能补充合同。此参数预设信息功能暂时仅支持个人动态参与方，且需要和证件号参数一同传递，不能单独进行限制。`
+        :param _IdCardType: <p>证件类型，支持以下类型</p><ul><li>ID_CARD : 中国大陆居民身份证</li><li>HONGKONG_AND_MACAO : 中国港澳居民来往内地通行证</li><li>HONGKONG_MACAO_AND_TAIWAN : 中国港澳台居民居住证(格式同中国大陆居民身份证)</li></ul><p><code>注：在动态签署人补充链接场景中，可以通过传入此值，对补充的个人参与方信息进行限制。仅匹配传入证件类型的参与方才能补充合同。此参数预设信息功能暂时仅支持个人动态参与方，且需要和证件号参数一同传递，不能单独进行限制。</code></p>
         :type IdCardType: str
-        :param _IdCardNumber: 证件号码，应符合以下规则
-<ul><li>中国大陆居民身份证号码应为18位字符串，由数字和大写字母X组成(如存在X，请大写)。</li>
-<li>中国港澳居民来往内地通行证号码共11位。第1位为字母，“H”字头签发给中国香港居民，“M”字头签发给中国澳门居民；第2位至第11位为数字。</li>
-<li>中国港澳台居民居住证号码编码规则与中国大陆身份证相同，应为18位字符串。</li></ul>
-
-`注：在动态签署人补充链接场景中，可以通过传入此值，对补充的个人参与方信息进行限制。仅匹配传入证件号的参与方才能补充合同。此参数预设信息功能暂时仅支持个人动态参与方。`
+        :param _IdCardNumber: <p>证件号码，应符合以下规则</p><ul><li>中国大陆居民身份证号码应为18位字符串，由数字和大写字母X组成(如存在X，请大写)。</li><li>中国港澳居民来往内地通行证号码共11位。第1位为字母，“H”字头签发给中国香港居民，“M”字头签发给中国澳门居民；第2位至第11位为数字。</li><li>中国港澳台居民居住证号码编码规则与中国大陆身份证相同，应为18位字符串。</li></ul><p><code>注：在动态签署人补充链接场景中，可以通过传入此值，对补充的个人参与方信息进行限制。仅匹配传入证件号的参与方才能补充合同。此参数预设信息功能暂时仅支持个人动态参与方。</code></p>
         :type IdCardNumber: str
-        :param _EndPoint: 要跳转的链接类型
-
-<ul><li> **HTTP**：跳转电子签小程序的http_url, 短信通知或者H5跳转适合此类型  ，此时返回长链 (默认类型)</li>
-<li>**HTTP_SHORT_URL**：跳转电子签小程序的http_url, 短信通知或者H5跳转适合此类型，此时返回短链</li>
-<li>**APP**： 第三方APP或小程序跳转电子签小程序的path,  APP或者小程序跳转适合此类型</li></ul>
+        :param _EndPoint: <p>要跳转的链接类型</p><ul><li> **HTTP**：跳转电子签小程序的http_url, 短信通知或者H5跳转适合此类型  ，此时返回长链 (默认类型)</li><li>**HTTP_SHORT_URL**：跳转电子签小程序的http_url, 短信通知或者H5跳转适合此类型，此时返回短链</li><li>**APP**： 第三方APP或小程序跳转电子签小程序的path,  APP或者小程序跳转适合此类型</li></ul>
         :type EndPoint: str
-        :param _FlowId: 合同流程ID 
-注: `如果准备跳转到合同流程签署的详情页面(即PathType=1时)必传,   跳转其他页面可不传`
+        :param _FlowId: <p>合同流程ID<br>注: <code>如果准备跳转到合同流程签署的详情页面(即PathType=1时)必传,   跳转其他页面可不传</code></p>
         :type FlowId: str
-        :param _FlowGroupId: 合同流程组的组ID, 在合同流程组场景下，生成合同流程组的签署链接时需要赋值
+        :param _FlowGroupId: <p>合同流程组的组ID, 在合同流程组场景下，生成合同流程组的签署链接时需要赋值</p>
         :type FlowGroupId: str
-        :param _PathType: 要跳转到的页面类型 <ul><li> **0** : 腾讯电子签小程序个人首页 (默认) <a href="https://qcloudimg.tencent-cloud.cn/raw/a2667ea84ec993cc060321afe3191d65.jpg" target="_blank" >点击查看示例页面</a></li><li> **1** : 腾讯电子签小程序流程合同的详情页,即合同签署页面(注:`仅生成短链或者小程序Path时支持跳转合同详情页,即EndPoint传HTTP_SHORT_URL或者APP`)<a href="https://qcloudimg.tencent-cloud.cn/raw/446a679f09b1b7f40eb84e67face8acc.jpg" target="_blank" >点击查看示例页面</a></li><li> **2** : 腾讯电子签小程序合同列表页 <a href="https://qcloudimg.tencent-cloud.cn/raw/c7b80e44c1d68ae3270a6fc4939c7214.jpg" target="_blank" >点击查看示例页面</a> </li><li> **3** : 腾讯电子签小程序合同封面页  （注：`生成动态签署人补充链接时，必须指定为封面页`）<a href="https://qcloudimg.tencent-cloud.cn/raw/0d22cc587be4bf084877c151350c3bf7.jpg" target="_blank" >点击查看示例页面</a></li></ul>
+        :param _PathType: <p>要跳转到的页面类型 <ul><li> <strong>0</strong> : 腾讯电子签小程序个人首页 (默认) <a href="https://qcloudimg.tencent-cloud.cn/raw/a2667ea84ec993cc060321afe3191d65.jpg" target="_blank">点击查看示例页面</a></li><li> <strong>1</strong> : 腾讯电子签小程序流程合同的详情页,即合同签署页面(注:<code>仅生成短链或者小程序Path时支持跳转合同详情页,即EndPoint传HTTP_SHORT_URL或者APP</code>)<a href="https://qcloudimg.tencent-cloud.cn/raw/446a679f09b1b7f40eb84e67face8acc.jpg" target="_blank">点击查看示例页面</a></li><li> <strong>2</strong> : 腾讯电子签小程序合同列表页 <a href="https://qcloudimg.tencent-cloud.cn/raw/c7b80e44c1d68ae3270a6fc4939c7214.jpg" target="_blank">点击查看示例页面</a> </li><li> <strong>3</strong> : 腾讯电子签小程序合同封面页  （注：<code>生成动态签署人补充链接时，必须指定为封面页</code>）<a href="https://qcloudimg.tencent-cloud.cn/raw/0d22cc587be4bf084877c151350c3bf7.jpg" target="_blank">点击查看示例页面</a></li></ul></p>
         :type PathType: int
-        :param _AutoJumpBack: 签署完成后是否自动回跳
-<ul><li>**false**：否, 签署完成不会自动跳转回来(默认)</li><li>**true**：是, 签署完成会自动跳转回来</li></ul>
-
-注: 
-1. 该参数<font color="red">只针对APP类型（电子签小程序跳转贵方小程序）场景</font> 的签署链接有效
-2. <font color="red">手机应用APP 或 微信小程序需要监控界面的返回走后序逻辑</font>, 微信小程序的文档可以参考[这个](https://developers.weixin.qq.com/miniprogram/dev/reference/api/App.html#onShow-Object-object)
-3. <font color="red">电子签小程序跳转贵方APP，不支持自动跳转，必需用户手动点击完成按钮（微信的限制）</font> 
+        :param _AutoJumpBack: <p>签署完成后是否自动回跳</p><ul><li>**false**：否, 签署完成不会自动跳转回来(默认)</li><li>**true**：是, 签署完成会自动跳转回来</li></ul><p>注: </p><ol><li>该参数<font color="red">只针对APP类型（电子签小程序跳转贵方小程序）场景</font> 的签署链接有效</li><li><font color="red">手机应用APP 或 微信小程序需要监控界面的返回走后序逻辑</font>, 微信小程序的文档可以参考<a href="https://developers.weixin.qq.com/miniprogram/dev/reference/api/App.html#onShow-Object-object">这个</a></li><li><font color="red">电子签小程序跳转贵方APP，不支持自动跳转，必需用户手动点击完成按钮（微信的限制）</font></li></ol>
         :type AutoJumpBack: bool
-        :param _Agent: 代理企业和员工的信息。
-在集团企业代理子企业操作的场景中，需设置此参数。在此情境下，ProxyOrganizationId（子企业的组织ID）为必填项。
+        :param _Agent: <p>代理企业和员工的信息。<br>在集团企业代理子企业操作的场景中，需设置此参数。在此情境下，ProxyOrganizationId（子企业的组织ID）为必填项。</p>
         :type Agent: :class:`tencentcloud.ess.v20201111.models.Agent`
-        :param _Hides: 生成的签署链接在签署页面隐藏的按钮列表，可设置如下：
-
-<ul><li> **0** :合同签署页面更多操作按钮</li>
-<li> **1** :合同签署页面更多操作的拒绝签署按钮</li>
-<li> **2** :合同签署页面更多操作的转他人处理按钮</li>
-<li> **3** :签署成功页的查看详情按钮</li>
-<li> **4** :合同签署页面更多操作的查看合同基本信息按钮</li>
-<li> **5** :合同签署页面更多操作的撤销按钮</li></ul>
-
-
-注:  `字段为数组, 可以传值隐藏多个按钮`
+        :param _Hides: <p>生成的签署链接在签署页面隐藏的按钮列表，可设置如下：</p><ul><li> **0** :合同签署页面更多操作按钮</li><li> **1** :合同签署页面更多操作的拒绝签署按钮</li><li> **2** :合同签署页面更多操作的转他人处理按钮</li><li> **3** :签署成功页的查看详情按钮</li><li> **4** :合同签署页面更多操作的查看合同基本信息按钮</li><li> **5** :合同签署页面更多操作的撤销按钮</li></ul><p>注:  <code>字段为数组, 可以传值隐藏多个按钮</code></p>
         :type Hides: list of int
-        :param _RecipientId: 签署节点ID，用于生成动态签署人链接完成领取。
-
-注：`生成动态签署人补充链接时必传。`
+        :param _RecipientId: <p>签署节点ID，用于生成动态签署人链接完成领取。</p><p>注：<code>生成动态签署人补充链接时必传。</code></p>
         :type RecipientId: str
-        :param _FlowGroupUrlInfo: 合同组相关信息，指定合同组子合同和签署方的信息，用于补充动态签署人。
+        :param _FlowGroupUrlInfo: <p>合同组相关信息，指定合同组子合同和签署方的信息，用于补充动态签署人。</p>
         :type FlowGroupUrlInfo: :class:`tencentcloud.ess.v20201111.models.FlowGroupUrlInfo`
-        :param _UrlUseEnv: <font color="red">仅公众号 H5 跳转电子签小程序时</font>，如需签署完成的“返回应用”功能，在获取签署链接接口的 UrlUseEnv 参数需设置为 **WeChatOfficialAccounts**，小程序签署成功的结果页面中才会出现“返回应用”按钮。在用户点击“返回应用”按钮之后，会返回到公众号 H5。 
-
-参考 [公众号 H5 跳转电子签小程序](https://qian.tencent.com/developers/company/openwxminiprogram/#23-%E5%85%AC%E4%BC%97%E5%8F%B7-h5-%E4%B8%AD%E8%B7%B3%E8%BD%AC)。
+        :param _UrlUseEnv: <p><font color="red">仅公众号 H5 跳转电子签小程序时</font>，如需签署完成的“返回应用”功能，在获取签署链接接口的 UrlUseEnv 参数需设置为 <strong>WeChatOfficialAccounts</strong>，小程序签署成功的结果页面中才会出现“返回应用”按钮。在用户点击“返回应用”按钮之后，会返回到公众号 H5。 </p><p>参考 <a href="https://qian.tencent.com/developers/company/openwxminiprogram/#23-%E5%85%AC%E4%BC%97%E5%8F%B7-h5-%E4%B8%AD%E8%B7%B3%E8%BD%AC">公众号 H5 跳转电子签小程序</a>。</p>
         :type UrlUseEnv: str
-        :param _PickUpAfterJoined: 在动态签署人场景预设了“企业名称”时，可通过该参数控制“已认证身份才可领取”，即在加入了预设的企业后才可领取。默认值：false，无须先加入企业。
+        :param _PickUpAfterJoined: <p>在动态签署人场景预设了“企业名称”时，可通过该参数控制“已认证身份才可领取”，即在加入了预设的企业后才可领取。默认值：false，无须先加入企业。</p>
         :type PickUpAfterJoined: bool
-        :param _CanSkipReadFlow: 是否允许此链接中签署方批量确认已读文件。 <ul><li>false (默认): 不允许批量确认已读文件。</li> <li>true : 允许批量确认已读文件。</li></ul> 注：`1. 此功能为白名单功能，使用前请联系对应客户经理进行开通。2. 使用此功能时，FlowIds参数必传。3. 对于企业签署方，如果对印章/签名控件有限制要求，需要保证所有印章/签名签署控件限制要求(印章id或印章/签名类型限制)一致，否则无法使用此功能。`
+        :param _CanSkipReadFlow: <p>是否允许此链接中签署方批量确认已读文件。 <ul><li>false (默认): 不允许批量确认已读文件。</li> <li>true : 允许批量确认已读文件。</li></ul> 注：<code>1. 此功能为白名单功能，使用前请联系对应客户经理进行开通。2. 使用此功能时，FlowIds参数必传。3. 对于企业签署方，如果对印章/签名控件有限制要求，需要保证所有印章/签名签署控件限制要求(印章id或印章/签名类型限制)一致，否则无法使用此功能。</code></p>
         :type CanSkipReadFlow: bool
+        :param _SignConfig: <p>签署相关配置</p>
+        :type SignConfig: :class:`tencentcloud.ess.v20201111.models.SchemeUrlSignConfig`
         """
         self._Operator = None
         self._OrganizationName = None
@@ -18743,11 +18705,11 @@ class CreateSchemeUrlRequest(AbstractModel):
         self._UrlUseEnv = None
         self._PickUpAfterJoined = None
         self._CanSkipReadFlow = None
+        self._SignConfig = None
 
     @property
     def Operator(self):
-        r"""执行本接口操作的员工信息, userId 必填。
-注: `在调用此接口时，请确保指定的员工已获得所需的接口调用权限，并具备接口传入的相应资源的数据权限。`
+        r"""<p>执行本接口操作的员工信息, userId 必填。<br>注: <code>在调用此接口时，请确保指定的员工已获得所需的接口调用权限，并具备接口传入的相应资源的数据权限。</code></p>
         :rtype: :class:`tencentcloud.ess.v20201111.models.UserInfo`
         """
         return self._Operator
@@ -18758,7 +18720,7 @@ class CreateSchemeUrlRequest(AbstractModel):
 
     @property
     def OrganizationName(self):
-        r"""合同流程签署方的组织机构名称。如果名称中包含英文括号()，请使用中文括号（）代替。注: `获取B端动态签署人领取链接时,可指定此字段来预先设定签署人的企业,预设后只能以该企业身份去领取合同并完成签署`
+        r"""<p>合同流程签署方的组织机构名称。如果名称中包含英文括号()，请使用中文括号（）代替。注: <code>获取B端动态签署人领取链接时,可指定此字段来预先设定签署人的企业,预设后只能以该企业身份去领取合同并完成签署</code></p>
         :rtype: str
         """
         return self._OrganizationName
@@ -18769,10 +18731,7 @@ class CreateSchemeUrlRequest(AbstractModel):
 
     @property
     def Name(self):
-        r"""合同流程里边签署方经办人的姓名。
-
-`注：在动态签署人补充链接场景中，可以通过传入这个值，对补充的个人参与方信息进行限制。仅匹配传入姓名的参与方才能补充合同。此参数预设信息功能暂时仅支持个人动态参与方。`
-
+        r"""<p>合同流程里边签署方经办人的姓名。</p><p><code>注：在动态签署人补充链接场景中，可以通过传入这个值，对补充的个人参与方信息进行限制。仅匹配传入姓名的参与方才能补充合同。此参数预设信息功能暂时仅支持个人动态参与方。</code></p>
         :rtype: str
         """
         return self._Name
@@ -18783,7 +18742,7 @@ class CreateSchemeUrlRequest(AbstractModel):
 
     @property
     def Mobile(self):
-        r"""合同流程里边签署方经办人手机号码， 支持中国大陆手机号11位数字(无需加+86前缀或其他字符)。`注：在动态签署人补充链接场景中，可以通过传入此值，对补充的个人参与方信息进行限制。仅匹配传入手机号的参与方才能补充合同。此参数预设信息功能暂时仅支持个人动态参与方。`
+        r"""<p>合同流程里边签署方经办人手机号码， 支持中国大陆手机号11位数字(无需加+86前缀或其他字符)。<code>注：在动态签署人补充链接场景中，可以通过传入此值，对补充的个人参与方信息进行限制。仅匹配传入手机号的参与方才能补充合同。此参数预设信息功能暂时仅支持个人动态参与方。</code></p>
         :rtype: str
         """
         return self._Mobile
@@ -18794,12 +18753,7 @@ class CreateSchemeUrlRequest(AbstractModel):
 
     @property
     def IdCardType(self):
-        r"""证件类型，支持以下类型
-<ul><li>ID_CARD : 中国大陆居民身份证</li>
-<li>HONGKONG_AND_MACAO : 中国港澳居民来往内地通行证</li>
-<li>HONGKONG_MACAO_AND_TAIWAN : 中国港澳台居民居住证(格式同中国大陆居民身份证)</li></ul>
-
-`注：在动态签署人补充链接场景中，可以通过传入此值，对补充的个人参与方信息进行限制。仅匹配传入证件类型的参与方才能补充合同。此参数预设信息功能暂时仅支持个人动态参与方，且需要和证件号参数一同传递，不能单独进行限制。`
+        r"""<p>证件类型，支持以下类型</p><ul><li>ID_CARD : 中国大陆居民身份证</li><li>HONGKONG_AND_MACAO : 中国港澳居民来往内地通行证</li><li>HONGKONG_MACAO_AND_TAIWAN : 中国港澳台居民居住证(格式同中国大陆居民身份证)</li></ul><p><code>注：在动态签署人补充链接场景中，可以通过传入此值，对补充的个人参与方信息进行限制。仅匹配传入证件类型的参与方才能补充合同。此参数预设信息功能暂时仅支持个人动态参与方，且需要和证件号参数一同传递，不能单独进行限制。</code></p>
         :rtype: str
         """
         return self._IdCardType
@@ -18810,12 +18764,7 @@ class CreateSchemeUrlRequest(AbstractModel):
 
     @property
     def IdCardNumber(self):
-        r"""证件号码，应符合以下规则
-<ul><li>中国大陆居民身份证号码应为18位字符串，由数字和大写字母X组成(如存在X，请大写)。</li>
-<li>中国港澳居民来往内地通行证号码共11位。第1位为字母，“H”字头签发给中国香港居民，“M”字头签发给中国澳门居民；第2位至第11位为数字。</li>
-<li>中国港澳台居民居住证号码编码规则与中国大陆身份证相同，应为18位字符串。</li></ul>
-
-`注：在动态签署人补充链接场景中，可以通过传入此值，对补充的个人参与方信息进行限制。仅匹配传入证件号的参与方才能补充合同。此参数预设信息功能暂时仅支持个人动态参与方。`
+        r"""<p>证件号码，应符合以下规则</p><ul><li>中国大陆居民身份证号码应为18位字符串，由数字和大写字母X组成(如存在X，请大写)。</li><li>中国港澳居民来往内地通行证号码共11位。第1位为字母，“H”字头签发给中国香港居民，“M”字头签发给中国澳门居民；第2位至第11位为数字。</li><li>中国港澳台居民居住证号码编码规则与中国大陆身份证相同，应为18位字符串。</li></ul><p><code>注：在动态签署人补充链接场景中，可以通过传入此值，对补充的个人参与方信息进行限制。仅匹配传入证件号的参与方才能补充合同。此参数预设信息功能暂时仅支持个人动态参与方。</code></p>
         :rtype: str
         """
         return self._IdCardNumber
@@ -18826,11 +18775,7 @@ class CreateSchemeUrlRequest(AbstractModel):
 
     @property
     def EndPoint(self):
-        r"""要跳转的链接类型
-
-<ul><li> **HTTP**：跳转电子签小程序的http_url, 短信通知或者H5跳转适合此类型  ，此时返回长链 (默认类型)</li>
-<li>**HTTP_SHORT_URL**：跳转电子签小程序的http_url, 短信通知或者H5跳转适合此类型，此时返回短链</li>
-<li>**APP**： 第三方APP或小程序跳转电子签小程序的path,  APP或者小程序跳转适合此类型</li></ul>
+        r"""<p>要跳转的链接类型</p><ul><li> **HTTP**：跳转电子签小程序的http_url, 短信通知或者H5跳转适合此类型  ，此时返回长链 (默认类型)</li><li>**HTTP_SHORT_URL**：跳转电子签小程序的http_url, 短信通知或者H5跳转适合此类型，此时返回短链</li><li>**APP**： 第三方APP或小程序跳转电子签小程序的path,  APP或者小程序跳转适合此类型</li></ul>
         :rtype: str
         """
         return self._EndPoint
@@ -18841,8 +18786,7 @@ class CreateSchemeUrlRequest(AbstractModel):
 
     @property
     def FlowId(self):
-        r"""合同流程ID 
-注: `如果准备跳转到合同流程签署的详情页面(即PathType=1时)必传,   跳转其他页面可不传`
+        r"""<p>合同流程ID<br>注: <code>如果准备跳转到合同流程签署的详情页面(即PathType=1时)必传,   跳转其他页面可不传</code></p>
         :rtype: str
         """
         return self._FlowId
@@ -18853,7 +18797,7 @@ class CreateSchemeUrlRequest(AbstractModel):
 
     @property
     def FlowGroupId(self):
-        r"""合同流程组的组ID, 在合同流程组场景下，生成合同流程组的签署链接时需要赋值
+        r"""<p>合同流程组的组ID, 在合同流程组场景下，生成合同流程组的签署链接时需要赋值</p>
         :rtype: str
         """
         return self._FlowGroupId
@@ -18864,7 +18808,7 @@ class CreateSchemeUrlRequest(AbstractModel):
 
     @property
     def PathType(self):
-        r"""要跳转到的页面类型 <ul><li> **0** : 腾讯电子签小程序个人首页 (默认) <a href="https://qcloudimg.tencent-cloud.cn/raw/a2667ea84ec993cc060321afe3191d65.jpg" target="_blank" >点击查看示例页面</a></li><li> **1** : 腾讯电子签小程序流程合同的详情页,即合同签署页面(注:`仅生成短链或者小程序Path时支持跳转合同详情页,即EndPoint传HTTP_SHORT_URL或者APP`)<a href="https://qcloudimg.tencent-cloud.cn/raw/446a679f09b1b7f40eb84e67face8acc.jpg" target="_blank" >点击查看示例页面</a></li><li> **2** : 腾讯电子签小程序合同列表页 <a href="https://qcloudimg.tencent-cloud.cn/raw/c7b80e44c1d68ae3270a6fc4939c7214.jpg" target="_blank" >点击查看示例页面</a> </li><li> **3** : 腾讯电子签小程序合同封面页  （注：`生成动态签署人补充链接时，必须指定为封面页`）<a href="https://qcloudimg.tencent-cloud.cn/raw/0d22cc587be4bf084877c151350c3bf7.jpg" target="_blank" >点击查看示例页面</a></li></ul>
+        r"""<p>要跳转到的页面类型 <ul><li> <strong>0</strong> : 腾讯电子签小程序个人首页 (默认) <a href="https://qcloudimg.tencent-cloud.cn/raw/a2667ea84ec993cc060321afe3191d65.jpg" target="_blank">点击查看示例页面</a></li><li> <strong>1</strong> : 腾讯电子签小程序流程合同的详情页,即合同签署页面(注:<code>仅生成短链或者小程序Path时支持跳转合同详情页,即EndPoint传HTTP_SHORT_URL或者APP</code>)<a href="https://qcloudimg.tencent-cloud.cn/raw/446a679f09b1b7f40eb84e67face8acc.jpg" target="_blank">点击查看示例页面</a></li><li> <strong>2</strong> : 腾讯电子签小程序合同列表页 <a href="https://qcloudimg.tencent-cloud.cn/raw/c7b80e44c1d68ae3270a6fc4939c7214.jpg" target="_blank">点击查看示例页面</a> </li><li> <strong>3</strong> : 腾讯电子签小程序合同封面页  （注：<code>生成动态签署人补充链接时，必须指定为封面页</code>）<a href="https://qcloudimg.tencent-cloud.cn/raw/0d22cc587be4bf084877c151350c3bf7.jpg" target="_blank">点击查看示例页面</a></li></ul></p>
         :rtype: int
         """
         return self._PathType
@@ -18875,13 +18819,7 @@ class CreateSchemeUrlRequest(AbstractModel):
 
     @property
     def AutoJumpBack(self):
-        r"""签署完成后是否自动回跳
-<ul><li>**false**：否, 签署完成不会自动跳转回来(默认)</li><li>**true**：是, 签署完成会自动跳转回来</li></ul>
-
-注: 
-1. 该参数<font color="red">只针对APP类型（电子签小程序跳转贵方小程序）场景</font> 的签署链接有效
-2. <font color="red">手机应用APP 或 微信小程序需要监控界面的返回走后序逻辑</font>, 微信小程序的文档可以参考[这个](https://developers.weixin.qq.com/miniprogram/dev/reference/api/App.html#onShow-Object-object)
-3. <font color="red">电子签小程序跳转贵方APP，不支持自动跳转，必需用户手动点击完成按钮（微信的限制）</font> 
+        r"""<p>签署完成后是否自动回跳</p><ul><li>**false**：否, 签署完成不会自动跳转回来(默认)</li><li>**true**：是, 签署完成会自动跳转回来</li></ul><p>注: </p><ol><li>该参数<font color="red">只针对APP类型（电子签小程序跳转贵方小程序）场景</font> 的签署链接有效</li><li><font color="red">手机应用APP 或 微信小程序需要监控界面的返回走后序逻辑</font>, 微信小程序的文档可以参考<a href="https://developers.weixin.qq.com/miniprogram/dev/reference/api/App.html#onShow-Object-object">这个</a></li><li><font color="red">电子签小程序跳转贵方APP，不支持自动跳转，必需用户手动点击完成按钮（微信的限制）</font></li></ol>
         :rtype: bool
         """
         return self._AutoJumpBack
@@ -18892,8 +18830,7 @@ class CreateSchemeUrlRequest(AbstractModel):
 
     @property
     def Agent(self):
-        r"""代理企业和员工的信息。
-在集团企业代理子企业操作的场景中，需设置此参数。在此情境下，ProxyOrganizationId（子企业的组织ID）为必填项。
+        r"""<p>代理企业和员工的信息。<br>在集团企业代理子企业操作的场景中，需设置此参数。在此情境下，ProxyOrganizationId（子企业的组织ID）为必填项。</p>
         :rtype: :class:`tencentcloud.ess.v20201111.models.Agent`
         """
         return self._Agent
@@ -18904,17 +18841,7 @@ class CreateSchemeUrlRequest(AbstractModel):
 
     @property
     def Hides(self):
-        r"""生成的签署链接在签署页面隐藏的按钮列表，可设置如下：
-
-<ul><li> **0** :合同签署页面更多操作按钮</li>
-<li> **1** :合同签署页面更多操作的拒绝签署按钮</li>
-<li> **2** :合同签署页面更多操作的转他人处理按钮</li>
-<li> **3** :签署成功页的查看详情按钮</li>
-<li> **4** :合同签署页面更多操作的查看合同基本信息按钮</li>
-<li> **5** :合同签署页面更多操作的撤销按钮</li></ul>
-
-
-注:  `字段为数组, 可以传值隐藏多个按钮`
+        r"""<p>生成的签署链接在签署页面隐藏的按钮列表，可设置如下：</p><ul><li> **0** :合同签署页面更多操作按钮</li><li> **1** :合同签署页面更多操作的拒绝签署按钮</li><li> **2** :合同签署页面更多操作的转他人处理按钮</li><li> **3** :签署成功页的查看详情按钮</li><li> **4** :合同签署页面更多操作的查看合同基本信息按钮</li><li> **5** :合同签署页面更多操作的撤销按钮</li></ul><p>注:  <code>字段为数组, 可以传值隐藏多个按钮</code></p>
         :rtype: list of int
         """
         return self._Hides
@@ -18925,9 +18852,7 @@ class CreateSchemeUrlRequest(AbstractModel):
 
     @property
     def RecipientId(self):
-        r"""签署节点ID，用于生成动态签署人链接完成领取。
-
-注：`生成动态签署人补充链接时必传。`
+        r"""<p>签署节点ID，用于生成动态签署人链接完成领取。</p><p>注：<code>生成动态签署人补充链接时必传。</code></p>
         :rtype: str
         """
         return self._RecipientId
@@ -18938,7 +18863,7 @@ class CreateSchemeUrlRequest(AbstractModel):
 
     @property
     def FlowGroupUrlInfo(self):
-        r"""合同组相关信息，指定合同组子合同和签署方的信息，用于补充动态签署人。
+        r"""<p>合同组相关信息，指定合同组子合同和签署方的信息，用于补充动态签署人。</p>
         :rtype: :class:`tencentcloud.ess.v20201111.models.FlowGroupUrlInfo`
         """
         return self._FlowGroupUrlInfo
@@ -18949,9 +18874,7 @@ class CreateSchemeUrlRequest(AbstractModel):
 
     @property
     def UrlUseEnv(self):
-        r"""<font color="red">仅公众号 H5 跳转电子签小程序时</font>，如需签署完成的“返回应用”功能，在获取签署链接接口的 UrlUseEnv 参数需设置为 **WeChatOfficialAccounts**，小程序签署成功的结果页面中才会出现“返回应用”按钮。在用户点击“返回应用”按钮之后，会返回到公众号 H5。 
-
-参考 [公众号 H5 跳转电子签小程序](https://qian.tencent.com/developers/company/openwxminiprogram/#23-%E5%85%AC%E4%BC%97%E5%8F%B7-h5-%E4%B8%AD%E8%B7%B3%E8%BD%AC)。
+        r"""<p><font color="red">仅公众号 H5 跳转电子签小程序时</font>，如需签署完成的“返回应用”功能，在获取签署链接接口的 UrlUseEnv 参数需设置为 <strong>WeChatOfficialAccounts</strong>，小程序签署成功的结果页面中才会出现“返回应用”按钮。在用户点击“返回应用”按钮之后，会返回到公众号 H5。 </p><p>参考 <a href="https://qian.tencent.com/developers/company/openwxminiprogram/#23-%E5%85%AC%E4%BC%97%E5%8F%B7-h5-%E4%B8%AD%E8%B7%B3%E8%BD%AC">公众号 H5 跳转电子签小程序</a>。</p>
         :rtype: str
         """
         return self._UrlUseEnv
@@ -18962,7 +18885,7 @@ class CreateSchemeUrlRequest(AbstractModel):
 
     @property
     def PickUpAfterJoined(self):
-        r"""在动态签署人场景预设了“企业名称”时，可通过该参数控制“已认证身份才可领取”，即在加入了预设的企业后才可领取。默认值：false，无须先加入企业。
+        r"""<p>在动态签署人场景预设了“企业名称”时，可通过该参数控制“已认证身份才可领取”，即在加入了预设的企业后才可领取。默认值：false，无须先加入企业。</p>
         :rtype: bool
         """
         return self._PickUpAfterJoined
@@ -18973,7 +18896,7 @@ class CreateSchemeUrlRequest(AbstractModel):
 
     @property
     def CanSkipReadFlow(self):
-        r"""是否允许此链接中签署方批量确认已读文件。 <ul><li>false (默认): 不允许批量确认已读文件。</li> <li>true : 允许批量确认已读文件。</li></ul> 注：`1. 此功能为白名单功能，使用前请联系对应客户经理进行开通。2. 使用此功能时，FlowIds参数必传。3. 对于企业签署方，如果对印章/签名控件有限制要求，需要保证所有印章/签名签署控件限制要求(印章id或印章/签名类型限制)一致，否则无法使用此功能。`
+        r"""<p>是否允许此链接中签署方批量确认已读文件。 <ul><li>false (默认): 不允许批量确认已读文件。</li> <li>true : 允许批量确认已读文件。</li></ul> 注：<code>1. 此功能为白名单功能，使用前请联系对应客户经理进行开通。2. 使用此功能时，FlowIds参数必传。3. 对于企业签署方，如果对印章/签名控件有限制要求，需要保证所有印章/签名签署控件限制要求(印章id或印章/签名类型限制)一致，否则无法使用此功能。</code></p>
         :rtype: bool
         """
         return self._CanSkipReadFlow
@@ -18981,6 +18904,17 @@ class CreateSchemeUrlRequest(AbstractModel):
     @CanSkipReadFlow.setter
     def CanSkipReadFlow(self, CanSkipReadFlow):
         self._CanSkipReadFlow = CanSkipReadFlow
+
+    @property
+    def SignConfig(self):
+        r"""<p>签署相关配置</p>
+        :rtype: :class:`tencentcloud.ess.v20201111.models.SchemeUrlSignConfig`
+        """
+        return self._SignConfig
+
+    @SignConfig.setter
+    def SignConfig(self, SignConfig):
+        self._SignConfig = SignConfig
 
 
     def _deserialize(self, params):
@@ -19008,6 +18942,9 @@ class CreateSchemeUrlRequest(AbstractModel):
         self._UrlUseEnv = params.get("UrlUseEnv")
         self._PickUpAfterJoined = params.get("PickUpAfterJoined")
         self._CanSkipReadFlow = params.get("CanSkipReadFlow")
+        if params.get("SignConfig") is not None:
+            self._SignConfig = SchemeUrlSignConfig()
+            self._SignConfig._deserialize(params.get("SignConfig"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -19025,16 +18962,9 @@ class CreateSchemeUrlResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SchemeUrl: 腾讯电子签小程序的签署链接。
-
-<ul><li>如果EndPoint是**APP**，得到的链接类似于`pages/guide?from=default&where=mini&id=yDwJSUUirqauh***7jNSxwdirTSGuH&to=CONTRACT_DETAIL&name=&phone=&shortKey=yDw***k1xFc5`, 用法可以参加接口描述中的"跳转到小程序的实现"</li>
-<li>如果EndPoint是**HTTP**，得到的链接类似于 `https://res.ess.tencent.cn/cdn/h5-activity/jump-mp.html?where=mini&from=SFY&id=yDwfEUUw**4rV6Avz&to=MVP_CONTRACT_COVER&name=%E9%83%**5%86%9B`，点击后会跳转到腾讯电子签小程序进行签署</li>
-<li>如果EndPoint是**HTTP_SHORT_URL**，得到的链接类似于 `https://essurl.cn/2n**42Nd`，点击后会跳转到腾讯电子签小程序进行签署</li></ul>
-
-
-注： <font color="red">生成的链路后面不能再增加参数</font>
+        :param _SchemeUrl: <p>腾讯电子签小程序的签署链接。</p><ul><li>如果EndPoint是**APP**，得到的链接类似于<code>pages/guide?from=default&amp;where=mini&amp;id=yDwJSUUirqauh***7jNSxwdirTSGuH&amp;to=CONTRACT_DETAIL&amp;name=&amp;phone=&amp;shortKey=yDw***k1xFc5</code>, 用法可以参加接口描述中的"跳转到小程序的实现"</li><li>如果EndPoint是**HTTP**，得到的链接类似于 <code>https://res.ess.tencent.cn/cdn/h5-activity/jump-mp.html?where=mini&amp;from=SFY&amp;id=yDwfEUUw**4rV6Avz&amp;to=MVP_CONTRACT_COVER&amp;name=%E9%83%**5%86%9B</code>，点击后会跳转到腾讯电子签小程序进行签署</li><li>如果EndPoint是**HTTP_SHORT_URL**，得到的链接类似于 <code>https://essurl.cn/2n**42Nd</code>，点击后会跳转到腾讯电子签小程序进行签署</li></ul><p>注： <font color="red">生成的链路后面不能再增加参数</font></p>
         :type SchemeUrl: str
-        :param _SchemeQrcodeUrl: 二维码，在生成动态签署人跳转封面页链接时返回  注：`此二维码下载链接有效期为5分钟，可下载二维码后本地保存。`
+        :param _SchemeQrcodeUrl: <p>二维码，在生成动态签署人跳转封面页链接时返回  注：<code>此二维码下载链接有效期为5分钟，可下载二维码后本地保存。</code></p>
         :type SchemeQrcodeUrl: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -19045,14 +18975,7 @@ class CreateSchemeUrlResponse(AbstractModel):
 
     @property
     def SchemeUrl(self):
-        r"""腾讯电子签小程序的签署链接。
-
-<ul><li>如果EndPoint是**APP**，得到的链接类似于`pages/guide?from=default&where=mini&id=yDwJSUUirqauh***7jNSxwdirTSGuH&to=CONTRACT_DETAIL&name=&phone=&shortKey=yDw***k1xFc5`, 用法可以参加接口描述中的"跳转到小程序的实现"</li>
-<li>如果EndPoint是**HTTP**，得到的链接类似于 `https://res.ess.tencent.cn/cdn/h5-activity/jump-mp.html?where=mini&from=SFY&id=yDwfEUUw**4rV6Avz&to=MVP_CONTRACT_COVER&name=%E9%83%**5%86%9B`，点击后会跳转到腾讯电子签小程序进行签署</li>
-<li>如果EndPoint是**HTTP_SHORT_URL**，得到的链接类似于 `https://essurl.cn/2n**42Nd`，点击后会跳转到腾讯电子签小程序进行签署</li></ul>
-
-
-注： <font color="red">生成的链路后面不能再增加参数</font>
+        r"""<p>腾讯电子签小程序的签署链接。</p><ul><li>如果EndPoint是**APP**，得到的链接类似于<code>pages/guide?from=default&amp;where=mini&amp;id=yDwJSUUirqauh***7jNSxwdirTSGuH&amp;to=CONTRACT_DETAIL&amp;name=&amp;phone=&amp;shortKey=yDw***k1xFc5</code>, 用法可以参加接口描述中的"跳转到小程序的实现"</li><li>如果EndPoint是**HTTP**，得到的链接类似于 <code>https://res.ess.tencent.cn/cdn/h5-activity/jump-mp.html?where=mini&amp;from=SFY&amp;id=yDwfEUUw**4rV6Avz&amp;to=MVP_CONTRACT_COVER&amp;name=%E9%83%**5%86%9B</code>，点击后会跳转到腾讯电子签小程序进行签署</li><li>如果EndPoint是**HTTP_SHORT_URL**，得到的链接类似于 <code>https://essurl.cn/2n**42Nd</code>，点击后会跳转到腾讯电子签小程序进行签署</li></ul><p>注： <font color="red">生成的链路后面不能再增加参数</font></p>
         :rtype: str
         """
         return self._SchemeUrl
@@ -19063,7 +18986,7 @@ class CreateSchemeUrlResponse(AbstractModel):
 
     @property
     def SchemeQrcodeUrl(self):
-        r"""二维码，在生成动态签署人跳转封面页链接时返回  注：`此二维码下载链接有效期为5分钟，可下载二维码后本地保存。`
+        r"""<p>二维码，在生成动态签署人跳转封面页链接时返回  注：<code>此二维码下载链接有效期为5分钟，可下载二维码后本地保存。</code></p>
         :rtype: str
         """
         return self._SchemeQrcodeUrl
@@ -43644,6 +43567,74 @@ class RuleIdConfig(AbstractModel):
 
     def _deserialize(self, params):
         self._Speed = params.get("Speed")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SchemeUrlSignConfig(AbstractModel):
+    r"""签署相关配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _VideoVerifyTimesLimit: <p>视频核身认证次数上限。仅视频签署时生效，合法范围 1~10；不传默认值为5 次。</p><p>取值范围：[1, 10]</p>
+        :type VideoVerifyTimesLimit: int
+        :param _Intention: <p>视频核身配置。指定视频签署认证方式（ApproverSignTypes 含 7）时必填</p>
+        :type Intention: :class:`tencentcloud.ess.v20201111.models.Intention`
+        :param _ApproverSignTypes: <p>您可以指定签署方签署合同的认证校验方式，可传递以下值：</p><ul><li>**1**：人脸认证，需进行人脸识别成功后才能签署合同；</li><li>**2**：签署密码，需输入与用户在腾讯电子签设置的密码一致才能校验成功进行合同签署；</li><li>**3**：运营商三要素，需到运营商处比对手机号实名信息（名字、手机号、证件号）校验一致才能成功进行合同签署。（如果是港澳台客户，建议不要选择这个）</li><li>**5**：设备指纹识别，需要对比手机机主预留的指纹信息，校验一致才能成功进行合同签署。（iOS系统暂不支持该校验方式）</li><li>**6**：设备面容识别，需要对比手机机主预留的人脸信息，校验一致才能成功进行合同签署。（Android系统暂不支持该校验方式）</li> <li>**7**：视频双录认证，签署时需通过「语音问答或点头确认」完成签署意愿核身，并同步进行人脸核身与视频录制，校验一致且意愿确认通 过后方可签署合同。<font color="red">该方式不能与其他认证校验方式同时选择</font></li></ul><p>注：</p><ol><li>未指定此参数时，默认使用发起合同中签署方指定的认证方式进行意愿认证</li><li>运营商三要素认证方式对手机号运营商及前缀有限制,可以参考<a href="https://qian.tencent.com/developers/company/mobile_support">运营商支持列表类</a>得到具体的支持说明</li><li>校验方式不允许只包含<font color="red">设备指纹识别</font>和<font color="red">设备面容识别</font>，至少需要再增加一种其他校验方式。</li><li><font color="red">设备指纹识别</font>和<font color="red">设备面容识别</font>只支持小程序使用，其他端暂不支持。</li><li><font color="red">视频双录认证(7) 不可与其他认证校验方式同时选择</font>：若 ApproverSignTypes 中同时传入 7 与 1/2/3/5/6任意值，接口将返回错误「视频双录认证不可与其他认证方式同时选择」。</li><li><font color="red">视频双录认证(7) 仅支持个人签署方</font>（ApproverType=1）：企业签署方(0)、个人授权签(7)、个人PIN码签(10) 指定该方式将被拒绝。</li><li>指定视频双录认证(7) 时，需同时通过 <font color="red">Intention</font> 字段配置视频核身意图方式，未指定播报内容时，如果指定的播报方式与发起合同中指定的播报方式一致，则默认使用合同中指定的播报内容</li></ol>
+        :type ApproverSignTypes: list of int non-negative
+        """
+        self._VideoVerifyTimesLimit = None
+        self._Intention = None
+        self._ApproverSignTypes = None
+
+    @property
+    def VideoVerifyTimesLimit(self):
+        r"""<p>视频核身认证次数上限。仅视频签署时生效，合法范围 1~10；不传默认值为5 次。</p><p>取值范围：[1, 10]</p>
+        :rtype: int
+        """
+        return self._VideoVerifyTimesLimit
+
+    @VideoVerifyTimesLimit.setter
+    def VideoVerifyTimesLimit(self, VideoVerifyTimesLimit):
+        self._VideoVerifyTimesLimit = VideoVerifyTimesLimit
+
+    @property
+    def Intention(self):
+        r"""<p>视频核身配置。指定视频签署认证方式（ApproverSignTypes 含 7）时必填</p>
+        :rtype: :class:`tencentcloud.ess.v20201111.models.Intention`
+        """
+        return self._Intention
+
+    @Intention.setter
+    def Intention(self, Intention):
+        self._Intention = Intention
+
+    @property
+    def ApproverSignTypes(self):
+        r"""<p>您可以指定签署方签署合同的认证校验方式，可传递以下值：</p><ul><li>**1**：人脸认证，需进行人脸识别成功后才能签署合同；</li><li>**2**：签署密码，需输入与用户在腾讯电子签设置的密码一致才能校验成功进行合同签署；</li><li>**3**：运营商三要素，需到运营商处比对手机号实名信息（名字、手机号、证件号）校验一致才能成功进行合同签署。（如果是港澳台客户，建议不要选择这个）</li><li>**5**：设备指纹识别，需要对比手机机主预留的指纹信息，校验一致才能成功进行合同签署。（iOS系统暂不支持该校验方式）</li><li>**6**：设备面容识别，需要对比手机机主预留的人脸信息，校验一致才能成功进行合同签署。（Android系统暂不支持该校验方式）</li> <li>**7**：视频双录认证，签署时需通过「语音问答或点头确认」完成签署意愿核身，并同步进行人脸核身与视频录制，校验一致且意愿确认通 过后方可签署合同。<font color="red">该方式不能与其他认证校验方式同时选择</font></li></ul><p>注：</p><ol><li>未指定此参数时，默认使用发起合同中签署方指定的认证方式进行意愿认证</li><li>运营商三要素认证方式对手机号运营商及前缀有限制,可以参考<a href="https://qian.tencent.com/developers/company/mobile_support">运营商支持列表类</a>得到具体的支持说明</li><li>校验方式不允许只包含<font color="red">设备指纹识别</font>和<font color="red">设备面容识别</font>，至少需要再增加一种其他校验方式。</li><li><font color="red">设备指纹识别</font>和<font color="red">设备面容识别</font>只支持小程序使用，其他端暂不支持。</li><li><font color="red">视频双录认证(7) 不可与其他认证校验方式同时选择</font>：若 ApproverSignTypes 中同时传入 7 与 1/2/3/5/6任意值，接口将返回错误「视频双录认证不可与其他认证方式同时选择」。</li><li><font color="red">视频双录认证(7) 仅支持个人签署方</font>（ApproverType=1）：企业签署方(0)、个人授权签(7)、个人PIN码签(10) 指定该方式将被拒绝。</li><li>指定视频双录认证(7) 时，需同时通过 <font color="red">Intention</font> 字段配置视频核身意图方式，未指定播报内容时，如果指定的播报方式与发起合同中指定的播报方式一致，则默认使用合同中指定的播报内容</li></ol>
+        :rtype: list of int non-negative
+        """
+        return self._ApproverSignTypes
+
+    @ApproverSignTypes.setter
+    def ApproverSignTypes(self, ApproverSignTypes):
+        self._ApproverSignTypes = ApproverSignTypes
+
+
+    def _deserialize(self, params):
+        self._VideoVerifyTimesLimit = params.get("VideoVerifyTimesLimit")
+        if params.get("Intention") is not None:
+            self._Intention = Intention()
+            self._Intention._deserialize(params.get("Intention"))
+        self._ApproverSignTypes = params.get("ApproverSignTypes")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

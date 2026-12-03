@@ -693,6 +693,29 @@ class TdmysqlClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribePasswordComplexity(self, request):
+        r"""查询实例的密码复杂度
+
+        :param request: Request instance for DescribePasswordComplexity.
+        :type request: :class:`tencentcloud.tdmysql.v20211122.models.DescribePasswordComplexityRequest`
+        :rtype: :class:`tencentcloud.tdmysql.v20211122.models.DescribePasswordComplexityResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribePasswordComplexity", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribePasswordComplexityResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeSaleInfo(self, request):
         r"""本接口（DescribeSaleInfo）提供查询可用售卖地域功能
 
@@ -1167,6 +1190,29 @@ class TdmysqlClient(AbstractClient):
             body = self.call("ModifyMaintenanceWindow", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyMaintenanceWindowResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyPasswordComplexity(self, request):
+        r"""修改密码复杂度
+
+        :param request: Request instance for ModifyPasswordComplexity.
+        :type request: :class:`tencentcloud.tdmysql.v20211122.models.ModifyPasswordComplexityRequest`
+        :rtype: :class:`tencentcloud.tdmysql.v20211122.models.ModifyPasswordComplexityResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyPasswordComplexity", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyPasswordComplexityResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

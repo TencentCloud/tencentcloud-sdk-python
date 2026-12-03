@@ -23512,6 +23512,470 @@ class QueryEnterpriseBasicInfoResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class QuestionAnswerAgentRequest(AbstractModel):
+    r"""QuestionAnswerAgent请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ImageBase64: <p>图片的 Base64 值，不包含 data: 前缀，解码后不超过 20MB。支持 PNG、JPG、JPEG、BMP、GIF、WEBP、HEIC、HEIF、TIFF 格式。ImageBase64 与 ImageUrl 至少需传入其一，都传入时以 ImageBase64 为准。</p>
+        :type ImageBase64: str
+        :param _ImageUrl: <p>图片的 URL 地址，最大长度 2048 字符，图片下载时间不超过 3 秒。支持格式同 ImageBase64。建议图片存储于腾讯云，可保障更高的下载速度和稳定性。</p>
+        :type ImageUrl: str
+        :param _EnableCropEnhance: <p>是否开启切边增强（含弯曲矫正与方向矫正）。默认为 true。关闭时不返回 ImagePreprocess 事件；开启后增强失败会自动使用原图继续处理，不影响结果返回。</p>
+        :type EnableCropEnhance: bool
+        :param _EnableQuestionText: <p>是否补齐题干与作答应答原文。默认为 false。开启后会在 Complete 事件中补齐 Question 与 Answer 的文本内容，并额外返回 Struct 阶段的 Progress 事件，处理耗时相应增加。</p>
+        :type EnableQuestionText: bool
+        :param _QuestionConfigMap: <p>题目信息输出配置。当前版本暂不生效，可省略。</p>
+        :type QuestionConfigMap: :class:`tencentcloud.ocr.v20181119.models.QuestionConfig`
+        """
+        self._ImageBase64 = None
+        self._ImageUrl = None
+        self._EnableCropEnhance = None
+        self._EnableQuestionText = None
+        self._QuestionConfigMap = None
+
+    @property
+    def ImageBase64(self):
+        r"""<p>图片的 Base64 值，不包含 data: 前缀，解码后不超过 20MB。支持 PNG、JPG、JPEG、BMP、GIF、WEBP、HEIC、HEIF、TIFF 格式。ImageBase64 与 ImageUrl 至少需传入其一，都传入时以 ImageBase64 为准。</p>
+        :rtype: str
+        """
+        return self._ImageBase64
+
+    @ImageBase64.setter
+    def ImageBase64(self, ImageBase64):
+        self._ImageBase64 = ImageBase64
+
+    @property
+    def ImageUrl(self):
+        r"""<p>图片的 URL 地址，最大长度 2048 字符，图片下载时间不超过 3 秒。支持格式同 ImageBase64。建议图片存储于腾讯云，可保障更高的下载速度和稳定性。</p>
+        :rtype: str
+        """
+        return self._ImageUrl
+
+    @ImageUrl.setter
+    def ImageUrl(self, ImageUrl):
+        self._ImageUrl = ImageUrl
+
+    @property
+    def EnableCropEnhance(self):
+        r"""<p>是否开启切边增强（含弯曲矫正与方向矫正）。默认为 true。关闭时不返回 ImagePreprocess 事件；开启后增强失败会自动使用原图继续处理，不影响结果返回。</p>
+        :rtype: bool
+        """
+        return self._EnableCropEnhance
+
+    @EnableCropEnhance.setter
+    def EnableCropEnhance(self, EnableCropEnhance):
+        self._EnableCropEnhance = EnableCropEnhance
+
+    @property
+    def EnableQuestionText(self):
+        r"""<p>是否补齐题干与作答应答原文。默认为 false。开启后会在 Complete 事件中补齐 Question 与 Answer 的文本内容，并额外返回 Struct 阶段的 Progress 事件，处理耗时相应增加。</p>
+        :rtype: bool
+        """
+        return self._EnableQuestionText
+
+    @EnableQuestionText.setter
+    def EnableQuestionText(self, EnableQuestionText):
+        self._EnableQuestionText = EnableQuestionText
+
+    @property
+    def QuestionConfigMap(self):
+        r"""<p>题目信息输出配置。当前版本暂不生效，可省略。</p>
+        :rtype: :class:`tencentcloud.ocr.v20181119.models.QuestionConfig`
+        """
+        return self._QuestionConfigMap
+
+    @QuestionConfigMap.setter
+    def QuestionConfigMap(self, QuestionConfigMap):
+        self._QuestionConfigMap = QuestionConfigMap
+
+
+    def _deserialize(self, params):
+        self._ImageBase64 = params.get("ImageBase64")
+        self._ImageUrl = params.get("ImageUrl")
+        self._EnableCropEnhance = params.get("EnableCropEnhance")
+        self._EnableQuestionText = params.get("EnableQuestionText")
+        if params.get("QuestionConfigMap") is not None:
+            self._QuestionConfigMap = QuestionConfig()
+            self._QuestionConfigMap._deserialize(params.get("QuestionConfigMap"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class QuestionAnswerAgentResponse(AbstractModel):
+    r"""QuestionAnswerAgent返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EventType: <p>事件类型</p><p>枚举值：</p><ul><li>Progress： 处理</li><li>ImagePreprocess： 图像切边增强</li><li>QuestionMarking： 试题批改</li></ul>
+        :type EventType: str
+        :param _EventIndex: <p>从 0 递增，用于判断丢帧 / 乱序</p><p>枚举值：</p><ul><li>1： 事件处理顺序1</li><li>2： 事件处理顺序2</li></ul>
+        :type EventIndex: str
+        :param _Stage: <p>标记当前处理的子阶段</p><p>枚举值：</p><ul><li>ImagePreprocess： 图像切题增强</li><li>Grading： 试题批改</li></ul>
+        :type Stage: str
+        :param _Status: <p>任务状态</p><p>枚举值：</p><ul><li>Start： 开始</li><li>Complete： 完成</li><li>End： 结束</li></ul>
+        :type Status: str
+        :param _DurationMs: <p>耗时(ms)</p><p>枚举值：</p><ul><li>852： 耗时852ms</li></ul>
+        :type DurationMs: str
+        :param _ImageUrl: <p>图片/PDF的 Url 地址。</p><p>枚举值：</p><ul><li>https://ocr-demo-1254418846.cos.ap-guangzhou.myqcloud.com/general/GeneralAccurateOCR/GeneralAccurateOCR1.jpg： 图片/PDF的 Url 地址</li></ul>
+        :type ImageUrl: str
+        :param _Method: <p>方法名称</p><p>枚举值：</p><ul><li>CropEnhance： 图像切边增强</li></ul>
+        :type Method: str
+        :param _Width: <p>预处理后图片宽度</p>
+        :type Width: str
+        :param _Height: <p>预处理后图片高度</p>
+        :type Height: str
+        :param _OrgWidth: <p>输入图片宽度</p>
+        :type OrgWidth: str
+        :param _OrgHeight: <p>输入图片高度</p>
+        :type OrgHeight: str
+        :param _Angle: <p>旋转角度</p>
+        :type Angle: str
+        :param _Succeeded: <p>是否成功执行</p><p>枚举值：</p><ul><li>true： 成功</li></ul>
+        :type Succeeded: str
+        :param _QuestionInfo: <p>切题详情</p>
+        :type QuestionInfo: :class:`tencentcloud.ocr.v20181119.models.QuestionInfo`
+        :param _Timestamp: <p>时间戳（毫秒，UTC）</p><p>枚举值：</p><ul><li>1796283137005： 北京时间（UTC+8）：<strong>2026‑11‑02 11:32:17</strong></li></ul>
+        :type Timestamp: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。本接口为流式响应接口，当请求成功时，RequestId 会被放在 HTTP 响应的 Header "X-TC-RequestId" 中。
+        :type RequestId: str
+        """
+        self._EventType = None
+        self._EventIndex = None
+        self._Stage = None
+        self._Status = None
+        self._DurationMs = None
+        self._ImageUrl = None
+        self._Method = None
+        self._Width = None
+        self._Height = None
+        self._OrgWidth = None
+        self._OrgHeight = None
+        self._Angle = None
+        self._Succeeded = None
+        self._QuestionInfo = None
+        self._Timestamp = None
+        self._RequestId = None
+
+    @property
+    def EventType(self):
+        r"""<p>事件类型</p><p>枚举值：</p><ul><li>Progress： 处理</li><li>ImagePreprocess： 图像切边增强</li><li>QuestionMarking： 试题批改</li></ul>
+        :rtype: str
+        """
+        return self._EventType
+
+    @EventType.setter
+    def EventType(self, EventType):
+        self._EventType = EventType
+
+    @property
+    def EventIndex(self):
+        r"""<p>从 0 递增，用于判断丢帧 / 乱序</p><p>枚举值：</p><ul><li>1： 事件处理顺序1</li><li>2： 事件处理顺序2</li></ul>
+        :rtype: str
+        """
+        return self._EventIndex
+
+    @EventIndex.setter
+    def EventIndex(self, EventIndex):
+        self._EventIndex = EventIndex
+
+    @property
+    def Stage(self):
+        r"""<p>标记当前处理的子阶段</p><p>枚举值：</p><ul><li>ImagePreprocess： 图像切题增强</li><li>Grading： 试题批改</li></ul>
+        :rtype: str
+        """
+        return self._Stage
+
+    @Stage.setter
+    def Stage(self, Stage):
+        self._Stage = Stage
+
+    @property
+    def Status(self):
+        r"""<p>任务状态</p><p>枚举值：</p><ul><li>Start： 开始</li><li>Complete： 完成</li><li>End： 结束</li></ul>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def DurationMs(self):
+        r"""<p>耗时(ms)</p><p>枚举值：</p><ul><li>852： 耗时852ms</li></ul>
+        :rtype: str
+        """
+        return self._DurationMs
+
+    @DurationMs.setter
+    def DurationMs(self, DurationMs):
+        self._DurationMs = DurationMs
+
+    @property
+    def ImageUrl(self):
+        r"""<p>图片/PDF的 Url 地址。</p><p>枚举值：</p><ul><li>https://ocr-demo-1254418846.cos.ap-guangzhou.myqcloud.com/general/GeneralAccurateOCR/GeneralAccurateOCR1.jpg： 图片/PDF的 Url 地址</li></ul>
+        :rtype: str
+        """
+        return self._ImageUrl
+
+    @ImageUrl.setter
+    def ImageUrl(self, ImageUrl):
+        self._ImageUrl = ImageUrl
+
+    @property
+    def Method(self):
+        r"""<p>方法名称</p><p>枚举值：</p><ul><li>CropEnhance： 图像切边增强</li></ul>
+        :rtype: str
+        """
+        return self._Method
+
+    @Method.setter
+    def Method(self, Method):
+        self._Method = Method
+
+    @property
+    def Width(self):
+        r"""<p>预处理后图片宽度</p>
+        :rtype: str
+        """
+        return self._Width
+
+    @Width.setter
+    def Width(self, Width):
+        self._Width = Width
+
+    @property
+    def Height(self):
+        r"""<p>预处理后图片高度</p>
+        :rtype: str
+        """
+        return self._Height
+
+    @Height.setter
+    def Height(self, Height):
+        self._Height = Height
+
+    @property
+    def OrgWidth(self):
+        r"""<p>输入图片宽度</p>
+        :rtype: str
+        """
+        return self._OrgWidth
+
+    @OrgWidth.setter
+    def OrgWidth(self, OrgWidth):
+        self._OrgWidth = OrgWidth
+
+    @property
+    def OrgHeight(self):
+        r"""<p>输入图片高度</p>
+        :rtype: str
+        """
+        return self._OrgHeight
+
+    @OrgHeight.setter
+    def OrgHeight(self, OrgHeight):
+        self._OrgHeight = OrgHeight
+
+    @property
+    def Angle(self):
+        r"""<p>旋转角度</p>
+        :rtype: str
+        """
+        return self._Angle
+
+    @Angle.setter
+    def Angle(self, Angle):
+        self._Angle = Angle
+
+    @property
+    def Succeeded(self):
+        r"""<p>是否成功执行</p><p>枚举值：</p><ul><li>true： 成功</li></ul>
+        :rtype: str
+        """
+        return self._Succeeded
+
+    @Succeeded.setter
+    def Succeeded(self, Succeeded):
+        self._Succeeded = Succeeded
+
+    @property
+    def QuestionInfo(self):
+        r"""<p>切题详情</p>
+        :rtype: :class:`tencentcloud.ocr.v20181119.models.QuestionInfo`
+        """
+        return self._QuestionInfo
+
+    @QuestionInfo.setter
+    def QuestionInfo(self, QuestionInfo):
+        self._QuestionInfo = QuestionInfo
+
+    @property
+    def Timestamp(self):
+        r"""<p>时间戳（毫秒，UTC）</p><p>枚举值：</p><ul><li>1796283137005： 北京时间（UTC+8）：<strong>2026‑11‑02 11:32:17</strong></li></ul>
+        :rtype: str
+        """
+        return self._Timestamp
+
+    @Timestamp.setter
+    def Timestamp(self, Timestamp):
+        self._Timestamp = Timestamp
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。本接口为流式响应接口，当请求成功时，RequestId 会被放在 HTTP 响应的 Header "X-TC-RequestId" 中。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._EventType = params.get("EventType")
+        self._EventIndex = params.get("EventIndex")
+        self._Stage = params.get("Stage")
+        self._Status = params.get("Status")
+        self._DurationMs = params.get("DurationMs")
+        self._ImageUrl = params.get("ImageUrl")
+        self._Method = params.get("Method")
+        self._Width = params.get("Width")
+        self._Height = params.get("Height")
+        self._OrgWidth = params.get("OrgWidth")
+        self._OrgHeight = params.get("OrgHeight")
+        self._Angle = params.get("Angle")
+        self._Succeeded = params.get("Succeeded")
+        if params.get("QuestionInfo") is not None:
+            self._QuestionInfo = QuestionInfo()
+            self._QuestionInfo._deserialize(params.get("QuestionInfo"))
+        self._Timestamp = params.get("Timestamp")
+        self._RequestId = params.get("RequestId")
+
+
+class QuestionConfig(AbstractModel):
+    r"""题目信息输出配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _KnowledgePoints: 是否输出每道题的知识点。默认为 false。
+        :type KnowledgePoints: bool
+        :param _TrueAnswer: 是否输出每道题的正确答案。默认为 false。
+        :type TrueAnswer: bool
+        :param _StepCorrection: 是否启用步骤级批改。默认为 false。
+        :type StepCorrection: bool
+        :param _OutputSubQuestionsAndCoords: 是否输出子题题干与子题插图坐标。默认为 false。
+        :type OutputSubQuestionsAndCoords: bool
+        :param _DisableAnswerAnalysis: 是否关闭答案解析输出。默认为 false。
+        :type DisableAnswerAnalysis: bool
+        :param _UseCoordAssist: 是否启用坐标精调。默认为 false。
+        :type UseCoordAssist: bool
+        """
+        self._KnowledgePoints = None
+        self._TrueAnswer = None
+        self._StepCorrection = None
+        self._OutputSubQuestionsAndCoords = None
+        self._DisableAnswerAnalysis = None
+        self._UseCoordAssist = None
+
+    @property
+    def KnowledgePoints(self):
+        r"""是否输出每道题的知识点。默认为 false。
+        :rtype: bool
+        """
+        return self._KnowledgePoints
+
+    @KnowledgePoints.setter
+    def KnowledgePoints(self, KnowledgePoints):
+        self._KnowledgePoints = KnowledgePoints
+
+    @property
+    def TrueAnswer(self):
+        r"""是否输出每道题的正确答案。默认为 false。
+        :rtype: bool
+        """
+        return self._TrueAnswer
+
+    @TrueAnswer.setter
+    def TrueAnswer(self, TrueAnswer):
+        self._TrueAnswer = TrueAnswer
+
+    @property
+    def StepCorrection(self):
+        r"""是否启用步骤级批改。默认为 false。
+        :rtype: bool
+        """
+        return self._StepCorrection
+
+    @StepCorrection.setter
+    def StepCorrection(self, StepCorrection):
+        self._StepCorrection = StepCorrection
+
+    @property
+    def OutputSubQuestionsAndCoords(self):
+        r"""是否输出子题题干与子题插图坐标。默认为 false。
+        :rtype: bool
+        """
+        return self._OutputSubQuestionsAndCoords
+
+    @OutputSubQuestionsAndCoords.setter
+    def OutputSubQuestionsAndCoords(self, OutputSubQuestionsAndCoords):
+        self._OutputSubQuestionsAndCoords = OutputSubQuestionsAndCoords
+
+    @property
+    def DisableAnswerAnalysis(self):
+        r"""是否关闭答案解析输出。默认为 false。
+        :rtype: bool
+        """
+        return self._DisableAnswerAnalysis
+
+    @DisableAnswerAnalysis.setter
+    def DisableAnswerAnalysis(self, DisableAnswerAnalysis):
+        self._DisableAnswerAnalysis = DisableAnswerAnalysis
+
+    @property
+    def UseCoordAssist(self):
+        r"""是否启用坐标精调。默认为 false。
+        :rtype: bool
+        """
+        return self._UseCoordAssist
+
+    @UseCoordAssist.setter
+    def UseCoordAssist(self, UseCoordAssist):
+        self._UseCoordAssist = UseCoordAssist
+
+
+    def _deserialize(self, params):
+        self._KnowledgePoints = params.get("KnowledgePoints")
+        self._TrueAnswer = params.get("TrueAnswer")
+        self._StepCorrection = params.get("StepCorrection")
+        self._OutputSubQuestionsAndCoords = params.get("OutputSubQuestionsAndCoords")
+        self._DisableAnswerAnalysis = params.get("DisableAnswerAnalysis")
+        self._UseCoordAssist = params.get("UseCoordAssist")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class QuestionInfo(AbstractModel):
     r"""试题识别结果
 

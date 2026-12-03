@@ -405,7 +405,7 @@ class AccessSourceSetting(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SourceType: <p>来源类型</p><p>枚举值：</p><ul><li>PUBLIC： 公网请求</li><li>VPC： VPC 请求</li><li>WOA： 办公网请求</li></ul>
+        :param _SourceType: <p>来源类型</p><p>枚举值：</p><ul><li>PUBLIC： 公网请求</li><li>VPC： VPC 请求</li></ul>
         :type SourceType: str
         :param _Action: <p>来源请求状态</p><p>枚举值：</p><ul><li>OPEN： 放通</li><li>CLOSE： 拦截</li></ul>
         :type Action: str
@@ -424,7 +424,7 @@ class AccessSourceSetting(AbstractModel):
 
     @property
     def SourceType(self):
-        r"""<p>来源类型</p><p>枚举值：</p><ul><li>PUBLIC： 公网请求</li><li>VPC： VPC 请求</li><li>WOA： 办公网请求</li></ul>
+        r"""<p>来源类型</p><p>枚举值：</p><ul><li>PUBLIC： 公网请求</li><li>VPC： VPC 请求</li></ul>
         :rtype: str
         """
         return self._SourceType

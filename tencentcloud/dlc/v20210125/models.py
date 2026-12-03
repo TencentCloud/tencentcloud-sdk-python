@@ -2762,15 +2762,15 @@ class AssignMangedTablePropertiesRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TableBaseInfo: 表基本信息
+        :param _TableBaseInfo: <p>表基本信息</p>
         :type TableBaseInfo: :class:`tencentcloud.dlc.v20210125.models.TableBaseInfo`
-        :param _Columns: 表字段信息
+        :param _Columns: <p>表字段信息</p>
         :type Columns: list of TColumn
-        :param _Partitions: 表分区信息
+        :param _Partitions: <p>表分区信息</p>
         :type Partitions: list of TPartition
-        :param _Properties: 表属性信息
+        :param _Properties: <p>表属性信息</p>
         :type Properties: list of Property
-        :param _UpsertKeys: V2 upsert表 upsert键
+        :param _UpsertKeys: <p>V2 upsert表 upsert键</p>
         :type UpsertKeys: list of str
         """
         self._TableBaseInfo = None
@@ -2781,7 +2781,7 @@ class AssignMangedTablePropertiesRequest(AbstractModel):
 
     @property
     def TableBaseInfo(self):
-        r"""表基本信息
+        r"""<p>表基本信息</p>
         :rtype: :class:`tencentcloud.dlc.v20210125.models.TableBaseInfo`
         """
         return self._TableBaseInfo
@@ -2792,7 +2792,7 @@ class AssignMangedTablePropertiesRequest(AbstractModel):
 
     @property
     def Columns(self):
-        r"""表字段信息
+        r"""<p>表字段信息</p>
         :rtype: list of TColumn
         """
         return self._Columns
@@ -2803,7 +2803,7 @@ class AssignMangedTablePropertiesRequest(AbstractModel):
 
     @property
     def Partitions(self):
-        r"""表分区信息
+        r"""<p>表分区信息</p>
         :rtype: list of TPartition
         """
         return self._Partitions
@@ -2814,7 +2814,7 @@ class AssignMangedTablePropertiesRequest(AbstractModel):
 
     @property
     def Properties(self):
-        r"""表属性信息
+        r"""<p>表属性信息</p>
         :rtype: list of Property
         """
         return self._Properties
@@ -2825,7 +2825,7 @@ class AssignMangedTablePropertiesRequest(AbstractModel):
 
     @property
     def UpsertKeys(self):
-        r"""V2 upsert表 upsert键
+        r"""<p>V2 upsert表 upsert键</p>
         :rtype: list of str
         """
         return self._UpsertKeys
@@ -2875,7 +2875,7 @@ class AssignMangedTablePropertiesResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Properties: 分配的原生表表属性
+        :param _Properties: <p>分配的原生表表属性</p>
         :type Properties: list of Property
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -2885,7 +2885,7 @@ class AssignMangedTablePropertiesResponse(AbstractModel):
 
     @property
     def Properties(self):
-        r"""分配的原生表表属性
+        r"""<p>分配的原生表表属性</p>
         :rtype: list of Property
         """
         return self._Properties
@@ -14760,6 +14760,10 @@ class CreateJobDefinitionRequest(AbstractModel):
         :type RunMode: str
         :param _WarehouseId: <p>计算仓库 ID。RunMode=WAREHOUSE 时必填（仓库需可启动）；RunMode=JOB 时禁止传。</p>
         :type WarehouseId: str
+        :param _JobSource: <p>任务渠道标签：调用方传入则用，否则兜底 UNKNOWN。</p>
+        :type JobSource: str
+        :param _SourceExtra: <p>任务子渠道标签：调用方传入则用，否则为空。</p>
+        :type SourceExtra: str
         """
         self._Name = None
         self._Description = None
@@ -14774,6 +14778,8 @@ class CreateJobDefinitionRequest(AbstractModel):
         self._EnvVars = None
         self._RunMode = None
         self._WarehouseId = None
+        self._JobSource = None
+        self._SourceExtra = None
 
     @property
     def Name(self):
@@ -14918,6 +14924,28 @@ class CreateJobDefinitionRequest(AbstractModel):
     def WarehouseId(self, WarehouseId):
         self._WarehouseId = WarehouseId
 
+    @property
+    def JobSource(self):
+        r"""<p>任务渠道标签：调用方传入则用，否则兜底 UNKNOWN。</p>
+        :rtype: str
+        """
+        return self._JobSource
+
+    @JobSource.setter
+    def JobSource(self, JobSource):
+        self._JobSource = JobSource
+
+    @property
+    def SourceExtra(self):
+        r"""<p>任务子渠道标签：调用方传入则用，否则为空。</p>
+        :rtype: str
+        """
+        return self._SourceExtra
+
+    @SourceExtra.setter
+    def SourceExtra(self, SourceExtra):
+        self._SourceExtra = SourceExtra
+
 
     def _deserialize(self, params):
         self._Name = params.get("Name")
@@ -14938,6 +14966,8 @@ class CreateJobDefinitionRequest(AbstractModel):
                 self._EnvVars.append(obj)
         self._RunMode = params.get("RunMode")
         self._WarehouseId = params.get("WarehouseId")
+        self._JobSource = params.get("JobSource")
+        self._SourceExtra = params.get("SourceExtra")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -15000,8 +15030,14 @@ class CreateJobFromDefinitionRequest(AbstractModel):
         r"""
         :param _JobDefinitionId: <p>作业定义 ID（由 CreateJobDefinition 返回）。必填。</p>
         :type JobDefinitionId: str
+        :param _JobSource: <p>任务渠道标签：非空则覆盖定义上的渠道，否则继承定义值。</p>
+        :type JobSource: str
+        :param _SourceExtra: <p>任务子渠道标签：非空则覆盖定义上的子渠道，否则继承定义值。</p>
+        :type SourceExtra: str
         """
         self._JobDefinitionId = None
+        self._JobSource = None
+        self._SourceExtra = None
 
     @property
     def JobDefinitionId(self):
@@ -15014,9 +15050,33 @@ class CreateJobFromDefinitionRequest(AbstractModel):
     def JobDefinitionId(self, JobDefinitionId):
         self._JobDefinitionId = JobDefinitionId
 
+    @property
+    def JobSource(self):
+        r"""<p>任务渠道标签：非空则覆盖定义上的渠道，否则继承定义值。</p>
+        :rtype: str
+        """
+        return self._JobSource
+
+    @JobSource.setter
+    def JobSource(self, JobSource):
+        self._JobSource = JobSource
+
+    @property
+    def SourceExtra(self):
+        r"""<p>任务子渠道标签：非空则覆盖定义上的子渠道，否则继承定义值。</p>
+        :rtype: str
+        """
+        return self._SourceExtra
+
+    @SourceExtra.setter
+    def SourceExtra(self, SourceExtra):
+        self._SourceExtra = SourceExtra
+
 
     def _deserialize(self, params):
         self._JobDefinitionId = params.get("JobDefinitionId")
+        self._JobSource = params.get("JobSource")
+        self._SourceExtra = params.get("SourceExtra")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -15089,6 +15149,10 @@ class CreateJobRequest(AbstractModel):
         :type FlowId: str
         :param _ExecutionId: <p>工作流内部执行标识（长度 ≤64），同一 FlowId 下每次提交须唯一（如自增序号/UUID）。用于重复提交防重：同一账号下命中未删除的同 (FlowId, ExecutionId) 作业时返回 FailedOperation.FlowExecutionConflict。FlowId 非空时必填（SPARK_SQL 因 FlowId 必填而必填）。</p>
         :type ExecutionId: str
+        :param _JobSource: <p>任务渠道标签：调用方传入则用，否则兜底 UNKNOWN。</p>
+        :type JobSource: str
+        :param _SourceExtra: <p>任务子渠道标签：调用方传入则用，否则为空。</p>
+        :type SourceExtra: str
         :param _RunMode: <p>运行模式，必填。WAREHOUSE / JOB.</p>
         :type RunMode: str
         :param _WarehouseId: <p>计算仓库 ID。RunMode=WAREHOUSE 时必填（仓库需处于 RUNNING，或 STOPPED 且 AutoStart 开启（提交后冷启动拉起））；RunMode=JOB 时必须为空。</p>
@@ -15118,6 +15182,8 @@ class CreateJobRequest(AbstractModel):
         self._MinorType = None
         self._FlowId = None
         self._ExecutionId = None
+        self._JobSource = None
+        self._SourceExtra = None
         self._RunMode = None
         self._WarehouseId = None
         self._RuntimeCode = None
@@ -15195,6 +15261,28 @@ class CreateJobRequest(AbstractModel):
     @ExecutionId.setter
     def ExecutionId(self, ExecutionId):
         self._ExecutionId = ExecutionId
+
+    @property
+    def JobSource(self):
+        r"""<p>任务渠道标签：调用方传入则用，否则兜底 UNKNOWN。</p>
+        :rtype: str
+        """
+        return self._JobSource
+
+    @JobSource.setter
+    def JobSource(self, JobSource):
+        self._JobSource = JobSource
+
+    @property
+    def SourceExtra(self):
+        r"""<p>任务子渠道标签：调用方传入则用，否则为空。</p>
+        :rtype: str
+        """
+        return self._SourceExtra
+
+    @SourceExtra.setter
+    def SourceExtra(self, SourceExtra):
+        self._SourceExtra = SourceExtra
 
     @property
     def RunMode(self):
@@ -15325,6 +15413,8 @@ class CreateJobRequest(AbstractModel):
         self._MinorType = params.get("MinorType")
         self._FlowId = params.get("FlowId")
         self._ExecutionId = params.get("ExecutionId")
+        self._JobSource = params.get("JobSource")
+        self._SourceExtra = params.get("SourceExtra")
         self._RunMode = params.get("RunMode")
         self._WarehouseId = params.get("WarehouseId")
         self._RuntimeCode = params.get("RuntimeCode")
@@ -27473,9 +27563,9 @@ class DataGovernPolicy(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _RuleType: 治理规则类型，Customize: 自定义；Intelligence: 智能治理
+        :param _RuleType: <p>治理规则类型，Customize: 自定义；Intelligence: 智能治理</p>
         :type RuleType: str
-        :param _GovernEngine: 治理引擎
+        :param _GovernEngine: <p>治理引擎</p>
         :type GovernEngine: str
         """
         self._RuleType = None
@@ -27483,7 +27573,7 @@ class DataGovernPolicy(AbstractModel):
 
     @property
     def RuleType(self):
-        r"""治理规则类型，Customize: 自定义；Intelligence: 智能治理
+        r"""<p>治理规则类型，Customize: 自定义；Intelligence: 智能治理</p>
         :rtype: str
         """
         return self._RuleType
@@ -27494,7 +27584,7 @@ class DataGovernPolicy(AbstractModel):
 
     @property
     def GovernEngine(self):
-        r"""治理引擎
+        r"""<p>治理引擎</p>
         :rtype: str
         """
         return self._GovernEngine
@@ -38264,10 +38354,24 @@ class DescribeForbiddenTableProResponse(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _ForbiddenTableProperties: <p>被禁用的表属性列表，该列表的属性不可进行增删改操作</p>
+        :type ForbiddenTableProperties: list of str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
+        self._ForbiddenTableProperties = None
         self._RequestId = None
+
+    @property
+    def ForbiddenTableProperties(self):
+        r"""<p>被禁用的表属性列表，该列表的属性不可进行增删改操作</p>
+        :rtype: list of str
+        """
+        return self._ForbiddenTableProperties
+
+    @ForbiddenTableProperties.setter
+    def ForbiddenTableProperties(self, ForbiddenTableProperties):
+        self._ForbiddenTableProperties = ForbiddenTableProperties
 
     @property
     def RequestId(self):
@@ -38282,6 +38386,7 @@ class DescribeForbiddenTableProResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._ForbiddenTableProperties = params.get("ForbiddenTableProperties")
         self._RequestId = params.get("RequestId")
 
 
@@ -53348,15 +53453,15 @@ class GenerateCreateMangedTableSqlRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TableBaseInfo: 表基本信息
+        :param _TableBaseInfo: <p>表基本信息</p>
         :type TableBaseInfo: :class:`tencentcloud.dlc.v20210125.models.TableBaseInfo`
-        :param _Columns: 表字段信息
+        :param _Columns: <p>表字段信息</p>
         :type Columns: list of TColumn
-        :param _Partitions: 表分区信息
+        :param _Partitions: <p>表分区信息</p>
         :type Partitions: list of TPartition
-        :param _Properties: 表属性信息
+        :param _Properties: <p>表属性信息</p>
         :type Properties: list of Property
-        :param _UpsertKeys: V2 upsert表 upsert键
+        :param _UpsertKeys: <p>V2 upsert表 upsert键</p>
         :type UpsertKeys: list of str
         """
         self._TableBaseInfo = None
@@ -53367,7 +53472,7 @@ class GenerateCreateMangedTableSqlRequest(AbstractModel):
 
     @property
     def TableBaseInfo(self):
-        r"""表基本信息
+        r"""<p>表基本信息</p>
         :rtype: :class:`tencentcloud.dlc.v20210125.models.TableBaseInfo`
         """
         return self._TableBaseInfo
@@ -53378,7 +53483,7 @@ class GenerateCreateMangedTableSqlRequest(AbstractModel):
 
     @property
     def Columns(self):
-        r"""表字段信息
+        r"""<p>表字段信息</p>
         :rtype: list of TColumn
         """
         return self._Columns
@@ -53389,7 +53494,7 @@ class GenerateCreateMangedTableSqlRequest(AbstractModel):
 
     @property
     def Partitions(self):
-        r"""表分区信息
+        r"""<p>表分区信息</p>
         :rtype: list of TPartition
         """
         return self._Partitions
@@ -53400,7 +53505,7 @@ class GenerateCreateMangedTableSqlRequest(AbstractModel):
 
     @property
     def Properties(self):
-        r"""表属性信息
+        r"""<p>表属性信息</p>
         :rtype: list of Property
         """
         return self._Properties
@@ -53411,7 +53516,7 @@ class GenerateCreateMangedTableSqlRequest(AbstractModel):
 
     @property
     def UpsertKeys(self):
-        r"""V2 upsert表 upsert键
+        r"""<p>V2 upsert表 upsert键</p>
         :rtype: list of str
         """
         return self._UpsertKeys
@@ -53461,7 +53566,7 @@ class GenerateCreateMangedTableSqlResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Execution: 创建托管存储内表sql语句描述
+        :param _Execution: <p>创建托管存储内表sql语句描述</p>
         :type Execution: :class:`tencentcloud.dlc.v20210125.models.Execution`
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -53471,7 +53576,7 @@ class GenerateCreateMangedTableSqlResponse(AbstractModel):
 
     @property
     def Execution(self):
-        r"""创建托管存储内表sql语句描述
+        r"""<p>创建托管存储内表sql语句描述</p>
         :rtype: :class:`tencentcloud.dlc.v20210125.models.Execution`
         """
         return self._Execution
@@ -53506,15 +53611,15 @@ class GenerateInternalTableRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TableBaseInfo: 表基本信息
+        :param _TableBaseInfo: <p>表基本信息</p>
         :type TableBaseInfo: :class:`tencentcloud.dlc.v20210125.models.TableBaseInfo`
-        :param _Columns: 字段信息
+        :param _Columns: <p>字段信息</p>
         :type Columns: list of TColumn
-        :param _Partitions: 分区信息
+        :param _Partitions: <p>分区信息</p>
         :type Partitions: list of TPartition
-        :param _Properties: 属性
+        :param _Properties: <p>属性</p>
         :type Properties: list of Property
-        :param _UpsertKeys: V2 upsert表 upsert键
+        :param _UpsertKeys: <p>V2 upsert表 upsert键</p>
         :type UpsertKeys: list of str
         """
         self._TableBaseInfo = None
@@ -53525,7 +53630,7 @@ class GenerateInternalTableRequest(AbstractModel):
 
     @property
     def TableBaseInfo(self):
-        r"""表基本信息
+        r"""<p>表基本信息</p>
         :rtype: :class:`tencentcloud.dlc.v20210125.models.TableBaseInfo`
         """
         return self._TableBaseInfo
@@ -53536,7 +53641,7 @@ class GenerateInternalTableRequest(AbstractModel):
 
     @property
     def Columns(self):
-        r"""字段信息
+        r"""<p>字段信息</p>
         :rtype: list of TColumn
         """
         return self._Columns
@@ -53547,7 +53652,7 @@ class GenerateInternalTableRequest(AbstractModel):
 
     @property
     def Partitions(self):
-        r"""分区信息
+        r"""<p>分区信息</p>
         :rtype: list of TPartition
         """
         return self._Partitions
@@ -53558,7 +53663,7 @@ class GenerateInternalTableRequest(AbstractModel):
 
     @property
     def Properties(self):
-        r"""属性
+        r"""<p>属性</p>
         :rtype: list of Property
         """
         return self._Properties
@@ -53569,7 +53674,7 @@ class GenerateInternalTableRequest(AbstractModel):
 
     @property
     def UpsertKeys(self):
-        r"""V2 upsert表 upsert键
+        r"""<p>V2 upsert表 upsert键</p>
         :rtype: list of str
         """
         return self._UpsertKeys
@@ -53619,9 +53724,9 @@ class GenerateInternalTableResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Execution: 返回sql
+        :param _Execution: <p>返回sql</p>
         :type Execution: :class:`tencentcloud.dlc.v20210125.models.Execution`
-        :param _IsTIcebergSql: 是否tciceberg
+        :param _IsTIcebergSql: <p>是否tciceberg</p>
         :type IsTIcebergSql: bool
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -53632,7 +53737,7 @@ class GenerateInternalTableResponse(AbstractModel):
 
     @property
     def Execution(self):
-        r"""返回sql
+        r"""<p>返回sql</p>
         :rtype: :class:`tencentcloud.dlc.v20210125.models.Execution`
         """
         return self._Execution
@@ -53643,7 +53748,7 @@ class GenerateInternalTableResponse(AbstractModel):
 
     @property
     def IsTIcebergSql(self):
-        r"""是否tciceberg
+        r"""<p>是否tciceberg</p>
         :rtype: bool
         """
         return self._IsTIcebergSql
@@ -78421,6 +78526,10 @@ class ModifyJobDefinitionRequest(AbstractModel):
         :type RunMode: str
         :param _WarehouseId: <p>计算仓库 ID。仅目标 RunMode=WAREHOUSE 时可传（必填）；未传 RunMode 或目标为 JOB 时禁止传。</p>
         :type WarehouseId: str
+        :param _JobSource: <p>任务渠道标签：创建后不可变，仅幂等回显（传不同值报错）。</p>
+        :type JobSource: str
+        :param _SourceExtra: <p>任务子渠道标签：调用方传入则用，否则为空。</p>
+        :type SourceExtra: str
         """
         self._JobDefinitionId = None
         self._Name = None
@@ -78436,6 +78545,8 @@ class ModifyJobDefinitionRequest(AbstractModel):
         self._EnvVars = None
         self._RunMode = None
         self._WarehouseId = None
+        self._JobSource = None
+        self._SourceExtra = None
 
     @property
     def JobDefinitionId(self):
@@ -78591,6 +78702,28 @@ class ModifyJobDefinitionRequest(AbstractModel):
     def WarehouseId(self, WarehouseId):
         self._WarehouseId = WarehouseId
 
+    @property
+    def JobSource(self):
+        r"""<p>任务渠道标签：创建后不可变，仅幂等回显（传不同值报错）。</p>
+        :rtype: str
+        """
+        return self._JobSource
+
+    @JobSource.setter
+    def JobSource(self, JobSource):
+        self._JobSource = JobSource
+
+    @property
+    def SourceExtra(self):
+        r"""<p>任务子渠道标签：调用方传入则用，否则为空。</p>
+        :rtype: str
+        """
+        return self._SourceExtra
+
+    @SourceExtra.setter
+    def SourceExtra(self, SourceExtra):
+        self._SourceExtra = SourceExtra
+
 
     def _deserialize(self, params):
         self._JobDefinitionId = params.get("JobDefinitionId")
@@ -78612,6 +78745,8 @@ class ModifyJobDefinitionRequest(AbstractModel):
                 self._EnvVars.append(obj)
         self._RunMode = params.get("RunMode")
         self._WarehouseId = params.get("WarehouseId")
+        self._JobSource = params.get("JobSource")
+        self._SourceExtra = params.get("SourceExtra")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -89602,14 +89737,14 @@ class ResourceConf(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Parallelism: 当为TCLake优化资源时，优化任务的并行度
+        :param _Parallelism: <p>当为TCLake优化资源时，优化任务的并行度</p>
         :type Parallelism: int
         """
         self._Parallelism = None
 
     @property
     def Parallelism(self):
-        r"""当为TCLake优化资源时，优化任务的并行度
+        r"""<p>当为TCLake优化资源时，优化任务的并行度</p>
         :rtype: int
         """
         return self._Parallelism
@@ -102586,6 +102721,8 @@ class TableBaseInfo(AbstractModel):
 
     @property
     def SmartPolicy(self):
+        warnings.warn("parameter `SmartPolicy` is deprecated", DeprecationWarning) 
+
         r"""智能数据治理配置项
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.dlc.v20210125.models.SmartPolicy`
@@ -102594,6 +102731,8 @@ class TableBaseInfo(AbstractModel):
 
     @SmartPolicy.setter
     def SmartPolicy(self, SmartPolicy):
+        warnings.warn("parameter `SmartPolicy` is deprecated", DeprecationWarning) 
+
         self._SmartPolicy = SmartPolicy
 
     @property
@@ -102804,34 +102943,34 @@ class TableResponseInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TableBaseInfo: 数据表基本信息。
+        :param _TableBaseInfo: <p>数据表基本信息。</p>
         :type TableBaseInfo: :class:`tencentcloud.dlc.v20210125.models.TableBaseInfo`
-        :param _Columns: 数据表列信息。
+        :param _Columns: <p>数据表列信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Columns: list of Column
-        :param _Partitions: 数据表分块信息。
+        :param _Partitions: <p>数据表分块信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Partitions: list of Partition
-        :param _Location: 数据存储路径。
+        :param _Location: <p>数据存储路径。</p>
         :type Location: str
-        :param _Properties: 数据表属性信息。
+        :param _Properties: <p>数据表属性信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Properties: list of Property
-        :param _ModifiedTime: 数据表更新时间, 单位: ms。
+        :param _ModifiedTime: <p>数据表更新时间, 单位: ms。</p>
         :type ModifiedTime: str
-        :param _CreateTime: 数据表创建时间,单位: ms。
+        :param _CreateTime: <p>数据表创建时间,单位: ms。</p>
         :type CreateTime: str
-        :param _InputFormat: 数据格式。
+        :param _InputFormat: <p>数据格式。</p>
         :type InputFormat: str
-        :param _StorageSize: 数据表存储大小（单位：Byte）
+        :param _StorageSize: <p>数据表存储大小（单位：Byte）</p>
         :type StorageSize: int
-        :param _RecordCount: 数据表行数
+        :param _RecordCount: <p>数据表行数</p>
         :type RecordCount: int
-        :param _MapMaterializedViewName: xxxx
+        :param _MapMaterializedViewName: <p>xxxx</p>
         :type MapMaterializedViewName: str
-        :param _HeatValue: 访问热点
+        :param _HeatValue: <p>访问热点</p>
         :type HeatValue: int
-        :param _InputFormatShort: InputFormat的缩写
+        :param _InputFormatShort: <p>InputFormat的缩写</p>
         :type InputFormatShort: str
         """
         self._TableBaseInfo = None
@@ -102850,7 +102989,7 @@ class TableResponseInfo(AbstractModel):
 
     @property
     def TableBaseInfo(self):
-        r"""数据表基本信息。
+        r"""<p>数据表基本信息。</p>
         :rtype: :class:`tencentcloud.dlc.v20210125.models.TableBaseInfo`
         """
         return self._TableBaseInfo
@@ -102861,7 +103000,7 @@ class TableResponseInfo(AbstractModel):
 
     @property
     def Columns(self):
-        r"""数据表列信息。
+        r"""<p>数据表列信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of Column
         """
@@ -102873,7 +103012,7 @@ class TableResponseInfo(AbstractModel):
 
     @property
     def Partitions(self):
-        r"""数据表分块信息。
+        r"""<p>数据表分块信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of Partition
         """
@@ -102885,7 +103024,7 @@ class TableResponseInfo(AbstractModel):
 
     @property
     def Location(self):
-        r"""数据存储路径。
+        r"""<p>数据存储路径。</p>
         :rtype: str
         """
         return self._Location
@@ -102896,7 +103035,7 @@ class TableResponseInfo(AbstractModel):
 
     @property
     def Properties(self):
-        r"""数据表属性信息。
+        r"""<p>数据表属性信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of Property
         """
@@ -102908,7 +103047,7 @@ class TableResponseInfo(AbstractModel):
 
     @property
     def ModifiedTime(self):
-        r"""数据表更新时间, 单位: ms。
+        r"""<p>数据表更新时间, 单位: ms。</p>
         :rtype: str
         """
         return self._ModifiedTime
@@ -102919,7 +103058,7 @@ class TableResponseInfo(AbstractModel):
 
     @property
     def CreateTime(self):
-        r"""数据表创建时间,单位: ms。
+        r"""<p>数据表创建时间,单位: ms。</p>
         :rtype: str
         """
         return self._CreateTime
@@ -102930,7 +103069,7 @@ class TableResponseInfo(AbstractModel):
 
     @property
     def InputFormat(self):
-        r"""数据格式。
+        r"""<p>数据格式。</p>
         :rtype: str
         """
         return self._InputFormat
@@ -102941,7 +103080,7 @@ class TableResponseInfo(AbstractModel):
 
     @property
     def StorageSize(self):
-        r"""数据表存储大小（单位：Byte）
+        r"""<p>数据表存储大小（单位：Byte）</p>
         :rtype: int
         """
         return self._StorageSize
@@ -102952,7 +103091,7 @@ class TableResponseInfo(AbstractModel):
 
     @property
     def RecordCount(self):
-        r"""数据表行数
+        r"""<p>数据表行数</p>
         :rtype: int
         """
         return self._RecordCount
@@ -102963,7 +103102,7 @@ class TableResponseInfo(AbstractModel):
 
     @property
     def MapMaterializedViewName(self):
-        r"""xxxx
+        r"""<p>xxxx</p>
         :rtype: str
         """
         return self._MapMaterializedViewName
@@ -102974,7 +103113,7 @@ class TableResponseInfo(AbstractModel):
 
     @property
     def HeatValue(self):
-        r"""访问热点
+        r"""<p>访问热点</p>
         :rtype: int
         """
         return self._HeatValue
@@ -102985,7 +103124,7 @@ class TableResponseInfo(AbstractModel):
 
     @property
     def InputFormatShort(self):
-        r"""InputFormat的缩写
+        r"""<p>InputFormat的缩写</p>
         :rtype: str
         """
         return self._InputFormatShort

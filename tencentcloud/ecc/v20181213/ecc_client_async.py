@@ -31,6 +31,8 @@ class EccClient(AbstractClient):
             opts: Dict = None,
     ) -> models.CorrectMultiImageResponse:
         """
+        产品规划
+
         https://ecc.tencentcloudapi.com/?Action=CorrectMultiImage
         多图像识别批改接口
         """
@@ -50,6 +52,8 @@ class EccClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeTaskResponse:
         """
+        产品规划
+
         异步任务结果查询接口
         """
         
@@ -68,6 +72,8 @@ class EccClient(AbstractClient):
             opts: Dict = None,
     ) -> models.ECCResponse:
         """
+        产品规划
+
         纯文本英语作文批改
         """
         
@@ -86,6 +92,8 @@ class EccClient(AbstractClient):
             opts: Dict = None,
     ) -> models.EHOCRResponse:
         """
+        产品规划
+
         https://ecc.tencentcloudapi.com/?Action=EHOCR
         图像识别批改接口
         """

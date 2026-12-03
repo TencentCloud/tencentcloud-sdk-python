@@ -708,10 +708,13 @@ class LicenseData(AbstractModel):
         :type DeploymentOutput: str
         :param _Metadata: <p>License 前端展示信息。key、value 形式，比如可传入，颁发机构：XXXX 有限公司</p>
         :type Metadata: list of DisplayMetadata
+        :param _DosageType: <p>用量类型</p>
+        :type DosageType: str
         """
         self._Text = None
         self._DeploymentOutput = None
         self._Metadata = None
+        self._DosageType = None
 
     @property
     def Text(self):
@@ -746,6 +749,17 @@ class LicenseData(AbstractModel):
     def Metadata(self, Metadata):
         self._Metadata = Metadata
 
+    @property
+    def DosageType(self):
+        r"""<p>用量类型</p>
+        :rtype: str
+        """
+        return self._DosageType
+
+    @DosageType.setter
+    def DosageType(self, DosageType):
+        self._DosageType = DosageType
+
 
     def _deserialize(self, params):
         self._Text = params.get("Text")
@@ -756,6 +770,7 @@ class LicenseData(AbstractModel):
                 obj = DisplayMetadata()
                 obj._deserialize(item)
                 self._Metadata.append(obj)
+        self._DosageType = params.get("DosageType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -824,30 +839,32 @@ class SaleParam(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ParamKey: 售卖参数标识
+        :param _ParamKey: <p>售卖参数标识</p>
         :type ParamKey: str
-        :param _ParamKeyName: 售卖参数的展示名称
+        :param _ParamKeyName: <p>售卖参数的展示名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ParamKeyName: str
-        :param _ParamId: 参数 Id
+        :param _ParamId: <p>参数 Id</p>
         :type ParamId: str
-        :param _ParamValueId: 参数值 Id
+        :param _ParamValueId: <p>参数值 Id</p>
         :type ParamValueId: str
-        :param _ParamValue: 售卖参数值，当ParamType=Quant时，该值有可能为Null
+        :param _ParamValue: <p>售卖参数值，当ParamType=Quant时，该值有可能为Null</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ParamValue: str
-        :param _ParamValueName: 售卖参数值的展示名称
+        :param _ParamValueName: <p>售卖参数值的展示名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ParamValueName: str
-        :param _ParamType: 售卖参数的类型，目前支持枚举类Enum/数量类Quant
+        :param _ParamType: <p>售卖参数的类型，目前支持枚举类Enum/数量类Quant</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ParamType: str
-        :param _ModuleId: 模块ID
+        :param _ModuleId: <p>模块ID</p>
         :type ModuleId: str
-        :param _ModuleKey: 模块key
+        :param _ModuleKey: <p>模块key</p>
         :type ModuleKey: str
-        :param _ModuleName: 模块名称
+        :param _ModuleName: <p>模块名称</p>
         :type ModuleName: str
+        :param _ParamUnit: <p>规格单位</p>
+        :type ParamUnit: str
         """
         self._ParamKey = None
         self._ParamKeyName = None
@@ -859,10 +876,11 @@ class SaleParam(AbstractModel):
         self._ModuleId = None
         self._ModuleKey = None
         self._ModuleName = None
+        self._ParamUnit = None
 
     @property
     def ParamKey(self):
-        r"""售卖参数标识
+        r"""<p>售卖参数标识</p>
         :rtype: str
         """
         return self._ParamKey
@@ -873,7 +891,7 @@ class SaleParam(AbstractModel):
 
     @property
     def ParamKeyName(self):
-        r"""售卖参数的展示名称
+        r"""<p>售卖参数的展示名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -885,7 +903,7 @@ class SaleParam(AbstractModel):
 
     @property
     def ParamId(self):
-        r"""参数 Id
+        r"""<p>参数 Id</p>
         :rtype: str
         """
         return self._ParamId
@@ -896,7 +914,7 @@ class SaleParam(AbstractModel):
 
     @property
     def ParamValueId(self):
-        r"""参数值 Id
+        r"""<p>参数值 Id</p>
         :rtype: str
         """
         return self._ParamValueId
@@ -907,7 +925,7 @@ class SaleParam(AbstractModel):
 
     @property
     def ParamValue(self):
-        r"""售卖参数值，当ParamType=Quant时，该值有可能为Null
+        r"""<p>售卖参数值，当ParamType=Quant时，该值有可能为Null</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -919,7 +937,7 @@ class SaleParam(AbstractModel):
 
     @property
     def ParamValueName(self):
-        r"""售卖参数值的展示名称
+        r"""<p>售卖参数值的展示名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -931,7 +949,7 @@ class SaleParam(AbstractModel):
 
     @property
     def ParamType(self):
-        r"""售卖参数的类型，目前支持枚举类Enum/数量类Quant
+        r"""<p>售卖参数的类型，目前支持枚举类Enum/数量类Quant</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -943,7 +961,7 @@ class SaleParam(AbstractModel):
 
     @property
     def ModuleId(self):
-        r"""模块ID
+        r"""<p>模块ID</p>
         :rtype: str
         """
         return self._ModuleId
@@ -954,7 +972,7 @@ class SaleParam(AbstractModel):
 
     @property
     def ModuleKey(self):
-        r"""模块key
+        r"""<p>模块key</p>
         :rtype: str
         """
         return self._ModuleKey
@@ -965,7 +983,7 @@ class SaleParam(AbstractModel):
 
     @property
     def ModuleName(self):
-        r"""模块名称
+        r"""<p>模块名称</p>
         :rtype: str
         """
         return self._ModuleName
@@ -973,6 +991,17 @@ class SaleParam(AbstractModel):
     @ModuleName.setter
     def ModuleName(self, ModuleName):
         self._ModuleName = ModuleName
+
+    @property
+    def ParamUnit(self):
+        r"""<p>规格单位</p>
+        :rtype: str
+        """
+        return self._ParamUnit
+
+    @ParamUnit.setter
+    def ParamUnit(self, ParamUnit):
+        self._ParamUnit = ParamUnit
 
 
     def _deserialize(self, params):
@@ -986,6 +1015,7 @@ class SaleParam(AbstractModel):
         self._ModuleId = params.get("ModuleId")
         self._ModuleKey = params.get("ModuleKey")
         self._ModuleName = params.get("ModuleName")
+        self._ParamUnit = params.get("ParamUnit")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

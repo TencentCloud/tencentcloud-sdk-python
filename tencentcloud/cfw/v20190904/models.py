@@ -24032,73 +24032,56 @@ class EdgeIpInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PublicIp: 公网IP
+        :param _PublicIp: <p>公网IP</p>
         :type PublicIp: str
-        :param _PublicIpType: 公网 IP 类型 1 公网,2 弹性,3 弹性ipv6,4 anycastIP, 6 HighQualityEIP
+        :param _PublicIpType: <p>公网 IP 类型 1 公网,2 弹性,3 弹性ipv6,4 anycastIP, 6 HighQualityEIP</p>
         :type PublicIpType: int
-        :param _InstanceId: 实例ID
+        :param _InstanceId: <p>实例ID</p>
         :type InstanceId: str
-        :param _InstanceName: 实例名
+        :param _InstanceName: <p>实例名</p>
         :type InstanceName: str
-        :param _IntranetIp: 内网IP
+        :param _IntranetIp: <p>内网IP</p>
         :type IntranetIp: str
-        :param _AssetType: 资产类型
+        :param _AssetType: <p>资产类型</p>
         :type AssetType: str
-        :param _Region: 地域
+        :param _Region: <p>地域</p>
         :type Region: str
-        :param _PortRiskCount: 风险端口数
+        :param _PortRiskCount: <p>风险端口数</p>
         :type PortRiskCount: int
-        :param _LastScanTime: 最近扫描时间
+        :param _LastScanTime: <p>最近扫描时间</p>
         :type LastScanTime: str
-        :param _IsRegionEip: 是否为region eip
-0 不为region eip，不能选择串行
-1 为region eip 可以选择串行
+        :param _IsRegionEip: <p>是否为region eip<br>0 不为region eip，不能选择串行<br>1 为region eip 可以选择串行</p>
         :type IsRegionEip: int
-        :param _VpcId: EIP 所关联的VPC
+        :param _VpcId: <p>EIP 所关联的VPC</p>
         :type VpcId: str
-        :param _IsSerialRegion: 0: 该地域暂未支持串行
-1: 该用户未在该地域配置串行带宽
-2: 该用户已在该地域配置串行带宽，可以开启串行开关
-3. 该地域可以支持串行，但是未部署公共集群
+        :param _IsSerialRegion: <p>0: 该地域暂未支持串行<br>1: 该用户未在该地域配置串行带宽<br>2: 该用户已在该地域配置串行带宽，可以开启串行开关</p><ol start="3"><li>该地域可以支持串行，但是未部署公共集群</li></ol>
         :type IsSerialRegion: int
-        :param _IsPublicClb: 0: 不是公网CLB 可以开启串行开关
-1: 是公网CLB 不可以开启串行开关
-
+        :param _IsPublicClb: <p>0: 不是公网CLB 可以开启串行开关<br>1: 是公网CLB 不可以开启串行开关</p>
         :type IsPublicClb: int
-        :param _EndpointBindEipNum: 0: 开启开关时提示要创建私有连接。
-1: 关闭该开关时提示删除私有连接。
-如果大于 1: 关闭开关 、开启开关不需提示创建删除私有连接。
+        :param _EndpointBindEipNum: <p>0: 开启开关时提示要创建私有连接。<br>1: 关闭该开关时提示删除私有连接。<br>如果大于 1: 关闭开关 、开启开关不需提示创建删除私有连接。</p>
         :type EndpointBindEipNum: int
-        :param _ScanMode: 扫描深度
+        :param _ScanMode: <p>扫描深度</p>
         :type ScanMode: str
-        :param _ScanStatus: 扫描状态
+        :param _ScanStatus: <p>扫描状态</p>
         :type ScanStatus: int
-        :param _Status: 开关状态
-0 : 关闭
-1 : 开启
-2 : 开启中
-3 : 关闭中
-4 : 异常
+        :param _Status: <p>开关状态<br>0 : 关闭<br>1 : 开启<br>2 : 开启中<br>3 : 关闭中<br>4 : 异常</p>
         :type Status: int
-        :param _EndpointId: 私有连接ID
+        :param _EndpointId: <p>私有连接ID</p>
         :type EndpointId: str
-        :param _EndpointIp: 私有连接IP
+        :param _EndpointIp: <p>私有连接IP</p>
         :type EndpointIp: str
-        :param _SwitchMode: 0 : 旁路
-1 : 串行
-2 : 正在模式切换
+        :param _SwitchMode: <p>0 : 旁路<br>1 : 串行<br>2 : 正在模式切换</p>
         :type SwitchMode: int
-        :param _SwitchWeight: 开关权重
+        :param _SwitchWeight: <p>开关权重</p>
         :type SwitchWeight: int
-        :param _Domain: 域名化CLB的域名
+        :param _Domain: <p>域名化CLB的域名</p>
         :type Domain: str
-        :param _OverUsedStatus: IP超量状态
+        :param _OverUsedStatus: <p>IP超量状态</p>
         :type OverUsedStatus: int
-        :param _SwitchSupportType: 0 都不支持
-1 支持旁路
-2 支持串行
-3 旁路串行都支持
+        :param _SwitchSupportType: <p>0 都不支持<br>1 支持旁路<br>2 支持串行<br>3 旁路串行都支持</p>
         :type SwitchSupportType: int
+        :param _EipChecked: <p>资产状态展示</p><p>枚举值：</p><ul><li>0： 资产状态未同步</li><li>1： 资产状态已同步</li></ul>
+        :type EipChecked: int
         """
         self._PublicIp = None
         self._PublicIpType = None
@@ -24124,10 +24107,11 @@ class EdgeIpInfo(AbstractModel):
         self._Domain = None
         self._OverUsedStatus = None
         self._SwitchSupportType = None
+        self._EipChecked = None
 
     @property
     def PublicIp(self):
-        r"""公网IP
+        r"""<p>公网IP</p>
         :rtype: str
         """
         return self._PublicIp
@@ -24138,7 +24122,7 @@ class EdgeIpInfo(AbstractModel):
 
     @property
     def PublicIpType(self):
-        r"""公网 IP 类型 1 公网,2 弹性,3 弹性ipv6,4 anycastIP, 6 HighQualityEIP
+        r"""<p>公网 IP 类型 1 公网,2 弹性,3 弹性ipv6,4 anycastIP, 6 HighQualityEIP</p>
         :rtype: int
         """
         return self._PublicIpType
@@ -24149,7 +24133,7 @@ class EdgeIpInfo(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""实例ID
+        r"""<p>实例ID</p>
         :rtype: str
         """
         return self._InstanceId
@@ -24160,7 +24144,7 @@ class EdgeIpInfo(AbstractModel):
 
     @property
     def InstanceName(self):
-        r"""实例名
+        r"""<p>实例名</p>
         :rtype: str
         """
         return self._InstanceName
@@ -24171,7 +24155,7 @@ class EdgeIpInfo(AbstractModel):
 
     @property
     def IntranetIp(self):
-        r"""内网IP
+        r"""<p>内网IP</p>
         :rtype: str
         """
         return self._IntranetIp
@@ -24182,7 +24166,7 @@ class EdgeIpInfo(AbstractModel):
 
     @property
     def AssetType(self):
-        r"""资产类型
+        r"""<p>资产类型</p>
         :rtype: str
         """
         return self._AssetType
@@ -24193,7 +24177,7 @@ class EdgeIpInfo(AbstractModel):
 
     @property
     def Region(self):
-        r"""地域
+        r"""<p>地域</p>
         :rtype: str
         """
         return self._Region
@@ -24204,7 +24188,7 @@ class EdgeIpInfo(AbstractModel):
 
     @property
     def PortRiskCount(self):
-        r"""风险端口数
+        r"""<p>风险端口数</p>
         :rtype: int
         """
         return self._PortRiskCount
@@ -24215,7 +24199,7 @@ class EdgeIpInfo(AbstractModel):
 
     @property
     def LastScanTime(self):
-        r"""最近扫描时间
+        r"""<p>最近扫描时间</p>
         :rtype: str
         """
         return self._LastScanTime
@@ -24226,9 +24210,7 @@ class EdgeIpInfo(AbstractModel):
 
     @property
     def IsRegionEip(self):
-        r"""是否为region eip
-0 不为region eip，不能选择串行
-1 为region eip 可以选择串行
+        r"""<p>是否为region eip<br>0 不为region eip，不能选择串行<br>1 为region eip 可以选择串行</p>
         :rtype: int
         """
         return self._IsRegionEip
@@ -24239,7 +24221,7 @@ class EdgeIpInfo(AbstractModel):
 
     @property
     def VpcId(self):
-        r"""EIP 所关联的VPC
+        r"""<p>EIP 所关联的VPC</p>
         :rtype: str
         """
         return self._VpcId
@@ -24250,10 +24232,7 @@ class EdgeIpInfo(AbstractModel):
 
     @property
     def IsSerialRegion(self):
-        r"""0: 该地域暂未支持串行
-1: 该用户未在该地域配置串行带宽
-2: 该用户已在该地域配置串行带宽，可以开启串行开关
-3. 该地域可以支持串行，但是未部署公共集群
+        r"""<p>0: 该地域暂未支持串行<br>1: 该用户未在该地域配置串行带宽<br>2: 该用户已在该地域配置串行带宽，可以开启串行开关</p><ol start="3"><li>该地域可以支持串行，但是未部署公共集群</li></ol>
         :rtype: int
         """
         return self._IsSerialRegion
@@ -24264,9 +24243,7 @@ class EdgeIpInfo(AbstractModel):
 
     @property
     def IsPublicClb(self):
-        r"""0: 不是公网CLB 可以开启串行开关
-1: 是公网CLB 不可以开启串行开关
-
+        r"""<p>0: 不是公网CLB 可以开启串行开关<br>1: 是公网CLB 不可以开启串行开关</p>
         :rtype: int
         """
         return self._IsPublicClb
@@ -24277,9 +24254,7 @@ class EdgeIpInfo(AbstractModel):
 
     @property
     def EndpointBindEipNum(self):
-        r"""0: 开启开关时提示要创建私有连接。
-1: 关闭该开关时提示删除私有连接。
-如果大于 1: 关闭开关 、开启开关不需提示创建删除私有连接。
+        r"""<p>0: 开启开关时提示要创建私有连接。<br>1: 关闭该开关时提示删除私有连接。<br>如果大于 1: 关闭开关 、开启开关不需提示创建删除私有连接。</p>
         :rtype: int
         """
         return self._EndpointBindEipNum
@@ -24290,7 +24265,7 @@ class EdgeIpInfo(AbstractModel):
 
     @property
     def ScanMode(self):
-        r"""扫描深度
+        r"""<p>扫描深度</p>
         :rtype: str
         """
         return self._ScanMode
@@ -24301,7 +24276,7 @@ class EdgeIpInfo(AbstractModel):
 
     @property
     def ScanStatus(self):
-        r"""扫描状态
+        r"""<p>扫描状态</p>
         :rtype: int
         """
         return self._ScanStatus
@@ -24312,12 +24287,7 @@ class EdgeIpInfo(AbstractModel):
 
     @property
     def Status(self):
-        r"""开关状态
-0 : 关闭
-1 : 开启
-2 : 开启中
-3 : 关闭中
-4 : 异常
+        r"""<p>开关状态<br>0 : 关闭<br>1 : 开启<br>2 : 开启中<br>3 : 关闭中<br>4 : 异常</p>
         :rtype: int
         """
         return self._Status
@@ -24328,7 +24298,7 @@ class EdgeIpInfo(AbstractModel):
 
     @property
     def EndpointId(self):
-        r"""私有连接ID
+        r"""<p>私有连接ID</p>
         :rtype: str
         """
         return self._EndpointId
@@ -24339,7 +24309,7 @@ class EdgeIpInfo(AbstractModel):
 
     @property
     def EndpointIp(self):
-        r"""私有连接IP
+        r"""<p>私有连接IP</p>
         :rtype: str
         """
         return self._EndpointIp
@@ -24350,9 +24320,7 @@ class EdgeIpInfo(AbstractModel):
 
     @property
     def SwitchMode(self):
-        r"""0 : 旁路
-1 : 串行
-2 : 正在模式切换
+        r"""<p>0 : 旁路<br>1 : 串行<br>2 : 正在模式切换</p>
         :rtype: int
         """
         return self._SwitchMode
@@ -24363,7 +24331,7 @@ class EdgeIpInfo(AbstractModel):
 
     @property
     def SwitchWeight(self):
-        r"""开关权重
+        r"""<p>开关权重</p>
         :rtype: int
         """
         return self._SwitchWeight
@@ -24374,7 +24342,7 @@ class EdgeIpInfo(AbstractModel):
 
     @property
     def Domain(self):
-        r"""域名化CLB的域名
+        r"""<p>域名化CLB的域名</p>
         :rtype: str
         """
         return self._Domain
@@ -24385,7 +24353,7 @@ class EdgeIpInfo(AbstractModel):
 
     @property
     def OverUsedStatus(self):
-        r"""IP超量状态
+        r"""<p>IP超量状态</p>
         :rtype: int
         """
         return self._OverUsedStatus
@@ -24396,10 +24364,7 @@ class EdgeIpInfo(AbstractModel):
 
     @property
     def SwitchSupportType(self):
-        r"""0 都不支持
-1 支持旁路
-2 支持串行
-3 旁路串行都支持
+        r"""<p>0 都不支持<br>1 支持旁路<br>2 支持串行<br>3 旁路串行都支持</p>
         :rtype: int
         """
         return self._SwitchSupportType
@@ -24407,6 +24372,17 @@ class EdgeIpInfo(AbstractModel):
     @SwitchSupportType.setter
     def SwitchSupportType(self, SwitchSupportType):
         self._SwitchSupportType = SwitchSupportType
+
+    @property
+    def EipChecked(self):
+        r"""<p>资产状态展示</p><p>枚举值：</p><ul><li>0： 资产状态未同步</li><li>1： 资产状态已同步</li></ul>
+        :rtype: int
+        """
+        return self._EipChecked
+
+    @EipChecked.setter
+    def EipChecked(self, EipChecked):
+        self._EipChecked = EipChecked
 
 
     def _deserialize(self, params):
@@ -24434,6 +24410,7 @@ class EdgeIpInfo(AbstractModel):
         self._Domain = params.get("Domain")
         self._OverUsedStatus = params.get("OverUsedStatus")
         self._SwitchSupportType = params.get("SwitchSupportType")
+        self._EipChecked = params.get("EipChecked")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

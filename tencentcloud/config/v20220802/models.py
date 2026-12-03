@@ -2519,6 +2519,10 @@ class CompliancePackRuleForManage(AbstractModel):
         :type Control: list of Control
         :param _ResourceTypes: <p>资源类型</p>
         :type ResourceTypes: list of str
+        :param _DescriptionEn: <p>描述英文字段</p>
+        :type DescriptionEn: str
+        :param _RuleNameEn: <p>规则名称英文字段</p>
+        :type RuleNameEn: str
         """
         self._Identifier = None
         self._RuleName = None
@@ -2529,6 +2533,8 @@ class CompliancePackRuleForManage(AbstractModel):
         self._CompliancePackRules = None
         self._Control = None
         self._ResourceTypes = None
+        self._DescriptionEn = None
+        self._RuleNameEn = None
 
     @property
     def Identifier(self):
@@ -2635,6 +2641,28 @@ class CompliancePackRuleForManage(AbstractModel):
     def ResourceTypes(self, ResourceTypes):
         self._ResourceTypes = ResourceTypes
 
+    @property
+    def DescriptionEn(self):
+        r"""<p>描述英文字段</p>
+        :rtype: str
+        """
+        return self._DescriptionEn
+
+    @DescriptionEn.setter
+    def DescriptionEn(self, DescriptionEn):
+        self._DescriptionEn = DescriptionEn
+
+    @property
+    def RuleNameEn(self):
+        r"""<p>规则名称英文字段</p>
+        :rtype: str
+        """
+        return self._RuleNameEn
+
+    @RuleNameEn.setter
+    def RuleNameEn(self, RuleNameEn):
+        self._RuleNameEn = RuleNameEn
+
 
     def _deserialize(self, params):
         self._Identifier = params.get("Identifier")
@@ -2656,6 +2684,8 @@ class CompliancePackRuleForManage(AbstractModel):
                 obj._deserialize(item)
                 self._Control.append(obj)
         self._ResourceTypes = params.get("ResourceTypes")
+        self._DescriptionEn = params.get("DescriptionEn")
+        self._RuleNameEn = params.get("RuleNameEn")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -2908,27 +2938,36 @@ class ConfigResource(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Product: 产品
+        :param _Product: <p>产品</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Product: str
-        :param _ProductName: 产品名
+        :param _ProductName: <p>产品名</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ProductName: str
-        :param _ResourceType: 资源类型
+        :param _ResourceType: <p>资源类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ResourceType: str
-        :param _ResourceTypeName: 资源类型名
+        :param _ResourceTypeName: <p>资源类型名</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ResourceTypeName: str
+        :param _LinkUrl: <p>跳转链接</p>
+        :type LinkUrl: str
+        :param _ResourceTypeNameEn: <p>资源类型英文字段</p>
+        :type ResourceTypeNameEn: str
+        :param _ProductNameEn: <p>产品名称英文字段</p>
+        :type ProductNameEn: str
         """
         self._Product = None
         self._ProductName = None
         self._ResourceType = None
         self._ResourceTypeName = None
+        self._LinkUrl = None
+        self._ResourceTypeNameEn = None
+        self._ProductNameEn = None
 
     @property
     def Product(self):
-        r"""产品
+        r"""<p>产品</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -2940,7 +2979,7 @@ class ConfigResource(AbstractModel):
 
     @property
     def ProductName(self):
-        r"""产品名
+        r"""<p>产品名</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -2952,7 +2991,7 @@ class ConfigResource(AbstractModel):
 
     @property
     def ResourceType(self):
-        r"""资源类型
+        r"""<p>资源类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -2964,7 +3003,7 @@ class ConfigResource(AbstractModel):
 
     @property
     def ResourceTypeName(self):
-        r"""资源类型名
+        r"""<p>资源类型名</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -2974,12 +3013,48 @@ class ConfigResource(AbstractModel):
     def ResourceTypeName(self, ResourceTypeName):
         self._ResourceTypeName = ResourceTypeName
 
+    @property
+    def LinkUrl(self):
+        r"""<p>跳转链接</p>
+        :rtype: str
+        """
+        return self._LinkUrl
+
+    @LinkUrl.setter
+    def LinkUrl(self, LinkUrl):
+        self._LinkUrl = LinkUrl
+
+    @property
+    def ResourceTypeNameEn(self):
+        r"""<p>资源类型英文字段</p>
+        :rtype: str
+        """
+        return self._ResourceTypeNameEn
+
+    @ResourceTypeNameEn.setter
+    def ResourceTypeNameEn(self, ResourceTypeNameEn):
+        self._ResourceTypeNameEn = ResourceTypeNameEn
+
+    @property
+    def ProductNameEn(self):
+        r"""<p>产品名称英文字段</p>
+        :rtype: str
+        """
+        return self._ProductNameEn
+
+    @ProductNameEn.setter
+    def ProductNameEn(self, ProductNameEn):
+        self._ProductNameEn = ProductNameEn
+
 
     def _deserialize(self, params):
         self._Product = params.get("Product")
         self._ProductName = params.get("ProductName")
         self._ResourceType = params.get("ResourceType")
         self._ResourceTypeName = params.get("ResourceTypeName")
+        self._LinkUrl = params.get("LinkUrl")
+        self._ResourceTypeNameEn = params.get("ResourceTypeNameEn")
+        self._ProductNameEn = params.get("ProductNameEn")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -6235,6 +6310,10 @@ class DescribeSystemCompliancePackResponse(AbstractModel):
         :type RiskLevel: int
         :param _ConfigRules: <p>合规包规则列表</p>
         :type ConfigRules: list of CompliancePackRuleForManage
+        :param _CompliancePackNameEn: <p>合规包名称英文字段</p>
+        :type CompliancePackNameEn: str
+        :param _DescriptionEn: <p>描述英文字段</p>
+        :type DescriptionEn: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -6243,6 +6322,8 @@ class DescribeSystemCompliancePackResponse(AbstractModel):
         self._Description = None
         self._RiskLevel = None
         self._ConfigRules = None
+        self._CompliancePackNameEn = None
+        self._DescriptionEn = None
         self._RequestId = None
 
     @property
@@ -6301,6 +6382,28 @@ class DescribeSystemCompliancePackResponse(AbstractModel):
         self._ConfigRules = ConfigRules
 
     @property
+    def CompliancePackNameEn(self):
+        r"""<p>合规包名称英文字段</p>
+        :rtype: str
+        """
+        return self._CompliancePackNameEn
+
+    @CompliancePackNameEn.setter
+    def CompliancePackNameEn(self, CompliancePackNameEn):
+        self._CompliancePackNameEn = CompliancePackNameEn
+
+    @property
+    def DescriptionEn(self):
+        r"""<p>描述英文字段</p>
+        :rtype: str
+        """
+        return self._DescriptionEn
+
+    @DescriptionEn.setter
+    def DescriptionEn(self, DescriptionEn):
+        self._DescriptionEn = DescriptionEn
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -6323,6 +6426,8 @@ class DescribeSystemCompliancePackResponse(AbstractModel):
                 obj = CompliancePackRuleForManage()
                 obj._deserialize(item)
                 self._ConfigRules.append(obj)
+        self._CompliancePackNameEn = params.get("CompliancePackNameEn")
+        self._DescriptionEn = params.get("DescriptionEn")
         self._RequestId = params.get("RequestId")
 
 
@@ -10845,30 +10950,35 @@ class SystemCompliancePack(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CompliancePackId: 合规包ID
+        :param _CompliancePackId: <p>合规包ID</p>
         :type CompliancePackId: str
-        :param _CompliancePackName: 名称
+        :param _CompliancePackName: <p>名称</p>
         :type CompliancePackName: str
-        :param _Description: 描述
+        :param _Description: <p>描述</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Description: str
-        :param _RiskLevel: 合规包风险等级1：高风险。
-2：中风险。
-3：低风险。
+        :param _RiskLevel: <p>合规包风险等级1：高风险。<br>2：中风险。<br>3：低风险。</p>
         :type RiskLevel: int
-        :param _ConfigRules: 合规包规则信息
+        :param _ConfigRules: <p>合规包规则信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ConfigRules: list of CompliancePackRuleForManage
+        :param _CompliancePackNameEn: <p>合规包英文字段</p>
+        :type CompliancePackNameEn: str
+        :param _DescriptionEn: <p>描述英文字段</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DescriptionEn: str
         """
         self._CompliancePackId = None
         self._CompliancePackName = None
         self._Description = None
         self._RiskLevel = None
         self._ConfigRules = None
+        self._CompliancePackNameEn = None
+        self._DescriptionEn = None
 
     @property
     def CompliancePackId(self):
-        r"""合规包ID
+        r"""<p>合规包ID</p>
         :rtype: str
         """
         return self._CompliancePackId
@@ -10879,7 +10989,7 @@ class SystemCompliancePack(AbstractModel):
 
     @property
     def CompliancePackName(self):
-        r"""名称
+        r"""<p>名称</p>
         :rtype: str
         """
         return self._CompliancePackName
@@ -10890,7 +11000,7 @@ class SystemCompliancePack(AbstractModel):
 
     @property
     def Description(self):
-        r"""描述
+        r"""<p>描述</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -10902,9 +11012,7 @@ class SystemCompliancePack(AbstractModel):
 
     @property
     def RiskLevel(self):
-        r"""合规包风险等级1：高风险。
-2：中风险。
-3：低风险。
+        r"""<p>合规包风险等级1：高风险。<br>2：中风险。<br>3：低风险。</p>
         :rtype: int
         """
         return self._RiskLevel
@@ -10915,7 +11023,7 @@ class SystemCompliancePack(AbstractModel):
 
     @property
     def ConfigRules(self):
-        r"""合规包规则信息
+        r"""<p>合规包规则信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of CompliancePackRuleForManage
         """
@@ -10924,6 +11032,29 @@ class SystemCompliancePack(AbstractModel):
     @ConfigRules.setter
     def ConfigRules(self, ConfigRules):
         self._ConfigRules = ConfigRules
+
+    @property
+    def CompliancePackNameEn(self):
+        r"""<p>合规包英文字段</p>
+        :rtype: str
+        """
+        return self._CompliancePackNameEn
+
+    @CompliancePackNameEn.setter
+    def CompliancePackNameEn(self, CompliancePackNameEn):
+        self._CompliancePackNameEn = CompliancePackNameEn
+
+    @property
+    def DescriptionEn(self):
+        r"""<p>描述英文字段</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DescriptionEn
+
+    @DescriptionEn.setter
+    def DescriptionEn(self, DescriptionEn):
+        self._DescriptionEn = DescriptionEn
 
 
     def _deserialize(self, params):
@@ -10937,6 +11068,8 @@ class SystemCompliancePack(AbstractModel):
                 obj = CompliancePackRuleForManage()
                 obj._deserialize(item)
                 self._ConfigRules.append(obj)
+        self._CompliancePackNameEn = params.get("CompliancePackNameEn")
+        self._DescriptionEn = params.get("DescriptionEn")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -10995,6 +11128,12 @@ class SystemConfigRule(AbstractModel):
         :type ReferenceCount: int
         :param _IdentifierType: <p>规则类型</p>
         :type IdentifierType: str
+        :param _RuleNameEn: <p>规则名称英文字段</p>
+        :type RuleNameEn: str
+        :param _LabelEn: <p>标签英文字段</p>
+        :type LabelEn: list of str
+        :param _DescriptionEn: <p>描述英文字段</p>
+        :type DescriptionEn: str
         """
         self._Identifier = None
         self._RuleName = None
@@ -11010,6 +11149,9 @@ class SystemConfigRule(AbstractModel):
         self._Description = None
         self._ReferenceCount = None
         self._IdentifierType = None
+        self._RuleNameEn = None
+        self._LabelEn = None
+        self._DescriptionEn = None
 
     @property
     def Identifier(self):
@@ -11178,6 +11320,39 @@ class SystemConfigRule(AbstractModel):
     def IdentifierType(self, IdentifierType):
         self._IdentifierType = IdentifierType
 
+    @property
+    def RuleNameEn(self):
+        r"""<p>规则名称英文字段</p>
+        :rtype: str
+        """
+        return self._RuleNameEn
+
+    @RuleNameEn.setter
+    def RuleNameEn(self, RuleNameEn):
+        self._RuleNameEn = RuleNameEn
+
+    @property
+    def LabelEn(self):
+        r"""<p>标签英文字段</p>
+        :rtype: list of str
+        """
+        return self._LabelEn
+
+    @LabelEn.setter
+    def LabelEn(self, LabelEn):
+        self._LabelEn = LabelEn
+
+    @property
+    def DescriptionEn(self):
+        r"""<p>描述英文字段</p>
+        :rtype: str
+        """
+        return self._DescriptionEn
+
+    @DescriptionEn.setter
+    def DescriptionEn(self, DescriptionEn):
+        self._DescriptionEn = DescriptionEn
+
 
     def _deserialize(self, params):
         self._Identifier = params.get("Identifier")
@@ -11204,6 +11379,9 @@ class SystemConfigRule(AbstractModel):
         self._Description = params.get("Description")
         self._ReferenceCount = params.get("ReferenceCount")
         self._IdentifierType = params.get("IdentifierType")
+        self._RuleNameEn = params.get("RuleNameEn")
+        self._LabelEn = params.get("LabelEn")
+        self._DescriptionEn = params.get("DescriptionEn")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -13011,31 +13189,37 @@ class UserConfigResource(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Product: 产品
+        :param _Product: <p>产品</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Product: str
-        :param _ProductName: 产品名
+        :param _ProductName: <p>产品名</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ProductName: str
-        :param _ResourceType: 资源类型
+        :param _ResourceType: <p>资源类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ResourceType: str
-        :param _ResourceTypeName: 资源类型名
+        :param _ResourceTypeName: <p>资源类型名</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ResourceTypeName: str
-        :param _UpdateTime: 更新时间
+        :param _UpdateTime: <p>更新时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type UpdateTime: str
+        :param _ResourceTypeNameEn: <p>资源类型英文字段</p>
+        :type ResourceTypeNameEn: str
+        :param _ProductNameEn: <p>产品名称英文字段</p>
+        :type ProductNameEn: str
         """
         self._Product = None
         self._ProductName = None
         self._ResourceType = None
         self._ResourceTypeName = None
         self._UpdateTime = None
+        self._ResourceTypeNameEn = None
+        self._ProductNameEn = None
 
     @property
     def Product(self):
-        r"""产品
+        r"""<p>产品</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -13047,7 +13231,7 @@ class UserConfigResource(AbstractModel):
 
     @property
     def ProductName(self):
-        r"""产品名
+        r"""<p>产品名</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -13059,7 +13243,7 @@ class UserConfigResource(AbstractModel):
 
     @property
     def ResourceType(self):
-        r"""资源类型
+        r"""<p>资源类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -13071,7 +13255,7 @@ class UserConfigResource(AbstractModel):
 
     @property
     def ResourceTypeName(self):
-        r"""资源类型名
+        r"""<p>资源类型名</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -13083,7 +13267,7 @@ class UserConfigResource(AbstractModel):
 
     @property
     def UpdateTime(self):
-        r"""更新时间
+        r"""<p>更新时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -13093,6 +13277,28 @@ class UserConfigResource(AbstractModel):
     def UpdateTime(self, UpdateTime):
         self._UpdateTime = UpdateTime
 
+    @property
+    def ResourceTypeNameEn(self):
+        r"""<p>资源类型英文字段</p>
+        :rtype: str
+        """
+        return self._ResourceTypeNameEn
+
+    @ResourceTypeNameEn.setter
+    def ResourceTypeNameEn(self, ResourceTypeNameEn):
+        self._ResourceTypeNameEn = ResourceTypeNameEn
+
+    @property
+    def ProductNameEn(self):
+        r"""<p>产品名称英文字段</p>
+        :rtype: str
+        """
+        return self._ProductNameEn
+
+    @ProductNameEn.setter
+    def ProductNameEn(self, ProductNameEn):
+        self._ProductNameEn = ProductNameEn
+
 
     def _deserialize(self, params):
         self._Product = params.get("Product")
@@ -13100,6 +13306,8 @@ class UserConfigResource(AbstractModel):
         self._ResourceType = params.get("ResourceType")
         self._ResourceTypeName = params.get("ResourceTypeName")
         self._UpdateTime = params.get("UpdateTime")
+        self._ResourceTypeNameEn = params.get("ResourceTypeNameEn")
+        self._ProductNameEn = params.get("ProductNameEn")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

@@ -223,6 +223,24 @@ class IoaClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeleteBusinessResource(
+            self,
+            request: models.DeleteBusinessResourceRequest,
+            opts: Dict = None,
+    ) -> models.DeleteBusinessResourceResponse:
+        """
+        删除对应的业务资源，会进行权限校验,私有化调用path为：capi/GatewayResource/DeleteBusinessResource
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteBusinessResource"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteBusinessResourceResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DeleteDeliveryServer(
             self,
             request: models.DeleteDeliveryServerRequest,

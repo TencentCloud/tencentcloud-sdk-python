@@ -5311,6 +5311,10 @@ class DescribeDBInstanceDetailResponse(AbstractModel):
         :type SSLStatus: str
         :param _Collation: <p>字符集的排序规则</p>
         :type Collation: str
+        :param _OfflineTime: <p>过期时间</p>
+        :type OfflineTime: str
+        :param _InstanceTotalDisk: <p>全部 hybrid 节点磁盘购买规格之和，单位 GB；等于 Disk × StorageNodeNum</p><p>单位：GB</p>
+        :type InstanceTotalDisk: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -5378,6 +5382,8 @@ class DescribeDBInstanceDetailResponse(AbstractModel):
         self._AutoScaleConfigs = None
         self._SSLStatus = None
         self._Collation = None
+        self._OfflineTime = None
+        self._InstanceTotalDisk = None
         self._RequestId = None
 
     @property
@@ -6090,6 +6096,28 @@ class DescribeDBInstanceDetailResponse(AbstractModel):
         self._Collation = Collation
 
     @property
+    def OfflineTime(self):
+        r"""<p>过期时间</p>
+        :rtype: str
+        """
+        return self._OfflineTime
+
+    @OfflineTime.setter
+    def OfflineTime(self, OfflineTime):
+        self._OfflineTime = OfflineTime
+
+    @property
+    def InstanceTotalDisk(self):
+        r"""<p>全部 hybrid 节点磁盘购买规格之和，单位 GB；等于 Disk × StorageNodeNum</p><p>单位：GB</p>
+        :rtype: int
+        """
+        return self._InstanceTotalDisk
+
+    @InstanceTotalDisk.setter
+    def InstanceTotalDisk(self, InstanceTotalDisk):
+        self._InstanceTotalDisk = InstanceTotalDisk
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -6197,6 +6225,8 @@ class DescribeDBInstanceDetailResponse(AbstractModel):
                 self._AutoScaleConfigs.append(obj)
         self._SSLStatus = params.get("SSLStatus")
         self._Collation = params.get("Collation")
+        self._OfflineTime = params.get("OfflineTime")
+        self._InstanceTotalDisk = params.get("InstanceTotalDisk")
         self._RequestId = params.get("RequestId")
 
 
@@ -8662,6 +8692,160 @@ class DescribeMaintenanceWindowResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribePasswordComplexityRequest(AbstractModel):
+    r"""DescribePasswordComplexity请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InstanceId: <p>实例id</p>
+        :type InstanceId: str
+        """
+        self._InstanceId = None
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例id</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribePasswordComplexityResponse(AbstractModel):
+    r"""DescribePasswordComplexity返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InstanceId: <p>实例id</p>
+        :type InstanceId: str
+        :param _Enable: <p>是否开启密码复杂度</p>
+        :type Enable: bool
+        :param _MixedCaseCount: <p>大写和小写字符的最小长度</p>
+        :type MixedCaseCount: int
+        :param _NumberCount: <p>数字字符的最小长度</p>
+        :type NumberCount: int
+        :param _SpecialCharCount: <p>特殊字符的最小长度</p>
+        :type SpecialCharCount: int
+        :param _Length: <p>密码的最小长度</p>
+        :type Length: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._InstanceId = None
+        self._Enable = None
+        self._MixedCaseCount = None
+        self._NumberCount = None
+        self._SpecialCharCount = None
+        self._Length = None
+        self._RequestId = None
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例id</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def Enable(self):
+        r"""<p>是否开启密码复杂度</p>
+        :rtype: bool
+        """
+        return self._Enable
+
+    @Enable.setter
+    def Enable(self, Enable):
+        self._Enable = Enable
+
+    @property
+    def MixedCaseCount(self):
+        r"""<p>大写和小写字符的最小长度</p>
+        :rtype: int
+        """
+        return self._MixedCaseCount
+
+    @MixedCaseCount.setter
+    def MixedCaseCount(self, MixedCaseCount):
+        self._MixedCaseCount = MixedCaseCount
+
+    @property
+    def NumberCount(self):
+        r"""<p>数字字符的最小长度</p>
+        :rtype: int
+        """
+        return self._NumberCount
+
+    @NumberCount.setter
+    def NumberCount(self, NumberCount):
+        self._NumberCount = NumberCount
+
+    @property
+    def SpecialCharCount(self):
+        r"""<p>特殊字符的最小长度</p>
+        :rtype: int
+        """
+        return self._SpecialCharCount
+
+    @SpecialCharCount.setter
+    def SpecialCharCount(self, SpecialCharCount):
+        self._SpecialCharCount = SpecialCharCount
+
+    @property
+    def Length(self):
+        r"""<p>密码的最小长度</p>
+        :rtype: int
+        """
+        return self._Length
+
+    @Length.setter
+    def Length(self, Length):
+        self._Length = Length
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        self._Enable = params.get("Enable")
+        self._MixedCaseCount = params.get("MixedCaseCount")
+        self._NumberCount = params.get("NumberCount")
+        self._SpecialCharCount = params.get("SpecialCharCount")
+        self._Length = params.get("Length")
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeSaleInfoRequest(AbstractModel):
     r"""DescribeSaleInfo请求参数结构体
 
@@ -9992,6 +10176,8 @@ class ExpandInstanceRequest(AbstractModel):
         :type PrimaryAZ: str
         :param _FullReplications: <p>全能型副本数，取值范围包括1-3</p>
         :type FullReplications: int
+        :param _WaitSwitch: <p>切换时间：0 立即执行（默认）；1 维护时间内执行闪断动作</p><p>取值范围：[0, 1]</p><p>单位：无</p>
+        :type WaitSwitch: int
         """
         self._InstanceId = None
         self._StorageNodeNum = None
@@ -9999,6 +10185,7 @@ class ExpandInstanceRequest(AbstractModel):
         self._AZMode = None
         self._PrimaryAZ = None
         self._FullReplications = None
+        self._WaitSwitch = None
 
     @property
     def InstanceId(self):
@@ -10066,6 +10253,17 @@ class ExpandInstanceRequest(AbstractModel):
     def FullReplications(self, FullReplications):
         self._FullReplications = FullReplications
 
+    @property
+    def WaitSwitch(self):
+        r"""<p>切换时间：0 立即执行（默认）；1 维护时间内执行闪断动作</p><p>取值范围：[0, 1]</p><p>单位：无</p>
+        :rtype: int
+        """
+        return self._WaitSwitch
+
+    @WaitSwitch.setter
+    def WaitSwitch(self, WaitSwitch):
+        self._WaitSwitch = WaitSwitch
+
 
     def _deserialize(self, params):
         self._InstanceId = params.get("InstanceId")
@@ -10074,6 +10272,7 @@ class ExpandInstanceRequest(AbstractModel):
         self._AZMode = params.get("AZMode")
         self._PrimaryAZ = params.get("PrimaryAZ")
         self._FullReplications = params.get("FullReplications")
+        self._WaitSwitch = params.get("WaitSwitch")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -12563,6 +12762,8 @@ class ModifyDBInstanceRequest(AbstractModel):
         :type PrimaryAZ: str
         :param _FullReplications: <p>全功能型副本数，取值范围1-3</p>
         :type FullReplications: int
+        :param _WaitSwitch: <p>切换时间：0 立即执行（默认）；1 维护时间内执行（闪断动作仅在实例维护窗口内发起）</p>
+        :type WaitSwitch: int
         """
         self._InstanceId = None
         self._DryRun = None
@@ -12576,6 +12777,7 @@ class ModifyDBInstanceRequest(AbstractModel):
         self._AZMode = None
         self._PrimaryAZ = None
         self._FullReplications = None
+        self._WaitSwitch = None
 
     @property
     def InstanceId(self):
@@ -12709,6 +12911,17 @@ class ModifyDBInstanceRequest(AbstractModel):
     def FullReplications(self, FullReplications):
         self._FullReplications = FullReplications
 
+    @property
+    def WaitSwitch(self):
+        r"""<p>切换时间：0 立即执行（默认）；1 维护时间内执行（闪断动作仅在实例维护窗口内发起）</p>
+        :rtype: int
+        """
+        return self._WaitSwitch
+
+    @WaitSwitch.setter
+    def WaitSwitch(self, WaitSwitch):
+        self._WaitSwitch = WaitSwitch
+
 
     def _deserialize(self, params):
         self._InstanceId = params.get("InstanceId")
@@ -12723,6 +12936,7 @@ class ModifyDBInstanceRequest(AbstractModel):
         self._AZMode = params.get("AZMode")
         self._PrimaryAZ = params.get("PrimaryAZ")
         self._FullReplications = params.get("FullReplications")
+        self._WaitSwitch = params.get("WaitSwitch")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -13533,15 +13747,15 @@ class ModifyInstanceNetworkRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 实例ID
+        :param _InstanceId: <p>实例ID</p>
         :type InstanceId: str
-        :param _VpcId: 希望转到的VPC网络的VpcId
+        :param _VpcId: <p>希望转到的VPC网络的VpcId</p>
         :type VpcId: str
-        :param _SubnetId: 希望转到的VPC网络的子网ID
+        :param _SubnetId: <p>希望转到的VPC网络的子网ID</p>
         :type SubnetId: str
-        :param _VipReleaseDelay: VIP保留时长，单位小时，取值范围（0~168），0表示立即释放，有一分钟释放延迟。不传此参数，默认24小时释放VIP。
+        :param _VipReleaseDelay: <p>VIP保留时长，单位小时，取值范围（0~168），0表示立即释放，有一分钟释放延迟。不传此参数，默认24小时释放VIP。</p>
         :type VipReleaseDelay: int
-        :param _Vip: 指定vip变更，不填表示随机vip
+        :param _Vip: <p>指定vip变更，不填表示随机vip</p>
         :type Vip: str
         """
         self._InstanceId = None
@@ -13552,7 +13766,7 @@ class ModifyInstanceNetworkRequest(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""实例ID
+        r"""<p>实例ID</p>
         :rtype: str
         """
         return self._InstanceId
@@ -13563,7 +13777,7 @@ class ModifyInstanceNetworkRequest(AbstractModel):
 
     @property
     def VpcId(self):
-        r"""希望转到的VPC网络的VpcId
+        r"""<p>希望转到的VPC网络的VpcId</p>
         :rtype: str
         """
         return self._VpcId
@@ -13574,7 +13788,7 @@ class ModifyInstanceNetworkRequest(AbstractModel):
 
     @property
     def SubnetId(self):
-        r"""希望转到的VPC网络的子网ID
+        r"""<p>希望转到的VPC网络的子网ID</p>
         :rtype: str
         """
         return self._SubnetId
@@ -13585,7 +13799,7 @@ class ModifyInstanceNetworkRequest(AbstractModel):
 
     @property
     def VipReleaseDelay(self):
-        r"""VIP保留时长，单位小时，取值范围（0~168），0表示立即释放，有一分钟释放延迟。不传此参数，默认24小时释放VIP。
+        r"""<p>VIP保留时长，单位小时，取值范围（0~168），0表示立即释放，有一分钟释放延迟。不传此参数，默认24小时释放VIP。</p>
         :rtype: int
         """
         return self._VipReleaseDelay
@@ -13596,7 +13810,7 @@ class ModifyInstanceNetworkRequest(AbstractModel):
 
     @property
     def Vip(self):
-        r"""指定vip变更，不填表示随机vip
+        r"""<p>指定vip变更，不填表示随机vip</p>
         :rtype: str
         """
         return self._Vip
@@ -13629,10 +13843,24 @@ class ModifyInstanceNetworkResponse(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _FlowId: <p>异步任务id</p>
+        :type FlowId: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
+        self._FlowId = None
         self._RequestId = None
+
+    @property
+    def FlowId(self):
+        r"""<p>异步任务id</p>
+        :rtype: int
+        """
+        return self._FlowId
+
+    @FlowId.setter
+    def FlowId(self, FlowId):
+        self._FlowId = FlowId
 
     @property
     def RequestId(self):
@@ -13647,6 +13875,7 @@ class ModifyInstanceNetworkResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._FlowId = params.get("FlowId")
         self._RequestId = params.get("RequestId")
 
 
@@ -13880,6 +14109,160 @@ class ModifyMaintenanceWindowResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyPasswordComplexityRequest(AbstractModel):
+    r"""ModifyPasswordComplexity请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InstanceId: <p>实例名</p>
+        :type InstanceId: str
+        :param _Enable: <p>是否开启密码复杂度</p>
+        :type Enable: bool
+        :param _MixedCaseCount: <p>大写和小写字符最小个数</p><p>取值范围：[1, 16]</p>
+        :type MixedCaseCount: int
+        :param _NumberCount: <p>数字字符最小长度</p><p>取值范围：[1, 16]</p>
+        :type NumberCount: int
+        :param _SpecialCharCount: <p>特殊字符最小长度</p><p>取值范围：[1, 16]</p>
+        :type SpecialCharCount: int
+        :param _Length: <p>密码最小长度</p><p>取值范围：[8, 64]</p>
+        :type Length: int
+        """
+        self._InstanceId = None
+        self._Enable = None
+        self._MixedCaseCount = None
+        self._NumberCount = None
+        self._SpecialCharCount = None
+        self._Length = None
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例名</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def Enable(self):
+        r"""<p>是否开启密码复杂度</p>
+        :rtype: bool
+        """
+        return self._Enable
+
+    @Enable.setter
+    def Enable(self, Enable):
+        self._Enable = Enable
+
+    @property
+    def MixedCaseCount(self):
+        r"""<p>大写和小写字符最小个数</p><p>取值范围：[1, 16]</p>
+        :rtype: int
+        """
+        return self._MixedCaseCount
+
+    @MixedCaseCount.setter
+    def MixedCaseCount(self, MixedCaseCount):
+        self._MixedCaseCount = MixedCaseCount
+
+    @property
+    def NumberCount(self):
+        r"""<p>数字字符最小长度</p><p>取值范围：[1, 16]</p>
+        :rtype: int
+        """
+        return self._NumberCount
+
+    @NumberCount.setter
+    def NumberCount(self, NumberCount):
+        self._NumberCount = NumberCount
+
+    @property
+    def SpecialCharCount(self):
+        r"""<p>特殊字符最小长度</p><p>取值范围：[1, 16]</p>
+        :rtype: int
+        """
+        return self._SpecialCharCount
+
+    @SpecialCharCount.setter
+    def SpecialCharCount(self, SpecialCharCount):
+        self._SpecialCharCount = SpecialCharCount
+
+    @property
+    def Length(self):
+        r"""<p>密码最小长度</p><p>取值范围：[8, 64]</p>
+        :rtype: int
+        """
+        return self._Length
+
+    @Length.setter
+    def Length(self, Length):
+        self._Length = Length
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        self._Enable = params.get("Enable")
+        self._MixedCaseCount = params.get("MixedCaseCount")
+        self._NumberCount = params.get("NumberCount")
+        self._SpecialCharCount = params.get("SpecialCharCount")
+        self._Length = params.get("Length")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyPasswordComplexityResponse(AbstractModel):
+    r"""ModifyPasswordComplexity返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _FlowId: <p>任务id</p>
+        :type FlowId: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._FlowId = None
+        self._RequestId = None
+
+    @property
+    def FlowId(self):
+        r"""<p>任务id</p>
+        :rtype: int
+        """
+        return self._FlowId
+
+    @FlowId.setter
+    def FlowId(self, FlowId):
+        self._FlowId = FlowId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._FlowId = params.get("FlowId")
         self._RequestId = params.get("RequestId")
 
 
@@ -16262,6 +16645,8 @@ class UpgradeInstanceRequest(AbstractModel):
         :type StorageNodeMem: int
         :param _StorageType: <p>磁盘类型，需要修改磁盘类型时传</p>
         :type StorageType: str
+        :param _WaitSwitch: <p>切换时间：0 立即执行（默认）；1 维护时间内执行闪断动作</p><p>取值范围：[0, 1]</p><p>单位：无</p>
+        :type WaitSwitch: int
         """
         self._InstanceId = None
         self._SpecCode = None
@@ -16269,6 +16654,7 @@ class UpgradeInstanceRequest(AbstractModel):
         self._StorageNodeCpu = None
         self._StorageNodeMem = None
         self._StorageType = None
+        self._WaitSwitch = None
 
     @property
     def InstanceId(self):
@@ -16336,6 +16722,17 @@ class UpgradeInstanceRequest(AbstractModel):
     def StorageType(self, StorageType):
         self._StorageType = StorageType
 
+    @property
+    def WaitSwitch(self):
+        r"""<p>切换时间：0 立即执行（默认）；1 维护时间内执行闪断动作</p><p>取值范围：[0, 1]</p><p>单位：无</p>
+        :rtype: int
+        """
+        return self._WaitSwitch
+
+    @WaitSwitch.setter
+    def WaitSwitch(self, WaitSwitch):
+        self._WaitSwitch = WaitSwitch
+
 
     def _deserialize(self, params):
         self._InstanceId = params.get("InstanceId")
@@ -16344,6 +16741,7 @@ class UpgradeInstanceRequest(AbstractModel):
         self._StorageNodeCpu = params.get("StorageNodeCpu")
         self._StorageNodeMem = params.get("StorageNodeMem")
         self._StorageType = params.get("StorageType")
+        self._WaitSwitch = params.get("WaitSwitch")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

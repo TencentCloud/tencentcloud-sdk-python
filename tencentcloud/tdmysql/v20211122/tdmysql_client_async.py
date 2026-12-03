@@ -547,6 +547,24 @@ class TdmysqlClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribePasswordComplexity(
+            self,
+            request: models.DescribePasswordComplexityRequest,
+            opts: Dict = None,
+    ) -> models.DescribePasswordComplexityResponse:
+        """
+        查询实例的密码复杂度
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribePasswordComplexity"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribePasswordComplexityResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeSaleInfo(
             self,
             request: models.DescribeSaleInfoRequest,
@@ -920,6 +938,24 @@ class TdmysqlClient(AbstractClient):
         kwargs["action"] = "ModifyMaintenanceWindow"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyMaintenanceWindowResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyPasswordComplexity(
+            self,
+            request: models.ModifyPasswordComplexityRequest,
+            opts: Dict = None,
+    ) -> models.ModifyPasswordComplexityResponse:
+        """
+        修改密码复杂度
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyPasswordComplexity"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyPasswordComplexityResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

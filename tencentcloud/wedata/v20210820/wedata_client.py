@@ -4353,6 +4353,29 @@ class WedataClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeTableMetasWithoutColumn(self, request):
+        r"""获取不带字段信息的表元数据list
+
+        :param request: Request instance for DescribeTableMetasWithoutColumn.
+        :type request: :class:`tencentcloud.wedata.v20210820.models.DescribeTableMetasWithoutColumnRequest`
+        :rtype: :class:`tencentcloud.wedata.v20210820.models.DescribeTableMetasWithoutColumnResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeTableMetasWithoutColumn", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeTableMetasWithoutColumnResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeTablePartitions(self, request):
         r"""查询表的分区详情信息
 

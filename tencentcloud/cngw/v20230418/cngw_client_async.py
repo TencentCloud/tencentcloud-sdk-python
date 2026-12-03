@@ -61,6 +61,24 @@ class CngwClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ApplyCloudNativeAPIGatewayLLMCache(
+            self,
+            request: models.ApplyCloudNativeAPIGatewayLLMCacheRequest,
+            opts: Dict = None,
+    ) -> models.ApplyCloudNativeAPIGatewayLLMCacheResponse:
+        """
+        创建 模型API 缓存策略
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ApplyCloudNativeAPIGatewayLLMCache"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ApplyCloudNativeAPIGatewayLLMCacheResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def BindCloudNativeAPIGatewaySecretKey(
             self,
             request: models.BindCloudNativeAPIGatewaySecretKeyRequest,
@@ -75,6 +93,26 @@ class CngwClient(AbstractClient):
         kwargs["action"] = "BindCloudNativeAPIGatewaySecretKey"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.BindCloudNativeAPIGatewaySecretKeyResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CheckCloudNativeAPIGatewayAIQuotaConflict(
+            self,
+            request: models.CheckCloudNativeAPIGatewayAIQuotaConflictRequest,
+            opts: Dict = None,
+    ) -> models.CheckCloudNativeAPIGatewayAIQuotaConflictResponse:
+        """
+        检查AI网关配额是否冲突
+
+        支持 ConsumerGroup。只检查同网关、同资源、同配额类型和同周期的规则是否已存在，停用规则也占用组合；Result=true 表示冲突，不检查上下级分配预算。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CheckCloudNativeAPIGatewayAIQuotaConflict"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CheckCloudNativeAPIGatewayAIQuotaConflictResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -151,6 +189,26 @@ class CngwClient(AbstractClient):
         kwargs["action"] = "CreateAIGWCustomGuardrailPolicy"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.CreateAIGWCustomGuardrailPolicyResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateCloudNativeAPIGatewayAIQuota(
+            self,
+            request: models.CreateCloudNativeAPIGatewayAIQuotaRequest,
+            opts: Dict = None,
+    ) -> models.CreateCloudNativeAPIGatewayAIQuotaResponse:
+        """
+        创建AI网关配额
+
+        支持消费者和消费者组配额。组配额要求网关版本不低于 3.9.8、组处于 active 且不是系统未分组节点；允许超过上下级预算建议保存。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateCloudNativeAPIGatewayAIQuota"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateCloudNativeAPIGatewayAIQuotaResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -357,6 +415,26 @@ class CngwClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeleteCloudNativeAPIGatewayAIQuota(
+            self,
+            request: models.DeleteCloudNativeAPIGatewayAIQuotaRequest,
+            opts: Dict = None,
+    ) -> models.DeleteCloudNativeAPIGatewayAIQuotaResponse:
+        """
+        删除AI网关配额
+
+        按规则 Id 删除 Consumer 或 ConsumerGroup 配额；组织失效后仍可删除其规则。成功无业务 Result 字段。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteCloudNativeAPIGatewayAIQuota"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteCloudNativeAPIGatewayAIQuotaResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DeleteCloudNativeAPIGatewayAIServiceSource(
             self,
             request: models.DeleteCloudNativeAPIGatewayAIServiceSourceRequest,
@@ -426,6 +504,24 @@ class CngwClient(AbstractClient):
         kwargs["action"] = "DeleteCloudNativeAPIGatewayIPRestriction"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DeleteCloudNativeAPIGatewayIPRestrictionResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteCloudNativeAPIGatewayLLMCache(
+            self,
+            request: models.DeleteCloudNativeAPIGatewayLLMCacheRequest,
+            opts: Dict = None,
+    ) -> models.DeleteCloudNativeAPIGatewayLLMCacheResponse:
+        """
+        删除模型API 缓存策略
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteCloudNativeAPIGatewayLLMCache"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteCloudNativeAPIGatewayLLMCacheResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -558,6 +654,42 @@ class CngwClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeAIGWConsumerGroupAIQuotaAllocation(
+            self,
+            request: models.DescribeAIGWConsumerGroupAIQuotaAllocationRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAIGWConsumerGroupAIQuotaAllocationResponse:
+        """
+        查询创建或修改消费者组配额时的配置参考。按同配额类型和同周期返回 AllocatedQuota 及可选 SuggestedQuotaLimit，不读取实际用量、不预占额度、不阻止保存。无有效配额祖先时省略 SuggestedQuotaLimit，表示无上级限额约束。要求网关不低于 3.9.8、目标组 active 且非系统未分组节点。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAIGWConsumerGroupAIQuotaAllocation"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAIGWConsumerGroupAIQuotaAllocationResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeAIGWConsumerGroupAIQuotaList(
+            self,
+            request: models.DescribeAIGWConsumerGroupAIQuotaListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAIGWConsumerGroupAIQuotaListResponse:
+        """
+        按当前组与祖先或下级组与直属成员的关系查询实际配额规则、用量和告警。返回启用及停用规则，不为无规则资源补零，不返回 DefaultPolicy。先筛选再分页，告警统计覆盖完整关系范围。自定义和同步组织均按全部父边及全部成员归属确定范围，不按 IsPrimary 筛选，重复资源去重。网关版本不低于 3.9.8，失效组可读取规则。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAIGWConsumerGroupAIQuotaList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAIGWConsumerGroupAIQuotaListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeAIGWCustomGuardrailBindableResources(
             self,
             request: models.DescribeAIGWCustomGuardrailBindableResourcesRequest,
@@ -664,7 +796,7 @@ class CngwClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeAIGWLLMModelAPIIPRestrictionResponse:
         """
-        查询指定模型 API 的 IP 黑白名单配置。
+        查询指定模型 API 的 IP 黑白名单配置。已配置时返回启用状态、名单类型和地址列表。
         """
         
         kwargs = {}
@@ -805,6 +937,60 @@ class CngwClient(AbstractClient):
         kwargs["action"] = "DescribeCloudNativeAPIGatewayIPRestriction"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeCloudNativeAPIGatewayIPRestrictionResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCloudNativeAPIGatewayLLMCache(
+            self,
+            request: models.DescribeCloudNativeAPIGatewayLLMCacheRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCloudNativeAPIGatewayLLMCacheResponse:
+        """
+        查询 模型API 缓存策略
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCloudNativeAPIGatewayLLMCache"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCloudNativeAPIGatewayLLMCacheResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCloudNativeAPIGatewayLLMCacheList(
+            self,
+            request: models.DescribeCloudNativeAPIGatewayLLMCacheListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCloudNativeAPIGatewayLLMCacheListResponse:
+        """
+        分页查询模型API缓存策略列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCloudNativeAPIGatewayLLMCacheList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCloudNativeAPIGatewayLLMCacheListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCloudNativeAPIGatewayLLMCacheOverview(
+            self,
+            request: models.DescribeCloudNativeAPIGatewayLLMCacheOverviewRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCloudNativeAPIGatewayLLMCacheOverviewResponse:
+        """
+        查询模型API缓存策略配置汇总信息
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCloudNativeAPIGatewayLLMCacheOverview"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCloudNativeAPIGatewayLLMCacheOverviewResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -1240,13 +1426,33 @@ class CngwClient(AbstractClient):
             opts: Dict = None,
     ) -> models.ModifyAIGWLLMModelAPIIPRestrictionResponse:
         """
-        创建或整体覆盖指定模型 API 的 IP 黑白名单配置。PUT 覆盖语义（每次以请求值为最终态）。
+        为指定模型 API 启用、更新或关闭 IP 黑白名单。启用时须提供名单类型和 IP 地址列表。每次请求整体覆盖原配置。
         """
         
         kwargs = {}
         kwargs["action"] = "ModifyAIGWLLMModelAPIIPRestriction"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyAIGWLLMModelAPIIPRestrictionResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyCloudNativeAPIGatewayAIQuota(
+            self,
+            request: models.ModifyCloudNativeAPIGatewayAIQuotaRequest,
+            opts: Dict = None,
+    ) -> models.ModifyCloudNativeAPIGatewayAIQuotaResponse:
+        """
+        修改AI网关配额
+
+        根据规则 Id 修改，不能更换资源绑定。除 GatewayId、Id 外均可选；仅停用时可清理失效组规则。ConsumerGroup 只支持 Reject，修改规则不强校验上下级分配预算。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyCloudNativeAPIGatewayAIQuota"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyCloudNativeAPIGatewayAIQuotaResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

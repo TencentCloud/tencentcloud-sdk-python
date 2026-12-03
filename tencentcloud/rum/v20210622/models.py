@@ -28520,6 +28520,8 @@ class DescribeTDEMDialExecutionDetailResponse(AbstractModel):
         :type TargetIps: list of str
         :param _Probes: <p>每个目标的探测结果</p>
         :type Probes: list of DialProbe
+        :param _Os: <p>执行拨测的客户端操作系统，例如 Android、iOS 或 Mac OS X。</p>
+        :type Os: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -28538,6 +28540,7 @@ class DescribeTDEMDialExecutionDetailResponse(AbstractModel):
         self._Region = None
         self._TargetIps = None
         self._Probes = None
+        self._Os = None
         self._RequestId = None
 
     @property
@@ -28706,6 +28709,17 @@ class DescribeTDEMDialExecutionDetailResponse(AbstractModel):
         self._Probes = Probes
 
     @property
+    def Os(self):
+        r"""<p>执行拨测的客户端操作系统，例如 Android、iOS 或 Mac OS X。</p>
+        :rtype: str
+        """
+        return self._Os
+
+    @Os.setter
+    def Os(self, Os):
+        self._Os = Os
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -28738,6 +28752,7 @@ class DescribeTDEMDialExecutionDetailResponse(AbstractModel):
                 obj = DialProbe()
                 obj._deserialize(item)
                 self._Probes.append(obj)
+        self._Os = params.get("Os")
         self._RequestId = params.get("RequestId")
 
 
@@ -36610,6 +36625,8 @@ class DialExecution(AbstractModel):
         :type HasMTR: bool
         :param _SessionId: <p>所属用户会话 ID</p>
         :type SessionId: str
+        :param _Os: <p>执行拨测的客户端操作系统，例如 Android、iOS 或 Mac OS X。</p>
+        :type Os: str
         """
         self._TaskId = None
         self._TaskName = None
@@ -36628,6 +36645,7 @@ class DialExecution(AbstractModel):
         self._AvgDuration = None
         self._HasMTR = None
         self._SessionId = None
+        self._Os = None
 
     @property
     def TaskId(self):
@@ -36817,6 +36835,17 @@ class DialExecution(AbstractModel):
     def SessionId(self, SessionId):
         self._SessionId = SessionId
 
+    @property
+    def Os(self):
+        r"""<p>执行拨测的客户端操作系统，例如 Android、iOS 或 Mac OS X。</p>
+        :rtype: str
+        """
+        return self._Os
+
+    @Os.setter
+    def Os(self, Os):
+        self._Os = Os
+
 
     def _deserialize(self, params):
         self._TaskId = params.get("TaskId")
@@ -36841,6 +36870,7 @@ class DialExecution(AbstractModel):
         self._AvgDuration = params.get("AvgDuration")
         self._HasMTR = params.get("HasMTR")
         self._SessionId = params.get("SessionId")
+        self._Os = params.get("Os")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -36885,6 +36915,8 @@ class DialProbe(AbstractModel):
         :type Region: str
         :param _Operator: <p>目标 IP 所属运营商。与客户端运营商无关。无法解析时为未知。</p>
         :type Operator: str
+        :param _Status: <p>目标探测状态。例如，ok 表示探测成功。</p>
+        :type Status: str
         """
         self._TargetIp = None
         self._PingSuccess = None
@@ -36899,6 +36931,7 @@ class DialProbe(AbstractModel):
         self._SkipReason = None
         self._Region = None
         self._Operator = None
+        self._Status = None
 
     @property
     def TargetIp(self):
@@ -37044,6 +37077,17 @@ class DialProbe(AbstractModel):
     def Operator(self, Operator):
         self._Operator = Operator
 
+    @property
+    def Status(self):
+        r"""<p>目标探测状态。例如，ok 表示探测成功。</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
 
     def _deserialize(self, params):
         self._TargetIp = params.get("TargetIp")
@@ -37059,6 +37103,7 @@ class DialProbe(AbstractModel):
         self._SkipReason = params.get("SkipReason")
         self._Region = params.get("Region")
         self._Operator = params.get("Operator")
+        self._Status = params.get("Status")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

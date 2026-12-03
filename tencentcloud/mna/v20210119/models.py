@@ -630,7 +630,7 @@ class AddCustomerGatewayClusterRequest(AbstractModel):
         :type ClusterName: str
         :param _BigArea: <p>部署大区标识。最大 32 字符。例如 CN 表示中国大陆。</p>
         :type BigArea: str
-        :param _RegionId: <p>地域标识。最大 32 字符。例如 ap-guangzhou。</p>
+        :param _RegionId: <p>地域标识。最大 32 字符，例如 ap-guangzhou，具体取值可联系产品同学获取。</p>
         :type RegionId: str
         """
         self._ClusterName = None
@@ -661,7 +661,7 @@ class AddCustomerGatewayClusterRequest(AbstractModel):
 
     @property
     def RegionId(self):
-        r"""<p>地域标识。最大 32 字符。例如 ap-guangzhou。</p>
+        r"""<p>地域标识。最大 32 字符，例如 ap-guangzhou，具体取值可联系产品同学获取。</p>
         :rtype: str
         """
         return self._RegionId
@@ -735,32 +735,23 @@ class AddDeviceRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DeviceName: 新建设备的名称
+        :param _DeviceName: <p>新建设备的名称</p>
         :type DeviceName: str
-        :param _Remark: 新建设备的备注
+        :param _Remark: <p>新建设备的备注</p>
         :type Remark: str
-        :param _DataKey: 新建设备的base64密钥字符串，非必选，如果不填写则由系统自动生成
+        :param _DataKey: <p>新建设备的base64密钥字符串，非必选，如果不填写则由系统自动生成</p>
         :type DataKey: str
-        :param _Encrypted: 是否设置预置密钥。
-true：设置预置密钥；
-false：不设置预置密钥。
+        :param _Encrypted: <p>是否设置预置密钥。<br>true：设置预置密钥；<br>false：不设置预置密钥。</p>
         :type Encrypted: bool
-        :param _AccessScope: 接入环境。0：公有云网关；1：自有网关；2：公有云网关和自有网关。不填默认公有云网关。
-具体含义：
-公有云网关：即该设备只能接入公有云网关（就近接入）
-自有网关：即该设备只能接入已经注册上线的自有网关（就近接入或固定ip接入）
-公有云网关和自有网关：即该设备同时可以接入公有云网关和已经注册上线的自有网关（就近接入或固定ip接入）
+        :param _AccessScope: <p>接入环境。0：公有云网关；1：自有网关；2：公有云网关和自有网关。不填默认公有云网关。<br>具体含义：<br>公有云网关：即该设备只能接入公有云网关（就近接入）<br>自有网关：即该设备只能接入已经注册上线的自有网关（就近接入或固定ip接入）<br>公有云网关和自有网关：即该设备同时可以接入公有云网关和已经注册上线的自有网关（就近接入或固定ip接入）</p>
         :type AccessScope: int
-        :param _LicensePayMode: license付费方式： 
-0，月度授权 
-1，永久授权 
-若不传则默认为月度授权，永久授权设备需要调用OrderPerLicense接口支付授权费，否则设备无法使用
+        :param _LicensePayMode: <p>license付费方式：<br>0，月度授权<br>1，永久授权<br>若不传则默认为月度授权，永久授权设备需要调用OrderPerLicense接口支付授权费，否则设备无法使用</p>
         :type LicensePayMode: int
-        :param _GroupName: 设备分组名称，非必选，预留参数，需要分组时传入GroupId
+        :param _GroupName: <p>设备分组名称，非必选，预留参数，需要分组时传入GroupId</p>
         :type GroupName: str
-        :param _GroupId: 设备分组ID，非必选，如果不填写则默认设备无分组
+        :param _GroupId: <p>设备分组ID，非必选，如果不填写则默认设备无分组</p>
         :type GroupId: str
-        :param _FlowTrunc: 设备无流量包处理方式，0: 按量付费，1: 截断加速
+        :param _FlowTrunc: <p>设备无流量包处理方式，0: 按量付费，1: 截断加速</p>
         :type FlowTrunc: int
         """
         self._DeviceName = None
@@ -775,7 +766,7 @@ false：不设置预置密钥。
 
     @property
     def DeviceName(self):
-        r"""新建设备的名称
+        r"""<p>新建设备的名称</p>
         :rtype: str
         """
         return self._DeviceName
@@ -786,7 +777,7 @@ false：不设置预置密钥。
 
     @property
     def Remark(self):
-        r"""新建设备的备注
+        r"""<p>新建设备的备注</p>
         :rtype: str
         """
         return self._Remark
@@ -797,7 +788,7 @@ false：不设置预置密钥。
 
     @property
     def DataKey(self):
-        r"""新建设备的base64密钥字符串，非必选，如果不填写则由系统自动生成
+        r"""<p>新建设备的base64密钥字符串，非必选，如果不填写则由系统自动生成</p>
         :rtype: str
         """
         return self._DataKey
@@ -808,9 +799,7 @@ false：不设置预置密钥。
 
     @property
     def Encrypted(self):
-        r"""是否设置预置密钥。
-true：设置预置密钥；
-false：不设置预置密钥。
+        r"""<p>是否设置预置密钥。<br>true：设置预置密钥；<br>false：不设置预置密钥。</p>
         :rtype: bool
         """
         return self._Encrypted
@@ -821,11 +810,7 @@ false：不设置预置密钥。
 
     @property
     def AccessScope(self):
-        r"""接入环境。0：公有云网关；1：自有网关；2：公有云网关和自有网关。不填默认公有云网关。
-具体含义：
-公有云网关：即该设备只能接入公有云网关（就近接入）
-自有网关：即该设备只能接入已经注册上线的自有网关（就近接入或固定ip接入）
-公有云网关和自有网关：即该设备同时可以接入公有云网关和已经注册上线的自有网关（就近接入或固定ip接入）
+        r"""<p>接入环境。0：公有云网关；1：自有网关；2：公有云网关和自有网关。不填默认公有云网关。<br>具体含义：<br>公有云网关：即该设备只能接入公有云网关（就近接入）<br>自有网关：即该设备只能接入已经注册上线的自有网关（就近接入或固定ip接入）<br>公有云网关和自有网关：即该设备同时可以接入公有云网关和已经注册上线的自有网关（就近接入或固定ip接入）</p>
         :rtype: int
         """
         return self._AccessScope
@@ -836,10 +821,7 @@ false：不设置预置密钥。
 
     @property
     def LicensePayMode(self):
-        r"""license付费方式： 
-0，月度授权 
-1，永久授权 
-若不传则默认为月度授权，永久授权设备需要调用OrderPerLicense接口支付授权费，否则设备无法使用
+        r"""<p>license付费方式：<br>0，月度授权<br>1，永久授权<br>若不传则默认为月度授权，永久授权设备需要调用OrderPerLicense接口支付授权费，否则设备无法使用</p>
         :rtype: int
         """
         return self._LicensePayMode
@@ -850,7 +832,7 @@ false：不设置预置密钥。
 
     @property
     def GroupName(self):
-        r"""设备分组名称，非必选，预留参数，需要分组时传入GroupId
+        r"""<p>设备分组名称，非必选，预留参数，需要分组时传入GroupId</p>
         :rtype: str
         """
         return self._GroupName
@@ -861,7 +843,7 @@ false：不设置预置密钥。
 
     @property
     def GroupId(self):
-        r"""设备分组ID，非必选，如果不填写则默认设备无分组
+        r"""<p>设备分组ID，非必选，如果不填写则默认设备无分组</p>
         :rtype: str
         """
         return self._GroupId
@@ -872,7 +854,7 @@ false：不设置预置密钥。
 
     @property
     def FlowTrunc(self):
-        r"""设备无流量包处理方式，0: 按量付费，1: 截断加速
+        r"""<p>设备无流量包处理方式，0: 按量付费，1: 截断加速</p>
         :rtype: int
         """
         return self._FlowTrunc
@@ -909,11 +891,11 @@ class AddDeviceResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DataKey: 经过加密算法加密后的base64格式密钥
+        :param _DataKey: <p>经过加密算法加密后的base64格式密钥</p>
         :type DataKey: str
-        :param _DeviceId: 设备ID
+        :param _DeviceId: <p>设备ID</p>
         :type DeviceId: str
-        :param _Signature: 签名字符串
+        :param _Signature: <p>签名字符串</p>
         :type Signature: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -925,7 +907,7 @@ class AddDeviceResponse(AbstractModel):
 
     @property
     def DataKey(self):
-        r"""经过加密算法加密后的base64格式密钥
+        r"""<p>经过加密算法加密后的base64格式密钥</p>
         :rtype: str
         """
         return self._DataKey
@@ -936,7 +918,7 @@ class AddDeviceResponse(AbstractModel):
 
     @property
     def DeviceId(self):
-        r"""设备ID
+        r"""<p>设备ID</p>
         :rtype: str
         """
         return self._DeviceId
@@ -947,7 +929,7 @@ class AddDeviceResponse(AbstractModel):
 
     @property
     def Signature(self):
-        r"""签名字符串
+        r"""<p>签名字符串</p>
         :rtype: str
         """
         return self._Signature
@@ -1349,15 +1331,15 @@ class AddL3ConnRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Cidr1: 设置互通网段CIDR1，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255
+        :param _Cidr1: <p>设置互通网段CIDR1，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255</p>
         :type Cidr1: str
-        :param _Cidr2: 设置互通网段CIDR2，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255
+        :param _Cidr2: <p>设置互通网段CIDR2，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255</p>
         :type Cidr2: str
-        :param _DeviceId1: CIDR1对应的设备ID
+        :param _DeviceId1: <p>CIDR1对应的设备ID</p>
         :type DeviceId1: str
-        :param _DeviceId2: CIDR2对应的设备ID
+        :param _DeviceId2: <p>CIDR2对应的设备ID</p>
         :type DeviceId2: str
-        :param _Description: 规则描述
+        :param _Description: <p>规则描述</p>
         :type Description: str
         """
         self._Cidr1 = None
@@ -1368,7 +1350,7 @@ class AddL3ConnRequest(AbstractModel):
 
     @property
     def Cidr1(self):
-        r"""设置互通网段CIDR1，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255
+        r"""<p>设置互通网段CIDR1，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255</p>
         :rtype: str
         """
         return self._Cidr1
@@ -1379,7 +1361,7 @@ class AddL3ConnRequest(AbstractModel):
 
     @property
     def Cidr2(self):
-        r"""设置互通网段CIDR2，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255
+        r"""<p>设置互通网段CIDR2，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255</p>
         :rtype: str
         """
         return self._Cidr2
@@ -1390,7 +1372,7 @@ class AddL3ConnRequest(AbstractModel):
 
     @property
     def DeviceId1(self):
-        r"""CIDR1对应的设备ID
+        r"""<p>CIDR1对应的设备ID</p>
         :rtype: str
         """
         return self._DeviceId1
@@ -1401,7 +1383,7 @@ class AddL3ConnRequest(AbstractModel):
 
     @property
     def DeviceId2(self):
-        r"""CIDR2对应的设备ID
+        r"""<p>CIDR2对应的设备ID</p>
         :rtype: str
         """
         return self._DeviceId2
@@ -1412,7 +1394,7 @@ class AddL3ConnRequest(AbstractModel):
 
     @property
     def Description(self):
-        r"""规则描述
+        r"""<p>规则描述</p>
         :rtype: str
         """
         return self._Description
@@ -1445,7 +1427,7 @@ class AddL3ConnResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _L3ConnId: 互通规则ID
+        :param _L3ConnId: <p>互通规则ID</p>
         :type L3ConnId: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -1455,7 +1437,7 @@ class AddL3ConnResponse(AbstractModel):
 
     @property
     def L3ConnId(self):
-        r"""互通规则ID
+        r"""<p>互通规则ID</p>
         :rtype: str
         """
         return self._L3ConnId
@@ -2130,18 +2112,18 @@ class DestIpInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Time: 时间：s
+        :param _Time: <p>时间：s</p>
         :type Time: str
-        :param _GatewayIp: 网关IP
+        :param _GatewayIp: <p>网关IP</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type GatewayIp: str
-        :param _GatewaySite: 网关地址
+        :param _GatewaySite: <p>网关地址</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type GatewaySite: str
-        :param _IpCount: 目标IP数量
+        :param _IpCount: <p>目标IP数量</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type IpCount: int
-        :param _IpList: 目标IP列表
+        :param _IpList: <p>目标IP列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type IpList: list of str
         """
@@ -2153,7 +2135,7 @@ class DestIpInfo(AbstractModel):
 
     @property
     def Time(self):
-        r"""时间：s
+        r"""<p>时间：s</p>
         :rtype: str
         """
         return self._Time
@@ -2164,7 +2146,7 @@ class DestIpInfo(AbstractModel):
 
     @property
     def GatewayIp(self):
-        r"""网关IP
+        r"""<p>网关IP</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -2176,7 +2158,7 @@ class DestIpInfo(AbstractModel):
 
     @property
     def GatewaySite(self):
-        r"""网关地址
+        r"""<p>网关地址</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -2188,7 +2170,7 @@ class DestIpInfo(AbstractModel):
 
     @property
     def IpCount(self):
-        r"""目标IP数量
+        r"""<p>目标IP数量</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -2200,7 +2182,7 @@ class DestIpInfo(AbstractModel):
 
     @property
     def IpList(self):
-        r"""目标IP列表
+        r"""<p>目标IP列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of str
         """
@@ -2495,15 +2477,15 @@ class DeviceDetails(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DeviceBaseInfo: 设备基本信息
+        :param _DeviceBaseInfo: <p>设备基本信息</p>
         :type DeviceBaseInfo: :class:`tencentcloud.mna.v20210119.models.DeviceBaseInfo`
-        :param _DeviceNetInfo: 设备网络信息
+        :param _DeviceNetInfo: <p>设备网络信息</p>
         :type DeviceNetInfo: list of DeviceNetInfo
-        :param _GatewaySite: 聚合服务器地址
+        :param _GatewaySite: <p>聚合服务器地址</p>
         :type GatewaySite: str
-        :param _BusinessDownRate: 业务下行速率
+        :param _BusinessDownRate: <p>业务下行速率</p><p>单位：bps</p>
         :type BusinessDownRate: float
-        :param _BusinessUpRate: 业务上行速率
+        :param _BusinessUpRate: <p>业务上行速率</p><p>单位：bps</p>
         :type BusinessUpRate: float
         """
         self._DeviceBaseInfo = None
@@ -2514,7 +2496,7 @@ class DeviceDetails(AbstractModel):
 
     @property
     def DeviceBaseInfo(self):
-        r"""设备基本信息
+        r"""<p>设备基本信息</p>
         :rtype: :class:`tencentcloud.mna.v20210119.models.DeviceBaseInfo`
         """
         return self._DeviceBaseInfo
@@ -2525,7 +2507,7 @@ class DeviceDetails(AbstractModel):
 
     @property
     def DeviceNetInfo(self):
-        r"""设备网络信息
+        r"""<p>设备网络信息</p>
         :rtype: list of DeviceNetInfo
         """
         return self._DeviceNetInfo
@@ -2536,7 +2518,7 @@ class DeviceDetails(AbstractModel):
 
     @property
     def GatewaySite(self):
-        r"""聚合服务器地址
+        r"""<p>聚合服务器地址</p>
         :rtype: str
         """
         return self._GatewaySite
@@ -2547,7 +2529,7 @@ class DeviceDetails(AbstractModel):
 
     @property
     def BusinessDownRate(self):
-        r"""业务下行速率
+        r"""<p>业务下行速率</p><p>单位：bps</p>
         :rtype: float
         """
         return self._BusinessDownRate
@@ -2558,7 +2540,7 @@ class DeviceDetails(AbstractModel):
 
     @property
     def BusinessUpRate(self):
-        r"""业务上行速率
+        r"""<p>业务上行速率</p><p>单位：bps</p>
         :rtype: float
         """
         return self._BusinessUpRate
@@ -2598,47 +2580,33 @@ class DeviceNetInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Type: 网络类型：
-0:数据
-1:Wi-Fi
-2:有线
+        :param _Type: <p>网络类型：<br>0:数据<br>1:Wi-Fi<br>2:有线</p>
         :type Type: int
-        :param _DataEnable: 启用/禁用
+        :param _DataEnable: <p>启用/禁用</p>
         :type DataEnable: bool
-        :param _UploadLimit: 上行限速
+        :param _UploadLimit: <p>上行限速，单位bps</p>
         :type UploadLimit: str
-        :param _DownloadLimit: 下行限速
+        :param _DownloadLimit: <p>下行限速，单位bps</p>
         :type DownloadLimit: str
-        :param _DataRx: 接收实时速率
+        :param _DataRx: <p>接收实时速率</p><p>单位：bps</p>
         :type DataRx: int
-        :param _DataTx: 发送实时速率
+        :param _DataTx: <p>发送实时速率</p><p>单位：bps</p>
         :type DataTx: int
-        :param _Vendor: 运营商类型：
-1: 中国移动；
-2: 中国电信; 
-3: 中国联通
+        :param _Vendor: <p>运营商类型：<br>1: 中国移动；<br>2: 中国电信;<br>3: 中国联通</p>
         :type Vendor: int
-        :param _State: 连接状态：
-0:无连接
-1:连接中
-2:已连接
+        :param _State: <p>连接状态：<br>0:无连接<br>1:连接中<br>2:已连接</p>
         :type State: int
-        :param _PublicIp: 公网IP
+        :param _PublicIp: <p>公网IP</p>
         :type PublicIp: str
-        :param _SignalStrength: 信号强度/单位：dbm
+        :param _SignalStrength: <p>信号强度/单位：dbm</p>
         :type SignalStrength: int
-        :param _Rat: 数据网络类型：
--1 ：无效值   
-2：2G 
-3：3G 
-4：4G 
-5：5G
+        :param _Rat: <p>数据网络类型：<br>-1 ：无效值<br>2：2G<br>3：3G<br>4：4G<br>5：5G</p>
         :type Rat: int
-        :param _NetInfoName: 网卡名
+        :param _NetInfoName: <p>网卡名</p>
         :type NetInfoName: str
-        :param _DownRate: 下行实时速率（浮点数类型代替上一版本DataRx的整型）
+        :param _DownRate: <p>下行实时速率（浮点数类型代替上一版本DataRx的整型）</p><p>单位：bps</p>
         :type DownRate: float
-        :param _UpRate: 上行实时速率（浮点数类型代替上一版本TxRate的整型）
+        :param _UpRate: <p>上行实时速率（浮点数类型代替上一版本TxRate的整型）</p><p>单位：bps</p>
         :type UpRate: float
         """
         self._Type = None
@@ -2658,10 +2626,7 @@ class DeviceNetInfo(AbstractModel):
 
     @property
     def Type(self):
-        r"""网络类型：
-0:数据
-1:Wi-Fi
-2:有线
+        r"""<p>网络类型：<br>0:数据<br>1:Wi-Fi<br>2:有线</p>
         :rtype: int
         """
         return self._Type
@@ -2672,7 +2637,7 @@ class DeviceNetInfo(AbstractModel):
 
     @property
     def DataEnable(self):
-        r"""启用/禁用
+        r"""<p>启用/禁用</p>
         :rtype: bool
         """
         return self._DataEnable
@@ -2683,7 +2648,7 @@ class DeviceNetInfo(AbstractModel):
 
     @property
     def UploadLimit(self):
-        r"""上行限速
+        r"""<p>上行限速，单位bps</p>
         :rtype: str
         """
         return self._UploadLimit
@@ -2694,7 +2659,7 @@ class DeviceNetInfo(AbstractModel):
 
     @property
     def DownloadLimit(self):
-        r"""下行限速
+        r"""<p>下行限速，单位bps</p>
         :rtype: str
         """
         return self._DownloadLimit
@@ -2705,7 +2670,7 @@ class DeviceNetInfo(AbstractModel):
 
     @property
     def DataRx(self):
-        r"""接收实时速率
+        r"""<p>接收实时速率</p><p>单位：bps</p>
         :rtype: int
         """
         return self._DataRx
@@ -2716,7 +2681,7 @@ class DeviceNetInfo(AbstractModel):
 
     @property
     def DataTx(self):
-        r"""发送实时速率
+        r"""<p>发送实时速率</p><p>单位：bps</p>
         :rtype: int
         """
         return self._DataTx
@@ -2727,10 +2692,7 @@ class DeviceNetInfo(AbstractModel):
 
     @property
     def Vendor(self):
-        r"""运营商类型：
-1: 中国移动；
-2: 中国电信; 
-3: 中国联通
+        r"""<p>运营商类型：<br>1: 中国移动；<br>2: 中国电信;<br>3: 中国联通</p>
         :rtype: int
         """
         return self._Vendor
@@ -2741,10 +2703,7 @@ class DeviceNetInfo(AbstractModel):
 
     @property
     def State(self):
-        r"""连接状态：
-0:无连接
-1:连接中
-2:已连接
+        r"""<p>连接状态：<br>0:无连接<br>1:连接中<br>2:已连接</p>
         :rtype: int
         """
         return self._State
@@ -2755,7 +2714,7 @@ class DeviceNetInfo(AbstractModel):
 
     @property
     def PublicIp(self):
-        r"""公网IP
+        r"""<p>公网IP</p>
         :rtype: str
         """
         return self._PublicIp
@@ -2766,7 +2725,7 @@ class DeviceNetInfo(AbstractModel):
 
     @property
     def SignalStrength(self):
-        r"""信号强度/单位：dbm
+        r"""<p>信号强度/单位：dbm</p>
         :rtype: int
         """
         return self._SignalStrength
@@ -2777,12 +2736,7 @@ class DeviceNetInfo(AbstractModel):
 
     @property
     def Rat(self):
-        r"""数据网络类型：
--1 ：无效值   
-2：2G 
-3：3G 
-4：4G 
-5：5G
+        r"""<p>数据网络类型：<br>-1 ：无效值<br>2：2G<br>3：3G<br>4：4G<br>5：5G</p>
         :rtype: int
         """
         return self._Rat
@@ -2793,7 +2747,7 @@ class DeviceNetInfo(AbstractModel):
 
     @property
     def NetInfoName(self):
-        r"""网卡名
+        r"""<p>网卡名</p>
         :rtype: str
         """
         return self._NetInfoName
@@ -2804,7 +2758,7 @@ class DeviceNetInfo(AbstractModel):
 
     @property
     def DownRate(self):
-        r"""下行实时速率（浮点数类型代替上一版本DataRx的整型）
+        r"""<p>下行实时速率（浮点数类型代替上一版本DataRx的整型）</p><p>单位：bps</p>
         :rtype: float
         """
         return self._DownRate
@@ -2815,7 +2769,7 @@ class DeviceNetInfo(AbstractModel):
 
     @property
     def UpRate(self):
-        r"""上行实时速率（浮点数类型代替上一版本TxRate的整型）
+        r"""<p>上行实时速率（浮点数类型代替上一版本TxRate的整型）</p><p>单位：bps</p>
         :rtype: float
         """
         return self._UpRate
@@ -6057,17 +6011,13 @@ class GetGroupDetailRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _GroupId: 分组ID
+        :param _GroupId: <p>分组ID</p>
         :type GroupId: str
-        :param _PageSize: 每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备	
-示例值：1
-
+        :param _PageSize: <p>每页显示记录数。PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
         :type PageSize: int
-        :param _PageNumber: 每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备	
-示例值：10
-
+        :param _PageNumber: <p>页码。PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
         :type PageNumber: int
-        :param _KeyWord: 搜索关键字
+        :param _KeyWord: <p>搜索关键字</p>
         :type KeyWord: str
         """
         self._GroupId = None
@@ -6077,7 +6027,7 @@ class GetGroupDetailRequest(AbstractModel):
 
     @property
     def GroupId(self):
-        r"""分组ID
+        r"""<p>分组ID</p>
         :rtype: str
         """
         return self._GroupId
@@ -6088,9 +6038,7 @@ class GetGroupDetailRequest(AbstractModel):
 
     @property
     def PageSize(self):
-        r"""每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备	
-示例值：1
-
+        r"""<p>每页显示记录数。PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
         :rtype: int
         """
         return self._PageSize
@@ -6101,9 +6049,7 @@ class GetGroupDetailRequest(AbstractModel):
 
     @property
     def PageNumber(self):
-        r"""每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备	
-示例值：10
-
+        r"""<p>页码。PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
         :rtype: int
         """
         return self._PageNumber
@@ -6114,7 +6060,7 @@ class GetGroupDetailRequest(AbstractModel):
 
     @property
     def KeyWord(self):
-        r"""搜索关键字
+        r"""<p>搜索关键字</p>
         :rtype: str
         """
         return self._KeyWord
@@ -6146,13 +6092,13 @@ class GetGroupDetailResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _GroupInfo: 分组基本信息
+        :param _GroupInfo: <p>分组基本信息</p>
         :type GroupInfo: :class:`tencentcloud.mna.v20210119.models.GroupInfo`
-        :param _DeviceInfos: 分组中设备列表
+        :param _DeviceInfos: <p>分组中设备列表</p>
         :type DeviceInfos: list of DeviceBaseInfo
-        :param _Length: 设备总记录条数
+        :param _Length: <p>设备总记录条数</p>
         :type Length: int
-        :param _TotalPage: 总页数
+        :param _TotalPage: <p>总页数</p>
         :type TotalPage: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -6165,7 +6111,7 @@ class GetGroupDetailResponse(AbstractModel):
 
     @property
     def GroupInfo(self):
-        r"""分组基本信息
+        r"""<p>分组基本信息</p>
         :rtype: :class:`tencentcloud.mna.v20210119.models.GroupInfo`
         """
         return self._GroupInfo
@@ -6176,7 +6122,7 @@ class GetGroupDetailResponse(AbstractModel):
 
     @property
     def DeviceInfos(self):
-        r"""分组中设备列表
+        r"""<p>分组中设备列表</p>
         :rtype: list of DeviceBaseInfo
         """
         return self._DeviceInfos
@@ -6187,7 +6133,7 @@ class GetGroupDetailResponse(AbstractModel):
 
     @property
     def Length(self):
-        r"""设备总记录条数
+        r"""<p>设备总记录条数</p>
         :rtype: int
         """
         return self._Length
@@ -6198,7 +6144,7 @@ class GetGroupDetailResponse(AbstractModel):
 
     @property
     def TotalPage(self):
-        r"""总页数
+        r"""<p>总页数</p>
         :rtype: int
         """
         return self._TotalPage
@@ -6389,9 +6335,9 @@ class GetHardwareInfoRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Vendor: 厂商名称
+        :param _Vendor: <p>厂商名称</p>
         :type Vendor: str
-        :param _SN: 设备SN序列号
+        :param _SN: <p>设备SN序列号</p>
         :type SN: str
         """
         self._Vendor = None
@@ -6399,7 +6345,7 @@ class GetHardwareInfoRequest(AbstractModel):
 
     @property
     def Vendor(self):
-        r"""厂商名称
+        r"""<p>厂商名称</p>
         :rtype: str
         """
         return self._Vendor
@@ -6410,7 +6356,7 @@ class GetHardwareInfoRequest(AbstractModel):
 
     @property
     def SN(self):
-        r"""设备SN序列号
+        r"""<p>设备SN序列号</p>
         :rtype: str
         """
         return self._SN
@@ -6440,16 +6386,13 @@ class GetHardwareInfoResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _LicensePayMode: license授权有效期 
-0：月度授权 
-1：永久授权 
--1：未知
+        :param _LicensePayMode: <p>license授权有效期<br>0：月度授权<br>1：永久授权<br>-1：未知</p>
         :type LicensePayMode: int
-        :param _Payer: 付费方 0：客户付费 1：厂商付费
+        :param _Payer: <p>付费方 0：客户付费 1：厂商付费</p>
         :type Payer: int
-        :param _SN: 硬件序列号
+        :param _SN: <p>硬件序列号</p>
         :type SN: str
-        :param _Vendor: 厂商名称
+        :param _Vendor: <p>厂商名称</p>
         :type Vendor: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -6462,10 +6405,7 @@ class GetHardwareInfoResponse(AbstractModel):
 
     @property
     def LicensePayMode(self):
-        r"""license授权有效期 
-0：月度授权 
-1：永久授权 
--1：未知
+        r"""<p>license授权有效期<br>0：月度授权<br>1：永久授权<br>-1：未知</p>
         :rtype: int
         """
         return self._LicensePayMode
@@ -6476,7 +6416,7 @@ class GetHardwareInfoResponse(AbstractModel):
 
     @property
     def Payer(self):
-        r"""付费方 0：客户付费 1：厂商付费
+        r"""<p>付费方 0：客户付费 1：厂商付费</p>
         :rtype: int
         """
         return self._Payer
@@ -6487,7 +6427,7 @@ class GetHardwareInfoResponse(AbstractModel):
 
     @property
     def SN(self):
-        r"""硬件序列号
+        r"""<p>硬件序列号</p>
         :rtype: str
         """
         return self._SN
@@ -6498,7 +6438,7 @@ class GetHardwareInfoResponse(AbstractModel):
 
     @property
     def Vendor(self):
-        r"""厂商名称
+        r"""<p>厂商名称</p>
         :rtype: str
         """
         return self._Vendor
@@ -6678,11 +6618,11 @@ class GetL3ConnListRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PageSize: 每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备
+        :param _PageSize: <p>每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
         :type PageSize: int
-        :param _PageNumber: 当前查看页码，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备
+        :param _PageNumber: <p>当前查看页码，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
         :type PageNumber: int
-        :param _DeviceId: 搜索分组的DeviceId，为空时匹配所有分组
+        :param _DeviceId: <p>搜索分组的DeviceId，为空时匹配所有分组</p>
         :type DeviceId: str
         """
         self._PageSize = None
@@ -6691,7 +6631,7 @@ class GetL3ConnListRequest(AbstractModel):
 
     @property
     def PageSize(self):
-        r"""每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备
+        r"""<p>每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
         :rtype: int
         """
         return self._PageSize
@@ -6702,7 +6642,7 @@ class GetL3ConnListRequest(AbstractModel):
 
     @property
     def PageNumber(self):
-        r"""当前查看页码，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备
+        r"""<p>当前查看页码，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
         :rtype: int
         """
         return self._PageNumber
@@ -6713,7 +6653,7 @@ class GetL3ConnListRequest(AbstractModel):
 
     @property
     def DeviceId(self):
-        r"""搜索分组的DeviceId，为空时匹配所有分组
+        r"""<p>搜索分组的DeviceId，为空时匹配所有分组</p>
         :rtype: str
         """
         return self._DeviceId
@@ -6744,11 +6684,11 @@ class GetL3ConnListResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _L3ConnList: 互通规则列表
+        :param _L3ConnList: <p>互通规则列表</p>
         :type L3ConnList: list of L3ConnInfo
-        :param _Length: 设备总记录条数
+        :param _Length: <p>互通规则总条数</p>
         :type Length: int
-        :param _TotalPage: 总页数
+        :param _TotalPage: <p>总页数</p>
         :type TotalPage: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -6760,7 +6700,7 @@ class GetL3ConnListResponse(AbstractModel):
 
     @property
     def L3ConnList(self):
-        r"""互通规则列表
+        r"""<p>互通规则列表</p>
         :rtype: list of L3ConnInfo
         """
         return self._L3ConnList
@@ -6771,7 +6711,7 @@ class GetL3ConnListResponse(AbstractModel):
 
     @property
     def Length(self):
-        r"""设备总记录条数
+        r"""<p>互通规则总条数</p>
         :rtype: int
         """
         return self._Length
@@ -6782,7 +6722,7 @@ class GetL3ConnListResponse(AbstractModel):
 
     @property
     def TotalPage(self):
-        r"""总页数
+        r"""<p>总页数</p>
         :rtype: int
         """
         return self._TotalPage
@@ -6822,13 +6762,13 @@ class GetMonitorDataByNameRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DeviceName: 设备名称
+        :param _DeviceName: <p>设备名称</p>
         :type DeviceName: str
-        :param _BeginTime: 开始时间
+        :param _BeginTime: <p>开始时间</p>
         :type BeginTime: int
-        :param _EndTime: 结束时间
+        :param _EndTime: <p>结束时间</p>
         :type EndTime: int
-        :param _GatewayType: 网关类型。0：公有云网关；1：自有网关。不传默认为0。
+        :param _GatewayType: <p>网关类型。0：公有云网关；1：自有网关。不传默认为0。</p>
         :type GatewayType: int
         """
         self._DeviceName = None
@@ -6838,7 +6778,7 @@ class GetMonitorDataByNameRequest(AbstractModel):
 
     @property
     def DeviceName(self):
-        r"""设备名称
+        r"""<p>设备名称</p>
         :rtype: str
         """
         return self._DeviceName
@@ -6849,7 +6789,7 @@ class GetMonitorDataByNameRequest(AbstractModel):
 
     @property
     def BeginTime(self):
-        r"""开始时间
+        r"""<p>开始时间</p>
         :rtype: int
         """
         return self._BeginTime
@@ -6860,7 +6800,7 @@ class GetMonitorDataByNameRequest(AbstractModel):
 
     @property
     def EndTime(self):
-        r"""结束时间
+        r"""<p>结束时间</p>
         :rtype: int
         """
         return self._EndTime
@@ -6871,7 +6811,7 @@ class GetMonitorDataByNameRequest(AbstractModel):
 
     @property
     def GatewayType(self):
-        r"""网关类型。0：公有云网关；1：自有网关。不传默认为0。
+        r"""<p>网关类型。0：公有云网关；1：自有网关。不传默认为0。</p>
         :rtype: int
         """
         return self._GatewayType
@@ -6903,7 +6843,7 @@ class GetMonitorDataByNameResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FilePath: 文件下载链接
+        :param _FilePath: <p>文件下载链接</p>
         :type FilePath: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -6913,7 +6853,7 @@ class GetMonitorDataByNameResponse(AbstractModel):
 
     @property
     def FilePath(self):
-        r"""文件下载链接
+        r"""<p>文件下载链接</p>
         :rtype: str
         """
         return self._FilePath
@@ -6948,9 +6888,9 @@ class GetMultiFlowStatisticRequest(AbstractModel):
         r"""
         :param _DeviceIds: <p>设备id列表，单次最多请求10个设备</p>
         :type DeviceIds: list of str
-        :param _BeginTime: <p>1659514436</p>
+        :param _BeginTime: <p>开始时间</p>
         :type BeginTime: int
-        :param _EndTime: <p>1659515000</p>
+        :param _EndTime: <p>结束时间</p>
         :type EndTime: int
         :param _Type: <p>统计流量类型（1：上行流量，2：下行流量， 3: 上下行总和）</p>
         :type Type: int
@@ -6982,7 +6922,7 @@ class GetMultiFlowStatisticRequest(AbstractModel):
 
     @property
     def BeginTime(self):
-        r"""<p>1659514436</p>
+        r"""<p>开始时间</p>
         :rtype: int
         """
         return self._BeginTime
@@ -6993,7 +6933,7 @@ class GetMultiFlowStatisticRequest(AbstractModel):
 
     @property
     def EndTime(self):
-        r"""<p>1659515000</p>
+        r"""<p>结束时间</p>
         :rtype: int
         """
         return self._EndTime
@@ -7708,7 +7648,7 @@ class GetStatisticDataRequest(AbstractModel):
         :type GatewayType: int
         :param _DeviceList: <p>设备ID列表，最多10个设备，下载多个设备流量和时使用，此时DeviceId可传&quot;-1&quot;</p>
         :type DeviceList: list of str
-        :param _GroupId: <p>设备分组ID，若不指定分组则不传，按分组下载数据时使用</p>
+        :param _GroupId: <p>设备分组ID，可通过查询分组列表接口获取或在控制台分组页查看。若不指定分组则不传，按分组下载数据时使用</p>
         :type GroupId: str
         """
         self._DeviceId = None
@@ -7799,7 +7739,7 @@ class GetStatisticDataRequest(AbstractModel):
 
     @property
     def GroupId(self):
-        r"""<p>设备分组ID，若不指定分组则不传，按分组下载数据时使用</p>
+        r"""<p>设备分组ID，可通过查询分组列表接口获取或在控制台分组页查看。若不指定分组则不传，按分组下载数据时使用</p>
         :rtype: str
         """
         return self._GroupId
@@ -9185,33 +9125,19 @@ class OrderFlowPackageRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PackageType: 流量包规格类型。可取值如下：
-DEVICE_1_FLOW_20G、DEVICE_2_FLOW_50G、
-DEVICE_3_FLOW_100G、
-DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。
-档位也影响流量包可绑定的设备数量上限：
-20G：最多绑定1个设备
-50G：最多绑定2个设备
-100G：最多绑定3个设备
-500G：最多绑定5个设备
+        :param _PackageType: <p>流量包规格类型。可取值如下：<br>DEVICE_1_FLOW_20G、DEVICE_2_FLOW_50G、<br>DEVICE_3_FLOW_100G、<br>DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。<br>档位也影响流量包可绑定的设备数量上限：<br>20G：最多绑定1个设备<br>50G：最多绑定2个设备<br>100G：最多绑定3个设备<br>500G：最多绑定5个设备</p>
         :type PackageType: str
-        :param _DeviceList: 流量包绑定的设备ID列表。捆绑设备个数上限取决于包的规格档位：
-20G：最多绑定1个设备
-50G：最多绑定2个设备
-100G：最多绑定3个设备
-500G：最多绑定5个设备
+        :param _DeviceList: <p>流量包绑定的设备ID列表。捆绑设备个数上限取决于包的规格档位：<br>20G：最多绑定1个设备<br>50G：最多绑定2个设备<br>100G：最多绑定3个设备<br>500G：最多绑定5个设备</p>
         :type DeviceList: list of str
-        :param _AutoRenewFlag: 是否自动续费，该选项和流量截断冲突，只能开启一个
+        :param _AutoRenewFlag: <p>是否自动续费，该选项和流量截断冲突，只能开启一个</p>
         :type AutoRenewFlag: bool
-        :param _PackageRegion: 区域标识，0：中国境内，1：中国境外
+        :param _PackageRegion: <p>区域标识，0：中国境内，1：中国境外</p>
         :type PackageRegion: int
-        :param _FlowTruncFlag: 是否开启流量截断功能，该选项和自动续费冲突
+        :param _FlowTruncFlag: <p>是否开启流量截断功能，该选项和自动续费冲突</p>
         :type FlowTruncFlag: bool
-        :param _AutoVoucher: 是否自动选择代金券，默认false。
-有多张券时的选择策略：按照可支付订单全部金额的券，先到期的券，可抵扣金额最大的券，余额最小的券，现金券 这个优先级进行扣券，且最多只抵扣一张券。
+        :param _AutoVoucher: <p>是否自动选择代金券，默认false。<br>有多张券时的选择策略：按照可支付订单全部金额的券，先到期的券，可抵扣金额最大的券，余额最小的券，现金券 这个优先级进行扣券，且最多只抵扣一张券。</p>
         :type AutoVoucher: bool
-        :param _VoucherIds: 指定代金券ID。自动选择代金券时此参数无效。目前只允许传入一张代金券。
-注：若指定的代金券不符合订单抵扣条件，则正常支付，不扣券
+        :param _VoucherIds: <p>指定代金券ID。自动选择代金券时此参数无效。目前只允许传入一张代金券。<br>注：若指定的代金券不符合订单抵扣条件，则正常支付，不扣券</p>
         :type VoucherIds: list of str
         """
         self._PackageType = None
@@ -9224,15 +9150,7 @@ DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。
 
     @property
     def PackageType(self):
-        r"""流量包规格类型。可取值如下：
-DEVICE_1_FLOW_20G、DEVICE_2_FLOW_50G、
-DEVICE_3_FLOW_100G、
-DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。
-档位也影响流量包可绑定的设备数量上限：
-20G：最多绑定1个设备
-50G：最多绑定2个设备
-100G：最多绑定3个设备
-500G：最多绑定5个设备
+        r"""<p>流量包规格类型。可取值如下：<br>DEVICE_1_FLOW_20G、DEVICE_2_FLOW_50G、<br>DEVICE_3_FLOW_100G、<br>DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。<br>档位也影响流量包可绑定的设备数量上限：<br>20G：最多绑定1个设备<br>50G：最多绑定2个设备<br>100G：最多绑定3个设备<br>500G：最多绑定5个设备</p>
         :rtype: str
         """
         return self._PackageType
@@ -9243,11 +9161,7 @@ DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。
 
     @property
     def DeviceList(self):
-        r"""流量包绑定的设备ID列表。捆绑设备个数上限取决于包的规格档位：
-20G：最多绑定1个设备
-50G：最多绑定2个设备
-100G：最多绑定3个设备
-500G：最多绑定5个设备
+        r"""<p>流量包绑定的设备ID列表。捆绑设备个数上限取决于包的规格档位：<br>20G：最多绑定1个设备<br>50G：最多绑定2个设备<br>100G：最多绑定3个设备<br>500G：最多绑定5个设备</p>
         :rtype: list of str
         """
         return self._DeviceList
@@ -9258,7 +9172,7 @@ DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。
 
     @property
     def AutoRenewFlag(self):
-        r"""是否自动续费，该选项和流量截断冲突，只能开启一个
+        r"""<p>是否自动续费，该选项和流量截断冲突，只能开启一个</p>
         :rtype: bool
         """
         return self._AutoRenewFlag
@@ -9269,7 +9183,7 @@ DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。
 
     @property
     def PackageRegion(self):
-        r"""区域标识，0：中国境内，1：中国境外
+        r"""<p>区域标识，0：中国境内，1：中国境外</p>
         :rtype: int
         """
         return self._PackageRegion
@@ -9280,7 +9194,7 @@ DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。
 
     @property
     def FlowTruncFlag(self):
-        r"""是否开启流量截断功能，该选项和自动续费冲突
+        r"""<p>是否开启流量截断功能，该选项和自动续费冲突</p>
         :rtype: bool
         """
         return self._FlowTruncFlag
@@ -9291,8 +9205,7 @@ DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。
 
     @property
     def AutoVoucher(self):
-        r"""是否自动选择代金券，默认false。
-有多张券时的选择策略：按照可支付订单全部金额的券，先到期的券，可抵扣金额最大的券，余额最小的券，现金券 这个优先级进行扣券，且最多只抵扣一张券。
+        r"""<p>是否自动选择代金券，默认false。<br>有多张券时的选择策略：按照可支付订单全部金额的券，先到期的券，可抵扣金额最大的券，余额最小的券，现金券 这个优先级进行扣券，且最多只抵扣一张券。</p>
         :rtype: bool
         """
         return self._AutoVoucher
@@ -9303,8 +9216,7 @@ DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。
 
     @property
     def VoucherIds(self):
-        r"""指定代金券ID。自动选择代金券时此参数无效。目前只允许传入一张代金券。
-注：若指定的代金券不符合订单抵扣条件，则正常支付，不扣券
+        r"""<p>指定代金券ID。自动选择代金券时此参数无效。目前只允许传入一张代金券。<br>注：若指定的代金券不符合订单抵扣条件，则正常支付，不扣券</p>
         :rtype: list of str
         """
         return self._VoucherIds
@@ -9339,7 +9251,7 @@ class OrderFlowPackageResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ResourceId: 流量包的唯一资源ID
+        :param _ResourceId: <p>流量包的唯一资源ID</p>
         :type ResourceId: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -9349,7 +9261,7 @@ class OrderFlowPackageResponse(AbstractModel):
 
     @property
     def ResourceId(self):
-        r"""流量包的唯一资源ID
+        r"""<p>流量包的唯一资源ID</p>
         :rtype: str
         """
         return self._ResourceId
@@ -9828,11 +9740,11 @@ class SetNotifyUrlRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _NotifyUrl: 告警通知回调url
+        :param _NotifyUrl: <p>告警通知回调url</p>
         :type NotifyUrl: str
-        :param _CallbackKey: 告警通知回调key
+        :param _CallbackKey: <p>告警通知回调key</p>
         :type CallbackKey: str
-        :param _AlarmValue: 流量包的告警阈值
+        :param _AlarmValue: <p>流量包的告警阈值，设置阈值时则Url和Key不能为空</p><p>单位：%</p>
         :type AlarmValue: int
         """
         self._NotifyUrl = None
@@ -9841,7 +9753,7 @@ class SetNotifyUrlRequest(AbstractModel):
 
     @property
     def NotifyUrl(self):
-        r"""告警通知回调url
+        r"""<p>告警通知回调url</p>
         :rtype: str
         """
         return self._NotifyUrl
@@ -9852,7 +9764,7 @@ class SetNotifyUrlRequest(AbstractModel):
 
     @property
     def CallbackKey(self):
-        r"""告警通知回调key
+        r"""<p>告警通知回调key</p>
         :rtype: str
         """
         return self._CallbackKey
@@ -9863,7 +9775,7 @@ class SetNotifyUrlRequest(AbstractModel):
 
     @property
     def AlarmValue(self):
-        r"""流量包的告警阈值
+        r"""<p>流量包的告警阈值，设置阈值时则Url和Key不能为空</p><p>单位：%</p>
         :rtype: int
         """
         return self._AlarmValue
@@ -9922,11 +9834,11 @@ class SlotNetInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _NetInfoName: 网卡名
+        :param _NetInfoName: <p>网卡名</p>
         :type NetInfoName: str
-        :param _PublicIP: 公网IP
+        :param _PublicIP: <p>公网IP</p>
         :type PublicIP: str
-        :param _Current: 指标数据（bps/ms/%）
+        :param _Current: <p>指标数据</p>
         :type Current: float
         """
         self._NetInfoName = None
@@ -9935,7 +9847,7 @@ class SlotNetInfo(AbstractModel):
 
     @property
     def NetInfoName(self):
-        r"""网卡名
+        r"""<p>网卡名</p>
         :rtype: str
         """
         return self._NetInfoName
@@ -9946,7 +9858,7 @@ class SlotNetInfo(AbstractModel):
 
     @property
     def PublicIP(self):
-        r"""公网IP
+        r"""<p>公网IP</p>
         :rtype: str
         """
         return self._PublicIP
@@ -9957,7 +9869,7 @@ class SlotNetInfo(AbstractModel):
 
     @property
     def Current(self):
-        r"""指标数据（bps/ms/%）
+        r"""<p>指标数据</p>
         :rtype: float
         """
         return self._Current

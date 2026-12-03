@@ -48223,6 +48223,164 @@ class DescribeTableMetasResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeTableMetasWithoutColumnRequest(AbstractModel):
+    r"""DescribeTableMetasWithoutColumn请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _PageNumber: <p>分页页码</p>
+        :type PageNumber: int
+        :param _PageSize: <p>分页大小</p>
+        :type PageSize: int
+        :param _Filters: <p>过滤字段:dbName-数据库名称bizCatalogIds-资产目录IDDataLayerUuid-数仓分层IDownerAccount-负责人IDassetStatus-资产状态：1-已上架 0-未上架assetLevel-资产等级：40-核心30-重要 20-一般 10-临时 msTypes-数据源类型：例如TENCENT_MYSQL-腾讯云MySQL，数据源类型ID可参考[  {    &quot;DisplayName&quot;: &quot;TCHouse-P&quot;,    &quot;Id&quot;: &quot;TCHOUSE_P&quot;  },  {    &quot;DisplayName&quot;: &quot;Iceberg&quot;,    &quot;Id&quot;: &quot;ICEBERG&quot;  },  {    &quot;DisplayName&quot;: &quot;Hive&quot;,    &quot;Id&quot;: &quot;HIVE&quot;  },  {    &quot;DisplayName&quot;: &quot;HBase&quot;,    &quot;Id&quot;: &quot;HBASE&quot;  },  {    &quot;DisplayName&quot;: &quot;DLC&quot;,    &quot;Id&quot;: &quot;DLC&quot;  },  {    &quot;DisplayName&quot;: &quot;腾讯云MySQL&quot;,    &quot;Id&quot;: &quot;TENCENT_MYSQL&quot;  },  {    &quot;DisplayName&quot;: &quot;TCHouse-D&quot;,    &quot;Id&quot;: &quot;TCHOUSE_D&quot;  },  {    &quot;DisplayName&quot;: &quot;TCHouse-C&quot;,    &quot;Id&quot;: &quot;TCHOUSE_C&quot;  },  {    &quot;DisplayName&quot;: &quot;EMR StarRocks&quot;,    &quot;Id&quot;: &quot;EMR_STARROCKS&quot;  },  {    &quot;DisplayName&quot;: &quot;Doris&quot;,    &quot;Id&quot;: &quot;DORIS&quot;  },  {    &quot;DisplayName&quot;: &quot;MySQL&quot;,    &quot;Id&quot;: &quot;MYSQL&quot;  },  {    &quot;DisplayName&quot;: &quot;Oracle&quot;,    &quot;Id&quot;: &quot;ORACLE&quot;  },  {    &quot;DisplayName&quot;: &quot;PostgreSQL&quot;,    &quot;Id&quot;: &quot;POSTGRE&quot;  },  {    &quot;DisplayName&quot;: &quot;SQL Server&quot;,    &quot;Id&quot;: &quot;SQLSERVER&quot;  },  {    &quot;DisplayName&quot;: &quot;TDSQL PostgreSQL&quot;,    &quot;Id&quot;: &quot;TDSQL_POSTGRE&quot;  },  {    &quot;DisplayName&quot;: &quot;Greenplum&quot;,    &quot;Id&quot;: &quot;GREENPLUM&quot;  },  {    &quot;DisplayName&quot;: &quot;StarRocks&quot;,    &quot;Id&quot;: &quot;STARROCKS&quot;  },  {    &quot;DisplayName&quot;: &quot;ClickHouse&quot;,    &quot;Id&quot;: &quot;CLICKHOUSE&quot;  },  {    &quot;DisplayName&quot;: &quot;INFLUXDB&quot;,    &quot;Id&quot;: &quot;INFLUXDB&quot;  },  {    &quot;DisplayName&quot;: &quot;达梦DM&quot;,    &quot;Id&quot;: &quot;DM&quot;  },  {    &quot;DisplayName&quot;: &quot;OceanBase&quot;,    &quot;Id&quot;: &quot;OCEANBASE&quot;  },  {    &quot;DisplayName&quot;: &quot;TDSQL MySQL&quot;,    &quot;Id&quot;: &quot;TDSQL_MYSQL&quot;  },  {    &quot;DisplayName&quot;: &quot;GaussDB&quot;,    &quot;Id&quot;: &quot;GAUSSDB&quot;  }]projectIds-归属项目IDkeyword-关键字，支持表名/表中文名/数据库名</p>
+        :type Filters: list of Filter
+        :param _OrderFields: <p>排序字段</p>
+        :type OrderFields: list of OrderField
+        """
+        self._PageNumber = None
+        self._PageSize = None
+        self._Filters = None
+        self._OrderFields = None
+
+    @property
+    def PageNumber(self):
+        r"""<p>分页页码</p>
+        :rtype: int
+        """
+        return self._PageNumber
+
+    @PageNumber.setter
+    def PageNumber(self, PageNumber):
+        self._PageNumber = PageNumber
+
+    @property
+    def PageSize(self):
+        r"""<p>分页大小</p>
+        :rtype: int
+        """
+        return self._PageSize
+
+    @PageSize.setter
+    def PageSize(self, PageSize):
+        self._PageSize = PageSize
+
+    @property
+    def Filters(self):
+        r"""<p>过滤字段:dbName-数据库名称bizCatalogIds-资产目录IDDataLayerUuid-数仓分层IDownerAccount-负责人IDassetStatus-资产状态：1-已上架 0-未上架assetLevel-资产等级：40-核心30-重要 20-一般 10-临时 msTypes-数据源类型：例如TENCENT_MYSQL-腾讯云MySQL，数据源类型ID可参考[  {    &quot;DisplayName&quot;: &quot;TCHouse-P&quot;,    &quot;Id&quot;: &quot;TCHOUSE_P&quot;  },  {    &quot;DisplayName&quot;: &quot;Iceberg&quot;,    &quot;Id&quot;: &quot;ICEBERG&quot;  },  {    &quot;DisplayName&quot;: &quot;Hive&quot;,    &quot;Id&quot;: &quot;HIVE&quot;  },  {    &quot;DisplayName&quot;: &quot;HBase&quot;,    &quot;Id&quot;: &quot;HBASE&quot;  },  {    &quot;DisplayName&quot;: &quot;DLC&quot;,    &quot;Id&quot;: &quot;DLC&quot;  },  {    &quot;DisplayName&quot;: &quot;腾讯云MySQL&quot;,    &quot;Id&quot;: &quot;TENCENT_MYSQL&quot;  },  {    &quot;DisplayName&quot;: &quot;TCHouse-D&quot;,    &quot;Id&quot;: &quot;TCHOUSE_D&quot;  },  {    &quot;DisplayName&quot;: &quot;TCHouse-C&quot;,    &quot;Id&quot;: &quot;TCHOUSE_C&quot;  },  {    &quot;DisplayName&quot;: &quot;EMR StarRocks&quot;,    &quot;Id&quot;: &quot;EMR_STARROCKS&quot;  },  {    &quot;DisplayName&quot;: &quot;Doris&quot;,    &quot;Id&quot;: &quot;DORIS&quot;  },  {    &quot;DisplayName&quot;: &quot;MySQL&quot;,    &quot;Id&quot;: &quot;MYSQL&quot;  },  {    &quot;DisplayName&quot;: &quot;Oracle&quot;,    &quot;Id&quot;: &quot;ORACLE&quot;  },  {    &quot;DisplayName&quot;: &quot;PostgreSQL&quot;,    &quot;Id&quot;: &quot;POSTGRE&quot;  },  {    &quot;DisplayName&quot;: &quot;SQL Server&quot;,    &quot;Id&quot;: &quot;SQLSERVER&quot;  },  {    &quot;DisplayName&quot;: &quot;TDSQL PostgreSQL&quot;,    &quot;Id&quot;: &quot;TDSQL_POSTGRE&quot;  },  {    &quot;DisplayName&quot;: &quot;Greenplum&quot;,    &quot;Id&quot;: &quot;GREENPLUM&quot;  },  {    &quot;DisplayName&quot;: &quot;StarRocks&quot;,    &quot;Id&quot;: &quot;STARROCKS&quot;  },  {    &quot;DisplayName&quot;: &quot;ClickHouse&quot;,    &quot;Id&quot;: &quot;CLICKHOUSE&quot;  },  {    &quot;DisplayName&quot;: &quot;INFLUXDB&quot;,    &quot;Id&quot;: &quot;INFLUXDB&quot;  },  {    &quot;DisplayName&quot;: &quot;达梦DM&quot;,    &quot;Id&quot;: &quot;DM&quot;  },  {    &quot;DisplayName&quot;: &quot;OceanBase&quot;,    &quot;Id&quot;: &quot;OCEANBASE&quot;  },  {    &quot;DisplayName&quot;: &quot;TDSQL MySQL&quot;,    &quot;Id&quot;: &quot;TDSQL_MYSQL&quot;  },  {    &quot;DisplayName&quot;: &quot;GaussDB&quot;,    &quot;Id&quot;: &quot;GAUSSDB&quot;  }]projectIds-归属项目IDkeyword-关键字，支持表名/表中文名/数据库名</p>
+        :rtype: list of Filter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def OrderFields(self):
+        r"""<p>排序字段</p>
+        :rtype: list of OrderField
+        """
+        return self._OrderFields
+
+    @OrderFields.setter
+    def OrderFields(self, OrderFields):
+        self._OrderFields = OrderFields
+
+
+    def _deserialize(self, params):
+        self._PageNumber = params.get("PageNumber")
+        self._PageSize = params.get("PageSize")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = Filter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        if params.get("OrderFields") is not None:
+            self._OrderFields = []
+            for item in params.get("OrderFields"):
+                obj = OrderField()
+                obj._deserialize(item)
+                self._OrderFields.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeTableMetasWithoutColumnResponse(AbstractModel):
+    r"""DescribeTableMetasWithoutColumn返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TableMetas: <p>表元数据</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TableMetas: list of TableMetaNoColumn
+        :param _TotalCount: <p>总条数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TotalCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TableMetas = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def TableMetas(self):
+        r"""<p>表元数据</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of TableMetaNoColumn
+        """
+        return self._TableMetas
+
+    @TableMetas.setter
+    def TableMetas(self, TableMetas):
+        self._TableMetas = TableMetas
+
+    @property
+    def TotalCount(self):
+        r"""<p>总条数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("TableMetas") is not None:
+            self._TableMetas = []
+            for item in params.get("TableMetas"):
+                obj = TableMetaNoColumn()
+                obj._deserialize(item)
+                self._TableMetas.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeTablePartitionsRequest(AbstractModel):
     r"""DescribeTablePartitions请求参数结构体
 
@@ -59725,9 +59883,9 @@ class Filter(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Name: 过滤字段名称
+        :param _Name: <p>过滤字段名称</p>
         :type Name: str
-        :param _Values: 过滤值列表
+        :param _Values: <p>过滤值列表</p>
         :type Values: list of str
         """
         self._Name = None
@@ -59735,7 +59893,7 @@ class Filter(AbstractModel):
 
     @property
     def Name(self):
-        r"""过滤字段名称
+        r"""<p>过滤字段名称</p>
         :rtype: str
         """
         return self._Name
@@ -59746,7 +59904,7 @@ class Filter(AbstractModel):
 
     @property
     def Values(self):
-        r"""过滤值列表
+        r"""<p>过滤值列表</p>
         :rtype: list of str
         """
         return self._Values
@@ -63051,19 +63209,19 @@ class GovDatasourceInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DatasourceId: 数据源id
+        :param _DatasourceId: <p>数据源id</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type DatasourceId: str
-        :param _DatasourceName: 数据源名称
+        :param _DatasourceName: <p>数据源名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type DatasourceName: str
-        :param _DatasourceClusterId: 数据源集群ID
+        :param _DatasourceClusterId: <p>数据源集群ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type DatasourceClusterId: str
-        :param _DatasourceUrn: 数据源urn
+        :param _DatasourceUrn: <p>数据源urn</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type DatasourceUrn: str
-        :param _DatasourceEnv: 数据源环境
+        :param _DatasourceEnv: <p>数据源环境</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type DatasourceEnv: str
         """
@@ -63075,7 +63233,7 @@ class GovDatasourceInfo(AbstractModel):
 
     @property
     def DatasourceId(self):
-        r"""数据源id
+        r"""<p>数据源id</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -63087,7 +63245,7 @@ class GovDatasourceInfo(AbstractModel):
 
     @property
     def DatasourceName(self):
-        r"""数据源名称
+        r"""<p>数据源名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -63099,7 +63257,7 @@ class GovDatasourceInfo(AbstractModel):
 
     @property
     def DatasourceClusterId(self):
-        r"""数据源集群ID
+        r"""<p>数据源集群ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -63111,7 +63269,7 @@ class GovDatasourceInfo(AbstractModel):
 
     @property
     def DatasourceUrn(self):
-        r"""数据源urn
+        r"""<p>数据源urn</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -63123,7 +63281,7 @@ class GovDatasourceInfo(AbstractModel):
 
     @property
     def DatasourceEnv(self):
-        r"""数据源环境
+        r"""<p>数据源环境</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -105709,16 +105867,16 @@ class TableHeat(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TableId: 表ID
+        :param _TableId: <p>表ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type TableId: str
-        :param _DayTime: 统计日期
+        :param _DayTime: <p>统计日期</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type DayTime: str
-        :param _Heat: 表热度
+        :param _Heat: <p>表热度</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Heat: float
-        :param _MaxHeat: 表热度最大值
+        :param _MaxHeat: <p>表热度最大值</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type MaxHeat: float
         """
@@ -105729,7 +105887,7 @@ class TableHeat(AbstractModel):
 
     @property
     def TableId(self):
-        r"""表ID
+        r"""<p>表ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -105741,7 +105899,7 @@ class TableHeat(AbstractModel):
 
     @property
     def DayTime(self):
-        r"""统计日期
+        r"""<p>统计日期</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -105753,7 +105911,7 @@ class TableHeat(AbstractModel):
 
     @property
     def Heat(self):
-        r"""表热度
+        r"""<p>表热度</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: float
         """
@@ -105765,7 +105923,7 @@ class TableHeat(AbstractModel):
 
     @property
     def MaxHeat(self):
-        r"""表热度最大值
+        r"""<p>表热度最大值</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: float
         """
@@ -108395,6 +108553,1430 @@ TABLE, VIEW, MANAGED_TABLE(Hive管理表), EXTERNAL_TABLE(Hive外部表), VIRTUA
         
 
 
+class TableMetaNoColumn(AbstractModel):
+    r"""表的元数据信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TableId: <p>表的全局唯一ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TableId: str
+        :param _TableName: <p>表名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TableName: str
+        :param _TableOwnerName: <p>责任人</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TableOwnerName: str
+        :param _DatasourceId: <p>数据源全局唯一ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DatasourceId: int
+        :param _ClusterName: <p>所属集群名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ClusterName: str
+        :param _DatasourceName: <p>数据源名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DatasourceName: str
+        :param _DatabaseName: <p>数据库名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DatabaseName: str
+        :param _TablePath: <p>表路径</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TablePath: str
+        :param _TableNameCn: <p>表中文名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TableNameCn: str
+        :param _MetastoreId: <p>元数据租户ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MetastoreId: int
+        :param _MetastoreType: <p>技术类型，可用值:HIVE,MYSQL,KAFKA, HBASE</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MetastoreType: str
+        :param _Description: <p>表描述</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Description: str
+        :param _ColumnSeparator: <p>列分隔符</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ColumnSeparator: str
+        :param _StorageFormat: <p>存储格式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type StorageFormat: str
+        :param _StorageSize: <p>存储量，字节数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type StorageSize: int
+        :param _TableType: <p>表类型，如hive MANAGED_TABLE;EXTERNAL_TABLE</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TableType: str
+        :param _CreateTime: <p>创建时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CreateTime: str
+        :param _ModifyTime: <p>最近数据变更时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ModifyTime: str
+        :param _DdlModifyTime: <p>最近DDL变更时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DdlModifyTime: str
+        :param _LastAccessTime: <p>数据最后访问时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LastAccessTime: str
+        :param _ProjectName: <p>所属项目英文名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProjectName: str
+        :param _BizCatalogIds: <p>所属数据目录id（可能多个）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BizCatalogIds: list of str
+        :param _BizCatalogNames: <p>所属数据目录（可能多个）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BizCatalogNames: list of str
+        :param _HasFavorite: <p>true已收藏/false表示未收藏状态</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type HasFavorite: bool
+        :param _StorageSizeWithUnit: <p>存储量，已转为适合的单位展示</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type StorageSizeWithUnit: str
+        :param _InstanceId: <p>数据源引擎的实例ID：如EMR集群实例ID/数据源实例ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type InstanceId: str
+        :param _TechnologyType: <p>数据来源技术类型：HIVE/MYSQL/HBASE/KAFKA等</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TechnologyType: str
+        :param _TableNameEn: <p>表英文名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TableNameEn: str
+        :param _ProjectId: <p>项目Id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProjectId: str
+        :param _Partitions: <p>Kafka Topic 分区数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Partitions: str
+        :param _ReplicationFactor: <p>Kafka Topic 副本数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ReplicationFactor: str
+        :param _ProjectDisplayName: <p>所属项目英中文名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProjectDisplayName: str
+        :param _DataModifyTime: <p>数据最后修改时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DataModifyTime: str
+        :param _ClusterId: <p>集群ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ClusterId: str
+        :param _HasAdminAuthority: <p>当前用户是否有管理员权限</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type HasAdminAuthority: bool
+        :param _DatasourceDisplayName: <p>数据源展示名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DatasourceDisplayName: str
+        :param _DatabaseId: <p>数据库ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DatabaseId: str
+        :param _FavoriteCount: <p>租户下对表的收藏总次数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type FavoriteCount: int
+        :param _LikeCount: <p>租户下对表的点赞总次数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LikeCount: int
+        :param _HasLike: <p>true已点赞/false表示未点赞状态</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type HasLike: bool
+        :param _TablePropertyScore: <p>表的资产评分</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TablePropertyScore: :class:`tencentcloud.wedata.v20210820.models.TablePropertyScore`
+        :param _TableHeat: <p>表的热度值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TableHeat: :class:`tencentcloud.wedata.v20210820.models.TableHeat`
+        :param _OwnerProjectId: <p>数据源ownerProjectId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type OwnerProjectId: str
+        :param _TableOwnerId: <p>表负责人ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TableOwnerId: str
+        :param _DataSourceCategory: <p>系统源-CLUSTER, DB-自定义源</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DataSourceCategory: str
+        :param _MetaCrawlType: <p>表采集类型<br>TABLE, VIEW, MANAGED_TABLE(Hive管理表), EXTERNAL_TABLE(Hive外部表), VIRTUAL_VIEW(虚拟视图), MATERIALIZED_VIEW(物化视图), LATERAL_VIEW, INDEX_TABLE(索引表), END_SELECT(查询结构), INSTANCE(中间临时表类型(数据血缘)), CDW(CDW表类型)</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MetaCrawlType: str
+        :param _IsView: <p>是否视图</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type IsView: bool
+        :param _Location: <p>存储位置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Location: str
+        :param _LifeCycleTime: <p>生命周期</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LifeCycleTime: int
+        :param _IsPartitionTable: <p>判断是否是分区表1 是 0否</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type IsPartitionTable: int
+        :param _PartitionColumns: <p>分区字段 key</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PartitionColumns: list of str
+        :param _DateFormat: <p>分区时间格式：yyyy-MM-dd</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DateFormat: str
+        :param _PartitionExpireDays: <p>生命周期-分区保留天数【分区保留策略时有效】</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PartitionExpireDays: int
+        :param _TableProperties: <p>表附属信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TableProperties: list of TableMetaProperty
+        :param _Environment: <p>环境，取值 prod或者 dev</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Environment: str
+        :param _Schema: <p>数据库模式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Schema: str
+        :param _CollectDatasourceList: <p>关联数据眼信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CollectDatasourceList: list of GovDatasourceInfo
+        :param _CollectJobId: <p>采集任务id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CollectJobId: str
+        :param _CollectJobName: <p>采集任务名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CollectJobName: str
+        :param _Urn: <p>数据源urn</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Urn: str
+        :param _HasBizPermission: <p>是否有修改业务权限</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type HasBizPermission: bool
+        :param _OwnerByEngine: <p>引擎侧创建人</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type OwnerByEngine: str
+        :param _ErrorTips: <p>用户无映射账户，请先完成账户映射后再来申请。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ErrorTips: str
+        :param _IfSupportCreateAndDDL: <p>是否支持select or ddl</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type IfSupportCreateAndDDL: :class:`tencentcloud.wedata.v20210820.models.CreateAndDDLSupport`
+        :param _DataFromType: <p>资产来源 历史默认值都是CRAWLER</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DataFromType: str
+        :param _EngineOwner: <p>引擎侧责任人</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EngineOwner: str
+        :param _DataLayerUuid: <p>数据分层UUID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DataLayerUuid: str
+        :param _DataLayerName: <p>数据分层名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DataLayerName: str
+        :param _ColumnCount: <p>字段数量</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ColumnCount: int
+        :param _TablePermissionFlag: <p>权限标记</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TablePermissionFlag: bool
+        :param _AssetStatus: <p>资产状态</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AssetStatus: int
+        :param _AssetLevel: <p>资产等级</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AssetLevel: int
+        :param _AssetCode: <p>资产code</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AssetCode: str
+        :param _AssetAuditStatus: <p>审批状态</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AssetAuditStatus: str
+        :param _PublishedTime: <p>发布时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PublishedTime: str
+        :param _TagInfoList: <p>标签列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TagInfoList: list of LabelTag
+        :param _LabelValueSelections: <p>标签值选择列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LabelValueSelections: list of LabelValueSelection
+        :param _Namespace: <p>命名空间 - 对应TC-Catalog</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Namespace: str
+        :param _MetaFrom: <p>Catalog来源</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MetaFrom: str
+        :param _EngineCreator: <p>引擎侧创建者</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EngineCreator: str
+        :param _ProjectStatus: <p>项目状态：0：禁用，1：启用，-3:禁用中，2：启用中</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProjectStatus: int
+        """
+        self._TableId = None
+        self._TableName = None
+        self._TableOwnerName = None
+        self._DatasourceId = None
+        self._ClusterName = None
+        self._DatasourceName = None
+        self._DatabaseName = None
+        self._TablePath = None
+        self._TableNameCn = None
+        self._MetastoreId = None
+        self._MetastoreType = None
+        self._Description = None
+        self._ColumnSeparator = None
+        self._StorageFormat = None
+        self._StorageSize = None
+        self._TableType = None
+        self._CreateTime = None
+        self._ModifyTime = None
+        self._DdlModifyTime = None
+        self._LastAccessTime = None
+        self._ProjectName = None
+        self._BizCatalogIds = None
+        self._BizCatalogNames = None
+        self._HasFavorite = None
+        self._StorageSizeWithUnit = None
+        self._InstanceId = None
+        self._TechnologyType = None
+        self._TableNameEn = None
+        self._ProjectId = None
+        self._Partitions = None
+        self._ReplicationFactor = None
+        self._ProjectDisplayName = None
+        self._DataModifyTime = None
+        self._ClusterId = None
+        self._HasAdminAuthority = None
+        self._DatasourceDisplayName = None
+        self._DatabaseId = None
+        self._FavoriteCount = None
+        self._LikeCount = None
+        self._HasLike = None
+        self._TablePropertyScore = None
+        self._TableHeat = None
+        self._OwnerProjectId = None
+        self._TableOwnerId = None
+        self._DataSourceCategory = None
+        self._MetaCrawlType = None
+        self._IsView = None
+        self._Location = None
+        self._LifeCycleTime = None
+        self._IsPartitionTable = None
+        self._PartitionColumns = None
+        self._DateFormat = None
+        self._PartitionExpireDays = None
+        self._TableProperties = None
+        self._Environment = None
+        self._Schema = None
+        self._CollectDatasourceList = None
+        self._CollectJobId = None
+        self._CollectJobName = None
+        self._Urn = None
+        self._HasBizPermission = None
+        self._OwnerByEngine = None
+        self._ErrorTips = None
+        self._IfSupportCreateAndDDL = None
+        self._DataFromType = None
+        self._EngineOwner = None
+        self._DataLayerUuid = None
+        self._DataLayerName = None
+        self._ColumnCount = None
+        self._TablePermissionFlag = None
+        self._AssetStatus = None
+        self._AssetLevel = None
+        self._AssetCode = None
+        self._AssetAuditStatus = None
+        self._PublishedTime = None
+        self._TagInfoList = None
+        self._LabelValueSelections = None
+        self._Namespace = None
+        self._MetaFrom = None
+        self._EngineCreator = None
+        self._ProjectStatus = None
+
+    @property
+    def TableId(self):
+        r"""<p>表的全局唯一ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TableId
+
+    @TableId.setter
+    def TableId(self, TableId):
+        self._TableId = TableId
+
+    @property
+    def TableName(self):
+        r"""<p>表名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TableName
+
+    @TableName.setter
+    def TableName(self, TableName):
+        self._TableName = TableName
+
+    @property
+    def TableOwnerName(self):
+        r"""<p>责任人</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TableOwnerName
+
+    @TableOwnerName.setter
+    def TableOwnerName(self, TableOwnerName):
+        self._TableOwnerName = TableOwnerName
+
+    @property
+    def DatasourceId(self):
+        r"""<p>数据源全局唯一ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._DatasourceId
+
+    @DatasourceId.setter
+    def DatasourceId(self, DatasourceId):
+        self._DatasourceId = DatasourceId
+
+    @property
+    def ClusterName(self):
+        r"""<p>所属集群名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ClusterName
+
+    @ClusterName.setter
+    def ClusterName(self, ClusterName):
+        self._ClusterName = ClusterName
+
+    @property
+    def DatasourceName(self):
+        r"""<p>数据源名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DatasourceName
+
+    @DatasourceName.setter
+    def DatasourceName(self, DatasourceName):
+        self._DatasourceName = DatasourceName
+
+    @property
+    def DatabaseName(self):
+        r"""<p>数据库名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DatabaseName
+
+    @DatabaseName.setter
+    def DatabaseName(self, DatabaseName):
+        self._DatabaseName = DatabaseName
+
+    @property
+    def TablePath(self):
+        r"""<p>表路径</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TablePath
+
+    @TablePath.setter
+    def TablePath(self, TablePath):
+        self._TablePath = TablePath
+
+    @property
+    def TableNameCn(self):
+        r"""<p>表中文名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TableNameCn
+
+    @TableNameCn.setter
+    def TableNameCn(self, TableNameCn):
+        self._TableNameCn = TableNameCn
+
+    @property
+    def MetastoreId(self):
+        r"""<p>元数据租户ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._MetastoreId
+
+    @MetastoreId.setter
+    def MetastoreId(self, MetastoreId):
+        self._MetastoreId = MetastoreId
+
+    @property
+    def MetastoreType(self):
+        r"""<p>技术类型，可用值:HIVE,MYSQL,KAFKA, HBASE</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._MetastoreType
+
+    @MetastoreType.setter
+    def MetastoreType(self, MetastoreType):
+        self._MetastoreType = MetastoreType
+
+    @property
+    def Description(self):
+        r"""<p>表描述</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def ColumnSeparator(self):
+        r"""<p>列分隔符</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ColumnSeparator
+
+    @ColumnSeparator.setter
+    def ColumnSeparator(self, ColumnSeparator):
+        self._ColumnSeparator = ColumnSeparator
+
+    @property
+    def StorageFormat(self):
+        r"""<p>存储格式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._StorageFormat
+
+    @StorageFormat.setter
+    def StorageFormat(self, StorageFormat):
+        self._StorageFormat = StorageFormat
+
+    @property
+    def StorageSize(self):
+        r"""<p>存储量，字节数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._StorageSize
+
+    @StorageSize.setter
+    def StorageSize(self, StorageSize):
+        self._StorageSize = StorageSize
+
+    @property
+    def TableType(self):
+        r"""<p>表类型，如hive MANAGED_TABLE;EXTERNAL_TABLE</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TableType
+
+    @TableType.setter
+    def TableType(self, TableType):
+        self._TableType = TableType
+
+    @property
+    def CreateTime(self):
+        r"""<p>创建时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def ModifyTime(self):
+        r"""<p>最近数据变更时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ModifyTime
+
+    @ModifyTime.setter
+    def ModifyTime(self, ModifyTime):
+        self._ModifyTime = ModifyTime
+
+    @property
+    def DdlModifyTime(self):
+        r"""<p>最近DDL变更时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DdlModifyTime
+
+    @DdlModifyTime.setter
+    def DdlModifyTime(self, DdlModifyTime):
+        self._DdlModifyTime = DdlModifyTime
+
+    @property
+    def LastAccessTime(self):
+        r"""<p>数据最后访问时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._LastAccessTime
+
+    @LastAccessTime.setter
+    def LastAccessTime(self, LastAccessTime):
+        self._LastAccessTime = LastAccessTime
+
+    @property
+    def ProjectName(self):
+        r"""<p>所属项目英文名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ProjectName
+
+    @ProjectName.setter
+    def ProjectName(self, ProjectName):
+        self._ProjectName = ProjectName
+
+    @property
+    def BizCatalogIds(self):
+        r"""<p>所属数据目录id（可能多个）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._BizCatalogIds
+
+    @BizCatalogIds.setter
+    def BizCatalogIds(self, BizCatalogIds):
+        self._BizCatalogIds = BizCatalogIds
+
+    @property
+    def BizCatalogNames(self):
+        r"""<p>所属数据目录（可能多个）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._BizCatalogNames
+
+    @BizCatalogNames.setter
+    def BizCatalogNames(self, BizCatalogNames):
+        self._BizCatalogNames = BizCatalogNames
+
+    @property
+    def HasFavorite(self):
+        r"""<p>true已收藏/false表示未收藏状态</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._HasFavorite
+
+    @HasFavorite.setter
+    def HasFavorite(self, HasFavorite):
+        self._HasFavorite = HasFavorite
+
+    @property
+    def StorageSizeWithUnit(self):
+        r"""<p>存储量，已转为适合的单位展示</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._StorageSizeWithUnit
+
+    @StorageSizeWithUnit.setter
+    def StorageSizeWithUnit(self, StorageSizeWithUnit):
+        self._StorageSizeWithUnit = StorageSizeWithUnit
+
+    @property
+    def InstanceId(self):
+        r"""<p>数据源引擎的实例ID：如EMR集群实例ID/数据源实例ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def TechnologyType(self):
+        r"""<p>数据来源技术类型：HIVE/MYSQL/HBASE/KAFKA等</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TechnologyType
+
+    @TechnologyType.setter
+    def TechnologyType(self, TechnologyType):
+        self._TechnologyType = TechnologyType
+
+    @property
+    def TableNameEn(self):
+        r"""<p>表英文名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TableNameEn
+
+    @TableNameEn.setter
+    def TableNameEn(self, TableNameEn):
+        self._TableNameEn = TableNameEn
+
+    @property
+    def ProjectId(self):
+        r"""<p>项目Id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def Partitions(self):
+        r"""<p>Kafka Topic 分区数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Partitions
+
+    @Partitions.setter
+    def Partitions(self, Partitions):
+        self._Partitions = Partitions
+
+    @property
+    def ReplicationFactor(self):
+        r"""<p>Kafka Topic 副本数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ReplicationFactor
+
+    @ReplicationFactor.setter
+    def ReplicationFactor(self, ReplicationFactor):
+        self._ReplicationFactor = ReplicationFactor
+
+    @property
+    def ProjectDisplayName(self):
+        r"""<p>所属项目英中文名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ProjectDisplayName
+
+    @ProjectDisplayName.setter
+    def ProjectDisplayName(self, ProjectDisplayName):
+        self._ProjectDisplayName = ProjectDisplayName
+
+    @property
+    def DataModifyTime(self):
+        r"""<p>数据最后修改时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DataModifyTime
+
+    @DataModifyTime.setter
+    def DataModifyTime(self, DataModifyTime):
+        self._DataModifyTime = DataModifyTime
+
+    @property
+    def ClusterId(self):
+        r"""<p>集群ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ClusterId
+
+    @ClusterId.setter
+    def ClusterId(self, ClusterId):
+        self._ClusterId = ClusterId
+
+    @property
+    def HasAdminAuthority(self):
+        r"""<p>当前用户是否有管理员权限</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._HasAdminAuthority
+
+    @HasAdminAuthority.setter
+    def HasAdminAuthority(self, HasAdminAuthority):
+        self._HasAdminAuthority = HasAdminAuthority
+
+    @property
+    def DatasourceDisplayName(self):
+        r"""<p>数据源展示名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DatasourceDisplayName
+
+    @DatasourceDisplayName.setter
+    def DatasourceDisplayName(self, DatasourceDisplayName):
+        self._DatasourceDisplayName = DatasourceDisplayName
+
+    @property
+    def DatabaseId(self):
+        r"""<p>数据库ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def FavoriteCount(self):
+        r"""<p>租户下对表的收藏总次数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._FavoriteCount
+
+    @FavoriteCount.setter
+    def FavoriteCount(self, FavoriteCount):
+        self._FavoriteCount = FavoriteCount
+
+    @property
+    def LikeCount(self):
+        r"""<p>租户下对表的点赞总次数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._LikeCount
+
+    @LikeCount.setter
+    def LikeCount(self, LikeCount):
+        self._LikeCount = LikeCount
+
+    @property
+    def HasLike(self):
+        r"""<p>true已点赞/false表示未点赞状态</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._HasLike
+
+    @HasLike.setter
+    def HasLike(self, HasLike):
+        self._HasLike = HasLike
+
+    @property
+    def TablePropertyScore(self):
+        r"""<p>表的资产评分</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.wedata.v20210820.models.TablePropertyScore`
+        """
+        return self._TablePropertyScore
+
+    @TablePropertyScore.setter
+    def TablePropertyScore(self, TablePropertyScore):
+        self._TablePropertyScore = TablePropertyScore
+
+    @property
+    def TableHeat(self):
+        r"""<p>表的热度值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.wedata.v20210820.models.TableHeat`
+        """
+        return self._TableHeat
+
+    @TableHeat.setter
+    def TableHeat(self, TableHeat):
+        self._TableHeat = TableHeat
+
+    @property
+    def OwnerProjectId(self):
+        r"""<p>数据源ownerProjectId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._OwnerProjectId
+
+    @OwnerProjectId.setter
+    def OwnerProjectId(self, OwnerProjectId):
+        self._OwnerProjectId = OwnerProjectId
+
+    @property
+    def TableOwnerId(self):
+        r"""<p>表负责人ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TableOwnerId
+
+    @TableOwnerId.setter
+    def TableOwnerId(self, TableOwnerId):
+        self._TableOwnerId = TableOwnerId
+
+    @property
+    def DataSourceCategory(self):
+        r"""<p>系统源-CLUSTER, DB-自定义源</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DataSourceCategory
+
+    @DataSourceCategory.setter
+    def DataSourceCategory(self, DataSourceCategory):
+        self._DataSourceCategory = DataSourceCategory
+
+    @property
+    def MetaCrawlType(self):
+        r"""<p>表采集类型<br>TABLE, VIEW, MANAGED_TABLE(Hive管理表), EXTERNAL_TABLE(Hive外部表), VIRTUAL_VIEW(虚拟视图), MATERIALIZED_VIEW(物化视图), LATERAL_VIEW, INDEX_TABLE(索引表), END_SELECT(查询结构), INSTANCE(中间临时表类型(数据血缘)), CDW(CDW表类型)</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._MetaCrawlType
+
+    @MetaCrawlType.setter
+    def MetaCrawlType(self, MetaCrawlType):
+        self._MetaCrawlType = MetaCrawlType
+
+    @property
+    def IsView(self):
+        r"""<p>是否视图</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._IsView
+
+    @IsView.setter
+    def IsView(self, IsView):
+        self._IsView = IsView
+
+    @property
+    def Location(self):
+        r"""<p>存储位置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Location
+
+    @Location.setter
+    def Location(self, Location):
+        self._Location = Location
+
+    @property
+    def LifeCycleTime(self):
+        r"""<p>生命周期</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._LifeCycleTime
+
+    @LifeCycleTime.setter
+    def LifeCycleTime(self, LifeCycleTime):
+        self._LifeCycleTime = LifeCycleTime
+
+    @property
+    def IsPartitionTable(self):
+        r"""<p>判断是否是分区表1 是 0否</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._IsPartitionTable
+
+    @IsPartitionTable.setter
+    def IsPartitionTable(self, IsPartitionTable):
+        self._IsPartitionTable = IsPartitionTable
+
+    @property
+    def PartitionColumns(self):
+        r"""<p>分区字段 key</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._PartitionColumns
+
+    @PartitionColumns.setter
+    def PartitionColumns(self, PartitionColumns):
+        self._PartitionColumns = PartitionColumns
+
+    @property
+    def DateFormat(self):
+        r"""<p>分区时间格式：yyyy-MM-dd</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DateFormat
+
+    @DateFormat.setter
+    def DateFormat(self, DateFormat):
+        self._DateFormat = DateFormat
+
+    @property
+    def PartitionExpireDays(self):
+        r"""<p>生命周期-分区保留天数【分区保留策略时有效】</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._PartitionExpireDays
+
+    @PartitionExpireDays.setter
+    def PartitionExpireDays(self, PartitionExpireDays):
+        self._PartitionExpireDays = PartitionExpireDays
+
+    @property
+    def TableProperties(self):
+        r"""<p>表附属信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of TableMetaProperty
+        """
+        return self._TableProperties
+
+    @TableProperties.setter
+    def TableProperties(self, TableProperties):
+        self._TableProperties = TableProperties
+
+    @property
+    def Environment(self):
+        r"""<p>环境，取值 prod或者 dev</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Environment
+
+    @Environment.setter
+    def Environment(self, Environment):
+        self._Environment = Environment
+
+    @property
+    def Schema(self):
+        r"""<p>数据库模式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Schema
+
+    @Schema.setter
+    def Schema(self, Schema):
+        self._Schema = Schema
+
+    @property
+    def CollectDatasourceList(self):
+        r"""<p>关联数据眼信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of GovDatasourceInfo
+        """
+        return self._CollectDatasourceList
+
+    @CollectDatasourceList.setter
+    def CollectDatasourceList(self, CollectDatasourceList):
+        self._CollectDatasourceList = CollectDatasourceList
+
+    @property
+    def CollectJobId(self):
+        r"""<p>采集任务id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CollectJobId
+
+    @CollectJobId.setter
+    def CollectJobId(self, CollectJobId):
+        self._CollectJobId = CollectJobId
+
+    @property
+    def CollectJobName(self):
+        r"""<p>采集任务名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CollectJobName
+
+    @CollectJobName.setter
+    def CollectJobName(self, CollectJobName):
+        self._CollectJobName = CollectJobName
+
+    @property
+    def Urn(self):
+        r"""<p>数据源urn</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Urn
+
+    @Urn.setter
+    def Urn(self, Urn):
+        self._Urn = Urn
+
+    @property
+    def HasBizPermission(self):
+        r"""<p>是否有修改业务权限</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._HasBizPermission
+
+    @HasBizPermission.setter
+    def HasBizPermission(self, HasBizPermission):
+        self._HasBizPermission = HasBizPermission
+
+    @property
+    def OwnerByEngine(self):
+        r"""<p>引擎侧创建人</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._OwnerByEngine
+
+    @OwnerByEngine.setter
+    def OwnerByEngine(self, OwnerByEngine):
+        self._OwnerByEngine = OwnerByEngine
+
+    @property
+    def ErrorTips(self):
+        r"""<p>用户无映射账户，请先完成账户映射后再来申请。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ErrorTips
+
+    @ErrorTips.setter
+    def ErrorTips(self, ErrorTips):
+        self._ErrorTips = ErrorTips
+
+    @property
+    def IfSupportCreateAndDDL(self):
+        r"""<p>是否支持select or ddl</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.wedata.v20210820.models.CreateAndDDLSupport`
+        """
+        return self._IfSupportCreateAndDDL
+
+    @IfSupportCreateAndDDL.setter
+    def IfSupportCreateAndDDL(self, IfSupportCreateAndDDL):
+        self._IfSupportCreateAndDDL = IfSupportCreateAndDDL
+
+    @property
+    def DataFromType(self):
+        r"""<p>资产来源 历史默认值都是CRAWLER</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DataFromType
+
+    @DataFromType.setter
+    def DataFromType(self, DataFromType):
+        self._DataFromType = DataFromType
+
+    @property
+    def EngineOwner(self):
+        r"""<p>引擎侧责任人</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._EngineOwner
+
+    @EngineOwner.setter
+    def EngineOwner(self, EngineOwner):
+        self._EngineOwner = EngineOwner
+
+    @property
+    def DataLayerUuid(self):
+        r"""<p>数据分层UUID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DataLayerUuid
+
+    @DataLayerUuid.setter
+    def DataLayerUuid(self, DataLayerUuid):
+        self._DataLayerUuid = DataLayerUuid
+
+    @property
+    def DataLayerName(self):
+        r"""<p>数据分层名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DataLayerName
+
+    @DataLayerName.setter
+    def DataLayerName(self, DataLayerName):
+        self._DataLayerName = DataLayerName
+
+    @property
+    def ColumnCount(self):
+        r"""<p>字段数量</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._ColumnCount
+
+    @ColumnCount.setter
+    def ColumnCount(self, ColumnCount):
+        self._ColumnCount = ColumnCount
+
+    @property
+    def TablePermissionFlag(self):
+        r"""<p>权限标记</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._TablePermissionFlag
+
+    @TablePermissionFlag.setter
+    def TablePermissionFlag(self, TablePermissionFlag):
+        self._TablePermissionFlag = TablePermissionFlag
+
+    @property
+    def AssetStatus(self):
+        r"""<p>资产状态</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._AssetStatus
+
+    @AssetStatus.setter
+    def AssetStatus(self, AssetStatus):
+        self._AssetStatus = AssetStatus
+
+    @property
+    def AssetLevel(self):
+        r"""<p>资产等级</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._AssetLevel
+
+    @AssetLevel.setter
+    def AssetLevel(self, AssetLevel):
+        self._AssetLevel = AssetLevel
+
+    @property
+    def AssetCode(self):
+        r"""<p>资产code</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._AssetCode
+
+    @AssetCode.setter
+    def AssetCode(self, AssetCode):
+        self._AssetCode = AssetCode
+
+    @property
+    def AssetAuditStatus(self):
+        r"""<p>审批状态</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._AssetAuditStatus
+
+    @AssetAuditStatus.setter
+    def AssetAuditStatus(self, AssetAuditStatus):
+        self._AssetAuditStatus = AssetAuditStatus
+
+    @property
+    def PublishedTime(self):
+        r"""<p>发布时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._PublishedTime
+
+    @PublishedTime.setter
+    def PublishedTime(self, PublishedTime):
+        self._PublishedTime = PublishedTime
+
+    @property
+    def TagInfoList(self):
+        r"""<p>标签列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of LabelTag
+        """
+        return self._TagInfoList
+
+    @TagInfoList.setter
+    def TagInfoList(self, TagInfoList):
+        self._TagInfoList = TagInfoList
+
+    @property
+    def LabelValueSelections(self):
+        r"""<p>标签值选择列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of LabelValueSelection
+        """
+        return self._LabelValueSelections
+
+    @LabelValueSelections.setter
+    def LabelValueSelections(self, LabelValueSelections):
+        self._LabelValueSelections = LabelValueSelections
+
+    @property
+    def Namespace(self):
+        r"""<p>命名空间 - 对应TC-Catalog</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Namespace
+
+    @Namespace.setter
+    def Namespace(self, Namespace):
+        self._Namespace = Namespace
+
+    @property
+    def MetaFrom(self):
+        r"""<p>Catalog来源</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._MetaFrom
+
+    @MetaFrom.setter
+    def MetaFrom(self, MetaFrom):
+        self._MetaFrom = MetaFrom
+
+    @property
+    def EngineCreator(self):
+        r"""<p>引擎侧创建者</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._EngineCreator
+
+    @EngineCreator.setter
+    def EngineCreator(self, EngineCreator):
+        self._EngineCreator = EngineCreator
+
+    @property
+    def ProjectStatus(self):
+        r"""<p>项目状态：0：禁用，1：启用，-3:禁用中，2：启用中</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._ProjectStatus
+
+    @ProjectStatus.setter
+    def ProjectStatus(self, ProjectStatus):
+        self._ProjectStatus = ProjectStatus
+
+
+    def _deserialize(self, params):
+        self._TableId = params.get("TableId")
+        self._TableName = params.get("TableName")
+        self._TableOwnerName = params.get("TableOwnerName")
+        self._DatasourceId = params.get("DatasourceId")
+        self._ClusterName = params.get("ClusterName")
+        self._DatasourceName = params.get("DatasourceName")
+        self._DatabaseName = params.get("DatabaseName")
+        self._TablePath = params.get("TablePath")
+        self._TableNameCn = params.get("TableNameCn")
+        self._MetastoreId = params.get("MetastoreId")
+        self._MetastoreType = params.get("MetastoreType")
+        self._Description = params.get("Description")
+        self._ColumnSeparator = params.get("ColumnSeparator")
+        self._StorageFormat = params.get("StorageFormat")
+        self._StorageSize = params.get("StorageSize")
+        self._TableType = params.get("TableType")
+        self._CreateTime = params.get("CreateTime")
+        self._ModifyTime = params.get("ModifyTime")
+        self._DdlModifyTime = params.get("DdlModifyTime")
+        self._LastAccessTime = params.get("LastAccessTime")
+        self._ProjectName = params.get("ProjectName")
+        self._BizCatalogIds = params.get("BizCatalogIds")
+        self._BizCatalogNames = params.get("BizCatalogNames")
+        self._HasFavorite = params.get("HasFavorite")
+        self._StorageSizeWithUnit = params.get("StorageSizeWithUnit")
+        self._InstanceId = params.get("InstanceId")
+        self._TechnologyType = params.get("TechnologyType")
+        self._TableNameEn = params.get("TableNameEn")
+        self._ProjectId = params.get("ProjectId")
+        self._Partitions = params.get("Partitions")
+        self._ReplicationFactor = params.get("ReplicationFactor")
+        self._ProjectDisplayName = params.get("ProjectDisplayName")
+        self._DataModifyTime = params.get("DataModifyTime")
+        self._ClusterId = params.get("ClusterId")
+        self._HasAdminAuthority = params.get("HasAdminAuthority")
+        self._DatasourceDisplayName = params.get("DatasourceDisplayName")
+        self._DatabaseId = params.get("DatabaseId")
+        self._FavoriteCount = params.get("FavoriteCount")
+        self._LikeCount = params.get("LikeCount")
+        self._HasLike = params.get("HasLike")
+        if params.get("TablePropertyScore") is not None:
+            self._TablePropertyScore = TablePropertyScore()
+            self._TablePropertyScore._deserialize(params.get("TablePropertyScore"))
+        if params.get("TableHeat") is not None:
+            self._TableHeat = TableHeat()
+            self._TableHeat._deserialize(params.get("TableHeat"))
+        self._OwnerProjectId = params.get("OwnerProjectId")
+        self._TableOwnerId = params.get("TableOwnerId")
+        self._DataSourceCategory = params.get("DataSourceCategory")
+        self._MetaCrawlType = params.get("MetaCrawlType")
+        self._IsView = params.get("IsView")
+        self._Location = params.get("Location")
+        self._LifeCycleTime = params.get("LifeCycleTime")
+        self._IsPartitionTable = params.get("IsPartitionTable")
+        self._PartitionColumns = params.get("PartitionColumns")
+        self._DateFormat = params.get("DateFormat")
+        self._PartitionExpireDays = params.get("PartitionExpireDays")
+        if params.get("TableProperties") is not None:
+            self._TableProperties = []
+            for item in params.get("TableProperties"):
+                obj = TableMetaProperty()
+                obj._deserialize(item)
+                self._TableProperties.append(obj)
+        self._Environment = params.get("Environment")
+        self._Schema = params.get("Schema")
+        if params.get("CollectDatasourceList") is not None:
+            self._CollectDatasourceList = []
+            for item in params.get("CollectDatasourceList"):
+                obj = GovDatasourceInfo()
+                obj._deserialize(item)
+                self._CollectDatasourceList.append(obj)
+        self._CollectJobId = params.get("CollectJobId")
+        self._CollectJobName = params.get("CollectJobName")
+        self._Urn = params.get("Urn")
+        self._HasBizPermission = params.get("HasBizPermission")
+        self._OwnerByEngine = params.get("OwnerByEngine")
+        self._ErrorTips = params.get("ErrorTips")
+        if params.get("IfSupportCreateAndDDL") is not None:
+            self._IfSupportCreateAndDDL = CreateAndDDLSupport()
+            self._IfSupportCreateAndDDL._deserialize(params.get("IfSupportCreateAndDDL"))
+        self._DataFromType = params.get("DataFromType")
+        self._EngineOwner = params.get("EngineOwner")
+        self._DataLayerUuid = params.get("DataLayerUuid")
+        self._DataLayerName = params.get("DataLayerName")
+        self._ColumnCount = params.get("ColumnCount")
+        self._TablePermissionFlag = params.get("TablePermissionFlag")
+        self._AssetStatus = params.get("AssetStatus")
+        self._AssetLevel = params.get("AssetLevel")
+        self._AssetCode = params.get("AssetCode")
+        self._AssetAuditStatus = params.get("AssetAuditStatus")
+        self._PublishedTime = params.get("PublishedTime")
+        if params.get("TagInfoList") is not None:
+            self._TagInfoList = []
+            for item in params.get("TagInfoList"):
+                obj = LabelTag()
+                obj._deserialize(item)
+                self._TagInfoList.append(obj)
+        if params.get("LabelValueSelections") is not None:
+            self._LabelValueSelections = []
+            for item in params.get("LabelValueSelections"):
+                obj = LabelValueSelection()
+                obj._deserialize(item)
+                self._LabelValueSelections.append(obj)
+        self._Namespace = params.get("Namespace")
+        self._MetaFrom = params.get("MetaFrom")
+        self._EngineCreator = params.get("EngineCreator")
+        self._ProjectStatus = params.get("ProjectStatus")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class TableMetaProperty(AbstractModel):
     r"""表附加信息
 
@@ -108402,10 +109984,10 @@ class TableMetaProperty(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Key: 属性的key
+        :param _Key: <p>属性的key</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Key: str
-        :param _Value: 属性的值
+        :param _Value: <p>属性的值</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Value: str
         """
@@ -108414,7 +109996,7 @@ class TableMetaProperty(AbstractModel):
 
     @property
     def Key(self):
-        r"""属性的key
+        r"""<p>属性的key</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -108426,7 +110008,7 @@ class TableMetaProperty(AbstractModel):
 
     @property
     def Value(self):
-        r"""属性的值
+        r"""<p>属性的值</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -108698,21 +110280,21 @@ class TablePropertyScore(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TableId: 表ID
+        :param _TableId: <p>表ID</p>
         :type TableId: str
-        :param _DayTime: 统计日期
+        :param _DayTime: <p>统计日期</p>
         :type DayTime: str
-        :param _Integrity: 表完整性评分
+        :param _Integrity: <p>表完整性评分</p>
         :type Integrity: float
-        :param _Safety: 表保障性评分
+        :param _Safety: <p>表保障性评分</p>
         :type Safety: float
-        :param _Timeliness: 表及时性评分
+        :param _Timeliness: <p>表及时性评分</p>
         :type Timeliness: float
-        :param _Stability: 表稳定性评分
+        :param _Stability: <p>表稳定性评分</p>
         :type Stability: float
-        :param _Normative: 表规范性评分
+        :param _Normative: <p>表规范性评分</p>
         :type Normative: float
-        :param _Average: 资产评分平均分
+        :param _Average: <p>资产评分平均分</p>
         :type Average: float
         """
         self._TableId = None
@@ -108726,7 +110308,7 @@ class TablePropertyScore(AbstractModel):
 
     @property
     def TableId(self):
-        r"""表ID
+        r"""<p>表ID</p>
         :rtype: str
         """
         return self._TableId
@@ -108737,7 +110319,7 @@ class TablePropertyScore(AbstractModel):
 
     @property
     def DayTime(self):
-        r"""统计日期
+        r"""<p>统计日期</p>
         :rtype: str
         """
         return self._DayTime
@@ -108748,7 +110330,7 @@ class TablePropertyScore(AbstractModel):
 
     @property
     def Integrity(self):
-        r"""表完整性评分
+        r"""<p>表完整性评分</p>
         :rtype: float
         """
         return self._Integrity
@@ -108759,7 +110341,7 @@ class TablePropertyScore(AbstractModel):
 
     @property
     def Safety(self):
-        r"""表保障性评分
+        r"""<p>表保障性评分</p>
         :rtype: float
         """
         return self._Safety
@@ -108770,7 +110352,7 @@ class TablePropertyScore(AbstractModel):
 
     @property
     def Timeliness(self):
-        r"""表及时性评分
+        r"""<p>表及时性评分</p>
         :rtype: float
         """
         return self._Timeliness
@@ -108781,7 +110363,7 @@ class TablePropertyScore(AbstractModel):
 
     @property
     def Stability(self):
-        r"""表稳定性评分
+        r"""<p>表稳定性评分</p>
         :rtype: float
         """
         return self._Stability
@@ -108792,7 +110374,7 @@ class TablePropertyScore(AbstractModel):
 
     @property
     def Normative(self):
-        r"""表规范性评分
+        r"""<p>表规范性评分</p>
         :rtype: float
         """
         return self._Normative
@@ -108803,7 +110385,7 @@ class TablePropertyScore(AbstractModel):
 
     @property
     def Average(self):
-        r"""资产评分平均分
+        r"""<p>资产评分平均分</p>
         :rtype: float
         """
         return self._Average

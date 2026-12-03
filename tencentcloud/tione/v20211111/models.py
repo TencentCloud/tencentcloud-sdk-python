@@ -11273,6 +11273,8 @@ class CreateTrainingTaskRequest(AbstractModel):
         :type DataSource: str
         :param _CallbackUrl: <p>回调地址，用于创建/启动/停止训练任务的异步回调。回调格式&amp;内容详见：<a href="https://cloud.tencent.com/document/product/851/84292">[TI-ONE接口回调说明]</a></p>
         :type CallbackUrl: str
+        :param _SchedulePolicy: <p>配置调度策略</p>
+        :type SchedulePolicy: :class:`tencentcloud.tione.v20211111.models.SchedulePolicy`
         :param _EncodedStartCmdInfo: <p>编码后的任务启动命令，与StartCmdInfo同时配置时，仅当前参数生效</p>
         :type EncodedStartCmdInfo: :class:`tencentcloud.tione.v20211111.models.EncodedStartCmdInfo`
         :param _CodeRepos: <p>代码仓库配置</p>
@@ -11311,6 +11313,7 @@ class CreateTrainingTaskRequest(AbstractModel):
         self._Remark = None
         self._DataSource = None
         self._CallbackUrl = None
+        self._SchedulePolicy = None
         self._EncodedStartCmdInfo = None
         self._CodeRepos = None
         self._ExposeNetworkConfig = None
@@ -11573,6 +11576,17 @@ class CreateTrainingTaskRequest(AbstractModel):
         self._CallbackUrl = CallbackUrl
 
     @property
+    def SchedulePolicy(self):
+        r"""<p>配置调度策略</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.SchedulePolicy`
+        """
+        return self._SchedulePolicy
+
+    @SchedulePolicy.setter
+    def SchedulePolicy(self, SchedulePolicy):
+        self._SchedulePolicy = SchedulePolicy
+
+    @property
     def EncodedStartCmdInfo(self):
         r"""<p>编码后的任务启动命令，与StartCmdInfo同时配置时，仅当前参数生效</p>
         :rtype: :class:`tencentcloud.tione.v20211111.models.EncodedStartCmdInfo`
@@ -11699,6 +11713,9 @@ class CreateTrainingTaskRequest(AbstractModel):
         self._Remark = params.get("Remark")
         self._DataSource = params.get("DataSource")
         self._CallbackUrl = params.get("CallbackUrl")
+        if params.get("SchedulePolicy") is not None:
+            self._SchedulePolicy = SchedulePolicy()
+            self._SchedulePolicy._deserialize(params.get("SchedulePolicy"))
         if params.get("EncodedStartCmdInfo") is not None:
             self._EncodedStartCmdInfo = EncodedStartCmdInfo()
             self._EncodedStartCmdInfo._deserialize(params.get("EncodedStartCmdInfo"))
@@ -56363,8 +56380,12 @@ class SchedulePolicy(AbstractModel):
         :param _PriorityClass: <p>任务优先级，取值 p0~p9，p0 最高、p9 最低</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type PriorityClass: str
+        :param _BackOffLimit: <p>异常重启次数</p><p>取值范围：[0, 100]</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BackOffLimit: int
         """
         self._PriorityClass = None
+        self._BackOffLimit = None
 
     @property
     def PriorityClass(self):
@@ -56378,9 +56399,22 @@ class SchedulePolicy(AbstractModel):
     def PriorityClass(self, PriorityClass):
         self._PriorityClass = PriorityClass
 
+    @property
+    def BackOffLimit(self):
+        r"""<p>异常重启次数</p><p>取值范围：[0, 100]</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._BackOffLimit
+
+    @BackOffLimit.setter
+    def BackOffLimit(self, BackOffLimit):
+        self._BackOffLimit = BackOffLimit
+
 
     def _deserialize(self, params):
         self._PriorityClass = params.get("PriorityClass")
+        self._BackOffLimit = params.get("BackOffLimit")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
