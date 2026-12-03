@@ -1606,6 +1606,29 @@ class LiveClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DeleteCustomDictTemplate(self, request):
+        r"""删除字幕热词模板。
+
+        :param request: Request instance for DeleteCustomDictTemplate.
+        :type request: :class:`tencentcloud.live.v20180801.models.DeleteCustomDictTemplateRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.DeleteCustomDictTemplateResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteCustomDictTemplate", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteCustomDictTemplateResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DeleteLiveAvatarCloneFigure(self, request):
         r"""调用该接口，用于删除已有的数字人直播间里面的话术。
 
@@ -2199,6 +2222,29 @@ class LiveClient(AbstractClient):
             body = self.call("DeleteScreenshotTask", params, headers=headers)
             response = json.loads(body)
             model = models.DeleteScreenshotTaskResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteSubtitleTemplate(self, request):
+        r"""删除字幕模板。
+
+        :param request: Request instance for DeleteSubtitleTemplate.
+        :type request: :class:`tencentcloud.live.v20180801.models.DeleteSubtitleTemplateRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.DeleteSubtitleTemplateResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteSubtitleTemplate", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteSubtitleTemplateResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

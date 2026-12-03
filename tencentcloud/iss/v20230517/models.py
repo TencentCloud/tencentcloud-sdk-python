@@ -3453,6 +3453,130 @@ class ChannelInfo(AbstractModel):
         
 
 
+class ControlCloudRecordRequest(AbstractModel):
+    r"""ControlCloudRecord请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ChannelId: <p>通道 ID。</p>
+        :type ChannelId: str
+        :param _Session: <p>录像会话 ID，取自 Flv 回放地址中的 session 查询参数。</p><p>参数格式：https://domain/playback/{ChannelId}/record.flv?starttime=1727164597&amp;endtime=1727164770&amp;session={SessionId}&amp;token=<strong>****</strong></p>
+        :type Session: str
+        :param _ControlAction: <p>录像控制操作。取值：play（播放）、pause（暂停）、stop（关闭）。</p>
+        :type ControlAction: str
+        :param _Position: <p>跳转位置，单位为秒，表示相对录像开始时间的偏移量。取值范围：≥ 0；0 表示从录像开始时间播放。仅当 ControlAction 为 play 时生效，且不可与 Scale 同时传入。</p>
+        :type Position: int
+        :param _Scale: <p>播放倍速。可选值：0.25、0.5、1、2、4、8。仅当 ControlAction 为 play 时生效，且不可与 Position 同时传入。</p>
+        :type Scale: float
+        """
+        self._ChannelId = None
+        self._Session = None
+        self._ControlAction = None
+        self._Position = None
+        self._Scale = None
+
+    @property
+    def ChannelId(self):
+        r"""<p>通道 ID。</p>
+        :rtype: str
+        """
+        return self._ChannelId
+
+    @ChannelId.setter
+    def ChannelId(self, ChannelId):
+        self._ChannelId = ChannelId
+
+    @property
+    def Session(self):
+        r"""<p>录像会话 ID，取自 Flv 回放地址中的 session 查询参数。</p><p>参数格式：https://domain/playback/{ChannelId}/record.flv?starttime=1727164597&amp;endtime=1727164770&amp;session={SessionId}&amp;token=<strong>****</strong></p>
+        :rtype: str
+        """
+        return self._Session
+
+    @Session.setter
+    def Session(self, Session):
+        self._Session = Session
+
+    @property
+    def ControlAction(self):
+        r"""<p>录像控制操作。取值：play（播放）、pause（暂停）、stop（关闭）。</p>
+        :rtype: str
+        """
+        return self._ControlAction
+
+    @ControlAction.setter
+    def ControlAction(self, ControlAction):
+        self._ControlAction = ControlAction
+
+    @property
+    def Position(self):
+        r"""<p>跳转位置，单位为秒，表示相对录像开始时间的偏移量。取值范围：≥ 0；0 表示从录像开始时间播放。仅当 ControlAction 为 play 时生效，且不可与 Scale 同时传入。</p>
+        :rtype: int
+        """
+        return self._Position
+
+    @Position.setter
+    def Position(self, Position):
+        self._Position = Position
+
+    @property
+    def Scale(self):
+        r"""<p>播放倍速。可选值：0.25、0.5、1、2、4、8。仅当 ControlAction 为 play 时生效，且不可与 Position 同时传入。</p>
+        :rtype: float
+        """
+        return self._Scale
+
+    @Scale.setter
+    def Scale(self, Scale):
+        self._Scale = Scale
+
+
+    def _deserialize(self, params):
+        self._ChannelId = params.get("ChannelId")
+        self._Session = params.get("Session")
+        self._ControlAction = params.get("ControlAction")
+        self._Position = params.get("Position")
+        self._Scale = params.get("Scale")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ControlCloudRecordResponse(AbstractModel):
+    r"""ControlCloudRecord返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class ControlDevicePTZRequest(AbstractModel):
     r"""ControlDevicePTZ请求参数结构体
 
@@ -15886,14 +16010,17 @@ class RecordPlaybackUrl(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Hls: hls回放url
+        :param _Hls: <p>hls回放url</p>
         :type Hls: str
+        :param _Flv: <p>flv播放地址</p>
+        :type Flv: str
         """
         self._Hls = None
+        self._Flv = None
 
     @property
     def Hls(self):
-        r"""hls回放url
+        r"""<p>hls回放url</p>
         :rtype: str
         """
         return self._Hls
@@ -15902,9 +16029,21 @@ class RecordPlaybackUrl(AbstractModel):
     def Hls(self, Hls):
         self._Hls = Hls
 
+    @property
+    def Flv(self):
+        r"""<p>flv播放地址</p>
+        :rtype: str
+        """
+        return self._Flv
+
+    @Flv.setter
+    def Flv(self, Flv):
+        self._Flv = Flv
+
 
     def _deserialize(self, params):
         self._Hls = params.get("Hls")
+        self._Flv = params.get("Flv")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -16382,20 +16521,23 @@ class RecordTimeLine(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Begin: 时间片段开始时间，UTC秒数，例如：1662114146
+        :param _Begin: <p>时间片段开始时间，UTC秒数，例如：1662114146</p>
         :type Begin: int
-        :param _End: 时间片段结束时间，UTC秒数，例如：1662114146
+        :param _End: <p>时间片段结束时间，UTC秒数，例如：1662114146</p>
         :type End: int
-        :param _HlsUrl: 对应时间片段的播放url
+        :param _HlsUrl: <p>对应时间片段的hls播放url</p>
         :type HlsUrl: str
+        :param _FlvUrl: <p>对应时间片段的flv播放url</p>
+        :type FlvUrl: str
         """
         self._Begin = None
         self._End = None
         self._HlsUrl = None
+        self._FlvUrl = None
 
     @property
     def Begin(self):
-        r"""时间片段开始时间，UTC秒数，例如：1662114146
+        r"""<p>时间片段开始时间，UTC秒数，例如：1662114146</p>
         :rtype: int
         """
         return self._Begin
@@ -16406,7 +16548,7 @@ class RecordTimeLine(AbstractModel):
 
     @property
     def End(self):
-        r"""时间片段结束时间，UTC秒数，例如：1662114146
+        r"""<p>时间片段结束时间，UTC秒数，例如：1662114146</p>
         :rtype: int
         """
         return self._End
@@ -16417,7 +16559,7 @@ class RecordTimeLine(AbstractModel):
 
     @property
     def HlsUrl(self):
-        r"""对应时间片段的播放url
+        r"""<p>对应时间片段的hls播放url</p>
         :rtype: str
         """
         return self._HlsUrl
@@ -16426,11 +16568,23 @@ class RecordTimeLine(AbstractModel):
     def HlsUrl(self, HlsUrl):
         self._HlsUrl = HlsUrl
 
+    @property
+    def FlvUrl(self):
+        r"""<p>对应时间片段的flv播放url</p>
+        :rtype: str
+        """
+        return self._FlvUrl
+
+    @FlvUrl.setter
+    def FlvUrl(self, FlvUrl):
+        self._FlvUrl = FlvUrl
+
 
     def _deserialize(self, params):
         self._Begin = params.get("Begin")
         self._End = params.get("End")
         self._HlsUrl = params.get("HlsUrl")
+        self._FlvUrl = params.get("FlvUrl")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

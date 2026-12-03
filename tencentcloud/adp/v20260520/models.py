@@ -10557,6 +10557,147 @@ class CodeToolConfig(AbstractModel):
         
 
 
+class CommandExecutionInfo(AbstractModel):
+    r"""消息斜杠命令
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Args: <p>命令参数；一期为空</p>
+        :type Args: str
+        :param _Name: <p>命令名，一期仅支持 goal</p>
+        :type Name: str
+        :param _Status: <p>命令执行状态</p><p>枚举值：</p><ul><li>0： 未指定</li><li>1： 执行中：创建目标后进入执行状态</li><li>2： 已暂停：用户停止生成</li><li>3： 已完成：模型标记目标已达成</li><li>4： 已阻塞：模型标记遇到阻塞或系统熔断</li><li>5： 预算耗尽：执行步数预算耗尽</li><li>6： 失败：Run 执行出错或被审核中断</li></ul>
+        :type Status: int
+        :param _Reason: <p>命令结束原因</p>
+        :type Reason: str
+        :param _Round: <p>命令运行步数</p>
+        :type Round: int
+        :param _StartTime: <p>命令开始时间（毫秒级时间戳）</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type StartTime: str
+        :param _EndTime: <p>命令结束时间（毫秒级时间戳）</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type EndTime: str
+        :param _ElapsedMs: <p>命令耗时（毫秒）</p>
+        :type ElapsedMs: str
+        """
+        self._Args = None
+        self._Name = None
+        self._Status = None
+        self._Reason = None
+        self._Round = None
+        self._StartTime = None
+        self._EndTime = None
+        self._ElapsedMs = None
+
+    @property
+    def Args(self):
+        r"""<p>命令参数；一期为空</p>
+        :rtype: str
+        """
+        return self._Args
+
+    @Args.setter
+    def Args(self, Args):
+        self._Args = Args
+
+    @property
+    def Name(self):
+        r"""<p>命令名，一期仅支持 goal</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Status(self):
+        r"""<p>命令执行状态</p><p>枚举值：</p><ul><li>0： 未指定</li><li>1： 执行中：创建目标后进入执行状态</li><li>2： 已暂停：用户停止生成</li><li>3： 已完成：模型标记目标已达成</li><li>4： 已阻塞：模型标记遇到阻塞或系统熔断</li><li>5： 预算耗尽：执行步数预算耗尽</li><li>6： 失败：Run 执行出错或被审核中断</li></ul>
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Reason(self):
+        r"""<p>命令结束原因</p>
+        :rtype: str
+        """
+        return self._Reason
+
+    @Reason.setter
+    def Reason(self, Reason):
+        self._Reason = Reason
+
+    @property
+    def Round(self):
+        r"""<p>命令运行步数</p>
+        :rtype: int
+        """
+        return self._Round
+
+    @Round.setter
+    def Round(self, Round):
+        self._Round = Round
+
+    @property
+    def StartTime(self):
+        r"""<p>命令开始时间（毫秒级时间戳）</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>命令结束时间（毫秒级时间戳）</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def ElapsedMs(self):
+        r"""<p>命令耗时（毫秒）</p>
+        :rtype: str
+        """
+        return self._ElapsedMs
+
+    @ElapsedMs.setter
+    def ElapsedMs(self, ElapsedMs):
+        self._ElapsedMs = ElapsedMs
+
+
+    def _deserialize(self, params):
+        self._Args = params.get("Args")
+        self._Name = params.get("Name")
+        self._Status = params.get("Status")
+        self._Reason = params.get("Reason")
+        self._Round = params.get("Round")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._ElapsedMs = params.get("ElapsedMs")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ComplexBilling(AbstractModel):
     r"""ComplexBilling
 
@@ -11726,6 +11867,9 @@ class ConversationContent(AbstractModel):
         :param _File: <p>文件信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type File: :class:`tencentcloud.adp.v20260520.models.ConversationFileInfo`
+        :param _McpApp: <p>MCP-APP调用信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type McpApp: :class:`tencentcloud.adp.v20260520.models.ConversationMcpApp`
         :param _OptionCardList: <p>选项卡列表</p>
         :type OptionCardList: list of str
         :param _OptionCards: <p>选项卡列表</p>
@@ -11760,9 +11904,9 @@ class ConversationContent(AbstractModel):
         :param _WorkflowInput: <p>工作流输入参数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type WorkflowInput: str
-        :param _McpApp: <p>MCP-APP调用信息</p>
+        :param _SecureInput: <p>安全输入组件</p>
 注意：此字段可能返回 null，表示取不到有效值。
-        :type McpApp: :class:`tencentcloud.adp.v20260520.models.ConversationMcpApp`
+        :type SecureInput: :class:`tencentcloud.adp.v20260520.models.ConversationSecureInput`
         """
         self._Text = None
         self._Type = None
@@ -11771,6 +11915,7 @@ class ConversationContent(AbstractModel):
         self._CustomVariablesData = None
         self._EnterpriseCharts = None
         self._File = None
+        self._McpApp = None
         self._OptionCardList = None
         self._OptionCards = None
         self._OptionMode = None
@@ -11785,7 +11930,7 @@ class ConversationContent(AbstractModel):
         self._Widget = None
         self._WidgetAction = None
         self._WorkflowInput = None
-        self._McpApp = None
+        self._SecureInput = None
 
     @property
     def Text(self):
@@ -11866,6 +12011,18 @@ class ConversationContent(AbstractModel):
     @File.setter
     def File(self, File):
         self._File = File
+
+    @property
+    def McpApp(self):
+        r"""<p>MCP-APP调用信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.adp.v20260520.models.ConversationMcpApp`
+        """
+        return self._McpApp
+
+    @McpApp.setter
+    def McpApp(self, McpApp):
+        self._McpApp = McpApp
 
     @property
     def OptionCardList(self):
@@ -12028,16 +12185,16 @@ class ConversationContent(AbstractModel):
         self._WorkflowInput = WorkflowInput
 
     @property
-    def McpApp(self):
-        r"""<p>MCP-APP调用信息</p>
+    def SecureInput(self):
+        r"""<p>安全输入组件</p>
 注意：此字段可能返回 null，表示取不到有效值。
-        :rtype: :class:`tencentcloud.adp.v20260520.models.ConversationMcpApp`
+        :rtype: :class:`tencentcloud.adp.v20260520.models.ConversationSecureInput`
         """
-        return self._McpApp
+        return self._SecureInput
 
-    @McpApp.setter
-    def McpApp(self, McpApp):
-        self._McpApp = McpApp
+    @SecureInput.setter
+    def SecureInput(self, SecureInput):
+        self._SecureInput = SecureInput
 
 
     def _deserialize(self, params):
@@ -12050,6 +12207,9 @@ class ConversationContent(AbstractModel):
         if params.get("File") is not None:
             self._File = ConversationFileInfo()
             self._File._deserialize(params.get("File"))
+        if params.get("McpApp") is not None:
+            self._McpApp = ConversationMcpApp()
+            self._McpApp._deserialize(params.get("McpApp"))
         self._OptionCardList = params.get("OptionCardList")
         self._OptionCards = params.get("OptionCards")
         self._OptionMode = params.get("OptionMode")
@@ -12100,9 +12260,9 @@ class ConversationContent(AbstractModel):
             self._WidgetAction = ConversationWidgetAction()
             self._WidgetAction._deserialize(params.get("WidgetAction"))
         self._WorkflowInput = params.get("WorkflowInput")
-        if params.get("McpApp") is not None:
-            self._McpApp = ConversationMcpApp()
-            self._McpApp._deserialize(params.get("McpApp"))
+        if params.get("SecureInput") is not None:
+            self._SecureInput = ConversationSecureInput()
+            self._SecureInput._deserialize(params.get("SecureInput"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -12381,10 +12541,10 @@ class ConversationFileInfo(AbstractModel):
         :type FileType: str
         :param _FileUrl: <p>文件下载链接</p>
         :type FileUrl: str
-        :param _LocalPath: <p>文件在沙箱中的原始路径</p>
-        :type LocalPath: str
         :param _AuditStatus: <p>文件审核状态</p><p>枚举值：</p><ul><li>1： 审核中</li><li>2： 审核通过</li><li>3： 审核不通过</li></ul>
         :type AuditStatus: int
+        :param _LocalPath: <p>文件在沙箱中的原始路径</p>
+        :type LocalPath: str
         """
         self._CreateTime = None
         self._DocId = None
@@ -12392,8 +12552,8 @@ class ConversationFileInfo(AbstractModel):
         self._FileSize = None
         self._FileType = None
         self._FileUrl = None
-        self._LocalPath = None
         self._AuditStatus = None
+        self._LocalPath = None
 
     @property
     def CreateTime(self):
@@ -12462,17 +12622,6 @@ class ConversationFileInfo(AbstractModel):
         self._FileUrl = FileUrl
 
     @property
-    def LocalPath(self):
-        r"""<p>文件在沙箱中的原始路径</p>
-        :rtype: str
-        """
-        return self._LocalPath
-
-    @LocalPath.setter
-    def LocalPath(self, LocalPath):
-        self._LocalPath = LocalPath
-
-    @property
     def AuditStatus(self):
         r"""<p>文件审核状态</p><p>枚举值：</p><ul><li>1： 审核中</li><li>2： 审核通过</li><li>3： 审核不通过</li></ul>
         :rtype: int
@@ -12483,6 +12632,17 @@ class ConversationFileInfo(AbstractModel):
     def AuditStatus(self, AuditStatus):
         self._AuditStatus = AuditStatus
 
+    @property
+    def LocalPath(self):
+        r"""<p>文件在沙箱中的原始路径</p>
+        :rtype: str
+        """
+        return self._LocalPath
+
+    @LocalPath.setter
+    def LocalPath(self, LocalPath):
+        self._LocalPath = LocalPath
+
 
     def _deserialize(self, params):
         self._CreateTime = params.get("CreateTime")
@@ -12491,8 +12651,8 @@ class ConversationFileInfo(AbstractModel):
         self._FileSize = params.get("FileSize")
         self._FileType = params.get("FileType")
         self._FileUrl = params.get("FileUrl")
-        self._LocalPath = params.get("LocalPath")
         self._AuditStatus = params.get("AuditStatus")
+        self._LocalPath = params.get("LocalPath")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -12845,12 +13005,18 @@ class ConversationMessageExtraInfo(AbstractModel):
         :type CanFeedback: bool
         :param _CanRate: <p>是否可以点赞点踩</p>
         :type CanRate: bool
+        :param _CommandExecutionInfo: <p>命令执行信息</p>
+        :type CommandExecutionInfo: list of CommandExecutionInfo
         :param _EndTime: <p>消息处理开始时间戳（毫秒）</p>
         :type EndTime: str
         :param _HasRead: <p>是否已读</p>
         :type HasRead: bool
         :param _IsModelGenerated: <p>是否大模型生成</p>
         :type IsModelGenerated: bool
+        :param _IsSubAgent: <p>是否是子 Agent 的消息</p>
+        :type IsSubAgent: bool
+        :param _IsTeammate: <p>是否是 Agent Team 模式下的 teammate 成员</p>
+        :type IsTeammate: bool
         :param _ReasonList: <p>用户反馈标签列表</p>
         :type ReasonList: list of str
         :param _ReplyMethod: <p>回复方式</p>
@@ -12859,16 +13025,14 @@ class ConversationMessageExtraInfo(AbstractModel):
         :type Score: int
         :param _SubAgentRunId: <p>子 Agent 运行 Id</p>
         :type SubAgentRunId: str
-        :param _IsSubAgent: <p>是否是子 Agent 的消息</p>
-        :type IsSubAgent: bool
         :param _SubAgentThreadId: <p>子 Agent 线程 ID</p>
         :type SubAgentThreadId: str
-        :param _IsTeammate: <p>是否是 Agent Team 模式下的 teammate 成员</p>
-        :type IsTeammate: bool
         :param _TeammateName: <p>Agent Team 模式下的 teammate 名称</p>
         :type TeammateName: str
         :param _WorkflowNodeName: <p>工作流节点名称</p>
         :type WorkflowNodeName: str
+        :param _ToolDescription: <p>工具描述</p>
+        :type ToolDescription: str
         """
         self._AgentIcon = None
         self._AgentName = None
@@ -12881,18 +13045,20 @@ class ConversationMessageExtraInfo(AbstractModel):
         self._TraceId = None
         self._CanFeedback = None
         self._CanRate = None
+        self._CommandExecutionInfo = None
         self._EndTime = None
         self._HasRead = None
         self._IsModelGenerated = None
+        self._IsSubAgent = None
+        self._IsTeammate = None
         self._ReasonList = None
         self._ReplyMethod = None
         self._Score = None
         self._SubAgentRunId = None
-        self._IsSubAgent = None
         self._SubAgentThreadId = None
-        self._IsTeammate = None
         self._TeammateName = None
         self._WorkflowNodeName = None
+        self._ToolDescription = None
 
     @property
     def AgentIcon(self):
@@ -13016,6 +13182,17 @@ class ConversationMessageExtraInfo(AbstractModel):
         self._CanRate = CanRate
 
     @property
+    def CommandExecutionInfo(self):
+        r"""<p>命令执行信息</p>
+        :rtype: list of CommandExecutionInfo
+        """
+        return self._CommandExecutionInfo
+
+    @CommandExecutionInfo.setter
+    def CommandExecutionInfo(self, CommandExecutionInfo):
+        self._CommandExecutionInfo = CommandExecutionInfo
+
+    @property
     def EndTime(self):
         r"""<p>消息处理开始时间戳（毫秒）</p>
         :rtype: str
@@ -13047,6 +13224,28 @@ class ConversationMessageExtraInfo(AbstractModel):
     @IsModelGenerated.setter
     def IsModelGenerated(self, IsModelGenerated):
         self._IsModelGenerated = IsModelGenerated
+
+    @property
+    def IsSubAgent(self):
+        r"""<p>是否是子 Agent 的消息</p>
+        :rtype: bool
+        """
+        return self._IsSubAgent
+
+    @IsSubAgent.setter
+    def IsSubAgent(self, IsSubAgent):
+        self._IsSubAgent = IsSubAgent
+
+    @property
+    def IsTeammate(self):
+        r"""<p>是否是 Agent Team 模式下的 teammate 成员</p>
+        :rtype: bool
+        """
+        return self._IsTeammate
+
+    @IsTeammate.setter
+    def IsTeammate(self, IsTeammate):
+        self._IsTeammate = IsTeammate
 
     @property
     def ReasonList(self):
@@ -13093,17 +13292,6 @@ class ConversationMessageExtraInfo(AbstractModel):
         self._SubAgentRunId = SubAgentRunId
 
     @property
-    def IsSubAgent(self):
-        r"""<p>是否是子 Agent 的消息</p>
-        :rtype: bool
-        """
-        return self._IsSubAgent
-
-    @IsSubAgent.setter
-    def IsSubAgent(self, IsSubAgent):
-        self._IsSubAgent = IsSubAgent
-
-    @property
     def SubAgentThreadId(self):
         r"""<p>子 Agent 线程 ID</p>
         :rtype: str
@@ -13113,17 +13301,6 @@ class ConversationMessageExtraInfo(AbstractModel):
     @SubAgentThreadId.setter
     def SubAgentThreadId(self, SubAgentThreadId):
         self._SubAgentThreadId = SubAgentThreadId
-
-    @property
-    def IsTeammate(self):
-        r"""<p>是否是 Agent Team 模式下的 teammate 成员</p>
-        :rtype: bool
-        """
-        return self._IsTeammate
-
-    @IsTeammate.setter
-    def IsTeammate(self, IsTeammate):
-        self._IsTeammate = IsTeammate
 
     @property
     def TeammateName(self):
@@ -13147,6 +13324,17 @@ class ConversationMessageExtraInfo(AbstractModel):
     def WorkflowNodeName(self, WorkflowNodeName):
         self._WorkflowNodeName = WorkflowNodeName
 
+    @property
+    def ToolDescription(self):
+        r"""<p>工具描述</p>
+        :rtype: str
+        """
+        return self._ToolDescription
+
+    @ToolDescription.setter
+    def ToolDescription(self, ToolDescription):
+        self._ToolDescription = ToolDescription
+
 
     def _deserialize(self, params):
         self._AgentIcon = params.get("AgentIcon")
@@ -13160,18 +13348,25 @@ class ConversationMessageExtraInfo(AbstractModel):
         self._TraceId = params.get("TraceId")
         self._CanFeedback = params.get("CanFeedback")
         self._CanRate = params.get("CanRate")
+        if params.get("CommandExecutionInfo") is not None:
+            self._CommandExecutionInfo = []
+            for item in params.get("CommandExecutionInfo"):
+                obj = CommandExecutionInfo()
+                obj._deserialize(item)
+                self._CommandExecutionInfo.append(obj)
         self._EndTime = params.get("EndTime")
         self._HasRead = params.get("HasRead")
         self._IsModelGenerated = params.get("IsModelGenerated")
+        self._IsSubAgent = params.get("IsSubAgent")
+        self._IsTeammate = params.get("IsTeammate")
         self._ReasonList = params.get("ReasonList")
         self._ReplyMethod = params.get("ReplyMethod")
         self._Score = params.get("Score")
         self._SubAgentRunId = params.get("SubAgentRunId")
-        self._IsSubAgent = params.get("IsSubAgent")
         self._SubAgentThreadId = params.get("SubAgentThreadId")
-        self._IsTeammate = params.get("IsTeammate")
         self._TeammateName = params.get("TeammateName")
         self._WorkflowNodeName = params.get("WorkflowNodeName")
+        self._ToolDescription = params.get("ToolDescription")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -14030,6 +14225,158 @@ class ConversationResetInfo(AbstractModel):
     def _deserialize(self, params):
         self._ResetTime = params.get("ResetTime")
         self._ResetThroughRecordId = params.get("ResetThroughRecordId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ConversationSecureInput(AbstractModel):
+    r"""安全输入组件
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Title: <p>安全输入组件标题</p>
+        :type Title: str
+        :param _ItemList: <p>安全输入项</p>
+        :type ItemList: list of ConversationSecureInputItem
+        """
+        self._Title = None
+        self._ItemList = None
+
+    @property
+    def Title(self):
+        r"""<p>安全输入组件标题</p>
+        :rtype: str
+        """
+        return self._Title
+
+    @Title.setter
+    def Title(self, Title):
+        self._Title = Title
+
+    @property
+    def ItemList(self):
+        r"""<p>安全输入项</p>
+        :rtype: list of ConversationSecureInputItem
+        """
+        return self._ItemList
+
+    @ItemList.setter
+    def ItemList(self, ItemList):
+        self._ItemList = ItemList
+
+
+    def _deserialize(self, params):
+        self._Title = params.get("Title")
+        if params.get("ItemList") is not None:
+            self._ItemList = []
+            for item in params.get("ItemList"):
+                obj = ConversationSecureInputItem()
+                obj._deserialize(item)
+                self._ItemList.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ConversationSecureInputItem(AbstractModel):
+    r"""安全输入项目
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Key: <p>安全输入项Key</p>
+        :type Key: str
+        :param _Label: <p>安全输入项显示名称</p>
+        :type Label: str
+        :param _Description: <p>安全输入项描述</p>
+        :type Description: str
+        :param _Value: <p>安全输入项值</p>
+        :type Value: str
+        :param _IsRequired: <p>是否必填</p>
+        :type IsRequired: bool
+        """
+        self._Key = None
+        self._Label = None
+        self._Description = None
+        self._Value = None
+        self._IsRequired = None
+
+    @property
+    def Key(self):
+        r"""<p>安全输入项Key</p>
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def Label(self):
+        r"""<p>安全输入项显示名称</p>
+        :rtype: str
+        """
+        return self._Label
+
+    @Label.setter
+    def Label(self, Label):
+        self._Label = Label
+
+    @property
+    def Description(self):
+        r"""<p>安全输入项描述</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def Value(self):
+        r"""<p>安全输入项值</p>
+        :rtype: str
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+    @property
+    def IsRequired(self):
+        r"""<p>是否必填</p>
+        :rtype: bool
+        """
+        return self._IsRequired
+
+    @IsRequired.setter
+    def IsRequired(self, IsRequired):
+        self._IsRequired = IsRequired
+
+
+    def _deserialize(self, params):
+        self._Key = params.get("Key")
+        self._Label = params.get("Label")
+        self._Description = params.get("Description")
+        self._Value = params.get("Value")
+        self._IsRequired = params.get("IsRequired")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -18025,14 +18372,14 @@ class DBRetrievalConfig(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Enabled: <p>是否启用</p>
+        :param _Enabled: 是否启用
         :type Enabled: bool
         """
         self._Enabled = None
 
     @property
     def Enabled(self):
-        r"""<p>是否启用</p>
+        r"""是否启用
         :rtype: bool
         """
         return self._Enabled
@@ -27314,6 +27661,105 @@ class DescribeResourceSummaryResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeResourceUsageListRequest(AbstractModel):
+    r"""DescribeResourceUsageList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SpaceId: <p>空间 ID；当前版本忽略该参数，一律按企业维度聚合返回</p>
+        :type SpaceId: str
+        """
+        self._SpaceId = None
+
+    @property
+    def SpaceId(self):
+        r"""<p>空间 ID；当前版本忽略该参数，一律按企业维度聚合返回</p>
+        :rtype: str
+        """
+        return self._SpaceId
+
+    @SpaceId.setter
+    def SpaceId(self, SpaceId):
+        self._SpaceId = SpaceId
+
+
+    def _deserialize(self, params):
+        self._SpaceId = params.get("SpaceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeResourceUsageListResponse(AbstractModel):
+    r"""DescribeResourceUsageList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ResourceUsage: <p>各项资源的配额与用量；每条记录均带资源类型（ResourceType）与计量单位（ResourceUnit），未购买的资源配额为 0</p>
+        :type ResourceUsage: list of ResourceUsage
+        :param _TotalCount: <p>包数量</p>
+        :type TotalCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ResourceUsage = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def ResourceUsage(self):
+        r"""<p>各项资源的配额与用量；每条记录均带资源类型（ResourceType）与计量单位（ResourceUnit），未购买的资源配额为 0</p>
+        :rtype: list of ResourceUsage
+        """
+        return self._ResourceUsage
+
+    @ResourceUsage.setter
+    def ResourceUsage(self, ResourceUsage):
+        self._ResourceUsage = ResourceUsage
+
+    @property
+    def TotalCount(self):
+        r"""<p>包数量</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("ResourceUsage") is not None:
+            self._ResourceUsage = []
+            for item in params.get("ResourceUsage"):
+                obj = ResourceUsage()
+                obj._deserialize(item)
+                self._ResourceUsage.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeSkillCategoryListRequest(AbstractModel):
     r"""DescribeSkillCategoryList请求参数结构体
 
@@ -30289,11 +30735,11 @@ class DocRetrievalConfig(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Confidence: <p>置信度阈值</p>
+        :param _Confidence: 置信度阈值
         :type Confidence: float
-        :param _Enabled: <p>是否启用</p>
+        :param _Enabled: 是否启用
         :type Enabled: bool
-        :param _TopN: <p>返回前 N 条</p>
+        :param _TopN: 返回前 N 条
         :type TopN: int
         """
         self._Confidence = None
@@ -30302,7 +30748,7 @@ class DocRetrievalConfig(AbstractModel):
 
     @property
     def Confidence(self):
-        r"""<p>置信度阈值</p>
+        r"""置信度阈值
         :rtype: float
         """
         return self._Confidence
@@ -30313,7 +30759,7 @@ class DocRetrievalConfig(AbstractModel):
 
     @property
     def Enabled(self):
-        r"""<p>是否启用</p>
+        r"""是否启用
         :rtype: bool
         """
         return self._Enabled
@@ -30324,7 +30770,7 @@ class DocRetrievalConfig(AbstractModel):
 
     @property
     def TopN(self):
-        r"""<p>返回前 N 条</p>
+        r"""返回前 N 条
         :rtype: int
         """
         return self._TopN
@@ -31067,14 +31513,14 @@ class ExpirationAwareness(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Enabled: <p>是否启用时效性检索，开启后检索结果会结合知识的有效时间进行排序</p>
+        :param _Enabled: 是否启用时效性检索，开启后检索结果会结合知识的有效时间进行排序
         :type Enabled: bool
         """
         self._Enabled = None
 
     @property
     def Enabled(self):
-        r"""<p>是否启用时效性检索，开启后检索结果会结合知识的有效时间进行排序</p>
+        r"""是否启用时效性检索，开启后检索结果会结合知识的有效时间进行排序
         :rtype: bool
         """
         return self._Enabled
@@ -31931,14 +32377,14 @@ class FinalRerankConfig(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ModelName: <p>模型名称</p>
+        :param _ModelName: 模型名称
         :type ModelName: str
         """
         self._ModelName = None
 
     @property
     def ModelName(self):
-        r"""<p>模型名称</p>
+        r"""模型名称
         :rtype: str
         """
         return self._ModelName
@@ -31950,6 +32396,42 @@ class FinalRerankConfig(AbstractModel):
 
     def _deserialize(self, params):
         self._ModelName = params.get("ModelName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class FixedValue(AbstractModel):
+    r"""定义工具的默认值
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Value: <p>固定值</p>
+        :type Value: str
+        """
+        self._Value = None
+
+    @property
+    def Value(self):
+        r"""<p>固定值</p>
+        :rtype: str
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+
+    def _deserialize(self, params):
+        self._Value = params.get("Value")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -32007,14 +32489,14 @@ class GraphRAG(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Enabled: <p>是否启用</p>
+        :param _Enabled: 是否启用
         :type Enabled: bool
         """
         self._Enabled = None
 
     @property
     def Enabled(self):
-        r"""<p>是否启用</p>
+        r"""是否启用
         :rtype: bool
         """
         return self._Enabled
@@ -32902,29 +33384,29 @@ class KBRetrievalConfig(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DbRetrievalConfig: <p>数据库检索配置</p>
+        :param _DbRetrievalConfig: 数据库检索配置
 注意：此字段可能返回 null，表示取不到有效值。
         :type DbRetrievalConfig: :class:`tencentcloud.adp.v20260520.models.DBRetrievalConfig`
-        :param _DocRetrievalConfig: <p>文档检索配置</p>
+        :param _DocRetrievalConfig: 文档检索配置
 注意：此字段可能返回 null，表示取不到有效值。
         :type DocRetrievalConfig: :class:`tencentcloud.adp.v20260520.models.DocRetrievalConfig`
-        :param _KbId: <p>知识库 ID</p>
+        :param _KbId: 知识库 ID
         :type KbId: str
-        :param _OptionConfig: <p>检索可选配置</p>
+        :param _OptionConfig: 检索可选配置
 注意：此字段可能返回 null，表示取不到有效值。
         :type OptionConfig: :class:`tencentcloud.adp.v20260520.models.RetrievalOption`
-        :param _QaRetrievalConfig: <p>QA 检索配置</p>
+        :param _QaRetrievalConfig: QA 检索配置
 注意：此字段可能返回 null，表示取不到有效值。
         :type QaRetrievalConfig: :class:`tencentcloud.adp.v20260520.models.QARetrievalConfig`
-        :param _RerankConfig: <p>rerank 配置</p>
+        :param _RerankConfig: rerank 配置
 注意：此字段可能返回 null，表示取不到有效值。
         :type RerankConfig: :class:`tencentcloud.adp.v20260520.models.RerankConfig`
-        :param _SearchFilterConfig: <p>检索过滤配置</p>
+        :param _SearchFilterConfig: 检索过滤配置
 注意：此字段可能返回 null，表示取不到有效值。
         :type SearchFilterConfig: :class:`tencentcloud.adp.v20260520.models.SearchFilterConfig`
-        :param _StrategyType: <p>检索策略：1=混合，2=语义，3=关键词，4=无<table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_STRATEGY_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_STRATEGY_TYPE_MIXING</td><td>1</td><td>混合检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_SEMANTIC</td><td>2</td><td>语义检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_KEYWORD</td><td>3</td><td>关键词检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_NONE</td><td>4</td><td>无语义/向量检索</td></tr></tbody></table></p>
+        :param _StrategyType: 检索策略：1=混合，2=语义，3=关键词，4=无<table><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_STRATEGY_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_STRATEGY_TYPE_MIXING</td><td>1</td><td>混合检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_SEMANTIC</td><td>2</td><td>语义检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_KEYWORD</td><td>3</td><td>关键词检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_NONE</td><td>4</td><td>无语义/向量检索</td></tr></table>
         :type StrategyType: int
-        :param _TextToSqlModel: <p>text2sql 模型</p>
+        :param _TextToSqlModel: text2sql 模型
 注意：此字段可能返回 null，表示取不到有效值。
         :type TextToSqlModel: :class:`tencentcloud.adp.v20260520.models.ModelDetailInfo`
         """
@@ -32940,7 +33422,7 @@ class KBRetrievalConfig(AbstractModel):
 
     @property
     def DbRetrievalConfig(self):
-        r"""<p>数据库检索配置</p>
+        r"""数据库检索配置
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.adp.v20260520.models.DBRetrievalConfig`
         """
@@ -32952,7 +33434,7 @@ class KBRetrievalConfig(AbstractModel):
 
     @property
     def DocRetrievalConfig(self):
-        r"""<p>文档检索配置</p>
+        r"""文档检索配置
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.adp.v20260520.models.DocRetrievalConfig`
         """
@@ -32964,7 +33446,7 @@ class KBRetrievalConfig(AbstractModel):
 
     @property
     def KbId(self):
-        r"""<p>知识库 ID</p>
+        r"""知识库 ID
         :rtype: str
         """
         return self._KbId
@@ -32975,7 +33457,7 @@ class KBRetrievalConfig(AbstractModel):
 
     @property
     def OptionConfig(self):
-        r"""<p>检索可选配置</p>
+        r"""检索可选配置
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.adp.v20260520.models.RetrievalOption`
         """
@@ -32987,7 +33469,7 @@ class KBRetrievalConfig(AbstractModel):
 
     @property
     def QaRetrievalConfig(self):
-        r"""<p>QA 检索配置</p>
+        r"""QA 检索配置
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.adp.v20260520.models.QARetrievalConfig`
         """
@@ -32999,7 +33481,7 @@ class KBRetrievalConfig(AbstractModel):
 
     @property
     def RerankConfig(self):
-        r"""<p>rerank 配置</p>
+        r"""rerank 配置
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.adp.v20260520.models.RerankConfig`
         """
@@ -33011,7 +33493,7 @@ class KBRetrievalConfig(AbstractModel):
 
     @property
     def SearchFilterConfig(self):
-        r"""<p>检索过滤配置</p>
+        r"""检索过滤配置
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.adp.v20260520.models.SearchFilterConfig`
         """
@@ -33023,7 +33505,7 @@ class KBRetrievalConfig(AbstractModel):
 
     @property
     def StrategyType(self):
-        r"""<p>检索策略：1=混合，2=语义，3=关键词，4=无<table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_STRATEGY_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_STRATEGY_TYPE_MIXING</td><td>1</td><td>混合检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_SEMANTIC</td><td>2</td><td>语义检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_KEYWORD</td><td>3</td><td>关键词检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_NONE</td><td>4</td><td>无语义/向量检索</td></tr></tbody></table></p>
+        r"""检索策略：1=混合，2=语义，3=关键词，4=无<table><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_STRATEGY_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_STRATEGY_TYPE_MIXING</td><td>1</td><td>混合检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_SEMANTIC</td><td>2</td><td>语义检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_KEYWORD</td><td>3</td><td>关键词检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_NONE</td><td>4</td><td>无语义/向量检索</td></tr></table>
         :rtype: int
         """
         return self._StrategyType
@@ -33034,7 +33516,7 @@ class KBRetrievalConfig(AbstractModel):
 
     @property
     def TextToSqlModel(self):
-        r"""<p>text2sql 模型</p>
+        r"""text2sql 模型
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.adp.v20260520.models.ModelDetailInfo`
         """
@@ -41154,6 +41636,76 @@ class Operator(AbstractModel):
         
 
 
+class ParamValueConfig(AbstractModel):
+    r"""工具入参配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ParamValueSource: <p>参数配置来源</p><p>取值范围：[0, 2]</p><p>默认值：1</p><p>用户指定数据来源</p>
+        :type ParamValueSource: int
+        :param _FixedValue: <p>用户指定数据</p>
+        :type FixedValue: :class:`tencentcloud.adp.v20260520.models.FixedValue`
+        :param _SystemVariable: <p>系统参数来源</p>
+        :type SystemVariable: :class:`tencentcloud.adp.v20260520.models.SystemVariable`
+        """
+        self._ParamValueSource = None
+        self._FixedValue = None
+        self._SystemVariable = None
+
+    @property
+    def ParamValueSource(self):
+        r"""<p>参数配置来源</p><p>取值范围：[0, 2]</p><p>默认值：1</p><p>用户指定数据来源</p>
+        :rtype: int
+        """
+        return self._ParamValueSource
+
+    @ParamValueSource.setter
+    def ParamValueSource(self, ParamValueSource):
+        self._ParamValueSource = ParamValueSource
+
+    @property
+    def FixedValue(self):
+        r"""<p>用户指定数据</p>
+        :rtype: :class:`tencentcloud.adp.v20260520.models.FixedValue`
+        """
+        return self._FixedValue
+
+    @FixedValue.setter
+    def FixedValue(self, FixedValue):
+        self._FixedValue = FixedValue
+
+    @property
+    def SystemVariable(self):
+        r"""<p>系统参数来源</p>
+        :rtype: :class:`tencentcloud.adp.v20260520.models.SystemVariable`
+        """
+        return self._SystemVariable
+
+    @SystemVariable.setter
+    def SystemVariable(self, SystemVariable):
+        self._SystemVariable = SystemVariable
+
+
+    def _deserialize(self, params):
+        self._ParamValueSource = params.get("ParamValueSource")
+        if params.get("FixedValue") is not None:
+            self._FixedValue = FixedValue()
+            self._FixedValue._deserialize(params.get("FixedValue"))
+        if params.get("SystemVariable") is not None:
+            self._SystemVariable = SystemVariable()
+            self._SystemVariable._deserialize(params.get("SystemVariable"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class PauseAppTriggerRequest(AbstractModel):
     r"""PauseAppTrigger请求参数结构体
 
@@ -41698,23 +42250,27 @@ class PluginParam(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _IsGlobalHidden: 参数配置是否隐藏不可见
+        :param _IsGlobalHidden: <p>参数配置是否隐藏不可见</p>
         :type IsGlobalHidden: bool
-        :param _IsRequired: 参数是否必填
+        :param _IsRequired: <p>参数是否必填</p>
         :type IsRequired: bool
-        :param _Name: 参数名称
+        :param _Name: <p>参数名称</p>
         :type Name: str
-        :param _Value: 参数值
+        :param _Value: <p>参数值</p>
         :type Value: str
+        :param _DefaultValueConfig: <p>默认值配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DefaultValueConfig: :class:`tencentcloud.adp.v20260520.models.ParamValueConfig`
         """
         self._IsGlobalHidden = None
         self._IsRequired = None
         self._Name = None
         self._Value = None
+        self._DefaultValueConfig = None
 
     @property
     def IsGlobalHidden(self):
-        r"""参数配置是否隐藏不可见
+        r"""<p>参数配置是否隐藏不可见</p>
         :rtype: bool
         """
         return self._IsGlobalHidden
@@ -41725,7 +42281,7 @@ class PluginParam(AbstractModel):
 
     @property
     def IsRequired(self):
-        r"""参数是否必填
+        r"""<p>参数是否必填</p>
         :rtype: bool
         """
         return self._IsRequired
@@ -41736,7 +42292,7 @@ class PluginParam(AbstractModel):
 
     @property
     def Name(self):
-        r"""参数名称
+        r"""<p>参数名称</p>
         :rtype: str
         """
         return self._Name
@@ -41747,7 +42303,7 @@ class PluginParam(AbstractModel):
 
     @property
     def Value(self):
-        r"""参数值
+        r"""<p>参数值</p>
         :rtype: str
         """
         return self._Value
@@ -41756,12 +42312,27 @@ class PluginParam(AbstractModel):
     def Value(self, Value):
         self._Value = Value
 
+    @property
+    def DefaultValueConfig(self):
+        r"""<p>默认值配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.adp.v20260520.models.ParamValueConfig`
+        """
+        return self._DefaultValueConfig
+
+    @DefaultValueConfig.setter
+    def DefaultValueConfig(self, DefaultValueConfig):
+        self._DefaultValueConfig = DefaultValueConfig
+
 
     def _deserialize(self, params):
         self._IsGlobalHidden = params.get("IsGlobalHidden")
         self._IsRequired = params.get("IsRequired")
         self._Name = params.get("Name")
         self._Value = params.get("Value")
+        if params.get("DefaultValueConfig") is not None:
+            self._DefaultValueConfig = ParamValueConfig()
+            self._DefaultValueConfig._deserialize(params.get("DefaultValueConfig"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -43759,11 +44330,11 @@ class QARetrievalConfig(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Confidence: <p>置信度阈值</p>
+        :param _Confidence: 置信度阈值
         :type Confidence: float
-        :param _Enabled: <p>是否启用</p>
+        :param _Enabled: 是否启用
         :type Enabled: bool
-        :param _TopN: <p>返回前 N 条</p>
+        :param _TopN: 返回前 N 条
         :type TopN: int
         """
         self._Confidence = None
@@ -43772,7 +44343,7 @@ class QARetrievalConfig(AbstractModel):
 
     @property
     def Confidence(self):
-        r"""<p>置信度阈值</p>
+        r"""置信度阈值
         :rtype: float
         """
         return self._Confidence
@@ -43783,7 +44354,7 @@ class QARetrievalConfig(AbstractModel):
 
     @property
     def Enabled(self):
-        r"""<p>是否启用</p>
+        r"""是否启用
         :rtype: bool
         """
         return self._Enabled
@@ -43794,7 +44365,7 @@ class QARetrievalConfig(AbstractModel):
 
     @property
     def TopN(self):
-        r"""<p>返回前 N 条</p>
+        r"""返回前 N 条
         :rtype: int
         """
         return self._TopN
@@ -45045,6 +45616,9 @@ class RequestParam(AbstractModel):
         :type SubParams: list of RequestParam
         :param _Type: <table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>PARAM_TYPE_STRING</td><td>0</td><td>字符串</td></tr><tr><td>PARAM_TYPE_INT</td><td>1</td><td>整数</td></tr><tr><td>PARAM_TYPE_FLOAT</td><td>2</td><td>浮点数</td></tr><tr><td>PARAM_TYPE_BOOL</td><td>3</td><td>布尔值</td></tr><tr><td>PARAM_TYPE_OBJECT</td><td>4</td><td>对象</td></tr><tr><td>PARAM_TYPE_ARRAY_STRING</td><td>5</td><td>字符串数组</td></tr><tr><td>PARAM_TYPE_ARRAY_INT</td><td>6</td><td>整数数组</td></tr><tr><td>PARAM_TYPE_ARRAY_FLOAT</td><td>7</td><td>浮点数数组</td></tr><tr><td>PARAM_TYPE_ARRAY_BOOL</td><td>8</td><td>布尔值数组</td></tr><tr><td>PARAM_TYPE_ARRAY_OBJECT</td><td>9</td><td>对象数组</td></tr><tr><td>PARAM_TYPE_ARRAY_ARRAY</td><td>20</td><td>数组嵌套</td></tr><tr><td>PARAM_TYPE_NULL</td><td>99</td><td>空值</td></tr><tr><td>PARAM_TYPE_UNSPECIFIED</td><td>100</td><td>未指定类型，用于OneOf和AnyOf场景</td></tr></tbody></table>
         :type Type: int
+        :param _DefaultValueConfig: <p>默认值配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DefaultValueConfig: :class:`tencentcloud.adp.v20260520.models.ParamValueConfig`
         """
         self._AnyOf = None
         self._DefaultValue = None
@@ -45055,6 +45629,7 @@ class RequestParam(AbstractModel):
         self._OneOf = None
         self._SubParams = None
         self._Type = None
+        self._DefaultValueConfig = None
 
     @property
     def AnyOf(self):
@@ -45155,6 +45730,18 @@ class RequestParam(AbstractModel):
     def Type(self, Type):
         self._Type = Type
 
+    @property
+    def DefaultValueConfig(self):
+        r"""<p>默认值配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.adp.v20260520.models.ParamValueConfig`
+        """
+        return self._DefaultValueConfig
+
+    @DefaultValueConfig.setter
+    def DefaultValueConfig(self, DefaultValueConfig):
+        self._DefaultValueConfig = DefaultValueConfig
+
 
     def _deserialize(self, params):
         if params.get("AnyOf") is not None:
@@ -45181,6 +45768,9 @@ class RequestParam(AbstractModel):
                 obj._deserialize(item)
                 self._SubParams.append(obj)
         self._Type = params.get("Type")
+        if params.get("DefaultValueConfig") is not None:
+            self._DefaultValueConfig = ParamValueConfig()
+            self._DefaultValueConfig._deserialize(params.get("DefaultValueConfig"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -45198,9 +45788,9 @@ class RerankConfig(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Enabled: <p>是否启用</p>
+        :param _Enabled: 是否启用
         :type Enabled: bool
-        :param _ModelName: <p>模型名称</p>
+        :param _ModelName: 模型名称
         :type ModelName: str
         """
         self._Enabled = None
@@ -45208,7 +45798,7 @@ class RerankConfig(AbstractModel):
 
     @property
     def Enabled(self):
-        r"""<p>是否启用</p>
+        r"""是否启用
         :rtype: bool
         """
         return self._Enabled
@@ -45219,7 +45809,7 @@ class RerankConfig(AbstractModel):
 
     @property
     def ModelName(self):
-        r"""<p>模型名称</p>
+        r"""模型名称
         :rtype: str
         """
         return self._ModelName
@@ -45633,6 +46223,132 @@ class ResourcePackageInfo(AbstractModel):
         
 
 
+class ResourceUsage(AbstractModel):
+    r"""单项计费资源的配额与用量
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ExpiringQuota: <p>最近7天即将到期的额度</p><p>单位：无</p><p>默认值：0</p>
+        :type ExpiringQuota: float
+        :param _Quota: <p>配额上限；未购买时为 0；IsUnlimited 为 true 时该值无意义</p>
+        :type Quota: float
+        :param _Unit: <p>计量单位，同时决定 Quota/Used 的取值范围；枚举值：RESOURCE_UNIT_COUNT(1) 个、RESOURCE_UNIT_BYTE(2) 字节、RESOURCE_UNIT_PU(3) PU（仅此单位允许小数）、RESOURCE_UNIT_QPM(4) 次/分钟、RESOURCE_UNIT_TPM(5) token/分钟、RESOURCE_UNIT_CONCURRENCY(6) 并发路数、RESOURCE_UNIT_COMPUTE_UNIT(7) 计算单元</p><table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>RESOURCE_UNIT_UNSPECIFIED</td><td>0</td><td>未指定</td></tr><tr><td>RESOURCE_UNIT_COUNT</td><td>1</td><td>个（成员、空间、应用、共享知识库数量等）</td></tr><tr><td>RESOURCE_UNIT_BYTE</td><td>2</td><td>字节（知识库容量、云盘容量）</td></tr><tr><td>RESOURCE_UNIT_PU</td><td>3</td><td>PU</td></tr><tr><td>RESOURCE_UNIT_QPM</td><td>4</td><td>次/分钟（应用接口 QPM）</td></tr><tr><td>RESOURCE_UNIT_TPM</td><td>5</td><td>token/分钟（专属 TPM）</td></tr><tr><td>RESOURCE_UNIT_CONCURRENCY</td><td>6</td><td>并发路数（专属并发）</td></tr><tr><td>RESOURCE_UNIT_COMPUTE_UNIT</td><td>7</td><td>计算单元（专属算力）</td></tr></tbody></table>
+        :type Unit: int
+        :param _Used: <p>已用量；规格型资源（专属并发/专属 TPM/专属算力/应用接口 QPM）无用量概念，恒为 -1</p>
+        :type Used: float
+        :param _ResourceType: <p>计费资源类型</p><p>枚举值：</p><ul><li>1： 套餐包</li><li>2： PU（资源包 PU / PU 扩容包）</li><li>3： 空间数量（工作空间扩容包）</li><li>4： 成员数量（坐席包，基础账号）</li><li>5： 知识库存储容量（知识库扩容包）</li><li>6： 共享知识库数量（知识库数量扩容包）</li><li>7： 应用数量（应用数量扩容包）</li><li>8：  云盘存储容量（云盘容量扩容包）</li><li>9： 应用接口 QPM（应用接口 QPM 并发扩容包）</li><li>10： 专属并发（规格型，无用量）</li><li>11：  专属 TPM（规格型，无用量）</li><li>12： 专属算力/计算单元（规格型，无用量）</li></ul>
+        :type ResourceType: int
+        :param _SendQuota: <p>赠送额度</p><p>单位：无</p><p>默认值：0</p><p>单位：无</p>
+        :type SendQuota: float
+        :param _PlanQuota: <p>套餐包额度</p><p>单位：无</p><p>默认值：0</p>
+        :type PlanQuota: float
+        """
+        self._ExpiringQuota = None
+        self._Quota = None
+        self._Unit = None
+        self._Used = None
+        self._ResourceType = None
+        self._SendQuota = None
+        self._PlanQuota = None
+
+    @property
+    def ExpiringQuota(self):
+        r"""<p>最近7天即将到期的额度</p><p>单位：无</p><p>默认值：0</p>
+        :rtype: float
+        """
+        return self._ExpiringQuota
+
+    @ExpiringQuota.setter
+    def ExpiringQuota(self, ExpiringQuota):
+        self._ExpiringQuota = ExpiringQuota
+
+    @property
+    def Quota(self):
+        r"""<p>配额上限；未购买时为 0；IsUnlimited 为 true 时该值无意义</p>
+        :rtype: float
+        """
+        return self._Quota
+
+    @Quota.setter
+    def Quota(self, Quota):
+        self._Quota = Quota
+
+    @property
+    def Unit(self):
+        r"""<p>计量单位，同时决定 Quota/Used 的取值范围；枚举值：RESOURCE_UNIT_COUNT(1) 个、RESOURCE_UNIT_BYTE(2) 字节、RESOURCE_UNIT_PU(3) PU（仅此单位允许小数）、RESOURCE_UNIT_QPM(4) 次/分钟、RESOURCE_UNIT_TPM(5) token/分钟、RESOURCE_UNIT_CONCURRENCY(6) 并发路数、RESOURCE_UNIT_COMPUTE_UNIT(7) 计算单元</p><table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>RESOURCE_UNIT_UNSPECIFIED</td><td>0</td><td>未指定</td></tr><tr><td>RESOURCE_UNIT_COUNT</td><td>1</td><td>个（成员、空间、应用、共享知识库数量等）</td></tr><tr><td>RESOURCE_UNIT_BYTE</td><td>2</td><td>字节（知识库容量、云盘容量）</td></tr><tr><td>RESOURCE_UNIT_PU</td><td>3</td><td>PU</td></tr><tr><td>RESOURCE_UNIT_QPM</td><td>4</td><td>次/分钟（应用接口 QPM）</td></tr><tr><td>RESOURCE_UNIT_TPM</td><td>5</td><td>token/分钟（专属 TPM）</td></tr><tr><td>RESOURCE_UNIT_CONCURRENCY</td><td>6</td><td>并发路数（专属并发）</td></tr><tr><td>RESOURCE_UNIT_COMPUTE_UNIT</td><td>7</td><td>计算单元（专属算力）</td></tr></tbody></table>
+        :rtype: int
+        """
+        return self._Unit
+
+    @Unit.setter
+    def Unit(self, Unit):
+        self._Unit = Unit
+
+    @property
+    def Used(self):
+        r"""<p>已用量；规格型资源（专属并发/专属 TPM/专属算力/应用接口 QPM）无用量概念，恒为 -1</p>
+        :rtype: float
+        """
+        return self._Used
+
+    @Used.setter
+    def Used(self, Used):
+        self._Used = Used
+
+    @property
+    def ResourceType(self):
+        r"""<p>计费资源类型</p><p>枚举值：</p><ul><li>1： 套餐包</li><li>2： PU（资源包 PU / PU 扩容包）</li><li>3： 空间数量（工作空间扩容包）</li><li>4： 成员数量（坐席包，基础账号）</li><li>5： 知识库存储容量（知识库扩容包）</li><li>6： 共享知识库数量（知识库数量扩容包）</li><li>7： 应用数量（应用数量扩容包）</li><li>8：  云盘存储容量（云盘容量扩容包）</li><li>9： 应用接口 QPM（应用接口 QPM 并发扩容包）</li><li>10： 专属并发（规格型，无用量）</li><li>11：  专属 TPM（规格型，无用量）</li><li>12： 专属算力/计算单元（规格型，无用量）</li></ul>
+        :rtype: int
+        """
+        return self._ResourceType
+
+    @ResourceType.setter
+    def ResourceType(self, ResourceType):
+        self._ResourceType = ResourceType
+
+    @property
+    def SendQuota(self):
+        r"""<p>赠送额度</p><p>单位：无</p><p>默认值：0</p><p>单位：无</p>
+        :rtype: float
+        """
+        return self._SendQuota
+
+    @SendQuota.setter
+    def SendQuota(self, SendQuota):
+        self._SendQuota = SendQuota
+
+    @property
+    def PlanQuota(self):
+        r"""<p>套餐包额度</p><p>单位：无</p><p>默认值：0</p>
+        :rtype: float
+        """
+        return self._PlanQuota
+
+    @PlanQuota.setter
+    def PlanQuota(self, PlanQuota):
+        self._PlanQuota = PlanQuota
+
+
+    def _deserialize(self, params):
+        self._ExpiringQuota = params.get("ExpiringQuota")
+        self._Quota = params.get("Quota")
+        self._Unit = params.get("Unit")
+        self._Used = params.get("Used")
+        self._ResourceType = params.get("ResourceType")
+        self._SendQuota = params.get("SendQuota")
+        self._PlanQuota = params.get("PlanQuota")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ResponseParam(AbstractModel):
     r"""ResponseParam
 
@@ -45964,13 +46680,13 @@ class RetrievalOption(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ExpirationAwareness: <p>时效性检索增强配置</p>
+        :param _ExpirationAwareness: 时效性检索增强配置
 注意：此字段可能返回 null，表示取不到有效值。
         :type ExpirationAwareness: :class:`tencentcloud.adp.v20260520.models.ExpirationAwareness`
-        :param _GraphRag: <p>GraphRAG配置</p>
+        :param _GraphRag: GraphRAG配置
 注意：此字段可能返回 null，表示取不到有效值。
         :type GraphRag: :class:`tencentcloud.adp.v20260520.models.GraphRAG`
-        :param _TableEnhancement: <p>表格增强配置</p>
+        :param _TableEnhancement: 表格增强配置
 注意：此字段可能返回 null，表示取不到有效值。
         :type TableEnhancement: :class:`tencentcloud.adp.v20260520.models.TableEnhancement`
         """
@@ -45980,7 +46696,7 @@ class RetrievalOption(AbstractModel):
 
     @property
     def ExpirationAwareness(self):
-        r"""<p>时效性检索增强配置</p>
+        r"""时效性检索增强配置
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.adp.v20260520.models.ExpirationAwareness`
         """
@@ -45992,7 +46708,7 @@ class RetrievalOption(AbstractModel):
 
     @property
     def GraphRag(self):
-        r"""<p>GraphRAG配置</p>
+        r"""GraphRAG配置
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.adp.v20260520.models.GraphRAG`
         """
@@ -46004,7 +46720,7 @@ class RetrievalOption(AbstractModel):
 
     @property
     def TableEnhancement(self):
-        r"""<p>表格增强配置</p>
+        r"""表格增强配置
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.adp.v20260520.models.TableEnhancement`
         """
@@ -46592,11 +47308,15 @@ class SearchAdvancedConfig(AbstractModel):
         :type KnowledgeType: int
         :param _RecallCount: <p>最终返回结果数</p>
         :type RecallCount: int
+        :param _GraphDecomposeModel: <p>图谱问题分解模型</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type GraphDecomposeModel: :class:`tencentcloud.adp.v20260520.models.ModelDetailInfo`
         """
         self._FinalRerankConfig = None
         self._KbRetrievalList = None
         self._KnowledgeType = None
         self._RecallCount = None
+        self._GraphDecomposeModel = None
 
     @property
     def FinalRerankConfig(self):
@@ -46643,6 +47363,18 @@ class SearchAdvancedConfig(AbstractModel):
     def RecallCount(self, RecallCount):
         self._RecallCount = RecallCount
 
+    @property
+    def GraphDecomposeModel(self):
+        r"""<p>图谱问题分解模型</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.adp.v20260520.models.ModelDetailInfo`
+        """
+        return self._GraphDecomposeModel
+
+    @GraphDecomposeModel.setter
+    def GraphDecomposeModel(self, GraphDecomposeModel):
+        self._GraphDecomposeModel = GraphDecomposeModel
+
 
     def _deserialize(self, params):
         if params.get("FinalRerankConfig") is not None:
@@ -46656,6 +47388,9 @@ class SearchAdvancedConfig(AbstractModel):
                 self._KbRetrievalList.append(obj)
         self._KnowledgeType = params.get("KnowledgeType")
         self._RecallCount = params.get("RecallCount")
+        if params.get("GraphDecomposeModel") is not None:
+            self._GraphDecomposeModel = ModelDetailInfo()
+            self._GraphDecomposeModel._deserialize(params.get("GraphDecomposeModel"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -46735,10 +47470,13 @@ class SearchContext(AbstractModel):
         :type Domain: int
         :param _VisitorId: <p>访客 ID</p>
         :type VisitorId: str
+        :param _SpaceId: <p>空间 ID</p>
+        :type SpaceId: str
         """
         self._CallSource = None
         self._Domain = None
         self._VisitorId = None
+        self._SpaceId = None
 
     @property
     def CallSource(self):
@@ -46773,11 +47511,23 @@ class SearchContext(AbstractModel):
     def VisitorId(self, VisitorId):
         self._VisitorId = VisitorId
 
+    @property
+    def SpaceId(self):
+        r"""<p>空间 ID</p>
+        :rtype: str
+        """
+        return self._SpaceId
+
+    @SpaceId.setter
+    def SpaceId(self, SpaceId):
+        self._SpaceId = SpaceId
+
 
     def _deserialize(self, params):
         self._CallSource = params.get("CallSource")
         self._Domain = params.get("Domain")
         self._VisitorId = params.get("VisitorId")
+        self._SpaceId = params.get("SpaceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -46795,15 +47545,15 @@ class SearchFilter(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FilterType: <p>检索过滤类型<table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_FILTER_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_FILTER_TYPE_CUSTOMER_LABEL_VALUE</td><td>1</td><td>用户自定义标签值</td></tr><tr><td>SEARCH_FILTER_TYPE_CUSTOMER_LABEL_VALUE_ID</td><td>2</td><td>用户自定义标签值ID</td></tr><tr><td>SEARCH_FILTER_TYPE_DOC_ID</td><td>3</td><td>指定文档 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_DOC_CATEGORY_ID</td><td>4</td><td>指定文档分类 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_DB_TABLE_ID</td><td>5</td><td>指定数据库表 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_KB_SCHEMA_ID</td><td>6</td><td>指定知识库 schema ID</td></tr></tbody></table></p>
+        :param _FilterType: 检索过滤类型<table><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_FILTER_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_FILTER_TYPE_CUSTOMER_LABEL_VALUE</td><td>1</td><td>用户自定义标签值</td></tr><tr><td>SEARCH_FILTER_TYPE_CUSTOMER_LABEL_VALUE_ID</td><td>2</td><td>用户自定义标签值ID</td></tr><tr><td>SEARCH_FILTER_TYPE_DOC_ID</td><td>3</td><td>指定文档 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_DOC_CATEGORY_ID</td><td>4</td><td>指定文档分类 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_DB_TABLE_ID</td><td>5</td><td>指定数据库表 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_KB_SCHEMA_ID</td><td>6</td><td>指定知识库 schema ID</td></tr></table>
         :type FilterType: int
-        :param _FilterValueList: <p>过滤值列表，根据SearchFilterType取值1：传自定义标签值；2：传自定义标签值ID；3：传文档ID；4：传分类ID</p>
+        :param _FilterValueList: 过滤值列表，根据SearchFilterType取值1：传自定义标签值；2：传自定义标签值ID；3：传文档ID；4：传分类ID
         :type FilterValueList: list of str
-        :param _LabelId: <p>用户自定义标签 ID</p>
+        :param _LabelId: 用户自定义标签 ID
         :type LabelId: str
-        :param _LogicOp: <p>逻辑运算符：AND 或 OR<table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>LOGIC_OPR_NOOP</td><td>0</td><td></td></tr><tr><td>LOGIC_OPR_AND</td><td>1</td><td></td></tr><tr><td>LOGIC_OPR_OR</td><td>2</td><td></td></tr></tbody></table></p>
+        :param _LogicOp: 逻辑运算符：AND 或 OR<table><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>LOGIC_OPR_NOOP</td><td>0</td><td></td></tr><tr><td>LOGIC_OPR_AND</td><td>1</td><td></td></tr><tr><td>LOGIC_OPR_OR</td><td>2</td><td></td></tr></table>
         :type LogicOp: int
-        :param _SearchFilterList: <p>嵌套检索过滤</p>
+        :param _SearchFilterList: 嵌套检索过滤
         :type SearchFilterList: list of SearchFilter
         """
         self._FilterType = None
@@ -46814,7 +47564,7 @@ class SearchFilter(AbstractModel):
 
     @property
     def FilterType(self):
-        r"""<p>检索过滤类型<table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_FILTER_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_FILTER_TYPE_CUSTOMER_LABEL_VALUE</td><td>1</td><td>用户自定义标签值</td></tr><tr><td>SEARCH_FILTER_TYPE_CUSTOMER_LABEL_VALUE_ID</td><td>2</td><td>用户自定义标签值ID</td></tr><tr><td>SEARCH_FILTER_TYPE_DOC_ID</td><td>3</td><td>指定文档 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_DOC_CATEGORY_ID</td><td>4</td><td>指定文档分类 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_DB_TABLE_ID</td><td>5</td><td>指定数据库表 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_KB_SCHEMA_ID</td><td>6</td><td>指定知识库 schema ID</td></tr></tbody></table></p>
+        r"""检索过滤类型<table><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_FILTER_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_FILTER_TYPE_CUSTOMER_LABEL_VALUE</td><td>1</td><td>用户自定义标签值</td></tr><tr><td>SEARCH_FILTER_TYPE_CUSTOMER_LABEL_VALUE_ID</td><td>2</td><td>用户自定义标签值ID</td></tr><tr><td>SEARCH_FILTER_TYPE_DOC_ID</td><td>3</td><td>指定文档 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_DOC_CATEGORY_ID</td><td>4</td><td>指定文档分类 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_DB_TABLE_ID</td><td>5</td><td>指定数据库表 ID 检索</td></tr><tr><td>SEARCH_FILTER_TYPE_KB_SCHEMA_ID</td><td>6</td><td>指定知识库 schema ID</td></tr></table>
         :rtype: int
         """
         return self._FilterType
@@ -46825,7 +47575,7 @@ class SearchFilter(AbstractModel):
 
     @property
     def FilterValueList(self):
-        r"""<p>过滤值列表，根据SearchFilterType取值1：传自定义标签值；2：传自定义标签值ID；3：传文档ID；4：传分类ID</p>
+        r"""过滤值列表，根据SearchFilterType取值1：传自定义标签值；2：传自定义标签值ID；3：传文档ID；4：传分类ID
         :rtype: list of str
         """
         return self._FilterValueList
@@ -46836,7 +47586,7 @@ class SearchFilter(AbstractModel):
 
     @property
     def LabelId(self):
-        r"""<p>用户自定义标签 ID</p>
+        r"""用户自定义标签 ID
         :rtype: str
         """
         return self._LabelId
@@ -46847,7 +47597,7 @@ class SearchFilter(AbstractModel):
 
     @property
     def LogicOp(self):
-        r"""<p>逻辑运算符：AND 或 OR<table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>LOGIC_OPR_NOOP</td><td>0</td><td></td></tr><tr><td>LOGIC_OPR_AND</td><td>1</td><td></td></tr><tr><td>LOGIC_OPR_OR</td><td>2</td><td></td></tr></tbody></table></p>
+        r"""逻辑运算符：AND 或 OR<table><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>LOGIC_OPR_NOOP</td><td>0</td><td></td></tr><tr><td>LOGIC_OPR_AND</td><td>1</td><td></td></tr><tr><td>LOGIC_OPR_OR</td><td>2</td><td></td></tr></table>
         :rtype: int
         """
         return self._LogicOp
@@ -46858,7 +47608,7 @@ class SearchFilter(AbstractModel):
 
     @property
     def SearchFilterList(self):
-        r"""<p>嵌套检索过滤</p>
+        r"""嵌套检索过滤
         :rtype: list of SearchFilter
         """
         return self._SearchFilterList
@@ -46896,9 +47646,9 @@ class SearchFilterConfig(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _OnlyRetrievalSelectedLabel: <p>是否仅检索选中标签，true:仅检索带有选中标签的知识，false:同时检索带有选中标签和不带任何标签的知识</p>
+        :param _OnlyRetrievalSelectedLabel: 是否仅检索选中标签，true:仅检索带有选中标签的知识，false:同时检索带有选中标签和不带任何标签的知识
         :type OnlyRetrievalSelectedLabel: bool
-        :param _SearchFilter: <p>检索过滤</p>
+        :param _SearchFilter: 检索过滤
 注意：此字段可能返回 null，表示取不到有效值。
         :type SearchFilter: :class:`tencentcloud.adp.v20260520.models.SearchFilter`
         """
@@ -46907,7 +47657,7 @@ class SearchFilterConfig(AbstractModel):
 
     @property
     def OnlyRetrievalSelectedLabel(self):
-        r"""<p>是否仅检索选中标签，true:仅检索带有选中标签的知识，false:同时检索带有选中标签和不带任何标签的知识</p>
+        r"""是否仅检索选中标签，true:仅检索带有选中标签的知识，false:同时检索带有选中标签和不带任何标签的知识
         :rtype: bool
         """
         return self._OnlyRetrievalSelectedLabel
@@ -46918,7 +47668,7 @@ class SearchFilterConfig(AbstractModel):
 
     @property
     def SearchFilter(self):
-        r"""<p>检索过滤</p>
+        r"""检索过滤
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.adp.v20260520.models.SearchFilter`
         """
@@ -49632,14 +50382,14 @@ class TableEnhancement(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Enabled: <p>是否启用</p>
+        :param _Enabled: 是否启用
         :type Enabled: bool
         """
         self._Enabled = None
 
     @property
     def Enabled(self):
-        r"""<p>是否启用</p>
+        r"""是否启用
         :rtype: bool
         """
         return self._Enabled

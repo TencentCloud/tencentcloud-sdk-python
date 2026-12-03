@@ -2166,6 +2166,29 @@ class AdpClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeResourceUsageList(self, request):
+        r"""查询账号资源详情，返回当前各项资源的配额与用量；每条用量均带资源类型（ResourceType）与计量单位（ResourceUnit），覆盖 PU、知识库存储容量、成员、共享知识库、空间、应用、云盘、专属并发、专属TPM、专属算力、应用接口QPM 等资源
+
+        :param request: Request instance for DescribeResourceUsageList.
+        :type request: :class:`tencentcloud.adp.v20260520.models.DescribeResourceUsageListRequest`
+        :rtype: :class:`tencentcloud.adp.v20260520.models.DescribeResourceUsageListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeResourceUsageList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeResourceUsageListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeSkillCategoryList(self, request):
         r"""查询 Skill 分类列表
 

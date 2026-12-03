@@ -374,6 +374,29 @@ class IssClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ControlCloudRecord(self, request):
+        r"""用于云端录像回放过程中的倍速、跳转、播放/暂停/停止等控制。
+
+        :param request: Request instance for ControlCloudRecord.
+        :type request: :class:`tencentcloud.iss.v20230517.models.ControlCloudRecordRequest`
+        :rtype: :class:`tencentcloud.iss.v20230517.models.ControlCloudRecordResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ControlCloudRecord", params, headers=headers)
+            response = json.loads(body)
+            model = models.ControlCloudRecordResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ControlDevicePTZ(self, request):
         r"""用于设备通道云台控制，包括转动、变倍、变焦、光圈等。
 

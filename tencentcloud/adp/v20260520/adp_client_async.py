@@ -1700,6 +1700,24 @@ class AdpClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeResourceUsageList(
+            self,
+            request: models.DescribeResourceUsageListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeResourceUsageListResponse:
+        """
+        查询账号资源详情，返回当前各项资源的配额与用量；每条用量均带资源类型（ResourceType）与计量单位（ResourceUnit），覆盖 PU、知识库存储容量、成员、共享知识库、空间、应用、云盘、专属并发、专属TPM、专属算力、应用接口QPM 等资源
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeResourceUsageList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeResourceUsageListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeSkillCategoryList(
             self,
             request: models.DescribeSkillCategoryListRequest,

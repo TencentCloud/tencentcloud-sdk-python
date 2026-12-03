@@ -489,6 +489,78 @@ class AgentBucketStorageSource(AbstractModel):
         
 
 
+class AgentCbsSource(AbstractModel):
+    r"""AgentCbs 配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Capacity: <p>AgentCbs 数据盘容量</p>
+        :type Capacity: str
+        """
+        self._Capacity = None
+
+    @property
+    def Capacity(self):
+        r"""<p>AgentCbs 数据盘容量</p>
+        :rtype: str
+        """
+        return self._Capacity
+
+    @Capacity.setter
+    def Capacity(self, Capacity):
+        self._Capacity = Capacity
+
+
+    def _deserialize(self, params):
+        self._Capacity = params.get("Capacity")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AgentCbsSpec(AbstractModel):
+    r"""AgentCbs 配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Capacity: <p>AgentCBS 数据盘容量。</p><p>参数格式：无前导零的正整数加 Gi 后缀。</p><p>入参限制：容量须符合支持的容量档位；新建模板时不得超过账号在当前地域的生效上限。</p>
+        :type Capacity: str
+        """
+        self._Capacity = None
+
+    @property
+    def Capacity(self):
+        r"""<p>AgentCBS 数据盘容量。</p><p>参数格式：无前导零的正整数加 Gi 后缀。</p><p>入参限制：容量须符合支持的容量档位；新建模板时不得超过账号在当前地域的生效上限。</p>
+        :rtype: str
+        """
+        return self._Capacity
+
+    @Capacity.setter
+    def Capacity(self, Capacity):
+        self._Capacity = Capacity
+
+
+    def _deserialize(self, params):
+        self._Capacity = params.get("Capacity")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class AppendEventRequest(AbstractModel):
     r"""AppendEvent请求参数结构体
 
@@ -965,6 +1037,116 @@ class Capabilities(AbstractModel):
     def _deserialize(self, params):
         self._Add = params.get("Add")
         self._Drop = params.get("Drop")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CfsSource(AbstractModel):
+    r"""CFS 存储源配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _FileSystemId: CFS 文件系统 ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type FileSystemId: str
+        :param _Path: 已固化的 CFS 路径，不包含模板变量
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Path: str
+        """
+        self._FileSystemId = None
+        self._Path = None
+
+    @property
+    def FileSystemId(self):
+        r"""CFS 文件系统 ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._FileSystemId
+
+    @FileSystemId.setter
+    def FileSystemId(self, FileSystemId):
+        self._FileSystemId = FileSystemId
+
+    @property
+    def Path(self):
+        r"""已固化的 CFS 路径，不包含模板变量
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Path
+
+    @Path.setter
+    def Path(self, Path):
+        self._Path = Path
+
+
+    def _deserialize(self, params):
+        self._FileSystemId = params.get("FileSystemId")
+        self._Path = params.get("Path")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CfsSpec(AbstractModel):
+    r"""CFS 存储模板；PathPattern 表达派生规则
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _FileSystemId: <p>CFS 或 Agent CFS 文件系统 ID。</p><p>参数格式：以 cfs- 开头。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type FileSystemId: str
+        :param _PathPattern: <p>CFS 文件系统内的路径模板。</p><p>参数格式：支持 ${reuse_key} 变量，派生时替换为实际复用键。</p><p>入参限制：新建存储模板时必须包含 ${reuse_key}。</p><p>历史固定路径模板仍兼容。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PathPattern: str
+        """
+        self._FileSystemId = None
+        self._PathPattern = None
+
+    @property
+    def FileSystemId(self):
+        r"""<p>CFS 或 Agent CFS 文件系统 ID。</p><p>参数格式：以 cfs- 开头。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._FileSystemId
+
+    @FileSystemId.setter
+    def FileSystemId(self, FileSystemId):
+        self._FileSystemId = FileSystemId
+
+    @property
+    def PathPattern(self):
+        r"""<p>CFS 文件系统内的路径模板。</p><p>参数格式：支持 ${reuse_key} 变量，派生时替换为实际复用键。</p><p>入参限制：新建存储模板时必须包含 ${reuse_key}。</p><p>历史固定路径模板仍兼容。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._PathPattern
+
+    @PathPattern.setter
+    def PathPattern(self, PathPattern):
+        self._PathPattern = PathPattern
+
+
+    def _deserialize(self, params):
+        self._FileSystemId = params.get("FileSystemId")
+        self._PathPattern = params.get("PathPattern")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -2863,6 +3045,150 @@ class ComputerConfiguration(AbstractModel):
         
 
 
+class CosSource(AbstractModel):
+    r"""COS 存储源配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Endpoint: COS 访问 Endpoint
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Endpoint: str
+        :param _BucketName: COS Bucket 名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BucketName: str
+        :param _BucketPath: 已固化的 COS Bucket 路径，不包含模板变量
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BucketPath: str
+        """
+        self._Endpoint = None
+        self._BucketName = None
+        self._BucketPath = None
+
+    @property
+    def Endpoint(self):
+        r"""COS 访问 Endpoint
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Endpoint
+
+    @Endpoint.setter
+    def Endpoint(self, Endpoint):
+        self._Endpoint = Endpoint
+
+    @property
+    def BucketName(self):
+        r"""COS Bucket 名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._BucketName
+
+    @BucketName.setter
+    def BucketName(self, BucketName):
+        self._BucketName = BucketName
+
+    @property
+    def BucketPath(self):
+        r"""已固化的 COS Bucket 路径，不包含模板变量
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._BucketPath
+
+    @BucketPath.setter
+    def BucketPath(self, BucketPath):
+        self._BucketPath = BucketPath
+
+
+    def _deserialize(self, params):
+        self._Endpoint = params.get("Endpoint")
+        self._BucketName = params.get("BucketName")
+        self._BucketPath = params.get("BucketPath")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CosSpec(AbstractModel):
+    r"""COS 存储模板；BucketPathPattern 表达派生规则
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Endpoint: <p>COS 访问域名。</p><p>填写 default 时，系统生成默认访问域名。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Endpoint: str
+        :param _BucketName: <p>COS 存储桶名称。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BucketName: str
+        :param _BucketPathPattern: <p>COS 存储桶内的路径模板。</p><p>参数格式：支持 ${reuse_key} 变量，派生时替换为实际复用键。</p><p>入参限制：新建存储模板时必须包含 ${reuse_key}。</p><p>历史固定路径模板仍兼容。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BucketPathPattern: str
+        """
+        self._Endpoint = None
+        self._BucketName = None
+        self._BucketPathPattern = None
+
+    @property
+    def Endpoint(self):
+        r"""<p>COS 访问域名。</p><p>填写 default 时，系统生成默认访问域名。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Endpoint
+
+    @Endpoint.setter
+    def Endpoint(self, Endpoint):
+        self._Endpoint = Endpoint
+
+    @property
+    def BucketName(self):
+        r"""<p>COS 存储桶名称。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._BucketName
+
+    @BucketName.setter
+    def BucketName(self, BucketName):
+        self._BucketName = BucketName
+
+    @property
+    def BucketPathPattern(self):
+        r"""<p>COS 存储桶内的路径模板。</p><p>参数格式：支持 ${reuse_key} 变量，派生时替换为实际复用键。</p><p>入参限制：新建存储模板时必须包含 ${reuse_key}。</p><p>历史固定路径模板仍兼容。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._BucketPathPattern
+
+    @BucketPathPattern.setter
+    def BucketPathPattern(self, BucketPathPattern):
+        self._BucketPathPattern = BucketPathPattern
+
+
+    def _deserialize(self, params):
+        self._Endpoint = params.get("Endpoint")
+        self._BucketName = params.get("BucketName")
+        self._BucketPathPattern = params.get("BucketPathPattern")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class CosStorageSource(AbstractModel):
     r"""沙箱实例对象存储挂载配置
 
@@ -4731,6 +5057,373 @@ class CreateSessionSpaceResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class CreateVolumeRequest(AbstractModel):
+    r"""CreateVolume请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _VolumeName: <p>数据卷名称</p>
+        :type VolumeName: str
+        :param _AccessMode: <p>访问模式：ReadWriteOnce、ReadWriteMany 或 ReadOnlyMany</p><p>枚举值：</p><ul><li>ReadWriteOnce： 单实例独占读写</li><li>ReadWriteMany： 多实例共享读写</li><li>ReadOnlyMany： 多实例共享只读</li></ul>
+        :type AccessMode: str
+        :param _StorageType: <p>存储类型，例如 Cos、Cfs、AgentBucket；StorageSpec 或 Storage 中对应类型的字段必须与该值一致；Volume 必填，模板派生 Volume 从 VolumeTemplate 继承</p><p>枚举值：</p><ul><li>Cos： 使用 Cos 作为 Volume 存储后端</li><li>Cfs： 使用 Cfs 作为存储后端</li></ul>
+        :type StorageType: str
+        :param _Storage: <p>Volume 的真实存储信息</p>
+        :type Storage: :class:`tencentcloud.ags.v20250920.models.Storage`
+        :param _Tags: <p>标签</p>
+        :type Tags: list of Tag
+        :param _ClientToken: <p>幂等 Token，最长 64 字符</p>
+        :type ClientToken: str
+        :param _StorageRoleArn: <p>访问底层存储使用的角色 ARN （暂未使用，目前使用沙箱工具的角色ARN）</p>
+        :type StorageRoleArn: str
+        """
+        self._VolumeName = None
+        self._AccessMode = None
+        self._StorageType = None
+        self._Storage = None
+        self._Tags = None
+        self._ClientToken = None
+        self._StorageRoleArn = None
+
+    @property
+    def VolumeName(self):
+        r"""<p>数据卷名称</p>
+        :rtype: str
+        """
+        return self._VolumeName
+
+    @VolumeName.setter
+    def VolumeName(self, VolumeName):
+        self._VolumeName = VolumeName
+
+    @property
+    def AccessMode(self):
+        r"""<p>访问模式：ReadWriteOnce、ReadWriteMany 或 ReadOnlyMany</p><p>枚举值：</p><ul><li>ReadWriteOnce： 单实例独占读写</li><li>ReadWriteMany： 多实例共享读写</li><li>ReadOnlyMany： 多实例共享只读</li></ul>
+        :rtype: str
+        """
+        return self._AccessMode
+
+    @AccessMode.setter
+    def AccessMode(self, AccessMode):
+        self._AccessMode = AccessMode
+
+    @property
+    def StorageType(self):
+        r"""<p>存储类型，例如 Cos、Cfs、AgentBucket；StorageSpec 或 Storage 中对应类型的字段必须与该值一致；Volume 必填，模板派生 Volume 从 VolumeTemplate 继承</p><p>枚举值：</p><ul><li>Cos： 使用 Cos 作为 Volume 存储后端</li><li>Cfs： 使用 Cfs 作为存储后端</li></ul>
+        :rtype: str
+        """
+        return self._StorageType
+
+    @StorageType.setter
+    def StorageType(self, StorageType):
+        self._StorageType = StorageType
+
+    @property
+    def Storage(self):
+        r"""<p>Volume 的真实存储信息</p>
+        :rtype: :class:`tencentcloud.ags.v20250920.models.Storage`
+        """
+        return self._Storage
+
+    @Storage.setter
+    def Storage(self, Storage):
+        self._Storage = Storage
+
+    @property
+    def Tags(self):
+        r"""<p>标签</p>
+        :rtype: list of Tag
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+    @property
+    def ClientToken(self):
+        r"""<p>幂等 Token，最长 64 字符</p>
+        :rtype: str
+        """
+        return self._ClientToken
+
+    @ClientToken.setter
+    def ClientToken(self, ClientToken):
+        self._ClientToken = ClientToken
+
+    @property
+    def StorageRoleArn(self):
+        r"""<p>访问底层存储使用的角色 ARN （暂未使用，目前使用沙箱工具的角色ARN）</p>
+        :rtype: str
+        """
+        return self._StorageRoleArn
+
+    @StorageRoleArn.setter
+    def StorageRoleArn(self, StorageRoleArn):
+        self._StorageRoleArn = StorageRoleArn
+
+
+    def _deserialize(self, params):
+        self._VolumeName = params.get("VolumeName")
+        self._AccessMode = params.get("AccessMode")
+        self._StorageType = params.get("StorageType")
+        if params.get("Storage") is not None:
+            self._Storage = Storage()
+            self._Storage._deserialize(params.get("Storage"))
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = Tag()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        self._ClientToken = params.get("ClientToken")
+        self._StorageRoleArn = params.get("StorageRoleArn")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateVolumeResponse(AbstractModel):
+    r"""CreateVolume返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class CreateVolumeTemplateRequest(AbstractModel):
+    r"""CreateVolumeTemplate请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _VolumeTemplateName: <p>volume 模板名称</p>
+        :type VolumeTemplateName: str
+        :param _AccessMode: <p>访问模式：ReadWriteOnce、ReadWriteMany 或 ReadOnlyMany</p><p>枚举值：</p><ul><li>ReadWriteOnce： 单实例独占读写</li><li>ReadWriteMany： 多实例共享读写</li><li>ReadOnlyMany： 多实例共享只读</li></ul>
+        :type AccessMode: str
+        :param _ReclaimPolicy: <p>回收策略：Retain 或 Delete</p><p>枚举值：</p><ul><li>Retain： 派生出的 Volume 在被沙箱使用后会保留</li><li>Delete： 派生出的 Volume 在沙箱删除后会跟随删除</li></ul>
+        :type ReclaimPolicy: str
+        :param _StorageSpec: <p>模板存储规格；内部类型字段与 StorageType 一致</p>
+        :type StorageSpec: :class:`tencentcloud.ags.v20250920.models.StorageSpec`
+        :param _StorageType: <p>存储类型，例如 Cos、Cfs、AgentBucket、AgentCBS；StorageSpec 或 Storage 中对应类型的字段必须与该值一致</p>
+        :type StorageType: str
+        :param _VolumeNamePattern: <p>派生 Volume 名称模板，可包含 ${reuse_key}</p>
+        :type VolumeNamePattern: str
+        :param _DefaultCapacity: <p>预留容量字段，COS/CFS 不生效</p>
+        :type DefaultCapacity: str
+        :param _StorageRoleArn: <p>访问底层存储使用的角色 ARN</p>
+        :type StorageRoleArn: str
+        :param _Tags: <p>资源标签</p>
+        :type Tags: list of Tag
+        :param _ClientToken: <p>幂等 Token，最长 64 字符</p>
+        :type ClientToken: str
+        """
+        self._VolumeTemplateName = None
+        self._AccessMode = None
+        self._ReclaimPolicy = None
+        self._StorageSpec = None
+        self._StorageType = None
+        self._VolumeNamePattern = None
+        self._DefaultCapacity = None
+        self._StorageRoleArn = None
+        self._Tags = None
+        self._ClientToken = None
+
+    @property
+    def VolumeTemplateName(self):
+        r"""<p>volume 模板名称</p>
+        :rtype: str
+        """
+        return self._VolumeTemplateName
+
+    @VolumeTemplateName.setter
+    def VolumeTemplateName(self, VolumeTemplateName):
+        self._VolumeTemplateName = VolumeTemplateName
+
+    @property
+    def AccessMode(self):
+        r"""<p>访问模式：ReadWriteOnce、ReadWriteMany 或 ReadOnlyMany</p><p>枚举值：</p><ul><li>ReadWriteOnce： 单实例独占读写</li><li>ReadWriteMany： 多实例共享读写</li><li>ReadOnlyMany： 多实例共享只读</li></ul>
+        :rtype: str
+        """
+        return self._AccessMode
+
+    @AccessMode.setter
+    def AccessMode(self, AccessMode):
+        self._AccessMode = AccessMode
+
+    @property
+    def ReclaimPolicy(self):
+        r"""<p>回收策略：Retain 或 Delete</p><p>枚举值：</p><ul><li>Retain： 派生出的 Volume 在被沙箱使用后会保留</li><li>Delete： 派生出的 Volume 在沙箱删除后会跟随删除</li></ul>
+        :rtype: str
+        """
+        return self._ReclaimPolicy
+
+    @ReclaimPolicy.setter
+    def ReclaimPolicy(self, ReclaimPolicy):
+        self._ReclaimPolicy = ReclaimPolicy
+
+    @property
+    def StorageSpec(self):
+        r"""<p>模板存储规格；内部类型字段与 StorageType 一致</p>
+        :rtype: :class:`tencentcloud.ags.v20250920.models.StorageSpec`
+        """
+        return self._StorageSpec
+
+    @StorageSpec.setter
+    def StorageSpec(self, StorageSpec):
+        self._StorageSpec = StorageSpec
+
+    @property
+    def StorageType(self):
+        r"""<p>存储类型，例如 Cos、Cfs、AgentBucket、AgentCBS；StorageSpec 或 Storage 中对应类型的字段必须与该值一致</p>
+        :rtype: str
+        """
+        return self._StorageType
+
+    @StorageType.setter
+    def StorageType(self, StorageType):
+        self._StorageType = StorageType
+
+    @property
+    def VolumeNamePattern(self):
+        r"""<p>派生 Volume 名称模板，可包含 ${reuse_key}</p>
+        :rtype: str
+        """
+        return self._VolumeNamePattern
+
+    @VolumeNamePattern.setter
+    def VolumeNamePattern(self, VolumeNamePattern):
+        self._VolumeNamePattern = VolumeNamePattern
+
+    @property
+    def DefaultCapacity(self):
+        r"""<p>预留容量字段，COS/CFS 不生效</p>
+        :rtype: str
+        """
+        return self._DefaultCapacity
+
+    @DefaultCapacity.setter
+    def DefaultCapacity(self, DefaultCapacity):
+        self._DefaultCapacity = DefaultCapacity
+
+    @property
+    def StorageRoleArn(self):
+        r"""<p>访问底层存储使用的角色 ARN</p>
+        :rtype: str
+        """
+        return self._StorageRoleArn
+
+    @StorageRoleArn.setter
+    def StorageRoleArn(self, StorageRoleArn):
+        self._StorageRoleArn = StorageRoleArn
+
+    @property
+    def Tags(self):
+        r"""<p>资源标签</p>
+        :rtype: list of Tag
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+    @property
+    def ClientToken(self):
+        r"""<p>幂等 Token，最长 64 字符</p>
+        :rtype: str
+        """
+        return self._ClientToken
+
+    @ClientToken.setter
+    def ClientToken(self, ClientToken):
+        self._ClientToken = ClientToken
+
+
+    def _deserialize(self, params):
+        self._VolumeTemplateName = params.get("VolumeTemplateName")
+        self._AccessMode = params.get("AccessMode")
+        self._ReclaimPolicy = params.get("ReclaimPolicy")
+        if params.get("StorageSpec") is not None:
+            self._StorageSpec = StorageSpec()
+            self._StorageSpec._deserialize(params.get("StorageSpec"))
+        self._StorageType = params.get("StorageType")
+        self._VolumeNamePattern = params.get("VolumeNamePattern")
+        self._DefaultCapacity = params.get("DefaultCapacity")
+        self._StorageRoleArn = params.get("StorageRoleArn")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = Tag()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        self._ClientToken = params.get("ClientToken")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateVolumeTemplateResponse(AbstractModel):
+    r"""CreateVolumeTemplate返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class CustomConfiguration(AbstractModel):
     r"""沙箱自定义配置
 
@@ -6007,6 +6700,164 @@ class DeleteSessionSpaceRequest(AbstractModel):
 
 class DeleteSessionSpaceResponse(AbstractModel):
     r"""DeleteSessionSpace返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteVolumeRequest(AbstractModel):
+    r"""DeleteVolume请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _VolumeId: <p>稳定 Volume ID，格式 vol-xxxxxxxx</p>
+        :type VolumeId: str
+        :param _VolumeName: <p>volume 名称</p><p> 和 VolumeId 二选一</p>
+        :type VolumeName: str
+        """
+        self._VolumeId = None
+        self._VolumeName = None
+
+    @property
+    def VolumeId(self):
+        r"""<p>稳定 Volume ID，格式 vol-xxxxxxxx</p>
+        :rtype: str
+        """
+        return self._VolumeId
+
+    @VolumeId.setter
+    def VolumeId(self, VolumeId):
+        self._VolumeId = VolumeId
+
+    @property
+    def VolumeName(self):
+        r"""<p>volume 名称</p><p> 和 VolumeId 二选一</p>
+        :rtype: str
+        """
+        return self._VolumeName
+
+    @VolumeName.setter
+    def VolumeName(self, VolumeName):
+        self._VolumeName = VolumeName
+
+
+    def _deserialize(self, params):
+        self._VolumeId = params.get("VolumeId")
+        self._VolumeName = params.get("VolumeName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteVolumeResponse(AbstractModel):
+    r"""DeleteVolume返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteVolumeTemplateRequest(AbstractModel):
+    r"""DeleteVolumeTemplate请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _VolumeTemplateId: <p>稳定 VolumeTemplate ID，格式 volt-xxxxxxxx</p>
+        :type VolumeTemplateId: str
+        :param _VolumeTemplateName: <p>Template 名称 </p><p>和 VolumeTemplateId 二选一</p>
+        :type VolumeTemplateName: str
+        """
+        self._VolumeTemplateId = None
+        self._VolumeTemplateName = None
+
+    @property
+    def VolumeTemplateId(self):
+        r"""<p>稳定 VolumeTemplate ID，格式 volt-xxxxxxxx</p>
+        :rtype: str
+        """
+        return self._VolumeTemplateId
+
+    @VolumeTemplateId.setter
+    def VolumeTemplateId(self, VolumeTemplateId):
+        self._VolumeTemplateId = VolumeTemplateId
+
+    @property
+    def VolumeTemplateName(self):
+        r"""<p>Template 名称 </p><p>和 VolumeTemplateId 二选一</p>
+        :rtype: str
+        """
+        return self._VolumeTemplateName
+
+    @VolumeTemplateName.setter
+    def VolumeTemplateName(self, VolumeTemplateName):
+        self._VolumeTemplateName = VolumeTemplateName
+
+
+    def _deserialize(self, params):
+        self._VolumeTemplateId = params.get("VolumeTemplateId")
+        self._VolumeTemplateName = params.get("VolumeTemplateName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteVolumeTemplateResponse(AbstractModel):
+    r"""DeleteVolumeTemplate返回参数结构体
 
     """
 
@@ -10388,6 +11239,334 @@ class DescribeSessionsResponse(AbstractModel):
                 obj = SessionInfo()
                 obj._deserialize(item)
                 self._Sessions.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeVolumeListRequest(AbstractModel):
+    r"""DescribeVolumeList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _VolumeIds: <p>数据卷 ID 精确过滤列表。</p><p>参数格式：数据卷 ID 以 vol- 开头，请使用创建或查询接口返回的完整 ID。</p><p>入参限制：最多 100 个 ID，单个 ID 最长 64 个字符。</p><p>VolumeIds 非空时优先按 ID 查询，VolumeNames 不参与过滤；Filters 仍然生效。</p>
+        :type VolumeIds: list of str
+        :param _VolumeNames: <p>数据卷名称精确过滤列表，名称在当前账号内解析。</p><p>入参限制：最多 100 个名称，单个名称最长 128 个字符。</p><p>仅在 VolumeIds 为空时按名称查询；Filters 仍然生效。</p>
+        :type VolumeNames: list of str
+        :param _Filters: <p>数据卷过滤条件。支持 volume-name（数据卷名称）、status（状态）、volume-template-id（来源存储模板 ID）、tag-key（标签键）、tag-value（标签值）及 tag:标签键（指定标签键的值）。</p><p>入参限制：最多 10 个过滤条件；每个条件的 Name 最长 64 个字符，Values 为 1～10 项，单项最长 256 个字符。status 支持 CREATING、ACTIVE、DELETING、DELETED、FAILED。</p><p>不同过滤名称之间为 AND；同名过滤条件的 Values 合并去重，值之间为 OR。标签过滤对独立数据卷使用自身标签，对模板派生数据卷使用模板标签。</p>
+        :type Filters: list of Filter
+        :param _Offset: <p>分页偏移量，从 0 开始。</p><p>默认值：0</p><p>取值须为非负整数。</p>
+        :type Offset: int
+        :param _Limit: <p>单次返回的数据卷数量上限。</p><p>取值范围：[1, 100]</p><p>默认值：20</p><p>未传入或传入 0 时按默认值 20 处理。</p>
+        :type Limit: int
+        """
+        self._VolumeIds = None
+        self._VolumeNames = None
+        self._Filters = None
+        self._Offset = None
+        self._Limit = None
+
+    @property
+    def VolumeIds(self):
+        r"""<p>数据卷 ID 精确过滤列表。</p><p>参数格式：数据卷 ID 以 vol- 开头，请使用创建或查询接口返回的完整 ID。</p><p>入参限制：最多 100 个 ID，单个 ID 最长 64 个字符。</p><p>VolumeIds 非空时优先按 ID 查询，VolumeNames 不参与过滤；Filters 仍然生效。</p>
+        :rtype: list of str
+        """
+        return self._VolumeIds
+
+    @VolumeIds.setter
+    def VolumeIds(self, VolumeIds):
+        self._VolumeIds = VolumeIds
+
+    @property
+    def VolumeNames(self):
+        r"""<p>数据卷名称精确过滤列表，名称在当前账号内解析。</p><p>入参限制：最多 100 个名称，单个名称最长 128 个字符。</p><p>仅在 VolumeIds 为空时按名称查询；Filters 仍然生效。</p>
+        :rtype: list of str
+        """
+        return self._VolumeNames
+
+    @VolumeNames.setter
+    def VolumeNames(self, VolumeNames):
+        self._VolumeNames = VolumeNames
+
+    @property
+    def Filters(self):
+        r"""<p>数据卷过滤条件。支持 volume-name（数据卷名称）、status（状态）、volume-template-id（来源存储模板 ID）、tag-key（标签键）、tag-value（标签值）及 tag:标签键（指定标签键的值）。</p><p>入参限制：最多 10 个过滤条件；每个条件的 Name 最长 64 个字符，Values 为 1～10 项，单项最长 256 个字符。status 支持 CREATING、ACTIVE、DELETING、DELETED、FAILED。</p><p>不同过滤名称之间为 AND；同名过滤条件的 Values 合并去重，值之间为 OR。标签过滤对独立数据卷使用自身标签，对模板派生数据卷使用模板标签。</p>
+        :rtype: list of Filter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Offset(self):
+        r"""<p>分页偏移量，从 0 开始。</p><p>默认值：0</p><p>取值须为非负整数。</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""<p>单次返回的数据卷数量上限。</p><p>取值范围：[1, 100]</p><p>默认值：20</p><p>未传入或传入 0 时按默认值 20 处理。</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+
+    def _deserialize(self, params):
+        self._VolumeIds = params.get("VolumeIds")
+        self._VolumeNames = params.get("VolumeNames")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = Filter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeVolumeListResponse(AbstractModel):
+    r"""DescribeVolumeList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _VolumeSet: <p>当前分页中符合过滤条件且调用者有权限访问的数据卷列表。</p><p>按创建时间降序排列；创建时间相同时按数据卷 ID 降序排列。无匹配数据时返回空列表。</p>
+        :type VolumeSet: list of Volume
+        :param _TotalCount: <p>符合过滤条件且调用者有权限访问的 Volume 总数</p>
+        :type TotalCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._VolumeSet = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def VolumeSet(self):
+        r"""<p>当前分页中符合过滤条件且调用者有权限访问的数据卷列表。</p><p>按创建时间降序排列；创建时间相同时按数据卷 ID 降序排列。无匹配数据时返回空列表。</p>
+        :rtype: list of Volume
+        """
+        return self._VolumeSet
+
+    @VolumeSet.setter
+    def VolumeSet(self, VolumeSet):
+        self._VolumeSet = VolumeSet
+
+    @property
+    def TotalCount(self):
+        r"""<p>符合过滤条件且调用者有权限访问的 Volume 总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("VolumeSet") is not None:
+            self._VolumeSet = []
+            for item in params.get("VolumeSet"):
+                obj = Volume()
+                obj._deserialize(item)
+                self._VolumeSet.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeVolumeTemplateListRequest(AbstractModel):
+    r"""DescribeVolumeTemplateList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _VolumeTemplateIds: <p>VolumeTemplate ID 精确过滤列表，单次最多 100 个，格式为 volt-xxxxxxxx</p>
+        :type VolumeTemplateIds: list of str
+        :param _VolumeTemplateNames: <p>VolumeTemplate 名称精确过滤列表</p>
+        :type VolumeTemplateNames: list of str
+        :param _Filters: <p>通用过滤条件；不同 Filter 之间为 AND，同一 Filter 的 Values 之间为 OR</p>
+        :type Filters: list of Filter
+        :param _Offset: <p>分页偏移量，从 0 开始，默认值为 0</p>
+        :type Offset: int
+        :param _Limit: <p>单次返回数量，默认值为 20，最大值为 100</p>
+        :type Limit: int
+        """
+        self._VolumeTemplateIds = None
+        self._VolumeTemplateNames = None
+        self._Filters = None
+        self._Offset = None
+        self._Limit = None
+
+    @property
+    def VolumeTemplateIds(self):
+        r"""<p>VolumeTemplate ID 精确过滤列表，单次最多 100 个，格式为 volt-xxxxxxxx</p>
+        :rtype: list of str
+        """
+        return self._VolumeTemplateIds
+
+    @VolumeTemplateIds.setter
+    def VolumeTemplateIds(self, VolumeTemplateIds):
+        self._VolumeTemplateIds = VolumeTemplateIds
+
+    @property
+    def VolumeTemplateNames(self):
+        r"""<p>VolumeTemplate 名称精确过滤列表</p>
+        :rtype: list of str
+        """
+        return self._VolumeTemplateNames
+
+    @VolumeTemplateNames.setter
+    def VolumeTemplateNames(self, VolumeTemplateNames):
+        self._VolumeTemplateNames = VolumeTemplateNames
+
+    @property
+    def Filters(self):
+        r"""<p>通用过滤条件；不同 Filter 之间为 AND，同一 Filter 的 Values 之间为 OR</p>
+        :rtype: list of Filter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Offset(self):
+        r"""<p>分页偏移量，从 0 开始，默认值为 0</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""<p>单次返回数量，默认值为 20，最大值为 100</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+
+    def _deserialize(self, params):
+        self._VolumeTemplateIds = params.get("VolumeTemplateIds")
+        self._VolumeTemplateNames = params.get("VolumeTemplateNames")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = Filter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeVolumeTemplateListResponse(AbstractModel):
+    r"""DescribeVolumeTemplateList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _VolumeTemplateSet: <p>模板列表</p>
+        :type VolumeTemplateSet: list of VolumeTemplate
+        :param _TotalCount: <p>符合过滤条件且调用者有权限访问的 VolumeTemplate 总数</p>
+        :type TotalCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._VolumeTemplateSet = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def VolumeTemplateSet(self):
+        r"""<p>模板列表</p>
+        :rtype: list of VolumeTemplate
+        """
+        return self._VolumeTemplateSet
+
+    @VolumeTemplateSet.setter
+    def VolumeTemplateSet(self, VolumeTemplateSet):
+        self._VolumeTemplateSet = VolumeTemplateSet
+
+    @property
+    def TotalCount(self):
+        r"""<p>符合过滤条件且调用者有权限访问的 VolumeTemplate 总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("VolumeTemplateSet") is not None:
+            self._VolumeTemplateSet = []
+            for item in params.get("VolumeTemplateSet"):
+                obj = VolumeTemplate()
+                obj._deserialize(item)
+                self._VolumeTemplateSet.append(obj)
+        self._TotalCount = params.get("TotalCount")
         self._RequestId = params.get("RequestId")
 
 
@@ -15992,6 +17171,82 @@ class StopSandboxInstanceResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class Storage(AbstractModel):
+    r"""Volume 真实存储信息；Cos、Cfs 等类型字段必须且只能设置一个
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Cos: <p>真实 COS 存储来源</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Cos: :class:`tencentcloud.ags.v20250920.models.CosSource`
+        :param _Cfs: <p>真实 CFS 存储来源</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Cfs: :class:`tencentcloud.ags.v20250920.models.CfsSource`
+        :param _AgentCbs: <p>AgentCBS 配置</p>
+        :type AgentCbs: :class:`tencentcloud.ags.v20250920.models.AgentCbsSource`
+        """
+        self._Cos = None
+        self._Cfs = None
+        self._AgentCbs = None
+
+    @property
+    def Cos(self):
+        r"""<p>真实 COS 存储来源</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.ags.v20250920.models.CosSource`
+        """
+        return self._Cos
+
+    @Cos.setter
+    def Cos(self, Cos):
+        self._Cos = Cos
+
+    @property
+    def Cfs(self):
+        r"""<p>真实 CFS 存储来源</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.ags.v20250920.models.CfsSource`
+        """
+        return self._Cfs
+
+    @Cfs.setter
+    def Cfs(self, Cfs):
+        self._Cfs = Cfs
+
+    @property
+    def AgentCbs(self):
+        r"""<p>AgentCBS 配置</p>
+        :rtype: :class:`tencentcloud.ags.v20250920.models.AgentCbsSource`
+        """
+        return self._AgentCbs
+
+    @AgentCbs.setter
+    def AgentCbs(self, AgentCbs):
+        self._AgentCbs = AgentCbs
+
+
+    def _deserialize(self, params):
+        if params.get("Cos") is not None:
+            self._Cos = CosSource()
+            self._Cos._deserialize(params.get("Cos"))
+        if params.get("Cfs") is not None:
+            self._Cfs = CfsSource()
+            self._Cfs._deserialize(params.get("Cfs"))
+        if params.get("AgentCbs") is not None:
+            self._AgentCbs = AgentCbsSource()
+            self._AgentCbs._deserialize(params.get("AgentCbs"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class StorageMount(AbstractModel):
     r"""沙箱工具中实例存储挂载配置
 
@@ -16194,6 +17449,82 @@ class StorageSource(AbstractModel):
         if params.get("AgentBucket") is not None:
             self._AgentBucket = AgentBucketStorageSource()
             self._AgentBucket._deserialize(params.get("AgentBucket"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class StorageSpec(AbstractModel):
+    r"""VolumeTemplate 存储规格；Cos、Cfs 等类型字段必须且只能设置一个
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Cos: <p>COS 模板存储规格。</p><p>入参限制：StorageType 为 Cos 时使用，与 Cfs、AgentCbs 互斥。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Cos: :class:`tencentcloud.ags.v20250920.models.CosSpec`
+        :param _Cfs: <p>CFS 模板存储规格。</p><p>入参限制：StorageType 为 Cfs 时使用，与 Cos、AgentCbs 互斥。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Cfs: :class:`tencentcloud.ags.v20250920.models.CfsSpec`
+        :param _AgentCbs: <p>AgentCBS 模板存储规格。</p><p>入参限制：StorageType 为 AgentCbs 时使用，与 Cos、Cfs 互斥。</p>
+        :type AgentCbs: :class:`tencentcloud.ags.v20250920.models.AgentCbsSpec`
+        """
+        self._Cos = None
+        self._Cfs = None
+        self._AgentCbs = None
+
+    @property
+    def Cos(self):
+        r"""<p>COS 模板存储规格。</p><p>入参限制：StorageType 为 Cos 时使用，与 Cfs、AgentCbs 互斥。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.ags.v20250920.models.CosSpec`
+        """
+        return self._Cos
+
+    @Cos.setter
+    def Cos(self, Cos):
+        self._Cos = Cos
+
+    @property
+    def Cfs(self):
+        r"""<p>CFS 模板存储规格。</p><p>入参限制：StorageType 为 Cfs 时使用，与 Cos、AgentCbs 互斥。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.ags.v20250920.models.CfsSpec`
+        """
+        return self._Cfs
+
+    @Cfs.setter
+    def Cfs(self, Cfs):
+        self._Cfs = Cfs
+
+    @property
+    def AgentCbs(self):
+        r"""<p>AgentCBS 模板存储规格。</p><p>入参限制：StorageType 为 AgentCbs 时使用，与 Cos、Cfs 互斥。</p>
+        :rtype: :class:`tencentcloud.ags.v20250920.models.AgentCbsSpec`
+        """
+        return self._AgentCbs
+
+    @AgentCbs.setter
+    def AgentCbs(self, AgentCbs):
+        self._AgentCbs = AgentCbs
+
+
+    def _deserialize(self, params):
+        if params.get("Cos") is not None:
+            self._Cos = CosSpec()
+            self._Cos._deserialize(params.get("Cos"))
+        if params.get("Cfs") is not None:
+            self._Cfs = CfsSpec()
+            self._Cfs._deserialize(params.get("Cfs"))
+        if params.get("AgentCbs") is not None:
+            self._AgentCbs = AgentCbsSpec()
+            self._AgentCbs._deserialize(params.get("AgentCbs"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -17371,6 +18702,219 @@ class UpdateSandboxToolResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class UpdateVolumeRequest(AbstractModel):
+    r"""UpdateVolume请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _VolumeId: <p>稳定 Volume ID，格式 vol-xxxxxxxx</p>
+        :type VolumeId: str
+        :param _Tags: <p>标签</p>
+        :type Tags: list of Tag
+        :param _VolumeName: <p>volume 名称</p><p> 和 VolumeId 二选一</p>
+        :type VolumeName: str
+        """
+        self._VolumeId = None
+        self._Tags = None
+        self._VolumeName = None
+
+    @property
+    def VolumeId(self):
+        r"""<p>稳定 Volume ID，格式 vol-xxxxxxxx</p>
+        :rtype: str
+        """
+        return self._VolumeId
+
+    @VolumeId.setter
+    def VolumeId(self, VolumeId):
+        self._VolumeId = VolumeId
+
+    @property
+    def Tags(self):
+        r"""<p>标签</p>
+        :rtype: list of Tag
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+    @property
+    def VolumeName(self):
+        r"""<p>volume 名称</p><p> 和 VolumeId 二选一</p>
+        :rtype: str
+        """
+        return self._VolumeName
+
+    @VolumeName.setter
+    def VolumeName(self, VolumeName):
+        self._VolumeName = VolumeName
+
+
+    def _deserialize(self, params):
+        self._VolumeId = params.get("VolumeId")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = Tag()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        self._VolumeName = params.get("VolumeName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class UpdateVolumeResponse(AbstractModel):
+    r"""UpdateVolume返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class UpdateVolumeTemplateRequest(AbstractModel):
+    r"""UpdateVolumeTemplate请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _VolumeTemplateId: <p>稳定 VolumeTemplate ID，格式 volt-xxxxxxxx</p>
+        :type VolumeTemplateId: str
+        :param _Tags: <p>标签</p>
+        :type Tags: list of Tag
+        :param _DefaultCapacity: <p>默认容量</p>
+        :type DefaultCapacity: str
+        :param _VolumeTemplateName: <p>Template 名称</p><p>和VolumeTemplateId 二选一</p>
+        :type VolumeTemplateName: str
+        """
+        self._VolumeTemplateId = None
+        self._Tags = None
+        self._DefaultCapacity = None
+        self._VolumeTemplateName = None
+
+    @property
+    def VolumeTemplateId(self):
+        r"""<p>稳定 VolumeTemplate ID，格式 volt-xxxxxxxx</p>
+        :rtype: str
+        """
+        return self._VolumeTemplateId
+
+    @VolumeTemplateId.setter
+    def VolumeTemplateId(self, VolumeTemplateId):
+        self._VolumeTemplateId = VolumeTemplateId
+
+    @property
+    def Tags(self):
+        r"""<p>标签</p>
+        :rtype: list of Tag
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+    @property
+    def DefaultCapacity(self):
+        r"""<p>默认容量</p>
+        :rtype: str
+        """
+        return self._DefaultCapacity
+
+    @DefaultCapacity.setter
+    def DefaultCapacity(self, DefaultCapacity):
+        self._DefaultCapacity = DefaultCapacity
+
+    @property
+    def VolumeTemplateName(self):
+        r"""<p>Template 名称</p><p>和VolumeTemplateId 二选一</p>
+        :rtype: str
+        """
+        return self._VolumeTemplateName
+
+    @VolumeTemplateName.setter
+    def VolumeTemplateName(self, VolumeTemplateName):
+        self._VolumeTemplateName = VolumeTemplateName
+
+
+    def _deserialize(self, params):
+        self._VolumeTemplateId = params.get("VolumeTemplateId")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = Tag()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        self._DefaultCapacity = params.get("DefaultCapacity")
+        self._VolumeTemplateName = params.get("VolumeTemplateName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class UpdateVolumeTemplateResponse(AbstractModel):
+    r"""UpdateVolumeTemplate返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class VPCConfig(AbstractModel):
     r"""沙箱工具VPC相关配置
 
@@ -17412,6 +18956,287 @@ class VPCConfig(AbstractModel):
     def _deserialize(self, params):
         self._SubnetIds = params.get("SubnetIds")
         self._SecurityGroupIds = params.get("SecurityGroupIds")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class Volume(AbstractModel):
+    r"""沙箱存储
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _VolumeId: <p>数据卷唯一标识。</p><p>参数格式：以 vol- 开头，后接 UUID 字符串。</p><p>请使用接口返回的完整 ID。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type VolumeId: str
+        :param _VolumeName: <p>Volume 名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type VolumeName: str
+        :param _AccessMode: <p>数据卷访问模式。</p><p>枚举值：</p><ul><li>ReadWriteOnce： 同一个数据卷同一时间仅允许一个沙箱实例读写挂载。</li><li>ReadWriteMany： 允许多个沙箱实例同时读写挂载同一个数据卷。</li><li>ReadOnlyMany： 允许多个沙箱实例同时只读挂载同一个数据卷。</li></ul><p>访问模式约束同一个数据卷的并发挂载能力。AgentCBS 数据卷使用 ReadWriteOnce。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AccessMode: str
+        :param _ReclaimPolicy: <p>数据卷回收策略。</p><p>枚举值：</p><ul><li>Retain： 沙箱实例停止后保留数据卷。</li><li>Delete： 沙箱实例停止后自动删除模板派生的 ReadWriteOnce 数据卷记录；不会删除 COS/CFS 底层数据。</li></ul><p>独立创建的数据卷使用 Retain；模板派生数据卷继承模板策略。ReadWriteMany 和 ReadOnlyMany 数据卷不会因单个实例停止而自动回收。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ReclaimPolicy: str
+        :param _Status: <p>数据卷生命周期状态。</p><p>枚举值：</p><ul><li>CREATING： 创建中。</li><li>ACTIVE： 可供引用和挂载。</li><li>DELETING： 删除中。</li><li>DELETED： 已删除。</li><li>FAILED： 创建失败。</li></ul><p>该字段不区分已挂载和未挂载；ReadWriteOnce 数据卷的当前挂载实例见 MountedInstanceId。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Status: str
+        :param _StorageType: <p>数据卷存储类型。</p><p>枚举值：</p><ul><li>Cos： COS 对象存储。</li><li>Cfs： CFS 文件存储，包含 AgentCFS。</li><li>AgentCbs： AgentCBS 数据盘。</li></ul><p>Storage 中的对应成员与该值一致。AgentCFS 使用 Cfs 类型。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type StorageType: str
+        :param _Storage: <p>真实存储信息；内部类型字段与 StorageType 一致</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Storage: :class:`tencentcloud.ags.v20250920.models.Storage`
+        :param _VolumeTemplateId: <p>派生数据卷的来源存储模板 ID。</p><p>参数格式：volt-xxxxxxxx。</p><p>仅模板派生的数据卷返回；独立创建的数据卷不返回。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type VolumeTemplateId: str
+        :param _ReuseKey: <p>模板派生数据卷实际使用的复用键。</p><p>与来源模板共同标识派生卷的复用身份，独立创建的数据卷不返回。未显式指定复用键时，ReadWriteOnce 使用系统生成的唯一键，ReadWriteMany 和 ReadOnlyMany 使用 <code>__shared__</code>。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ReuseKey: str
+        :param _Capacity: <p>AgentCBS 数据盘容量。</p><p>参数格式：正整数后接 Gi，不包含前导零。</p><p>仅 AgentCbs 类型使用该字段；COS/CFS 数据卷不返回。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Capacity: str
+        :param _Tags: <p>Standalone 自有标签；派生 Volume 投影模板标签</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Tags: list of Tag
+        :param _CreatedAt: <p>数据卷创建时间。</p><p>参数格式：UTC 时间，格式为 YYYY-MM-DDTHH:mm:ssZ。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CreatedAt: str
+        :param _UpdatedAt: <p>数据卷更新时间。</p><p>参数格式：UTC 时间，格式为 YYYY-MM-DDTHH:mm:ssZ。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type UpdatedAt: str
+        :param _StorageRoleArn: <p>数据卷预留的存储访问角色 ARN。</p><p>当前仅保存并返回该配置，不作为数据卷存储凭证来源；实际凭证仍使用 SandboxTool.RoleArn。未配置时不返回。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type StorageRoleArn: str
+        :param _MountedInstanceId: <p>当前挂载该 ReadWriteOnce 数据卷的沙箱实例 ID。</p><p>未挂载或访问模式不是 ReadWriteOnce 时不返回。</p>
+        :type MountedInstanceId: str
+        """
+        self._VolumeId = None
+        self._VolumeName = None
+        self._AccessMode = None
+        self._ReclaimPolicy = None
+        self._Status = None
+        self._StorageType = None
+        self._Storage = None
+        self._VolumeTemplateId = None
+        self._ReuseKey = None
+        self._Capacity = None
+        self._Tags = None
+        self._CreatedAt = None
+        self._UpdatedAt = None
+        self._StorageRoleArn = None
+        self._MountedInstanceId = None
+
+    @property
+    def VolumeId(self):
+        r"""<p>数据卷唯一标识。</p><p>参数格式：以 vol- 开头，后接 UUID 字符串。</p><p>请使用接口返回的完整 ID。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._VolumeId
+
+    @VolumeId.setter
+    def VolumeId(self, VolumeId):
+        self._VolumeId = VolumeId
+
+    @property
+    def VolumeName(self):
+        r"""<p>Volume 名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._VolumeName
+
+    @VolumeName.setter
+    def VolumeName(self, VolumeName):
+        self._VolumeName = VolumeName
+
+    @property
+    def AccessMode(self):
+        r"""<p>数据卷访问模式。</p><p>枚举值：</p><ul><li>ReadWriteOnce： 同一个数据卷同一时间仅允许一个沙箱实例读写挂载。</li><li>ReadWriteMany： 允许多个沙箱实例同时读写挂载同一个数据卷。</li><li>ReadOnlyMany： 允许多个沙箱实例同时只读挂载同一个数据卷。</li></ul><p>访问模式约束同一个数据卷的并发挂载能力。AgentCBS 数据卷使用 ReadWriteOnce。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._AccessMode
+
+    @AccessMode.setter
+    def AccessMode(self, AccessMode):
+        self._AccessMode = AccessMode
+
+    @property
+    def ReclaimPolicy(self):
+        r"""<p>数据卷回收策略。</p><p>枚举值：</p><ul><li>Retain： 沙箱实例停止后保留数据卷。</li><li>Delete： 沙箱实例停止后自动删除模板派生的 ReadWriteOnce 数据卷记录；不会删除 COS/CFS 底层数据。</li></ul><p>独立创建的数据卷使用 Retain；模板派生数据卷继承模板策略。ReadWriteMany 和 ReadOnlyMany 数据卷不会因单个实例停止而自动回收。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ReclaimPolicy
+
+    @ReclaimPolicy.setter
+    def ReclaimPolicy(self, ReclaimPolicy):
+        self._ReclaimPolicy = ReclaimPolicy
+
+    @property
+    def Status(self):
+        r"""<p>数据卷生命周期状态。</p><p>枚举值：</p><ul><li>CREATING： 创建中。</li><li>ACTIVE： 可供引用和挂载。</li><li>DELETING： 删除中。</li><li>DELETED： 已删除。</li><li>FAILED： 创建失败。</li></ul><p>该字段不区分已挂载和未挂载；ReadWriteOnce 数据卷的当前挂载实例见 MountedInstanceId。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def StorageType(self):
+        r"""<p>数据卷存储类型。</p><p>枚举值：</p><ul><li>Cos： COS 对象存储。</li><li>Cfs： CFS 文件存储，包含 AgentCFS。</li><li>AgentCbs： AgentCBS 数据盘。</li></ul><p>Storage 中的对应成员与该值一致。AgentCFS 使用 Cfs 类型。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._StorageType
+
+    @StorageType.setter
+    def StorageType(self, StorageType):
+        self._StorageType = StorageType
+
+    @property
+    def Storage(self):
+        r"""<p>真实存储信息；内部类型字段与 StorageType 一致</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.ags.v20250920.models.Storage`
+        """
+        return self._Storage
+
+    @Storage.setter
+    def Storage(self, Storage):
+        self._Storage = Storage
+
+    @property
+    def VolumeTemplateId(self):
+        r"""<p>派生数据卷的来源存储模板 ID。</p><p>参数格式：volt-xxxxxxxx。</p><p>仅模板派生的数据卷返回；独立创建的数据卷不返回。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._VolumeTemplateId
+
+    @VolumeTemplateId.setter
+    def VolumeTemplateId(self, VolumeTemplateId):
+        self._VolumeTemplateId = VolumeTemplateId
+
+    @property
+    def ReuseKey(self):
+        r"""<p>模板派生数据卷实际使用的复用键。</p><p>与来源模板共同标识派生卷的复用身份，独立创建的数据卷不返回。未显式指定复用键时，ReadWriteOnce 使用系统生成的唯一键，ReadWriteMany 和 ReadOnlyMany 使用 <code>__shared__</code>。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ReuseKey
+
+    @ReuseKey.setter
+    def ReuseKey(self, ReuseKey):
+        self._ReuseKey = ReuseKey
+
+    @property
+    def Capacity(self):
+        r"""<p>AgentCBS 数据盘容量。</p><p>参数格式：正整数后接 Gi，不包含前导零。</p><p>仅 AgentCbs 类型使用该字段；COS/CFS 数据卷不返回。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Capacity
+
+    @Capacity.setter
+    def Capacity(self, Capacity):
+        self._Capacity = Capacity
+
+    @property
+    def Tags(self):
+        r"""<p>Standalone 自有标签；派生 Volume 投影模板标签</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of Tag
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+    @property
+    def CreatedAt(self):
+        r"""<p>数据卷创建时间。</p><p>参数格式：UTC 时间，格式为 YYYY-MM-DDTHH:mm:ssZ。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CreatedAt
+
+    @CreatedAt.setter
+    def CreatedAt(self, CreatedAt):
+        self._CreatedAt = CreatedAt
+
+    @property
+    def UpdatedAt(self):
+        r"""<p>数据卷更新时间。</p><p>参数格式：UTC 时间，格式为 YYYY-MM-DDTHH:mm:ssZ。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._UpdatedAt
+
+    @UpdatedAt.setter
+    def UpdatedAt(self, UpdatedAt):
+        self._UpdatedAt = UpdatedAt
+
+    @property
+    def StorageRoleArn(self):
+        r"""<p>数据卷预留的存储访问角色 ARN。</p><p>当前仅保存并返回该配置，不作为数据卷存储凭证来源；实际凭证仍使用 SandboxTool.RoleArn。未配置时不返回。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._StorageRoleArn
+
+    @StorageRoleArn.setter
+    def StorageRoleArn(self, StorageRoleArn):
+        self._StorageRoleArn = StorageRoleArn
+
+    @property
+    def MountedInstanceId(self):
+        r"""<p>当前挂载该 ReadWriteOnce 数据卷的沙箱实例 ID。</p><p>未挂载或访问模式不是 ReadWriteOnce 时不返回。</p>
+        :rtype: str
+        """
+        return self._MountedInstanceId
+
+    @MountedInstanceId.setter
+    def MountedInstanceId(self, MountedInstanceId):
+        self._MountedInstanceId = MountedInstanceId
+
+
+    def _deserialize(self, params):
+        self._VolumeId = params.get("VolumeId")
+        self._VolumeName = params.get("VolumeName")
+        self._AccessMode = params.get("AccessMode")
+        self._ReclaimPolicy = params.get("ReclaimPolicy")
+        self._Status = params.get("Status")
+        self._StorageType = params.get("StorageType")
+        if params.get("Storage") is not None:
+            self._Storage = Storage()
+            self._Storage._deserialize(params.get("Storage"))
+        self._VolumeTemplateId = params.get("VolumeTemplateId")
+        self._ReuseKey = params.get("ReuseKey")
+        self._Capacity = params.get("Capacity")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = Tag()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        self._CreatedAt = params.get("CreatedAt")
+        self._UpdatedAt = params.get("UpdatedAt")
+        self._StorageRoleArn = params.get("StorageRoleArn")
+        self._MountedInstanceId = params.get("MountedInstanceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -17467,6 +19292,255 @@ class VolumeRef(AbstractModel):
     def _deserialize(self, params):
         self._VolumeName = params.get("VolumeName")
         self._VolumeId = params.get("VolumeId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class VolumeTemplate(AbstractModel):
+    r"""沙箱存储模板
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _VolumeTemplateId: <p>存储模板 ID。</p><p>参数格式：volt-xxxxxxxx。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type VolumeTemplateId: str
+        :param _VolumeTemplateName: <p>存储模板名称。</p><p>参数格式：仅支持小写字母、数字、连字符（-）和下划线（_），且必须以小写字母或数字开头。</p><p>入参限制：长度为 1～128 个字符；同一账号内未删除的模板名称不可重复。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type VolumeTemplateName: str
+        :param _AccessMode: <p>派生数据卷的访问模式。</p><p>入参限制：AgentCBS 仅支持 ReadWriteOnce。</p><p>枚举值：</p><ul><li>ReadWriteOnce： 同一数据卷同一时间仅允许一个沙箱实例挂载，可读写。</li><li>ReadWriteMany： 支持多个沙箱实例读写。</li><li>ReadOnlyMany： 支持多个沙箱实例只读挂载。</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AccessMode: str
+        :param _ReclaimPolicy: <p>派生数据卷的回收策略。</p><p>入参限制：AgentCBS 仅支持 Retain。</p><p>枚举值：</p><ul><li>Retain： 实例停止后保留数据卷。</li><li>Delete： 实例停止后回收其使用的派生 ReadWriteOnce 数据卷记录，不删除 COS/CFS 中的实际数据。</li></ul><p>ReadWriteMany 和 ReadOnlyMany 数据卷不随单个实例停止自动回收。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ReclaimPolicy: str
+        :param _Status: <p>存储模板状态。</p><p>枚举值：</p><ul><li>CREATING： 创建中。</li><li>ACTIVE： 可用。</li><li>DELETING： 删除中。</li><li>FAILED： 创建失败。</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Status: str
+        :param _StorageSpec: <p>存储模板的存储规格。</p><p>入参限制：Cos、Cfs、AgentCbs 必须且只能设置一个，并与 StorageType 对应。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type StorageSpec: :class:`tencentcloud.ags.v20250920.models.StorageSpec`
+        :param _StorageType: <p>存储类型。</p><p>入参限制：StorageSpec 中对应类型的字段必须与本字段一致。</p><p>枚举值：</p><ul><li>Cos： COS 对象存储。</li><li>Cfs： CFS 文件存储。</li><li>AgentCbs： AgentCBS 数据盘。</li></ul><p>Agent CFS 同样使用 Cfs 类型。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type StorageType: str
+        :param _VolumeNamePattern: <p>派生数据卷的名称模板。</p><p>参数格式：支持 ${reuse_key} 变量，不支持其他变量。新建模板的派生卷名称为“模板名称-替换复用键后的名称模板”。</p><p>入参限制：最长 256 个字符。新建存储模板时必须且只能包含一次 ${reuse_key}；最终派生的数据卷名称不得超过 128 个字符。</p><p>历史模板仍兼容原有命名规则。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type VolumeNamePattern: str
+        :param _DefaultCapacity: <p>AgentCBS 模板的兼容容量字段。</p><p>参数格式：AgentCBS 容量使用无前导零的正整数加 Gi 后缀。</p><p>入参限制：创建 AgentCBS 模板时应使用 StorageSpec.AgentCbs.Capacity；同时填写本字段时，两者必须一致。</p><p>更新时可通过本字段调整模板容量，仅影响此后新生成的数据卷，复用已有数据卷时容量不变。COS/CFS 不使用本字段限制容量。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DefaultCapacity: str
+        :param _StorageRoleArn: <p>预留的存储访问角色 ARN。</p><p>入参限制：AgentCBS 不支持填写本字段。</p><p>当前不作为挂载鉴权角色的来源。COS 挂载使用沙箱工具的 RoleArn。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type StorageRoleArn: str
+        :param _Tags: <p>存储模板的资源标签。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Tags: list of Tag
+        :param _CreatedAt: <p>存储模板创建时间。</p><p>参数格式：采用 UTC 时间，格式为 YYYY-MM-DDTHH:mm:ssZ。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CreatedAt: str
+        :param _UpdatedAt: <p>存储模板更新时间。</p><p>参数格式：采用 UTC 时间，格式为 YYYY-MM-DDTHH:mm:ssZ。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type UpdatedAt: str
+        """
+        self._VolumeTemplateId = None
+        self._VolumeTemplateName = None
+        self._AccessMode = None
+        self._ReclaimPolicy = None
+        self._Status = None
+        self._StorageSpec = None
+        self._StorageType = None
+        self._VolumeNamePattern = None
+        self._DefaultCapacity = None
+        self._StorageRoleArn = None
+        self._Tags = None
+        self._CreatedAt = None
+        self._UpdatedAt = None
+
+    @property
+    def VolumeTemplateId(self):
+        r"""<p>存储模板 ID。</p><p>参数格式：volt-xxxxxxxx。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._VolumeTemplateId
+
+    @VolumeTemplateId.setter
+    def VolumeTemplateId(self, VolumeTemplateId):
+        self._VolumeTemplateId = VolumeTemplateId
+
+    @property
+    def VolumeTemplateName(self):
+        r"""<p>存储模板名称。</p><p>参数格式：仅支持小写字母、数字、连字符（-）和下划线（_），且必须以小写字母或数字开头。</p><p>入参限制：长度为 1～128 个字符；同一账号内未删除的模板名称不可重复。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._VolumeTemplateName
+
+    @VolumeTemplateName.setter
+    def VolumeTemplateName(self, VolumeTemplateName):
+        self._VolumeTemplateName = VolumeTemplateName
+
+    @property
+    def AccessMode(self):
+        r"""<p>派生数据卷的访问模式。</p><p>入参限制：AgentCBS 仅支持 ReadWriteOnce。</p><p>枚举值：</p><ul><li>ReadWriteOnce： 同一数据卷同一时间仅允许一个沙箱实例挂载，可读写。</li><li>ReadWriteMany： 支持多个沙箱实例读写。</li><li>ReadOnlyMany： 支持多个沙箱实例只读挂载。</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._AccessMode
+
+    @AccessMode.setter
+    def AccessMode(self, AccessMode):
+        self._AccessMode = AccessMode
+
+    @property
+    def ReclaimPolicy(self):
+        r"""<p>派生数据卷的回收策略。</p><p>入参限制：AgentCBS 仅支持 Retain。</p><p>枚举值：</p><ul><li>Retain： 实例停止后保留数据卷。</li><li>Delete： 实例停止后回收其使用的派生 ReadWriteOnce 数据卷记录，不删除 COS/CFS 中的实际数据。</li></ul><p>ReadWriteMany 和 ReadOnlyMany 数据卷不随单个实例停止自动回收。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ReclaimPolicy
+
+    @ReclaimPolicy.setter
+    def ReclaimPolicy(self, ReclaimPolicy):
+        self._ReclaimPolicy = ReclaimPolicy
+
+    @property
+    def Status(self):
+        r"""<p>存储模板状态。</p><p>枚举值：</p><ul><li>CREATING： 创建中。</li><li>ACTIVE： 可用。</li><li>DELETING： 删除中。</li><li>FAILED： 创建失败。</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def StorageSpec(self):
+        r"""<p>存储模板的存储规格。</p><p>入参限制：Cos、Cfs、AgentCbs 必须且只能设置一个，并与 StorageType 对应。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.ags.v20250920.models.StorageSpec`
+        """
+        return self._StorageSpec
+
+    @StorageSpec.setter
+    def StorageSpec(self, StorageSpec):
+        self._StorageSpec = StorageSpec
+
+    @property
+    def StorageType(self):
+        r"""<p>存储类型。</p><p>入参限制：StorageSpec 中对应类型的字段必须与本字段一致。</p><p>枚举值：</p><ul><li>Cos： COS 对象存储。</li><li>Cfs： CFS 文件存储。</li><li>AgentCbs： AgentCBS 数据盘。</li></ul><p>Agent CFS 同样使用 Cfs 类型。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._StorageType
+
+    @StorageType.setter
+    def StorageType(self, StorageType):
+        self._StorageType = StorageType
+
+    @property
+    def VolumeNamePattern(self):
+        r"""<p>派生数据卷的名称模板。</p><p>参数格式：支持 ${reuse_key} 变量，不支持其他变量。新建模板的派生卷名称为“模板名称-替换复用键后的名称模板”。</p><p>入参限制：最长 256 个字符。新建存储模板时必须且只能包含一次 ${reuse_key}；最终派生的数据卷名称不得超过 128 个字符。</p><p>历史模板仍兼容原有命名规则。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._VolumeNamePattern
+
+    @VolumeNamePattern.setter
+    def VolumeNamePattern(self, VolumeNamePattern):
+        self._VolumeNamePattern = VolumeNamePattern
+
+    @property
+    def DefaultCapacity(self):
+        r"""<p>AgentCBS 模板的兼容容量字段。</p><p>参数格式：AgentCBS 容量使用无前导零的正整数加 Gi 后缀。</p><p>入参限制：创建 AgentCBS 模板时应使用 StorageSpec.AgentCbs.Capacity；同时填写本字段时，两者必须一致。</p><p>更新时可通过本字段调整模板容量，仅影响此后新生成的数据卷，复用已有数据卷时容量不变。COS/CFS 不使用本字段限制容量。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DefaultCapacity
+
+    @DefaultCapacity.setter
+    def DefaultCapacity(self, DefaultCapacity):
+        self._DefaultCapacity = DefaultCapacity
+
+    @property
+    def StorageRoleArn(self):
+        r"""<p>预留的存储访问角色 ARN。</p><p>入参限制：AgentCBS 不支持填写本字段。</p><p>当前不作为挂载鉴权角色的来源。COS 挂载使用沙箱工具的 RoleArn。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._StorageRoleArn
+
+    @StorageRoleArn.setter
+    def StorageRoleArn(self, StorageRoleArn):
+        self._StorageRoleArn = StorageRoleArn
+
+    @property
+    def Tags(self):
+        r"""<p>存储模板的资源标签。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of Tag
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+    @property
+    def CreatedAt(self):
+        r"""<p>存储模板创建时间。</p><p>参数格式：采用 UTC 时间，格式为 YYYY-MM-DDTHH:mm:ssZ。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CreatedAt
+
+    @CreatedAt.setter
+    def CreatedAt(self, CreatedAt):
+        self._CreatedAt = CreatedAt
+
+    @property
+    def UpdatedAt(self):
+        r"""<p>存储模板更新时间。</p><p>参数格式：采用 UTC 时间，格式为 YYYY-MM-DDTHH:mm:ssZ。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._UpdatedAt
+
+    @UpdatedAt.setter
+    def UpdatedAt(self, UpdatedAt):
+        self._UpdatedAt = UpdatedAt
+
+
+    def _deserialize(self, params):
+        self._VolumeTemplateId = params.get("VolumeTemplateId")
+        self._VolumeTemplateName = params.get("VolumeTemplateName")
+        self._AccessMode = params.get("AccessMode")
+        self._ReclaimPolicy = params.get("ReclaimPolicy")
+        self._Status = params.get("Status")
+        if params.get("StorageSpec") is not None:
+            self._StorageSpec = StorageSpec()
+            self._StorageSpec._deserialize(params.get("StorageSpec"))
+        self._StorageType = params.get("StorageType")
+        self._VolumeNamePattern = params.get("VolumeNamePattern")
+        self._DefaultCapacity = params.get("DefaultCapacity")
+        self._StorageRoleArn = params.get("StorageRoleArn")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = Tag()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        self._CreatedAt = params.get("CreatedAt")
+        self._UpdatedAt = params.get("UpdatedAt")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

@@ -3224,11 +3224,11 @@ class DescribeRabbitMQServerlessQueueDetailRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 实例Id
+        :param _InstanceId: <p>实例Id</p>
         :type InstanceId: str
-        :param _VirtualHost: Vhost参数
+        :param _VirtualHost: <p>Vhost参数</p>
         :type VirtualHost: str
-        :param _QueueName: 队列名称
+        :param _QueueName: <p>队列名称</p>
         :type QueueName: str
         """
         self._InstanceId = None
@@ -3237,7 +3237,7 @@ class DescribeRabbitMQServerlessQueueDetailRequest(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""实例Id
+        r"""<p>实例Id</p>
         :rtype: str
         """
         return self._InstanceId
@@ -3248,7 +3248,7 @@ class DescribeRabbitMQServerlessQueueDetailRequest(AbstractModel):
 
     @property
     def VirtualHost(self):
-        r"""Vhost参数
+        r"""<p>Vhost参数</p>
         :rtype: str
         """
         return self._VirtualHost
@@ -3259,7 +3259,7 @@ class DescribeRabbitMQServerlessQueueDetailRequest(AbstractModel):
 
     @property
     def QueueName(self):
-        r"""队列名称
+        r"""<p>队列名称</p>
         :rtype: str
         """
         return self._QueueName
@@ -3290,66 +3290,68 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 实例id
+        :param _InstanceId: <p>实例id</p>
         :type InstanceId: str
-        :param _VirtualHost: Vhost参数
+        :param _VirtualHost: <p>Vhost参数</p>
         :type VirtualHost: str
-        :param _QueueName: 队列名称
+        :param _QueueName: <p>队列名称</p>
         :type QueueName: str
-        :param _QueueType: 队列类型,取值classic或quorum
+        :param _QueueType: <p>队列类型,取值classic或quorum</p>
         :type QueueType: str
-        :param _Consumers: 在线消费者数量
+        :param _Consumers: <p>在线消费者数量</p>
         :type Consumers: int
-        :param _Durable: 持久标记
+        :param _Durable: <p>持久标记</p>
         :type Durable: bool
-        :param _AutoDelete: 自动清除
+        :param _AutoDelete: <p>自动清除</p>
         :type AutoDelete: bool
-        :param _Remark: 备注
+        :param _Remark: <p>备注</p>
         :type Remark: str
-        :param _MessageTTL: MessageTTL参数,classic类型专用
+        :param _MessageTTL: <p>MessageTTL参数,classic类型专用</p>
         :type MessageTTL: int
-        :param _AutoExpire: AutoExpire参数
+        :param _AutoExpire: <p>AutoExpire参数</p>
         :type AutoExpire: int
-        :param _MaxLength: MaxLength参数
+        :param _MaxLength: <p>MaxLength参数</p>
         :type MaxLength: int
-        :param _MaxLengthBytes: MaxLengthBytes参数
+        :param _MaxLengthBytes: <p>MaxLengthBytes参数</p>
         :type MaxLengthBytes: int
-        :param _DeliveryLimit: DeliveryLimit参数,quorum类型专用
+        :param _DeliveryLimit: <p>DeliveryLimit参数,quorum类型专用</p>
         :type DeliveryLimit: int
-        :param _OverflowBehaviour: OverflowBehaviour参数,取值为drop-head, reject-publish或reject-publish-dlx
+        :param _OverflowBehaviour: <p>OverflowBehaviour参数,取值为drop-head, reject-publish或reject-publish-dlx</p>
         :type OverflowBehaviour: str
-        :param _DeadLetterExchange: DeadLetterExchange参数
+        :param _DeadLetterExchange: <p>DeadLetterExchange参数</p>
         :type DeadLetterExchange: str
-        :param _DeadLetterRoutingKey: DeadLetterRoutingKey参数
+        :param _DeadLetterRoutingKey: <p>DeadLetterRoutingKey参数</p>
         :type DeadLetterRoutingKey: str
-        :param _SingleActiveConsumer: SingleActiveConsumer参数
+        :param _SingleActiveConsumer: <p>SingleActiveConsumer参数</p>
         :type SingleActiveConsumer: bool
-        :param _MaximumPriority: MaximumPriority参数,classic类型专用
+        :param _MaximumPriority: <p>MaximumPriority参数,classic类型专用</p>
         :type MaximumPriority: int
-        :param _LazyMode: LazyMode参数,classic类型专用
+        :param _LazyMode: <p>LazyMode参数,classic类型专用</p>
         :type LazyMode: bool
-        :param _MasterLocator: MasterLocator参数,classic类型专用
+        :param _MasterLocator: <p>MasterLocator参数,classic类型专用</p>
         :type MasterLocator: str
-        :param _MaxInMemoryLength: MaxInMemoryLength参数,quorum类型专用
+        :param _MaxInMemoryLength: <p>MaxInMemoryLength参数,quorum类型专用</p>
         :type MaxInMemoryLength: int
-        :param _MaxInMemoryBytes: MaxInMemoryBytes参数,quorum类型专用
+        :param _MaxInMemoryBytes: <p>MaxInMemoryBytes参数,quorum类型专用</p>
         :type MaxInMemoryBytes: int
-        :param _CreateTime: 创建时间戳,单位秒
+        :param _CreateTime: <p>创建时间戳,单位秒</p>
         :type CreateTime: int
-        :param _Node: 节点
+        :param _Node: <p>节点</p>
         :type Node: str
-        :param _DeadLetterStrategy: 仲裁队列死信一致性策略
+        :param _DeadLetterStrategy: <p>仲裁队列死信一致性策略</p>
         :type DeadLetterStrategy: str
-        :param _QueueLeaderLocator: 仲裁队列的领导者选举策略
+        :param _QueueLeaderLocator: <p>仲裁队列的领导者选举策略</p>
         :type QueueLeaderLocator: str
-        :param _QuorumInitialGroupSize: 仲裁队列的初始副本组大小
+        :param _QuorumInitialGroupSize: <p>仲裁队列的初始副本组大小</p>
         :type QuorumInitialGroupSize: int
-        :param _Exclusive: 是否为独占队列
+        :param _Exclusive: <p>是否为独占队列</p>
         :type Exclusive: bool
-        :param _Policy: 生效的策略名
+        :param _Policy: <p>生效的策略名</p>
         :type Policy: str
-        :param _Arguments: 扩展参数 key-value
+        :param _Arguments: <p>扩展参数 key-value</p>
         :type Arguments: str
+        :param _ConsumerTimeout: <p>消费超时时间</p><p>单位：分</p><p>默认值：30</p>
+        :type ConsumerTimeout: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -3383,11 +3385,12 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
         self._Exclusive = None
         self._Policy = None
         self._Arguments = None
+        self._ConsumerTimeout = None
         self._RequestId = None
 
     @property
     def InstanceId(self):
-        r"""实例id
+        r"""<p>实例id</p>
         :rtype: str
         """
         return self._InstanceId
@@ -3398,7 +3401,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     @property
     def VirtualHost(self):
-        r"""Vhost参数
+        r"""<p>Vhost参数</p>
         :rtype: str
         """
         return self._VirtualHost
@@ -3409,7 +3412,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     @property
     def QueueName(self):
-        r"""队列名称
+        r"""<p>队列名称</p>
         :rtype: str
         """
         return self._QueueName
@@ -3420,7 +3423,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     @property
     def QueueType(self):
-        r"""队列类型,取值classic或quorum
+        r"""<p>队列类型,取值classic或quorum</p>
         :rtype: str
         """
         return self._QueueType
@@ -3431,7 +3434,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     @property
     def Consumers(self):
-        r"""在线消费者数量
+        r"""<p>在线消费者数量</p>
         :rtype: int
         """
         return self._Consumers
@@ -3442,7 +3445,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     @property
     def Durable(self):
-        r"""持久标记
+        r"""<p>持久标记</p>
         :rtype: bool
         """
         return self._Durable
@@ -3453,7 +3456,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     @property
     def AutoDelete(self):
-        r"""自动清除
+        r"""<p>自动清除</p>
         :rtype: bool
         """
         return self._AutoDelete
@@ -3464,7 +3467,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     @property
     def Remark(self):
-        r"""备注
+        r"""<p>备注</p>
         :rtype: str
         """
         return self._Remark
@@ -3475,7 +3478,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     @property
     def MessageTTL(self):
-        r"""MessageTTL参数,classic类型专用
+        r"""<p>MessageTTL参数,classic类型专用</p>
         :rtype: int
         """
         return self._MessageTTL
@@ -3486,7 +3489,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     @property
     def AutoExpire(self):
-        r"""AutoExpire参数
+        r"""<p>AutoExpire参数</p>
         :rtype: int
         """
         return self._AutoExpire
@@ -3497,7 +3500,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     @property
     def MaxLength(self):
-        r"""MaxLength参数
+        r"""<p>MaxLength参数</p>
         :rtype: int
         """
         return self._MaxLength
@@ -3508,7 +3511,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     @property
     def MaxLengthBytes(self):
-        r"""MaxLengthBytes参数
+        r"""<p>MaxLengthBytes参数</p>
         :rtype: int
         """
         return self._MaxLengthBytes
@@ -3519,7 +3522,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     @property
     def DeliveryLimit(self):
-        r"""DeliveryLimit参数,quorum类型专用
+        r"""<p>DeliveryLimit参数,quorum类型专用</p>
         :rtype: int
         """
         return self._DeliveryLimit
@@ -3530,7 +3533,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     @property
     def OverflowBehaviour(self):
-        r"""OverflowBehaviour参数,取值为drop-head, reject-publish或reject-publish-dlx
+        r"""<p>OverflowBehaviour参数,取值为drop-head, reject-publish或reject-publish-dlx</p>
         :rtype: str
         """
         return self._OverflowBehaviour
@@ -3541,7 +3544,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     @property
     def DeadLetterExchange(self):
-        r"""DeadLetterExchange参数
+        r"""<p>DeadLetterExchange参数</p>
         :rtype: str
         """
         return self._DeadLetterExchange
@@ -3552,7 +3555,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     @property
     def DeadLetterRoutingKey(self):
-        r"""DeadLetterRoutingKey参数
+        r"""<p>DeadLetterRoutingKey参数</p>
         :rtype: str
         """
         return self._DeadLetterRoutingKey
@@ -3563,7 +3566,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     @property
     def SingleActiveConsumer(self):
-        r"""SingleActiveConsumer参数
+        r"""<p>SingleActiveConsumer参数</p>
         :rtype: bool
         """
         return self._SingleActiveConsumer
@@ -3574,7 +3577,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     @property
     def MaximumPriority(self):
-        r"""MaximumPriority参数,classic类型专用
+        r"""<p>MaximumPriority参数,classic类型专用</p>
         :rtype: int
         """
         return self._MaximumPriority
@@ -3585,7 +3588,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     @property
     def LazyMode(self):
-        r"""LazyMode参数,classic类型专用
+        r"""<p>LazyMode参数,classic类型专用</p>
         :rtype: bool
         """
         return self._LazyMode
@@ -3596,7 +3599,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     @property
     def MasterLocator(self):
-        r"""MasterLocator参数,classic类型专用
+        r"""<p>MasterLocator参数,classic类型专用</p>
         :rtype: str
         """
         return self._MasterLocator
@@ -3607,7 +3610,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     @property
     def MaxInMemoryLength(self):
-        r"""MaxInMemoryLength参数,quorum类型专用
+        r"""<p>MaxInMemoryLength参数,quorum类型专用</p>
         :rtype: int
         """
         return self._MaxInMemoryLength
@@ -3618,7 +3621,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     @property
     def MaxInMemoryBytes(self):
-        r"""MaxInMemoryBytes参数,quorum类型专用
+        r"""<p>MaxInMemoryBytes参数,quorum类型专用</p>
         :rtype: int
         """
         return self._MaxInMemoryBytes
@@ -3629,7 +3632,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     @property
     def CreateTime(self):
-        r"""创建时间戳,单位秒
+        r"""<p>创建时间戳,单位秒</p>
         :rtype: int
         """
         return self._CreateTime
@@ -3640,7 +3643,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     @property
     def Node(self):
-        r"""节点
+        r"""<p>节点</p>
         :rtype: str
         """
         return self._Node
@@ -3651,7 +3654,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     @property
     def DeadLetterStrategy(self):
-        r"""仲裁队列死信一致性策略
+        r"""<p>仲裁队列死信一致性策略</p>
         :rtype: str
         """
         return self._DeadLetterStrategy
@@ -3662,7 +3665,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     @property
     def QueueLeaderLocator(self):
-        r"""仲裁队列的领导者选举策略
+        r"""<p>仲裁队列的领导者选举策略</p>
         :rtype: str
         """
         return self._QueueLeaderLocator
@@ -3673,7 +3676,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     @property
     def QuorumInitialGroupSize(self):
-        r"""仲裁队列的初始副本组大小
+        r"""<p>仲裁队列的初始副本组大小</p>
         :rtype: int
         """
         return self._QuorumInitialGroupSize
@@ -3684,7 +3687,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     @property
     def Exclusive(self):
-        r"""是否为独占队列
+        r"""<p>是否为独占队列</p>
         :rtype: bool
         """
         return self._Exclusive
@@ -3695,7 +3698,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     @property
     def Policy(self):
-        r"""生效的策略名
+        r"""<p>生效的策略名</p>
         :rtype: str
         """
         return self._Policy
@@ -3706,7 +3709,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
 
     @property
     def Arguments(self):
-        r"""扩展参数 key-value
+        r"""<p>扩展参数 key-value</p>
         :rtype: str
         """
         return self._Arguments
@@ -3714,6 +3717,17 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
     @Arguments.setter
     def Arguments(self, Arguments):
         self._Arguments = Arguments
+
+    @property
+    def ConsumerTimeout(self):
+        r"""<p>消费超时时间</p><p>单位：分</p><p>默认值：30</p>
+        :rtype: int
+        """
+        return self._ConsumerTimeout
+
+    @ConsumerTimeout.setter
+    def ConsumerTimeout(self, ConsumerTimeout):
+        self._ConsumerTimeout = ConsumerTimeout
 
     @property
     def RequestId(self):
@@ -3758,6 +3772,7 @@ class DescribeRabbitMQServerlessQueueDetailResponse(AbstractModel):
         self._Exclusive = params.get("Exclusive")
         self._Policy = params.get("Policy")
         self._Arguments = params.get("Arguments")
+        self._ConsumerTimeout = params.get("ConsumerTimeout")
         self._RequestId = params.get("RequestId")
 
 
@@ -4146,23 +4161,19 @@ class DescribeRabbitMQServerlessVirtualHostRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 集群实例Id
+        :param _InstanceId: <p>集群实例Id</p>
         :type InstanceId: str
-        :param _VirtualHost: vhost名,不传则查询全部
+        :param _VirtualHost: <p>vhost名,不传则查询全部</p>
         :type VirtualHost: str
-        :param _Offset: 分页Offset
+        :param _Offset: <p>分页Offset</p>
         :type Offset: int
-        :param _Limit: 分页Limit
+        :param _Limit: <p>分页Limit</p>
         :type Limit: int
-        :param _Filters: search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配
+        :param _Filters: <p>search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配</p>
         :type Filters: :class:`tencentcloud.trabbit.v20230418.models.Filter`
-        :param _SortElement: 排序依据的字段：
-MessageHeapCount - 消息堆积数；
-MessageRateInOut - 生产消费速率之和；
-MessageRateIn - 生产速率；
-MessageRateOut - 消费速率；
+        :param _SortElement: <p>排序依据的字段：<br>MessageHeapCount - 消息堆积数；<br>MessageRateInOut - 生产消费速率之和；<br>MessageRateIn - 生产速率；<br>MessageRateOut - 消费速率；</p>
         :type SortElement: str
-        :param _SortOrder: 排序顺序，ascend 或 descend
+        :param _SortOrder: <p>排序顺序，asc或 desc</p>
         :type SortOrder: str
         """
         self._InstanceId = None
@@ -4175,7 +4186,7 @@ MessageRateOut - 消费速率；
 
     @property
     def InstanceId(self):
-        r"""集群实例Id
+        r"""<p>集群实例Id</p>
         :rtype: str
         """
         return self._InstanceId
@@ -4186,7 +4197,7 @@ MessageRateOut - 消费速率；
 
     @property
     def VirtualHost(self):
-        r"""vhost名,不传则查询全部
+        r"""<p>vhost名,不传则查询全部</p>
         :rtype: str
         """
         return self._VirtualHost
@@ -4197,7 +4208,7 @@ MessageRateOut - 消费速率；
 
     @property
     def Offset(self):
-        r"""分页Offset
+        r"""<p>分页Offset</p>
         :rtype: int
         """
         return self._Offset
@@ -4208,7 +4219,7 @@ MessageRateOut - 消费速率；
 
     @property
     def Limit(self):
-        r"""分页Limit
+        r"""<p>分页Limit</p>
         :rtype: int
         """
         return self._Limit
@@ -4219,7 +4230,7 @@ MessageRateOut - 消费速率；
 
     @property
     def Filters(self):
-        r"""search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配
+        r"""<p>search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配</p>
         :rtype: :class:`tencentcloud.trabbit.v20230418.models.Filter`
         """
         return self._Filters
@@ -4230,11 +4241,7 @@ MessageRateOut - 消费速率；
 
     @property
     def SortElement(self):
-        r"""排序依据的字段：
-MessageHeapCount - 消息堆积数；
-MessageRateInOut - 生产消费速率之和；
-MessageRateIn - 生产速率；
-MessageRateOut - 消费速率；
+        r"""<p>排序依据的字段：<br>MessageHeapCount - 消息堆积数；<br>MessageRateInOut - 生产消费速率之和；<br>MessageRateIn - 生产速率；<br>MessageRateOut - 消费速率；</p>
         :rtype: str
         """
         return self._SortElement
@@ -4245,7 +4252,7 @@ MessageRateOut - 消费速率；
 
     @property
     def SortOrder(self):
-        r"""排序顺序，ascend 或 descend
+        r"""<p>排序顺序，asc或 desc</p>
         :rtype: str
         """
         return self._SortOrder
@@ -4282,9 +4289,9 @@ class DescribeRabbitMQServerlessVirtualHostResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: 返回vhost数量
+        :param _TotalCount: <p>返回vhost数量</p>
         :type TotalCount: int
-        :param _VirtualHostList: vhost详情列表
+        :param _VirtualHostList: <p>vhost详情列表</p>
         :type VirtualHostList: list of RabbitMQVirtualHostInfo
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -4295,7 +4302,7 @@ class DescribeRabbitMQServerlessVirtualHostResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""返回vhost数量
+        r"""<p>返回vhost数量</p>
         :rtype: int
         """
         return self._TotalCount
@@ -4306,7 +4313,7 @@ class DescribeRabbitMQServerlessVirtualHostResponse(AbstractModel):
 
     @property
     def VirtualHostList(self):
-        r"""vhost详情列表
+        r"""<p>vhost详情列表</p>
         :rtype: list of RabbitMQVirtualHostInfo
         """
         return self._VirtualHostList
@@ -5033,20 +5040,24 @@ class ModifyRabbitMQServerlessQueueRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 实例Id
+        :param _InstanceId: <p>实例Id</p>
         :type InstanceId: str
-        :param _VirtualHost: Vhost参数
+        :param _VirtualHost: <p>Vhost参数</p>
         :type VirtualHost: str
-        :param _QueueName: 队列名称
+        :param _QueueName: <p>队列名称</p>
         :type QueueName: str
-        :param _Remark: 新修改的备注
+        :param _Remark: <p>新修改的备注</p>
         :type Remark: str
-        :param _MessageTTL: MessageTTL参数单位ms,classic类型专用	
+        :param _MessageTTL: <p>MessageTTL参数单位ms,classic类型专用</p>
         :type MessageTTL: int
-        :param _DeadLetterExchange: DeadLetterExchange参数。可将过期或被拒绝的消息投往指定的死信 exchange。
+        :param _DeadLetterExchange: <p>DeadLetterExchange参数。可将过期或被拒绝的消息投往指定的死信 exchange。</p>
         :type DeadLetterExchange: str
-        :param _DeadLetterRoutingKey: DeadLetterRoutingKey参数。只能包含字母、数字、"."、"-"，"@"，"_"
+        :param _DeadLetterRoutingKey: <p>DeadLetterRoutingKey参数。只能包含字母、数字、&quot;.&quot;、&quot;-&quot;，&quot;@&quot;，&quot;_&quot;</p>
         :type DeadLetterRoutingKey: str
+        :param _DeliveryLimit: <p>投递次数</p><p>取值范围：[1, 16]</p><p>默认值：16</p>
+        :type DeliveryLimit: int
+        :param _ConsumerTimeout: <p>消费超时时间</p><p>取值范围：[30, 720]</p><p>单位：分</p>
+        :type ConsumerTimeout: int
         """
         self._InstanceId = None
         self._VirtualHost = None
@@ -5055,10 +5066,12 @@ class ModifyRabbitMQServerlessQueueRequest(AbstractModel):
         self._MessageTTL = None
         self._DeadLetterExchange = None
         self._DeadLetterRoutingKey = None
+        self._DeliveryLimit = None
+        self._ConsumerTimeout = None
 
     @property
     def InstanceId(self):
-        r"""实例Id
+        r"""<p>实例Id</p>
         :rtype: str
         """
         return self._InstanceId
@@ -5069,7 +5082,7 @@ class ModifyRabbitMQServerlessQueueRequest(AbstractModel):
 
     @property
     def VirtualHost(self):
-        r"""Vhost参数
+        r"""<p>Vhost参数</p>
         :rtype: str
         """
         return self._VirtualHost
@@ -5080,7 +5093,7 @@ class ModifyRabbitMQServerlessQueueRequest(AbstractModel):
 
     @property
     def QueueName(self):
-        r"""队列名称
+        r"""<p>队列名称</p>
         :rtype: str
         """
         return self._QueueName
@@ -5091,7 +5104,7 @@ class ModifyRabbitMQServerlessQueueRequest(AbstractModel):
 
     @property
     def Remark(self):
-        r"""新修改的备注
+        r"""<p>新修改的备注</p>
         :rtype: str
         """
         return self._Remark
@@ -5102,7 +5115,7 @@ class ModifyRabbitMQServerlessQueueRequest(AbstractModel):
 
     @property
     def MessageTTL(self):
-        r"""MessageTTL参数单位ms,classic类型专用	
+        r"""<p>MessageTTL参数单位ms,classic类型专用</p>
         :rtype: int
         """
         return self._MessageTTL
@@ -5113,7 +5126,7 @@ class ModifyRabbitMQServerlessQueueRequest(AbstractModel):
 
     @property
     def DeadLetterExchange(self):
-        r"""DeadLetterExchange参数。可将过期或被拒绝的消息投往指定的死信 exchange。
+        r"""<p>DeadLetterExchange参数。可将过期或被拒绝的消息投往指定的死信 exchange。</p>
         :rtype: str
         """
         return self._DeadLetterExchange
@@ -5124,7 +5137,7 @@ class ModifyRabbitMQServerlessQueueRequest(AbstractModel):
 
     @property
     def DeadLetterRoutingKey(self):
-        r"""DeadLetterRoutingKey参数。只能包含字母、数字、"."、"-"，"@"，"_"
+        r"""<p>DeadLetterRoutingKey参数。只能包含字母、数字、&quot;.&quot;、&quot;-&quot;，&quot;@&quot;，&quot;_&quot;</p>
         :rtype: str
         """
         return self._DeadLetterRoutingKey
@@ -5132,6 +5145,28 @@ class ModifyRabbitMQServerlessQueueRequest(AbstractModel):
     @DeadLetterRoutingKey.setter
     def DeadLetterRoutingKey(self, DeadLetterRoutingKey):
         self._DeadLetterRoutingKey = DeadLetterRoutingKey
+
+    @property
+    def DeliveryLimit(self):
+        r"""<p>投递次数</p><p>取值范围：[1, 16]</p><p>默认值：16</p>
+        :rtype: int
+        """
+        return self._DeliveryLimit
+
+    @DeliveryLimit.setter
+    def DeliveryLimit(self, DeliveryLimit):
+        self._DeliveryLimit = DeliveryLimit
+
+    @property
+    def ConsumerTimeout(self):
+        r"""<p>消费超时时间</p><p>取值范围：[30, 720]</p><p>单位：分</p>
+        :rtype: int
+        """
+        return self._ConsumerTimeout
+
+    @ConsumerTimeout.setter
+    def ConsumerTimeout(self, ConsumerTimeout):
+        self._ConsumerTimeout = ConsumerTimeout
 
 
     def _deserialize(self, params):
@@ -5142,6 +5177,8 @@ class ModifyRabbitMQServerlessQueueRequest(AbstractModel):
         self._MessageTTL = params.get("MessageTTL")
         self._DeadLetterExchange = params.get("DeadLetterExchange")
         self._DeadLetterRoutingKey = params.get("DeadLetterRoutingKey")
+        self._DeliveryLimit = params.get("DeliveryLimit")
+        self._ConsumerTimeout = params.get("ConsumerTimeout")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -5159,7 +5196,7 @@ class ModifyRabbitMQServerlessQueueResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _QueueName: 队列名称
+        :param _QueueName: <p>队列名称</p>
         :type QueueName: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -5169,7 +5206,7 @@ class ModifyRabbitMQServerlessQueueResponse(AbstractModel):
 
     @property
     def QueueName(self):
-        r"""队列名称
+        r"""<p>队列名称</p>
         :rtype: str
         """
         return self._QueueName
@@ -5756,6 +5793,10 @@ class RabbitMQClusterInfo(AbstractModel):
         :type MaxRedeliverCount: int
         :param _ConsumerTimeout: <p>消费超时时间，单位min</p>
         :type ConsumerTimeout: int
+        :param _StoreEncryptEnabled: <p>存储加密是否开启</p>
+        :type StoreEncryptEnabled: bool
+        :param _KmsKeyId: <p>开启的情况下使用的kmskeyid</p>
+        :type KmsKeyId: str
         """
         self._ClusterId = None
         self._ClusterName = None
@@ -5789,6 +5830,8 @@ class RabbitMQClusterInfo(AbstractModel):
         self._ElasticTpsRatio = None
         self._MaxRedeliverCount = None
         self._ConsumerTimeout = None
+        self._StoreEncryptEnabled = None
+        self._KmsKeyId = None
 
     @property
     def ClusterId(self):
@@ -6142,6 +6185,28 @@ class RabbitMQClusterInfo(AbstractModel):
     def ConsumerTimeout(self, ConsumerTimeout):
         self._ConsumerTimeout = ConsumerTimeout
 
+    @property
+    def StoreEncryptEnabled(self):
+        r"""<p>存储加密是否开启</p>
+        :rtype: bool
+        """
+        return self._StoreEncryptEnabled
+
+    @StoreEncryptEnabled.setter
+    def StoreEncryptEnabled(self, StoreEncryptEnabled):
+        self._StoreEncryptEnabled = StoreEncryptEnabled
+
+    @property
+    def KmsKeyId(self):
+        r"""<p>开启的情况下使用的kmskeyid</p>
+        :rtype: str
+        """
+        return self._KmsKeyId
+
+    @KmsKeyId.setter
+    def KmsKeyId(self, KmsKeyId):
+        self._KmsKeyId = KmsKeyId
+
 
     def _deserialize(self, params):
         self._ClusterId = params.get("ClusterId")
@@ -6186,6 +6251,8 @@ class RabbitMQClusterInfo(AbstractModel):
         self._ElasticTpsRatio = params.get("ElasticTpsRatio")
         self._MaxRedeliverCount = params.get("MaxRedeliverCount")
         self._ConsumerTimeout = params.get("ConsumerTimeout")
+        self._StoreEncryptEnabled = params.get("StoreEncryptEnabled")
+        self._KmsKeyId = params.get("KmsKeyId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -7447,20 +7514,29 @@ class RabbitMQServerlessAccessInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PublicAccessEndpoint: 公网域名
+        :param _PublicAccessEndpoint: <p>公网域名</p>
         :type PublicAccessEndpoint: str
-        :param _PublicDataStreamStatus: 公网状态
+        :param _PublicDataStreamStatus: <p>公网状态</p>
         :type PublicDataStreamStatus: str
-        :param _PublicClbId: 公网CLB实例ID
+        :param _PublicClbId: <p>公网CLB实例ID</p>
         :type PublicClbId: str
+        :param _TlsPublicClbId: <p>tls端口绑定的clb</p>
+        :type TlsPublicClbId: str
+        :param _TlsPublicAccessEndpoint: <p>tls公网接入点</p>
+        :type TlsPublicAccessEndpoint: str
+        :param _TlsPublicDataStreamStatus: <p>tls公网接入点状态</p>
+        :type TlsPublicDataStreamStatus: str
         """
         self._PublicAccessEndpoint = None
         self._PublicDataStreamStatus = None
         self._PublicClbId = None
+        self._TlsPublicClbId = None
+        self._TlsPublicAccessEndpoint = None
+        self._TlsPublicDataStreamStatus = None
 
     @property
     def PublicAccessEndpoint(self):
-        r"""公网域名
+        r"""<p>公网域名</p>
         :rtype: str
         """
         return self._PublicAccessEndpoint
@@ -7471,7 +7547,7 @@ class RabbitMQServerlessAccessInfo(AbstractModel):
 
     @property
     def PublicDataStreamStatus(self):
-        r"""公网状态
+        r"""<p>公网状态</p>
         :rtype: str
         """
         return self._PublicDataStreamStatus
@@ -7482,7 +7558,7 @@ class RabbitMQServerlessAccessInfo(AbstractModel):
 
     @property
     def PublicClbId(self):
-        r"""公网CLB实例ID
+        r"""<p>公网CLB实例ID</p>
         :rtype: str
         """
         return self._PublicClbId
@@ -7491,11 +7567,47 @@ class RabbitMQServerlessAccessInfo(AbstractModel):
     def PublicClbId(self, PublicClbId):
         self._PublicClbId = PublicClbId
 
+    @property
+    def TlsPublicClbId(self):
+        r"""<p>tls端口绑定的clb</p>
+        :rtype: str
+        """
+        return self._TlsPublicClbId
+
+    @TlsPublicClbId.setter
+    def TlsPublicClbId(self, TlsPublicClbId):
+        self._TlsPublicClbId = TlsPublicClbId
+
+    @property
+    def TlsPublicAccessEndpoint(self):
+        r"""<p>tls公网接入点</p>
+        :rtype: str
+        """
+        return self._TlsPublicAccessEndpoint
+
+    @TlsPublicAccessEndpoint.setter
+    def TlsPublicAccessEndpoint(self, TlsPublicAccessEndpoint):
+        self._TlsPublicAccessEndpoint = TlsPublicAccessEndpoint
+
+    @property
+    def TlsPublicDataStreamStatus(self):
+        r"""<p>tls公网接入点状态</p>
+        :rtype: str
+        """
+        return self._TlsPublicDataStreamStatus
+
+    @TlsPublicDataStreamStatus.setter
+    def TlsPublicDataStreamStatus(self, TlsPublicDataStreamStatus):
+        self._TlsPublicDataStreamStatus = TlsPublicDataStreamStatus
+
 
     def _deserialize(self, params):
         self._PublicAccessEndpoint = params.get("PublicAccessEndpoint")
         self._PublicDataStreamStatus = params.get("PublicDataStreamStatus")
         self._PublicClbId = params.get("PublicClbId")
+        self._TlsPublicClbId = params.get("TlsPublicClbId")
+        self._TlsPublicAccessEndpoint = params.get("TlsPublicAccessEndpoint")
+        self._TlsPublicDataStreamStatus = params.get("TlsPublicDataStreamStatus")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -7639,51 +7751,52 @@ class RabbitMQServerlessInstance(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 实例Id
+        :param _InstanceId: <p>实例Id</p>
         :type InstanceId: str
-        :param _InstanceName: 实例名称
+        :param _InstanceName: <p>实例名称</p>
         :type InstanceName: str
-        :param _InstanceVersion: 实例版本号
+        :param _InstanceVersion: <p>实例版本号</p>
         :type InstanceVersion: str
-        :param _Status: 实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败
+        :param _Status: <p>实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败</p>
         :type Status: int
-        :param _MaxTps: TPS
+        :param _MaxTps: <p>TPS</p>
         :type MaxTps: int
-        :param _MaxBandWidth: 带宽
+        :param _MaxBandWidth: <p>带宽</p>
         :type MaxBandWidth: int
-        :param _ExpireTime: 集群过期时间
+        :param _ExpireTime: <p>集群过期时间</p>
         :type ExpireTime: int
-        :param _AutoRenewFlag: 自动续费标记，0表示默认状态(用户未设置，即初始状态即手动续费)， 1表示自动续费，2表示明确不自动续费(用户设置)
+        :param _AutoRenewFlag: <p>自动续费标记，0表示默认状态(用户未设置，即初始状态即手动续费)， 1表示自动续费，2表示明确不自动续费(用户设置)</p>
         :type AutoRenewFlag: int
-        :param _PayMode: 0-后付费，1-预付费
+        :param _PayMode: <p>0-后付费，1-预付费</p>
         :type PayMode: int
-        :param _Remark: 备注
+        :param _Remark: <p>备注</p>
         :type Remark: str
-        :param _SpecName: 集群规格
+        :param _SpecName: <p>集群规格</p>
         :type SpecName: str
-        :param _ExceptionInformation: 异常信息
+        :param _ExceptionInformation: <p>异常信息</p>
         :type ExceptionInformation: str
-        :param _PublicAccessEndpoint: 公网接入点
+        :param _PublicAccessEndpoint: <p>公网接入点</p>
         :type PublicAccessEndpoint: str
-        :param _Vpcs: 私有网络接入点
+        :param _Vpcs: <p>私有网络接入点</p>
         :type Vpcs: list of RabbitMQServerlessEndpoint
-        :param _ClusterStatus: 实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败
-
+        :param _ClusterStatus: <p>实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败</p>
         :type ClusterStatus: int
-        :param _InstanceType: 集群类型：1
+        :param _InstanceType: <p>集群类型：1</p>
         :type InstanceType: int
-        :param _CreateTime: 过期时间
+        :param _CreateTime: <p>过期时间</p>
         :type CreateTime: int
-        :param _NodeCount: 为了兼容托管版，固定值 0
+        :param _NodeCount: <p>为了兼容托管版，固定值 0</p>
         :type NodeCount: int
-        :param _MaxStorage: 为了兼容托管版，固定值 0
+        :param _MaxStorage: <p>为了兼容托管版，固定值 0</p>
         :type MaxStorage: int
-        :param _IsolatedTime: 隔离时间
+        :param _IsolatedTime: <p>隔离时间</p>
         :type IsolatedTime: int
-        :param _ServerlessExt: Serverless 扩展字段
+        :param _ServerlessExt: <p>Serverless 扩展字段</p>
         :type ServerlessExt: str
-        :param _Tags: 实例标签列表
+        :param _Tags: <p>实例标签列表</p>
         :type Tags: list of RabbitMQServerlessTag
+        :param _TlsPublicAccessEndpoint: <p>公网TLS接入点</p>
+        :type TlsPublicAccessEndpoint: str
         """
         self._InstanceId = None
         self._InstanceName = None
@@ -7707,10 +7820,11 @@ class RabbitMQServerlessInstance(AbstractModel):
         self._IsolatedTime = None
         self._ServerlessExt = None
         self._Tags = None
+        self._TlsPublicAccessEndpoint = None
 
     @property
     def InstanceId(self):
-        r"""实例Id
+        r"""<p>实例Id</p>
         :rtype: str
         """
         return self._InstanceId
@@ -7721,7 +7835,7 @@ class RabbitMQServerlessInstance(AbstractModel):
 
     @property
     def InstanceName(self):
-        r"""实例名称
+        r"""<p>实例名称</p>
         :rtype: str
         """
         return self._InstanceName
@@ -7732,7 +7846,7 @@ class RabbitMQServerlessInstance(AbstractModel):
 
     @property
     def InstanceVersion(self):
-        r"""实例版本号
+        r"""<p>实例版本号</p>
         :rtype: str
         """
         return self._InstanceVersion
@@ -7743,7 +7857,7 @@ class RabbitMQServerlessInstance(AbstractModel):
 
     @property
     def Status(self):
-        r"""实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败
+        r"""<p>实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败</p>
         :rtype: int
         """
         return self._Status
@@ -7754,7 +7868,7 @@ class RabbitMQServerlessInstance(AbstractModel):
 
     @property
     def MaxTps(self):
-        r"""TPS
+        r"""<p>TPS</p>
         :rtype: int
         """
         return self._MaxTps
@@ -7765,7 +7879,7 @@ class RabbitMQServerlessInstance(AbstractModel):
 
     @property
     def MaxBandWidth(self):
-        r"""带宽
+        r"""<p>带宽</p>
         :rtype: int
         """
         return self._MaxBandWidth
@@ -7776,7 +7890,7 @@ class RabbitMQServerlessInstance(AbstractModel):
 
     @property
     def ExpireTime(self):
-        r"""集群过期时间
+        r"""<p>集群过期时间</p>
         :rtype: int
         """
         return self._ExpireTime
@@ -7787,7 +7901,7 @@ class RabbitMQServerlessInstance(AbstractModel):
 
     @property
     def AutoRenewFlag(self):
-        r"""自动续费标记，0表示默认状态(用户未设置，即初始状态即手动续费)， 1表示自动续费，2表示明确不自动续费(用户设置)
+        r"""<p>自动续费标记，0表示默认状态(用户未设置，即初始状态即手动续费)， 1表示自动续费，2表示明确不自动续费(用户设置)</p>
         :rtype: int
         """
         return self._AutoRenewFlag
@@ -7798,7 +7912,7 @@ class RabbitMQServerlessInstance(AbstractModel):
 
     @property
     def PayMode(self):
-        r"""0-后付费，1-预付费
+        r"""<p>0-后付费，1-预付费</p>
         :rtype: int
         """
         return self._PayMode
@@ -7809,7 +7923,7 @@ class RabbitMQServerlessInstance(AbstractModel):
 
     @property
     def Remark(self):
-        r"""备注
+        r"""<p>备注</p>
         :rtype: str
         """
         return self._Remark
@@ -7820,7 +7934,7 @@ class RabbitMQServerlessInstance(AbstractModel):
 
     @property
     def SpecName(self):
-        r"""集群规格
+        r"""<p>集群规格</p>
         :rtype: str
         """
         return self._SpecName
@@ -7831,7 +7945,7 @@ class RabbitMQServerlessInstance(AbstractModel):
 
     @property
     def ExceptionInformation(self):
-        r"""异常信息
+        r"""<p>异常信息</p>
         :rtype: str
         """
         return self._ExceptionInformation
@@ -7842,7 +7956,7 @@ class RabbitMQServerlessInstance(AbstractModel):
 
     @property
     def PublicAccessEndpoint(self):
-        r"""公网接入点
+        r"""<p>公网接入点</p>
         :rtype: str
         """
         return self._PublicAccessEndpoint
@@ -7853,7 +7967,7 @@ class RabbitMQServerlessInstance(AbstractModel):
 
     @property
     def Vpcs(self):
-        r"""私有网络接入点
+        r"""<p>私有网络接入点</p>
         :rtype: list of RabbitMQServerlessEndpoint
         """
         return self._Vpcs
@@ -7864,8 +7978,7 @@ class RabbitMQServerlessInstance(AbstractModel):
 
     @property
     def ClusterStatus(self):
-        r"""实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败
-
+        r"""<p>实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败</p>
         :rtype: int
         """
         return self._ClusterStatus
@@ -7876,7 +7989,7 @@ class RabbitMQServerlessInstance(AbstractModel):
 
     @property
     def InstanceType(self):
-        r"""集群类型：1
+        r"""<p>集群类型：1</p>
         :rtype: int
         """
         return self._InstanceType
@@ -7887,7 +8000,7 @@ class RabbitMQServerlessInstance(AbstractModel):
 
     @property
     def CreateTime(self):
-        r"""过期时间
+        r"""<p>过期时间</p>
         :rtype: int
         """
         return self._CreateTime
@@ -7898,7 +8011,7 @@ class RabbitMQServerlessInstance(AbstractModel):
 
     @property
     def NodeCount(self):
-        r"""为了兼容托管版，固定值 0
+        r"""<p>为了兼容托管版，固定值 0</p>
         :rtype: int
         """
         return self._NodeCount
@@ -7909,7 +8022,7 @@ class RabbitMQServerlessInstance(AbstractModel):
 
     @property
     def MaxStorage(self):
-        r"""为了兼容托管版，固定值 0
+        r"""<p>为了兼容托管版，固定值 0</p>
         :rtype: int
         """
         return self._MaxStorage
@@ -7920,7 +8033,7 @@ class RabbitMQServerlessInstance(AbstractModel):
 
     @property
     def IsolatedTime(self):
-        r"""隔离时间
+        r"""<p>隔离时间</p>
         :rtype: int
         """
         return self._IsolatedTime
@@ -7931,7 +8044,7 @@ class RabbitMQServerlessInstance(AbstractModel):
 
     @property
     def ServerlessExt(self):
-        r"""Serverless 扩展字段
+        r"""<p>Serverless 扩展字段</p>
         :rtype: str
         """
         return self._ServerlessExt
@@ -7942,7 +8055,7 @@ class RabbitMQServerlessInstance(AbstractModel):
 
     @property
     def Tags(self):
-        r"""实例标签列表
+        r"""<p>实例标签列表</p>
         :rtype: list of RabbitMQServerlessTag
         """
         return self._Tags
@@ -7950,6 +8063,17 @@ class RabbitMQServerlessInstance(AbstractModel):
     @Tags.setter
     def Tags(self, Tags):
         self._Tags = Tags
+
+    @property
+    def TlsPublicAccessEndpoint(self):
+        r"""<p>公网TLS接入点</p>
+        :rtype: str
+        """
+        return self._TlsPublicAccessEndpoint
+
+    @TlsPublicAccessEndpoint.setter
+    def TlsPublicAccessEndpoint(self, TlsPublicAccessEndpoint):
+        self._TlsPublicAccessEndpoint = TlsPublicAccessEndpoint
 
 
     def _deserialize(self, params):
@@ -7985,6 +8109,7 @@ class RabbitMQServerlessInstance(AbstractModel):
                 obj = RabbitMQServerlessTag()
                 obj._deserialize(item)
                 self._Tags.append(obj)
+        self._TlsPublicAccessEndpoint = params.get("TlsPublicAccessEndpoint")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

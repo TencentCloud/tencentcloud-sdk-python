@@ -3322,9 +3322,9 @@ class DescribeProjectListRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PageSize: 每页返回的最大项目数量，不填默认为10
+        :param _PageSize: <p>每页返回的最大项目数量，不填默认为10</p>
         :type PageSize: int
-        :param _PageNumber: 当前页码，不填默认为1（首页）
+        :param _PageNumber: <p>当前页码，不填默认为1（首页）</p>
         :type PageNumber: int
         """
         self._PageSize = None
@@ -3332,7 +3332,7 @@ class DescribeProjectListRequest(AbstractModel):
 
     @property
     def PageSize(self):
-        r"""每页返回的最大项目数量，不填默认为10
+        r"""<p>每页返回的最大项目数量，不填默认为10</p>
         :rtype: int
         """
         return self._PageSize
@@ -3343,7 +3343,7 @@ class DescribeProjectListRequest(AbstractModel):
 
     @property
     def PageNumber(self):
-        r"""当前页码，不填默认为1（首页）
+        r"""<p>当前页码，不填默认为1（首页）</p>
         :rtype: int
         """
         return self._PageNumber
@@ -3373,11 +3373,11 @@ class DescribeProjectListResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Projects: 项目信息数组
+        :param _Projects: <p>项目信息数组</p>
         :type Projects: list of ProjectInfo
-        :param _Total: 项目总数
+        :param _Total: <p>项目总数</p>
         :type Total: int
-        :param _Num: 本次返回的项目数
+        :param _Num: <p>本次返回的项目数</p>
         :type Num: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -3389,7 +3389,7 @@ class DescribeProjectListResponse(AbstractModel):
 
     @property
     def Projects(self):
-        r"""项目信息数组
+        r"""<p>项目信息数组</p>
         :rtype: list of ProjectInfo
         """
         return self._Projects
@@ -3400,7 +3400,7 @@ class DescribeProjectListResponse(AbstractModel):
 
     @property
     def Total(self):
-        r"""项目总数
+        r"""<p>项目总数</p>
         :rtype: int
         """
         return self._Total
@@ -3411,7 +3411,7 @@ class DescribeProjectListResponse(AbstractModel):
 
     @property
     def Num(self):
-        r"""本次返回的项目数
+        r"""<p>本次返回的项目数</p>
         :rtype: int
         """
         return self._Num
@@ -5068,15 +5068,15 @@ class GetLicensesRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PageNum: 页码
+        :param _PageNum: <p>页码</p>
         :type PageNum: int
-        :param _PageSize: 页面数量
+        :param _PageSize: <p>页面数量</p>
         :type PageSize: int
-        :param _ProjectId: projectId
+        :param _ProjectId: <p>项目id</p>
         :type ProjectId: str
-        :param _DeviceId: DeviceId
+        :param _DeviceId: <p>设备id</p>
         :type DeviceId: str
-        :param _Status: license状态：0:未绑定；1:已绑定；2:已停服；3:已退费
+        :param _Status: <p>license状态：0:未绑定；1:已绑定；2:已停服；3:已退费</p>
         :type Status: int
         """
         self._PageNum = None
@@ -5087,7 +5087,7 @@ class GetLicensesRequest(AbstractModel):
 
     @property
     def PageNum(self):
-        r"""页码
+        r"""<p>页码</p>
         :rtype: int
         """
         return self._PageNum
@@ -5098,7 +5098,7 @@ class GetLicensesRequest(AbstractModel):
 
     @property
     def PageSize(self):
-        r"""页面数量
+        r"""<p>页面数量</p>
         :rtype: int
         """
         return self._PageSize
@@ -5109,7 +5109,7 @@ class GetLicensesRequest(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""projectId
+        r"""<p>项目id</p>
         :rtype: str
         """
         return self._ProjectId
@@ -5120,7 +5120,7 @@ class GetLicensesRequest(AbstractModel):
 
     @property
     def DeviceId(self):
-        r"""DeviceId
+        r"""<p>设备id</p>
         :rtype: str
         """
         return self._DeviceId
@@ -5131,7 +5131,7 @@ class GetLicensesRequest(AbstractModel):
 
     @property
     def Status(self):
-        r"""license状态：0:未绑定；1:已绑定；2:已停服；3:已退费
+        r"""<p>license状态：0:未绑定；1:已绑定；2:已停服；3:已退费</p>
         :rtype: int
         """
         return self._Status
@@ -5164,9 +5164,9 @@ class GetLicensesResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Licenses: license列表
+        :param _Licenses: <p>license列表</p>
         :type Licenses: list of License
-        :param _TotalCount: license列表项数量
+        :param _TotalCount: <p>license列表项数量</p>
         :type TotalCount: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -5177,7 +5177,7 @@ class GetLicensesResponse(AbstractModel):
 
     @property
     def Licenses(self):
-        r"""license列表
+        r"""<p>license列表</p>
         :rtype: list of License
         """
         return self._Licenses
@@ -5188,7 +5188,7 @@ class GetLicensesResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""license列表项数量
+        r"""<p>license列表项数量</p>
         :rtype: int
         """
         return self._TotalCount
@@ -5227,13 +5227,13 @@ class GetTotalDurationRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _StartTime: 开始时间
+        :param _StartTime: <p>开始时间</p>
         :type StartTime: int
-        :param _EndTime: 结束时间
+        :param _EndTime: <p>结束时间</p>
         :type EndTime: int
-        :param _ProjectId: 项目id
+        :param _ProjectId: <p>项目id</p>
         :type ProjectId: str
-        :param _DeviceId: 设备id，不传查全部
+        :param _DeviceId: <p>设备id，不传查全部</p>
         :type DeviceId: str
         """
         self._StartTime = None
@@ -5243,7 +5243,7 @@ class GetTotalDurationRequest(AbstractModel):
 
     @property
     def StartTime(self):
-        r"""开始时间
+        r"""<p>开始时间</p>
         :rtype: int
         """
         return self._StartTime
@@ -5254,7 +5254,7 @@ class GetTotalDurationRequest(AbstractModel):
 
     @property
     def EndTime(self):
-        r"""结束时间
+        r"""<p>结束时间</p>
         :rtype: int
         """
         return self._EndTime
@@ -5265,7 +5265,7 @@ class GetTotalDurationRequest(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""项目id
+        r"""<p>项目id</p>
         :rtype: str
         """
         return self._ProjectId
@@ -5276,7 +5276,7 @@ class GetTotalDurationRequest(AbstractModel):
 
     @property
     def DeviceId(self):
-        r"""设备id，不传查全部
+        r"""<p>设备id，不传查全部</p>
         :rtype: str
         """
         return self._DeviceId
@@ -5308,33 +5308,33 @@ class GetTotalDurationResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Voice: 语音:min
+        :param _Voice: <p>语音:min</p>
         :type Voice: int
-        :param _SD: 标清:min
+        :param _SD: <p>标清:min</p>
         :type SD: int
-        :param _HD: 高清:min
+        :param _HD: <p>高清:min</p>
         :type HD: int
-        :param _FHD: 超高清:min
+        :param _FHD: <p>超高清:min</p>
         :type FHD: int
-        :param _TwoK: 2k:min
+        :param _TwoK: <p>2k:min</p>
         :type TwoK: int
-        :param _FourK: 4k:min
+        :param _FourK: <p>4k:min</p>
         :type FourK: int
-        :param _Online: 在线时长:min 
+        :param _Online: <p>在线时长:min</p>
         :type Online: int
-        :param _MultiSD: 多网标清:min
+        :param _MultiSD: <p>多网标清:min</p>
         :type MultiSD: int
-        :param _MultiHD: 多网高清:min
+        :param _MultiHD: <p>多网高清:min</p>
         :type MultiHD: int
-        :param _MultiFHD: 多网超高清:min
+        :param _MultiFHD: <p>多网超高清:min</p>
         :type MultiFHD: int
-        :param _MultiTwoK: 多网2k:min
+        :param _MultiTwoK: <p>多网2k:min</p>
         :type MultiTwoK: int
-        :param _MultiFourK: 多网4k:min
+        :param _MultiFourK: <p>多网4k:min</p>
         :type MultiFourK: int
-        :param _MultiOnline: 多网在线时长:min 
+        :param _MultiOnline: <p>多网在线时长:min</p>
         :type MultiOnline: int
-        :param _DeductDuration: 总抵扣时长:min 
+        :param _DeductDuration: <p>总抵扣时长:min</p>
         :type DeductDuration: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -5357,7 +5357,7 @@ class GetTotalDurationResponse(AbstractModel):
 
     @property
     def Voice(self):
-        r"""语音:min
+        r"""<p>语音:min</p>
         :rtype: int
         """
         return self._Voice
@@ -5368,7 +5368,7 @@ class GetTotalDurationResponse(AbstractModel):
 
     @property
     def SD(self):
-        r"""标清:min
+        r"""<p>标清:min</p>
         :rtype: int
         """
         return self._SD
@@ -5379,7 +5379,7 @@ class GetTotalDurationResponse(AbstractModel):
 
     @property
     def HD(self):
-        r"""高清:min
+        r"""<p>高清:min</p>
         :rtype: int
         """
         return self._HD
@@ -5390,7 +5390,7 @@ class GetTotalDurationResponse(AbstractModel):
 
     @property
     def FHD(self):
-        r"""超高清:min
+        r"""<p>超高清:min</p>
         :rtype: int
         """
         return self._FHD
@@ -5401,7 +5401,7 @@ class GetTotalDurationResponse(AbstractModel):
 
     @property
     def TwoK(self):
-        r"""2k:min
+        r"""<p>2k:min</p>
         :rtype: int
         """
         return self._TwoK
@@ -5412,7 +5412,7 @@ class GetTotalDurationResponse(AbstractModel):
 
     @property
     def FourK(self):
-        r"""4k:min
+        r"""<p>4k:min</p>
         :rtype: int
         """
         return self._FourK
@@ -5423,7 +5423,7 @@ class GetTotalDurationResponse(AbstractModel):
 
     @property
     def Online(self):
-        r"""在线时长:min 
+        r"""<p>在线时长:min</p>
         :rtype: int
         """
         return self._Online
@@ -5434,7 +5434,7 @@ class GetTotalDurationResponse(AbstractModel):
 
     @property
     def MultiSD(self):
-        r"""多网标清:min
+        r"""<p>多网标清:min</p>
         :rtype: int
         """
         return self._MultiSD
@@ -5445,7 +5445,7 @@ class GetTotalDurationResponse(AbstractModel):
 
     @property
     def MultiHD(self):
-        r"""多网高清:min
+        r"""<p>多网高清:min</p>
         :rtype: int
         """
         return self._MultiHD
@@ -5456,7 +5456,7 @@ class GetTotalDurationResponse(AbstractModel):
 
     @property
     def MultiFHD(self):
-        r"""多网超高清:min
+        r"""<p>多网超高清:min</p>
         :rtype: int
         """
         return self._MultiFHD
@@ -5467,7 +5467,7 @@ class GetTotalDurationResponse(AbstractModel):
 
     @property
     def MultiTwoK(self):
-        r"""多网2k:min
+        r"""<p>多网2k:min</p>
         :rtype: int
         """
         return self._MultiTwoK
@@ -5478,7 +5478,7 @@ class GetTotalDurationResponse(AbstractModel):
 
     @property
     def MultiFourK(self):
-        r"""多网4k:min
+        r"""<p>多网4k:min</p>
         :rtype: int
         """
         return self._MultiFourK
@@ -5489,7 +5489,7 @@ class GetTotalDurationResponse(AbstractModel):
 
     @property
     def MultiOnline(self):
-        r"""多网在线时长:min 
+        r"""<p>多网在线时长:min</p>
         :rtype: int
         """
         return self._MultiOnline
@@ -5500,7 +5500,7 @@ class GetTotalDurationResponse(AbstractModel):
 
     @property
     def DeductDuration(self):
-        r"""总抵扣时长:min 
+        r"""<p>总抵扣时长:min</p>
         :rtype: int
         """
         return self._DeductDuration
@@ -6061,15 +6061,15 @@ class ModifyPolicyRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ProjectId: 修改权限配置的项目ID
+        :param _ProjectId: <p>修改权限配置的项目ID</p>
         :type ProjectId: str
-        :param _RemoteDeviceId: 修改权限配置的远端设备ID
+        :param _RemoteDeviceId: <p>修改权限配置的远端设备ID</p>
         :type RemoteDeviceId: str
-        :param _FieldDeviceIds: 权限修改涉及的现场设备ID数组
+        :param _FieldDeviceIds: <p>权限修改涉及的现场设备ID数组</p>
         :type FieldDeviceIds: list of str
-        :param _PolicyMode: 修改的目标权限模式，black为黑名单，white为白名单
+        :param _PolicyMode: <p>修改的目标权限模式，black为黑名单，white为白名单</p>
         :type PolicyMode: str
-        :param _ModifyMode: 修改模式，add为新增（添加现场设备I关联），remove为删除（解除现场设备关联），set为设置（更新现场设备关联）
+        :param _ModifyMode: <p>修改模式</p><p>枚举值：</p><ul><li>add： 新增（添加现场设备关联）</li><li>remove： 删除（解除现场设备关联）</li><li>set： 更新（更新现场设备关联）</li></ul>
         :type ModifyMode: str
         """
         self._ProjectId = None
@@ -6080,7 +6080,7 @@ class ModifyPolicyRequest(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""修改权限配置的项目ID
+        r"""<p>修改权限配置的项目ID</p>
         :rtype: str
         """
         return self._ProjectId
@@ -6091,7 +6091,7 @@ class ModifyPolicyRequest(AbstractModel):
 
     @property
     def RemoteDeviceId(self):
-        r"""修改权限配置的远端设备ID
+        r"""<p>修改权限配置的远端设备ID</p>
         :rtype: str
         """
         return self._RemoteDeviceId
@@ -6102,7 +6102,7 @@ class ModifyPolicyRequest(AbstractModel):
 
     @property
     def FieldDeviceIds(self):
-        r"""权限修改涉及的现场设备ID数组
+        r"""<p>权限修改涉及的现场设备ID数组</p>
         :rtype: list of str
         """
         return self._FieldDeviceIds
@@ -6113,7 +6113,7 @@ class ModifyPolicyRequest(AbstractModel):
 
     @property
     def PolicyMode(self):
-        r"""修改的目标权限模式，black为黑名单，white为白名单
+        r"""<p>修改的目标权限模式，black为黑名单，white为白名单</p>
         :rtype: str
         """
         return self._PolicyMode
@@ -6124,7 +6124,7 @@ class ModifyPolicyRequest(AbstractModel):
 
     @property
     def ModifyMode(self):
-        r"""修改模式，add为新增（添加现场设备I关联），remove为删除（解除现场设备关联），set为设置（更新现场设备关联）
+        r"""<p>修改模式</p><p>枚举值：</p><ul><li>add： 新增（添加现场设备关联）</li><li>remove： 删除（解除现场设备关联）</li><li>set： 更新（更新现场设备关联）</li></ul>
         :rtype: str
         """
         return self._ModifyMode
@@ -6157,9 +6157,9 @@ class ModifyPolicyResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FailedInsertIds: 添加关联失败的现场设备ID列表
+        :param _FailedInsertIds: <p>添加关联失败的现场设备ID列表</p>
         :type FailedInsertIds: list of str
-        :param _FailedDeleteIds: 解除关联失败的现场设备ID列表
+        :param _FailedDeleteIds: <p>解除关联失败的现场设备ID列表</p>
         :type FailedDeleteIds: list of str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -6170,7 +6170,7 @@ class ModifyPolicyResponse(AbstractModel):
 
     @property
     def FailedInsertIds(self):
-        r"""添加关联失败的现场设备ID列表
+        r"""<p>添加关联失败的现场设备ID列表</p>
         :rtype: list of str
         """
         return self._FailedInsertIds
@@ -6181,7 +6181,7 @@ class ModifyPolicyResponse(AbstractModel):
 
     @property
     def FailedDeleteIds(self):
-        r"""解除关联失败的现场设备ID列表
+        r"""<p>解除关联失败的现场设备ID列表</p>
         :rtype: list of str
         """
         return self._FailedDeleteIds
@@ -6215,13 +6215,13 @@ class ModifyProjectRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ProjectId: 目标修改项目的项目ID
+        :param _ProjectId: <p>项目ID</p>
         :type ProjectId: str
-        :param _ProjectName: 修改后的项目名称，不填则不修改
+        :param _ProjectName: <p>修改后的项目名称，不填则不修改</p>
         :type ProjectName: str
-        :param _ProjectDescription: 修改后的项目描述，不填则不修改
+        :param _ProjectDescription: <p>修改后的项目描述，不填则不修改</p>
         :type ProjectDescription: str
-        :param _PolicyMode: 修改后的权限模式，black为黑名单，white为白名单,不填则不修改
+        :param _PolicyMode: <p>修改后的权限模式，black为黑名单，white为白名单,不填则不修改</p>
         :type PolicyMode: str
         """
         self._ProjectId = None
@@ -6231,7 +6231,7 @@ class ModifyProjectRequest(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""目标修改项目的项目ID
+        r"""<p>项目ID</p>
         :rtype: str
         """
         return self._ProjectId
@@ -6242,7 +6242,7 @@ class ModifyProjectRequest(AbstractModel):
 
     @property
     def ProjectName(self):
-        r"""修改后的项目名称，不填则不修改
+        r"""<p>修改后的项目名称，不填则不修改</p>
         :rtype: str
         """
         return self._ProjectName
@@ -6253,7 +6253,7 @@ class ModifyProjectRequest(AbstractModel):
 
     @property
     def ProjectDescription(self):
-        r"""修改后的项目描述，不填则不修改
+        r"""<p>修改后的项目描述，不填则不修改</p>
         :rtype: str
         """
         return self._ProjectDescription
@@ -6264,7 +6264,7 @@ class ModifyProjectRequest(AbstractModel):
 
     @property
     def PolicyMode(self):
-        r"""修改后的权限模式，black为黑名单，white为白名单,不填则不修改
+        r"""<p>修改后的权限模式，black为黑名单，white为白名单,不填则不修改</p>
         :rtype: str
         """
         return self._PolicyMode

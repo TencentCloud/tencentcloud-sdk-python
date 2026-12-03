@@ -99,6 +99,140 @@ class AccessRule(AbstractModel):
         
 
 
+class AdjustmentInferenceResult(AbstractModel):
+    r"""调试推理结果
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Status: 推理状态
+        :type Status: str
+        :param _Error: 推理错误信息
+        :type Error: str
+        :param _Responses: 待评测模型的回答，JSON字符串列表
+        :type Responses: list of str
+        """
+        self._Status = None
+        self._Error = None
+        self._Responses = None
+
+    @property
+    def Status(self):
+        r"""推理状态
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Error(self):
+        r"""推理错误信息
+        :rtype: str
+        """
+        return self._Error
+
+    @Error.setter
+    def Error(self, Error):
+        self._Error = Error
+
+    @property
+    def Responses(self):
+        r"""待评测模型的回答，JSON字符串列表
+        :rtype: list of str
+        """
+        return self._Responses
+
+    @Responses.setter
+    def Responses(self, Responses):
+        self._Responses = Responses
+
+
+    def _deserialize(self, params):
+        self._Status = params.get("Status")
+        self._Error = params.get("Error")
+        self._Responses = params.get("Responses")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AdjustmentJudgeResult(AbstractModel):
+    r"""调试打分结果
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Status: 当前数据集某一条数据打分状态
+        :type Status: str
+        :param _PipelineDetailedResults: 打分各节点详情
+        :type PipelineDetailedResults: :class:`tencentcloud.tione.v20211111.models.PipelineDetailedResults`
+        :param _Error: 打分失败的具体原因
+        :type Error: str
+        """
+        self._Status = None
+        self._PipelineDetailedResults = None
+        self._Error = None
+
+    @property
+    def Status(self):
+        r"""当前数据集某一条数据打分状态
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def PipelineDetailedResults(self):
+        r"""打分各节点详情
+        :rtype: :class:`tencentcloud.tione.v20211111.models.PipelineDetailedResults`
+        """
+        return self._PipelineDetailedResults
+
+    @PipelineDetailedResults.setter
+    def PipelineDetailedResults(self, PipelineDetailedResults):
+        self._PipelineDetailedResults = PipelineDetailedResults
+
+    @property
+    def Error(self):
+        r"""打分失败的具体原因
+        :rtype: str
+        """
+        return self._Error
+
+    @Error.setter
+    def Error(self, Error):
+        self._Error = Error
+
+
+    def _deserialize(self, params):
+        self._Status = params.get("Status")
+        if params.get("PipelineDetailedResults") is not None:
+            self._PipelineDetailedResults = PipelineDetailedResults()
+            self._PipelineDetailedResults._deserialize(params.get("PipelineDetailedResults"))
+        self._Error = params.get("Error")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class AggregatePublicAlgoVersion(AbstractModel):
     r"""聚合后的公共算法版本
 
@@ -149,6 +283,148 @@ class AggregatePublicAlgoVersion(AbstractModel):
                 obj = PublicAlgoVersion()
                 obj._deserialize(item)
                 self._PublicAlgoVersions.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AggregatedMetric(AbstractModel):
+    r"""聚合指标内容
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: 聚合指标名称
+        :type Name: str
+        :param _Method: 聚合方式
+        :type Method: str
+        :param _DetailedMetrics: 聚合指标所包含的评测指标
+        :type DetailedMetrics: list of DetailedMetric
+        """
+        self._Name = None
+        self._Method = None
+        self._DetailedMetrics = None
+
+    @property
+    def Name(self):
+        r"""聚合指标名称
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Method(self):
+        r"""聚合方式
+        :rtype: str
+        """
+        return self._Method
+
+    @Method.setter
+    def Method(self, Method):
+        self._Method = Method
+
+    @property
+    def DetailedMetrics(self):
+        r"""聚合指标所包含的评测指标
+        :rtype: list of DetailedMetric
+        """
+        return self._DetailedMetrics
+
+    @DetailedMetrics.setter
+    def DetailedMetrics(self, DetailedMetrics):
+        self._DetailedMetrics = DetailedMetrics
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Method = params.get("Method")
+        if params.get("DetailedMetrics") is not None:
+            self._DetailedMetrics = []
+            for item in params.get("DetailedMetrics"):
+                obj = DetailedMetric()
+                obj._deserialize(item)
+                self._DetailedMetrics.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AggregatedMetricConfig(AbstractModel):
+    r"""聚合指标配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AggregatedMetricConfigId: 聚合指标配置Id
+        :type AggregatedMetricConfigId: str
+        :param _Name: 聚合指标配置名称
+        :type Name: str
+        :param _AggregatedMetrics: 聚合指标
+        :type AggregatedMetrics: list of AggregatedMetric
+        """
+        self._AggregatedMetricConfigId = None
+        self._Name = None
+        self._AggregatedMetrics = None
+
+    @property
+    def AggregatedMetricConfigId(self):
+        r"""聚合指标配置Id
+        :rtype: str
+        """
+        return self._AggregatedMetricConfigId
+
+    @AggregatedMetricConfigId.setter
+    def AggregatedMetricConfigId(self, AggregatedMetricConfigId):
+        self._AggregatedMetricConfigId = AggregatedMetricConfigId
+
+    @property
+    def Name(self):
+        r"""聚合指标配置名称
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def AggregatedMetrics(self):
+        r"""聚合指标
+        :rtype: list of AggregatedMetric
+        """
+        return self._AggregatedMetrics
+
+    @AggregatedMetrics.setter
+    def AggregatedMetrics(self, AggregatedMetrics):
+        self._AggregatedMetrics = AggregatedMetrics
+
+
+    def _deserialize(self, params):
+        self._AggregatedMetricConfigId = params.get("AggregatedMetricConfigId")
+        self._Name = params.get("Name")
+        if params.get("AggregatedMetrics") is not None:
+            self._AggregatedMetrics = []
+            for item in params.get("AggregatedMetrics"):
+                obj = AggregatedMetric()
+                obj._deserialize(item)
+                self._AggregatedMetrics.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -897,6 +1173,880 @@ class AuthTokenLimit(AbstractModel):
         
 
 
+class AuthorizationHTTPHeader(AbstractModel):
+    r"""评测第三方服务鉴权HTTP Header信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Key: 鉴权HTTP Header名称
+        :type Key: str
+        :param _Value: 鉴权HTTP Header值
+        :type Value: str
+        """
+        self._Key = None
+        self._Value = None
+
+    @property
+    def Key(self):
+        r"""鉴权HTTP Header名称
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def Value(self):
+        r"""鉴权HTTP Header值
+        :rtype: str
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+
+    def _deserialize(self, params):
+        self._Key = params.get("Key")
+        self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class Baseline(AbstractModel):
+    r"""评测基线标准
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BaselineId: 基线标准ID，编辑时需要填写
+        :type BaselineId: str
+        :param _Source: 类别/来源：SUPPLIER(供应商)、OTHERS(其他)
+        :type Source: str
+        :param _Name: 基线标准名称，不超过60个字符，仅支持中英文、数字、下划线、短横、英文句号和空格，只能以中英文、数字开头
+        :type Name: str
+        :param _Category: 类型：CAPABILITY(功能)、EFFICIENCY(性能)、QUALITY(效果)
+        :type Category: str
+        :param _Creator: 创建者信息
+        :type Creator: :class:`tencentcloud.tione.v20211111.models.UserBriefInfo`
+        :param _AdministratorList: 负责人列表
+        :type AdministratorList: list of UserBriefInfo
+        :param _Description: 备注，最大长度512
+        :type Description: str
+        :param _UpdateTime: 更新时间
+        :type UpdateTime: str
+        :param _ModelName: 模型名称，不超过60个字符，仅支持中英文、数字、下划线、短横、英文句号和空格，只能以中英文、数字开头
+        :type ModelName: str
+        :param _SupplierName: 供应商名称，当Source为SUPPLIER时不为空，不超过60个字符，仅支持中英文、数字、下划线、短横、英文句号和空格，只能以中英文、数字开头
+        :type SupplierName: str
+        :param _TaskId: 评测任务ID
+        :type TaskId: str
+        :param _EvaluationSetBaselineList: 评测集基线指标的列表
+        :type EvaluationSetBaselineList: list of EvaluationSetBaseline
+        :param _CreateTime: 创建时间
+        :type CreateTime: str
+        :param _Version: 模型版本；历史数据允许为空
+        :type Version: str
+        :param _GPUType: 模型卡型；历史数据允许为空
+        :type GPUType: str
+        :param _EvaluationModelInfoId: 配置管理中的模型 ID；与 SupplierId 同时非空表示 MANAGED，手工录入或历史数据允许为空
+        :type EvaluationModelInfoId: str
+        :param _SupplierId: 配置管理中的供应商 ID；与 EvaluationModelInfoId 同时非空表示 MANAGED MANAGED 时后端使用配置覆盖 SupplierName、ModelName、Version 和 GPUType
+        :type SupplierId: str
+        """
+        self._BaselineId = None
+        self._Source = None
+        self._Name = None
+        self._Category = None
+        self._Creator = None
+        self._AdministratorList = None
+        self._Description = None
+        self._UpdateTime = None
+        self._ModelName = None
+        self._SupplierName = None
+        self._TaskId = None
+        self._EvaluationSetBaselineList = None
+        self._CreateTime = None
+        self._Version = None
+        self._GPUType = None
+        self._EvaluationModelInfoId = None
+        self._SupplierId = None
+
+    @property
+    def BaselineId(self):
+        r"""基线标准ID，编辑时需要填写
+        :rtype: str
+        """
+        return self._BaselineId
+
+    @BaselineId.setter
+    def BaselineId(self, BaselineId):
+        self._BaselineId = BaselineId
+
+    @property
+    def Source(self):
+        r"""类别/来源：SUPPLIER(供应商)、OTHERS(其他)
+        :rtype: str
+        """
+        return self._Source
+
+    @Source.setter
+    def Source(self, Source):
+        self._Source = Source
+
+    @property
+    def Name(self):
+        r"""基线标准名称，不超过60个字符，仅支持中英文、数字、下划线、短横、英文句号和空格，只能以中英文、数字开头
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Category(self):
+        r"""类型：CAPABILITY(功能)、EFFICIENCY(性能)、QUALITY(效果)
+        :rtype: str
+        """
+        return self._Category
+
+    @Category.setter
+    def Category(self, Category):
+        self._Category = Category
+
+    @property
+    def Creator(self):
+        r"""创建者信息
+        :rtype: :class:`tencentcloud.tione.v20211111.models.UserBriefInfo`
+        """
+        return self._Creator
+
+    @Creator.setter
+    def Creator(self, Creator):
+        self._Creator = Creator
+
+    @property
+    def AdministratorList(self):
+        r"""负责人列表
+        :rtype: list of UserBriefInfo
+        """
+        return self._AdministratorList
+
+    @AdministratorList.setter
+    def AdministratorList(self, AdministratorList):
+        self._AdministratorList = AdministratorList
+
+    @property
+    def Description(self):
+        r"""备注，最大长度512
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def UpdateTime(self):
+        r"""更新时间
+        :rtype: str
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def ModelName(self):
+        r"""模型名称，不超过60个字符，仅支持中英文、数字、下划线、短横、英文句号和空格，只能以中英文、数字开头
+        :rtype: str
+        """
+        return self._ModelName
+
+    @ModelName.setter
+    def ModelName(self, ModelName):
+        self._ModelName = ModelName
+
+    @property
+    def SupplierName(self):
+        r"""供应商名称，当Source为SUPPLIER时不为空，不超过60个字符，仅支持中英文、数字、下划线、短横、英文句号和空格，只能以中英文、数字开头
+        :rtype: str
+        """
+        return self._SupplierName
+
+    @SupplierName.setter
+    def SupplierName(self, SupplierName):
+        self._SupplierName = SupplierName
+
+    @property
+    def TaskId(self):
+        r"""评测任务ID
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def EvaluationSetBaselineList(self):
+        r"""评测集基线指标的列表
+        :rtype: list of EvaluationSetBaseline
+        """
+        return self._EvaluationSetBaselineList
+
+    @EvaluationSetBaselineList.setter
+    def EvaluationSetBaselineList(self, EvaluationSetBaselineList):
+        self._EvaluationSetBaselineList = EvaluationSetBaselineList
+
+    @property
+    def CreateTime(self):
+        r"""创建时间
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def Version(self):
+        r"""模型版本；历史数据允许为空
+        :rtype: str
+        """
+        return self._Version
+
+    @Version.setter
+    def Version(self, Version):
+        self._Version = Version
+
+    @property
+    def GPUType(self):
+        r"""模型卡型；历史数据允许为空
+        :rtype: str
+        """
+        return self._GPUType
+
+    @GPUType.setter
+    def GPUType(self, GPUType):
+        self._GPUType = GPUType
+
+    @property
+    def EvaluationModelInfoId(self):
+        r"""配置管理中的模型 ID；与 SupplierId 同时非空表示 MANAGED，手工录入或历史数据允许为空
+        :rtype: str
+        """
+        return self._EvaluationModelInfoId
+
+    @EvaluationModelInfoId.setter
+    def EvaluationModelInfoId(self, EvaluationModelInfoId):
+        self._EvaluationModelInfoId = EvaluationModelInfoId
+
+    @property
+    def SupplierId(self):
+        r"""配置管理中的供应商 ID；与 EvaluationModelInfoId 同时非空表示 MANAGED MANAGED 时后端使用配置覆盖 SupplierName、ModelName、Version 和 GPUType
+        :rtype: str
+        """
+        return self._SupplierId
+
+    @SupplierId.setter
+    def SupplierId(self, SupplierId):
+        self._SupplierId = SupplierId
+
+
+    def _deserialize(self, params):
+        self._BaselineId = params.get("BaselineId")
+        self._Source = params.get("Source")
+        self._Name = params.get("Name")
+        self._Category = params.get("Category")
+        if params.get("Creator") is not None:
+            self._Creator = UserBriefInfo()
+            self._Creator._deserialize(params.get("Creator"))
+        if params.get("AdministratorList") is not None:
+            self._AdministratorList = []
+            for item in params.get("AdministratorList"):
+                obj = UserBriefInfo()
+                obj._deserialize(item)
+                self._AdministratorList.append(obj)
+        self._Description = params.get("Description")
+        self._UpdateTime = params.get("UpdateTime")
+        self._ModelName = params.get("ModelName")
+        self._SupplierName = params.get("SupplierName")
+        self._TaskId = params.get("TaskId")
+        if params.get("EvaluationSetBaselineList") is not None:
+            self._EvaluationSetBaselineList = []
+            for item in params.get("EvaluationSetBaselineList"):
+                obj = EvaluationSetBaseline()
+                obj._deserialize(item)
+                self._EvaluationSetBaselineList.append(obj)
+        self._CreateTime = params.get("CreateTime")
+        self._Version = params.get("Version")
+        self._GPUType = params.get("GPUType")
+        self._EvaluationModelInfoId = params.get("EvaluationModelInfoId")
+        self._SupplierId = params.get("SupplierId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class BaselineComparisonBrief(AbstractModel):
+    r"""基线对比概览中的基线摘要
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BaselineId: 基线ID
+        :type BaselineId: str
+        :param _Name: 基线名称
+        :type Name: str
+        :param _Category: 基线类别，只会是 QUALITY 或 EFFICIENCY；CAPABILITY 基线不参与对比
+        :type Category: str
+        :param _UpdateTime: 基线更新时间
+        :type UpdateTime: str
+        """
+        self._BaselineId = None
+        self._Name = None
+        self._Category = None
+        self._UpdateTime = None
+
+    @property
+    def BaselineId(self):
+        r"""基线ID
+        :rtype: str
+        """
+        return self._BaselineId
+
+    @BaselineId.setter
+    def BaselineId(self, BaselineId):
+        self._BaselineId = BaselineId
+
+    @property
+    def Name(self):
+        r"""基线名称
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Category(self):
+        r"""基线类别，只会是 QUALITY 或 EFFICIENCY；CAPABILITY 基线不参与对比
+        :rtype: str
+        """
+        return self._Category
+
+    @Category.setter
+    def Category(self, Category):
+        self._Category = Category
+
+    @property
+    def UpdateTime(self):
+        r"""基线更新时间
+        :rtype: str
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+
+    def _deserialize(self, params):
+        self._BaselineId = params.get("BaselineId")
+        self._Name = params.get("Name")
+        self._Category = params.get("Category")
+        self._UpdateTime = params.get("UpdateTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class BaselineComparisonEvaluationSetOption(AbstractModel):
+    r"""基线对比中的评测项选项，含是否为已选基线的共同评测项及其指标选项
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Key: 效果基线的键为 Category + EvaluationSetId，性能基线额外包含 ConfigName
+        :type Key: :class:`tencentcloud.tione.v20211111.models.ComparisonEvaluationSetKey`
+        :param _IsCommon: 是否为共同评测集；交集按评测类型分别计算 QUALITY 评测集在全部已选 QUALITY 基线中都存在即为共同，EFFICIENCY 同理 不做跨类型交集：已选基线可以同时含效果和性能基线，跨类型求交必然为空
+        :type IsCommon: bool
+        :param _DefaultSelected: 每个评测类型默认选中该类型下第一个共同评测集 该类型没有共同评测集时不设默认项，由前端手工选择非共同项查看已有数据
+        :type DefaultSelected: bool
+        :param _MetricOptions: 该评测项下的可选指标，按指标名升序
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MetricOptions: list of BaselineComparisonMetricOption
+        """
+        self._Key = None
+        self._IsCommon = None
+        self._DefaultSelected = None
+        self._MetricOptions = None
+
+    @property
+    def Key(self):
+        r"""效果基线的键为 Category + EvaluationSetId，性能基线额外包含 ConfigName
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ComparisonEvaluationSetKey`
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def IsCommon(self):
+        r"""是否为共同评测集；交集按评测类型分别计算 QUALITY 评测集在全部已选 QUALITY 基线中都存在即为共同，EFFICIENCY 同理 不做跨类型交集：已选基线可以同时含效果和性能基线，跨类型求交必然为空
+        :rtype: bool
+        """
+        return self._IsCommon
+
+    @IsCommon.setter
+    def IsCommon(self, IsCommon):
+        self._IsCommon = IsCommon
+
+    @property
+    def DefaultSelected(self):
+        r"""每个评测类型默认选中该类型下第一个共同评测集 该类型没有共同评测集时不设默认项，由前端手工选择非共同项查看已有数据
+        :rtype: bool
+        """
+        return self._DefaultSelected
+
+    @DefaultSelected.setter
+    def DefaultSelected(self, DefaultSelected):
+        self._DefaultSelected = DefaultSelected
+
+    @property
+    def MetricOptions(self):
+        r"""该评测项下的可选指标，按指标名升序
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of BaselineComparisonMetricOption
+        """
+        return self._MetricOptions
+
+    @MetricOptions.setter
+    def MetricOptions(self, MetricOptions):
+        self._MetricOptions = MetricOptions
+
+
+    def _deserialize(self, params):
+        if params.get("Key") is not None:
+            self._Key = ComparisonEvaluationSetKey()
+            self._Key._deserialize(params.get("Key"))
+        self._IsCommon = params.get("IsCommon")
+        self._DefaultSelected = params.get("DefaultSelected")
+        if params.get("MetricOptions") is not None:
+            self._MetricOptions = []
+            for item in params.get("MetricOptions"):
+                obj = BaselineComparisonMetricOption()
+                obj._deserialize(item)
+                self._MetricOptions.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class BaselineComparisonMetricOption(AbstractModel):
+    r"""基线对比中某个评测项下的可选指标
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: 指标名称
+        :type Name: str
+        :param _Unit: 指标单位，基线对比中恒为空：基线只保存指标名、值和上下偏差 性能指标的单位按既有约定包含在指标名中，例如 "TTFT(s)"，前端从指标名读取
+        :type Unit: str
+        :param _DefaultSelected: 恒为 true：可用指标即默认选中的指标，与所在评测集是否被默认选中无关 这样用户手工切到非共同评测集时前端仍有默认指标可用
+        :type DefaultSelected: bool
+        """
+        self._Name = None
+        self._Unit = None
+        self._DefaultSelected = None
+
+    @property
+    def Name(self):
+        r"""指标名称
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Unit(self):
+        r"""指标单位，基线对比中恒为空：基线只保存指标名、值和上下偏差 性能指标的单位按既有约定包含在指标名中，例如 "TTFT(s)"，前端从指标名读取
+        :rtype: str
+        """
+        return self._Unit
+
+    @Unit.setter
+    def Unit(self, Unit):
+        self._Unit = Unit
+
+    @property
+    def DefaultSelected(self):
+        r"""恒为 true：可用指标即默认选中的指标，与所在评测集是否被默认选中无关 这样用户手工切到非共同评测集时前端仍有默认指标可用
+        :rtype: bool
+        """
+        return self._DefaultSelected
+
+    @DefaultSelected.setter
+    def DefaultSelected(self, DefaultSelected):
+        self._DefaultSelected = DefaultSelected
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Unit = params.get("Unit")
+        self._DefaultSelected = params.get("DefaultSelected")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class BaselineComparisonModelSummary(AbstractModel):
+    r"""基线对比概览中按模型身份聚合的基线列表
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Model: 模型身份
+        :type Model: :class:`tencentcloud.tione.v20211111.models.ComparisonModelIdentity`
+        :param _Baselines: 该模型身份下的可对比基线，按更新时间降序、基线ID升序
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Baselines: list of BaselineComparisonBrief
+        """
+        self._Model = None
+        self._Baselines = None
+
+    @property
+    def Model(self):
+        r"""模型身份
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ComparisonModelIdentity`
+        """
+        return self._Model
+
+    @Model.setter
+    def Model(self, Model):
+        self._Model = Model
+
+    @property
+    def Baselines(self):
+        r"""该模型身份下的可对比基线，按更新时间降序、基线ID升序
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of BaselineComparisonBrief
+        """
+        return self._Baselines
+
+    @Baselines.setter
+    def Baselines(self, Baselines):
+        self._Baselines = Baselines
+
+
+    def _deserialize(self, params):
+        if params.get("Model") is not None:
+            self._Model = ComparisonModelIdentity()
+            self._Model._deserialize(params.get("Model"))
+        if params.get("Baselines") is not None:
+            self._Baselines = []
+            for item in params.get("Baselines"):
+                obj = BaselineComparisonBrief()
+                obj._deserialize(item)
+                self._Baselines.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class BaselineMetric(AbstractModel):
+    r"""基线指标
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: 基线指标名，仅支持中英文、数字、下划线、短横，只能以中英文、数字开头，最大长度256
+        :type Name: str
+        :param _Value: 指标值
+        :type Value: float
+        :param _UpperDeviation: 上偏差
+        :type UpperDeviation: float
+        :param _LowerDeviation: 下偏差
+        :type LowerDeviation: float
+        """
+        self._Name = None
+        self._Value = None
+        self._UpperDeviation = None
+        self._LowerDeviation = None
+
+    @property
+    def Name(self):
+        r"""基线指标名，仅支持中英文、数字、下划线、短横，只能以中英文、数字开头，最大长度256
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Value(self):
+        r"""指标值
+        :rtype: float
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+    @property
+    def UpperDeviation(self):
+        r"""上偏差
+        :rtype: float
+        """
+        return self._UpperDeviation
+
+    @UpperDeviation.setter
+    def UpperDeviation(self, UpperDeviation):
+        self._UpperDeviation = UpperDeviation
+
+    @property
+    def LowerDeviation(self):
+        r"""下偏差
+        :rtype: float
+        """
+        return self._LowerDeviation
+
+    @LowerDeviation.setter
+    def LowerDeviation(self, LowerDeviation):
+        self._LowerDeviation = LowerDeviation
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Value = params.get("Value")
+        self._UpperDeviation = params.get("UpperDeviation")
+        self._LowerDeviation = params.get("LowerDeviation")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class BuiltInEvaluationDataset(AbstractModel):
+    r"""内置的评测数据集
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: 内置评测集 ID
+        :type Id: str
+        :param _Name: 内置评测集名称
+        :type Name: str
+        :param _Description: 内置评测集简介
+        :type Description: str
+        :param _Samples: 内置评测集样例
+        :type Samples: list of BuiltInEvaluationDatasetItem
+        :param _MetricIntros: 评测指标简介
+        :type MetricIntros: list of MetricIntro
+        """
+        self._Id = None
+        self._Name = None
+        self._Description = None
+        self._Samples = None
+        self._MetricIntros = None
+
+    @property
+    def Id(self):
+        r"""内置评测集 ID
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Name(self):
+        r"""内置评测集名称
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Description(self):
+        r"""内置评测集简介
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def Samples(self):
+        r"""内置评测集样例
+        :rtype: list of BuiltInEvaluationDatasetItem
+        """
+        return self._Samples
+
+    @Samples.setter
+    def Samples(self, Samples):
+        self._Samples = Samples
+
+    @property
+    def MetricIntros(self):
+        r"""评测指标简介
+        :rtype: list of MetricIntro
+        """
+        return self._MetricIntros
+
+    @MetricIntros.setter
+    def MetricIntros(self, MetricIntros):
+        self._MetricIntros = MetricIntros
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._Name = params.get("Name")
+        self._Description = params.get("Description")
+        if params.get("Samples") is not None:
+            self._Samples = []
+            for item in params.get("Samples"):
+                obj = BuiltInEvaluationDatasetItem()
+                obj._deserialize(item)
+                self._Samples.append(obj)
+        if params.get("MetricIntros") is not None:
+            self._MetricIntros = []
+            for item in params.get("MetricIntros"):
+                obj = MetricIntro()
+                obj._deserialize(item)
+                self._MetricIntros.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class BuiltInEvaluationDatasetItem(AbstractModel):
+    r"""内置评测集数据
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Content: 内置数据集原始题目文本
+        :type Content: str
+        :param _GT: 标准答案
+        :type GT: str
+        """
+        self._Content = None
+        self._GT = None
+
+    @property
+    def Content(self):
+        r"""内置数据集原始题目文本
+        :rtype: str
+        """
+        return self._Content
+
+    @Content.setter
+    def Content(self, Content):
+        self._Content = Content
+
+    @property
+    def GT(self):
+        r"""标准答案
+        :rtype: str
+        """
+        return self._GT
+
+    @GT.setter
+    def GT(self, GT):
+        self._GT = GT
+
+
+    def _deserialize(self, params):
+        self._Content = params.get("Content")
+        self._GT = params.get("GT")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class CBSConfig(AbstractModel):
     r"""CBS存储配置
 
@@ -1131,6 +2281,211 @@ class CamTag(AbstractModel):
     def _deserialize(self, params):
         self._Key = params.get("Key")
         self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CapacityProbingConfig(AbstractModel):
+    r"""模型性能评测容量探测模式配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TestMethod: 测试方式，取值为 `BY_DURATION`（按时间）或 `BY_REQUEST_COUNT`（按请求数量）
+        :type TestMethod: str
+        :param _StartConcurrency: 起始并发数
+        :type StartConcurrency: int
+        :param _ConcurrencyIncrement: 递增步长
+        :type ConcurrencyIncrement: int
+        :param _StepDurationInSeconds: 梯度时长（秒），每个梯度持续的时间
+        :type StepDurationInSeconds: int
+        :param _InputTokenNumber: 输入长度（Token 数）
+        :type InputTokenNumber: int
+        :param _OutputTokenNumber: 输出长度（Token 数）
+        :type OutputTokenNumber: int
+        :param _WarmupConfig: 预热配置
+        :type WarmupConfig: :class:`tencentcloud.tione.v20211111.models.WarmupConfig`
+        :param _StoppingCondition: 终止条件
+        :type StoppingCondition: :class:`tencentcloud.tione.v20211111.models.EvaluationStoppingCondition`
+        :param _SendingStrategy: 发送策略，`WAITING` 表示等待 worker 收到响应，`CONTINUOUS` 表示不等待持续发送
+        :type SendingStrategy: str
+        :param _TargetTPM: 目标 TPM，单位为万 TPM，例如 20 表示 200000 TPM
+        :type TargetTPM: float
+        :param _TPMProbeRatios: TPM 探测比例，例如 [0.5, 0.75, 1, 1.2] 表示探测达到 50%、75%、100%、120% 目标 TPM 时的性能表现
+        :type TPMProbeRatios: list of float
+        :param _TargetTPMInSeconds: 达到目标 TPM 后的持续压测时长（秒）
+        :type TargetTPMInSeconds: int
+        """
+        self._TestMethod = None
+        self._StartConcurrency = None
+        self._ConcurrencyIncrement = None
+        self._StepDurationInSeconds = None
+        self._InputTokenNumber = None
+        self._OutputTokenNumber = None
+        self._WarmupConfig = None
+        self._StoppingCondition = None
+        self._SendingStrategy = None
+        self._TargetTPM = None
+        self._TPMProbeRatios = None
+        self._TargetTPMInSeconds = None
+
+    @property
+    def TestMethod(self):
+        r"""测试方式，取值为 `BY_DURATION`（按时间）或 `BY_REQUEST_COUNT`（按请求数量）
+        :rtype: str
+        """
+        return self._TestMethod
+
+    @TestMethod.setter
+    def TestMethod(self, TestMethod):
+        self._TestMethod = TestMethod
+
+    @property
+    def StartConcurrency(self):
+        r"""起始并发数
+        :rtype: int
+        """
+        return self._StartConcurrency
+
+    @StartConcurrency.setter
+    def StartConcurrency(self, StartConcurrency):
+        self._StartConcurrency = StartConcurrency
+
+    @property
+    def ConcurrencyIncrement(self):
+        r"""递增步长
+        :rtype: int
+        """
+        return self._ConcurrencyIncrement
+
+    @ConcurrencyIncrement.setter
+    def ConcurrencyIncrement(self, ConcurrencyIncrement):
+        self._ConcurrencyIncrement = ConcurrencyIncrement
+
+    @property
+    def StepDurationInSeconds(self):
+        r"""梯度时长（秒），每个梯度持续的时间
+        :rtype: int
+        """
+        return self._StepDurationInSeconds
+
+    @StepDurationInSeconds.setter
+    def StepDurationInSeconds(self, StepDurationInSeconds):
+        self._StepDurationInSeconds = StepDurationInSeconds
+
+    @property
+    def InputTokenNumber(self):
+        r"""输入长度（Token 数）
+        :rtype: int
+        """
+        return self._InputTokenNumber
+
+    @InputTokenNumber.setter
+    def InputTokenNumber(self, InputTokenNumber):
+        self._InputTokenNumber = InputTokenNumber
+
+    @property
+    def OutputTokenNumber(self):
+        r"""输出长度（Token 数）
+        :rtype: int
+        """
+        return self._OutputTokenNumber
+
+    @OutputTokenNumber.setter
+    def OutputTokenNumber(self, OutputTokenNumber):
+        self._OutputTokenNumber = OutputTokenNumber
+
+    @property
+    def WarmupConfig(self):
+        r"""预热配置
+        :rtype: :class:`tencentcloud.tione.v20211111.models.WarmupConfig`
+        """
+        return self._WarmupConfig
+
+    @WarmupConfig.setter
+    def WarmupConfig(self, WarmupConfig):
+        self._WarmupConfig = WarmupConfig
+
+    @property
+    def StoppingCondition(self):
+        r"""终止条件
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationStoppingCondition`
+        """
+        return self._StoppingCondition
+
+    @StoppingCondition.setter
+    def StoppingCondition(self, StoppingCondition):
+        self._StoppingCondition = StoppingCondition
+
+    @property
+    def SendingStrategy(self):
+        r"""发送策略，`WAITING` 表示等待 worker 收到响应，`CONTINUOUS` 表示不等待持续发送
+        :rtype: str
+        """
+        return self._SendingStrategy
+
+    @SendingStrategy.setter
+    def SendingStrategy(self, SendingStrategy):
+        self._SendingStrategy = SendingStrategy
+
+    @property
+    def TargetTPM(self):
+        r"""目标 TPM，单位为万 TPM，例如 20 表示 200000 TPM
+        :rtype: float
+        """
+        return self._TargetTPM
+
+    @TargetTPM.setter
+    def TargetTPM(self, TargetTPM):
+        self._TargetTPM = TargetTPM
+
+    @property
+    def TPMProbeRatios(self):
+        r"""TPM 探测比例，例如 [0.5, 0.75, 1, 1.2] 表示探测达到 50%、75%、100%、120% 目标 TPM 时的性能表现
+        :rtype: list of float
+        """
+        return self._TPMProbeRatios
+
+    @TPMProbeRatios.setter
+    def TPMProbeRatios(self, TPMProbeRatios):
+        self._TPMProbeRatios = TPMProbeRatios
+
+    @property
+    def TargetTPMInSeconds(self):
+        r"""达到目标 TPM 后的持续压测时长（秒）
+        :rtype: int
+        """
+        return self._TargetTPMInSeconds
+
+    @TargetTPMInSeconds.setter
+    def TargetTPMInSeconds(self, TargetTPMInSeconds):
+        self._TargetTPMInSeconds = TargetTPMInSeconds
+
+
+    def _deserialize(self, params):
+        self._TestMethod = params.get("TestMethod")
+        self._StartConcurrency = params.get("StartConcurrency")
+        self._ConcurrencyIncrement = params.get("ConcurrencyIncrement")
+        self._StepDurationInSeconds = params.get("StepDurationInSeconds")
+        self._InputTokenNumber = params.get("InputTokenNumber")
+        self._OutputTokenNumber = params.get("OutputTokenNumber")
+        if params.get("WarmupConfig") is not None:
+            self._WarmupConfig = WarmupConfig()
+            self._WarmupConfig._deserialize(params.get("WarmupConfig"))
+        if params.get("StoppingCondition") is not None:
+            self._StoppingCondition = EvaluationStoppingCondition()
+            self._StoppingCondition._deserialize(params.get("StoppingCondition"))
+        self._SendingStrategy = params.get("SendingStrategy")
+        self._TargetTPM = params.get("TargetTPM")
+        self._TPMProbeRatios = params.get("TPMProbeRatios")
+        self._TargetTPMInSeconds = params.get("TargetTPMInSeconds")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -1420,6 +2775,1592 @@ class Choice(AbstractModel):
         
 
 
+class ClsAnonymousInfo(AbstractModel):
+    r"""镜像 CLS AnonymousInfo（日志主题免鉴权配置）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Operations: 操作列表，支持 trackLog 和 realtimeProducer
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Operations: list of str
+        :param _Conditions: 条件列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Conditions: list of ClsConditionInfo
+        """
+        self._Operations = None
+        self._Conditions = None
+
+    @property
+    def Operations(self):
+        r"""操作列表，支持 trackLog 和 realtimeProducer
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._Operations
+
+    @Operations.setter
+    def Operations(self, Operations):
+        self._Operations = Operations
+
+    @property
+    def Conditions(self):
+        r"""条件列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ClsConditionInfo
+        """
+        return self._Conditions
+
+    @Conditions.setter
+    def Conditions(self, Conditions):
+        self._Conditions = Conditions
+
+
+    def _deserialize(self, params):
+        self._Operations = params.get("Operations")
+        if params.get("Conditions") is not None:
+            self._Conditions = []
+            for item in params.get("Conditions"):
+                obj = ClsConditionInfo()
+                obj._deserialize(item)
+                self._Conditions.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ClsColumn(AbstractModel):
+    r"""镜像 CLS Column（统计分析结果列属性）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: 列的名字
+        :type Name: str
+        :param _Type: 列的属性
+        :type Type: str
+        """
+        self._Name = None
+        self._Type = None
+
+    @property
+    def Name(self):
+        r"""列的名字
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Type(self):
+        r"""列的属性
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Type = params.get("Type")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ClsConditionInfo(AbstractModel):
+    r"""镜像 CLS ConditionInfo（免鉴权条件）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Attributes: 条件属性，目前只支持 VpcID
+        :type Attributes: str
+        :param _Rule: 条件规则，1:等于，2:不等于
+        :type Rule: int
+        :param _ConditionValue: 对应条件属性的值
+        :type ConditionValue: str
+        """
+        self._Attributes = None
+        self._Rule = None
+        self._ConditionValue = None
+
+    @property
+    def Attributes(self):
+        r"""条件属性，目前只支持 VpcID
+        :rtype: str
+        """
+        return self._Attributes
+
+    @Attributes.setter
+    def Attributes(self, Attributes):
+        self._Attributes = Attributes
+
+    @property
+    def Rule(self):
+        r"""条件规则，1:等于，2:不等于
+        :rtype: int
+        """
+        return self._Rule
+
+    @Rule.setter
+    def Rule(self, Rule):
+        self._Rule = Rule
+
+    @property
+    def ConditionValue(self):
+        r"""对应条件属性的值
+        :rtype: str
+        """
+        return self._ConditionValue
+
+    @ConditionValue.setter
+    def ConditionValue(self, ConditionValue):
+        self._ConditionValue = ConditionValue
+
+
+    def _deserialize(self, params):
+        self._Attributes = params.get("Attributes")
+        self._Rule = params.get("Rule")
+        self._ConditionValue = params.get("ConditionValue")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ClsFilter(AbstractModel):
+    r"""镜像 CLS Filter
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Key: 需要过滤的字段
+        :type Key: str
+        :param _Values: 需要过滤的值
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Values: list of str
+        """
+        self._Key = None
+        self._Values = None
+
+    @property
+    def Key(self):
+        r"""需要过滤的字段
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def Values(self):
+        r"""需要过滤的值
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._Values
+
+    @Values.setter
+    def Values(self, Values):
+        self._Values = Values
+
+
+    def _deserialize(self, params):
+        self._Key = params.get("Key")
+        self._Values = params.get("Values")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ClsHighLightItem(AbstractModel):
+    r"""镜像 CLS HighLightItem（高亮）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Key: 高亮的日志字段名称
+        :type Key: str
+        :param _Values: 高亮的关键词
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Values: list of str
+        """
+        self._Key = None
+        self._Values = None
+
+    @property
+    def Key(self):
+        r"""高亮的日志字段名称
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def Values(self):
+        r"""高亮的关键词
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._Values
+
+    @Values.setter
+    def Values(self, Values):
+        self._Values = Values
+
+
+    def _deserialize(self, params):
+        self._Key = params.get("Key")
+        self._Values = params.get("Values")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ClsHistogramInfo(AbstractModel):
+    r"""镜像 CLS HistogramInfo
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Count: 统计周期内的日志条数
+        :type Count: int
+        :param _BTime: 按 period 取整后的 unix timestamp，单位毫秒
+        :type BTime: int
+        """
+        self._Count = None
+        self._BTime = None
+
+    @property
+    def Count(self):
+        r"""统计周期内的日志条数
+        :rtype: int
+        """
+        return self._Count
+
+    @Count.setter
+    def Count(self, Count):
+        self._Count = Count
+
+    @property
+    def BTime(self):
+        r"""按 period 取整后的 unix timestamp，单位毫秒
+        :rtype: int
+        """
+        return self._BTime
+
+    @BTime.setter
+    def BTime(self, BTime):
+        self._BTime = BTime
+
+
+    def _deserialize(self, params):
+        self._Count = params.get("Count")
+        self._BTime = params.get("BTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ClsLogInfo(AbstractModel):
+    r"""镜像 CLS LogInfo（一条原始日志）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Time: 日志时间，单位 ms
+        :type Time: int
+        :param _TopicId: 日志主题 ID
+        :type TopicId: str
+        :param _TopicName: 日志主题名称
+        :type TopicName: str
+        :param _Source: 日志来源 IP
+        :type Source: str
+        :param _FileName: 日志文件名称
+        :type FileName: str
+        :param _PkgId: 日志上报请求包的 ID
+        :type PkgId: str
+        :param _PkgLogId: 请求包内日志的 ID
+        :type PkgLogId: str
+        :param _HighLights: 符合检索条件的关键词，用于高亮
+注意：此字段可能返回 null，表示取不到有效值。
+        :type HighLights: list of ClsHighLightItem
+        :param _LogJson: 日志内容的 Json 序列化字符串
+        :type LogJson: str
+        :param _HostName: 日志来源主机名称
+        :type HostName: str
+        :param _RawLog: 原始日志（仅在日志创建索引异常时有值）
+        :type RawLog: str
+        :param _IndexStatus: 日志创建索引异常原因（仅在日志创建索引异常时有值）
+        :type IndexStatus: str
+        """
+        self._Time = None
+        self._TopicId = None
+        self._TopicName = None
+        self._Source = None
+        self._FileName = None
+        self._PkgId = None
+        self._PkgLogId = None
+        self._HighLights = None
+        self._LogJson = None
+        self._HostName = None
+        self._RawLog = None
+        self._IndexStatus = None
+
+    @property
+    def Time(self):
+        r"""日志时间，单位 ms
+        :rtype: int
+        """
+        return self._Time
+
+    @Time.setter
+    def Time(self, Time):
+        self._Time = Time
+
+    @property
+    def TopicId(self):
+        r"""日志主题 ID
+        :rtype: str
+        """
+        return self._TopicId
+
+    @TopicId.setter
+    def TopicId(self, TopicId):
+        self._TopicId = TopicId
+
+    @property
+    def TopicName(self):
+        r"""日志主题名称
+        :rtype: str
+        """
+        return self._TopicName
+
+    @TopicName.setter
+    def TopicName(self, TopicName):
+        self._TopicName = TopicName
+
+    @property
+    def Source(self):
+        r"""日志来源 IP
+        :rtype: str
+        """
+        return self._Source
+
+    @Source.setter
+    def Source(self, Source):
+        self._Source = Source
+
+    @property
+    def FileName(self):
+        r"""日志文件名称
+        :rtype: str
+        """
+        return self._FileName
+
+    @FileName.setter
+    def FileName(self, FileName):
+        self._FileName = FileName
+
+    @property
+    def PkgId(self):
+        r"""日志上报请求包的 ID
+        :rtype: str
+        """
+        return self._PkgId
+
+    @PkgId.setter
+    def PkgId(self, PkgId):
+        self._PkgId = PkgId
+
+    @property
+    def PkgLogId(self):
+        r"""请求包内日志的 ID
+        :rtype: str
+        """
+        return self._PkgLogId
+
+    @PkgLogId.setter
+    def PkgLogId(self, PkgLogId):
+        self._PkgLogId = PkgLogId
+
+    @property
+    def HighLights(self):
+        r"""符合检索条件的关键词，用于高亮
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ClsHighLightItem
+        """
+        return self._HighLights
+
+    @HighLights.setter
+    def HighLights(self, HighLights):
+        self._HighLights = HighLights
+
+    @property
+    def LogJson(self):
+        r"""日志内容的 Json 序列化字符串
+        :rtype: str
+        """
+        return self._LogJson
+
+    @LogJson.setter
+    def LogJson(self, LogJson):
+        self._LogJson = LogJson
+
+    @property
+    def HostName(self):
+        r"""日志来源主机名称
+        :rtype: str
+        """
+        return self._HostName
+
+    @HostName.setter
+    def HostName(self, HostName):
+        self._HostName = HostName
+
+    @property
+    def RawLog(self):
+        r"""原始日志（仅在日志创建索引异常时有值）
+        :rtype: str
+        """
+        return self._RawLog
+
+    @RawLog.setter
+    def RawLog(self, RawLog):
+        self._RawLog = RawLog
+
+    @property
+    def IndexStatus(self):
+        r"""日志创建索引异常原因（仅在日志创建索引异常时有值）
+        :rtype: str
+        """
+        return self._IndexStatus
+
+    @IndexStatus.setter
+    def IndexStatus(self, IndexStatus):
+        self._IndexStatus = IndexStatus
+
+
+    def _deserialize(self, params):
+        self._Time = params.get("Time")
+        self._TopicId = params.get("TopicId")
+        self._TopicName = params.get("TopicName")
+        self._Source = params.get("Source")
+        self._FileName = params.get("FileName")
+        self._PkgId = params.get("PkgId")
+        self._PkgLogId = params.get("PkgLogId")
+        if params.get("HighLights") is not None:
+            self._HighLights = []
+            for item in params.get("HighLights"):
+                obj = ClsHighLightItem()
+                obj._deserialize(item)
+                self._HighLights.append(obj)
+        self._LogJson = params.get("LogJson")
+        self._HostName = params.get("HostName")
+        self._RawLog = params.get("RawLog")
+        self._IndexStatus = params.get("IndexStatus")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ClsLogItem(AbstractModel):
+    r"""镜像 CLS LogItem（分析结果 KV）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Key: 日志 Key
+        :type Key: str
+        :param _Value: 日志 Value
+        :type Value: str
+        """
+        self._Key = None
+        self._Value = None
+
+    @property
+    def Key(self):
+        r"""日志 Key
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def Value(self):
+        r"""日志 Value
+        :rtype: str
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+
+    def _deserialize(self, params):
+        self._Key = params.get("Key")
+        self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ClsLogItems(AbstractModel):
+    r"""镜像 CLS LogItems
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: 分析结果返回的 KV 数据对
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Data: list of ClsLogItem
+        """
+        self._Data = None
+
+    @property
+    def Data(self):
+        r"""分析结果返回的 KV 数据对
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ClsLogItem
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = []
+            for item in params.get("Data"):
+                obj = ClsLogItem()
+                obj._deserialize(item)
+                self._Data.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ClsLogsetInfo(AbstractModel):
+    r"""镜像 CLS LogsetInfo（日志集）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _LogsetId: 日志集 ID
+        :type LogsetId: str
+        :param _LogsetName: 日志集名称
+        :type LogsetName: str
+        :param _CreateTime: 创建时间，格式 YYYY-MM-DD HH:MM:SS
+        :type CreateTime: str
+        :param _AssumerUin: 非空则表示创建该日志集的服务方 Uin
+        :type AssumerUin: int
+        :param _AssumerName: 云产品标识
+        :type AssumerName: str
+        :param _Tags: 日志集绑定的标签
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Tags: list of ClsTag
+        :param _TopicCount: 日志集下日志主题的数目
+        :type TopicCount: int
+        :param _RoleName: 非空则表示创建该日志集的服务方角色
+        :type RoleName: str
+        :param _MetricTopicCount: 日志集下指标主题的数目
+        :type MetricTopicCount: int
+        """
+        self._LogsetId = None
+        self._LogsetName = None
+        self._CreateTime = None
+        self._AssumerUin = None
+        self._AssumerName = None
+        self._Tags = None
+        self._TopicCount = None
+        self._RoleName = None
+        self._MetricTopicCount = None
+
+    @property
+    def LogsetId(self):
+        r"""日志集 ID
+        :rtype: str
+        """
+        return self._LogsetId
+
+    @LogsetId.setter
+    def LogsetId(self, LogsetId):
+        self._LogsetId = LogsetId
+
+    @property
+    def LogsetName(self):
+        r"""日志集名称
+        :rtype: str
+        """
+        return self._LogsetName
+
+    @LogsetName.setter
+    def LogsetName(self, LogsetName):
+        self._LogsetName = LogsetName
+
+    @property
+    def CreateTime(self):
+        r"""创建时间，格式 YYYY-MM-DD HH:MM:SS
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def AssumerUin(self):
+        r"""非空则表示创建该日志集的服务方 Uin
+        :rtype: int
+        """
+        return self._AssumerUin
+
+    @AssumerUin.setter
+    def AssumerUin(self, AssumerUin):
+        self._AssumerUin = AssumerUin
+
+    @property
+    def AssumerName(self):
+        r"""云产品标识
+        :rtype: str
+        """
+        return self._AssumerName
+
+    @AssumerName.setter
+    def AssumerName(self, AssumerName):
+        self._AssumerName = AssumerName
+
+    @property
+    def Tags(self):
+        r"""日志集绑定的标签
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ClsTag
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+    @property
+    def TopicCount(self):
+        r"""日志集下日志主题的数目
+        :rtype: int
+        """
+        return self._TopicCount
+
+    @TopicCount.setter
+    def TopicCount(self, TopicCount):
+        self._TopicCount = TopicCount
+
+    @property
+    def RoleName(self):
+        r"""非空则表示创建该日志集的服务方角色
+        :rtype: str
+        """
+        return self._RoleName
+
+    @RoleName.setter
+    def RoleName(self, RoleName):
+        self._RoleName = RoleName
+
+    @property
+    def MetricTopicCount(self):
+        r"""日志集下指标主题的数目
+        :rtype: int
+        """
+        return self._MetricTopicCount
+
+    @MetricTopicCount.setter
+    def MetricTopicCount(self, MetricTopicCount):
+        self._MetricTopicCount = MetricTopicCount
+
+
+    def _deserialize(self, params):
+        self._LogsetId = params.get("LogsetId")
+        self._LogsetName = params.get("LogsetName")
+        self._CreateTime = params.get("CreateTime")
+        self._AssumerUin = params.get("AssumerUin")
+        self._AssumerName = params.get("AssumerName")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = ClsTag()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        self._TopicCount = params.get("TopicCount")
+        self._RoleName = params.get("RoleName")
+        self._MetricTopicCount = params.get("MetricTopicCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ClsMultiTopicSearchInformation(AbstractModel):
+    r"""镜像 CLS MultiTopicSearchInformation
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TopicId: 要检索分析的日志主题 ID
+        :type TopicId: str
+        :param _Context: 透传上次接口返回的 Context 值
+        :type Context: str
+        """
+        self._TopicId = None
+        self._Context = None
+
+    @property
+    def TopicId(self):
+        r"""要检索分析的日志主题 ID
+        :rtype: str
+        """
+        return self._TopicId
+
+    @TopicId.setter
+    def TopicId(self, TopicId):
+        self._TopicId = TopicId
+
+    @property
+    def Context(self):
+        r"""透传上次接口返回的 Context 值
+        :rtype: str
+        """
+        return self._Context
+
+    @Context.setter
+    def Context(self, Context):
+        self._Context = Context
+
+
+    def _deserialize(self, params):
+        self._TopicId = params.get("TopicId")
+        self._Context = params.get("Context")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ClsSearchLogErrors(AbstractModel):
+    r"""镜像 CLS SearchLogErrors
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TopicId: 日志主题 ID
+        :type TopicId: str
+        :param _ErrorMsg: 错误信息
+        :type ErrorMsg: str
+        :param _ErrorCodeStr: 错误码
+        :type ErrorCodeStr: str
+        """
+        self._TopicId = None
+        self._ErrorMsg = None
+        self._ErrorCodeStr = None
+
+    @property
+    def TopicId(self):
+        r"""日志主题 ID
+        :rtype: str
+        """
+        return self._TopicId
+
+    @TopicId.setter
+    def TopicId(self, TopicId):
+        self._TopicId = TopicId
+
+    @property
+    def ErrorMsg(self):
+        r"""错误信息
+        :rtype: str
+        """
+        return self._ErrorMsg
+
+    @ErrorMsg.setter
+    def ErrorMsg(self, ErrorMsg):
+        self._ErrorMsg = ErrorMsg
+
+    @property
+    def ErrorCodeStr(self):
+        r"""错误码
+        :rtype: str
+        """
+        return self._ErrorCodeStr
+
+    @ErrorCodeStr.setter
+    def ErrorCodeStr(self, ErrorCodeStr):
+        self._ErrorCodeStr = ErrorCodeStr
+
+
+    def _deserialize(self, params):
+        self._TopicId = params.get("TopicId")
+        self._ErrorMsg = params.get("ErrorMsg")
+        self._ErrorCodeStr = params.get("ErrorCodeStr")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ClsSearchLogInfos(AbstractModel):
+    r"""镜像 CLS SearchLogInfos
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TopicId: 日志主题 ID
+        :type TopicId: str
+        :param _Period: 日志存储生命周期
+        :type Period: int
+        :param _Context: 透传本次接口返回的 Context 值
+        :type Context: str
+        """
+        self._TopicId = None
+        self._Period = None
+        self._Context = None
+
+    @property
+    def TopicId(self):
+        r"""日志主题 ID
+        :rtype: str
+        """
+        return self._TopicId
+
+    @TopicId.setter
+    def TopicId(self, TopicId):
+        self._TopicId = TopicId
+
+    @property
+    def Period(self):
+        r"""日志存储生命周期
+        :rtype: int
+        """
+        return self._Period
+
+    @Period.setter
+    def Period(self, Period):
+        self._Period = Period
+
+    @property
+    def Context(self):
+        r"""透传本次接口返回的 Context 值
+        :rtype: str
+        """
+        return self._Context
+
+    @Context.setter
+    def Context(self, Context):
+        self._Context = Context
+
+
+    def _deserialize(self, params):
+        self._TopicId = params.get("TopicId")
+        self._Period = params.get("Period")
+        self._Context = params.get("Context")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ClsSearchLogTopics(AbstractModel):
+    r"""镜像 CLS SearchLogTopics（多日志主题检索信息）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Errors: 多日志主题检索对应的错误信息
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Errors: list of ClsSearchLogErrors
+        :param _Infos: 多日志主题检索各日志主题信息
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Infos: list of ClsSearchLogInfos
+        """
+        self._Errors = None
+        self._Infos = None
+
+    @property
+    def Errors(self):
+        r"""多日志主题检索对应的错误信息
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ClsSearchLogErrors
+        """
+        return self._Errors
+
+    @Errors.setter
+    def Errors(self, Errors):
+        self._Errors = Errors
+
+    @property
+    def Infos(self):
+        r"""多日志主题检索各日志主题信息
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ClsSearchLogInfos
+        """
+        return self._Infos
+
+    @Infos.setter
+    def Infos(self, Infos):
+        self._Infos = Infos
+
+
+    def _deserialize(self, params):
+        if params.get("Errors") is not None:
+            self._Errors = []
+            for item in params.get("Errors"):
+                obj = ClsSearchLogErrors()
+                obj._deserialize(item)
+                self._Errors.append(obj)
+        if params.get("Infos") is not None:
+            self._Infos = []
+            for item in params.get("Infos"):
+                obj = ClsSearchLogInfos()
+                obj._deserialize(item)
+                self._Infos.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ClsTag(AbstractModel):
+    r"""镜像 CLS Tag
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Key: 标签键
+        :type Key: str
+        :param _Value: 标签值
+        :type Value: str
+        """
+        self._Key = None
+        self._Value = None
+
+    @property
+    def Key(self):
+        r"""标签键
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def Value(self):
+        r"""标签值
+        :rtype: str
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+
+    def _deserialize(self, params):
+        self._Key = params.get("Key")
+        self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ClsTopicExtendInfo(AbstractModel):
+    r"""镜像 CLS TopicExtendInfo（日志主题扩展信息）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AnonymousAccess: 日志主题免鉴权配置信息
+        :type AnonymousAccess: :class:`tencentcloud.tione.v20211111.models.ClsAnonymousInfo`
+        """
+        self._AnonymousAccess = None
+
+    @property
+    def AnonymousAccess(self):
+        r"""日志主题免鉴权配置信息
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ClsAnonymousInfo`
+        """
+        return self._AnonymousAccess
+
+    @AnonymousAccess.setter
+    def AnonymousAccess(self, AnonymousAccess):
+        self._AnonymousAccess = AnonymousAccess
+
+
+    def _deserialize(self, params):
+        if params.get("AnonymousAccess") is not None:
+            self._AnonymousAccess = ClsAnonymousInfo()
+            self._AnonymousAccess._deserialize(params.get("AnonymousAccess"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ClsTopicInfo(AbstractModel):
+    r"""镜像 CLS TopicInfo（日志/指标主题）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _LogsetId: 日志集 ID
+        :type LogsetId: str
+        :param _TopicId: 主题 ID
+        :type TopicId: str
+        :param _TopicName: 主题名称
+        :type TopicName: str
+        :param _PartitionCount: 主题分区个数
+        :type PartitionCount: int
+        :param _Index: 主题是否开启索引
+        :type Index: bool
+        :param _AssumerUin: 非空则表示创建该日志主题的服务方 Uin
+        :type AssumerUin: int
+        :param _AssumerName: 云产品标识
+        :type AssumerName: str
+        :param _CreateTime: 创建时间，格式 yyyy-MM-dd HH:mm:ss
+        :type CreateTime: str
+        :param _Status: 主题是否开启采集
+        :type Status: bool
+        :param _Tags: 主题绑定的标签信息
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Tags: list of ClsTag
+        :param _RoleName: 非空则表示创建该日志主题的服务方使用的角色
+        :type RoleName: str
+        :param _AutoSplit: 该主题是否开启自动分裂
+        :type AutoSplit: bool
+        :param _MaxSplitPartitions: 开启自动分裂时允许的最大分区数
+        :type MaxSplitPartitions: int
+        :param _StorageType: 主题的存储类型，hot/cold
+        :type StorageType: str
+        :param _Period: 生命周期，单位天
+        :type Period: int
+        :param _SubAssumerName: 云产品二级标识
+        :type SubAssumerName: str
+        :param _Describes: 主题描述
+        :type Describes: str
+        :param _HotPeriod: 日志沉降标准存储生命周期，0 为未开启
+        :type HotPeriod: int
+        :param _KeyId: kms-cls 服务秘钥 id
+        :type KeyId: str
+        :param _BizType: 主题类型，0:日志主题，1:指标主题
+        :type BizType: int
+        :param _IsWebTracking: 免鉴权开关
+        :type IsWebTracking: bool
+        :param _Extends: 日志主题扩展信息
+        :type Extends: :class:`tencentcloud.tione.v20211111.models.ClsTopicExtendInfo`
+        :param _TopicAsyncTaskID: 异步迁移任务 ID
+        :type TopicAsyncTaskID: str
+        :param _MigrationStatus: 异步迁移状态
+        :type MigrationStatus: int
+        :param _EffectiveDate: 异步迁移完成后预计生效日期
+        :type EffectiveDate: str
+        :param _IsSourceFrom: 是否开启记录公网来源 ip 和服务端接收时间
+        :type IsSourceFrom: bool
+        :param _BillingMode: 当前计费模式
+        :type BillingMode: int
+        :param _NewBillingMode: 异步任务成功后的新计费模式
+        :type NewBillingMode: int
+        """
+        self._LogsetId = None
+        self._TopicId = None
+        self._TopicName = None
+        self._PartitionCount = None
+        self._Index = None
+        self._AssumerUin = None
+        self._AssumerName = None
+        self._CreateTime = None
+        self._Status = None
+        self._Tags = None
+        self._RoleName = None
+        self._AutoSplit = None
+        self._MaxSplitPartitions = None
+        self._StorageType = None
+        self._Period = None
+        self._SubAssumerName = None
+        self._Describes = None
+        self._HotPeriod = None
+        self._KeyId = None
+        self._BizType = None
+        self._IsWebTracking = None
+        self._Extends = None
+        self._TopicAsyncTaskID = None
+        self._MigrationStatus = None
+        self._EffectiveDate = None
+        self._IsSourceFrom = None
+        self._BillingMode = None
+        self._NewBillingMode = None
+
+    @property
+    def LogsetId(self):
+        r"""日志集 ID
+        :rtype: str
+        """
+        return self._LogsetId
+
+    @LogsetId.setter
+    def LogsetId(self, LogsetId):
+        self._LogsetId = LogsetId
+
+    @property
+    def TopicId(self):
+        r"""主题 ID
+        :rtype: str
+        """
+        return self._TopicId
+
+    @TopicId.setter
+    def TopicId(self, TopicId):
+        self._TopicId = TopicId
+
+    @property
+    def TopicName(self):
+        r"""主题名称
+        :rtype: str
+        """
+        return self._TopicName
+
+    @TopicName.setter
+    def TopicName(self, TopicName):
+        self._TopicName = TopicName
+
+    @property
+    def PartitionCount(self):
+        r"""主题分区个数
+        :rtype: int
+        """
+        return self._PartitionCount
+
+    @PartitionCount.setter
+    def PartitionCount(self, PartitionCount):
+        self._PartitionCount = PartitionCount
+
+    @property
+    def Index(self):
+        r"""主题是否开启索引
+        :rtype: bool
+        """
+        return self._Index
+
+    @Index.setter
+    def Index(self, Index):
+        self._Index = Index
+
+    @property
+    def AssumerUin(self):
+        r"""非空则表示创建该日志主题的服务方 Uin
+        :rtype: int
+        """
+        return self._AssumerUin
+
+    @AssumerUin.setter
+    def AssumerUin(self, AssumerUin):
+        self._AssumerUin = AssumerUin
+
+    @property
+    def AssumerName(self):
+        r"""云产品标识
+        :rtype: str
+        """
+        return self._AssumerName
+
+    @AssumerName.setter
+    def AssumerName(self, AssumerName):
+        self._AssumerName = AssumerName
+
+    @property
+    def CreateTime(self):
+        r"""创建时间，格式 yyyy-MM-dd HH:mm:ss
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def Status(self):
+        r"""主题是否开启采集
+        :rtype: bool
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Tags(self):
+        r"""主题绑定的标签信息
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ClsTag
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+    @property
+    def RoleName(self):
+        r"""非空则表示创建该日志主题的服务方使用的角色
+        :rtype: str
+        """
+        return self._RoleName
+
+    @RoleName.setter
+    def RoleName(self, RoleName):
+        self._RoleName = RoleName
+
+    @property
+    def AutoSplit(self):
+        r"""该主题是否开启自动分裂
+        :rtype: bool
+        """
+        return self._AutoSplit
+
+    @AutoSplit.setter
+    def AutoSplit(self, AutoSplit):
+        self._AutoSplit = AutoSplit
+
+    @property
+    def MaxSplitPartitions(self):
+        r"""开启自动分裂时允许的最大分区数
+        :rtype: int
+        """
+        return self._MaxSplitPartitions
+
+    @MaxSplitPartitions.setter
+    def MaxSplitPartitions(self, MaxSplitPartitions):
+        self._MaxSplitPartitions = MaxSplitPartitions
+
+    @property
+    def StorageType(self):
+        r"""主题的存储类型，hot/cold
+        :rtype: str
+        """
+        return self._StorageType
+
+    @StorageType.setter
+    def StorageType(self, StorageType):
+        self._StorageType = StorageType
+
+    @property
+    def Period(self):
+        r"""生命周期，单位天
+        :rtype: int
+        """
+        return self._Period
+
+    @Period.setter
+    def Period(self, Period):
+        self._Period = Period
+
+    @property
+    def SubAssumerName(self):
+        r"""云产品二级标识
+        :rtype: str
+        """
+        return self._SubAssumerName
+
+    @SubAssumerName.setter
+    def SubAssumerName(self, SubAssumerName):
+        self._SubAssumerName = SubAssumerName
+
+    @property
+    def Describes(self):
+        r"""主题描述
+        :rtype: str
+        """
+        return self._Describes
+
+    @Describes.setter
+    def Describes(self, Describes):
+        self._Describes = Describes
+
+    @property
+    def HotPeriod(self):
+        r"""日志沉降标准存储生命周期，0 为未开启
+        :rtype: int
+        """
+        return self._HotPeriod
+
+    @HotPeriod.setter
+    def HotPeriod(self, HotPeriod):
+        self._HotPeriod = HotPeriod
+
+    @property
+    def KeyId(self):
+        r"""kms-cls 服务秘钥 id
+        :rtype: str
+        """
+        return self._KeyId
+
+    @KeyId.setter
+    def KeyId(self, KeyId):
+        self._KeyId = KeyId
+
+    @property
+    def BizType(self):
+        r"""主题类型，0:日志主题，1:指标主题
+        :rtype: int
+        """
+        return self._BizType
+
+    @BizType.setter
+    def BizType(self, BizType):
+        self._BizType = BizType
+
+    @property
+    def IsWebTracking(self):
+        r"""免鉴权开关
+        :rtype: bool
+        """
+        return self._IsWebTracking
+
+    @IsWebTracking.setter
+    def IsWebTracking(self, IsWebTracking):
+        self._IsWebTracking = IsWebTracking
+
+    @property
+    def Extends(self):
+        r"""日志主题扩展信息
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ClsTopicExtendInfo`
+        """
+        return self._Extends
+
+    @Extends.setter
+    def Extends(self, Extends):
+        self._Extends = Extends
+
+    @property
+    def TopicAsyncTaskID(self):
+        r"""异步迁移任务 ID
+        :rtype: str
+        """
+        return self._TopicAsyncTaskID
+
+    @TopicAsyncTaskID.setter
+    def TopicAsyncTaskID(self, TopicAsyncTaskID):
+        self._TopicAsyncTaskID = TopicAsyncTaskID
+
+    @property
+    def MigrationStatus(self):
+        r"""异步迁移状态
+        :rtype: int
+        """
+        return self._MigrationStatus
+
+    @MigrationStatus.setter
+    def MigrationStatus(self, MigrationStatus):
+        self._MigrationStatus = MigrationStatus
+
+    @property
+    def EffectiveDate(self):
+        r"""异步迁移完成后预计生效日期
+        :rtype: str
+        """
+        return self._EffectiveDate
+
+    @EffectiveDate.setter
+    def EffectiveDate(self, EffectiveDate):
+        self._EffectiveDate = EffectiveDate
+
+    @property
+    def IsSourceFrom(self):
+        r"""是否开启记录公网来源 ip 和服务端接收时间
+        :rtype: bool
+        """
+        return self._IsSourceFrom
+
+    @IsSourceFrom.setter
+    def IsSourceFrom(self, IsSourceFrom):
+        self._IsSourceFrom = IsSourceFrom
+
+    @property
+    def BillingMode(self):
+        r"""当前计费模式
+        :rtype: int
+        """
+        return self._BillingMode
+
+    @BillingMode.setter
+    def BillingMode(self, BillingMode):
+        self._BillingMode = BillingMode
+
+    @property
+    def NewBillingMode(self):
+        r"""异步任务成功后的新计费模式
+        :rtype: int
+        """
+        return self._NewBillingMode
+
+    @NewBillingMode.setter
+    def NewBillingMode(self, NewBillingMode):
+        self._NewBillingMode = NewBillingMode
+
+
+    def _deserialize(self, params):
+        self._LogsetId = params.get("LogsetId")
+        self._TopicId = params.get("TopicId")
+        self._TopicName = params.get("TopicName")
+        self._PartitionCount = params.get("PartitionCount")
+        self._Index = params.get("Index")
+        self._AssumerUin = params.get("AssumerUin")
+        self._AssumerName = params.get("AssumerName")
+        self._CreateTime = params.get("CreateTime")
+        self._Status = params.get("Status")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = ClsTag()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        self._RoleName = params.get("RoleName")
+        self._AutoSplit = params.get("AutoSplit")
+        self._MaxSplitPartitions = params.get("MaxSplitPartitions")
+        self._StorageType = params.get("StorageType")
+        self._Period = params.get("Period")
+        self._SubAssumerName = params.get("SubAssumerName")
+        self._Describes = params.get("Describes")
+        self._HotPeriod = params.get("HotPeriod")
+        self._KeyId = params.get("KeyId")
+        self._BizType = params.get("BizType")
+        self._IsWebTracking = params.get("IsWebTracking")
+        if params.get("Extends") is not None:
+            self._Extends = ClsTopicExtendInfo()
+            self._Extends._deserialize(params.get("Extends"))
+        self._TopicAsyncTaskID = params.get("TopicAsyncTaskID")
+        self._MigrationStatus = params.get("MigrationStatus")
+        self._EffectiveDate = params.get("EffectiveDate")
+        self._IsSourceFrom = params.get("IsSourceFrom")
+        self._BillingMode = params.get("BillingMode")
+        self._NewBillingMode = params.get("NewBillingMode")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class CodeRepoConfig(AbstractModel):
     r"""代码仓库配置
 
@@ -1461,6 +4402,1549 @@ class CodeRepoConfig(AbstractModel):
     def _deserialize(self, params):
         self._Id = params.get("Id")
         self._TargetPath = params.get("TargetPath")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ComparisonCurrentTaskSelection(AbstractModel):
+    r"""指定某个分组使用哪个执行记录作为当前对比对象
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Model: 模型身份
+        :type Model: :class:`tencentcloud.tione.v20211111.models.ComparisonModelIdentity`
+        :param _Category: 评测类别，QUALITY 为效果评测、EFFICIENCY 为性能评测
+        :type Category: str
+        :param _EvaluationTemplateId: 评测模板ID，与模型身份、评测类别共同定位一个对比分组
+        :type EvaluationTemplateId: str
+        :param _TaskId: 该分组使用的执行记录ID；必须落在该分组的候选执行记录里，否则报参数错误
+        :type TaskId: str
+        :param _ModelIndex: 必须使用 Context 为当前 TaskId 返回的值，从 0 开始
+        :type ModelIndex: int
+        """
+        self._Model = None
+        self._Category = None
+        self._EvaluationTemplateId = None
+        self._TaskId = None
+        self._ModelIndex = None
+
+    @property
+    def Model(self):
+        r"""模型身份
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ComparisonModelIdentity`
+        """
+        return self._Model
+
+    @Model.setter
+    def Model(self, Model):
+        self._Model = Model
+
+    @property
+    def Category(self):
+        r"""评测类别，QUALITY 为效果评测、EFFICIENCY 为性能评测
+        :rtype: str
+        """
+        return self._Category
+
+    @Category.setter
+    def Category(self, Category):
+        self._Category = Category
+
+    @property
+    def EvaluationTemplateId(self):
+        r"""评测模板ID，与模型身份、评测类别共同定位一个对比分组
+        :rtype: str
+        """
+        return self._EvaluationTemplateId
+
+    @EvaluationTemplateId.setter
+    def EvaluationTemplateId(self, EvaluationTemplateId):
+        self._EvaluationTemplateId = EvaluationTemplateId
+
+    @property
+    def TaskId(self):
+        r"""该分组使用的执行记录ID；必须落在该分组的候选执行记录里，否则报参数错误
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def ModelIndex(self):
+        r"""必须使用 Context 为当前 TaskId 返回的值，从 0 开始
+        :rtype: int
+        """
+        return self._ModelIndex
+
+    @ModelIndex.setter
+    def ModelIndex(self, ModelIndex):
+        self._ModelIndex = ModelIndex
+
+
+    def _deserialize(self, params):
+        if params.get("Model") is not None:
+            self._Model = ComparisonModelIdentity()
+            self._Model._deserialize(params.get("Model"))
+        self._Category = params.get("Category")
+        self._EvaluationTemplateId = params.get("EvaluationTemplateId")
+        self._TaskId = params.get("TaskId")
+        self._ModelIndex = params.get("ModelIndex")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ComparisonEvaluationSetKey(AbstractModel):
+    r"""对比中定位评测项的键；效果评测为类别加评测项ID，性能评测额外包含压测配置名称
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Category: 评测类别，QUALITY 为效果评测、EFFICIENCY 为性能评测
+        :type Category: str
+        :param _EvaluationSetId: 评测项ID
+        :type EvaluationSetId: str
+        :param _EvaluationSetName: 评测项名称，仅用于展示 同一评测项在不同历史基线中保存了不同名称时，取更新时间最新的基线中的名称
+        :type EvaluationSetName: str
+        :param _ConfigName: 压测配置名称，用于区分同一评测集下的不同压测配置 性能评测填写；效果评测恒为空。历史数据没有配置名称时为空，按空配置参与比较
+        :type ConfigName: str
+        """
+        self._Category = None
+        self._EvaluationSetId = None
+        self._EvaluationSetName = None
+        self._ConfigName = None
+
+    @property
+    def Category(self):
+        r"""评测类别，QUALITY 为效果评测、EFFICIENCY 为性能评测
+        :rtype: str
+        """
+        return self._Category
+
+    @Category.setter
+    def Category(self, Category):
+        self._Category = Category
+
+    @property
+    def EvaluationSetId(self):
+        r"""评测项ID
+        :rtype: str
+        """
+        return self._EvaluationSetId
+
+    @EvaluationSetId.setter
+    def EvaluationSetId(self, EvaluationSetId):
+        self._EvaluationSetId = EvaluationSetId
+
+    @property
+    def EvaluationSetName(self):
+        r"""评测项名称，仅用于展示 同一评测项在不同历史基线中保存了不同名称时，取更新时间最新的基线中的名称
+        :rtype: str
+        """
+        return self._EvaluationSetName
+
+    @EvaluationSetName.setter
+    def EvaluationSetName(self, EvaluationSetName):
+        self._EvaluationSetName = EvaluationSetName
+
+    @property
+    def ConfigName(self):
+        r"""压测配置名称，用于区分同一评测集下的不同压测配置 性能评测填写；效果评测恒为空。历史数据没有配置名称时为空，按空配置参与比较
+        :rtype: str
+        """
+        return self._ConfigName
+
+    @ConfigName.setter
+    def ConfigName(self, ConfigName):
+        self._ConfigName = ConfigName
+
+
+    def _deserialize(self, params):
+        self._Category = params.get("Category")
+        self._EvaluationSetId = params.get("EvaluationSetId")
+        self._EvaluationSetName = params.get("EvaluationSetName")
+        self._ConfigName = params.get("ConfigName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ComparisonEvaluationSetOption(AbstractModel):
+    r"""任务报告对比的评测项选项，含是否为共同评测项及其指标选项
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Key: 效果评测的键为 Category 加评测项ID，性能评测额外包含压测配置名称
+        :type Key: :class:`tencentcloud.tione.v20211111.models.ComparisonEvaluationSetKey`
+        :param _MetricOptions: 该评测项下的可选指标
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MetricOptions: list of ComparisonMetricOption
+        :param _IsCommon: 是否为共同评测集：该评测类型下全部已选模型的 CurrentTask 都存在这个评测集键 交集按评测类型分别计算，不跨类型求交，否则混选效果和性能基线时必然为空
+        :type IsCommon: bool
+        :param _DefaultSelected: 每个评测类型默认选中该类型下第一个共同评测集 该类型没有共同评测集时不设默认项，由前端手工选择非共同项查看已有数据
+        :type DefaultSelected: bool
+        """
+        self._Key = None
+        self._MetricOptions = None
+        self._IsCommon = None
+        self._DefaultSelected = None
+
+    @property
+    def Key(self):
+        r"""效果评测的键为 Category 加评测项ID，性能评测额外包含压测配置名称
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ComparisonEvaluationSetKey`
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def MetricOptions(self):
+        r"""该评测项下的可选指标
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ComparisonMetricOption
+        """
+        return self._MetricOptions
+
+    @MetricOptions.setter
+    def MetricOptions(self, MetricOptions):
+        self._MetricOptions = MetricOptions
+
+    @property
+    def IsCommon(self):
+        r"""是否为共同评测集：该评测类型下全部已选模型的 CurrentTask 都存在这个评测集键 交集按评测类型分别计算，不跨类型求交，否则混选效果和性能基线时必然为空
+        :rtype: bool
+        """
+        return self._IsCommon
+
+    @IsCommon.setter
+    def IsCommon(self, IsCommon):
+        self._IsCommon = IsCommon
+
+    @property
+    def DefaultSelected(self):
+        r"""每个评测类型默认选中该类型下第一个共同评测集 该类型没有共同评测集时不设默认项，由前端手工选择非共同项查看已有数据
+        :rtype: bool
+        """
+        return self._DefaultSelected
+
+    @DefaultSelected.setter
+    def DefaultSelected(self, DefaultSelected):
+        self._DefaultSelected = DefaultSelected
+
+
+    def _deserialize(self, params):
+        if params.get("Key") is not None:
+            self._Key = ComparisonEvaluationSetKey()
+            self._Key._deserialize(params.get("Key"))
+        if params.get("MetricOptions") is not None:
+            self._MetricOptions = []
+            for item in params.get("MetricOptions"):
+                obj = ComparisonMetricOption()
+                obj._deserialize(item)
+                self._MetricOptions.append(obj)
+        self._IsCommon = params.get("IsCommon")
+        self._DefaultSelected = params.get("DefaultSelected")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ComparisonEvaluationSetResult(AbstractModel):
+    r"""单个评测项下的对比指标结果
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EvaluationSet: 该组指标所属的评测项
+        :type EvaluationSet: :class:`tencentcloud.tione.v20211111.models.ComparisonEvaluationSetKey`
+        :param _Metrics: 该评测项下的指标取值
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Metrics: list of ComparisonMetricResult
+        """
+        self._EvaluationSet = None
+        self._Metrics = None
+
+    @property
+    def EvaluationSet(self):
+        r"""该组指标所属的评测项
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ComparisonEvaluationSetKey`
+        """
+        return self._EvaluationSet
+
+    @EvaluationSet.setter
+    def EvaluationSet(self, EvaluationSet):
+        self._EvaluationSet = EvaluationSet
+
+    @property
+    def Metrics(self):
+        r"""该评测项下的指标取值
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ComparisonMetricResult
+        """
+        return self._Metrics
+
+    @Metrics.setter
+    def Metrics(self, Metrics):
+        self._Metrics = Metrics
+
+
+    def _deserialize(self, params):
+        if params.get("EvaluationSet") is not None:
+            self._EvaluationSet = ComparisonEvaluationSetKey()
+            self._EvaluationSet._deserialize(params.get("EvaluationSet"))
+        if params.get("Metrics") is not None:
+            self._Metrics = []
+            for item in params.get("Metrics"):
+                obj = ComparisonMetricResult()
+                obj._deserialize(item)
+                self._Metrics.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ComparisonEvaluationSetSelection(AbstractModel):
+    r"""查询对比结果时指定的评测项及其指标名称
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EvaluationSet: 评测项键；其中 Category 必须与执行记录的评测类别一致，否则报参数错误
+        :type EvaluationSet: :class:`tencentcloud.tione.v20211111.models.ComparisonEvaluationSetKey`
+        :param _MetricNames: 该评测项下要查询的指标名称；只返回请求指标与该评测项候选指标的交集
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MetricNames: list of str
+        """
+        self._EvaluationSet = None
+        self._MetricNames = None
+
+    @property
+    def EvaluationSet(self):
+        r"""评测项键；其中 Category 必须与执行记录的评测类别一致，否则报参数错误
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ComparisonEvaluationSetKey`
+        """
+        return self._EvaluationSet
+
+    @EvaluationSet.setter
+    def EvaluationSet(self, EvaluationSet):
+        self._EvaluationSet = EvaluationSet
+
+    @property
+    def MetricNames(self):
+        r"""该评测项下要查询的指标名称；只返回请求指标与该评测项候选指标的交集
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._MetricNames
+
+    @MetricNames.setter
+    def MetricNames(self, MetricNames):
+        self._MetricNames = MetricNames
+
+
+    def _deserialize(self, params):
+        if params.get("EvaluationSet") is not None:
+            self._EvaluationSet = ComparisonEvaluationSetKey()
+            self._EvaluationSet._deserialize(params.get("EvaluationSet"))
+        self._MetricNames = params.get("MetricNames")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ComparisonMetricOption(AbstractModel):
+    r"""任务报告对比中某个评测项下的可选指标
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: 指标名称
+        :type Name: str
+        :param _Unit: 指标单位；效果指标取落库结果里的单位，性能指标按既有约定含在指标名中，此时为空
+        :type Unit: str
+        """
+        self._Name = None
+        self._Unit = None
+
+    @property
+    def Name(self):
+        r"""指标名称
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Unit(self):
+        r"""指标单位；效果指标取落库结果里的单位，性能指标按既有约定含在指标名中，此时为空
+        :rtype: str
+        """
+        return self._Unit
+
+    @Unit.setter
+    def Unit(self, Unit):
+        self._Unit = Unit
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Unit = params.get("Unit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ComparisonMetricPoint(AbstractModel):
+    r"""基线对比的扁平指标点，一条记录表示某基线在某评测项某指标上的取值
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BaselineId: 该指标点来自哪条基线
+        :type BaselineId: str
+        :param _Model: 该基线的模型身份
+        :type Model: :class:`tencentcloud.tione.v20211111.models.ComparisonModelIdentity`
+        :param _EvaluationSet: 该指标点所属的评测项
+        :type EvaluationSet: :class:`tencentcloud.tione.v20211111.models.ComparisonEvaluationSetKey`
+        :param _MetricName: 指标名称
+        :type MetricName: str
+        :param _Value: 指标值；IsInvalid 为 true 时是零值，不能当作真实值 0
+        :type Value: float
+        :param _Unit: 指标单位，基线对比中恒为空，单位按既有约定包含在 MetricName 中
+        :type Unit: str
+        :param _IsInvalid: 值是否缺失 true: 该基线在这个评测集下没有这个指标，Value 为零值，不能当作真实值 0 false: Value 是基线中保存的真实值
+        :type IsInvalid: bool
+        """
+        self._BaselineId = None
+        self._Model = None
+        self._EvaluationSet = None
+        self._MetricName = None
+        self._Value = None
+        self._Unit = None
+        self._IsInvalid = None
+
+    @property
+    def BaselineId(self):
+        r"""该指标点来自哪条基线
+        :rtype: str
+        """
+        return self._BaselineId
+
+    @BaselineId.setter
+    def BaselineId(self, BaselineId):
+        self._BaselineId = BaselineId
+
+    @property
+    def Model(self):
+        r"""该基线的模型身份
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ComparisonModelIdentity`
+        """
+        return self._Model
+
+    @Model.setter
+    def Model(self, Model):
+        self._Model = Model
+
+    @property
+    def EvaluationSet(self):
+        r"""该指标点所属的评测项
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ComparisonEvaluationSetKey`
+        """
+        return self._EvaluationSet
+
+    @EvaluationSet.setter
+    def EvaluationSet(self, EvaluationSet):
+        self._EvaluationSet = EvaluationSet
+
+    @property
+    def MetricName(self):
+        r"""指标名称
+        :rtype: str
+        """
+        return self._MetricName
+
+    @MetricName.setter
+    def MetricName(self, MetricName):
+        self._MetricName = MetricName
+
+    @property
+    def Value(self):
+        r"""指标值；IsInvalid 为 true 时是零值，不能当作真实值 0
+        :rtype: float
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+    @property
+    def Unit(self):
+        r"""指标单位，基线对比中恒为空，单位按既有约定包含在 MetricName 中
+        :rtype: str
+        """
+        return self._Unit
+
+    @Unit.setter
+    def Unit(self, Unit):
+        self._Unit = Unit
+
+    @property
+    def IsInvalid(self):
+        r"""值是否缺失 true: 该基线在这个评测集下没有这个指标，Value 为零值，不能当作真实值 0 false: Value 是基线中保存的真实值
+        :rtype: bool
+        """
+        return self._IsInvalid
+
+    @IsInvalid.setter
+    def IsInvalid(self, IsInvalid):
+        self._IsInvalid = IsInvalid
+
+
+    def _deserialize(self, params):
+        self._BaselineId = params.get("BaselineId")
+        if params.get("Model") is not None:
+            self._Model = ComparisonModelIdentity()
+            self._Model._deserialize(params.get("Model"))
+        if params.get("EvaluationSet") is not None:
+            self._EvaluationSet = ComparisonEvaluationSetKey()
+            self._EvaluationSet._deserialize(params.get("EvaluationSet"))
+        self._MetricName = params.get("MetricName")
+        self._Value = params.get("Value")
+        self._Unit = params.get("Unit")
+        self._IsInvalid = params.get("IsInvalid")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ComparisonMetricResult(AbstractModel):
+    r"""单个指标的对比取值；缺失时 IsInvalid 为 true 且取值为零值
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MetricName: 指标名称
+        :type MetricName: str
+        :param _Value: 指标值；IsInvalid 为 true 时是零值，不能当作真实值 0
+        :type Value: float
+        :param _Unit: 指标单位；性能指标按既有约定含在指标名中，此时为空
+        :type Unit: str
+        :param _IsInvalid: 值是否缺失 true: 请求的指标在结果中不存在，或性能结果文件缺失，Value 为零值 false: Value 是结果中的真实值
+        :type IsInvalid: bool
+        """
+        self._MetricName = None
+        self._Value = None
+        self._Unit = None
+        self._IsInvalid = None
+
+    @property
+    def MetricName(self):
+        r"""指标名称
+        :rtype: str
+        """
+        return self._MetricName
+
+    @MetricName.setter
+    def MetricName(self, MetricName):
+        self._MetricName = MetricName
+
+    @property
+    def Value(self):
+        r"""指标值；IsInvalid 为 true 时是零值，不能当作真实值 0
+        :rtype: float
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+    @property
+    def Unit(self):
+        r"""指标单位；性能指标按既有约定含在指标名中，此时为空
+        :rtype: str
+        """
+        return self._Unit
+
+    @Unit.setter
+    def Unit(self, Unit):
+        self._Unit = Unit
+
+    @property
+    def IsInvalid(self):
+        r"""值是否缺失 true: 请求的指标在结果中不存在，或性能结果文件缺失，Value 为零值 false: Value 是结果中的真实值
+        :rtype: bool
+        """
+        return self._IsInvalid
+
+    @IsInvalid.setter
+    def IsInvalid(self, IsInvalid):
+        self._IsInvalid = IsInvalid
+
+
+    def _deserialize(self, params):
+        self._MetricName = params.get("MetricName")
+        self._Value = params.get("Value")
+        self._Unit = params.get("Unit")
+        self._IsInvalid = params.get("IsInvalid")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ComparisonModelIdentity(AbstractModel):
+    r"""模型对比中的模型身份；供应商、模型名称、版本、卡型四个字段按原值共同确定一个模型
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SupplierName: 供应商名称，取基线中保存的快照，不读取配置管理中的模型当前值
+        :type SupplierName: str
+        :param _ModelName: 模型名称
+        :type ModelName: str
+        :param _Version: 模型版本，历史基线为空时按空值参与匹配，不与非空值合并
+        :type Version: str
+        :param _GPUType: 模型卡型，历史基线为空时按空值参与匹配，不与非空值合并
+        :type GPUType: str
+        """
+        self._SupplierName = None
+        self._ModelName = None
+        self._Version = None
+        self._GPUType = None
+
+    @property
+    def SupplierName(self):
+        r"""供应商名称，取基线中保存的快照，不读取配置管理中的模型当前值
+        :rtype: str
+        """
+        return self._SupplierName
+
+    @SupplierName.setter
+    def SupplierName(self, SupplierName):
+        self._SupplierName = SupplierName
+
+    @property
+    def ModelName(self):
+        r"""模型名称
+        :rtype: str
+        """
+        return self._ModelName
+
+    @ModelName.setter
+    def ModelName(self, ModelName):
+        self._ModelName = ModelName
+
+    @property
+    def Version(self):
+        r"""模型版本，历史基线为空时按空值参与匹配，不与非空值合并
+        :rtype: str
+        """
+        return self._Version
+
+    @Version.setter
+    def Version(self, Version):
+        self._Version = Version
+
+    @property
+    def GPUType(self):
+        r"""模型卡型，历史基线为空时按空值参与匹配，不与非空值合并
+        :rtype: str
+        """
+        return self._GPUType
+
+    @GPUType.setter
+    def GPUType(self, GPUType):
+        self._GPUType = GPUType
+
+
+    def _deserialize(self, params):
+        self._SupplierName = params.get("SupplierName")
+        self._ModelName = params.get("ModelName")
+        self._Version = params.get("Version")
+        self._GPUType = params.get("GPUType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ComparisonModelTemplateSelection(AbstractModel):
+    r"""显式模板模式下某个模型身份选中的评测模板
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Model: 模型身份
+        :type Model: :class:`tencentcloud.tione.v20211111.models.ComparisonModelIdentity`
+        :param _EvaluationTemplateIds: 显式选择；空列表表示该模型明确不选择任何模板
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EvaluationTemplateIds: list of str
+        """
+        self._Model = None
+        self._EvaluationTemplateIds = None
+
+    @property
+    def Model(self):
+        r"""模型身份
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ComparisonModelIdentity`
+        """
+        return self._Model
+
+    @Model.setter
+    def Model(self, Model):
+        self._Model = Model
+
+    @property
+    def EvaluationTemplateIds(self):
+        r"""显式选择；空列表表示该模型明确不选择任何模板
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._EvaluationTemplateIds
+
+    @EvaluationTemplateIds.setter
+    def EvaluationTemplateIds(self, EvaluationTemplateIds):
+        self._EvaluationTemplateIds = EvaluationTemplateIds
+
+
+    def _deserialize(self, params):
+        if params.get("Model") is not None:
+            self._Model = ComparisonModelIdentity()
+            self._Model._deserialize(params.get("Model"))
+        self._EvaluationTemplateIds = params.get("EvaluationTemplateIds")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ComparisonModelTemplates(AbstractModel):
+    r"""初始化模式下返回的模型身份及其关联的全部评测模板
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Model: 模型身份
+        :type Model: :class:`tencentcloud.tione.v20211111.models.ComparisonModelIdentity`
+        :param _Templates: 该模型身份关联的全部评测模板
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Templates: list of ComparisonTemplateBrief
+        """
+        self._Model = None
+        self._Templates = None
+
+    @property
+    def Model(self):
+        r"""模型身份
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ComparisonModelIdentity`
+        """
+        return self._Model
+
+    @Model.setter
+    def Model(self, Model):
+        self._Model = Model
+
+    @property
+    def Templates(self):
+        r"""该模型身份关联的全部评测模板
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ComparisonTemplateBrief
+        """
+        return self._Templates
+
+    @Templates.setter
+    def Templates(self, Templates):
+        self._Templates = Templates
+
+
+    def _deserialize(self, params):
+        if params.get("Model") is not None:
+            self._Model = ComparisonModelIdentity()
+            self._Model._deserialize(params.get("Model"))
+        if params.get("Templates") is not None:
+            self._Templates = []
+            for item in params.get("Templates"):
+                obj = ComparisonTemplateBrief()
+                obj._deserialize(item)
+                self._Templates.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ComparisonTaskGroup(AbstractModel):
+    r"""按模型身份、评测类别和评测模板划分的对比分组，含当前执行记录与全部候选执行记录
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Model: 模型身份
+        :type Model: :class:`tencentcloud.tione.v20211111.models.ComparisonModelIdentity`
+        :param _Category: 评测类别，QUALITY 为效果评测、EFFICIENCY 为性能评测
+        :type Category: str
+        :param _Template: 该分组使用的评测模板
+        :type Template: :class:`tencentcloud.tione.v20211111.models.ComparisonTemplateBrief`
+        :param _CurrentTask: 当前用于对比的执行记录；请求未指定时取该分组排序第一的执行记录
+        :type CurrentTask: :class:`tencentcloud.tione.v20211111.models.ComparisonTaskOption`
+        :param _Tasks: 当前分组全部有权限、状态为 COMPLETED 的 execution 元信息
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Tasks: list of ComparisonTaskOption
+        """
+        self._Model = None
+        self._Category = None
+        self._Template = None
+        self._CurrentTask = None
+        self._Tasks = None
+
+    @property
+    def Model(self):
+        r"""模型身份
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ComparisonModelIdentity`
+        """
+        return self._Model
+
+    @Model.setter
+    def Model(self, Model):
+        self._Model = Model
+
+    @property
+    def Category(self):
+        r"""评测类别，QUALITY 为效果评测、EFFICIENCY 为性能评测
+        :rtype: str
+        """
+        return self._Category
+
+    @Category.setter
+    def Category(self, Category):
+        self._Category = Category
+
+    @property
+    def Template(self):
+        r"""该分组使用的评测模板
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ComparisonTemplateBrief`
+        """
+        return self._Template
+
+    @Template.setter
+    def Template(self, Template):
+        self._Template = Template
+
+    @property
+    def CurrentTask(self):
+        r"""当前用于对比的执行记录；请求未指定时取该分组排序第一的执行记录
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ComparisonTaskOption`
+        """
+        return self._CurrentTask
+
+    @CurrentTask.setter
+    def CurrentTask(self, CurrentTask):
+        self._CurrentTask = CurrentTask
+
+    @property
+    def Tasks(self):
+        r"""当前分组全部有权限、状态为 COMPLETED 的 execution 元信息
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ComparisonTaskOption
+        """
+        return self._Tasks
+
+    @Tasks.setter
+    def Tasks(self, Tasks):
+        self._Tasks = Tasks
+
+
+    def _deserialize(self, params):
+        if params.get("Model") is not None:
+            self._Model = ComparisonModelIdentity()
+            self._Model._deserialize(params.get("Model"))
+        self._Category = params.get("Category")
+        if params.get("Template") is not None:
+            self._Template = ComparisonTemplateBrief()
+            self._Template._deserialize(params.get("Template"))
+        if params.get("CurrentTask") is not None:
+            self._CurrentTask = ComparisonTaskOption()
+            self._CurrentTask._deserialize(params.get("CurrentTask"))
+        if params.get("Tasks") is not None:
+            self._Tasks = []
+            for item in params.get("Tasks"):
+                obj = ComparisonTaskOption()
+                obj._deserialize(item)
+                self._Tasks.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ComparisonTaskOption(AbstractModel):
+    r"""可选执行记录的元信息；同一模型在不同执行记录中的模型下标可以不同
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: 执行记录ID
+        :type TaskId: str
+        :param _MainTaskId: 该执行记录所属的逻辑任务ID
+        :type MainTaskId: str
+        :param _ModelIndex: 是该 TaskId 中的模型下标，从 0 开始 同一模型在不同 execution 中的下标可以不同，前端必须原样回传，不能跨 execution 复用 与其它接口响应中从 1 开始的 ModelIndex 不是同一口径
+        :type ModelIndex: int
+        :param _Model: 该执行记录中这个下标对应的模型身份
+        :type Model: :class:`tencentcloud.tione.v20211111.models.ComparisonModelIdentity`
+        :param _Category: 评测类别，QUALITY 为效果评测、EFFICIENCY 为性能评测
+        :type Category: str
+        :param _EvaluationTemplateId: 该执行记录使用的评测模板ID
+        :type EvaluationTemplateId: str
+        :param _EvaluationTemplateName: 评测模板名称快照，查不到时为空，由前端退回展示模板ID
+        :type EvaluationTemplateName: str
+        :param _TaskName: 任务名称
+        :type TaskName: str
+        :param _EndTime: 执行记录结束时间
+        :type EndTime: str
+        :param _ExecutionSeq: 逻辑任务内的执行序号，从 1 开始
+        :type ExecutionSeq: int
+        """
+        self._TaskId = None
+        self._MainTaskId = None
+        self._ModelIndex = None
+        self._Model = None
+        self._Category = None
+        self._EvaluationTemplateId = None
+        self._EvaluationTemplateName = None
+        self._TaskName = None
+        self._EndTime = None
+        self._ExecutionSeq = None
+
+    @property
+    def TaskId(self):
+        r"""执行记录ID
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def MainTaskId(self):
+        r"""该执行记录所属的逻辑任务ID
+        :rtype: str
+        """
+        return self._MainTaskId
+
+    @MainTaskId.setter
+    def MainTaskId(self, MainTaskId):
+        self._MainTaskId = MainTaskId
+
+    @property
+    def ModelIndex(self):
+        r"""是该 TaskId 中的模型下标，从 0 开始 同一模型在不同 execution 中的下标可以不同，前端必须原样回传，不能跨 execution 复用 与其它接口响应中从 1 开始的 ModelIndex 不是同一口径
+        :rtype: int
+        """
+        return self._ModelIndex
+
+    @ModelIndex.setter
+    def ModelIndex(self, ModelIndex):
+        self._ModelIndex = ModelIndex
+
+    @property
+    def Model(self):
+        r"""该执行记录中这个下标对应的模型身份
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ComparisonModelIdentity`
+        """
+        return self._Model
+
+    @Model.setter
+    def Model(self, Model):
+        self._Model = Model
+
+    @property
+    def Category(self):
+        r"""评测类别，QUALITY 为效果评测、EFFICIENCY 为性能评测
+        :rtype: str
+        """
+        return self._Category
+
+    @Category.setter
+    def Category(self, Category):
+        self._Category = Category
+
+    @property
+    def EvaluationTemplateId(self):
+        r"""该执行记录使用的评测模板ID
+        :rtype: str
+        """
+        return self._EvaluationTemplateId
+
+    @EvaluationTemplateId.setter
+    def EvaluationTemplateId(self, EvaluationTemplateId):
+        self._EvaluationTemplateId = EvaluationTemplateId
+
+    @property
+    def EvaluationTemplateName(self):
+        r"""评测模板名称快照，查不到时为空，由前端退回展示模板ID
+        :rtype: str
+        """
+        return self._EvaluationTemplateName
+
+    @EvaluationTemplateName.setter
+    def EvaluationTemplateName(self, EvaluationTemplateName):
+        self._EvaluationTemplateName = EvaluationTemplateName
+
+    @property
+    def TaskName(self):
+        r"""任务名称
+        :rtype: str
+        """
+        return self._TaskName
+
+    @TaskName.setter
+    def TaskName(self, TaskName):
+        self._TaskName = TaskName
+
+    @property
+    def EndTime(self):
+        r"""执行记录结束时间
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def ExecutionSeq(self):
+        r"""逻辑任务内的执行序号，从 1 开始
+        :rtype: int
+        """
+        return self._ExecutionSeq
+
+    @ExecutionSeq.setter
+    def ExecutionSeq(self, ExecutionSeq):
+        self._ExecutionSeq = ExecutionSeq
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._MainTaskId = params.get("MainTaskId")
+        self._ModelIndex = params.get("ModelIndex")
+        if params.get("Model") is not None:
+            self._Model = ComparisonModelIdentity()
+            self._Model._deserialize(params.get("Model"))
+        self._Category = params.get("Category")
+        self._EvaluationTemplateId = params.get("EvaluationTemplateId")
+        self._EvaluationTemplateName = params.get("EvaluationTemplateName")
+        self._TaskName = params.get("TaskName")
+        self._EndTime = params.get("EndTime")
+        self._ExecutionSeq = params.get("ExecutionSeq")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ComparisonTaskResult(AbstractModel):
+    r"""单个执行记录中单个模型的对比结果
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: 执行记录ID
+        :type TaskId: str
+        :param _MainTaskId: 该执行记录所属的逻辑任务ID
+        :type MainTaskId: str
+        :param _ModelIndex: 该执行记录中的模型下标，从 0 开始，与请求原样对应
+        :type ModelIndex: int
+        :param _Model: 该下标对应的模型身份
+        :type Model: :class:`tencentcloud.tione.v20211111.models.ComparisonModelIdentity`
+        :param _EvaluationSetResults: 按评测项组织的指标结果
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EvaluationSetResults: list of ComparisonEvaluationSetResult
+        """
+        self._TaskId = None
+        self._MainTaskId = None
+        self._ModelIndex = None
+        self._Model = None
+        self._EvaluationSetResults = None
+
+    @property
+    def TaskId(self):
+        r"""执行记录ID
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def MainTaskId(self):
+        r"""该执行记录所属的逻辑任务ID
+        :rtype: str
+        """
+        return self._MainTaskId
+
+    @MainTaskId.setter
+    def MainTaskId(self, MainTaskId):
+        self._MainTaskId = MainTaskId
+
+    @property
+    def ModelIndex(self):
+        r"""该执行记录中的模型下标，从 0 开始，与请求原样对应
+        :rtype: int
+        """
+        return self._ModelIndex
+
+    @ModelIndex.setter
+    def ModelIndex(self, ModelIndex):
+        self._ModelIndex = ModelIndex
+
+    @property
+    def Model(self):
+        r"""该下标对应的模型身份
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ComparisonModelIdentity`
+        """
+        return self._Model
+
+    @Model.setter
+    def Model(self, Model):
+        self._Model = Model
+
+    @property
+    def EvaluationSetResults(self):
+        r"""按评测项组织的指标结果
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ComparisonEvaluationSetResult
+        """
+        return self._EvaluationSetResults
+
+    @EvaluationSetResults.setter
+    def EvaluationSetResults(self, EvaluationSetResults):
+        self._EvaluationSetResults = EvaluationSetResults
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._MainTaskId = params.get("MainTaskId")
+        self._ModelIndex = params.get("ModelIndex")
+        if params.get("Model") is not None:
+            self._Model = ComparisonModelIdentity()
+            self._Model._deserialize(params.get("Model"))
+        if params.get("EvaluationSetResults") is not None:
+            self._EvaluationSetResults = []
+            for item in params.get("EvaluationSetResults"):
+                obj = ComparisonEvaluationSetResult()
+                obj._deserialize(item)
+                self._EvaluationSetResults.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ComparisonTaskSelection(AbstractModel):
+    r"""查询对比结果时指定的执行记录、模型下标与评测项指标范围
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: 执行记录ID
+        :type TaskId: str
+        :param _ModelIndex: 必须原样使用 Context 为当前 TaskId 返回的值，不能由前端计算或跨 execution 复用 从 0 开始，与其它接口响应中从 1 开始的 ModelIndex 不是同一口径
+        :type ModelIndex: int
+        :param _EvaluationSetSelections: 该模型要查询的评测项与指标范围
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EvaluationSetSelections: list of ComparisonEvaluationSetSelection
+        """
+        self._TaskId = None
+        self._ModelIndex = None
+        self._EvaluationSetSelections = None
+
+    @property
+    def TaskId(self):
+        r"""执行记录ID
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def ModelIndex(self):
+        r"""必须原样使用 Context 为当前 TaskId 返回的值，不能由前端计算或跨 execution 复用 从 0 开始，与其它接口响应中从 1 开始的 ModelIndex 不是同一口径
+        :rtype: int
+        """
+        return self._ModelIndex
+
+    @ModelIndex.setter
+    def ModelIndex(self, ModelIndex):
+        self._ModelIndex = ModelIndex
+
+    @property
+    def EvaluationSetSelections(self):
+        r"""该模型要查询的评测项与指标范围
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ComparisonEvaluationSetSelection
+        """
+        return self._EvaluationSetSelections
+
+    @EvaluationSetSelections.setter
+    def EvaluationSetSelections(self, EvaluationSetSelections):
+        self._EvaluationSetSelections = EvaluationSetSelections
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._ModelIndex = params.get("ModelIndex")
+        if params.get("EvaluationSetSelections") is not None:
+            self._EvaluationSetSelections = []
+            for item in params.get("EvaluationSetSelections"):
+                obj = ComparisonEvaluationSetSelection()
+                obj._deserialize(item)
+                self._EvaluationSetSelections.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ComparisonTemplateBrief(AbstractModel):
+    r"""模型对比中的评测模板摘要
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EvaluationTemplateId: 评测模板ID
+        :type EvaluationTemplateId: str
+        :param _Name: 评测模板名称，取任务创建时的名称快照；模板改名或删除后仍按创建时的名称展示
+        :type Name: str
+        :param _Category: 评测类别，QUALITY 为效果评测、EFFICIENCY 为性能评测
+        :type Category: str
+        """
+        self._EvaluationTemplateId = None
+        self._Name = None
+        self._Category = None
+
+    @property
+    def EvaluationTemplateId(self):
+        r"""评测模板ID
+        :rtype: str
+        """
+        return self._EvaluationTemplateId
+
+    @EvaluationTemplateId.setter
+    def EvaluationTemplateId(self, EvaluationTemplateId):
+        self._EvaluationTemplateId = EvaluationTemplateId
+
+    @property
+    def Name(self):
+        r"""评测模板名称，取任务创建时的名称快照；模板改名或删除后仍按创建时的名称展示
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Category(self):
+        r"""评测类别，QUALITY 为效果评测、EFFICIENCY 为性能评测
+        :rtype: str
+        """
+        return self._Category
+
+    @Category.setter
+    def Category(self, Category):
+        self._Category = Category
+
+
+    def _deserialize(self, params):
+        self._EvaluationTemplateId = params.get("EvaluationTemplateId")
+        self._Name = params.get("Name")
+        self._Category = params.get("Category")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ConcurrencyTestConfig(AbstractModel):
+    r"""模型性能评测多并发模式配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TestMethod: 测试方式，取值为 `BY_DURATION`（按时间）或 `BY_REQUEST_COUNT`（按请求数量），默认 `BY_DURATION`
+        :type TestMethod: str
+        :param _Concurrency: 并发数
+        :type Concurrency: list of int
+        :param _ContextLength: 上下文上限长度
+        :type ContextLength: int
+        :param _InputTokenNumber: 输入长度（Token 数）
+        :type InputTokenNumber: int
+        :param _OutputTokenNumber: 输出长度（Token 数）
+        :type OutputTokenNumber: int
+        :param _DurationInSeconds: 评测持续时间（秒），TestMethod 为 `BY_DURATION` 时生效
+        :type DurationInSeconds: int
+        :param _RequestNumber: 请求数（与并发数对应），TestMethod 为 `BY_REQUEST_COUNT` 时生效
+        :type RequestNumber: list of int
+        :param _WarmupConfig: 预热配置
+        :type WarmupConfig: :class:`tencentcloud.tione.v20211111.models.WarmupConfig`
+        :param _StoppingCondition: 终止条件
+        :type StoppingCondition: :class:`tencentcloud.tione.v20211111.models.EvaluationStoppingCondition`
+        :param _SendingStrategy: 发送策略，`WAITING` 表示等待 worker 收到响应，`CONTINUOUS` 表示不等待持续发送
+        :type SendingStrategy: str
+        """
+        self._TestMethod = None
+        self._Concurrency = None
+        self._ContextLength = None
+        self._InputTokenNumber = None
+        self._OutputTokenNumber = None
+        self._DurationInSeconds = None
+        self._RequestNumber = None
+        self._WarmupConfig = None
+        self._StoppingCondition = None
+        self._SendingStrategy = None
+
+    @property
+    def TestMethod(self):
+        r"""测试方式，取值为 `BY_DURATION`（按时间）或 `BY_REQUEST_COUNT`（按请求数量），默认 `BY_DURATION`
+        :rtype: str
+        """
+        return self._TestMethod
+
+    @TestMethod.setter
+    def TestMethod(self, TestMethod):
+        self._TestMethod = TestMethod
+
+    @property
+    def Concurrency(self):
+        r"""并发数
+        :rtype: list of int
+        """
+        return self._Concurrency
+
+    @Concurrency.setter
+    def Concurrency(self, Concurrency):
+        self._Concurrency = Concurrency
+
+    @property
+    def ContextLength(self):
+        r"""上下文上限长度
+        :rtype: int
+        """
+        return self._ContextLength
+
+    @ContextLength.setter
+    def ContextLength(self, ContextLength):
+        self._ContextLength = ContextLength
+
+    @property
+    def InputTokenNumber(self):
+        r"""输入长度（Token 数）
+        :rtype: int
+        """
+        return self._InputTokenNumber
+
+    @InputTokenNumber.setter
+    def InputTokenNumber(self, InputTokenNumber):
+        self._InputTokenNumber = InputTokenNumber
+
+    @property
+    def OutputTokenNumber(self):
+        r"""输出长度（Token 数）
+        :rtype: int
+        """
+        return self._OutputTokenNumber
+
+    @OutputTokenNumber.setter
+    def OutputTokenNumber(self, OutputTokenNumber):
+        self._OutputTokenNumber = OutputTokenNumber
+
+    @property
+    def DurationInSeconds(self):
+        r"""评测持续时间（秒），TestMethod 为 `BY_DURATION` 时生效
+        :rtype: int
+        """
+        return self._DurationInSeconds
+
+    @DurationInSeconds.setter
+    def DurationInSeconds(self, DurationInSeconds):
+        self._DurationInSeconds = DurationInSeconds
+
+    @property
+    def RequestNumber(self):
+        r"""请求数（与并发数对应），TestMethod 为 `BY_REQUEST_COUNT` 时生效
+        :rtype: list of int
+        """
+        return self._RequestNumber
+
+    @RequestNumber.setter
+    def RequestNumber(self, RequestNumber):
+        self._RequestNumber = RequestNumber
+
+    @property
+    def WarmupConfig(self):
+        r"""预热配置
+        :rtype: :class:`tencentcloud.tione.v20211111.models.WarmupConfig`
+        """
+        return self._WarmupConfig
+
+    @WarmupConfig.setter
+    def WarmupConfig(self, WarmupConfig):
+        self._WarmupConfig = WarmupConfig
+
+    @property
+    def StoppingCondition(self):
+        r"""终止条件
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationStoppingCondition`
+        """
+        return self._StoppingCondition
+
+    @StoppingCondition.setter
+    def StoppingCondition(self, StoppingCondition):
+        self._StoppingCondition = StoppingCondition
+
+    @property
+    def SendingStrategy(self):
+        r"""发送策略，`WAITING` 表示等待 worker 收到响应，`CONTINUOUS` 表示不等待持续发送
+        :rtype: str
+        """
+        return self._SendingStrategy
+
+    @SendingStrategy.setter
+    def SendingStrategy(self, SendingStrategy):
+        self._SendingStrategy = SendingStrategy
+
+
+    def _deserialize(self, params):
+        self._TestMethod = params.get("TestMethod")
+        self._Concurrency = params.get("Concurrency")
+        self._ContextLength = params.get("ContextLength")
+        self._InputTokenNumber = params.get("InputTokenNumber")
+        self._OutputTokenNumber = params.get("OutputTokenNumber")
+        self._DurationInSeconds = params.get("DurationInSeconds")
+        self._RequestNumber = params.get("RequestNumber")
+        if params.get("WarmupConfig") is not None:
+            self._WarmupConfig = WarmupConfig()
+            self._WarmupConfig._deserialize(params.get("WarmupConfig"))
+        if params.get("StoppingCondition") is not None:
+            self._StoppingCondition = EvaluationStoppingCondition()
+            self._StoppingCondition._deserialize(params.get("StoppingCondition"))
+        self._SendingStrategy = params.get("SendingStrategy")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -1753,6 +6237,198 @@ class CosPathInfo(AbstractModel):
         if len(memeber_set) > 0:
             warnings.warn("%s fileds are useless." % ",".join(memeber_set))
         
+
+
+class CreateAggregatedMetricConfigRequest(AbstractModel):
+    r"""CreateAggregatedMetricConfig请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _AggregatedMetricConfig: 聚合指标配置
+        :type AggregatedMetricConfig: :class:`tencentcloud.tione.v20211111.models.AggregatedMetricConfig`
+        """
+        self._TiProjectId = None
+        self._AggregatedMetricConfig = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def AggregatedMetricConfig(self):
+        r"""聚合指标配置
+        :rtype: :class:`tencentcloud.tione.v20211111.models.AggregatedMetricConfig`
+        """
+        return self._AggregatedMetricConfig
+
+    @AggregatedMetricConfig.setter
+    def AggregatedMetricConfig(self, AggregatedMetricConfig):
+        self._AggregatedMetricConfig = AggregatedMetricConfig
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        if params.get("AggregatedMetricConfig") is not None:
+            self._AggregatedMetricConfig = AggregatedMetricConfig()
+            self._AggregatedMetricConfig._deserialize(params.get("AggregatedMetricConfig"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateAggregatedMetricConfigResponse(AbstractModel):
+    r"""CreateAggregatedMetricConfig返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AggregatedMetricConfigId: 聚合指标配置ID
+        :type AggregatedMetricConfigId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._AggregatedMetricConfigId = None
+        self._RequestId = None
+
+    @property
+    def AggregatedMetricConfigId(self):
+        r"""聚合指标配置ID
+        :rtype: str
+        """
+        return self._AggregatedMetricConfigId
+
+    @AggregatedMetricConfigId.setter
+    def AggregatedMetricConfigId(self, AggregatedMetricConfigId):
+        self._AggregatedMetricConfigId = AggregatedMetricConfigId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._AggregatedMetricConfigId = params.get("AggregatedMetricConfigId")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateBaselineRequest(AbstractModel):
+    r"""CreateBaseline请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _Baseline: <p>基线标准</p>
+        :type Baseline: :class:`tencentcloud.tione.v20211111.models.Baseline`
+        """
+        self._TiProjectId = None
+        self._Baseline = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def Baseline(self):
+        r"""<p>基线标准</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.Baseline`
+        """
+        return self._Baseline
+
+    @Baseline.setter
+    def Baseline(self, Baseline):
+        self._Baseline = Baseline
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        if params.get("Baseline") is not None:
+            self._Baseline = Baseline()
+            self._Baseline._deserialize(params.get("Baseline"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateBaselineResponse(AbstractModel):
+    r"""CreateBaseline返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BaselineId: <p>基线标准ID</p>
+        :type BaselineId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._BaselineId = None
+        self._RequestId = None
+
+    @property
+    def BaselineId(self):
+        r"""<p>基线标准ID</p>
+        :rtype: str
+        """
+        return self._BaselineId
+
+    @BaselineId.setter
+    def BaselineId(self, BaselineId):
+        self._BaselineId = BaselineId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._BaselineId = params.get("BaselineId")
+        self._RequestId = params.get("RequestId")
 
 
 class CreateDataSourceRequest(AbstractModel):
@@ -2250,6 +6926,645 @@ class CreateDatasetResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._DatasetId = params.get("DatasetId")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateEvaluationCustomSpecRequest(AbstractModel):
+    r"""CreateEvaluationCustomSpec请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _CustomSpec: 任务配置
+        :type CustomSpec: :class:`tencentcloud.tione.v20211111.models.EvaluationCustomSpec`
+        """
+        self._TiProjectId = None
+        self._CustomSpec = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def CustomSpec(self):
+        r"""任务配置
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationCustomSpec`
+        """
+        return self._CustomSpec
+
+    @CustomSpec.setter
+    def CustomSpec(self, CustomSpec):
+        self._CustomSpec = CustomSpec
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        if params.get("CustomSpec") is not None:
+            self._CustomSpec = EvaluationCustomSpec()
+            self._CustomSpec._deserialize(params.get("CustomSpec"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateEvaluationCustomSpecResponse(AbstractModel):
+    r"""CreateEvaluationCustomSpec返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SpecId: 用户任务配置ID
+        :type SpecId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._SpecId = None
+        self._RequestId = None
+
+    @property
+    def SpecId(self):
+        r"""用户任务配置ID
+        :rtype: str
+        """
+        return self._SpecId
+
+    @SpecId.setter
+    def SpecId(self, SpecId):
+        self._SpecId = SpecId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._SpecId = params.get("SpecId")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateEvaluationDatasetMetricsRequest(AbstractModel):
+    r"""CreateEvaluationDatasetMetrics请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _DatasetMetricsId: ID指标和数据集
+        :type DatasetMetricsId: str
+        :param _UserMetrics: 该数据集包含的指标配置
+        :type UserMetrics: list of EvaluationMetricConfig
+        """
+        self._TiProjectId = None
+        self._DatasetMetricsId = None
+        self._UserMetrics = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def DatasetMetricsId(self):
+        r"""ID指标和数据集
+        :rtype: str
+        """
+        return self._DatasetMetricsId
+
+    @DatasetMetricsId.setter
+    def DatasetMetricsId(self, DatasetMetricsId):
+        self._DatasetMetricsId = DatasetMetricsId
+
+    @property
+    def UserMetrics(self):
+        r"""该数据集包含的指标配置
+        :rtype: list of EvaluationMetricConfig
+        """
+        return self._UserMetrics
+
+    @UserMetrics.setter
+    def UserMetrics(self, UserMetrics):
+        self._UserMetrics = UserMetrics
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._DatasetMetricsId = params.get("DatasetMetricsId")
+        if params.get("UserMetrics") is not None:
+            self._UserMetrics = []
+            for item in params.get("UserMetrics"):
+                obj = EvaluationMetricConfig()
+                obj._deserialize(item)
+                self._UserMetrics.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateEvaluationDatasetMetricsResponse(AbstractModel):
+    r"""CreateEvaluationDatasetMetrics返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatasetMetricsId: 该数据集-指标配置的ID
+        :type DatasetMetricsId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._DatasetMetricsId = None
+        self._RequestId = None
+
+    @property
+    def DatasetMetricsId(self):
+        r"""该数据集-指标配置的ID
+        :rtype: str
+        """
+        return self._DatasetMetricsId
+
+    @DatasetMetricsId.setter
+    def DatasetMetricsId(self, DatasetMetricsId):
+        self._DatasetMetricsId = DatasetMetricsId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._DatasetMetricsId = params.get("DatasetMetricsId")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateEvaluationJudgeTemplateRequest(AbstractModel):
+    r"""CreateEvaluationJudgeTemplate请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _Name: 模板名称
+        :type Name: str
+        :param _Content: 模板内容
+        :type Content: str
+        :param _NodeType: 模板类型，包含前处理、后处理与打分三种类型
+        :type NodeType: str
+        """
+        self._TiProjectId = None
+        self._Name = None
+        self._Content = None
+        self._NodeType = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def Name(self):
+        r"""模板名称
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Content(self):
+        r"""模板内容
+        :rtype: str
+        """
+        return self._Content
+
+    @Content.setter
+    def Content(self, Content):
+        self._Content = Content
+
+    @property
+    def NodeType(self):
+        r"""模板类型，包含前处理、后处理与打分三种类型
+        :rtype: str
+        """
+        return self._NodeType
+
+    @NodeType.setter
+    def NodeType(self, NodeType):
+        self._NodeType = NodeType
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._Name = params.get("Name")
+        self._Content = params.get("Content")
+        self._NodeType = params.get("NodeType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateEvaluationJudgeTemplateResponse(AbstractModel):
+    r"""CreateEvaluationJudgeTemplate返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TemplateId: 打分模板ID
+        :type TemplateId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TemplateId = None
+        self._RequestId = None
+
+    @property
+    def TemplateId(self):
+        r"""打分模板ID
+        :rtype: str
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TemplateId = params.get("TemplateId")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateEvaluationModelInfoRequest(AbstractModel):
+    r"""CreateEvaluationModelInfo请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _Supplier: 供应商及其下的模型列表；ModelInfoList 至少一个元素
+        :type Supplier: :class:`tencentcloud.tione.v20211111.models.Supplier`
+        """
+        self._TiProjectId = None
+        self._Supplier = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def Supplier(self):
+        r"""供应商及其下的模型列表；ModelInfoList 至少一个元素
+        :rtype: :class:`tencentcloud.tione.v20211111.models.Supplier`
+        """
+        return self._Supplier
+
+    @Supplier.setter
+    def Supplier(self, Supplier):
+        self._Supplier = Supplier
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        if params.get("Supplier") is not None:
+            self._Supplier = Supplier()
+            self._Supplier._deserialize(params.get("Supplier"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateEvaluationModelInfoResponse(AbstractModel):
+    r"""CreateEvaluationModelInfo返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SupplierId: 新建的供应商 ID
+        :type SupplierId: str
+        :param _ModelInfoIds: 新建的模型 ID 列表，顺序与请求的 ModelInfoList 一致
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ModelInfoIds: list of str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._SupplierId = None
+        self._ModelInfoIds = None
+        self._RequestId = None
+
+    @property
+    def SupplierId(self):
+        r"""新建的供应商 ID
+        :rtype: str
+        """
+        return self._SupplierId
+
+    @SupplierId.setter
+    def SupplierId(self, SupplierId):
+        self._SupplierId = SupplierId
+
+    @property
+    def ModelInfoIds(self):
+        r"""新建的模型 ID 列表，顺序与请求的 ModelInfoList 一致
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._ModelInfoIds
+
+    @ModelInfoIds.setter
+    def ModelInfoIds(self, ModelInfoIds):
+        self._ModelInfoIds = ModelInfoIds
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._SupplierId = params.get("SupplierId")
+        self._ModelInfoIds = params.get("ModelInfoIds")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateEvaluationSetRequest(AbstractModel):
+    r"""CreateEvaluationSet请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _EvaluationSet: <p>评测项</p>
+        :type EvaluationSet: :class:`tencentcloud.tione.v20211111.models.EvaluationSet`
+        """
+        self._TiProjectId = None
+        self._EvaluationSet = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def EvaluationSet(self):
+        r"""<p>评测项</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationSet`
+        """
+        return self._EvaluationSet
+
+    @EvaluationSet.setter
+    def EvaluationSet(self, EvaluationSet):
+        self._EvaluationSet = EvaluationSet
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        if params.get("EvaluationSet") is not None:
+            self._EvaluationSet = EvaluationSet()
+            self._EvaluationSet._deserialize(params.get("EvaluationSet"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateEvaluationSetResponse(AbstractModel):
+    r"""CreateEvaluationSet返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EvaluationSetId: <p>评测项ID</p>
+        :type EvaluationSetId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._EvaluationSetId = None
+        self._RequestId = None
+
+    @property
+    def EvaluationSetId(self):
+        r"""<p>评测项ID</p>
+        :rtype: str
+        """
+        return self._EvaluationSetId
+
+    @EvaluationSetId.setter
+    def EvaluationSetId(self, EvaluationSetId):
+        self._EvaluationSetId = EvaluationSetId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._EvaluationSetId = params.get("EvaluationSetId")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateEvaluationTemplateRequest(AbstractModel):
+    r"""CreateEvaluationTemplate请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _EvaluationTemplate: <p>评测模板</p>
+        :type EvaluationTemplate: :class:`tencentcloud.tione.v20211111.models.EvaluationTemplate`
+        """
+        self._TiProjectId = None
+        self._EvaluationTemplate = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def EvaluationTemplate(self):
+        r"""<p>评测模板</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationTemplate`
+        """
+        return self._EvaluationTemplate
+
+    @EvaluationTemplate.setter
+    def EvaluationTemplate(self, EvaluationTemplate):
+        self._EvaluationTemplate = EvaluationTemplate
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        if params.get("EvaluationTemplate") is not None:
+            self._EvaluationTemplate = EvaluationTemplate()
+            self._EvaluationTemplate._deserialize(params.get("EvaluationTemplate"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateEvaluationTemplateResponse(AbstractModel):
+    r"""CreateEvaluationTemplate返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EvaluationTemplateId: <p>评测模板ID</p>
+        :type EvaluationTemplateId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._EvaluationTemplateId = None
+        self._RequestId = None
+
+    @property
+    def EvaluationTemplateId(self):
+        r"""<p>评测模板ID</p>
+        :rtype: str
+        """
+        return self._EvaluationTemplateId
+
+    @EvaluationTemplateId.setter
+    def EvaluationTemplateId(self, EvaluationTemplateId):
+        self._EvaluationTemplateId = EvaluationTemplateId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._EvaluationTemplateId = params.get("EvaluationTemplateId")
         self._RequestId = params.get("RequestId")
 
 
@@ -4200,6 +9515,663 @@ class CreateNotebookResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class CreateObjectiveEvaluationDraftRequest(AbstractModel):
+    r"""CreateObjectiveEvaluationDraft请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TaskId: 任务ID（如果是基于已创建的草稿进行编辑，保存时需要填写TaskId）
+        :type TaskId: str
+        :param _Name: 用户创建草稿时需要提供名称，以重名校验
+        :type Name: str
+        :param _Content: 草稿内容，完全由前端解析、控制的字符串，后端不作修改
+        :type Content: str
+        :param _Tags: 标签
+        :type Tags: list of Tag
+        """
+        self._TiProjectId = None
+        self._TaskId = None
+        self._Name = None
+        self._Content = None
+        self._Tags = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TaskId(self):
+        r"""任务ID（如果是基于已创建的草稿进行编辑，保存时需要填写TaskId）
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def Name(self):
+        r"""用户创建草稿时需要提供名称，以重名校验
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Content(self):
+        r"""草稿内容，完全由前端解析、控制的字符串，后端不作修改
+        :rtype: str
+        """
+        return self._Content
+
+    @Content.setter
+    def Content(self, Content):
+        self._Content = Content
+
+    @property
+    def Tags(self):
+        r"""标签
+        :rtype: list of Tag
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TaskId = params.get("TaskId")
+        self._Name = params.get("Name")
+        self._Content = params.get("Content")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = Tag()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateObjectiveEvaluationDraftResponse(AbstractModel):
+    r"""CreateObjectiveEvaluationDraft返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: 任务ID
+        :type TaskId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TaskId = None
+        self._RequestId = None
+
+    @property
+    def TaskId(self):
+        r"""任务ID
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateObjectiveEvaluationRequest(AbstractModel):
+    r"""CreateObjectiveEvaluation请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _Name: <p>名称</p>
+        :type Name: str
+        :param _Models: <p>模型配置</p>
+        :type Models: list of EvalModel
+        :param _Description: <p>描述</p>
+        :type Description: str
+        :param _CreateSource: <p>创建来源</p>
+        :type CreateSource: str
+        :param _ChargeType: <p>计费</p>
+        :type ChargeType: str
+        :param _ResourceGroupId: <p>资源</p>
+        :type ResourceGroupId: str
+        :param _Resources: <p>预付费资源</p>
+        :type Resources: :class:`tencentcloud.tione.v20211111.models.ResourceInfo`
+        :param _InstanceType: <p>资源类型</p>
+        :type InstanceType: str
+        :param _ResourceGroupName: <p>资源组名称</p>
+        :type ResourceGroupName: str
+        :param _ResourceGroupSWType: <p>资源组类型</p>
+        :type ResourceGroupSWType: str
+        :param _DeployType: <p>部署类型</p>
+        :type DeployType: str
+        :param _InstancePerReplicas: <p>单副本下的实例数，仅在部署类型为DIST时生效，默认1</p>
+        :type InstancePerReplicas: int
+        :param _Tags: <p>标签</p>
+        :type Tags: list of Tag
+        :param _InputDatasets: <p>评测集</p>
+        :type InputDatasets: list of SimpleCFSConfig
+        :param _InstanceTypeAlias: <p>后付费资源信息</p>
+        :type InstanceTypeAlias: str
+        :param _TaskId: <p>草稿-&gt;任务需填写</p>
+        :type TaskId: str
+        :param _Mode: <p>评测模式</p>
+        :type Mode: str
+        :param _JobResource: <p>自定义评测模式评测集资源</p>
+        :type JobResource: :class:`tencentcloud.tione.v20211111.models.EvaluationResource`
+        :param _EvaluationTemplate: <p>评测模板</p>
+        :type EvaluationTemplate: :class:`tencentcloud.tione.v20211111.models.EvaluationTemplate`
+        :param _Repetition: <p>评测次数</p>
+        :type Repetition: int
+        :param _ResourceSupplyAttribute: <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+        :type ResourceSupplyAttribute: :class:`tencentcloud.tione.v20211111.models.ResourceSupplyAttribute`
+        """
+        self._TiProjectId = None
+        self._Name = None
+        self._Models = None
+        self._Description = None
+        self._CreateSource = None
+        self._ChargeType = None
+        self._ResourceGroupId = None
+        self._Resources = None
+        self._InstanceType = None
+        self._ResourceGroupName = None
+        self._ResourceGroupSWType = None
+        self._DeployType = None
+        self._InstancePerReplicas = None
+        self._Tags = None
+        self._InputDatasets = None
+        self._InstanceTypeAlias = None
+        self._TaskId = None
+        self._Mode = None
+        self._JobResource = None
+        self._EvaluationTemplate = None
+        self._Repetition = None
+        self._ResourceSupplyAttribute = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def Name(self):
+        r"""<p>名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Models(self):
+        r"""<p>模型配置</p>
+        :rtype: list of EvalModel
+        """
+        return self._Models
+
+    @Models.setter
+    def Models(self, Models):
+        self._Models = Models
+
+    @property
+    def Description(self):
+        r"""<p>描述</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def CreateSource(self):
+        r"""<p>创建来源</p>
+        :rtype: str
+        """
+        return self._CreateSource
+
+    @CreateSource.setter
+    def CreateSource(self, CreateSource):
+        self._CreateSource = CreateSource
+
+    @property
+    def ChargeType(self):
+        r"""<p>计费</p>
+        :rtype: str
+        """
+        return self._ChargeType
+
+    @ChargeType.setter
+    def ChargeType(self, ChargeType):
+        self._ChargeType = ChargeType
+
+    @property
+    def ResourceGroupId(self):
+        r"""<p>资源</p>
+        :rtype: str
+        """
+        return self._ResourceGroupId
+
+    @ResourceGroupId.setter
+    def ResourceGroupId(self, ResourceGroupId):
+        self._ResourceGroupId = ResourceGroupId
+
+    @property
+    def Resources(self):
+        r"""<p>预付费资源</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ResourceInfo`
+        """
+        return self._Resources
+
+    @Resources.setter
+    def Resources(self, Resources):
+        self._Resources = Resources
+
+    @property
+    def InstanceType(self):
+        r"""<p>资源类型</p>
+        :rtype: str
+        """
+        return self._InstanceType
+
+    @InstanceType.setter
+    def InstanceType(self, InstanceType):
+        self._InstanceType = InstanceType
+
+    @property
+    def ResourceGroupName(self):
+        r"""<p>资源组名称</p>
+        :rtype: str
+        """
+        return self._ResourceGroupName
+
+    @ResourceGroupName.setter
+    def ResourceGroupName(self, ResourceGroupName):
+        self._ResourceGroupName = ResourceGroupName
+
+    @property
+    def ResourceGroupSWType(self):
+        r"""<p>资源组类型</p>
+        :rtype: str
+        """
+        return self._ResourceGroupSWType
+
+    @ResourceGroupSWType.setter
+    def ResourceGroupSWType(self, ResourceGroupSWType):
+        self._ResourceGroupSWType = ResourceGroupSWType
+
+    @property
+    def DeployType(self):
+        r"""<p>部署类型</p>
+        :rtype: str
+        """
+        return self._DeployType
+
+    @DeployType.setter
+    def DeployType(self, DeployType):
+        self._DeployType = DeployType
+
+    @property
+    def InstancePerReplicas(self):
+        r"""<p>单副本下的实例数，仅在部署类型为DIST时生效，默认1</p>
+        :rtype: int
+        """
+        return self._InstancePerReplicas
+
+    @InstancePerReplicas.setter
+    def InstancePerReplicas(self, InstancePerReplicas):
+        self._InstancePerReplicas = InstancePerReplicas
+
+    @property
+    def Tags(self):
+        r"""<p>标签</p>
+        :rtype: list of Tag
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+    @property
+    def InputDatasets(self):
+        r"""<p>评测集</p>
+        :rtype: list of SimpleCFSConfig
+        """
+        return self._InputDatasets
+
+    @InputDatasets.setter
+    def InputDatasets(self, InputDatasets):
+        self._InputDatasets = InputDatasets
+
+    @property
+    def InstanceTypeAlias(self):
+        r"""<p>后付费资源信息</p>
+        :rtype: str
+        """
+        return self._InstanceTypeAlias
+
+    @InstanceTypeAlias.setter
+    def InstanceTypeAlias(self, InstanceTypeAlias):
+        self._InstanceTypeAlias = InstanceTypeAlias
+
+    @property
+    def TaskId(self):
+        r"""<p>草稿-&gt;任务需填写</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def Mode(self):
+        r"""<p>评测模式</p>
+        :rtype: str
+        """
+        return self._Mode
+
+    @Mode.setter
+    def Mode(self, Mode):
+        self._Mode = Mode
+
+    @property
+    def JobResource(self):
+        r"""<p>自定义评测模式评测集资源</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationResource`
+        """
+        return self._JobResource
+
+    @JobResource.setter
+    def JobResource(self, JobResource):
+        self._JobResource = JobResource
+
+    @property
+    def EvaluationTemplate(self):
+        r"""<p>评测模板</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationTemplate`
+        """
+        return self._EvaluationTemplate
+
+    @EvaluationTemplate.setter
+    def EvaluationTemplate(self, EvaluationTemplate):
+        self._EvaluationTemplate = EvaluationTemplate
+
+    @property
+    def Repetition(self):
+        r"""<p>评测次数</p>
+        :rtype: int
+        """
+        return self._Repetition
+
+    @Repetition.setter
+    def Repetition(self, Repetition):
+        self._Repetition = Repetition
+
+    @property
+    def ResourceSupplyAttribute(self):
+        r"""<p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ResourceSupplyAttribute`
+        """
+        return self._ResourceSupplyAttribute
+
+    @ResourceSupplyAttribute.setter
+    def ResourceSupplyAttribute(self, ResourceSupplyAttribute):
+        self._ResourceSupplyAttribute = ResourceSupplyAttribute
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._Name = params.get("Name")
+        if params.get("Models") is not None:
+            self._Models = []
+            for item in params.get("Models"):
+                obj = EvalModel()
+                obj._deserialize(item)
+                self._Models.append(obj)
+        self._Description = params.get("Description")
+        self._CreateSource = params.get("CreateSource")
+        self._ChargeType = params.get("ChargeType")
+        self._ResourceGroupId = params.get("ResourceGroupId")
+        if params.get("Resources") is not None:
+            self._Resources = ResourceInfo()
+            self._Resources._deserialize(params.get("Resources"))
+        self._InstanceType = params.get("InstanceType")
+        self._ResourceGroupName = params.get("ResourceGroupName")
+        self._ResourceGroupSWType = params.get("ResourceGroupSWType")
+        self._DeployType = params.get("DeployType")
+        self._InstancePerReplicas = params.get("InstancePerReplicas")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = Tag()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        if params.get("InputDatasets") is not None:
+            self._InputDatasets = []
+            for item in params.get("InputDatasets"):
+                obj = SimpleCFSConfig()
+                obj._deserialize(item)
+                self._InputDatasets.append(obj)
+        self._InstanceTypeAlias = params.get("InstanceTypeAlias")
+        self._TaskId = params.get("TaskId")
+        self._Mode = params.get("Mode")
+        if params.get("JobResource") is not None:
+            self._JobResource = EvaluationResource()
+            self._JobResource._deserialize(params.get("JobResource"))
+        if params.get("EvaluationTemplate") is not None:
+            self._EvaluationTemplate = EvaluationTemplate()
+            self._EvaluationTemplate._deserialize(params.get("EvaluationTemplate"))
+        self._Repetition = params.get("Repetition")
+        if params.get("ResourceSupplyAttribute") is not None:
+            self._ResourceSupplyAttribute = ResourceSupplyAttribute()
+            self._ResourceSupplyAttribute._deserialize(params.get("ResourceSupplyAttribute"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateObjectiveEvaluationResponse(AbstractModel):
+    r"""CreateObjectiveEvaluation返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: <p>任务id</p>
+        :type TaskId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TaskId = None
+        self._RequestId = None
+
+    @property
+    def TaskId(self):
+        r"""<p>任务id</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._RequestId = params.get("RequestId")
+
+
+class CreatePerformanceEvaluationRequest(AbstractModel):
+    r"""CreatePerformanceEvaluation请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _PerformanceEvaluation: <p>性能评测配置</p>
+        :type PerformanceEvaluation: :class:`tencentcloud.tione.v20211111.models.PerformanceEvaluation`
+        """
+        self._TiProjectId = None
+        self._PerformanceEvaluation = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def PerformanceEvaluation(self):
+        r"""<p>性能评测配置</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.PerformanceEvaluation`
+        """
+        return self._PerformanceEvaluation
+
+    @PerformanceEvaluation.setter
+    def PerformanceEvaluation(self, PerformanceEvaluation):
+        self._PerformanceEvaluation = PerformanceEvaluation
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        if params.get("PerformanceEvaluation") is not None:
+            self._PerformanceEvaluation = PerformanceEvaluation()
+            self._PerformanceEvaluation._deserialize(params.get("PerformanceEvaluation"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreatePerformanceEvaluationResponse(AbstractModel):
+    r"""CreatePerformanceEvaluation返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: <p>任务id</p>
+        :type TaskId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TaskId = None
+        self._RequestId = None
+
+    @property
+    def TaskId(self):
+        r"""<p>任务id</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._RequestId = params.get("RequestId")
+
+
 class CreatePresignedNotebookUrlRequest(AbstractModel):
     r"""CreatePresignedNotebookUrl请求参数结构体
 
@@ -4400,6 +10372,346 @@ class CreateRoleResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._RoleId = params.get("RoleId")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateSubjectiveEvaluationRequest(AbstractModel):
+    r"""CreateSubjectiveEvaluation请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _Name: <p>名称</p>
+        :type Name: str
+        :param _Models: <p>模型配置</p>
+        :type Models: list of EvalModel
+        :param _Description: <p>描述</p>
+        :type Description: str
+        :param _ChargeType: <p>计费</p>
+        :type ChargeType: str
+        :param _ResourceGroupId: <p>资源</p>
+        :type ResourceGroupId: str
+        :param _Resources: <p>预付费资源</p>
+        :type Resources: :class:`tencentcloud.tione.v20211111.models.ResourceInfo`
+        :param _InstanceType: <p>资源类型</p>
+        :type InstanceType: str
+        :param _ResourceGroupName: <p>资源组名称</p>
+        :type ResourceGroupName: str
+        :param _DeployType: <p>部署类型</p>
+        :type DeployType: str
+        :param _InstancePerReplicas: <p>单副本下的实例数，仅在部署类型为DIST时生效，默认1</p>
+        :type InstancePerReplicas: int
+        :param _Tags: <p>标签</p>
+        :type Tags: list of Tag
+        :param _InputDatasets: <p>评测集</p>
+        :type InputDatasets: list of SimpleCFSConfig
+        :param _InstanceTypeAlias: <p>后付费资源信息</p>
+        :type InstanceTypeAlias: str
+        :param _Output: <p>评测输出配置</p>
+        :type Output: :class:`tencentcloud.tione.v20211111.models.EvaluationOutput`
+        :param _ResourceGroupSWType: <p>资源组纳管/托管类型</p>
+        :type ResourceGroupSWType: str
+        :param _ResourceSupplyAttribute: <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+        :type ResourceSupplyAttribute: :class:`tencentcloud.tione.v20211111.models.ResourceSupplyAttribute`
+        """
+        self._TiProjectId = None
+        self._Name = None
+        self._Models = None
+        self._Description = None
+        self._ChargeType = None
+        self._ResourceGroupId = None
+        self._Resources = None
+        self._InstanceType = None
+        self._ResourceGroupName = None
+        self._DeployType = None
+        self._InstancePerReplicas = None
+        self._Tags = None
+        self._InputDatasets = None
+        self._InstanceTypeAlias = None
+        self._Output = None
+        self._ResourceGroupSWType = None
+        self._ResourceSupplyAttribute = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def Name(self):
+        r"""<p>名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Models(self):
+        r"""<p>模型配置</p>
+        :rtype: list of EvalModel
+        """
+        return self._Models
+
+    @Models.setter
+    def Models(self, Models):
+        self._Models = Models
+
+    @property
+    def Description(self):
+        r"""<p>描述</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def ChargeType(self):
+        r"""<p>计费</p>
+        :rtype: str
+        """
+        return self._ChargeType
+
+    @ChargeType.setter
+    def ChargeType(self, ChargeType):
+        self._ChargeType = ChargeType
+
+    @property
+    def ResourceGroupId(self):
+        r"""<p>资源</p>
+        :rtype: str
+        """
+        return self._ResourceGroupId
+
+    @ResourceGroupId.setter
+    def ResourceGroupId(self, ResourceGroupId):
+        self._ResourceGroupId = ResourceGroupId
+
+    @property
+    def Resources(self):
+        r"""<p>预付费资源</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ResourceInfo`
+        """
+        return self._Resources
+
+    @Resources.setter
+    def Resources(self, Resources):
+        self._Resources = Resources
+
+    @property
+    def InstanceType(self):
+        r"""<p>资源类型</p>
+        :rtype: str
+        """
+        return self._InstanceType
+
+    @InstanceType.setter
+    def InstanceType(self, InstanceType):
+        self._InstanceType = InstanceType
+
+    @property
+    def ResourceGroupName(self):
+        r"""<p>资源组名称</p>
+        :rtype: str
+        """
+        return self._ResourceGroupName
+
+    @ResourceGroupName.setter
+    def ResourceGroupName(self, ResourceGroupName):
+        self._ResourceGroupName = ResourceGroupName
+
+    @property
+    def DeployType(self):
+        r"""<p>部署类型</p>
+        :rtype: str
+        """
+        return self._DeployType
+
+    @DeployType.setter
+    def DeployType(self, DeployType):
+        self._DeployType = DeployType
+
+    @property
+    def InstancePerReplicas(self):
+        r"""<p>单副本下的实例数，仅在部署类型为DIST时生效，默认1</p>
+        :rtype: int
+        """
+        return self._InstancePerReplicas
+
+    @InstancePerReplicas.setter
+    def InstancePerReplicas(self, InstancePerReplicas):
+        self._InstancePerReplicas = InstancePerReplicas
+
+    @property
+    def Tags(self):
+        r"""<p>标签</p>
+        :rtype: list of Tag
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+    @property
+    def InputDatasets(self):
+        r"""<p>评测集</p>
+        :rtype: list of SimpleCFSConfig
+        """
+        return self._InputDatasets
+
+    @InputDatasets.setter
+    def InputDatasets(self, InputDatasets):
+        self._InputDatasets = InputDatasets
+
+    @property
+    def InstanceTypeAlias(self):
+        r"""<p>后付费资源信息</p>
+        :rtype: str
+        """
+        return self._InstanceTypeAlias
+
+    @InstanceTypeAlias.setter
+    def InstanceTypeAlias(self, InstanceTypeAlias):
+        self._InstanceTypeAlias = InstanceTypeAlias
+
+    @property
+    def Output(self):
+        r"""<p>评测输出配置</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationOutput`
+        """
+        return self._Output
+
+    @Output.setter
+    def Output(self, Output):
+        self._Output = Output
+
+    @property
+    def ResourceGroupSWType(self):
+        r"""<p>资源组纳管/托管类型</p>
+        :rtype: str
+        """
+        return self._ResourceGroupSWType
+
+    @ResourceGroupSWType.setter
+    def ResourceGroupSWType(self, ResourceGroupSWType):
+        self._ResourceGroupSWType = ResourceGroupSWType
+
+    @property
+    def ResourceSupplyAttribute(self):
+        r"""<p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ResourceSupplyAttribute`
+        """
+        return self._ResourceSupplyAttribute
+
+    @ResourceSupplyAttribute.setter
+    def ResourceSupplyAttribute(self, ResourceSupplyAttribute):
+        self._ResourceSupplyAttribute = ResourceSupplyAttribute
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._Name = params.get("Name")
+        if params.get("Models") is not None:
+            self._Models = []
+            for item in params.get("Models"):
+                obj = EvalModel()
+                obj._deserialize(item)
+                self._Models.append(obj)
+        self._Description = params.get("Description")
+        self._ChargeType = params.get("ChargeType")
+        self._ResourceGroupId = params.get("ResourceGroupId")
+        if params.get("Resources") is not None:
+            self._Resources = ResourceInfo()
+            self._Resources._deserialize(params.get("Resources"))
+        self._InstanceType = params.get("InstanceType")
+        self._ResourceGroupName = params.get("ResourceGroupName")
+        self._DeployType = params.get("DeployType")
+        self._InstancePerReplicas = params.get("InstancePerReplicas")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = Tag()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        if params.get("InputDatasets") is not None:
+            self._InputDatasets = []
+            for item in params.get("InputDatasets"):
+                obj = SimpleCFSConfig()
+                obj._deserialize(item)
+                self._InputDatasets.append(obj)
+        self._InstanceTypeAlias = params.get("InstanceTypeAlias")
+        if params.get("Output") is not None:
+            self._Output = EvaluationOutput()
+            self._Output._deserialize(params.get("Output"))
+        self._ResourceGroupSWType = params.get("ResourceGroupSWType")
+        if params.get("ResourceSupplyAttribute") is not None:
+            self._ResourceSupplyAttribute = ResourceSupplyAttribute()
+            self._ResourceSupplyAttribute._deserialize(params.get("ResourceSupplyAttribute"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateSubjectiveEvaluationResponse(AbstractModel):
+    r"""CreateSubjectiveEvaluation返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: <p>任务id</p>
+        :type TaskId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TaskId = None
+        self._RequestId = None
+
+    @property
+    def TaskId(self):
+        r"""<p>任务id</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
         self._RequestId = params.get("RequestId")
 
 
@@ -5576,6 +11888,87 @@ class CronScaleJob(AbstractModel):
         self._MinReplicas = params.get("MinReplicas")
         self._MaxReplicas = params.get("MaxReplicas")
         self._ExcludeDates = params.get("ExcludeDates")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CrossAccountConfig(AbstractModel):
+    r"""跨账号拉取配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Uin: 跨账号拉取时，被拉取日志所属账号的主账号 Uin
+        :type Uin: str
+        :param _RoleName: 跨账号拉取时使用的角色名称
+        :type RoleName: str
+        :param _RoleArn: 角色 ARN
+        :type RoleArn: str
+        :param _ExternalId: 外部 ID
+        :type ExternalId: str
+        """
+        self._Uin = None
+        self._RoleName = None
+        self._RoleArn = None
+        self._ExternalId = None
+
+    @property
+    def Uin(self):
+        r"""跨账号拉取时，被拉取日志所属账号的主账号 Uin
+        :rtype: str
+        """
+        return self._Uin
+
+    @Uin.setter
+    def Uin(self, Uin):
+        self._Uin = Uin
+
+    @property
+    def RoleName(self):
+        r"""跨账号拉取时使用的角色名称
+        :rtype: str
+        """
+        return self._RoleName
+
+    @RoleName.setter
+    def RoleName(self, RoleName):
+        self._RoleName = RoleName
+
+    @property
+    def RoleArn(self):
+        r"""角色 ARN
+        :rtype: str
+        """
+        return self._RoleArn
+
+    @RoleArn.setter
+    def RoleArn(self, RoleArn):
+        self._RoleArn = RoleArn
+
+    @property
+    def ExternalId(self):
+        r"""外部 ID
+        :rtype: str
+        """
+        return self._ExternalId
+
+    @ExternalId.setter
+    def ExternalId(self, ExternalId):
+        self._ExternalId = ExternalId
+
+
+    def _deserialize(self, params):
+        self._Uin = params.get("Uin")
+        self._RoleName = params.get("RoleName")
+        self._RoleArn = params.get("RoleArn")
+        self._ExternalId = params.get("ExternalId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -7547,6 +13940,191 @@ class DatasetInfo(AbstractModel):
         
 
 
+class DatasetNameWithDatasetMetricsId(AbstractModel):
+    r"""数据集名称-指标配置ID
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatasetName: 数据集名称
+        :type DatasetName: str
+        :param _DatasetMetricsId: 指标配置ID
+        :type DatasetMetricsId: str
+        """
+        self._DatasetName = None
+        self._DatasetMetricsId = None
+
+    @property
+    def DatasetName(self):
+        r"""数据集名称
+        :rtype: str
+        """
+        return self._DatasetName
+
+    @DatasetName.setter
+    def DatasetName(self, DatasetName):
+        self._DatasetName = DatasetName
+
+    @property
+    def DatasetMetricsId(self):
+        r"""指标配置ID
+        :rtype: str
+        """
+        return self._DatasetMetricsId
+
+    @DatasetMetricsId.setter
+    def DatasetMetricsId(self, DatasetMetricsId):
+        self._DatasetMetricsId = DatasetMetricsId
+
+
+    def _deserialize(self, params):
+        self._DatasetName = params.get("DatasetName")
+        self._DatasetMetricsId = params.get("DatasetMetricsId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DatasetProgress(AbstractModel):
+    r"""DatasetProgress
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatasetCFSConfig: 数据集配置
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DatasetCFSConfig: :class:`tencentcloud.tione.v20211111.models.SimpleCFSConfig`
+        :param _ScoredCount: 已标注数量
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ScoredCount: int
+        :param _TotalCount: 总数
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TotalCount: int
+        """
+        self._DatasetCFSConfig = None
+        self._ScoredCount = None
+        self._TotalCount = None
+
+    @property
+    def DatasetCFSConfig(self):
+        r"""数据集配置
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.tione.v20211111.models.SimpleCFSConfig`
+        """
+        return self._DatasetCFSConfig
+
+    @DatasetCFSConfig.setter
+    def DatasetCFSConfig(self, DatasetCFSConfig):
+        self._DatasetCFSConfig = DatasetCFSConfig
+
+    @property
+    def ScoredCount(self):
+        r"""已标注数量
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._ScoredCount
+
+    @ScoredCount.setter
+    def ScoredCount(self, ScoredCount):
+        self._ScoredCount = ScoredCount
+
+    @property
+    def TotalCount(self):
+        r"""总数
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+
+    def _deserialize(self, params):
+        if params.get("DatasetCFSConfig") is not None:
+            self._DatasetCFSConfig = SimpleCFSConfig()
+            self._DatasetCFSConfig._deserialize(params.get("DatasetCFSConfig"))
+        self._ScoredCount = params.get("ScoredCount")
+        self._TotalCount = params.get("TotalCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DatasetWithResults(AbstractModel):
+    r"""DatasetWithResults
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatasetCFSConfig: 评测集路径信息
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DatasetCFSConfig: :class:`tencentcloud.tione.v20211111.models.SimpleCFSConfig`
+        :param _Outputs: 评测输出配置
+        :type Outputs: list of EvaluationOutput
+        """
+        self._DatasetCFSConfig = None
+        self._Outputs = None
+
+    @property
+    def DatasetCFSConfig(self):
+        r"""评测集路径信息
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.tione.v20211111.models.SimpleCFSConfig`
+        """
+        return self._DatasetCFSConfig
+
+    @DatasetCFSConfig.setter
+    def DatasetCFSConfig(self, DatasetCFSConfig):
+        self._DatasetCFSConfig = DatasetCFSConfig
+
+    @property
+    def Outputs(self):
+        r"""评测输出配置
+        :rtype: list of EvaluationOutput
+        """
+        return self._Outputs
+
+    @Outputs.setter
+    def Outputs(self, Outputs):
+        self._Outputs = Outputs
+
+
+    def _deserialize(self, params):
+        if params.get("DatasetCFSConfig") is not None:
+            self._DatasetCFSConfig = SimpleCFSConfig()
+            self._DatasetCFSConfig._deserialize(params.get("DatasetCFSConfig"))
+        if params.get("Outputs") is not None:
+            self._Outputs = []
+            for item in params.get("Outputs"):
+                obj = EvaluationOutput()
+                obj._deserialize(item)
+                self._Outputs.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class DefaultInnerCallInfo(AbstractModel):
     r"""默认内网调用信息
 
@@ -7638,6 +14216,164 @@ class DefaultNginxGatewayCallInfo(AbstractModel):
         if len(memeber_set) > 0:
             warnings.warn("%s fileds are useless." % ",".join(memeber_set))
         
+
+
+class DeleteAggregatedMetricConfigRequest(AbstractModel):
+    r"""DeleteAggregatedMetricConfig请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _AggregatedMetricConfigId: 聚合指标配置ID
+        :type AggregatedMetricConfigId: str
+        """
+        self._TiProjectId = None
+        self._AggregatedMetricConfigId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def AggregatedMetricConfigId(self):
+        r"""聚合指标配置ID
+        :rtype: str
+        """
+        return self._AggregatedMetricConfigId
+
+    @AggregatedMetricConfigId.setter
+    def AggregatedMetricConfigId(self, AggregatedMetricConfigId):
+        self._AggregatedMetricConfigId = AggregatedMetricConfigId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._AggregatedMetricConfigId = params.get("AggregatedMetricConfigId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteAggregatedMetricConfigResponse(AbstractModel):
+    r"""DeleteAggregatedMetricConfig返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteBaselineRequest(AbstractModel):
+    r"""DeleteBaseline请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _BaselineId: <p>基线标准ID</p>
+        :type BaselineId: str
+        """
+        self._TiProjectId = None
+        self._BaselineId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def BaselineId(self):
+        r"""<p>基线标准ID</p>
+        :rtype: str
+        """
+        return self._BaselineId
+
+    @BaselineId.setter
+    def BaselineId(self, BaselineId):
+        self._BaselineId = BaselineId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._BaselineId = params.get("BaselineId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteBaselineResponse(AbstractModel):
+    r"""DeleteBaseline返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
 
 
 class DeleteDataSourceRequest(AbstractModel):
@@ -7825,6 +14561,401 @@ class DeleteDatasetResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._DatasetId = params.get("DatasetId")
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteEvaluationCustomSpecRequest(AbstractModel):
+    r"""DeleteEvaluationCustomSpec请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _SpecId: 任务配置ID
+        :type SpecId: str
+        """
+        self._TiProjectId = None
+        self._SpecId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def SpecId(self):
+        r"""任务配置ID
+        :rtype: str
+        """
+        return self._SpecId
+
+    @SpecId.setter
+    def SpecId(self, SpecId):
+        self._SpecId = SpecId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._SpecId = params.get("SpecId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteEvaluationCustomSpecResponse(AbstractModel):
+    r"""DeleteEvaluationCustomSpec返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteEvaluationJudgeTemplateRequest(AbstractModel):
+    r"""DeleteEvaluationJudgeTemplate请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TemplateId: 打分模板ID
+        :type TemplateId: str
+        """
+        self._TiProjectId = None
+        self._TemplateId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TemplateId(self):
+        r"""打分模板ID
+        :rtype: str
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TemplateId = params.get("TemplateId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteEvaluationJudgeTemplateResponse(AbstractModel):
+    r"""DeleteEvaluationJudgeTemplate返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteEvaluationModelInfoRequest(AbstractModel):
+    r"""DeleteEvaluationModelInfo请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _SupplierId: 待删除的供应商 ID；其下所属模型一并删除
+        :type SupplierId: str
+        """
+        self._TiProjectId = None
+        self._SupplierId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def SupplierId(self):
+        r"""待删除的供应商 ID；其下所属模型一并删除
+        :rtype: str
+        """
+        return self._SupplierId
+
+    @SupplierId.setter
+    def SupplierId(self, SupplierId):
+        self._SupplierId = SupplierId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._SupplierId = params.get("SupplierId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteEvaluationModelInfoResponse(AbstractModel):
+    r"""DeleteEvaluationModelInfo返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteEvaluationSetRequest(AbstractModel):
+    r"""DeleteEvaluationSet请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _EvaluationSetId: <p>评测项ID</p>
+        :type EvaluationSetId: str
+        """
+        self._TiProjectId = None
+        self._EvaluationSetId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def EvaluationSetId(self):
+        r"""<p>评测项ID</p>
+        :rtype: str
+        """
+        return self._EvaluationSetId
+
+    @EvaluationSetId.setter
+    def EvaluationSetId(self, EvaluationSetId):
+        self._EvaluationSetId = EvaluationSetId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._EvaluationSetId = params.get("EvaluationSetId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteEvaluationSetResponse(AbstractModel):
+    r"""DeleteEvaluationSet返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteEvaluationTemplateRequest(AbstractModel):
+    r"""DeleteEvaluationTemplate请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _EvaluationTemplateId: <p>评测模板ID</p>
+        :type EvaluationTemplateId: str
+        """
+        self._TiProjectId = None
+        self._EvaluationTemplateId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def EvaluationTemplateId(self):
+        r"""<p>评测模板ID</p>
+        :rtype: str
+        """
+        return self._EvaluationTemplateId
+
+    @EvaluationTemplateId.setter
+    def EvaluationTemplateId(self, EvaluationTemplateId):
+        self._EvaluationTemplateId = EvaluationTemplateId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._EvaluationTemplateId = params.get("EvaluationTemplateId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteEvaluationTemplateResponse(AbstractModel):
+    r"""DeleteEvaluationTemplate返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
         self._RequestId = params.get("RequestId")
 
 
@@ -8351,6 +15482,164 @@ class DeleteNotebookResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DeleteObjectiveEvaluationRequest(AbstractModel):
+    r"""DeleteObjectiveEvaluation请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TaskId: 任务id
+        :type TaskId: str
+        """
+        self._TiProjectId = None
+        self._TaskId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TaskId(self):
+        r"""任务id
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TaskId = params.get("TaskId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteObjectiveEvaluationResponse(AbstractModel):
+    r"""DeleteObjectiveEvaluation返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeletePerformanceEvaluationRequest(AbstractModel):
+    r"""DeletePerformanceEvaluation请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TaskId: <p>任务id</p>
+        :type TaskId: str
+        """
+        self._TiProjectId = None
+        self._TaskId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TaskId(self):
+        r"""<p>任务id</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TaskId = params.get("TaskId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeletePerformanceEvaluationResponse(AbstractModel):
+    r"""DeletePerformanceEvaluation返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class DeleteRoleRequest(AbstractModel):
     r"""DeleteRole请求参数结构体
 
@@ -8404,6 +15693,85 @@ class DeleteRoleRequest(AbstractModel):
 
 class DeleteRoleResponse(AbstractModel):
     r"""DeleteRole返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteSubjectiveEvaluationRequest(AbstractModel):
+    r"""DeleteSubjectiveEvaluation请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TaskId: 任务id
+        :type TaskId: str
+        """
+        self._TiProjectId = None
+        self._TaskId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TaskId(self):
+        r"""任务id
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TaskId = params.get("TaskId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteSubjectiveEvaluationResponse(AbstractModel):
+    r"""DeleteSubjectiveEvaluation返回参数结构体
 
     """
 
@@ -8712,6 +16080,168 @@ class DeleteTrainingTaskResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DeleteUploadedAggregatedMetricsFileRequest(AbstractModel):
+    r"""DeleteUploadedAggregatedMetricsFile请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _File: 已上传的文件
+        :type File: :class:`tencentcloud.tione.v20211111.models.EvaluationFile`
+        """
+        self._TiProjectId = None
+        self._File = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def File(self):
+        r"""已上传的文件
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationFile`
+        """
+        return self._File
+
+    @File.setter
+    def File(self, File):
+        self._File = File
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        if params.get("File") is not None:
+            self._File = EvaluationFile()
+            self._File._deserialize(params.get("File"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteUploadedAggregatedMetricsFileResponse(AbstractModel):
+    r"""DeleteUploadedAggregatedMetricsFile返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteUploadedDatasetMetricsFileRequest(AbstractModel):
+    r"""DeleteUploadedDatasetMetricsFile请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _File: 已上传的文件
+        :type File: :class:`tencentcloud.tione.v20211111.models.EvaluationFile`
+        """
+        self._TiProjectId = None
+        self._File = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def File(self):
+        r"""已上传的文件
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationFile`
+        """
+        return self._File
+
+    @File.setter
+    def File(self, File):
+        self._File = File
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        if params.get("File") is not None:
+            self._File = EvaluationFile()
+            self._File._deserialize(params.get("File"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteUploadedDatasetMetricsFileResponse(AbstractModel):
+    r"""DeleteUploadedDatasetMetricsFile返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeAccessRulesRequest(AbstractModel):
     r"""DescribeAccessRules请求参数结构体
 
@@ -8868,6 +16398,310 @@ class DescribeAccessRulesResponse(AbstractModel):
                 obj = AccessRule()
                 obj._deserialize(item)
                 self._OutsideAccessRules.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeAggregatedMetricConfigsRequest(AbstractModel):
+    r"""DescribeAggregatedMetricConfigs请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        """
+        self._TiProjectId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAggregatedMetricConfigsResponse(AbstractModel):
+    r"""DescribeAggregatedMetricConfigs返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AggregatedMetricConfigs: 聚合指标配置
+        :type AggregatedMetricConfigs: list of AggregatedMetricConfig
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._AggregatedMetricConfigs = None
+        self._RequestId = None
+
+    @property
+    def AggregatedMetricConfigs(self):
+        r"""聚合指标配置
+        :rtype: list of AggregatedMetricConfig
+        """
+        return self._AggregatedMetricConfigs
+
+    @AggregatedMetricConfigs.setter
+    def AggregatedMetricConfigs(self, AggregatedMetricConfigs):
+        self._AggregatedMetricConfigs = AggregatedMetricConfigs
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("AggregatedMetricConfigs") is not None:
+            self._AggregatedMetricConfigs = []
+            for item in params.get("AggregatedMetricConfigs"):
+                obj = AggregatedMetricConfig()
+                obj._deserialize(item)
+                self._AggregatedMetricConfigs.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeAggregatedMetricsFilesCredentialRequest(AbstractModel):
+    r"""DescribeAggregatedMetricsFilesCredential请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        """
+        self._TiProjectId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAggregatedMetricsFilesCredentialResponse(AbstractModel):
+    r"""DescribeAggregatedMetricsFilesCredential返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TempFolder: 临时COS目录
+        :type TempFolder: str
+        :param _TempBucket: 临时COS桶
+        :type TempBucket: str
+        :param _TempCosCredential: 临时COS凭证
+        :type TempCosCredential: :class:`tencentcloud.tione.v20211111.models.EvaluationCOSCredential`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TempFolder = None
+        self._TempBucket = None
+        self._TempCosCredential = None
+        self._RequestId = None
+
+    @property
+    def TempFolder(self):
+        r"""临时COS目录
+        :rtype: str
+        """
+        return self._TempFolder
+
+    @TempFolder.setter
+    def TempFolder(self, TempFolder):
+        self._TempFolder = TempFolder
+
+    @property
+    def TempBucket(self):
+        r"""临时COS桶
+        :rtype: str
+        """
+        return self._TempBucket
+
+    @TempBucket.setter
+    def TempBucket(self, TempBucket):
+        self._TempBucket = TempBucket
+
+    @property
+    def TempCosCredential(self):
+        r"""临时COS凭证
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationCOSCredential`
+        """
+        return self._TempCosCredential
+
+    @TempCosCredential.setter
+    def TempCosCredential(self, TempCosCredential):
+        self._TempCosCredential = TempCosCredential
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TempFolder = params.get("TempFolder")
+        self._TempBucket = params.get("TempBucket")
+        if params.get("TempCosCredential") is not None:
+            self._TempCosCredential = EvaluationCOSCredential()
+            self._TempCosCredential._deserialize(params.get("TempCosCredential"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeAggregatedMetricsOutputFileRequest(AbstractModel):
+    r"""DescribeAggregatedMetricsOutputFile请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _CSVContent: 聚合指标对比结果内容
+        :type CSVContent: str
+        :param _FileName: 对比结果文件名称
+        :type FileName: str
+        """
+        self._TiProjectId = None
+        self._CSVContent = None
+        self._FileName = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def CSVContent(self):
+        r"""聚合指标对比结果内容
+        :rtype: str
+        """
+        return self._CSVContent
+
+    @CSVContent.setter
+    def CSVContent(self, CSVContent):
+        self._CSVContent = CSVContent
+
+    @property
+    def FileName(self):
+        r"""对比结果文件名称
+        :rtype: str
+        """
+        return self._FileName
+
+    @FileName.setter
+    def FileName(self, FileName):
+        self._FileName = FileName
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._CSVContent = params.get("CSVContent")
+        self._FileName = params.get("FileName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAggregatedMetricsOutputFileResponse(AbstractModel):
+    r"""DescribeAggregatedMetricsOutputFile返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DownloadURL: 聚合指标对比结果下载链接
+        :type DownloadURL: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._DownloadURL = None
+        self._RequestId = None
+
+    @property
+    def DownloadURL(self):
+        r"""聚合指标对比结果下载链接
+        :rtype: str
+        """
+        return self._DownloadURL
+
+    @DownloadURL.setter
+    def DownloadURL(self, DownloadURL):
+        self._DownloadURL = DownloadURL
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._DownloadURL = params.get("DownloadURL")
         self._RequestId = params.get("RequestId")
 
 
@@ -9069,6 +16903,474 @@ class DescribeAnnotatedTaskListResponse(AbstractModel):
                 obj = AnnotationTaskInfo()
                 obj._deserialize(item)
                 self._TaskList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeBaselineComparisonDataRequest(AbstractModel):
+    r"""DescribeBaselineComparisonData请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _BaselineIds: 已选基线；必须全部存在、全部有读取权限且类别都是 QUALITY 或 EFFICIENCY 【后端校验】任一基线不存在、无权限或类别为 CAPABILITY 时整体失败，不返回部分结果
+        :type BaselineIds: list of str
+        """
+        self._TiProjectId = None
+        self._BaselineIds = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def BaselineIds(self):
+        r"""已选基线；必须全部存在、全部有读取权限且类别都是 QUALITY 或 EFFICIENCY 【后端校验】任一基线不存在、无权限或类别为 CAPABILITY 时整体失败，不返回部分结果
+        :rtype: list of str
+        """
+        return self._BaselineIds
+
+    @BaselineIds.setter
+    def BaselineIds(self, BaselineIds):
+        self._BaselineIds = BaselineIds
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._BaselineIds = params.get("BaselineIds")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeBaselineComparisonDataResponse(AbstractModel):
+    r"""DescribeBaselineComparisonData返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EvaluationSets: 按评测类型分组返回，QUALITY 在前、EFFICIENCY 在后，组内共同评测集置顶
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EvaluationSets: list of BaselineComparisonEvaluationSetOption
+        :param _MetricPoints: 全部已选基线在上述评测集和指标上的原始值 雷达图、柱状图、基准模型差值和效果聚合指标由前端计算，后端不保存选择
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MetricPoints: list of ComparisonMetricPoint
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._EvaluationSets = None
+        self._MetricPoints = None
+        self._RequestId = None
+
+    @property
+    def EvaluationSets(self):
+        r"""按评测类型分组返回，QUALITY 在前、EFFICIENCY 在后，组内共同评测集置顶
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of BaselineComparisonEvaluationSetOption
+        """
+        return self._EvaluationSets
+
+    @EvaluationSets.setter
+    def EvaluationSets(self, EvaluationSets):
+        self._EvaluationSets = EvaluationSets
+
+    @property
+    def MetricPoints(self):
+        r"""全部已选基线在上述评测集和指标上的原始值 雷达图、柱状图、基准模型差值和效果聚合指标由前端计算，后端不保存选择
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ComparisonMetricPoint
+        """
+        return self._MetricPoints
+
+    @MetricPoints.setter
+    def MetricPoints(self, MetricPoints):
+        self._MetricPoints = MetricPoints
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("EvaluationSets") is not None:
+            self._EvaluationSets = []
+            for item in params.get("EvaluationSets"):
+                obj = BaselineComparisonEvaluationSetOption()
+                obj._deserialize(item)
+                self._EvaluationSets.append(obj)
+        if params.get("MetricPoints") is not None:
+            self._MetricPoints = []
+            for item in params.get("MetricPoints"):
+                obj = ComparisonMetricPoint()
+                obj._deserialize(item)
+                self._MetricPoints.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeBaselineComparisonOverviewRequest(AbstractModel):
+    r"""DescribeBaselineComparisonOverview请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _Filters: Filter.Name 仅支持 ModelName
+        :type Filters: list of Filter
+        """
+        self._TiProjectId = None
+        self._Filters = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def Filters(self):
+        r"""Filter.Name 仅支持 ModelName
+        :rtype: list of Filter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = Filter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeBaselineComparisonOverviewResponse(AbstractModel):
+    r"""DescribeBaselineComparisonOverview返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ModelCount: 去重后的模型身份数
+        :type ModelCount: int
+        :param _BaselineCount: 可对比基线数
+        :type BaselineCount: int
+        :param _EvaluationSetCount: 去重后的评测集键数
+        :type EvaluationSetCount: int
+        :param _MetricCount: 去重后的评测集键加指标名组合数，同名指标分属不同评测集时分别计数
+        :type MetricCount: int
+        :param _Models: 按模型身份聚合的基线摘要，按模型名称、供应商、版本、卡型升序
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Models: list of BaselineComparisonModelSummary
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ModelCount = None
+        self._BaselineCount = None
+        self._EvaluationSetCount = None
+        self._MetricCount = None
+        self._Models = None
+        self._RequestId = None
+
+    @property
+    def ModelCount(self):
+        r"""去重后的模型身份数
+        :rtype: int
+        """
+        return self._ModelCount
+
+    @ModelCount.setter
+    def ModelCount(self, ModelCount):
+        self._ModelCount = ModelCount
+
+    @property
+    def BaselineCount(self):
+        r"""可对比基线数
+        :rtype: int
+        """
+        return self._BaselineCount
+
+    @BaselineCount.setter
+    def BaselineCount(self, BaselineCount):
+        self._BaselineCount = BaselineCount
+
+    @property
+    def EvaluationSetCount(self):
+        r"""去重后的评测集键数
+        :rtype: int
+        """
+        return self._EvaluationSetCount
+
+    @EvaluationSetCount.setter
+    def EvaluationSetCount(self, EvaluationSetCount):
+        self._EvaluationSetCount = EvaluationSetCount
+
+    @property
+    def MetricCount(self):
+        r"""去重后的评测集键加指标名组合数，同名指标分属不同评测集时分别计数
+        :rtype: int
+        """
+        return self._MetricCount
+
+    @MetricCount.setter
+    def MetricCount(self, MetricCount):
+        self._MetricCount = MetricCount
+
+    @property
+    def Models(self):
+        r"""按模型身份聚合的基线摘要，按模型名称、供应商、版本、卡型升序
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of BaselineComparisonModelSummary
+        """
+        return self._Models
+
+    @Models.setter
+    def Models(self, Models):
+        self._Models = Models
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._ModelCount = params.get("ModelCount")
+        self._BaselineCount = params.get("BaselineCount")
+        self._EvaluationSetCount = params.get("EvaluationSetCount")
+        self._MetricCount = params.get("MetricCount")
+        if params.get("Models") is not None:
+            self._Models = []
+            for item in params.get("Models"):
+                obj = BaselineComparisonModelSummary()
+                obj._deserialize(item)
+                self._Models.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeBaselineListRequest(AbstractModel):
+    r"""DescribeBaselineList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _Filters: <p>筛选条件</p>
+        :type Filters: list of Filter
+        :param _Offset: <p>偏移量</p>
+        :type Offset: int
+        :param _Limit: <p>每次请求的量</p>
+        :type Limit: int
+        """
+        self._TiProjectId = None
+        self._Filters = None
+        self._Offset = None
+        self._Limit = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def Filters(self):
+        r"""<p>筛选条件</p>
+        :rtype: list of Filter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Offset(self):
+        r"""<p>偏移量</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""<p>每次请求的量</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = Filter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeBaselineListResponse(AbstractModel):
+    r"""DescribeBaselineList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>总量</p>
+        :type TotalCount: int
+        :param _BaselineList: <p>基线标准列表</p>
+        :type BaselineList: list of Baseline
+        :param _SupplierList: <p>供应商列表</p>
+        :type SupplierList: list of str
+        :param _ModelNameList: <p>模型名称列表</p>
+        :type ModelNameList: list of str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._BaselineList = None
+        self._SupplierList = None
+        self._ModelNameList = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>总量</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def BaselineList(self):
+        r"""<p>基线标准列表</p>
+        :rtype: list of Baseline
+        """
+        return self._BaselineList
+
+    @BaselineList.setter
+    def BaselineList(self, BaselineList):
+        self._BaselineList = BaselineList
+
+    @property
+    def SupplierList(self):
+        r"""<p>供应商列表</p>
+        :rtype: list of str
+        """
+        return self._SupplierList
+
+    @SupplierList.setter
+    def SupplierList(self, SupplierList):
+        self._SupplierList = SupplierList
+
+    @property
+    def ModelNameList(self):
+        r"""<p>模型名称列表</p>
+        :rtype: list of str
+        """
+        return self._ModelNameList
+
+    @ModelNameList.setter
+    def ModelNameList(self, ModelNameList):
+        self._ModelNameList = ModelNameList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("BaselineList") is not None:
+            self._BaselineList = []
+            for item in params.get("BaselineList"):
+                obj = Baseline()
+                obj._deserialize(item)
+                self._BaselineList.append(obj)
+        self._SupplierList = params.get("SupplierList")
+        self._ModelNameList = params.get("ModelNameList")
         self._RequestId = params.get("RequestId")
 
 
@@ -10007,6 +18309,1401 @@ class DescribeBuildInImagesResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeComparisonResultsRequest(AbstractModel):
+    r"""DescribeComparisonResults请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _ObjectiveEvaluationIds: 指定用户选了哪些客观评测任务
+        :type ObjectiveEvaluationIds: list of str
+        :param _SubjectiveEvaluationIds: 指定用户选了哪些主观评测任务
+        :type SubjectiveEvaluationIds: list of str
+        :param _EvaluationSuites: 指定客观评测选了哪些开源数据集
+        :type EvaluationSuites: list of str
+        :param _SubjectiveDatasets: 指定主观评测选了哪些评测集
+        :type SubjectiveDatasets: list of SimpleCFSConfig
+        :param _ModelsForObjevals: 指定客观评测选了哪些模型
+        :type ModelsForObjevals: list of WhichModel
+        :param _ModelsForSubevals: 指定主观评测选了哪些模型
+        :type ModelsForSubevals: list of WhichModel
+        :param _Reset: 是否重置
+        :type Reset: bool
+        """
+        self._TiProjectId = None
+        self._ObjectiveEvaluationIds = None
+        self._SubjectiveEvaluationIds = None
+        self._EvaluationSuites = None
+        self._SubjectiveDatasets = None
+        self._ModelsForObjevals = None
+        self._ModelsForSubevals = None
+        self._Reset = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def ObjectiveEvaluationIds(self):
+        r"""指定用户选了哪些客观评测任务
+        :rtype: list of str
+        """
+        return self._ObjectiveEvaluationIds
+
+    @ObjectiveEvaluationIds.setter
+    def ObjectiveEvaluationIds(self, ObjectiveEvaluationIds):
+        self._ObjectiveEvaluationIds = ObjectiveEvaluationIds
+
+    @property
+    def SubjectiveEvaluationIds(self):
+        r"""指定用户选了哪些主观评测任务
+        :rtype: list of str
+        """
+        return self._SubjectiveEvaluationIds
+
+    @SubjectiveEvaluationIds.setter
+    def SubjectiveEvaluationIds(self, SubjectiveEvaluationIds):
+        self._SubjectiveEvaluationIds = SubjectiveEvaluationIds
+
+    @property
+    def EvaluationSuites(self):
+        r"""指定客观评测选了哪些开源数据集
+        :rtype: list of str
+        """
+        return self._EvaluationSuites
+
+    @EvaluationSuites.setter
+    def EvaluationSuites(self, EvaluationSuites):
+        self._EvaluationSuites = EvaluationSuites
+
+    @property
+    def SubjectiveDatasets(self):
+        r"""指定主观评测选了哪些评测集
+        :rtype: list of SimpleCFSConfig
+        """
+        return self._SubjectiveDatasets
+
+    @SubjectiveDatasets.setter
+    def SubjectiveDatasets(self, SubjectiveDatasets):
+        self._SubjectiveDatasets = SubjectiveDatasets
+
+    @property
+    def ModelsForObjevals(self):
+        r"""指定客观评测选了哪些模型
+        :rtype: list of WhichModel
+        """
+        return self._ModelsForObjevals
+
+    @ModelsForObjevals.setter
+    def ModelsForObjevals(self, ModelsForObjevals):
+        self._ModelsForObjevals = ModelsForObjevals
+
+    @property
+    def ModelsForSubevals(self):
+        r"""指定主观评测选了哪些模型
+        :rtype: list of WhichModel
+        """
+        return self._ModelsForSubevals
+
+    @ModelsForSubevals.setter
+    def ModelsForSubevals(self, ModelsForSubevals):
+        self._ModelsForSubevals = ModelsForSubevals
+
+    @property
+    def Reset(self):
+        r"""是否重置
+        :rtype: bool
+        """
+        return self._Reset
+
+    @Reset.setter
+    def Reset(self, Reset):
+        self._Reset = Reset
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._ObjectiveEvaluationIds = params.get("ObjectiveEvaluationIds")
+        self._SubjectiveEvaluationIds = params.get("SubjectiveEvaluationIds")
+        self._EvaluationSuites = params.get("EvaluationSuites")
+        if params.get("SubjectiveDatasets") is not None:
+            self._SubjectiveDatasets = []
+            for item in params.get("SubjectiveDatasets"):
+                obj = SimpleCFSConfig()
+                obj._deserialize(item)
+                self._SubjectiveDatasets.append(obj)
+        if params.get("ModelsForObjevals") is not None:
+            self._ModelsForObjevals = []
+            for item in params.get("ModelsForObjevals"):
+                obj = WhichModel()
+                obj._deserialize(item)
+                self._ModelsForObjevals.append(obj)
+        if params.get("ModelsForSubevals") is not None:
+            self._ModelsForSubevals = []
+            for item in params.get("ModelsForSubevals"):
+                obj = WhichModel()
+                obj._deserialize(item)
+                self._ModelsForSubevals.append(obj)
+        self._Reset = params.get("Reset")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeComparisonResultsResponse(AbstractModel):
+    r"""DescribeComparisonResults返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ObjevalCompResults: 客观评测对比结果
+        :type ObjevalCompResults: list of ObjevalCompResult
+        :param _SubevalCompResults: 主观评测对比结果
+        :type SubevalCompResults: list of SubevalCompResult
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ObjevalCompResults = None
+        self._SubevalCompResults = None
+        self._RequestId = None
+
+    @property
+    def ObjevalCompResults(self):
+        r"""客观评测对比结果
+        :rtype: list of ObjevalCompResult
+        """
+        return self._ObjevalCompResults
+
+    @ObjevalCompResults.setter
+    def ObjevalCompResults(self, ObjevalCompResults):
+        self._ObjevalCompResults = ObjevalCompResults
+
+    @property
+    def SubevalCompResults(self):
+        r"""主观评测对比结果
+        :rtype: list of SubevalCompResult
+        """
+        return self._SubevalCompResults
+
+    @SubevalCompResults.setter
+    def SubevalCompResults(self, SubevalCompResults):
+        self._SubevalCompResults = SubevalCompResults
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("ObjevalCompResults") is not None:
+            self._ObjevalCompResults = []
+            for item in params.get("ObjevalCompResults"):
+                obj = ObjevalCompResult()
+                obj._deserialize(item)
+                self._ObjevalCompResults.append(obj)
+        if params.get("SubevalCompResults") is not None:
+            self._SubevalCompResults = []
+            for item in params.get("SubevalCompResults"):
+                obj = SubevalCompResult()
+                obj._deserialize(item)
+                self._SubevalCompResults.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeComparisonsOutputsRequest(AbstractModel):
+    r"""DescribeComparisonsOutputs请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _ObjectiveEvaluationIds: 指定用户选了哪些客观评测任务
+        :type ObjectiveEvaluationIds: list of str
+        :param _SubjectiveEvaluationIds: 指定用户选了哪些主观评测任务
+        :type SubjectiveEvaluationIds: list of str
+        :param _EvaluationSuites: 指定客观评测选了哪些开源数据集
+        :type EvaluationSuites: list of str
+        :param _SubjectiveDatasets: 指定主观评测选了哪些评测集
+        :type SubjectiveDatasets: list of SimpleCFSConfig
+        :param _ModelsForObjevals: 指定客观评测选了哪些模型
+        :type ModelsForObjevals: list of WhichModel
+        :param _ModelsForSubevals: 指定主观评测选了哪些模型
+        :type ModelsForSubevals: list of WhichModel
+        """
+        self._TiProjectId = None
+        self._ObjectiveEvaluationIds = None
+        self._SubjectiveEvaluationIds = None
+        self._EvaluationSuites = None
+        self._SubjectiveDatasets = None
+        self._ModelsForObjevals = None
+        self._ModelsForSubevals = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def ObjectiveEvaluationIds(self):
+        r"""指定用户选了哪些客观评测任务
+        :rtype: list of str
+        """
+        return self._ObjectiveEvaluationIds
+
+    @ObjectiveEvaluationIds.setter
+    def ObjectiveEvaluationIds(self, ObjectiveEvaluationIds):
+        self._ObjectiveEvaluationIds = ObjectiveEvaluationIds
+
+    @property
+    def SubjectiveEvaluationIds(self):
+        r"""指定用户选了哪些主观评测任务
+        :rtype: list of str
+        """
+        return self._SubjectiveEvaluationIds
+
+    @SubjectiveEvaluationIds.setter
+    def SubjectiveEvaluationIds(self, SubjectiveEvaluationIds):
+        self._SubjectiveEvaluationIds = SubjectiveEvaluationIds
+
+    @property
+    def EvaluationSuites(self):
+        r"""指定客观评测选了哪些开源数据集
+        :rtype: list of str
+        """
+        return self._EvaluationSuites
+
+    @EvaluationSuites.setter
+    def EvaluationSuites(self, EvaluationSuites):
+        self._EvaluationSuites = EvaluationSuites
+
+    @property
+    def SubjectiveDatasets(self):
+        r"""指定主观评测选了哪些评测集
+        :rtype: list of SimpleCFSConfig
+        """
+        return self._SubjectiveDatasets
+
+    @SubjectiveDatasets.setter
+    def SubjectiveDatasets(self, SubjectiveDatasets):
+        self._SubjectiveDatasets = SubjectiveDatasets
+
+    @property
+    def ModelsForObjevals(self):
+        r"""指定客观评测选了哪些模型
+        :rtype: list of WhichModel
+        """
+        return self._ModelsForObjevals
+
+    @ModelsForObjevals.setter
+    def ModelsForObjevals(self, ModelsForObjevals):
+        self._ModelsForObjevals = ModelsForObjevals
+
+    @property
+    def ModelsForSubevals(self):
+        r"""指定主观评测选了哪些模型
+        :rtype: list of WhichModel
+        """
+        return self._ModelsForSubevals
+
+    @ModelsForSubevals.setter
+    def ModelsForSubevals(self, ModelsForSubevals):
+        self._ModelsForSubevals = ModelsForSubevals
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._ObjectiveEvaluationIds = params.get("ObjectiveEvaluationIds")
+        self._SubjectiveEvaluationIds = params.get("SubjectiveEvaluationIds")
+        self._EvaluationSuites = params.get("EvaluationSuites")
+        if params.get("SubjectiveDatasets") is not None:
+            self._SubjectiveDatasets = []
+            for item in params.get("SubjectiveDatasets"):
+                obj = SimpleCFSConfig()
+                obj._deserialize(item)
+                self._SubjectiveDatasets.append(obj)
+        if params.get("ModelsForObjevals") is not None:
+            self._ModelsForObjevals = []
+            for item in params.get("ModelsForObjevals"):
+                obj = WhichModel()
+                obj._deserialize(item)
+                self._ModelsForObjevals.append(obj)
+        if params.get("ModelsForSubevals") is not None:
+            self._ModelsForSubevals = []
+            for item in params.get("ModelsForSubevals"):
+                obj = WhichModel()
+                obj._deserialize(item)
+                self._ModelsForSubevals.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeComparisonsOutputsResponse(AbstractModel):
+    r"""DescribeComparisonsOutputs返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DownloadURL: 下载链接
+        :type DownloadURL: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._DownloadURL = None
+        self._RequestId = None
+
+    @property
+    def DownloadURL(self):
+        r"""下载链接
+        :rtype: str
+        """
+        return self._DownloadURL
+
+    @DownloadURL.setter
+    def DownloadURL(self, DownloadURL):
+        self._DownloadURL = DownloadURL
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._DownloadURL = params.get("DownloadURL")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCrossAccountLogHistogramRequest(AbstractModel):
+    r"""DescribeCrossAccountLogHistogram请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Config: 跨账号 CLS 拉取公共配置
+        :type Config: :class:`tencentcloud.tione.v20211111.models.UserLogConfig`
+        :param _From: 要查询的日志的起始时间，Unix 时间戳，单位 ms
+        :type From: int
+        :param _To: 要查询的日志的结束时间，Unix 时间戳，单位 ms
+        :type To: int
+        :param _Query: 检索分析语句
+        :type Query: str
+        :param _TopicId: 要查询的日志主题 ID
+        :type TopicId: str
+        :param _Interval: 时间间隔，单位 ms，限制 (To-From)/Interval <= 200
+        :type Interval: int
+        :param _SyntaxRule: 检索语法规则，0:Lucene，1:CQL（默认 0）
+        :type SyntaxRule: int
+        """
+        self._Config = None
+        self._From = None
+        self._To = None
+        self._Query = None
+        self._TopicId = None
+        self._Interval = None
+        self._SyntaxRule = None
+
+    @property
+    def Config(self):
+        r"""跨账号 CLS 拉取公共配置
+        :rtype: :class:`tencentcloud.tione.v20211111.models.UserLogConfig`
+        """
+        return self._Config
+
+    @Config.setter
+    def Config(self, Config):
+        self._Config = Config
+
+    @property
+    def From(self):
+        r"""要查询的日志的起始时间，Unix 时间戳，单位 ms
+        :rtype: int
+        """
+        return self._From
+
+    @From.setter
+    def From(self, From):
+        self._From = From
+
+    @property
+    def To(self):
+        r"""要查询的日志的结束时间，Unix 时间戳，单位 ms
+        :rtype: int
+        """
+        return self._To
+
+    @To.setter
+    def To(self, To):
+        self._To = To
+
+    @property
+    def Query(self):
+        r"""检索分析语句
+        :rtype: str
+        """
+        return self._Query
+
+    @Query.setter
+    def Query(self, Query):
+        self._Query = Query
+
+    @property
+    def TopicId(self):
+        r"""要查询的日志主题 ID
+        :rtype: str
+        """
+        return self._TopicId
+
+    @TopicId.setter
+    def TopicId(self, TopicId):
+        self._TopicId = TopicId
+
+    @property
+    def Interval(self):
+        r"""时间间隔，单位 ms，限制 (To-From)/Interval <= 200
+        :rtype: int
+        """
+        return self._Interval
+
+    @Interval.setter
+    def Interval(self, Interval):
+        self._Interval = Interval
+
+    @property
+    def SyntaxRule(self):
+        r"""检索语法规则，0:Lucene，1:CQL（默认 0）
+        :rtype: int
+        """
+        return self._SyntaxRule
+
+    @SyntaxRule.setter
+    def SyntaxRule(self, SyntaxRule):
+        self._SyntaxRule = SyntaxRule
+
+
+    def _deserialize(self, params):
+        if params.get("Config") is not None:
+            self._Config = UserLogConfig()
+            self._Config._deserialize(params.get("Config"))
+        self._From = params.get("From")
+        self._To = params.get("To")
+        self._Query = params.get("Query")
+        self._TopicId = params.get("TopicId")
+        self._Interval = params.get("Interval")
+        self._SyntaxRule = params.get("SyntaxRule")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCrossAccountLogHistogramResponse(AbstractModel):
+    r"""DescribeCrossAccountLogHistogram返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Interval: 统计周期，单位 ms
+        :type Interval: int
+        :param _TotalCount: 命中关键字的日志总条数
+        :type TotalCount: int
+        :param _HistogramInfos: 周期内统计结果详情
+注意：此字段可能返回 null，表示取不到有效值。
+        :type HistogramInfos: list of ClsHistogramInfo
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Interval = None
+        self._TotalCount = None
+        self._HistogramInfos = None
+        self._RequestId = None
+
+    @property
+    def Interval(self):
+        r"""统计周期，单位 ms
+        :rtype: int
+        """
+        return self._Interval
+
+    @Interval.setter
+    def Interval(self, Interval):
+        self._Interval = Interval
+
+    @property
+    def TotalCount(self):
+        r"""命中关键字的日志总条数
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def HistogramInfos(self):
+        r"""周期内统计结果详情
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ClsHistogramInfo
+        """
+        return self._HistogramInfos
+
+    @HistogramInfos.setter
+    def HistogramInfos(self, HistogramInfos):
+        self._HistogramInfos = HistogramInfos
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Interval = params.get("Interval")
+        self._TotalCount = params.get("TotalCount")
+        if params.get("HistogramInfos") is not None:
+            self._HistogramInfos = []
+            for item in params.get("HistogramInfos"):
+                obj = ClsHistogramInfo()
+                obj._deserialize(item)
+                self._HistogramInfos.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCrossAccountLogsRequest(AbstractModel):
+    r"""DescribeCrossAccountLogs请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Config: 跨账号 CLS 拉取公共配置
+        :type Config: :class:`tencentcloud.tione.v20211111.models.UserLogConfig`
+        :param _From: 要检索分析的日志的起始时间，Unix 时间戳（毫秒）
+        :type From: int
+        :param _To: 要检索分析的日志的结束时间，Unix 时间戳（毫秒）
+        :type To: int
+        :param _QueryString: 检索分析语句，最大长度 12KB
+        :type QueryString: str
+        :param _QuerySyntax: 检索语法规则，0:Lucene，1:CQL（默认 1）
+        :type QuerySyntax: int
+        :param _TopicId: 单个日志主题 ID（与 Topics 二选一）
+        :type TopicId: str
+        :param _Topics: 多日志主题列表（与 TopicId 二选一），最大 50 个
+        :type Topics: list of ClsMultiTopicSearchInformation
+        :param _Sort: 原始日志按时间排序返回，asc/desc，默认 desc
+        :type Sort: str
+        :param _Limit: 单次查询返回的原始日志条数，默认 100，最大 1000
+        :type Limit: int
+        :param _Offset: 查询原始日志的偏移量，默认 0
+        :type Offset: int
+        :param _Context: 透传上次接口返回的 Context 值
+        :type Context: str
+        :param _SamplingRate: 统计分析采样率，默认 1（不采样）
+        :type SamplingRate: float
+        :param _UseNewAnalysis: true 使用新的检索结果返回方式（AnalysisRecords/Columns）
+        :type UseNewAnalysis: bool
+        :param _HighLight: 是否高亮符合检索条件的关键词
+        :type HighLight: bool
+        """
+        self._Config = None
+        self._From = None
+        self._To = None
+        self._QueryString = None
+        self._QuerySyntax = None
+        self._TopicId = None
+        self._Topics = None
+        self._Sort = None
+        self._Limit = None
+        self._Offset = None
+        self._Context = None
+        self._SamplingRate = None
+        self._UseNewAnalysis = None
+        self._HighLight = None
+
+    @property
+    def Config(self):
+        r"""跨账号 CLS 拉取公共配置
+        :rtype: :class:`tencentcloud.tione.v20211111.models.UserLogConfig`
+        """
+        return self._Config
+
+    @Config.setter
+    def Config(self, Config):
+        self._Config = Config
+
+    @property
+    def From(self):
+        r"""要检索分析的日志的起始时间，Unix 时间戳（毫秒）
+        :rtype: int
+        """
+        return self._From
+
+    @From.setter
+    def From(self, From):
+        self._From = From
+
+    @property
+    def To(self):
+        r"""要检索分析的日志的结束时间，Unix 时间戳（毫秒）
+        :rtype: int
+        """
+        return self._To
+
+    @To.setter
+    def To(self, To):
+        self._To = To
+
+    @property
+    def QueryString(self):
+        r"""检索分析语句，最大长度 12KB
+        :rtype: str
+        """
+        return self._QueryString
+
+    @QueryString.setter
+    def QueryString(self, QueryString):
+        self._QueryString = QueryString
+
+    @property
+    def QuerySyntax(self):
+        r"""检索语法规则，0:Lucene，1:CQL（默认 1）
+        :rtype: int
+        """
+        return self._QuerySyntax
+
+    @QuerySyntax.setter
+    def QuerySyntax(self, QuerySyntax):
+        self._QuerySyntax = QuerySyntax
+
+    @property
+    def TopicId(self):
+        r"""单个日志主题 ID（与 Topics 二选一）
+        :rtype: str
+        """
+        return self._TopicId
+
+    @TopicId.setter
+    def TopicId(self, TopicId):
+        self._TopicId = TopicId
+
+    @property
+    def Topics(self):
+        r"""多日志主题列表（与 TopicId 二选一），最大 50 个
+        :rtype: list of ClsMultiTopicSearchInformation
+        """
+        return self._Topics
+
+    @Topics.setter
+    def Topics(self, Topics):
+        self._Topics = Topics
+
+    @property
+    def Sort(self):
+        r"""原始日志按时间排序返回，asc/desc，默认 desc
+        :rtype: str
+        """
+        return self._Sort
+
+    @Sort.setter
+    def Sort(self, Sort):
+        self._Sort = Sort
+
+    @property
+    def Limit(self):
+        r"""单次查询返回的原始日志条数，默认 100，最大 1000
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def Offset(self):
+        r"""查询原始日志的偏移量，默认 0
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Context(self):
+        r"""透传上次接口返回的 Context 值
+        :rtype: str
+        """
+        return self._Context
+
+    @Context.setter
+    def Context(self, Context):
+        self._Context = Context
+
+    @property
+    def SamplingRate(self):
+        r"""统计分析采样率，默认 1（不采样）
+        :rtype: float
+        """
+        return self._SamplingRate
+
+    @SamplingRate.setter
+    def SamplingRate(self, SamplingRate):
+        self._SamplingRate = SamplingRate
+
+    @property
+    def UseNewAnalysis(self):
+        r"""true 使用新的检索结果返回方式（AnalysisRecords/Columns）
+        :rtype: bool
+        """
+        return self._UseNewAnalysis
+
+    @UseNewAnalysis.setter
+    def UseNewAnalysis(self, UseNewAnalysis):
+        self._UseNewAnalysis = UseNewAnalysis
+
+    @property
+    def HighLight(self):
+        r"""是否高亮符合检索条件的关键词
+        :rtype: bool
+        """
+        return self._HighLight
+
+    @HighLight.setter
+    def HighLight(self, HighLight):
+        self._HighLight = HighLight
+
+
+    def _deserialize(self, params):
+        if params.get("Config") is not None:
+            self._Config = UserLogConfig()
+            self._Config._deserialize(params.get("Config"))
+        self._From = params.get("From")
+        self._To = params.get("To")
+        self._QueryString = params.get("QueryString")
+        self._QuerySyntax = params.get("QuerySyntax")
+        self._TopicId = params.get("TopicId")
+        if params.get("Topics") is not None:
+            self._Topics = []
+            for item in params.get("Topics"):
+                obj = ClsMultiTopicSearchInformation()
+                obj._deserialize(item)
+                self._Topics.append(obj)
+        self._Sort = params.get("Sort")
+        self._Limit = params.get("Limit")
+        self._Offset = params.get("Offset")
+        self._Context = params.get("Context")
+        self._SamplingRate = params.get("SamplingRate")
+        self._UseNewAnalysis = params.get("UseNewAnalysis")
+        self._HighLight = params.get("HighLight")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCrossAccountLogsResponse(AbstractModel):
+    r"""DescribeCrossAccountLogs返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Context: 透传本次接口返回的 Context 值
+        :type Context: str
+        :param _ListOver: 符合检索条件的日志是否已全部返回
+        :type ListOver: bool
+        :param _Analysis: 返回的是否为统计分析（SQL）结果
+        :type Analysis: bool
+        :param _Results: 匹配检索条件的原始日志
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Results: list of ClsLogInfo
+        :param _ColNames: 日志统计分析结果的列名（UseNewAnalysis 为 false 时生效）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ColNames: list of str
+        :param _AnalysisResults: 日志统计分析结果（UseNewAnalysis 为 false 时生效）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AnalysisResults: list of ClsLogItems
+        :param _AnalysisRecords: 日志统计分析结果（UseNewAnalysis 为 true 时生效）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AnalysisRecords: list of str
+        :param _Columns: 日志统计分析结果的列属性（UseNewAnalysis 为 true 时生效）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Columns: list of ClsColumn
+        :param _SamplingRate: 本次统计分析使用的采样率
+        :type SamplingRate: float
+        :param _Topics: 多日志主题检索时，各日志主题的基本信息
+        :type Topics: :class:`tencentcloud.tione.v20211111.models.ClsSearchLogTopics`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Context = None
+        self._ListOver = None
+        self._Analysis = None
+        self._Results = None
+        self._ColNames = None
+        self._AnalysisResults = None
+        self._AnalysisRecords = None
+        self._Columns = None
+        self._SamplingRate = None
+        self._Topics = None
+        self._RequestId = None
+
+    @property
+    def Context(self):
+        r"""透传本次接口返回的 Context 值
+        :rtype: str
+        """
+        return self._Context
+
+    @Context.setter
+    def Context(self, Context):
+        self._Context = Context
+
+    @property
+    def ListOver(self):
+        r"""符合检索条件的日志是否已全部返回
+        :rtype: bool
+        """
+        return self._ListOver
+
+    @ListOver.setter
+    def ListOver(self, ListOver):
+        self._ListOver = ListOver
+
+    @property
+    def Analysis(self):
+        r"""返回的是否为统计分析（SQL）结果
+        :rtype: bool
+        """
+        return self._Analysis
+
+    @Analysis.setter
+    def Analysis(self, Analysis):
+        self._Analysis = Analysis
+
+    @property
+    def Results(self):
+        r"""匹配检索条件的原始日志
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ClsLogInfo
+        """
+        return self._Results
+
+    @Results.setter
+    def Results(self, Results):
+        self._Results = Results
+
+    @property
+    def ColNames(self):
+        r"""日志统计分析结果的列名（UseNewAnalysis 为 false 时生效）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._ColNames
+
+    @ColNames.setter
+    def ColNames(self, ColNames):
+        self._ColNames = ColNames
+
+    @property
+    def AnalysisResults(self):
+        r"""日志统计分析结果（UseNewAnalysis 为 false 时生效）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ClsLogItems
+        """
+        return self._AnalysisResults
+
+    @AnalysisResults.setter
+    def AnalysisResults(self, AnalysisResults):
+        self._AnalysisResults = AnalysisResults
+
+    @property
+    def AnalysisRecords(self):
+        r"""日志统计分析结果（UseNewAnalysis 为 true 时生效）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._AnalysisRecords
+
+    @AnalysisRecords.setter
+    def AnalysisRecords(self, AnalysisRecords):
+        self._AnalysisRecords = AnalysisRecords
+
+    @property
+    def Columns(self):
+        r"""日志统计分析结果的列属性（UseNewAnalysis 为 true 时生效）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ClsColumn
+        """
+        return self._Columns
+
+    @Columns.setter
+    def Columns(self, Columns):
+        self._Columns = Columns
+
+    @property
+    def SamplingRate(self):
+        r"""本次统计分析使用的采样率
+        :rtype: float
+        """
+        return self._SamplingRate
+
+    @SamplingRate.setter
+    def SamplingRate(self, SamplingRate):
+        self._SamplingRate = SamplingRate
+
+    @property
+    def Topics(self):
+        r"""多日志主题检索时，各日志主题的基本信息
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ClsSearchLogTopics`
+        """
+        return self._Topics
+
+    @Topics.setter
+    def Topics(self, Topics):
+        self._Topics = Topics
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Context = params.get("Context")
+        self._ListOver = params.get("ListOver")
+        self._Analysis = params.get("Analysis")
+        if params.get("Results") is not None:
+            self._Results = []
+            for item in params.get("Results"):
+                obj = ClsLogInfo()
+                obj._deserialize(item)
+                self._Results.append(obj)
+        self._ColNames = params.get("ColNames")
+        if params.get("AnalysisResults") is not None:
+            self._AnalysisResults = []
+            for item in params.get("AnalysisResults"):
+                obj = ClsLogItems()
+                obj._deserialize(item)
+                self._AnalysisResults.append(obj)
+        self._AnalysisRecords = params.get("AnalysisRecords")
+        if params.get("Columns") is not None:
+            self._Columns = []
+            for item in params.get("Columns"):
+                obj = ClsColumn()
+                obj._deserialize(item)
+                self._Columns.append(obj)
+        self._SamplingRate = params.get("SamplingRate")
+        if params.get("Topics") is not None:
+            self._Topics = ClsSearchLogTopics()
+            self._Topics._deserialize(params.get("Topics"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCrossAccountLogsetsRequest(AbstractModel):
+    r"""DescribeCrossAccountLogsets请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Config: 跨账号 CLS 拉取公共配置
+        :type Config: :class:`tencentcloud.tione.v20211111.models.UserLogConfig`
+        :param _Filters: 过滤条件，支持 logsetName/logsetId/tagKey 等
+        :type Filters: list of ClsFilter
+        :param _Offset: 分页的偏移量，默认值为 0
+        :type Offset: int
+        :param _Limit: 分页单页的限制数目，默认值为 20，最大值 100
+        :type Limit: int
+        """
+        self._Config = None
+        self._Filters = None
+        self._Offset = None
+        self._Limit = None
+
+    @property
+    def Config(self):
+        r"""跨账号 CLS 拉取公共配置
+        :rtype: :class:`tencentcloud.tione.v20211111.models.UserLogConfig`
+        """
+        return self._Config
+
+    @Config.setter
+    def Config(self, Config):
+        self._Config = Config
+
+    @property
+    def Filters(self):
+        r"""过滤条件，支持 logsetName/logsetId/tagKey 等
+        :rtype: list of ClsFilter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Offset(self):
+        r"""分页的偏移量，默认值为 0
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""分页单页的限制数目，默认值为 20，最大值 100
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+
+    def _deserialize(self, params):
+        if params.get("Config") is not None:
+            self._Config = UserLogConfig()
+            self._Config._deserialize(params.get("Config"))
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = ClsFilter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCrossAccountLogsetsResponse(AbstractModel):
+    r"""DescribeCrossAccountLogsets返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: 分页的总数目
+        :type TotalCount: int
+        :param _Logsets: 日志集列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Logsets: list of ClsLogsetInfo
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._Logsets = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""分页的总数目
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def Logsets(self):
+        r"""日志集列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ClsLogsetInfo
+        """
+        return self._Logsets
+
+    @Logsets.setter
+    def Logsets(self, Logsets):
+        self._Logsets = Logsets
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("Logsets") is not None:
+            self._Logsets = []
+            for item in params.get("Logsets"):
+                obj = ClsLogsetInfo()
+                obj._deserialize(item)
+                self._Logsets.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCrossAccountTopicsRequest(AbstractModel):
+    r"""DescribeCrossAccountTopics请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Config: 跨账号 CLS 拉取公共配置
+        :type Config: :class:`tencentcloud.tione.v20211111.models.UserLogConfig`
+        :param _Filters: 过滤条件，支持 topicName/logsetName/topicId/logsetId/tagKey 等
+        :type Filters: list of ClsFilter
+        :param _Offset: 分页的偏移量，默认值为 0
+        :type Offset: int
+        :param _Limit: 分页单页限制数目，默认值为 20，最大值 100
+        :type Limit: int
+        :param _PreciseSearch: 控制 Filters 相关字段是否精确匹配
+        :type PreciseSearch: int
+        :param _BizType: 主题类型，0:日志主题（默认），1:指标主题
+        :type BizType: int
+        """
+        self._Config = None
+        self._Filters = None
+        self._Offset = None
+        self._Limit = None
+        self._PreciseSearch = None
+        self._BizType = None
+
+    @property
+    def Config(self):
+        r"""跨账号 CLS 拉取公共配置
+        :rtype: :class:`tencentcloud.tione.v20211111.models.UserLogConfig`
+        """
+        return self._Config
+
+    @Config.setter
+    def Config(self, Config):
+        self._Config = Config
+
+    @property
+    def Filters(self):
+        r"""过滤条件，支持 topicName/logsetName/topicId/logsetId/tagKey 等
+        :rtype: list of ClsFilter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Offset(self):
+        r"""分页的偏移量，默认值为 0
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""分页单页限制数目，默认值为 20，最大值 100
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def PreciseSearch(self):
+        r"""控制 Filters 相关字段是否精确匹配
+        :rtype: int
+        """
+        return self._PreciseSearch
+
+    @PreciseSearch.setter
+    def PreciseSearch(self, PreciseSearch):
+        self._PreciseSearch = PreciseSearch
+
+    @property
+    def BizType(self):
+        r"""主题类型，0:日志主题（默认），1:指标主题
+        :rtype: int
+        """
+        return self._BizType
+
+    @BizType.setter
+    def BizType(self, BizType):
+        self._BizType = BizType
+
+
+    def _deserialize(self, params):
+        if params.get("Config") is not None:
+            self._Config = UserLogConfig()
+            self._Config._deserialize(params.get("Config"))
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = ClsFilter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        self._PreciseSearch = params.get("PreciseSearch")
+        self._BizType = params.get("BizType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCrossAccountTopicsResponse(AbstractModel):
+    r"""DescribeCrossAccountTopics返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Topics: 主题列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Topics: list of ClsTopicInfo
+        :param _TotalCount: 总数目
+        :type TotalCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Topics = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def Topics(self):
+        r"""主题列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ClsTopicInfo
+        """
+        return self._Topics
+
+    @Topics.setter
+    def Topics(self, Topics):
+        self._Topics = Topics
+
+    @property
+    def TotalCount(self):
+        r"""总数目
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Topics") is not None:
+            self._Topics = []
+            for item in params.get("Topics"):
+                obj = ClsTopicInfo()
+                obj._deserialize(item)
+                self._Topics.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeDataSourceRequest(AbstractModel):
     r"""DescribeDataSource请求参数结构体
 
@@ -10302,6 +19999,117 @@ class DescribeDataSourcesResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeDatasetMetricsFilesCredentialRequest(AbstractModel):
+    r"""DescribeDatasetMetricsFilesCredential请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        """
+        self._TiProjectId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeDatasetMetricsFilesCredentialResponse(AbstractModel):
+    r"""DescribeDatasetMetricsFilesCredential返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TempFolder: 临时COS目录
+        :type TempFolder: str
+        :param _TempBucket: 临时COS桶
+        :type TempBucket: str
+        :param _TempCosCredential: 临时COS凭证
+        :type TempCosCredential: :class:`tencentcloud.tione.v20211111.models.EvaluationCOSCredential`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TempFolder = None
+        self._TempBucket = None
+        self._TempCosCredential = None
+        self._RequestId = None
+
+    @property
+    def TempFolder(self):
+        r"""临时COS目录
+        :rtype: str
+        """
+        return self._TempFolder
+
+    @TempFolder.setter
+    def TempFolder(self, TempFolder):
+        self._TempFolder = TempFolder
+
+    @property
+    def TempBucket(self):
+        r"""临时COS桶
+        :rtype: str
+        """
+        return self._TempBucket
+
+    @TempBucket.setter
+    def TempBucket(self, TempBucket):
+        self._TempBucket = TempBucket
+
+    @property
+    def TempCosCredential(self):
+        r"""临时COS凭证
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationCOSCredential`
+        """
+        return self._TempCosCredential
+
+    @TempCosCredential.setter
+    def TempCosCredential(self, TempCosCredential):
+        self._TempCosCredential = TempCosCredential
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TempFolder = params.get("TempFolder")
+        self._TempBucket = params.get("TempBucket")
+        if params.get("TempCosCredential") is not None:
+            self._TempCosCredential = EvaluationCOSCredential()
+            self._TempCosCredential._deserialize(params.get("TempCosCredential"))
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeDatasetsRequest(AbstractModel):
     r"""DescribeDatasets请求参数结构体
 
@@ -10579,6 +20387,2461 @@ class DescribeDatasetsResponse(AbstractModel):
                 self._DatasetGroups.append(obj)
         self._DatasetIdNums = params.get("DatasetIdNums")
         self._CFSNotReady = params.get("CFSNotReady")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeEvaluationBuiltInDatasetsRequest(AbstractModel):
+    r"""DescribeEvaluationBuiltInDatasets请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        """
+        self._TiProjectId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeEvaluationBuiltInDatasetsResponse(AbstractModel):
+    r"""DescribeEvaluationBuiltInDatasets返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ObjevalEntries: <p>内置的客观评测集</p>
+        :type ObjevalEntries: list of EvaluationDatasetCategoryEntry
+        :param _BuiltInEvaluationDatasetList: <p>内置性能评测集配置</p>
+        :type BuiltInEvaluationDatasetList: list of BuiltInEvaluationDataset
+        :param _PerformanceEvaluationConfigList: <p>性能评测配置</p>
+        :type PerformanceEvaluationConfigList: list of PerformanceEvaluationConfig
+        :param _PerformanceEvaluationMetricGroupList: <p>性能评测指标组</p>
+        :type PerformanceEvaluationMetricGroupList: list of PerformanceEvaluationMetricGroup
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ObjevalEntries = None
+        self._BuiltInEvaluationDatasetList = None
+        self._PerformanceEvaluationConfigList = None
+        self._PerformanceEvaluationMetricGroupList = None
+        self._RequestId = None
+
+    @property
+    def ObjevalEntries(self):
+        r"""<p>内置的客观评测集</p>
+        :rtype: list of EvaluationDatasetCategoryEntry
+        """
+        return self._ObjevalEntries
+
+    @ObjevalEntries.setter
+    def ObjevalEntries(self, ObjevalEntries):
+        self._ObjevalEntries = ObjevalEntries
+
+    @property
+    def BuiltInEvaluationDatasetList(self):
+        r"""<p>内置性能评测集配置</p>
+        :rtype: list of BuiltInEvaluationDataset
+        """
+        return self._BuiltInEvaluationDatasetList
+
+    @BuiltInEvaluationDatasetList.setter
+    def BuiltInEvaluationDatasetList(self, BuiltInEvaluationDatasetList):
+        self._BuiltInEvaluationDatasetList = BuiltInEvaluationDatasetList
+
+    @property
+    def PerformanceEvaluationConfigList(self):
+        r"""<p>性能评测配置</p>
+        :rtype: list of PerformanceEvaluationConfig
+        """
+        return self._PerformanceEvaluationConfigList
+
+    @PerformanceEvaluationConfigList.setter
+    def PerformanceEvaluationConfigList(self, PerformanceEvaluationConfigList):
+        self._PerformanceEvaluationConfigList = PerformanceEvaluationConfigList
+
+    @property
+    def PerformanceEvaluationMetricGroupList(self):
+        r"""<p>性能评测指标组</p>
+        :rtype: list of PerformanceEvaluationMetricGroup
+        """
+        return self._PerformanceEvaluationMetricGroupList
+
+    @PerformanceEvaluationMetricGroupList.setter
+    def PerformanceEvaluationMetricGroupList(self, PerformanceEvaluationMetricGroupList):
+        self._PerformanceEvaluationMetricGroupList = PerformanceEvaluationMetricGroupList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("ObjevalEntries") is not None:
+            self._ObjevalEntries = []
+            for item in params.get("ObjevalEntries"):
+                obj = EvaluationDatasetCategoryEntry()
+                obj._deserialize(item)
+                self._ObjevalEntries.append(obj)
+        if params.get("BuiltInEvaluationDatasetList") is not None:
+            self._BuiltInEvaluationDatasetList = []
+            for item in params.get("BuiltInEvaluationDatasetList"):
+                obj = BuiltInEvaluationDataset()
+                obj._deserialize(item)
+                self._BuiltInEvaluationDatasetList.append(obj)
+        if params.get("PerformanceEvaluationConfigList") is not None:
+            self._PerformanceEvaluationConfigList = []
+            for item in params.get("PerformanceEvaluationConfigList"):
+                obj = PerformanceEvaluationConfig()
+                obj._deserialize(item)
+                self._PerformanceEvaluationConfigList.append(obj)
+        if params.get("PerformanceEvaluationMetricGroupList") is not None:
+            self._PerformanceEvaluationMetricGroupList = []
+            for item in params.get("PerformanceEvaluationMetricGroupList"):
+                obj = PerformanceEvaluationMetricGroup()
+                obj._deserialize(item)
+                self._PerformanceEvaluationMetricGroupList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeEvaluationComparisonContextRequest(AbstractModel):
+    r"""DescribeEvaluationComparisonContext请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _Models: 初始化模式使用；与 ModelTemplateSelections 必须且只能填写一个
+        :type Models: list of ComparisonModelIdentity
+        :param _ModelTemplateSelections: 显式模板模式使用；与 Models 必须且只能填写一个
+        :type ModelTemplateSelections: list of ComparisonModelTemplateSelection
+        :param _CurrentTasks: 可选；未指定的分组使用最新 completed execution
+        :type CurrentTasks: list of ComparisonCurrentTaskSelection
+        """
+        self._TiProjectId = None
+        self._Models = None
+        self._ModelTemplateSelections = None
+        self._CurrentTasks = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def Models(self):
+        r"""初始化模式使用；与 ModelTemplateSelections 必须且只能填写一个
+        :rtype: list of ComparisonModelIdentity
+        """
+        return self._Models
+
+    @Models.setter
+    def Models(self, Models):
+        self._Models = Models
+
+    @property
+    def ModelTemplateSelections(self):
+        r"""显式模板模式使用；与 Models 必须且只能填写一个
+        :rtype: list of ComparisonModelTemplateSelection
+        """
+        return self._ModelTemplateSelections
+
+    @ModelTemplateSelections.setter
+    def ModelTemplateSelections(self, ModelTemplateSelections):
+        self._ModelTemplateSelections = ModelTemplateSelections
+
+    @property
+    def CurrentTasks(self):
+        r"""可选；未指定的分组使用最新 completed execution
+        :rtype: list of ComparisonCurrentTaskSelection
+        """
+        return self._CurrentTasks
+
+    @CurrentTasks.setter
+    def CurrentTasks(self, CurrentTasks):
+        self._CurrentTasks = CurrentTasks
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        if params.get("Models") is not None:
+            self._Models = []
+            for item in params.get("Models"):
+                obj = ComparisonModelIdentity()
+                obj._deserialize(item)
+                self._Models.append(obj)
+        if params.get("ModelTemplateSelections") is not None:
+            self._ModelTemplateSelections = []
+            for item in params.get("ModelTemplateSelections"):
+                obj = ComparisonModelTemplateSelection()
+                obj._deserialize(item)
+                self._ModelTemplateSelections.append(obj)
+        if params.get("CurrentTasks") is not None:
+            self._CurrentTasks = []
+            for item in params.get("CurrentTasks"):
+                obj = ComparisonCurrentTaskSelection()
+                obj._deserialize(item)
+                self._CurrentTasks.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeEvaluationComparisonContextResponse(AbstractModel):
+    r"""DescribeEvaluationComparisonContext返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ModelTemplates: 各模型身份关联的评测模板清单
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ModelTemplates: list of ComparisonModelTemplates
+        :param _TaskGroups: 按模型身份、评测类别和评测模板划分的对比分组
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TaskGroups: list of ComparisonTaskGroup
+        :param _EvaluationSets: 评测项选项，只针对各分组的 CurrentTask 计算 按评测类别分组返回，QUALITY 在前、EFFICIENCY 在后，组内共同评测项置顶
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EvaluationSets: list of ComparisonEvaluationSetOption
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ModelTemplates = None
+        self._TaskGroups = None
+        self._EvaluationSets = None
+        self._RequestId = None
+
+    @property
+    def ModelTemplates(self):
+        r"""各模型身份关联的评测模板清单
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ComparisonModelTemplates
+        """
+        return self._ModelTemplates
+
+    @ModelTemplates.setter
+    def ModelTemplates(self, ModelTemplates):
+        self._ModelTemplates = ModelTemplates
+
+    @property
+    def TaskGroups(self):
+        r"""按模型身份、评测类别和评测模板划分的对比分组
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ComparisonTaskGroup
+        """
+        return self._TaskGroups
+
+    @TaskGroups.setter
+    def TaskGroups(self, TaskGroups):
+        self._TaskGroups = TaskGroups
+
+    @property
+    def EvaluationSets(self):
+        r"""评测项选项，只针对各分组的 CurrentTask 计算 按评测类别分组返回，QUALITY 在前、EFFICIENCY 在后，组内共同评测项置顶
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ComparisonEvaluationSetOption
+        """
+        return self._EvaluationSets
+
+    @EvaluationSets.setter
+    def EvaluationSets(self, EvaluationSets):
+        self._EvaluationSets = EvaluationSets
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("ModelTemplates") is not None:
+            self._ModelTemplates = []
+            for item in params.get("ModelTemplates"):
+                obj = ComparisonModelTemplates()
+                obj._deserialize(item)
+                self._ModelTemplates.append(obj)
+        if params.get("TaskGroups") is not None:
+            self._TaskGroups = []
+            for item in params.get("TaskGroups"):
+                obj = ComparisonTaskGroup()
+                obj._deserialize(item)
+                self._TaskGroups.append(obj)
+        if params.get("EvaluationSets") is not None:
+            self._EvaluationSets = []
+            for item in params.get("EvaluationSets"):
+                obj = ComparisonEvaluationSetOption()
+                obj._deserialize(item)
+                self._EvaluationSets.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeEvaluationComparisonModelListRequest(AbstractModel):
+    r"""DescribeEvaluationComparisonModelList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _Category: 评测类别，QUALITY 为效果评测、EFFICIENCY 为性能评测、BOTH 为两类都要
+        :type Category: str
+        :param _Filters: Filter.Name 支持 ModelName、EvaluationTemplateId；筛选在服务端聚合与分页之前生效， TotalCount 同样是筛选后的总数
+        :type Filters: list of Filter
+        :param _Offset: 偏移量，作用于聚合后的模型身份
+        :type Offset: int
+        :param _Limit: 返回数量，作用于聚合后的模型身份
+        :type Limit: int
+        """
+        self._TiProjectId = None
+        self._Category = None
+        self._Filters = None
+        self._Offset = None
+        self._Limit = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def Category(self):
+        r"""评测类别，QUALITY 为效果评测、EFFICIENCY 为性能评测、BOTH 为两类都要
+        :rtype: str
+        """
+        return self._Category
+
+    @Category.setter
+    def Category(self, Category):
+        self._Category = Category
+
+    @property
+    def Filters(self):
+        r"""Filter.Name 支持 ModelName、EvaluationTemplateId；筛选在服务端聚合与分页之前生效， TotalCount 同样是筛选后的总数
+        :rtype: list of Filter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Offset(self):
+        r"""偏移量，作用于聚合后的模型身份
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""返回数量，作用于聚合后的模型身份
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._Category = params.get("Category")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = Filter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeEvaluationComparisonModelListResponse(AbstractModel):
+    r"""DescribeEvaluationComparisonModelList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Statistics: 权限范围内的顶部逻辑任务统计，不受当前列表筛选和分页影响
+        :type Statistics: :class:`tencentcloud.tione.v20211111.models.EvaluationTaskStatistics`
+        :param _TotalCount: 筛选后去重的模型身份总数
+        :type TotalCount: int
+        :param _Models: 模型列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Models: list of EvaluationComparisonModelSummary
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Statistics = None
+        self._TotalCount = None
+        self._Models = None
+        self._RequestId = None
+
+    @property
+    def Statistics(self):
+        r"""权限范围内的顶部逻辑任务统计，不受当前列表筛选和分页影响
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationTaskStatistics`
+        """
+        return self._Statistics
+
+    @Statistics.setter
+    def Statistics(self, Statistics):
+        self._Statistics = Statistics
+
+    @property
+    def TotalCount(self):
+        r"""筛选后去重的模型身份总数
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def Models(self):
+        r"""模型列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of EvaluationComparisonModelSummary
+        """
+        return self._Models
+
+    @Models.setter
+    def Models(self, Models):
+        self._Models = Models
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Statistics") is not None:
+            self._Statistics = EvaluationTaskStatistics()
+            self._Statistics._deserialize(params.get("Statistics"))
+        self._TotalCount = params.get("TotalCount")
+        if params.get("Models") is not None:
+            self._Models = []
+            for item in params.get("Models"):
+                obj = EvaluationComparisonModelSummary()
+                obj._deserialize(item)
+                self._Models.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeEvaluationComparisonResultsRequest(AbstractModel):
+    r"""DescribeEvaluationComparisonResults请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _Selections: 上限 20：性能结果需要按 execution 下载并解压结果文件，无上限会打死接口
+        :type Selections: list of ComparisonTaskSelection
+        """
+        self._TiProjectId = None
+        self._Selections = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def Selections(self):
+        r"""上限 20：性能结果需要按 execution 下载并解压结果文件，无上限会打死接口
+        :rtype: list of ComparisonTaskSelection
+        """
+        return self._Selections
+
+    @Selections.setter
+    def Selections(self, Selections):
+        self._Selections = Selections
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        if params.get("Selections") is not None:
+            self._Selections = []
+            for item in params.get("Selections"):
+                obj = ComparisonTaskSelection()
+                obj._deserialize(item)
+                self._Selections.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeEvaluationComparisonResultsResponse(AbstractModel):
+    r"""DescribeEvaluationComparisonResults返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Results: 每个执行记录加模型下标一项
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Results: list of ComparisonTaskResult
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Results = None
+        self._RequestId = None
+
+    @property
+    def Results(self):
+        r"""每个执行记录加模型下标一项
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ComparisonTaskResult
+        """
+        return self._Results
+
+    @Results.setter
+    def Results(self, Results):
+        self._Results = Results
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Results") is not None:
+            self._Results = []
+            for item in params.get("Results"):
+                obj = ComparisonTaskResult()
+                obj._deserialize(item)
+                self._Results.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeEvaluationCustomSpecListRequest(AbstractModel):
+    r"""DescribeEvaluationCustomSpecList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _Filters: 过滤
+        :type Filters: list of Filter
+        :param _Offset: 偏移量
+        :type Offset: int
+        :param _Limit: 获取量
+        :type Limit: int
+        :param _TagFilters: 标签过滤
+        :type TagFilters: list of TagFilter
+        """
+        self._TiProjectId = None
+        self._Filters = None
+        self._Offset = None
+        self._Limit = None
+        self._TagFilters = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def Filters(self):
+        r"""过滤
+        :rtype: list of Filter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Offset(self):
+        r"""偏移量
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""获取量
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def TagFilters(self):
+        r"""标签过滤
+        :rtype: list of TagFilter
+        """
+        return self._TagFilters
+
+    @TagFilters.setter
+    def TagFilters(self, TagFilters):
+        self._TagFilters = TagFilters
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = Filter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        if params.get("TagFilters") is not None:
+            self._TagFilters = []
+            for item in params.get("TagFilters"):
+                obj = TagFilter()
+                obj._deserialize(item)
+                self._TagFilters.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeEvaluationCustomSpecListResponse(AbstractModel):
+    r"""DescribeEvaluationCustomSpecList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CustomSpecList: 任务配置
+        :type CustomSpecList: list of EvaluationCustomSpec
+        :param _TotalCount: 总量
+        :type TotalCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._CustomSpecList = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def CustomSpecList(self):
+        r"""任务配置
+        :rtype: list of EvaluationCustomSpec
+        """
+        return self._CustomSpecList
+
+    @CustomSpecList.setter
+    def CustomSpecList(self, CustomSpecList):
+        self._CustomSpecList = CustomSpecList
+
+    @property
+    def TotalCount(self):
+        r"""总量
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("CustomSpecList") is not None:
+            self._CustomSpecList = []
+            for item in params.get("CustomSpecList"):
+                obj = EvaluationCustomSpec()
+                obj._deserialize(item)
+                self._CustomSpecList.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeEvaluationDatasetMetricsRequest(AbstractModel):
+    r"""DescribeEvaluationDatasetMetrics请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _DatasetMetricsId: 数据集-指标配置ID
+        :type DatasetMetricsId: str
+        """
+        self._TiProjectId = None
+        self._DatasetMetricsId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def DatasetMetricsId(self):
+        r"""数据集-指标配置ID
+        :rtype: str
+        """
+        return self._DatasetMetricsId
+
+    @DatasetMetricsId.setter
+    def DatasetMetricsId(self, DatasetMetricsId):
+        self._DatasetMetricsId = DatasetMetricsId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._DatasetMetricsId = params.get("DatasetMetricsId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeEvaluationDatasetMetricsResponse(AbstractModel):
+    r"""DescribeEvaluationDatasetMetrics返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _UserMetrics: 该数据集包含的指标配置
+        :type UserMetrics: list of EvaluationMetricConfig
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._UserMetrics = None
+        self._RequestId = None
+
+    @property
+    def UserMetrics(self):
+        r"""该数据集包含的指标配置
+        :rtype: list of EvaluationMetricConfig
+        """
+        return self._UserMetrics
+
+    @UserMetrics.setter
+    def UserMetrics(self, UserMetrics):
+        self._UserMetrics = UserMetrics
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("UserMetrics") is not None:
+            self._UserMetrics = []
+            for item in params.get("UserMetrics"):
+                obj = EvaluationMetricConfig()
+                obj._deserialize(item)
+                self._UserMetrics.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeEvaluationJudgeAdjustmentAsyncResponseRequest(AbstractModel):
+    r"""DescribeEvaluationJudgeAdjustmentAsyncResponse请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _InferenceId: 调试推理任务ID
+        :type InferenceId: str
+        """
+        self._TiProjectId = None
+        self._InferenceId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def InferenceId(self):
+        r"""调试推理任务ID
+        :rtype: str
+        """
+        return self._InferenceId
+
+    @InferenceId.setter
+    def InferenceId(self, InferenceId):
+        self._InferenceId = InferenceId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._InferenceId = params.get("InferenceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeEvaluationJudgeAdjustmentAsyncResponseResponse(AbstractModel):
+    r"""DescribeEvaluationJudgeAdjustmentAsyncResponse返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AdjustmentInferenceResults: 调试推理结果
+        :type AdjustmentInferenceResults: list of AdjustmentInferenceResult
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._AdjustmentInferenceResults = None
+        self._RequestId = None
+
+    @property
+    def AdjustmentInferenceResults(self):
+        r"""调试推理结果
+        :rtype: list of AdjustmentInferenceResult
+        """
+        return self._AdjustmentInferenceResults
+
+    @AdjustmentInferenceResults.setter
+    def AdjustmentInferenceResults(self, AdjustmentInferenceResults):
+        self._AdjustmentInferenceResults = AdjustmentInferenceResults
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("AdjustmentInferenceResults") is not None:
+            self._AdjustmentInferenceResults = []
+            for item in params.get("AdjustmentInferenceResults"):
+                obj = AdjustmentInferenceResult()
+                obj._deserialize(item)
+                self._AdjustmentInferenceResults.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeEvaluationJudgeAdjustmentAsyncScoreRequest(AbstractModel):
+    r"""DescribeEvaluationJudgeAdjustmentAsyncScore请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _AdjustmentId: 调试打分任务ID
+        :type AdjustmentId: str
+        """
+        self._TiProjectId = None
+        self._AdjustmentId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def AdjustmentId(self):
+        r"""调试打分任务ID
+        :rtype: str
+        """
+        return self._AdjustmentId
+
+    @AdjustmentId.setter
+    def AdjustmentId(self, AdjustmentId):
+        self._AdjustmentId = AdjustmentId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._AdjustmentId = params.get("AdjustmentId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeEvaluationJudgeAdjustmentAsyncScoreResponse(AbstractModel):
+    r"""DescribeEvaluationJudgeAdjustmentAsyncScore返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AdjustmentJudgeResults: 调试打分结果
+        :type AdjustmentJudgeResults: list of AdjustmentJudgeResult
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._AdjustmentJudgeResults = None
+        self._RequestId = None
+
+    @property
+    def AdjustmentJudgeResults(self):
+        r"""调试打分结果
+        :rtype: list of AdjustmentJudgeResult
+        """
+        return self._AdjustmentJudgeResults
+
+    @AdjustmentJudgeResults.setter
+    def AdjustmentJudgeResults(self, AdjustmentJudgeResults):
+        self._AdjustmentJudgeResults = AdjustmentJudgeResults
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("AdjustmentJudgeResults") is not None:
+            self._AdjustmentJudgeResults = []
+            for item in params.get("AdjustmentJudgeResults"):
+                obj = AdjustmentJudgeResult()
+                obj._deserialize(item)
+                self._AdjustmentJudgeResults.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeEvaluationJudgeAdjustmentResponseRequest(AbstractModel):
+    r"""DescribeEvaluationJudgeAdjustmentResponse请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _Model: 调试推理待评测模型配置详情
+        :type Model: :class:`tencentcloud.tione.v20211111.models.EvalModel`
+        :param _Data: 调试推理数据
+        :type Data: list of str
+        :param _Dataset: 数据集详情
+        :type Dataset: :class:`tencentcloud.tione.v20211111.models.SimpleCFSConfig`
+        """
+        self._TiProjectId = None
+        self._Model = None
+        self._Data = None
+        self._Dataset = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def Model(self):
+        r"""调试推理待评测模型配置详情
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvalModel`
+        """
+        return self._Model
+
+    @Model.setter
+    def Model(self, Model):
+        self._Model = Model
+
+    @property
+    def Data(self):
+        r"""调试推理数据
+        :rtype: list of str
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def Dataset(self):
+        r"""数据集详情
+        :rtype: :class:`tencentcloud.tione.v20211111.models.SimpleCFSConfig`
+        """
+        return self._Dataset
+
+    @Dataset.setter
+    def Dataset(self, Dataset):
+        self._Dataset = Dataset
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        if params.get("Model") is not None:
+            self._Model = EvalModel()
+            self._Model._deserialize(params.get("Model"))
+        self._Data = params.get("Data")
+        if params.get("Dataset") is not None:
+            self._Dataset = SimpleCFSConfig()
+            self._Dataset._deserialize(params.get("Dataset"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeEvaluationJudgeAdjustmentResponseResponse(AbstractModel):
+    r"""DescribeEvaluationJudgeAdjustmentResponse返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InferenceId: 调试推理任务ID
+        :type InferenceId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._InferenceId = None
+        self._RequestId = None
+
+    @property
+    def InferenceId(self):
+        r"""调试推理任务ID
+        :rtype: str
+        """
+        return self._InferenceId
+
+    @InferenceId.setter
+    def InferenceId(self, InferenceId):
+        self._InferenceId = InferenceId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._InferenceId = params.get("InferenceId")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeEvaluationJudgeAdjustmentScoreRequest(AbstractModel):
+    r"""DescribeEvaluationJudgeAdjustmentScore请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _UserMetrics: 调试评测指标配置
+        :type UserMetrics: :class:`tencentcloud.tione.v20211111.models.EvaluationMetricConfig`
+        :param _ScoringInputs: 调试打分数据+推理结果组合的列表
+        :type ScoringInputs: list of ScoringInput
+        :param _Dataset: 数据集详情
+        :type Dataset: :class:`tencentcloud.tione.v20211111.models.SimpleCFSConfig`
+        """
+        self._TiProjectId = None
+        self._UserMetrics = None
+        self._ScoringInputs = None
+        self._Dataset = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def UserMetrics(self):
+        r"""调试评测指标配置
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationMetricConfig`
+        """
+        return self._UserMetrics
+
+    @UserMetrics.setter
+    def UserMetrics(self, UserMetrics):
+        self._UserMetrics = UserMetrics
+
+    @property
+    def ScoringInputs(self):
+        r"""调试打分数据+推理结果组合的列表
+        :rtype: list of ScoringInput
+        """
+        return self._ScoringInputs
+
+    @ScoringInputs.setter
+    def ScoringInputs(self, ScoringInputs):
+        self._ScoringInputs = ScoringInputs
+
+    @property
+    def Dataset(self):
+        r"""数据集详情
+        :rtype: :class:`tencentcloud.tione.v20211111.models.SimpleCFSConfig`
+        """
+        return self._Dataset
+
+    @Dataset.setter
+    def Dataset(self, Dataset):
+        self._Dataset = Dataset
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        if params.get("UserMetrics") is not None:
+            self._UserMetrics = EvaluationMetricConfig()
+            self._UserMetrics._deserialize(params.get("UserMetrics"))
+        if params.get("ScoringInputs") is not None:
+            self._ScoringInputs = []
+            for item in params.get("ScoringInputs"):
+                obj = ScoringInput()
+                obj._deserialize(item)
+                self._ScoringInputs.append(obj)
+        if params.get("Dataset") is not None:
+            self._Dataset = SimpleCFSConfig()
+            self._Dataset._deserialize(params.get("Dataset"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeEvaluationJudgeAdjustmentScoreResponse(AbstractModel):
+    r"""DescribeEvaluationJudgeAdjustmentScore返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AdjustmentId: 调试打分任务ID
+        :type AdjustmentId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._AdjustmentId = None
+        self._RequestId = None
+
+    @property
+    def AdjustmentId(self):
+        r"""调试打分任务ID
+        :rtype: str
+        """
+        return self._AdjustmentId
+
+    @AdjustmentId.setter
+    def AdjustmentId(self, AdjustmentId):
+        self._AdjustmentId = AdjustmentId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._AdjustmentId = params.get("AdjustmentId")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeEvaluationJudgeTemplateContentRequest(AbstractModel):
+    r"""DescribeEvaluationJudgeTemplateContent请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TemplateId: 打分模板ID
+        :type TemplateId: str
+        :param _Type: 打分模板类型：BUILT_IN 内置 USER 用户创建
+        :type Type: str
+        """
+        self._TiProjectId = None
+        self._TemplateId = None
+        self._Type = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TemplateId(self):
+        r"""打分模板ID
+        :rtype: str
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+    @property
+    def Type(self):
+        r"""打分模板类型：BUILT_IN 内置 USER 用户创建
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TemplateId = params.get("TemplateId")
+        self._Type = params.get("Type")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeEvaluationJudgeTemplateContentResponse(AbstractModel):
+    r"""DescribeEvaluationJudgeTemplateContent返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Content: 打分模板内容
+        :type Content: str
+        :param _RelatedTemplateInfos: 相关联的模板信息
+        :type RelatedTemplateInfos: list of JudgeTemplateInfo
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Content = None
+        self._RelatedTemplateInfos = None
+        self._RequestId = None
+
+    @property
+    def Content(self):
+        r"""打分模板内容
+        :rtype: str
+        """
+        return self._Content
+
+    @Content.setter
+    def Content(self, Content):
+        self._Content = Content
+
+    @property
+    def RelatedTemplateInfos(self):
+        r"""相关联的模板信息
+        :rtype: list of JudgeTemplateInfo
+        """
+        return self._RelatedTemplateInfos
+
+    @RelatedTemplateInfos.setter
+    def RelatedTemplateInfos(self, RelatedTemplateInfos):
+        self._RelatedTemplateInfos = RelatedTemplateInfos
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Content = params.get("Content")
+        if params.get("RelatedTemplateInfos") is not None:
+            self._RelatedTemplateInfos = []
+            for item in params.get("RelatedTemplateInfos"):
+                obj = JudgeTemplateInfo()
+                obj._deserialize(item)
+                self._RelatedTemplateInfos.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeEvaluationJudgeTemplateListRequest(AbstractModel):
+    r"""DescribeEvaluationJudgeTemplateList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _NodeType: 模板类型
+        :type NodeType: str
+        """
+        self._TiProjectId = None
+        self._NodeType = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def NodeType(self):
+        r"""模板类型
+        :rtype: str
+        """
+        return self._NodeType
+
+    @NodeType.setter
+    def NodeType(self, NodeType):
+        self._NodeType = NodeType
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._NodeType = params.get("NodeType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeEvaluationJudgeTemplateListResponse(AbstractModel):
+    r"""DescribeEvaluationJudgeTemplateList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BuiltInTemplates: 内置打分模板信息
+        :type BuiltInTemplates: list of JudgeTemplateInfo
+        :param _UserTemplates: 用户打分模板信息
+        :type UserTemplates: list of JudgeTemplateInfo
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._BuiltInTemplates = None
+        self._UserTemplates = None
+        self._RequestId = None
+
+    @property
+    def BuiltInTemplates(self):
+        r"""内置打分模板信息
+        :rtype: list of JudgeTemplateInfo
+        """
+        return self._BuiltInTemplates
+
+    @BuiltInTemplates.setter
+    def BuiltInTemplates(self, BuiltInTemplates):
+        self._BuiltInTemplates = BuiltInTemplates
+
+    @property
+    def UserTemplates(self):
+        r"""用户打分模板信息
+        :rtype: list of JudgeTemplateInfo
+        """
+        return self._UserTemplates
+
+    @UserTemplates.setter
+    def UserTemplates(self, UserTemplates):
+        self._UserTemplates = UserTemplates
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("BuiltInTemplates") is not None:
+            self._BuiltInTemplates = []
+            for item in params.get("BuiltInTemplates"):
+                obj = JudgeTemplateInfo()
+                obj._deserialize(item)
+                self._BuiltInTemplates.append(obj)
+        if params.get("UserTemplates") is not None:
+            self._UserTemplates = []
+            for item in params.get("UserTemplates"):
+                obj = JudgeTemplateInfo()
+                obj._deserialize(item)
+                self._UserTemplates.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeEvaluationModelInfoListRequest(AbstractModel):
+    r"""DescribeEvaluationModelInfoList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _Mode: 查询视图：BY_SUPPLIER 按供应商聚合，BY_MODEL 按模型记录平铺
+        :type Mode: str
+        :param _Filters: Filter.Name: - Supplier 供应商名称 - ModelName 模型名称 - SupplierId 供应商ID - ModelInfoId 模型ID
+        :type Filters: list of Filter
+        :param _Offset: 分页偏移量，默认 0
+        :type Offset: int
+        :param _Limit: 分页大小，取值范围 (0, 1000]
+        :type Limit: int
+        """
+        self._TiProjectId = None
+        self._Mode = None
+        self._Filters = None
+        self._Offset = None
+        self._Limit = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def Mode(self):
+        r"""查询视图：BY_SUPPLIER 按供应商聚合，BY_MODEL 按模型记录平铺
+        :rtype: str
+        """
+        return self._Mode
+
+    @Mode.setter
+    def Mode(self, Mode):
+        self._Mode = Mode
+
+    @property
+    def Filters(self):
+        r"""Filter.Name: - Supplier 供应商名称 - ModelName 模型名称 - SupplierId 供应商ID - ModelInfoId 模型ID
+        :rtype: list of Filter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Offset(self):
+        r"""分页偏移量，默认 0
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""分页大小，取值范围 (0, 1000]
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._Mode = params.get("Mode")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = Filter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeEvaluationModelInfoListResponse(AbstractModel):
+    r"""DescribeEvaluationModelInfoList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: BY_SUPPLIER 模式按供应商计数，BY_MODEL 模式按模型记录计数
+        :type TotalCount: int
+        :param _SupplierList: 供应商视图；仅在 BY_SUPPLIER 模式返回；AuthorizationHTTPHeader.Value 永不返回
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SupplierList: list of Supplier
+        :param _ModelList: 模型视图；仅在 BY_MODEL 模式返回
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ModelList: list of EvaluationModelView
+        :param _GPUTypeHistoryList: 当前项目历史录入过的卡型候选，不是固定枚举
+注意：此字段可能返回 null，表示取不到有效值。
+        :type GPUTypeHistoryList: list of str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._SupplierList = None
+        self._ModelList = None
+        self._GPUTypeHistoryList = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""BY_SUPPLIER 模式按供应商计数，BY_MODEL 模式按模型记录计数
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def SupplierList(self):
+        r"""供应商视图；仅在 BY_SUPPLIER 模式返回；AuthorizationHTTPHeader.Value 永不返回
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of Supplier
+        """
+        return self._SupplierList
+
+    @SupplierList.setter
+    def SupplierList(self, SupplierList):
+        self._SupplierList = SupplierList
+
+    @property
+    def ModelList(self):
+        r"""模型视图；仅在 BY_MODEL 模式返回
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of EvaluationModelView
+        """
+        return self._ModelList
+
+    @ModelList.setter
+    def ModelList(self, ModelList):
+        self._ModelList = ModelList
+
+    @property
+    def GPUTypeHistoryList(self):
+        r"""当前项目历史录入过的卡型候选，不是固定枚举
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._GPUTypeHistoryList
+
+    @GPUTypeHistoryList.setter
+    def GPUTypeHistoryList(self, GPUTypeHistoryList):
+        self._GPUTypeHistoryList = GPUTypeHistoryList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("SupplierList") is not None:
+            self._SupplierList = []
+            for item in params.get("SupplierList"):
+                obj = Supplier()
+                obj._deserialize(item)
+                self._SupplierList.append(obj)
+        if params.get("ModelList") is not None:
+            self._ModelList = []
+            for item in params.get("ModelList"):
+                obj = EvaluationModelView()
+                obj._deserialize(item)
+                self._ModelList.append(obj)
+        self._GPUTypeHistoryList = params.get("GPUTypeHistoryList")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeEvaluationPathNameRequest(AbstractModel):
+    r"""DescribeEvaluationPathName请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _MaterialType: 要查询的物料类型
+        :type MaterialType: str
+        :param _CFSConfig: CFS信息
+        :type CFSConfig: :class:`tencentcloud.tione.v20211111.models.SimpleCFSConfig`
+        """
+        self._TiProjectId = None
+        self._MaterialType = None
+        self._CFSConfig = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def MaterialType(self):
+        r"""要查询的物料类型
+        :rtype: str
+        """
+        return self._MaterialType
+
+    @MaterialType.setter
+    def MaterialType(self, MaterialType):
+        self._MaterialType = MaterialType
+
+    @property
+    def CFSConfig(self):
+        r"""CFS信息
+        :rtype: :class:`tencentcloud.tione.v20211111.models.SimpleCFSConfig`
+        """
+        return self._CFSConfig
+
+    @CFSConfig.setter
+    def CFSConfig(self, CFSConfig):
+        self._CFSConfig = CFSConfig
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._MaterialType = params.get("MaterialType")
+        if params.get("CFSConfig") is not None:
+            self._CFSConfig = SimpleCFSConfig()
+            self._CFSConfig._deserialize(params.get("CFSConfig"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeEvaluationPathNameResponse(AbstractModel):
+    r"""DescribeEvaluationPathName返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: 名称
+        :type Name: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Name = None
+        self._RequestId = None
+
+    @property
+    def Name(self):
+        r"""名称
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeEvaluationSetListRequest(AbstractModel):
+    r"""DescribeEvaluationSetList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _Filters: <p>筛选条件</p>
+        :type Filters: list of Filter
+        :param _Offset: <p>偏移量</p>
+        :type Offset: int
+        :param _Limit: <p>每次请求的量</p>
+        :type Limit: int
+        :param _Source: <p>来源</p>
+        :type Source: str
+        """
+        self._TiProjectId = None
+        self._Filters = None
+        self._Offset = None
+        self._Limit = None
+        self._Source = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def Filters(self):
+        r"""<p>筛选条件</p>
+        :rtype: list of Filter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Offset(self):
+        r"""<p>偏移量</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""<p>每次请求的量</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def Source(self):
+        r"""<p>来源</p>
+        :rtype: str
+        """
+        return self._Source
+
+    @Source.setter
+    def Source(self, Source):
+        self._Source = Source
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = Filter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        self._Source = params.get("Source")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeEvaluationSetListResponse(AbstractModel):
+    r"""DescribeEvaluationSetList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>总量</p>
+        :type TotalCount: int
+        :param _EvaluationSetList: <p>评测项列表</p>
+        :type EvaluationSetList: list of EvaluationSet
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._EvaluationSetList = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>总量</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def EvaluationSetList(self):
+        r"""<p>评测项列表</p>
+        :rtype: list of EvaluationSet
+        """
+        return self._EvaluationSetList
+
+    @EvaluationSetList.setter
+    def EvaluationSetList(self, EvaluationSetList):
+        self._EvaluationSetList = EvaluationSetList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("EvaluationSetList") is not None:
+            self._EvaluationSetList = []
+            for item in params.get("EvaluationSetList"):
+                obj = EvaluationSet()
+                obj._deserialize(item)
+                self._EvaluationSetList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeEvaluationSummariesRequest(AbstractModel):
+    r"""DescribeEvaluationSummaries请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TrainTaskId: 训练ID
+        :type TrainTaskId: str
+        :param _TrainInstanceId: 训练实例ID
+        :type TrainInstanceId: str
+        """
+        self._TiProjectId = None
+        self._TrainTaskId = None
+        self._TrainInstanceId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TrainTaskId(self):
+        r"""训练ID
+        :rtype: str
+        """
+        return self._TrainTaskId
+
+    @TrainTaskId.setter
+    def TrainTaskId(self, TrainTaskId):
+        self._TrainTaskId = TrainTaskId
+
+    @property
+    def TrainInstanceId(self):
+        r"""训练实例ID
+        :rtype: str
+        """
+        return self._TrainInstanceId
+
+    @TrainInstanceId.setter
+    def TrainInstanceId(self, TrainInstanceId):
+        self._TrainInstanceId = TrainInstanceId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TrainTaskId = params.get("TrainTaskId")
+        self._TrainInstanceId = params.get("TrainInstanceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeEvaluationSummariesResponse(AbstractModel):
+    r"""DescribeEvaluationSummaries返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EvaluationSummaries: 评测结果
+        :type EvaluationSummaries: list of EvaluationSummary
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._EvaluationSummaries = None
+        self._RequestId = None
+
+    @property
+    def EvaluationSummaries(self):
+        r"""评测结果
+        :rtype: list of EvaluationSummary
+        """
+        return self._EvaluationSummaries
+
+    @EvaluationSummaries.setter
+    def EvaluationSummaries(self, EvaluationSummaries):
+        self._EvaluationSummaries = EvaluationSummaries
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("EvaluationSummaries") is not None:
+            self._EvaluationSummaries = []
+            for item in params.get("EvaluationSummaries"):
+                obj = EvaluationSummary()
+                obj._deserialize(item)
+                self._EvaluationSummaries.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeEvaluationTemplateListRequest(AbstractModel):
+    r"""DescribeEvaluationTemplateList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _Filters: <p>筛选条件</p>
+        :type Filters: list of Filter
+        :param _Offset: <p>偏移量</p>
+        :type Offset: int
+        :param _Limit: <p>每次请求的量</p>
+        :type Limit: int
+        """
+        self._TiProjectId = None
+        self._Filters = None
+        self._Offset = None
+        self._Limit = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def Filters(self):
+        r"""<p>筛选条件</p>
+        :rtype: list of Filter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Offset(self):
+        r"""<p>偏移量</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""<p>每次请求的量</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = Filter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeEvaluationTemplateListResponse(AbstractModel):
+    r"""DescribeEvaluationTemplateList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>总量</p>
+        :type TotalCount: int
+        :param _EvaluationTemplateList: <p>评测模板列表</p>
+        :type EvaluationTemplateList: list of EvaluationTemplate
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._EvaluationTemplateList = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>总量</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def EvaluationTemplateList(self):
+        r"""<p>评测模板列表</p>
+        :rtype: list of EvaluationTemplate
+        """
+        return self._EvaluationTemplateList
+
+    @EvaluationTemplateList.setter
+    def EvaluationTemplateList(self, EvaluationTemplateList):
+        self._EvaluationTemplateList = EvaluationTemplateList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("EvaluationTemplateList") is not None:
+            self._EvaluationTemplateList = []
+            for item in params.get("EvaluationTemplateList"):
+                obj = EvaluationTemplate()
+                obj._deserialize(item)
+                self._EvaluationTemplateList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeEvaluationsMetricsRequest(AbstractModel):
+    r"""DescribeEvaluationsMetrics请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TaskIds: 任务ID
+        :type TaskIds: list of str
+        :param _SavedSpec: 聚合指标页面前端保存的信息
+        :type SavedSpec: str
+        """
+        self._TiProjectId = None
+        self._TaskIds = None
+        self._SavedSpec = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TaskIds(self):
+        r"""任务ID
+        :rtype: list of str
+        """
+        return self._TaskIds
+
+    @TaskIds.setter
+    def TaskIds(self, TaskIds):
+        self._TaskIds = TaskIds
+
+    @property
+    def SavedSpec(self):
+        r"""聚合指标页面前端保存的信息
+        :rtype: str
+        """
+        return self._SavedSpec
+
+    @SavedSpec.setter
+    def SavedSpec(self, SavedSpec):
+        self._SavedSpec = SavedSpec
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TaskIds = params.get("TaskIds")
+        self._SavedSpec = params.get("SavedSpec")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeEvaluationsMetricsResponse(AbstractModel):
+    r"""DescribeEvaluationsMetrics返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EvaluationModelMetrics: 所有任务相关联的评测指标
+        :type EvaluationModelMetrics: list of EvaluationModelMetrics
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._EvaluationModelMetrics = None
+        self._RequestId = None
+
+    @property
+    def EvaluationModelMetrics(self):
+        r"""所有任务相关联的评测指标
+        :rtype: list of EvaluationModelMetrics
+        """
+        return self._EvaluationModelMetrics
+
+    @EvaluationModelMetrics.setter
+    def EvaluationModelMetrics(self, EvaluationModelMetrics):
+        self._EvaluationModelMetrics = EvaluationModelMetrics
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("EvaluationModelMetrics") is not None:
+            self._EvaluationModelMetrics = []
+            for item in params.get("EvaluationModelMetrics"):
+                obj = EvaluationModelMetrics()
+                obj._deserialize(item)
+                self._EvaluationModelMetrics.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -11047,6 +23310,827 @@ class DescribeInferTemplatesResponse(AbstractModel):
                 obj = InferTemplateGroup()
                 obj._deserialize(item)
                 self._FrameworkTemplates.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeJudgeTemplateHintsRequest(AbstractModel):
+    r"""DescribeJudgeTemplateHints请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        """
+        self._TiProjectId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeJudgeTemplateHintsResponse(AbstractModel):
+    r"""DescribeJudgeTemplateHints返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Hints: 打分模板输入提示
+        :type Hints: list of JudgeTemplateHint
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Hints = None
+        self._RequestId = None
+
+    @property
+    def Hints(self):
+        r"""打分模板输入提示
+        :rtype: list of JudgeTemplateHint
+        """
+        return self._Hints
+
+    @Hints.setter
+    def Hints(self, Hints):
+        self._Hints = Hints
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Hints") is not None:
+            self._Hints = []
+            for item in params.get("Hints"):
+                obj = JudgeTemplateHint()
+                obj._deserialize(item)
+                self._Hints.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeJudgedDatumRequest(AbstractModel):
+    r"""DescribeJudgedDatum请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TaskId: <p>任务ID</p>
+        :type TaskId: str
+        :param _DatasetIndex: <p>评测集索引，从1开始</p>
+        :type DatasetIndex: int
+        :param _Filters: <p>Name: Status     // - ALL:全部     // - FAILED:失败     // - SUCCEEDED:成功</p>
+        :type Filters: list of Filter
+        :param _Offset: <p>第几条（由于是offset故从0开始）</p>
+        :type Offset: int
+        :param _MetricScoreRangeFilter: <p>评测指标分数范围筛选条件</p>
+        :type MetricScoreRangeFilter: :class:`tencentcloud.tione.v20211111.models.MetricScoreRange`
+        """
+        self._TiProjectId = None
+        self._TaskId = None
+        self._DatasetIndex = None
+        self._Filters = None
+        self._Offset = None
+        self._MetricScoreRangeFilter = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TaskId(self):
+        r"""<p>任务ID</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def DatasetIndex(self):
+        r"""<p>评测集索引，从1开始</p>
+        :rtype: int
+        """
+        return self._DatasetIndex
+
+    @DatasetIndex.setter
+    def DatasetIndex(self, DatasetIndex):
+        self._DatasetIndex = DatasetIndex
+
+    @property
+    def Filters(self):
+        r"""<p>Name: Status     // - ALL:全部     // - FAILED:失败     // - SUCCEEDED:成功</p>
+        :rtype: list of Filter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Offset(self):
+        r"""<p>第几条（由于是offset故从0开始）</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def MetricScoreRangeFilter(self):
+        r"""<p>评测指标分数范围筛选条件</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.MetricScoreRange`
+        """
+        return self._MetricScoreRangeFilter
+
+    @MetricScoreRangeFilter.setter
+    def MetricScoreRangeFilter(self, MetricScoreRangeFilter):
+        self._MetricScoreRangeFilter = MetricScoreRangeFilter
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TaskId = params.get("TaskId")
+        self._DatasetIndex = params.get("DatasetIndex")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = Filter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Offset = params.get("Offset")
+        if params.get("MetricScoreRangeFilter") is not None:
+            self._MetricScoreRangeFilter = MetricScoreRange()
+            self._MetricScoreRangeFilter._deserialize(params.get("MetricScoreRangeFilter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeJudgedDatumResponse(AbstractModel):
+    r"""DescribeJudgedDatum返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Type: <p>数据类型</p><ul><li>BUILT_IN_OBJDS: 内置客观评测集：返回BuiltInEvaluationDatasetItem字段</li><li>USER: 用户评测集：返回Data字段</li></ul>
+        :type Type: str
+        :param _Data: <p>在框1的“数据预览”里，按需求展示成：role为user的列表元素<br><pre><code>    [role:user] 1+1=?    [role:user] 1+2=?</code></pre></p><p>在框2里，展示每个字段，并且messages不做过滤，格式类似框1</p>
+        :type Data: str
+        :param _BuiltInEvaluationDatasetItem: <p>内置评测集数据</p>
+        :type BuiltInEvaluationDatasetItem: :class:`tencentcloud.tione.v20211111.models.BuiltInEvaluationDatasetItem`
+        :param _TotalCount: <p>本数据集最多包含多少条数据（后续传入的 DatumIndex 需要小于等于该值）</p>
+        :type TotalCount: int
+        :param _FailedCount: <p>失败条数</p>
+        :type FailedCount: int
+        :param _DatumIndex: <p>该条数据实际为第几条数据，用于进一步请求打分详情</p>
+        :type DatumIndex: int
+        :param _MetricScoreRangeList: <p>评测指标分数范围筛选条件</p>
+        :type MetricScoreRangeList: list of MetricScoreRange
+        :param _FilteredTotalCount: <p>分数范围过滤后的数据总数</p>
+        :type FilteredTotalCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Type = None
+        self._Data = None
+        self._BuiltInEvaluationDatasetItem = None
+        self._TotalCount = None
+        self._FailedCount = None
+        self._DatumIndex = None
+        self._MetricScoreRangeList = None
+        self._FilteredTotalCount = None
+        self._RequestId = None
+
+    @property
+    def Type(self):
+        r"""<p>数据类型</p><ul><li>BUILT_IN_OBJDS: 内置客观评测集：返回BuiltInEvaluationDatasetItem字段</li><li>USER: 用户评测集：返回Data字段</li></ul>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def Data(self):
+        r"""<p>在框1的“数据预览”里，按需求展示成：role为user的列表元素<br><pre><code>    [role:user] 1+1=?    [role:user] 1+2=?</code></pre></p><p>在框2里，展示每个字段，并且messages不做过滤，格式类似框1</p>
+        :rtype: str
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def BuiltInEvaluationDatasetItem(self):
+        r"""<p>内置评测集数据</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.BuiltInEvaluationDatasetItem`
+        """
+        return self._BuiltInEvaluationDatasetItem
+
+    @BuiltInEvaluationDatasetItem.setter
+    def BuiltInEvaluationDatasetItem(self, BuiltInEvaluationDatasetItem):
+        self._BuiltInEvaluationDatasetItem = BuiltInEvaluationDatasetItem
+
+    @property
+    def TotalCount(self):
+        r"""<p>本数据集最多包含多少条数据（后续传入的 DatumIndex 需要小于等于该值）</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def FailedCount(self):
+        r"""<p>失败条数</p>
+        :rtype: int
+        """
+        return self._FailedCount
+
+    @FailedCount.setter
+    def FailedCount(self, FailedCount):
+        self._FailedCount = FailedCount
+
+    @property
+    def DatumIndex(self):
+        r"""<p>该条数据实际为第几条数据，用于进一步请求打分详情</p>
+        :rtype: int
+        """
+        return self._DatumIndex
+
+    @DatumIndex.setter
+    def DatumIndex(self, DatumIndex):
+        self._DatumIndex = DatumIndex
+
+    @property
+    def MetricScoreRangeList(self):
+        r"""<p>评测指标分数范围筛选条件</p>
+        :rtype: list of MetricScoreRange
+        """
+        return self._MetricScoreRangeList
+
+    @MetricScoreRangeList.setter
+    def MetricScoreRangeList(self, MetricScoreRangeList):
+        self._MetricScoreRangeList = MetricScoreRangeList
+
+    @property
+    def FilteredTotalCount(self):
+        r"""<p>分数范围过滤后的数据总数</p>
+        :rtype: int
+        """
+        return self._FilteredTotalCount
+
+    @FilteredTotalCount.setter
+    def FilteredTotalCount(self, FilteredTotalCount):
+        self._FilteredTotalCount = FilteredTotalCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Type = params.get("Type")
+        self._Data = params.get("Data")
+        if params.get("BuiltInEvaluationDatasetItem") is not None:
+            self._BuiltInEvaluationDatasetItem = BuiltInEvaluationDatasetItem()
+            self._BuiltInEvaluationDatasetItem._deserialize(params.get("BuiltInEvaluationDatasetItem"))
+        self._TotalCount = params.get("TotalCount")
+        self._FailedCount = params.get("FailedCount")
+        self._DatumIndex = params.get("DatumIndex")
+        if params.get("MetricScoreRangeList") is not None:
+            self._MetricScoreRangeList = []
+            for item in params.get("MetricScoreRangeList"):
+                obj = MetricScoreRange()
+                obj._deserialize(item)
+                self._MetricScoreRangeList.append(obj)
+        self._FilteredTotalCount = params.get("FilteredTotalCount")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeJudgedDatumScoringDetailRequest(AbstractModel):
+    r"""DescribeJudgedDatumScoringDetail请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TaskId: 任务ID
+        :type TaskId: str
+        :param _ModelNames: 选择的模型的名称
+        :type ModelNames: list of str
+        :param _DatasetIndex: 评测集索引，从1开始
+        :type DatasetIndex: int
+        :param _DatumIndex: 该条数据是第几条，从1开始
+        :type DatumIndex: int
+        :param _MetricName: 评测指标名
+        :type MetricName: str
+        """
+        self._TiProjectId = None
+        self._TaskId = None
+        self._ModelNames = None
+        self._DatasetIndex = None
+        self._DatumIndex = None
+        self._MetricName = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TaskId(self):
+        r"""任务ID
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def ModelNames(self):
+        r"""选择的模型的名称
+        :rtype: list of str
+        """
+        return self._ModelNames
+
+    @ModelNames.setter
+    def ModelNames(self, ModelNames):
+        self._ModelNames = ModelNames
+
+    @property
+    def DatasetIndex(self):
+        r"""评测集索引，从1开始
+        :rtype: int
+        """
+        return self._DatasetIndex
+
+    @DatasetIndex.setter
+    def DatasetIndex(self, DatasetIndex):
+        self._DatasetIndex = DatasetIndex
+
+    @property
+    def DatumIndex(self):
+        r"""该条数据是第几条，从1开始
+        :rtype: int
+        """
+        return self._DatumIndex
+
+    @DatumIndex.setter
+    def DatumIndex(self, DatumIndex):
+        self._DatumIndex = DatumIndex
+
+    @property
+    def MetricName(self):
+        r"""评测指标名
+        :rtype: str
+        """
+        return self._MetricName
+
+    @MetricName.setter
+    def MetricName(self, MetricName):
+        self._MetricName = MetricName
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TaskId = params.get("TaskId")
+        self._ModelNames = params.get("ModelNames")
+        self._DatasetIndex = params.get("DatasetIndex")
+        self._DatumIndex = params.get("DatumIndex")
+        self._MetricName = params.get("MetricName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeJudgedDatumScoringDetailResponse(AbstractModel):
+    r"""DescribeJudgedDatumScoringDetail返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Details: 模型输出与打分详情
+        :type Details: list of JudgedDetail
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Details = None
+        self._RequestId = None
+
+    @property
+    def Details(self):
+        r"""模型输出与打分详情
+        :rtype: list of JudgedDetail
+        """
+        return self._Details
+
+    @Details.setter
+    def Details(self, Details):
+        self._Details = Details
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Details") is not None:
+            self._Details = []
+            for item in params.get("Details"):
+                obj = JudgedDetail()
+                obj._deserialize(item)
+                self._Details.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLLMAPIConnectivityRequest(AbstractModel):
+    r"""DescribeLLMAPIConnectivity请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _ThirdPartyAPIInfo: <p>评测第三方url及鉴权信息</p>
+        :type ThirdPartyAPIInfo: :class:`tencentcloud.tione.v20211111.models.ThirdPartyAPIInfo`
+        :param _InferParam: <p>评测时所需推理参数</p>
+        :type InferParam: str
+        :param _ModelName: <p>模型名称</p>
+        :type ModelName: str
+        :param _SupplierId: 配置管理模式的供应商 ID；与 ModelInfoId 同时填写，后端读取保存的鉴权信息
+        :type SupplierId: str
+        :param _ModelInfoId: 配置管理模式的模型 ID；与 SupplierId 同时填写
+        :type ModelInfoId: str
+        """
+        self._TiProjectId = None
+        self._ThirdPartyAPIInfo = None
+        self._InferParam = None
+        self._ModelName = None
+        self._SupplierId = None
+        self._ModelInfoId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def ThirdPartyAPIInfo(self):
+        r"""<p>评测第三方url及鉴权信息</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ThirdPartyAPIInfo`
+        """
+        return self._ThirdPartyAPIInfo
+
+    @ThirdPartyAPIInfo.setter
+    def ThirdPartyAPIInfo(self, ThirdPartyAPIInfo):
+        self._ThirdPartyAPIInfo = ThirdPartyAPIInfo
+
+    @property
+    def InferParam(self):
+        r"""<p>评测时所需推理参数</p>
+        :rtype: str
+        """
+        return self._InferParam
+
+    @InferParam.setter
+    def InferParam(self, InferParam):
+        self._InferParam = InferParam
+
+    @property
+    def ModelName(self):
+        r"""<p>模型名称</p>
+        :rtype: str
+        """
+        return self._ModelName
+
+    @ModelName.setter
+    def ModelName(self, ModelName):
+        self._ModelName = ModelName
+
+    @property
+    def SupplierId(self):
+        r"""配置管理模式的供应商 ID；与 ModelInfoId 同时填写，后端读取保存的鉴权信息
+        :rtype: str
+        """
+        return self._SupplierId
+
+    @SupplierId.setter
+    def SupplierId(self, SupplierId):
+        self._SupplierId = SupplierId
+
+    @property
+    def ModelInfoId(self):
+        r"""配置管理模式的模型 ID；与 SupplierId 同时填写
+        :rtype: str
+        """
+        return self._ModelInfoId
+
+    @ModelInfoId.setter
+    def ModelInfoId(self, ModelInfoId):
+        self._ModelInfoId = ModelInfoId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        if params.get("ThirdPartyAPIInfo") is not None:
+            self._ThirdPartyAPIInfo = ThirdPartyAPIInfo()
+            self._ThirdPartyAPIInfo._deserialize(params.get("ThirdPartyAPIInfo"))
+        self._InferParam = params.get("InferParam")
+        self._ModelName = params.get("ModelName")
+        self._SupplierId = params.get("SupplierId")
+        self._ModelInfoId = params.get("ModelInfoId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLLMAPIConnectivityResponse(AbstractModel):
+    r"""DescribeLLMAPIConnectivity返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Status: <p>访问状态</p>
+        :type Status: str
+        :param _Message: <p>针对Status进一步说明</p>
+        :type Message: str
+        :param _Hint: <p>提示内容，前端进一步提示</p>
+        :type Hint: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Status = None
+        self._Message = None
+        self._Hint = None
+        self._RequestId = None
+
+    @property
+    def Status(self):
+        r"""<p>访问状态</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Message(self):
+        r"""<p>针对Status进一步说明</p>
+        :rtype: str
+        """
+        return self._Message
+
+    @Message.setter
+    def Message(self, Message):
+        self._Message = Message
+
+    @property
+    def Hint(self):
+        r"""<p>提示内容，前端进一步提示</p>
+        :rtype: str
+        """
+        return self._Hint
+
+    @Hint.setter
+    def Hint(self, Hint):
+        self._Hint = Hint
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Status = params.get("Status")
+        self._Message = params.get("Message")
+        self._Hint = params.get("Hint")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLatestComparisonEvaluationsRequest(AbstractModel):
+    r"""DescribeLatestComparisonEvaluations请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        """
+        self._TiProjectId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLatestComparisonEvaluationsResponse(AbstractModel):
+    r"""DescribeLatestComparisonEvaluations返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ObjectiveEvaluations: 所选的客观评测列表
+        :type ObjectiveEvaluations: list of ObjectiveEvaluation
+        :param _SubjectiveEvaluations: 所选的主观评测列表
+        :type SubjectiveEvaluations: list of SubjectiveEvaluation
+        :param _SavedSpec: 保存的聚合指标页面信息
+        :type SavedSpec: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ObjectiveEvaluations = None
+        self._SubjectiveEvaluations = None
+        self._SavedSpec = None
+        self._RequestId = None
+
+    @property
+    def ObjectiveEvaluations(self):
+        r"""所选的客观评测列表
+        :rtype: list of ObjectiveEvaluation
+        """
+        return self._ObjectiveEvaluations
+
+    @ObjectiveEvaluations.setter
+    def ObjectiveEvaluations(self, ObjectiveEvaluations):
+        self._ObjectiveEvaluations = ObjectiveEvaluations
+
+    @property
+    def SubjectiveEvaluations(self):
+        r"""所选的主观评测列表
+        :rtype: list of SubjectiveEvaluation
+        """
+        return self._SubjectiveEvaluations
+
+    @SubjectiveEvaluations.setter
+    def SubjectiveEvaluations(self, SubjectiveEvaluations):
+        self._SubjectiveEvaluations = SubjectiveEvaluations
+
+    @property
+    def SavedSpec(self):
+        r"""保存的聚合指标页面信息
+        :rtype: str
+        """
+        return self._SavedSpec
+
+    @SavedSpec.setter
+    def SavedSpec(self, SavedSpec):
+        self._SavedSpec = SavedSpec
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("ObjectiveEvaluations") is not None:
+            self._ObjectiveEvaluations = []
+            for item in params.get("ObjectiveEvaluations"):
+                obj = ObjectiveEvaluation()
+                obj._deserialize(item)
+                self._ObjectiveEvaluations.append(obj)
+        if params.get("SubjectiveEvaluations") is not None:
+            self._SubjectiveEvaluations = []
+            for item in params.get("SubjectiveEvaluations"):
+                obj = SubjectiveEvaluation()
+                obj._deserialize(item)
+                self._SubjectiveEvaluations.append(obj)
+        self._SavedSpec = params.get("SavedSpec")
         self._RequestId = params.get("RequestId")
 
 
@@ -13210,6 +26294,2210 @@ class DescribeNotebooksResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeObjectiveEvaluationDraftRequest(AbstractModel):
+    r"""DescribeObjectiveEvaluationDraft请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: 任务ID
+        :type TaskId: str
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        """
+        self._TaskId = None
+        self._TiProjectId = None
+
+    @property
+    def TaskId(self):
+        r"""任务ID
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._TiProjectId = params.get("TiProjectId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeObjectiveEvaluationDraftResponse(AbstractModel):
+    r"""DescribeObjectiveEvaluationDraft返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: 评测名称
+        :type Name: str
+        :param _Content: 草稿内容
+        :type Content: str
+        :param _Tags: 该任务的Tag
+        :type Tags: list of Tag
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Name = None
+        self._Content = None
+        self._Tags = None
+        self._RequestId = None
+
+    @property
+    def Name(self):
+        r"""评测名称
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Content(self):
+        r"""草稿内容
+        :rtype: str
+        """
+        return self._Content
+
+    @Content.setter
+    def Content(self, Content):
+        self._Content = Content
+
+    @property
+    def Tags(self):
+        r"""该任务的Tag
+        :rtype: list of Tag
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Content = params.get("Content")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = Tag()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeObjectiveEvaluationMetricsRequest(AbstractModel):
+    r"""DescribeObjectiveEvaluationMetrics请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TaskId: 任务ID
+        :type TaskId: str
+        """
+        self._TiProjectId = None
+        self._TaskId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TaskId(self):
+        r"""任务ID
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TaskId = params.get("TaskId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeObjectiveEvaluationMetricsResponse(AbstractModel):
+    r"""DescribeObjectiveEvaluationMetrics返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ModelMetrics: 所有模型在所有数据集下的所有指标及权重
+        :type ModelMetrics: list of ModelMetrics
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ModelMetrics = None
+        self._RequestId = None
+
+    @property
+    def ModelMetrics(self):
+        r"""所有模型在所有数据集下的所有指标及权重
+        :rtype: list of ModelMetrics
+        """
+        return self._ModelMetrics
+
+    @ModelMetrics.setter
+    def ModelMetrics(self, ModelMetrics):
+        self._ModelMetrics = ModelMetrics
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("ModelMetrics") is not None:
+            self._ModelMetrics = []
+            for item in params.get("ModelMetrics"):
+                obj = ModelMetrics()
+                obj._deserialize(item)
+                self._ModelMetrics.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeObjectiveEvaluationOutputsRequest(AbstractModel):
+    r"""DescribeObjectiveEvaluationOutputs请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TaskId: 任务id
+        :type TaskId: str
+        """
+        self._TiProjectId = None
+        self._TaskId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TaskId(self):
+        r"""任务id
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TaskId = params.get("TaskId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeObjectiveEvaluationOutputsResponse(AbstractModel):
+    r"""DescribeObjectiveEvaluationOutputs返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EvaluationCosUrl: 下载链接
+        :type EvaluationCosUrl: str
+        :param _Name: 评测名称
+        :type Name: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._EvaluationCosUrl = None
+        self._Name = None
+        self._RequestId = None
+
+    @property
+    def EvaluationCosUrl(self):
+        r"""下载链接
+        :rtype: str
+        """
+        return self._EvaluationCosUrl
+
+    @EvaluationCosUrl.setter
+    def EvaluationCosUrl(self, EvaluationCosUrl):
+        self._EvaluationCosUrl = EvaluationCosUrl
+
+    @property
+    def Name(self):
+        r"""评测名称
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._EvaluationCosUrl = params.get("EvaluationCosUrl")
+        self._Name = params.get("Name")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeObjectiveEvaluationProgressRequest(AbstractModel):
+    r"""DescribeObjectiveEvaluationProgress请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TaskId: 任务id
+        :type TaskId: str
+        """
+        self._TiProjectId = None
+        self._TaskId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TaskId(self):
+        r"""任务id
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TaskId = params.get("TaskId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeObjectiveEvaluationProgressResponse(AbstractModel):
+    r"""DescribeObjectiveEvaluationProgress返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Progress: 评测进度
+        :type Progress: float
+        :param _Events:  评测进度详情
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Events: list of ObjevalEvent
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Progress = None
+        self._Events = None
+        self._RequestId = None
+
+    @property
+    def Progress(self):
+        r"""评测进度
+        :rtype: float
+        """
+        return self._Progress
+
+    @Progress.setter
+    def Progress(self, Progress):
+        self._Progress = Progress
+
+    @property
+    def Events(self):
+        r""" 评测进度详情
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ObjevalEvent
+        """
+        return self._Events
+
+    @Events.setter
+    def Events(self, Events):
+        self._Events = Events
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Progress = params.get("Progress")
+        if params.get("Events") is not None:
+            self._Events = []
+            for item in params.get("Events"):
+                obj = ObjevalEvent()
+                obj._deserialize(item)
+                self._Events.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeObjectiveEvaluationRequest(AbstractModel):
+    r"""DescribeObjectiveEvaluation请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TaskId: <p>任务id</p>
+        :type TaskId: str
+        """
+        self._TiProjectId = None
+        self._TaskId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TaskId(self):
+        r"""<p>任务id</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TaskId = params.get("TaskId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeObjectiveEvaluationResponse(AbstractModel):
+    r"""DescribeObjectiveEvaluation返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Models: <p>模型</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Models: list of EvalModel
+        :param _Datasets: <p>评测集</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Datasets: list of SimpleCFSConfig
+        :param _Name: <p>评测名称</p>
+        :type Name: str
+        :param _Status: <p>状态</p>
+        :type Status: str
+        :param _LogParams: <p>日志查询参数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LogParams: list of LogParam
+        :param _Tags: <p>标签</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Tags: list of Tag
+        :param _Description: <p>描述</p>
+        :type Description: str
+        :param _ChargeType: <p>计费</p>
+        :type ChargeType: str
+        :param _ResourceGroupId: <p>资源</p>
+        :type ResourceGroupId: str
+        :param _Resources: <p>预付费资源</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Resources: :class:`tencentcloud.tione.v20211111.models.ResourceInfo`
+        :param _InstanceType: <p>资源类型</p>
+        :type InstanceType: str
+        :param _ResourceGroupName: <p>资源组名称</p>
+        :type ResourceGroupName: str
+        :param _DeployType: <p>部署类型</p>
+        :type DeployType: str
+        :param _InstancePerReplicas: <p>单副本下的实例数，仅在部署类型为DIST时生效，默认1</p>
+        :type InstancePerReplicas: int
+        :param _Uin: <p>Uin</p>
+        :type Uin: str
+        :param _SubUin: <p>SubUin</p>
+        :type SubUin: str
+        :param _SubUinName: <p>SubUinName</p>
+        :type SubUinName: str
+        :param _Region: <p>Region</p>
+        :type Region: str
+        :param _ResourceGroupSWType: <p>纳管类型信息</p>
+        :type ResourceGroupSWType: str
+        :param _CreateTime: <p>创建时间，RFC3339</p>
+        :type CreateTime: str
+        :param _InstanceTypeAlias: <p>后付费资源信息</p>
+        :type InstanceTypeAlias: str
+        :param _CreateSource: <p>TRAIN</p>
+        :type CreateSource: str
+        :param _Functionality: <p>评测任务创建时的版本，决定评测任务可展示的内容</p>
+        :type Functionality: str
+        :param _DetailedStatuses: <p>模型-评测集详细状态，同ObjevalEvent</p>
+        :type DetailedStatuses: list of EvaluationModelDetailedStatus
+        :param _Mode: <p>评测模式</p>
+        :type Mode: str
+        :param _JobResource: <p>评测脚本资源</p>
+        :type JobResource: :class:`tencentcloud.tione.v20211111.models.EvaluationResource`
+        :param _EvaluationTemplate: <p>评测模板</p>
+        :type EvaluationTemplate: :class:`tencentcloud.tione.v20211111.models.EvaluationTemplate`
+        :param _MainTaskId: 逻辑任务 ID；CAM / 标签资源 ID，规则与 TaskId 一致
+        :type MainTaskId: str
+        :param _ExecutionSeq: 当前 execution 序号
+        :type ExecutionSeq: int
+        :param _EndTime: 当前 execution 进入终态的时间，RFC3339
+        :type EndTime: str
+        :param _IsLatest: 当前 execution 是否为最新
+        :type IsLatest: bool
+        :param _ExecutionRecords: 同逻辑任务下全部 execution，按 ExecutionSeq 降序（最新在前），供详情页切换
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ExecutionRecords: list of ExecutionRecord
+        :param _ResourceSupplyAttribute: <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+        :type ResourceSupplyAttribute: :class:`tencentcloud.tione.v20211111.models.ResourceSupplyAttribute`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Models = None
+        self._Datasets = None
+        self._Name = None
+        self._Status = None
+        self._LogParams = None
+        self._Tags = None
+        self._Description = None
+        self._ChargeType = None
+        self._ResourceGroupId = None
+        self._Resources = None
+        self._InstanceType = None
+        self._ResourceGroupName = None
+        self._DeployType = None
+        self._InstancePerReplicas = None
+        self._Uin = None
+        self._SubUin = None
+        self._SubUinName = None
+        self._Region = None
+        self._ResourceGroupSWType = None
+        self._CreateTime = None
+        self._InstanceTypeAlias = None
+        self._CreateSource = None
+        self._Functionality = None
+        self._DetailedStatuses = None
+        self._Mode = None
+        self._JobResource = None
+        self._EvaluationTemplate = None
+        self._MainTaskId = None
+        self._ExecutionSeq = None
+        self._EndTime = None
+        self._IsLatest = None
+        self._ExecutionRecords = None
+        self._ResourceSupplyAttribute = None
+        self._RequestId = None
+
+    @property
+    def Models(self):
+        r"""<p>模型</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of EvalModel
+        """
+        return self._Models
+
+    @Models.setter
+    def Models(self, Models):
+        self._Models = Models
+
+    @property
+    def Datasets(self):
+        r"""<p>评测集</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of SimpleCFSConfig
+        """
+        return self._Datasets
+
+    @Datasets.setter
+    def Datasets(self, Datasets):
+        self._Datasets = Datasets
+
+    @property
+    def Name(self):
+        r"""<p>评测名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Status(self):
+        r"""<p>状态</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def LogParams(self):
+        r"""<p>日志查询参数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of LogParam
+        """
+        return self._LogParams
+
+    @LogParams.setter
+    def LogParams(self, LogParams):
+        self._LogParams = LogParams
+
+    @property
+    def Tags(self):
+        r"""<p>标签</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of Tag
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+    @property
+    def Description(self):
+        r"""<p>描述</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def ChargeType(self):
+        r"""<p>计费</p>
+        :rtype: str
+        """
+        return self._ChargeType
+
+    @ChargeType.setter
+    def ChargeType(self, ChargeType):
+        self._ChargeType = ChargeType
+
+    @property
+    def ResourceGroupId(self):
+        r"""<p>资源</p>
+        :rtype: str
+        """
+        return self._ResourceGroupId
+
+    @ResourceGroupId.setter
+    def ResourceGroupId(self, ResourceGroupId):
+        self._ResourceGroupId = ResourceGroupId
+
+    @property
+    def Resources(self):
+        r"""<p>预付费资源</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ResourceInfo`
+        """
+        return self._Resources
+
+    @Resources.setter
+    def Resources(self, Resources):
+        self._Resources = Resources
+
+    @property
+    def InstanceType(self):
+        r"""<p>资源类型</p>
+        :rtype: str
+        """
+        return self._InstanceType
+
+    @InstanceType.setter
+    def InstanceType(self, InstanceType):
+        self._InstanceType = InstanceType
+
+    @property
+    def ResourceGroupName(self):
+        r"""<p>资源组名称</p>
+        :rtype: str
+        """
+        return self._ResourceGroupName
+
+    @ResourceGroupName.setter
+    def ResourceGroupName(self, ResourceGroupName):
+        self._ResourceGroupName = ResourceGroupName
+
+    @property
+    def DeployType(self):
+        r"""<p>部署类型</p>
+        :rtype: str
+        """
+        return self._DeployType
+
+    @DeployType.setter
+    def DeployType(self, DeployType):
+        self._DeployType = DeployType
+
+    @property
+    def InstancePerReplicas(self):
+        r"""<p>单副本下的实例数，仅在部署类型为DIST时生效，默认1</p>
+        :rtype: int
+        """
+        return self._InstancePerReplicas
+
+    @InstancePerReplicas.setter
+    def InstancePerReplicas(self, InstancePerReplicas):
+        self._InstancePerReplicas = InstancePerReplicas
+
+    @property
+    def Uin(self):
+        r"""<p>Uin</p>
+        :rtype: str
+        """
+        return self._Uin
+
+    @Uin.setter
+    def Uin(self, Uin):
+        self._Uin = Uin
+
+    @property
+    def SubUin(self):
+        r"""<p>SubUin</p>
+        :rtype: str
+        """
+        return self._SubUin
+
+    @SubUin.setter
+    def SubUin(self, SubUin):
+        self._SubUin = SubUin
+
+    @property
+    def SubUinName(self):
+        r"""<p>SubUinName</p>
+        :rtype: str
+        """
+        return self._SubUinName
+
+    @SubUinName.setter
+    def SubUinName(self, SubUinName):
+        self._SubUinName = SubUinName
+
+    @property
+    def Region(self):
+        r"""<p>Region</p>
+        :rtype: str
+        """
+        return self._Region
+
+    @Region.setter
+    def Region(self, Region):
+        self._Region = Region
+
+    @property
+    def ResourceGroupSWType(self):
+        r"""<p>纳管类型信息</p>
+        :rtype: str
+        """
+        return self._ResourceGroupSWType
+
+    @ResourceGroupSWType.setter
+    def ResourceGroupSWType(self, ResourceGroupSWType):
+        self._ResourceGroupSWType = ResourceGroupSWType
+
+    @property
+    def CreateTime(self):
+        r"""<p>创建时间，RFC3339</p>
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def InstanceTypeAlias(self):
+        r"""<p>后付费资源信息</p>
+        :rtype: str
+        """
+        return self._InstanceTypeAlias
+
+    @InstanceTypeAlias.setter
+    def InstanceTypeAlias(self, InstanceTypeAlias):
+        self._InstanceTypeAlias = InstanceTypeAlias
+
+    @property
+    def CreateSource(self):
+        r"""<p>TRAIN</p>
+        :rtype: str
+        """
+        return self._CreateSource
+
+    @CreateSource.setter
+    def CreateSource(self, CreateSource):
+        self._CreateSource = CreateSource
+
+    @property
+    def Functionality(self):
+        r"""<p>评测任务创建时的版本，决定评测任务可展示的内容</p>
+        :rtype: str
+        """
+        return self._Functionality
+
+    @Functionality.setter
+    def Functionality(self, Functionality):
+        self._Functionality = Functionality
+
+    @property
+    def DetailedStatuses(self):
+        r"""<p>模型-评测集详细状态，同ObjevalEvent</p>
+        :rtype: list of EvaluationModelDetailedStatus
+        """
+        return self._DetailedStatuses
+
+    @DetailedStatuses.setter
+    def DetailedStatuses(self, DetailedStatuses):
+        self._DetailedStatuses = DetailedStatuses
+
+    @property
+    def Mode(self):
+        r"""<p>评测模式</p>
+        :rtype: str
+        """
+        return self._Mode
+
+    @Mode.setter
+    def Mode(self, Mode):
+        self._Mode = Mode
+
+    @property
+    def JobResource(self):
+        r"""<p>评测脚本资源</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationResource`
+        """
+        return self._JobResource
+
+    @JobResource.setter
+    def JobResource(self, JobResource):
+        self._JobResource = JobResource
+
+    @property
+    def EvaluationTemplate(self):
+        r"""<p>评测模板</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationTemplate`
+        """
+        return self._EvaluationTemplate
+
+    @EvaluationTemplate.setter
+    def EvaluationTemplate(self, EvaluationTemplate):
+        self._EvaluationTemplate = EvaluationTemplate
+
+    @property
+    def MainTaskId(self):
+        r"""逻辑任务 ID；CAM / 标签资源 ID，规则与 TaskId 一致
+        :rtype: str
+        """
+        return self._MainTaskId
+
+    @MainTaskId.setter
+    def MainTaskId(self, MainTaskId):
+        self._MainTaskId = MainTaskId
+
+    @property
+    def ExecutionSeq(self):
+        r"""当前 execution 序号
+        :rtype: int
+        """
+        return self._ExecutionSeq
+
+    @ExecutionSeq.setter
+    def ExecutionSeq(self, ExecutionSeq):
+        self._ExecutionSeq = ExecutionSeq
+
+    @property
+    def EndTime(self):
+        r"""当前 execution 进入终态的时间，RFC3339
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def IsLatest(self):
+        r"""当前 execution 是否为最新
+        :rtype: bool
+        """
+        return self._IsLatest
+
+    @IsLatest.setter
+    def IsLatest(self, IsLatest):
+        self._IsLatest = IsLatest
+
+    @property
+    def ExecutionRecords(self):
+        r"""同逻辑任务下全部 execution，按 ExecutionSeq 降序（最新在前），供详情页切换
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ExecutionRecord
+        """
+        return self._ExecutionRecords
+
+    @ExecutionRecords.setter
+    def ExecutionRecords(self, ExecutionRecords):
+        self._ExecutionRecords = ExecutionRecords
+
+    @property
+    def ResourceSupplyAttribute(self):
+        r"""<p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ResourceSupplyAttribute`
+        """
+        return self._ResourceSupplyAttribute
+
+    @ResourceSupplyAttribute.setter
+    def ResourceSupplyAttribute(self, ResourceSupplyAttribute):
+        self._ResourceSupplyAttribute = ResourceSupplyAttribute
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Models") is not None:
+            self._Models = []
+            for item in params.get("Models"):
+                obj = EvalModel()
+                obj._deserialize(item)
+                self._Models.append(obj)
+        if params.get("Datasets") is not None:
+            self._Datasets = []
+            for item in params.get("Datasets"):
+                obj = SimpleCFSConfig()
+                obj._deserialize(item)
+                self._Datasets.append(obj)
+        self._Name = params.get("Name")
+        self._Status = params.get("Status")
+        if params.get("LogParams") is not None:
+            self._LogParams = []
+            for item in params.get("LogParams"):
+                obj = LogParam()
+                obj._deserialize(item)
+                self._LogParams.append(obj)
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = Tag()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        self._Description = params.get("Description")
+        self._ChargeType = params.get("ChargeType")
+        self._ResourceGroupId = params.get("ResourceGroupId")
+        if params.get("Resources") is not None:
+            self._Resources = ResourceInfo()
+            self._Resources._deserialize(params.get("Resources"))
+        self._InstanceType = params.get("InstanceType")
+        self._ResourceGroupName = params.get("ResourceGroupName")
+        self._DeployType = params.get("DeployType")
+        self._InstancePerReplicas = params.get("InstancePerReplicas")
+        self._Uin = params.get("Uin")
+        self._SubUin = params.get("SubUin")
+        self._SubUinName = params.get("SubUinName")
+        self._Region = params.get("Region")
+        self._ResourceGroupSWType = params.get("ResourceGroupSWType")
+        self._CreateTime = params.get("CreateTime")
+        self._InstanceTypeAlias = params.get("InstanceTypeAlias")
+        self._CreateSource = params.get("CreateSource")
+        self._Functionality = params.get("Functionality")
+        if params.get("DetailedStatuses") is not None:
+            self._DetailedStatuses = []
+            for item in params.get("DetailedStatuses"):
+                obj = EvaluationModelDetailedStatus()
+                obj._deserialize(item)
+                self._DetailedStatuses.append(obj)
+        self._Mode = params.get("Mode")
+        if params.get("JobResource") is not None:
+            self._JobResource = EvaluationResource()
+            self._JobResource._deserialize(params.get("JobResource"))
+        if params.get("EvaluationTemplate") is not None:
+            self._EvaluationTemplate = EvaluationTemplate()
+            self._EvaluationTemplate._deserialize(params.get("EvaluationTemplate"))
+        self._MainTaskId = params.get("MainTaskId")
+        self._ExecutionSeq = params.get("ExecutionSeq")
+        self._EndTime = params.get("EndTime")
+        self._IsLatest = params.get("IsLatest")
+        if params.get("ExecutionRecords") is not None:
+            self._ExecutionRecords = []
+            for item in params.get("ExecutionRecords"):
+                obj = ExecutionRecord()
+                obj._deserialize(item)
+                self._ExecutionRecords.append(obj)
+        if params.get("ResourceSupplyAttribute") is not None:
+            self._ResourceSupplyAttribute = ResourceSupplyAttribute()
+            self._ResourceSupplyAttribute._deserialize(params.get("ResourceSupplyAttribute"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeObjectiveEvaluationReuseCandidatesRequest(AbstractModel):
+    r"""DescribeObjectiveEvaluationReuseCandidates请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _Filters: TaskId 永远表示精确 execution id；复用候选查询不使用 TaskId/MainTaskId 作为筛选条件 Filter.Name: Status DatasetName ModelName Mode 复用候选按 execution × model × dataset 维度匹配，且按逻辑任务聚合统计 TotalTaskCount
+        :type Filters: list of Filter
+        :param _TagFilters: 标签过滤条件
+        :type TagFilters: list of TagFilter
+        :param _Offset: 分页偏移量
+        :type Offset: int
+        :param _Limit: 分页大小
+        :type Limit: int
+        """
+        self._TiProjectId = None
+        self._Filters = None
+        self._TagFilters = None
+        self._Offset = None
+        self._Limit = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def Filters(self):
+        r"""TaskId 永远表示精确 execution id；复用候选查询不使用 TaskId/MainTaskId 作为筛选条件 Filter.Name: Status DatasetName ModelName Mode 复用候选按 execution × model × dataset 维度匹配，且按逻辑任务聚合统计 TotalTaskCount
+        :rtype: list of Filter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def TagFilters(self):
+        r"""标签过滤条件
+        :rtype: list of TagFilter
+        """
+        return self._TagFilters
+
+    @TagFilters.setter
+    def TagFilters(self, TagFilters):
+        self._TagFilters = TagFilters
+
+    @property
+    def Offset(self):
+        r"""分页偏移量
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""分页大小
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = Filter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        if params.get("TagFilters") is not None:
+            self._TagFilters = []
+            for item in params.get("TagFilters"):
+                obj = TagFilter()
+                obj._deserialize(item)
+                self._TagFilters.append(obj)
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeObjectiveEvaluationReuseCandidatesResponse(AbstractModel):
+    r"""DescribeObjectiveEvaluationReuseCandidates返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalTaskCount: 命中的逻辑任务总数（MainTaskId 去重后）
+        :type TotalTaskCount: int
+        :param _CountsByDataset: 按数据集聚合的逻辑任务数量
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CountsByDataset: list of EvaluationCountByDataset
+        :param _Candidates: 当前页的 execution 候选，供用户选择具体 execution 复用
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Candidates: list of ObjectiveEvaluationReuseCandidate
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalTaskCount = None
+        self._CountsByDataset = None
+        self._Candidates = None
+        self._RequestId = None
+
+    @property
+    def TotalTaskCount(self):
+        r"""命中的逻辑任务总数（MainTaskId 去重后）
+        :rtype: int
+        """
+        return self._TotalTaskCount
+
+    @TotalTaskCount.setter
+    def TotalTaskCount(self, TotalTaskCount):
+        self._TotalTaskCount = TotalTaskCount
+
+    @property
+    def CountsByDataset(self):
+        r"""按数据集聚合的逻辑任务数量
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of EvaluationCountByDataset
+        """
+        return self._CountsByDataset
+
+    @CountsByDataset.setter
+    def CountsByDataset(self, CountsByDataset):
+        self._CountsByDataset = CountsByDataset
+
+    @property
+    def Candidates(self):
+        r"""当前页的 execution 候选，供用户选择具体 execution 复用
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ObjectiveEvaluationReuseCandidate
+        """
+        return self._Candidates
+
+    @Candidates.setter
+    def Candidates(self, Candidates):
+        self._Candidates = Candidates
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalTaskCount = params.get("TotalTaskCount")
+        if params.get("CountsByDataset") is not None:
+            self._CountsByDataset = []
+            for item in params.get("CountsByDataset"):
+                obj = EvaluationCountByDataset()
+                obj._deserialize(item)
+                self._CountsByDataset.append(obj)
+        if params.get("Candidates") is not None:
+            self._Candidates = []
+            for item in params.get("Candidates"):
+                obj = ObjectiveEvaluationReuseCandidate()
+                obj._deserialize(item)
+                self._Candidates.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeObjectiveEvaluationsRequest(AbstractModel):
+    r"""DescribeObjectiveEvaluations请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _Filters: 过滤
+        :type Filters: list of Filter
+        :param _Offset: Offset
+        :type Offset: int
+        :param _Limit: Limit
+        :type Limit: int
+        :param _TagFilters: 标签过滤
+        :type TagFilters: list of TagFilter
+        :param _DetailLevel: 列表返回粒度 todo(wenxinglai): 后端目前仅校验 DetailLevel；RECORD_BRIEF / RECORD_DETAIL 的差异化返回暂未实现 空字符串或 `NONE`：仅返回每个逻辑任务的 latest execution（默认） `RECORD_BRIEF`：同时返回 ExecutionRecords `RECORD_DETAIL`：同时返回评测详情（TODO：暂未实现，预留枚举值）
+        :type DetailLevel: str
+        """
+        self._TiProjectId = None
+        self._Filters = None
+        self._Offset = None
+        self._Limit = None
+        self._TagFilters = None
+        self._DetailLevel = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def Filters(self):
+        r"""过滤
+        :rtype: list of Filter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Offset(self):
+        r"""Offset
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""Limit
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def TagFilters(self):
+        r"""标签过滤
+        :rtype: list of TagFilter
+        """
+        return self._TagFilters
+
+    @TagFilters.setter
+    def TagFilters(self, TagFilters):
+        self._TagFilters = TagFilters
+
+    @property
+    def DetailLevel(self):
+        r"""列表返回粒度 todo(wenxinglai): 后端目前仅校验 DetailLevel；RECORD_BRIEF / RECORD_DETAIL 的差异化返回暂未实现 空字符串或 `NONE`：仅返回每个逻辑任务的 latest execution（默认） `RECORD_BRIEF`：同时返回 ExecutionRecords `RECORD_DETAIL`：同时返回评测详情（TODO：暂未实现，预留枚举值）
+        :rtype: str
+        """
+        return self._DetailLevel
+
+    @DetailLevel.setter
+    def DetailLevel(self, DetailLevel):
+        self._DetailLevel = DetailLevel
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = Filter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        if params.get("TagFilters") is not None:
+            self._TagFilters = []
+            for item in params.get("TagFilters"):
+                obj = TagFilter()
+                obj._deserialize(item)
+                self._TagFilters.append(obj)
+        self._DetailLevel = params.get("DetailLevel")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeObjectiveEvaluationsResponse(AbstractModel):
+    r"""DescribeObjectiveEvaluations返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: 总数
+        :type TotalCount: int
+        :param _Evaluations: 评测列表
+        :type Evaluations: list of ObjectiveEvaluation
+        :param _Statistics: 权限范围内的顶部逻辑任务统计，不受当前列表筛选和分页影响
+        :type Statistics: :class:`tencentcloud.tione.v20211111.models.EvaluationTaskStatistics`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._Evaluations = None
+        self._Statistics = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""总数
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def Evaluations(self):
+        r"""评测列表
+        :rtype: list of ObjectiveEvaluation
+        """
+        return self._Evaluations
+
+    @Evaluations.setter
+    def Evaluations(self, Evaluations):
+        self._Evaluations = Evaluations
+
+    @property
+    def Statistics(self):
+        r"""权限范围内的顶部逻辑任务统计，不受当前列表筛选和分页影响
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationTaskStatistics`
+        """
+        return self._Statistics
+
+    @Statistics.setter
+    def Statistics(self, Statistics):
+        self._Statistics = Statistics
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("Evaluations") is not None:
+            self._Evaluations = []
+            for item in params.get("Evaluations"):
+                obj = ObjectiveEvaluation()
+                obj._deserialize(item)
+                self._Evaluations.append(obj)
+        if params.get("Statistics") is not None:
+            self._Statistics = EvaluationTaskStatistics()
+            self._Statistics._deserialize(params.get("Statistics"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribePerformanceEvaluationListRequest(AbstractModel):
+    r"""DescribePerformanceEvaluationList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _Filters: <p>过滤条件</p>
+        :type Filters: list of Filter
+        :param _Offset: <p>分页</p>
+        :type Offset: int
+        :param _Limit: <p>查询任务数量</p>
+        :type Limit: int
+        :param _TagFilters: <p>标签过滤条件</p>
+        :type TagFilters: list of TagFilter
+        """
+        self._TiProjectId = None
+        self._Filters = None
+        self._Offset = None
+        self._Limit = None
+        self._TagFilters = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def Filters(self):
+        r"""<p>过滤条件</p>
+        :rtype: list of Filter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Offset(self):
+        r"""<p>分页</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""<p>查询任务数量</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def TagFilters(self):
+        r"""<p>标签过滤条件</p>
+        :rtype: list of TagFilter
+        """
+        return self._TagFilters
+
+    @TagFilters.setter
+    def TagFilters(self, TagFilters):
+        self._TagFilters = TagFilters
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = Filter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        if params.get("TagFilters") is not None:
+            self._TagFilters = []
+            for item in params.get("TagFilters"):
+                obj = TagFilter()
+                obj._deserialize(item)
+                self._TagFilters.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribePerformanceEvaluationListResponse(AbstractModel):
+    r"""DescribePerformanceEvaluationList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>任务总数</p>
+        :type TotalCount: int
+        :param _PerformanceEvaluationList: <p>任务详情</p>
+        :type PerformanceEvaluationList: list of PerformanceEvaluation
+        :param _Statistics: <p>逻辑数据任务</p>
+        :type Statistics: :class:`tencentcloud.tione.v20211111.models.EvaluationTaskStatistics`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._PerformanceEvaluationList = None
+        self._Statistics = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>任务总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def PerformanceEvaluationList(self):
+        r"""<p>任务详情</p>
+        :rtype: list of PerformanceEvaluation
+        """
+        return self._PerformanceEvaluationList
+
+    @PerformanceEvaluationList.setter
+    def PerformanceEvaluationList(self, PerformanceEvaluationList):
+        self._PerformanceEvaluationList = PerformanceEvaluationList
+
+    @property
+    def Statistics(self):
+        r"""<p>逻辑数据任务</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationTaskStatistics`
+        """
+        return self._Statistics
+
+    @Statistics.setter
+    def Statistics(self, Statistics):
+        self._Statistics = Statistics
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("PerformanceEvaluationList") is not None:
+            self._PerformanceEvaluationList = []
+            for item in params.get("PerformanceEvaluationList"):
+                obj = PerformanceEvaluation()
+                obj._deserialize(item)
+                self._PerformanceEvaluationList.append(obj)
+        if params.get("Statistics") is not None:
+            self._Statistics = EvaluationTaskStatistics()
+            self._Statistics._deserialize(params.get("Statistics"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribePerformanceEvaluationMetricsRequest(AbstractModel):
+    r"""DescribePerformanceEvaluationMetrics请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TaskId: <p>任务ID</p>
+        :type TaskId: str
+        :param _SkipTimeSeriesMetrics: 为 true 时跳过时序数据，响应不返回 TimeSeriesMetrics
+        :type SkipTimeSeriesMetrics: bool
+        :param _FilterObservedMetrics: 为 true 时结合各配置的 ObservedMetrics 过滤，只返回被观察的指标； 某配置 ObservedMetrics 为空时该配置不过滤（返回全量）
+        :type FilterObservedMetrics: bool
+        """
+        self._TiProjectId = None
+        self._TaskId = None
+        self._SkipTimeSeriesMetrics = None
+        self._FilterObservedMetrics = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TaskId(self):
+        r"""<p>任务ID</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def SkipTimeSeriesMetrics(self):
+        r"""为 true 时跳过时序数据，响应不返回 TimeSeriesMetrics
+        :rtype: bool
+        """
+        return self._SkipTimeSeriesMetrics
+
+    @SkipTimeSeriesMetrics.setter
+    def SkipTimeSeriesMetrics(self, SkipTimeSeriesMetrics):
+        self._SkipTimeSeriesMetrics = SkipTimeSeriesMetrics
+
+    @property
+    def FilterObservedMetrics(self):
+        r"""为 true 时结合各配置的 ObservedMetrics 过滤，只返回被观察的指标； 某配置 ObservedMetrics 为空时该配置不过滤（返回全量）
+        :rtype: bool
+        """
+        return self._FilterObservedMetrics
+
+    @FilterObservedMetrics.setter
+    def FilterObservedMetrics(self, FilterObservedMetrics):
+        self._FilterObservedMetrics = FilterObservedMetrics
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TaskId = params.get("TaskId")
+        self._SkipTimeSeriesMetrics = params.get("SkipTimeSeriesMetrics")
+        self._FilterObservedMetrics = params.get("FilterObservedMetrics")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribePerformanceEvaluationMetricsResponse(AbstractModel):
+    r"""DescribePerformanceEvaluationMetrics返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ModelMetrics: <p>模型压测结果</p>
+        :type ModelMetrics: list of PerformanceModelMetrics
+        :param _ModelMetricConclusionConfigList: <p>模型压测结论</p>
+        :type ModelMetricConclusionConfigList: list of ModelMetricConclusionConfig
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ModelMetrics = None
+        self._ModelMetricConclusionConfigList = None
+        self._RequestId = None
+
+    @property
+    def ModelMetrics(self):
+        r"""<p>模型压测结果</p>
+        :rtype: list of PerformanceModelMetrics
+        """
+        return self._ModelMetrics
+
+    @ModelMetrics.setter
+    def ModelMetrics(self, ModelMetrics):
+        self._ModelMetrics = ModelMetrics
+
+    @property
+    def ModelMetricConclusionConfigList(self):
+        r"""<p>模型压测结论</p>
+        :rtype: list of ModelMetricConclusionConfig
+        """
+        return self._ModelMetricConclusionConfigList
+
+    @ModelMetricConclusionConfigList.setter
+    def ModelMetricConclusionConfigList(self, ModelMetricConclusionConfigList):
+        self._ModelMetricConclusionConfigList = ModelMetricConclusionConfigList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("ModelMetrics") is not None:
+            self._ModelMetrics = []
+            for item in params.get("ModelMetrics"):
+                obj = PerformanceModelMetrics()
+                obj._deserialize(item)
+                self._ModelMetrics.append(obj)
+        if params.get("ModelMetricConclusionConfigList") is not None:
+            self._ModelMetricConclusionConfigList = []
+            for item in params.get("ModelMetricConclusionConfigList"):
+                obj = ModelMetricConclusionConfig()
+                obj._deserialize(item)
+                self._ModelMetricConclusionConfigList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribePerformanceEvaluationOutputsRequest(AbstractModel):
+    r"""DescribePerformanceEvaluationOutputs请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TaskId: <p>任务id</p>
+        :type TaskId: str
+        """
+        self._TiProjectId = None
+        self._TaskId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TaskId(self):
+        r"""<p>任务id</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TaskId = params.get("TaskId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribePerformanceEvaluationOutputsResponse(AbstractModel):
+    r"""DescribePerformanceEvaluationOutputs返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EvaluationCosUrl: <p>下载链接</p>
+        :type EvaluationCosUrl: str
+        :param _Name: <p>评测名称</p>
+        :type Name: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._EvaluationCosUrl = None
+        self._Name = None
+        self._RequestId = None
+
+    @property
+    def EvaluationCosUrl(self):
+        r"""<p>下载链接</p>
+        :rtype: str
+        """
+        return self._EvaluationCosUrl
+
+    @EvaluationCosUrl.setter
+    def EvaluationCosUrl(self, EvaluationCosUrl):
+        self._EvaluationCosUrl = EvaluationCosUrl
+
+    @property
+    def Name(self):
+        r"""<p>评测名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._EvaluationCosUrl = params.get("EvaluationCosUrl")
+        self._Name = params.get("Name")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribePerformanceEvaluationRequest(AbstractModel):
+    r"""DescribePerformanceEvaluation请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TaskId: 执行记录 ID（execution id），指定要查看的 execution
+        :type TaskId: str
+        """
+        self._TiProjectId = None
+        self._TaskId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TaskId(self):
+        r"""执行记录 ID（execution id），指定要查看的 execution
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TaskId = params.get("TaskId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribePerformanceEvaluationResponse(AbstractModel):
+    r"""DescribePerformanceEvaluation返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _PerformanceEvaluation: 性能评测详情
+        :type PerformanceEvaluation: :class:`tencentcloud.tione.v20211111.models.PerformanceEvaluation`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._PerformanceEvaluation = None
+        self._RequestId = None
+
+    @property
+    def PerformanceEvaluation(self):
+        r"""性能评测详情
+        :rtype: :class:`tencentcloud.tione.v20211111.models.PerformanceEvaluation`
+        """
+        return self._PerformanceEvaluation
+
+    @PerformanceEvaluation.setter
+    def PerformanceEvaluation(self, PerformanceEvaluation):
+        self._PerformanceEvaluation = PerformanceEvaluation
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("PerformanceEvaluation") is not None:
+            self._PerformanceEvaluation = PerformanceEvaluation()
+            self._PerformanceEvaluation._deserialize(params.get("PerformanceEvaluation"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribePerformanceEvaluationReuseCandidatesRequest(AbstractModel):
+    r"""DescribePerformanceEvaluationReuseCandidates请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _Filters: Filter.Name: - Status - ConfigName 压测配置名称（PerformanceEvaluationConfig.Name） - ModelName 复用候选按 execution × model × config 维度匹配，且按逻辑任务聚合统计 TotalTaskCount
+        :type Filters: list of Filter
+        :param _TagFilters: 标签过滤条件
+        :type TagFilters: list of TagFilter
+        :param _Offset: 分页偏移量
+        :type Offset: int
+        :param _Limit: 分页大小
+        :type Limit: int
+        """
+        self._TiProjectId = None
+        self._Filters = None
+        self._TagFilters = None
+        self._Offset = None
+        self._Limit = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def Filters(self):
+        r"""Filter.Name: - Status - ConfigName 压测配置名称（PerformanceEvaluationConfig.Name） - ModelName 复用候选按 execution × model × config 维度匹配，且按逻辑任务聚合统计 TotalTaskCount
+        :rtype: list of Filter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def TagFilters(self):
+        r"""标签过滤条件
+        :rtype: list of TagFilter
+        """
+        return self._TagFilters
+
+    @TagFilters.setter
+    def TagFilters(self, TagFilters):
+        self._TagFilters = TagFilters
+
+    @property
+    def Offset(self):
+        r"""分页偏移量
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""分页大小
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = Filter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        if params.get("TagFilters") is not None:
+            self._TagFilters = []
+            for item in params.get("TagFilters"):
+                obj = TagFilter()
+                obj._deserialize(item)
+                self._TagFilters.append(obj)
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribePerformanceEvaluationReuseCandidatesResponse(AbstractModel):
+    r"""DescribePerformanceEvaluationReuseCandidates返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalTaskCount: 命中的逻辑任务总数（MainTaskId 去重后）
+        :type TotalTaskCount: int
+        :param _CountsByDataset: 按压测配置名称聚合的逻辑任务数量（字段名沿用通用结构）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CountsByDataset: list of EvaluationCountByDataset
+        :param _Candidates: 当前页的 execution 候选，供用户选择具体 execution 复用
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Candidates: list of PerformanceEvaluationReuseCandidate
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalTaskCount = None
+        self._CountsByDataset = None
+        self._Candidates = None
+        self._RequestId = None
+
+    @property
+    def TotalTaskCount(self):
+        r"""命中的逻辑任务总数（MainTaskId 去重后）
+        :rtype: int
+        """
+        return self._TotalTaskCount
+
+    @TotalTaskCount.setter
+    def TotalTaskCount(self, TotalTaskCount):
+        self._TotalTaskCount = TotalTaskCount
+
+    @property
+    def CountsByDataset(self):
+        r"""按压测配置名称聚合的逻辑任务数量（字段名沿用通用结构）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of EvaluationCountByDataset
+        """
+        return self._CountsByDataset
+
+    @CountsByDataset.setter
+    def CountsByDataset(self, CountsByDataset):
+        self._CountsByDataset = CountsByDataset
+
+    @property
+    def Candidates(self):
+        r"""当前页的 execution 候选，供用户选择具体 execution 复用
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of PerformanceEvaluationReuseCandidate
+        """
+        return self._Candidates
+
+    @Candidates.setter
+    def Candidates(self, Candidates):
+        self._Candidates = Candidates
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalTaskCount = params.get("TotalTaskCount")
+        if params.get("CountsByDataset") is not None:
+            self._CountsByDataset = []
+            for item in params.get("CountsByDataset"):
+                obj = EvaluationCountByDataset()
+                obj._deserialize(item)
+                self._CountsByDataset.append(obj)
+        if params.get("Candidates") is not None:
+            self._Candidates = []
+            for item in params.get("Candidates"):
+                obj = PerformanceEvaluationReuseCandidate()
+                obj._deserialize(item)
+                self._Candidates.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
 class DescribePlatformImagesRequest(AbstractModel):
     r"""DescribePlatformImages请求参数结构体
 
@@ -14310,6 +29598,243 @@ class DescribeRolesResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeScoringDetailRequest(AbstractModel):
+    r"""DescribeScoringDetail请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TaskId: 任务id
+        :type TaskId: str
+        :param _Filters: 过滤
+        :type Filters: list of EvalFilter
+        :param _Index: 不包含筛选条件的绝对序号——这是总体的第几条: 从1开始
+        :type Index: int
+        :param _Direction: 基于Index和Filters的上一条、下一条
+        :type Direction: str
+        """
+        self._TiProjectId = None
+        self._TaskId = None
+        self._Filters = None
+        self._Index = None
+        self._Direction = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TaskId(self):
+        r"""任务id
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def Filters(self):
+        r"""过滤
+        :rtype: list of EvalFilter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Index(self):
+        r"""不包含筛选条件的绝对序号——这是总体的第几条: 从1开始
+        :rtype: int
+        """
+        return self._Index
+
+    @Index.setter
+    def Index(self, Index):
+        self._Index = Index
+
+    @property
+    def Direction(self):
+        r"""基于Index和Filters的上一条、下一条
+        :rtype: str
+        """
+        return self._Direction
+
+    @Direction.setter
+    def Direction(self, Direction):
+        self._Direction = Direction
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TaskId = params.get("TaskId")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = EvalFilter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Index = params.get("Index")
+        self._Direction = params.get("Direction")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeScoringDetailResponse(AbstractModel):
+    r"""DescribeScoringDetail返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: TaskId
+        :type TaskId: str
+        :param _Filters: 用户请求时的过滤器
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Filters: list of EvalFilter
+        :param _DatasetProgress:  此刻各数据集的打分情况
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DatasetProgress: list of DatasetProgress
+        :param _Index: 返回的是第几条
+        :type Index: int
+        :param _ScoreInfo: prompt、response和打分
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ScoreInfo: :class:`tencentcloud.tione.v20211111.models.ScoreInfo`
+        :param _Tip: Tip 提示
+        :type Tip: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TaskId = None
+        self._Filters = None
+        self._DatasetProgress = None
+        self._Index = None
+        self._ScoreInfo = None
+        self._Tip = None
+        self._RequestId = None
+
+    @property
+    def TaskId(self):
+        r"""TaskId
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def Filters(self):
+        r"""用户请求时的过滤器
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of EvalFilter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def DatasetProgress(self):
+        r""" 此刻各数据集的打分情况
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of DatasetProgress
+        """
+        return self._DatasetProgress
+
+    @DatasetProgress.setter
+    def DatasetProgress(self, DatasetProgress):
+        self._DatasetProgress = DatasetProgress
+
+    @property
+    def Index(self):
+        r"""返回的是第几条
+        :rtype: int
+        """
+        return self._Index
+
+    @Index.setter
+    def Index(self, Index):
+        self._Index = Index
+
+    @property
+    def ScoreInfo(self):
+        r"""prompt、response和打分
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ScoreInfo`
+        """
+        return self._ScoreInfo
+
+    @ScoreInfo.setter
+    def ScoreInfo(self, ScoreInfo):
+        self._ScoreInfo = ScoreInfo
+
+    @property
+    def Tip(self):
+        r"""Tip 提示
+        :rtype: str
+        """
+        return self._Tip
+
+    @Tip.setter
+    def Tip(self, Tip):
+        self._Tip = Tip
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = EvalFilter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        if params.get("DatasetProgress") is not None:
+            self._DatasetProgress = []
+            for item in params.get("DatasetProgress"):
+                obj = DatasetProgress()
+                obj._deserialize(item)
+                self._DatasetProgress.append(obj)
+        self._Index = params.get("Index")
+        if params.get("ScoreInfo") is not None:
+            self._ScoreInfo = ScoreInfo()
+            self._ScoreInfo._deserialize(params.get("ScoreInfo"))
+        self._Tip = params.get("Tip")
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeSubAccountLinuxUserInfosRequest(AbstractModel):
     r"""DescribeSubAccountLinuxUserInfos请求参数结构体
 
@@ -14456,6 +29981,997 @@ class DescribeSubAccountLinuxUserInfosResponse(AbstractModel):
                 obj._deserialize(item)
                 self._SubAccountList.append(obj)
         self._TotalCount = params.get("TotalCount")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeSubjectiveEvaluationOutputsRequest(AbstractModel):
+    r"""DescribeSubjectiveEvaluationOutputs请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TaskId: 任务id
+        :type TaskId: str
+        """
+        self._TiProjectId = None
+        self._TaskId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TaskId(self):
+        r"""任务id
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TaskId = params.get("TaskId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeSubjectiveEvaluationOutputsResponse(AbstractModel):
+    r"""DescribeSubjectiveEvaluationOutputs返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EvaluationCosUrl: 下载链接
+        :type EvaluationCosUrl: str
+        :param _Name: 评测名称
+        :type Name: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._EvaluationCosUrl = None
+        self._Name = None
+        self._RequestId = None
+
+    @property
+    def EvaluationCosUrl(self):
+        r"""下载链接
+        :rtype: str
+        """
+        return self._EvaluationCosUrl
+
+    @EvaluationCosUrl.setter
+    def EvaluationCosUrl(self, EvaluationCosUrl):
+        self._EvaluationCosUrl = EvaluationCosUrl
+
+    @property
+    def Name(self):
+        r"""评测名称
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._EvaluationCosUrl = params.get("EvaluationCosUrl")
+        self._Name = params.get("Name")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeSubjectiveEvaluationProgressRequest(AbstractModel):
+    r"""DescribeSubjectiveEvaluationProgress请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TaskId: 任务id
+        :type TaskId: str
+        """
+        self._TiProjectId = None
+        self._TaskId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TaskId(self):
+        r"""任务id
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TaskId = params.get("TaskId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeSubjectiveEvaluationProgressResponse(AbstractModel):
+    r"""DescribeSubjectiveEvaluationProgress返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Progress: 评测进度
+        :type Progress: float
+        :param _Events: 评测详细进度
+        :type Events: list of SubjectiveEvaluationEvent
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Progress = None
+        self._Events = None
+        self._RequestId = None
+
+    @property
+    def Progress(self):
+        r"""评测进度
+        :rtype: float
+        """
+        return self._Progress
+
+    @Progress.setter
+    def Progress(self, Progress):
+        self._Progress = Progress
+
+    @property
+    def Events(self):
+        r"""评测详细进度
+        :rtype: list of SubjectiveEvaluationEvent
+        """
+        return self._Events
+
+    @Events.setter
+    def Events(self, Events):
+        self._Events = Events
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Progress = params.get("Progress")
+        if params.get("Events") is not None:
+            self._Events = []
+            for item in params.get("Events"):
+                obj = SubjectiveEvaluationEvent()
+                obj._deserialize(item)
+                self._Events.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeSubjectiveEvaluationRequest(AbstractModel):
+    r"""DescribeSubjectiveEvaluation请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TaskId: 任务id
+        :type TaskId: str
+        """
+        self._TiProjectId = None
+        self._TaskId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TaskId(self):
+        r"""任务id
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TaskId = params.get("TaskId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeSubjectiveEvaluationResponse(AbstractModel):
+    r"""DescribeSubjectiveEvaluation返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ModelProgress: 模型与标注、得分
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ModelProgress: list of ModelProgress
+        :param _DatasetAndResults: 评测集及其对应推理结果信息
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DatasetAndResults: list of DatasetWithResults
+        :param _Name: 评测名称
+        :type Name: str
+        :param _Status: 评测状态
+        :type Status: str
+        :param _LogParams: 日志查询参数
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LogParams: list of LogParam
+        :param _Tags: 标签
+        :type Tags: list of Tag
+        :param _Description: 描述
+        :type Description: str
+        :param _ChargeType: 计费
+        :type ChargeType: str
+        :param _ResourceGroupId: 资源
+        :type ResourceGroupId: str
+        :param _Resources: 预付费资源
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Resources: :class:`tencentcloud.tione.v20211111.models.ResourceInfo`
+        :param _InstanceType: 资源类型
+        :type InstanceType: str
+        :param _ResourceGroupName: 资源组名称
+        :type ResourceGroupName: str
+        :param _DeployType: 部署类型
+        :type DeployType: str
+        :param _InstancePerReplicas: 单副本下的实例数，仅在部署类型为DIST时生效，默认1
+        :type InstancePerReplicas: int
+        :param _Uin: Uin
+        :type Uin: str
+        :param _SubUin: SubUin
+        :type SubUin: str
+        :param _SubUinName: SubUinName
+        :type SubUinName: str
+        :param _Region: Region
+        :type Region: str
+        :param _Models: 模型
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Models: list of EvalModel
+        :param _Datasets: 评测集
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Datasets: list of SimpleCFSConfig
+        :param _ResourceGroupSWType: 纳管类型信息
+        :type ResourceGroupSWType: str
+        :param _CreateTime: 创建时间，RFC3339
+        :type CreateTime: str
+        :param _InstanceTypeAlias: 后付费资源信息
+        :type InstanceTypeAlias: str
+        :param _Output: 评测输出配置
+        :type Output: :class:`tencentcloud.tione.v20211111.models.EvaluationOutput`
+        :param _MainTaskId: 逻辑任务 ID；CAM / 标签资源 ID，规则与 TaskId 一致
+        :type MainTaskId: str
+        :param _ExecutionSeq: 当前 execution 序号
+        :type ExecutionSeq: int
+        :param _EndTime: 当前 execution 进入终态的时间，RFC3339
+        :type EndTime: str
+        :param _IsLatest: 当前 execution 是否为最新
+        :type IsLatest: bool
+        :param _ExecutionRecords: 同逻辑任务下全部 execution，按 ExecutionSeq 降序（最新在前），供详情页切换
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ExecutionRecords: list of ExecutionRecord
+        :param _ResourceSupplyAttribute: <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+        :type ResourceSupplyAttribute: :class:`tencentcloud.tione.v20211111.models.ResourceSupplyAttribute`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ModelProgress = None
+        self._DatasetAndResults = None
+        self._Name = None
+        self._Status = None
+        self._LogParams = None
+        self._Tags = None
+        self._Description = None
+        self._ChargeType = None
+        self._ResourceGroupId = None
+        self._Resources = None
+        self._InstanceType = None
+        self._ResourceGroupName = None
+        self._DeployType = None
+        self._InstancePerReplicas = None
+        self._Uin = None
+        self._SubUin = None
+        self._SubUinName = None
+        self._Region = None
+        self._Models = None
+        self._Datasets = None
+        self._ResourceGroupSWType = None
+        self._CreateTime = None
+        self._InstanceTypeAlias = None
+        self._Output = None
+        self._MainTaskId = None
+        self._ExecutionSeq = None
+        self._EndTime = None
+        self._IsLatest = None
+        self._ExecutionRecords = None
+        self._ResourceSupplyAttribute = None
+        self._RequestId = None
+
+    @property
+    def ModelProgress(self):
+        r"""模型与标注、得分
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ModelProgress
+        """
+        return self._ModelProgress
+
+    @ModelProgress.setter
+    def ModelProgress(self, ModelProgress):
+        self._ModelProgress = ModelProgress
+
+    @property
+    def DatasetAndResults(self):
+        r"""评测集及其对应推理结果信息
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of DatasetWithResults
+        """
+        return self._DatasetAndResults
+
+    @DatasetAndResults.setter
+    def DatasetAndResults(self, DatasetAndResults):
+        self._DatasetAndResults = DatasetAndResults
+
+    @property
+    def Name(self):
+        r"""评测名称
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Status(self):
+        r"""评测状态
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def LogParams(self):
+        r"""日志查询参数
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of LogParam
+        """
+        return self._LogParams
+
+    @LogParams.setter
+    def LogParams(self, LogParams):
+        self._LogParams = LogParams
+
+    @property
+    def Tags(self):
+        r"""标签
+        :rtype: list of Tag
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+    @property
+    def Description(self):
+        r"""描述
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def ChargeType(self):
+        r"""计费
+        :rtype: str
+        """
+        return self._ChargeType
+
+    @ChargeType.setter
+    def ChargeType(self, ChargeType):
+        self._ChargeType = ChargeType
+
+    @property
+    def ResourceGroupId(self):
+        r"""资源
+        :rtype: str
+        """
+        return self._ResourceGroupId
+
+    @ResourceGroupId.setter
+    def ResourceGroupId(self, ResourceGroupId):
+        self._ResourceGroupId = ResourceGroupId
+
+    @property
+    def Resources(self):
+        r"""预付费资源
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ResourceInfo`
+        """
+        return self._Resources
+
+    @Resources.setter
+    def Resources(self, Resources):
+        self._Resources = Resources
+
+    @property
+    def InstanceType(self):
+        r"""资源类型
+        :rtype: str
+        """
+        return self._InstanceType
+
+    @InstanceType.setter
+    def InstanceType(self, InstanceType):
+        self._InstanceType = InstanceType
+
+    @property
+    def ResourceGroupName(self):
+        r"""资源组名称
+        :rtype: str
+        """
+        return self._ResourceGroupName
+
+    @ResourceGroupName.setter
+    def ResourceGroupName(self, ResourceGroupName):
+        self._ResourceGroupName = ResourceGroupName
+
+    @property
+    def DeployType(self):
+        r"""部署类型
+        :rtype: str
+        """
+        return self._DeployType
+
+    @DeployType.setter
+    def DeployType(self, DeployType):
+        self._DeployType = DeployType
+
+    @property
+    def InstancePerReplicas(self):
+        r"""单副本下的实例数，仅在部署类型为DIST时生效，默认1
+        :rtype: int
+        """
+        return self._InstancePerReplicas
+
+    @InstancePerReplicas.setter
+    def InstancePerReplicas(self, InstancePerReplicas):
+        self._InstancePerReplicas = InstancePerReplicas
+
+    @property
+    def Uin(self):
+        r"""Uin
+        :rtype: str
+        """
+        return self._Uin
+
+    @Uin.setter
+    def Uin(self, Uin):
+        self._Uin = Uin
+
+    @property
+    def SubUin(self):
+        r"""SubUin
+        :rtype: str
+        """
+        return self._SubUin
+
+    @SubUin.setter
+    def SubUin(self, SubUin):
+        self._SubUin = SubUin
+
+    @property
+    def SubUinName(self):
+        r"""SubUinName
+        :rtype: str
+        """
+        return self._SubUinName
+
+    @SubUinName.setter
+    def SubUinName(self, SubUinName):
+        self._SubUinName = SubUinName
+
+    @property
+    def Region(self):
+        r"""Region
+        :rtype: str
+        """
+        return self._Region
+
+    @Region.setter
+    def Region(self, Region):
+        self._Region = Region
+
+    @property
+    def Models(self):
+        r"""模型
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of EvalModel
+        """
+        return self._Models
+
+    @Models.setter
+    def Models(self, Models):
+        self._Models = Models
+
+    @property
+    def Datasets(self):
+        r"""评测集
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of SimpleCFSConfig
+        """
+        return self._Datasets
+
+    @Datasets.setter
+    def Datasets(self, Datasets):
+        self._Datasets = Datasets
+
+    @property
+    def ResourceGroupSWType(self):
+        r"""纳管类型信息
+        :rtype: str
+        """
+        return self._ResourceGroupSWType
+
+    @ResourceGroupSWType.setter
+    def ResourceGroupSWType(self, ResourceGroupSWType):
+        self._ResourceGroupSWType = ResourceGroupSWType
+
+    @property
+    def CreateTime(self):
+        r"""创建时间，RFC3339
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def InstanceTypeAlias(self):
+        r"""后付费资源信息
+        :rtype: str
+        """
+        return self._InstanceTypeAlias
+
+    @InstanceTypeAlias.setter
+    def InstanceTypeAlias(self, InstanceTypeAlias):
+        self._InstanceTypeAlias = InstanceTypeAlias
+
+    @property
+    def Output(self):
+        r"""评测输出配置
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationOutput`
+        """
+        return self._Output
+
+    @Output.setter
+    def Output(self, Output):
+        self._Output = Output
+
+    @property
+    def MainTaskId(self):
+        r"""逻辑任务 ID；CAM / 标签资源 ID，规则与 TaskId 一致
+        :rtype: str
+        """
+        return self._MainTaskId
+
+    @MainTaskId.setter
+    def MainTaskId(self, MainTaskId):
+        self._MainTaskId = MainTaskId
+
+    @property
+    def ExecutionSeq(self):
+        r"""当前 execution 序号
+        :rtype: int
+        """
+        return self._ExecutionSeq
+
+    @ExecutionSeq.setter
+    def ExecutionSeq(self, ExecutionSeq):
+        self._ExecutionSeq = ExecutionSeq
+
+    @property
+    def EndTime(self):
+        r"""当前 execution 进入终态的时间，RFC3339
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def IsLatest(self):
+        r"""当前 execution 是否为最新
+        :rtype: bool
+        """
+        return self._IsLatest
+
+    @IsLatest.setter
+    def IsLatest(self, IsLatest):
+        self._IsLatest = IsLatest
+
+    @property
+    def ExecutionRecords(self):
+        r"""同逻辑任务下全部 execution，按 ExecutionSeq 降序（最新在前），供详情页切换
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ExecutionRecord
+        """
+        return self._ExecutionRecords
+
+    @ExecutionRecords.setter
+    def ExecutionRecords(self, ExecutionRecords):
+        self._ExecutionRecords = ExecutionRecords
+
+    @property
+    def ResourceSupplyAttribute(self):
+        r"""<p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ResourceSupplyAttribute`
+        """
+        return self._ResourceSupplyAttribute
+
+    @ResourceSupplyAttribute.setter
+    def ResourceSupplyAttribute(self, ResourceSupplyAttribute):
+        self._ResourceSupplyAttribute = ResourceSupplyAttribute
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("ModelProgress") is not None:
+            self._ModelProgress = []
+            for item in params.get("ModelProgress"):
+                obj = ModelProgress()
+                obj._deserialize(item)
+                self._ModelProgress.append(obj)
+        if params.get("DatasetAndResults") is not None:
+            self._DatasetAndResults = []
+            for item in params.get("DatasetAndResults"):
+                obj = DatasetWithResults()
+                obj._deserialize(item)
+                self._DatasetAndResults.append(obj)
+        self._Name = params.get("Name")
+        self._Status = params.get("Status")
+        if params.get("LogParams") is not None:
+            self._LogParams = []
+            for item in params.get("LogParams"):
+                obj = LogParam()
+                obj._deserialize(item)
+                self._LogParams.append(obj)
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = Tag()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        self._Description = params.get("Description")
+        self._ChargeType = params.get("ChargeType")
+        self._ResourceGroupId = params.get("ResourceGroupId")
+        if params.get("Resources") is not None:
+            self._Resources = ResourceInfo()
+            self._Resources._deserialize(params.get("Resources"))
+        self._InstanceType = params.get("InstanceType")
+        self._ResourceGroupName = params.get("ResourceGroupName")
+        self._DeployType = params.get("DeployType")
+        self._InstancePerReplicas = params.get("InstancePerReplicas")
+        self._Uin = params.get("Uin")
+        self._SubUin = params.get("SubUin")
+        self._SubUinName = params.get("SubUinName")
+        self._Region = params.get("Region")
+        if params.get("Models") is not None:
+            self._Models = []
+            for item in params.get("Models"):
+                obj = EvalModel()
+                obj._deserialize(item)
+                self._Models.append(obj)
+        if params.get("Datasets") is not None:
+            self._Datasets = []
+            for item in params.get("Datasets"):
+                obj = SimpleCFSConfig()
+                obj._deserialize(item)
+                self._Datasets.append(obj)
+        self._ResourceGroupSWType = params.get("ResourceGroupSWType")
+        self._CreateTime = params.get("CreateTime")
+        self._InstanceTypeAlias = params.get("InstanceTypeAlias")
+        if params.get("Output") is not None:
+            self._Output = EvaluationOutput()
+            self._Output._deserialize(params.get("Output"))
+        self._MainTaskId = params.get("MainTaskId")
+        self._ExecutionSeq = params.get("ExecutionSeq")
+        self._EndTime = params.get("EndTime")
+        self._IsLatest = params.get("IsLatest")
+        if params.get("ExecutionRecords") is not None:
+            self._ExecutionRecords = []
+            for item in params.get("ExecutionRecords"):
+                obj = ExecutionRecord()
+                obj._deserialize(item)
+                self._ExecutionRecords.append(obj)
+        if params.get("ResourceSupplyAttribute") is not None:
+            self._ResourceSupplyAttribute = ResourceSupplyAttribute()
+            self._ResourceSupplyAttribute._deserialize(params.get("ResourceSupplyAttribute"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeSubjectiveEvaluationsRequest(AbstractModel):
+    r"""DescribeSubjectiveEvaluations请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _Filters: 过滤
+        :type Filters: list of Filter
+        :param _Offset: Offset
+        :type Offset: int
+        :param _Limit: Limit
+        :type Limit: int
+        :param _TagFilters: 标签过滤
+        :type TagFilters: list of TagFilter
+        :param _DetailLevel: 列表返回粒度 todo(wenxinglai): 后端目前仅校验 DetailLevel；RECORD_BRIEF / RECORD_DETAIL 的差异化返回暂未实现 空字符串或 `NONE`：仅返回每个逻辑任务的 latest execution（默认） `RECORD_BRIEF`：同时返回 ExecutionRecords `RECORD_DETAIL`：同时返回评测详情（TODO：暂未实现，预留枚举值）
+        :type DetailLevel: str
+        """
+        self._TiProjectId = None
+        self._Filters = None
+        self._Offset = None
+        self._Limit = None
+        self._TagFilters = None
+        self._DetailLevel = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def Filters(self):
+        r"""过滤
+        :rtype: list of Filter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Offset(self):
+        r"""Offset
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""Limit
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def TagFilters(self):
+        r"""标签过滤
+        :rtype: list of TagFilter
+        """
+        return self._TagFilters
+
+    @TagFilters.setter
+    def TagFilters(self, TagFilters):
+        self._TagFilters = TagFilters
+
+    @property
+    def DetailLevel(self):
+        r"""列表返回粒度 todo(wenxinglai): 后端目前仅校验 DetailLevel；RECORD_BRIEF / RECORD_DETAIL 的差异化返回暂未实现 空字符串或 `NONE`：仅返回每个逻辑任务的 latest execution（默认） `RECORD_BRIEF`：同时返回 ExecutionRecords `RECORD_DETAIL`：同时返回评测详情（TODO：暂未实现，预留枚举值）
+        :rtype: str
+        """
+        return self._DetailLevel
+
+    @DetailLevel.setter
+    def DetailLevel(self, DetailLevel):
+        self._DetailLevel = DetailLevel
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = Filter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        if params.get("TagFilters") is not None:
+            self._TagFilters = []
+            for item in params.get("TagFilters"):
+                obj = TagFilter()
+                obj._deserialize(item)
+                self._TagFilters.append(obj)
+        self._DetailLevel = params.get("DetailLevel")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeSubjectiveEvaluationsResponse(AbstractModel):
+    r"""DescribeSubjectiveEvaluations返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: 总数
+        :type TotalCount: int
+        :param _Evaluations: 评测列表
+        :type Evaluations: list of SubjectiveEvaluation
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._Evaluations = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""总数
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def Evaluations(self):
+        r"""评测列表
+        :rtype: list of SubjectiveEvaluation
+        """
+        return self._Evaluations
+
+    @Evaluations.setter
+    def Evaluations(self, Evaluations):
+        self._Evaluations = Evaluations
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("Evaluations") is not None:
+            self._Evaluations = []
+            for item in params.get("Evaluations"):
+                obj = SubjectiveEvaluation()
+                obj._deserialize(item)
+                self._Evaluations.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -15225,6 +31741,391 @@ class DescribeTrainingTasksResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeUploadedAggregatedMetricsConfigRequest(AbstractModel):
+    r"""DescribeUploadedAggregatedMetricsConfig请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        """
+        self._TiProjectId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeUploadedAggregatedMetricsConfigResponse(AbstractModel):
+    r"""DescribeUploadedAggregatedMetricsConfig返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AggregatedMetricConfigs: 聚合指标配置情况
+        :type AggregatedMetricConfigs: list of AggregatedMetricConfig
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._AggregatedMetricConfigs = None
+        self._RequestId = None
+
+    @property
+    def AggregatedMetricConfigs(self):
+        r"""聚合指标配置情况
+        :rtype: list of AggregatedMetricConfig
+        """
+        return self._AggregatedMetricConfigs
+
+    @AggregatedMetricConfigs.setter
+    def AggregatedMetricConfigs(self, AggregatedMetricConfigs):
+        self._AggregatedMetricConfigs = AggregatedMetricConfigs
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("AggregatedMetricConfigs") is not None:
+            self._AggregatedMetricConfigs = []
+            for item in params.get("AggregatedMetricConfigs"):
+                obj = AggregatedMetricConfig()
+                obj._deserialize(item)
+                self._AggregatedMetricConfigs.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeUploadedAggregatedMetricsFilesRequest(AbstractModel):
+    r"""DescribeUploadedAggregatedMetricsFiles请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        """
+        self._TiProjectId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeUploadedAggregatedMetricsFilesResponse(AbstractModel):
+    r"""DescribeUploadedAggregatedMetricsFiles返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _JudgeConfig: 打分配置文件
+        :type JudgeConfig: :class:`tencentcloud.tione.v20211111.models.EvaluationFile`
+        :param _Related: 其他文件
+        :type Related: list of EvaluationFile
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._JudgeConfig = None
+        self._Related = None
+        self._RequestId = None
+
+    @property
+    def JudgeConfig(self):
+        r"""打分配置文件
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationFile`
+        """
+        return self._JudgeConfig
+
+    @JudgeConfig.setter
+    def JudgeConfig(self, JudgeConfig):
+        self._JudgeConfig = JudgeConfig
+
+    @property
+    def Related(self):
+        r"""其他文件
+        :rtype: list of EvaluationFile
+        """
+        return self._Related
+
+    @Related.setter
+    def Related(self, Related):
+        self._Related = Related
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("JudgeConfig") is not None:
+            self._JudgeConfig = EvaluationFile()
+            self._JudgeConfig._deserialize(params.get("JudgeConfig"))
+        if params.get("Related") is not None:
+            self._Related = []
+            for item in params.get("Related"):
+                obj = EvaluationFile()
+                obj._deserialize(item)
+                self._Related.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeUploadedDatasetMetricsConfigRequest(AbstractModel):
+    r"""DescribeUploadedDatasetMetricsConfig请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _DatasetNames: 用户已选择的数据集名称
+        :type DatasetNames: list of str
+        """
+        self._TiProjectId = None
+        self._DatasetNames = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def DatasetNames(self):
+        r"""用户已选择的数据集名称
+        :rtype: list of str
+        """
+        return self._DatasetNames
+
+    @DatasetNames.setter
+    def DatasetNames(self, DatasetNames):
+        self._DatasetNames = DatasetNames
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._DatasetNames = params.get("DatasetNames")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeUploadedDatasetMetricsConfigResponse(AbstractModel):
+    r"""DescribeUploadedDatasetMetricsConfig返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatasetMetricsIds: 指标配置情况
+        :type DatasetMetricsIds: list of DatasetNameWithDatasetMetricsId
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._DatasetMetricsIds = None
+        self._RequestId = None
+
+    @property
+    def DatasetMetricsIds(self):
+        r"""指标配置情况
+        :rtype: list of DatasetNameWithDatasetMetricsId
+        """
+        return self._DatasetMetricsIds
+
+    @DatasetMetricsIds.setter
+    def DatasetMetricsIds(self, DatasetMetricsIds):
+        self._DatasetMetricsIds = DatasetMetricsIds
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("DatasetMetricsIds") is not None:
+            self._DatasetMetricsIds = []
+            for item in params.get("DatasetMetricsIds"):
+                obj = DatasetNameWithDatasetMetricsId()
+                obj._deserialize(item)
+                self._DatasetMetricsIds.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeUploadedDatasetMetricsFilesRequest(AbstractModel):
+    r"""DescribeUploadedDatasetMetricsFiles请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        """
+        self._TiProjectId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeUploadedDatasetMetricsFilesResponse(AbstractModel):
+    r"""DescribeUploadedDatasetMetricsFiles返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _JudgeConfig: 打分配置文件
+        :type JudgeConfig: :class:`tencentcloud.tione.v20211111.models.EvaluationFile`
+        :param _Related: 其他文件
+        :type Related: list of EvaluationFile
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._JudgeConfig = None
+        self._Related = None
+        self._RequestId = None
+
+    @property
+    def JudgeConfig(self):
+        r"""打分配置文件
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationFile`
+        """
+        return self._JudgeConfig
+
+    @JudgeConfig.setter
+    def JudgeConfig(self, JudgeConfig):
+        self._JudgeConfig = JudgeConfig
+
+    @property
+    def Related(self):
+        r"""其他文件
+        :rtype: list of EvaluationFile
+        """
+        return self._Related
+
+    @Related.setter
+    def Related(self, Related):
+        self._Related = Related
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("JudgeConfig") is not None:
+            self._JudgeConfig = EvaluationFile()
+            self._JudgeConfig._deserialize(params.get("JudgeConfig"))
+        if params.get("Related") is not None:
+            self._Related = []
+            for item in params.get("Related"):
+                obj = EvaluationFile()
+                obj._deserialize(item)
+                self._Related.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeWorkspaceMembersRequest(AbstractModel):
     r"""DescribeWorkspaceMembers请求参数结构体
 
@@ -15956,6 +32857,57 @@ class DescribeWorkspacesResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DetailedMetric(AbstractModel):
+    r"""聚合指标所包含的数据集及其对应的评测指标
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatasetName: 数据集名称
+        :type DatasetName: str
+        :param _MetricNames: 评测指标名称
+        :type MetricNames: list of str
+        """
+        self._DatasetName = None
+        self._MetricNames = None
+
+    @property
+    def DatasetName(self):
+        r"""数据集名称
+        :rtype: str
+        """
+        return self._DatasetName
+
+    @DatasetName.setter
+    def DatasetName(self, DatasetName):
+        self._DatasetName = DatasetName
+
+    @property
+    def MetricNames(self):
+        r"""评测指标名称
+        :rtype: list of str
+        """
+        return self._MetricNames
+
+    @MetricNames.setter
+    def MetricNames(self, MetricNames):
+        self._MetricNames = MetricNames
+
+
+    def _deserialize(self, params):
+        self._DatasetName = params.get("DatasetName")
+        self._MetricNames = params.get("MetricNames")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class DeviceImageInfo(AbstractModel):
     r"""设备对应的镜像信息
 
@@ -16287,6 +33239,3372 @@ class EnvVar(AbstractModel):
         
 
 
+class EvalFilter(AbstractModel):
+    r"""EvalFilter
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: 过滤字段名称	
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Name: str
+        :param _Values: 过滤字段取值	
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Values: list of str
+        :param _Negative: 是否开启反向查询
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Negative: bool
+        :param _Fuzzy: 是否开启模糊匹配	
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Fuzzy: bool
+        """
+        self._Name = None
+        self._Values = None
+        self._Negative = None
+        self._Fuzzy = None
+
+    @property
+    def Name(self):
+        r"""过滤字段名称	
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Values(self):
+        r"""过滤字段取值	
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._Values
+
+    @Values.setter
+    def Values(self, Values):
+        self._Values = Values
+
+    @property
+    def Negative(self):
+        r"""是否开启反向查询
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._Negative
+
+    @Negative.setter
+    def Negative(self, Negative):
+        self._Negative = Negative
+
+    @property
+    def Fuzzy(self):
+        r"""是否开启模糊匹配	
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._Fuzzy
+
+    @Fuzzy.setter
+    def Fuzzy(self, Fuzzy):
+        self._Fuzzy = Fuzzy
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Values = params.get("Values")
+        self._Negative = params.get("Negative")
+        self._Fuzzy = params.get("Fuzzy")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EvalModel(AbstractModel):
+    r"""EvalModel
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ModelCFSConfig: <p>模型通过CFS路径指定</p>
+        :type ModelCFSConfig: :class:`tencentcloud.tione.v20211111.models.SimpleCFSConfig`
+        :param _PublicAlgo: <p>内置大模型</p>
+        :type PublicAlgo: :class:`tencentcloud.tione.v20211111.models.PublicAlgo`
+        :param _InferParam: <p>推理超参</p>
+        :type InferParam: str
+        :param _ModelServiceCommand: <p>推理服务启动参数</p>
+        :type ModelServiceCommand: str
+        :param _ModelServiceEnvs: <p>推理服务环境变量</p>
+        :type ModelServiceEnvs: list of EvaluationModelServiceEnv
+        :param _EvaluationFrameworkEnvs: <p>评测脚本环境变量</p>
+        :type EvaluationFrameworkEnvs: list of EvaluationFrameworkEnv
+        :param _SystemPrompt: <p>评测 system prompt</p>
+        :type SystemPrompt: str
+        :param _Name: <p>模型名称（如果有）</p>
+        :type Name: str
+        :param _ModelServiceAPIInfo: <p>模型服务调用信息</p>
+        :type ModelServiceAPIInfo: :class:`tencentcloud.tione.v20211111.models.ModelServiceAPIInfo`
+        :param _ThirdPartyAPIInfo: <p>第三方API调用信息</p>
+        :type ThirdPartyAPIInfo: :class:`tencentcloud.tione.v20211111.models.ThirdPartyAPIInfo`
+        :param _PublicDataSource: <p>数据源</p>
+        :type PublicDataSource: :class:`tencentcloud.tione.v20211111.models.PublicDataSourceFS`
+        :param _GooseFSx: <p>GooseFSx文件系统配置</p>
+        :type GooseFSx: :class:`tencentcloud.tione.v20211111.models.GooseFSx`
+        :param _CosPathInfo: <p>COS物料</p>
+        :type CosPathInfo: :class:`tencentcloud.tione.v20211111.models.CosPathInfo`
+        :param _InferredResultsAsModel: <p>评测集中推理结果作为模型的输出</p>
+        :type InferredResultsAsModel: :class:`tencentcloud.tione.v20211111.models.InferredResultsAsModel`
+        :param _MetricsReuseSpecs: <p>指标复用的配置</p>
+        :type MetricsReuseSpecs: list of MetricsReuseSpec
+        :param _ModelServiceImageInfo: <p>推理服务的镜像</p>
+        :type ModelServiceImageInfo: :class:`tencentcloud.tione.v20211111.models.ImageInfo`
+        :param _GooseFSSource: <p>GooseFS配置</p>
+        :type GooseFSSource: :class:`tencentcloud.tione.v20211111.models.GooseFS`
+        :param _BaselineIdList: 本模型在本次评测中关联的基线标准 ID；填写时校验基线是否存在
+        :type BaselineIdList: list of str
+        :param _SupplierName: 供应商名称；MANAGED 模式可不传，由后端从配置覆盖
+        :type SupplierName: str
+        :param _GooseFSxClientClusterId: GooseFSx 客户端集群 ID；PublicDataSource 底层为 GooseFSx 时填写，与训练保持一致
+        :type GooseFSxClientClusterId: str
+        :param _Version: 模型版本；历史数据和非页面调用允许为空
+        :type Version: str
+        :param _GPUType: 模型卡型；历史数据和非页面调用允许为空
+        :type GPUType: str
+        :param _ModelSource: 模型信息来源；空字符串兼容历史调用；MANAGED 仅支持效果评测和性能评测
+        :type ModelSource: str
+        :param _EvaluationModelInfoId: 配置管理中的模型 ID；MANAGED 时与 SupplierId 同时必填
+        :type EvaluationModelInfoId: str
+        :param _SupplierId: 配置管理中的供应商 ID；MANAGED 时与 EvaluationModelInfoId 同时必填 MANAGED 模式下，后端使用配置覆盖 Name、Version、GPUType、SupplierName 和 ThirdPartyAPIInfo
+        :type SupplierId: str
+        """
+        self._ModelCFSConfig = None
+        self._PublicAlgo = None
+        self._InferParam = None
+        self._ModelServiceCommand = None
+        self._ModelServiceEnvs = None
+        self._EvaluationFrameworkEnvs = None
+        self._SystemPrompt = None
+        self._Name = None
+        self._ModelServiceAPIInfo = None
+        self._ThirdPartyAPIInfo = None
+        self._PublicDataSource = None
+        self._GooseFSx = None
+        self._CosPathInfo = None
+        self._InferredResultsAsModel = None
+        self._MetricsReuseSpecs = None
+        self._ModelServiceImageInfo = None
+        self._GooseFSSource = None
+        self._BaselineIdList = None
+        self._SupplierName = None
+        self._GooseFSxClientClusterId = None
+        self._Version = None
+        self._GPUType = None
+        self._ModelSource = None
+        self._EvaluationModelInfoId = None
+        self._SupplierId = None
+
+    @property
+    def ModelCFSConfig(self):
+        r"""<p>模型通过CFS路径指定</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.SimpleCFSConfig`
+        """
+        return self._ModelCFSConfig
+
+    @ModelCFSConfig.setter
+    def ModelCFSConfig(self, ModelCFSConfig):
+        self._ModelCFSConfig = ModelCFSConfig
+
+    @property
+    def PublicAlgo(self):
+        r"""<p>内置大模型</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.PublicAlgo`
+        """
+        return self._PublicAlgo
+
+    @PublicAlgo.setter
+    def PublicAlgo(self, PublicAlgo):
+        self._PublicAlgo = PublicAlgo
+
+    @property
+    def InferParam(self):
+        r"""<p>推理超参</p>
+        :rtype: str
+        """
+        return self._InferParam
+
+    @InferParam.setter
+    def InferParam(self, InferParam):
+        self._InferParam = InferParam
+
+    @property
+    def ModelServiceCommand(self):
+        r"""<p>推理服务启动参数</p>
+        :rtype: str
+        """
+        return self._ModelServiceCommand
+
+    @ModelServiceCommand.setter
+    def ModelServiceCommand(self, ModelServiceCommand):
+        self._ModelServiceCommand = ModelServiceCommand
+
+    @property
+    def ModelServiceEnvs(self):
+        r"""<p>推理服务环境变量</p>
+        :rtype: list of EvaluationModelServiceEnv
+        """
+        return self._ModelServiceEnvs
+
+    @ModelServiceEnvs.setter
+    def ModelServiceEnvs(self, ModelServiceEnvs):
+        self._ModelServiceEnvs = ModelServiceEnvs
+
+    @property
+    def EvaluationFrameworkEnvs(self):
+        r"""<p>评测脚本环境变量</p>
+        :rtype: list of EvaluationFrameworkEnv
+        """
+        return self._EvaluationFrameworkEnvs
+
+    @EvaluationFrameworkEnvs.setter
+    def EvaluationFrameworkEnvs(self, EvaluationFrameworkEnvs):
+        self._EvaluationFrameworkEnvs = EvaluationFrameworkEnvs
+
+    @property
+    def SystemPrompt(self):
+        r"""<p>评测 system prompt</p>
+        :rtype: str
+        """
+        return self._SystemPrompt
+
+    @SystemPrompt.setter
+    def SystemPrompt(self, SystemPrompt):
+        self._SystemPrompt = SystemPrompt
+
+    @property
+    def Name(self):
+        r"""<p>模型名称（如果有）</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def ModelServiceAPIInfo(self):
+        r"""<p>模型服务调用信息</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ModelServiceAPIInfo`
+        """
+        return self._ModelServiceAPIInfo
+
+    @ModelServiceAPIInfo.setter
+    def ModelServiceAPIInfo(self, ModelServiceAPIInfo):
+        self._ModelServiceAPIInfo = ModelServiceAPIInfo
+
+    @property
+    def ThirdPartyAPIInfo(self):
+        r"""<p>第三方API调用信息</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ThirdPartyAPIInfo`
+        """
+        return self._ThirdPartyAPIInfo
+
+    @ThirdPartyAPIInfo.setter
+    def ThirdPartyAPIInfo(self, ThirdPartyAPIInfo):
+        self._ThirdPartyAPIInfo = ThirdPartyAPIInfo
+
+    @property
+    def PublicDataSource(self):
+        r"""<p>数据源</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.PublicDataSourceFS`
+        """
+        return self._PublicDataSource
+
+    @PublicDataSource.setter
+    def PublicDataSource(self, PublicDataSource):
+        self._PublicDataSource = PublicDataSource
+
+    @property
+    def GooseFSx(self):
+        r"""<p>GooseFSx文件系统配置</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.GooseFSx`
+        """
+        return self._GooseFSx
+
+    @GooseFSx.setter
+    def GooseFSx(self, GooseFSx):
+        self._GooseFSx = GooseFSx
+
+    @property
+    def CosPathInfo(self):
+        r"""<p>COS物料</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.CosPathInfo`
+        """
+        return self._CosPathInfo
+
+    @CosPathInfo.setter
+    def CosPathInfo(self, CosPathInfo):
+        self._CosPathInfo = CosPathInfo
+
+    @property
+    def InferredResultsAsModel(self):
+        r"""<p>评测集中推理结果作为模型的输出</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.InferredResultsAsModel`
+        """
+        return self._InferredResultsAsModel
+
+    @InferredResultsAsModel.setter
+    def InferredResultsAsModel(self, InferredResultsAsModel):
+        self._InferredResultsAsModel = InferredResultsAsModel
+
+    @property
+    def MetricsReuseSpecs(self):
+        r"""<p>指标复用的配置</p>
+        :rtype: list of MetricsReuseSpec
+        """
+        return self._MetricsReuseSpecs
+
+    @MetricsReuseSpecs.setter
+    def MetricsReuseSpecs(self, MetricsReuseSpecs):
+        self._MetricsReuseSpecs = MetricsReuseSpecs
+
+    @property
+    def ModelServiceImageInfo(self):
+        r"""<p>推理服务的镜像</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ImageInfo`
+        """
+        return self._ModelServiceImageInfo
+
+    @ModelServiceImageInfo.setter
+    def ModelServiceImageInfo(self, ModelServiceImageInfo):
+        self._ModelServiceImageInfo = ModelServiceImageInfo
+
+    @property
+    def GooseFSSource(self):
+        r"""<p>GooseFS配置</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.GooseFS`
+        """
+        return self._GooseFSSource
+
+    @GooseFSSource.setter
+    def GooseFSSource(self, GooseFSSource):
+        self._GooseFSSource = GooseFSSource
+
+    @property
+    def BaselineIdList(self):
+        r"""本模型在本次评测中关联的基线标准 ID；填写时校验基线是否存在
+        :rtype: list of str
+        """
+        return self._BaselineIdList
+
+    @BaselineIdList.setter
+    def BaselineIdList(self, BaselineIdList):
+        self._BaselineIdList = BaselineIdList
+
+    @property
+    def SupplierName(self):
+        r"""供应商名称；MANAGED 模式可不传，由后端从配置覆盖
+        :rtype: str
+        """
+        return self._SupplierName
+
+    @SupplierName.setter
+    def SupplierName(self, SupplierName):
+        self._SupplierName = SupplierName
+
+    @property
+    def GooseFSxClientClusterId(self):
+        r"""GooseFSx 客户端集群 ID；PublicDataSource 底层为 GooseFSx 时填写，与训练保持一致
+        :rtype: str
+        """
+        return self._GooseFSxClientClusterId
+
+    @GooseFSxClientClusterId.setter
+    def GooseFSxClientClusterId(self, GooseFSxClientClusterId):
+        self._GooseFSxClientClusterId = GooseFSxClientClusterId
+
+    @property
+    def Version(self):
+        r"""模型版本；历史数据和非页面调用允许为空
+        :rtype: str
+        """
+        return self._Version
+
+    @Version.setter
+    def Version(self, Version):
+        self._Version = Version
+
+    @property
+    def GPUType(self):
+        r"""模型卡型；历史数据和非页面调用允许为空
+        :rtype: str
+        """
+        return self._GPUType
+
+    @GPUType.setter
+    def GPUType(self, GPUType):
+        self._GPUType = GPUType
+
+    @property
+    def ModelSource(self):
+        r"""模型信息来源；空字符串兼容历史调用；MANAGED 仅支持效果评测和性能评测
+        :rtype: str
+        """
+        return self._ModelSource
+
+    @ModelSource.setter
+    def ModelSource(self, ModelSource):
+        self._ModelSource = ModelSource
+
+    @property
+    def EvaluationModelInfoId(self):
+        r"""配置管理中的模型 ID；MANAGED 时与 SupplierId 同时必填
+        :rtype: str
+        """
+        return self._EvaluationModelInfoId
+
+    @EvaluationModelInfoId.setter
+    def EvaluationModelInfoId(self, EvaluationModelInfoId):
+        self._EvaluationModelInfoId = EvaluationModelInfoId
+
+    @property
+    def SupplierId(self):
+        r"""配置管理中的供应商 ID；MANAGED 时与 EvaluationModelInfoId 同时必填 MANAGED 模式下，后端使用配置覆盖 Name、Version、GPUType、SupplierName 和 ThirdPartyAPIInfo
+        :rtype: str
+        """
+        return self._SupplierId
+
+    @SupplierId.setter
+    def SupplierId(self, SupplierId):
+        self._SupplierId = SupplierId
+
+
+    def _deserialize(self, params):
+        if params.get("ModelCFSConfig") is not None:
+            self._ModelCFSConfig = SimpleCFSConfig()
+            self._ModelCFSConfig._deserialize(params.get("ModelCFSConfig"))
+        if params.get("PublicAlgo") is not None:
+            self._PublicAlgo = PublicAlgo()
+            self._PublicAlgo._deserialize(params.get("PublicAlgo"))
+        self._InferParam = params.get("InferParam")
+        self._ModelServiceCommand = params.get("ModelServiceCommand")
+        if params.get("ModelServiceEnvs") is not None:
+            self._ModelServiceEnvs = []
+            for item in params.get("ModelServiceEnvs"):
+                obj = EvaluationModelServiceEnv()
+                obj._deserialize(item)
+                self._ModelServiceEnvs.append(obj)
+        if params.get("EvaluationFrameworkEnvs") is not None:
+            self._EvaluationFrameworkEnvs = []
+            for item in params.get("EvaluationFrameworkEnvs"):
+                obj = EvaluationFrameworkEnv()
+                obj._deserialize(item)
+                self._EvaluationFrameworkEnvs.append(obj)
+        self._SystemPrompt = params.get("SystemPrompt")
+        self._Name = params.get("Name")
+        if params.get("ModelServiceAPIInfo") is not None:
+            self._ModelServiceAPIInfo = ModelServiceAPIInfo()
+            self._ModelServiceAPIInfo._deserialize(params.get("ModelServiceAPIInfo"))
+        if params.get("ThirdPartyAPIInfo") is not None:
+            self._ThirdPartyAPIInfo = ThirdPartyAPIInfo()
+            self._ThirdPartyAPIInfo._deserialize(params.get("ThirdPartyAPIInfo"))
+        if params.get("PublicDataSource") is not None:
+            self._PublicDataSource = PublicDataSourceFS()
+            self._PublicDataSource._deserialize(params.get("PublicDataSource"))
+        if params.get("GooseFSx") is not None:
+            self._GooseFSx = GooseFSx()
+            self._GooseFSx._deserialize(params.get("GooseFSx"))
+        if params.get("CosPathInfo") is not None:
+            self._CosPathInfo = CosPathInfo()
+            self._CosPathInfo._deserialize(params.get("CosPathInfo"))
+        if params.get("InferredResultsAsModel") is not None:
+            self._InferredResultsAsModel = InferredResultsAsModel()
+            self._InferredResultsAsModel._deserialize(params.get("InferredResultsAsModel"))
+        if params.get("MetricsReuseSpecs") is not None:
+            self._MetricsReuseSpecs = []
+            for item in params.get("MetricsReuseSpecs"):
+                obj = MetricsReuseSpec()
+                obj._deserialize(item)
+                self._MetricsReuseSpecs.append(obj)
+        if params.get("ModelServiceImageInfo") is not None:
+            self._ModelServiceImageInfo = ImageInfo()
+            self._ModelServiceImageInfo._deserialize(params.get("ModelServiceImageInfo"))
+        if params.get("GooseFSSource") is not None:
+            self._GooseFSSource = GooseFS()
+            self._GooseFSSource._deserialize(params.get("GooseFSSource"))
+        self._BaselineIdList = params.get("BaselineIdList")
+        self._SupplierName = params.get("SupplierName")
+        self._GooseFSxClientClusterId = params.get("GooseFSxClientClusterId")
+        self._Version = params.get("Version")
+        self._GPUType = params.get("GPUType")
+        self._ModelSource = params.get("ModelSource")
+        self._EvaluationModelInfoId = params.get("EvaluationModelInfoId")
+        self._SupplierId = params.get("SupplierId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EvalModelInfo(AbstractModel):
+    r"""待评测模型服务的模型配置（名称、版本、卡型）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: 模型名称
+        :type Name: str
+        :param _Version: 模型版本
+        :type Version: str
+        :param _GPUType: 模型部署使用的卡型
+        :type GPUType: str
+        :param _Description: 模型描述
+        :type Description: str
+        :param _ModelInfoId: 创建响应和查询响应返回；单独修改模型时必填
+        :type ModelInfoId: str
+        :param _SupplierId: 查询响应返回；单独修改模型时用于校验所属供应商
+        :type SupplierId: str
+        :param _Creator: 创建者
+        :type Creator: :class:`tencentcloud.tione.v20211111.models.UserBriefInfo`
+        :param _UpdateTime: 更新时间
+        :type UpdateTime: str
+        :param _CreateTime: 创建时间
+        :type CreateTime: str
+        """
+        self._Name = None
+        self._Version = None
+        self._GPUType = None
+        self._Description = None
+        self._ModelInfoId = None
+        self._SupplierId = None
+        self._Creator = None
+        self._UpdateTime = None
+        self._CreateTime = None
+
+    @property
+    def Name(self):
+        r"""模型名称
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Version(self):
+        r"""模型版本
+        :rtype: str
+        """
+        return self._Version
+
+    @Version.setter
+    def Version(self, Version):
+        self._Version = Version
+
+    @property
+    def GPUType(self):
+        r"""模型部署使用的卡型
+        :rtype: str
+        """
+        return self._GPUType
+
+    @GPUType.setter
+    def GPUType(self, GPUType):
+        self._GPUType = GPUType
+
+    @property
+    def Description(self):
+        r"""模型描述
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def ModelInfoId(self):
+        r"""创建响应和查询响应返回；单独修改模型时必填
+        :rtype: str
+        """
+        return self._ModelInfoId
+
+    @ModelInfoId.setter
+    def ModelInfoId(self, ModelInfoId):
+        self._ModelInfoId = ModelInfoId
+
+    @property
+    def SupplierId(self):
+        r"""查询响应返回；单独修改模型时用于校验所属供应商
+        :rtype: str
+        """
+        return self._SupplierId
+
+    @SupplierId.setter
+    def SupplierId(self, SupplierId):
+        self._SupplierId = SupplierId
+
+    @property
+    def Creator(self):
+        r"""创建者
+        :rtype: :class:`tencentcloud.tione.v20211111.models.UserBriefInfo`
+        """
+        return self._Creator
+
+    @Creator.setter
+    def Creator(self, Creator):
+        self._Creator = Creator
+
+    @property
+    def UpdateTime(self):
+        r"""更新时间
+        :rtype: str
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def CreateTime(self):
+        r"""创建时间
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Version = params.get("Version")
+        self._GPUType = params.get("GPUType")
+        self._Description = params.get("Description")
+        self._ModelInfoId = params.get("ModelInfoId")
+        self._SupplierId = params.get("SupplierId")
+        if params.get("Creator") is not None:
+            self._Creator = UserBriefInfo()
+            self._Creator._deserialize(params.get("Creator"))
+        self._UpdateTime = params.get("UpdateTime")
+        self._CreateTime = params.get("CreateTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EvaluationCOSCredential(AbstractModel):
+    r"""COS临时Credential
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TempSecretId: 临时SecretId
+        :type TempSecretId: str
+        :param _TempSecretKey: 临时SecretKey
+        :type TempSecretKey: str
+        :param _Token: 临时token
+        :type Token: str
+        :param _ExpiredTime: 有效期时长
+        :type ExpiredTime: int
+        :param _StartTime: 有效期开始时间
+        :type StartTime: int
+        :param _Expiration: 过期时间
+        :type Expiration: str
+        """
+        self._TempSecretId = None
+        self._TempSecretKey = None
+        self._Token = None
+        self._ExpiredTime = None
+        self._StartTime = None
+        self._Expiration = None
+
+    @property
+    def TempSecretId(self):
+        r"""临时SecretId
+        :rtype: str
+        """
+        return self._TempSecretId
+
+    @TempSecretId.setter
+    def TempSecretId(self, TempSecretId):
+        self._TempSecretId = TempSecretId
+
+    @property
+    def TempSecretKey(self):
+        r"""临时SecretKey
+        :rtype: str
+        """
+        return self._TempSecretKey
+
+    @TempSecretKey.setter
+    def TempSecretKey(self, TempSecretKey):
+        self._TempSecretKey = TempSecretKey
+
+    @property
+    def Token(self):
+        r"""临时token
+        :rtype: str
+        """
+        return self._Token
+
+    @Token.setter
+    def Token(self, Token):
+        self._Token = Token
+
+    @property
+    def ExpiredTime(self):
+        r"""有效期时长
+        :rtype: int
+        """
+        return self._ExpiredTime
+
+    @ExpiredTime.setter
+    def ExpiredTime(self, ExpiredTime):
+        self._ExpiredTime = ExpiredTime
+
+    @property
+    def StartTime(self):
+        r"""有效期开始时间
+        :rtype: int
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def Expiration(self):
+        r"""过期时间
+        :rtype: str
+        """
+        return self._Expiration
+
+    @Expiration.setter
+    def Expiration(self, Expiration):
+        self._Expiration = Expiration
+
+
+    def _deserialize(self, params):
+        self._TempSecretId = params.get("TempSecretId")
+        self._TempSecretKey = params.get("TempSecretKey")
+        self._Token = params.get("Token")
+        self._ExpiredTime = params.get("ExpiredTime")
+        self._StartTime = params.get("StartTime")
+        self._Expiration = params.get("Expiration")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EvaluationComparisonModelSummary(AbstractModel):
+    r"""任务报告对比的模型列表项，按模型身份聚合模板任务的统计与模板清单
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Model: 模型身份
+        :type Model: :class:`tencentcloud.tione.v20211111.models.ComparisonModelIdentity`
+        :param _Categories: 该模型身份出现过的评测类别，去重
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Categories: list of str
+        :param _TaskCount: 按 MainTaskId 去重后的逻辑任务数
+        :type TaskCount: int
+        :param _CompletedTaskCount: latest execution 状态为 COMPLETED 的逻辑任务数
+        :type CompletedTaskCount: int
+        :param _LatestEvaluationTime: 该模型身份下已完成执行记录的最近结束时间
+        :type LatestEvaluationTime: str
+        :param _Templates: 该模型身份关联过的评测模板，按评测类别加模板ID去重，名称取最近一次快照
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Templates: list of ComparisonTemplateBrief
+        """
+        self._Model = None
+        self._Categories = None
+        self._TaskCount = None
+        self._CompletedTaskCount = None
+        self._LatestEvaluationTime = None
+        self._Templates = None
+
+    @property
+    def Model(self):
+        r"""模型身份
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ComparisonModelIdentity`
+        """
+        return self._Model
+
+    @Model.setter
+    def Model(self, Model):
+        self._Model = Model
+
+    @property
+    def Categories(self):
+        r"""该模型身份出现过的评测类别，去重
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._Categories
+
+    @Categories.setter
+    def Categories(self, Categories):
+        self._Categories = Categories
+
+    @property
+    def TaskCount(self):
+        r"""按 MainTaskId 去重后的逻辑任务数
+        :rtype: int
+        """
+        return self._TaskCount
+
+    @TaskCount.setter
+    def TaskCount(self, TaskCount):
+        self._TaskCount = TaskCount
+
+    @property
+    def CompletedTaskCount(self):
+        r"""latest execution 状态为 COMPLETED 的逻辑任务数
+        :rtype: int
+        """
+        return self._CompletedTaskCount
+
+    @CompletedTaskCount.setter
+    def CompletedTaskCount(self, CompletedTaskCount):
+        self._CompletedTaskCount = CompletedTaskCount
+
+    @property
+    def LatestEvaluationTime(self):
+        r"""该模型身份下已完成执行记录的最近结束时间
+        :rtype: str
+        """
+        return self._LatestEvaluationTime
+
+    @LatestEvaluationTime.setter
+    def LatestEvaluationTime(self, LatestEvaluationTime):
+        self._LatestEvaluationTime = LatestEvaluationTime
+
+    @property
+    def Templates(self):
+        r"""该模型身份关联过的评测模板，按评测类别加模板ID去重，名称取最近一次快照
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ComparisonTemplateBrief
+        """
+        return self._Templates
+
+    @Templates.setter
+    def Templates(self, Templates):
+        self._Templates = Templates
+
+
+    def _deserialize(self, params):
+        if params.get("Model") is not None:
+            self._Model = ComparisonModelIdentity()
+            self._Model._deserialize(params.get("Model"))
+        self._Categories = params.get("Categories")
+        self._TaskCount = params.get("TaskCount")
+        self._CompletedTaskCount = params.get("CompletedTaskCount")
+        self._LatestEvaluationTime = params.get("LatestEvaluationTime")
+        if params.get("Templates") is not None:
+            self._Templates = []
+            for item in params.get("Templates"):
+                obj = ComparisonTemplateBrief()
+                obj._deserialize(item)
+                self._Templates.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EvaluationCountByDataset(AbstractModel):
+    r"""评测按数据集返回的数量
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatasetName: 数据集名称
+        :type DatasetName: str
+        :param _TotalCount: 总数量
+        :type TotalCount: int
+        """
+        self._DatasetName = None
+        self._TotalCount = None
+
+    @property
+    def DatasetName(self):
+        r"""数据集名称
+        :rtype: str
+        """
+        return self._DatasetName
+
+    @DatasetName.setter
+    def DatasetName(self, DatasetName):
+        self._DatasetName = DatasetName
+
+    @property
+    def TotalCount(self):
+        r"""总数量
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+
+    def _deserialize(self, params):
+        self._DatasetName = params.get("DatasetName")
+        self._TotalCount = params.get("TotalCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EvaluationCustomSpec(AbstractModel):
+    r"""评测任务配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SpecId: ID
+        :type SpecId: str
+        :param _Name: 名称
+        :type Name: str
+        :param _Uin: 创建者主账号
+        :type Uin: str
+        :param _SubUin: 创建者子账号
+        :type SubUin: str
+        :param _SubUinName: 创建者名称
+        :type SubUinName: str
+        :param _CreateTime: 创建时间（RFC3339）
+        :type CreateTime: str
+        :param _UpdateTime: 更新时间（RFC3339）
+        :type UpdateTime: str
+        :param _Tags: 标签
+        :type Tags: list of Tag
+        :param _ImageInfo: 镜像
+        :type ImageInfo: :class:`tencentcloud.tione.v20211111.models.ImageInfo`
+        :param _StartCommand: 启动命令
+        :type StartCommand: str
+        :param _Envs: 环境变量
+        :type Envs: list of EvaluationFrameworkEnv
+        :param _MountSpecs: 挂载配置
+        :type MountSpecs: list of EvaluationMountSpec
+        :param _Description: 用户备注
+        :type Description: str
+        :param _TiProjectId: 资源所属工作空间 ID，默认空间为 "0"；仅列表查询返回，创建与编辑时忽略本字段
+        :type TiProjectId: str
+        """
+        self._SpecId = None
+        self._Name = None
+        self._Uin = None
+        self._SubUin = None
+        self._SubUinName = None
+        self._CreateTime = None
+        self._UpdateTime = None
+        self._Tags = None
+        self._ImageInfo = None
+        self._StartCommand = None
+        self._Envs = None
+        self._MountSpecs = None
+        self._Description = None
+        self._TiProjectId = None
+
+    @property
+    def SpecId(self):
+        r"""ID
+        :rtype: str
+        """
+        return self._SpecId
+
+    @SpecId.setter
+    def SpecId(self, SpecId):
+        self._SpecId = SpecId
+
+    @property
+    def Name(self):
+        r"""名称
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Uin(self):
+        r"""创建者主账号
+        :rtype: str
+        """
+        return self._Uin
+
+    @Uin.setter
+    def Uin(self, Uin):
+        self._Uin = Uin
+
+    @property
+    def SubUin(self):
+        r"""创建者子账号
+        :rtype: str
+        """
+        return self._SubUin
+
+    @SubUin.setter
+    def SubUin(self, SubUin):
+        self._SubUin = SubUin
+
+    @property
+    def SubUinName(self):
+        r"""创建者名称
+        :rtype: str
+        """
+        return self._SubUinName
+
+    @SubUinName.setter
+    def SubUinName(self, SubUinName):
+        self._SubUinName = SubUinName
+
+    @property
+    def CreateTime(self):
+        r"""创建时间（RFC3339）
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def UpdateTime(self):
+        r"""更新时间（RFC3339）
+        :rtype: str
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def Tags(self):
+        r"""标签
+        :rtype: list of Tag
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+    @property
+    def ImageInfo(self):
+        r"""镜像
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ImageInfo`
+        """
+        return self._ImageInfo
+
+    @ImageInfo.setter
+    def ImageInfo(self, ImageInfo):
+        self._ImageInfo = ImageInfo
+
+    @property
+    def StartCommand(self):
+        r"""启动命令
+        :rtype: str
+        """
+        return self._StartCommand
+
+    @StartCommand.setter
+    def StartCommand(self, StartCommand):
+        self._StartCommand = StartCommand
+
+    @property
+    def Envs(self):
+        r"""环境变量
+        :rtype: list of EvaluationFrameworkEnv
+        """
+        return self._Envs
+
+    @Envs.setter
+    def Envs(self, Envs):
+        self._Envs = Envs
+
+    @property
+    def MountSpecs(self):
+        r"""挂载配置
+        :rtype: list of EvaluationMountSpec
+        """
+        return self._MountSpecs
+
+    @MountSpecs.setter
+    def MountSpecs(self, MountSpecs):
+        self._MountSpecs = MountSpecs
+
+    @property
+    def Description(self):
+        r"""用户备注
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def TiProjectId(self):
+        r"""资源所属工作空间 ID，默认空间为 "0"；仅列表查询返回，创建与编辑时忽略本字段
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+
+    def _deserialize(self, params):
+        self._SpecId = params.get("SpecId")
+        self._Name = params.get("Name")
+        self._Uin = params.get("Uin")
+        self._SubUin = params.get("SubUin")
+        self._SubUinName = params.get("SubUinName")
+        self._CreateTime = params.get("CreateTime")
+        self._UpdateTime = params.get("UpdateTime")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = Tag()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        if params.get("ImageInfo") is not None:
+            self._ImageInfo = ImageInfo()
+            self._ImageInfo._deserialize(params.get("ImageInfo"))
+        self._StartCommand = params.get("StartCommand")
+        if params.get("Envs") is not None:
+            self._Envs = []
+            for item in params.get("Envs"):
+                obj = EvaluationFrameworkEnv()
+                obj._deserialize(item)
+                self._Envs.append(obj)
+        if params.get("MountSpecs") is not None:
+            self._MountSpecs = []
+            for item in params.get("MountSpecs"):
+                obj = EvaluationMountSpec()
+                obj._deserialize(item)
+                self._MountSpecs.append(obj)
+        self._Description = params.get("Description")
+        self._TiProjectId = params.get("TiProjectId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EvaluationDatasetCategoryEntry(AbstractModel):
+    r"""评测内置数据集类别
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Category: 评测集类别
+        :type Category: str
+        :param _ObjectiveDatasets: 内置客观评测集
+        :type ObjectiveDatasets: list of BuiltInEvaluationDataset
+        :param _Entries: 子类别
+        :type Entries: list of EvaluationDatasetCategoryEntry
+        """
+        self._Category = None
+        self._ObjectiveDatasets = None
+        self._Entries = None
+
+    @property
+    def Category(self):
+        r"""评测集类别
+        :rtype: str
+        """
+        return self._Category
+
+    @Category.setter
+    def Category(self, Category):
+        self._Category = Category
+
+    @property
+    def ObjectiveDatasets(self):
+        r"""内置客观评测集
+        :rtype: list of BuiltInEvaluationDataset
+        """
+        return self._ObjectiveDatasets
+
+    @ObjectiveDatasets.setter
+    def ObjectiveDatasets(self, ObjectiveDatasets):
+        self._ObjectiveDatasets = ObjectiveDatasets
+
+    @property
+    def Entries(self):
+        r"""子类别
+        :rtype: list of EvaluationDatasetCategoryEntry
+        """
+        return self._Entries
+
+    @Entries.setter
+    def Entries(self, Entries):
+        self._Entries = Entries
+
+
+    def _deserialize(self, params):
+        self._Category = params.get("Category")
+        if params.get("ObjectiveDatasets") is not None:
+            self._ObjectiveDatasets = []
+            for item in params.get("ObjectiveDatasets"):
+                obj = BuiltInEvaluationDataset()
+                obj._deserialize(item)
+                self._ObjectiveDatasets.append(obj)
+        if params.get("Entries") is not None:
+            self._Entries = []
+            for item in params.get("Entries"):
+                obj = EvaluationDatasetCategoryEntry()
+                obj._deserialize(item)
+                self._Entries.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EvaluationDatasetDetailedStatus(AbstractModel):
+    r"""评测任务的模型下数据集是否已评测的状态
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatasetName: 数据集名称
+        :type DatasetName: str
+        :param _DatasetIndex: 数据集索引，从1开始
+        :type DatasetIndex: int
+        :param _Status: 评测状态，和ObjevalEvent保持一致
+        :type Status: str
+        """
+        self._DatasetName = None
+        self._DatasetIndex = None
+        self._Status = None
+
+    @property
+    def DatasetName(self):
+        r"""数据集名称
+        :rtype: str
+        """
+        return self._DatasetName
+
+    @DatasetName.setter
+    def DatasetName(self, DatasetName):
+        self._DatasetName = DatasetName
+
+    @property
+    def DatasetIndex(self):
+        r"""数据集索引，从1开始
+        :rtype: int
+        """
+        return self._DatasetIndex
+
+    @DatasetIndex.setter
+    def DatasetIndex(self, DatasetIndex):
+        self._DatasetIndex = DatasetIndex
+
+    @property
+    def Status(self):
+        r"""评测状态，和ObjevalEvent保持一致
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+
+    def _deserialize(self, params):
+        self._DatasetName = params.get("DatasetName")
+        self._DatasetIndex = params.get("DatasetIndex")
+        self._Status = params.get("Status")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EvaluationEventAttachment(AbstractModel):
+    r"""评测时间附属信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Type: 附属信息类别
+        :type Type: str
+        :param _ObjectiveMetrics: 客观评测指标
+        :type ObjectiveMetrics: list of ObjectiveMetric
+        :param _JudgedMetrics: 如果 Type == `JudgedMetrics`，则返回自动评测指标数组
+        :type JudgedMetrics: list of JudgedMetric
+        """
+        self._Type = None
+        self._ObjectiveMetrics = None
+        self._JudgedMetrics = None
+
+    @property
+    def Type(self):
+        r"""附属信息类别
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def ObjectiveMetrics(self):
+        r"""客观评测指标
+        :rtype: list of ObjectiveMetric
+        """
+        return self._ObjectiveMetrics
+
+    @ObjectiveMetrics.setter
+    def ObjectiveMetrics(self, ObjectiveMetrics):
+        self._ObjectiveMetrics = ObjectiveMetrics
+
+    @property
+    def JudgedMetrics(self):
+        r"""如果 Type == `JudgedMetrics`，则返回自动评测指标数组
+        :rtype: list of JudgedMetric
+        """
+        return self._JudgedMetrics
+
+    @JudgedMetrics.setter
+    def JudgedMetrics(self, JudgedMetrics):
+        self._JudgedMetrics = JudgedMetrics
+
+
+    def _deserialize(self, params):
+        self._Type = params.get("Type")
+        if params.get("ObjectiveMetrics") is not None:
+            self._ObjectiveMetrics = []
+            for item in params.get("ObjectiveMetrics"):
+                obj = ObjectiveMetric()
+                obj._deserialize(item)
+                self._ObjectiveMetrics.append(obj)
+        if params.get("JudgedMetrics") is not None:
+            self._JudgedMetrics = []
+            for item in params.get("JudgedMetrics"):
+                obj = JudgedMetric()
+                obj._deserialize(item)
+                self._JudgedMetrics.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EvaluationFile(AbstractModel):
+    r"""评测文件
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: 评测文件名
+        :type Name: str
+        """
+        self._Name = None
+
+    @property
+    def Name(self):
+        r"""评测文件名
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EvaluationFrameworkEnv(AbstractModel):
+    r"""评测脚本运行环境变量
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: 环境变量名
+        :type Name: str
+        :param _Value: 环境变量值
+        :type Value: str
+        """
+        self._Name = None
+        self._Value = None
+
+    @property
+    def Name(self):
+        r"""环境变量名
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Value(self):
+        r"""环境变量值
+        :rtype: str
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EvaluationMetricConfig(AbstractModel):
+    r"""评测指标的定义
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: 指标名
+        :type Name: str
+        :param _Pipeline: 打分节点
+        :type Pipeline: list of PipelineItem
+        """
+        self._Name = None
+        self._Pipeline = None
+
+    @property
+    def Name(self):
+        r"""指标名
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Pipeline(self):
+        r"""打分节点
+        :rtype: list of PipelineItem
+        """
+        return self._Pipeline
+
+    @Pipeline.setter
+    def Pipeline(self, Pipeline):
+        self._Pipeline = Pipeline
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        if params.get("Pipeline") is not None:
+            self._Pipeline = []
+            for item in params.get("Pipeline"):
+                obj = PipelineItem()
+                obj._deserialize(item)
+                self._Pipeline.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EvaluationModelDetailedStatus(AbstractModel):
+    r"""评测任务的模型是否已评测的状态
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ModelName: 模型名
+        :type ModelName: str
+        :param _ModelIndex: 模型索引，从1开始
+        :type ModelIndex: int
+        :param _Status: 该模型的评测状态，和ObjevalEvent保持一致
+        :type Status: str
+        :param _DatasetStatuses: 模型下数据集的评测状态
+        :type DatasetStatuses: list of EvaluationDatasetDetailedStatus
+        """
+        self._ModelName = None
+        self._ModelIndex = None
+        self._Status = None
+        self._DatasetStatuses = None
+
+    @property
+    def ModelName(self):
+        r"""模型名
+        :rtype: str
+        """
+        return self._ModelName
+
+    @ModelName.setter
+    def ModelName(self, ModelName):
+        self._ModelName = ModelName
+
+    @property
+    def ModelIndex(self):
+        r"""模型索引，从1开始
+        :rtype: int
+        """
+        return self._ModelIndex
+
+    @ModelIndex.setter
+    def ModelIndex(self, ModelIndex):
+        self._ModelIndex = ModelIndex
+
+    @property
+    def Status(self):
+        r"""该模型的评测状态，和ObjevalEvent保持一致
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def DatasetStatuses(self):
+        r"""模型下数据集的评测状态
+        :rtype: list of EvaluationDatasetDetailedStatus
+        """
+        return self._DatasetStatuses
+
+    @DatasetStatuses.setter
+    def DatasetStatuses(self, DatasetStatuses):
+        self._DatasetStatuses = DatasetStatuses
+
+
+    def _deserialize(self, params):
+        self._ModelName = params.get("ModelName")
+        self._ModelIndex = params.get("ModelIndex")
+        self._Status = params.get("Status")
+        if params.get("DatasetStatuses") is not None:
+            self._DatasetStatuses = []
+            for item in params.get("DatasetStatuses"):
+                obj = EvaluationDatasetDetailedStatus()
+                obj._deserialize(item)
+                self._DatasetStatuses.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EvaluationModelMetrics(AbstractModel):
+    r"""评测任务相关的评测指标
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ModelMetrics: 评测任务相关的评测指标
+        :type ModelMetrics: list of ModelMetrics
+        """
+        self._ModelMetrics = None
+
+    @property
+    def ModelMetrics(self):
+        r"""评测任务相关的评测指标
+        :rtype: list of ModelMetrics
+        """
+        return self._ModelMetrics
+
+    @ModelMetrics.setter
+    def ModelMetrics(self, ModelMetrics):
+        self._ModelMetrics = ModelMetrics
+
+
+    def _deserialize(self, params):
+        if params.get("ModelMetrics") is not None:
+            self._ModelMetrics = []
+            for item in params.get("ModelMetrics"):
+                obj = ModelMetrics()
+                obj._deserialize(item)
+                self._ModelMetrics.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EvaluationModelServiceEnv(AbstractModel):
+    r"""评测用于创建在线服务的环境变量
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: 环境变量名
+        :type Name: str
+        :param _Value: 环境变量值
+        :type Value: str
+        """
+        self._Name = None
+        self._Value = None
+
+    @property
+    def Name(self):
+        r"""环境变量名
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Value(self):
+        r"""环境变量值
+        :rtype: str
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EvaluationModelSupplierBrief(AbstractModel):
+    r"""模型视图中的非敏感供应商摘要
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SupplierId: 供应商 ID
+        :type SupplierId: str
+        :param _Name: 供应商名称
+        :type Name: str
+        :param _URL: 供应商服务地址
+        :type URL: str
+        :param _PathSuffix: 调用对话补全的 Path
+        :type PathSuffix: str
+        :param _AdministratorList: 供应商负责人列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AdministratorList: list of UserBriefInfo
+        """
+        self._SupplierId = None
+        self._Name = None
+        self._URL = None
+        self._PathSuffix = None
+        self._AdministratorList = None
+
+    @property
+    def SupplierId(self):
+        r"""供应商 ID
+        :rtype: str
+        """
+        return self._SupplierId
+
+    @SupplierId.setter
+    def SupplierId(self, SupplierId):
+        self._SupplierId = SupplierId
+
+    @property
+    def Name(self):
+        r"""供应商名称
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def URL(self):
+        r"""供应商服务地址
+        :rtype: str
+        """
+        return self._URL
+
+    @URL.setter
+    def URL(self, URL):
+        self._URL = URL
+
+    @property
+    def PathSuffix(self):
+        r"""调用对话补全的 Path
+        :rtype: str
+        """
+        return self._PathSuffix
+
+    @PathSuffix.setter
+    def PathSuffix(self, PathSuffix):
+        self._PathSuffix = PathSuffix
+
+    @property
+    def AdministratorList(self):
+        r"""供应商负责人列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of UserBriefInfo
+        """
+        return self._AdministratorList
+
+    @AdministratorList.setter
+    def AdministratorList(self, AdministratorList):
+        self._AdministratorList = AdministratorList
+
+
+    def _deserialize(self, params):
+        self._SupplierId = params.get("SupplierId")
+        self._Name = params.get("Name")
+        self._URL = params.get("URL")
+        self._PathSuffix = params.get("PathSuffix")
+        if params.get("AdministratorList") is not None:
+            self._AdministratorList = []
+            for item in params.get("AdministratorList"):
+                obj = UserBriefInfo()
+                obj._deserialize(item)
+                self._AdministratorList.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EvaluationModelView(AbstractModel):
+    r"""按模型维度展示的配置管理记录
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ModelInfo: 模型配置
+        :type ModelInfo: :class:`tencentcloud.tione.v20211111.models.EvalModelInfo`
+        :param _Supplier: 该模型所属供应商的非敏感摘要
+        :type Supplier: :class:`tencentcloud.tione.v20211111.models.EvaluationModelSupplierBrief`
+        """
+        self._ModelInfo = None
+        self._Supplier = None
+
+    @property
+    def ModelInfo(self):
+        r"""模型配置
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvalModelInfo`
+        """
+        return self._ModelInfo
+
+    @ModelInfo.setter
+    def ModelInfo(self, ModelInfo):
+        self._ModelInfo = ModelInfo
+
+    @property
+    def Supplier(self):
+        r"""该模型所属供应商的非敏感摘要
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationModelSupplierBrief`
+        """
+        return self._Supplier
+
+    @Supplier.setter
+    def Supplier(self, Supplier):
+        self._Supplier = Supplier
+
+
+    def _deserialize(self, params):
+        if params.get("ModelInfo") is not None:
+            self._ModelInfo = EvalModelInfo()
+            self._ModelInfo._deserialize(params.get("ModelInfo"))
+        if params.get("Supplier") is not None:
+            self._Supplier = EvaluationModelSupplierBrief()
+            self._Supplier._deserialize(params.get("Supplier"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EvaluationMountSpec(AbstractModel):
+    r"""评测挂载路径配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MappingPath: <p>挂载路径</p>
+        :type MappingPath: str
+        :param _Type: <p>类型</p>
+        :type Type: str
+        :param _PublicDataSource: <p>数据源</p>
+        :type PublicDataSource: :class:`tencentcloud.tione.v20211111.models.PublicDataSourceFS`
+        :param _GooseFSx: <p>GooseFSx配置</p>
+        :type GooseFSx: :class:`tencentcloud.tione.v20211111.models.GooseFSx`
+        :param _PublicDataset: <p>数据集配置</p>
+        :type PublicDataset: :class:`tencentcloud.tione.v20211111.models.DataSetConfig`
+        :param _CosPathInfo: <p>COS配置</p>
+        :type CosPathInfo: :class:`tencentcloud.tione.v20211111.models.CosPathInfo`
+        :param _GooseFSSource: <p>GooseFS配置</p>
+        :type GooseFSSource: :class:`tencentcloud.tione.v20211111.models.GooseFS`
+        :param _GooseFSxClientClusterId: <p>用于 PublicDataset 和 PublicDataSource 中底层为 GooseFSx 的情况</p>
+        :type GooseFSxClientClusterId: str
+        :param _ReadOnly: <p>是否只读</p>
+        :type ReadOnly: bool
+        """
+        self._MappingPath = None
+        self._Type = None
+        self._PublicDataSource = None
+        self._GooseFSx = None
+        self._PublicDataset = None
+        self._CosPathInfo = None
+        self._GooseFSSource = None
+        self._GooseFSxClientClusterId = None
+        self._ReadOnly = None
+
+    @property
+    def MappingPath(self):
+        r"""<p>挂载路径</p>
+        :rtype: str
+        """
+        return self._MappingPath
+
+    @MappingPath.setter
+    def MappingPath(self, MappingPath):
+        self._MappingPath = MappingPath
+
+    @property
+    def Type(self):
+        r"""<p>类型</p>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def PublicDataSource(self):
+        r"""<p>数据源</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.PublicDataSourceFS`
+        """
+        return self._PublicDataSource
+
+    @PublicDataSource.setter
+    def PublicDataSource(self, PublicDataSource):
+        self._PublicDataSource = PublicDataSource
+
+    @property
+    def GooseFSx(self):
+        r"""<p>GooseFSx配置</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.GooseFSx`
+        """
+        return self._GooseFSx
+
+    @GooseFSx.setter
+    def GooseFSx(self, GooseFSx):
+        self._GooseFSx = GooseFSx
+
+    @property
+    def PublicDataset(self):
+        r"""<p>数据集配置</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DataSetConfig`
+        """
+        return self._PublicDataset
+
+    @PublicDataset.setter
+    def PublicDataset(self, PublicDataset):
+        self._PublicDataset = PublicDataset
+
+    @property
+    def CosPathInfo(self):
+        r"""<p>COS配置</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.CosPathInfo`
+        """
+        return self._CosPathInfo
+
+    @CosPathInfo.setter
+    def CosPathInfo(self, CosPathInfo):
+        self._CosPathInfo = CosPathInfo
+
+    @property
+    def GooseFSSource(self):
+        r"""<p>GooseFS配置</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.GooseFS`
+        """
+        return self._GooseFSSource
+
+    @GooseFSSource.setter
+    def GooseFSSource(self, GooseFSSource):
+        self._GooseFSSource = GooseFSSource
+
+    @property
+    def GooseFSxClientClusterId(self):
+        r"""<p>用于 PublicDataset 和 PublicDataSource 中底层为 GooseFSx 的情况</p>
+        :rtype: str
+        """
+        return self._GooseFSxClientClusterId
+
+    @GooseFSxClientClusterId.setter
+    def GooseFSxClientClusterId(self, GooseFSxClientClusterId):
+        self._GooseFSxClientClusterId = GooseFSxClientClusterId
+
+    @property
+    def ReadOnly(self):
+        r"""<p>是否只读</p>
+        :rtype: bool
+        """
+        return self._ReadOnly
+
+    @ReadOnly.setter
+    def ReadOnly(self, ReadOnly):
+        self._ReadOnly = ReadOnly
+
+
+    def _deserialize(self, params):
+        self._MappingPath = params.get("MappingPath")
+        self._Type = params.get("Type")
+        if params.get("PublicDataSource") is not None:
+            self._PublicDataSource = PublicDataSourceFS()
+            self._PublicDataSource._deserialize(params.get("PublicDataSource"))
+        if params.get("GooseFSx") is not None:
+            self._GooseFSx = GooseFSx()
+            self._GooseFSx._deserialize(params.get("GooseFSx"))
+        if params.get("PublicDataset") is not None:
+            self._PublicDataset = DataSetConfig()
+            self._PublicDataset._deserialize(params.get("PublicDataset"))
+        if params.get("CosPathInfo") is not None:
+            self._CosPathInfo = CosPathInfo()
+            self._CosPathInfo._deserialize(params.get("CosPathInfo"))
+        if params.get("GooseFSSource") is not None:
+            self._GooseFSSource = GooseFS()
+            self._GooseFSSource._deserialize(params.get("GooseFSSource"))
+        self._GooseFSxClientClusterId = params.get("GooseFSxClientClusterId")
+        self._ReadOnly = params.get("ReadOnly")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EvaluationOutput(AbstractModel):
+    r"""大模型评测输出配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Type: <p>输出配置的类型，例如<br>&quot;&quot;: CFS<br>&quot;PUBLIC_DATA_SOURCE&quot;: 数据源<br>&quot;GOOSEFSX&quot;: GooseFSx<br>&quot;COS&quot;: COS</p>
+        :type Type: str
+        :param _Id: <p>相关输出底层配置的ID</p>
+        :type Id: str
+        :param _Path: <p>相关输出底层配置的路径</p>
+        :type Path: str
+        :param _CosPathInfo: <p>当Type填COS时，填写本字段</p>
+        :type CosPathInfo: :class:`tencentcloud.tione.v20211111.models.CosPathInfo`
+        :param _GooseFSSource: <p>GooseFS配置</p>
+        :type GooseFSSource: :class:`tencentcloud.tione.v20211111.models.GooseFS`
+        :param _GooseFSx: GooseFSx 配置
+        :type GooseFSx: :class:`tencentcloud.tione.v20211111.models.GooseFSx`
+        :param _GooseFSxClientClusterId: GooseFSx 客户端集群 ID，输出到公有数据源且底层为 GooseFSx 时填写
+        :type GooseFSxClientClusterId: str
+        """
+        self._Type = None
+        self._Id = None
+        self._Path = None
+        self._CosPathInfo = None
+        self._GooseFSSource = None
+        self._GooseFSx = None
+        self._GooseFSxClientClusterId = None
+
+    @property
+    def Type(self):
+        r"""<p>输出配置的类型，例如<br>&quot;&quot;: CFS<br>&quot;PUBLIC_DATA_SOURCE&quot;: 数据源<br>&quot;GOOSEFSX&quot;: GooseFSx<br>&quot;COS&quot;: COS</p>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def Id(self):
+        r"""<p>相关输出底层配置的ID</p>
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Path(self):
+        r"""<p>相关输出底层配置的路径</p>
+        :rtype: str
+        """
+        return self._Path
+
+    @Path.setter
+    def Path(self, Path):
+        self._Path = Path
+
+    @property
+    def CosPathInfo(self):
+        r"""<p>当Type填COS时，填写本字段</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.CosPathInfo`
+        """
+        return self._CosPathInfo
+
+    @CosPathInfo.setter
+    def CosPathInfo(self, CosPathInfo):
+        self._CosPathInfo = CosPathInfo
+
+    @property
+    def GooseFSSource(self):
+        r"""<p>GooseFS配置</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.GooseFS`
+        """
+        return self._GooseFSSource
+
+    @GooseFSSource.setter
+    def GooseFSSource(self, GooseFSSource):
+        self._GooseFSSource = GooseFSSource
+
+    @property
+    def GooseFSx(self):
+        r"""GooseFSx 配置
+        :rtype: :class:`tencentcloud.tione.v20211111.models.GooseFSx`
+        """
+        return self._GooseFSx
+
+    @GooseFSx.setter
+    def GooseFSx(self, GooseFSx):
+        self._GooseFSx = GooseFSx
+
+    @property
+    def GooseFSxClientClusterId(self):
+        r"""GooseFSx 客户端集群 ID，输出到公有数据源且底层为 GooseFSx 时填写
+        :rtype: str
+        """
+        return self._GooseFSxClientClusterId
+
+    @GooseFSxClientClusterId.setter
+    def GooseFSxClientClusterId(self, GooseFSxClientClusterId):
+        self._GooseFSxClientClusterId = GooseFSxClientClusterId
+
+
+    def _deserialize(self, params):
+        self._Type = params.get("Type")
+        self._Id = params.get("Id")
+        self._Path = params.get("Path")
+        if params.get("CosPathInfo") is not None:
+            self._CosPathInfo = CosPathInfo()
+            self._CosPathInfo._deserialize(params.get("CosPathInfo"))
+        if params.get("GooseFSSource") is not None:
+            self._GooseFSSource = GooseFS()
+            self._GooseFSSource._deserialize(params.get("GooseFSSource"))
+        if params.get("GooseFSx") is not None:
+            self._GooseFSx = GooseFSx()
+            self._GooseFSx._deserialize(params.get("GooseFSx"))
+        self._GooseFSxClientClusterId = params.get("GooseFSxClientClusterId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EvaluationResource(AbstractModel):
+    r"""评测资源结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ChargeType: 计费与资源
+        :type ChargeType: str
+        :param _ResourceGroupId: 计费与资源 
+        :type ResourceGroupId: str
+        :param _ResourceGroupName: 资源组名称
+        :type ResourceGroupName: str
+        :param _Resources: 计费与资源 
+        :type Resources: :class:`tencentcloud.tione.v20211111.models.ResourceInfo`
+        :param _InstanceType: 资源类型
+        :type InstanceType: str
+        :param _InstanceTypeAlias: 后付费资源信息
+        :type InstanceTypeAlias: str
+        :param _InstancePerReplicas: 单副本下的实例数，仅在部署类型为DIST时生效，默认1
+        :type InstancePerReplicas: int
+        :param _DeployType: 部署类型
+        :type DeployType: str
+        :param _ResourceGroupSWType: 资源组类型
+        :type ResourceGroupSWType: str
+        :param _ResourceSupplyAttribute: <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+        :type ResourceSupplyAttribute: :class:`tencentcloud.tione.v20211111.models.ResourceSupplyAttribute`
+        """
+        self._ChargeType = None
+        self._ResourceGroupId = None
+        self._ResourceGroupName = None
+        self._Resources = None
+        self._InstanceType = None
+        self._InstanceTypeAlias = None
+        self._InstancePerReplicas = None
+        self._DeployType = None
+        self._ResourceGroupSWType = None
+        self._ResourceSupplyAttribute = None
+
+    @property
+    def ChargeType(self):
+        r"""计费与资源
+        :rtype: str
+        """
+        return self._ChargeType
+
+    @ChargeType.setter
+    def ChargeType(self, ChargeType):
+        self._ChargeType = ChargeType
+
+    @property
+    def ResourceGroupId(self):
+        r"""计费与资源 
+        :rtype: str
+        """
+        return self._ResourceGroupId
+
+    @ResourceGroupId.setter
+    def ResourceGroupId(self, ResourceGroupId):
+        self._ResourceGroupId = ResourceGroupId
+
+    @property
+    def ResourceGroupName(self):
+        r"""资源组名称
+        :rtype: str
+        """
+        return self._ResourceGroupName
+
+    @ResourceGroupName.setter
+    def ResourceGroupName(self, ResourceGroupName):
+        self._ResourceGroupName = ResourceGroupName
+
+    @property
+    def Resources(self):
+        r"""计费与资源 
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ResourceInfo`
+        """
+        return self._Resources
+
+    @Resources.setter
+    def Resources(self, Resources):
+        self._Resources = Resources
+
+    @property
+    def InstanceType(self):
+        r"""资源类型
+        :rtype: str
+        """
+        return self._InstanceType
+
+    @InstanceType.setter
+    def InstanceType(self, InstanceType):
+        self._InstanceType = InstanceType
+
+    @property
+    def InstanceTypeAlias(self):
+        r"""后付费资源信息
+        :rtype: str
+        """
+        return self._InstanceTypeAlias
+
+    @InstanceTypeAlias.setter
+    def InstanceTypeAlias(self, InstanceTypeAlias):
+        self._InstanceTypeAlias = InstanceTypeAlias
+
+    @property
+    def InstancePerReplicas(self):
+        r"""单副本下的实例数，仅在部署类型为DIST时生效，默认1
+        :rtype: int
+        """
+        return self._InstancePerReplicas
+
+    @InstancePerReplicas.setter
+    def InstancePerReplicas(self, InstancePerReplicas):
+        self._InstancePerReplicas = InstancePerReplicas
+
+    @property
+    def DeployType(self):
+        r"""部署类型
+        :rtype: str
+        """
+        return self._DeployType
+
+    @DeployType.setter
+    def DeployType(self, DeployType):
+        self._DeployType = DeployType
+
+    @property
+    def ResourceGroupSWType(self):
+        r"""资源组类型
+        :rtype: str
+        """
+        return self._ResourceGroupSWType
+
+    @ResourceGroupSWType.setter
+    def ResourceGroupSWType(self, ResourceGroupSWType):
+        self._ResourceGroupSWType = ResourceGroupSWType
+
+    @property
+    def ResourceSupplyAttribute(self):
+        r"""<p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ResourceSupplyAttribute`
+        """
+        return self._ResourceSupplyAttribute
+
+    @ResourceSupplyAttribute.setter
+    def ResourceSupplyAttribute(self, ResourceSupplyAttribute):
+        self._ResourceSupplyAttribute = ResourceSupplyAttribute
+
+
+    def _deserialize(self, params):
+        self._ChargeType = params.get("ChargeType")
+        self._ResourceGroupId = params.get("ResourceGroupId")
+        self._ResourceGroupName = params.get("ResourceGroupName")
+        if params.get("Resources") is not None:
+            self._Resources = ResourceInfo()
+            self._Resources._deserialize(params.get("Resources"))
+        self._InstanceType = params.get("InstanceType")
+        self._InstanceTypeAlias = params.get("InstanceTypeAlias")
+        self._InstancePerReplicas = params.get("InstancePerReplicas")
+        self._DeployType = params.get("DeployType")
+        self._ResourceGroupSWType = params.get("ResourceGroupSWType")
+        if params.get("ResourceSupplyAttribute") is not None:
+            self._ResourceSupplyAttribute = ResourceSupplyAttribute()
+            self._ResourceSupplyAttribute._deserialize(params.get("ResourceSupplyAttribute"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EvaluationSet(AbstractModel):
+    r"""评测项
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EvaluationSetId: 评测集ID
+        :type EvaluationSetId: str
+        :param _Mode: 评测模式
+        :type Mode: str
+        :param _Name: 名称
+        :type Name: str
+        :param _Dataset: 评测集
+        :type Dataset: :class:`tencentcloud.tione.v20211111.models.SimpleCFSConfig`
+        :param _Creator: 创建者
+        :type Creator: :class:`tencentcloud.tione.v20211111.models.UserBriefInfo`
+        :param _AdministratorList: 负责人
+        :type AdministratorList: list of UserBriefInfo
+        :param _Description: 备注
+        :type Description: str
+        :param _KeywordList: 评测集标签
+        :type KeywordList: list of str
+        :param _UpdateTime: 更新时间
+        :type UpdateTime: str
+        :param _CreateTime: 创建时间
+        :type CreateTime: str
+        :param _Source: 来源
+        :type Source: str
+        :param _ResourceRemark: 资源说明，示例：推荐 CPU 4核、内存 8G
+        :type ResourceRemark: str
+        :param _Category: 类型
+        :type Category: str
+        :param _PerformanceEvaluationMetricNameList: 用于记录性能评测的评测项中用户关注的指标
+        :type PerformanceEvaluationMetricNameList: list of MetricIntro
+        :param _DatasetStatus: 数据集就绪状态；CLS 日志数据回放评测项创建后，日志数据在后台异步拉取，本字段反映拉取进度 "PULLING": 数据集拉取中（尚未就绪） "READY":   数据集已就绪 "FAILED":  数据集拉取失败
+        :type DatasetStatus: str
+        :param _DatasetFailureReason: DatasetStatus 为 `FAILED` 时的失败原因
+        :type DatasetFailureReason: str
+        """
+        self._EvaluationSetId = None
+        self._Mode = None
+        self._Name = None
+        self._Dataset = None
+        self._Creator = None
+        self._AdministratorList = None
+        self._Description = None
+        self._KeywordList = None
+        self._UpdateTime = None
+        self._CreateTime = None
+        self._Source = None
+        self._ResourceRemark = None
+        self._Category = None
+        self._PerformanceEvaluationMetricNameList = None
+        self._DatasetStatus = None
+        self._DatasetFailureReason = None
+
+    @property
+    def EvaluationSetId(self):
+        r"""评测集ID
+        :rtype: str
+        """
+        return self._EvaluationSetId
+
+    @EvaluationSetId.setter
+    def EvaluationSetId(self, EvaluationSetId):
+        self._EvaluationSetId = EvaluationSetId
+
+    @property
+    def Mode(self):
+        r"""评测模式
+        :rtype: str
+        """
+        return self._Mode
+
+    @Mode.setter
+    def Mode(self, Mode):
+        self._Mode = Mode
+
+    @property
+    def Name(self):
+        r"""名称
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Dataset(self):
+        r"""评测集
+        :rtype: :class:`tencentcloud.tione.v20211111.models.SimpleCFSConfig`
+        """
+        return self._Dataset
+
+    @Dataset.setter
+    def Dataset(self, Dataset):
+        self._Dataset = Dataset
+
+    @property
+    def Creator(self):
+        r"""创建者
+        :rtype: :class:`tencentcloud.tione.v20211111.models.UserBriefInfo`
+        """
+        return self._Creator
+
+    @Creator.setter
+    def Creator(self, Creator):
+        self._Creator = Creator
+
+    @property
+    def AdministratorList(self):
+        r"""负责人
+        :rtype: list of UserBriefInfo
+        """
+        return self._AdministratorList
+
+    @AdministratorList.setter
+    def AdministratorList(self, AdministratorList):
+        self._AdministratorList = AdministratorList
+
+    @property
+    def Description(self):
+        r"""备注
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def KeywordList(self):
+        r"""评测集标签
+        :rtype: list of str
+        """
+        return self._KeywordList
+
+    @KeywordList.setter
+    def KeywordList(self, KeywordList):
+        self._KeywordList = KeywordList
+
+    @property
+    def UpdateTime(self):
+        r"""更新时间
+        :rtype: str
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def CreateTime(self):
+        r"""创建时间
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def Source(self):
+        r"""来源
+        :rtype: str
+        """
+        return self._Source
+
+    @Source.setter
+    def Source(self, Source):
+        self._Source = Source
+
+    @property
+    def ResourceRemark(self):
+        r"""资源说明，示例：推荐 CPU 4核、内存 8G
+        :rtype: str
+        """
+        return self._ResourceRemark
+
+    @ResourceRemark.setter
+    def ResourceRemark(self, ResourceRemark):
+        self._ResourceRemark = ResourceRemark
+
+    @property
+    def Category(self):
+        r"""类型
+        :rtype: str
+        """
+        return self._Category
+
+    @Category.setter
+    def Category(self, Category):
+        self._Category = Category
+
+    @property
+    def PerformanceEvaluationMetricNameList(self):
+        r"""用于记录性能评测的评测项中用户关注的指标
+        :rtype: list of MetricIntro
+        """
+        return self._PerformanceEvaluationMetricNameList
+
+    @PerformanceEvaluationMetricNameList.setter
+    def PerformanceEvaluationMetricNameList(self, PerformanceEvaluationMetricNameList):
+        self._PerformanceEvaluationMetricNameList = PerformanceEvaluationMetricNameList
+
+    @property
+    def DatasetStatus(self):
+        r"""数据集就绪状态；CLS 日志数据回放评测项创建后，日志数据在后台异步拉取，本字段反映拉取进度 "PULLING": 数据集拉取中（尚未就绪） "READY":   数据集已就绪 "FAILED":  数据集拉取失败
+        :rtype: str
+        """
+        return self._DatasetStatus
+
+    @DatasetStatus.setter
+    def DatasetStatus(self, DatasetStatus):
+        self._DatasetStatus = DatasetStatus
+
+    @property
+    def DatasetFailureReason(self):
+        r"""DatasetStatus 为 `FAILED` 时的失败原因
+        :rtype: str
+        """
+        return self._DatasetFailureReason
+
+    @DatasetFailureReason.setter
+    def DatasetFailureReason(self, DatasetFailureReason):
+        self._DatasetFailureReason = DatasetFailureReason
+
+
+    def _deserialize(self, params):
+        self._EvaluationSetId = params.get("EvaluationSetId")
+        self._Mode = params.get("Mode")
+        self._Name = params.get("Name")
+        if params.get("Dataset") is not None:
+            self._Dataset = SimpleCFSConfig()
+            self._Dataset._deserialize(params.get("Dataset"))
+        if params.get("Creator") is not None:
+            self._Creator = UserBriefInfo()
+            self._Creator._deserialize(params.get("Creator"))
+        if params.get("AdministratorList") is not None:
+            self._AdministratorList = []
+            for item in params.get("AdministratorList"):
+                obj = UserBriefInfo()
+                obj._deserialize(item)
+                self._AdministratorList.append(obj)
+        self._Description = params.get("Description")
+        self._KeywordList = params.get("KeywordList")
+        self._UpdateTime = params.get("UpdateTime")
+        self._CreateTime = params.get("CreateTime")
+        self._Source = params.get("Source")
+        self._ResourceRemark = params.get("ResourceRemark")
+        self._Category = params.get("Category")
+        if params.get("PerformanceEvaluationMetricNameList") is not None:
+            self._PerformanceEvaluationMetricNameList = []
+            for item in params.get("PerformanceEvaluationMetricNameList"):
+                obj = MetricIntro()
+                obj._deserialize(item)
+                self._PerformanceEvaluationMetricNameList.append(obj)
+        self._DatasetStatus = params.get("DatasetStatus")
+        self._DatasetFailureReason = params.get("DatasetFailureReason")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EvaluationSetBaseline(AbstractModel):
+    r"""评测集的基线标准
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EvaluationSetId: 评测项ID
+        :type EvaluationSetId: str
+        :param _Name: 评测项名称，不超过60个字符，仅支持中英文、数字、下划线、短横、英文句号和空格，只能以中英文、数字开头
+        :type Name: str
+        :param _BaselineMetricList: 基线指标列表，至少1个元素；每个元素的名称不重复，且名称集合等于对应评测项的Dataset.MetricNames
+        :type BaselineMetricList: list of BaselineMetric
+        :param _ConfigName: 压测配置名称，取 PerformanceEvaluationConfig.Name 性能基线用于区分同一评测项下的多组压测配置，例如“并发10-短文本”和“并发50-长文本” 【后端校验】1. Category 为 EFFICIENCY 以外的基线必须为空; 2. 历史性能基线为空时按空配置参与对比
+        :type ConfigName: str
+        """
+        self._EvaluationSetId = None
+        self._Name = None
+        self._BaselineMetricList = None
+        self._ConfigName = None
+
+    @property
+    def EvaluationSetId(self):
+        r"""评测项ID
+        :rtype: str
+        """
+        return self._EvaluationSetId
+
+    @EvaluationSetId.setter
+    def EvaluationSetId(self, EvaluationSetId):
+        self._EvaluationSetId = EvaluationSetId
+
+    @property
+    def Name(self):
+        r"""评测项名称，不超过60个字符，仅支持中英文、数字、下划线、短横、英文句号和空格，只能以中英文、数字开头
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def BaselineMetricList(self):
+        r"""基线指标列表，至少1个元素；每个元素的名称不重复，且名称集合等于对应评测项的Dataset.MetricNames
+        :rtype: list of BaselineMetric
+        """
+        return self._BaselineMetricList
+
+    @BaselineMetricList.setter
+    def BaselineMetricList(self, BaselineMetricList):
+        self._BaselineMetricList = BaselineMetricList
+
+    @property
+    def ConfigName(self):
+        r"""压测配置名称，取 PerformanceEvaluationConfig.Name 性能基线用于区分同一评测项下的多组压测配置，例如“并发10-短文本”和“并发50-长文本” 【后端校验】1. Category 为 EFFICIENCY 以外的基线必须为空; 2. 历史性能基线为空时按空配置参与对比
+        :rtype: str
+        """
+        return self._ConfigName
+
+    @ConfigName.setter
+    def ConfigName(self, ConfigName):
+        self._ConfigName = ConfigName
+
+
+    def _deserialize(self, params):
+        self._EvaluationSetId = params.get("EvaluationSetId")
+        self._Name = params.get("Name")
+        if params.get("BaselineMetricList") is not None:
+            self._BaselineMetricList = []
+            for item in params.get("BaselineMetricList"):
+                obj = BaselineMetric()
+                obj._deserialize(item)
+                self._BaselineMetricList.append(obj)
+        self._ConfigName = params.get("ConfigName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EvaluationSetReference(AbstractModel):
+    r"""评测项变更的部分
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EvaluationSetId: 评测项ID
+        :type EvaluationSetId: str
+        :param _Dataset: 针对评测项进行了修改的部分
+        :type Dataset: :class:`tencentcloud.tione.v20211111.models.SimpleCFSConfig`
+        :param _Source: 评测项来源
+        :type Source: str
+        """
+        self._EvaluationSetId = None
+        self._Dataset = None
+        self._Source = None
+
+    @property
+    def EvaluationSetId(self):
+        r"""评测项ID
+        :rtype: str
+        """
+        return self._EvaluationSetId
+
+    @EvaluationSetId.setter
+    def EvaluationSetId(self, EvaluationSetId):
+        self._EvaluationSetId = EvaluationSetId
+
+    @property
+    def Dataset(self):
+        r"""针对评测项进行了修改的部分
+        :rtype: :class:`tencentcloud.tione.v20211111.models.SimpleCFSConfig`
+        """
+        return self._Dataset
+
+    @Dataset.setter
+    def Dataset(self, Dataset):
+        self._Dataset = Dataset
+
+    @property
+    def Source(self):
+        r"""评测项来源
+        :rtype: str
+        """
+        return self._Source
+
+    @Source.setter
+    def Source(self, Source):
+        self._Source = Source
+
+
+    def _deserialize(self, params):
+        self._EvaluationSetId = params.get("EvaluationSetId")
+        if params.get("Dataset") is not None:
+            self._Dataset = SimpleCFSConfig()
+            self._Dataset._deserialize(params.get("Dataset"))
+        self._Source = params.get("Source")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EvaluationStoppingCondition(AbstractModel):
+    r"""模型性能评测停止条件
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MaxConcurrency: 最大并发数，达到后停止（容量探测模式下生效）
+        :type MaxConcurrency: int
+        :param _MaxDurationInSeconds: 最大运行时长（秒），达到后停止
+        :type MaxDurationInSeconds: int
+        :param _MaxFailureRate: 最大失败率（0~1），达到后停止，例如 0.1 表示 10%
+        :type MaxFailureRate: float
+        :param _MinOutputThroughput: token 最低生成速度，单位为 token/s，达到后停止
+        :type MinOutputThroughput: float
+        :param _Conditions: 其他终止条件列表，采用 key-value 结构，满足任一条件即触发停止
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Conditions: list of StoppingConditionItem
+        """
+        self._MaxConcurrency = None
+        self._MaxDurationInSeconds = None
+        self._MaxFailureRate = None
+        self._MinOutputThroughput = None
+        self._Conditions = None
+
+    @property
+    def MaxConcurrency(self):
+        r"""最大并发数，达到后停止（容量探测模式下生效）
+        :rtype: int
+        """
+        return self._MaxConcurrency
+
+    @MaxConcurrency.setter
+    def MaxConcurrency(self, MaxConcurrency):
+        self._MaxConcurrency = MaxConcurrency
+
+    @property
+    def MaxDurationInSeconds(self):
+        r"""最大运行时长（秒），达到后停止
+        :rtype: int
+        """
+        return self._MaxDurationInSeconds
+
+    @MaxDurationInSeconds.setter
+    def MaxDurationInSeconds(self, MaxDurationInSeconds):
+        self._MaxDurationInSeconds = MaxDurationInSeconds
+
+    @property
+    def MaxFailureRate(self):
+        r"""最大失败率（0~1），达到后停止，例如 0.1 表示 10%
+        :rtype: float
+        """
+        return self._MaxFailureRate
+
+    @MaxFailureRate.setter
+    def MaxFailureRate(self, MaxFailureRate):
+        self._MaxFailureRate = MaxFailureRate
+
+    @property
+    def MinOutputThroughput(self):
+        r"""token 最低生成速度，单位为 token/s，达到后停止
+        :rtype: float
+        """
+        return self._MinOutputThroughput
+
+    @MinOutputThroughput.setter
+    def MinOutputThroughput(self, MinOutputThroughput):
+        self._MinOutputThroughput = MinOutputThroughput
+
+    @property
+    def Conditions(self):
+        r"""其他终止条件列表，采用 key-value 结构，满足任一条件即触发停止
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of StoppingConditionItem
+        """
+        return self._Conditions
+
+    @Conditions.setter
+    def Conditions(self, Conditions):
+        self._Conditions = Conditions
+
+
+    def _deserialize(self, params):
+        self._MaxConcurrency = params.get("MaxConcurrency")
+        self._MaxDurationInSeconds = params.get("MaxDurationInSeconds")
+        self._MaxFailureRate = params.get("MaxFailureRate")
+        self._MinOutputThroughput = params.get("MinOutputThroughput")
+        if params.get("Conditions") is not None:
+            self._Conditions = []
+            for item in params.get("Conditions"):
+                obj = StoppingConditionItem()
+                obj._deserialize(item)
+                self._Conditions.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EvaluationSummary(AbstractModel):
+    r"""EvaluationSummary
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: 任务id
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TaskId: str
+        :param _EvaluationType: 评测类型
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EvaluationType: str
+        :param _CreateTime: 创建时间
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CreateTime: str
+        :param _ObjectiveMetrics: 客观评测指标
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ObjectiveMetrics: list of ObjectiveMetric
+        :param _SubjectiveMetrics: 主观评测指标
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SubjectiveMetrics: list of SubjectiveMetric
+        :param _TaskName: 评测名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TaskName: str
+        """
+        self._TaskId = None
+        self._EvaluationType = None
+        self._CreateTime = None
+        self._ObjectiveMetrics = None
+        self._SubjectiveMetrics = None
+        self._TaskName = None
+
+    @property
+    def TaskId(self):
+        r"""任务id
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def EvaluationType(self):
+        r"""评测类型
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._EvaluationType
+
+    @EvaluationType.setter
+    def EvaluationType(self, EvaluationType):
+        self._EvaluationType = EvaluationType
+
+    @property
+    def CreateTime(self):
+        r"""创建时间
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def ObjectiveMetrics(self):
+        r"""客观评测指标
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ObjectiveMetric
+        """
+        return self._ObjectiveMetrics
+
+    @ObjectiveMetrics.setter
+    def ObjectiveMetrics(self, ObjectiveMetrics):
+        self._ObjectiveMetrics = ObjectiveMetrics
+
+    @property
+    def SubjectiveMetrics(self):
+        r"""主观评测指标
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of SubjectiveMetric
+        """
+        return self._SubjectiveMetrics
+
+    @SubjectiveMetrics.setter
+    def SubjectiveMetrics(self, SubjectiveMetrics):
+        self._SubjectiveMetrics = SubjectiveMetrics
+
+    @property
+    def TaskName(self):
+        r"""评测名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TaskName
+
+    @TaskName.setter
+    def TaskName(self, TaskName):
+        self._TaskName = TaskName
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._EvaluationType = params.get("EvaluationType")
+        self._CreateTime = params.get("CreateTime")
+        if params.get("ObjectiveMetrics") is not None:
+            self._ObjectiveMetrics = []
+            for item in params.get("ObjectiveMetrics"):
+                obj = ObjectiveMetric()
+                obj._deserialize(item)
+                self._ObjectiveMetrics.append(obj)
+        if params.get("SubjectiveMetrics") is not None:
+            self._SubjectiveMetrics = []
+            for item in params.get("SubjectiveMetrics"):
+                obj = SubjectiveMetric()
+                obj._deserialize(item)
+                self._SubjectiveMetrics.append(obj)
+        self._TaskName = params.get("TaskName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EvaluationTaskStatistics(AbstractModel):
+    r"""评测列表顶部的逻辑任务统计；统计单位是逻辑任务的 latest execution，不受列表筛选和分页影响
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalTaskCount: 权限范围内的逻辑任务总数
+        :type TotalTaskCount: int
+        :param _CompletedTaskCount: latest execution 状态为 COMPLETED 的逻辑任务数
+        :type CompletedTaskCount: int
+        :param _EvaluatingTaskCount: latest execution 状态为 EVALUATING 的逻辑任务数
+        :type EvaluatingTaskCount: int
+        :param _TemplateTaskCount: latest execution 由评测模板创建的逻辑任务数
+        :type TemplateTaskCount: int
+        """
+        self._TotalTaskCount = None
+        self._CompletedTaskCount = None
+        self._EvaluatingTaskCount = None
+        self._TemplateTaskCount = None
+
+    @property
+    def TotalTaskCount(self):
+        r"""权限范围内的逻辑任务总数
+        :rtype: int
+        """
+        return self._TotalTaskCount
+
+    @TotalTaskCount.setter
+    def TotalTaskCount(self, TotalTaskCount):
+        self._TotalTaskCount = TotalTaskCount
+
+    @property
+    def CompletedTaskCount(self):
+        r"""latest execution 状态为 COMPLETED 的逻辑任务数
+        :rtype: int
+        """
+        return self._CompletedTaskCount
+
+    @CompletedTaskCount.setter
+    def CompletedTaskCount(self, CompletedTaskCount):
+        self._CompletedTaskCount = CompletedTaskCount
+
+    @property
+    def EvaluatingTaskCount(self):
+        r"""latest execution 状态为 EVALUATING 的逻辑任务数
+        :rtype: int
+        """
+        return self._EvaluatingTaskCount
+
+    @EvaluatingTaskCount.setter
+    def EvaluatingTaskCount(self, EvaluatingTaskCount):
+        self._EvaluatingTaskCount = EvaluatingTaskCount
+
+    @property
+    def TemplateTaskCount(self):
+        r"""latest execution 由评测模板创建的逻辑任务数
+        :rtype: int
+        """
+        return self._TemplateTaskCount
+
+    @TemplateTaskCount.setter
+    def TemplateTaskCount(self, TemplateTaskCount):
+        self._TemplateTaskCount = TemplateTaskCount
+
+
+    def _deserialize(self, params):
+        self._TotalTaskCount = params.get("TotalTaskCount")
+        self._CompletedTaskCount = params.get("CompletedTaskCount")
+        self._EvaluatingTaskCount = params.get("EvaluatingTaskCount")
+        self._TemplateTaskCount = params.get("TemplateTaskCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EvaluationTemplate(AbstractModel):
+    r"""评测模板
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EvaluationTemplateId: <p>评测模板ID</p>
+        :type EvaluationTemplateId: str
+        :param _Category: <p>类型：CAPABILITY(功能)、EFFICIENCY(性能)、QUALITY(效果)</p>
+        :type Category: str
+        :param _Name: <p>评测模板名称，不超过60个字符，仅支持中英文、数字、下划线、短横、英文句号和空格，只能以中英文、数字开头</p>
+        :type Name: str
+        :param _EvaluationSetReferenceList: <p>【入参】评测模板对评测集的引用，以及独立出来可修改的部分</p>
+        :type EvaluationSetReferenceList: list of EvaluationSetReference
+        :param _EvaluationSetList: <p>【出参】评测项列表</p>
+        :type EvaluationSetList: list of EvaluationSet
+        :param _Creator: <p>创建者信息</p>
+        :type Creator: :class:`tencentcloud.tione.v20211111.models.UserBriefInfo`
+        :param _AdministratorList: <p>负责人列表</p>
+        :type AdministratorList: list of UserBriefInfo
+        :param _Description: <p>备注，最大长度512</p>
+        :type Description: str
+        :param _UpdateTime: <p>更新时间</p>
+        :type UpdateTime: str
+        :param _Repetition: <p>重复运行次数</p>
+        :type Repetition: int
+        :param _CreateTime: <p>创建时间</p>
+        :type CreateTime: str
+        :param _PerformanceEvaluationConfigList: <p>评测配置</p>
+        :type PerformanceEvaluationConfigList: list of PerformanceEvaluationConfig
+        :param _JobResource: <p>评测使用资源</p>
+        :type JobResource: :class:`tencentcloud.tione.v20211111.models.EvaluationResource`
+        """
+        self._EvaluationTemplateId = None
+        self._Category = None
+        self._Name = None
+        self._EvaluationSetReferenceList = None
+        self._EvaluationSetList = None
+        self._Creator = None
+        self._AdministratorList = None
+        self._Description = None
+        self._UpdateTime = None
+        self._Repetition = None
+        self._CreateTime = None
+        self._PerformanceEvaluationConfigList = None
+        self._JobResource = None
+
+    @property
+    def EvaluationTemplateId(self):
+        r"""<p>评测模板ID</p>
+        :rtype: str
+        """
+        return self._EvaluationTemplateId
+
+    @EvaluationTemplateId.setter
+    def EvaluationTemplateId(self, EvaluationTemplateId):
+        self._EvaluationTemplateId = EvaluationTemplateId
+
+    @property
+    def Category(self):
+        r"""<p>类型：CAPABILITY(功能)、EFFICIENCY(性能)、QUALITY(效果)</p>
+        :rtype: str
+        """
+        return self._Category
+
+    @Category.setter
+    def Category(self, Category):
+        self._Category = Category
+
+    @property
+    def Name(self):
+        r"""<p>评测模板名称，不超过60个字符，仅支持中英文、数字、下划线、短横、英文句号和空格，只能以中英文、数字开头</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def EvaluationSetReferenceList(self):
+        r"""<p>【入参】评测模板对评测集的引用，以及独立出来可修改的部分</p>
+        :rtype: list of EvaluationSetReference
+        """
+        return self._EvaluationSetReferenceList
+
+    @EvaluationSetReferenceList.setter
+    def EvaluationSetReferenceList(self, EvaluationSetReferenceList):
+        self._EvaluationSetReferenceList = EvaluationSetReferenceList
+
+    @property
+    def EvaluationSetList(self):
+        r"""<p>【出参】评测项列表</p>
+        :rtype: list of EvaluationSet
+        """
+        return self._EvaluationSetList
+
+    @EvaluationSetList.setter
+    def EvaluationSetList(self, EvaluationSetList):
+        self._EvaluationSetList = EvaluationSetList
+
+    @property
+    def Creator(self):
+        r"""<p>创建者信息</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.UserBriefInfo`
+        """
+        return self._Creator
+
+    @Creator.setter
+    def Creator(self, Creator):
+        self._Creator = Creator
+
+    @property
+    def AdministratorList(self):
+        r"""<p>负责人列表</p>
+        :rtype: list of UserBriefInfo
+        """
+        return self._AdministratorList
+
+    @AdministratorList.setter
+    def AdministratorList(self, AdministratorList):
+        self._AdministratorList = AdministratorList
+
+    @property
+    def Description(self):
+        r"""<p>备注，最大长度512</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def UpdateTime(self):
+        r"""<p>更新时间</p>
+        :rtype: str
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def Repetition(self):
+        r"""<p>重复运行次数</p>
+        :rtype: int
+        """
+        return self._Repetition
+
+    @Repetition.setter
+    def Repetition(self, Repetition):
+        self._Repetition = Repetition
+
+    @property
+    def CreateTime(self):
+        r"""<p>创建时间</p>
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def PerformanceEvaluationConfigList(self):
+        r"""<p>评测配置</p>
+        :rtype: list of PerformanceEvaluationConfig
+        """
+        return self._PerformanceEvaluationConfigList
+
+    @PerformanceEvaluationConfigList.setter
+    def PerformanceEvaluationConfigList(self, PerformanceEvaluationConfigList):
+        self._PerformanceEvaluationConfigList = PerformanceEvaluationConfigList
+
+    @property
+    def JobResource(self):
+        r"""<p>评测使用资源</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationResource`
+        """
+        return self._JobResource
+
+    @JobResource.setter
+    def JobResource(self, JobResource):
+        self._JobResource = JobResource
+
+
+    def _deserialize(self, params):
+        self._EvaluationTemplateId = params.get("EvaluationTemplateId")
+        self._Category = params.get("Category")
+        self._Name = params.get("Name")
+        if params.get("EvaluationSetReferenceList") is not None:
+            self._EvaluationSetReferenceList = []
+            for item in params.get("EvaluationSetReferenceList"):
+                obj = EvaluationSetReference()
+                obj._deserialize(item)
+                self._EvaluationSetReferenceList.append(obj)
+        if params.get("EvaluationSetList") is not None:
+            self._EvaluationSetList = []
+            for item in params.get("EvaluationSetList"):
+                obj = EvaluationSet()
+                obj._deserialize(item)
+                self._EvaluationSetList.append(obj)
+        if params.get("Creator") is not None:
+            self._Creator = UserBriefInfo()
+            self._Creator._deserialize(params.get("Creator"))
+        if params.get("AdministratorList") is not None:
+            self._AdministratorList = []
+            for item in params.get("AdministratorList"):
+                obj = UserBriefInfo()
+                obj._deserialize(item)
+                self._AdministratorList.append(obj)
+        self._Description = params.get("Description")
+        self._UpdateTime = params.get("UpdateTime")
+        self._Repetition = params.get("Repetition")
+        self._CreateTime = params.get("CreateTime")
+        if params.get("PerformanceEvaluationConfigList") is not None:
+            self._PerformanceEvaluationConfigList = []
+            for item in params.get("PerformanceEvaluationConfigList"):
+                obj = PerformanceEvaluationConfig()
+                obj._deserialize(item)
+                self._PerformanceEvaluationConfigList.append(obj)
+        if params.get("JobResource") is not None:
+            self._JobResource = EvaluationResource()
+            self._JobResource._deserialize(params.get("JobResource"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class Event(AbstractModel):
     r"""K8s的Event
 
@@ -16470,6 +36788,117 @@ class ExecAction(AbstractModel):
 
     def _deserialize(self, params):
         self._Command = params.get("Command")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ExecutionRecord(AbstractModel):
+    r"""逻辑任务下的一次执行记录摘要
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: 执行记录 ID（execution id）；切换详情及调用具体能力时使用
+        :type TaskId: str
+        :param _ExecutionSeq: 逻辑任务内的执行序号，从 1 开始
+        :type ExecutionSeq: int
+        :param _CreateTime: 本次执行创建/启动时间，RFC3339
+        :type CreateTime: str
+        :param _EndTime: 本次执行进入终态的时间，RFC3339；未终态时为空
+        :type EndTime: str
+        :param _Status: 本次执行状态，枚举值与同类型列表项 Status 一致
+        :type Status: str
+        :param _IsLatest: 是否为该逻辑任务下最新 execution（冗余展示字段）
+        :type IsLatest: bool
+        """
+        self._TaskId = None
+        self._ExecutionSeq = None
+        self._CreateTime = None
+        self._EndTime = None
+        self._Status = None
+        self._IsLatest = None
+
+    @property
+    def TaskId(self):
+        r"""执行记录 ID（execution id）；切换详情及调用具体能力时使用
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def ExecutionSeq(self):
+        r"""逻辑任务内的执行序号，从 1 开始
+        :rtype: int
+        """
+        return self._ExecutionSeq
+
+    @ExecutionSeq.setter
+    def ExecutionSeq(self, ExecutionSeq):
+        self._ExecutionSeq = ExecutionSeq
+
+    @property
+    def CreateTime(self):
+        r"""本次执行创建/启动时间，RFC3339
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def EndTime(self):
+        r"""本次执行进入终态的时间，RFC3339；未终态时为空
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def Status(self):
+        r"""本次执行状态，枚举值与同类型列表项 Status 一致
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def IsLatest(self):
+        r"""是否为该逻辑任务下最新 execution（冗余展示字段）
+        :rtype: bool
+        """
+        return self._IsLatest
+
+    @IsLatest.setter
+    def IsLatest(self, IsLatest):
+        self._IsLatest = IsLatest
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._ExecutionSeq = params.get("ExecutionSeq")
+        self._CreateTime = params.get("CreateTime")
+        self._EndTime = params.get("EndTime")
+        self._Status = params.get("Status")
+        self._IsLatest = params.get("IsLatest")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -18218,6 +38647,42 @@ class InferTemplateGroup(AbstractModel):
         
 
 
+class InferredResultsAsModel(AbstractModel):
+    r"""评测集中推理结果作为模型输出的评测集集合
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RelatedDatasetNames: 包含推理结果的评测集名称
+        :type RelatedDatasetNames: list of str
+        """
+        self._RelatedDatasetNames = None
+
+    @property
+    def RelatedDatasetNames(self):
+        r"""包含推理结果的评测集名称
+        :rtype: list of str
+        """
+        return self._RelatedDatasetNames
+
+    @RelatedDatasetNames.setter
+    def RelatedDatasetNames(self, RelatedDatasetNames):
+        self._RelatedDatasetNames = RelatedDatasetNames
+
+
+    def _deserialize(self, params):
+        self._RelatedDatasetNames = params.get("RelatedDatasetNames")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class IngressPrivateLinkInfo(AbstractModel):
     r"""私有连接通道信息
 
@@ -18839,6 +39304,592 @@ class IntranetCallInfo(AbstractModel):
         
 
 
+class JudgeModel(AbstractModel):
+    r"""裁判模型配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: 裁判模型名
+        :type Name: str
+        :param _Source: 裁判模型API来源：
+MS：在线服务
+URL：第三方URL
+        :type Source: str
+        :param _ModelServiceAPIInfo: 在线服务调用信息
+        :type ModelServiceAPIInfo: :class:`tencentcloud.tione.v20211111.models.ModelServiceAPIInfo`
+        :param _ThirdPartyAPIInfo: 第三方URL调用信息
+        :type ThirdPartyAPIInfo: :class:`tencentcloud.tione.v20211111.models.ThirdPartyAPIInfo`
+        :param _GenerationParams: 裁判模型的调用参数，JSON
+        :type GenerationParams: str
+        :param _JudgeTemplateContent: 裁判模型打分模板内容
+        :type JudgeTemplateContent: str
+        :param _SystemPrompt: 调用裁判员模型的SystemPrompt
+        :type SystemPrompt: str
+        :param _TemplateId: 如果用户从页面创建，本字段记录了打分模板是从哪个内置/自定义打分模板创建的
+        :type TemplateId: str
+        """
+        self._Name = None
+        self._Source = None
+        self._ModelServiceAPIInfo = None
+        self._ThirdPartyAPIInfo = None
+        self._GenerationParams = None
+        self._JudgeTemplateContent = None
+        self._SystemPrompt = None
+        self._TemplateId = None
+
+    @property
+    def Name(self):
+        r"""裁判模型名
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Source(self):
+        r"""裁判模型API来源：
+MS：在线服务
+URL：第三方URL
+        :rtype: str
+        """
+        return self._Source
+
+    @Source.setter
+    def Source(self, Source):
+        self._Source = Source
+
+    @property
+    def ModelServiceAPIInfo(self):
+        r"""在线服务调用信息
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ModelServiceAPIInfo`
+        """
+        return self._ModelServiceAPIInfo
+
+    @ModelServiceAPIInfo.setter
+    def ModelServiceAPIInfo(self, ModelServiceAPIInfo):
+        self._ModelServiceAPIInfo = ModelServiceAPIInfo
+
+    @property
+    def ThirdPartyAPIInfo(self):
+        r"""第三方URL调用信息
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ThirdPartyAPIInfo`
+        """
+        return self._ThirdPartyAPIInfo
+
+    @ThirdPartyAPIInfo.setter
+    def ThirdPartyAPIInfo(self, ThirdPartyAPIInfo):
+        self._ThirdPartyAPIInfo = ThirdPartyAPIInfo
+
+    @property
+    def GenerationParams(self):
+        r"""裁判模型的调用参数，JSON
+        :rtype: str
+        """
+        return self._GenerationParams
+
+    @GenerationParams.setter
+    def GenerationParams(self, GenerationParams):
+        self._GenerationParams = GenerationParams
+
+    @property
+    def JudgeTemplateContent(self):
+        r"""裁判模型打分模板内容
+        :rtype: str
+        """
+        return self._JudgeTemplateContent
+
+    @JudgeTemplateContent.setter
+    def JudgeTemplateContent(self, JudgeTemplateContent):
+        self._JudgeTemplateContent = JudgeTemplateContent
+
+    @property
+    def SystemPrompt(self):
+        r"""调用裁判员模型的SystemPrompt
+        :rtype: str
+        """
+        return self._SystemPrompt
+
+    @SystemPrompt.setter
+    def SystemPrompt(self, SystemPrompt):
+        self._SystemPrompt = SystemPrompt
+
+    @property
+    def TemplateId(self):
+        r"""如果用户从页面创建，本字段记录了打分模板是从哪个内置/自定义打分模板创建的
+        :rtype: str
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Source = params.get("Source")
+        if params.get("ModelServiceAPIInfo") is not None:
+            self._ModelServiceAPIInfo = ModelServiceAPIInfo()
+            self._ModelServiceAPIInfo._deserialize(params.get("ModelServiceAPIInfo"))
+        if params.get("ThirdPartyAPIInfo") is not None:
+            self._ThirdPartyAPIInfo = ThirdPartyAPIInfo()
+            self._ThirdPartyAPIInfo._deserialize(params.get("ThirdPartyAPIInfo"))
+        self._GenerationParams = params.get("GenerationParams")
+        self._JudgeTemplateContent = params.get("JudgeTemplateContent")
+        self._SystemPrompt = params.get("SystemPrompt")
+        self._TemplateId = params.get("TemplateId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class JudgeModelDetail(AbstractModel):
+    r"""裁判模型打分详情
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Prompt: Prompt输入
+        :type Prompt: str
+        :param _Response: 对应需求单区域3节点1的“模型评价”
+        :type Response: str
+        :param _Error: 错误信息
+        :type Error: str
+        :param _JudgeName: 裁判模型名称
+        :type JudgeName: str
+        """
+        self._Prompt = None
+        self._Response = None
+        self._Error = None
+        self._JudgeName = None
+
+    @property
+    def Prompt(self):
+        r"""Prompt输入
+        :rtype: str
+        """
+        return self._Prompt
+
+    @Prompt.setter
+    def Prompt(self, Prompt):
+        self._Prompt = Prompt
+
+    @property
+    def Response(self):
+        r"""对应需求单区域3节点1的“模型评价”
+        :rtype: str
+        """
+        return self._Response
+
+    @Response.setter
+    def Response(self, Response):
+        self._Response = Response
+
+    @property
+    def Error(self):
+        r"""错误信息
+        :rtype: str
+        """
+        return self._Error
+
+    @Error.setter
+    def Error(self, Error):
+        self._Error = Error
+
+    @property
+    def JudgeName(self):
+        r"""裁判模型名称
+        :rtype: str
+        """
+        return self._JudgeName
+
+    @JudgeName.setter
+    def JudgeName(self, JudgeName):
+        self._JudgeName = JudgeName
+
+
+    def _deserialize(self, params):
+        self._Prompt = params.get("Prompt")
+        self._Response = params.get("Response")
+        self._Error = params.get("Error")
+        self._JudgeName = params.get("JudgeName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class JudgeTemplateHint(AbstractModel):
+    r"""打分模板输入提示
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Hint: 提示字段
+        :type Hint: str
+        :param _Description: 提示描述
+        :type Description: str
+        """
+        self._Hint = None
+        self._Description = None
+
+    @property
+    def Hint(self):
+        r"""提示字段
+        :rtype: str
+        """
+        return self._Hint
+
+    @Hint.setter
+    def Hint(self, Hint):
+        self._Hint = Hint
+
+    @property
+    def Description(self):
+        r"""提示描述
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+
+    def _deserialize(self, params):
+        self._Hint = params.get("Hint")
+        self._Description = params.get("Description")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class JudgeTemplateInfo(AbstractModel):
+    r"""裁判模型打分模板信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: 名称
+        :type Name: str
+        :param _TemplateId: 打分模板ID
+        :type TemplateId: str
+        :param _NodeType: 模板类型
+        :type NodeType: str
+        :param _Content: 模板内容
+        :type Content: str
+        """
+        self._Name = None
+        self._TemplateId = None
+        self._NodeType = None
+        self._Content = None
+
+    @property
+    def Name(self):
+        r"""名称
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def TemplateId(self):
+        r"""打分模板ID
+        :rtype: str
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+    @property
+    def NodeType(self):
+        r"""模板类型
+        :rtype: str
+        """
+        return self._NodeType
+
+    @NodeType.setter
+    def NodeType(self, NodeType):
+        self._NodeType = NodeType
+
+    @property
+    def Content(self):
+        r"""模板内容
+        :rtype: str
+        """
+        return self._Content
+
+    @Content.setter
+    def Content(self, Content):
+        self._Content = Content
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._TemplateId = params.get("TemplateId")
+        self._NodeType = params.get("NodeType")
+        self._Content = params.get("Content")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class JudgedDetail(AbstractModel):
+    r"""模型的回答与打分详情
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Request: 待评测模型的输入，JSON字符串。例如：
+```json
+{
+      "messages":[
+           {"role":"system","content":"xxx"},
+           {"role":"user","content":"1+1=?"},
+           {"role":"assistant","content":"2"},
+           {"role":"user","content":"1+2=?"},
+           {"role":"assistant","content":"3"}],
+      "seed":123
+}
+```
+        :type Request: str
+        :param _PipelineDetailedResults: 裁判模型打分详情
+        :type PipelineDetailedResults: :class:`tencentcloud.tione.v20211111.models.PipelineDetailedResults`
+        :param _Responses: 待评测模型的回答，JSON字符串列表
+        :type Responses: list of str
+        """
+        self._Request = None
+        self._PipelineDetailedResults = None
+        self._Responses = None
+
+    @property
+    def Request(self):
+        r"""待评测模型的输入，JSON字符串。例如：
+```json
+{
+      "messages":[
+           {"role":"system","content":"xxx"},
+           {"role":"user","content":"1+1=?"},
+           {"role":"assistant","content":"2"},
+           {"role":"user","content":"1+2=?"},
+           {"role":"assistant","content":"3"}],
+      "seed":123
+}
+```
+        :rtype: str
+        """
+        return self._Request
+
+    @Request.setter
+    def Request(self, Request):
+        self._Request = Request
+
+    @property
+    def PipelineDetailedResults(self):
+        r"""裁判模型打分详情
+        :rtype: :class:`tencentcloud.tione.v20211111.models.PipelineDetailedResults`
+        """
+        return self._PipelineDetailedResults
+
+    @PipelineDetailedResults.setter
+    def PipelineDetailedResults(self, PipelineDetailedResults):
+        self._PipelineDetailedResults = PipelineDetailedResults
+
+    @property
+    def Responses(self):
+        r"""待评测模型的回答，JSON字符串列表
+        :rtype: list of str
+        """
+        return self._Responses
+
+    @Responses.setter
+    def Responses(self, Responses):
+        self._Responses = Responses
+
+
+    def _deserialize(self, params):
+        self._Request = params.get("Request")
+        if params.get("PipelineDetailedResults") is not None:
+            self._PipelineDetailedResults = PipelineDetailedResults()
+            self._PipelineDetailedResults._deserialize(params.get("PipelineDetailedResults"))
+        self._Responses = params.get("Responses")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class JudgedMetric(AbstractModel):
+    r"""指标
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: <p>指标名</p>
+        :type Name: str
+        :param _Value: <p>指标值</p>
+        :type Value: float
+        :param _IsInvalid: <p>值是否无效</p>
+        :type IsInvalid: bool
+        :param _Unit: <p>单位</p>
+        :type Unit: str
+        """
+        self._Name = None
+        self._Value = None
+        self._IsInvalid = None
+        self._Unit = None
+
+    @property
+    def Name(self):
+        r"""<p>指标名</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Value(self):
+        r"""<p>指标值</p>
+        :rtype: float
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+    @property
+    def IsInvalid(self):
+        r"""<p>值是否无效</p>
+        :rtype: bool
+        """
+        return self._IsInvalid
+
+    @IsInvalid.setter
+    def IsInvalid(self, IsInvalid):
+        self._IsInvalid = IsInvalid
+
+    @property
+    def Unit(self):
+        r"""<p>单位</p>
+        :rtype: str
+        """
+        return self._Unit
+
+    @Unit.setter
+    def Unit(self, Unit):
+        self._Unit = Unit
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Value = params.get("Value")
+        self._IsInvalid = params.get("IsInvalid")
+        self._Unit = params.get("Unit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class JudgedMetricAndWeight(AbstractModel):
+    r"""指标和权重
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Metric: 模型在该数据集下的一个评测指标
+        :type Metric: :class:`tencentcloud.tione.v20211111.models.JudgedMetric`
+        :param _Weight: 该指标的权重
+        :type Weight: float
+        """
+        self._Metric = None
+        self._Weight = None
+
+    @property
+    def Metric(self):
+        r"""模型在该数据集下的一个评测指标
+        :rtype: :class:`tencentcloud.tione.v20211111.models.JudgedMetric`
+        """
+        return self._Metric
+
+    @Metric.setter
+    def Metric(self, Metric):
+        self._Metric = Metric
+
+    @property
+    def Weight(self):
+        r"""该指标的权重
+        :rtype: float
+        """
+        return self._Weight
+
+    @Weight.setter
+    def Weight(self, Weight):
+        self._Weight = Weight
+
+
+    def _deserialize(self, params):
+        if params.get("Metric") is not None:
+            self._Metric = JudgedMetric()
+            self._Metric._deserialize(params.get("Metric"))
+        self._Weight = params.get("Weight")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class LabelValue(AbstractModel):
     r"""描述label详细信息
 
@@ -19119,6 +40170,413 @@ class LogIdentity(AbstractModel):
         
 
 
+class LogParam(AbstractModel):
+    r"""评测日志参数
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Service: 查询用字段
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Service: str
+        :param _ServiceId: 查询用字段
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ServiceId: str
+        :param _InstanceType: 查询用字段
+注意：此字段可能返回 null，表示取不到有效值。
+        :type InstanceType: str
+        :param _InstanceId: 查询用字段
+注意：此字段可能返回 null，表示取不到有效值。
+        :type InstanceId: str
+        :param _StartTime: 查询起始时间
+注意：此字段可能返回 null，表示取不到有效值。
+        :type StartTime: str
+        """
+        self._Service = None
+        self._ServiceId = None
+        self._InstanceType = None
+        self._InstanceId = None
+        self._StartTime = None
+
+    @property
+    def Service(self):
+        r"""查询用字段
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Service
+
+    @Service.setter
+    def Service(self, Service):
+        self._Service = Service
+
+    @property
+    def ServiceId(self):
+        r"""查询用字段
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ServiceId
+
+    @ServiceId.setter
+    def ServiceId(self, ServiceId):
+        self._ServiceId = ServiceId
+
+    @property
+    def InstanceType(self):
+        r"""查询用字段
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._InstanceType
+
+    @InstanceType.setter
+    def InstanceType(self, InstanceType):
+        self._InstanceType = InstanceType
+
+    @property
+    def InstanceId(self):
+        r"""查询用字段
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def StartTime(self):
+        r"""查询起始时间
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+
+    def _deserialize(self, params):
+        self._Service = params.get("Service")
+        self._ServiceId = params.get("ServiceId")
+        self._InstanceType = params.get("InstanceType")
+        self._InstanceId = params.get("InstanceId")
+        self._StartTime = params.get("StartTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LogPullConfig(AbstractModel):
+    r"""CLS 日志数据拉取配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _PullMode: <p>拉取方式</p>
+        :type PullMode: str
+        :param _CrossAccountConfig: <p>跨账号拉取配置 【后端校验】 PullMode == <code>CROSS_ACCOUNT</code> 时必填</p>
+        :type CrossAccountConfig: :class:`tencentcloud.tione.v20211111.models.CrossAccountConfig`
+        :param _LogStartTime: <p>日志时间范围起始，RFC3339 格式，如 <code>2026-04-01T10:00:00+08:00</code></p>
+        :type LogStartTime: str
+        :param _LogEndTime: <p>日志时间范围结束，RFC3339 格式，如 <code>2026-04-01T11:00:00+08:00</code></p>
+        :type LogEndTime: str
+        :param _FilterQuery: <p>筛选条件，JSON 格式的字符串，用于过滤需要拉取的日志</p>
+        :type FilterQuery: str
+        :param _LogSetId: <p>日志集 ID（CLS LogSet）</p>
+        :type LogSetId: str
+        :param _LogTopicId: <p>日志主题 ID（CLS LogTopic）</p>
+        :type LogTopicId: str
+        :param _LogTotalNumber: <p>拉取到的日志总条数</p>
+        :type LogTotalNumber: str
+        :param _Region: <p>CLS 日志所在地域（如 &#39;ap-guangzhou&#39; 广州、&#39;ap-shanghai&#39; 上海）</p>
+        :type Region: str
+        """
+        self._PullMode = None
+        self._CrossAccountConfig = None
+        self._LogStartTime = None
+        self._LogEndTime = None
+        self._FilterQuery = None
+        self._LogSetId = None
+        self._LogTopicId = None
+        self._LogTotalNumber = None
+        self._Region = None
+
+    @property
+    def PullMode(self):
+        r"""<p>拉取方式</p>
+        :rtype: str
+        """
+        return self._PullMode
+
+    @PullMode.setter
+    def PullMode(self, PullMode):
+        self._PullMode = PullMode
+
+    @property
+    def CrossAccountConfig(self):
+        r"""<p>跨账号拉取配置 【后端校验】 PullMode == <code>CROSS_ACCOUNT</code> 时必填</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.CrossAccountConfig`
+        """
+        return self._CrossAccountConfig
+
+    @CrossAccountConfig.setter
+    def CrossAccountConfig(self, CrossAccountConfig):
+        self._CrossAccountConfig = CrossAccountConfig
+
+    @property
+    def LogStartTime(self):
+        r"""<p>日志时间范围起始，RFC3339 格式，如 <code>2026-04-01T10:00:00+08:00</code></p>
+        :rtype: str
+        """
+        return self._LogStartTime
+
+    @LogStartTime.setter
+    def LogStartTime(self, LogStartTime):
+        self._LogStartTime = LogStartTime
+
+    @property
+    def LogEndTime(self):
+        r"""<p>日志时间范围结束，RFC3339 格式，如 <code>2026-04-01T11:00:00+08:00</code></p>
+        :rtype: str
+        """
+        return self._LogEndTime
+
+    @LogEndTime.setter
+    def LogEndTime(self, LogEndTime):
+        self._LogEndTime = LogEndTime
+
+    @property
+    def FilterQuery(self):
+        r"""<p>筛选条件，JSON 格式的字符串，用于过滤需要拉取的日志</p>
+        :rtype: str
+        """
+        return self._FilterQuery
+
+    @FilterQuery.setter
+    def FilterQuery(self, FilterQuery):
+        self._FilterQuery = FilterQuery
+
+    @property
+    def LogSetId(self):
+        r"""<p>日志集 ID（CLS LogSet）</p>
+        :rtype: str
+        """
+        return self._LogSetId
+
+    @LogSetId.setter
+    def LogSetId(self, LogSetId):
+        self._LogSetId = LogSetId
+
+    @property
+    def LogTopicId(self):
+        r"""<p>日志主题 ID（CLS LogTopic）</p>
+        :rtype: str
+        """
+        return self._LogTopicId
+
+    @LogTopicId.setter
+    def LogTopicId(self, LogTopicId):
+        self._LogTopicId = LogTopicId
+
+    @property
+    def LogTotalNumber(self):
+        r"""<p>拉取到的日志总条数</p>
+        :rtype: str
+        """
+        return self._LogTotalNumber
+
+    @LogTotalNumber.setter
+    def LogTotalNumber(self, LogTotalNumber):
+        self._LogTotalNumber = LogTotalNumber
+
+    @property
+    def Region(self):
+        r"""<p>CLS 日志所在地域（如 &#39;ap-guangzhou&#39; 广州、&#39;ap-shanghai&#39; 上海）</p>
+        :rtype: str
+        """
+        return self._Region
+
+    @Region.setter
+    def Region(self, Region):
+        self._Region = Region
+
+
+    def _deserialize(self, params):
+        self._PullMode = params.get("PullMode")
+        if params.get("CrossAccountConfig") is not None:
+            self._CrossAccountConfig = CrossAccountConfig()
+            self._CrossAccountConfig._deserialize(params.get("CrossAccountConfig"))
+        self._LogStartTime = params.get("LogStartTime")
+        self._LogEndTime = params.get("LogEndTime")
+        self._FilterQuery = params.get("FilterQuery")
+        self._LogSetId = params.get("LogSetId")
+        self._LogTopicId = params.get("LogTopicId")
+        self._LogTotalNumber = params.get("LogTotalNumber")
+        self._Region = params.get("Region")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LogReplayConfig(AbstractModel):
+    r"""CLS 日志数据回放模式配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WarmupRatio: 预热比例，范围 [0, 1]，例如 0.1 表示用前 10% 的回放数据进行预热
+        :type WarmupRatio: float
+        :param _ReplayMode: 回放模式 "BY_TIMESTAMP":  按时间戳回放，按日志原始时间间隔还原真实流量节奏 "BY_CONCURRENCY": 多并发回放，以固定并发回放日志请求 "BY_SESSION_ID": 按 session id 回放，按会话粒度组织并回放请求
+        :type ReplayMode: str
+        :param _SessionIdField: 数据集中 session id 对应的字段名
+        :type SessionIdField: str
+        :param _TimestampField: 数据集中时间戳对应的字段名
+        :type TimestampField: str
+        :param _RequestBodyField: 数据集中请求体对应的字段名
+        :type RequestBodyField: str
+        :param _MaxConcurrency: 并发上限
+        :type MaxConcurrency: int
+        :param _StoppingCondition: 终止条件
+        :type StoppingCondition: :class:`tencentcloud.tione.v20211111.models.EvaluationStoppingCondition`
+        :param _DynamicConcurrencyControl: 动态控制并发的配置，JSON 格式的字符串 根据运行时指标动态调整并发，目前仅支持 ttft、tpm 两类指标，填写示例：{"ttft": 2.0, "tpm": 100000}
+        :type DynamicConcurrencyControl: str
+        """
+        self._WarmupRatio = None
+        self._ReplayMode = None
+        self._SessionIdField = None
+        self._TimestampField = None
+        self._RequestBodyField = None
+        self._MaxConcurrency = None
+        self._StoppingCondition = None
+        self._DynamicConcurrencyControl = None
+
+    @property
+    def WarmupRatio(self):
+        r"""预热比例，范围 [0, 1]，例如 0.1 表示用前 10% 的回放数据进行预热
+        :rtype: float
+        """
+        return self._WarmupRatio
+
+    @WarmupRatio.setter
+    def WarmupRatio(self, WarmupRatio):
+        self._WarmupRatio = WarmupRatio
+
+    @property
+    def ReplayMode(self):
+        r"""回放模式 "BY_TIMESTAMP":  按时间戳回放，按日志原始时间间隔还原真实流量节奏 "BY_CONCURRENCY": 多并发回放，以固定并发回放日志请求 "BY_SESSION_ID": 按 session id 回放，按会话粒度组织并回放请求
+        :rtype: str
+        """
+        return self._ReplayMode
+
+    @ReplayMode.setter
+    def ReplayMode(self, ReplayMode):
+        self._ReplayMode = ReplayMode
+
+    @property
+    def SessionIdField(self):
+        r"""数据集中 session id 对应的字段名
+        :rtype: str
+        """
+        return self._SessionIdField
+
+    @SessionIdField.setter
+    def SessionIdField(self, SessionIdField):
+        self._SessionIdField = SessionIdField
+
+    @property
+    def TimestampField(self):
+        r"""数据集中时间戳对应的字段名
+        :rtype: str
+        """
+        return self._TimestampField
+
+    @TimestampField.setter
+    def TimestampField(self, TimestampField):
+        self._TimestampField = TimestampField
+
+    @property
+    def RequestBodyField(self):
+        r"""数据集中请求体对应的字段名
+        :rtype: str
+        """
+        return self._RequestBodyField
+
+    @RequestBodyField.setter
+    def RequestBodyField(self, RequestBodyField):
+        self._RequestBodyField = RequestBodyField
+
+    @property
+    def MaxConcurrency(self):
+        r"""并发上限
+        :rtype: int
+        """
+        return self._MaxConcurrency
+
+    @MaxConcurrency.setter
+    def MaxConcurrency(self, MaxConcurrency):
+        self._MaxConcurrency = MaxConcurrency
+
+    @property
+    def StoppingCondition(self):
+        r"""终止条件
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationStoppingCondition`
+        """
+        return self._StoppingCondition
+
+    @StoppingCondition.setter
+    def StoppingCondition(self, StoppingCondition):
+        self._StoppingCondition = StoppingCondition
+
+    @property
+    def DynamicConcurrencyControl(self):
+        r"""动态控制并发的配置，JSON 格式的字符串 根据运行时指标动态调整并发，目前仅支持 ttft、tpm 两类指标，填写示例：{"ttft": 2.0, "tpm": 100000}
+        :rtype: str
+        """
+        return self._DynamicConcurrencyControl
+
+    @DynamicConcurrencyControl.setter
+    def DynamicConcurrencyControl(self, DynamicConcurrencyControl):
+        self._DynamicConcurrencyControl = DynamicConcurrencyControl
+
+
+    def _deserialize(self, params):
+        self._WarmupRatio = params.get("WarmupRatio")
+        self._ReplayMode = params.get("ReplayMode")
+        self._SessionIdField = params.get("SessionIdField")
+        self._TimestampField = params.get("TimestampField")
+        self._RequestBodyField = params.get("RequestBodyField")
+        self._MaxConcurrency = params.get("MaxConcurrency")
+        if params.get("StoppingCondition") is not None:
+            self._StoppingCondition = EvaluationStoppingCondition()
+            self._StoppingCondition._deserialize(params.get("StoppingCondition"))
+        self._DynamicConcurrencyControl = params.get("DynamicConcurrencyControl")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class MaterialInfo(AbstractModel):
     r"""物料信息
 
@@ -19363,6 +40821,57 @@ class Message(AbstractModel):
         
 
 
+class MetricConcurrencyConfig(AbstractModel):
+    r"""多并发模式，在模型下，选指标的哪个并发作为最终结果
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: 指标名
+        :type Name: str
+        :param _Concurrency: 选定的并发数
+        :type Concurrency: int
+        """
+        self._Name = None
+        self._Concurrency = None
+
+    @property
+    def Name(self):
+        r"""指标名
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Concurrency(self):
+        r"""选定的并发数
+        :rtype: int
+        """
+        return self._Concurrency
+
+    @Concurrency.setter
+    def Concurrency(self, Concurrency):
+        self._Concurrency = Concurrency
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Concurrency = params.get("Concurrency")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class MetricData(AbstractModel):
     r"""指标数据
 
@@ -19496,6 +41005,254 @@ class MetricData(AbstractModel):
                 obj = DataPoint()
                 obj._deserialize(item)
                 self._Points.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MetricIntro(AbstractModel):
+    r"""评测指标简介
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: 指标名称
+        :type Name: str
+        :param _Description: 指标简介
+        :type Description: str
+        :param _Unit: 指标单位
+        :type Unit: str
+        """
+        self._Name = None
+        self._Description = None
+        self._Unit = None
+
+    @property
+    def Name(self):
+        r"""指标名称
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Description(self):
+        r"""指标简介
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def Unit(self):
+        r"""指标单位
+        :rtype: str
+        """
+        return self._Unit
+
+    @Unit.setter
+    def Unit(self, Unit):
+        self._Unit = Unit
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Description = params.get("Description")
+        self._Unit = params.get("Unit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MetricScoreRange(AbstractModel):
+    r"""评测数据集-评测指标分数范围
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: <p>评测指标名称</p>
+        :type Name: str
+        :param _Min: <p>该评测指标下最小评分值</p>
+        :type Min: float
+        :param _Max: <p>该评测指标下最大评分值</p>
+        :type Max: float
+        """
+        self._Name = None
+        self._Min = None
+        self._Max = None
+
+    @property
+    def Name(self):
+        r"""<p>评测指标名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Min(self):
+        r"""<p>该评测指标下最小评分值</p>
+        :rtype: float
+        """
+        return self._Min
+
+    @Min.setter
+    def Min(self, Min):
+        self._Min = Min
+
+    @property
+    def Max(self):
+        r"""<p>该评测指标下最大评分值</p>
+        :rtype: float
+        """
+        return self._Max
+
+    @Max.setter
+    def Max(self, Max):
+        self._Max = Max
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Min = params.get("Min")
+        self._Max = params.get("Max")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MetricsReuseSpec(AbstractModel):
+    r"""评测复用指标的配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: 评测ID
+        :type TaskId: str
+        :param _TaskName: 评测名称
+        :type TaskName: str
+        :param _ModelName: 被复用的模型名称
+        :type ModelName: str
+        :param _DatasetName: 被复用的数据集名称
+        :type DatasetName: str
+        :param _Attachments: 用户复用的指标
+        :type Attachments: list of EvaluationEventAttachment
+        :param _PerformanceEvaluationConfigName: 性能评测复用：复用该任务下该模型的哪个压测配置（PerformanceEvaluationConfig.Name）的全部结果
+        :type PerformanceEvaluationConfigName: str
+        """
+        self._TaskId = None
+        self._TaskName = None
+        self._ModelName = None
+        self._DatasetName = None
+        self._Attachments = None
+        self._PerformanceEvaluationConfigName = None
+
+    @property
+    def TaskId(self):
+        r"""评测ID
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def TaskName(self):
+        r"""评测名称
+        :rtype: str
+        """
+        return self._TaskName
+
+    @TaskName.setter
+    def TaskName(self, TaskName):
+        self._TaskName = TaskName
+
+    @property
+    def ModelName(self):
+        r"""被复用的模型名称
+        :rtype: str
+        """
+        return self._ModelName
+
+    @ModelName.setter
+    def ModelName(self, ModelName):
+        self._ModelName = ModelName
+
+    @property
+    def DatasetName(self):
+        r"""被复用的数据集名称
+        :rtype: str
+        """
+        return self._DatasetName
+
+    @DatasetName.setter
+    def DatasetName(self, DatasetName):
+        self._DatasetName = DatasetName
+
+    @property
+    def Attachments(self):
+        r"""用户复用的指标
+        :rtype: list of EvaluationEventAttachment
+        """
+        return self._Attachments
+
+    @Attachments.setter
+    def Attachments(self, Attachments):
+        self._Attachments = Attachments
+
+    @property
+    def PerformanceEvaluationConfigName(self):
+        r"""性能评测复用：复用该任务下该模型的哪个压测配置（PerformanceEvaluationConfig.Name）的全部结果
+        :rtype: str
+        """
+        return self._PerformanceEvaluationConfigName
+
+    @PerformanceEvaluationConfigName.setter
+    def PerformanceEvaluationConfigName(self, PerformanceEvaluationConfigName):
+        self._PerformanceEvaluationConfigName = PerformanceEvaluationConfigName
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._TaskName = params.get("TaskName")
+        self._ModelName = params.get("ModelName")
+        self._DatasetName = params.get("DatasetName")
+        if params.get("Attachments") is not None:
+            self._Attachments = []
+            for item in params.get("Attachments"):
+                obj = EvaluationEventAttachment()
+                obj._deserialize(item)
+                self._Attachments.append(obj)
+        self._PerformanceEvaluationConfigName = params.get("PerformanceEvaluationConfigName")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -20369,6 +42126,182 @@ class ModelAccelerateVersion(AbstractModel):
         
 
 
+class ModelDatasetMetrics(AbstractModel):
+    r"""模型-数据集-指标
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatasetIndex: 评测集索引，从1开始
+        :type DatasetIndex: int
+        :param _DatasetScore: 该模型在该数据集上的分数
+        :type DatasetScore: float
+        :param _IsScoreInvalid: 该分数是否无效
+        :type IsScoreInvalid: bool
+        :param _DatasetWeight: 这个评测集占模型总分的权重，0~1的数字
+        :type DatasetWeight: float
+        :param _MetricsAndWeights: 该模型在该数据集下的所有指标和权重
+        :type MetricsAndWeights: list of JudgedMetricAndWeight
+        :param _FailureCode: 失败的错误码
+        :type FailureCode: str
+        :param _FailureReason: 失败的错误信息
+        :type FailureReason: str
+        :param _Status: 透传对应模型、对应数据集的（Subject 为 `MODEL_DATASET`） Event 的 Status
+        :type Status: str
+        :param _DatasetName: 数据集名称
+        :type DatasetName: str
+        :param _DatasetType: 数据集类型
+        :type DatasetType: str
+        """
+        self._DatasetIndex = None
+        self._DatasetScore = None
+        self._IsScoreInvalid = None
+        self._DatasetWeight = None
+        self._MetricsAndWeights = None
+        self._FailureCode = None
+        self._FailureReason = None
+        self._Status = None
+        self._DatasetName = None
+        self._DatasetType = None
+
+    @property
+    def DatasetIndex(self):
+        r"""评测集索引，从1开始
+        :rtype: int
+        """
+        return self._DatasetIndex
+
+    @DatasetIndex.setter
+    def DatasetIndex(self, DatasetIndex):
+        self._DatasetIndex = DatasetIndex
+
+    @property
+    def DatasetScore(self):
+        r"""该模型在该数据集上的分数
+        :rtype: float
+        """
+        return self._DatasetScore
+
+    @DatasetScore.setter
+    def DatasetScore(self, DatasetScore):
+        self._DatasetScore = DatasetScore
+
+    @property
+    def IsScoreInvalid(self):
+        r"""该分数是否无效
+        :rtype: bool
+        """
+        return self._IsScoreInvalid
+
+    @IsScoreInvalid.setter
+    def IsScoreInvalid(self, IsScoreInvalid):
+        self._IsScoreInvalid = IsScoreInvalid
+
+    @property
+    def DatasetWeight(self):
+        r"""这个评测集占模型总分的权重，0~1的数字
+        :rtype: float
+        """
+        return self._DatasetWeight
+
+    @DatasetWeight.setter
+    def DatasetWeight(self, DatasetWeight):
+        self._DatasetWeight = DatasetWeight
+
+    @property
+    def MetricsAndWeights(self):
+        r"""该模型在该数据集下的所有指标和权重
+        :rtype: list of JudgedMetricAndWeight
+        """
+        return self._MetricsAndWeights
+
+    @MetricsAndWeights.setter
+    def MetricsAndWeights(self, MetricsAndWeights):
+        self._MetricsAndWeights = MetricsAndWeights
+
+    @property
+    def FailureCode(self):
+        r"""失败的错误码
+        :rtype: str
+        """
+        return self._FailureCode
+
+    @FailureCode.setter
+    def FailureCode(self, FailureCode):
+        self._FailureCode = FailureCode
+
+    @property
+    def FailureReason(self):
+        r"""失败的错误信息
+        :rtype: str
+        """
+        return self._FailureReason
+
+    @FailureReason.setter
+    def FailureReason(self, FailureReason):
+        self._FailureReason = FailureReason
+
+    @property
+    def Status(self):
+        r"""透传对应模型、对应数据集的（Subject 为 `MODEL_DATASET`） Event 的 Status
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def DatasetName(self):
+        r"""数据集名称
+        :rtype: str
+        """
+        return self._DatasetName
+
+    @DatasetName.setter
+    def DatasetName(self, DatasetName):
+        self._DatasetName = DatasetName
+
+    @property
+    def DatasetType(self):
+        r"""数据集类型
+        :rtype: str
+        """
+        return self._DatasetType
+
+    @DatasetType.setter
+    def DatasetType(self, DatasetType):
+        self._DatasetType = DatasetType
+
+
+    def _deserialize(self, params):
+        self._DatasetIndex = params.get("DatasetIndex")
+        self._DatasetScore = params.get("DatasetScore")
+        self._IsScoreInvalid = params.get("IsScoreInvalid")
+        self._DatasetWeight = params.get("DatasetWeight")
+        if params.get("MetricsAndWeights") is not None:
+            self._MetricsAndWeights = []
+            for item in params.get("MetricsAndWeights"):
+                obj = JudgedMetricAndWeight()
+                obj._deserialize(item)
+                self._MetricsAndWeights.append(obj)
+        self._FailureCode = params.get("FailureCode")
+        self._FailureReason = params.get("FailureReason")
+        self._Status = params.get("Status")
+        self._DatasetName = params.get("DatasetName")
+        self._DatasetType = params.get("DatasetType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ModelInfo(AbstractModel):
     r"""模型描述信息
 
@@ -20660,6 +42593,451 @@ RANGE：浮动
         
 
 
+class ModelMetricConclusionConfig(AbstractModel):
+    r"""模型名为<ModelName>的模型，指标选哪些并发作为最终结果
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ModelName: 模型名称
+        :type ModelName: str
+        :param _ModelPerfConfigList: 该模型下的压测配置结论
+        :type ModelPerfConfigList: list of ModelPerfConfig
+        """
+        self._ModelName = None
+        self._ModelPerfConfigList = None
+
+    @property
+    def ModelName(self):
+        r"""模型名称
+        :rtype: str
+        """
+        return self._ModelName
+
+    @ModelName.setter
+    def ModelName(self, ModelName):
+        self._ModelName = ModelName
+
+    @property
+    def ModelPerfConfigList(self):
+        r"""该模型下的压测配置结论
+        :rtype: list of ModelPerfConfig
+        """
+        return self._ModelPerfConfigList
+
+    @ModelPerfConfigList.setter
+    def ModelPerfConfigList(self, ModelPerfConfigList):
+        self._ModelPerfConfigList = ModelPerfConfigList
+
+
+    def _deserialize(self, params):
+        self._ModelName = params.get("ModelName")
+        if params.get("ModelPerfConfigList") is not None:
+            self._ModelPerfConfigList = []
+            for item in params.get("ModelPerfConfigList"):
+                obj = ModelPerfConfig()
+                obj._deserialize(item)
+                self._ModelPerfConfigList.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModelMetrics(AbstractModel):
+    r"""模型的指标
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ModelIndex: 模型索引，从1开始
+        :type ModelIndex: int
+        :param _DatasetScores: 该模型在所有数据集下的所有指标
+        :type DatasetScores: list of ModelDatasetMetrics
+        :param _ModelScore: 模型的分数
+        :type ModelScore: float
+        :param _IsScoreInvalid: 该分数是否**无效**
+        :type IsScoreInvalid: bool
+        :param _ModelName: 模型名称
+        :type ModelName: str
+        :param _FirstCompletionTime: 模型完成第一个评测集的时间
+        :type FirstCompletionTime: str
+        """
+        self._ModelIndex = None
+        self._DatasetScores = None
+        self._ModelScore = None
+        self._IsScoreInvalid = None
+        self._ModelName = None
+        self._FirstCompletionTime = None
+
+    @property
+    def ModelIndex(self):
+        r"""模型索引，从1开始
+        :rtype: int
+        """
+        return self._ModelIndex
+
+    @ModelIndex.setter
+    def ModelIndex(self, ModelIndex):
+        self._ModelIndex = ModelIndex
+
+    @property
+    def DatasetScores(self):
+        r"""该模型在所有数据集下的所有指标
+        :rtype: list of ModelDatasetMetrics
+        """
+        return self._DatasetScores
+
+    @DatasetScores.setter
+    def DatasetScores(self, DatasetScores):
+        self._DatasetScores = DatasetScores
+
+    @property
+    def ModelScore(self):
+        r"""模型的分数
+        :rtype: float
+        """
+        return self._ModelScore
+
+    @ModelScore.setter
+    def ModelScore(self, ModelScore):
+        self._ModelScore = ModelScore
+
+    @property
+    def IsScoreInvalid(self):
+        r"""该分数是否**无效**
+        :rtype: bool
+        """
+        return self._IsScoreInvalid
+
+    @IsScoreInvalid.setter
+    def IsScoreInvalid(self, IsScoreInvalid):
+        self._IsScoreInvalid = IsScoreInvalid
+
+    @property
+    def ModelName(self):
+        r"""模型名称
+        :rtype: str
+        """
+        return self._ModelName
+
+    @ModelName.setter
+    def ModelName(self, ModelName):
+        self._ModelName = ModelName
+
+    @property
+    def FirstCompletionTime(self):
+        r"""模型完成第一个评测集的时间
+        :rtype: str
+        """
+        return self._FirstCompletionTime
+
+    @FirstCompletionTime.setter
+    def FirstCompletionTime(self, FirstCompletionTime):
+        self._FirstCompletionTime = FirstCompletionTime
+
+
+    def _deserialize(self, params):
+        self._ModelIndex = params.get("ModelIndex")
+        if params.get("DatasetScores") is not None:
+            self._DatasetScores = []
+            for item in params.get("DatasetScores"):
+                obj = ModelDatasetMetrics()
+                obj._deserialize(item)
+                self._DatasetScores.append(obj)
+        self._ModelScore = params.get("ModelScore")
+        self._IsScoreInvalid = params.get("IsScoreInvalid")
+        self._ModelName = params.get("ModelName")
+        self._FirstCompletionTime = params.get("FirstCompletionTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModelPerfConfig(AbstractModel):
+    r"""性能评测中模型的压测配置结论
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ConfigName: 压测配置名称，对应 PerformanceEvaluationConfig.Name
+        :type ConfigName: str
+        :param _MetricConcurrencyConfigList: 各指标选定的并发
+        :type MetricConcurrencyConfigList: list of MetricConcurrencyConfig
+        """
+        self._ConfigName = None
+        self._MetricConcurrencyConfigList = None
+
+    @property
+    def ConfigName(self):
+        r"""压测配置名称，对应 PerformanceEvaluationConfig.Name
+        :rtype: str
+        """
+        return self._ConfigName
+
+    @ConfigName.setter
+    def ConfigName(self, ConfigName):
+        self._ConfigName = ConfigName
+
+    @property
+    def MetricConcurrencyConfigList(self):
+        r"""各指标选定的并发
+        :rtype: list of MetricConcurrencyConfig
+        """
+        return self._MetricConcurrencyConfigList
+
+    @MetricConcurrencyConfigList.setter
+    def MetricConcurrencyConfigList(self, MetricConcurrencyConfigList):
+        self._MetricConcurrencyConfigList = MetricConcurrencyConfigList
+
+
+    def _deserialize(self, params):
+        self._ConfigName = params.get("ConfigName")
+        if params.get("MetricConcurrencyConfigList") is not None:
+            self._MetricConcurrencyConfigList = []
+            for item in params.get("MetricConcurrencyConfigList"):
+                obj = MetricConcurrencyConfig()
+                obj._deserialize(item)
+                self._MetricConcurrencyConfigList.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModelProgress(AbstractModel):
+    r"""ModelProgress
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Model: 模型
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Model: :class:`tencentcloud.tione.v20211111.models.EvalModel`
+        :param _ScoredCount: 已标注数量
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ScoredCount: int
+        :param _TotalCount: 总数
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TotalCount: int
+        :param _Score: 人工标注得分
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Score: float
+        """
+        self._Model = None
+        self._ScoredCount = None
+        self._TotalCount = None
+        self._Score = None
+
+    @property
+    def Model(self):
+        r"""模型
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvalModel`
+        """
+        return self._Model
+
+    @Model.setter
+    def Model(self, Model):
+        self._Model = Model
+
+    @property
+    def ScoredCount(self):
+        r"""已标注数量
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._ScoredCount
+
+    @ScoredCount.setter
+    def ScoredCount(self, ScoredCount):
+        self._ScoredCount = ScoredCount
+
+    @property
+    def TotalCount(self):
+        r"""总数
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def Score(self):
+        r"""人工标注得分
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: float
+        """
+        return self._Score
+
+    @Score.setter
+    def Score(self, Score):
+        self._Score = Score
+
+
+    def _deserialize(self, params):
+        if params.get("Model") is not None:
+            self._Model = EvalModel()
+            self._Model._deserialize(params.get("Model"))
+        self._ScoredCount = params.get("ScoredCount")
+        self._TotalCount = params.get("TotalCount")
+        self._Score = params.get("Score")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModelServiceAPIInfo(AbstractModel):
+    r"""评测在线服务API调用信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ServiceGroupId: 服务组ID
+        :type ServiceGroupId: str
+        :param _ServiceGroupName: 服务组名称
+        :type ServiceGroupName: str
+        :param _ServiceId: 服务ID
+        :type ServiceId: str
+        :param _ServiceVersion: 服务版本
+        :type ServiceVersion: str
+        :param _URLPrefix: URL前缀
+        :type URLPrefix: str
+        :param _PathSuffix: 路径后缀
+        :type PathSuffix: str
+        :param _AuthToken: 鉴权Token
+        :type AuthToken: str
+        """
+        self._ServiceGroupId = None
+        self._ServiceGroupName = None
+        self._ServiceId = None
+        self._ServiceVersion = None
+        self._URLPrefix = None
+        self._PathSuffix = None
+        self._AuthToken = None
+
+    @property
+    def ServiceGroupId(self):
+        r"""服务组ID
+        :rtype: str
+        """
+        return self._ServiceGroupId
+
+    @ServiceGroupId.setter
+    def ServiceGroupId(self, ServiceGroupId):
+        self._ServiceGroupId = ServiceGroupId
+
+    @property
+    def ServiceGroupName(self):
+        r"""服务组名称
+        :rtype: str
+        """
+        return self._ServiceGroupName
+
+    @ServiceGroupName.setter
+    def ServiceGroupName(self, ServiceGroupName):
+        self._ServiceGroupName = ServiceGroupName
+
+    @property
+    def ServiceId(self):
+        r"""服务ID
+        :rtype: str
+        """
+        return self._ServiceId
+
+    @ServiceId.setter
+    def ServiceId(self, ServiceId):
+        self._ServiceId = ServiceId
+
+    @property
+    def ServiceVersion(self):
+        r"""服务版本
+        :rtype: str
+        """
+        return self._ServiceVersion
+
+    @ServiceVersion.setter
+    def ServiceVersion(self, ServiceVersion):
+        self._ServiceVersion = ServiceVersion
+
+    @property
+    def URLPrefix(self):
+        r"""URL前缀
+        :rtype: str
+        """
+        return self._URLPrefix
+
+    @URLPrefix.setter
+    def URLPrefix(self, URLPrefix):
+        self._URLPrefix = URLPrefix
+
+    @property
+    def PathSuffix(self):
+        r"""路径后缀
+        :rtype: str
+        """
+        return self._PathSuffix
+
+    @PathSuffix.setter
+    def PathSuffix(self, PathSuffix):
+        self._PathSuffix = PathSuffix
+
+    @property
+    def AuthToken(self):
+        r"""鉴权Token
+        :rtype: str
+        """
+        return self._AuthToken
+
+    @AuthToken.setter
+    def AuthToken(self, AuthToken):
+        self._AuthToken = AuthToken
+
+
+    def _deserialize(self, params):
+        self._ServiceGroupId = params.get("ServiceGroupId")
+        self._ServiceGroupName = params.get("ServiceGroupName")
+        self._ServiceId = params.get("ServiceId")
+        self._ServiceVersion = params.get("ServiceVersion")
+        self._URLPrefix = params.get("URLPrefix")
+        self._PathSuffix = params.get("PathSuffix")
+        self._AuthToken = params.get("AuthToken")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ModelSource(AbstractModel):
     r"""模型来源
 
@@ -20868,6 +43246,392 @@ class ModelSource(AbstractModel):
         if len(memeber_set) > 0:
             warnings.warn("%s fileds are useless." % ",".join(memeber_set))
         
+
+
+class ModifyBaselineRequest(AbstractModel):
+    r"""ModifyBaseline请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _Baseline: <p>基线标准</p>
+        :type Baseline: :class:`tencentcloud.tione.v20211111.models.Baseline`
+        """
+        self._TiProjectId = None
+        self._Baseline = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def Baseline(self):
+        r"""<p>基线标准</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.Baseline`
+        """
+        return self._Baseline
+
+    @Baseline.setter
+    def Baseline(self, Baseline):
+        self._Baseline = Baseline
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        if params.get("Baseline") is not None:
+            self._Baseline = Baseline()
+            self._Baseline._deserialize(params.get("Baseline"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyBaselineResponse(AbstractModel):
+    r"""ModifyBaseline返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BaselineId: <p>基线标准ID</p>
+        :type BaselineId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._BaselineId = None
+        self._RequestId = None
+
+    @property
+    def BaselineId(self):
+        r"""<p>基线标准ID</p>
+        :rtype: str
+        """
+        return self._BaselineId
+
+    @BaselineId.setter
+    def BaselineId(self, BaselineId):
+        self._BaselineId = BaselineId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._BaselineId = params.get("BaselineId")
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyEvaluationModelInfoRequest(AbstractModel):
+    r"""ModifyEvaluationModelInfo请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _Supplier: 按供应商维度编辑时填写；与 ModelInfo 必须且只能填写一个
+        :type Supplier: :class:`tencentcloud.tione.v20211111.models.Supplier`
+        :param _ModelInfo: 单独编辑模型时填写；与 Supplier 必须且只能填写一个
+        :type ModelInfo: :class:`tencentcloud.tione.v20211111.models.EvalModelInfo`
+        """
+        self._TiProjectId = None
+        self._Supplier = None
+        self._ModelInfo = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def Supplier(self):
+        r"""按供应商维度编辑时填写；与 ModelInfo 必须且只能填写一个
+        :rtype: :class:`tencentcloud.tione.v20211111.models.Supplier`
+        """
+        return self._Supplier
+
+    @Supplier.setter
+    def Supplier(self, Supplier):
+        self._Supplier = Supplier
+
+    @property
+    def ModelInfo(self):
+        r"""单独编辑模型时填写；与 Supplier 必须且只能填写一个
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvalModelInfo`
+        """
+        return self._ModelInfo
+
+    @ModelInfo.setter
+    def ModelInfo(self, ModelInfo):
+        self._ModelInfo = ModelInfo
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        if params.get("Supplier") is not None:
+            self._Supplier = Supplier()
+            self._Supplier._deserialize(params.get("Supplier"))
+        if params.get("ModelInfo") is not None:
+            self._ModelInfo = EvalModelInfo()
+            self._ModelInfo._deserialize(params.get("ModelInfo"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyEvaluationModelInfoResponse(AbstractModel):
+    r"""ModifyEvaluationModelInfo返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyEvaluationSetRequest(AbstractModel):
+    r"""ModifyEvaluationSet请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _EvaluationSet: <p>评测项</p>
+        :type EvaluationSet: :class:`tencentcloud.tione.v20211111.models.EvaluationSet`
+        """
+        self._TiProjectId = None
+        self._EvaluationSet = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def EvaluationSet(self):
+        r"""<p>评测项</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationSet`
+        """
+        return self._EvaluationSet
+
+    @EvaluationSet.setter
+    def EvaluationSet(self, EvaluationSet):
+        self._EvaluationSet = EvaluationSet
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        if params.get("EvaluationSet") is not None:
+            self._EvaluationSet = EvaluationSet()
+            self._EvaluationSet._deserialize(params.get("EvaluationSet"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyEvaluationSetResponse(AbstractModel):
+    r"""ModifyEvaluationSet返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EvaluationSetId: <p>评测项ID</p>
+        :type EvaluationSetId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._EvaluationSetId = None
+        self._RequestId = None
+
+    @property
+    def EvaluationSetId(self):
+        r"""<p>评测项ID</p>
+        :rtype: str
+        """
+        return self._EvaluationSetId
+
+    @EvaluationSetId.setter
+    def EvaluationSetId(self, EvaluationSetId):
+        self._EvaluationSetId = EvaluationSetId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._EvaluationSetId = params.get("EvaluationSetId")
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyEvaluationTemplateRequest(AbstractModel):
+    r"""ModifyEvaluationTemplate请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _EvaluationTemplate: <p>评测模板</p>
+        :type EvaluationTemplate: :class:`tencentcloud.tione.v20211111.models.EvaluationTemplate`
+        """
+        self._TiProjectId = None
+        self._EvaluationTemplate = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def EvaluationTemplate(self):
+        r"""<p>评测模板</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationTemplate`
+        """
+        return self._EvaluationTemplate
+
+    @EvaluationTemplate.setter
+    def EvaluationTemplate(self, EvaluationTemplate):
+        self._EvaluationTemplate = EvaluationTemplate
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        if params.get("EvaluationTemplate") is not None:
+            self._EvaluationTemplate = EvaluationTemplate()
+            self._EvaluationTemplate._deserialize(params.get("EvaluationTemplate"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyEvaluationTemplateResponse(AbstractModel):
+    r"""ModifyEvaluationTemplate返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EvaluationTemplateId: <p>评测模板ID</p>
+        :type EvaluationTemplateId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._EvaluationTemplateId = None
+        self._RequestId = None
+
+    @property
+    def EvaluationTemplateId(self):
+        r"""<p>评测模板ID</p>
+        :rtype: str
+        """
+        return self._EvaluationTemplateId
+
+    @EvaluationTemplateId.setter
+    def EvaluationTemplateId(self, EvaluationTemplateId):
+        self._EvaluationTemplateId = EvaluationTemplateId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._EvaluationTemplateId = params.get("EvaluationTemplateId")
+        self._RequestId = params.get("RequestId")
 
 
 class ModifyModelServiceAuthTokenRequest(AbstractModel):
@@ -22345,6 +45109,912 @@ class ModifyNotebookTagsResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class ModifyObjectiveEvaluationMetricsWeightsRequest(AbstractModel):
+    r"""ModifyObjectiveEvaluationMetricsWeights请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TaskId: 任务ID
+        :type TaskId: str
+        :param _DatasetWeights: 数据集与指标权重
+        :type DatasetWeights: list of WeightsOfDataset
+        """
+        self._TiProjectId = None
+        self._TaskId = None
+        self._DatasetWeights = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TaskId(self):
+        r"""任务ID
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def DatasetWeights(self):
+        r"""数据集与指标权重
+        :rtype: list of WeightsOfDataset
+        """
+        return self._DatasetWeights
+
+    @DatasetWeights.setter
+    def DatasetWeights(self, DatasetWeights):
+        self._DatasetWeights = DatasetWeights
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TaskId = params.get("TaskId")
+        if params.get("DatasetWeights") is not None:
+            self._DatasetWeights = []
+            for item in params.get("DatasetWeights"):
+                obj = WeightsOfDataset()
+                obj._deserialize(item)
+                self._DatasetWeights.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyObjectiveEvaluationMetricsWeightsResponse(AbstractModel):
+    r"""ModifyObjectiveEvaluationMetricsWeights返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyObjectiveEvaluationNameRequest(AbstractModel):
+    r"""ModifyObjectiveEvaluationName请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TaskId: 任务ID
+        :type TaskId: str
+        :param _Name: 任务名称
+        :type Name: str
+        """
+        self._TiProjectId = None
+        self._TaskId = None
+        self._Name = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TaskId(self):
+        r"""任务ID
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def Name(self):
+        r"""任务名称
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TaskId = params.get("TaskId")
+        self._Name = params.get("Name")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyObjectiveEvaluationNameResponse(AbstractModel):
+    r"""ModifyObjectiveEvaluationName返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyObjectiveEvaluationRequest(AbstractModel):
+    r"""ModifyObjectiveEvaluation请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: <p>任务ID</p>
+        :type TaskId: str
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _Name: <p>名称</p>
+        :type Name: str
+        :param _InputDatasets: <p>评测集</p>
+        :type InputDatasets: list of SimpleCFSConfig
+        :param _Models: <p>模型配置</p>
+        :type Models: list of EvalModel
+        :param _Description: <p>描述</p>
+        :type Description: str
+        :param _CreateSource: <p>创建来源</p>
+        :type CreateSource: str
+        :param _ChargeType: <p>计费</p>
+        :type ChargeType: str
+        :param _ResourceGroupId: <p>资源</p>
+        :type ResourceGroupId: str
+        :param _Resources: <p>预付费资源</p>
+        :type Resources: :class:`tencentcloud.tione.v20211111.models.ResourceInfo`
+        :param _InstanceType: <p>资源类型</p>
+        :type InstanceType: str
+        :param _ResourceGroupName: <p>资源组名称</p>
+        :type ResourceGroupName: str
+        :param _DeployType: <p>部署类型</p>
+        :type DeployType: str
+        :param _InstancePerReplicas: <p>单副本下的实例数，仅在部署类型为DIST时生效，默认1</p>
+        :type InstancePerReplicas: int
+        :param _Tags: <p>标签</p>
+        :type Tags: list of Tag
+        :param _InstanceTypeAlias: <p>后付费资源信息</p>
+        :type InstanceTypeAlias: str
+        :param _JobResource: <p>评测脚本资源</p>
+        :type JobResource: :class:`tencentcloud.tione.v20211111.models.EvaluationResource`
+        :param _Mode: <p>评测模式</p>
+        :type Mode: str
+        :param _ResourceGroupSWType: <p>资源组类型</p>
+        :type ResourceGroupSWType: str
+        :param _EvaluationTemplate: <p>评测模板</p>
+        :type EvaluationTemplate: :class:`tencentcloud.tione.v20211111.models.EvaluationTemplate`
+        :param _Repetition: <p>评测次数（默认为1）</p>
+        :type Repetition: int
+        :param _ResourceSupplyAttribute: <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+        :type ResourceSupplyAttribute: :class:`tencentcloud.tione.v20211111.models.ResourceSupplyAttribute`
+        """
+        self._TaskId = None
+        self._TiProjectId = None
+        self._Name = None
+        self._InputDatasets = None
+        self._Models = None
+        self._Description = None
+        self._CreateSource = None
+        self._ChargeType = None
+        self._ResourceGroupId = None
+        self._Resources = None
+        self._InstanceType = None
+        self._ResourceGroupName = None
+        self._DeployType = None
+        self._InstancePerReplicas = None
+        self._Tags = None
+        self._InstanceTypeAlias = None
+        self._JobResource = None
+        self._Mode = None
+        self._ResourceGroupSWType = None
+        self._EvaluationTemplate = None
+        self._Repetition = None
+        self._ResourceSupplyAttribute = None
+
+    @property
+    def TaskId(self):
+        r"""<p>任务ID</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def Name(self):
+        r"""<p>名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def InputDatasets(self):
+        r"""<p>评测集</p>
+        :rtype: list of SimpleCFSConfig
+        """
+        return self._InputDatasets
+
+    @InputDatasets.setter
+    def InputDatasets(self, InputDatasets):
+        self._InputDatasets = InputDatasets
+
+    @property
+    def Models(self):
+        r"""<p>模型配置</p>
+        :rtype: list of EvalModel
+        """
+        return self._Models
+
+    @Models.setter
+    def Models(self, Models):
+        self._Models = Models
+
+    @property
+    def Description(self):
+        r"""<p>描述</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def CreateSource(self):
+        r"""<p>创建来源</p>
+        :rtype: str
+        """
+        return self._CreateSource
+
+    @CreateSource.setter
+    def CreateSource(self, CreateSource):
+        self._CreateSource = CreateSource
+
+    @property
+    def ChargeType(self):
+        r"""<p>计费</p>
+        :rtype: str
+        """
+        return self._ChargeType
+
+    @ChargeType.setter
+    def ChargeType(self, ChargeType):
+        self._ChargeType = ChargeType
+
+    @property
+    def ResourceGroupId(self):
+        r"""<p>资源</p>
+        :rtype: str
+        """
+        return self._ResourceGroupId
+
+    @ResourceGroupId.setter
+    def ResourceGroupId(self, ResourceGroupId):
+        self._ResourceGroupId = ResourceGroupId
+
+    @property
+    def Resources(self):
+        r"""<p>预付费资源</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ResourceInfo`
+        """
+        return self._Resources
+
+    @Resources.setter
+    def Resources(self, Resources):
+        self._Resources = Resources
+
+    @property
+    def InstanceType(self):
+        r"""<p>资源类型</p>
+        :rtype: str
+        """
+        return self._InstanceType
+
+    @InstanceType.setter
+    def InstanceType(self, InstanceType):
+        self._InstanceType = InstanceType
+
+    @property
+    def ResourceGroupName(self):
+        r"""<p>资源组名称</p>
+        :rtype: str
+        """
+        return self._ResourceGroupName
+
+    @ResourceGroupName.setter
+    def ResourceGroupName(self, ResourceGroupName):
+        self._ResourceGroupName = ResourceGroupName
+
+    @property
+    def DeployType(self):
+        r"""<p>部署类型</p>
+        :rtype: str
+        """
+        return self._DeployType
+
+    @DeployType.setter
+    def DeployType(self, DeployType):
+        self._DeployType = DeployType
+
+    @property
+    def InstancePerReplicas(self):
+        r"""<p>单副本下的实例数，仅在部署类型为DIST时生效，默认1</p>
+        :rtype: int
+        """
+        return self._InstancePerReplicas
+
+    @InstancePerReplicas.setter
+    def InstancePerReplicas(self, InstancePerReplicas):
+        self._InstancePerReplicas = InstancePerReplicas
+
+    @property
+    def Tags(self):
+        r"""<p>标签</p>
+        :rtype: list of Tag
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+    @property
+    def InstanceTypeAlias(self):
+        r"""<p>后付费资源信息</p>
+        :rtype: str
+        """
+        return self._InstanceTypeAlias
+
+    @InstanceTypeAlias.setter
+    def InstanceTypeAlias(self, InstanceTypeAlias):
+        self._InstanceTypeAlias = InstanceTypeAlias
+
+    @property
+    def JobResource(self):
+        r"""<p>评测脚本资源</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationResource`
+        """
+        return self._JobResource
+
+    @JobResource.setter
+    def JobResource(self, JobResource):
+        self._JobResource = JobResource
+
+    @property
+    def Mode(self):
+        r"""<p>评测模式</p>
+        :rtype: str
+        """
+        return self._Mode
+
+    @Mode.setter
+    def Mode(self, Mode):
+        self._Mode = Mode
+
+    @property
+    def ResourceGroupSWType(self):
+        r"""<p>资源组类型</p>
+        :rtype: str
+        """
+        return self._ResourceGroupSWType
+
+    @ResourceGroupSWType.setter
+    def ResourceGroupSWType(self, ResourceGroupSWType):
+        self._ResourceGroupSWType = ResourceGroupSWType
+
+    @property
+    def EvaluationTemplate(self):
+        r"""<p>评测模板</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationTemplate`
+        """
+        return self._EvaluationTemplate
+
+    @EvaluationTemplate.setter
+    def EvaluationTemplate(self, EvaluationTemplate):
+        self._EvaluationTemplate = EvaluationTemplate
+
+    @property
+    def Repetition(self):
+        r"""<p>评测次数（默认为1）</p>
+        :rtype: int
+        """
+        return self._Repetition
+
+    @Repetition.setter
+    def Repetition(self, Repetition):
+        self._Repetition = Repetition
+
+    @property
+    def ResourceSupplyAttribute(self):
+        r"""<p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ResourceSupplyAttribute`
+        """
+        return self._ResourceSupplyAttribute
+
+    @ResourceSupplyAttribute.setter
+    def ResourceSupplyAttribute(self, ResourceSupplyAttribute):
+        self._ResourceSupplyAttribute = ResourceSupplyAttribute
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._TiProjectId = params.get("TiProjectId")
+        self._Name = params.get("Name")
+        if params.get("InputDatasets") is not None:
+            self._InputDatasets = []
+            for item in params.get("InputDatasets"):
+                obj = SimpleCFSConfig()
+                obj._deserialize(item)
+                self._InputDatasets.append(obj)
+        if params.get("Models") is not None:
+            self._Models = []
+            for item in params.get("Models"):
+                obj = EvalModel()
+                obj._deserialize(item)
+                self._Models.append(obj)
+        self._Description = params.get("Description")
+        self._CreateSource = params.get("CreateSource")
+        self._ChargeType = params.get("ChargeType")
+        self._ResourceGroupId = params.get("ResourceGroupId")
+        if params.get("Resources") is not None:
+            self._Resources = ResourceInfo()
+            self._Resources._deserialize(params.get("Resources"))
+        self._InstanceType = params.get("InstanceType")
+        self._ResourceGroupName = params.get("ResourceGroupName")
+        self._DeployType = params.get("DeployType")
+        self._InstancePerReplicas = params.get("InstancePerReplicas")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = Tag()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        self._InstanceTypeAlias = params.get("InstanceTypeAlias")
+        if params.get("JobResource") is not None:
+            self._JobResource = EvaluationResource()
+            self._JobResource._deserialize(params.get("JobResource"))
+        self._Mode = params.get("Mode")
+        self._ResourceGroupSWType = params.get("ResourceGroupSWType")
+        if params.get("EvaluationTemplate") is not None:
+            self._EvaluationTemplate = EvaluationTemplate()
+            self._EvaluationTemplate._deserialize(params.get("EvaluationTemplate"))
+        self._Repetition = params.get("Repetition")
+        if params.get("ResourceSupplyAttribute") is not None:
+            self._ResourceSupplyAttribute = ResourceSupplyAttribute()
+            self._ResourceSupplyAttribute._deserialize(params.get("ResourceSupplyAttribute"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyObjectiveEvaluationResponse(AbstractModel):
+    r"""ModifyObjectiveEvaluation返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyObjevalTagsRequest(AbstractModel):
+    r"""ModifyObjevalTags请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TaskId: 评测ID
+        :type TaskId: str
+        :param _Tags: 标签
+        :type Tags: list of Tag
+        """
+        self._TiProjectId = None
+        self._TaskId = None
+        self._Tags = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TaskId(self):
+        r"""评测ID
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def Tags(self):
+        r"""标签
+        :rtype: list of Tag
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TaskId = params.get("TaskId")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = Tag()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyObjevalTagsResponse(AbstractModel):
+    r"""ModifyObjevalTags返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyPerformanceEvaluationConclusionConfigRequest(AbstractModel):
+    r"""ModifyPerformanceEvaluationConclusionConfig请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TaskId: <p>任务ID</p>
+        :type TaskId: str
+        :param _ModelMetricConclusionConfigList: <p>性能评测模型整体结论</p>
+        :type ModelMetricConclusionConfigList: list of ModelMetricConclusionConfig
+        """
+        self._TiProjectId = None
+        self._TaskId = None
+        self._ModelMetricConclusionConfigList = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TaskId(self):
+        r"""<p>任务ID</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def ModelMetricConclusionConfigList(self):
+        r"""<p>性能评测模型整体结论</p>
+        :rtype: list of ModelMetricConclusionConfig
+        """
+        return self._ModelMetricConclusionConfigList
+
+    @ModelMetricConclusionConfigList.setter
+    def ModelMetricConclusionConfigList(self, ModelMetricConclusionConfigList):
+        self._ModelMetricConclusionConfigList = ModelMetricConclusionConfigList
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TaskId = params.get("TaskId")
+        if params.get("ModelMetricConclusionConfigList") is not None:
+            self._ModelMetricConclusionConfigList = []
+            for item in params.get("ModelMetricConclusionConfigList"):
+                obj = ModelMetricConclusionConfig()
+                obj._deserialize(item)
+                self._ModelMetricConclusionConfigList.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyPerformanceEvaluationConclusionConfigResponse(AbstractModel):
+    r"""ModifyPerformanceEvaluationConclusionConfig返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyPerformanceEvaluationRequest(AbstractModel):
+    r"""ModifyPerformanceEvaluation请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _PerformanceEvaluation: <p>压测配置</p>
+        :type PerformanceEvaluation: :class:`tencentcloud.tione.v20211111.models.PerformanceEvaluation`
+        :param _ModificationField: <p>接口修改内容</p>
+        :type ModificationField: :class:`tencentcloud.tione.v20211111.models.PerformanceEvaluation`
+        """
+        self._TiProjectId = None
+        self._PerformanceEvaluation = None
+        self._ModificationField = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def PerformanceEvaluation(self):
+        r"""<p>压测配置</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.PerformanceEvaluation`
+        """
+        return self._PerformanceEvaluation
+
+    @PerformanceEvaluation.setter
+    def PerformanceEvaluation(self, PerformanceEvaluation):
+        self._PerformanceEvaluation = PerformanceEvaluation
+
+    @property
+    def ModificationField(self):
+        r"""<p>接口修改内容</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.PerformanceEvaluation`
+        """
+        return self._ModificationField
+
+    @ModificationField.setter
+    def ModificationField(self, ModificationField):
+        self._ModificationField = ModificationField
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        if params.get("PerformanceEvaluation") is not None:
+            self._PerformanceEvaluation = PerformanceEvaluation()
+            self._PerformanceEvaluation._deserialize(params.get("PerformanceEvaluation"))
+        if params.get("ModificationField") is not None:
+            self._ModificationField = PerformanceEvaluation()
+            self._ModificationField._deserialize(params.get("ModificationField"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyPerformanceEvaluationResponse(AbstractModel):
+    r"""ModifyPerformanceEvaluation返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: <p>任务id</p>
+        :type TaskId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TaskId = None
+        self._RequestId = None
+
+    @property
+    def TaskId(self):
+        r"""<p>任务id</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._RequestId = params.get("RequestId")
+
+
 class ModifyRoleAccessRulesRequest(AbstractModel):
     r"""ModifyRoleAccessRules请求参数结构体
 
@@ -22712,6 +46382,539 @@ class ModifyServiceGroupWeightsResponse(AbstractModel):
         if params.get("ServiceGroup") is not None:
             self._ServiceGroup = ServiceGroup()
             self._ServiceGroup._deserialize(params.get("ServiceGroup"))
+        self._RequestId = params.get("RequestId")
+
+
+class ModifySubevalTagsRequest(AbstractModel):
+    r"""ModifySubevalTags请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TaskId: 评测ID
+        :type TaskId: str
+        :param _Tags: 标签
+        :type Tags: list of Tag
+        """
+        self._TiProjectId = None
+        self._TaskId = None
+        self._Tags = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TaskId(self):
+        r"""评测ID
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def Tags(self):
+        r"""标签
+        :rtype: list of Tag
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TaskId = params.get("TaskId")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = Tag()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifySubevalTagsResponse(AbstractModel):
+    r"""ModifySubevalTags返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifySubjectiveEvaluationNameRequest(AbstractModel):
+    r"""ModifySubjectiveEvaluationName请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TaskId: 任务ID
+        :type TaskId: str
+        :param _Name: 任务名称
+        :type Name: str
+        """
+        self._TiProjectId = None
+        self._TaskId = None
+        self._Name = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TaskId(self):
+        r"""任务ID
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def Name(self):
+        r"""任务名称
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TaskId = params.get("TaskId")
+        self._Name = params.get("Name")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifySubjectiveEvaluationNameResponse(AbstractModel):
+    r"""ModifySubjectiveEvaluationName返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifySubjectiveEvaluationRequest(AbstractModel):
+    r"""ModifySubjectiveEvaluation请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: 任务ID
+        :type TaskId: str
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _Name: 名称
+        :type Name: str
+        :param _InputDatasets: 评测集
+        :type InputDatasets: list of SimpleCFSConfig
+        :param _Models: 模型配置
+        :type Models: list of EvalModel
+        :param _Output: 评测输出配置
+        :type Output: :class:`tencentcloud.tione.v20211111.models.EvaluationOutput`
+        :param _Description: 描述
+        :type Description: str
+        :param _ChargeType: 计费
+        :type ChargeType: str
+        :param _ResourceGroupId: 资源
+        :type ResourceGroupId: str
+        :param _Resources: 预付费资源
+        :type Resources: :class:`tencentcloud.tione.v20211111.models.ResourceInfo`
+        :param _InstanceType: 资源类型
+        :type InstanceType: str
+        :param _ResourceGroupName: 资源组名称
+        :type ResourceGroupName: str
+        :param _DeployType: 部署类型
+        :type DeployType: str
+        :param _InstancePerReplicas: 单副本下的实例数，仅在部署类型为DIST时生效，默认1
+        :type InstancePerReplicas: int
+        :param _Tags: 标签
+        :type Tags: list of Tag
+        :param _InstanceTypeAlias: 后付费资源信息
+        :type InstanceTypeAlias: str
+        :param _ResourceGroupSWType: 资源组软件类型
+        :type ResourceGroupSWType: str
+        :param _ResourceSupplyAttribute: <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+        :type ResourceSupplyAttribute: :class:`tencentcloud.tione.v20211111.models.ResourceSupplyAttribute`
+        """
+        self._TaskId = None
+        self._TiProjectId = None
+        self._Name = None
+        self._InputDatasets = None
+        self._Models = None
+        self._Output = None
+        self._Description = None
+        self._ChargeType = None
+        self._ResourceGroupId = None
+        self._Resources = None
+        self._InstanceType = None
+        self._ResourceGroupName = None
+        self._DeployType = None
+        self._InstancePerReplicas = None
+        self._Tags = None
+        self._InstanceTypeAlias = None
+        self._ResourceGroupSWType = None
+        self._ResourceSupplyAttribute = None
+
+    @property
+    def TaskId(self):
+        r"""任务ID
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def Name(self):
+        r"""名称
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def InputDatasets(self):
+        r"""评测集
+        :rtype: list of SimpleCFSConfig
+        """
+        return self._InputDatasets
+
+    @InputDatasets.setter
+    def InputDatasets(self, InputDatasets):
+        self._InputDatasets = InputDatasets
+
+    @property
+    def Models(self):
+        r"""模型配置
+        :rtype: list of EvalModel
+        """
+        return self._Models
+
+    @Models.setter
+    def Models(self, Models):
+        self._Models = Models
+
+    @property
+    def Output(self):
+        r"""评测输出配置
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationOutput`
+        """
+        return self._Output
+
+    @Output.setter
+    def Output(self, Output):
+        self._Output = Output
+
+    @property
+    def Description(self):
+        r"""描述
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def ChargeType(self):
+        r"""计费
+        :rtype: str
+        """
+        return self._ChargeType
+
+    @ChargeType.setter
+    def ChargeType(self, ChargeType):
+        self._ChargeType = ChargeType
+
+    @property
+    def ResourceGroupId(self):
+        r"""资源
+        :rtype: str
+        """
+        return self._ResourceGroupId
+
+    @ResourceGroupId.setter
+    def ResourceGroupId(self, ResourceGroupId):
+        self._ResourceGroupId = ResourceGroupId
+
+    @property
+    def Resources(self):
+        r"""预付费资源
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ResourceInfo`
+        """
+        return self._Resources
+
+    @Resources.setter
+    def Resources(self, Resources):
+        self._Resources = Resources
+
+    @property
+    def InstanceType(self):
+        r"""资源类型
+        :rtype: str
+        """
+        return self._InstanceType
+
+    @InstanceType.setter
+    def InstanceType(self, InstanceType):
+        self._InstanceType = InstanceType
+
+    @property
+    def ResourceGroupName(self):
+        r"""资源组名称
+        :rtype: str
+        """
+        return self._ResourceGroupName
+
+    @ResourceGroupName.setter
+    def ResourceGroupName(self, ResourceGroupName):
+        self._ResourceGroupName = ResourceGroupName
+
+    @property
+    def DeployType(self):
+        r"""部署类型
+        :rtype: str
+        """
+        return self._DeployType
+
+    @DeployType.setter
+    def DeployType(self, DeployType):
+        self._DeployType = DeployType
+
+    @property
+    def InstancePerReplicas(self):
+        r"""单副本下的实例数，仅在部署类型为DIST时生效，默认1
+        :rtype: int
+        """
+        return self._InstancePerReplicas
+
+    @InstancePerReplicas.setter
+    def InstancePerReplicas(self, InstancePerReplicas):
+        self._InstancePerReplicas = InstancePerReplicas
+
+    @property
+    def Tags(self):
+        r"""标签
+        :rtype: list of Tag
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+    @property
+    def InstanceTypeAlias(self):
+        r"""后付费资源信息
+        :rtype: str
+        """
+        return self._InstanceTypeAlias
+
+    @InstanceTypeAlias.setter
+    def InstanceTypeAlias(self, InstanceTypeAlias):
+        self._InstanceTypeAlias = InstanceTypeAlias
+
+    @property
+    def ResourceGroupSWType(self):
+        r"""资源组软件类型
+        :rtype: str
+        """
+        return self._ResourceGroupSWType
+
+    @ResourceGroupSWType.setter
+    def ResourceGroupSWType(self, ResourceGroupSWType):
+        self._ResourceGroupSWType = ResourceGroupSWType
+
+    @property
+    def ResourceSupplyAttribute(self):
+        r"""<p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ResourceSupplyAttribute`
+        """
+        return self._ResourceSupplyAttribute
+
+    @ResourceSupplyAttribute.setter
+    def ResourceSupplyAttribute(self, ResourceSupplyAttribute):
+        self._ResourceSupplyAttribute = ResourceSupplyAttribute
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._TiProjectId = params.get("TiProjectId")
+        self._Name = params.get("Name")
+        if params.get("InputDatasets") is not None:
+            self._InputDatasets = []
+            for item in params.get("InputDatasets"):
+                obj = SimpleCFSConfig()
+                obj._deserialize(item)
+                self._InputDatasets.append(obj)
+        if params.get("Models") is not None:
+            self._Models = []
+            for item in params.get("Models"):
+                obj = EvalModel()
+                obj._deserialize(item)
+                self._Models.append(obj)
+        if params.get("Output") is not None:
+            self._Output = EvaluationOutput()
+            self._Output._deserialize(params.get("Output"))
+        self._Description = params.get("Description")
+        self._ChargeType = params.get("ChargeType")
+        self._ResourceGroupId = params.get("ResourceGroupId")
+        if params.get("Resources") is not None:
+            self._Resources = ResourceInfo()
+            self._Resources._deserialize(params.get("Resources"))
+        self._InstanceType = params.get("InstanceType")
+        self._ResourceGroupName = params.get("ResourceGroupName")
+        self._DeployType = params.get("DeployType")
+        self._InstancePerReplicas = params.get("InstancePerReplicas")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = Tag()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        self._InstanceTypeAlias = params.get("InstanceTypeAlias")
+        self._ResourceGroupSWType = params.get("ResourceGroupSWType")
+        if params.get("ResourceSupplyAttribute") is not None:
+            self._ResourceSupplyAttribute = ResourceSupplyAttribute()
+            self._ResourceSupplyAttribute._deserialize(params.get("ResourceSupplyAttribute"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifySubjectiveEvaluationResponse(AbstractModel):
+    r"""ModifySubjectiveEvaluation返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
         self._RequestId = params.get("RequestId")
 
 
@@ -24797,6 +49000,1495 @@ class NumOrPercent(AbstractModel):
         
 
 
+class ObjectiveEvaluation(AbstractModel):
+    r"""Evaluation
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: 任务ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TaskId: str
+        :param _Name: 评测名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Name: str
+        :param _Progress: 进度
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Progress: float
+        :param _Status: 状态
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Status: str
+        :param _FailureReason:  失败原因
+注意：此字段可能返回 null，表示取不到有效值。
+        :type FailureReason: str
+        :param _CreateTime: 创建时间
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CreateTime: str
+        :param _ChargeType: 计费与资源
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ChargeType: str
+        :param _ResourceGroupId: 计费与资源 
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ResourceGroupId: str
+        :param _Resources: 计费与资源 
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Resources: :class:`tencentcloud.tione.v20211111.models.ResourceInfo`
+        :param _InstanceType: 资源类型
+注意：此字段可能返回 null，表示取不到有效值。
+        :type InstanceType: str
+        :param _ResourceGroupName: 资源组名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ResourceGroupName: str
+        :param _FailureCode: 错误码
+注意：此字段可能返回 null，表示取不到有效值。
+        :type FailureCode: str
+        :param _BillingInfo: 计费信息
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BillingInfo: str
+        :param _BusinessStatus: 计费状态
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BusinessStatus: str
+        :param _Models: 评测的模型列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Models: list of EvalModel
+        :param _Datasets: 评测集
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Datasets: list of SimpleCFSConfig
+        :param _EvaluationSuites: 评测的开源数据集
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EvaluationSuites: list of str
+        :param _Tags: 标签
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Tags: list of Tag
+        :param _ResourceGroupSWType: 资源组类型
+        :type ResourceGroupSWType: str
+        :param _DurationInSeconds: 已运行时长（秒）
+        :type DurationInSeconds: int
+        :param _DeployType: 部署类型
+        :type DeployType: str
+        :param _InstancePerReplicas: 单副本下的实例数，仅在部署类型为DIST时生效，默认1
+        :type InstancePerReplicas: int
+        :param _Uin: Uin
+        :type Uin: str
+        :param _SubUin: SubUin
+        :type SubUin: str
+        :param _SubUinName: SubUinName
+        :type SubUinName: str
+        :param _Region: Region
+        :type Region: str
+        :param _Events: 评测进度详情
+        :type Events: list of ObjevalEvent
+        :param _InstanceTypeAlias: 后付费资源信息
+        :type InstanceTypeAlias: str
+        :param _CreateSource: TRAIN
+        :type CreateSource: str
+        :param _JudgingProgress: 评测进度
+        :type JudgingProgress: float
+        :param _FirstCompletionTime: 模型第一个评测集完成的时间
+        :type FirstCompletionTime: str
+        :param _Mode: 评测模式
+        :type Mode: str
+        :param _JobResource: 评测脚本资源
+        :type JobResource: :class:`tencentcloud.tione.v20211111.models.EvaluationResource`
+        :param _EvaluationTemplate: 评测模板，当 Mode == EVALUATION_TEMPLATE 时返回
+        :type EvaluationTemplate: :class:`tencentcloud.tione.v20211111.models.EvaluationTemplate`
+        :param _MainTaskId: 逻辑任务 ID；CAM / 标签资源 ID，规则与 TaskId 一致
+        :type MainTaskId: str
+        :param _ExecutionSeq: 逻辑任务内的执行序号，从 1 开始
+        :type ExecutionSeq: int
+        :param _EndTime: 本次 execution 进入终态的时间，RFC3339；未终态时为空
+        :type EndTime: str
+        :param _IsLatest: 是否为该逻辑任务下最新 execution（冗余展示字段）
+        :type IsLatest: bool
+        :param _ExecutionRecords: 同逻辑任务下全部 execution 摘要；仅当列表请求 DetailLevel 为 RECORD_BRIEF 时返回，按 ExecutionSeq 降序（最新在前）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ExecutionRecords: list of ExecutionRecord
+        :param _ResourceSupplyAttribute: <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+        :type ResourceSupplyAttribute: :class:`tencentcloud.tione.v20211111.models.ResourceSupplyAttribute`
+        :param _TiProjectId: 资源所属工作空间 ID，默认空间为 "0"
+        :type TiProjectId: str
+        """
+        self._TaskId = None
+        self._Name = None
+        self._Progress = None
+        self._Status = None
+        self._FailureReason = None
+        self._CreateTime = None
+        self._ChargeType = None
+        self._ResourceGroupId = None
+        self._Resources = None
+        self._InstanceType = None
+        self._ResourceGroupName = None
+        self._FailureCode = None
+        self._BillingInfo = None
+        self._BusinessStatus = None
+        self._Models = None
+        self._Datasets = None
+        self._EvaluationSuites = None
+        self._Tags = None
+        self._ResourceGroupSWType = None
+        self._DurationInSeconds = None
+        self._DeployType = None
+        self._InstancePerReplicas = None
+        self._Uin = None
+        self._SubUin = None
+        self._SubUinName = None
+        self._Region = None
+        self._Events = None
+        self._InstanceTypeAlias = None
+        self._CreateSource = None
+        self._JudgingProgress = None
+        self._FirstCompletionTime = None
+        self._Mode = None
+        self._JobResource = None
+        self._EvaluationTemplate = None
+        self._MainTaskId = None
+        self._ExecutionSeq = None
+        self._EndTime = None
+        self._IsLatest = None
+        self._ExecutionRecords = None
+        self._ResourceSupplyAttribute = None
+        self._TiProjectId = None
+
+    @property
+    def TaskId(self):
+        r"""任务ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def Name(self):
+        r"""评测名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Progress(self):
+        r"""进度
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: float
+        """
+        return self._Progress
+
+    @Progress.setter
+    def Progress(self, Progress):
+        self._Progress = Progress
+
+    @property
+    def Status(self):
+        r"""状态
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def FailureReason(self):
+        r""" 失败原因
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._FailureReason
+
+    @FailureReason.setter
+    def FailureReason(self, FailureReason):
+        self._FailureReason = FailureReason
+
+    @property
+    def CreateTime(self):
+        r"""创建时间
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def ChargeType(self):
+        r"""计费与资源
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ChargeType
+
+    @ChargeType.setter
+    def ChargeType(self, ChargeType):
+        self._ChargeType = ChargeType
+
+    @property
+    def ResourceGroupId(self):
+        r"""计费与资源 
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ResourceGroupId
+
+    @ResourceGroupId.setter
+    def ResourceGroupId(self, ResourceGroupId):
+        self._ResourceGroupId = ResourceGroupId
+
+    @property
+    def Resources(self):
+        r"""计费与资源 
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ResourceInfo`
+        """
+        return self._Resources
+
+    @Resources.setter
+    def Resources(self, Resources):
+        self._Resources = Resources
+
+    @property
+    def InstanceType(self):
+        r"""资源类型
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._InstanceType
+
+    @InstanceType.setter
+    def InstanceType(self, InstanceType):
+        self._InstanceType = InstanceType
+
+    @property
+    def ResourceGroupName(self):
+        r"""资源组名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ResourceGroupName
+
+    @ResourceGroupName.setter
+    def ResourceGroupName(self, ResourceGroupName):
+        self._ResourceGroupName = ResourceGroupName
+
+    @property
+    def FailureCode(self):
+        r"""错误码
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._FailureCode
+
+    @FailureCode.setter
+    def FailureCode(self, FailureCode):
+        self._FailureCode = FailureCode
+
+    @property
+    def BillingInfo(self):
+        r"""计费信息
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._BillingInfo
+
+    @BillingInfo.setter
+    def BillingInfo(self, BillingInfo):
+        self._BillingInfo = BillingInfo
+
+    @property
+    def BusinessStatus(self):
+        r"""计费状态
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._BusinessStatus
+
+    @BusinessStatus.setter
+    def BusinessStatus(self, BusinessStatus):
+        self._BusinessStatus = BusinessStatus
+
+    @property
+    def Models(self):
+        r"""评测的模型列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of EvalModel
+        """
+        return self._Models
+
+    @Models.setter
+    def Models(self, Models):
+        self._Models = Models
+
+    @property
+    def Datasets(self):
+        r"""评测集
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of SimpleCFSConfig
+        """
+        return self._Datasets
+
+    @Datasets.setter
+    def Datasets(self, Datasets):
+        self._Datasets = Datasets
+
+    @property
+    def EvaluationSuites(self):
+        r"""评测的开源数据集
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._EvaluationSuites
+
+    @EvaluationSuites.setter
+    def EvaluationSuites(self, EvaluationSuites):
+        self._EvaluationSuites = EvaluationSuites
+
+    @property
+    def Tags(self):
+        r"""标签
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of Tag
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+    @property
+    def ResourceGroupSWType(self):
+        r"""资源组类型
+        :rtype: str
+        """
+        return self._ResourceGroupSWType
+
+    @ResourceGroupSWType.setter
+    def ResourceGroupSWType(self, ResourceGroupSWType):
+        self._ResourceGroupSWType = ResourceGroupSWType
+
+    @property
+    def DurationInSeconds(self):
+        r"""已运行时长（秒）
+        :rtype: int
+        """
+        return self._DurationInSeconds
+
+    @DurationInSeconds.setter
+    def DurationInSeconds(self, DurationInSeconds):
+        self._DurationInSeconds = DurationInSeconds
+
+    @property
+    def DeployType(self):
+        r"""部署类型
+        :rtype: str
+        """
+        return self._DeployType
+
+    @DeployType.setter
+    def DeployType(self, DeployType):
+        self._DeployType = DeployType
+
+    @property
+    def InstancePerReplicas(self):
+        r"""单副本下的实例数，仅在部署类型为DIST时生效，默认1
+        :rtype: int
+        """
+        return self._InstancePerReplicas
+
+    @InstancePerReplicas.setter
+    def InstancePerReplicas(self, InstancePerReplicas):
+        self._InstancePerReplicas = InstancePerReplicas
+
+    @property
+    def Uin(self):
+        r"""Uin
+        :rtype: str
+        """
+        return self._Uin
+
+    @Uin.setter
+    def Uin(self, Uin):
+        self._Uin = Uin
+
+    @property
+    def SubUin(self):
+        r"""SubUin
+        :rtype: str
+        """
+        return self._SubUin
+
+    @SubUin.setter
+    def SubUin(self, SubUin):
+        self._SubUin = SubUin
+
+    @property
+    def SubUinName(self):
+        r"""SubUinName
+        :rtype: str
+        """
+        return self._SubUinName
+
+    @SubUinName.setter
+    def SubUinName(self, SubUinName):
+        self._SubUinName = SubUinName
+
+    @property
+    def Region(self):
+        r"""Region
+        :rtype: str
+        """
+        return self._Region
+
+    @Region.setter
+    def Region(self, Region):
+        self._Region = Region
+
+    @property
+    def Events(self):
+        r"""评测进度详情
+        :rtype: list of ObjevalEvent
+        """
+        return self._Events
+
+    @Events.setter
+    def Events(self, Events):
+        self._Events = Events
+
+    @property
+    def InstanceTypeAlias(self):
+        r"""后付费资源信息
+        :rtype: str
+        """
+        return self._InstanceTypeAlias
+
+    @InstanceTypeAlias.setter
+    def InstanceTypeAlias(self, InstanceTypeAlias):
+        self._InstanceTypeAlias = InstanceTypeAlias
+
+    @property
+    def CreateSource(self):
+        r"""TRAIN
+        :rtype: str
+        """
+        return self._CreateSource
+
+    @CreateSource.setter
+    def CreateSource(self, CreateSource):
+        self._CreateSource = CreateSource
+
+    @property
+    def JudgingProgress(self):
+        r"""评测进度
+        :rtype: float
+        """
+        return self._JudgingProgress
+
+    @JudgingProgress.setter
+    def JudgingProgress(self, JudgingProgress):
+        self._JudgingProgress = JudgingProgress
+
+    @property
+    def FirstCompletionTime(self):
+        r"""模型第一个评测集完成的时间
+        :rtype: str
+        """
+        return self._FirstCompletionTime
+
+    @FirstCompletionTime.setter
+    def FirstCompletionTime(self, FirstCompletionTime):
+        self._FirstCompletionTime = FirstCompletionTime
+
+    @property
+    def Mode(self):
+        r"""评测模式
+        :rtype: str
+        """
+        return self._Mode
+
+    @Mode.setter
+    def Mode(self, Mode):
+        self._Mode = Mode
+
+    @property
+    def JobResource(self):
+        r"""评测脚本资源
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationResource`
+        """
+        return self._JobResource
+
+    @JobResource.setter
+    def JobResource(self, JobResource):
+        self._JobResource = JobResource
+
+    @property
+    def EvaluationTemplate(self):
+        r"""评测模板，当 Mode == EVALUATION_TEMPLATE 时返回
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationTemplate`
+        """
+        return self._EvaluationTemplate
+
+    @EvaluationTemplate.setter
+    def EvaluationTemplate(self, EvaluationTemplate):
+        self._EvaluationTemplate = EvaluationTemplate
+
+    @property
+    def MainTaskId(self):
+        r"""逻辑任务 ID；CAM / 标签资源 ID，规则与 TaskId 一致
+        :rtype: str
+        """
+        return self._MainTaskId
+
+    @MainTaskId.setter
+    def MainTaskId(self, MainTaskId):
+        self._MainTaskId = MainTaskId
+
+    @property
+    def ExecutionSeq(self):
+        r"""逻辑任务内的执行序号，从 1 开始
+        :rtype: int
+        """
+        return self._ExecutionSeq
+
+    @ExecutionSeq.setter
+    def ExecutionSeq(self, ExecutionSeq):
+        self._ExecutionSeq = ExecutionSeq
+
+    @property
+    def EndTime(self):
+        r"""本次 execution 进入终态的时间，RFC3339；未终态时为空
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def IsLatest(self):
+        r"""是否为该逻辑任务下最新 execution（冗余展示字段）
+        :rtype: bool
+        """
+        return self._IsLatest
+
+    @IsLatest.setter
+    def IsLatest(self, IsLatest):
+        self._IsLatest = IsLatest
+
+    @property
+    def ExecutionRecords(self):
+        r"""同逻辑任务下全部 execution 摘要；仅当列表请求 DetailLevel 为 RECORD_BRIEF 时返回，按 ExecutionSeq 降序（最新在前）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ExecutionRecord
+        """
+        return self._ExecutionRecords
+
+    @ExecutionRecords.setter
+    def ExecutionRecords(self, ExecutionRecords):
+        self._ExecutionRecords = ExecutionRecords
+
+    @property
+    def ResourceSupplyAttribute(self):
+        r"""<p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ResourceSupplyAttribute`
+        """
+        return self._ResourceSupplyAttribute
+
+    @ResourceSupplyAttribute.setter
+    def ResourceSupplyAttribute(self, ResourceSupplyAttribute):
+        self._ResourceSupplyAttribute = ResourceSupplyAttribute
+
+    @property
+    def TiProjectId(self):
+        r"""资源所属工作空间 ID，默认空间为 "0"
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._Name = params.get("Name")
+        self._Progress = params.get("Progress")
+        self._Status = params.get("Status")
+        self._FailureReason = params.get("FailureReason")
+        self._CreateTime = params.get("CreateTime")
+        self._ChargeType = params.get("ChargeType")
+        self._ResourceGroupId = params.get("ResourceGroupId")
+        if params.get("Resources") is not None:
+            self._Resources = ResourceInfo()
+            self._Resources._deserialize(params.get("Resources"))
+        self._InstanceType = params.get("InstanceType")
+        self._ResourceGroupName = params.get("ResourceGroupName")
+        self._FailureCode = params.get("FailureCode")
+        self._BillingInfo = params.get("BillingInfo")
+        self._BusinessStatus = params.get("BusinessStatus")
+        if params.get("Models") is not None:
+            self._Models = []
+            for item in params.get("Models"):
+                obj = EvalModel()
+                obj._deserialize(item)
+                self._Models.append(obj)
+        if params.get("Datasets") is not None:
+            self._Datasets = []
+            for item in params.get("Datasets"):
+                obj = SimpleCFSConfig()
+                obj._deserialize(item)
+                self._Datasets.append(obj)
+        self._EvaluationSuites = params.get("EvaluationSuites")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = Tag()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        self._ResourceGroupSWType = params.get("ResourceGroupSWType")
+        self._DurationInSeconds = params.get("DurationInSeconds")
+        self._DeployType = params.get("DeployType")
+        self._InstancePerReplicas = params.get("InstancePerReplicas")
+        self._Uin = params.get("Uin")
+        self._SubUin = params.get("SubUin")
+        self._SubUinName = params.get("SubUinName")
+        self._Region = params.get("Region")
+        if params.get("Events") is not None:
+            self._Events = []
+            for item in params.get("Events"):
+                obj = ObjevalEvent()
+                obj._deserialize(item)
+                self._Events.append(obj)
+        self._InstanceTypeAlias = params.get("InstanceTypeAlias")
+        self._CreateSource = params.get("CreateSource")
+        self._JudgingProgress = params.get("JudgingProgress")
+        self._FirstCompletionTime = params.get("FirstCompletionTime")
+        self._Mode = params.get("Mode")
+        if params.get("JobResource") is not None:
+            self._JobResource = EvaluationResource()
+            self._JobResource._deserialize(params.get("JobResource"))
+        if params.get("EvaluationTemplate") is not None:
+            self._EvaluationTemplate = EvaluationTemplate()
+            self._EvaluationTemplate._deserialize(params.get("EvaluationTemplate"))
+        self._MainTaskId = params.get("MainTaskId")
+        self._ExecutionSeq = params.get("ExecutionSeq")
+        self._EndTime = params.get("EndTime")
+        self._IsLatest = params.get("IsLatest")
+        if params.get("ExecutionRecords") is not None:
+            self._ExecutionRecords = []
+            for item in params.get("ExecutionRecords"):
+                obj = ExecutionRecord()
+                obj._deserialize(item)
+                self._ExecutionRecords.append(obj)
+        if params.get("ResourceSupplyAttribute") is not None:
+            self._ResourceSupplyAttribute = ResourceSupplyAttribute()
+            self._ResourceSupplyAttribute._deserialize(params.get("ResourceSupplyAttribute"))
+        self._TiProjectId = params.get("TiProjectId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ObjectiveEvaluationReuseCandidate(AbstractModel):
+    r"""自动评测复用候选
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MainTaskId: 逻辑任务 ID
+        :type MainTaskId: str
+        :param _TaskId: 执行记录 ID（execution id）
+        :type TaskId: str
+        :param _TaskName: 逻辑任务名称
+        :type TaskName: str
+        :param _ModelName: 命中的模型名
+        :type ModelName: str
+        :param _DatasetName: 命中的数据集名
+        :type DatasetName: str
+        :param _Status: execution 状态
+        :type Status: str
+        :param _CreateTime: execution 创建时间，RFC3339
+        :type CreateTime: str
+        :param _EndTime: execution 完成时间，RFC3339；未终态时为空
+        :type EndTime: str
+        :param _ExecutionSeq: execution 序号
+        :type ExecutionSeq: int
+        :param _IsLatest: 是否为当前逻辑任务的最新 execution
+        :type IsLatest: bool
+        :param _Attachments: 该 execution 在该模型和数据集下可复用的指标
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Attachments: list of EvaluationEventAttachment
+        """
+        self._MainTaskId = None
+        self._TaskId = None
+        self._TaskName = None
+        self._ModelName = None
+        self._DatasetName = None
+        self._Status = None
+        self._CreateTime = None
+        self._EndTime = None
+        self._ExecutionSeq = None
+        self._IsLatest = None
+        self._Attachments = None
+
+    @property
+    def MainTaskId(self):
+        r"""逻辑任务 ID
+        :rtype: str
+        """
+        return self._MainTaskId
+
+    @MainTaskId.setter
+    def MainTaskId(self, MainTaskId):
+        self._MainTaskId = MainTaskId
+
+    @property
+    def TaskId(self):
+        r"""执行记录 ID（execution id）
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def TaskName(self):
+        r"""逻辑任务名称
+        :rtype: str
+        """
+        return self._TaskName
+
+    @TaskName.setter
+    def TaskName(self, TaskName):
+        self._TaskName = TaskName
+
+    @property
+    def ModelName(self):
+        r"""命中的模型名
+        :rtype: str
+        """
+        return self._ModelName
+
+    @ModelName.setter
+    def ModelName(self, ModelName):
+        self._ModelName = ModelName
+
+    @property
+    def DatasetName(self):
+        r"""命中的数据集名
+        :rtype: str
+        """
+        return self._DatasetName
+
+    @DatasetName.setter
+    def DatasetName(self, DatasetName):
+        self._DatasetName = DatasetName
+
+    @property
+    def Status(self):
+        r"""execution 状态
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def CreateTime(self):
+        r"""execution 创建时间，RFC3339
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def EndTime(self):
+        r"""execution 完成时间，RFC3339；未终态时为空
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def ExecutionSeq(self):
+        r"""execution 序号
+        :rtype: int
+        """
+        return self._ExecutionSeq
+
+    @ExecutionSeq.setter
+    def ExecutionSeq(self, ExecutionSeq):
+        self._ExecutionSeq = ExecutionSeq
+
+    @property
+    def IsLatest(self):
+        r"""是否为当前逻辑任务的最新 execution
+        :rtype: bool
+        """
+        return self._IsLatest
+
+    @IsLatest.setter
+    def IsLatest(self, IsLatest):
+        self._IsLatest = IsLatest
+
+    @property
+    def Attachments(self):
+        r"""该 execution 在该模型和数据集下可复用的指标
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of EvaluationEventAttachment
+        """
+        return self._Attachments
+
+    @Attachments.setter
+    def Attachments(self, Attachments):
+        self._Attachments = Attachments
+
+
+    def _deserialize(self, params):
+        self._MainTaskId = params.get("MainTaskId")
+        self._TaskId = params.get("TaskId")
+        self._TaskName = params.get("TaskName")
+        self._ModelName = params.get("ModelName")
+        self._DatasetName = params.get("DatasetName")
+        self._Status = params.get("Status")
+        self._CreateTime = params.get("CreateTime")
+        self._EndTime = params.get("EndTime")
+        self._ExecutionSeq = params.get("ExecutionSeq")
+        self._IsLatest = params.get("IsLatest")
+        if params.get("Attachments") is not None:
+            self._Attachments = []
+            for item in params.get("Attachments"):
+                obj = EvaluationEventAttachment()
+                obj._deserialize(item)
+                self._Attachments.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ObjectiveMetric(AbstractModel):
+    r"""ObjectiveMetric
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatasetFilepath: 数据集文件路径
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DatasetFilepath: str
+        :param _Name: 指标名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Name: str
+        :param _Value: 指标值
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Value: float
+        :param _EvaluationSuite: 客观评测集
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EvaluationSuite: str
+        :param _Unit: 指标单位
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Unit: str
+        """
+        self._DatasetFilepath = None
+        self._Name = None
+        self._Value = None
+        self._EvaluationSuite = None
+        self._Unit = None
+
+    @property
+    def DatasetFilepath(self):
+        r"""数据集文件路径
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DatasetFilepath
+
+    @DatasetFilepath.setter
+    def DatasetFilepath(self, DatasetFilepath):
+        self._DatasetFilepath = DatasetFilepath
+
+    @property
+    def Name(self):
+        r"""指标名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Value(self):
+        r"""指标值
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: float
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+    @property
+    def EvaluationSuite(self):
+        r"""客观评测集
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._EvaluationSuite
+
+    @EvaluationSuite.setter
+    def EvaluationSuite(self, EvaluationSuite):
+        self._EvaluationSuite = EvaluationSuite
+
+    @property
+    def Unit(self):
+        r"""指标单位
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Unit
+
+    @Unit.setter
+    def Unit(self, Unit):
+        self._Unit = Unit
+
+
+    def _deserialize(self, params):
+        self._DatasetFilepath = params.get("DatasetFilepath")
+        self._Name = params.get("Name")
+        self._Value = params.get("Value")
+        self._EvaluationSuite = params.get("EvaluationSuite")
+        self._Unit = params.get("Unit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ObjevalCompMetric(AbstractModel):
+    r"""客观评测对比表格数据点
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: 当前数据是哪个任务评出来的（ID）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TaskId: str
+        :param _TaskName: 当前数据是哪个任务评出来的（任务名）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TaskName: str
+        :param _Model: 当前数据是任务的哪个模型评出来的：行名
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Model: :class:`tencentcloud.tione.v20211111.models.EvalModel`
+        :param _EvaluationSuite: 当前数据是任务的哪个开源数据集评出来的：列名
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EvaluationSuite: str
+        :param _Value: 当前数据的值
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Value: float
+        """
+        self._TaskId = None
+        self._TaskName = None
+        self._Model = None
+        self._EvaluationSuite = None
+        self._Value = None
+
+    @property
+    def TaskId(self):
+        r"""当前数据是哪个任务评出来的（ID）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def TaskName(self):
+        r"""当前数据是哪个任务评出来的（任务名）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TaskName
+
+    @TaskName.setter
+    def TaskName(self, TaskName):
+        self._TaskName = TaskName
+
+    @property
+    def Model(self):
+        r"""当前数据是任务的哪个模型评出来的：行名
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvalModel`
+        """
+        return self._Model
+
+    @Model.setter
+    def Model(self, Model):
+        self._Model = Model
+
+    @property
+    def EvaluationSuite(self):
+        r"""当前数据是任务的哪个开源数据集评出来的：列名
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._EvaluationSuite
+
+    @EvaluationSuite.setter
+    def EvaluationSuite(self, EvaluationSuite):
+        self._EvaluationSuite = EvaluationSuite
+
+    @property
+    def Value(self):
+        r"""当前数据的值
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: float
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._TaskName = params.get("TaskName")
+        if params.get("Model") is not None:
+            self._Model = EvalModel()
+            self._Model._deserialize(params.get("Model"))
+        self._EvaluationSuite = params.get("EvaluationSuite")
+        self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ObjevalCompResult(AbstractModel):
+    r"""客观评测对比数据
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MetricName: 当前是哪个指标对应的数据
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MetricName: str
+        :param _ObjevalCompMetrics: 客观评测对比表格数据点
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ObjevalCompMetrics: list of ObjevalCompMetric
+        """
+        self._MetricName = None
+        self._ObjevalCompMetrics = None
+
+    @property
+    def MetricName(self):
+        r"""当前是哪个指标对应的数据
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._MetricName
+
+    @MetricName.setter
+    def MetricName(self, MetricName):
+        self._MetricName = MetricName
+
+    @property
+    def ObjevalCompMetrics(self):
+        r"""客观评测对比表格数据点
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ObjevalCompMetric
+        """
+        return self._ObjevalCompMetrics
+
+    @ObjevalCompMetrics.setter
+    def ObjevalCompMetrics(self, ObjevalCompMetrics):
+        self._ObjevalCompMetrics = ObjevalCompMetrics
+
+
+    def _deserialize(self, params):
+        self._MetricName = params.get("MetricName")
+        if params.get("ObjevalCompMetrics") is not None:
+            self._ObjevalCompMetrics = []
+            for item in params.get("ObjevalCompMetrics"):
+                obj = ObjevalCompMetric()
+                obj._deserialize(item)
+                self._ObjevalCompMetrics.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ObjevalEvent(AbstractModel):
+    r"""评测详细进度
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Subject: <p>// Subject 事件主题：<br>// <code>MODEL_DEPLOYMENT</code>: 模型部署 -&gt; 列表页<br>// <code>MODEL</code>: 评测当前模型 -&gt; 结果页<br>// <code>MODEL_DATASET</code>: 评测当前数据集 -&gt; 列表页 + 结果页</p>
+        :type Subject: str
+        :param _Status: <p>状态</p>
+        :type Status: str
+        :param _ModelIndex: <p>关于哪个模型（从 1 开始）</p>
+        :type ModelIndex: int
+        :param _DatasetIndex: <p>关于哪个评测集（从 1 开始）</p>
+        :type DatasetIndex: int
+        :param _TotalCount: <p>进度的总量</p>
+        :type TotalCount: int
+        :param _FinishedCount: <p>进度的已完成量</p>
+        :type FinishedCount: int
+        :param _StartTime: <p>事件开始时间</p>
+        :type StartTime: str
+        :param _EndTime: <p>事件结束时间</p>
+        :type EndTime: str
+        :param _DurationInSeconds: <p>已持续时长（秒）</p>
+        :type DurationInSeconds: int
+        :param _RemainingDurationInSeconds: <p>预估剩余时长（秒）</p>
+        :type RemainingDurationInSeconds: int
+        :param _Attachments: <p>评测时间附属信息</p>
+        :type Attachments: list of EvaluationEventAttachment
+        :param _Dataset: <p>评测集</p>
+        :type Dataset: :class:`tencentcloud.tione.v20211111.models.SimpleCFSConfig`
+        :param _JudgedCount: <p>客观评测用户自定义评测集裁判员模型打分进度</p>
+        :type JudgedCount: int
+        :param _InferenceFailureCount: <p>推理失败数量</p>
+        :type InferenceFailureCount: int
+        :param _JudgingFailureCount: <p>打分失败数量</p>
+        :type JudgingFailureCount: int
+        :param _JobMode: <p>评测运行的模式</p>
+        :type JobMode: str
+        :param _Model: <p>评测相关的模型</p>
+        :type Model: :class:`tencentcloud.tione.v20211111.models.EvalModel`
+        :param _FailureCode: <p>失败原因错误码；Status 为 PENDING 时可能承载排队原因对应的错误码；空字符串表示无</p>
+        :type FailureCode: str
+        :param _FailureReason: <p>失败原因；Status 为 PENDING 时可能承载排队原因；空字符串表示无</p>
+        :type FailureReason: str
+        """
+        self._Subject = None
+        self._Status = None
+        self._ModelIndex = None
+        self._DatasetIndex = None
+        self._TotalCount = None
+        self._FinishedCount = None
+        self._StartTime = None
+        self._EndTime = None
+        self._DurationInSeconds = None
+        self._RemainingDurationInSeconds = None
+        self._Attachments = None
+        self._Dataset = None
+        self._JudgedCount = None
+        self._InferenceFailureCount = None
+        self._JudgingFailureCount = None
+        self._JobMode = None
+        self._Model = None
+        self._FailureCode = None
+        self._FailureReason = None
+
+    @property
+    def Subject(self):
+        r"""<p>// Subject 事件主题：<br>// <code>MODEL_DEPLOYMENT</code>: 模型部署 -&gt; 列表页<br>// <code>MODEL</code>: 评测当前模型 -&gt; 结果页<br>// <code>MODEL_DATASET</code>: 评测当前数据集 -&gt; 列表页 + 结果页</p>
+        :rtype: str
+        """
+        return self._Subject
+
+    @Subject.setter
+    def Subject(self, Subject):
+        self._Subject = Subject
+
+    @property
+    def Status(self):
+        r"""<p>状态</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def ModelIndex(self):
+        r"""<p>关于哪个模型（从 1 开始）</p>
+        :rtype: int
+        """
+        return self._ModelIndex
+
+    @ModelIndex.setter
+    def ModelIndex(self, ModelIndex):
+        self._ModelIndex = ModelIndex
+
+    @property
+    def DatasetIndex(self):
+        r"""<p>关于哪个评测集（从 1 开始）</p>
+        :rtype: int
+        """
+        return self._DatasetIndex
+
+    @DatasetIndex.setter
+    def DatasetIndex(self, DatasetIndex):
+        self._DatasetIndex = DatasetIndex
+
+    @property
+    def TotalCount(self):
+        r"""<p>进度的总量</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def FinishedCount(self):
+        r"""<p>进度的已完成量</p>
+        :rtype: int
+        """
+        return self._FinishedCount
+
+    @FinishedCount.setter
+    def FinishedCount(self, FinishedCount):
+        self._FinishedCount = FinishedCount
+
+    @property
+    def StartTime(self):
+        r"""<p>事件开始时间</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>事件结束时间</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def DurationInSeconds(self):
+        r"""<p>已持续时长（秒）</p>
+        :rtype: int
+        """
+        return self._DurationInSeconds
+
+    @DurationInSeconds.setter
+    def DurationInSeconds(self, DurationInSeconds):
+        self._DurationInSeconds = DurationInSeconds
+
+    @property
+    def RemainingDurationInSeconds(self):
+        r"""<p>预估剩余时长（秒）</p>
+        :rtype: int
+        """
+        return self._RemainingDurationInSeconds
+
+    @RemainingDurationInSeconds.setter
+    def RemainingDurationInSeconds(self, RemainingDurationInSeconds):
+        self._RemainingDurationInSeconds = RemainingDurationInSeconds
+
+    @property
+    def Attachments(self):
+        r"""<p>评测时间附属信息</p>
+        :rtype: list of EvaluationEventAttachment
+        """
+        return self._Attachments
+
+    @Attachments.setter
+    def Attachments(self, Attachments):
+        self._Attachments = Attachments
+
+    @property
+    def Dataset(self):
+        r"""<p>评测集</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.SimpleCFSConfig`
+        """
+        return self._Dataset
+
+    @Dataset.setter
+    def Dataset(self, Dataset):
+        self._Dataset = Dataset
+
+    @property
+    def JudgedCount(self):
+        r"""<p>客观评测用户自定义评测集裁判员模型打分进度</p>
+        :rtype: int
+        """
+        return self._JudgedCount
+
+    @JudgedCount.setter
+    def JudgedCount(self, JudgedCount):
+        self._JudgedCount = JudgedCount
+
+    @property
+    def InferenceFailureCount(self):
+        r"""<p>推理失败数量</p>
+        :rtype: int
+        """
+        return self._InferenceFailureCount
+
+    @InferenceFailureCount.setter
+    def InferenceFailureCount(self, InferenceFailureCount):
+        self._InferenceFailureCount = InferenceFailureCount
+
+    @property
+    def JudgingFailureCount(self):
+        r"""<p>打分失败数量</p>
+        :rtype: int
+        """
+        return self._JudgingFailureCount
+
+    @JudgingFailureCount.setter
+    def JudgingFailureCount(self, JudgingFailureCount):
+        self._JudgingFailureCount = JudgingFailureCount
+
+    @property
+    def JobMode(self):
+        r"""<p>评测运行的模式</p>
+        :rtype: str
+        """
+        return self._JobMode
+
+    @JobMode.setter
+    def JobMode(self, JobMode):
+        self._JobMode = JobMode
+
+    @property
+    def Model(self):
+        r"""<p>评测相关的模型</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvalModel`
+        """
+        return self._Model
+
+    @Model.setter
+    def Model(self, Model):
+        self._Model = Model
+
+    @property
+    def FailureCode(self):
+        r"""<p>失败原因错误码；Status 为 PENDING 时可能承载排队原因对应的错误码；空字符串表示无</p>
+        :rtype: str
+        """
+        return self._FailureCode
+
+    @FailureCode.setter
+    def FailureCode(self, FailureCode):
+        self._FailureCode = FailureCode
+
+    @property
+    def FailureReason(self):
+        r"""<p>失败原因；Status 为 PENDING 时可能承载排队原因；空字符串表示无</p>
+        :rtype: str
+        """
+        return self._FailureReason
+
+    @FailureReason.setter
+    def FailureReason(self, FailureReason):
+        self._FailureReason = FailureReason
+
+
+    def _deserialize(self, params):
+        self._Subject = params.get("Subject")
+        self._Status = params.get("Status")
+        self._ModelIndex = params.get("ModelIndex")
+        self._DatasetIndex = params.get("DatasetIndex")
+        self._TotalCount = params.get("TotalCount")
+        self._FinishedCount = params.get("FinishedCount")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._DurationInSeconds = params.get("DurationInSeconds")
+        self._RemainingDurationInSeconds = params.get("RemainingDurationInSeconds")
+        if params.get("Attachments") is not None:
+            self._Attachments = []
+            for item in params.get("Attachments"):
+                obj = EvaluationEventAttachment()
+                obj._deserialize(item)
+                self._Attachments.append(obj)
+        if params.get("Dataset") is not None:
+            self._Dataset = SimpleCFSConfig()
+            self._Dataset._deserialize(params.get("Dataset"))
+        self._JudgedCount = params.get("JudgedCount")
+        self._InferenceFailureCount = params.get("InferenceFailureCount")
+        self._JudgingFailureCount = params.get("JudgingFailureCount")
+        self._JobMode = params.get("JobMode")
+        if params.get("Model") is not None:
+            self._Model = EvalModel()
+            self._Model._deserialize(params.get("Model"))
+        self._FailureCode = params.get("FailureCode")
+        self._FailureReason = params.get("FailureReason")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class OperatorInfo(AbstractModel):
     r"""操作者信息
 
@@ -24919,6 +50611,1564 @@ class Option(AbstractModel):
     def _deserialize(self, params):
         self._Name = params.get("Name")
         self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PerformanceConfigMetrics(AbstractModel):
+    r"""单个模型在单个压测配置下的评测结果
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ConfigName: <p>压测配置名称</p>
+        :type ConfigName: str
+        :param _Status: <p>该配置下的评测状态</p><p>枚举值：</p><ul><li>COMPLETED： 配置任务完成</li></ul>
+        :type Status: str
+        :param _FailureCode: <p>失败时的错误码</p>
+        :type FailureCode: str
+        :param _FailureReason: <p>失败后的详细错误信息</p>
+        :type FailureReason: str
+        :param _Mode: <p>该配置的评测模式</p><p>枚举值：</p><ul><li>CONCURRENCY_TEST： 多并发压测</li></ul>
+        :type Mode: str
+        :param _StageMetrics: <p>各阶段（并发数/梯度）的指标结果</p>
+        :type StageMetrics: list of PerformanceStageMetrics
+        :param _DurationInSeconds: <p>配置压测执行时长</p>
+        :type DurationInSeconds: int
+        :param _ReplayComparison: 仅 LOG_REPLAY 模式有值：本次回放结果与 CLS 原始日志记录值的聚合对比
+        :type ReplayComparison: :class:`tencentcloud.tione.v20211111.models.ReplayComparison`
+        """
+        self._ConfigName = None
+        self._Status = None
+        self._FailureCode = None
+        self._FailureReason = None
+        self._Mode = None
+        self._StageMetrics = None
+        self._DurationInSeconds = None
+        self._ReplayComparison = None
+
+    @property
+    def ConfigName(self):
+        r"""<p>压测配置名称</p>
+        :rtype: str
+        """
+        return self._ConfigName
+
+    @ConfigName.setter
+    def ConfigName(self, ConfigName):
+        self._ConfigName = ConfigName
+
+    @property
+    def Status(self):
+        r"""<p>该配置下的评测状态</p><p>枚举值：</p><ul><li>COMPLETED： 配置任务完成</li></ul>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def FailureCode(self):
+        r"""<p>失败时的错误码</p>
+        :rtype: str
+        """
+        return self._FailureCode
+
+    @FailureCode.setter
+    def FailureCode(self, FailureCode):
+        self._FailureCode = FailureCode
+
+    @property
+    def FailureReason(self):
+        r"""<p>失败后的详细错误信息</p>
+        :rtype: str
+        """
+        return self._FailureReason
+
+    @FailureReason.setter
+    def FailureReason(self, FailureReason):
+        self._FailureReason = FailureReason
+
+    @property
+    def Mode(self):
+        r"""<p>该配置的评测模式</p><p>枚举值：</p><ul><li>CONCURRENCY_TEST： 多并发压测</li></ul>
+        :rtype: str
+        """
+        return self._Mode
+
+    @Mode.setter
+    def Mode(self, Mode):
+        self._Mode = Mode
+
+    @property
+    def StageMetrics(self):
+        r"""<p>各阶段（并发数/梯度）的指标结果</p>
+        :rtype: list of PerformanceStageMetrics
+        """
+        return self._StageMetrics
+
+    @StageMetrics.setter
+    def StageMetrics(self, StageMetrics):
+        self._StageMetrics = StageMetrics
+
+    @property
+    def DurationInSeconds(self):
+        r"""<p>配置压测执行时长</p>
+        :rtype: int
+        """
+        return self._DurationInSeconds
+
+    @DurationInSeconds.setter
+    def DurationInSeconds(self, DurationInSeconds):
+        self._DurationInSeconds = DurationInSeconds
+
+    @property
+    def ReplayComparison(self):
+        r"""仅 LOG_REPLAY 模式有值：本次回放结果与 CLS 原始日志记录值的聚合对比
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ReplayComparison`
+        """
+        return self._ReplayComparison
+
+    @ReplayComparison.setter
+    def ReplayComparison(self, ReplayComparison):
+        self._ReplayComparison = ReplayComparison
+
+
+    def _deserialize(self, params):
+        self._ConfigName = params.get("ConfigName")
+        self._Status = params.get("Status")
+        self._FailureCode = params.get("FailureCode")
+        self._FailureReason = params.get("FailureReason")
+        self._Mode = params.get("Mode")
+        if params.get("StageMetrics") is not None:
+            self._StageMetrics = []
+            for item in params.get("StageMetrics"):
+                obj = PerformanceStageMetrics()
+                obj._deserialize(item)
+                self._StageMetrics.append(obj)
+        self._DurationInSeconds = params.get("DurationInSeconds")
+        if params.get("ReplayComparison") is not None:
+            self._ReplayComparison = ReplayComparison()
+            self._ReplayComparison._deserialize(params.get("ReplayComparison"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PerformanceEvaluation(AbstractModel):
+    r"""模型性能评测任务结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: <p>任务ID</p>
+        :type TaskId: str
+        :param _Name: <p>任务名称</p>
+        :type Name: str
+        :param _Models: <p>模型配置</p>
+        :type Models: list of EvalModel
+        :param _Description: <p>任务描述</p>
+        :type Description: str
+        :param _PerformanceEvaluationConfigList: <p>压测配置</p>
+        :type PerformanceEvaluationConfigList: list of PerformanceEvaluationConfig
+        :param _JobResource: <p>任务资源</p>
+        :type JobResource: :class:`tencentcloud.tione.v20211111.models.EvaluationResource`
+        :param _EvaluationTemplateId: <p>评测配置模版ID</p>
+        :type EvaluationTemplateId: str
+        :param _Status: <p>评测状态</p><p>枚举值：</p><ul><li>FAILED： 评测失败</li></ul>
+        :type Status: str
+        :param _DurationInSeconds: <p>运行时长</p><p>单位：秒</p>
+        :type DurationInSeconds: int
+        :param _FailureReason: <p>失败原因</p>
+        :type FailureReason: str
+        :param _FailureCode: <p>失败错误码</p>
+        :type FailureCode: str
+        :param _CreateTime: <p>创建时间</p><p>参数格式：2026-04-23 12:23:10</p>
+        :type CreateTime: str
+        :param _UpdateTime: <p>更新时间</p><p>参数格式：2026-04-23 12:23:10</p>
+        :type UpdateTime: str
+        :param _Events: <p>评测事件详情</p>
+        :type Events: list of ObjevalEvent
+        :param _LogParams: <p>日志查询参数</p>
+        :type LogParams: list of LogParam
+        :param _Uin: <p>用户uin</p>
+        :type Uin: str
+        :param _SubUin: <p>用户subuin</p>
+        :type SubUin: str
+        :param _SubUinName: <p>用户subuin名称</p>
+        :type SubUinName: str
+        :param _Region: <p>地域</p>
+        :type Region: str
+        :param _Mode: <p>评测模式</p><p>枚举值：</p><ul><li>EVALUATION_TEMPLATE：  从评测模板创建</li></ul>
+        :type Mode: str
+        :param _BillingInfo: <p>计费详情</p>
+        :type BillingInfo: str
+        :param _BusinessStatus: <p>计费状态</p>
+        :type BusinessStatus: str
+        :param _MainTaskId: 逻辑任务 ID；CAM / 标签资源 ID，规则与 TaskId 一致
+        :type MainTaskId: str
+        :param _ExecutionSeq: 逻辑任务内的执行序号，从 1 开始
+        :type ExecutionSeq: int
+        :param _EndTime: 本次 execution 进入终态的时间，RFC3339；未终态时为空
+        :type EndTime: str
+        :param _IsLatest: 是否为该逻辑任务下最新 execution（冗余展示字段）
+        :type IsLatest: bool
+        :param _ExecutionRecords: 同逻辑任务下全部 execution 摘要；详情接口返回，列表仅当请求 DetailLevel 为 RECORD_BRIEF 时返回，按 ExecutionSeq 降序（最新在前）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ExecutionRecords: list of ExecutionRecord
+        """
+        self._TaskId = None
+        self._Name = None
+        self._Models = None
+        self._Description = None
+        self._PerformanceEvaluationConfigList = None
+        self._JobResource = None
+        self._EvaluationTemplateId = None
+        self._Status = None
+        self._DurationInSeconds = None
+        self._FailureReason = None
+        self._FailureCode = None
+        self._CreateTime = None
+        self._UpdateTime = None
+        self._Events = None
+        self._LogParams = None
+        self._Uin = None
+        self._SubUin = None
+        self._SubUinName = None
+        self._Region = None
+        self._Mode = None
+        self._BillingInfo = None
+        self._BusinessStatus = None
+        self._MainTaskId = None
+        self._ExecutionSeq = None
+        self._EndTime = None
+        self._IsLatest = None
+        self._ExecutionRecords = None
+
+    @property
+    def TaskId(self):
+        r"""<p>任务ID</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def Name(self):
+        r"""<p>任务名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Models(self):
+        r"""<p>模型配置</p>
+        :rtype: list of EvalModel
+        """
+        return self._Models
+
+    @Models.setter
+    def Models(self, Models):
+        self._Models = Models
+
+    @property
+    def Description(self):
+        r"""<p>任务描述</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def PerformanceEvaluationConfigList(self):
+        r"""<p>压测配置</p>
+        :rtype: list of PerformanceEvaluationConfig
+        """
+        return self._PerformanceEvaluationConfigList
+
+    @PerformanceEvaluationConfigList.setter
+    def PerformanceEvaluationConfigList(self, PerformanceEvaluationConfigList):
+        self._PerformanceEvaluationConfigList = PerformanceEvaluationConfigList
+
+    @property
+    def JobResource(self):
+        r"""<p>任务资源</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationResource`
+        """
+        return self._JobResource
+
+    @JobResource.setter
+    def JobResource(self, JobResource):
+        self._JobResource = JobResource
+
+    @property
+    def EvaluationTemplateId(self):
+        r"""<p>评测配置模版ID</p>
+        :rtype: str
+        """
+        return self._EvaluationTemplateId
+
+    @EvaluationTemplateId.setter
+    def EvaluationTemplateId(self, EvaluationTemplateId):
+        self._EvaluationTemplateId = EvaluationTemplateId
+
+    @property
+    def Status(self):
+        r"""<p>评测状态</p><p>枚举值：</p><ul><li>FAILED： 评测失败</li></ul>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def DurationInSeconds(self):
+        r"""<p>运行时长</p><p>单位：秒</p>
+        :rtype: int
+        """
+        return self._DurationInSeconds
+
+    @DurationInSeconds.setter
+    def DurationInSeconds(self, DurationInSeconds):
+        self._DurationInSeconds = DurationInSeconds
+
+    @property
+    def FailureReason(self):
+        r"""<p>失败原因</p>
+        :rtype: str
+        """
+        return self._FailureReason
+
+    @FailureReason.setter
+    def FailureReason(self, FailureReason):
+        self._FailureReason = FailureReason
+
+    @property
+    def FailureCode(self):
+        r"""<p>失败错误码</p>
+        :rtype: str
+        """
+        return self._FailureCode
+
+    @FailureCode.setter
+    def FailureCode(self, FailureCode):
+        self._FailureCode = FailureCode
+
+    @property
+    def CreateTime(self):
+        r"""<p>创建时间</p><p>参数格式：2026-04-23 12:23:10</p>
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def UpdateTime(self):
+        r"""<p>更新时间</p><p>参数格式：2026-04-23 12:23:10</p>
+        :rtype: str
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def Events(self):
+        r"""<p>评测事件详情</p>
+        :rtype: list of ObjevalEvent
+        """
+        return self._Events
+
+    @Events.setter
+    def Events(self, Events):
+        self._Events = Events
+
+    @property
+    def LogParams(self):
+        r"""<p>日志查询参数</p>
+        :rtype: list of LogParam
+        """
+        return self._LogParams
+
+    @LogParams.setter
+    def LogParams(self, LogParams):
+        self._LogParams = LogParams
+
+    @property
+    def Uin(self):
+        r"""<p>用户uin</p>
+        :rtype: str
+        """
+        return self._Uin
+
+    @Uin.setter
+    def Uin(self, Uin):
+        self._Uin = Uin
+
+    @property
+    def SubUin(self):
+        r"""<p>用户subuin</p>
+        :rtype: str
+        """
+        return self._SubUin
+
+    @SubUin.setter
+    def SubUin(self, SubUin):
+        self._SubUin = SubUin
+
+    @property
+    def SubUinName(self):
+        r"""<p>用户subuin名称</p>
+        :rtype: str
+        """
+        return self._SubUinName
+
+    @SubUinName.setter
+    def SubUinName(self, SubUinName):
+        self._SubUinName = SubUinName
+
+    @property
+    def Region(self):
+        r"""<p>地域</p>
+        :rtype: str
+        """
+        return self._Region
+
+    @Region.setter
+    def Region(self, Region):
+        self._Region = Region
+
+    @property
+    def Mode(self):
+        r"""<p>评测模式</p><p>枚举值：</p><ul><li>EVALUATION_TEMPLATE：  从评测模板创建</li></ul>
+        :rtype: str
+        """
+        return self._Mode
+
+    @Mode.setter
+    def Mode(self, Mode):
+        self._Mode = Mode
+
+    @property
+    def BillingInfo(self):
+        r"""<p>计费详情</p>
+        :rtype: str
+        """
+        return self._BillingInfo
+
+    @BillingInfo.setter
+    def BillingInfo(self, BillingInfo):
+        self._BillingInfo = BillingInfo
+
+    @property
+    def BusinessStatus(self):
+        r"""<p>计费状态</p>
+        :rtype: str
+        """
+        return self._BusinessStatus
+
+    @BusinessStatus.setter
+    def BusinessStatus(self, BusinessStatus):
+        self._BusinessStatus = BusinessStatus
+
+    @property
+    def MainTaskId(self):
+        r"""逻辑任务 ID；CAM / 标签资源 ID，规则与 TaskId 一致
+        :rtype: str
+        """
+        return self._MainTaskId
+
+    @MainTaskId.setter
+    def MainTaskId(self, MainTaskId):
+        self._MainTaskId = MainTaskId
+
+    @property
+    def ExecutionSeq(self):
+        r"""逻辑任务内的执行序号，从 1 开始
+        :rtype: int
+        """
+        return self._ExecutionSeq
+
+    @ExecutionSeq.setter
+    def ExecutionSeq(self, ExecutionSeq):
+        self._ExecutionSeq = ExecutionSeq
+
+    @property
+    def EndTime(self):
+        r"""本次 execution 进入终态的时间，RFC3339；未终态时为空
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def IsLatest(self):
+        r"""是否为该逻辑任务下最新 execution（冗余展示字段）
+        :rtype: bool
+        """
+        return self._IsLatest
+
+    @IsLatest.setter
+    def IsLatest(self, IsLatest):
+        self._IsLatest = IsLatest
+
+    @property
+    def ExecutionRecords(self):
+        r"""同逻辑任务下全部 execution 摘要；详情接口返回，列表仅当请求 DetailLevel 为 RECORD_BRIEF 时返回，按 ExecutionSeq 降序（最新在前）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ExecutionRecord
+        """
+        return self._ExecutionRecords
+
+    @ExecutionRecords.setter
+    def ExecutionRecords(self, ExecutionRecords):
+        self._ExecutionRecords = ExecutionRecords
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._Name = params.get("Name")
+        if params.get("Models") is not None:
+            self._Models = []
+            for item in params.get("Models"):
+                obj = EvalModel()
+                obj._deserialize(item)
+                self._Models.append(obj)
+        self._Description = params.get("Description")
+        if params.get("PerformanceEvaluationConfigList") is not None:
+            self._PerformanceEvaluationConfigList = []
+            for item in params.get("PerformanceEvaluationConfigList"):
+                obj = PerformanceEvaluationConfig()
+                obj._deserialize(item)
+                self._PerformanceEvaluationConfigList.append(obj)
+        if params.get("JobResource") is not None:
+            self._JobResource = EvaluationResource()
+            self._JobResource._deserialize(params.get("JobResource"))
+        self._EvaluationTemplateId = params.get("EvaluationTemplateId")
+        self._Status = params.get("Status")
+        self._DurationInSeconds = params.get("DurationInSeconds")
+        self._FailureReason = params.get("FailureReason")
+        self._FailureCode = params.get("FailureCode")
+        self._CreateTime = params.get("CreateTime")
+        self._UpdateTime = params.get("UpdateTime")
+        if params.get("Events") is not None:
+            self._Events = []
+            for item in params.get("Events"):
+                obj = ObjevalEvent()
+                obj._deserialize(item)
+                self._Events.append(obj)
+        if params.get("LogParams") is not None:
+            self._LogParams = []
+            for item in params.get("LogParams"):
+                obj = LogParam()
+                obj._deserialize(item)
+                self._LogParams.append(obj)
+        self._Uin = params.get("Uin")
+        self._SubUin = params.get("SubUin")
+        self._SubUinName = params.get("SubUinName")
+        self._Region = params.get("Region")
+        self._Mode = params.get("Mode")
+        self._BillingInfo = params.get("BillingInfo")
+        self._BusinessStatus = params.get("BusinessStatus")
+        self._MainTaskId = params.get("MainTaskId")
+        self._ExecutionSeq = params.get("ExecutionSeq")
+        self._EndTime = params.get("EndTime")
+        self._IsLatest = params.get("IsLatest")
+        if params.get("ExecutionRecords") is not None:
+            self._ExecutionRecords = []
+            for item in params.get("ExecutionRecords"):
+                obj = ExecutionRecord()
+                obj._deserialize(item)
+                self._ExecutionRecords.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PerformanceEvaluationConfig(AbstractModel):
+    r"""模型性能评测配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: <p>性能评测配置名称</p>
+        :type Name: str
+        :param _Mode: <p>性能评测模式</p>
+        :type Mode: str
+        :param _ConcurrencyTestConfig: <p>多并发模式配置</p>
+        :type ConcurrencyTestConfig: :class:`tencentcloud.tione.v20211111.models.ConcurrencyTestConfig`
+        :param _CapacityProbeConfig: <p>容量探测配置</p>
+        :type CapacityProbeConfig: :class:`tencentcloud.tione.v20211111.models.CapacityProbingConfig`
+        :param _ObservedMetrics: <p>指标名列表</p>
+        :type ObservedMetrics: list of str
+        :param _EvaluationSet: <p>评测集</p>
+        :type EvaluationSet: :class:`tencentcloud.tione.v20211111.models.EvaluationSet`
+        :param _DatasetSource: <p>评测集来源</p>
+        :type DatasetSource: str
+        :param _TokenizerPath: <p>Tokenizer路径</p>
+        :type TokenizerPath: str
+        :param _InferenceParams: <p>推理超参</p>
+        :type InferenceParams: str
+        :param _LogReplayConfig: CLS 日志数据回放模式配置 【后端校验】Mode = LOG_REPLAY 时必填
+        :type LogReplayConfig: :class:`tencentcloud.tione.v20211111.models.LogReplayConfig`
+        """
+        self._Name = None
+        self._Mode = None
+        self._ConcurrencyTestConfig = None
+        self._CapacityProbeConfig = None
+        self._ObservedMetrics = None
+        self._EvaluationSet = None
+        self._DatasetSource = None
+        self._TokenizerPath = None
+        self._InferenceParams = None
+        self._LogReplayConfig = None
+
+    @property
+    def Name(self):
+        r"""<p>性能评测配置名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Mode(self):
+        r"""<p>性能评测模式</p>
+        :rtype: str
+        """
+        return self._Mode
+
+    @Mode.setter
+    def Mode(self, Mode):
+        self._Mode = Mode
+
+    @property
+    def ConcurrencyTestConfig(self):
+        r"""<p>多并发模式配置</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ConcurrencyTestConfig`
+        """
+        return self._ConcurrencyTestConfig
+
+    @ConcurrencyTestConfig.setter
+    def ConcurrencyTestConfig(self, ConcurrencyTestConfig):
+        self._ConcurrencyTestConfig = ConcurrencyTestConfig
+
+    @property
+    def CapacityProbeConfig(self):
+        r"""<p>容量探测配置</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.CapacityProbingConfig`
+        """
+        return self._CapacityProbeConfig
+
+    @CapacityProbeConfig.setter
+    def CapacityProbeConfig(self, CapacityProbeConfig):
+        self._CapacityProbeConfig = CapacityProbeConfig
+
+    @property
+    def ObservedMetrics(self):
+        r"""<p>指标名列表</p>
+        :rtype: list of str
+        """
+        return self._ObservedMetrics
+
+    @ObservedMetrics.setter
+    def ObservedMetrics(self, ObservedMetrics):
+        self._ObservedMetrics = ObservedMetrics
+
+    @property
+    def EvaluationSet(self):
+        r"""<p>评测集</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationSet`
+        """
+        return self._EvaluationSet
+
+    @EvaluationSet.setter
+    def EvaluationSet(self, EvaluationSet):
+        self._EvaluationSet = EvaluationSet
+
+    @property
+    def DatasetSource(self):
+        r"""<p>评测集来源</p>
+        :rtype: str
+        """
+        return self._DatasetSource
+
+    @DatasetSource.setter
+    def DatasetSource(self, DatasetSource):
+        self._DatasetSource = DatasetSource
+
+    @property
+    def TokenizerPath(self):
+        r"""<p>Tokenizer路径</p>
+        :rtype: str
+        """
+        return self._TokenizerPath
+
+    @TokenizerPath.setter
+    def TokenizerPath(self, TokenizerPath):
+        self._TokenizerPath = TokenizerPath
+
+    @property
+    def InferenceParams(self):
+        r"""<p>推理超参</p>
+        :rtype: str
+        """
+        return self._InferenceParams
+
+    @InferenceParams.setter
+    def InferenceParams(self, InferenceParams):
+        self._InferenceParams = InferenceParams
+
+    @property
+    def LogReplayConfig(self):
+        r"""CLS 日志数据回放模式配置 【后端校验】Mode = LOG_REPLAY 时必填
+        :rtype: :class:`tencentcloud.tione.v20211111.models.LogReplayConfig`
+        """
+        return self._LogReplayConfig
+
+    @LogReplayConfig.setter
+    def LogReplayConfig(self, LogReplayConfig):
+        self._LogReplayConfig = LogReplayConfig
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Mode = params.get("Mode")
+        if params.get("ConcurrencyTestConfig") is not None:
+            self._ConcurrencyTestConfig = ConcurrencyTestConfig()
+            self._ConcurrencyTestConfig._deserialize(params.get("ConcurrencyTestConfig"))
+        if params.get("CapacityProbeConfig") is not None:
+            self._CapacityProbeConfig = CapacityProbingConfig()
+            self._CapacityProbeConfig._deserialize(params.get("CapacityProbeConfig"))
+        self._ObservedMetrics = params.get("ObservedMetrics")
+        if params.get("EvaluationSet") is not None:
+            self._EvaluationSet = EvaluationSet()
+            self._EvaluationSet._deserialize(params.get("EvaluationSet"))
+        self._DatasetSource = params.get("DatasetSource")
+        self._TokenizerPath = params.get("TokenizerPath")
+        self._InferenceParams = params.get("InferenceParams")
+        if params.get("LogReplayConfig") is not None:
+            self._LogReplayConfig = LogReplayConfig()
+            self._LogReplayConfig._deserialize(params.get("LogReplayConfig"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PerformanceEvaluationMetricGroup(AbstractModel):
+    r"""模型性能评测指标组
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: 指标组名称，例如 `TTFT（首Token耗时）`
+        :type Name: str
+        :param _MetricIntros: 指标简介，包含指标名、介绍和指标单位
+        :type MetricIntros: list of MetricIntro
+        """
+        self._Name = None
+        self._MetricIntros = None
+
+    @property
+    def Name(self):
+        r"""指标组名称，例如 `TTFT（首Token耗时）`
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def MetricIntros(self):
+        r"""指标简介，包含指标名、介绍和指标单位
+        :rtype: list of MetricIntro
+        """
+        return self._MetricIntros
+
+    @MetricIntros.setter
+    def MetricIntros(self, MetricIntros):
+        self._MetricIntros = MetricIntros
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        if params.get("MetricIntros") is not None:
+            self._MetricIntros = []
+            for item in params.get("MetricIntros"):
+                obj = MetricIntro()
+                obj._deserialize(item)
+                self._MetricIntros.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PerformanceEvaluationReuseCandidate(AbstractModel):
+    r"""性能评测复用候选
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MainTaskId: 逻辑任务 ID
+        :type MainTaskId: str
+        :param _TaskId: 执行记录 ID（execution id）
+        :type TaskId: str
+        :param _TaskName: 逻辑任务名称
+        :type TaskName: str
+        :param _ModelName: 命中的模型名
+        :type ModelName: str
+        :param _DatasetName: 命中的数据集名
+        :type DatasetName: str
+        :param _Status: execution 状态
+        :type Status: str
+        :param _CreateTime: execution 创建时间，RFC3339
+        :type CreateTime: str
+        :param _EndTime: execution 完成时间，RFC3339；未终态时为空
+        :type EndTime: str
+        :param _ExecutionSeq: execution 序号
+        :type ExecutionSeq: int
+        :param _IsLatest: 是否为当前逻辑任务的最新 execution
+        :type IsLatest: bool
+        :param _Metrics: 该 execution 在该模型和数据集下可复用的指标
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Metrics: list of JudgedMetric
+        """
+        self._MainTaskId = None
+        self._TaskId = None
+        self._TaskName = None
+        self._ModelName = None
+        self._DatasetName = None
+        self._Status = None
+        self._CreateTime = None
+        self._EndTime = None
+        self._ExecutionSeq = None
+        self._IsLatest = None
+        self._Metrics = None
+
+    @property
+    def MainTaskId(self):
+        r"""逻辑任务 ID
+        :rtype: str
+        """
+        return self._MainTaskId
+
+    @MainTaskId.setter
+    def MainTaskId(self, MainTaskId):
+        self._MainTaskId = MainTaskId
+
+    @property
+    def TaskId(self):
+        r"""执行记录 ID（execution id）
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def TaskName(self):
+        r"""逻辑任务名称
+        :rtype: str
+        """
+        return self._TaskName
+
+    @TaskName.setter
+    def TaskName(self, TaskName):
+        self._TaskName = TaskName
+
+    @property
+    def ModelName(self):
+        r"""命中的模型名
+        :rtype: str
+        """
+        return self._ModelName
+
+    @ModelName.setter
+    def ModelName(self, ModelName):
+        self._ModelName = ModelName
+
+    @property
+    def DatasetName(self):
+        r"""命中的数据集名
+        :rtype: str
+        """
+        return self._DatasetName
+
+    @DatasetName.setter
+    def DatasetName(self, DatasetName):
+        self._DatasetName = DatasetName
+
+    @property
+    def Status(self):
+        r"""execution 状态
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def CreateTime(self):
+        r"""execution 创建时间，RFC3339
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def EndTime(self):
+        r"""execution 完成时间，RFC3339；未终态时为空
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def ExecutionSeq(self):
+        r"""execution 序号
+        :rtype: int
+        """
+        return self._ExecutionSeq
+
+    @ExecutionSeq.setter
+    def ExecutionSeq(self, ExecutionSeq):
+        self._ExecutionSeq = ExecutionSeq
+
+    @property
+    def IsLatest(self):
+        r"""是否为当前逻辑任务的最新 execution
+        :rtype: bool
+        """
+        return self._IsLatest
+
+    @IsLatest.setter
+    def IsLatest(self, IsLatest):
+        self._IsLatest = IsLatest
+
+    @property
+    def Metrics(self):
+        r"""该 execution 在该模型和数据集下可复用的指标
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of JudgedMetric
+        """
+        return self._Metrics
+
+    @Metrics.setter
+    def Metrics(self, Metrics):
+        self._Metrics = Metrics
+
+
+    def _deserialize(self, params):
+        self._MainTaskId = params.get("MainTaskId")
+        self._TaskId = params.get("TaskId")
+        self._TaskName = params.get("TaskName")
+        self._ModelName = params.get("ModelName")
+        self._DatasetName = params.get("DatasetName")
+        self._Status = params.get("Status")
+        self._CreateTime = params.get("CreateTime")
+        self._EndTime = params.get("EndTime")
+        self._ExecutionSeq = params.get("ExecutionSeq")
+        self._IsLatest = params.get("IsLatest")
+        if params.get("Metrics") is not None:
+            self._Metrics = []
+            for item in params.get("Metrics"):
+                obj = JudgedMetric()
+                obj._deserialize(item)
+                self._Metrics.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PerformanceModelMetrics(AbstractModel):
+    r"""模型性能评测指标
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ModelName: 模型名称
+        :type ModelName: str
+        :param _ConfigMetrics: 该模型在各压测配置下的指标结果
+        :type ConfigMetrics: list of PerformanceConfigMetrics
+        """
+        self._ModelName = None
+        self._ConfigMetrics = None
+
+    @property
+    def ModelName(self):
+        r"""模型名称
+        :rtype: str
+        """
+        return self._ModelName
+
+    @ModelName.setter
+    def ModelName(self, ModelName):
+        self._ModelName = ModelName
+
+    @property
+    def ConfigMetrics(self):
+        r"""该模型在各压测配置下的指标结果
+        :rtype: list of PerformanceConfigMetrics
+        """
+        return self._ConfigMetrics
+
+    @ConfigMetrics.setter
+    def ConfigMetrics(self, ConfigMetrics):
+        self._ConfigMetrics = ConfigMetrics
+
+
+    def _deserialize(self, params):
+        self._ModelName = params.get("ModelName")
+        if params.get("ConfigMetrics") is not None:
+            self._ConfigMetrics = []
+            for item in params.get("ConfigMetrics"):
+                obj = PerformanceConfigMetrics()
+                obj._deserialize(item)
+                self._ConfigMetrics.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PerformanceStageMetrics(AbstractModel):
+    r"""性能评测单个阶段（并发数/梯度）的评测结果
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Concurrency: <p>并发数</p>
+        :type Concurrency: int
+        :param _StageIndex: <p>评测配置并发阶段下标</p>
+        :type StageIndex: int
+        :param _Status: <p>评测状态</p><p>枚举值：</p><ul><li>FAILED： 失败</li></ul>
+        :type Status: str
+        :param _Metrics: <p>性能指标列表</p>
+        :type Metrics: list of JudgedMetric
+        :param _TimeSeriesMetrics: <p>时序数据</p>
+        :type TimeSeriesMetrics: list of PerformanceTimeSeriesPoint
+        :param _Load: <p>负载阶段</p>
+        :type Load: float
+        :param _StartTime: <p>开始时间</p><p>参数格式：2026-04-23 12:23:10</p>
+        :type StartTime: str
+        :param _EndTime: <p>结束时间</p><p>参数格式：2026-04-23 12:23:10</p>
+        :type EndTime: str
+        """
+        self._Concurrency = None
+        self._StageIndex = None
+        self._Status = None
+        self._Metrics = None
+        self._TimeSeriesMetrics = None
+        self._Load = None
+        self._StartTime = None
+        self._EndTime = None
+
+    @property
+    def Concurrency(self):
+        r"""<p>并发数</p>
+        :rtype: int
+        """
+        return self._Concurrency
+
+    @Concurrency.setter
+    def Concurrency(self, Concurrency):
+        self._Concurrency = Concurrency
+
+    @property
+    def StageIndex(self):
+        r"""<p>评测配置并发阶段下标</p>
+        :rtype: int
+        """
+        return self._StageIndex
+
+    @StageIndex.setter
+    def StageIndex(self, StageIndex):
+        self._StageIndex = StageIndex
+
+    @property
+    def Status(self):
+        r"""<p>评测状态</p><p>枚举值：</p><ul><li>FAILED： 失败</li></ul>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Metrics(self):
+        r"""<p>性能指标列表</p>
+        :rtype: list of JudgedMetric
+        """
+        return self._Metrics
+
+    @Metrics.setter
+    def Metrics(self, Metrics):
+        self._Metrics = Metrics
+
+    @property
+    def TimeSeriesMetrics(self):
+        r"""<p>时序数据</p>
+        :rtype: list of PerformanceTimeSeriesPoint
+        """
+        return self._TimeSeriesMetrics
+
+    @TimeSeriesMetrics.setter
+    def TimeSeriesMetrics(self, TimeSeriesMetrics):
+        self._TimeSeriesMetrics = TimeSeriesMetrics
+
+    @property
+    def Load(self):
+        r"""<p>负载阶段</p>
+        :rtype: float
+        """
+        return self._Load
+
+    @Load.setter
+    def Load(self, Load):
+        self._Load = Load
+
+    @property
+    def StartTime(self):
+        r"""<p>开始时间</p><p>参数格式：2026-04-23 12:23:10</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>结束时间</p><p>参数格式：2026-04-23 12:23:10</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+
+    def _deserialize(self, params):
+        self._Concurrency = params.get("Concurrency")
+        self._StageIndex = params.get("StageIndex")
+        self._Status = params.get("Status")
+        if params.get("Metrics") is not None:
+            self._Metrics = []
+            for item in params.get("Metrics"):
+                obj = JudgedMetric()
+                obj._deserialize(item)
+                self._Metrics.append(obj)
+        if params.get("TimeSeriesMetrics") is not None:
+            self._TimeSeriesMetrics = []
+            for item in params.get("TimeSeriesMetrics"):
+                obj = PerformanceTimeSeriesPoint()
+                obj._deserialize(item)
+                self._TimeSeriesMetrics.append(obj)
+        self._Load = params.get("Load")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PerformanceTimeSeriesPoint(AbstractModel):
+    r"""性能评测时序数据点
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Timestamp: 数据点时间戳，RFC3339 格式，如 `2026-04-01T10:00:30+08:00`
+        :type Timestamp: str
+        :param _ElapsedSeconds: 距离评测开始的秒数
+        :type ElapsedSeconds: int
+        :param _Metrics: 该时刻的各项指标值
+        :type Metrics: list of JudgedMetric
+        """
+        self._Timestamp = None
+        self._ElapsedSeconds = None
+        self._Metrics = None
+
+    @property
+    def Timestamp(self):
+        r"""数据点时间戳，RFC3339 格式，如 `2026-04-01T10:00:30+08:00`
+        :rtype: str
+        """
+        return self._Timestamp
+
+    @Timestamp.setter
+    def Timestamp(self, Timestamp):
+        self._Timestamp = Timestamp
+
+    @property
+    def ElapsedSeconds(self):
+        r"""距离评测开始的秒数
+        :rtype: int
+        """
+        return self._ElapsedSeconds
+
+    @ElapsedSeconds.setter
+    def ElapsedSeconds(self, ElapsedSeconds):
+        self._ElapsedSeconds = ElapsedSeconds
+
+    @property
+    def Metrics(self):
+        r"""该时刻的各项指标值
+        :rtype: list of JudgedMetric
+        """
+        return self._Metrics
+
+    @Metrics.setter
+    def Metrics(self, Metrics):
+        self._Metrics = Metrics
+
+
+    def _deserialize(self, params):
+        self._Timestamp = params.get("Timestamp")
+        self._ElapsedSeconds = params.get("ElapsedSeconds")
+        if params.get("Metrics") is not None:
+            self._Metrics = []
+            for item in params.get("Metrics"):
+                obj = JudgedMetric()
+                obj._deserialize(item)
+                self._Metrics.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PipelineDetailedResults(AbstractModel):
+    r"""针对当前评测集、当前评测指标的某一条数据的打分详情
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Score: 分数
+        :type Score: float
+        :param _PipelineItemResults: 裁判模型打分详情
+        :type PipelineItemResults: list of PipelineItemResult
+        """
+        self._Score = None
+        self._PipelineItemResults = None
+
+    @property
+    def Score(self):
+        r"""分数
+        :rtype: float
+        """
+        return self._Score
+
+    @Score.setter
+    def Score(self, Score):
+        self._Score = Score
+
+    @property
+    def PipelineItemResults(self):
+        r"""裁判模型打分详情
+        :rtype: list of PipelineItemResult
+        """
+        return self._PipelineItemResults
+
+    @PipelineItemResults.setter
+    def PipelineItemResults(self, PipelineItemResults):
+        self._PipelineItemResults = PipelineItemResults
+
+
+    def _deserialize(self, params):
+        self._Score = params.get("Score")
+        if params.get("PipelineItemResults") is not None:
+            self._PipelineItemResults = []
+            for item in params.get("PipelineItemResults"):
+                obj = PipelineItemResult()
+                obj._deserialize(item)
+                self._PipelineItemResults.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PipelineItem(AbstractModel):
+    r"""裁判模型打分阶段。之所以使用 Type 区别类型，而不是使用不同的数据结构，是为了便于算法人员批量配置。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Type: PREPROCESS 前处理     JUDGE_MODEL 裁判员模型
+POSTPROCESS 后处理
+        :type Type: str
+        :param _FileContent: （前处理/后处理的）脚本内容
+        :type FileContent: str
+        :param _JudgeModel: 裁判模型配置
+        :type JudgeModel: :class:`tencentcloud.tione.v20211111.models.JudgeModel`
+        :param _TemplateId: 处理脚本模板ID
+        :type TemplateId: str
+        """
+        self._Type = None
+        self._FileContent = None
+        self._JudgeModel = None
+        self._TemplateId = None
+
+    @property
+    def Type(self):
+        r"""PREPROCESS 前处理     JUDGE_MODEL 裁判员模型
+POSTPROCESS 后处理
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def FileContent(self):
+        r"""（前处理/后处理的）脚本内容
+        :rtype: str
+        """
+        return self._FileContent
+
+    @FileContent.setter
+    def FileContent(self, FileContent):
+        self._FileContent = FileContent
+
+    @property
+    def JudgeModel(self):
+        r"""裁判模型配置
+        :rtype: :class:`tencentcloud.tione.v20211111.models.JudgeModel`
+        """
+        return self._JudgeModel
+
+    @JudgeModel.setter
+    def JudgeModel(self, JudgeModel):
+        self._JudgeModel = JudgeModel
+
+    @property
+    def TemplateId(self):
+        r"""处理脚本模板ID
+        :rtype: str
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+
+    def _deserialize(self, params):
+        self._Type = params.get("Type")
+        self._FileContent = params.get("FileContent")
+        if params.get("JudgeModel") is not None:
+            self._JudgeModel = JudgeModel()
+            self._JudgeModel._deserialize(params.get("JudgeModel"))
+        self._TemplateId = params.get("TemplateId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PipelineItemResult(AbstractModel):
+    r"""针对当前评测集、当前评测指标的某一条数据的每个阶段处理过程
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Type: Type 步骤类型
+- PREPROCESS： 前处理
+- JUDGE_MODEL：裁判模型打分
+- POSTPROCESS：后处理
+        :type Type: str
+        :param _PreProcessDetail: 前处理详情
+        :type PreProcessDetail: :class:`tencentcloud.tione.v20211111.models.PreProcessDetail`
+        :param _JudgeModelDetail: 裁判模型打分详情
+        :type JudgeModelDetail: :class:`tencentcloud.tione.v20211111.models.JudgeModelDetail`
+        :param _PostProcessDetail: 后处理详情
+        :type PostProcessDetail: :class:`tencentcloud.tione.v20211111.models.PostProcessDetail`
+        :param _IsDefault: 该结果是否是平台默认添加的步骤而产生的
+        :type IsDefault: bool
+        """
+        self._Type = None
+        self._PreProcessDetail = None
+        self._JudgeModelDetail = None
+        self._PostProcessDetail = None
+        self._IsDefault = None
+
+    @property
+    def Type(self):
+        r"""Type 步骤类型
+- PREPROCESS： 前处理
+- JUDGE_MODEL：裁判模型打分
+- POSTPROCESS：后处理
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def PreProcessDetail(self):
+        r"""前处理详情
+        :rtype: :class:`tencentcloud.tione.v20211111.models.PreProcessDetail`
+        """
+        return self._PreProcessDetail
+
+    @PreProcessDetail.setter
+    def PreProcessDetail(self, PreProcessDetail):
+        self._PreProcessDetail = PreProcessDetail
+
+    @property
+    def JudgeModelDetail(self):
+        r"""裁判模型打分详情
+        :rtype: :class:`tencentcloud.tione.v20211111.models.JudgeModelDetail`
+        """
+        return self._JudgeModelDetail
+
+    @JudgeModelDetail.setter
+    def JudgeModelDetail(self, JudgeModelDetail):
+        self._JudgeModelDetail = JudgeModelDetail
+
+    @property
+    def PostProcessDetail(self):
+        r"""后处理详情
+        :rtype: :class:`tencentcloud.tione.v20211111.models.PostProcessDetail`
+        """
+        return self._PostProcessDetail
+
+    @PostProcessDetail.setter
+    def PostProcessDetail(self, PostProcessDetail):
+        self._PostProcessDetail = PostProcessDetail
+
+    @property
+    def IsDefault(self):
+        r"""该结果是否是平台默认添加的步骤而产生的
+        :rtype: bool
+        """
+        return self._IsDefault
+
+    @IsDefault.setter
+    def IsDefault(self, IsDefault):
+        self._IsDefault = IsDefault
+
+
+    def _deserialize(self, params):
+        self._Type = params.get("Type")
+        if params.get("PreProcessDetail") is not None:
+            self._PreProcessDetail = PreProcessDetail()
+            self._PreProcessDetail._deserialize(params.get("PreProcessDetail"))
+        if params.get("JudgeModelDetail") is not None:
+            self._JudgeModelDetail = JudgeModelDetail()
+            self._JudgeModelDetail._deserialize(params.get("JudgeModelDetail"))
+        if params.get("PostProcessDetail") is not None:
+            self._PostProcessDetail = PostProcessDetail()
+            self._PostProcessDetail._deserialize(params.get("PostProcessDetail"))
+        self._IsDefault = params.get("IsDefault")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -25710,6 +52960,108 @@ class PodSSHInfo(AbstractModel):
         
 
 
+class PostProcessDetail(AbstractModel):
+    r"""评测后处理步骤详情
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: 结果
+        :type Result: str
+        :param _Error: 错误信息
+        :type Error: str
+        """
+        self._Result = None
+        self._Error = None
+
+    @property
+    def Result(self):
+        r"""结果
+        :rtype: str
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def Error(self):
+        r"""错误信息
+        :rtype: str
+        """
+        return self._Error
+
+    @Error.setter
+    def Error(self, Error):
+        self._Error = Error
+
+
+    def _deserialize(self, params):
+        self._Result = params.get("Result")
+        self._Error = params.get("Error")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PreProcessDetail(AbstractModel):
+    r"""评测前处理步骤详情
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: 结果
+        :type Result: str
+        :param _Error: 错误信息
+        :type Error: str
+        """
+        self._Result = None
+        self._Error = None
+
+    @property
+    def Result(self):
+        r"""结果
+        :rtype: str
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def Error(self):
+        r"""错误信息
+        :rtype: str
+        """
+        return self._Error
+
+    @Error.setter
+    def Error(self, Error):
+        self._Error = Error
+
+
+    def _deserialize(self, params):
+        self._Result = params.get("Result")
+        self._Error = params.get("Error")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class PresetImageInfo(AbstractModel):
     r"""预制镜像详情
 
@@ -26457,6 +53809,95 @@ class ProbeAction(AbstractModel):
             self._TCPSocket = TCPSocketAction()
             self._TCPSocket._deserialize(params.get("TCPSocket"))
         self._ActionType = params.get("ActionType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PublicAlgo(AbstractModel):
+    r"""PublicAlgo
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GroupName: Llama3 系列模型
+注意：此字段可能返回 null，表示取不到有效值。
+        :type GroupName: str
+        :param _PublicAlgoVersionId: llama_3_8b_chat-v1
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PublicAlgoVersionId: str
+        :param _Version: v1
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Version: str
+        :param _PublicAlgoGroupId: llama_3_8b_chat
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PublicAlgoGroupId: str
+        """
+        self._GroupName = None
+        self._PublicAlgoVersionId = None
+        self._Version = None
+        self._PublicAlgoGroupId = None
+
+    @property
+    def GroupName(self):
+        r"""Llama3 系列模型
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._GroupName
+
+    @GroupName.setter
+    def GroupName(self, GroupName):
+        self._GroupName = GroupName
+
+    @property
+    def PublicAlgoVersionId(self):
+        r"""llama_3_8b_chat-v1
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._PublicAlgoVersionId
+
+    @PublicAlgoVersionId.setter
+    def PublicAlgoVersionId(self, PublicAlgoVersionId):
+        self._PublicAlgoVersionId = PublicAlgoVersionId
+
+    @property
+    def Version(self):
+        r"""v1
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Version
+
+    @Version.setter
+    def Version(self, Version):
+        self._Version = Version
+
+    @property
+    def PublicAlgoGroupId(self):
+        r"""llama_3_8b_chat
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._PublicAlgoGroupId
+
+    @PublicAlgoGroupId.setter
+    def PublicAlgoGroupId(self, PublicAlgoGroupId):
+        self._PublicAlgoGroupId = PublicAlgoGroupId
+
+
+    def _deserialize(self, params):
+        self._GroupName = params.get("GroupName")
+        self._PublicAlgoVersionId = params.get("PublicAlgoVersionId")
+        self._Version = params.get("Version")
+        self._PublicAlgoGroupId = params.get("PublicAlgoGroupId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -27239,6 +54680,49 @@ class RepairTaskInfo(AbstractModel):
         self._CreateTime = params.get("CreateTime")
         self._TaskDetail = params.get("TaskDetail")
         self._Product = params.get("Product")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ReplayComparison(AbstractModel):
+    r"""LOG_REPLAY 回放结果与 CLS 原始日志的聚合对比
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Metrics: 扁平化的对比指标，Name 编码「<指标> <维度> <统计量>」，例如： "Output Tokens Diff P90"、"Latency Replay Mean"、"TTFT Reference Max" 指标：Output Tokens / Input Tokens / Latency / TTFT / TPOT / Cache Hit Rate 维度：Replay（回放）/ Reference（CLS 原始）/ Diff（差值） 统计量：Count / Mean / Min / Max / AbsMean（仅 Diff）/ P10 / P50 / P75 / P90 / P95 / P99
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Metrics: list of JudgedMetric
+        """
+        self._Metrics = None
+
+    @property
+    def Metrics(self):
+        r"""扁平化的对比指标，Name 编码「<指标> <维度> <统计量>」，例如： "Output Tokens Diff P90"、"Latency Replay Mean"、"TTFT Reference Max" 指标：Output Tokens / Input Tokens / Latency / TTFT / TPOT / Cache Hit Rate 维度：Replay（回放）/ Reference（CLS 原始）/ Diff（差值） 统计量：Count / Mean / Min / Max / AbsMean（仅 Diff）/ P10 / P50 / P75 / P90 / P95 / P99
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of JudgedMetric
+        """
+        return self._Metrics
+
+    @Metrics.setter
+    def Metrics(self, Metrics):
+        self._Metrics = Metrics
+
+
+    def _deserialize(self, params):
+        if params.get("Metrics") is not None:
+            self._Metrics = []
+            for item in params.get("Metrics"):
+                obj = JudgedMetric()
+                obj._deserialize(item)
+                self._Metrics.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -28383,6 +55867,95 @@ class ResourceSupplyAttribute(AbstractModel):
         
 
 
+class ResponseScore(AbstractModel):
+    r"""ResponseScore
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Key: model 1
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Key: str
+        :param _Response: 回答
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Response: str
+        :param _IsScored: 是否打分
+注意：此字段可能返回 null，表示取不到有效值。
+        :type IsScored: bool
+        :param _Score: 打分
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Score: float
+        """
+        self._Key = None
+        self._Response = None
+        self._IsScored = None
+        self._Score = None
+
+    @property
+    def Key(self):
+        r"""model 1
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def Response(self):
+        r"""回答
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Response
+
+    @Response.setter
+    def Response(self, Response):
+        self._Response = Response
+
+    @property
+    def IsScored(self):
+        r"""是否打分
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._IsScored
+
+    @IsScored.setter
+    def IsScored(self, IsScored):
+        self._IsScored = IsScored
+
+    @property
+    def Score(self):
+        r"""打分
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: float
+        """
+        return self._Score
+
+    @Score.setter
+    def Score(self, Score):
+        self._Score = Score
+
+
+    def _deserialize(self, params):
+        self._Key = params.get("Key")
+        self._Response = params.get("Response")
+        self._IsScored = params.get("IsScored")
+        self._Score = params.get("Score")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class RoleBriefInfo(AbstractModel):
     r"""角色简要信息
 
@@ -28946,6 +56519,134 @@ class SchemaInfo(AbstractModel):
     def _deserialize(self, params):
         self._Name = params.get("Name")
         self._Type = params.get("Type")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ScoreInfo(AbstractModel):
+    r"""ScoreInfo
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Prompt: 评测集的提示
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Prompt: str
+        :param _StandardResponse: 评测集的标准响应
+注意：此字段可能返回 null，表示取不到有效值。
+        :type StandardResponse: str
+        :param _ResponseScores: 打分
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ResponseScores: list of ResponseScore
+        """
+        self._Prompt = None
+        self._StandardResponse = None
+        self._ResponseScores = None
+
+    @property
+    def Prompt(self):
+        r"""评测集的提示
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Prompt
+
+    @Prompt.setter
+    def Prompt(self, Prompt):
+        self._Prompt = Prompt
+
+    @property
+    def StandardResponse(self):
+        r"""评测集的标准响应
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._StandardResponse
+
+    @StandardResponse.setter
+    def StandardResponse(self, StandardResponse):
+        self._StandardResponse = StandardResponse
+
+    @property
+    def ResponseScores(self):
+        r"""打分
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ResponseScore
+        """
+        return self._ResponseScores
+
+    @ResponseScores.setter
+    def ResponseScores(self, ResponseScores):
+        self._ResponseScores = ResponseScores
+
+
+    def _deserialize(self, params):
+        self._Prompt = params.get("Prompt")
+        self._StandardResponse = params.get("StandardResponse")
+        if params.get("ResponseScores") is not None:
+            self._ResponseScores = []
+            for item in params.get("ResponseScores"):
+                obj = ResponseScore()
+                obj._deserialize(item)
+                self._ResponseScores.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ScoringInput(AbstractModel):
+    r"""评测调试时，单条数据和相关信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: 数据集的一条输入
+        :type Data: str
+        :param _Responses: 该数据的推理结果
+        :type Responses: list of str
+        """
+        self._Data = None
+        self._Responses = None
+
+    @property
+    def Data(self):
+        r"""数据集的一条输入
+        :rtype: str
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def Responses(self):
+        r"""该数据的推理结果
+        :rtype: list of str
+        """
+        return self._Responses
+
+    @Responses.setter
+    def Responses(self, Responses):
+        self._Responses = Responses
+
+
+    def _deserialize(self, params):
+        self._Data = params.get("Data")
+        self._Responses = params.get("Responses")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -31516,6 +59217,297 @@ class SidecarSpec(AbstractModel):
         
 
 
+class SimpleCFSConfig(AbstractModel):
+    r"""评测CFS数据结构
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>cfs的实例的ID</p>
+        :type Id: str
+        :param _Path: <p>存储的路径</p>
+        :type Path: str
+        :param _Type: <p>评测集类型</p>
+        :type Type: str
+        :param _Name: <p>评测集名称</p>
+        :type Name: str
+        :param _InferParam: <p>本评测集使用时的推理参数</p>
+        :type InferParam: str
+        :param _JudgingFrameworkEnvs: <p>裁判模型打分代码环境变量</p>
+        :type JudgingFrameworkEnvs: list of EvaluationFrameworkEnv
+        :param _DatasetMetricsId: <p>数据集-指标配置的ID（非内置评测集必传）</p>
+        :type DatasetMetricsId: str
+        :param _MetricNames: <p>本数据集已配置的指标的指标名：后端返回用</p>
+        :type MetricNames: list of str
+        :param _CosPathInfo: <p>COS物料</p>
+        :type CosPathInfo: :class:`tencentcloud.tione.v20211111.models.CosPathInfo`
+        :param _InferredForModels: <p>评测集包含推理结果的模型名称</p>
+        :type InferredForModels: list of str
+        :param _CustomSpec: <p>自定义评测任务配置</p>
+        :type CustomSpec: :class:`tencentcloud.tione.v20211111.models.EvaluationCustomSpec`
+        :param _FileRelativePaths: <p>待评测的文件名，为空默认为评测目录下所有文件</p>
+        :type FileRelativePaths: list of str
+        :param _GooseFSSource: <p>GooseFS配置</p>
+        :type GooseFSSource: :class:`tencentcloud.tione.v20211111.models.GooseFS`
+        :param _GooseFSx: GooseFSx 配置
+        :type GooseFSx: :class:`tencentcloud.tione.v20211111.models.GooseFSx`
+        :param _GooseFSxClientClusterId: GooseFSx 客户端集群 ID
+        :type GooseFSxClientClusterId: str
+        :param _LogPullConfig: CLS 日志数据拉取配置 【后端校验】Type = `CLS_LOG` 时必填；拉取结果保存到本 Input 的 CosPathInfo
+        :type LogPullConfig: :class:`tencentcloud.tione.v20211111.models.LogPullConfig`
+        :param _LogPullTargetStorageType: CLS 日志数据拉取目标存储类型 【后端校验】Type = `CLS_LOG` 时必填
+        :type LogPullTargetStorageType: str
+        """
+        self._Id = None
+        self._Path = None
+        self._Type = None
+        self._Name = None
+        self._InferParam = None
+        self._JudgingFrameworkEnvs = None
+        self._DatasetMetricsId = None
+        self._MetricNames = None
+        self._CosPathInfo = None
+        self._InferredForModels = None
+        self._CustomSpec = None
+        self._FileRelativePaths = None
+        self._GooseFSSource = None
+        self._GooseFSx = None
+        self._GooseFSxClientClusterId = None
+        self._LogPullConfig = None
+        self._LogPullTargetStorageType = None
+
+    @property
+    def Id(self):
+        r"""<p>cfs的实例的ID</p>
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Path(self):
+        r"""<p>存储的路径</p>
+        :rtype: str
+        """
+        return self._Path
+
+    @Path.setter
+    def Path(self, Path):
+        self._Path = Path
+
+    @property
+    def Type(self):
+        r"""<p>评测集类型</p>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def Name(self):
+        r"""<p>评测集名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def InferParam(self):
+        r"""<p>本评测集使用时的推理参数</p>
+        :rtype: str
+        """
+        return self._InferParam
+
+    @InferParam.setter
+    def InferParam(self, InferParam):
+        self._InferParam = InferParam
+
+    @property
+    def JudgingFrameworkEnvs(self):
+        r"""<p>裁判模型打分代码环境变量</p>
+        :rtype: list of EvaluationFrameworkEnv
+        """
+        return self._JudgingFrameworkEnvs
+
+    @JudgingFrameworkEnvs.setter
+    def JudgingFrameworkEnvs(self, JudgingFrameworkEnvs):
+        self._JudgingFrameworkEnvs = JudgingFrameworkEnvs
+
+    @property
+    def DatasetMetricsId(self):
+        r"""<p>数据集-指标配置的ID（非内置评测集必传）</p>
+        :rtype: str
+        """
+        return self._DatasetMetricsId
+
+    @DatasetMetricsId.setter
+    def DatasetMetricsId(self, DatasetMetricsId):
+        self._DatasetMetricsId = DatasetMetricsId
+
+    @property
+    def MetricNames(self):
+        r"""<p>本数据集已配置的指标的指标名：后端返回用</p>
+        :rtype: list of str
+        """
+        return self._MetricNames
+
+    @MetricNames.setter
+    def MetricNames(self, MetricNames):
+        self._MetricNames = MetricNames
+
+    @property
+    def CosPathInfo(self):
+        r"""<p>COS物料</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.CosPathInfo`
+        """
+        return self._CosPathInfo
+
+    @CosPathInfo.setter
+    def CosPathInfo(self, CosPathInfo):
+        self._CosPathInfo = CosPathInfo
+
+    @property
+    def InferredForModels(self):
+        r"""<p>评测集包含推理结果的模型名称</p>
+        :rtype: list of str
+        """
+        return self._InferredForModels
+
+    @InferredForModels.setter
+    def InferredForModels(self, InferredForModels):
+        self._InferredForModels = InferredForModels
+
+    @property
+    def CustomSpec(self):
+        r"""<p>自定义评测任务配置</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationCustomSpec`
+        """
+        return self._CustomSpec
+
+    @CustomSpec.setter
+    def CustomSpec(self, CustomSpec):
+        self._CustomSpec = CustomSpec
+
+    @property
+    def FileRelativePaths(self):
+        r"""<p>待评测的文件名，为空默认为评测目录下所有文件</p>
+        :rtype: list of str
+        """
+        return self._FileRelativePaths
+
+    @FileRelativePaths.setter
+    def FileRelativePaths(self, FileRelativePaths):
+        self._FileRelativePaths = FileRelativePaths
+
+    @property
+    def GooseFSSource(self):
+        r"""<p>GooseFS配置</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.GooseFS`
+        """
+        return self._GooseFSSource
+
+    @GooseFSSource.setter
+    def GooseFSSource(self, GooseFSSource):
+        self._GooseFSSource = GooseFSSource
+
+    @property
+    def GooseFSx(self):
+        r"""GooseFSx 配置
+        :rtype: :class:`tencentcloud.tione.v20211111.models.GooseFSx`
+        """
+        return self._GooseFSx
+
+    @GooseFSx.setter
+    def GooseFSx(self, GooseFSx):
+        self._GooseFSx = GooseFSx
+
+    @property
+    def GooseFSxClientClusterId(self):
+        r"""GooseFSx 客户端集群 ID
+        :rtype: str
+        """
+        return self._GooseFSxClientClusterId
+
+    @GooseFSxClientClusterId.setter
+    def GooseFSxClientClusterId(self, GooseFSxClientClusterId):
+        self._GooseFSxClientClusterId = GooseFSxClientClusterId
+
+    @property
+    def LogPullConfig(self):
+        r"""CLS 日志数据拉取配置 【后端校验】Type = `CLS_LOG` 时必填；拉取结果保存到本 Input 的 CosPathInfo
+        :rtype: :class:`tencentcloud.tione.v20211111.models.LogPullConfig`
+        """
+        return self._LogPullConfig
+
+    @LogPullConfig.setter
+    def LogPullConfig(self, LogPullConfig):
+        self._LogPullConfig = LogPullConfig
+
+    @property
+    def LogPullTargetStorageType(self):
+        r"""CLS 日志数据拉取目标存储类型 【后端校验】Type = `CLS_LOG` 时必填
+        :rtype: str
+        """
+        return self._LogPullTargetStorageType
+
+    @LogPullTargetStorageType.setter
+    def LogPullTargetStorageType(self, LogPullTargetStorageType):
+        self._LogPullTargetStorageType = LogPullTargetStorageType
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._Path = params.get("Path")
+        self._Type = params.get("Type")
+        self._Name = params.get("Name")
+        self._InferParam = params.get("InferParam")
+        if params.get("JudgingFrameworkEnvs") is not None:
+            self._JudgingFrameworkEnvs = []
+            for item in params.get("JudgingFrameworkEnvs"):
+                obj = EvaluationFrameworkEnv()
+                obj._deserialize(item)
+                self._JudgingFrameworkEnvs.append(obj)
+        self._DatasetMetricsId = params.get("DatasetMetricsId")
+        self._MetricNames = params.get("MetricNames")
+        if params.get("CosPathInfo") is not None:
+            self._CosPathInfo = CosPathInfo()
+            self._CosPathInfo._deserialize(params.get("CosPathInfo"))
+        self._InferredForModels = params.get("InferredForModels")
+        if params.get("CustomSpec") is not None:
+            self._CustomSpec = EvaluationCustomSpec()
+            self._CustomSpec._deserialize(params.get("CustomSpec"))
+        self._FileRelativePaths = params.get("FileRelativePaths")
+        if params.get("GooseFSSource") is not None:
+            self._GooseFSSource = GooseFS()
+            self._GooseFSSource._deserialize(params.get("GooseFSSource"))
+        if params.get("GooseFSx") is not None:
+            self._GooseFSx = GooseFSx()
+            self._GooseFSx._deserialize(params.get("GooseFSx"))
+        self._GooseFSxClientClusterId = params.get("GooseFSxClientClusterId")
+        if params.get("LogPullConfig") is not None:
+            self._LogPullConfig = LogPullConfig()
+            self._LogPullConfig._deserialize(params.get("LogPullConfig"))
+        self._LogPullTargetStorageType = params.get("LogPullTargetStorageType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class SmartRouter(AbstractModel):
     r"""智能路由完整对象（挂在 ServiceGroup 的 44 号）
 
@@ -32885,6 +60877,243 @@ class StopNotebookResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class StopObjectiveEvaluationRequest(AbstractModel):
+    r"""StopObjectiveEvaluation请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TaskId: 任务id
+        :type TaskId: str
+        """
+        self._TiProjectId = None
+        self._TaskId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TaskId(self):
+        r"""任务id
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TaskId = params.get("TaskId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class StopObjectiveEvaluationResponse(AbstractModel):
+    r"""StopObjectiveEvaluation返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class StopPerformanceEvaluationRequest(AbstractModel):
+    r"""StopPerformanceEvaluation请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TaskId: <p>任务id</p>
+        :type TaskId: str
+        """
+        self._TiProjectId = None
+        self._TaskId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TaskId(self):
+        r"""<p>任务id</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TaskId = params.get("TaskId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class StopPerformanceEvaluationResponse(AbstractModel):
+    r"""StopPerformanceEvaluation返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class StopSubjectiveEvaluationRequest(AbstractModel):
+    r"""StopSubjectiveEvaluation请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TaskId: 任务id
+        :type TaskId: str
+        """
+        self._TiProjectId = None
+        self._TaskId = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TaskId(self):
+        r"""任务id
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TaskId = params.get("TaskId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class StopSubjectiveEvaluationResponse(AbstractModel):
+    r"""StopSubjectiveEvaluation返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class StopTrainingTaskRequest(AbstractModel):
     r"""StopTrainingTask请求参数结构体
 
@@ -32962,6 +61191,57 @@ class StopTrainingTaskResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._RequestId = params.get("RequestId")
+
+
+class StoppingConditionItem(AbstractModel):
+    r"""单条终止条件（key-value 结构）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Key: 指标名，达到对应 Value 阈值后停止，常见取值： "MaxTTFT":              最大 TTFT（秒） "MaxTPOT":              最大 TPOT（秒） "MaxE2E":               最大 E2E（秒）
+        :type Key: str
+        :param _Value: 该指标对应的阈值
+        :type Value: float
+        """
+        self._Key = None
+        self._Value = None
+
+    @property
+    def Key(self):
+        r"""指标名，达到对应 Value 阈值后停止，常见取值： "MaxTTFT":              最大 TTFT（秒） "MaxTPOT":              最大 TPOT（秒） "MaxE2E":               最大 E2E（秒）
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def Value(self):
+        r"""该指标对应的阈值
+        :rtype: float
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+
+    def _deserialize(self, params):
+        self._Key = params.get("Key")
+        self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
 
 
 class StorageExtraConf(AbstractModel):
@@ -33146,6 +61426,1453 @@ class SubAccountInfo(AbstractModel):
         self._LinuxUserName = params.get("LinuxUserName")
         self._EnableRootLogin = params.get("EnableRootLogin")
         self._UpdateTime = params.get("UpdateTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SubevalCompMetric(AbstractModel):
+    r"""主观评测对比表格数据点
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: 当前数据是哪个任务评出来的（ID）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TaskId: str
+        :param _TaskName: 当前数据是哪个任务评出来的（任务名）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TaskName: str
+        :param _Model: 当前数据是任务的哪个模型评出来的：行名
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Model: :class:`tencentcloud.tione.v20211111.models.EvalModel`
+        :param _Dataset: 当前数据是任务的哪个CFS的数据集评出来的：列名
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Dataset: :class:`tencentcloud.tione.v20211111.models.SimpleCFSConfig`
+        :param _Value: 当前数据的值
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Value: float
+        """
+        self._TaskId = None
+        self._TaskName = None
+        self._Model = None
+        self._Dataset = None
+        self._Value = None
+
+    @property
+    def TaskId(self):
+        r"""当前数据是哪个任务评出来的（ID）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def TaskName(self):
+        r"""当前数据是哪个任务评出来的（任务名）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TaskName
+
+    @TaskName.setter
+    def TaskName(self, TaskName):
+        self._TaskName = TaskName
+
+    @property
+    def Model(self):
+        r"""当前数据是任务的哪个模型评出来的：行名
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvalModel`
+        """
+        return self._Model
+
+    @Model.setter
+    def Model(self, Model):
+        self._Model = Model
+
+    @property
+    def Dataset(self):
+        r"""当前数据是任务的哪个CFS的数据集评出来的：列名
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.tione.v20211111.models.SimpleCFSConfig`
+        """
+        return self._Dataset
+
+    @Dataset.setter
+    def Dataset(self, Dataset):
+        self._Dataset = Dataset
+
+    @property
+    def Value(self):
+        r"""当前数据的值
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: float
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._TaskName = params.get("TaskName")
+        if params.get("Model") is not None:
+            self._Model = EvalModel()
+            self._Model._deserialize(params.get("Model"))
+        if params.get("Dataset") is not None:
+            self._Dataset = SimpleCFSConfig()
+            self._Dataset._deserialize(params.get("Dataset"))
+        self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SubevalCompResult(AbstractModel):
+    r"""主观评测对比数据
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MetricName: 当前是哪个指标对应的数据
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MetricName: str
+        :param _SubevalCompMetrics: 主观评测对比表格数据点
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SubevalCompMetrics: list of SubevalCompMetric
+        """
+        self._MetricName = None
+        self._SubevalCompMetrics = None
+
+    @property
+    def MetricName(self):
+        r"""当前是哪个指标对应的数据
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._MetricName
+
+    @MetricName.setter
+    def MetricName(self, MetricName):
+        self._MetricName = MetricName
+
+    @property
+    def SubevalCompMetrics(self):
+        r"""主观评测对比表格数据点
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of SubevalCompMetric
+        """
+        return self._SubevalCompMetrics
+
+    @SubevalCompMetrics.setter
+    def SubevalCompMetrics(self, SubevalCompMetrics):
+        self._SubevalCompMetrics = SubevalCompMetrics
+
+
+    def _deserialize(self, params):
+        self._MetricName = params.get("MetricName")
+        if params.get("SubevalCompMetrics") is not None:
+            self._SubevalCompMetrics = []
+            for item in params.get("SubevalCompMetrics"):
+                obj = SubevalCompMetric()
+                obj._deserialize(item)
+                self._SubevalCompMetrics.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SubjectiveEvaluation(AbstractModel):
+    r"""Evaluation
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: <p>任务ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TaskId: str
+        :param _Name: <p>评测名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Name: str
+        :param _Progress: <p>进度</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Progress: float
+        :param _Status: <p>状态</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Status: str
+        :param _FailureReason: <p>失败原因</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type FailureReason: str
+        :param _CreateTime: <p>创建时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CreateTime: str
+        :param _ChargeType: <p>计费与资源</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ChargeType: str
+        :param _ResourceGroupId: <p>计费与资源</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ResourceGroupId: str
+        :param _Resources: <p>计费与资源</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Resources: :class:`tencentcloud.tione.v20211111.models.ResourceInfo`
+        :param _InstanceType: <p>资源类型</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type InstanceType: str
+        :param _ResourceGroupName: <p>资源组名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ResourceGroupName: str
+        :param _FailureCode: <p>错误码</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type FailureCode: str
+        :param _BillingInfo: <p>计费信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BillingInfo: str
+        :param _BusinessStatus: <p>计费状态</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BusinessStatus: str
+        :param _Models: <p>评测的模型列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Models: list of EvalModel
+        :param _Datasets: <p>评测集</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Datasets: list of SimpleCFSConfig
+        :param _Tags: <p>标签</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Tags: list of Tag
+        :param _ResourceGroupSWType: <p>资源组类型</p>
+        :type ResourceGroupSWType: str
+        :param _DeployType: <p>部署类型</p>
+        :type DeployType: str
+        :param _InstancePerReplicas: <p>单副本下的实例数，仅在部署类型为DIST时生效，默认1</p>
+        :type InstancePerReplicas: int
+        :param _Uin: <p>Uin</p>
+        :type Uin: str
+        :param _SubUin: <p>SubUin</p>
+        :type SubUin: str
+        :param _SubUinName: <p>SubUinName</p>
+        :type SubUinName: str
+        :param _Region: <p>Region</p>
+        :type Region: str
+        :param _InstanceTypeAlias: <p>后付费资源信息</p>
+        :type InstanceTypeAlias: str
+        :param _DurationInSeconds: <p>已运行时长（秒）</p>
+        :type DurationInSeconds: int
+        :param _RemainingDurationInSeconds: <p>估算剩余时长<br>如果EndTime存在且不为空，则 DurationInSeconds := time.Now() - StartTime<br>否则为估算剩余时长</p>
+        :type RemainingDurationInSeconds: int
+        :param _Events: <p>评测进度详情</p>
+        :type Events: list of ObjevalEvent
+        :param _FirstCompletionTime: <p>模型第一个评测集完成的时间</p>
+        :type FirstCompletionTime: str
+        :param _MainTaskId: 逻辑任务 ID；CAM / 标签资源 ID，规则与 TaskId 一致
+        :type MainTaskId: str
+        :param _ExecutionSeq: 逻辑任务内的执行序号，从 1 开始
+        :type ExecutionSeq: int
+        :param _EndTime: 本次 execution 进入终态的时间，RFC3339；未终态时为空
+        :type EndTime: str
+        :param _IsLatest: 是否为该逻辑任务下最新 execution（冗余展示字段）
+        :type IsLatest: bool
+        :param _ExecutionRecords: 同逻辑任务下全部 execution 摘要；仅当列表请求 DetailLevel 为 RECORD_BRIEF 时返回，按 ExecutionSeq 降序（最新在前）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ExecutionRecords: list of ExecutionRecord
+        :param _ResourceSupplyAttribute: <p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+        :type ResourceSupplyAttribute: :class:`tencentcloud.tione.v20211111.models.ResourceSupplyAttribute`
+        :param _TiProjectId: 资源所属工作空间 ID，默认空间为 "0"
+        :type TiProjectId: str
+        """
+        self._TaskId = None
+        self._Name = None
+        self._Progress = None
+        self._Status = None
+        self._FailureReason = None
+        self._CreateTime = None
+        self._ChargeType = None
+        self._ResourceGroupId = None
+        self._Resources = None
+        self._InstanceType = None
+        self._ResourceGroupName = None
+        self._FailureCode = None
+        self._BillingInfo = None
+        self._BusinessStatus = None
+        self._Models = None
+        self._Datasets = None
+        self._Tags = None
+        self._ResourceGroupSWType = None
+        self._DeployType = None
+        self._InstancePerReplicas = None
+        self._Uin = None
+        self._SubUin = None
+        self._SubUinName = None
+        self._Region = None
+        self._InstanceTypeAlias = None
+        self._DurationInSeconds = None
+        self._RemainingDurationInSeconds = None
+        self._Events = None
+        self._FirstCompletionTime = None
+        self._MainTaskId = None
+        self._ExecutionSeq = None
+        self._EndTime = None
+        self._IsLatest = None
+        self._ExecutionRecords = None
+        self._ResourceSupplyAttribute = None
+        self._TiProjectId = None
+
+    @property
+    def TaskId(self):
+        r"""<p>任务ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def Name(self):
+        r"""<p>评测名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Progress(self):
+        r"""<p>进度</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: float
+        """
+        return self._Progress
+
+    @Progress.setter
+    def Progress(self, Progress):
+        self._Progress = Progress
+
+    @property
+    def Status(self):
+        r"""<p>状态</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def FailureReason(self):
+        r"""<p>失败原因</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._FailureReason
+
+    @FailureReason.setter
+    def FailureReason(self, FailureReason):
+        self._FailureReason = FailureReason
+
+    @property
+    def CreateTime(self):
+        r"""<p>创建时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def ChargeType(self):
+        r"""<p>计费与资源</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ChargeType
+
+    @ChargeType.setter
+    def ChargeType(self, ChargeType):
+        self._ChargeType = ChargeType
+
+    @property
+    def ResourceGroupId(self):
+        r"""<p>计费与资源</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ResourceGroupId
+
+    @ResourceGroupId.setter
+    def ResourceGroupId(self, ResourceGroupId):
+        self._ResourceGroupId = ResourceGroupId
+
+    @property
+    def Resources(self):
+        r"""<p>计费与资源</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ResourceInfo`
+        """
+        return self._Resources
+
+    @Resources.setter
+    def Resources(self, Resources):
+        self._Resources = Resources
+
+    @property
+    def InstanceType(self):
+        r"""<p>资源类型</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._InstanceType
+
+    @InstanceType.setter
+    def InstanceType(self, InstanceType):
+        self._InstanceType = InstanceType
+
+    @property
+    def ResourceGroupName(self):
+        r"""<p>资源组名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ResourceGroupName
+
+    @ResourceGroupName.setter
+    def ResourceGroupName(self, ResourceGroupName):
+        self._ResourceGroupName = ResourceGroupName
+
+    @property
+    def FailureCode(self):
+        r"""<p>错误码</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._FailureCode
+
+    @FailureCode.setter
+    def FailureCode(self, FailureCode):
+        self._FailureCode = FailureCode
+
+    @property
+    def BillingInfo(self):
+        r"""<p>计费信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._BillingInfo
+
+    @BillingInfo.setter
+    def BillingInfo(self, BillingInfo):
+        self._BillingInfo = BillingInfo
+
+    @property
+    def BusinessStatus(self):
+        r"""<p>计费状态</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._BusinessStatus
+
+    @BusinessStatus.setter
+    def BusinessStatus(self, BusinessStatus):
+        self._BusinessStatus = BusinessStatus
+
+    @property
+    def Models(self):
+        r"""<p>评测的模型列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of EvalModel
+        """
+        return self._Models
+
+    @Models.setter
+    def Models(self, Models):
+        self._Models = Models
+
+    @property
+    def Datasets(self):
+        r"""<p>评测集</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of SimpleCFSConfig
+        """
+        return self._Datasets
+
+    @Datasets.setter
+    def Datasets(self, Datasets):
+        self._Datasets = Datasets
+
+    @property
+    def Tags(self):
+        r"""<p>标签</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of Tag
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+    @property
+    def ResourceGroupSWType(self):
+        r"""<p>资源组类型</p>
+        :rtype: str
+        """
+        return self._ResourceGroupSWType
+
+    @ResourceGroupSWType.setter
+    def ResourceGroupSWType(self, ResourceGroupSWType):
+        self._ResourceGroupSWType = ResourceGroupSWType
+
+    @property
+    def DeployType(self):
+        r"""<p>部署类型</p>
+        :rtype: str
+        """
+        return self._DeployType
+
+    @DeployType.setter
+    def DeployType(self, DeployType):
+        self._DeployType = DeployType
+
+    @property
+    def InstancePerReplicas(self):
+        r"""<p>单副本下的实例数，仅在部署类型为DIST时生效，默认1</p>
+        :rtype: int
+        """
+        return self._InstancePerReplicas
+
+    @InstancePerReplicas.setter
+    def InstancePerReplicas(self, InstancePerReplicas):
+        self._InstancePerReplicas = InstancePerReplicas
+
+    @property
+    def Uin(self):
+        r"""<p>Uin</p>
+        :rtype: str
+        """
+        return self._Uin
+
+    @Uin.setter
+    def Uin(self, Uin):
+        self._Uin = Uin
+
+    @property
+    def SubUin(self):
+        r"""<p>SubUin</p>
+        :rtype: str
+        """
+        return self._SubUin
+
+    @SubUin.setter
+    def SubUin(self, SubUin):
+        self._SubUin = SubUin
+
+    @property
+    def SubUinName(self):
+        r"""<p>SubUinName</p>
+        :rtype: str
+        """
+        return self._SubUinName
+
+    @SubUinName.setter
+    def SubUinName(self, SubUinName):
+        self._SubUinName = SubUinName
+
+    @property
+    def Region(self):
+        r"""<p>Region</p>
+        :rtype: str
+        """
+        return self._Region
+
+    @Region.setter
+    def Region(self, Region):
+        self._Region = Region
+
+    @property
+    def InstanceTypeAlias(self):
+        r"""<p>后付费资源信息</p>
+        :rtype: str
+        """
+        return self._InstanceTypeAlias
+
+    @InstanceTypeAlias.setter
+    def InstanceTypeAlias(self, InstanceTypeAlias):
+        self._InstanceTypeAlias = InstanceTypeAlias
+
+    @property
+    def DurationInSeconds(self):
+        r"""<p>已运行时长（秒）</p>
+        :rtype: int
+        """
+        return self._DurationInSeconds
+
+    @DurationInSeconds.setter
+    def DurationInSeconds(self, DurationInSeconds):
+        self._DurationInSeconds = DurationInSeconds
+
+    @property
+    def RemainingDurationInSeconds(self):
+        r"""<p>估算剩余时长<br>如果EndTime存在且不为空，则 DurationInSeconds := time.Now() - StartTime<br>否则为估算剩余时长</p>
+        :rtype: int
+        """
+        return self._RemainingDurationInSeconds
+
+    @RemainingDurationInSeconds.setter
+    def RemainingDurationInSeconds(self, RemainingDurationInSeconds):
+        self._RemainingDurationInSeconds = RemainingDurationInSeconds
+
+    @property
+    def Events(self):
+        r"""<p>评测进度详情</p>
+        :rtype: list of ObjevalEvent
+        """
+        return self._Events
+
+    @Events.setter
+    def Events(self, Events):
+        self._Events = Events
+
+    @property
+    def FirstCompletionTime(self):
+        r"""<p>模型第一个评测集完成的时间</p>
+        :rtype: str
+        """
+        return self._FirstCompletionTime
+
+    @FirstCompletionTime.setter
+    def FirstCompletionTime(self, FirstCompletionTime):
+        self._FirstCompletionTime = FirstCompletionTime
+
+    @property
+    def MainTaskId(self):
+        r"""逻辑任务 ID；CAM / 标签资源 ID，规则与 TaskId 一致
+        :rtype: str
+        """
+        return self._MainTaskId
+
+    @MainTaskId.setter
+    def MainTaskId(self, MainTaskId):
+        self._MainTaskId = MainTaskId
+
+    @property
+    def ExecutionSeq(self):
+        r"""逻辑任务内的执行序号，从 1 开始
+        :rtype: int
+        """
+        return self._ExecutionSeq
+
+    @ExecutionSeq.setter
+    def ExecutionSeq(self, ExecutionSeq):
+        self._ExecutionSeq = ExecutionSeq
+
+    @property
+    def EndTime(self):
+        r"""本次 execution 进入终态的时间，RFC3339；未终态时为空
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def IsLatest(self):
+        r"""是否为该逻辑任务下最新 execution（冗余展示字段）
+        :rtype: bool
+        """
+        return self._IsLatest
+
+    @IsLatest.setter
+    def IsLatest(self, IsLatest):
+        self._IsLatest = IsLatest
+
+    @property
+    def ExecutionRecords(self):
+        r"""同逻辑任务下全部 execution 摘要；仅当列表请求 DetailLevel 为 RECORD_BRIEF 时返回，按 ExecutionSeq 降序（最新在前）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ExecutionRecord
+        """
+        return self._ExecutionRecords
+
+    @ExecutionRecords.setter
+    def ExecutionRecords(self, ExecutionRecords):
+        self._ExecutionRecords = ExecutionRecords
+
+    @property
+    def ResourceSupplyAttribute(self):
+        r"""<p>资源供应属性；SupplyType: TIDE 潮汐 / SPOT 竞价 / 空</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ResourceSupplyAttribute`
+        """
+        return self._ResourceSupplyAttribute
+
+    @ResourceSupplyAttribute.setter
+    def ResourceSupplyAttribute(self, ResourceSupplyAttribute):
+        self._ResourceSupplyAttribute = ResourceSupplyAttribute
+
+    @property
+    def TiProjectId(self):
+        r"""资源所属工作空间 ID，默认空间为 "0"
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._Name = params.get("Name")
+        self._Progress = params.get("Progress")
+        self._Status = params.get("Status")
+        self._FailureReason = params.get("FailureReason")
+        self._CreateTime = params.get("CreateTime")
+        self._ChargeType = params.get("ChargeType")
+        self._ResourceGroupId = params.get("ResourceGroupId")
+        if params.get("Resources") is not None:
+            self._Resources = ResourceInfo()
+            self._Resources._deserialize(params.get("Resources"))
+        self._InstanceType = params.get("InstanceType")
+        self._ResourceGroupName = params.get("ResourceGroupName")
+        self._FailureCode = params.get("FailureCode")
+        self._BillingInfo = params.get("BillingInfo")
+        self._BusinessStatus = params.get("BusinessStatus")
+        if params.get("Models") is not None:
+            self._Models = []
+            for item in params.get("Models"):
+                obj = EvalModel()
+                obj._deserialize(item)
+                self._Models.append(obj)
+        if params.get("Datasets") is not None:
+            self._Datasets = []
+            for item in params.get("Datasets"):
+                obj = SimpleCFSConfig()
+                obj._deserialize(item)
+                self._Datasets.append(obj)
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = Tag()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        self._ResourceGroupSWType = params.get("ResourceGroupSWType")
+        self._DeployType = params.get("DeployType")
+        self._InstancePerReplicas = params.get("InstancePerReplicas")
+        self._Uin = params.get("Uin")
+        self._SubUin = params.get("SubUin")
+        self._SubUinName = params.get("SubUinName")
+        self._Region = params.get("Region")
+        self._InstanceTypeAlias = params.get("InstanceTypeAlias")
+        self._DurationInSeconds = params.get("DurationInSeconds")
+        self._RemainingDurationInSeconds = params.get("RemainingDurationInSeconds")
+        if params.get("Events") is not None:
+            self._Events = []
+            for item in params.get("Events"):
+                obj = ObjevalEvent()
+                obj._deserialize(item)
+                self._Events.append(obj)
+        self._FirstCompletionTime = params.get("FirstCompletionTime")
+        self._MainTaskId = params.get("MainTaskId")
+        self._ExecutionSeq = params.get("ExecutionSeq")
+        self._EndTime = params.get("EndTime")
+        self._IsLatest = params.get("IsLatest")
+        if params.get("ExecutionRecords") is not None:
+            self._ExecutionRecords = []
+            for item in params.get("ExecutionRecords"):
+                obj = ExecutionRecord()
+                obj._deserialize(item)
+                self._ExecutionRecords.append(obj)
+        if params.get("ResourceSupplyAttribute") is not None:
+            self._ResourceSupplyAttribute = ResourceSupplyAttribute()
+            self._ResourceSupplyAttribute._deserialize(params.get("ResourceSupplyAttribute"))
+        self._TiProjectId = params.get("TiProjectId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SubjectiveEvaluationEvent(AbstractModel):
+    r"""评测详细进度
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Subject: <p>// Subject 事件主题：<br>// <code>MODEL_DEPLOYMENT</code>: 模型部署 -&gt; 列表页<br>// <code>MODEL</code>: 评测当前模型 -&gt; 结果页<br>// <code>MODEL_DATASET</code>: 评测当前数据集 -&gt; 列表页 + 结果页</p>
+        :type Subject: str
+        :param _Status: <p>状态</p>
+        :type Status: str
+        :param _ModelIndex: <p>关于哪个模型（从 1 开始）</p>
+        :type ModelIndex: int
+        :param _DatasetIndex: <p>关于哪个评测集（从 1 开始）</p>
+        :type DatasetIndex: int
+        :param _TotalCount: <p>进度的总量</p>
+        :type TotalCount: int
+        :param _FinishedCount: <p>进度的已完成量</p>
+        :type FinishedCount: int
+        :param _StartTime: <p>事件开始时间</p>
+        :type StartTime: str
+        :param _EndTime: <p>事件结束时间</p>
+        :type EndTime: str
+        :param _DurationInSeconds: <p>已持续时长（秒）</p>
+        :type DurationInSeconds: int
+        :param _RemainingDurationInSeconds: <p>预估剩余时长（秒）</p>
+        :type RemainingDurationInSeconds: int
+        :param _Attachments: <p>评测时间附属信息</p>
+        :type Attachments: list of EvaluationEventAttachment
+        :param _Dataset: <p>评测集</p>
+        :type Dataset: :class:`tencentcloud.tione.v20211111.models.SimpleCFSConfig`
+        :param _Model: <p>模型</p>
+        :type Model: :class:`tencentcloud.tione.v20211111.models.EvalModel`
+        :param _JobMode: <p>任务模式</p>
+        :type JobMode: str
+        :param _FailureCode: <p>失败原因错误码；Status 为 PENDING 时可能承载排队原因对应的错误码；空字符串表示无</p>
+        :type FailureCode: str
+        :param _FailureReason: <p>失败原因；Status 为 PENDING 时可能承载排队原因；空字符串表示无</p>
+        :type FailureReason: str
+        """
+        self._Subject = None
+        self._Status = None
+        self._ModelIndex = None
+        self._DatasetIndex = None
+        self._TotalCount = None
+        self._FinishedCount = None
+        self._StartTime = None
+        self._EndTime = None
+        self._DurationInSeconds = None
+        self._RemainingDurationInSeconds = None
+        self._Attachments = None
+        self._Dataset = None
+        self._Model = None
+        self._JobMode = None
+        self._FailureCode = None
+        self._FailureReason = None
+
+    @property
+    def Subject(self):
+        r"""<p>// Subject 事件主题：<br>// <code>MODEL_DEPLOYMENT</code>: 模型部署 -&gt; 列表页<br>// <code>MODEL</code>: 评测当前模型 -&gt; 结果页<br>// <code>MODEL_DATASET</code>: 评测当前数据集 -&gt; 列表页 + 结果页</p>
+        :rtype: str
+        """
+        return self._Subject
+
+    @Subject.setter
+    def Subject(self, Subject):
+        self._Subject = Subject
+
+    @property
+    def Status(self):
+        r"""<p>状态</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def ModelIndex(self):
+        r"""<p>关于哪个模型（从 1 开始）</p>
+        :rtype: int
+        """
+        return self._ModelIndex
+
+    @ModelIndex.setter
+    def ModelIndex(self, ModelIndex):
+        self._ModelIndex = ModelIndex
+
+    @property
+    def DatasetIndex(self):
+        r"""<p>关于哪个评测集（从 1 开始）</p>
+        :rtype: int
+        """
+        return self._DatasetIndex
+
+    @DatasetIndex.setter
+    def DatasetIndex(self, DatasetIndex):
+        self._DatasetIndex = DatasetIndex
+
+    @property
+    def TotalCount(self):
+        r"""<p>进度的总量</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def FinishedCount(self):
+        r"""<p>进度的已完成量</p>
+        :rtype: int
+        """
+        return self._FinishedCount
+
+    @FinishedCount.setter
+    def FinishedCount(self, FinishedCount):
+        self._FinishedCount = FinishedCount
+
+    @property
+    def StartTime(self):
+        r"""<p>事件开始时间</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>事件结束时间</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def DurationInSeconds(self):
+        r"""<p>已持续时长（秒）</p>
+        :rtype: int
+        """
+        return self._DurationInSeconds
+
+    @DurationInSeconds.setter
+    def DurationInSeconds(self, DurationInSeconds):
+        self._DurationInSeconds = DurationInSeconds
+
+    @property
+    def RemainingDurationInSeconds(self):
+        r"""<p>预估剩余时长（秒）</p>
+        :rtype: int
+        """
+        return self._RemainingDurationInSeconds
+
+    @RemainingDurationInSeconds.setter
+    def RemainingDurationInSeconds(self, RemainingDurationInSeconds):
+        self._RemainingDurationInSeconds = RemainingDurationInSeconds
+
+    @property
+    def Attachments(self):
+        r"""<p>评测时间附属信息</p>
+        :rtype: list of EvaluationEventAttachment
+        """
+        return self._Attachments
+
+    @Attachments.setter
+    def Attachments(self, Attachments):
+        self._Attachments = Attachments
+
+    @property
+    def Dataset(self):
+        r"""<p>评测集</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.SimpleCFSConfig`
+        """
+        return self._Dataset
+
+    @Dataset.setter
+    def Dataset(self, Dataset):
+        self._Dataset = Dataset
+
+    @property
+    def Model(self):
+        r"""<p>模型</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvalModel`
+        """
+        return self._Model
+
+    @Model.setter
+    def Model(self, Model):
+        self._Model = Model
+
+    @property
+    def JobMode(self):
+        r"""<p>任务模式</p>
+        :rtype: str
+        """
+        return self._JobMode
+
+    @JobMode.setter
+    def JobMode(self, JobMode):
+        self._JobMode = JobMode
+
+    @property
+    def FailureCode(self):
+        r"""<p>失败原因错误码；Status 为 PENDING 时可能承载排队原因对应的错误码；空字符串表示无</p>
+        :rtype: str
+        """
+        return self._FailureCode
+
+    @FailureCode.setter
+    def FailureCode(self, FailureCode):
+        self._FailureCode = FailureCode
+
+    @property
+    def FailureReason(self):
+        r"""<p>失败原因；Status 为 PENDING 时可能承载排队原因；空字符串表示无</p>
+        :rtype: str
+        """
+        return self._FailureReason
+
+    @FailureReason.setter
+    def FailureReason(self, FailureReason):
+        self._FailureReason = FailureReason
+
+
+    def _deserialize(self, params):
+        self._Subject = params.get("Subject")
+        self._Status = params.get("Status")
+        self._ModelIndex = params.get("ModelIndex")
+        self._DatasetIndex = params.get("DatasetIndex")
+        self._TotalCount = params.get("TotalCount")
+        self._FinishedCount = params.get("FinishedCount")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._DurationInSeconds = params.get("DurationInSeconds")
+        self._RemainingDurationInSeconds = params.get("RemainingDurationInSeconds")
+        if params.get("Attachments") is not None:
+            self._Attachments = []
+            for item in params.get("Attachments"):
+                obj = EvaluationEventAttachment()
+                obj._deserialize(item)
+                self._Attachments.append(obj)
+        if params.get("Dataset") is not None:
+            self._Dataset = SimpleCFSConfig()
+            self._Dataset._deserialize(params.get("Dataset"))
+        if params.get("Model") is not None:
+            self._Model = EvalModel()
+            self._Model._deserialize(params.get("Model"))
+        self._JobMode = params.get("JobMode")
+        self._FailureCode = params.get("FailureCode")
+        self._FailureReason = params.get("FailureReason")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SubjectiveMetric(AbstractModel):
+    r"""SubjectiveMetric
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Value: 指标值
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Value: float
+        """
+        self._Value = None
+
+    @property
+    def Value(self):
+        r"""指标值
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: float
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+
+    def _deserialize(self, params):
+        self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SubmitEvaluationScoreRequest(AbstractModel):
+    r"""SubmitEvaluationScore请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        :param _TaskId: 任务id
+        :type TaskId: str
+        :param _Index: 总体的第几条
+        :type Index: int
+        :param _Scores: 打分
+        :type Scores: list of float
+        """
+        self._TiProjectId = None
+        self._TaskId = None
+        self._Index = None
+        self._Scores = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TaskId(self):
+        r"""任务id
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def Index(self):
+        r"""总体的第几条
+        :rtype: int
+        """
+        return self._Index
+
+    @Index.setter
+    def Index(self, Index):
+        self._Index = Index
+
+    @property
+    def Scores(self):
+        r"""打分
+        :rtype: list of float
+        """
+        return self._Scores
+
+    @Scores.setter
+    def Scores(self, Scores):
+        self._Scores = Scores
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TaskId = params.get("TaskId")
+        self._Index = params.get("Index")
+        self._Scores = params.get("Scores")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SubmitEvaluationScoreResponse(AbstractModel):
+    r"""SubmitEvaluationScore返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: 任务id
+        :type TaskId: str
+        :param _Index: 总体的第几条
+        :type Index: int
+        :param _Scores: 打分
+        :type Scores: list of float
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TaskId = None
+        self._Index = None
+        self._Scores = None
+        self._RequestId = None
+
+    @property
+    def TaskId(self):
+        r"""任务id
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def Index(self):
+        r"""总体的第几条
+        :rtype: int
+        """
+        return self._Index
+
+    @Index.setter
+    def Index(self, Index):
+        self._Index = Index
+
+    @property
+    def Scores(self):
+        r"""打分
+        :rtype: list of float
+        """
+        return self._Scores
+
+    @Scores.setter
+    def Scores(self, Scores):
+        self._Scores = Scores
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._Index = params.get("Index")
+        self._Scores = params.get("Scores")
+        self._RequestId = params.get("RequestId")
+
+
+class Supplier(AbstractModel):
+    r"""待评测模型服务的供应商配置；查询响应只返回 AuthorizationHTTPHeader.Key，不返回 Value
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: 供应商名称
+        :type Name: str
+        :param _URL: 供应商服务地址
+        :type URL: str
+        :param _PathSuffix: 调用对话补全的 Path 自1.9.9.4起本参数生效
+        :type PathSuffix: str
+        :param _AuthorizationHTTPHeader: 查询响应仅返回 Key，不返回 Value。 修改时 Key 非空且 Value 为空表示保留原 Value，Key 与 Value 都为空表示清空鉴权。
+        :type AuthorizationHTTPHeader: :class:`tencentcloud.tione.v20211111.models.AuthorizationHTTPHeader`
+        :param _AdministratorList: 负责人列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AdministratorList: list of UserBriefInfo
+        :param _ModelInfoList: 该供应商下的模型配置列表，至少一个元素
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ModelInfoList: list of EvalModelInfo
+        :param _SupplierId: 创建响应和查询响应返回；修改供应商时必填
+        :type SupplierId: str
+        :param _Creator: 创建者
+        :type Creator: :class:`tencentcloud.tione.v20211111.models.UserBriefInfo`
+        :param _UpdateTime: 更新时间
+        :type UpdateTime: str
+        :param _CreateTime: 创建时间
+        :type CreateTime: str
+        """
+        self._Name = None
+        self._URL = None
+        self._PathSuffix = None
+        self._AuthorizationHTTPHeader = None
+        self._AdministratorList = None
+        self._ModelInfoList = None
+        self._SupplierId = None
+        self._Creator = None
+        self._UpdateTime = None
+        self._CreateTime = None
+
+    @property
+    def Name(self):
+        r"""供应商名称
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def URL(self):
+        r"""供应商服务地址
+        :rtype: str
+        """
+        return self._URL
+
+    @URL.setter
+    def URL(self, URL):
+        self._URL = URL
+
+    @property
+    def PathSuffix(self):
+        r"""调用对话补全的 Path 自1.9.9.4起本参数生效
+        :rtype: str
+        """
+        return self._PathSuffix
+
+    @PathSuffix.setter
+    def PathSuffix(self, PathSuffix):
+        self._PathSuffix = PathSuffix
+
+    @property
+    def AuthorizationHTTPHeader(self):
+        r"""查询响应仅返回 Key，不返回 Value。 修改时 Key 非空且 Value 为空表示保留原 Value，Key 与 Value 都为空表示清空鉴权。
+        :rtype: :class:`tencentcloud.tione.v20211111.models.AuthorizationHTTPHeader`
+        """
+        return self._AuthorizationHTTPHeader
+
+    @AuthorizationHTTPHeader.setter
+    def AuthorizationHTTPHeader(self, AuthorizationHTTPHeader):
+        self._AuthorizationHTTPHeader = AuthorizationHTTPHeader
+
+    @property
+    def AdministratorList(self):
+        r"""负责人列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of UserBriefInfo
+        """
+        return self._AdministratorList
+
+    @AdministratorList.setter
+    def AdministratorList(self, AdministratorList):
+        self._AdministratorList = AdministratorList
+
+    @property
+    def ModelInfoList(self):
+        r"""该供应商下的模型配置列表，至少一个元素
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of EvalModelInfo
+        """
+        return self._ModelInfoList
+
+    @ModelInfoList.setter
+    def ModelInfoList(self, ModelInfoList):
+        self._ModelInfoList = ModelInfoList
+
+    @property
+    def SupplierId(self):
+        r"""创建响应和查询响应返回；修改供应商时必填
+        :rtype: str
+        """
+        return self._SupplierId
+
+    @SupplierId.setter
+    def SupplierId(self, SupplierId):
+        self._SupplierId = SupplierId
+
+    @property
+    def Creator(self):
+        r"""创建者
+        :rtype: :class:`tencentcloud.tione.v20211111.models.UserBriefInfo`
+        """
+        return self._Creator
+
+    @Creator.setter
+    def Creator(self, Creator):
+        self._Creator = Creator
+
+    @property
+    def UpdateTime(self):
+        r"""更新时间
+        :rtype: str
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def CreateTime(self):
+        r"""创建时间
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._URL = params.get("URL")
+        self._PathSuffix = params.get("PathSuffix")
+        if params.get("AuthorizationHTTPHeader") is not None:
+            self._AuthorizationHTTPHeader = AuthorizationHTTPHeader()
+            self._AuthorizationHTTPHeader._deserialize(params.get("AuthorizationHTTPHeader"))
+        if params.get("AdministratorList") is not None:
+            self._AdministratorList = []
+            for item in params.get("AdministratorList"):
+                obj = UserBriefInfo()
+                obj._deserialize(item)
+                self._AdministratorList.append(obj)
+        if params.get("ModelInfoList") is not None:
+            self._ModelInfoList = []
+            for item in params.get("ModelInfoList"):
+                obj = EvalModelInfo()
+                obj._deserialize(item)
+                self._ModelInfoList.append(obj)
+        self._SupplierId = params.get("SupplierId")
+        if params.get("Creator") is not None:
+            self._Creator = UserBriefInfo()
+            self._Creator._deserialize(params.get("Creator"))
+        self._UpdateTime = params.get("UpdateTime")
+        self._CreateTime = params.get("CreateTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -33360,6 +63087,74 @@ class TagFilter(AbstractModel):
     def _deserialize(self, params):
         self._TagKey = params.get("TagKey")
         self._TagValues = params.get("TagValues")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ThirdPartyAPIInfo(AbstractModel):
+    r"""评测第三方模型API信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _URL: 第三方URL
+        :type URL: str
+        :param _AuthorizationHTTPHeader: 评测第三方服务鉴权HTTP Header信息
+        :type AuthorizationHTTPHeader: :class:`tencentcloud.tione.v20211111.models.AuthorizationHTTPHeader`
+        :param _PathSuffix: 调用对话补全的 Path
+        :type PathSuffix: str
+        """
+        self._URL = None
+        self._AuthorizationHTTPHeader = None
+        self._PathSuffix = None
+
+    @property
+    def URL(self):
+        r"""第三方URL
+        :rtype: str
+        """
+        return self._URL
+
+    @URL.setter
+    def URL(self, URL):
+        self._URL = URL
+
+    @property
+    def AuthorizationHTTPHeader(self):
+        r"""评测第三方服务鉴权HTTP Header信息
+        :rtype: :class:`tencentcloud.tione.v20211111.models.AuthorizationHTTPHeader`
+        """
+        return self._AuthorizationHTTPHeader
+
+    @AuthorizationHTTPHeader.setter
+    def AuthorizationHTTPHeader(self, AuthorizationHTTPHeader):
+        self._AuthorizationHTTPHeader = AuthorizationHTTPHeader
+
+    @property
+    def PathSuffix(self):
+        r"""调用对话补全的 Path
+        :rtype: str
+        """
+        return self._PathSuffix
+
+    @PathSuffix.setter
+    def PathSuffix(self, PathSuffix):
+        self._PathSuffix = PathSuffix
+
+
+    def _deserialize(self, params):
+        self._URL = params.get("URL")
+        if params.get("AuthorizationHTTPHeader") is not None:
+            self._AuthorizationHTTPHeader = AuthorizationHTTPHeader()
+            self._AuthorizationHTTPHeader._deserialize(params.get("AuthorizationHTTPHeader"))
+        self._PathSuffix = params.get("PathSuffix")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -35821,6 +65616,74 @@ class UserBriefInfo(AbstractModel):
         
 
 
+class UserLogConfig(AbstractModel):
+    r"""跨账号 CLS 拉取的公共配置（PullMode / 账号配置 / 地域）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _PullMode: 拉取模式
+        :type PullMode: str
+        :param _CrossAccountConfig: 跨账号拉取配置 【后端校验】 PullMode == `CROSS_ACCOUNT` 时必填
+        :type CrossAccountConfig: :class:`tencentcloud.tione.v20211111.models.CrossAccountConfig`
+        :param _Region: 跨账号拉取的 CLS 地域
+        :type Region: str
+        """
+        self._PullMode = None
+        self._CrossAccountConfig = None
+        self._Region = None
+
+    @property
+    def PullMode(self):
+        r"""拉取模式
+        :rtype: str
+        """
+        return self._PullMode
+
+    @PullMode.setter
+    def PullMode(self, PullMode):
+        self._PullMode = PullMode
+
+    @property
+    def CrossAccountConfig(self):
+        r"""跨账号拉取配置 【后端校验】 PullMode == `CROSS_ACCOUNT` 时必填
+        :rtype: :class:`tencentcloud.tione.v20211111.models.CrossAccountConfig`
+        """
+        return self._CrossAccountConfig
+
+    @CrossAccountConfig.setter
+    def CrossAccountConfig(self, CrossAccountConfig):
+        self._CrossAccountConfig = CrossAccountConfig
+
+    @property
+    def Region(self):
+        r"""跨账号拉取的 CLS 地域
+        :rtype: str
+        """
+        return self._Region
+
+    @Region.setter
+    def Region(self, Region):
+        self._Region = Region
+
+
+    def _deserialize(self, params):
+        self._PullMode = params.get("PullMode")
+        if params.get("CrossAccountConfig") is not None:
+            self._CrossAccountConfig = CrossAccountConfig()
+            self._CrossAccountConfig._deserialize(params.get("CrossAccountConfig"))
+        self._Region = params.get("Region")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class UserRoleInfo(AbstractModel):
     r"""用户+角色信息
 
@@ -35994,6 +65857,144 @@ class VolumeMount(AbstractModel):
         
 
 
+class WarmupConfig(AbstractModel):
+    r"""模型评测预热配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WarmupDurationInSeconds: 预热时长（秒）
+        :type WarmupDurationInSeconds: int
+        :param _WarmupConcurrency: 预热并发数
+        :type WarmupConcurrency: int
+        :param _WarmupDataset: 预热数据集
+        :type WarmupDataset: :class:`tencentcloud.tione.v20211111.models.WarmupDataset`
+        """
+        self._WarmupDurationInSeconds = None
+        self._WarmupConcurrency = None
+        self._WarmupDataset = None
+
+    @property
+    def WarmupDurationInSeconds(self):
+        r"""预热时长（秒）
+        :rtype: int
+        """
+        return self._WarmupDurationInSeconds
+
+    @WarmupDurationInSeconds.setter
+    def WarmupDurationInSeconds(self, WarmupDurationInSeconds):
+        self._WarmupDurationInSeconds = WarmupDurationInSeconds
+
+    @property
+    def WarmupConcurrency(self):
+        r"""预热并发数
+        :rtype: int
+        """
+        return self._WarmupConcurrency
+
+    @WarmupConcurrency.setter
+    def WarmupConcurrency(self, WarmupConcurrency):
+        self._WarmupConcurrency = WarmupConcurrency
+
+    @property
+    def WarmupDataset(self):
+        r"""预热数据集
+        :rtype: :class:`tencentcloud.tione.v20211111.models.WarmupDataset`
+        """
+        return self._WarmupDataset
+
+    @WarmupDataset.setter
+    def WarmupDataset(self, WarmupDataset):
+        self._WarmupDataset = WarmupDataset
+
+
+    def _deserialize(self, params):
+        self._WarmupDurationInSeconds = params.get("WarmupDurationInSeconds")
+        self._WarmupConcurrency = params.get("WarmupConcurrency")
+        if params.get("WarmupDataset") is not None:
+            self._WarmupDataset = WarmupDataset()
+            self._WarmupDataset._deserialize(params.get("WarmupDataset"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class WarmupDataset(AbstractModel):
+    r"""模型性能评测预热数据集
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Source: 预热数据来源，`INPUT` 使用 Dataset 字段，`EVALUATION_SET` 使用 EvaluationSet 字段，`RANDOM` 使用随机数据
+        :type Source: str
+        :param _Dataset: 预热数据集输入，Source 为 `INPUT` 时填写
+        :type Dataset: :class:`tencentcloud.tione.v20211111.models.SimpleCFSConfig`
+        :param _EvaluationSet: 预热使用的评测项，Source 为 `EVALUATION_SET` 时填写
+        :type EvaluationSet: :class:`tencentcloud.tione.v20211111.models.EvaluationSet`
+        """
+        self._Source = None
+        self._Dataset = None
+        self._EvaluationSet = None
+
+    @property
+    def Source(self):
+        r"""预热数据来源，`INPUT` 使用 Dataset 字段，`EVALUATION_SET` 使用 EvaluationSet 字段，`RANDOM` 使用随机数据
+        :rtype: str
+        """
+        return self._Source
+
+    @Source.setter
+    def Source(self, Source):
+        self._Source = Source
+
+    @property
+    def Dataset(self):
+        r"""预热数据集输入，Source 为 `INPUT` 时填写
+        :rtype: :class:`tencentcloud.tione.v20211111.models.SimpleCFSConfig`
+        """
+        return self._Dataset
+
+    @Dataset.setter
+    def Dataset(self, Dataset):
+        self._Dataset = Dataset
+
+    @property
+    def EvaluationSet(self):
+        r"""预热使用的评测项，Source 为 `EVALUATION_SET` 时填写
+        :rtype: :class:`tencentcloud.tione.v20211111.models.EvaluationSet`
+        """
+        return self._EvaluationSet
+
+    @EvaluationSet.setter
+    def EvaluationSet(self, EvaluationSet):
+        self._EvaluationSet = EvaluationSet
+
+
+    def _deserialize(self, params):
+        self._Source = params.get("Source")
+        if params.get("Dataset") is not None:
+            self._Dataset = SimpleCFSConfig()
+            self._Dataset._deserialize(params.get("Dataset"))
+        if params.get("EvaluationSet") is not None:
+            self._EvaluationSet = EvaluationSet()
+            self._EvaluationSet._deserialize(params.get("EvaluationSet"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class WeightEntry(AbstractModel):
     r"""服务的权重
 
@@ -36035,6 +66036,183 @@ class WeightEntry(AbstractModel):
     def _deserialize(self, params):
         self._ServiceId = params.get("ServiceId")
         self._Weight = params.get("Weight")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class WeightOfMetric(AbstractModel):
+    r"""指标和权重
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MetricName: 指标名
+        :type MetricName: str
+        :param _Weight: 指标的权重
+        :type Weight: float
+        """
+        self._MetricName = None
+        self._Weight = None
+
+    @property
+    def MetricName(self):
+        r"""指标名
+        :rtype: str
+        """
+        return self._MetricName
+
+    @MetricName.setter
+    def MetricName(self, MetricName):
+        self._MetricName = MetricName
+
+    @property
+    def Weight(self):
+        r"""指标的权重
+        :rtype: float
+        """
+        return self._Weight
+
+    @Weight.setter
+    def Weight(self, Weight):
+        self._Weight = Weight
+
+
+    def _deserialize(self, params):
+        self._MetricName = params.get("MetricName")
+        self._Weight = params.get("Weight")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class WeightsOfDataset(AbstractModel):
+    r"""数据集与指标权重
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatasetIndex: 评测集索引，从1开始
+        :type DatasetIndex: int
+        :param _Weight: 该评测集分数占整体分数的权重
+        :type Weight: float
+        :param _MetricsWeights: 指标的名称和权重
+        :type MetricsWeights: list of WeightOfMetric
+        """
+        self._DatasetIndex = None
+        self._Weight = None
+        self._MetricsWeights = None
+
+    @property
+    def DatasetIndex(self):
+        r"""评测集索引，从1开始
+        :rtype: int
+        """
+        return self._DatasetIndex
+
+    @DatasetIndex.setter
+    def DatasetIndex(self, DatasetIndex):
+        self._DatasetIndex = DatasetIndex
+
+    @property
+    def Weight(self):
+        r"""该评测集分数占整体分数的权重
+        :rtype: float
+        """
+        return self._Weight
+
+    @Weight.setter
+    def Weight(self, Weight):
+        self._Weight = Weight
+
+    @property
+    def MetricsWeights(self):
+        r"""指标的名称和权重
+        :rtype: list of WeightOfMetric
+        """
+        return self._MetricsWeights
+
+    @MetricsWeights.setter
+    def MetricsWeights(self, MetricsWeights):
+        self._MetricsWeights = MetricsWeights
+
+
+    def _deserialize(self, params):
+        self._DatasetIndex = params.get("DatasetIndex")
+        self._Weight = params.get("Weight")
+        if params.get("MetricsWeights") is not None:
+            self._MetricsWeights = []
+            for item in params.get("MetricsWeights"):
+                obj = WeightOfMetric()
+                obj._deserialize(item)
+                self._MetricsWeights.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class WhichModel(AbstractModel):
+    r"""使用WhichModel来指定是哪个任务评测的第几个模型（因为多个任务可能评了同一个模型，被当作不同模型对待——见需求单评论）https://tapd.woa.com/tapd_fe/20421924/story/detail/1020421924118674103
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: 指定选的这个模型是哪个任务评测的
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TaskId: str
+        :param _ModelIndex: 指定选的这个模型是这个任务评测的第几个模型
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ModelIndex: int
+        """
+        self._TaskId = None
+        self._ModelIndex = None
+
+    @property
+    def TaskId(self):
+        r"""指定选的这个模型是哪个任务评测的
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def ModelIndex(self):
+        r"""指定选的这个模型是这个任务评测的第几个模型
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._ModelIndex
+
+    @ModelIndex.setter
+    def ModelIndex(self, ModelIndex):
+        self._ModelIndex = ModelIndex
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._ModelIndex = params.get("ModelIndex")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

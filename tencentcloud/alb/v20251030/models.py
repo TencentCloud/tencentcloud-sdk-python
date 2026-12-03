@@ -521,6 +521,117 @@ false：扩展证书。
         
 
 
+class CorsConfig(AbstractModel):
+    r"""转发规则CORS跨域配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AllowOrigin: <p>允许的访问来源列表，支持*或单个或多个值，单个值需以http://或https://开头</p>
+        :type AllowOrigin: list of str
+        :param _AllowMethods: <p>允许的 HTTP 方法，取值：GET，POST，PUT，DELETE，HEAD，OPTIONS，PATCH。</p>
+        :type AllowMethods: list of str
+        :param _AllowHeaders: <p>允许跨域的Header列表，支持*或单个、多个值，单个值允许大小写字母、数字，不在首尾的下划线（_）和短划线（-），最大长度 32 个字符</p>
+        :type AllowHeaders: list of str
+        :param _ExposeHeaders: <p>允许暴露的 Header，支持*或单个或多个值，单个值允许大小写字母、数字，不在首尾的下划线（_）和短划线（-），最大长度32 个字符</p>
+        :type ExposeHeaders: list of str
+        :param _AllowCredentials: <p>否允许携带凭证信息。</p><p>枚举值：</p><ul><li>on： 是</li><li>off： 否</li></ul>
+        :type AllowCredentials: str
+        :param _MaxAge: <p>预检请求最大缓存时间</p><p>取值范围：[0, 2592000]</p><p>单位：秒</p>
+        :type MaxAge: int
+        """
+        self._AllowOrigin = None
+        self._AllowMethods = None
+        self._AllowHeaders = None
+        self._ExposeHeaders = None
+        self._AllowCredentials = None
+        self._MaxAge = None
+
+    @property
+    def AllowOrigin(self):
+        r"""<p>允许的访问来源列表，支持*或单个或多个值，单个值需以http://或https://开头</p>
+        :rtype: list of str
+        """
+        return self._AllowOrigin
+
+    @AllowOrigin.setter
+    def AllowOrigin(self, AllowOrigin):
+        self._AllowOrigin = AllowOrigin
+
+    @property
+    def AllowMethods(self):
+        r"""<p>允许的 HTTP 方法，取值：GET，POST，PUT，DELETE，HEAD，OPTIONS，PATCH。</p>
+        :rtype: list of str
+        """
+        return self._AllowMethods
+
+    @AllowMethods.setter
+    def AllowMethods(self, AllowMethods):
+        self._AllowMethods = AllowMethods
+
+    @property
+    def AllowHeaders(self):
+        r"""<p>允许跨域的Header列表，支持*或单个、多个值，单个值允许大小写字母、数字，不在首尾的下划线（_）和短划线（-），最大长度 32 个字符</p>
+        :rtype: list of str
+        """
+        return self._AllowHeaders
+
+    @AllowHeaders.setter
+    def AllowHeaders(self, AllowHeaders):
+        self._AllowHeaders = AllowHeaders
+
+    @property
+    def ExposeHeaders(self):
+        r"""<p>允许暴露的 Header，支持*或单个或多个值，单个值允许大小写字母、数字，不在首尾的下划线（_）和短划线（-），最大长度32 个字符</p>
+        :rtype: list of str
+        """
+        return self._ExposeHeaders
+
+    @ExposeHeaders.setter
+    def ExposeHeaders(self, ExposeHeaders):
+        self._ExposeHeaders = ExposeHeaders
+
+    @property
+    def AllowCredentials(self):
+        r"""<p>否允许携带凭证信息。</p><p>枚举值：</p><ul><li>on： 是</li><li>off： 否</li></ul>
+        :rtype: str
+        """
+        return self._AllowCredentials
+
+    @AllowCredentials.setter
+    def AllowCredentials(self, AllowCredentials):
+        self._AllowCredentials = AllowCredentials
+
+    @property
+    def MaxAge(self):
+        r"""<p>预检请求最大缓存时间</p><p>取值范围：[0, 2592000]</p><p>单位：秒</p>
+        :rtype: int
+        """
+        return self._MaxAge
+
+    @MaxAge.setter
+    def MaxAge(self, MaxAge):
+        self._MaxAge = MaxAge
+
+
+    def _deserialize(self, params):
+        self._AllowOrigin = params.get("AllowOrigin")
+        self._AllowMethods = params.get("AllowMethods")
+        self._AllowHeaders = params.get("AllowHeaders")
+        self._ExposeHeaders = params.get("ExposeHeaders")
+        self._AllowCredentials = params.get("AllowCredentials")
+        self._MaxAge = params.get("MaxAge")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class CreateHealthCheckTemplateRequest(AbstractModel):
     r"""CreateHealthCheckTemplate请求参数结构体
 
@@ -10251,29 +10362,24 @@ class RuleAction(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Order: 转发动作执行顺序，不能重复，按从小到大顺序执行。取值范围：1 ~ 50000。
+        :param _Order: <p>转发动作执行顺序，不能重复，按从小到大顺序执行。取值范围：1 ~ 50000。</p>
         :type Order: int
-        :param _Type: 转发动作类型。取值：
-TargetGroup：转发至目标组。
-Redirect：重定向。
-FixedResponse：返回固定内容。
-Rewrite：重写。
-InsertHeader：写入HTTP Header。
-RemoveHeader：删除HTTP Header。
-转发动作必选包含TargetGroup,Redirect,FixedResponse其中一个，并且执行顺序放在最后。
+        :param _Type: <p>转发动作类型。转发动作必选包含TargetGroup,Redirect,FixedResponse其中一个，并且执行顺序放在最后。</p><p>枚举值：</p><ul><li>TargetGroup： 转发至目标组</li><li>Redirect： 重定向</li><li>FixedResponse： 返回固定内容</li><li>Rewrite： 重写</li><li>InsertHeader： 写入HTTP Header</li><li>RemoveHeader： 删除HTTP Header</li><li>Cors： 跨域</li></ul>
         :type Type: str
-        :param _FixedResponseConfig: 固定响应内容配置。
+        :param _FixedResponseConfig: <p>固定响应内容配置。</p>
         :type FixedResponseConfig: :class:`tencentcloud.alb.v20251030.models.FixedResponseInfo`
-        :param _InsertHeaderConfig: 插入HTTP Header配置。
+        :param _InsertHeaderConfig: <p>插入HTTP Header配置。</p>
         :type InsertHeaderConfig: :class:`tencentcloud.alb.v20251030.models.InsertHTTPHeaderInfo`
-        :param _RedirectConfig: 重定向配置。除HttpCode外，其他配置不能都使用默认值。
+        :param _RedirectConfig: <p>重定向配置。除HttpCode外，其他配置不能都使用默认值。</p>
         :type RedirectConfig: :class:`tencentcloud.alb.v20251030.models.HTTPRedirectInfo`
-        :param _RemoveHeaderConfig: 删除HTTP Header配置。
+        :param _RemoveHeaderConfig: <p>删除HTTP Header配置。</p>
         :type RemoveHeaderConfig: :class:`tencentcloud.alb.v20251030.models.RemoveHTTPHeaderInfo`
-        :param _RewriteConfig: 重写配置。
+        :param _RewriteConfig: <p>重写配置。</p>
         :type RewriteConfig: :class:`tencentcloud.alb.v20251030.models.HTTPRewriteInfo`
-        :param _TargetGroupConfig: 转发目标组配置。
+        :param _TargetGroupConfig: <p>转发目标组配置。</p>
         :type TargetGroupConfig: :class:`tencentcloud.alb.v20251030.models.TargetGroupConfig`
+        :param _CorsConfig: <p>CORS跨域配置</p>
+        :type CorsConfig: :class:`tencentcloud.alb.v20251030.models.CorsConfig`
         """
         self._Order = None
         self._Type = None
@@ -10283,10 +10389,11 @@ RemoveHeader：删除HTTP Header。
         self._RemoveHeaderConfig = None
         self._RewriteConfig = None
         self._TargetGroupConfig = None
+        self._CorsConfig = None
 
     @property
     def Order(self):
-        r"""转发动作执行顺序，不能重复，按从小到大顺序执行。取值范围：1 ~ 50000。
+        r"""<p>转发动作执行顺序，不能重复，按从小到大顺序执行。取值范围：1 ~ 50000。</p>
         :rtype: int
         """
         return self._Order
@@ -10297,14 +10404,7 @@ RemoveHeader：删除HTTP Header。
 
     @property
     def Type(self):
-        r"""转发动作类型。取值：
-TargetGroup：转发至目标组。
-Redirect：重定向。
-FixedResponse：返回固定内容。
-Rewrite：重写。
-InsertHeader：写入HTTP Header。
-RemoveHeader：删除HTTP Header。
-转发动作必选包含TargetGroup,Redirect,FixedResponse其中一个，并且执行顺序放在最后。
+        r"""<p>转发动作类型。转发动作必选包含TargetGroup,Redirect,FixedResponse其中一个，并且执行顺序放在最后。</p><p>枚举值：</p><ul><li>TargetGroup： 转发至目标组</li><li>Redirect： 重定向</li><li>FixedResponse： 返回固定内容</li><li>Rewrite： 重写</li><li>InsertHeader： 写入HTTP Header</li><li>RemoveHeader： 删除HTTP Header</li><li>Cors： 跨域</li></ul>
         :rtype: str
         """
         return self._Type
@@ -10315,7 +10415,7 @@ RemoveHeader：删除HTTP Header。
 
     @property
     def FixedResponseConfig(self):
-        r"""固定响应内容配置。
+        r"""<p>固定响应内容配置。</p>
         :rtype: :class:`tencentcloud.alb.v20251030.models.FixedResponseInfo`
         """
         return self._FixedResponseConfig
@@ -10326,7 +10426,7 @@ RemoveHeader：删除HTTP Header。
 
     @property
     def InsertHeaderConfig(self):
-        r"""插入HTTP Header配置。
+        r"""<p>插入HTTP Header配置。</p>
         :rtype: :class:`tencentcloud.alb.v20251030.models.InsertHTTPHeaderInfo`
         """
         return self._InsertHeaderConfig
@@ -10337,7 +10437,7 @@ RemoveHeader：删除HTTP Header。
 
     @property
     def RedirectConfig(self):
-        r"""重定向配置。除HttpCode外，其他配置不能都使用默认值。
+        r"""<p>重定向配置。除HttpCode外，其他配置不能都使用默认值。</p>
         :rtype: :class:`tencentcloud.alb.v20251030.models.HTTPRedirectInfo`
         """
         return self._RedirectConfig
@@ -10348,7 +10448,7 @@ RemoveHeader：删除HTTP Header。
 
     @property
     def RemoveHeaderConfig(self):
-        r"""删除HTTP Header配置。
+        r"""<p>删除HTTP Header配置。</p>
         :rtype: :class:`tencentcloud.alb.v20251030.models.RemoveHTTPHeaderInfo`
         """
         return self._RemoveHeaderConfig
@@ -10359,7 +10459,7 @@ RemoveHeader：删除HTTP Header。
 
     @property
     def RewriteConfig(self):
-        r"""重写配置。
+        r"""<p>重写配置。</p>
         :rtype: :class:`tencentcloud.alb.v20251030.models.HTTPRewriteInfo`
         """
         return self._RewriteConfig
@@ -10370,7 +10470,7 @@ RemoveHeader：删除HTTP Header。
 
     @property
     def TargetGroupConfig(self):
-        r"""转发目标组配置。
+        r"""<p>转发目标组配置。</p>
         :rtype: :class:`tencentcloud.alb.v20251030.models.TargetGroupConfig`
         """
         return self._TargetGroupConfig
@@ -10378,6 +10478,17 @@ RemoveHeader：删除HTTP Header。
     @TargetGroupConfig.setter
     def TargetGroupConfig(self, TargetGroupConfig):
         self._TargetGroupConfig = TargetGroupConfig
+
+    @property
+    def CorsConfig(self):
+        r"""<p>CORS跨域配置</p>
+        :rtype: :class:`tencentcloud.alb.v20251030.models.CorsConfig`
+        """
+        return self._CorsConfig
+
+    @CorsConfig.setter
+    def CorsConfig(self, CorsConfig):
+        self._CorsConfig = CorsConfig
 
 
     def _deserialize(self, params):
@@ -10401,6 +10512,9 @@ RemoveHeader：删除HTTP Header。
         if params.get("TargetGroupConfig") is not None:
             self._TargetGroupConfig = TargetGroupConfig()
             self._TargetGroupConfig._deserialize(params.get("TargetGroupConfig"))
+        if params.get("CorsConfig") is not None:
+            self._CorsConfig = CorsConfig()
+            self._CorsConfig._deserialize(params.get("CorsConfig"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

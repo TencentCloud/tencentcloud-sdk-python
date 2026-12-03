@@ -6418,6 +6418,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeCWPSummary(self, request):
+        r"""主机数据概览
+
+        :param request: Request instance for DescribeCWPSummary.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCWPSummaryRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCWPSummaryResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCWPSummary", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCWPSummaryResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeCWPTaskDuration(self, request):
         r"""获取任务下发时长
 

@@ -44839,11 +44839,11 @@ class ModifyClusterParamRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ClusterId: 集群ID
+        :param _ClusterId: <p>集群ID</p>
         :type ClusterId: str
-        :param _ParamList: 要修改的参数列表。每一个元素是ParamName、CurrentValue和OldValue的组合。ParamName是参数名称，CurrentValue是当前值，OldValue是之前值且不做校验
+        :param _ParamList: <p>要修改的参数列表。每一个元素是ParamName、CurrentValue和OldValue的组合。ParamName是参数名称，CurrentValue是当前值，OldValue是之前值且不做校验</p>
         :type ParamList: list of ParamItem
-        :param _IsInMaintainPeriod: 维护期间执行-yes,立即执行-no
+        :param _IsInMaintainPeriod: <p>维护期间执行-yes,立即执行-no</p>
         :type IsInMaintainPeriod: str
         """
         self._ClusterId = None
@@ -44852,7 +44852,7 @@ class ModifyClusterParamRequest(AbstractModel):
 
     @property
     def ClusterId(self):
-        r"""集群ID
+        r"""<p>集群ID</p>
         :rtype: str
         """
         return self._ClusterId
@@ -44863,7 +44863,7 @@ class ModifyClusterParamRequest(AbstractModel):
 
     @property
     def ParamList(self):
-        r"""要修改的参数列表。每一个元素是ParamName、CurrentValue和OldValue的组合。ParamName是参数名称，CurrentValue是当前值，OldValue是之前值且不做校验
+        r"""<p>要修改的参数列表。每一个元素是ParamName、CurrentValue和OldValue的组合。ParamName是参数名称，CurrentValue是当前值，OldValue是之前值且不做校验</p>
         :rtype: list of ParamItem
         """
         return self._ParamList
@@ -44874,7 +44874,7 @@ class ModifyClusterParamRequest(AbstractModel):
 
     @property
     def IsInMaintainPeriod(self):
-        r"""维护期间执行-yes,立即执行-no
+        r"""<p>维护期间执行-yes,立即执行-no</p>
         :rtype: str
         """
         return self._IsInMaintainPeriod
@@ -44910,17 +44910,20 @@ class ModifyClusterParamResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _AsyncRequestId: 异步请求Id，用于查询结果
+        :param _AsyncRequestId: <p>异步请求Id，用于查询结果</p>
         :type AsyncRequestId: str
+        :param _TaskId: <p>任务ID</p>
+        :type TaskId: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
         self._AsyncRequestId = None
+        self._TaskId = None
         self._RequestId = None
 
     @property
     def AsyncRequestId(self):
-        r"""异步请求Id，用于查询结果
+        r"""<p>异步请求Id，用于查询结果</p>
         :rtype: str
         """
         return self._AsyncRequestId
@@ -44928,6 +44931,17 @@ class ModifyClusterParamResponse(AbstractModel):
     @AsyncRequestId.setter
     def AsyncRequestId(self, AsyncRequestId):
         self._AsyncRequestId = AsyncRequestId
+
+    @property
+    def TaskId(self):
+        r"""<p>任务ID</p>
+        :rtype: int
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
 
     @property
     def RequestId(self):
@@ -44943,6 +44957,7 @@ class ModifyClusterParamResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._AsyncRequestId = params.get("AsyncRequestId")
+        self._TaskId = params.get("TaskId")
         self._RequestId = params.get("RequestId")
 
 
@@ -46206,15 +46221,15 @@ class ModifyInstanceParamRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ClusterId: 集群ID
+        :param _ClusterId: <p>集群ID</p>
         :type ClusterId: str
-        :param _InstanceIds: 实例ID
+        :param _InstanceIds: <p>实例ID</p>
         :type InstanceIds: list of str
-        :param _ClusterParamList: 集群参数列表，例如 [{           "CurrentValue":"2",        "ParamName":"auto_increment_increment"}]
+        :param _ClusterParamList: <p>集群参数列表，例如 [{           &quot;CurrentValue&quot;:&quot;2&quot;,        &quot;ParamName&quot;:&quot;auto_increment_increment&quot;}]</p>
         :type ClusterParamList: list of ModifyParamItem
-        :param _InstanceParamList: 实例参数列表，例如[{           "CurrentValue":"2",        "ParamName":"innodb_stats_transient_sample_pages"}]
+        :param _InstanceParamList: <p>实例参数列表，例如[{           &quot;CurrentValue&quot;:&quot;2&quot;,        &quot;ParamName&quot;:&quot;innodb_stats_transient_sample_pages&quot;}]</p>
         :type InstanceParamList: list of ModifyParamItem
-        :param _IsInMaintainPeriod: yes：在运维时间窗内修改，no：立即执行（默认值）
+        :param _IsInMaintainPeriod: <p>yes：在运维时间窗内修改，no：立即执行（默认值）</p>
         :type IsInMaintainPeriod: str
         """
         self._ClusterId = None
@@ -46225,7 +46240,7 @@ class ModifyInstanceParamRequest(AbstractModel):
 
     @property
     def ClusterId(self):
-        r"""集群ID
+        r"""<p>集群ID</p>
         :rtype: str
         """
         return self._ClusterId
@@ -46236,7 +46251,7 @@ class ModifyInstanceParamRequest(AbstractModel):
 
     @property
     def InstanceIds(self):
-        r"""实例ID
+        r"""<p>实例ID</p>
         :rtype: list of str
         """
         return self._InstanceIds
@@ -46247,7 +46262,7 @@ class ModifyInstanceParamRequest(AbstractModel):
 
     @property
     def ClusterParamList(self):
-        r"""集群参数列表，例如 [{           "CurrentValue":"2",        "ParamName":"auto_increment_increment"}]
+        r"""<p>集群参数列表，例如 [{           &quot;CurrentValue&quot;:&quot;2&quot;,        &quot;ParamName&quot;:&quot;auto_increment_increment&quot;}]</p>
         :rtype: list of ModifyParamItem
         """
         return self._ClusterParamList
@@ -46258,7 +46273,7 @@ class ModifyInstanceParamRequest(AbstractModel):
 
     @property
     def InstanceParamList(self):
-        r"""实例参数列表，例如[{           "CurrentValue":"2",        "ParamName":"innodb_stats_transient_sample_pages"}]
+        r"""<p>实例参数列表，例如[{           &quot;CurrentValue&quot;:&quot;2&quot;,        &quot;ParamName&quot;:&quot;innodb_stats_transient_sample_pages&quot;}]</p>
         :rtype: list of ModifyParamItem
         """
         return self._InstanceParamList
@@ -46269,7 +46284,7 @@ class ModifyInstanceParamRequest(AbstractModel):
 
     @property
     def IsInMaintainPeriod(self):
-        r"""yes：在运维时间窗内修改，no：立即执行（默认值）
+        r"""<p>yes：在运维时间窗内修改，no：立即执行（默认值）</p>
         :rtype: str
         """
         return self._IsInMaintainPeriod
@@ -46312,17 +46327,31 @@ class ModifyInstanceParamResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FlowId: 任务ID
+        :param _TaskId: <p>任务ID</p>
+        :type TaskId: int
+        :param _FlowId: <p>异步任务流ID</p>
         :type FlowId: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
+        self._TaskId = None
         self._FlowId = None
         self._RequestId = None
 
     @property
+    def TaskId(self):
+        r"""<p>任务ID</p>
+        :rtype: int
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
     def FlowId(self):
-        r"""任务ID
+        r"""<p>异步任务流ID</p>
         :rtype: int
         """
         return self._FlowId
@@ -46344,6 +46373,7 @@ class ModifyInstanceParamResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
         self._FlowId = params.get("FlowId")
         self._RequestId = params.get("RequestId")
 
@@ -57091,25 +57121,23 @@ class RollBackClusterRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ClusterId: 集群ID
+        :param _ClusterId: <p>集群ID</p>
         :type ClusterId: str
-        :param _RollbackStrategy: 回档策略 timeRollback-按时间点回档 snapRollback-按备份文件回档
+        :param _RollbackStrategy: <p>回档策略 timeRollback-按时间点回档 snapRollback-按备份文件回档</p>
         :type RollbackStrategy: str
-        :param _RollbackId: 备份文件ID。
-回档策略为按备份文件回档时必填。
+        :param _RollbackId: <p>备份文件ID。<br>回档策略为按备份文件回档时必填。</p>
         :type RollbackId: int
-        :param _ExpectTime: 期望回档时间。
-回档策略为timeRollback按时间点回档时必填。
+        :param _ExpectTime: <p>期望回档时间。<br>回档策略为timeRollback按时间点回档时必填。</p>
         :type ExpectTime: str
-        :param _ExpectTimeThresh: 期望阈值（已废弃）
+        :param _ExpectTimeThresh: <p>期望阈值（已废弃）</p>
         :type ExpectTimeThresh: int
-        :param _RollbackDatabases: 回档数据库列表
+        :param _RollbackDatabases: <p>回档数据库列表</p>
         :type RollbackDatabases: list of RollbackDatabase
-        :param _RollbackTables: 回档数据库表列表
+        :param _RollbackTables: <p>回档数据库表列表</p>
         :type RollbackTables: list of RollbackTable
-        :param _RollbackMode: 按时间点回档模式，full: 普通; db: 快速; table: 极速  （默认是普通）
+        :param _RollbackMode: <p>按时间点回档模式，full: 普通; db: 快速; table: 极速  （默认是普通）</p>
         :type RollbackMode: str
-        :param _VaultId: 保险箱id
+        :param _VaultId: <p>保险箱id</p>
         :type VaultId: str
         """
         self._ClusterId = None
@@ -57124,7 +57152,7 @@ class RollBackClusterRequest(AbstractModel):
 
     @property
     def ClusterId(self):
-        r"""集群ID
+        r"""<p>集群ID</p>
         :rtype: str
         """
         return self._ClusterId
@@ -57135,7 +57163,7 @@ class RollBackClusterRequest(AbstractModel):
 
     @property
     def RollbackStrategy(self):
-        r"""回档策略 timeRollback-按时间点回档 snapRollback-按备份文件回档
+        r"""<p>回档策略 timeRollback-按时间点回档 snapRollback-按备份文件回档</p>
         :rtype: str
         """
         return self._RollbackStrategy
@@ -57146,8 +57174,7 @@ class RollBackClusterRequest(AbstractModel):
 
     @property
     def RollbackId(self):
-        r"""备份文件ID。
-回档策略为按备份文件回档时必填。
+        r"""<p>备份文件ID。<br>回档策略为按备份文件回档时必填。</p>
         :rtype: int
         """
         return self._RollbackId
@@ -57158,8 +57185,7 @@ class RollBackClusterRequest(AbstractModel):
 
     @property
     def ExpectTime(self):
-        r"""期望回档时间。
-回档策略为timeRollback按时间点回档时必填。
+        r"""<p>期望回档时间。<br>回档策略为timeRollback按时间点回档时必填。</p>
         :rtype: str
         """
         return self._ExpectTime
@@ -57170,7 +57196,7 @@ class RollBackClusterRequest(AbstractModel):
 
     @property
     def ExpectTimeThresh(self):
-        r"""期望阈值（已废弃）
+        r"""<p>期望阈值（已废弃）</p>
         :rtype: int
         """
         return self._ExpectTimeThresh
@@ -57181,7 +57207,7 @@ class RollBackClusterRequest(AbstractModel):
 
     @property
     def RollbackDatabases(self):
-        r"""回档数据库列表
+        r"""<p>回档数据库列表</p>
         :rtype: list of RollbackDatabase
         """
         return self._RollbackDatabases
@@ -57192,7 +57218,7 @@ class RollBackClusterRequest(AbstractModel):
 
     @property
     def RollbackTables(self):
-        r"""回档数据库表列表
+        r"""<p>回档数据库表列表</p>
         :rtype: list of RollbackTable
         """
         return self._RollbackTables
@@ -57203,7 +57229,7 @@ class RollBackClusterRequest(AbstractModel):
 
     @property
     def RollbackMode(self):
-        r"""按时间点回档模式，full: 普通; db: 快速; table: 极速  （默认是普通）
+        r"""<p>按时间点回档模式，full: 普通; db: 快速; table: 极速  （默认是普通）</p>
         :rtype: str
         """
         return self._RollbackMode
@@ -57214,7 +57240,7 @@ class RollBackClusterRequest(AbstractModel):
 
     @property
     def VaultId(self):
-        r"""保险箱id
+        r"""<p>保险箱id</p>
         :rtype: str
         """
         return self._VaultId
@@ -57261,17 +57287,31 @@ class RollBackClusterResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FlowId: 任务流ID
+        :param _TaskId: <p>任务ID</p>
+        :type TaskId: int
+        :param _FlowId: <p>异步任务流ID</p>
         :type FlowId: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
+        self._TaskId = None
         self._FlowId = None
         self._RequestId = None
 
     @property
+    def TaskId(self):
+        r"""<p>任务ID</p>
+        :rtype: int
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
     def FlowId(self):
-        r"""任务流ID
+        r"""<p>异步任务流ID</p>
         :rtype: int
         """
         return self._FlowId
@@ -57293,6 +57333,7 @@ class RollBackClusterResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
         self._FlowId = params.get("FlowId")
         self._RequestId = params.get("RequestId")
 

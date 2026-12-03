@@ -46,6 +46,42 @@ class TioneClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CreateAggregatedMetricConfig(
+            self,
+            request: models.CreateAggregatedMetricConfigRequest,
+            opts: Dict = None,
+    ) -> models.CreateAggregatedMetricConfigResponse:
+        """
+        创建聚合指标配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateAggregatedMetricConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateAggregatedMetricConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateBaseline(
+            self,
+            request: models.CreateBaselineRequest,
+            opts: Dict = None,
+    ) -> models.CreateBaselineResponse:
+        """
+        创建基线标准
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateBaseline"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateBaselineResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreateDataSource(
             self,
             request: models.CreateDataSourceRequest,
@@ -77,6 +113,116 @@ class TioneClient(AbstractClient):
         kwargs["action"] = "CreateDataset"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.CreateDatasetResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateEvaluationCustomSpec(
+            self,
+            request: models.CreateEvaluationCustomSpecRequest,
+            opts: Dict = None,
+    ) -> models.CreateEvaluationCustomSpecResponse:
+        """
+        创建评测任务配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateEvaluationCustomSpec"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateEvaluationCustomSpecResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateEvaluationDatasetMetrics(
+            self,
+            request: models.CreateEvaluationDatasetMetricsRequest,
+            opts: Dict = None,
+    ) -> models.CreateEvaluationDatasetMetricsResponse:
+        """
+        创建评测的数据集指标配置
+        备注：因为数据集可能含有15个指标，每个指标可能含有10个步骤，每个步骤可能最长可配置400000字符的脚本/打分模板。
+        因此需要单独创建每个数据集的配置，否则一个请求体可能装不下
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateEvaluationDatasetMetrics"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateEvaluationDatasetMetricsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateEvaluationJudgeTemplate(
+            self,
+            request: models.CreateEvaluationJudgeTemplateRequest,
+            opts: Dict = None,
+    ) -> models.CreateEvaluationJudgeTemplateResponse:
+        """
+        创建评测打分模板
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateEvaluationJudgeTemplate"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateEvaluationJudgeTemplateResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateEvaluationModelInfo(
+            self,
+            request: models.CreateEvaluationModelInfoRequest,
+            opts: Dict = None,
+    ) -> models.CreateEvaluationModelInfoResponse:
+        """
+        创建一个供应商及其下至少一个模型配置，返回供应商 ID 和模型 ID 列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateEvaluationModelInfo"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateEvaluationModelInfoResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateEvaluationSet(
+            self,
+            request: models.CreateEvaluationSetRequest,
+            opts: Dict = None,
+    ) -> models.CreateEvaluationSetResponse:
+        """
+        创建评测项
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateEvaluationSet"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateEvaluationSetResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateEvaluationTemplate(
+            self,
+            request: models.CreateEvaluationTemplateRequest,
+            opts: Dict = None,
+    ) -> models.CreateEvaluationTemplateResponse:
+        """
+        创建评测模板
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateEvaluationTemplate"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateEvaluationTemplateResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -190,6 +336,60 @@ class TioneClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CreateObjectiveEvaluation(
+            self,
+            request: models.CreateObjectiveEvaluationRequest,
+            opts: Dict = None,
+    ) -> models.CreateObjectiveEvaluationResponse:
+        """
+        创建客观评测接口
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateObjectiveEvaluation"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateObjectiveEvaluationResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateObjectiveEvaluationDraft(
+            self,
+            request: models.CreateObjectiveEvaluationDraftRequest,
+            opts: Dict = None,
+    ) -> models.CreateObjectiveEvaluationDraftResponse:
+        """
+        创建客观评测草稿
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateObjectiveEvaluationDraft"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateObjectiveEvaluationDraftResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreatePerformanceEvaluation(
+            self,
+            request: models.CreatePerformanceEvaluationRequest,
+            opts: Dict = None,
+    ) -> models.CreatePerformanceEvaluationResponse:
+        """
+        创建性能评测接口
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreatePerformanceEvaluation"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreatePerformanceEvaluationResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreatePresignedNotebookUrl(
             self,
             request: models.CreatePresignedNotebookUrlRequest,
@@ -221,6 +421,24 @@ class TioneClient(AbstractClient):
         kwargs["action"] = "CreateRole"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.CreateRoleResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateSubjectiveEvaluation(
+            self,
+            request: models.CreateSubjectiveEvaluationRequest,
+            opts: Dict = None,
+    ) -> models.CreateSubjectiveEvaluationResponse:
+        """
+        创建主观评测接口
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateSubjectiveEvaluation"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateSubjectiveEvaluationResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -262,6 +480,42 @@ class TioneClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeleteAggregatedMetricConfig(
+            self,
+            request: models.DeleteAggregatedMetricConfigRequest,
+            opts: Dict = None,
+    ) -> models.DeleteAggregatedMetricConfigResponse:
+        """
+        删除聚合指标配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteAggregatedMetricConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteAggregatedMetricConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteBaseline(
+            self,
+            request: models.DeleteBaselineRequest,
+            opts: Dict = None,
+    ) -> models.DeleteBaselineResponse:
+        """
+        删除基线标准
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteBaseline"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteBaselineResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DeleteDataSource(
             self,
             request: models.DeleteDataSourceRequest,
@@ -293,6 +547,96 @@ class TioneClient(AbstractClient):
         kwargs["action"] = "DeleteDataset"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DeleteDatasetResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteEvaluationCustomSpec(
+            self,
+            request: models.DeleteEvaluationCustomSpecRequest,
+            opts: Dict = None,
+    ) -> models.DeleteEvaluationCustomSpecResponse:
+        """
+        删除评测任务配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteEvaluationCustomSpec"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteEvaluationCustomSpecResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteEvaluationJudgeTemplate(
+            self,
+            request: models.DeleteEvaluationJudgeTemplateRequest,
+            opts: Dict = None,
+    ) -> models.DeleteEvaluationJudgeTemplateResponse:
+        """
+        删除评测打分模板
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteEvaluationJudgeTemplate"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteEvaluationJudgeTemplateResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteEvaluationModelInfo(
+            self,
+            request: models.DeleteEvaluationModelInfoRequest,
+            opts: Dict = None,
+    ) -> models.DeleteEvaluationModelInfoResponse:
+        """
+        按供应商删除待评测模型服务配置，并同步删除其下所属模型
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteEvaluationModelInfo"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteEvaluationModelInfoResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteEvaluationSet(
+            self,
+            request: models.DeleteEvaluationSetRequest,
+            opts: Dict = None,
+    ) -> models.DeleteEvaluationSetResponse:
+        """
+        删除评测项
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteEvaluationSet"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteEvaluationSetResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteEvaluationTemplate(
+            self,
+            request: models.DeleteEvaluationTemplateRequest,
+            opts: Dict = None,
+    ) -> models.DeleteEvaluationTemplateResponse:
+        """
+        删除评测模板
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteEvaluationTemplate"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteEvaluationTemplateResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -406,6 +750,42 @@ class TioneClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeleteObjectiveEvaluation(
+            self,
+            request: models.DeleteObjectiveEvaluationRequest,
+            opts: Dict = None,
+    ) -> models.DeleteObjectiveEvaluationResponse:
+        """
+        删除客观评测接口
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteObjectiveEvaluation"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteObjectiveEvaluationResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeletePerformanceEvaluation(
+            self,
+            request: models.DeletePerformanceEvaluationRequest,
+            opts: Dict = None,
+    ) -> models.DeletePerformanceEvaluationResponse:
+        """
+        删除性能评测接口
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeletePerformanceEvaluation"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeletePerformanceEvaluationResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DeleteRole(
             self,
             request: models.DeleteRoleRequest,
@@ -419,6 +799,24 @@ class TioneClient(AbstractClient):
         kwargs["action"] = "DeleteRole"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DeleteRoleResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteSubjectiveEvaluation(
+            self,
+            request: models.DeleteSubjectiveEvaluationRequest,
+            opts: Dict = None,
+    ) -> models.DeleteSubjectiveEvaluationResponse:
+        """
+        删除主观评测接口
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteSubjectiveEvaluation"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteSubjectiveEvaluationResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -478,6 +876,42 @@ class TioneClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeleteUploadedAggregatedMetricsFile(
+            self,
+            request: models.DeleteUploadedAggregatedMetricsFileRequest,
+            opts: Dict = None,
+    ) -> models.DeleteUploadedAggregatedMetricsFileResponse:
+        """
+        删除已上传的聚合指标配置文件
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteUploadedAggregatedMetricsFile"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteUploadedAggregatedMetricsFileResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteUploadedDatasetMetricsFile(
+            self,
+            request: models.DeleteUploadedDatasetMetricsFileRequest,
+            opts: Dict = None,
+    ) -> models.DeleteUploadedDatasetMetricsFileResponse:
+        """
+        删除已上传的指标配置文件
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteUploadedDatasetMetricsFile"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteUploadedDatasetMetricsFileResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeAccessRules(
             self,
             request: models.DescribeAccessRulesRequest,
@@ -496,6 +930,60 @@ class TioneClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeAggregatedMetricConfigs(
+            self,
+            request: models.DescribeAggregatedMetricConfigsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAggregatedMetricConfigsResponse:
+        """
+        获取聚合指标配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAggregatedMetricConfigs"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAggregatedMetricConfigsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeAggregatedMetricsFilesCredential(
+            self,
+            request: models.DescribeAggregatedMetricsFilesCredentialRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAggregatedMetricsFilesCredentialResponse:
+        """
+        获取聚合指标配置文件上传密钥
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAggregatedMetricsFilesCredential"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAggregatedMetricsFilesCredentialResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeAggregatedMetricsOutputFile(
+            self,
+            request: models.DescribeAggregatedMetricsOutputFileRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAggregatedMetricsOutputFileResponse:
+        """
+        获取聚合指标对比结果
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAggregatedMetricsOutputFile"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAggregatedMetricsOutputFileResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeAnnotatedTaskList(
             self,
             request: models.DescribeAnnotatedTaskListRequest,
@@ -509,6 +997,60 @@ class TioneClient(AbstractClient):
         kwargs["action"] = "DescribeAnnotatedTaskList"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeAnnotatedTaskListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeBaselineComparisonData(
+            self,
+            request: models.DescribeBaselineComparisonDataRequest,
+            opts: Dict = None,
+    ) -> models.DescribeBaselineComparisonDataResponse:
+        """
+        按已选基线查询可对比的评测项、指标选项和基线指标值；任一基线不存在、无权限或类别为 CAPABILITY 时整体失败，不返回部分结果
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeBaselineComparisonData"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeBaselineComparisonDataResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeBaselineComparisonOverview(
+            self,
+            request: models.DescribeBaselineComparisonOverviewRequest,
+            opts: Dict = None,
+    ) -> models.DescribeBaselineComparisonOverviewResponse:
+        """
+        查询基线标准模型能力对比的入口概览；不分页，统计和模型摘要覆盖调用方有读取权限的全部可对比基线，只统计类别为 QUALITY 或 EFFICIENCY 的基线
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeBaselineComparisonOverview"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeBaselineComparisonOverviewResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeBaselineList(
+            self,
+            request: models.DescribeBaselineListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeBaselineListResponse:
+        """
+        获取基线标准列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeBaselineList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeBaselineListResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -640,6 +1182,114 @@ class TioneClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeComparisonResults(
+            self,
+            request: models.DescribeComparisonResultsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeComparisonResultsResponse:
+        """
+        对比大模型评测
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeComparisonResults"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeComparisonResultsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeComparisonsOutputs(
+            self,
+            request: models.DescribeComparisonsOutputsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeComparisonsOutputsResponse:
+        """
+        下载对比结果
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeComparisonsOutputs"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeComparisonsOutputsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCrossAccountLogHistogram(
+            self,
+            request: models.DescribeCrossAccountLogHistogramRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCrossAccountLogHistogramResponse:
+        """
+        获取跨账号日志数量直方图
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCrossAccountLogHistogram"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCrossAccountLogHistogramResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCrossAccountLogs(
+            self,
+            request: models.DescribeCrossAccountLogsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCrossAccountLogsResponse:
+        """
+        跨账号检索分析日志
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCrossAccountLogs"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCrossAccountLogsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCrossAccountLogsets(
+            self,
+            request: models.DescribeCrossAccountLogsetsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCrossAccountLogsetsResponse:
+        """
+        获取跨账号日志集列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCrossAccountLogsets"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCrossAccountLogsetsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCrossAccountTopics(
+            self,
+            request: models.DescribeCrossAccountTopicsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCrossAccountTopicsResponse:
+        """
+        获取跨账号日志主题列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCrossAccountTopics"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCrossAccountTopicsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeDataSource(
             self,
             request: models.DescribeDataSourceRequest,
@@ -676,6 +1326,24 @@ class TioneClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeDatasetMetricsFilesCredential(
+            self,
+            request: models.DescribeDatasetMetricsFilesCredentialRequest,
+            opts: Dict = None,
+    ) -> models.DescribeDatasetMetricsFilesCredentialResponse:
+        """
+        获取上传指标配置COS临时目录凭证
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeDatasetMetricsFilesCredential"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeDatasetMetricsFilesCredentialResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeDatasets(
             self,
             request: models.DescribeDatasetsRequest,
@@ -689,6 +1357,330 @@ class TioneClient(AbstractClient):
         kwargs["action"] = "DescribeDatasets"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeDatasetsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeEvaluationBuiltInDatasets(
+            self,
+            request: models.DescribeEvaluationBuiltInDatasetsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeEvaluationBuiltInDatasetsResponse:
+        """
+        获取内置评测集
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeEvaluationBuiltInDatasets"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeEvaluationBuiltInDatasetsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeEvaluationComparisonContext(
+            self,
+            request: models.DescribeEvaluationComparisonContextRequest,
+            opts: Dict = None,
+    ) -> models.DescribeEvaluationComparisonContextResponse:
+        """
+        按已选模型返回模板清单、对比分组的执行记录候选与评测项指标选项；Models 与 ModelTemplateSelections 必须且只能填写一个
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeEvaluationComparisonContext"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeEvaluationComparisonContextResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeEvaluationComparisonModelList(
+            self,
+            request: models.DescribeEvaluationComparisonModelListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeEvaluationComparisonModelListResponse:
+        """
+        按模型身份聚合评测模板任务，返回可参与任务报告对比的模型列表；筛选在服务端聚合与分页之前生效
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeEvaluationComparisonModelList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeEvaluationComparisonModelListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeEvaluationComparisonResults(
+            self,
+            request: models.DescribeEvaluationComparisonResultsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeEvaluationComparisonResultsResponse:
+        """
+        按执行记录、模型下标和评测项指标范围查询对比取值；任一执行记录不存在、无权限或模型下标越界时整体失败，不返回部分结果
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeEvaluationComparisonResults"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeEvaluationComparisonResultsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeEvaluationCustomSpecList(
+            self,
+            request: models.DescribeEvaluationCustomSpecListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeEvaluationCustomSpecListResponse:
+        """
+        获取评测任务配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeEvaluationCustomSpecList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeEvaluationCustomSpecListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeEvaluationDatasetMetrics(
+            self,
+            request: models.DescribeEvaluationDatasetMetricsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeEvaluationDatasetMetricsResponse:
+        """
+        获取指标配置详情（根据指标配置ID）
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeEvaluationDatasetMetrics"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeEvaluationDatasetMetricsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeEvaluationJudgeAdjustmentAsyncResponse(
+            self,
+            request: models.DescribeEvaluationJudgeAdjustmentAsyncResponseRequest,
+            opts: Dict = None,
+    ) -> models.DescribeEvaluationJudgeAdjustmentAsyncResponseResponse:
+        """
+        获取指标调试待评测服务响应：获取异步结果
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeEvaluationJudgeAdjustmentAsyncResponse"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeEvaluationJudgeAdjustmentAsyncResponseResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeEvaluationJudgeAdjustmentAsyncScore(
+            self,
+            request: models.DescribeEvaluationJudgeAdjustmentAsyncScoreRequest,
+            opts: Dict = None,
+    ) -> models.DescribeEvaluationJudgeAdjustmentAsyncScoreResponse:
+        """
+        获取指标调试的异步打分：获取异步结果
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeEvaluationJudgeAdjustmentAsyncScore"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeEvaluationJudgeAdjustmentAsyncScoreResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeEvaluationJudgeAdjustmentResponse(
+            self,
+            request: models.DescribeEvaluationJudgeAdjustmentResponseRequest,
+            opts: Dict = None,
+    ) -> models.DescribeEvaluationJudgeAdjustmentResponseResponse:
+        """
+        获取指标调试待评测服务响应：创建异步请求
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeEvaluationJudgeAdjustmentResponse"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeEvaluationJudgeAdjustmentResponseResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeEvaluationJudgeAdjustmentScore(
+            self,
+            request: models.DescribeEvaluationJudgeAdjustmentScoreRequest,
+            opts: Dict = None,
+    ) -> models.DescribeEvaluationJudgeAdjustmentScoreResponse:
+        """
+        获取指标调试的异步打分：创建异步请求
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeEvaluationJudgeAdjustmentScore"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeEvaluationJudgeAdjustmentScoreResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeEvaluationJudgeTemplateContent(
+            self,
+            request: models.DescribeEvaluationJudgeTemplateContentRequest,
+            opts: Dict = None,
+    ) -> models.DescribeEvaluationJudgeTemplateContentResponse:
+        """
+        获取评测打分模板内容
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeEvaluationJudgeTemplateContent"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeEvaluationJudgeTemplateContentResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeEvaluationJudgeTemplateList(
+            self,
+            request: models.DescribeEvaluationJudgeTemplateListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeEvaluationJudgeTemplateListResponse:
+        """
+        获取评测打分模板名称列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeEvaluationJudgeTemplateList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeEvaluationJudgeTemplateListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeEvaluationModelInfoList(
+            self,
+            request: models.DescribeEvaluationModelInfoListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeEvaluationModelInfoListResponse:
+        """
+        按 BY_SUPPLIER 或 BY_MODEL 查询待评测模型服务配置；响应不返回鉴权值
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeEvaluationModelInfoList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeEvaluationModelInfoListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeEvaluationPathName(
+            self,
+            request: models.DescribeEvaluationPathNameRequest,
+            opts: Dict = None,
+    ) -> models.DescribeEvaluationPathNameResponse:
+        """
+        查询评测路径名称
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeEvaluationPathName"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeEvaluationPathNameResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeEvaluationSetList(
+            self,
+            request: models.DescribeEvaluationSetListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeEvaluationSetListResponse:
+        """
+        获取评测项
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeEvaluationSetList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeEvaluationSetListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeEvaluationSummaries(
+            self,
+            request: models.DescribeEvaluationSummariesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeEvaluationSummariesResponse:
+        """
+        获取评测结果
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeEvaluationSummaries"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeEvaluationSummariesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeEvaluationTemplateList(
+            self,
+            request: models.DescribeEvaluationTemplateListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeEvaluationTemplateListResponse:
+        """
+        获取评测模板
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeEvaluationTemplateList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeEvaluationTemplateListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeEvaluationsMetrics(
+            self,
+            request: models.DescribeEvaluationsMetricsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeEvaluationsMetricsResponse:
+        """
+        获取评测任务对应的所有评测指标
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeEvaluationsMetrics"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeEvaluationsMetricsResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -745,6 +1737,96 @@ class TioneClient(AbstractClient):
         kwargs["action"] = "DescribeInferTemplates"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeInferTemplatesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeJudgeTemplateHints(
+            self,
+            request: models.DescribeJudgeTemplateHintsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeJudgeTemplateHintsResponse:
+        """
+        获取打分模板输入提示
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeJudgeTemplateHints"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeJudgeTemplateHintsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeJudgedDatum(
+            self,
+            request: models.DescribeJudgedDatumRequest,
+            opts: Dict = None,
+    ) -> models.DescribeJudgedDatumResponse:
+        """
+        获取评测后单条评测数据集内容
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeJudgedDatum"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeJudgedDatumResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeJudgedDatumScoringDetail(
+            self,
+            request: models.DescribeJudgedDatumScoringDetailRequest,
+            opts: Dict = None,
+    ) -> models.DescribeJudgedDatumScoringDetailResponse:
+        """
+        获取单条评测结果详情
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeJudgedDatumScoringDetail"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeJudgedDatumScoringDetailResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLLMAPIConnectivity(
+            self,
+            request: models.DescribeLLMAPIConnectivityRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLLMAPIConnectivityResponse:
+        """
+        模型评测第三方API连通性测试
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLLMAPIConnectivity"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLLMAPIConnectivityResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLatestComparisonEvaluations(
+            self,
+            request: models.DescribeLatestComparisonEvaluationsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLatestComparisonEvaluationsResponse:
+        """
+        获取该子用户上一次的模型对比情况，包括所选的任务，以及对应任务包含的模型、CFS评测集/开源数据集
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLatestComparisonEvaluations"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLatestComparisonEvaluationsResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -984,6 +2066,222 @@ class TioneClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeObjectiveEvaluation(
+            self,
+            request: models.DescribeObjectiveEvaluationRequest,
+            opts: Dict = None,
+    ) -> models.DescribeObjectiveEvaluationResponse:
+        """
+        获取客观评测详情
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeObjectiveEvaluation"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeObjectiveEvaluationResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeObjectiveEvaluationDraft(
+            self,
+            request: models.DescribeObjectiveEvaluationDraftRequest,
+            opts: Dict = None,
+    ) -> models.DescribeObjectiveEvaluationDraftResponse:
+        """
+        获取客观评测草稿
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeObjectiveEvaluationDraft"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeObjectiveEvaluationDraftResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeObjectiveEvaluationMetrics(
+            self,
+            request: models.DescribeObjectiveEvaluationMetricsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeObjectiveEvaluationMetricsResponse:
+        """
+        获取自动评测整体指标
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeObjectiveEvaluationMetrics"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeObjectiveEvaluationMetricsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeObjectiveEvaluationOutputs(
+            self,
+            request: models.DescribeObjectiveEvaluationOutputsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeObjectiveEvaluationOutputsResponse:
+        """
+        获取客观评测模型推理输出
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeObjectiveEvaluationOutputs"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeObjectiveEvaluationOutputsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeObjectiveEvaluationProgress(
+            self,
+            request: models.DescribeObjectiveEvaluationProgressRequest,
+            opts: Dict = None,
+    ) -> models.DescribeObjectiveEvaluationProgressResponse:
+        """
+        获取客观评测推理进度
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeObjectiveEvaluationProgress"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeObjectiveEvaluationProgressResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeObjectiveEvaluationReuseCandidates(
+            self,
+            request: models.DescribeObjectiveEvaluationReuseCandidatesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeObjectiveEvaluationReuseCandidatesResponse:
+        """
+        获取自动评测复用已有结果的 execution 候选
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeObjectiveEvaluationReuseCandidates"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeObjectiveEvaluationReuseCandidatesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeObjectiveEvaluations(
+            self,
+            request: models.DescribeObjectiveEvaluationsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeObjectiveEvaluationsResponse:
+        """
+        获取客观评测任务列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeObjectiveEvaluations"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeObjectiveEvaluationsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribePerformanceEvaluation(
+            self,
+            request: models.DescribePerformanceEvaluationRequest,
+            opts: Dict = None,
+    ) -> models.DescribePerformanceEvaluationResponse:
+        """
+        获取性能评测详情
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribePerformanceEvaluation"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribePerformanceEvaluationResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribePerformanceEvaluationList(
+            self,
+            request: models.DescribePerformanceEvaluationListRequest,
+            opts: Dict = None,
+    ) -> models.DescribePerformanceEvaluationListResponse:
+        """
+        获取性能评测任务列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribePerformanceEvaluationList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribePerformanceEvaluationListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribePerformanceEvaluationMetrics(
+            self,
+            request: models.DescribePerformanceEvaluationMetricsRequest,
+            opts: Dict = None,
+    ) -> models.DescribePerformanceEvaluationMetricsResponse:
+        """
+        获取性能评测整体结果
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribePerformanceEvaluationMetrics"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribePerformanceEvaluationMetricsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribePerformanceEvaluationOutputs(
+            self,
+            request: models.DescribePerformanceEvaluationOutputsRequest,
+            opts: Dict = None,
+    ) -> models.DescribePerformanceEvaluationOutputsResponse:
+        """
+        获取性能评测结果下载链接
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribePerformanceEvaluationOutputs"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribePerformanceEvaluationOutputsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribePerformanceEvaluationReuseCandidates(
+            self,
+            request: models.DescribePerformanceEvaluationReuseCandidatesRequest,
+            opts: Dict = None,
+    ) -> models.DescribePerformanceEvaluationReuseCandidatesResponse:
+        """
+        获取性能评测复用已有结果的执行记录候选结果
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribePerformanceEvaluationReuseCandidates"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribePerformanceEvaluationReuseCandidatesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribePlatformImages(
             self,
             request: models.DescribePlatformImagesRequest,
@@ -1092,6 +2390,24 @@ class TioneClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeScoringDetail(
+            self,
+            request: models.DescribeScoringDetailRequest,
+            opts: Dict = None,
+    ) -> models.DescribeScoringDetailResponse:
+        """
+        获取打分页面的信息
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeScoringDetail"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeScoringDetailResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeSubAccountLinuxUserInfos(
             self,
             request: models.DescribeSubAccountLinuxUserInfosRequest,
@@ -1105,6 +2421,78 @@ class TioneClient(AbstractClient):
         kwargs["action"] = "DescribeSubAccountLinuxUserInfos"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeSubAccountLinuxUserInfosResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeSubjectiveEvaluation(
+            self,
+            request: models.DescribeSubjectiveEvaluationRequest,
+            opts: Dict = None,
+    ) -> models.DescribeSubjectiveEvaluationResponse:
+        """
+        获取主观评测详情
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeSubjectiveEvaluation"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeSubjectiveEvaluationResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeSubjectiveEvaluationOutputs(
+            self,
+            request: models.DescribeSubjectiveEvaluationOutputsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeSubjectiveEvaluationOutputsResponse:
+        """
+        获取主观评测模型推理输出
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeSubjectiveEvaluationOutputs"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeSubjectiveEvaluationOutputsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeSubjectiveEvaluationProgress(
+            self,
+            request: models.DescribeSubjectiveEvaluationProgressRequest,
+            opts: Dict = None,
+    ) -> models.DescribeSubjectiveEvaluationProgressResponse:
+        """
+        获取主观评测推理进度接口
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeSubjectiveEvaluationProgress"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeSubjectiveEvaluationProgressResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeSubjectiveEvaluations(
+            self,
+            request: models.DescribeSubjectiveEvaluationsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeSubjectiveEvaluationsResponse:
+        """
+        获取主观评测任务列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeSubjectiveEvaluations"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeSubjectiveEvaluationsResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -1213,6 +2601,78 @@ class TioneClient(AbstractClient):
         kwargs["action"] = "DescribeTrainingTasks"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeTrainingTasksResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeUploadedAggregatedMetricsConfig(
+            self,
+            request: models.DescribeUploadedAggregatedMetricsConfigRequest,
+            opts: Dict = None,
+    ) -> models.DescribeUploadedAggregatedMetricsConfigResponse:
+        """
+        获取已上传文件解析后的指标配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeUploadedAggregatedMetricsConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeUploadedAggregatedMetricsConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeUploadedAggregatedMetricsFiles(
+            self,
+            request: models.DescribeUploadedAggregatedMetricsFilesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeUploadedAggregatedMetricsFilesResponse:
+        """
+        获取已上传的聚合指标配置文件
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeUploadedAggregatedMetricsFiles"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeUploadedAggregatedMetricsFilesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeUploadedDatasetMetricsConfig(
+            self,
+            request: models.DescribeUploadedDatasetMetricsConfigRequest,
+            opts: Dict = None,
+    ) -> models.DescribeUploadedDatasetMetricsConfigResponse:
+        """
+        获取已上传文件解析后的指标配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeUploadedDatasetMetricsConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeUploadedDatasetMetricsConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeUploadedDatasetMetricsFiles(
+            self,
+            request: models.DescribeUploadedDatasetMetricsFilesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeUploadedDatasetMetricsFilesResponse:
+        """
+        获取已上传的指标配置文件
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeUploadedDatasetMetricsFiles"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeUploadedDatasetMetricsFilesResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -1577,6 +3037,78 @@ class TioneClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyBaseline(
+            self,
+            request: models.ModifyBaselineRequest,
+            opts: Dict = None,
+    ) -> models.ModifyBaselineResponse:
+        """
+        编辑基线标准
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyBaseline"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyBaselineResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyEvaluationModelInfo(
+            self,
+            request: models.ModifyEvaluationModelInfoRequest,
+            opts: Dict = None,
+    ) -> models.ModifyEvaluationModelInfoResponse:
+        """
+        编辑待评测模型服务配置；按供应商编辑与单独编辑模型互斥，Supplier 与 ModelInfo 必须且只能填写一个
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyEvaluationModelInfo"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyEvaluationModelInfoResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyEvaluationSet(
+            self,
+            request: models.ModifyEvaluationSetRequest,
+            opts: Dict = None,
+    ) -> models.ModifyEvaluationSetResponse:
+        """
+        编辑评测项
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyEvaluationSet"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyEvaluationSetResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyEvaluationTemplate(
+            self,
+            request: models.ModifyEvaluationTemplateRequest,
+            opts: Dict = None,
+    ) -> models.ModifyEvaluationTemplateResponse:
+        """
+        编辑评测模板
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyEvaluationTemplate"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyEvaluationTemplateResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyModelService(
             self,
             request: models.ModifyModelServiceRequest,
@@ -1667,6 +3199,114 @@ class TioneClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyObjectiveEvaluation(
+            self,
+            request: models.ModifyObjectiveEvaluationRequest,
+            opts: Dict = None,
+    ) -> models.ModifyObjectiveEvaluationResponse:
+        """
+        编辑客观评测接口
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyObjectiveEvaluation"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyObjectiveEvaluationResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyObjectiveEvaluationMetricsWeights(
+            self,
+            request: models.ModifyObjectiveEvaluationMetricsWeightsRequest,
+            opts: Dict = None,
+    ) -> models.ModifyObjectiveEvaluationMetricsWeightsResponse:
+        """
+        修改评测整体指标权重
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyObjectiveEvaluationMetricsWeights"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyObjectiveEvaluationMetricsWeightsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyObjectiveEvaluationName(
+            self,
+            request: models.ModifyObjectiveEvaluationNameRequest,
+            opts: Dict = None,
+    ) -> models.ModifyObjectiveEvaluationNameResponse:
+        """
+        修改客观评测名称
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyObjectiveEvaluationName"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyObjectiveEvaluationNameResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyObjevalTags(
+            self,
+            request: models.ModifyObjevalTagsRequest,
+            opts: Dict = None,
+    ) -> models.ModifyObjevalTagsResponse:
+        """
+        修改客观评测任务标签
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyObjevalTags"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyObjevalTagsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyPerformanceEvaluation(
+            self,
+            request: models.ModifyPerformanceEvaluationRequest,
+            opts: Dict = None,
+    ) -> models.ModifyPerformanceEvaluationResponse:
+        """
+        修改性能评测接口
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyPerformanceEvaluation"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyPerformanceEvaluationResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyPerformanceEvaluationConclusionConfig(
+            self,
+            request: models.ModifyPerformanceEvaluationConclusionConfigRequest,
+            opts: Dict = None,
+    ) -> models.ModifyPerformanceEvaluationConclusionConfigResponse:
+        """
+        编辑性能评测任务最终指标配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyPerformanceEvaluationConclusionConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyPerformanceEvaluationConclusionConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyRole(
             self,
             request: models.ModifyRoleRequest,
@@ -1734,6 +3374,60 @@ class TioneClient(AbstractClient):
         kwargs["action"] = "ModifyServiceGroupWeights"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyServiceGroupWeightsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifySubevalTags(
+            self,
+            request: models.ModifySubevalTagsRequest,
+            opts: Dict = None,
+    ) -> models.ModifySubevalTagsResponse:
+        """
+        修改主观评测任务标签
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifySubevalTags"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifySubevalTagsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifySubjectiveEvaluation(
+            self,
+            request: models.ModifySubjectiveEvaluationRequest,
+            opts: Dict = None,
+    ) -> models.ModifySubjectiveEvaluationResponse:
+        """
+        编辑主观评测接口
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifySubjectiveEvaluation"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifySubjectiveEvaluationResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifySubjectiveEvaluationName(
+            self,
+            request: models.ModifySubjectiveEvaluationNameRequest,
+            opts: Dict = None,
+    ) -> models.ModifySubjectiveEvaluationNameResponse:
+        """
+        修改主观评测名称
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifySubjectiveEvaluationName"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifySubjectiveEvaluationNameResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -1883,6 +3577,60 @@ class TioneClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def StopObjectiveEvaluation(
+            self,
+            request: models.StopObjectiveEvaluationRequest,
+            opts: Dict = None,
+    ) -> models.StopObjectiveEvaluationResponse:
+        """
+        停止客观评测接口
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "StopObjectiveEvaluation"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.StopObjectiveEvaluationResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def StopPerformanceEvaluation(
+            self,
+            request: models.StopPerformanceEvaluationRequest,
+            opts: Dict = None,
+    ) -> models.StopPerformanceEvaluationResponse:
+        """
+        停止性能评测接口
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "StopPerformanceEvaluation"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.StopPerformanceEvaluationResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def StopSubjectiveEvaluation(
+            self,
+            request: models.StopSubjectiveEvaluationRequest,
+            opts: Dict = None,
+    ) -> models.StopSubjectiveEvaluationResponse:
+        """
+        停止主观评测接口
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "StopSubjectiveEvaluation"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.StopSubjectiveEvaluationResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def StopTrainingTask(
             self,
             request: models.StopTrainingTaskRequest,
@@ -1896,6 +3644,24 @@ class TioneClient(AbstractClient):
         kwargs["action"] = "StopTrainingTask"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.StopTrainingTaskResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def SubmitEvaluationScore(
+            self,
+            request: models.SubmitEvaluationScoreRequest,
+            opts: Dict = None,
+    ) -> models.SubmitEvaluationScoreResponse:
+        """
+        对在线服务的回复进行打分
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "SubmitEvaluationScore"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.SubmitEvaluationScoreResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

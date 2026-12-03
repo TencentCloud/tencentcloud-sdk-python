@@ -5243,6 +5243,24 @@ class VpcClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeVpnGatewaySslServerLogs(
+            self,
+            request: models.DescribeVpnGatewaySslServerLogsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeVpnGatewaySslServerLogsResponse:
+        """
+        本接口（DescribeVpnGatewaySslServerLogs）用于查询SSL-VPN-SERVER日志。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeVpnGatewaySslServerLogs"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeVpnGatewaySslServerLogsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeVpnGatewaySslServers(
             self,
             request: models.DescribeVpnGatewaySslServersRequest,

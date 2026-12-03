@@ -5032,6 +5032,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeCWPSummary(
+            self,
+            request: models.DescribeCWPSummaryRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCWPSummaryResponse:
+        """
+        主机数据概览
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCWPSummary"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCWPSummaryResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeCWPTaskDuration(
             self,
             request: models.DescribeCWPTaskDurationRequest,

@@ -367,6 +367,24 @@ class DbbrainClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CreateTableSpaceDataRefreshTaskV2(
+            self,
+            request: models.CreateTableSpaceDataRefreshTaskV2Request,
+            opts: Dict = None,
+    ) -> models.CreateTableSpaceDataRefreshTaskV2Response:
+        """
+        创建一个表空间数据刷新任务（扫描实例所有表空间信息，支持 MySQL 系列/MongoDB 等）。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateTableSpaceDataRefreshTaskV2"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateTableSpaceDataRefreshTaskV2Response
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreateUserAutonomyProfile(
             self,
             request: models.CreateUserAutonomyProfileRequest,
@@ -1514,6 +1532,24 @@ class DbbrainClient(AbstractClient):
         kwargs["action"] = "DescribeSqlTemplate"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeSqlTemplateResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeTableSpaceDataRefreshTasksV2(
+            self,
+            request: models.DescribeTableSpaceDataRefreshTasksV2Request,
+            opts: Dict = None,
+    ) -> models.DescribeTableSpaceDataRefreshTasksV2Response:
+        """
+        查询表空间数据刷新任务列表及状态。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeTableSpaceDataRefreshTasksV2"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeTableSpaceDataRefreshTasksV2Response
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

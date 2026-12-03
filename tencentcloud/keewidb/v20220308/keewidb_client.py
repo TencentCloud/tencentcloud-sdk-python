@@ -143,7 +143,7 @@ class KeewidbClient(AbstractClient):
 
 
     def CreateInstanceAccount(self, request):
-        r"""本接口（CreateInstanceAccount）用于自定义访问实例的账号。
+        r"""本接口（CreateInstanceAccount）用于自定义访问实例的账号（仅存储版支持）。
 
         :param request: Request instance for CreateInstanceAccount.
         :type request: :class:`tencentcloud.keewidb.v20220308.models.CreateInstanceAccountRequest`
@@ -189,7 +189,7 @@ class KeewidbClient(AbstractClient):
 
 
     def DeleteInstanceAccount(self, request):
-        r"""本接口（DeleteInstanceAccount）用于删除实例自定义账号。
+        r"""本接口（DeleteInstanceAccount）用于删除实例自定义账号（仅存储版支持）。
 
         :param request: Request instance for DeleteInstanceAccount.
         :type request: :class:`tencentcloud.keewidb.v20220308.models.DeleteInstanceAccountRequest`
@@ -281,7 +281,7 @@ class KeewidbClient(AbstractClient):
 
 
     def DescribeInstanceAccount(self, request):
-        r"""本接口（DescribeInstanceAccount）用于查看实例账号信息。
+        r"""本接口（DescribeInstanceAccount）用于查看实例账号信息（仅存储版支持）。
 
         :param request: Request instance for DescribeInstanceAccount.
         :type request: :class:`tencentcloud.keewidb.v20220308.models.DescribeInstanceAccountRequest`
@@ -694,6 +694,29 @@ class KeewidbClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DisableReplicaReadonly(self, request):
+        r"""本接口（DisableReplicaReadonly）用于禁用副本只读功能（仅存储版支持）。
+
+        :param request: Request instance for DisableReplicaReadonly.
+        :type request: :class:`tencentcloud.keewidb.v20220308.models.DisableReplicaReadonlyRequest`
+        :rtype: :class:`tencentcloud.keewidb.v20220308.models.DisableReplicaReadonlyResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DisableReplicaReadonly", params, headers=headers)
+            response = json.loads(body)
+            model = models.DisableReplicaReadonlyResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DisassociateSecurityGroups(self, request):
         r"""本接口(DisassociateSecurityGroups)用于安全组批量解绑实例。
 
@@ -708,6 +731,29 @@ class KeewidbClient(AbstractClient):
             body = self.call("DisassociateSecurityGroups", params, headers=headers)
             response = json.loads(body)
             model = models.DisassociateSecurityGroupsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def EnableReplicaReadonly(self, request):
+        r"""本接口（EnableReplicaReadonly）用于启用副本只读功能（仅存储版支持）。
+
+        :param request: Request instance for EnableReplicaReadonly.
+        :type request: :class:`tencentcloud.keewidb.v20220308.models.EnableReplicaReadonlyRequest`
+        :rtype: :class:`tencentcloud.keewidb.v20220308.models.EnableReplicaReadonlyResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("EnableReplicaReadonly", params, headers=headers)
+            response = json.loads(body)
+            model = models.EnableReplicaReadonlyResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -810,7 +856,7 @@ class KeewidbClient(AbstractClient):
 
 
     def ModifyInstanceAccount(self, request):
-        r"""本接口（ModifyInstanceAccount）用于修改实例账号。
+        r"""本接口（ModifyInstanceAccount）用于修改实例账号（仅存储版支持）。
 
         :param request: Request instance for ModifyInstanceAccount.
         :type request: :class:`tencentcloud.keewidb.v20220308.models.ModifyInstanceAccountRequest`

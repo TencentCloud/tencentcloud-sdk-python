@@ -5292,6 +5292,8 @@ class CCN(AbstractModel):
         :type PolicyBasedRoutingFlag: bool
         :param _ServiceLevelMode: <p>服务等级模式</p><p>枚举值：</p><ul><li>0： 云联网模式</li><li>1： 地域间模式</li></ul>
         :type ServiceLevelMode: int
+        :param _PostpaidBillingStatus: <p>后付费计费状态</p><p>枚举值：</p><ul><li>NORMAL： 正常</li><li>ISOLATED： 隔离</li></ul>
+        :type PostpaidBillingStatus: str
         """
         self._CcnId = None
         self._CcnName = None
@@ -5320,6 +5322,7 @@ class CCN(AbstractModel):
         self._RouteTablePolicyValueCommunityFlag = None
         self._PolicyBasedRoutingFlag = None
         self._ServiceLevelMode = None
+        self._PostpaidBillingStatus = None
 
     @property
     def CcnId(self):
@@ -5618,6 +5621,17 @@ class CCN(AbstractModel):
     def ServiceLevelMode(self, ServiceLevelMode):
         self._ServiceLevelMode = ServiceLevelMode
 
+    @property
+    def PostpaidBillingStatus(self):
+        r"""<p>后付费计费状态</p><p>枚举值：</p><ul><li>NORMAL： 正常</li><li>ISOLATED： 隔离</li></ul>
+        :rtype: str
+        """
+        return self._PostpaidBillingStatus
+
+    @PostpaidBillingStatus.setter
+    def PostpaidBillingStatus(self, PostpaidBillingStatus):
+        self._PostpaidBillingStatus = PostpaidBillingStatus
+
 
     def _deserialize(self, params):
         self._CcnId = params.get("CcnId")
@@ -5652,6 +5666,7 @@ class CCN(AbstractModel):
         self._RouteTablePolicyValueCommunityFlag = params.get("RouteTablePolicyValueCommunityFlag")
         self._PolicyBasedRoutingFlag = params.get("PolicyBasedRoutingFlag")
         self._ServiceLevelMode = params.get("ServiceLevelMode")
+        self._PostpaidBillingStatus = params.get("PostpaidBillingStatus")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -41746,6 +41761,190 @@ class DescribeVpnGatewaySslClientsResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeVpnGatewaySslServerLogsRequest(AbstractModel):
+    r"""DescribeVpnGatewaySslServerLogs请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SslVpnServerId: <p>SSL-VPN-SERVER实例ID。形如：vpns-f49l6u0z。</p>
+        :type SslVpnServerId: str
+        :param _StartTime: <p>查询SSL-VPN-SERVER日志的开始时间；查询的起始时间，Unix 时间戳，单位：毫秒（ms）。</p>
+        :type StartTime: int
+        :param _EndTime: <p>查询SSL-VPN-SERVER日志的结束时间；Unix 时间戳，单位：毫秒（ms）u200b，需晚于 StartTime。</p>
+        :type EndTime: int
+        :param _Offset: <p>偏移量</p>
+        :type Offset: int
+        :param _Limit: <p>请求对象个数</p>
+        :type Limit: int
+        :param _Timezone: <p>时区信息，IANA 时区格式</p><p>默认值：Asia/Shanghai</p>
+        :type Timezone: str
+        """
+        self._SslVpnServerId = None
+        self._StartTime = None
+        self._EndTime = None
+        self._Offset = None
+        self._Limit = None
+        self._Timezone = None
+
+    @property
+    def SslVpnServerId(self):
+        r"""<p>SSL-VPN-SERVER实例ID。形如：vpns-f49l6u0z。</p>
+        :rtype: str
+        """
+        return self._SslVpnServerId
+
+    @SslVpnServerId.setter
+    def SslVpnServerId(self, SslVpnServerId):
+        self._SslVpnServerId = SslVpnServerId
+
+    @property
+    def StartTime(self):
+        r"""<p>查询SSL-VPN-SERVER日志的开始时间；查询的起始时间，Unix 时间戳，单位：毫秒（ms）。</p>
+        :rtype: int
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>查询SSL-VPN-SERVER日志的结束时间；Unix 时间戳，单位：毫秒（ms）u200b，需晚于 StartTime。</p>
+        :rtype: int
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def Offset(self):
+        r"""<p>偏移量</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""<p>请求对象个数</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def Timezone(self):
+        r"""<p>时区信息，IANA 时区格式</p><p>默认值：Asia/Shanghai</p>
+        :rtype: str
+        """
+        return self._Timezone
+
+    @Timezone.setter
+    def Timezone(self, Timezone):
+        self._Timezone = Timezone
+
+
+    def _deserialize(self, params):
+        self._SslVpnServerId = params.get("SslVpnServerId")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        self._Timezone = params.get("Timezone")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeVpnGatewaySslServerLogsResponse(AbstractModel):
+    r"""DescribeVpnGatewaySslServerLogs返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>日志数量</p>
+        :type TotalCount: int
+        :param _Logs: <p>日志</p>
+        :type Logs: list of str
+        :param _Timezone: <p>时区信息，IANA 时区格式</p>
+        :type Timezone: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._Logs = None
+        self._Timezone = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>日志数量</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def Logs(self):
+        r"""<p>日志</p>
+        :rtype: list of str
+        """
+        return self._Logs
+
+    @Logs.setter
+    def Logs(self, Logs):
+        self._Logs = Logs
+
+    @property
+    def Timezone(self):
+        r"""<p>时区信息，IANA 时区格式</p>
+        :rtype: str
+        """
+        return self._Timezone
+
+    @Timezone.setter
+    def Timezone(self, Timezone):
+        self._Timezone = Timezone
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        self._Logs = params.get("Logs")
+        self._Timezone = params.get("Timezone")
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeVpnGatewaySslServersRequest(AbstractModel):
     r"""DescribeVpnGatewaySslServers请求参数结构体
 
@@ -52582,19 +52781,19 @@ class ModifyCcnAttributeRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CcnId: CCN实例ID。形如：ccn-f49l6u0z。
+        :param _CcnId: <p>CCN实例ID。形如：ccn-f49l6u0z。</p>
         :type CcnId: str
-        :param _CcnName: CCN名称，最大长度不能超过60个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。
+        :param _CcnName: <p>CCN名称，最大长度不能超过60个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。</p>
         :type CcnName: str
-        :param _CcnDescription: CCN描述信息，最大长度不能超过100个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。
+        :param _CcnDescription: <p>CCN描述信息，最大长度不能超过100个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。</p>
         :type CcnDescription: str
-        :param _RouteECMPFlag: 是否开启等价路由功能。`False` 不开启，`True` 开启。
+        :param _RouteECMPFlag: <p>是否开启等价路由功能。<code>False</code> 不开启，<code>True</code> 开启。</p>
         :type RouteECMPFlag: bool
-        :param _RouteOverlapFlag: 是否开启路由重叠功能。`False` 不开启，`True` 开启。
+        :param _RouteOverlapFlag: <p>是否开启路由重叠功能。<code>False</code> 不开启，<code>True</code> 开启。</p>
         :type RouteOverlapFlag: bool
-        :param _TrafficMarkingPolicyFlag: 是否开启qos功能。`False` 不开启，`True` 开启。
+        :param _TrafficMarkingPolicyFlag: <p>是否开启qos功能。<code>False</code> 不开启，<code>True</code> 开启。</p>
         :type TrafficMarkingPolicyFlag: bool
-        :param _MixedBillingFlag: 是否切换为混合计费
+        :param _MixedBillingFlag: <p>是否切换为混合计费</p>
         :type MixedBillingFlag: bool
         """
         self._CcnId = None
@@ -52607,7 +52806,7 @@ class ModifyCcnAttributeRequest(AbstractModel):
 
     @property
     def CcnId(self):
-        r"""CCN实例ID。形如：ccn-f49l6u0z。
+        r"""<p>CCN实例ID。形如：ccn-f49l6u0z。</p>
         :rtype: str
         """
         return self._CcnId
@@ -52618,7 +52817,7 @@ class ModifyCcnAttributeRequest(AbstractModel):
 
     @property
     def CcnName(self):
-        r"""CCN名称，最大长度不能超过60个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。
+        r"""<p>CCN名称，最大长度不能超过60个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。</p>
         :rtype: str
         """
         return self._CcnName
@@ -52629,7 +52828,7 @@ class ModifyCcnAttributeRequest(AbstractModel):
 
     @property
     def CcnDescription(self):
-        r"""CCN描述信息，最大长度不能超过100个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。
+        r"""<p>CCN描述信息，最大长度不能超过100个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。</p>
         :rtype: str
         """
         return self._CcnDescription
@@ -52640,7 +52839,7 @@ class ModifyCcnAttributeRequest(AbstractModel):
 
     @property
     def RouteECMPFlag(self):
-        r"""是否开启等价路由功能。`False` 不开启，`True` 开启。
+        r"""<p>是否开启等价路由功能。<code>False</code> 不开启，<code>True</code> 开启。</p>
         :rtype: bool
         """
         return self._RouteECMPFlag
@@ -52651,7 +52850,7 @@ class ModifyCcnAttributeRequest(AbstractModel):
 
     @property
     def RouteOverlapFlag(self):
-        r"""是否开启路由重叠功能。`False` 不开启，`True` 开启。
+        r"""<p>是否开启路由重叠功能。<code>False</code> 不开启，<code>True</code> 开启。</p>
         :rtype: bool
         """
         return self._RouteOverlapFlag
@@ -52662,7 +52861,7 @@ class ModifyCcnAttributeRequest(AbstractModel):
 
     @property
     def TrafficMarkingPolicyFlag(self):
-        r"""是否开启qos功能。`False` 不开启，`True` 开启。
+        r"""<p>是否开启qos功能。<code>False</code> 不开启，<code>True</code> 开启。</p>
         :rtype: bool
         """
         return self._TrafficMarkingPolicyFlag
@@ -52673,7 +52872,7 @@ class ModifyCcnAttributeRequest(AbstractModel):
 
     @property
     def MixedBillingFlag(self):
-        r"""是否切换为混合计费
+        r"""<p>是否切换为混合计费</p>
         :rtype: bool
         """
         return self._MixedBillingFlag

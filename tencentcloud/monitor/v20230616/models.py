@@ -10516,12 +10516,15 @@ class SessionInfo(AbstractModel):
         :param _TaskId: <p>如果该会话由任务触发，则携带触发其会话的任务ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type TaskId: str
+        :param _ThinkingLevel: <p>会话已记录的推理等级</p>
+        :type ThinkingLevel: str
         """
         self._SessionId = None
         self._AgentId = None
         self._Title = None
         self._Status = None
         self._TaskId = None
+        self._ThinkingLevel = None
 
     @property
     def SessionId(self):
@@ -10583,6 +10586,17 @@ class SessionInfo(AbstractModel):
     def TaskId(self, TaskId):
         self._TaskId = TaskId
 
+    @property
+    def ThinkingLevel(self):
+        r"""<p>会话已记录的推理等级</p>
+        :rtype: str
+        """
+        return self._ThinkingLevel
+
+    @ThinkingLevel.setter
+    def ThinkingLevel(self, ThinkingLevel):
+        self._ThinkingLevel = ThinkingLevel
+
 
     def _deserialize(self, params):
         self._SessionId = params.get("SessionId")
@@ -10590,6 +10604,7 @@ class SessionInfo(AbstractModel):
         self._Title = params.get("Title")
         self._Status = params.get("Status")
         self._TaskId = params.get("TaskId")
+        self._ThinkingLevel = params.get("ThinkingLevel")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

@@ -13659,10 +13659,30 @@ class CreateLiveTranscodeTemplateRequest(AbstractModel):
         :type IsAdaptiveBitRate: int
         :param _AdaptiveChildren: <p>自适应码率，子转码模板信息，当 IsAdaptiveBitRate 为 1 时有效。</p>
         :type AdaptiveChildren: list of ChildTemplateInfo
+        :param _HlsContainerFormat: <p>HLS 分片类型。<br>可选值：ts、fmp4、空字符串。<br>注：编码方式为 H.265 时生效；非 H.265 时可将该字段设置为空字符串。</p>
+        :type HlsContainerFormat: str
+        :param _HlsMp4VideoCodecTag: <p>编码标签。<br>可选值：hvc1、hev1、空字符串。<br>注：HLS 分片类型选择 fmp4 时生效；非 fmp4 时可将该字段设置为空字符串。</p>
+        :type HlsMp4VideoCodecTag: str
+        :param _OpenFaceBlur: <p>人脸模糊功能。<br>0 或不传：关闭。<br>1：开启。</p>
+        :type OpenFaceBlur: int
+        :param _Loudness: <p>响度。</p>
+        :type Loudness: float
+        :param _SubtitleTemplateId: <p>直播字幕模板 Id 。</p>
+        :type SubtitleTemplateId: int
         :param _AudienceDrivenTranscode: <p>是否智能降码，1 表示智能降码。如果设置了智能降码，AiTransCode  = 1、Height = 0、VideoBitrate = 0、AdaptBitratePercent、AudienceThreshold 必须传递。</p>
         :type AudienceDrivenTranscode: int
         :param _AudienceThreshold: <p>智能降码人数阈值，当 AudienceDrivenTranscode = 1 时需要传递。</p><p>取值范围：[100, 1000000]</p>
         :type AudienceThreshold: int
+        :param _AudioSampleRate: <p>音频采样率，控制音频采样频率</p><p>单位：Hz</p><p>仅支持枚举值 44100、48000，0表示不配置该项</p>
+        :type AudioSampleRate: int
+        :param _AudioChannels: <p>音频声道数</p><p>单位：路</p><p>1=单声道，2=双声道</p>
+        :type AudioChannels: int
+        :param _PassthroughSEI: <p>是否透传 SEI 信息    </p><p>0=否，1=是</p>
+        :type PassthroughSEI: int
+        :param _IdleStopTime: <p>无人观看时停止时长阈值</p><p>单位：秒</p><p>取之范围为15 ~ 86400，0表示不配置该项；只支持普通转码跟极速高清模版  自适应码率模版不支持转码停止时长。</p>
+        :type IdleStopTime: int
+        :param _MaxVideoBitrate: <p>视频码率上限</p><p>取值范围：[101, 2000]</p><p>单位：kbps</p>
+        :type MaxVideoBitrate: int
         """
         self._TemplateName = None
         self._VideoBitrate = None
@@ -13688,8 +13708,18 @@ class CreateLiveTranscodeTemplateRequest(AbstractModel):
         self._DRMTracks = None
         self._IsAdaptiveBitRate = None
         self._AdaptiveChildren = None
+        self._HlsContainerFormat = None
+        self._HlsMp4VideoCodecTag = None
+        self._OpenFaceBlur = None
+        self._Loudness = None
+        self._SubtitleTemplateId = None
         self._AudienceDrivenTranscode = None
         self._AudienceThreshold = None
+        self._AudioSampleRate = None
+        self._AudioChannels = None
+        self._PassthroughSEI = None
+        self._IdleStopTime = None
+        self._MaxVideoBitrate = None
 
     @property
     def TemplateName(self):
@@ -13956,6 +13986,61 @@ class CreateLiveTranscodeTemplateRequest(AbstractModel):
         self._AdaptiveChildren = AdaptiveChildren
 
     @property
+    def HlsContainerFormat(self):
+        r"""<p>HLS 分片类型。<br>可选值：ts、fmp4、空字符串。<br>注：编码方式为 H.265 时生效；非 H.265 时可将该字段设置为空字符串。</p>
+        :rtype: str
+        """
+        return self._HlsContainerFormat
+
+    @HlsContainerFormat.setter
+    def HlsContainerFormat(self, HlsContainerFormat):
+        self._HlsContainerFormat = HlsContainerFormat
+
+    @property
+    def HlsMp4VideoCodecTag(self):
+        r"""<p>编码标签。<br>可选值：hvc1、hev1、空字符串。<br>注：HLS 分片类型选择 fmp4 时生效；非 fmp4 时可将该字段设置为空字符串。</p>
+        :rtype: str
+        """
+        return self._HlsMp4VideoCodecTag
+
+    @HlsMp4VideoCodecTag.setter
+    def HlsMp4VideoCodecTag(self, HlsMp4VideoCodecTag):
+        self._HlsMp4VideoCodecTag = HlsMp4VideoCodecTag
+
+    @property
+    def OpenFaceBlur(self):
+        r"""<p>人脸模糊功能。<br>0 或不传：关闭。<br>1：开启。</p>
+        :rtype: int
+        """
+        return self._OpenFaceBlur
+
+    @OpenFaceBlur.setter
+    def OpenFaceBlur(self, OpenFaceBlur):
+        self._OpenFaceBlur = OpenFaceBlur
+
+    @property
+    def Loudness(self):
+        r"""<p>响度。</p>
+        :rtype: float
+        """
+        return self._Loudness
+
+    @Loudness.setter
+    def Loudness(self, Loudness):
+        self._Loudness = Loudness
+
+    @property
+    def SubtitleTemplateId(self):
+        r"""<p>直播字幕模板 Id 。</p>
+        :rtype: int
+        """
+        return self._SubtitleTemplateId
+
+    @SubtitleTemplateId.setter
+    def SubtitleTemplateId(self, SubtitleTemplateId):
+        self._SubtitleTemplateId = SubtitleTemplateId
+
+    @property
     def AudienceDrivenTranscode(self):
         r"""<p>是否智能降码，1 表示智能降码。如果设置了智能降码，AiTransCode  = 1、Height = 0、VideoBitrate = 0、AdaptBitratePercent、AudienceThreshold 必须传递。</p>
         :rtype: int
@@ -13976,6 +14061,61 @@ class CreateLiveTranscodeTemplateRequest(AbstractModel):
     @AudienceThreshold.setter
     def AudienceThreshold(self, AudienceThreshold):
         self._AudienceThreshold = AudienceThreshold
+
+    @property
+    def AudioSampleRate(self):
+        r"""<p>音频采样率，控制音频采样频率</p><p>单位：Hz</p><p>仅支持枚举值 44100、48000，0表示不配置该项</p>
+        :rtype: int
+        """
+        return self._AudioSampleRate
+
+    @AudioSampleRate.setter
+    def AudioSampleRate(self, AudioSampleRate):
+        self._AudioSampleRate = AudioSampleRate
+
+    @property
+    def AudioChannels(self):
+        r"""<p>音频声道数</p><p>单位：路</p><p>1=单声道，2=双声道</p>
+        :rtype: int
+        """
+        return self._AudioChannels
+
+    @AudioChannels.setter
+    def AudioChannels(self, AudioChannels):
+        self._AudioChannels = AudioChannels
+
+    @property
+    def PassthroughSEI(self):
+        r"""<p>是否透传 SEI 信息    </p><p>0=否，1=是</p>
+        :rtype: int
+        """
+        return self._PassthroughSEI
+
+    @PassthroughSEI.setter
+    def PassthroughSEI(self, PassthroughSEI):
+        self._PassthroughSEI = PassthroughSEI
+
+    @property
+    def IdleStopTime(self):
+        r"""<p>无人观看时停止时长阈值</p><p>单位：秒</p><p>取之范围为15 ~ 86400，0表示不配置该项；只支持普通转码跟极速高清模版  自适应码率模版不支持转码停止时长。</p>
+        :rtype: int
+        """
+        return self._IdleStopTime
+
+    @IdleStopTime.setter
+    def IdleStopTime(self, IdleStopTime):
+        self._IdleStopTime = IdleStopTime
+
+    @property
+    def MaxVideoBitrate(self):
+        r"""<p>视频码率上限</p><p>取值范围：[101, 2000]</p><p>单位：kbps</p>
+        :rtype: int
+        """
+        return self._MaxVideoBitrate
+
+    @MaxVideoBitrate.setter
+    def MaxVideoBitrate(self, MaxVideoBitrate):
+        self._MaxVideoBitrate = MaxVideoBitrate
 
 
     def _deserialize(self, params):
@@ -14008,8 +14148,18 @@ class CreateLiveTranscodeTemplateRequest(AbstractModel):
                 obj = ChildTemplateInfo()
                 obj._deserialize(item)
                 self._AdaptiveChildren.append(obj)
+        self._HlsContainerFormat = params.get("HlsContainerFormat")
+        self._HlsMp4VideoCodecTag = params.get("HlsMp4VideoCodecTag")
+        self._OpenFaceBlur = params.get("OpenFaceBlur")
+        self._Loudness = params.get("Loudness")
+        self._SubtitleTemplateId = params.get("SubtitleTemplateId")
         self._AudienceDrivenTranscode = params.get("AudienceDrivenTranscode")
         self._AudienceThreshold = params.get("AudienceThreshold")
+        self._AudioSampleRate = params.get("AudioSampleRate")
+        self._AudioChannels = params.get("AudioChannels")
+        self._PassthroughSEI = params.get("PassthroughSEI")
+        self._IdleStopTime = params.get("IdleStopTime")
+        self._MaxVideoBitrate = params.get("MaxVideoBitrate")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -16342,6 +16492,70 @@ class DeleteCasterResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DeleteCustomDictTemplateRequest(AbstractModel):
+    r"""DeleteCustomDictTemplate请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TemplateId: 字幕模板 ID 。
+        :type TemplateId: int
+        """
+        self._TemplateId = None
+
+    @property
+    def TemplateId(self):
+        r"""字幕模板 ID 。
+        :rtype: int
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+
+    def _deserialize(self, params):
+        self._TemplateId = params.get("TemplateId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteCustomDictTemplateResponse(AbstractModel):
+    r"""DeleteCustomDictTemplate返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class DeleteLiveAvatarCloneFigureRequest(AbstractModel):
     r"""DeleteLiveAvatarCloneFigure请求参数结构体
 
@@ -18348,6 +18562,70 @@ class DeleteScreenshotTaskRequest(AbstractModel):
 
 class DeleteScreenshotTaskResponse(AbstractModel):
     r"""DeleteScreenshotTask返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteSubtitleTemplateRequest(AbstractModel):
+    r"""DeleteSubtitleTemplate请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TemplateId: <p>字幕模板 ID 。</p>
+        :type TemplateId: int
+        """
+        self._TemplateId = None
+
+    @property
+    def TemplateId(self):
+        r"""<p>字幕模板 ID 。</p>
+        :rtype: int
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+
+    def _deserialize(self, params):
+        self._TemplateId = params.get("TemplateId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteSubtitleTemplateResponse(AbstractModel):
+    r"""DeleteSubtitleTemplate返回参数结构体
 
     """
 
@@ -43118,10 +43396,30 @@ class ModifyLiveTranscodeTemplateRequest(AbstractModel):
         :type IsAdaptiveBitRate: int
         :param _AdaptiveChildren: <p>自适应码率，子转码模板信息，当 IsAdaptiveBitRate 为 1 时有效。</p>
         :type AdaptiveChildren: list of ChildTemplateInfo
+        :param _HlsContainerFormat: <p>HLS 分片类型。<br>可选值：ts、fmp4。<br>注：编码方式为 H.265 时生效。</p>
+        :type HlsContainerFormat: str
+        :param _HlsMp4VideoCodecTag: <p>编码标签。<br>可选值：hvc1、hev1。<br>注：HLS 分片类型选择 fmp4 时生效。</p>
+        :type HlsMp4VideoCodecTag: str
+        :param _OpenFaceBlur: <p>人脸模糊功能。<br>0 或不传：关闭。<br>1：开启。</p>
+        :type OpenFaceBlur: int
+        :param _Loudness: <p>响度。</p>
+        :type Loudness: float
+        :param _SubtitleTemplateId: <p>直播字幕模板 Id 。</p>
+        :type SubtitleTemplateId: int
         :param _AudienceDrivenTranscode: <p>是否智能降码，1 表示智能降码。</p>
         :type AudienceDrivenTranscode: int
         :param _AudienceThreshold: <p>智能降码人数阈值，当 AudienceDrivenTranscode = 1 时生效。  取值范围：[100, 1000000]。</p>
         :type AudienceThreshold: int
+        :param _AudioSampleRate: <p>音频采样率</p><p>单位：Hz</p><p>仅支持枚举值 44100、48000，0表示不配置该项</p>
+        :type AudioSampleRate: int
+        :param _AudioChannels: <p>音频声道：1/2</p><p>单位：路</p>
+        :type AudioChannels: int
+        :param _PassthroughSEI: <p>是否透传 SEI 信息</p><p>0=否，1=是</p>
+        :type PassthroughSEI: int
+        :param _IdleStopTime: <p>无人观看时停止时长阈值</p><p>单位：秒</p><p>范围为15 ~ 86400，0表示不配置该项；只支持普通转码跟极速高清模版  自适应码率模版不支持转码停止时长。</p>
+        :type IdleStopTime: int
+        :param _MaxVideoBitrate: <p>视频码率上限：101 ~ 2000kbps，0表示不配置该项</p><p>单位：kbps</p>
+        :type MaxVideoBitrate: int
         """
         self._TemplateId = None
         self._Vcodec = None
@@ -43146,8 +43444,18 @@ class ModifyLiveTranscodeTemplateRequest(AbstractModel):
         self._DRMTracks = None
         self._IsAdaptiveBitRate = None
         self._AdaptiveChildren = None
+        self._HlsContainerFormat = None
+        self._HlsMp4VideoCodecTag = None
+        self._OpenFaceBlur = None
+        self._Loudness = None
+        self._SubtitleTemplateId = None
         self._AudienceDrivenTranscode = None
         self._AudienceThreshold = None
+        self._AudioSampleRate = None
+        self._AudioChannels = None
+        self._PassthroughSEI = None
+        self._IdleStopTime = None
+        self._MaxVideoBitrate = None
 
     @property
     def TemplateId(self):
@@ -43403,6 +43711,61 @@ class ModifyLiveTranscodeTemplateRequest(AbstractModel):
         self._AdaptiveChildren = AdaptiveChildren
 
     @property
+    def HlsContainerFormat(self):
+        r"""<p>HLS 分片类型。<br>可选值：ts、fmp4。<br>注：编码方式为 H.265 时生效。</p>
+        :rtype: str
+        """
+        return self._HlsContainerFormat
+
+    @HlsContainerFormat.setter
+    def HlsContainerFormat(self, HlsContainerFormat):
+        self._HlsContainerFormat = HlsContainerFormat
+
+    @property
+    def HlsMp4VideoCodecTag(self):
+        r"""<p>编码标签。<br>可选值：hvc1、hev1。<br>注：HLS 分片类型选择 fmp4 时生效。</p>
+        :rtype: str
+        """
+        return self._HlsMp4VideoCodecTag
+
+    @HlsMp4VideoCodecTag.setter
+    def HlsMp4VideoCodecTag(self, HlsMp4VideoCodecTag):
+        self._HlsMp4VideoCodecTag = HlsMp4VideoCodecTag
+
+    @property
+    def OpenFaceBlur(self):
+        r"""<p>人脸模糊功能。<br>0 或不传：关闭。<br>1：开启。</p>
+        :rtype: int
+        """
+        return self._OpenFaceBlur
+
+    @OpenFaceBlur.setter
+    def OpenFaceBlur(self, OpenFaceBlur):
+        self._OpenFaceBlur = OpenFaceBlur
+
+    @property
+    def Loudness(self):
+        r"""<p>响度。</p>
+        :rtype: float
+        """
+        return self._Loudness
+
+    @Loudness.setter
+    def Loudness(self, Loudness):
+        self._Loudness = Loudness
+
+    @property
+    def SubtitleTemplateId(self):
+        r"""<p>直播字幕模板 Id 。</p>
+        :rtype: int
+        """
+        return self._SubtitleTemplateId
+
+    @SubtitleTemplateId.setter
+    def SubtitleTemplateId(self, SubtitleTemplateId):
+        self._SubtitleTemplateId = SubtitleTemplateId
+
+    @property
     def AudienceDrivenTranscode(self):
         r"""<p>是否智能降码，1 表示智能降码。</p>
         :rtype: int
@@ -43423,6 +43786,61 @@ class ModifyLiveTranscodeTemplateRequest(AbstractModel):
     @AudienceThreshold.setter
     def AudienceThreshold(self, AudienceThreshold):
         self._AudienceThreshold = AudienceThreshold
+
+    @property
+    def AudioSampleRate(self):
+        r"""<p>音频采样率</p><p>单位：Hz</p><p>仅支持枚举值 44100、48000，0表示不配置该项</p>
+        :rtype: int
+        """
+        return self._AudioSampleRate
+
+    @AudioSampleRate.setter
+    def AudioSampleRate(self, AudioSampleRate):
+        self._AudioSampleRate = AudioSampleRate
+
+    @property
+    def AudioChannels(self):
+        r"""<p>音频声道：1/2</p><p>单位：路</p>
+        :rtype: int
+        """
+        return self._AudioChannels
+
+    @AudioChannels.setter
+    def AudioChannels(self, AudioChannels):
+        self._AudioChannels = AudioChannels
+
+    @property
+    def PassthroughSEI(self):
+        r"""<p>是否透传 SEI 信息</p><p>0=否，1=是</p>
+        :rtype: int
+        """
+        return self._PassthroughSEI
+
+    @PassthroughSEI.setter
+    def PassthroughSEI(self, PassthroughSEI):
+        self._PassthroughSEI = PassthroughSEI
+
+    @property
+    def IdleStopTime(self):
+        r"""<p>无人观看时停止时长阈值</p><p>单位：秒</p><p>范围为15 ~ 86400，0表示不配置该项；只支持普通转码跟极速高清模版  自适应码率模版不支持转码停止时长。</p>
+        :rtype: int
+        """
+        return self._IdleStopTime
+
+    @IdleStopTime.setter
+    def IdleStopTime(self, IdleStopTime):
+        self._IdleStopTime = IdleStopTime
+
+    @property
+    def MaxVideoBitrate(self):
+        r"""<p>视频码率上限：101 ~ 2000kbps，0表示不配置该项</p><p>单位：kbps</p>
+        :rtype: int
+        """
+        return self._MaxVideoBitrate
+
+    @MaxVideoBitrate.setter
+    def MaxVideoBitrate(self, MaxVideoBitrate):
+        self._MaxVideoBitrate = MaxVideoBitrate
 
 
     def _deserialize(self, params):
@@ -43454,8 +43872,18 @@ class ModifyLiveTranscodeTemplateRequest(AbstractModel):
                 obj = ChildTemplateInfo()
                 obj._deserialize(item)
                 self._AdaptiveChildren.append(obj)
+        self._HlsContainerFormat = params.get("HlsContainerFormat")
+        self._HlsMp4VideoCodecTag = params.get("HlsMp4VideoCodecTag")
+        self._OpenFaceBlur = params.get("OpenFaceBlur")
+        self._Loudness = params.get("Loudness")
+        self._SubtitleTemplateId = params.get("SubtitleTemplateId")
         self._AudienceDrivenTranscode = params.get("AudienceDrivenTranscode")
         self._AudienceThreshold = params.get("AudienceThreshold")
+        self._AudioSampleRate = params.get("AudioSampleRate")
+        self._AudioChannels = params.get("AudioChannels")
+        self._PassthroughSEI = params.get("PassthroughSEI")
+        self._IdleStopTime = params.get("IdleStopTime")
+        self._MaxVideoBitrate = params.get("MaxVideoBitrate")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

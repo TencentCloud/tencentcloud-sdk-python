@@ -28,3 +28,6 @@ MISSINGPARAMETER = 'MissingParameter'
 
 # 资源不存在。
 RESOURCENOTFOUND = 'ResourceNotFound'
+
+# ResourceNotFound.Plan
+RESOURCENOTFOUND_PLAN = 'ResourceNotFound.Plan'

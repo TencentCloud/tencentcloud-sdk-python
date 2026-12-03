@@ -20103,7 +20103,7 @@ class MultimodalDocParseRequest(AbstractModel):
         :type FileType: int
         :param _ResultType: <p>输出格式。</p><p>1：json格式</p><p>2：markdown格式</p><p>3：xml格式</p><p>9：json+markdown+xml格式</p><p></p><p>默认值：9</p>
         :type ResultType: int
-        :param _EnableSubImg: <p>是否支持子图解析。</p><p></p><p>默认值：false</p>
+        :param _EnableSubImg: <p>是否支持子图解析。仅输入格式为 Markdown 时生效，且子图需使用 Markdown 图片语法传入。</p><p></p><p>默认值：false</p>
         :type EnableSubImg: bool
         :param _PageRange: <p>需要识别的页码范围，单次调用最多支持300页。</p><p>参数格式：1-10</p>
         :type PageRange: str
@@ -20155,7 +20155,7 @@ class MultimodalDocParseRequest(AbstractModel):
 
     @property
     def EnableSubImg(self):
-        r"""<p>是否支持子图解析。</p><p></p><p>默认值：false</p>
+        r"""<p>是否支持子图解析。仅输入格式为 Markdown 时生效，且子图需使用 Markdown 图片语法传入。</p><p></p><p>默认值：false</p>
         :rtype: bool
         """
         return self._EnableSubImg
@@ -20225,10 +20225,19 @@ class MultimodalDocParseResponse(AbstractModel):
         r"""
         :param _ResultUrl: <p>结果的临时下载地址。文件类型为zip压缩包，下载链接有效期30分钟。压缩包内包含*.md、*.json以及images文件夹。</p>
         :type ResultUrl: str
+        :param _FailedPages: <p>解析失败的页码列表。</p>
+        :type FailedPages: list of ReconstructDocumentFailedPage
+        :param _SuccessPageNum: <p>解析成功页数。</p>
+        :type SuccessPageNum: int
+        :param _FailPageNum: <p>解析失败页数。</p>
+        :type FailPageNum: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
         self._ResultUrl = None
+        self._FailedPages = None
+        self._SuccessPageNum = None
+        self._FailPageNum = None
         self._RequestId = None
 
     @property
@@ -20241,6 +20250,39 @@ class MultimodalDocParseResponse(AbstractModel):
     @ResultUrl.setter
     def ResultUrl(self, ResultUrl):
         self._ResultUrl = ResultUrl
+
+    @property
+    def FailedPages(self):
+        r"""<p>解析失败的页码列表。</p>
+        :rtype: list of ReconstructDocumentFailedPage
+        """
+        return self._FailedPages
+
+    @FailedPages.setter
+    def FailedPages(self, FailedPages):
+        self._FailedPages = FailedPages
+
+    @property
+    def SuccessPageNum(self):
+        r"""<p>解析成功页数。</p>
+        :rtype: int
+        """
+        return self._SuccessPageNum
+
+    @SuccessPageNum.setter
+    def SuccessPageNum(self, SuccessPageNum):
+        self._SuccessPageNum = SuccessPageNum
+
+    @property
+    def FailPageNum(self):
+        r"""<p>解析失败页数。</p>
+        :rtype: int
+        """
+        return self._FailPageNum
+
+    @FailPageNum.setter
+    def FailPageNum(self, FailPageNum):
+        self._FailPageNum = FailPageNum
 
     @property
     def RequestId(self):
@@ -20256,6 +20298,14 @@ class MultimodalDocParseResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._ResultUrl = params.get("ResultUrl")
+        if params.get("FailedPages") is not None:
+            self._FailedPages = []
+            for item in params.get("FailedPages"):
+                obj = ReconstructDocumentFailedPage()
+                obj._deserialize(item)
+                self._FailedPages.append(obj)
+        self._SuccessPageNum = params.get("SuccessPageNum")
+        self._FailPageNum = params.get("FailPageNum")
         self._RequestId = params.get("RequestId")
 
 
@@ -26549,11 +26599,14 @@ class RecognizeTableAccurateOCRRequest(AbstractModel):
         :type PdfPageNumber: int
         :param _UseNewModel: <p>是否使用新模型</p><p>枚举值：</p><ul><li>false： 使用当前默认模型，耗时短且支持坐标返回</li><li>true： 使用新模型，复杂表格识别效果更好，耗时稍长</li></ul><p>默认值：false</p>
         :type UseNewModel: bool
+        :param _EnableTableCellCoord: <p>是否输出单元格坐标。注：仅当UseNewModel=true时支持。</p><p>默认值：false</p>
+        :type EnableTableCellCoord: bool
         """
         self._ImageBase64 = None
         self._ImageUrl = None
         self._PdfPageNumber = None
         self._UseNewModel = None
+        self._EnableTableCellCoord = None
 
     @property
     def ImageBase64(self):
@@ -26599,12 +26652,24 @@ class RecognizeTableAccurateOCRRequest(AbstractModel):
     def UseNewModel(self, UseNewModel):
         self._UseNewModel = UseNewModel
 
+    @property
+    def EnableTableCellCoord(self):
+        r"""<p>是否输出单元格坐标。注：仅当UseNewModel=true时支持。</p><p>默认值：false</p>
+        :rtype: bool
+        """
+        return self._EnableTableCellCoord
+
+    @EnableTableCellCoord.setter
+    def EnableTableCellCoord(self, EnableTableCellCoord):
+        self._EnableTableCellCoord = EnableTableCellCoord
+
 
     def _deserialize(self, params):
         self._ImageBase64 = params.get("ImageBase64")
         self._ImageUrl = params.get("ImageUrl")
         self._PdfPageNumber = params.get("PdfPageNumber")
         self._UseNewModel = params.get("UseNewModel")
+        self._EnableTableCellCoord = params.get("EnableTableCellCoord")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -31912,7 +31977,7 @@ class SubmitMultimodalDocParseJobRequest(AbstractModel):
         :type FileBase64: str
         :param _ResultType: <p>输出格式。<br>1：json格式<br>2：markdown格式<br>3：xml格式<br>9：json+markdown+xml格式</p>
         :type ResultType: int
-        :param _EnableSubImg: <p>是否开启子图提取，默认为 false。</p>
+        :param _EnableSubImg: <p>是否支持子图解析。仅输入格式为 Markdown 时生效，且子图需使用 Markdown 图片语法传入。</p><p></p><p>默认值：false</p>
         :type EnableSubImg: bool
         :param _FileStartPageNumber: <p>文档的起始页码。用来指定识别的起始页码，识别的页码包含当前值，不填时默认从文档第一页开始解析。本参数与 FileEndPageNumber 可分开填写，也可只填其中一个。</p>
         :type FileStartPageNumber: int
@@ -31979,7 +32044,7 @@ class SubmitMultimodalDocParseJobRequest(AbstractModel):
 
     @property
     def EnableSubImg(self):
-        r"""<p>是否开启子图提取，默认为 false。</p>
+        r"""<p>是否支持子图解析。仅输入格式为 Markdown 时生效，且子图需使用 Markdown 图片语法传入。</p><p></p><p>默认值：false</p>
         :rtype: bool
         """
         return self._EnableSubImg

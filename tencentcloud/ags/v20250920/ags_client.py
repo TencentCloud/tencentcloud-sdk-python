@@ -378,6 +378,52 @@ class AgsClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateVolume(self, request):
+        r"""创建 Volume
+
+        :param request: Request instance for CreateVolume.
+        :type request: :class:`tencentcloud.ags.v20250920.models.CreateVolumeRequest`
+        :rtype: :class:`tencentcloud.ags.v20250920.models.CreateVolumeResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateVolume", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateVolumeResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateVolumeTemplate(self, request):
+        r"""创建 VolumeTemplate
+
+        :param request: Request instance for CreateVolumeTemplate.
+        :type request: :class:`tencentcloud.ags.v20250920.models.CreateVolumeTemplateRequest`
+        :rtype: :class:`tencentcloud.ags.v20250920.models.CreateVolumeTemplateResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateVolumeTemplate", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateVolumeTemplateResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DeleteAPIKey(self, request):
         r"""删除API密钥。注意区别于腾讯云Secret ID Secret Key，本接口删除的是Agent Sandbox专用API key。
 
@@ -624,6 +670,52 @@ class AgsClient(AbstractClient):
             body = self.call("DeleteSessionSpace", params, headers=headers)
             response = json.loads(body)
             model = models.DeleteSessionSpaceResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteVolume(self, request):
+        r"""删除 Volume
+
+        :param request: Request instance for DeleteVolume.
+        :type request: :class:`tencentcloud.ags.v20250920.models.DeleteVolumeRequest`
+        :rtype: :class:`tencentcloud.ags.v20250920.models.DeleteVolumeResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteVolume", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteVolumeResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteVolumeTemplate(self, request):
+        r"""删除 VolumeTemplate
+
+        :param request: Request instance for DeleteVolumeTemplate.
+        :type request: :class:`tencentcloud.ags.v20250920.models.DeleteVolumeTemplateRequest`
+        :rtype: :class:`tencentcloud.ags.v20250920.models.DeleteVolumeTemplateResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteVolumeTemplate", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteVolumeTemplateResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -1237,6 +1329,52 @@ class AgsClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeVolumeList(self, request):
+        r"""查询 Volume 列表
+
+        :param request: Request instance for DescribeVolumeList.
+        :type request: :class:`tencentcloud.ags.v20250920.models.DescribeVolumeListRequest`
+        :rtype: :class:`tencentcloud.ags.v20250920.models.DescribeVolumeListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeVolumeList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeVolumeListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeVolumeTemplateList(self, request):
+        r"""查询 VolumeTemplate 列表
+
+        :param request: Request instance for DescribeVolumeTemplateList.
+        :type request: :class:`tencentcloud.ags.v20250920.models.DescribeVolumeTemplateListRequest`
+        :rtype: :class:`tencentcloud.ags.v20250920.models.DescribeVolumeTemplateListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeVolumeTemplateList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeVolumeTemplateListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def GetSkillPackageDownloadURL(self, request):
         r"""获取 Skill 包下载 URL。VersionId 与 Label 互斥；均省略时使用 Stable。响应包含 ResolvedVersionId，便于调用方回填。
 
@@ -1643,6 +1781,52 @@ class AgsClient(AbstractClient):
             body = self.call("UpdateSandboxTool", params, headers=headers)
             response = json.loads(body)
             model = models.UpdateSandboxToolResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def UpdateVolume(self, request):
+        r"""更新 Volume
+
+        :param request: Request instance for UpdateVolume.
+        :type request: :class:`tencentcloud.ags.v20250920.models.UpdateVolumeRequest`
+        :rtype: :class:`tencentcloud.ags.v20250920.models.UpdateVolumeResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("UpdateVolume", params, headers=headers)
+            response = json.loads(body)
+            model = models.UpdateVolumeResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def UpdateVolumeTemplate(self, request):
+        r"""更新 VolumeTemplate
+
+        :param request: Request instance for UpdateVolumeTemplate.
+        :type request: :class:`tencentcloud.ags.v20250920.models.UpdateVolumeTemplateRequest`
+        :rtype: :class:`tencentcloud.ags.v20250920.models.UpdateVolumeTemplateResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("UpdateVolumeTemplate", params, headers=headers)
+            response = json.loads(body)
+            model = models.UpdateVolumeTemplateResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

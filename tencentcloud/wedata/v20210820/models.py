@@ -65397,59 +65397,68 @@ class InstanceLifeCycleOpsDto(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TaskId: 任务id
+        :param _TaskId: <p>任务id</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type TaskId: str
-        :param _TaskName: 任务名
+        :param _TaskName: <p>任务名</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type TaskName: str
-        :param _CurRunDate: 数据时间
+        :param _CurRunDate: <p>数据时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type CurRunDate: str
-        :param _LifeRound: 实例生命次数
+        :param _LifeRound: <p>实例生命次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type LifeRound: int
-        :param _RunType: 运行类型 重跑/补录/周期/非周期
+        :param _RunType: <p>运行类型 重跑/补录/周期/非周期</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type RunType: str
-        :param _Tries: 重跑次数
+        :param _Tries: <p>重跑次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Tries: int
-        :param _InstanceLifeDetailDtoList: 实例生命周期
+        :param _InstanceLifeDetailDtoList: <p>实例生命周期</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type InstanceLifeDetailDtoList: list of InstanceLifeDetailDto
-        :param _RunnerState: Runner运行状态
+        :param _RunnerState: <p>Runner运行状态</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type RunnerState: str
-        :param _ErrorDesc: 错误码
+        :param _ErrorDesc: <p>错误码</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ErrorDesc: str
-        :param _ErrorCodeLevel: 错误告警级别
+        :param _ErrorCodeLevel: <p>错误告警级别</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ErrorCodeLevel: str
-        :param _InstanceLogListOpsDto: 实例日志简略信息
+        :param _InstanceLogListOpsDto: <p>实例日志简略信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type InstanceLogListOpsDto: :class:`tencentcloud.wedata.v20210820.models.InstanceLogInfo`
-        :param _InstanceState: 实例状态
+        :param _InstanceState: <p>实例状态</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type InstanceState: str
-        :param _ScheduleRunType: 调度运行方式, 0: 周期调度, 1: 空跑调度
+        :param _ScheduleRunType: <p>调度运行方式, 0: 周期调度, 1: 空跑调度</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ScheduleRunType: int
-        :param _ExecutionJobId: 统一执行平台，下发执行Id
+        :param _ExecutionJobId: <p>统一执行平台，下发执行Id</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ExecutionJobId: str
-        :param _InstanceRunType: 实例运行类型: 0: 普通运行, 1: 空跑运行
+        :param _InstanceRunType: <p>实例运行类型: 0: 普通运行, 1: 空跑运行</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type InstanceRunType: int
-        :param _TotalLifeRound: 实例当前总生命周期数
+        :param _TotalLifeRound: <p>实例当前总生命周期数</p>
         :type TotalLifeRound: int
-        :param _TaskType: 任务类型
+        :param _TaskType: <p>任务类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type TaskType: :class:`tencentcloud.wedata.v20210820.models.TaskTypeOpsDto`
-        :param _ResourceGroup: 资源组id
+        :param _ResourceGroup: <p>资源组id</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ResourceGroup: str
+        :param _ServerlessResourceSpec: <p>Serverless 资源规格（CU）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ServerlessResourceSpec: str
+        :param _ServerlessImageId: <p>Serverless 镜像 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ServerlessImageId: str
+        :param _ServerlessImageName: <p>Serverless 镜像名称，按镜像 ID 查询执行平台最新值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ServerlessImageName: str
         """
         self._TaskId = None
         self._TaskName = None
@@ -65469,10 +65478,13 @@ class InstanceLifeCycleOpsDto(AbstractModel):
         self._TotalLifeRound = None
         self._TaskType = None
         self._ResourceGroup = None
+        self._ServerlessResourceSpec = None
+        self._ServerlessImageId = None
+        self._ServerlessImageName = None
 
     @property
     def TaskId(self):
-        r"""任务id
+        r"""<p>任务id</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -65484,7 +65496,7 @@ class InstanceLifeCycleOpsDto(AbstractModel):
 
     @property
     def TaskName(self):
-        r"""任务名
+        r"""<p>任务名</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -65496,7 +65508,7 @@ class InstanceLifeCycleOpsDto(AbstractModel):
 
     @property
     def CurRunDate(self):
-        r"""数据时间
+        r"""<p>数据时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -65508,7 +65520,7 @@ class InstanceLifeCycleOpsDto(AbstractModel):
 
     @property
     def LifeRound(self):
-        r"""实例生命次数
+        r"""<p>实例生命次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -65520,7 +65532,7 @@ class InstanceLifeCycleOpsDto(AbstractModel):
 
     @property
     def RunType(self):
-        r"""运行类型 重跑/补录/周期/非周期
+        r"""<p>运行类型 重跑/补录/周期/非周期</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -65532,7 +65544,7 @@ class InstanceLifeCycleOpsDto(AbstractModel):
 
     @property
     def Tries(self):
-        r"""重跑次数
+        r"""<p>重跑次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -65544,7 +65556,7 @@ class InstanceLifeCycleOpsDto(AbstractModel):
 
     @property
     def InstanceLifeDetailDtoList(self):
-        r"""实例生命周期
+        r"""<p>实例生命周期</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of InstanceLifeDetailDto
         """
@@ -65556,7 +65568,7 @@ class InstanceLifeCycleOpsDto(AbstractModel):
 
     @property
     def RunnerState(self):
-        r"""Runner运行状态
+        r"""<p>Runner运行状态</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -65568,7 +65580,7 @@ class InstanceLifeCycleOpsDto(AbstractModel):
 
     @property
     def ErrorDesc(self):
-        r"""错误码
+        r"""<p>错误码</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -65580,7 +65592,7 @@ class InstanceLifeCycleOpsDto(AbstractModel):
 
     @property
     def ErrorCodeLevel(self):
-        r"""错误告警级别
+        r"""<p>错误告警级别</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -65592,7 +65604,7 @@ class InstanceLifeCycleOpsDto(AbstractModel):
 
     @property
     def InstanceLogListOpsDto(self):
-        r"""实例日志简略信息
+        r"""<p>实例日志简略信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.wedata.v20210820.models.InstanceLogInfo`
         """
@@ -65604,7 +65616,7 @@ class InstanceLifeCycleOpsDto(AbstractModel):
 
     @property
     def InstanceState(self):
-        r"""实例状态
+        r"""<p>实例状态</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -65616,7 +65628,7 @@ class InstanceLifeCycleOpsDto(AbstractModel):
 
     @property
     def ScheduleRunType(self):
-        r"""调度运行方式, 0: 周期调度, 1: 空跑调度
+        r"""<p>调度运行方式, 0: 周期调度, 1: 空跑调度</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -65628,7 +65640,7 @@ class InstanceLifeCycleOpsDto(AbstractModel):
 
     @property
     def ExecutionJobId(self):
-        r"""统一执行平台，下发执行Id
+        r"""<p>统一执行平台，下发执行Id</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -65640,7 +65652,7 @@ class InstanceLifeCycleOpsDto(AbstractModel):
 
     @property
     def InstanceRunType(self):
-        r"""实例运行类型: 0: 普通运行, 1: 空跑运行
+        r"""<p>实例运行类型: 0: 普通运行, 1: 空跑运行</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -65652,7 +65664,7 @@ class InstanceLifeCycleOpsDto(AbstractModel):
 
     @property
     def TotalLifeRound(self):
-        r"""实例当前总生命周期数
+        r"""<p>实例当前总生命周期数</p>
         :rtype: int
         """
         return self._TotalLifeRound
@@ -65663,7 +65675,7 @@ class InstanceLifeCycleOpsDto(AbstractModel):
 
     @property
     def TaskType(self):
-        r"""任务类型
+        r"""<p>任务类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.wedata.v20210820.models.TaskTypeOpsDto`
         """
@@ -65675,7 +65687,7 @@ class InstanceLifeCycleOpsDto(AbstractModel):
 
     @property
     def ResourceGroup(self):
-        r"""资源组id
+        r"""<p>资源组id</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -65684,6 +65696,42 @@ class InstanceLifeCycleOpsDto(AbstractModel):
     @ResourceGroup.setter
     def ResourceGroup(self, ResourceGroup):
         self._ResourceGroup = ResourceGroup
+
+    @property
+    def ServerlessResourceSpec(self):
+        r"""<p>Serverless 资源规格（CU）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ServerlessResourceSpec
+
+    @ServerlessResourceSpec.setter
+    def ServerlessResourceSpec(self, ServerlessResourceSpec):
+        self._ServerlessResourceSpec = ServerlessResourceSpec
+
+    @property
+    def ServerlessImageId(self):
+        r"""<p>Serverless 镜像 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ServerlessImageId
+
+    @ServerlessImageId.setter
+    def ServerlessImageId(self, ServerlessImageId):
+        self._ServerlessImageId = ServerlessImageId
+
+    @property
+    def ServerlessImageName(self):
+        r"""<p>Serverless 镜像名称，按镜像 ID 查询执行平台最新值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ServerlessImageName
+
+    @ServerlessImageName.setter
+    def ServerlessImageName(self, ServerlessImageName):
+        self._ServerlessImageName = ServerlessImageName
 
 
     def _deserialize(self, params):
@@ -65714,6 +65762,9 @@ class InstanceLifeCycleOpsDto(AbstractModel):
             self._TaskType = TaskTypeOpsDto()
             self._TaskType._deserialize(params.get("TaskType"))
         self._ResourceGroup = params.get("ResourceGroup")
+        self._ServerlessResourceSpec = params.get("ServerlessResourceSpec")
+        self._ServerlessImageId = params.get("ServerlessImageId")
+        self._ServerlessImageName = params.get("ServerlessImageName")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

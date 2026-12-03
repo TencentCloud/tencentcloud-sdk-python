@@ -24281,6 +24281,57 @@ class CloudFunctionItem(AbstractModel):
         
 
 
+class CloudMachineInfo(AbstractModel):
+    r"""多云主机资产统计
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CloudFromEnum: <p>云服务商枚举</p>
+        :type CloudFromEnum: str
+        :param _Count: <p>主机数量</p>
+        :type Count: int
+        """
+        self._CloudFromEnum = None
+        self._Count = None
+
+    @property
+    def CloudFromEnum(self):
+        r"""<p>云服务商枚举</p>
+        :rtype: str
+        """
+        return self._CloudFromEnum
+
+    @CloudFromEnum.setter
+    def CloudFromEnum(self, CloudFromEnum):
+        self._CloudFromEnum = CloudFromEnum
+
+    @property
+    def Count(self):
+        r"""<p>主机数量</p>
+        :rtype: int
+        """
+        return self._Count
+
+    @Count.setter
+    def Count(self, Count):
+        self._Count = Count
+
+
+    def _deserialize(self, params):
+        self._CloudFromEnum = params.get("CloudFromEnum")
+        self._Count = params.get("Count")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ClusterBaselinePolicy(AbstractModel):
     r"""集群基线策略
 
@@ -70547,6 +70598,195 @@ class DescribeCWPScanIpInfoResponse(AbstractModel):
         self._Location = params.get("Location")
         self._ISP = params.get("ISP")
         self._IsBelongTencent = params.get("IsBelongTencent")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCWPSummaryRequest(AbstractModel):
+    r"""DescribeCWPSummary请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        """
+        self._MemberId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCWPSummaryResponse(AbstractModel):
+    r"""DescribeCWPSummary返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ExposedMachineCount: <p>暴露机器数量</p>
+        :type ExposedMachineCount: int
+        :param _UninstalledAgentCount: <p>未安装主机安全Agent的机器数量</p>
+        :type UninstalledAgentCount: int
+        :param _OfflineAgentCount: <p>Agent已离线的机器数量</p>
+        :type OfflineAgentCount: int
+        :param _UnauthorizedAgentCount: <p>基础版的机器数量</p>
+        :type UnauthorizedAgentCount: int
+        :param _NewMachineCount: <p>新机器数量（最近15天）</p>
+        :type NewMachineCount: int
+        :param _NotProtectedCount: <p>未防护机器数量</p>
+        :type NotProtectedCount: int
+        :param _CloudMachineInfo: <p>多云主机统计</p>
+        :type CloudMachineInfo: list of CloudMachineInfo
+        :param _LeftQuota: <p>剩余配额</p>
+        :type LeftQuota: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ExposedMachineCount = None
+        self._UninstalledAgentCount = None
+        self._OfflineAgentCount = None
+        self._UnauthorizedAgentCount = None
+        self._NewMachineCount = None
+        self._NotProtectedCount = None
+        self._CloudMachineInfo = None
+        self._LeftQuota = None
+        self._RequestId = None
+
+    @property
+    def ExposedMachineCount(self):
+        r"""<p>暴露机器数量</p>
+        :rtype: int
+        """
+        return self._ExposedMachineCount
+
+    @ExposedMachineCount.setter
+    def ExposedMachineCount(self, ExposedMachineCount):
+        self._ExposedMachineCount = ExposedMachineCount
+
+    @property
+    def UninstalledAgentCount(self):
+        r"""<p>未安装主机安全Agent的机器数量</p>
+        :rtype: int
+        """
+        return self._UninstalledAgentCount
+
+    @UninstalledAgentCount.setter
+    def UninstalledAgentCount(self, UninstalledAgentCount):
+        self._UninstalledAgentCount = UninstalledAgentCount
+
+    @property
+    def OfflineAgentCount(self):
+        r"""<p>Agent已离线的机器数量</p>
+        :rtype: int
+        """
+        return self._OfflineAgentCount
+
+    @OfflineAgentCount.setter
+    def OfflineAgentCount(self, OfflineAgentCount):
+        self._OfflineAgentCount = OfflineAgentCount
+
+    @property
+    def UnauthorizedAgentCount(self):
+        r"""<p>基础版的机器数量</p>
+        :rtype: int
+        """
+        return self._UnauthorizedAgentCount
+
+    @UnauthorizedAgentCount.setter
+    def UnauthorizedAgentCount(self, UnauthorizedAgentCount):
+        self._UnauthorizedAgentCount = UnauthorizedAgentCount
+
+    @property
+    def NewMachineCount(self):
+        r"""<p>新机器数量（最近15天）</p>
+        :rtype: int
+        """
+        return self._NewMachineCount
+
+    @NewMachineCount.setter
+    def NewMachineCount(self, NewMachineCount):
+        self._NewMachineCount = NewMachineCount
+
+    @property
+    def NotProtectedCount(self):
+        r"""<p>未防护机器数量</p>
+        :rtype: int
+        """
+        return self._NotProtectedCount
+
+    @NotProtectedCount.setter
+    def NotProtectedCount(self, NotProtectedCount):
+        self._NotProtectedCount = NotProtectedCount
+
+    @property
+    def CloudMachineInfo(self):
+        r"""<p>多云主机统计</p>
+        :rtype: list of CloudMachineInfo
+        """
+        return self._CloudMachineInfo
+
+    @CloudMachineInfo.setter
+    def CloudMachineInfo(self, CloudMachineInfo):
+        self._CloudMachineInfo = CloudMachineInfo
+
+    @property
+    def LeftQuota(self):
+        r"""<p>剩余配额</p>
+        :rtype: int
+        """
+        return self._LeftQuota
+
+    @LeftQuota.setter
+    def LeftQuota(self, LeftQuota):
+        self._LeftQuota = LeftQuota
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._ExposedMachineCount = params.get("ExposedMachineCount")
+        self._UninstalledAgentCount = params.get("UninstalledAgentCount")
+        self._OfflineAgentCount = params.get("OfflineAgentCount")
+        self._UnauthorizedAgentCount = params.get("UnauthorizedAgentCount")
+        self._NewMachineCount = params.get("NewMachineCount")
+        self._NotProtectedCount = params.get("NotProtectedCount")
+        if params.get("CloudMachineInfo") is not None:
+            self._CloudMachineInfo = []
+            for item in params.get("CloudMachineInfo"):
+                obj = CloudMachineInfo()
+                obj._deserialize(item)
+                self._CloudMachineInfo.append(obj)
+        self._LeftQuota = params.get("LeftQuota")
         self._RequestId = params.get("RequestId")
 
 

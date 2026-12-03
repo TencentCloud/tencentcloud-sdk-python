@@ -52,6 +52,52 @@ class TioneClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateAggregatedMetricConfig(self, request):
+        r"""创建聚合指标配置
+
+        :param request: Request instance for CreateAggregatedMetricConfig.
+        :type request: :class:`tencentcloud.tione.v20211111.models.CreateAggregatedMetricConfigRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.CreateAggregatedMetricConfigResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateAggregatedMetricConfig", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateAggregatedMetricConfigResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateBaseline(self, request):
+        r"""创建基线标准
+
+        :param request: Request instance for CreateBaseline.
+        :type request: :class:`tencentcloud.tione.v20211111.models.CreateBaselineRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.CreateBaselineResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateBaseline", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateBaselineResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateDataSource(self, request):
         r"""创建数据源
 
@@ -89,6 +135,146 @@ class TioneClient(AbstractClient):
             body = self.call("CreateDataset", params, headers=headers)
             response = json.loads(body)
             model = models.CreateDatasetResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateEvaluationCustomSpec(self, request):
+        r"""创建评测任务配置
+
+        :param request: Request instance for CreateEvaluationCustomSpec.
+        :type request: :class:`tencentcloud.tione.v20211111.models.CreateEvaluationCustomSpecRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.CreateEvaluationCustomSpecResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateEvaluationCustomSpec", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateEvaluationCustomSpecResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateEvaluationDatasetMetrics(self, request):
+        r"""创建评测的数据集指标配置
+        备注：因为数据集可能含有15个指标，每个指标可能含有10个步骤，每个步骤可能最长可配置400000字符的脚本/打分模板。
+        因此需要单独创建每个数据集的配置，否则一个请求体可能装不下
+
+        :param request: Request instance for CreateEvaluationDatasetMetrics.
+        :type request: :class:`tencentcloud.tione.v20211111.models.CreateEvaluationDatasetMetricsRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.CreateEvaluationDatasetMetricsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateEvaluationDatasetMetrics", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateEvaluationDatasetMetricsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateEvaluationJudgeTemplate(self, request):
+        r"""创建评测打分模板
+
+        :param request: Request instance for CreateEvaluationJudgeTemplate.
+        :type request: :class:`tencentcloud.tione.v20211111.models.CreateEvaluationJudgeTemplateRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.CreateEvaluationJudgeTemplateResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateEvaluationJudgeTemplate", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateEvaluationJudgeTemplateResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateEvaluationModelInfo(self, request):
+        r"""创建一个供应商及其下至少一个模型配置，返回供应商 ID 和模型 ID 列表
+
+        :param request: Request instance for CreateEvaluationModelInfo.
+        :type request: :class:`tencentcloud.tione.v20211111.models.CreateEvaluationModelInfoRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.CreateEvaluationModelInfoResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateEvaluationModelInfo", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateEvaluationModelInfoResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateEvaluationSet(self, request):
+        r"""创建评测项
+
+        :param request: Request instance for CreateEvaluationSet.
+        :type request: :class:`tencentcloud.tione.v20211111.models.CreateEvaluationSetRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.CreateEvaluationSetResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateEvaluationSet", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateEvaluationSetResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateEvaluationTemplate(self, request):
+        r"""创建评测模板
+
+        :param request: Request instance for CreateEvaluationTemplate.
+        :type request: :class:`tencentcloud.tione.v20211111.models.CreateEvaluationTemplateRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.CreateEvaluationTemplateResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateEvaluationTemplate", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateEvaluationTemplateResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -236,6 +422,75 @@ class TioneClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateObjectiveEvaluation(self, request):
+        r"""创建客观评测接口
+
+        :param request: Request instance for CreateObjectiveEvaluation.
+        :type request: :class:`tencentcloud.tione.v20211111.models.CreateObjectiveEvaluationRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.CreateObjectiveEvaluationResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateObjectiveEvaluation", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateObjectiveEvaluationResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateObjectiveEvaluationDraft(self, request):
+        r"""创建客观评测草稿
+
+        :param request: Request instance for CreateObjectiveEvaluationDraft.
+        :type request: :class:`tencentcloud.tione.v20211111.models.CreateObjectiveEvaluationDraftRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.CreateObjectiveEvaluationDraftResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateObjectiveEvaluationDraft", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateObjectiveEvaluationDraftResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreatePerformanceEvaluation(self, request):
+        r"""创建性能评测接口
+
+        :param request: Request instance for CreatePerformanceEvaluation.
+        :type request: :class:`tencentcloud.tione.v20211111.models.CreatePerformanceEvaluationRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.CreatePerformanceEvaluationResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreatePerformanceEvaluation", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreatePerformanceEvaluationResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreatePresignedNotebookUrl(self, request):
         r"""生成Notebook访问链接
 
@@ -273,6 +528,29 @@ class TioneClient(AbstractClient):
             body = self.call("CreateRole", params, headers=headers)
             response = json.loads(body)
             model = models.CreateRoleResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateSubjectiveEvaluation(self, request):
+        r"""创建主观评测接口
+
+        :param request: Request instance for CreateSubjectiveEvaluation.
+        :type request: :class:`tencentcloud.tione.v20211111.models.CreateSubjectiveEvaluationRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.CreateSubjectiveEvaluationResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateSubjectiveEvaluation", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateSubjectiveEvaluationResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -328,6 +606,52 @@ class TioneClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DeleteAggregatedMetricConfig(self, request):
+        r"""删除聚合指标配置
+
+        :param request: Request instance for DeleteAggregatedMetricConfig.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DeleteAggregatedMetricConfigRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DeleteAggregatedMetricConfigResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteAggregatedMetricConfig", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteAggregatedMetricConfigResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteBaseline(self, request):
+        r"""删除基线标准
+
+        :param request: Request instance for DeleteBaseline.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DeleteBaselineRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DeleteBaselineResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteBaseline", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteBaselineResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DeleteDataSource(self, request):
         r"""删除数据源
 
@@ -365,6 +689,121 @@ class TioneClient(AbstractClient):
             body = self.call("DeleteDataset", params, headers=headers)
             response = json.loads(body)
             model = models.DeleteDatasetResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteEvaluationCustomSpec(self, request):
+        r"""删除评测任务配置
+
+        :param request: Request instance for DeleteEvaluationCustomSpec.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DeleteEvaluationCustomSpecRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DeleteEvaluationCustomSpecResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteEvaluationCustomSpec", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteEvaluationCustomSpecResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteEvaluationJudgeTemplate(self, request):
+        r"""删除评测打分模板
+
+        :param request: Request instance for DeleteEvaluationJudgeTemplate.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DeleteEvaluationJudgeTemplateRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DeleteEvaluationJudgeTemplateResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteEvaluationJudgeTemplate", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteEvaluationJudgeTemplateResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteEvaluationModelInfo(self, request):
+        r"""按供应商删除待评测模型服务配置，并同步删除其下所属模型
+
+        :param request: Request instance for DeleteEvaluationModelInfo.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DeleteEvaluationModelInfoRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DeleteEvaluationModelInfoResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteEvaluationModelInfo", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteEvaluationModelInfoResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteEvaluationSet(self, request):
+        r"""删除评测项
+
+        :param request: Request instance for DeleteEvaluationSet.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DeleteEvaluationSetRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DeleteEvaluationSetResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteEvaluationSet", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteEvaluationSetResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteEvaluationTemplate(self, request):
+        r"""删除评测模板
+
+        :param request: Request instance for DeleteEvaluationTemplate.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DeleteEvaluationTemplateRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DeleteEvaluationTemplateResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteEvaluationTemplate", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteEvaluationTemplateResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -512,6 +951,52 @@ class TioneClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DeleteObjectiveEvaluation(self, request):
+        r"""删除客观评测接口
+
+        :param request: Request instance for DeleteObjectiveEvaluation.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DeleteObjectiveEvaluationRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DeleteObjectiveEvaluationResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteObjectiveEvaluation", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteObjectiveEvaluationResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeletePerformanceEvaluation(self, request):
+        r"""删除性能评测接口
+
+        :param request: Request instance for DeletePerformanceEvaluation.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DeletePerformanceEvaluationRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DeletePerformanceEvaluationResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeletePerformanceEvaluation", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeletePerformanceEvaluationResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DeleteRole(self, request):
         r"""删除权限角色
 
@@ -526,6 +1011,29 @@ class TioneClient(AbstractClient):
             body = self.call("DeleteRole", params, headers=headers)
             response = json.loads(body)
             model = models.DeleteRoleResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteSubjectiveEvaluation(self, request):
+        r"""删除主观评测接口
+
+        :param request: Request instance for DeleteSubjectiveEvaluation.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DeleteSubjectiveEvaluationRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DeleteSubjectiveEvaluationResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteSubjectiveEvaluation", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteSubjectiveEvaluationResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -604,6 +1112,52 @@ class TioneClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DeleteUploadedAggregatedMetricsFile(self, request):
+        r"""删除已上传的聚合指标配置文件
+
+        :param request: Request instance for DeleteUploadedAggregatedMetricsFile.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DeleteUploadedAggregatedMetricsFileRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DeleteUploadedAggregatedMetricsFileResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteUploadedAggregatedMetricsFile", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteUploadedAggregatedMetricsFileResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteUploadedDatasetMetricsFile(self, request):
+        r"""删除已上传的指标配置文件
+
+        :param request: Request instance for DeleteUploadedDatasetMetricsFile.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DeleteUploadedDatasetMetricsFileRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DeleteUploadedDatasetMetricsFileResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteUploadedDatasetMetricsFile", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteUploadedDatasetMetricsFileResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeAccessRules(self, request):
         r"""列取访问权限规则列表
 
@@ -627,6 +1181,75 @@ class TioneClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeAggregatedMetricConfigs(self, request):
+        r"""获取聚合指标配置
+
+        :param request: Request instance for DescribeAggregatedMetricConfigs.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeAggregatedMetricConfigsRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeAggregatedMetricConfigsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeAggregatedMetricConfigs", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeAggregatedMetricConfigsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeAggregatedMetricsFilesCredential(self, request):
+        r"""获取聚合指标配置文件上传密钥
+
+        :param request: Request instance for DescribeAggregatedMetricsFilesCredential.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeAggregatedMetricsFilesCredentialRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeAggregatedMetricsFilesCredentialResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeAggregatedMetricsFilesCredential", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeAggregatedMetricsFilesCredentialResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeAggregatedMetricsOutputFile(self, request):
+        r"""获取聚合指标对比结果
+
+        :param request: Request instance for DescribeAggregatedMetricsOutputFile.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeAggregatedMetricsOutputFileRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeAggregatedMetricsOutputFileResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeAggregatedMetricsOutputFile", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeAggregatedMetricsOutputFileResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeAnnotatedTaskList(self, request):
         r"""本接口（DescribeAnnotatedTaskList）用于查询用户标注任务详细信息列表；支持各种过滤条件；
 
@@ -641,6 +1264,75 @@ class TioneClient(AbstractClient):
             body = self.call("DescribeAnnotatedTaskList", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeAnnotatedTaskListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeBaselineComparisonData(self, request):
+        r"""按已选基线查询可对比的评测项、指标选项和基线指标值；任一基线不存在、无权限或类别为 CAPABILITY 时整体失败，不返回部分结果
+
+        :param request: Request instance for DescribeBaselineComparisonData.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeBaselineComparisonDataRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeBaselineComparisonDataResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeBaselineComparisonData", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeBaselineComparisonDataResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeBaselineComparisonOverview(self, request):
+        r"""查询基线标准模型能力对比的入口概览；不分页，统计和模型摘要覆盖调用方有读取权限的全部可对比基线，只统计类别为 QUALITY 或 EFFICIENCY 的基线
+
+        :param request: Request instance for DescribeBaselineComparisonOverview.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeBaselineComparisonOverviewRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeBaselineComparisonOverviewResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeBaselineComparisonOverview", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeBaselineComparisonOverviewResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeBaselineList(self, request):
+        r"""获取基线标准列表
+
+        :param request: Request instance for DescribeBaselineList.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeBaselineListRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeBaselineListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeBaselineList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeBaselineListResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -811,6 +1503,144 @@ class TioneClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeComparisonResults(self, request):
+        r"""对比大模型评测
+
+        :param request: Request instance for DescribeComparisonResults.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeComparisonResultsRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeComparisonResultsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeComparisonResults", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeComparisonResultsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeComparisonsOutputs(self, request):
+        r"""下载对比结果
+
+        :param request: Request instance for DescribeComparisonsOutputs.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeComparisonsOutputsRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeComparisonsOutputsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeComparisonsOutputs", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeComparisonsOutputsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCrossAccountLogHistogram(self, request):
+        r"""获取跨账号日志数量直方图
+
+        :param request: Request instance for DescribeCrossAccountLogHistogram.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeCrossAccountLogHistogramRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeCrossAccountLogHistogramResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCrossAccountLogHistogram", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCrossAccountLogHistogramResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCrossAccountLogs(self, request):
+        r"""跨账号检索分析日志
+
+        :param request: Request instance for DescribeCrossAccountLogs.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeCrossAccountLogsRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeCrossAccountLogsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCrossAccountLogs", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCrossAccountLogsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCrossAccountLogsets(self, request):
+        r"""获取跨账号日志集列表
+
+        :param request: Request instance for DescribeCrossAccountLogsets.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeCrossAccountLogsetsRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeCrossAccountLogsetsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCrossAccountLogsets", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCrossAccountLogsetsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCrossAccountTopics(self, request):
+        r"""获取跨账号日志主题列表
+
+        :param request: Request instance for DescribeCrossAccountTopics.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeCrossAccountTopicsRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeCrossAccountTopicsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCrossAccountTopics", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCrossAccountTopicsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeDataSource(self, request):
         r"""获取数据源详情
 
@@ -857,6 +1687,29 @@ class TioneClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeDatasetMetricsFilesCredential(self, request):
+        r"""获取上传指标配置COS临时目录凭证
+
+        :param request: Request instance for DescribeDatasetMetricsFilesCredential.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeDatasetMetricsFilesCredentialRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeDatasetMetricsFilesCredentialResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeDatasetMetricsFilesCredential", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeDatasetMetricsFilesCredentialResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeDatasets(self, request):
         r"""查询数据集列表
 
@@ -871,6 +1724,420 @@ class TioneClient(AbstractClient):
             body = self.call("DescribeDatasets", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeDatasetsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeEvaluationBuiltInDatasets(self, request):
+        r"""获取内置评测集
+
+        :param request: Request instance for DescribeEvaluationBuiltInDatasets.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationBuiltInDatasetsRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationBuiltInDatasetsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeEvaluationBuiltInDatasets", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeEvaluationBuiltInDatasetsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeEvaluationComparisonContext(self, request):
+        r"""按已选模型返回模板清单、对比分组的执行记录候选与评测项指标选项；Models 与 ModelTemplateSelections 必须且只能填写一个
+
+        :param request: Request instance for DescribeEvaluationComparisonContext.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationComparisonContextRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationComparisonContextResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeEvaluationComparisonContext", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeEvaluationComparisonContextResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeEvaluationComparisonModelList(self, request):
+        r"""按模型身份聚合评测模板任务，返回可参与任务报告对比的模型列表；筛选在服务端聚合与分页之前生效
+
+        :param request: Request instance for DescribeEvaluationComparisonModelList.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationComparisonModelListRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationComparisonModelListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeEvaluationComparisonModelList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeEvaluationComparisonModelListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeEvaluationComparisonResults(self, request):
+        r"""按执行记录、模型下标和评测项指标范围查询对比取值；任一执行记录不存在、无权限或模型下标越界时整体失败，不返回部分结果
+
+        :param request: Request instance for DescribeEvaluationComparisonResults.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationComparisonResultsRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationComparisonResultsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeEvaluationComparisonResults", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeEvaluationComparisonResultsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeEvaluationCustomSpecList(self, request):
+        r"""获取评测任务配置
+
+        :param request: Request instance for DescribeEvaluationCustomSpecList.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationCustomSpecListRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationCustomSpecListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeEvaluationCustomSpecList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeEvaluationCustomSpecListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeEvaluationDatasetMetrics(self, request):
+        r"""获取指标配置详情（根据指标配置ID）
+
+        :param request: Request instance for DescribeEvaluationDatasetMetrics.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationDatasetMetricsRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationDatasetMetricsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeEvaluationDatasetMetrics", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeEvaluationDatasetMetricsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeEvaluationJudgeAdjustmentAsyncResponse(self, request):
+        r"""获取指标调试待评测服务响应：获取异步结果
+
+        :param request: Request instance for DescribeEvaluationJudgeAdjustmentAsyncResponse.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationJudgeAdjustmentAsyncResponseRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationJudgeAdjustmentAsyncResponseResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeEvaluationJudgeAdjustmentAsyncResponse", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeEvaluationJudgeAdjustmentAsyncResponseResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeEvaluationJudgeAdjustmentAsyncScore(self, request):
+        r"""获取指标调试的异步打分：获取异步结果
+
+        :param request: Request instance for DescribeEvaluationJudgeAdjustmentAsyncScore.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationJudgeAdjustmentAsyncScoreRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationJudgeAdjustmentAsyncScoreResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeEvaluationJudgeAdjustmentAsyncScore", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeEvaluationJudgeAdjustmentAsyncScoreResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeEvaluationJudgeAdjustmentResponse(self, request):
+        r"""获取指标调试待评测服务响应：创建异步请求
+
+        :param request: Request instance for DescribeEvaluationJudgeAdjustmentResponse.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationJudgeAdjustmentResponseRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationJudgeAdjustmentResponseResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeEvaluationJudgeAdjustmentResponse", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeEvaluationJudgeAdjustmentResponseResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeEvaluationJudgeAdjustmentScore(self, request):
+        r"""获取指标调试的异步打分：创建异步请求
+
+        :param request: Request instance for DescribeEvaluationJudgeAdjustmentScore.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationJudgeAdjustmentScoreRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationJudgeAdjustmentScoreResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeEvaluationJudgeAdjustmentScore", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeEvaluationJudgeAdjustmentScoreResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeEvaluationJudgeTemplateContent(self, request):
+        r"""获取评测打分模板内容
+
+        :param request: Request instance for DescribeEvaluationJudgeTemplateContent.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationJudgeTemplateContentRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationJudgeTemplateContentResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeEvaluationJudgeTemplateContent", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeEvaluationJudgeTemplateContentResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeEvaluationJudgeTemplateList(self, request):
+        r"""获取评测打分模板名称列表
+
+        :param request: Request instance for DescribeEvaluationJudgeTemplateList.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationJudgeTemplateListRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationJudgeTemplateListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeEvaluationJudgeTemplateList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeEvaluationJudgeTemplateListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeEvaluationModelInfoList(self, request):
+        r"""按 BY_SUPPLIER 或 BY_MODEL 查询待评测模型服务配置；响应不返回鉴权值
+
+        :param request: Request instance for DescribeEvaluationModelInfoList.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationModelInfoListRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationModelInfoListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeEvaluationModelInfoList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeEvaluationModelInfoListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeEvaluationPathName(self, request):
+        r"""查询评测路径名称
+
+        :param request: Request instance for DescribeEvaluationPathName.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationPathNameRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationPathNameResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeEvaluationPathName", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeEvaluationPathNameResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeEvaluationSetList(self, request):
+        r"""获取评测项
+
+        :param request: Request instance for DescribeEvaluationSetList.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationSetListRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationSetListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeEvaluationSetList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeEvaluationSetListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeEvaluationSummaries(self, request):
+        r"""获取评测结果
+
+        :param request: Request instance for DescribeEvaluationSummaries.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationSummariesRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationSummariesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeEvaluationSummaries", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeEvaluationSummariesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeEvaluationTemplateList(self, request):
+        r"""获取评测模板
+
+        :param request: Request instance for DescribeEvaluationTemplateList.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationTemplateListRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationTemplateListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeEvaluationTemplateList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeEvaluationTemplateListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeEvaluationsMetrics(self, request):
+        r"""获取评测任务对应的所有评测指标
+
+        :param request: Request instance for DescribeEvaluationsMetrics.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationsMetricsRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeEvaluationsMetricsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeEvaluationsMetrics", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeEvaluationsMetricsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -942,6 +2209,121 @@ class TioneClient(AbstractClient):
             body = self.call("DescribeInferTemplates", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeInferTemplatesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeJudgeTemplateHints(self, request):
+        r"""获取打分模板输入提示
+
+        :param request: Request instance for DescribeJudgeTemplateHints.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeJudgeTemplateHintsRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeJudgeTemplateHintsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeJudgeTemplateHints", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeJudgeTemplateHintsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeJudgedDatum(self, request):
+        r"""获取评测后单条评测数据集内容
+
+        :param request: Request instance for DescribeJudgedDatum.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeJudgedDatumRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeJudgedDatumResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeJudgedDatum", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeJudgedDatumResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeJudgedDatumScoringDetail(self, request):
+        r"""获取单条评测结果详情
+
+        :param request: Request instance for DescribeJudgedDatumScoringDetail.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeJudgedDatumScoringDetailRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeJudgedDatumScoringDetailResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeJudgedDatumScoringDetail", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeJudgedDatumScoringDetailResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeLLMAPIConnectivity(self, request):
+        r"""模型评测第三方API连通性测试
+
+        :param request: Request instance for DescribeLLMAPIConnectivity.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeLLMAPIConnectivityRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeLLMAPIConnectivityResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeLLMAPIConnectivity", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeLLMAPIConnectivityResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeLatestComparisonEvaluations(self, request):
+        r"""获取该子用户上一次的模型对比情况，包括所选的任务，以及对应任务包含的模型、CFS评测集/开源数据集
+
+        :param request: Request instance for DescribeLatestComparisonEvaluations.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeLatestComparisonEvaluationsRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeLatestComparisonEvaluationsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeLatestComparisonEvaluations", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeLatestComparisonEvaluationsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -1250,6 +2632,282 @@ class TioneClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeObjectiveEvaluation(self, request):
+        r"""获取客观评测详情
+
+        :param request: Request instance for DescribeObjectiveEvaluation.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeObjectiveEvaluationRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeObjectiveEvaluationResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeObjectiveEvaluation", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeObjectiveEvaluationResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeObjectiveEvaluationDraft(self, request):
+        r"""获取客观评测草稿
+
+        :param request: Request instance for DescribeObjectiveEvaluationDraft.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeObjectiveEvaluationDraftRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeObjectiveEvaluationDraftResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeObjectiveEvaluationDraft", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeObjectiveEvaluationDraftResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeObjectiveEvaluationMetrics(self, request):
+        r"""获取自动评测整体指标
+
+        :param request: Request instance for DescribeObjectiveEvaluationMetrics.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeObjectiveEvaluationMetricsRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeObjectiveEvaluationMetricsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeObjectiveEvaluationMetrics", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeObjectiveEvaluationMetricsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeObjectiveEvaluationOutputs(self, request):
+        r"""获取客观评测模型推理输出
+
+        :param request: Request instance for DescribeObjectiveEvaluationOutputs.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeObjectiveEvaluationOutputsRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeObjectiveEvaluationOutputsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeObjectiveEvaluationOutputs", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeObjectiveEvaluationOutputsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeObjectiveEvaluationProgress(self, request):
+        r"""获取客观评测推理进度
+
+        :param request: Request instance for DescribeObjectiveEvaluationProgress.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeObjectiveEvaluationProgressRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeObjectiveEvaluationProgressResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeObjectiveEvaluationProgress", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeObjectiveEvaluationProgressResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeObjectiveEvaluationReuseCandidates(self, request):
+        r"""获取自动评测复用已有结果的 execution 候选
+
+        :param request: Request instance for DescribeObjectiveEvaluationReuseCandidates.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeObjectiveEvaluationReuseCandidatesRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeObjectiveEvaluationReuseCandidatesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeObjectiveEvaluationReuseCandidates", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeObjectiveEvaluationReuseCandidatesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeObjectiveEvaluations(self, request):
+        r"""获取客观评测任务列表
+
+        :param request: Request instance for DescribeObjectiveEvaluations.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeObjectiveEvaluationsRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeObjectiveEvaluationsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeObjectiveEvaluations", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeObjectiveEvaluationsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribePerformanceEvaluation(self, request):
+        r"""获取性能评测详情
+
+        :param request: Request instance for DescribePerformanceEvaluation.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribePerformanceEvaluationRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribePerformanceEvaluationResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribePerformanceEvaluation", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribePerformanceEvaluationResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribePerformanceEvaluationList(self, request):
+        r"""获取性能评测任务列表
+
+        :param request: Request instance for DescribePerformanceEvaluationList.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribePerformanceEvaluationListRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribePerformanceEvaluationListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribePerformanceEvaluationList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribePerformanceEvaluationListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribePerformanceEvaluationMetrics(self, request):
+        r"""获取性能评测整体结果
+
+        :param request: Request instance for DescribePerformanceEvaluationMetrics.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribePerformanceEvaluationMetricsRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribePerformanceEvaluationMetricsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribePerformanceEvaluationMetrics", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribePerformanceEvaluationMetricsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribePerformanceEvaluationOutputs(self, request):
+        r"""获取性能评测结果下载链接
+
+        :param request: Request instance for DescribePerformanceEvaluationOutputs.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribePerformanceEvaluationOutputsRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribePerformanceEvaluationOutputsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribePerformanceEvaluationOutputs", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribePerformanceEvaluationOutputsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribePerformanceEvaluationReuseCandidates(self, request):
+        r"""获取性能评测复用已有结果的执行记录候选结果
+
+        :param request: Request instance for DescribePerformanceEvaluationReuseCandidates.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribePerformanceEvaluationReuseCandidatesRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribePerformanceEvaluationReuseCandidatesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribePerformanceEvaluationReuseCandidates", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribePerformanceEvaluationReuseCandidatesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribePlatformImages(self, request):
         r"""查询平台镜像信息
 
@@ -1388,6 +3046,29 @@ class TioneClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeScoringDetail(self, request):
+        r"""获取打分页面的信息
+
+        :param request: Request instance for DescribeScoringDetail.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeScoringDetailRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeScoringDetailResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeScoringDetail", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeScoringDetailResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeSubAccountLinuxUserInfos(self, request):
         r"""批量查询子账号Linux用户信息
 
@@ -1402,6 +3083,98 @@ class TioneClient(AbstractClient):
             body = self.call("DescribeSubAccountLinuxUserInfos", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeSubAccountLinuxUserInfosResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeSubjectiveEvaluation(self, request):
+        r"""获取主观评测详情
+
+        :param request: Request instance for DescribeSubjectiveEvaluation.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeSubjectiveEvaluationRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeSubjectiveEvaluationResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeSubjectiveEvaluation", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeSubjectiveEvaluationResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeSubjectiveEvaluationOutputs(self, request):
+        r"""获取主观评测模型推理输出
+
+        :param request: Request instance for DescribeSubjectiveEvaluationOutputs.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeSubjectiveEvaluationOutputsRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeSubjectiveEvaluationOutputsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeSubjectiveEvaluationOutputs", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeSubjectiveEvaluationOutputsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeSubjectiveEvaluationProgress(self, request):
+        r"""获取主观评测推理进度接口
+
+        :param request: Request instance for DescribeSubjectiveEvaluationProgress.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeSubjectiveEvaluationProgressRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeSubjectiveEvaluationProgressResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeSubjectiveEvaluationProgress", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeSubjectiveEvaluationProgressResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeSubjectiveEvaluations(self, request):
+        r"""获取主观评测任务列表
+
+        :param request: Request instance for DescribeSubjectiveEvaluations.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeSubjectiveEvaluationsRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeSubjectiveEvaluationsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeSubjectiveEvaluations", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeSubjectiveEvaluationsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -1540,6 +3313,98 @@ class TioneClient(AbstractClient):
             body = self.call("DescribeTrainingTasks", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeTrainingTasksResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeUploadedAggregatedMetricsConfig(self, request):
+        r"""获取已上传文件解析后的指标配置
+
+        :param request: Request instance for DescribeUploadedAggregatedMetricsConfig.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeUploadedAggregatedMetricsConfigRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeUploadedAggregatedMetricsConfigResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeUploadedAggregatedMetricsConfig", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeUploadedAggregatedMetricsConfigResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeUploadedAggregatedMetricsFiles(self, request):
+        r"""获取已上传的聚合指标配置文件
+
+        :param request: Request instance for DescribeUploadedAggregatedMetricsFiles.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeUploadedAggregatedMetricsFilesRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeUploadedAggregatedMetricsFilesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeUploadedAggregatedMetricsFiles", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeUploadedAggregatedMetricsFilesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeUploadedDatasetMetricsConfig(self, request):
+        r"""获取已上传文件解析后的指标配置
+
+        :param request: Request instance for DescribeUploadedDatasetMetricsConfig.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeUploadedDatasetMetricsConfigRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeUploadedDatasetMetricsConfigResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeUploadedDatasetMetricsConfig", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeUploadedDatasetMetricsConfigResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeUploadedDatasetMetricsFiles(self, request):
+        r"""获取已上传的指标配置文件
+
+        :param request: Request instance for DescribeUploadedDatasetMetricsFiles.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeUploadedDatasetMetricsFilesRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeUploadedDatasetMetricsFilesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeUploadedDatasetMetricsFiles", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeUploadedDatasetMetricsFilesResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -1938,6 +3803,98 @@ class TioneClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifyBaseline(self, request):
+        r"""编辑基线标准
+
+        :param request: Request instance for ModifyBaseline.
+        :type request: :class:`tencentcloud.tione.v20211111.models.ModifyBaselineRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ModifyBaselineResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyBaseline", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyBaselineResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyEvaluationModelInfo(self, request):
+        r"""编辑待评测模型服务配置；按供应商编辑与单独编辑模型互斥，Supplier 与 ModelInfo 必须且只能填写一个
+
+        :param request: Request instance for ModifyEvaluationModelInfo.
+        :type request: :class:`tencentcloud.tione.v20211111.models.ModifyEvaluationModelInfoRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ModifyEvaluationModelInfoResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyEvaluationModelInfo", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyEvaluationModelInfoResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyEvaluationSet(self, request):
+        r"""编辑评测项
+
+        :param request: Request instance for ModifyEvaluationSet.
+        :type request: :class:`tencentcloud.tione.v20211111.models.ModifyEvaluationSetRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ModifyEvaluationSetResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyEvaluationSet", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyEvaluationSetResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyEvaluationTemplate(self, request):
+        r"""编辑评测模板
+
+        :param request: Request instance for ModifyEvaluationTemplate.
+        :type request: :class:`tencentcloud.tione.v20211111.models.ModifyEvaluationTemplateRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ModifyEvaluationTemplateResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyEvaluationTemplate", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyEvaluationTemplateResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyModelService(self, request):
         r"""用于更新模型服务
 
@@ -2053,6 +4010,144 @@ class TioneClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifyObjectiveEvaluation(self, request):
+        r"""编辑客观评测接口
+
+        :param request: Request instance for ModifyObjectiveEvaluation.
+        :type request: :class:`tencentcloud.tione.v20211111.models.ModifyObjectiveEvaluationRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ModifyObjectiveEvaluationResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyObjectiveEvaluation", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyObjectiveEvaluationResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyObjectiveEvaluationMetricsWeights(self, request):
+        r"""修改评测整体指标权重
+
+        :param request: Request instance for ModifyObjectiveEvaluationMetricsWeights.
+        :type request: :class:`tencentcloud.tione.v20211111.models.ModifyObjectiveEvaluationMetricsWeightsRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ModifyObjectiveEvaluationMetricsWeightsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyObjectiveEvaluationMetricsWeights", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyObjectiveEvaluationMetricsWeightsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyObjectiveEvaluationName(self, request):
+        r"""修改客观评测名称
+
+        :param request: Request instance for ModifyObjectiveEvaluationName.
+        :type request: :class:`tencentcloud.tione.v20211111.models.ModifyObjectiveEvaluationNameRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ModifyObjectiveEvaluationNameResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyObjectiveEvaluationName", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyObjectiveEvaluationNameResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyObjevalTags(self, request):
+        r"""修改客观评测任务标签
+
+        :param request: Request instance for ModifyObjevalTags.
+        :type request: :class:`tencentcloud.tione.v20211111.models.ModifyObjevalTagsRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ModifyObjevalTagsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyObjevalTags", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyObjevalTagsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyPerformanceEvaluation(self, request):
+        r"""修改性能评测接口
+
+        :param request: Request instance for ModifyPerformanceEvaluation.
+        :type request: :class:`tencentcloud.tione.v20211111.models.ModifyPerformanceEvaluationRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ModifyPerformanceEvaluationResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyPerformanceEvaluation", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyPerformanceEvaluationResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyPerformanceEvaluationConclusionConfig(self, request):
+        r"""编辑性能评测任务最终指标配置
+
+        :param request: Request instance for ModifyPerformanceEvaluationConclusionConfig.
+        :type request: :class:`tencentcloud.tione.v20211111.models.ModifyPerformanceEvaluationConclusionConfigRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ModifyPerformanceEvaluationConclusionConfigResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyPerformanceEvaluationConclusionConfig", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyPerformanceEvaluationConclusionConfigResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyRole(self, request):
         r"""修改自定义角色
 
@@ -2136,6 +4231,75 @@ class TioneClient(AbstractClient):
             body = self.call("ModifyServiceGroupWeights", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyServiceGroupWeightsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifySubevalTags(self, request):
+        r"""修改主观评测任务标签
+
+        :param request: Request instance for ModifySubevalTags.
+        :type request: :class:`tencentcloud.tione.v20211111.models.ModifySubevalTagsRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ModifySubevalTagsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifySubevalTags", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifySubevalTagsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifySubjectiveEvaluation(self, request):
+        r"""编辑主观评测接口
+
+        :param request: Request instance for ModifySubjectiveEvaluation.
+        :type request: :class:`tencentcloud.tione.v20211111.models.ModifySubjectiveEvaluationRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ModifySubjectiveEvaluationResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifySubjectiveEvaluation", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifySubjectiveEvaluationResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifySubjectiveEvaluationName(self, request):
+        r"""修改主观评测名称
+
+        :param request: Request instance for ModifySubjectiveEvaluationName.
+        :type request: :class:`tencentcloud.tione.v20211111.models.ModifySubjectiveEvaluationNameRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ModifySubjectiveEvaluationNameResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifySubjectiveEvaluationName", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifySubjectiveEvaluationNameResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -2329,6 +4493,75 @@ class TioneClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def StopObjectiveEvaluation(self, request):
+        r"""停止客观评测接口
+
+        :param request: Request instance for StopObjectiveEvaluation.
+        :type request: :class:`tencentcloud.tione.v20211111.models.StopObjectiveEvaluationRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.StopObjectiveEvaluationResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("StopObjectiveEvaluation", params, headers=headers)
+            response = json.loads(body)
+            model = models.StopObjectiveEvaluationResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def StopPerformanceEvaluation(self, request):
+        r"""停止性能评测接口
+
+        :param request: Request instance for StopPerformanceEvaluation.
+        :type request: :class:`tencentcloud.tione.v20211111.models.StopPerformanceEvaluationRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.StopPerformanceEvaluationResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("StopPerformanceEvaluation", params, headers=headers)
+            response = json.loads(body)
+            model = models.StopPerformanceEvaluationResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def StopSubjectiveEvaluation(self, request):
+        r"""停止主观评测接口
+
+        :param request: Request instance for StopSubjectiveEvaluation.
+        :type request: :class:`tencentcloud.tione.v20211111.models.StopSubjectiveEvaluationRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.StopSubjectiveEvaluationResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("StopSubjectiveEvaluation", params, headers=headers)
+            response = json.loads(body)
+            model = models.StopSubjectiveEvaluationResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def StopTrainingTask(self, request):
         r"""停止模型训练任务
 
@@ -2343,6 +4576,29 @@ class TioneClient(AbstractClient):
             body = self.call("StopTrainingTask", params, headers=headers)
             response = json.loads(body)
             model = models.StopTrainingTaskResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def SubmitEvaluationScore(self, request):
+        r"""对在线服务的回复进行打分
+
+        :param request: Request instance for SubmitEvaluationScore.
+        :type request: :class:`tencentcloud.tione.v20211111.models.SubmitEvaluationScoreRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.SubmitEvaluationScoreResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("SubmitEvaluationScore", params, headers=headers)
+            response = json.loads(body)
+            model = models.SubmitEvaluationScoreResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

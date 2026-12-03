@@ -463,6 +463,29 @@ class DbbrainClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateTableSpaceDataRefreshTaskV2(self, request):
+        r"""创建一个表空间数据刷新任务（扫描实例所有表空间信息，支持 MySQL 系列/MongoDB 等）。
+
+        :param request: Request instance for CreateTableSpaceDataRefreshTaskV2.
+        :type request: :class:`tencentcloud.dbbrain.v20210527.models.CreateTableSpaceDataRefreshTaskV2Request`
+        :rtype: :class:`tencentcloud.dbbrain.v20210527.models.CreateTableSpaceDataRefreshTaskV2Response`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateTableSpaceDataRefreshTaskV2", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateTableSpaceDataRefreshTaskV2Response()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateUserAutonomyProfile(self, request):
         r"""自治中心-终止自治任务（单次）；注意：接口需要加白名单。
 
@@ -1926,6 +1949,29 @@ class DbbrainClient(AbstractClient):
             body = self.call("DescribeSqlTemplate", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeSqlTemplateResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeTableSpaceDataRefreshTasksV2(self, request):
+        r"""查询表空间数据刷新任务列表及状态。
+
+        :param request: Request instance for DescribeTableSpaceDataRefreshTasksV2.
+        :type request: :class:`tencentcloud.dbbrain.v20210527.models.DescribeTableSpaceDataRefreshTasksV2Request`
+        :rtype: :class:`tencentcloud.dbbrain.v20210527.models.DescribeTableSpaceDataRefreshTasksV2Response`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeTableSpaceDataRefreshTasksV2", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeTableSpaceDataRefreshTasksV2Response()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

@@ -1275,6 +1275,24 @@ class LiveClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeleteCustomDictTemplate(
+            self,
+            request: models.DeleteCustomDictTemplateRequest,
+            opts: Dict = None,
+    ) -> models.DeleteCustomDictTemplateResponse:
+        """
+        删除字幕热词模板。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteCustomDictTemplate"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteCustomDictTemplateResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DeleteLiveAvatarCloneFigure(
             self,
             request: models.DeleteLiveAvatarCloneFigureRequest,
@@ -1742,6 +1760,24 @@ class LiveClient(AbstractClient):
         kwargs["action"] = "DeleteScreenshotTask"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DeleteScreenshotTaskResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteSubtitleTemplate(
+            self,
+            request: models.DeleteSubtitleTemplateRequest,
+            opts: Dict = None,
+    ) -> models.DeleteSubtitleTemplateResponse:
+        """
+        删除字幕模板。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteSubtitleTemplate"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteSubtitleTemplateResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

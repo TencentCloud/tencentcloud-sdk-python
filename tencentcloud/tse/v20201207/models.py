@@ -15251,135 +15251,52 @@ class CreateEngineRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _EngineType: 引擎类型。参考值：
-- zookeeper
-- nacos
-- consul
-- apollo
-- eureka
-- polaris
+        :param _EngineType: <p>引擎类型。参考值：</p><ul><li>zookeeper</li><li>nacos</li><li>consul</li><li>apollo</li><li>eureka</li><li>polaris</li></ul>
         :type EngineType: str
-        :param _EngineVersion: 引擎的开源版本。每种引擎支持的开源版本不同，请参考产品文档或者控制台购买页
+        :param _EngineVersion: <p>引擎的开源版本。每种引擎支持的开源版本不同，请参考产品文档或者控制台购买页</p>
         :type EngineVersion: str
-        :param _EngineProductVersion: 引擎的产品版本。参考值：
-- STANDARD： 标准版
-- PROFESSIONAL: 专业版（Zookeeper）/企业版（PolarisMesh）
-
-引擎各版本及可选择的规格、节点数说明：
-apollo - STANDARD版本
-规格列表：1C2G、2C4G、4C8G、8C16G、16C32G
-节点数：1，2，3，4，5
-
-eureka - STANDARD版本
-规格列表：1C2G、2C4G、4C8G、8C16G、16C32G
-节点数：3，4，5
-
-polarismesh - STANDARD版本
-规格列表：NUM50、NUM100、NUM200、NUM500、NUM1000、NUM5000、NUM10000、NUM50000
-
-兼容原spec-xxxxxx形式的规格ID
+        :param _EngineProductVersion: <p>引擎的产品版本。参考值：</p><ul><li>STANDARD： 标准版</li><li>PROFESSIONAL: 专业版（Zookeeper）/企业版（PolarisMesh）</li></ul><p>引擎各版本及可选择的规格、节点数说明：<br>apollo - STANDARD版本<br>规格列表：1C2G、2C4G、4C8G、8C16G、16C32G<br>节点数：1，2，3，4，5</p><p>eureka - STANDARD版本<br>规格列表：1C2G、2C4G、4C8G、8C16G、16C32G<br>节点数：3，4，5</p><p>polarismesh - STANDARD版本<br>规格列表：NUM50、NUM100、NUM200、NUM500、NUM1000、NUM5000、NUM10000、NUM50000</p><p>兼容原spec-xxxxxx形式的规格ID</p>
         :type EngineProductVersion: str
-        :param _EngineRegion: 引擎所在地域。参考值说明：
-中国区 参考值：
-- ap-guangzhou：广州
-- ap-beijing：北京
-- ap-chengdu：成都
-- ap-chongqing：重庆
-- ap-nanjing：南京
-- ap-shanghai：上海
-- ap-hongkong：香港
-- ap-taipei：台北
-亚太区 参考值：
-- ap-jakarta：雅加达
-- ap-singapore：新加坡
-北美区 参考值
-- na-siliconvalley：硅谷
-- na-ashburn: 弗吉尼亚
-金融专区 参考值
-- ap-beijing-fsi：北京金融
-- ap-shanghai-fsi：上海金融
-- ap-shenzhen-fsi：深圳金融
+        :param _EngineRegion: <p>引擎所在地域。参考值说明：<br>中国区 参考值：</p><ul><li>ap-guangzhou：广州</li><li>ap-beijing：北京</li><li>ap-chengdu：成都</li><li>ap-chongqing：重庆</li><li>ap-nanjing：南京</li><li>ap-shanghai：上海</li><li>ap-hongkong：香港</li><li>ap-taipei：台北<br>亚太区 参考值：</li><li>ap-jakarta：雅加达</li><li>ap-singapore：新加坡<br>北美区 参考值</li><li>na-siliconvalley：硅谷</li><li>na-ashburn: 弗吉尼亚<br>金融专区 参考值</li><li>ap-beijing-fsi：北京金融</li><li>ap-shanghai-fsi：上海金融</li><li>ap-shenzhen-fsi：深圳金融</li></ul>
         :type EngineRegion: str
-        :param _EngineName: 引擎名称。参考值：
-- eurek-test
+        :param _EngineName: <p>引擎名称。参考值：</p><ul><li>eurek-test</li></ul>
         :type EngineName: str
-        :param _TradeType: 付费类型。参考值：
-- 0：后付费
-- 1：预付费（接口暂不支持创建预付费实例）
+        :param _TradeType: <p>付费类型。参考值：</p><ul><li>0：后付费</li><li>1：预付费（接口暂不支持创建预付费实例）</li></ul>
         :type TradeType: int
-        :param _EngineResourceSpec: 引擎的节点规格 ID。参见EngineProductVersion字段说明
-北极星支持的引擎规格ID与节点数对应关系：
-基础版：
-spec-c160bas1 500
-spec-c160bas2 1000
-spec-c160bas3 2000
-spec-c160bas4 5000
-spec-c160bas5 10000
-spec-c160bas6 20000
-spec-c160bas7 50000
-企业版：
-spec-c160pro50 50
-spec-c160pro100 100
-spec-c160pro200 200
-spec-c160pro500 500
-spec-c160pro1k 1000
-spec-c160pro5k 5000
-spec-c160pro10k 10000
-spec-c160pro20k 20000
-spec-c160pro50k 50000
-开发版：
-spec-c160dev1 50
+        :param _EngineResourceSpec: <p>引擎的节点规格 ID。参见EngineProductVersion字段说明<br>北极星支持的引擎规格ID与节点数对应关系：<br>基础版：<br>spec-c160bas1 500<br>spec-c160bas2 1000<br>spec-c160bas3 2000<br>spec-c160bas4 5000<br>spec-c160bas5 10000<br>spec-c160bas6 20000<br>spec-c160bas7 50000<br>企业版：<br>spec-c160pro50 50<br>spec-c160pro100 100<br>spec-c160pro200 200<br>spec-c160pro500 500<br>spec-c160pro1k 1000<br>spec-c160pro5k 5000<br>spec-c160pro10k 10000<br>spec-c160pro20k 20000<br>spec-c160pro50k 50000<br>开发版：<br>spec-c160dev1 50</p>
         :type EngineResourceSpec: str
-        :param _EngineNodeNum: 引擎的节点数量。参见EngineProductVersion字段说明
+        :param _EngineNodeNum: <p>引擎的节点数量。参见EngineProductVersion字段说明</p>
         :type EngineNodeNum: int
-        :param _VpcId: VPC ID。在 VPC 的子网内分配一个 IP 作为引擎的访问地址。参考值：
-- vpc-conz6aix
+        :param _VpcId: <p>VPC ID。在 VPC 的子网内分配一个 IP 作为引擎的访问地址。参考值：</p><ul><li>vpc-conz6aix</li></ul>
         :type VpcId: str
-        :param _SubnetId: 子网 ID。在 VPC 的子网内分配一个 IP 作为引擎的访问地址。参考值：
-- subnet-ahde9me9
+        :param _SubnetId: <p>子网 ID。在 VPC 的子网内分配一个 IP 作为引擎的访问地址。参考值：</p><ul><li>subnet-ahde9me9</li></ul>
         :type SubnetId: str
-        :param _ApolloEnvParams: Apollo 环境配置参数列表。参数说明：
-如果创建Apollo类型，此参数为必填的环境信息列表，最多可选4个环境。环境信息参数说明：
-- Name：环境名。参考值：prod, dev, fat, uat
-- EngineResourceSpec：环境内引擎的节点规格ID。参见EngineProductVersion参数说明
-- EngineNodeNum：环境内引擎的节点数量。参见EngineProductVersion参数说明，其中prod环境支持的节点数为2，3，4，5
-- StorageCapacity：配置存储空间大小，以GB为单位，步长为5.参考值：35
-- VpcId：VPC ID。参考值：vpc-conz6aix
-- SubnetId：子网 ID。参考值：subnet-ahde9me9
+        :param _ApolloEnvParams: <p>Apollo 环境配置参数列表。参数说明：<br>如果创建Apollo类型，此参数为必填的环境信息列表，最多可选4个环境。环境信息参数说明：</p><ul><li>Name：环境名。参考值：prod, dev, fat, uat</li><li>EngineResourceSpec：环境内引擎的节点规格ID。参见EngineProductVersion参数说明</li><li>EngineNodeNum：环境内引擎的节点数量。参见EngineProductVersion参数说明，其中prod环境支持的节点数为2，3，4，5</li><li>StorageCapacity：配置存储空间大小，以GB为单位，步长为5.参考值：35</li><li>VpcId：VPC ID。参考值：vpc-conz6aix</li><li>SubnetId：子网 ID。参考值：subnet-ahde9me9</li></ul>
         :type ApolloEnvParams: list of ApolloEnvParam
-        :param _EngineTags: 引擎的标签列表。用户自定义的key/value形式，无参考值
+        :param _EngineTags: <p>引擎的标签列表。用户自定义的key/value形式，无参考值</p>
         :type EngineTags: list of InstanceTagInfo
-        :param _EngineAdmin: 引擎的初始账号信息。可设置参数：
-- Name：控制台初始用户名
-- Password：控制台初始密码
-- Token：引擎接口的管理员 Token
+        :param _EngineAdmin: <p>引擎的初始账号信息。可设置参数：</p><ul><li>Name：控制台初始用户名</li><li>Password：控制台初始密码</li><li>Token：引擎接口的管理员 Token</li></ul>
         :type EngineAdmin: :class:`tencentcloud.tse.v20201207.models.EngineAdmin`
-        :param _PrepaidPeriod: 预付费时长，以月为单位
+        :param _PrepaidPeriod: <p>预付费时长，以月为单位</p>
         :type PrepaidPeriod: int
-        :param _PrepaidRenewFlag: 自动续费标记，仅预付费使用。参考值：
-- 0：不自动续费
-- 1：自动续费
+        :param _PrepaidRenewFlag: <p>自动续费标记，仅预付费使用。参考值：</p><ul><li>0：不自动续费</li><li>1：自动续费</li></ul>
         :type PrepaidRenewFlag: int
-        :param _EngineRegionInfos: 跨地域部署的引擎地域配置详情
-zk标准版没有跨地域部署，请不要填写
-zk专业版跨地域部署开启了固定Leader所在地域，需要满足以下条件
-- 固定Leader所在地域当前仅支持跨两个地域
-- leader地域的副本数必须是3/2 + 1，5/2+1，7/2+1，也就是 2，3，4
+        :param _EngineRegionInfos: <p>跨地域部署的引擎地域配置详情<br>zk标准版没有跨地域部署，请不要填写<br>zk专业版跨地域部署开启了固定Leader所在地域，需要满足以下条件</p><ul><li>固定Leader所在地域当前仅支持跨两个地域</li><li>leader地域的副本数必须是3/2 + 1，5/2+1，7/2+1，也就是 2，3，4</li></ul>
         :type EngineRegionInfos: list of EngineRegionInfo
-        :param _StorageType: zk标准版请填CLOUD_PREMIUM，zk标准版无法选择磁盘类型和磁盘容量，默认为CLOUD_PREMIUM
-zk专业版可以为：CLOUD_SSD,CLOUD_SSD_PLUS,CLOUD_PREMIUM
+        :param _StorageType: <p>zk标准版请填CLOUD_PREMIUM，zk标准版无法选择磁盘类型和磁盘容量，默认为CLOUD_PREMIUM<br>zk专业版可以为：CLOUD_SSD,CLOUD_SSD_PLUS,CLOUD_PREMIUM</p>
         :type StorageType: str
-        :param _StorageCapacity: zk标准版请填50，zk标准版无法选择磁盘类型和磁盘容量，磁盘容量默认为50
+        :param _StorageCapacity: <p>zk标准版请填50，zk标准版无法选择磁盘类型和磁盘容量，磁盘容量默认为50</p>
         :type StorageCapacity: int
-        :param _StorageOption: zk专业版至多有两个盘，且磁盘的容量在50-3200之间
-如果只有一个磁盘，storageCapacity与storageOption里面的capacity应该一致
+        :param _StorageOption: <p>zk专业版至多有两个盘，且磁盘的容量在50-3200之间<br>如果只有一个磁盘，storageCapacity与storageOption里面的capacity应该一致</p>
         :type StorageOption: list of StorageOption
-        :param _AffinityConstraint: ZK引擎实例，可用区分布约束，STRICT:强约束，PERMISSIVE: 弱约束
+        :param _AffinityConstraint: <p>ZK引擎实例，可用区分布约束，STRICT:强约束，PERMISSIVE: 弱约束</p>
         :type AffinityConstraint: str
-        :param _ZoneIds: 指定zone id列表
+        :param _ZoneIds: <p>指定zone id列表</p>
         :type ZoneIds: list of int
-        :param _EngineRegionTag: 地域特殊标签，用于区分相同地域，不通的业务属性
+        :param _EngineRegionTag: <p>地域特殊标签，用于区分相同地域，不通的业务属性</p>
         :type EngineRegionTag: str
+        :param _ZooKeeperConfigInfoList: <p>Zookeeper 环境配置参数列表</p>
+        :type ZooKeeperConfigInfoList: list of ZooKeeperConfigInfo
         """
         self._EngineType = None
         self._EngineVersion = None
@@ -15403,16 +15320,11 @@ zk专业版可以为：CLOUD_SSD,CLOUD_SSD_PLUS,CLOUD_PREMIUM
         self._AffinityConstraint = None
         self._ZoneIds = None
         self._EngineRegionTag = None
+        self._ZooKeeperConfigInfoList = None
 
     @property
     def EngineType(self):
-        r"""引擎类型。参考值：
-- zookeeper
-- nacos
-- consul
-- apollo
-- eureka
-- polaris
+        r"""<p>引擎类型。参考值：</p><ul><li>zookeeper</li><li>nacos</li><li>consul</li><li>apollo</li><li>eureka</li><li>polaris</li></ul>
         :rtype: str
         """
         return self._EngineType
@@ -15423,7 +15335,7 @@ zk专业版可以为：CLOUD_SSD,CLOUD_SSD_PLUS,CLOUD_PREMIUM
 
     @property
     def EngineVersion(self):
-        r"""引擎的开源版本。每种引擎支持的开源版本不同，请参考产品文档或者控制台购买页
+        r"""<p>引擎的开源版本。每种引擎支持的开源版本不同，请参考产品文档或者控制台购买页</p>
         :rtype: str
         """
         return self._EngineVersion
@@ -15434,23 +15346,7 @@ zk专业版可以为：CLOUD_SSD,CLOUD_SSD_PLUS,CLOUD_PREMIUM
 
     @property
     def EngineProductVersion(self):
-        r"""引擎的产品版本。参考值：
-- STANDARD： 标准版
-- PROFESSIONAL: 专业版（Zookeeper）/企业版（PolarisMesh）
-
-引擎各版本及可选择的规格、节点数说明：
-apollo - STANDARD版本
-规格列表：1C2G、2C4G、4C8G、8C16G、16C32G
-节点数：1，2，3，4，5
-
-eureka - STANDARD版本
-规格列表：1C2G、2C4G、4C8G、8C16G、16C32G
-节点数：3，4，5
-
-polarismesh - STANDARD版本
-规格列表：NUM50、NUM100、NUM200、NUM500、NUM1000、NUM5000、NUM10000、NUM50000
-
-兼容原spec-xxxxxx形式的规格ID
+        r"""<p>引擎的产品版本。参考值：</p><ul><li>STANDARD： 标准版</li><li>PROFESSIONAL: 专业版（Zookeeper）/企业版（PolarisMesh）</li></ul><p>引擎各版本及可选择的规格、节点数说明：<br>apollo - STANDARD版本<br>规格列表：1C2G、2C4G、4C8G、8C16G、16C32G<br>节点数：1，2，3，4，5</p><p>eureka - STANDARD版本<br>规格列表：1C2G、2C4G、4C8G、8C16G、16C32G<br>节点数：3，4，5</p><p>polarismesh - STANDARD版本<br>规格列表：NUM50、NUM100、NUM200、NUM500、NUM1000、NUM5000、NUM10000、NUM50000</p><p>兼容原spec-xxxxxx形式的规格ID</p>
         :rtype: str
         """
         return self._EngineProductVersion
@@ -15461,26 +15357,7 @@ polarismesh - STANDARD版本
 
     @property
     def EngineRegion(self):
-        r"""引擎所在地域。参考值说明：
-中国区 参考值：
-- ap-guangzhou：广州
-- ap-beijing：北京
-- ap-chengdu：成都
-- ap-chongqing：重庆
-- ap-nanjing：南京
-- ap-shanghai：上海
-- ap-hongkong：香港
-- ap-taipei：台北
-亚太区 参考值：
-- ap-jakarta：雅加达
-- ap-singapore：新加坡
-北美区 参考值
-- na-siliconvalley：硅谷
-- na-ashburn: 弗吉尼亚
-金融专区 参考值
-- ap-beijing-fsi：北京金融
-- ap-shanghai-fsi：上海金融
-- ap-shenzhen-fsi：深圳金融
+        r"""<p>引擎所在地域。参考值说明：<br>中国区 参考值：</p><ul><li>ap-guangzhou：广州</li><li>ap-beijing：北京</li><li>ap-chengdu：成都</li><li>ap-chongqing：重庆</li><li>ap-nanjing：南京</li><li>ap-shanghai：上海</li><li>ap-hongkong：香港</li><li>ap-taipei：台北<br>亚太区 参考值：</li><li>ap-jakarta：雅加达</li><li>ap-singapore：新加坡<br>北美区 参考值</li><li>na-siliconvalley：硅谷</li><li>na-ashburn: 弗吉尼亚<br>金融专区 参考值</li><li>ap-beijing-fsi：北京金融</li><li>ap-shanghai-fsi：上海金融</li><li>ap-shenzhen-fsi：深圳金融</li></ul>
         :rtype: str
         """
         return self._EngineRegion
@@ -15491,8 +15368,7 @@ polarismesh - STANDARD版本
 
     @property
     def EngineName(self):
-        r"""引擎名称。参考值：
-- eurek-test
+        r"""<p>引擎名称。参考值：</p><ul><li>eurek-test</li></ul>
         :rtype: str
         """
         return self._EngineName
@@ -15503,9 +15379,7 @@ polarismesh - STANDARD版本
 
     @property
     def TradeType(self):
-        r"""付费类型。参考值：
-- 0：后付费
-- 1：预付费（接口暂不支持创建预付费实例）
+        r"""<p>付费类型。参考值：</p><ul><li>0：后付费</li><li>1：预付费（接口暂不支持创建预付费实例）</li></ul>
         :rtype: int
         """
         return self._TradeType
@@ -15516,28 +15390,7 @@ polarismesh - STANDARD版本
 
     @property
     def EngineResourceSpec(self):
-        r"""引擎的节点规格 ID。参见EngineProductVersion字段说明
-北极星支持的引擎规格ID与节点数对应关系：
-基础版：
-spec-c160bas1 500
-spec-c160bas2 1000
-spec-c160bas3 2000
-spec-c160bas4 5000
-spec-c160bas5 10000
-spec-c160bas6 20000
-spec-c160bas7 50000
-企业版：
-spec-c160pro50 50
-spec-c160pro100 100
-spec-c160pro200 200
-spec-c160pro500 500
-spec-c160pro1k 1000
-spec-c160pro5k 5000
-spec-c160pro10k 10000
-spec-c160pro20k 20000
-spec-c160pro50k 50000
-开发版：
-spec-c160dev1 50
+        r"""<p>引擎的节点规格 ID。参见EngineProductVersion字段说明<br>北极星支持的引擎规格ID与节点数对应关系：<br>基础版：<br>spec-c160bas1 500<br>spec-c160bas2 1000<br>spec-c160bas3 2000<br>spec-c160bas4 5000<br>spec-c160bas5 10000<br>spec-c160bas6 20000<br>spec-c160bas7 50000<br>企业版：<br>spec-c160pro50 50<br>spec-c160pro100 100<br>spec-c160pro200 200<br>spec-c160pro500 500<br>spec-c160pro1k 1000<br>spec-c160pro5k 5000<br>spec-c160pro10k 10000<br>spec-c160pro20k 20000<br>spec-c160pro50k 50000<br>开发版：<br>spec-c160dev1 50</p>
         :rtype: str
         """
         return self._EngineResourceSpec
@@ -15548,7 +15401,7 @@ spec-c160dev1 50
 
     @property
     def EngineNodeNum(self):
-        r"""引擎的节点数量。参见EngineProductVersion字段说明
+        r"""<p>引擎的节点数量。参见EngineProductVersion字段说明</p>
         :rtype: int
         """
         return self._EngineNodeNum
@@ -15559,8 +15412,7 @@ spec-c160dev1 50
 
     @property
     def VpcId(self):
-        r"""VPC ID。在 VPC 的子网内分配一个 IP 作为引擎的访问地址。参考值：
-- vpc-conz6aix
+        r"""<p>VPC ID。在 VPC 的子网内分配一个 IP 作为引擎的访问地址。参考值：</p><ul><li>vpc-conz6aix</li></ul>
         :rtype: str
         """
         return self._VpcId
@@ -15571,8 +15423,7 @@ spec-c160dev1 50
 
     @property
     def SubnetId(self):
-        r"""子网 ID。在 VPC 的子网内分配一个 IP 作为引擎的访问地址。参考值：
-- subnet-ahde9me9
+        r"""<p>子网 ID。在 VPC 的子网内分配一个 IP 作为引擎的访问地址。参考值：</p><ul><li>subnet-ahde9me9</li></ul>
         :rtype: str
         """
         return self._SubnetId
@@ -15583,14 +15434,7 @@ spec-c160dev1 50
 
     @property
     def ApolloEnvParams(self):
-        r"""Apollo 环境配置参数列表。参数说明：
-如果创建Apollo类型，此参数为必填的环境信息列表，最多可选4个环境。环境信息参数说明：
-- Name：环境名。参考值：prod, dev, fat, uat
-- EngineResourceSpec：环境内引擎的节点规格ID。参见EngineProductVersion参数说明
-- EngineNodeNum：环境内引擎的节点数量。参见EngineProductVersion参数说明，其中prod环境支持的节点数为2，3，4，5
-- StorageCapacity：配置存储空间大小，以GB为单位，步长为5.参考值：35
-- VpcId：VPC ID。参考值：vpc-conz6aix
-- SubnetId：子网 ID。参考值：subnet-ahde9me9
+        r"""<p>Apollo 环境配置参数列表。参数说明：<br>如果创建Apollo类型，此参数为必填的环境信息列表，最多可选4个环境。环境信息参数说明：</p><ul><li>Name：环境名。参考值：prod, dev, fat, uat</li><li>EngineResourceSpec：环境内引擎的节点规格ID。参见EngineProductVersion参数说明</li><li>EngineNodeNum：环境内引擎的节点数量。参见EngineProductVersion参数说明，其中prod环境支持的节点数为2，3，4，5</li><li>StorageCapacity：配置存储空间大小，以GB为单位，步长为5.参考值：35</li><li>VpcId：VPC ID。参考值：vpc-conz6aix</li><li>SubnetId：子网 ID。参考值：subnet-ahde9me9</li></ul>
         :rtype: list of ApolloEnvParam
         """
         return self._ApolloEnvParams
@@ -15601,7 +15445,7 @@ spec-c160dev1 50
 
     @property
     def EngineTags(self):
-        r"""引擎的标签列表。用户自定义的key/value形式，无参考值
+        r"""<p>引擎的标签列表。用户自定义的key/value形式，无参考值</p>
         :rtype: list of InstanceTagInfo
         """
         return self._EngineTags
@@ -15612,10 +15456,7 @@ spec-c160dev1 50
 
     @property
     def EngineAdmin(self):
-        r"""引擎的初始账号信息。可设置参数：
-- Name：控制台初始用户名
-- Password：控制台初始密码
-- Token：引擎接口的管理员 Token
+        r"""<p>引擎的初始账号信息。可设置参数：</p><ul><li>Name：控制台初始用户名</li><li>Password：控制台初始密码</li><li>Token：引擎接口的管理员 Token</li></ul>
         :rtype: :class:`tencentcloud.tse.v20201207.models.EngineAdmin`
         """
         return self._EngineAdmin
@@ -15626,7 +15467,7 @@ spec-c160dev1 50
 
     @property
     def PrepaidPeriod(self):
-        r"""预付费时长，以月为单位
+        r"""<p>预付费时长，以月为单位</p>
         :rtype: int
         """
         return self._PrepaidPeriod
@@ -15637,9 +15478,7 @@ spec-c160dev1 50
 
     @property
     def PrepaidRenewFlag(self):
-        r"""自动续费标记，仅预付费使用。参考值：
-- 0：不自动续费
-- 1：自动续费
+        r"""<p>自动续费标记，仅预付费使用。参考值：</p><ul><li>0：不自动续费</li><li>1：自动续费</li></ul>
         :rtype: int
         """
         return self._PrepaidRenewFlag
@@ -15650,11 +15489,7 @@ spec-c160dev1 50
 
     @property
     def EngineRegionInfos(self):
-        r"""跨地域部署的引擎地域配置详情
-zk标准版没有跨地域部署，请不要填写
-zk专业版跨地域部署开启了固定Leader所在地域，需要满足以下条件
-- 固定Leader所在地域当前仅支持跨两个地域
-- leader地域的副本数必须是3/2 + 1，5/2+1，7/2+1，也就是 2，3，4
+        r"""<p>跨地域部署的引擎地域配置详情<br>zk标准版没有跨地域部署，请不要填写<br>zk专业版跨地域部署开启了固定Leader所在地域，需要满足以下条件</p><ul><li>固定Leader所在地域当前仅支持跨两个地域</li><li>leader地域的副本数必须是3/2 + 1，5/2+1，7/2+1，也就是 2，3，4</li></ul>
         :rtype: list of EngineRegionInfo
         """
         return self._EngineRegionInfos
@@ -15665,8 +15500,7 @@ zk专业版跨地域部署开启了固定Leader所在地域，需要满足以下
 
     @property
     def StorageType(self):
-        r"""zk标准版请填CLOUD_PREMIUM，zk标准版无法选择磁盘类型和磁盘容量，默认为CLOUD_PREMIUM
-zk专业版可以为：CLOUD_SSD,CLOUD_SSD_PLUS,CLOUD_PREMIUM
+        r"""<p>zk标准版请填CLOUD_PREMIUM，zk标准版无法选择磁盘类型和磁盘容量，默认为CLOUD_PREMIUM<br>zk专业版可以为：CLOUD_SSD,CLOUD_SSD_PLUS,CLOUD_PREMIUM</p>
         :rtype: str
         """
         return self._StorageType
@@ -15677,7 +15511,7 @@ zk专业版可以为：CLOUD_SSD,CLOUD_SSD_PLUS,CLOUD_PREMIUM
 
     @property
     def StorageCapacity(self):
-        r"""zk标准版请填50，zk标准版无法选择磁盘类型和磁盘容量，磁盘容量默认为50
+        r"""<p>zk标准版请填50，zk标准版无法选择磁盘类型和磁盘容量，磁盘容量默认为50</p>
         :rtype: int
         """
         return self._StorageCapacity
@@ -15688,8 +15522,7 @@ zk专业版可以为：CLOUD_SSD,CLOUD_SSD_PLUS,CLOUD_PREMIUM
 
     @property
     def StorageOption(self):
-        r"""zk专业版至多有两个盘，且磁盘的容量在50-3200之间
-如果只有一个磁盘，storageCapacity与storageOption里面的capacity应该一致
+        r"""<p>zk专业版至多有两个盘，且磁盘的容量在50-3200之间<br>如果只有一个磁盘，storageCapacity与storageOption里面的capacity应该一致</p>
         :rtype: list of StorageOption
         """
         return self._StorageOption
@@ -15700,7 +15533,7 @@ zk专业版可以为：CLOUD_SSD,CLOUD_SSD_PLUS,CLOUD_PREMIUM
 
     @property
     def AffinityConstraint(self):
-        r"""ZK引擎实例，可用区分布约束，STRICT:强约束，PERMISSIVE: 弱约束
+        r"""<p>ZK引擎实例，可用区分布约束，STRICT:强约束，PERMISSIVE: 弱约束</p>
         :rtype: str
         """
         return self._AffinityConstraint
@@ -15711,7 +15544,7 @@ zk专业版可以为：CLOUD_SSD,CLOUD_SSD_PLUS,CLOUD_PREMIUM
 
     @property
     def ZoneIds(self):
-        r"""指定zone id列表
+        r"""<p>指定zone id列表</p>
         :rtype: list of int
         """
         return self._ZoneIds
@@ -15722,7 +15555,7 @@ zk专业版可以为：CLOUD_SSD,CLOUD_SSD_PLUS,CLOUD_PREMIUM
 
     @property
     def EngineRegionTag(self):
-        r"""地域特殊标签，用于区分相同地域，不通的业务属性
+        r"""<p>地域特殊标签，用于区分相同地域，不通的业务属性</p>
         :rtype: str
         """
         return self._EngineRegionTag
@@ -15730,6 +15563,17 @@ zk专业版可以为：CLOUD_SSD,CLOUD_SSD_PLUS,CLOUD_PREMIUM
     @EngineRegionTag.setter
     def EngineRegionTag(self, EngineRegionTag):
         self._EngineRegionTag = EngineRegionTag
+
+    @property
+    def ZooKeeperConfigInfoList(self):
+        r"""<p>Zookeeper 环境配置参数列表</p>
+        :rtype: list of ZooKeeperConfigInfo
+        """
+        return self._ZooKeeperConfigInfoList
+
+    @ZooKeeperConfigInfoList.setter
+    def ZooKeeperConfigInfoList(self, ZooKeeperConfigInfoList):
+        self._ZooKeeperConfigInfoList = ZooKeeperConfigInfoList
 
 
     def _deserialize(self, params):
@@ -15777,6 +15621,12 @@ zk专业版可以为：CLOUD_SSD,CLOUD_SSD_PLUS,CLOUD_PREMIUM
         self._AffinityConstraint = params.get("AffinityConstraint")
         self._ZoneIds = params.get("ZoneIds")
         self._EngineRegionTag = params.get("EngineRegionTag")
+        if params.get("ZooKeeperConfigInfoList") is not None:
+            self._ZooKeeperConfigInfoList = []
+            for item in params.get("ZooKeeperConfigInfoList"):
+                obj = ZooKeeperConfigInfo()
+                obj._deserialize(item)
+                self._ZooKeeperConfigInfoList.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -15794,7 +15644,7 @@ class CreateEngineResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 引擎实例 ID
+        :param _InstanceId: <p>引擎实例 ID</p>
         :type InstanceId: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -15804,7 +15654,7 @@ class CreateEngineResponse(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""引擎实例 ID
+        r"""<p>引擎实例 ID</p>
         :rtype: str
         """
         return self._InstanceId
@@ -50182,6 +50032,8 @@ class SREInstance(AbstractModel):
         :type MaxCapacityLimitEnabled: bool
         :param _MaintenanceWindow: <p>维护窗口</p>
         :type MaintenanceWindow: list of MaintenanceWindow
+        :param _TagInfos: <p>标签信息</p>
+        :type TagInfos: list of InstanceTagInfo
         """
         self._InstanceId = None
         self._Name = None
@@ -50226,6 +50078,7 @@ class SREInstance(AbstractModel):
         self._MutationEnabled = None
         self._MaxCapacityLimitEnabled = None
         self._MaintenanceWindow = None
+        self._TagInfos = None
 
     @property
     def InstanceId(self):
@@ -50700,6 +50553,17 @@ class SREInstance(AbstractModel):
     def MaintenanceWindow(self, MaintenanceWindow):
         self._MaintenanceWindow = MaintenanceWindow
 
+    @property
+    def TagInfos(self):
+        r"""<p>标签信息</p>
+        :rtype: list of InstanceTagInfo
+        """
+        return self._TagInfos
+
+    @TagInfos.setter
+    def TagInfos(self, TagInfos):
+        self._TagInfos = TagInfos
+
 
     def _deserialize(self, params):
         self._InstanceId = params.get("InstanceId")
@@ -50782,6 +50646,12 @@ class SREInstance(AbstractModel):
                 obj = MaintenanceWindow()
                 obj._deserialize(item)
                 self._MaintenanceWindow.append(obj)
+        if params.get("TagInfos") is not None:
+            self._TagInfos = []
+            for item in params.get("TagInfos"):
+                obj = InstanceTagInfo()
+                obj._deserialize(item)
+                self._TagInfos.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -52678,6 +52548,193 @@ class VpcInfo(AbstractModel):
         self._SubnetId = params.get("SubnetId")
         self._IntranetAddress = params.get("IntranetAddress")
         self._LbSubnetId = params.get("LbSubnetId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ZooKeeperConfigInfo(AbstractModel):
+    r"""zk的系统参数描述
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ConfigName: 参数名称
+        :type ConfigName: str
+        :param _CurrentValue: 当前运行参数值
+        :type CurrentValue: str
+        :param _ConfigType: 配置的类型说明	
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ConfigType: str
+        :param _ConfigTypeLimit: 配置类型的限制描述
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ConfigTypeLimit: str
+        :param _DefaultValue: 默认运行参数值
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DefaultValue: str
+        :param _Desc: 参数描述说明
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Desc: str
+        :param _ReadOnly: true表示只读，不支持修改
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ReadOnly: bool
+        :param _GroupName: 对应的分组:zoo、sasl、env
+注意：此字段可能返回 null，表示取不到有效值。
+        :type GroupName: str
+        :param _DependencyConfigs: 依赖的配置项，需要同时满足
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DependencyConfigs: str
+        :param _GroupNameDesc: 分组中文显示名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :type GroupNameDesc: str
+        """
+        self._ConfigName = None
+        self._CurrentValue = None
+        self._ConfigType = None
+        self._ConfigTypeLimit = None
+        self._DefaultValue = None
+        self._Desc = None
+        self._ReadOnly = None
+        self._GroupName = None
+        self._DependencyConfigs = None
+        self._GroupNameDesc = None
+
+    @property
+    def ConfigName(self):
+        r"""参数名称
+        :rtype: str
+        """
+        return self._ConfigName
+
+    @ConfigName.setter
+    def ConfigName(self, ConfigName):
+        self._ConfigName = ConfigName
+
+    @property
+    def CurrentValue(self):
+        r"""当前运行参数值
+        :rtype: str
+        """
+        return self._CurrentValue
+
+    @CurrentValue.setter
+    def CurrentValue(self, CurrentValue):
+        self._CurrentValue = CurrentValue
+
+    @property
+    def ConfigType(self):
+        r"""配置的类型说明	
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ConfigType
+
+    @ConfigType.setter
+    def ConfigType(self, ConfigType):
+        self._ConfigType = ConfigType
+
+    @property
+    def ConfigTypeLimit(self):
+        r"""配置类型的限制描述
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ConfigTypeLimit
+
+    @ConfigTypeLimit.setter
+    def ConfigTypeLimit(self, ConfigTypeLimit):
+        self._ConfigTypeLimit = ConfigTypeLimit
+
+    @property
+    def DefaultValue(self):
+        r"""默认运行参数值
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DefaultValue
+
+    @DefaultValue.setter
+    def DefaultValue(self, DefaultValue):
+        self._DefaultValue = DefaultValue
+
+    @property
+    def Desc(self):
+        r"""参数描述说明
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Desc
+
+    @Desc.setter
+    def Desc(self, Desc):
+        self._Desc = Desc
+
+    @property
+    def ReadOnly(self):
+        r"""true表示只读，不支持修改
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._ReadOnly
+
+    @ReadOnly.setter
+    def ReadOnly(self, ReadOnly):
+        self._ReadOnly = ReadOnly
+
+    @property
+    def GroupName(self):
+        r"""对应的分组:zoo、sasl、env
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._GroupName
+
+    @GroupName.setter
+    def GroupName(self, GroupName):
+        self._GroupName = GroupName
+
+    @property
+    def DependencyConfigs(self):
+        r"""依赖的配置项，需要同时满足
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DependencyConfigs
+
+    @DependencyConfigs.setter
+    def DependencyConfigs(self, DependencyConfigs):
+        self._DependencyConfigs = DependencyConfigs
+
+    @property
+    def GroupNameDesc(self):
+        r"""分组中文显示名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._GroupNameDesc
+
+    @GroupNameDesc.setter
+    def GroupNameDesc(self, GroupNameDesc):
+        self._GroupNameDesc = GroupNameDesc
+
+
+    def _deserialize(self, params):
+        self._ConfigName = params.get("ConfigName")
+        self._CurrentValue = params.get("CurrentValue")
+        self._ConfigType = params.get("ConfigType")
+        self._ConfigTypeLimit = params.get("ConfigTypeLimit")
+        self._DefaultValue = params.get("DefaultValue")
+        self._Desc = params.get("Desc")
+        self._ReadOnly = params.get("ReadOnly")
+        self._GroupName = params.get("GroupName")
+        self._DependencyConfigs = params.get("DependencyConfigs")
+        self._GroupNameDesc = params.get("GroupNameDesc")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

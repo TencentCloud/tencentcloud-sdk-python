@@ -302,6 +302,42 @@ class AgsClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CreateVolume(
+            self,
+            request: models.CreateVolumeRequest,
+            opts: Dict = None,
+    ) -> models.CreateVolumeResponse:
+        """
+        创建 Volume
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateVolume"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateVolumeResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateVolumeTemplate(
+            self,
+            request: models.CreateVolumeTemplateRequest,
+            opts: Dict = None,
+    ) -> models.CreateVolumeTemplateResponse:
+        """
+        创建 VolumeTemplate
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateVolumeTemplate"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateVolumeTemplateResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DeleteAPIKey(
             self,
             request: models.DeleteAPIKeyRequest,
@@ -497,6 +533,42 @@ class AgsClient(AbstractClient):
         kwargs["action"] = "DeleteSessionSpace"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DeleteSessionSpaceResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteVolume(
+            self,
+            request: models.DeleteVolumeRequest,
+            opts: Dict = None,
+    ) -> models.DeleteVolumeResponse:
+        """
+        删除 Volume
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteVolume"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteVolumeResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteVolumeTemplate(
+            self,
+            request: models.DeleteVolumeTemplateRequest,
+            opts: Dict = None,
+    ) -> models.DeleteVolumeTemplateResponse:
+        """
+        删除 VolumeTemplate
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteVolumeTemplate"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteVolumeTemplateResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -976,6 +1048,42 @@ class AgsClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeVolumeList(
+            self,
+            request: models.DescribeVolumeListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeVolumeListResponse:
+        """
+        查询 Volume 列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeVolumeList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeVolumeListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeVolumeTemplateList(
+            self,
+            request: models.DescribeVolumeTemplateListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeVolumeTemplateListResponse:
+        """
+        查询 VolumeTemplate 列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeVolumeTemplateList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeVolumeTemplateListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def GetSkillPackageDownloadURL(
             self,
             request: models.GetSkillPackageDownloadURLRequest,
@@ -1296,6 +1404,42 @@ class AgsClient(AbstractClient):
         kwargs["action"] = "UpdateSandboxTool"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.UpdateSandboxToolResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def UpdateVolume(
+            self,
+            request: models.UpdateVolumeRequest,
+            opts: Dict = None,
+    ) -> models.UpdateVolumeResponse:
+        """
+        更新 Volume
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "UpdateVolume"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.UpdateVolumeResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def UpdateVolumeTemplate(
+            self,
+            request: models.UpdateVolumeTemplateRequest,
+            opts: Dict = None,
+    ) -> models.UpdateVolumeTemplateResponse:
+        """
+        更新 VolumeTemplate
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "UpdateVolumeTemplate"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.UpdateVolumeTemplateResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

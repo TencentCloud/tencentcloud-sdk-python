@@ -56479,15 +56479,19 @@ class ImageEraseConfig(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ImageEraseLogo: 图标擦除配置。
+        :param _ImageEraseLogo: <p>图标擦除配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ImageEraseLogo: :class:`tencentcloud.mps.v20190612.models.ImageEraseLogoConfig`
+        :param _ImageEraseObject: <p>通用图像物体擦除</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ImageEraseObject: :class:`tencentcloud.mps.v20190612.models.ImageEraseObjectConfig`
         """
         self._ImageEraseLogo = None
+        self._ImageEraseObject = None
 
     @property
     def ImageEraseLogo(self):
-        r"""图标擦除配置。
+        r"""<p>图标擦除配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.mps.v20190612.models.ImageEraseLogoConfig`
         """
@@ -56497,11 +56501,26 @@ class ImageEraseConfig(AbstractModel):
     def ImageEraseLogo(self, ImageEraseLogo):
         self._ImageEraseLogo = ImageEraseLogo
 
+    @property
+    def ImageEraseObject(self):
+        r"""<p>通用图像物体擦除</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.mps.v20190612.models.ImageEraseObjectConfig`
+        """
+        return self._ImageEraseObject
+
+    @ImageEraseObject.setter
+    def ImageEraseObject(self, ImageEraseObject):
+        self._ImageEraseObject = ImageEraseObject
+
 
     def _deserialize(self, params):
         if params.get("ImageEraseLogo") is not None:
             self._ImageEraseLogo = ImageEraseLogoConfig()
             self._ImageEraseLogo._deserialize(params.get("ImageEraseLogo"))
+        if params.get("ImageEraseObject") is not None:
+            self._ImageEraseObject = ImageEraseObjectConfig()
+            self._ImageEraseObject._deserialize(params.get("ImageEraseObject"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -56609,6 +56628,89 @@ class ImageEraseLogoConfig(AbstractModel):
         self._DetectTypes = params.get("DetectTypes")
         self._EraseStrength = params.get("EraseStrength")
         self._WatermarkType = params.get("WatermarkType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ImageEraseObjectConfig(AbstractModel):
+    r"""图像通用物体擦除配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Switch: <p>能力配置开关，可选值：</p><p>ON：开启；<br>OFF：关闭。<br>默认值：ON。</p>
+        :type Switch: str
+        :param _MaskInfo: <p>涂抹擦除的mask文件输入信息</p>
+        :type MaskInfo: :class:`tencentcloud.mps.v20190612.models.MediaInputInfo`
+        :param _Model: <p>不同擦除能力的模型档位，可选值：</p><p>枚举值：</p><p>erase-lite： 偏向擦除速度和性价比<br>erase-flash： 偏向擦除效果</p>
+        :type Model: str
+        :param _ErasePrompt: <p>当需要进行场景化自动擦除，设定需要擦除的对象。</p>
+        :type ErasePrompt: str
+        """
+        self._Switch = None
+        self._MaskInfo = None
+        self._Model = None
+        self._ErasePrompt = None
+
+    @property
+    def Switch(self):
+        r"""<p>能力配置开关，可选值：</p><p>ON：开启；<br>OFF：关闭。<br>默认值：ON。</p>
+        :rtype: str
+        """
+        return self._Switch
+
+    @Switch.setter
+    def Switch(self, Switch):
+        self._Switch = Switch
+
+    @property
+    def MaskInfo(self):
+        r"""<p>涂抹擦除的mask文件输入信息</p>
+        :rtype: :class:`tencentcloud.mps.v20190612.models.MediaInputInfo`
+        """
+        return self._MaskInfo
+
+    @MaskInfo.setter
+    def MaskInfo(self, MaskInfo):
+        self._MaskInfo = MaskInfo
+
+    @property
+    def Model(self):
+        r"""<p>不同擦除能力的模型档位，可选值：</p><p>枚举值：</p><p>erase-lite： 偏向擦除速度和性价比<br>erase-flash： 偏向擦除效果</p>
+        :rtype: str
+        """
+        return self._Model
+
+    @Model.setter
+    def Model(self, Model):
+        self._Model = Model
+
+    @property
+    def ErasePrompt(self):
+        r"""<p>当需要进行场景化自动擦除，设定需要擦除的对象。</p>
+        :rtype: str
+        """
+        return self._ErasePrompt
+
+    @ErasePrompt.setter
+    def ErasePrompt(self, ErasePrompt):
+        self._ErasePrompt = ErasePrompt
+
+
+    def _deserialize(self, params):
+        self._Switch = params.get("Switch")
+        if params.get("MaskInfo") is not None:
+            self._MaskInfo = MediaInputInfo()
+            self._MaskInfo._deserialize(params.get("MaskInfo"))
+        self._Model = params.get("Model")
+        self._ErasePrompt = params.get("ErasePrompt")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -90789,7 +90891,7 @@ class SubmitHunyuan3DTaskRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ModelVersion: <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li><li>3.6： 混元v3.6</li></ul>
+        :param _ModelVersion: <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li></ul>
         :type ModelVersion: str
         :param _Prompt: <p>文生 3D 的提示词</p><p>入参限制：最长 1024 utf-8 字符</p>
         :type Prompt: str
@@ -90832,7 +90934,7 @@ class SubmitHunyuan3DTaskRequest(AbstractModel):
 
     @property
     def ModelVersion(self):
-        r"""<p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li><li>3.6： 混元v3.6</li></ul>
+        r"""<p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li></ul>
         :rtype: str
         """
         return self._ModelVersion

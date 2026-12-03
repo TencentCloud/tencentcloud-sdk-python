@@ -7232,6 +7232,145 @@ class CreateSqlFilterResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class CreateTableSpaceDataRefreshTaskV2Request(AbstractModel):
+    r"""CreateTableSpaceDataRefreshTaskV2请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Product: <p>服务产品类型，mysql, cynosdb, dcdb, mariadb, postgres, mongodb, tdstore, sqlserver</p>
+        :type Product: str
+        :param _TableSchema: <p>数据库名（SchemaName）。与 TableName 同时传入时执行单库刷新（仅刷新指定表）。</p>
+        :type TableSchema: str
+        :param _TableName: <p>表名（TableName）。与 TableSchema 同时传入时执行单库刷新；支持逗号分隔多个表名，</p>
+        :type TableName: str
+        :param _ClusterId: <p>集群 ID（dcdb 产品场景使用，与 InstanceId 二选一）。</p>
+        :type ClusterId: str
+        :param _InstanceId: <p>InstanceId（字段详细说明待补充）</p>
+        :type InstanceId: str
+        """
+        self._Product = None
+        self._TableSchema = None
+        self._TableName = None
+        self._ClusterId = None
+        self._InstanceId = None
+
+    @property
+    def Product(self):
+        r"""<p>服务产品类型，mysql, cynosdb, dcdb, mariadb, postgres, mongodb, tdstore, sqlserver</p>
+        :rtype: str
+        """
+        return self._Product
+
+    @Product.setter
+    def Product(self, Product):
+        self._Product = Product
+
+    @property
+    def TableSchema(self):
+        r"""<p>数据库名（SchemaName）。与 TableName 同时传入时执行单库刷新（仅刷新指定表）。</p>
+        :rtype: str
+        """
+        return self._TableSchema
+
+    @TableSchema.setter
+    def TableSchema(self, TableSchema):
+        self._TableSchema = TableSchema
+
+    @property
+    def TableName(self):
+        r"""<p>表名（TableName）。与 TableSchema 同时传入时执行单库刷新；支持逗号分隔多个表名，</p>
+        :rtype: str
+        """
+        return self._TableName
+
+    @TableName.setter
+    def TableName(self, TableName):
+        self._TableName = TableName
+
+    @property
+    def ClusterId(self):
+        r"""<p>集群 ID（dcdb 产品场景使用，与 InstanceId 二选一）。</p>
+        :rtype: str
+        """
+        return self._ClusterId
+
+    @ClusterId.setter
+    def ClusterId(self, ClusterId):
+        self._ClusterId = ClusterId
+
+    @property
+    def InstanceId(self):
+        r"""<p>InstanceId（字段详细说明待补充）</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+
+    def _deserialize(self, params):
+        self._Product = params.get("Product")
+        self._TableSchema = params.get("TableSchema")
+        self._TableName = params.get("TableName")
+        self._ClusterId = params.get("ClusterId")
+        self._InstanceId = params.get("InstanceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateTableSpaceDataRefreshTaskV2Response(AbstractModel):
+    r"""CreateTableSpaceDataRefreshTaskV2返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AsyncRequestId: <p>AsyncRequestId（字段详细说明待补充）</p>
+        :type AsyncRequestId: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._AsyncRequestId = None
+        self._RequestId = None
+
+    @property
+    def AsyncRequestId(self):
+        r"""<p>AsyncRequestId（字段详细说明待补充）</p>
+        :rtype: int
+        """
+        return self._AsyncRequestId
+
+    @AsyncRequestId.setter
+    def AsyncRequestId(self, AsyncRequestId):
+        self._AsyncRequestId = AsyncRequestId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._AsyncRequestId = params.get("AsyncRequestId")
+        self._RequestId = params.get("RequestId")
+
+
 class CreateUserAutonomyProfileRequest(AbstractModel):
     r"""CreateUserAutonomyProfile请求参数结构体
 
@@ -19365,6 +19504,255 @@ class DescribeSqlTemplateResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeTableSpaceDataRefreshTasksV2Request(AbstractModel):
+    r"""DescribeTableSpaceDataRefreshTasksV2请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Product: <p>服务产品类型，mysql, cynosdb, dcdb, mariadb, postgres, mongodb, tdstore, sqlserver</p>
+        :type Product: str
+        :param _ClusterId: <p>集群 ID（dcdb 产品场景使用，与 InstanceId 二选一）。</p>
+        :type ClusterId: str
+        :param _InstanceId: <p>实例 ID，可选；为空时按用户维度查询。</p>
+        :type InstanceId: str
+        :param _AsyncRequestIds: <p>AsyncRequestIds（字段详细说明待补充）</p>
+        :type AsyncRequestIds: list of int
+        :param _TaskStatuses: <p>TaskStatuses（字段详细说明待补充）</p>
+        :type TaskStatuses: list of str
+        :param _StartTime: <p>任务创建时间起始（含），格式 yyyy-MM-dd HH:mm:ss。</p>
+        :type StartTime: str
+        :param _EndTime: <p>任务创建时间结束（含），格式 yyyy-MM-dd HH:mm:ss。</p>
+        :type EndTime: str
+        :param _OrderBy: <p>默认 CreateTime。</p>
+        :type OrderBy: str
+        :param _OrderDirection: <p>默认 DESC。</p>
+        :type OrderDirection: str
+        :param _Offset: <p>查询开始位置（偏移量），默认 0。</p>
+        :type Offset: int
+        :param _Limit: <p>列表查询数量，默认 10。</p>
+        :type Limit: int
+        """
+        self._Product = None
+        self._ClusterId = None
+        self._InstanceId = None
+        self._AsyncRequestIds = None
+        self._TaskStatuses = None
+        self._StartTime = None
+        self._EndTime = None
+        self._OrderBy = None
+        self._OrderDirection = None
+        self._Offset = None
+        self._Limit = None
+
+    @property
+    def Product(self):
+        r"""<p>服务产品类型，mysql, cynosdb, dcdb, mariadb, postgres, mongodb, tdstore, sqlserver</p>
+        :rtype: str
+        """
+        return self._Product
+
+    @Product.setter
+    def Product(self, Product):
+        self._Product = Product
+
+    @property
+    def ClusterId(self):
+        r"""<p>集群 ID（dcdb 产品场景使用，与 InstanceId 二选一）。</p>
+        :rtype: str
+        """
+        return self._ClusterId
+
+    @ClusterId.setter
+    def ClusterId(self, ClusterId):
+        self._ClusterId = ClusterId
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例 ID，可选；为空时按用户维度查询。</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def AsyncRequestIds(self):
+        r"""<p>AsyncRequestIds（字段详细说明待补充）</p>
+        :rtype: list of int
+        """
+        return self._AsyncRequestIds
+
+    @AsyncRequestIds.setter
+    def AsyncRequestIds(self, AsyncRequestIds):
+        self._AsyncRequestIds = AsyncRequestIds
+
+    @property
+    def TaskStatuses(self):
+        r"""<p>TaskStatuses（字段详细说明待补充）</p>
+        :rtype: list of str
+        """
+        return self._TaskStatuses
+
+    @TaskStatuses.setter
+    def TaskStatuses(self, TaskStatuses):
+        self._TaskStatuses = TaskStatuses
+
+    @property
+    def StartTime(self):
+        r"""<p>任务创建时间起始（含），格式 yyyy-MM-dd HH:mm:ss。</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>任务创建时间结束（含），格式 yyyy-MM-dd HH:mm:ss。</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def OrderBy(self):
+        r"""<p>默认 CreateTime。</p>
+        :rtype: str
+        """
+        return self._OrderBy
+
+    @OrderBy.setter
+    def OrderBy(self, OrderBy):
+        self._OrderBy = OrderBy
+
+    @property
+    def OrderDirection(self):
+        r"""<p>默认 DESC。</p>
+        :rtype: str
+        """
+        return self._OrderDirection
+
+    @OrderDirection.setter
+    def OrderDirection(self, OrderDirection):
+        self._OrderDirection = OrderDirection
+
+    @property
+    def Offset(self):
+        r"""<p>查询开始位置（偏移量），默认 0。</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""<p>列表查询数量，默认 10。</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+
+    def _deserialize(self, params):
+        self._Product = params.get("Product")
+        self._ClusterId = params.get("ClusterId")
+        self._InstanceId = params.get("InstanceId")
+        self._AsyncRequestIds = params.get("AsyncRequestIds")
+        self._TaskStatuses = params.get("TaskStatuses")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._OrderBy = params.get("OrderBy")
+        self._OrderDirection = params.get("OrderDirection")
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeTableSpaceDataRefreshTasksV2Response(AbstractModel):
+    r"""DescribeTableSpaceDataRefreshTasksV2返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Tasks: <p>任务列表。</p>
+        :type Tasks: list of TableSpaceDataRefreshTasksTaskInfo
+        :param _TotalCount: <p>查询结果总数量。</p>
+        :type TotalCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Tasks = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def Tasks(self):
+        r"""<p>任务列表。</p>
+        :rtype: list of TableSpaceDataRefreshTasksTaskInfo
+        """
+        return self._Tasks
+
+    @Tasks.setter
+    def Tasks(self, Tasks):
+        self._Tasks = Tasks
+
+    @property
+    def TotalCount(self):
+        r"""<p>查询结果总数量。</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Tasks") is not None:
+            self._Tasks = []
+            for item in params.get("Tasks"):
+                obj = TableSpaceDataRefreshTasksTaskInfo()
+                obj._deserialize(item)
+                self._Tasks.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeTableSpaceDataV2Request(AbstractModel):
     r"""DescribeTableSpaceDataV2请求参数结构体
 
@@ -30446,6 +30834,180 @@ class TableSpaceData(AbstractModel):
         self._FragRatio = params.get("FragRatio")
         self._TableRows = params.get("TableRows")
         self._PhysicalFileSize = params.get("PhysicalFileSize")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class TableSpaceDataRefreshTasksTaskInfo(AbstractModel):
+    r"""TaskInfo
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AsyncRequestId: <p>AsyncRequestId（字段详细说明待补充）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AsyncRequestId: int
+        :param _InstanceId: <p>InstanceId（字段详细说明待补充）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type InstanceId: str
+        :param _TaskStatus: <p>TaskStatus（字段详细说明待补充）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TaskStatus: str
+        :param _InternalTaskStatus: <p>底层 task_item 状态，仅 mysql TableSpace 会基于该字段做 TaskStatus 兜底。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type InternalTaskStatus: str
+        :param _Progress: <p>Progress（字段详细说明待补充）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Progress: int
+        :param _CreateTime: <p>格式：yyyy-MM-dd HH:mm:ss。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CreateTime: str
+        :param _StartTime: <p>格式：yyyy-MM-dd HH:mm:ss。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type StartTime: str
+        :param _EndTime: <p>格式：yyyy-MM-dd HH:mm:ss。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EndTime: str
+        :param _Item: <p>Item（字段详细说明待补充）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Item: str
+        """
+        self._AsyncRequestId = None
+        self._InstanceId = None
+        self._TaskStatus = None
+        self._InternalTaskStatus = None
+        self._Progress = None
+        self._CreateTime = None
+        self._StartTime = None
+        self._EndTime = None
+        self._Item = None
+
+    @property
+    def AsyncRequestId(self):
+        r"""<p>AsyncRequestId（字段详细说明待补充）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._AsyncRequestId
+
+    @AsyncRequestId.setter
+    def AsyncRequestId(self, AsyncRequestId):
+        self._AsyncRequestId = AsyncRequestId
+
+    @property
+    def InstanceId(self):
+        r"""<p>InstanceId（字段详细说明待补充）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def TaskStatus(self):
+        r"""<p>TaskStatus（字段详细说明待补充）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TaskStatus
+
+    @TaskStatus.setter
+    def TaskStatus(self, TaskStatus):
+        self._TaskStatus = TaskStatus
+
+    @property
+    def InternalTaskStatus(self):
+        r"""<p>底层 task_item 状态，仅 mysql TableSpace 会基于该字段做 TaskStatus 兜底。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._InternalTaskStatus
+
+    @InternalTaskStatus.setter
+    def InternalTaskStatus(self, InternalTaskStatus):
+        self._InternalTaskStatus = InternalTaskStatus
+
+    @property
+    def Progress(self):
+        r"""<p>Progress（字段详细说明待补充）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Progress
+
+    @Progress.setter
+    def Progress(self, Progress):
+        self._Progress = Progress
+
+    @property
+    def CreateTime(self):
+        r"""<p>格式：yyyy-MM-dd HH:mm:ss。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def StartTime(self):
+        r"""<p>格式：yyyy-MM-dd HH:mm:ss。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>格式：yyyy-MM-dd HH:mm:ss。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def Item(self):
+        r"""<p>Item（字段详细说明待补充）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Item
+
+    @Item.setter
+    def Item(self, Item):
+        self._Item = Item
+
+
+    def _deserialize(self, params):
+        self._AsyncRequestId = params.get("AsyncRequestId")
+        self._InstanceId = params.get("InstanceId")
+        self._TaskStatus = params.get("TaskStatus")
+        self._InternalTaskStatus = params.get("InternalTaskStatus")
+        self._Progress = params.get("Progress")
+        self._CreateTime = params.get("CreateTime")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._Item = params.get("Item")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

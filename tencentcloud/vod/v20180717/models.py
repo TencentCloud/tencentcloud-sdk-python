@@ -4844,12 +4844,11 @@ class AiRecognitionTaskAsrWordsResultOutput(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ResultSet: 语音关键词识别结果集。
-<font color=red>注意</font> ：该列表最多仅展示前 100 个元素。如希望获得完整结果，请从 ResultSetFileUrl 对应的文件中获取。
+        :param _ResultSet: <p>语音关键词识别结果集。<br><font color="red">注意</font> ：该列表最多仅展示前 100 个元素。如希望获得完整结果，请从 ResultSetFileUrl 对应的文件中获取。</p>
         :type ResultSet: list of AiRecognitionTaskAsrWordsResultItem
-        :param _ResultSetFileUrl: 语音关键词识别结果集文件 URL。文件的内容为 JSON，数据结构与 ResultSet 字段一致。 （文件不会永久存储，到达ResultSetFileUrlExpireTime 时间点后文件将被删除）。
+        :param _ResultSetFileUrl: <p>语音关键词识别结果集文件 URL。文件的内容为 JSON，数据结构与 ResultSet 字段一致。 （文件不会永久存储，到达ResultSetFileUrlExpireTime 时间点后文件将被删除）。</p>
         :type ResultSetFileUrl: str
-        :param _ResultSetFileUrlExpireTime: 语音关键词识别结果集文件 URL 失效时间，使用  [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+        :param _ResultSetFileUrlExpireTime: <p>语音关键词识别结果集文件 URL 失效时间，使用  <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
         :type ResultSetFileUrlExpireTime: str
         """
         self._ResultSet = None
@@ -4858,8 +4857,7 @@ class AiRecognitionTaskAsrWordsResultOutput(AbstractModel):
 
     @property
     def ResultSet(self):
-        r"""语音关键词识别结果集。
-<font color=red>注意</font> ：该列表最多仅展示前 100 个元素。如希望获得完整结果，请从 ResultSetFileUrl 对应的文件中获取。
+        r"""<p>语音关键词识别结果集。<br><font color="red">注意</font> ：该列表最多仅展示前 100 个元素。如希望获得完整结果，请从 ResultSetFileUrl 对应的文件中获取。</p>
         :rtype: list of AiRecognitionTaskAsrWordsResultItem
         """
         return self._ResultSet
@@ -4870,7 +4868,7 @@ class AiRecognitionTaskAsrWordsResultOutput(AbstractModel):
 
     @property
     def ResultSetFileUrl(self):
-        r"""语音关键词识别结果集文件 URL。文件的内容为 JSON，数据结构与 ResultSet 字段一致。 （文件不会永久存储，到达ResultSetFileUrlExpireTime 时间点后文件将被删除）。
+        r"""<p>语音关键词识别结果集文件 URL。文件的内容为 JSON，数据结构与 ResultSet 字段一致。 （文件不会永久存储，到达ResultSetFileUrlExpireTime 时间点后文件将被删除）。</p>
         :rtype: str
         """
         return self._ResultSetFileUrl
@@ -4881,7 +4879,7 @@ class AiRecognitionTaskAsrWordsResultOutput(AbstractModel):
 
     @property
     def ResultSetFileUrlExpireTime(self):
-        r"""语音关键词识别结果集文件 URL 失效时间，使用  [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+        r"""<p>语音关键词识别结果集文件 URL 失效时间，使用  <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
         :rtype: str
         """
         return self._ResultSetFileUrlExpireTime

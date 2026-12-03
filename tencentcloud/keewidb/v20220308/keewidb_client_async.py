@@ -122,7 +122,7 @@ class KeewidbClient(AbstractClient):
             opts: Dict = None,
     ) -> models.CreateInstanceAccountResponse:
         """
-        本接口（CreateInstanceAccount）用于自定义访问实例的账号。
+        本接口（CreateInstanceAccount）用于自定义访问实例的账号（仅存储版支持）。
         """
         
         kwargs = {}
@@ -158,7 +158,7 @@ class KeewidbClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DeleteInstanceAccountResponse:
         """
-        本接口（DeleteInstanceAccount）用于删除实例自定义账号。
+        本接口（DeleteInstanceAccount）用于删除实例自定义账号（仅存储版支持）。
         """
         
         kwargs = {}
@@ -230,7 +230,7 @@ class KeewidbClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeInstanceAccountResponse:
         """
-        本接口（DescribeInstanceAccount）用于查看实例账号信息。
+        本接口（DescribeInstanceAccount）用于查看实例账号信息（仅存储版支持）。
         """
         
         kwargs = {}
@@ -548,6 +548,24 @@ class KeewidbClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DisableReplicaReadonly(
+            self,
+            request: models.DisableReplicaReadonlyRequest,
+            opts: Dict = None,
+    ) -> models.DisableReplicaReadonlyResponse:
+        """
+        本接口（DisableReplicaReadonly）用于禁用副本只读功能（仅存储版支持）。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DisableReplicaReadonly"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DisableReplicaReadonlyResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DisassociateSecurityGroups(
             self,
             request: models.DisassociateSecurityGroupsRequest,
@@ -561,6 +579,24 @@ class KeewidbClient(AbstractClient):
         kwargs["action"] = "DisassociateSecurityGroups"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DisassociateSecurityGroupsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def EnableReplicaReadonly(
+            self,
+            request: models.EnableReplicaReadonlyRequest,
+            opts: Dict = None,
+    ) -> models.EnableReplicaReadonlyResponse:
+        """
+        本接口（EnableReplicaReadonly）用于启用副本只读功能（仅存储版支持）。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "EnableReplicaReadonly"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.EnableReplicaReadonlyResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -644,7 +680,7 @@ class KeewidbClient(AbstractClient):
             opts: Dict = None,
     ) -> models.ModifyInstanceAccountResponse:
         """
-        本接口（ModifyInstanceAccount）用于修改实例账号。
+        本接口（ModifyInstanceAccount）用于修改实例账号（仅存储版支持）。
         """
         
         kwargs = {}

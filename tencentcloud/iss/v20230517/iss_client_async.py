@@ -298,6 +298,24 @@ class IssClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ControlCloudRecord(
+            self,
+            request: models.ControlCloudRecordRequest,
+            opts: Dict = None,
+    ) -> models.ControlCloudRecordResponse:
+        """
+        用于云端录像回放过程中的倍速、跳转、播放/暂停/停止等控制。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ControlCloudRecord"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ControlCloudRecordResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ControlDevicePTZ(
             self,
             request: models.ControlDevicePTZRequest,

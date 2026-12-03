@@ -25,9 +25,9 @@ class ActivateCaCertificateRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        :param _InstanceId: <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         :type InstanceId: str
-        :param _CaSn: CA证书的SN序列号，可以从 [DescribeCaCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、证书文件中获得。
+        :param _CaSn: <p>CA证书的ID号，可以从 <a href="https://cloud.tencent.com/document/api/1778/116206">DescribeCaCertificates</a>接口、控制台、证书文件中获得。</p>
         :type CaSn: str
         """
         self._InstanceId = None
@@ -35,7 +35,7 @@ class ActivateCaCertificateRequest(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        r"""<p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         :rtype: str
         """
         return self._InstanceId
@@ -46,7 +46,7 @@ class ActivateCaCertificateRequest(AbstractModel):
 
     @property
     def CaSn(self):
-        r"""CA证书的SN序列号，可以从 [DescribeCaCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、证书文件中获得。
+        r"""<p>CA证书的ID号，可以从 <a href="https://cloud.tencent.com/document/api/1778/116206">DescribeCaCertificates</a>接口、控制台、证书文件中获得。</p>
         :rtype: str
         """
         return self._CaSn
@@ -104,9 +104,9 @@ class ActivateDeviceCertificateRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        :param _InstanceId: <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         :type InstanceId: str
-        :param _DeviceCertificateSn: 设备证书的SN序列号，可以从 [DescribeDeviceCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、证书文件中获得。
+        :param _DeviceCertificateSn: <p>设备证书的ID号，可以从 <a href="https://cloud.tencent.com/document/api/1778/116206">DescribeDeviceCertificates</a>接口、控制台、证书文件中获得。</p>
         :type DeviceCertificateSn: str
         """
         self._InstanceId = None
@@ -114,7 +114,7 @@ class ActivateDeviceCertificateRequest(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        r"""<p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         :rtype: str
         """
         return self._InstanceId
@@ -125,7 +125,7 @@ class ActivateDeviceCertificateRequest(AbstractModel):
 
     @property
     def DeviceCertificateSn(self):
-        r"""设备证书的SN序列号，可以从 [DescribeDeviceCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、证书文件中获得。
+        r"""<p>设备证书的ID号，可以从 <a href="https://cloud.tencent.com/document/api/1778/116206">DescribeDeviceCertificates</a>接口、控制台、证书文件中获得。</p>
         :rtype: str
         """
         return self._DeviceCertificateSn
@@ -905,35 +905,31 @@ class CaCertificateItem(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CaCn: 证书的公用名(Common Name)
+        :param _CaCn: <p>证书的公用名(Common Name)</p>
         :type CaCn: str
-        :param _CaCertificate: 证书内容
+        :param _CaCertificate: <p>证书内容</p>
         :type CaCertificate: str
-        :param _CaSn: 证书序列号
+        :param _CaSn: <p>CA证书ID号</p>
         :type CaSn: str
-        :param _Format: 证书格式，当前仅支持 PEM 格式
+        :param _Format: <p>证书格式，当前仅支持 PEM 格式</p>
         :type Format: str
-        :param _VerificationCertificate: 验证证书内容
+        :param _VerificationCertificate: <p>验证证书内容</p>
         :type VerificationCertificate: str
-        :param _Status: CA证书的状态
-    ACTIVE：激活
-    INACTIVE：未激活
-    REVOKED：吊销
-    PENDING_ACTIVATION：注册待激活
+        :param _Status: <p>CA证书的状态<br>    ACTIVE：激活<br>    INACTIVE：未激活<br>    REVOKED：吊销<br>    PENDING_ACTIVATION：注册待激活</p>
         :type Status: str
-        :param _LastActivationTime: 上次激活时间，毫秒级时间戳 。
+        :param _LastActivationTime: <p>上次激活时间，毫秒级时间戳 。</p>
         :type LastActivationTime: int
-        :param _CreatedTime: 创建时间，毫秒级时间戳 。
+        :param _CreatedTime: <p>创建时间，毫秒级时间戳 。</p>
         :type CreatedTime: int
-        :param _UpdateTime: 更新时间，毫秒级时间戳 。
+        :param _UpdateTime: <p>更新时间，毫秒级时间戳 。</p>
         :type UpdateTime: int
-        :param _LastInactivationTime: 上次去激活时间，毫秒级时间戳 。
+        :param _LastInactivationTime: <p>上次去激活时间，毫秒级时间戳 。</p>
         :type LastInactivationTime: int
-        :param _CaIssuerCn: Ca证书颁发者CN
+        :param _CaIssuerCn: <p>Ca证书颁发者CN</p>
         :type CaIssuerCn: str
-        :param _NotBeforeTime: 生效时间，毫秒级时间戳 。
+        :param _NotBeforeTime: <p>生效时间，毫秒级时间戳 。</p>
         :type NotBeforeTime: int
-        :param _NotAfterTime: 失效时间，毫秒级时间戳 。
+        :param _NotAfterTime: <p>失效时间，毫秒级时间戳 。</p>
         :type NotAfterTime: int
         """
         self._CaCn = None
@@ -952,7 +948,7 @@ class CaCertificateItem(AbstractModel):
 
     @property
     def CaCn(self):
-        r"""证书的公用名(Common Name)
+        r"""<p>证书的公用名(Common Name)</p>
         :rtype: str
         """
         return self._CaCn
@@ -963,7 +959,7 @@ class CaCertificateItem(AbstractModel):
 
     @property
     def CaCertificate(self):
-        r"""证书内容
+        r"""<p>证书内容</p>
         :rtype: str
         """
         return self._CaCertificate
@@ -974,7 +970,7 @@ class CaCertificateItem(AbstractModel):
 
     @property
     def CaSn(self):
-        r"""证书序列号
+        r"""<p>CA证书ID号</p>
         :rtype: str
         """
         return self._CaSn
@@ -985,7 +981,7 @@ class CaCertificateItem(AbstractModel):
 
     @property
     def Format(self):
-        r"""证书格式，当前仅支持 PEM 格式
+        r"""<p>证书格式，当前仅支持 PEM 格式</p>
         :rtype: str
         """
         return self._Format
@@ -996,7 +992,7 @@ class CaCertificateItem(AbstractModel):
 
     @property
     def VerificationCertificate(self):
-        r"""验证证书内容
+        r"""<p>验证证书内容</p>
         :rtype: str
         """
         return self._VerificationCertificate
@@ -1007,11 +1003,7 @@ class CaCertificateItem(AbstractModel):
 
     @property
     def Status(self):
-        r"""CA证书的状态
-    ACTIVE：激活
-    INACTIVE：未激活
-    REVOKED：吊销
-    PENDING_ACTIVATION：注册待激活
+        r"""<p>CA证书的状态<br>    ACTIVE：激活<br>    INACTIVE：未激活<br>    REVOKED：吊销<br>    PENDING_ACTIVATION：注册待激活</p>
         :rtype: str
         """
         return self._Status
@@ -1022,7 +1014,7 @@ class CaCertificateItem(AbstractModel):
 
     @property
     def LastActivationTime(self):
-        r"""上次激活时间，毫秒级时间戳 。
+        r"""<p>上次激活时间，毫秒级时间戳 。</p>
         :rtype: int
         """
         return self._LastActivationTime
@@ -1033,7 +1025,7 @@ class CaCertificateItem(AbstractModel):
 
     @property
     def CreatedTime(self):
-        r"""创建时间，毫秒级时间戳 。
+        r"""<p>创建时间，毫秒级时间戳 。</p>
         :rtype: int
         """
         return self._CreatedTime
@@ -1044,7 +1036,7 @@ class CaCertificateItem(AbstractModel):
 
     @property
     def UpdateTime(self):
-        r"""更新时间，毫秒级时间戳 。
+        r"""<p>更新时间，毫秒级时间戳 。</p>
         :rtype: int
         """
         return self._UpdateTime
@@ -1055,7 +1047,7 @@ class CaCertificateItem(AbstractModel):
 
     @property
     def LastInactivationTime(self):
-        r"""上次去激活时间，毫秒级时间戳 。
+        r"""<p>上次去激活时间，毫秒级时间戳 。</p>
         :rtype: int
         """
         return self._LastInactivationTime
@@ -1066,7 +1058,7 @@ class CaCertificateItem(AbstractModel):
 
     @property
     def CaIssuerCn(self):
-        r"""Ca证书颁发者CN
+        r"""<p>Ca证书颁发者CN</p>
         :rtype: str
         """
         return self._CaIssuerCn
@@ -1077,7 +1069,7 @@ class CaCertificateItem(AbstractModel):
 
     @property
     def NotBeforeTime(self):
-        r"""生效时间，毫秒级时间戳 。
+        r"""<p>生效时间，毫秒级时间戳 。</p>
         :rtype: int
         """
         return self._NotBeforeTime
@@ -1088,7 +1080,7 @@ class CaCertificateItem(AbstractModel):
 
     @property
     def NotAfterTime(self):
-        r"""失效时间，毫秒级时间戳 。
+        r"""<p>失效时间，毫秒级时间戳 。</p>
         :rtype: int
         """
         return self._NotAfterTime
@@ -3123,9 +3115,9 @@ class DeactivateCaCertificateRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        :param _InstanceId: <p>实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         :type InstanceId: str
-        :param _CaSn: 证书序列号，可以从 [DescribeCaCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、证书文件中获得。
+        :param _CaSn: <p>CA证书ID号，可以从 <a href="https://cloud.tencent.com/document/api/1778/116206">DescribeCaCertificates</a>接口、控制台、证书文件中获得。</p>
         :type CaSn: str
         """
         self._InstanceId = None
@@ -3133,7 +3125,7 @@ class DeactivateCaCertificateRequest(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        r"""<p>实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         :rtype: str
         """
         return self._InstanceId
@@ -3144,7 +3136,7 @@ class DeactivateCaCertificateRequest(AbstractModel):
 
     @property
     def CaSn(self):
-        r"""证书序列号，可以从 [DescribeCaCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、证书文件中获得。
+        r"""<p>CA证书ID号，可以从 <a href="https://cloud.tencent.com/document/api/1778/116206">DescribeCaCertificates</a>接口、控制台、证书文件中获得。</p>
         :rtype: str
         """
         return self._CaSn
@@ -3202,9 +3194,9 @@ class DeactivateDeviceCertificateRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        :param _InstanceId: <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         :type InstanceId: str
-        :param _DeviceCertificateSn: 设备证书的SN序列号，可以从 [DescribeDeviceCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、设备证书文件中获得。
+        :param _DeviceCertificateSn: <p>设备证书的ID号，可以从 <a href="https://cloud.tencent.com/document/api/1778/116206">DescribeDeviceCertificates</a>接口、控制台、设备证书文件中获得。</p>
         :type DeviceCertificateSn: str
         """
         self._InstanceId = None
@@ -3212,7 +3204,7 @@ class DeactivateDeviceCertificateRequest(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        r"""<p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         :rtype: str
         """
         return self._InstanceId
@@ -3223,7 +3215,7 @@ class DeactivateDeviceCertificateRequest(AbstractModel):
 
     @property
     def DeviceCertificateSn(self):
-        r"""设备证书的SN序列号，可以从 [DescribeDeviceCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、设备证书文件中获得。
+        r"""<p>设备证书的ID号，可以从 <a href="https://cloud.tencent.com/document/api/1778/116206">DescribeDeviceCertificates</a>接口、控制台、设备证书文件中获得。</p>
         :rtype: str
         """
         return self._DeviceCertificateSn
@@ -3518,9 +3510,9 @@ class DeleteCaCertificateRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        :param _InstanceId: <p>实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         :type InstanceId: str
-        :param _CaSn: CA证书序列号，可以从 [DescribeCaCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、证书文件中获得。
+        :param _CaSn: <p>CA证书ID号，可以从 <a href="https://cloud.tencent.com/document/api/1778/116206">DescribeCaCertificates</a>接口、控制台、证书文件中获得。</p>
         :type CaSn: str
         """
         self._InstanceId = None
@@ -3528,7 +3520,7 @@ class DeleteCaCertificateRequest(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        r"""<p>实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         :rtype: str
         """
         return self._InstanceId
@@ -3539,7 +3531,7 @@ class DeleteCaCertificateRequest(AbstractModel):
 
     @property
     def CaSn(self):
-        r"""CA证书序列号，可以从 [DescribeCaCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、证书文件中获得。
+        r"""<p>CA证书ID号，可以从 <a href="https://cloud.tencent.com/document/api/1778/116206">DescribeCaCertificates</a>接口、控制台、证书文件中获得。</p>
         :rtype: str
         """
         return self._CaSn
@@ -3691,9 +3683,9 @@ class DeleteDeviceCertificateRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 集群id
+        :param _InstanceId: <p>集群id</p>
         :type InstanceId: str
-        :param _DeviceCertificateSn: 设备证书序列号
+        :param _DeviceCertificateSn: <p>设备证书ID号</p>
         :type DeviceCertificateSn: str
         """
         self._InstanceId = None
@@ -3701,7 +3693,7 @@ class DeleteDeviceCertificateRequest(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""集群id
+        r"""<p>集群id</p>
         :rtype: str
         """
         return self._InstanceId
@@ -3712,7 +3704,7 @@ class DeleteDeviceCertificateRequest(AbstractModel):
 
     @property
     def DeviceCertificateSn(self):
-        r"""设备证书序列号
+        r"""<p>设备证书ID号</p>
         :rtype: str
         """
         return self._DeviceCertificateSn
@@ -4502,9 +4494,9 @@ class DescribeCaCertificateRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CaSn: CA证书的SN序列号，可以从 [DescribeCaCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、证书文件中获得。
+        :param _CaSn: <p>CA证书的ID号，可以从 <a href="https://cloud.tencent.com/document/api/1778/116206">DescribeCaCertificates</a>接口、控制台、证书文件中获得。</p>
         :type CaSn: str
-        :param _InstanceId: 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        :param _InstanceId: <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         :type InstanceId: str
         """
         self._CaSn = None
@@ -4512,7 +4504,7 @@ class DescribeCaCertificateRequest(AbstractModel):
 
     @property
     def CaSn(self):
-        r"""CA证书的SN序列号，可以从 [DescribeCaCertificates](https://cloud.tencent.com/document/api/1778/116206)接口、控制台、证书文件中获得。
+        r"""<p>CA证书的ID号，可以从 <a href="https://cloud.tencent.com/document/api/1778/116206">DescribeCaCertificates</a>接口、控制台、证书文件中获得。</p>
         :rtype: str
         """
         return self._CaSn
@@ -4523,7 +4515,7 @@ class DescribeCaCertificateRequest(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        r"""<p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         :rtype: str
         """
         return self._InstanceId
@@ -4553,32 +4545,29 @@ class DescribeCaCertificateResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CreatedTime: 创建时间，毫秒级时间戳 。
+        :param _CreatedTime: <p>创建时间，毫秒级时间戳 。</p>
         :type CreatedTime: int
-        :param _UpdateTime: 上次更新时间，毫秒级时间戳 。
+        :param _UpdateTime: <p>上次更新时间，毫秒级时间戳 。</p>
         :type UpdateTime: int
-        :param _NotAfterTime: 失效日期，毫秒级时间戳 。
+        :param _NotAfterTime: <p>失效日期，毫秒级时间戳 。</p>
         :type NotAfterTime: int
-        :param _LastActivationTime: 上次激活时间，毫秒级时间戳 。
+        :param _LastActivationTime: <p>上次激活时间，毫秒级时间戳 。</p>
         :type LastActivationTime: int
-        :param _LastInactivationTime: 上次吊销时间，毫秒级时间戳 。
+        :param _LastInactivationTime: <p>上次吊销时间，毫秒级时间戳 。</p>
         :type LastInactivationTime: int
-        :param _Status: CA证书状态
- ACTIVE：激活
-INACTIVE：未激活
-
+        :param _Status: <p>CA证书状态<br> ACTIVE：激活<br>INACTIVE：未激活</p>
         :type Status: str
-        :param _CaSn: 证书序列号
+        :param _CaSn: <p>CA证书ID号</p>
         :type CaSn: str
-        :param _CaCn: 证书的CN（Common Name），证书中用于标识主体的名称，通常是域名或组织名称
+        :param _CaCn: <p>证书的CN（Common Name），证书中用于标识主体的名称，通常是域名或组织名称</p>
         :type CaCn: str
-        :param _CaCertificate: 证书内容
+        :param _CaCertificate: <p>证书内容</p>
         :type CaCertificate: str
-        :param _Format: 证书格式，当仅支持PEM格式
+        :param _Format: <p>证书格式，当仅支持PEM格式</p>
         :type Format: str
-        :param _CaIssuerCn: Ca证书颁发者CN
+        :param _CaIssuerCn: <p>Ca证书颁发者CN</p>
         :type CaIssuerCn: str
-        :param _NotBeforeTime: 生效开始时间，毫秒级时间戳 。
+        :param _NotBeforeTime: <p>生效开始时间，毫秒级时间戳 。</p>
         :type NotBeforeTime: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -4599,7 +4588,7 @@ INACTIVE：未激活
 
     @property
     def CreatedTime(self):
-        r"""创建时间，毫秒级时间戳 。
+        r"""<p>创建时间，毫秒级时间戳 。</p>
         :rtype: int
         """
         return self._CreatedTime
@@ -4610,7 +4599,7 @@ INACTIVE：未激活
 
     @property
     def UpdateTime(self):
-        r"""上次更新时间，毫秒级时间戳 。
+        r"""<p>上次更新时间，毫秒级时间戳 。</p>
         :rtype: int
         """
         return self._UpdateTime
@@ -4621,7 +4610,7 @@ INACTIVE：未激活
 
     @property
     def NotAfterTime(self):
-        r"""失效日期，毫秒级时间戳 。
+        r"""<p>失效日期，毫秒级时间戳 。</p>
         :rtype: int
         """
         return self._NotAfterTime
@@ -4632,7 +4621,7 @@ INACTIVE：未激活
 
     @property
     def LastActivationTime(self):
-        r"""上次激活时间，毫秒级时间戳 。
+        r"""<p>上次激活时间，毫秒级时间戳 。</p>
         :rtype: int
         """
         return self._LastActivationTime
@@ -4643,7 +4632,7 @@ INACTIVE：未激活
 
     @property
     def LastInactivationTime(self):
-        r"""上次吊销时间，毫秒级时间戳 。
+        r"""<p>上次吊销时间，毫秒级时间戳 。</p>
         :rtype: int
         """
         return self._LastInactivationTime
@@ -4654,10 +4643,7 @@ INACTIVE：未激活
 
     @property
     def Status(self):
-        r"""CA证书状态
- ACTIVE：激活
-INACTIVE：未激活
-
+        r"""<p>CA证书状态<br> ACTIVE：激活<br>INACTIVE：未激活</p>
         :rtype: str
         """
         return self._Status
@@ -4668,7 +4654,7 @@ INACTIVE：未激活
 
     @property
     def CaSn(self):
-        r"""证书序列号
+        r"""<p>CA证书ID号</p>
         :rtype: str
         """
         return self._CaSn
@@ -4679,7 +4665,7 @@ INACTIVE：未激活
 
     @property
     def CaCn(self):
-        r"""证书的CN（Common Name），证书中用于标识主体的名称，通常是域名或组织名称
+        r"""<p>证书的CN（Common Name），证书中用于标识主体的名称，通常是域名或组织名称</p>
         :rtype: str
         """
         return self._CaCn
@@ -4690,7 +4676,7 @@ INACTIVE：未激活
 
     @property
     def CaCertificate(self):
-        r"""证书内容
+        r"""<p>证书内容</p>
         :rtype: str
         """
         return self._CaCertificate
@@ -4701,7 +4687,7 @@ INACTIVE：未激活
 
     @property
     def Format(self):
-        r"""证书格式，当仅支持PEM格式
+        r"""<p>证书格式，当仅支持PEM格式</p>
         :rtype: str
         """
         return self._Format
@@ -4712,7 +4698,7 @@ INACTIVE：未激活
 
     @property
     def CaIssuerCn(self):
-        r"""Ca证书颁发者CN
+        r"""<p>Ca证书颁发者CN</p>
         :rtype: str
         """
         return self._CaIssuerCn
@@ -4723,7 +4709,7 @@ INACTIVE：未激活
 
     @property
     def NotBeforeTime(self):
-        r"""生效开始时间，毫秒级时间戳 。
+        r"""<p>生效开始时间，毫秒级时间戳 。</p>
         :rtype: int
         """
         return self._NotBeforeTime
@@ -5128,9 +5114,9 @@ class DescribeDeviceCertificateBackupHistoryRequest(AbstractModel):
         :type InstanceId: str
         :param _Destination: <p>目标集群的集群ID</p>
         :type Destination: str
-        :param _CaSn: <p>CA证书的SN</p>
+        :param _CaSn: <p>CA证书的ID号</p>
         :type CaSn: str
-        :param _DeviceCertificateSn: <p>设备证书的SN</p>
+        :param _DeviceCertificateSn: <p>设备证书的ID号</p>
         :type DeviceCertificateSn: str
         :param _ModificationTimeStart: <p>同步发生开始时间（毫秒级时间戳）</p>
         :type ModificationTimeStart: int
@@ -5171,7 +5157,7 @@ class DescribeDeviceCertificateBackupHistoryRequest(AbstractModel):
 
     @property
     def CaSn(self):
-        r"""<p>CA证书的SN</p>
+        r"""<p>CA证书的ID号</p>
         :rtype: str
         """
         return self._CaSn
@@ -5182,7 +5168,7 @@ class DescribeDeviceCertificateBackupHistoryRequest(AbstractModel):
 
     @property
     def DeviceCertificateSn(self):
-        r"""<p>设备证书的SN</p>
+        r"""<p>设备证书的ID号</p>
         :rtype: str
         """
         return self._DeviceCertificateSn
@@ -5298,9 +5284,9 @@ class DescribeDeviceCertificateRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DeviceCertificateSn: 设备证书的SN序列号，用于唯一标识一个设备证书。
+        :param _DeviceCertificateSn: <p>设备证书的ID号，用于唯一标识一个设备证书。</p>
         :type DeviceCertificateSn: str
-        :param _InstanceId: 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        :param _InstanceId: <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         :type InstanceId: str
         """
         self._DeviceCertificateSn = None
@@ -5308,7 +5294,7 @@ class DescribeDeviceCertificateRequest(AbstractModel):
 
     @property
     def DeviceCertificateSn(self):
-        r"""设备证书的SN序列号，用于唯一标识一个设备证书。
+        r"""<p>设备证书的ID号，用于唯一标识一个设备证书。</p>
         :rtype: str
         """
         return self._DeviceCertificateSn
@@ -5319,7 +5305,7 @@ class DescribeDeviceCertificateRequest(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        r"""<p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         :rtype: str
         """
         return self._InstanceId
@@ -5349,41 +5335,35 @@ class DescribeDeviceCertificateResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CreatedTime: 创建时间，毫秒级时间戳 。
+        :param _CreatedTime: <p>创建时间，毫秒级时间戳 。</p>
         :type CreatedTime: int
-        :param _UpdateTime: 上次更新时间，毫秒级时间戳 。
+        :param _UpdateTime: <p>上次更新时间，毫秒级时间戳 。</p>
         :type UpdateTime: int
-        :param _NotAfterTime: 证书失效日期，毫秒级时间戳 。
+        :param _NotAfterTime: <p>证书失效日期，毫秒级时间戳 。</p>
         :type NotAfterTime: int
-        :param _LastActivationTime: 上次激活时间，毫秒级时间戳 。
+        :param _LastActivationTime: <p>上次激活时间，毫秒级时间戳 。</p>
         :type LastActivationTime: int
-        :param _LastInactivationTime: 上次取消激活时间，毫秒级时间戳 。
+        :param _LastInactivationTime: <p>上次取消激活时间，毫秒级时间戳 。</p>
         :type LastInactivationTime: int
-        :param _Status: 设备证书的状态
-    ACTIVE：激活 
-    INACTIVE：未激活
-    REVOKED：吊销
-    PENDING_ACTIVATION：注册待激活
+        :param _Status: <p>设备证书的状态<br>    ACTIVE：激活<br>    INACTIVE：未激活<br>    REVOKED：吊销<br>    PENDING_ACTIVATION：注册待激活</p>
         :type Status: str
-        :param _CaSn: Ca证书序列号
+        :param _CaSn: <p>Ca证书序列号</p>
         :type CaSn: str
-        :param _DeviceCertificateSn: 设备证书序列号
+        :param _DeviceCertificateSn: <p>设备证书序列号</p>
         :type DeviceCertificateSn: str
-        :param _DeviceCertificate: 设备证书内容
+        :param _DeviceCertificate: <p>设备证书内容</p>
         :type DeviceCertificate: str
-        :param _DeviceCertificateCn: 设备证书common name
+        :param _DeviceCertificateCn: <p>设备证书common name</p>
         :type DeviceCertificateCn: str
-        :param _Format: 证书格式，当前仅支持PEM格式
+        :param _Format: <p>证书格式，当前仅支持PEM格式</p>
         :type Format: str
-        :param _ClientId: 客户端id
+        :param _ClientId: <p>客户端id</p>
         :type ClientId: str
-        :param _CertificateSource: 证书来源    
-API：手动注册   
-JITP：自动注册
+        :param _CertificateSource: <p>证书来源<br>API：手动注册<br>JITP：自动注册</p>
         :type CertificateSource: str
-        :param _NotBeforeTime: 证书生效开始时间，毫秒级时间戳 。
+        :param _NotBeforeTime: <p>证书生效开始时间，毫秒级时间戳 。</p>
         :type NotBeforeTime: int
-        :param _OrganizationalUnit: 组织单位
+        :param _OrganizationalUnit: <p>组织单位</p>
         :type OrganizationalUnit: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -5407,7 +5387,7 @@ JITP：自动注册
 
     @property
     def CreatedTime(self):
-        r"""创建时间，毫秒级时间戳 。
+        r"""<p>创建时间，毫秒级时间戳 。</p>
         :rtype: int
         """
         return self._CreatedTime
@@ -5418,7 +5398,7 @@ JITP：自动注册
 
     @property
     def UpdateTime(self):
-        r"""上次更新时间，毫秒级时间戳 。
+        r"""<p>上次更新时间，毫秒级时间戳 。</p>
         :rtype: int
         """
         return self._UpdateTime
@@ -5429,7 +5409,7 @@ JITP：自动注册
 
     @property
     def NotAfterTime(self):
-        r"""证书失效日期，毫秒级时间戳 。
+        r"""<p>证书失效日期，毫秒级时间戳 。</p>
         :rtype: int
         """
         return self._NotAfterTime
@@ -5440,7 +5420,7 @@ JITP：自动注册
 
     @property
     def LastActivationTime(self):
-        r"""上次激活时间，毫秒级时间戳 。
+        r"""<p>上次激活时间，毫秒级时间戳 。</p>
         :rtype: int
         """
         return self._LastActivationTime
@@ -5451,7 +5431,7 @@ JITP：自动注册
 
     @property
     def LastInactivationTime(self):
-        r"""上次取消激活时间，毫秒级时间戳 。
+        r"""<p>上次取消激活时间，毫秒级时间戳 。</p>
         :rtype: int
         """
         return self._LastInactivationTime
@@ -5462,11 +5442,7 @@ JITP：自动注册
 
     @property
     def Status(self):
-        r"""设备证书的状态
-    ACTIVE：激活 
-    INACTIVE：未激活
-    REVOKED：吊销
-    PENDING_ACTIVATION：注册待激活
+        r"""<p>设备证书的状态<br>    ACTIVE：激活<br>    INACTIVE：未激活<br>    REVOKED：吊销<br>    PENDING_ACTIVATION：注册待激活</p>
         :rtype: str
         """
         return self._Status
@@ -5477,7 +5453,7 @@ JITP：自动注册
 
     @property
     def CaSn(self):
-        r"""Ca证书序列号
+        r"""<p>Ca证书序列号</p>
         :rtype: str
         """
         return self._CaSn
@@ -5488,7 +5464,7 @@ JITP：自动注册
 
     @property
     def DeviceCertificateSn(self):
-        r"""设备证书序列号
+        r"""<p>设备证书序列号</p>
         :rtype: str
         """
         return self._DeviceCertificateSn
@@ -5499,7 +5475,7 @@ JITP：自动注册
 
     @property
     def DeviceCertificate(self):
-        r"""设备证书内容
+        r"""<p>设备证书内容</p>
         :rtype: str
         """
         return self._DeviceCertificate
@@ -5510,7 +5486,7 @@ JITP：自动注册
 
     @property
     def DeviceCertificateCn(self):
-        r"""设备证书common name
+        r"""<p>设备证书common name</p>
         :rtype: str
         """
         return self._DeviceCertificateCn
@@ -5521,7 +5497,7 @@ JITP：自动注册
 
     @property
     def Format(self):
-        r"""证书格式，当前仅支持PEM格式
+        r"""<p>证书格式，当前仅支持PEM格式</p>
         :rtype: str
         """
         return self._Format
@@ -5532,7 +5508,7 @@ JITP：自动注册
 
     @property
     def ClientId(self):
-        r"""客户端id
+        r"""<p>客户端id</p>
         :rtype: str
         """
         return self._ClientId
@@ -5543,9 +5519,7 @@ JITP：自动注册
 
     @property
     def CertificateSource(self):
-        r"""证书来源    
-API：手动注册   
-JITP：自动注册
+        r"""<p>证书来源<br>API：手动注册<br>JITP：自动注册</p>
         :rtype: str
         """
         return self._CertificateSource
@@ -5556,7 +5530,7 @@ JITP：自动注册
 
     @property
     def NotBeforeTime(self):
-        r"""证书生效开始时间，毫秒级时间戳 。
+        r"""<p>证书生效开始时间，毫秒级时间戳 。</p>
         :rtype: int
         """
         return self._NotBeforeTime
@@ -5567,7 +5541,7 @@ JITP：自动注册
 
     @property
     def OrganizationalUnit(self):
-        r"""组织单位
+        r"""<p>组织单位</p>
         :rtype: str
         """
         return self._OrganizationalUnit
@@ -5614,28 +5588,15 @@ class DescribeDeviceCertificatesRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        :param _InstanceId: <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         :type InstanceId: str
-        :param _Filters: 支持搜索参数
-ClientId：客户端id，根据实际业务使用获取
-CaSn：所属的CA证书SN序列号 可以从 [查询集群CA证书列表](https://cloud.tencent.com/document/api/1778/116206) 或者实际业务使用获取
-DeviceCertificateSn：设备证书SN序列号 可从[查询设备证书详情](https://cloud.tencent.com/document/api/1778/113748) 获取
-DeviceCertificateCn：设备证书CN 可从[查询设备证书详情](https://cloud.tencent.com/document/api/1778/113748) 获取
-OrganizationalUnit：证书OU
-NotAfterEnd：过期时间小于等于指定时间的证书
-NotAfterStart：过期时间大于等于指定时间的证书
-Status：设备证书状态     ACTIVE（激活）； INACTIVE（未激活）REVOKED（吊销）；PENDING_ACTIVATION（注册待激活）
-
+        :param _Filters: <p>支持搜索参数<br>ClientId：客户端id，根据实际业务使用获取<br>CaSn：所属的CA证书ID号 可以从 <a href="https://cloud.tencent.com/document/api/1778/116206">查询集群CA证书列表</a> 或者实际业务使用获取<br>DeviceCertificateSn：设备证书ID号 可从<a href="https://cloud.tencent.com/document/api/1778/113748">查询设备证书详情</a> 获取<br>DeviceCertificateCn：设备证书CN 可从<a href="https://cloud.tencent.com/document/api/1778/113748">查询设备证书详情</a> 获取<br>OrganizationalUnit：证书OU<br>NotAfterEnd：过期时间小于等于指定时间的证书<br>NotAfterStart：过期时间大于等于指定时间的证书<br>Status：设备证书状态     ACTIVE（激活）； INACTIVE（未激活）REVOKED（吊销）；PENDING_ACTIVATION（注册待激活）</p>
         :type Filters: list of Filter
-        :param _Limit: 分页limit，默认20，最大100
+        :param _Limit: <p>分页limit，默认20，最大100</p>
         :type Limit: int
-        :param _Offset: 分页偏移量，默认0
+        :param _Offset: <p>分页偏移量，默认0</p>
         :type Offset: int
-        :param _OrderBy: 排序规则
-    CREATE_TIME_DESC, 创建时间降序
-    CREATE_TIME_ASC,创建时间升序
-    UPDATE_TIME_DESC,更新时间降序
-    UPDATE_TIME_ASC,更新时间升序
+        :param _OrderBy: <p>排序规则<br>    CREATE_TIME_DESC, 创建时间降序<br>    CREATE_TIME_ASC,创建时间升序<br>    UPDATE_TIME_DESC,更新时间降序<br>    UPDATE_TIME_ASC,更新时间升序</p>
         :type OrderBy: str
         """
         self._InstanceId = None
@@ -5646,7 +5607,7 @@ Status：设备证书状态     ACTIVE（激活）； INACTIVE（未激活）REV
 
     @property
     def InstanceId(self):
-        r"""腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        r"""<p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         :rtype: str
         """
         return self._InstanceId
@@ -5657,16 +5618,7 @@ Status：设备证书状态     ACTIVE（激活）； INACTIVE（未激活）REV
 
     @property
     def Filters(self):
-        r"""支持搜索参数
-ClientId：客户端id，根据实际业务使用获取
-CaSn：所属的CA证书SN序列号 可以从 [查询集群CA证书列表](https://cloud.tencent.com/document/api/1778/116206) 或者实际业务使用获取
-DeviceCertificateSn：设备证书SN序列号 可从[查询设备证书详情](https://cloud.tencent.com/document/api/1778/113748) 获取
-DeviceCertificateCn：设备证书CN 可从[查询设备证书详情](https://cloud.tencent.com/document/api/1778/113748) 获取
-OrganizationalUnit：证书OU
-NotAfterEnd：过期时间小于等于指定时间的证书
-NotAfterStart：过期时间大于等于指定时间的证书
-Status：设备证书状态     ACTIVE（激活）； INACTIVE（未激活）REVOKED（吊销）；PENDING_ACTIVATION（注册待激活）
-
+        r"""<p>支持搜索参数<br>ClientId：客户端id，根据实际业务使用获取<br>CaSn：所属的CA证书ID号 可以从 <a href="https://cloud.tencent.com/document/api/1778/116206">查询集群CA证书列表</a> 或者实际业务使用获取<br>DeviceCertificateSn：设备证书ID号 可从<a href="https://cloud.tencent.com/document/api/1778/113748">查询设备证书详情</a> 获取<br>DeviceCertificateCn：设备证书CN 可从<a href="https://cloud.tencent.com/document/api/1778/113748">查询设备证书详情</a> 获取<br>OrganizationalUnit：证书OU<br>NotAfterEnd：过期时间小于等于指定时间的证书<br>NotAfterStart：过期时间大于等于指定时间的证书<br>Status：设备证书状态     ACTIVE（激活）； INACTIVE（未激活）REVOKED（吊销）；PENDING_ACTIVATION（注册待激活）</p>
         :rtype: list of Filter
         """
         return self._Filters
@@ -5677,7 +5629,7 @@ Status：设备证书状态     ACTIVE（激活）； INACTIVE（未激活）REV
 
     @property
     def Limit(self):
-        r"""分页limit，默认20，最大100
+        r"""<p>分页limit，默认20，最大100</p>
         :rtype: int
         """
         return self._Limit
@@ -5688,7 +5640,7 @@ Status：设备证书状态     ACTIVE（激活）； INACTIVE（未激活）REV
 
     @property
     def Offset(self):
-        r"""分页偏移量，默认0
+        r"""<p>分页偏移量，默认0</p>
         :rtype: int
         """
         return self._Offset
@@ -5699,11 +5651,7 @@ Status：设备证书状态     ACTIVE（激活）； INACTIVE（未激活）REV
 
     @property
     def OrderBy(self):
-        r"""排序规则
-    CREATE_TIME_DESC, 创建时间降序
-    CREATE_TIME_ASC,创建时间升序
-    UPDATE_TIME_DESC,更新时间降序
-    UPDATE_TIME_ASC,更新时间升序
+        r"""<p>排序规则<br>    CREATE_TIME_DESC, 创建时间降序<br>    CREATE_TIME_ASC,创建时间升序<br>    UPDATE_TIME_DESC,更新时间降序<br>    UPDATE_TIME_ASC,更新时间升序</p>
         :rtype: str
         """
         return self._OrderBy
@@ -5741,9 +5689,9 @@ class DescribeDeviceCertificatesResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: 总数
+        :param _TotalCount: <p>总数</p>
         :type TotalCount: int
-        :param _Data: 设备证书列表
+        :param _Data: <p>设备证书列表</p>
         :type Data: list of DeviceCertificateItem
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -5754,7 +5702,7 @@ class DescribeDeviceCertificatesResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""总数
+        r"""<p>总数</p>
         :rtype: int
         """
         return self._TotalCount
@@ -5765,7 +5713,7 @@ class DescribeDeviceCertificatesResponse(AbstractModel):
 
     @property
     def Data(self):
-        r"""设备证书列表
+        r"""<p>设备证书列表</p>
         :rtype: list of DeviceCertificateItem
         """
         return self._Data
@@ -9400,11 +9348,11 @@ class DeviceCertificateBackupHistoryItem(AbstractModel):
         :type ClientId: str
         :param _DeviceCertificate: <p>设备证书</p>
         :type DeviceCertificate: str
-        :param _DeviceCertificateSn: <p>设备证书SN序列号，用于唯一标识一个设备证书</p>
+        :param _DeviceCertificateSn: <p>设备证书ID号，用于唯一标识一个设备证书</p>
         :type DeviceCertificateSn: str
         :param _DeviceCertificateCn: <p>设备证书Cn</p>
         :type DeviceCertificateCn: str
-        :param _CaSn: <p>签发该证书的CA证书的序列号</p>
+        :param _CaSn: <p>签发该证书的CA证书的ID号</p>
         :type CaSn: str
         :param _Format: <p>证书格式，当前仅支持PEM</p>
         :type Format: str
@@ -9467,7 +9415,7 @@ class DeviceCertificateBackupHistoryItem(AbstractModel):
 
     @property
     def DeviceCertificateSn(self):
-        r"""<p>设备证书SN序列号，用于唯一标识一个设备证书</p>
+        r"""<p>设备证书ID号，用于唯一标识一个设备证书</p>
         :rtype: str
         """
         return self._DeviceCertificateSn
@@ -9489,7 +9437,7 @@ class DeviceCertificateBackupHistoryItem(AbstractModel):
 
     @property
     def CaSn(self):
-        r"""<p>签发该证书的CA证书的序列号</p>
+        r"""<p>签发该证书的CA证书的ID号</p>
         :rtype: str
         """
         return self._CaSn
@@ -9642,41 +9590,35 @@ class DeviceCertificateItem(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ClientId: 客户端id
+        :param _ClientId: <p>客户端id</p>
         :type ClientId: str
-        :param _DeviceCertificate: 设备证书
+        :param _DeviceCertificate: <p>设备证书</p>
         :type DeviceCertificate: str
-        :param _DeviceCertificateSn: 设备证书SN序列号，用于唯一标识一个设备证书
+        :param _DeviceCertificateSn: <p>设备证书ID号，用于唯一标识一个设备证书</p>
         :type DeviceCertificateSn: str
-        :param _DeviceCertificateCn: 设备证书Cn
+        :param _DeviceCertificateCn: <p>设备证书Cn</p>
         :type DeviceCertificateCn: str
-        :param _CaSn: 签发该证书的CA证书的序列号
+        :param _CaSn: <p>签发该证书的CA证书的ID号</p>
         :type CaSn: str
-        :param _Format: 证书格式，当前仅支持PEM
+        :param _Format: <p>证书格式，当前仅支持PEM</p>
         :type Format: str
-        :param _Status: 设备证书状态
-    ACTIVE：激活
-    INACTIVE：未激活
-    REVOKED：吊销
-    PENDING_ACTIVATION：注册待激活
+        :param _Status: <p>设备证书状态<br>    ACTIVE：激活<br>    INACTIVE：未激活<br>    REVOKED：吊销<br>    PENDING_ACTIVATION：注册待激活</p>
         :type Status: str
-        :param _OrganizationalUnit: 组织单位
+        :param _OrganizationalUnit: <p>组织单位</p>
         :type OrganizationalUnit: str
-        :param _LastActivationTime: 上次激活时间，毫秒级时间戳 。
+        :param _LastActivationTime: <p>上次激活时间，毫秒级时间戳 。</p>
         :type LastActivationTime: int
-        :param _LastInactivationTime: 上次取消激活时间，毫秒级时间戳 。
+        :param _LastInactivationTime: <p>上次取消激活时间，毫秒级时间戳 。</p>
         :type LastInactivationTime: int
-        :param _CreatedTime: 创建时间，毫秒级时间戳 。
+        :param _CreatedTime: <p>创建时间，毫秒级时间戳 。</p>
         :type CreatedTime: int
-        :param _UpdateTime: 更新时间，毫秒级时间戳 。
+        :param _UpdateTime: <p>更新时间，毫秒级时间戳 。</p>
         :type UpdateTime: int
-        :param _CertificateSource: 证书来源：
-API, 手动注册   
-JITP 自动注册
+        :param _CertificateSource: <p>证书来源：<br>API, 手动注册<br>JITP 自动注册</p>
         :type CertificateSource: str
-        :param _NotAfterTime: 证书失效日期，毫秒级时间戳 。
+        :param _NotAfterTime: <p>证书失效日期，毫秒级时间戳 。</p>
         :type NotAfterTime: int
-        :param _NotBeforeTime: 证书生效开始日期，毫秒级时间戳 。
+        :param _NotBeforeTime: <p>证书生效开始日期，毫秒级时间戳 。</p>
         :type NotBeforeTime: int
         """
         self._ClientId = None
@@ -9697,7 +9639,7 @@ JITP 自动注册
 
     @property
     def ClientId(self):
-        r"""客户端id
+        r"""<p>客户端id</p>
         :rtype: str
         """
         return self._ClientId
@@ -9708,7 +9650,7 @@ JITP 自动注册
 
     @property
     def DeviceCertificate(self):
-        r"""设备证书
+        r"""<p>设备证书</p>
         :rtype: str
         """
         return self._DeviceCertificate
@@ -9719,7 +9661,7 @@ JITP 自动注册
 
     @property
     def DeviceCertificateSn(self):
-        r"""设备证书SN序列号，用于唯一标识一个设备证书
+        r"""<p>设备证书ID号，用于唯一标识一个设备证书</p>
         :rtype: str
         """
         return self._DeviceCertificateSn
@@ -9730,7 +9672,7 @@ JITP 自动注册
 
     @property
     def DeviceCertificateCn(self):
-        r"""设备证书Cn
+        r"""<p>设备证书Cn</p>
         :rtype: str
         """
         return self._DeviceCertificateCn
@@ -9741,7 +9683,7 @@ JITP 自动注册
 
     @property
     def CaSn(self):
-        r"""签发该证书的CA证书的序列号
+        r"""<p>签发该证书的CA证书的ID号</p>
         :rtype: str
         """
         return self._CaSn
@@ -9752,7 +9694,7 @@ JITP 自动注册
 
     @property
     def Format(self):
-        r"""证书格式，当前仅支持PEM
+        r"""<p>证书格式，当前仅支持PEM</p>
         :rtype: str
         """
         return self._Format
@@ -9763,11 +9705,7 @@ JITP 自动注册
 
     @property
     def Status(self):
-        r"""设备证书状态
-    ACTIVE：激活
-    INACTIVE：未激活
-    REVOKED：吊销
-    PENDING_ACTIVATION：注册待激活
+        r"""<p>设备证书状态<br>    ACTIVE：激活<br>    INACTIVE：未激活<br>    REVOKED：吊销<br>    PENDING_ACTIVATION：注册待激活</p>
         :rtype: str
         """
         return self._Status
@@ -9778,7 +9716,7 @@ JITP 自动注册
 
     @property
     def OrganizationalUnit(self):
-        r"""组织单位
+        r"""<p>组织单位</p>
         :rtype: str
         """
         return self._OrganizationalUnit
@@ -9789,7 +9727,7 @@ JITP 自动注册
 
     @property
     def LastActivationTime(self):
-        r"""上次激活时间，毫秒级时间戳 。
+        r"""<p>上次激活时间，毫秒级时间戳 。</p>
         :rtype: int
         """
         return self._LastActivationTime
@@ -9800,7 +9738,7 @@ JITP 自动注册
 
     @property
     def LastInactivationTime(self):
-        r"""上次取消激活时间，毫秒级时间戳 。
+        r"""<p>上次取消激活时间，毫秒级时间戳 。</p>
         :rtype: int
         """
         return self._LastInactivationTime
@@ -9811,7 +9749,7 @@ JITP 自动注册
 
     @property
     def CreatedTime(self):
-        r"""创建时间，毫秒级时间戳 。
+        r"""<p>创建时间，毫秒级时间戳 。</p>
         :rtype: int
         """
         return self._CreatedTime
@@ -9822,7 +9760,7 @@ JITP 自动注册
 
     @property
     def UpdateTime(self):
-        r"""更新时间，毫秒级时间戳 。
+        r"""<p>更新时间，毫秒级时间戳 。</p>
         :rtype: int
         """
         return self._UpdateTime
@@ -9833,9 +9771,7 @@ JITP 自动注册
 
     @property
     def CertificateSource(self):
-        r"""证书来源：
-API, 手动注册   
-JITP 自动注册
+        r"""<p>证书来源：<br>API, 手动注册<br>JITP 自动注册</p>
         :rtype: str
         """
         return self._CertificateSource
@@ -9846,7 +9782,7 @@ JITP 自动注册
 
     @property
     def NotAfterTime(self):
-        r"""证书失效日期，毫秒级时间戳 。
+        r"""<p>证书失效日期，毫秒级时间戳 。</p>
         :rtype: int
         """
         return self._NotAfterTime
@@ -9857,7 +9793,7 @@ JITP 自动注册
 
     @property
     def NotBeforeTime(self):
-        r"""证书生效开始日期，毫秒级时间戳 。
+        r"""<p>证书生效开始日期，毫秒级时间戳 。</p>
         :rtype: int
         """
         return self._NotBeforeTime
@@ -14957,7 +14893,7 @@ class RegisterCaCertificateResponse(AbstractModel):
         r"""
         :param _InstanceId: <p>mqtt实例ID</p>
         :type InstanceId: str
-        :param _CaSn: <p>ca 证书的序列号</p>
+        :param _CaSn: <p>CA证书的ID号</p>
         :type CaSn: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -14979,7 +14915,7 @@ class RegisterCaCertificateResponse(AbstractModel):
 
     @property
     def CaSn(self):
-        r"""<p>ca 证书的序列号</p>
+        r"""<p>CA证书的ID号</p>
         :rtype: str
         """
         return self._CaSn
@@ -15013,19 +14949,17 @@ class RegisterDeviceCertificateRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        :param _InstanceId: <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         :type InstanceId: str
-        :param _DeviceCertificate: 设备证书内容，可参考 [使用 CA 证书生成服务端/客户端证书](https://cloud.tencent.com/document/product/1778/114817#aab79cc8-a148-412e-beb8-9c9e158eb944) 生成
+        :param _DeviceCertificate: <p>设备证书内容，可参考 <a href="https://cloud.tencent.com/document/product/1778/114817#aab79cc8-a148-412e-beb8-9c9e158eb944">使用 CA 证书生成服务端/客户端证书</a> 生成</p>
         :type DeviceCertificate: str
-        :param _CaSn: 关联的CA证书SN
+        :param _CaSn: <p>关联的CA证书SN</p>
         :type CaSn: str
-        :param _ClientId: 客户端ID，需要关联该证书的客户端ID。根据实际业务使用填写
+        :param _ClientId: <p>客户端ID，需要关联该证书的客户端ID。根据实际业务使用填写</p>
         :type ClientId: str
-        :param _Format: 证书格式，默认为PEM，当前仅支持PEM格式
+        :param _Format: <p>证书格式，默认为PEM，当前仅支持PEM格式</p>
         :type Format: str
-        :param _Status:  客户端证书状态，默认激活状态（ACTIVE）
-ACTIVE：激活     
-INACTIVE：未激活     
+        :param _Status: <p>客户端证书状态，默认激活状态（ACTIVE）<br>ACTIVE：激活<br>INACTIVE：未激活</p>
         :type Status: str
         """
         self._InstanceId = None
@@ -15037,7 +14971,7 @@ INACTIVE：未激活
 
     @property
     def InstanceId(self):
-        r"""腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        r"""<p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         :rtype: str
         """
         return self._InstanceId
@@ -15048,7 +14982,7 @@ INACTIVE：未激活
 
     @property
     def DeviceCertificate(self):
-        r"""设备证书内容，可参考 [使用 CA 证书生成服务端/客户端证书](https://cloud.tencent.com/document/product/1778/114817#aab79cc8-a148-412e-beb8-9c9e158eb944) 生成
+        r"""<p>设备证书内容，可参考 <a href="https://cloud.tencent.com/document/product/1778/114817#aab79cc8-a148-412e-beb8-9c9e158eb944">使用 CA 证书生成服务端/客户端证书</a> 生成</p>
         :rtype: str
         """
         return self._DeviceCertificate
@@ -15059,7 +14993,7 @@ INACTIVE：未激活
 
     @property
     def CaSn(self):
-        r"""关联的CA证书SN
+        r"""<p>关联的CA证书SN</p>
         :rtype: str
         """
         return self._CaSn
@@ -15070,7 +15004,7 @@ INACTIVE：未激活
 
     @property
     def ClientId(self):
-        r"""客户端ID，需要关联该证书的客户端ID。根据实际业务使用填写
+        r"""<p>客户端ID，需要关联该证书的客户端ID。根据实际业务使用填写</p>
         :rtype: str
         """
         return self._ClientId
@@ -15081,7 +15015,7 @@ INACTIVE：未激活
 
     @property
     def Format(self):
-        r"""证书格式，默认为PEM，当前仅支持PEM格式
+        r"""<p>证书格式，默认为PEM，当前仅支持PEM格式</p>
         :rtype: str
         """
         return self._Format
@@ -15092,9 +15026,7 @@ INACTIVE：未激活
 
     @property
     def Status(self):
-        r""" 客户端证书状态，默认激活状态（ACTIVE）
-ACTIVE：激活     
-INACTIVE：未激活     
+        r"""<p>客户端证书状态，默认激活状态（ACTIVE）<br>ACTIVE：激活<br>INACTIVE：未激活</p>
         :rtype: str
         """
         return self._Status
@@ -15128,11 +15060,11 @@ class RegisterDeviceCertificateResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        :param _InstanceId: <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         :type InstanceId: str
-        :param _CaSn: 关联的CA证书SN
+        :param _CaSn: <p>关联的CA证书ID号</p>
         :type CaSn: str
-        :param _DeviceCertificateSn: 设备证书的SN
+        :param _DeviceCertificateSn: <p>设备证书的ID号</p>
         :type DeviceCertificateSn: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -15144,7 +15076,7 @@ class RegisterDeviceCertificateResponse(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+        r"""<p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
         :rtype: str
         """
         return self._InstanceId
@@ -15155,7 +15087,7 @@ class RegisterDeviceCertificateResponse(AbstractModel):
 
     @property
     def CaSn(self):
-        r"""关联的CA证书SN
+        r"""<p>关联的CA证书ID号</p>
         :rtype: str
         """
         return self._CaSn
@@ -15166,7 +15098,7 @@ class RegisterDeviceCertificateResponse(AbstractModel):
 
     @property
     def DeviceCertificateSn(self):
-        r"""设备证书的SN
+        r"""<p>设备证书的ID号</p>
         :rtype: str
         """
         return self._DeviceCertificateSn
@@ -15201,9 +15133,9 @@ class RevokedDeviceCertificateRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 集群id
+        :param _InstanceId: <p>集群id</p>
         :type InstanceId: str
-        :param _DeviceCertificateSn: 设备证书序列号
+        :param _DeviceCertificateSn: <p>设备证书ID号</p>
         :type DeviceCertificateSn: str
         """
         self._InstanceId = None
@@ -15211,7 +15143,7 @@ class RevokedDeviceCertificateRequest(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""集群id
+        r"""<p>集群id</p>
         :rtype: str
         """
         return self._InstanceId
@@ -15222,7 +15154,7 @@ class RevokedDeviceCertificateRequest(AbstractModel):
 
     @property
     def DeviceCertificateSn(self):
-        r"""设备证书序列号
+        r"""<p>设备证书ID号</p>
         :rtype: str
         """
         return self._DeviceCertificateSn
