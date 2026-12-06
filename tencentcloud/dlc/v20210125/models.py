@@ -18827,12 +18827,16 @@ class CreatePartitionQueueRequest(AbstractModel):
         :type ResourceUsages: list of ResourceUsage
         :param _QueueType: <p>队列类型：1-独占型，2-共享型</p>
         :type QueueType: int
-        :param _QueueName: <p>队列编码（不可变 code）：透传时按 RFC1123 校验并作为队列的固定标识；未透传时系统自动生成（格式 dlc-rg-xxxxxxxx）。落库后不可修改</p>
+        :param _QueueName: <p>队列名称</p>
         :type QueueName: str
         :param _Alias: <p>队列别名（显示名）：用户可见、可修改；未提供时等于最终 QueueName。可与其它队列重复</p>
         :type Alias: str
         :param _Description: <p>队列描述</p>
         :type Description: str
+        :param _HybridElasticEnabled: <p>创建同时开通混合弹性（可选，仅 true 生效）：开通后队列可按需弹性扩容，超出包月配额部分按量计费。仅独占型（QueueType=1）且单一标准 CU 计费项的队列允许开通，共享型携带返回 InvalidParameterValue.HybridQueueNotExclusive</p>
+        :type HybridElasticEnabled: bool
+        :param _MaxElasticCu: <p>混合弹性上限（CU，可选）：HybridElasticEnabled=true 时必传；须大于 0、为采购对齐单元的整数倍且不超过全局护栏 hybrid_elastic_max_cu</p>
+        :type MaxElasticCu: int
         """
         self._PartitionCode = None
         self._ResourceUsages = None
@@ -18840,6 +18844,8 @@ class CreatePartitionQueueRequest(AbstractModel):
         self._QueueName = None
         self._Alias = None
         self._Description = None
+        self._HybridElasticEnabled = None
+        self._MaxElasticCu = None
 
     @property
     def PartitionCode(self):
@@ -18876,7 +18882,7 @@ class CreatePartitionQueueRequest(AbstractModel):
 
     @property
     def QueueName(self):
-        r"""<p>队列编码（不可变 code）：透传时按 RFC1123 校验并作为队列的固定标识；未透传时系统自动生成（格式 dlc-rg-xxxxxxxx）。落库后不可修改</p>
+        r"""<p>队列名称</p>
         :rtype: str
         """
         return self._QueueName
@@ -18907,6 +18913,28 @@ class CreatePartitionQueueRequest(AbstractModel):
     def Description(self, Description):
         self._Description = Description
 
+    @property
+    def HybridElasticEnabled(self):
+        r"""<p>创建同时开通混合弹性（可选，仅 true 生效）：开通后队列可按需弹性扩容，超出包月配额部分按量计费。仅独占型（QueueType=1）且单一标准 CU 计费项的队列允许开通，共享型携带返回 InvalidParameterValue.HybridQueueNotExclusive</p>
+        :rtype: bool
+        """
+        return self._HybridElasticEnabled
+
+    @HybridElasticEnabled.setter
+    def HybridElasticEnabled(self, HybridElasticEnabled):
+        self._HybridElasticEnabled = HybridElasticEnabled
+
+    @property
+    def MaxElasticCu(self):
+        r"""<p>混合弹性上限（CU，可选）：HybridElasticEnabled=true 时必传；须大于 0、为采购对齐单元的整数倍且不超过全局护栏 hybrid_elastic_max_cu</p>
+        :rtype: int
+        """
+        return self._MaxElasticCu
+
+    @MaxElasticCu.setter
+    def MaxElasticCu(self, MaxElasticCu):
+        self._MaxElasticCu = MaxElasticCu
+
 
     def _deserialize(self, params):
         self._PartitionCode = params.get("PartitionCode")
@@ -18920,6 +18948,8 @@ class CreatePartitionQueueRequest(AbstractModel):
         self._QueueName = params.get("QueueName")
         self._Alias = params.get("Alias")
         self._Description = params.get("Description")
+        self._HybridElasticEnabled = params.get("HybridElasticEnabled")
+        self._MaxElasticCu = params.get("MaxElasticCu")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -79487,20 +79517,24 @@ class ModifyPartitionQueueRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Id: 资源队列ID
+        :param _Id: <p>资源队列ID</p>
         :type Id: int
-        :param _PartitionCode: 分区编码
+        :param _PartitionCode: <p>分区编码</p>
         :type PartitionCode: str
-        :param _QueueName: 队列编码（不可变 code）：与 Id 定位记录的一致性校验键，传入值必须与队列当前 QueueName 一致，不参与更新
+        :param _QueueName: <p>队列编码（不可变 code）：可选。传入时作为与 Id 定位记录的一致性校验键，传入值必须与队列当前 QueueName 一致，不参与更新；携带混合弹性参数（HybridElasticEnabled 或 MaxElasticCu）时必传，否则返回 InvalidParameterValue.QueueNameRequiredForHybridElastic</p>
         :type QueueName: str
-        :param _Alias: 队列别名（显示名）：透传时更新，未透传时保持不变。可与其它队列重复
+        :param _Alias: <p>队列别名（显示名）：透传时更新，未透传时保持不变。可与其它队列重复</p>
         :type Alias: str
-        :param _Description: 队列描述
+        :param _Description: <p>队列描述</p>
         :type Description: str
-        :param _ResourceUsages: 资源规格列表，定义队列的资源类型及大小范围
+        :param _ResourceUsages: <p>资源规格列表，定义队列的资源类型及大小范围。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略</p>
         :type ResourceUsages: list of ResourceUsage
-        :param _QueueType: 队列类型：1-独占型，2-共享型
+        :param _QueueType: <p>队列类型：1-独占型，2-共享型。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略</p>
         :type QueueType: int
+        :param _MaxElasticCu: <p>队列混合弹性上限（CU，可选）：HybridElasticEnabled=true（开通）时必传；只传本字段（不传开关）时仅已开通混合弹性的队列允许修改。须大于 0、为采购对齐单元的整数倍且不超过全局护栏 hybrid_elastic_max_cu。仅传 MaxElasticCu（不传 QueueType / ResourceUsages / HybridElasticEnabled）时只更新上限，不触发队列配额刷新；已有弹性量高于新上限时不会被立即缩减，由后续缩容决策自然回落</p>
+        :type MaxElasticCu: int
+        :param _HybridElasticEnabled: <p>混合弹性开关（可选）：true=开通混合弹性（须同时传 MaxElasticCu；身份已存在直接生效，否则首开下单，ON 状态队列幂等更新上限）；false=关闭（停止该队列的扩容信号，已有弹性量与机器由缩容自然回落，计量上报不受影响；待回调状态拒绝）。开关操作必须是纯弹性请求：不得与 QueueType / ResourceUsages / Alias / Description 同传。仅独占型非 default 队列允许携带混合弹性参数</p>
+        :type HybridElasticEnabled: bool
         """
         self._Id = None
         self._PartitionCode = None
@@ -79509,10 +79543,12 @@ class ModifyPartitionQueueRequest(AbstractModel):
         self._Description = None
         self._ResourceUsages = None
         self._QueueType = None
+        self._MaxElasticCu = None
+        self._HybridElasticEnabled = None
 
     @property
     def Id(self):
-        r"""资源队列ID
+        r"""<p>资源队列ID</p>
         :rtype: int
         """
         return self._Id
@@ -79523,7 +79559,7 @@ class ModifyPartitionQueueRequest(AbstractModel):
 
     @property
     def PartitionCode(self):
-        r"""分区编码
+        r"""<p>分区编码</p>
         :rtype: str
         """
         return self._PartitionCode
@@ -79534,7 +79570,7 @@ class ModifyPartitionQueueRequest(AbstractModel):
 
     @property
     def QueueName(self):
-        r"""队列编码（不可变 code）：与 Id 定位记录的一致性校验键，传入值必须与队列当前 QueueName 一致，不参与更新
+        r"""<p>队列编码（不可变 code）：可选。传入时作为与 Id 定位记录的一致性校验键，传入值必须与队列当前 QueueName 一致，不参与更新；携带混合弹性参数（HybridElasticEnabled 或 MaxElasticCu）时必传，否则返回 InvalidParameterValue.QueueNameRequiredForHybridElastic</p>
         :rtype: str
         """
         return self._QueueName
@@ -79545,7 +79581,7 @@ class ModifyPartitionQueueRequest(AbstractModel):
 
     @property
     def Alias(self):
-        r"""队列别名（显示名）：透传时更新，未透传时保持不变。可与其它队列重复
+        r"""<p>队列别名（显示名）：透传时更新，未透传时保持不变。可与其它队列重复</p>
         :rtype: str
         """
         return self._Alias
@@ -79556,7 +79592,7 @@ class ModifyPartitionQueueRequest(AbstractModel):
 
     @property
     def Description(self):
-        r"""队列描述
+        r"""<p>队列描述</p>
         :rtype: str
         """
         return self._Description
@@ -79567,7 +79603,7 @@ class ModifyPartitionQueueRequest(AbstractModel):
 
     @property
     def ResourceUsages(self):
-        r"""资源规格列表，定义队列的资源类型及大小范围
+        r"""<p>资源规格列表，定义队列的资源类型及大小范围。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略</p>
         :rtype: list of ResourceUsage
         """
         return self._ResourceUsages
@@ -79578,7 +79614,7 @@ class ModifyPartitionQueueRequest(AbstractModel):
 
     @property
     def QueueType(self):
-        r"""队列类型：1-独占型，2-共享型
+        r"""<p>队列类型：1-独占型，2-共享型。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略</p>
         :rtype: int
         """
         return self._QueueType
@@ -79586,6 +79622,28 @@ class ModifyPartitionQueueRequest(AbstractModel):
     @QueueType.setter
     def QueueType(self, QueueType):
         self._QueueType = QueueType
+
+    @property
+    def MaxElasticCu(self):
+        r"""<p>队列混合弹性上限（CU，可选）：HybridElasticEnabled=true（开通）时必传；只传本字段（不传开关）时仅已开通混合弹性的队列允许修改。须大于 0、为采购对齐单元的整数倍且不超过全局护栏 hybrid_elastic_max_cu。仅传 MaxElasticCu（不传 QueueType / ResourceUsages / HybridElasticEnabled）时只更新上限，不触发队列配额刷新；已有弹性量高于新上限时不会被立即缩减，由后续缩容决策自然回落</p>
+        :rtype: int
+        """
+        return self._MaxElasticCu
+
+    @MaxElasticCu.setter
+    def MaxElasticCu(self, MaxElasticCu):
+        self._MaxElasticCu = MaxElasticCu
+
+    @property
+    def HybridElasticEnabled(self):
+        r"""<p>混合弹性开关（可选）：true=开通混合弹性（须同时传 MaxElasticCu；身份已存在直接生效，否则首开下单，ON 状态队列幂等更新上限）；false=关闭（停止该队列的扩容信号，已有弹性量与机器由缩容自然回落，计量上报不受影响；待回调状态拒绝）。开关操作必须是纯弹性请求：不得与 QueueType / ResourceUsages / Alias / Description 同传。仅独占型非 default 队列允许携带混合弹性参数</p>
+        :rtype: bool
+        """
+        return self._HybridElasticEnabled
+
+    @HybridElasticEnabled.setter
+    def HybridElasticEnabled(self, HybridElasticEnabled):
+        self._HybridElasticEnabled = HybridElasticEnabled
 
 
     def _deserialize(self, params):
@@ -79601,6 +79659,8 @@ class ModifyPartitionQueueRequest(AbstractModel):
                 obj._deserialize(item)
                 self._ResourceUsages.append(obj)
         self._QueueType = params.get("QueueType")
+        self._MaxElasticCu = params.get("MaxElasticCu")
+        self._HybridElasticEnabled = params.get("HybridElasticEnabled")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -84359,6 +84419,9 @@ class PartitionInfo(AbstractModel):
         :param _ExpireTime: <p>过期时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ExpireTime: str
+        :param _IsolatedTime: <p>资源隔离时间，格式：yyyy-MM-dd HH:mm:ss。仅分区处于隔离中时返回该字段，用于展示分区被隔离后多久会被自动删除；未隔离或已恢复的分区不返回该字段</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type IsolatedTime: str
         :param _ResourcePoolKind: <p>资源池形态：SYSTEM（系统）/ USER（用户）/ EXTERNAL_TKE（纳管外部 TKE 集群）</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ResourcePoolKind: str
@@ -84381,6 +84444,7 @@ class PartitionInfo(AbstractModel):
         self._CreateTime = None
         self._UpdateTime = None
         self._ExpireTime = None
+        self._IsolatedTime = None
         self._ResourcePoolKind = None
         self._ExternalClusterId = None
         self._Tags = None
@@ -84525,6 +84589,18 @@ class PartitionInfo(AbstractModel):
         self._ExpireTime = ExpireTime
 
     @property
+    def IsolatedTime(self):
+        r"""<p>资源隔离时间，格式：yyyy-MM-dd HH:mm:ss。仅分区处于隔离中时返回该字段，用于展示分区被隔离后多久会被自动删除；未隔离或已恢复的分区不返回该字段</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._IsolatedTime
+
+    @IsolatedTime.setter
+    def IsolatedTime(self, IsolatedTime):
+        self._IsolatedTime = IsolatedTime
+
+    @property
     def ResourcePoolKind(self):
         r"""<p>资源池形态：SYSTEM（系统）/ USER（用户）/ EXTERNAL_TKE（纳管外部 TKE 集群）</p>
 注意：此字段可能返回 null，表示取不到有效值。
@@ -84584,6 +84660,7 @@ class PartitionInfo(AbstractModel):
         self._CreateTime = params.get("CreateTime")
         self._UpdateTime = params.get("UpdateTime")
         self._ExpireTime = params.get("ExpireTime")
+        self._IsolatedTime = params.get("IsolatedTime")
         self._ResourcePoolKind = params.get("ResourcePoolKind")
         self._ExternalClusterId = params.get("ExternalClusterId")
         if params.get("Tags") is not None:
@@ -87019,6 +87096,11 @@ class QueueInfo(AbstractModel):
         :type IsDefault: int
         :param _QueueType: <p>队列类型：1-独占型，2-共享型</p>
         :type QueueType: int
+        :param _HybridElasticStatus: <p>队列混合计费弹性状态（由队列开关与分区按量身份状态派生）</p><p>枚举值：</p><ul><li>NONE：未开通</li><li>PENDING：已提交开通，等待分区按量身份创建完成</li><li>ENABLED：已开通，分区按量身份运行中</li><li>FROZEN：已开通，但分区按量身份非运行中（欠费冻结等），弹性量已清零，恢复前不可扩容</li></ul>
+        :type HybridElasticStatus: str
+        :param _MaxElasticCu: <p>队列级混合弹性上限（CU），开通（HybridElasticEnabled=true）/修改（MaxElasticCu）时指定</p><p>仅 PENDING / ENABLED / FROZEN 状态的队列返回；未开通（NONE）或已关闭（自然回落中）时省略</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MaxElasticCu: int
         """
         self._Id = None
         self._QueueName = None
@@ -87028,6 +87110,8 @@ class QueueInfo(AbstractModel):
         self._Description = None
         self._IsDefault = None
         self._QueueType = None
+        self._HybridElasticStatus = None
+        self._MaxElasticCu = None
 
     @property
     def Id(self):
@@ -87120,6 +87204,29 @@ class QueueInfo(AbstractModel):
     def QueueType(self, QueueType):
         self._QueueType = QueueType
 
+    @property
+    def HybridElasticStatus(self):
+        r"""<p>队列混合计费弹性状态（由队列开关与分区按量身份状态派生）</p><p>枚举值：</p><ul><li>NONE：未开通</li><li>PENDING：已提交开通，等待分区按量身份创建完成</li><li>ENABLED：已开通，分区按量身份运行中</li><li>FROZEN：已开通，但分区按量身份非运行中（欠费冻结等），弹性量已清零，恢复前不可扩容</li></ul>
+        :rtype: str
+        """
+        return self._HybridElasticStatus
+
+    @HybridElasticStatus.setter
+    def HybridElasticStatus(self, HybridElasticStatus):
+        self._HybridElasticStatus = HybridElasticStatus
+
+    @property
+    def MaxElasticCu(self):
+        r"""<p>队列级混合弹性上限（CU），开通（HybridElasticEnabled=true）/修改（MaxElasticCu）时指定</p><p>仅 PENDING / ENABLED / FROZEN 状态的队列返回；未开通（NONE）或已关闭（自然回落中）时省略</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._MaxElasticCu
+
+    @MaxElasticCu.setter
+    def MaxElasticCu(self, MaxElasticCu):
+        self._MaxElasticCu = MaxElasticCu
+
 
     def _deserialize(self, params):
         self._Id = params.get("Id")
@@ -87140,6 +87247,8 @@ class QueueInfo(AbstractModel):
         self._Description = params.get("Description")
         self._IsDefault = params.get("IsDefault")
         self._QueueType = params.get("QueueType")
+        self._HybridElasticStatus = params.get("HybridElasticStatus")
+        self._MaxElasticCu = params.get("MaxElasticCu")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

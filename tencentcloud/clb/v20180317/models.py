@@ -28602,6 +28602,65 @@ class ModelTestResult(AbstractModel):
         
 
 
+class ModelWatermarks(AbstractModel):
+    r"""CMR实例对于其绑定生文模型的各优先级分流水位配置。
+
+    该配置生效需同时满足：1、实例级别QoS功能开关打开；2、生文BYOK模型的RPM/TPM容量配置不为空。
+    BYOK模型容量紧缺状态下，某优先级的请求到达网关后，将根据生文BYOK模型的RPM/TPM容量配置与当前该模型的RPM/TPM统计值计算该生文BYOK模型的利用率。若利用率到达该优先级的水位配置，则将该请求分流至用户配置的Fallback链路上的其他模型，保障更高优先级的请求QoS。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ModelName: <p>BYOK模型的对外名称</p><p>BYOK模型的对外名称也即用户请求访问的模型名称。仅支持生文模型。</p>
+        :type ModelName: str
+        :param _Watermarks: <p>指定名称的BYOK模型的各优先级水位配置</p><p>需满足0 &lt; W(2) ≤ W(1) ≤ W(0) ≤ 100，即更高优先级的水位配置必须大于等于低一级优先级的水位配置。</p>
+        :type Watermarks: list of Watermarks
+        """
+        self._ModelName = None
+        self._Watermarks = None
+
+    @property
+    def ModelName(self):
+        r"""<p>BYOK模型的对外名称</p><p>BYOK模型的对外名称也即用户请求访问的模型名称。仅支持生文模型。</p>
+        :rtype: str
+        """
+        return self._ModelName
+
+    @ModelName.setter
+    def ModelName(self, ModelName):
+        self._ModelName = ModelName
+
+    @property
+    def Watermarks(self):
+        r"""<p>指定名称的BYOK模型的各优先级水位配置</p><p>需满足0 &lt; W(2) ≤ W(1) ≤ W(0) ≤ 100，即更高优先级的水位配置必须大于等于低一级优先级的水位配置。</p>
+        :rtype: list of Watermarks
+        """
+        return self._Watermarks
+
+    @Watermarks.setter
+    def Watermarks(self, Watermarks):
+        self._Watermarks = Watermarks
+
+
+    def _deserialize(self, params):
+        self._ModelName = params.get("ModelName")
+        if params.get("Watermarks") is not None:
+            self._Watermarks = []
+            for item in params.get("Watermarks"):
+                obj = Watermarks()
+                obj._deserialize(item)
+                self._Watermarks.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ModifyBlockIPListRequest(AbstractModel):
     r"""ModifyBlockIPList请求参数结构体
 
@@ -31076,7 +31135,7 @@ class ModifyModelRouterAttributesRequest(AbstractModel):
         :type RouterSetting: :class:`tencentcloud.clb.v20180317.models.RouterSettingWithFallBack`
         :param _Bandwidth: <p>带宽</p><p>取值范围：[1, 2048]</p><p>单位：Mbps</p>
         :type Bandwidth: int
-        :param _Capability: <p>模型输出模态</p><p>枚举值：</p><ul><li>chat： 文本</li><li>embedding： 向量</li><li>video： 视频</li><li>rerank： 重排序</li></ul>
+        :param _Capability: <p>模型输出模态</p><p>枚举值：</p><ul><li>chat： 文本</li><li>embedding： 向量</li><li>video： 视频</li><li>rerank： 重排序</li><li>realtime： 实时语音；选择此能力时需要提供 RealtimeConfig</li></ul>
         :type Capability: str
         :param _EmbeddingConfig: <p>Embedding 调度配置</p><p>传入该参数时，必须传Capability为embedding</p>
         :type EmbeddingConfig: :class:`tencentcloud.clb.v20180317.models.EmbeddingConfig`
@@ -31094,6 +31153,10 @@ class ModifyModelRouterAttributesRequest(AbstractModel):
         :type Schema: str
         :param _Port: <p>监听端口</p><p>取值范围：[1, 65535]</p>
         :type Port: int
+        :param _RealtimeConfig: <p>Realtime 路由配置。Capability=realtime 时需要提供，用于局部更新 realtime 能力配置。</p><p>入参限制：仅 Capability=realtime 时允许设置；不能与其他能力配置、ModelRouterName、RateLimitConfig、RouterSetting、Schema、Port、CertId、Bandwidth 或 RedirectConfig 同时修改。</p><p>未提供的子字段保留旧值；切换策略时清理旧策略参数，显式 0 生效。不接受 null。</p>
+        :type RealtimeConfig: :class:`tencentcloud.clb.v20180317.models.RealtimeConfig`
+        :param _QoSConfig: <p>QoS配置</p>
+        :type QoSConfig: :class:`tencentcloud.clb.v20180317.models.QoSConfig`
         """
         self._ModelRouterId = None
         self._CertId = None
@@ -31110,6 +31173,8 @@ class ModifyModelRouterAttributesRequest(AbstractModel):
         self._RedirectConfig = None
         self._Schema = None
         self._Port = None
+        self._RealtimeConfig = None
+        self._QoSConfig = None
 
     @property
     def ModelRouterId(self):
@@ -31179,7 +31244,7 @@ class ModifyModelRouterAttributesRequest(AbstractModel):
 
     @property
     def Capability(self):
-        r"""<p>模型输出模态</p><p>枚举值：</p><ul><li>chat： 文本</li><li>embedding： 向量</li><li>video： 视频</li><li>rerank： 重排序</li></ul>
+        r"""<p>模型输出模态</p><p>枚举值：</p><ul><li>chat： 文本</li><li>embedding： 向量</li><li>video： 视频</li><li>rerank： 重排序</li><li>realtime： 实时语音；选择此能力时需要提供 RealtimeConfig</li></ul>
         :rtype: str
         """
         return self._Capability
@@ -31276,6 +31341,28 @@ class ModifyModelRouterAttributesRequest(AbstractModel):
     def Port(self, Port):
         self._Port = Port
 
+    @property
+    def RealtimeConfig(self):
+        r"""<p>Realtime 路由配置。Capability=realtime 时需要提供，用于局部更新 realtime 能力配置。</p><p>入参限制：仅 Capability=realtime 时允许设置；不能与其他能力配置、ModelRouterName、RateLimitConfig、RouterSetting、Schema、Port、CertId、Bandwidth 或 RedirectConfig 同时修改。</p><p>未提供的子字段保留旧值；切换策略时清理旧策略参数，显式 0 生效。不接受 null。</p>
+        :rtype: :class:`tencentcloud.clb.v20180317.models.RealtimeConfig`
+        """
+        return self._RealtimeConfig
+
+    @RealtimeConfig.setter
+    def RealtimeConfig(self, RealtimeConfig):
+        self._RealtimeConfig = RealtimeConfig
+
+    @property
+    def QoSConfig(self):
+        r"""<p>QoS配置</p>
+        :rtype: :class:`tencentcloud.clb.v20180317.models.QoSConfig`
+        """
+        return self._QoSConfig
+
+    @QoSConfig.setter
+    def QoSConfig(self, QoSConfig):
+        self._QoSConfig = QoSConfig
+
 
     def _deserialize(self, params):
         self._ModelRouterId = params.get("ModelRouterId")
@@ -31309,6 +31396,12 @@ class ModifyModelRouterAttributesRequest(AbstractModel):
             self._RedirectConfig._deserialize(params.get("RedirectConfig"))
         self._Schema = params.get("Schema")
         self._Port = params.get("Port")
+        if params.get("RealtimeConfig") is not None:
+            self._RealtimeConfig = RealtimeConfig()
+            self._RealtimeConfig._deserialize(params.get("RealtimeConfig"))
+        if params.get("QoSConfig") is not None:
+            self._QoSConfig = QoSConfig()
+            self._QoSConfig._deserialize(params.get("QoSConfig"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -33097,6 +33190,77 @@ class ProviderTestConnectionErrorInfo(AbstractModel):
         self._HttpCode = params.get("HttpCode")
         self._ErrorStatus = params.get("ErrorStatus")
         self._OriginalMessage = params.get("OriginalMessage")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class QoSConfig(AbstractModel):
+    r"""CMR实例的QoS配置。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Enabled: <p>是否开启QoS功能</p>
+        :type Enabled: bool
+        :param _DefaultPriority: <p>实例级别的业务默认优先级</p><p>取值范围：[0, 2]</p><p>默认值：0</p><p>优先级数值越小，优先级越高。例如0即对应P0优先级。支持3档优先级配置。</p>
+        :type DefaultPriority: int
+        :param _ModelWatermarks: <p>实例绑定生文模型的各优先级水位配置</p>
+        :type ModelWatermarks: list of ModelWatermarks
+        """
+        self._Enabled = None
+        self._DefaultPriority = None
+        self._ModelWatermarks = None
+
+    @property
+    def Enabled(self):
+        r"""<p>是否开启QoS功能</p>
+        :rtype: bool
+        """
+        return self._Enabled
+
+    @Enabled.setter
+    def Enabled(self, Enabled):
+        self._Enabled = Enabled
+
+    @property
+    def DefaultPriority(self):
+        r"""<p>实例级别的业务默认优先级</p><p>取值范围：[0, 2]</p><p>默认值：0</p><p>优先级数值越小，优先级越高。例如0即对应P0优先级。支持3档优先级配置。</p>
+        :rtype: int
+        """
+        return self._DefaultPriority
+
+    @DefaultPriority.setter
+    def DefaultPriority(self, DefaultPriority):
+        self._DefaultPriority = DefaultPriority
+
+    @property
+    def ModelWatermarks(self):
+        r"""<p>实例绑定生文模型的各优先级水位配置</p>
+        :rtype: list of ModelWatermarks
+        """
+        return self._ModelWatermarks
+
+    @ModelWatermarks.setter
+    def ModelWatermarks(self, ModelWatermarks):
+        self._ModelWatermarks = ModelWatermarks
+
+
+    def _deserialize(self, params):
+        self._Enabled = params.get("Enabled")
+        self._DefaultPriority = params.get("DefaultPriority")
+        if params.get("ModelWatermarks") is not None:
+            self._ModelWatermarks = []
+            for item in params.get("ModelWatermarks"):
+                obj = ModelWatermarks()
+                obj._deserialize(item)
+                self._ModelWatermarks.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -41055,6 +41219,58 @@ class VideoConfig(AbstractModel):
             self._RoutingStrategyArgs = RoutingStrategyArgs()
             self._RoutingStrategyArgs._deserialize(params.get("RoutingStrategyArgs"))
         self._NumRetries = params.get("NumRetries")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class Watermarks(AbstractModel):
+    r"""生文BYOK模型各优先级的分流水位配置。
+    某优先级的请求到达网关后，若当前BYOK模型的水位到达用户为该优先级配置的分流水位，如有Fallback链路配置，则提前Fallback至其他模型组，以保障更高优先级业务的QoS。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Priority: <p>欲分流请求的优先级</p><p>取值范围：[0, 2]</p><p>优先级数值越小，优先级越高。例如0即对应P0优先级。支持3档优先级配置。</p>
+        :type Priority: int
+        :param _Watermark: <p>BYOK模型的分流水位，单位为%（百分比）</p><p>取值范围：[0, 100]</p><p>欲分流的优先级请求到达后，请求的BYOK模型的水位到达此配置值时，将提前分流该优先级的请求至用户配置的Fallback链路上的其他模型。</p>
+        :type Watermark: float
+        """
+        self._Priority = None
+        self._Watermark = None
+
+    @property
+    def Priority(self):
+        r"""<p>欲分流请求的优先级</p><p>取值范围：[0, 2]</p><p>优先级数值越小，优先级越高。例如0即对应P0优先级。支持3档优先级配置。</p>
+        :rtype: int
+        """
+        return self._Priority
+
+    @Priority.setter
+    def Priority(self, Priority):
+        self._Priority = Priority
+
+    @property
+    def Watermark(self):
+        r"""<p>BYOK模型的分流水位，单位为%（百分比）</p><p>取值范围：[0, 100]</p><p>欲分流的优先级请求到达后，请求的BYOK模型的水位到达此配置值时，将提前分流该优先级的请求至用户配置的Fallback链路上的其他模型。</p>
+        :rtype: float
+        """
+        return self._Watermark
+
+    @Watermark.setter
+    def Watermark(self, Watermark):
+        self._Watermark = Watermark
+
+
+    def _deserialize(self, params):
+        self._Priority = params.get("Priority")
+        self._Watermark = params.get("Watermark")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

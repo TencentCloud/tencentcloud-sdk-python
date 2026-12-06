@@ -53529,7 +53529,7 @@ class File3D(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Type: <p>文件类型，OBJ / GLB / FBX / STL / USDZ</p><p>枚举值：</p><ul><li>OBJ： 3D 通用交换格式</li><li>GLB： glTF 2.0 二进制（&quot;3D 界的 JPEG&quot;）</li><li>FBX： Autodesk 影视/游戏工业标准</li><li>STL： 3D 打印/CAD 三角面片</li><li>USDZ： Pixar/Apple 打包场景描述</li></ul>
+        :param _Type: <p>文件类型，OBJ / OBJ_ZIP / GLB / FBX / STL / USDZ / TEXTURE / PBR_* / MTL</p><p>枚举值：</p><ul><li>OBJ： 3D 通用交换格式</li><li>OBJ_ZIP： OBJ 打包 ZIP（内含 obj、mtl 与贴图）</li><li>GLB： glTF 2.0 二进制（&quot;3D 界的 JPEG&quot;）</li><li>FBX： Autodesk 影视/游戏工业标准</li><li>STL： 3D 打印/CAD 三角面片</li><li>USDZ： Pixar/Apple 打包场景描述</li><li>TEXTURE： 纹理贴图</li><li>PBR_BASE： PBR 基础色贴图</li><li>PBR_METALLIC： PBR 金属度贴图</li><li>PBR_ROUGHNESS： PBR 粗糙度贴图</li><li>PBR_NORMAL： PBR 法线贴图</li><li>PBR_RMA： PBR RMA 贴图（AddRma=true 时返回）</li><li>MTL： OBJ 配套材质文件</li></ul>
         :type Type: str
         :param _Url: <p>文件下载 URL（临时签名，TTL 一般 24h）</p>
         :type Url: str
@@ -53542,7 +53542,7 @@ class File3D(AbstractModel):
 
     @property
     def Type(self):
-        r"""<p>文件类型，OBJ / GLB / FBX / STL / USDZ</p><p>枚举值：</p><ul><li>OBJ： 3D 通用交换格式</li><li>GLB： glTF 2.0 二进制（&quot;3D 界的 JPEG&quot;）</li><li>FBX： Autodesk 影视/游戏工业标准</li><li>STL： 3D 打印/CAD 三角面片</li><li>USDZ： Pixar/Apple 打包场景描述</li></ul>
+        r"""<p>文件类型，OBJ / OBJ_ZIP / GLB / FBX / STL / USDZ / TEXTURE / PBR_* / MTL</p><p>枚举值：</p><ul><li>OBJ： 3D 通用交换格式</li><li>OBJ_ZIP： OBJ 打包 ZIP（内含 obj、mtl 与贴图）</li><li>GLB： glTF 2.0 二进制（&quot;3D 界的 JPEG&quot;）</li><li>FBX： Autodesk 影视/游戏工业标准</li><li>STL： 3D 打印/CAD 三角面片</li><li>USDZ： Pixar/Apple 打包场景描述</li><li>TEXTURE： 纹理贴图</li><li>PBR_BASE： PBR 基础色贴图</li><li>PBR_METALLIC： PBR 金属度贴图</li><li>PBR_ROUGHNESS： PBR 粗糙度贴图</li><li>PBR_NORMAL： PBR 法线贴图</li><li>PBR_RMA： PBR RMA 贴图（AddRma=true 时返回）</li><li>MTL： OBJ 配套材质文件</li></ul>
         :rtype: str
         """
         return self._Type
@@ -90891,7 +90891,7 @@ class SubmitHunyuan3DTaskRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ModelVersion: <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li></ul>
+        :param _ModelVersion: <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li><li>3.6： 混元v3.6</li></ul>
         :type ModelVersion: str
         :param _Prompt: <p>文生 3D 的提示词</p><p>入参限制：最长 1024 utf-8 字符</p>
         :type Prompt: str
@@ -90905,7 +90905,7 @@ class SubmitHunyuan3DTaskRequest(AbstractModel):
         :type MeshUrl: str
         :param _EnablePBR: <p>是否输出 PBR 材质</p><p>默认值：false</p>
         :type EnablePBR: bool
-        :param _FaceCount: <p>面片数，范围 [3000, 1500000]。仅 Normal / Geometry 分支生效</p><p>取值范围：[3000, 1500000]</p><p>默认值：500000</p>
+        :param _FaceCount: <p>面片数，范围 [3000, 1500000]。仅 Normal / Geometry 分支生效, 范围[1500001，2000000]区间仅3.6版本有效</p><p>取值范围：[3000, 2000000]</p><p>默认值：500000</p>
         :type FaceCount: int
         :param _KeepUV: <p>是否保留 UV 展开</p><p>默认值：false</p>
         :type KeepUV: bool
@@ -90915,6 +90915,22 @@ class SubmitHunyuan3DTaskRequest(AbstractModel):
         :type Seed: int
         :param _Style: <p>风格控制词</p>
         :type Style: str
+        :param _FaceStrictMode: <p>是否按 FaceCount 强制生成。false 时模型按几何误差调整面数</p><p>仅 3.6 的 gen / geometry 模型支持；3.1 或 texture 传入会报错</p><p>默认值：false</p>
+        :type FaceStrictMode: bool
+        :param _SeamLess: <p>纹理贴图偏好：true 优先减少接缝，false 优先保留细节</p><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：false</p>
+        :type SeamLess: bool
+        :param _TexRes: <p>纹理贴图分辨率</p><p>枚举值：</p><ul><li>2k： 2K</li><li>4k： 4K</li><li>8k： 8K</li></ul><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：4k</p>
+        :type TexRes: str
+        :param _TexFmt: <p>纹理贴图格式</p><p>枚举值：</p><ul><li>png： PNG</li><li>jpeg： JPEG</li><li>jpg： JPG</li><li>webp： WebP</li></ul><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：jpeg</p>
+        :type TexFmt: str
+        :param _BakeLighting: <p>是否将输入图中的光照效果烘焙到贴图。开启后贴图保留原图光影；关闭时去除光照，生成固有色贴图</p><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：false</p>
+        :type BakeLighting: bool
+        :param _AoStrength: <p>AO（环境光遮蔽）强度</p><p>取值范围：[0, 1]</p><p>仅 3.6 的 views2gen（Normal）与 views2texture 支持；其他模型传入会报错，Geometry 传入后忽略</p><p>默认值：0</p>
+        :type AoStrength: float
+        :param _AddRma: <p>是否额外输出 RMA 贴图</p><p>仅 3.6 的 image2texture / views2texture 支持；其他模型传入会报错</p><p>默认值：false</p>
+        :type AddRma: bool
+        :param _Footnote: <p>业务自定义水印内容，生成在图片右下角。去除换行与空格后最多 16 个字符</p><p>仅 3.6 的 image2texture / views2texture 支持；其他模型传入会报错</p>
+        :type Footnote: str
         :param _StoreCosParam: <p>客户自己申请创建的COS存储桶</p>
         :type StoreCosParam: :class:`tencentcloud.mps.v20190612.models.AigcStoreCosParam`
         """
@@ -90930,11 +90946,19 @@ class SubmitHunyuan3DTaskRequest(AbstractModel):
         self._ResultFormat = None
         self._Seed = None
         self._Style = None
+        self._FaceStrictMode = None
+        self._SeamLess = None
+        self._TexRes = None
+        self._TexFmt = None
+        self._BakeLighting = None
+        self._AoStrength = None
+        self._AddRma = None
+        self._Footnote = None
         self._StoreCosParam = None
 
     @property
     def ModelVersion(self):
-        r"""<p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li></ul>
+        r"""<p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li><li>3.6： 混元v3.6</li></ul>
         :rtype: str
         """
         return self._ModelVersion
@@ -91011,7 +91035,7 @@ class SubmitHunyuan3DTaskRequest(AbstractModel):
 
     @property
     def FaceCount(self):
-        r"""<p>面片数，范围 [3000, 1500000]。仅 Normal / Geometry 分支生效</p><p>取值范围：[3000, 1500000]</p><p>默认值：500000</p>
+        r"""<p>面片数，范围 [3000, 1500000]。仅 Normal / Geometry 分支生效, 范围[1500001，2000000]区间仅3.6版本有效</p><p>取值范围：[3000, 2000000]</p><p>默认值：500000</p>
         :rtype: int
         """
         return self._FaceCount
@@ -91065,6 +91089,94 @@ class SubmitHunyuan3DTaskRequest(AbstractModel):
         self._Style = Style
 
     @property
+    def FaceStrictMode(self):
+        r"""<p>是否按 FaceCount 强制生成。false 时模型按几何误差调整面数</p><p>仅 3.6 的 gen / geometry 模型支持；3.1 或 texture 传入会报错</p><p>默认值：false</p>
+        :rtype: bool
+        """
+        return self._FaceStrictMode
+
+    @FaceStrictMode.setter
+    def FaceStrictMode(self, FaceStrictMode):
+        self._FaceStrictMode = FaceStrictMode
+
+    @property
+    def SeamLess(self):
+        r"""<p>纹理贴图偏好：true 优先减少接缝，false 优先保留细节</p><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：false</p>
+        :rtype: bool
+        """
+        return self._SeamLess
+
+    @SeamLess.setter
+    def SeamLess(self, SeamLess):
+        self._SeamLess = SeamLess
+
+    @property
+    def TexRes(self):
+        r"""<p>纹理贴图分辨率</p><p>枚举值：</p><ul><li>2k： 2K</li><li>4k： 4K</li><li>8k： 8K</li></ul><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：4k</p>
+        :rtype: str
+        """
+        return self._TexRes
+
+    @TexRes.setter
+    def TexRes(self, TexRes):
+        self._TexRes = TexRes
+
+    @property
+    def TexFmt(self):
+        r"""<p>纹理贴图格式</p><p>枚举值：</p><ul><li>png： PNG</li><li>jpeg： JPEG</li><li>jpg： JPG</li><li>webp： WebP</li></ul><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：jpeg</p>
+        :rtype: str
+        """
+        return self._TexFmt
+
+    @TexFmt.setter
+    def TexFmt(self, TexFmt):
+        self._TexFmt = TexFmt
+
+    @property
+    def BakeLighting(self):
+        r"""<p>是否将输入图中的光照效果烘焙到贴图。开启后贴图保留原图光影；关闭时去除光照，生成固有色贴图</p><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：false</p>
+        :rtype: bool
+        """
+        return self._BakeLighting
+
+    @BakeLighting.setter
+    def BakeLighting(self, BakeLighting):
+        self._BakeLighting = BakeLighting
+
+    @property
+    def AoStrength(self):
+        r"""<p>AO（环境光遮蔽）强度</p><p>取值范围：[0, 1]</p><p>仅 3.6 的 views2gen（Normal）与 views2texture 支持；其他模型传入会报错，Geometry 传入后忽略</p><p>默认值：0</p>
+        :rtype: float
+        """
+        return self._AoStrength
+
+    @AoStrength.setter
+    def AoStrength(self, AoStrength):
+        self._AoStrength = AoStrength
+
+    @property
+    def AddRma(self):
+        r"""<p>是否额外输出 RMA 贴图</p><p>仅 3.6 的 image2texture / views2texture 支持；其他模型传入会报错</p><p>默认值：false</p>
+        :rtype: bool
+        """
+        return self._AddRma
+
+    @AddRma.setter
+    def AddRma(self, AddRma):
+        self._AddRma = AddRma
+
+    @property
+    def Footnote(self):
+        r"""<p>业务自定义水印内容，生成在图片右下角。去除换行与空格后最多 16 个字符</p><p>仅 3.6 的 image2texture / views2texture 支持；其他模型传入会报错</p>
+        :rtype: str
+        """
+        return self._Footnote
+
+    @Footnote.setter
+    def Footnote(self, Footnote):
+        self._Footnote = Footnote
+
+    @property
     def StoreCosParam(self):
         r"""<p>客户自己申请创建的COS存储桶</p>
         :rtype: :class:`tencentcloud.mps.v20190612.models.AigcStoreCosParam`
@@ -91094,6 +91206,14 @@ class SubmitHunyuan3DTaskRequest(AbstractModel):
         self._ResultFormat = params.get("ResultFormat")
         self._Seed = params.get("Seed")
         self._Style = params.get("Style")
+        self._FaceStrictMode = params.get("FaceStrictMode")
+        self._SeamLess = params.get("SeamLess")
+        self._TexRes = params.get("TexRes")
+        self._TexFmt = params.get("TexFmt")
+        self._BakeLighting = params.get("BakeLighting")
+        self._AoStrength = params.get("AoStrength")
+        self._AddRma = params.get("AddRma")
+        self._Footnote = params.get("Footnote")
         if params.get("StoreCosParam") is not None:
             self._StoreCosParam = AigcStoreCosParam()
             self._StoreCosParam._deserialize(params.get("StoreCosParam"))

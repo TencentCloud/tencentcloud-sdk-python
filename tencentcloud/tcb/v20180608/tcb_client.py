@@ -1330,8 +1330,8 @@ class TcbClient(AbstractClient):
 
 
     def DescribeEnvAccessControl(self, request):
-        r"""查询云开发域名访问限制配置，返回指定环境下公网、VPC、办公网三种来源的当前访问策略
-        （1）可以通过控制台调用查询域名访问控制。响应  Current 返回各来源（PUBLIC/VPC/WOA）当前生效的配置
+        r"""查询云开发域名访问限制配置，返回指定环境下公网、VPC 两种来源的当前访问策略
+        （1）可以通过控制台调用查询域名访问控制。响应  Current 返回各来源（PUBLIC/VPC）当前生效的配置
         （2）不产生写副作用
 
         :param request: Request instance for DescribeEnvAccessControl.
@@ -2464,9 +2464,8 @@ class TcbClient(AbstractClient):
     def ModifyEnvAccessControl(self, request):
         r"""云开发域名访问限制配置
         （1）影响指定环境下域名来源访问策略，包含公网与 VPC 白名单
-        （2）关闭公网访问后，云开发提供的默认域名在公网访问场景下返回403
-        （3）可以通过配置 VPC 白名单指定放通特定 VPC 来源的请求
-        （4）可以通过云开发控制台调用修改访问配置，修改后可通过查询接口核对生效配置
+        （2）可以通过配置 VPC 白名单指定放通特定 VPC 来源的请求
+        （3）可以通过云开发控制台调用修改访问配置，修改后可通过查询接口核对生效配置
 
         :param request: Request instance for ModifyEnvAccessControl.
         :type request: :class:`tencentcloud.tcb.v20180608.models.ModifyEnvAccessControlRequest`

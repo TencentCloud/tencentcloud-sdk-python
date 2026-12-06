@@ -19589,20 +19589,23 @@ class ResetInstancesPasswordRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceIds: 实例 ID 列表。每次请求批量实例的上限为 100。可通过 <a href="https://cloud.tencent.com/document/product/1207/47573">DescribeInstances</a> 接口返回值中的 InstanceId 获取。
+        :param _InstanceIds: <p>实例 ID 列表。每次请求批量实例的上限为 100。可通过 <a href="https://cloud.tencent.com/document/product/1207/47573">DescribeInstances</a> 接口返回值中的 InstanceId 获取。</p>
         :type InstanceIds: list of str
-        :param _Password: 实例登录密码。不同操作系统类型密码复杂度限制不一样，具体如下：</br> `LINUX_UNIX` 实例密码必须 8-30 位，推荐使用 12 位以上密码，不能以“/”开头，至少包含以下字符中的三种不同字符，字符种类：</br> <li>小写字母：[a-z]</br></li> <li>大写字母：[A-Z]</br></li> <li>数字：0-9</br></li> <li>特殊字符： ()\`\~!@#$%^&\*-+=\_|{}[]:;' <>,.?/</li></br> `WINDOWS` 实例密码必须 12-30 位，不能以“/”开头且不包括用户名，至少包含以下字符中的三种不同字符</br> <li>小写字母：[a-z]</br></li> <li>大写字母：[A-Z]</br></li> <li>数字： 0-9</br></li> <li>特殊字符：()\`~!@#$%^&\*-+=\_|{}[]:;' <>,.?/</br></li> <li>如果实例即包含 `LINUX_UNIX` 实例又包含 `WINDOWS` 实例，则密码复杂度限制按照 `WINDOWS` 实例的限制。</li>
+        :param _Password: <p>实例登录密码。不同操作系统类型密码复杂度限制不一样，具体如下：<br> <code>LINUX_UNIX</code> 实例密码必须 8-30 位，推荐使用 12 位以上密码，不能以“/”开头，至少包含以下字符中的三种不同字符，字符种类：<br> <li>小写字母：[a-z]<br></li> <li>大写字母：[A-Z]<br></li> <li>数字：0-9<br></li> <li>特殊字符： ()`~!@#$%^&amp;*-+=_|{}[]:;&#39; &lt;&gt;,.?/</li><br> <code>WINDOWS</code> 实例密码必须 12-30 位，不能以“/”开头且不包括用户名，至少包含以下字符中的三种不同字符<br> <li>小写字母：[a-z]<br></li> <li>大写字母：[A-Z]<br></li> <li>数字： 0-9<br></li> <li>特殊字符：()`~!@#$%^&amp;*-+=_|{}[]:;&#39; &lt;&gt;,.?/<br></li> <li>如果实例即包含 <code>LINUX_UNIX</code> 实例又包含 <code>WINDOWS</code> 实例，则密码复杂度限制按照 <code>WINDOWS</code> 实例的限制。</li></p>
         :type Password: str
-        :param _UserName: 待重置密码的实例操作系统用户名。不得超过 64 个字符。
+        :param _UserName: <p>待重置密码的实例操作系统用户名。不得超过 64 个字符。</p>
         :type UserName: str
+        :param _Username: <p>待重置密码的实例操作系统用户名。不得超过 64 个字符。</p>
+        :type Username: str
         """
         self._InstanceIds = None
         self._Password = None
         self._UserName = None
+        self._Username = None
 
     @property
     def InstanceIds(self):
-        r"""实例 ID 列表。每次请求批量实例的上限为 100。可通过 <a href="https://cloud.tencent.com/document/product/1207/47573">DescribeInstances</a> 接口返回值中的 InstanceId 获取。
+        r"""<p>实例 ID 列表。每次请求批量实例的上限为 100。可通过 <a href="https://cloud.tencent.com/document/product/1207/47573">DescribeInstances</a> 接口返回值中的 InstanceId 获取。</p>
         :rtype: list of str
         """
         return self._InstanceIds
@@ -19613,7 +19616,7 @@ class ResetInstancesPasswordRequest(AbstractModel):
 
     @property
     def Password(self):
-        r"""实例登录密码。不同操作系统类型密码复杂度限制不一样，具体如下：</br> `LINUX_UNIX` 实例密码必须 8-30 位，推荐使用 12 位以上密码，不能以“/”开头，至少包含以下字符中的三种不同字符，字符种类：</br> <li>小写字母：[a-z]</br></li> <li>大写字母：[A-Z]</br></li> <li>数字：0-9</br></li> <li>特殊字符： ()\`\~!@#$%^&\*-+=\_|{}[]:;' <>,.?/</li></br> `WINDOWS` 实例密码必须 12-30 位，不能以“/”开头且不包括用户名，至少包含以下字符中的三种不同字符</br> <li>小写字母：[a-z]</br></li> <li>大写字母：[A-Z]</br></li> <li>数字： 0-9</br></li> <li>特殊字符：()\`~!@#$%^&\*-+=\_|{}[]:;' <>,.?/</br></li> <li>如果实例即包含 `LINUX_UNIX` 实例又包含 `WINDOWS` 实例，则密码复杂度限制按照 `WINDOWS` 实例的限制。</li>
+        r"""<p>实例登录密码。不同操作系统类型密码复杂度限制不一样，具体如下：<br> <code>LINUX_UNIX</code> 实例密码必须 8-30 位，推荐使用 12 位以上密码，不能以“/”开头，至少包含以下字符中的三种不同字符，字符种类：<br> <li>小写字母：[a-z]<br></li> <li>大写字母：[A-Z]<br></li> <li>数字：0-9<br></li> <li>特殊字符： ()`~!@#$%^&amp;*-+=_|{}[]:;&#39; &lt;&gt;,.?/</li><br> <code>WINDOWS</code> 实例密码必须 12-30 位，不能以“/”开头且不包括用户名，至少包含以下字符中的三种不同字符<br> <li>小写字母：[a-z]<br></li> <li>大写字母：[A-Z]<br></li> <li>数字： 0-9<br></li> <li>特殊字符：()`~!@#$%^&amp;*-+=_|{}[]:;&#39; &lt;&gt;,.?/<br></li> <li>如果实例即包含 <code>LINUX_UNIX</code> 实例又包含 <code>WINDOWS</code> 实例，则密码复杂度限制按照 <code>WINDOWS</code> 实例的限制。</li></p>
         :rtype: str
         """
         return self._Password
@@ -19624,20 +19627,36 @@ class ResetInstancesPasswordRequest(AbstractModel):
 
     @property
     def UserName(self):
-        r"""待重置密码的实例操作系统用户名。不得超过 64 个字符。
+        warnings.warn("parameter `UserName` is deprecated", DeprecationWarning) 
+
+        r"""<p>待重置密码的实例操作系统用户名。不得超过 64 个字符。</p>
         :rtype: str
         """
         return self._UserName
 
     @UserName.setter
     def UserName(self, UserName):
+        warnings.warn("parameter `UserName` is deprecated", DeprecationWarning) 
+
         self._UserName = UserName
+
+    @property
+    def Username(self):
+        r"""<p>待重置密码的实例操作系统用户名。不得超过 64 个字符。</p>
+        :rtype: str
+        """
+        return self._Username
+
+    @Username.setter
+    def Username(self, Username):
+        self._Username = Username
 
 
     def _deserialize(self, params):
         self._InstanceIds = params.get("InstanceIds")
         self._Password = params.get("Password")
         self._UserName = params.get("UserName")
+        self._Username = params.get("Username")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

@@ -10011,42 +10011,46 @@ class UsageDetailItem(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Uin: 主账号 UIN。
+        :param _Uin: <p>主账号 UIN。</p>
         :type Uin: str
-        :param _ModelName: 模型名称。
+        :param _ModelName: <p>模型名称。</p>
         :type ModelName: str
-        :param _ApiKeyId: APIKey ID。
+        :param _ApiKeyId: <p>APIKey ID。</p>
         :type ApiKeyId: str
-        :param _ApiKeyName: APIKey 名称。
+        :param _ApiKeyName: <p>APIKey 名称。</p>
         :type ApiKeyName: str
-        :param _RequestId: 请求 ID。
+        :param _RequestId: <p>请求 ID。</p>
         :type RequestId: str
-        :param _RequestTime: 请求时间（RFC3339 格式）。
+        :param _RequestTime: <p>请求时间（RFC3339 格式）。</p>
         :type RequestTime: str
-        :param _InputToken: 输入 token 数。
+        :param _InputToken: <p>输入 token 数。</p>
         :type InputToken: int
-        :param _CacheToken: 缓存 token 数。
+        :param _CacheToken: <p>缓存 token 数。</p>
         :type CacheToken: int
-        :param _OutputToken: 输出 token 数。
+        :param _OutputToken: <p>输出 token 数。</p>
         :type OutputToken: int
-        :param _TotalToken: 总 token 数。
+        :param _TotalToken: <p>总 token 数。</p>
         :type TotalToken: int
-        :param _InputQuota: 未命中缓存输入消耗额度。单位说明如下：
-- 套餐类型为专业套餐（enterprise），单位取值为积分；
-- 套餐类型轻享套餐（enterprise-auto），单位取值为 token。
+        :param _InputQuota: <p>未命中缓存输入消耗额度。单位说明如下：</p><ul><li>套餐类型为专业套餐（enterprise），单位取值为积分；</li><li>套餐类型轻享套餐（enterprise-auto），单位取值为 token。</li></ul>
         :type InputQuota: str
-        :param _CacheQuota: 缓存消耗额度。单位说明如下：
-- 套餐类型为专业套餐（enterprise），单位取值为积分；
-- 套餐类型轻享套餐（enterprise-auto），单位取值为 token。
+        :param _CacheQuota: <p>缓存消耗额度。单位说明如下：</p><ul><li>套餐类型为专业套餐（enterprise），单位取值为积分；</li><li>套餐类型轻享套餐（enterprise-auto），单位取值为 token。</li></ul>
         :type CacheQuota: str
-        :param _OutputQuota: 输出消耗额度。单位说明如下：
-- 套餐类型为专业套餐（enterprise），单位取值为积分；
-- 套餐类型轻享套餐（enterprise-auto），单位取值为 token。
+        :param _OutputQuota: <p>输出消耗额度。单位说明如下：</p><ul><li>套餐类型为专业套餐（enterprise），单位取值为积分；</li><li>套餐类型轻享套餐（enterprise-auto），单位取值为 token。</li></ul>
         :type OutputQuota: str
-        :param _TotalQuota: 总消耗额度。单位说明如下：
-- 套餐类型为专业套餐（enterprise），单位取值为积分；
-- 套餐类型轻享套餐（enterprise-auto），单位取值为 token。
+        :param _TotalQuota: <p>总消耗额度。单位说明如下：</p><ul><li>套餐类型为专业套餐（enterprise），单位取值为积分；</li><li>套餐类型轻享套餐（enterprise-auto），单位取值为 token。</li></ul>
         :type TotalQuota: str
+        :param _Protocol: <p>协议类型，如 /plan/v3/chat/completions</p>
+        :type Protocol: str
+        :param _SessionId: <p>客户端会话标识（X-Session-ID 原值，≤256 字节）</p>
+        :type SessionId: str
+        :param _CacheWrite5mQuota: <p>写缓存（5 分钟 TTL）积分</p>
+        :type CacheWrite5mQuota: str
+        :param _CacheWrite1hQuota: <p>写缓存（1 小时 TTL）积分</p>
+        :type CacheWrite1hQuota: str
+        :param _CacheWrite5mToken: <p>写缓存（5 分钟 TTL）token 数。</p>
+        :type CacheWrite5mToken: int
+        :param _CacheWrite1hToken: <p>写缓存（1 小时 TTL）token 数。</p>
+        :type CacheWrite1hToken: int
         """
         self._Uin = None
         self._ModelName = None
@@ -10062,10 +10066,16 @@ class UsageDetailItem(AbstractModel):
         self._CacheQuota = None
         self._OutputQuota = None
         self._TotalQuota = None
+        self._Protocol = None
+        self._SessionId = None
+        self._CacheWrite5mQuota = None
+        self._CacheWrite1hQuota = None
+        self._CacheWrite5mToken = None
+        self._CacheWrite1hToken = None
 
     @property
     def Uin(self):
-        r"""主账号 UIN。
+        r"""<p>主账号 UIN。</p>
         :rtype: str
         """
         return self._Uin
@@ -10076,7 +10086,7 @@ class UsageDetailItem(AbstractModel):
 
     @property
     def ModelName(self):
-        r"""模型名称。
+        r"""<p>模型名称。</p>
         :rtype: str
         """
         return self._ModelName
@@ -10087,7 +10097,7 @@ class UsageDetailItem(AbstractModel):
 
     @property
     def ApiKeyId(self):
-        r"""APIKey ID。
+        r"""<p>APIKey ID。</p>
         :rtype: str
         """
         return self._ApiKeyId
@@ -10098,7 +10108,7 @@ class UsageDetailItem(AbstractModel):
 
     @property
     def ApiKeyName(self):
-        r"""APIKey 名称。
+        r"""<p>APIKey 名称。</p>
         :rtype: str
         """
         return self._ApiKeyName
@@ -10109,7 +10119,7 @@ class UsageDetailItem(AbstractModel):
 
     @property
     def RequestId(self):
-        r"""请求 ID。
+        r"""<p>请求 ID。</p>
         :rtype: str
         """
         return self._RequestId
@@ -10120,7 +10130,7 @@ class UsageDetailItem(AbstractModel):
 
     @property
     def RequestTime(self):
-        r"""请求时间（RFC3339 格式）。
+        r"""<p>请求时间（RFC3339 格式）。</p>
         :rtype: str
         """
         return self._RequestTime
@@ -10131,7 +10141,7 @@ class UsageDetailItem(AbstractModel):
 
     @property
     def InputToken(self):
-        r"""输入 token 数。
+        r"""<p>输入 token 数。</p>
         :rtype: int
         """
         return self._InputToken
@@ -10142,7 +10152,7 @@ class UsageDetailItem(AbstractModel):
 
     @property
     def CacheToken(self):
-        r"""缓存 token 数。
+        r"""<p>缓存 token 数。</p>
         :rtype: int
         """
         return self._CacheToken
@@ -10153,7 +10163,7 @@ class UsageDetailItem(AbstractModel):
 
     @property
     def OutputToken(self):
-        r"""输出 token 数。
+        r"""<p>输出 token 数。</p>
         :rtype: int
         """
         return self._OutputToken
@@ -10164,7 +10174,7 @@ class UsageDetailItem(AbstractModel):
 
     @property
     def TotalToken(self):
-        r"""总 token 数。
+        r"""<p>总 token 数。</p>
         :rtype: int
         """
         return self._TotalToken
@@ -10175,9 +10185,7 @@ class UsageDetailItem(AbstractModel):
 
     @property
     def InputQuota(self):
-        r"""未命中缓存输入消耗额度。单位说明如下：
-- 套餐类型为专业套餐（enterprise），单位取值为积分；
-- 套餐类型轻享套餐（enterprise-auto），单位取值为 token。
+        r"""<p>未命中缓存输入消耗额度。单位说明如下：</p><ul><li>套餐类型为专业套餐（enterprise），单位取值为积分；</li><li>套餐类型轻享套餐（enterprise-auto），单位取值为 token。</li></ul>
         :rtype: str
         """
         return self._InputQuota
@@ -10188,9 +10196,7 @@ class UsageDetailItem(AbstractModel):
 
     @property
     def CacheQuota(self):
-        r"""缓存消耗额度。单位说明如下：
-- 套餐类型为专业套餐（enterprise），单位取值为积分；
-- 套餐类型轻享套餐（enterprise-auto），单位取值为 token。
+        r"""<p>缓存消耗额度。单位说明如下：</p><ul><li>套餐类型为专业套餐（enterprise），单位取值为积分；</li><li>套餐类型轻享套餐（enterprise-auto），单位取值为 token。</li></ul>
         :rtype: str
         """
         return self._CacheQuota
@@ -10201,9 +10207,7 @@ class UsageDetailItem(AbstractModel):
 
     @property
     def OutputQuota(self):
-        r"""输出消耗额度。单位说明如下：
-- 套餐类型为专业套餐（enterprise），单位取值为积分；
-- 套餐类型轻享套餐（enterprise-auto），单位取值为 token。
+        r"""<p>输出消耗额度。单位说明如下：</p><ul><li>套餐类型为专业套餐（enterprise），单位取值为积分；</li><li>套餐类型轻享套餐（enterprise-auto），单位取值为 token。</li></ul>
         :rtype: str
         """
         return self._OutputQuota
@@ -10214,9 +10218,7 @@ class UsageDetailItem(AbstractModel):
 
     @property
     def TotalQuota(self):
-        r"""总消耗额度。单位说明如下：
-- 套餐类型为专业套餐（enterprise），单位取值为积分；
-- 套餐类型轻享套餐（enterprise-auto），单位取值为 token。
+        r"""<p>总消耗额度。单位说明如下：</p><ul><li>套餐类型为专业套餐（enterprise），单位取值为积分；</li><li>套餐类型轻享套餐（enterprise-auto），单位取值为 token。</li></ul>
         :rtype: str
         """
         return self._TotalQuota
@@ -10224,6 +10226,72 @@ class UsageDetailItem(AbstractModel):
     @TotalQuota.setter
     def TotalQuota(self, TotalQuota):
         self._TotalQuota = TotalQuota
+
+    @property
+    def Protocol(self):
+        r"""<p>协议类型，如 /plan/v3/chat/completions</p>
+        :rtype: str
+        """
+        return self._Protocol
+
+    @Protocol.setter
+    def Protocol(self, Protocol):
+        self._Protocol = Protocol
+
+    @property
+    def SessionId(self):
+        r"""<p>客户端会话标识（X-Session-ID 原值，≤256 字节）</p>
+        :rtype: str
+        """
+        return self._SessionId
+
+    @SessionId.setter
+    def SessionId(self, SessionId):
+        self._SessionId = SessionId
+
+    @property
+    def CacheWrite5mQuota(self):
+        r"""<p>写缓存（5 分钟 TTL）积分</p>
+        :rtype: str
+        """
+        return self._CacheWrite5mQuota
+
+    @CacheWrite5mQuota.setter
+    def CacheWrite5mQuota(self, CacheWrite5mQuota):
+        self._CacheWrite5mQuota = CacheWrite5mQuota
+
+    @property
+    def CacheWrite1hQuota(self):
+        r"""<p>写缓存（1 小时 TTL）积分</p>
+        :rtype: str
+        """
+        return self._CacheWrite1hQuota
+
+    @CacheWrite1hQuota.setter
+    def CacheWrite1hQuota(self, CacheWrite1hQuota):
+        self._CacheWrite1hQuota = CacheWrite1hQuota
+
+    @property
+    def CacheWrite5mToken(self):
+        r"""<p>写缓存（5 分钟 TTL）token 数。</p>
+        :rtype: int
+        """
+        return self._CacheWrite5mToken
+
+    @CacheWrite5mToken.setter
+    def CacheWrite5mToken(self, CacheWrite5mToken):
+        self._CacheWrite5mToken = CacheWrite5mToken
+
+    @property
+    def CacheWrite1hToken(self):
+        r"""<p>写缓存（1 小时 TTL）token 数。</p>
+        :rtype: int
+        """
+        return self._CacheWrite1hToken
+
+    @CacheWrite1hToken.setter
+    def CacheWrite1hToken(self, CacheWrite1hToken):
+        self._CacheWrite1hToken = CacheWrite1hToken
 
 
     def _deserialize(self, params):
@@ -10241,6 +10309,12 @@ class UsageDetailItem(AbstractModel):
         self._CacheQuota = params.get("CacheQuota")
         self._OutputQuota = params.get("OutputQuota")
         self._TotalQuota = params.get("TotalQuota")
+        self._Protocol = params.get("Protocol")
+        self._SessionId = params.get("SessionId")
+        self._CacheWrite5mQuota = params.get("CacheWrite5mQuota")
+        self._CacheWrite1hQuota = params.get("CacheWrite1hQuota")
+        self._CacheWrite5mToken = params.get("CacheWrite5mToken")
+        self._CacheWrite1hToken = params.get("CacheWrite1hToken")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

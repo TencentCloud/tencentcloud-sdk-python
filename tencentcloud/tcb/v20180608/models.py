@@ -25310,7 +25310,7 @@ class ModifyEnvAccessControlRequest(AbstractModel):
         r"""
         :param _EnvId: <p>环境id</p>
         :type EnvId: str
-        :param _Sources: <p>本次要设置的来源集合</p><p>入参限制：SourceType = PUBLIC 时，标识操作公网开关<br>SourceType = VPC 时，通过配置 VPCWhiteList，开启/关闭 VPC 白名单<br>SourceType = WOA 时，通过配置 WOAAuth，开启/关闭鉴权校验，开启鉴权时，AuthToken 字段为填</p>
+        :param _Sources: <p>本次要设置的来源集合</p><p>入参限制：SourceType = PUBLIC 时，标识操作公网开关SourceType = VPC 时，通过配置 VPCWhiteList，开启/关闭 VPC 白名单</p>
         :type Sources: list of AccessSourceSetting
         """
         self._EnvId = None
@@ -25329,7 +25329,7 @@ class ModifyEnvAccessControlRequest(AbstractModel):
 
     @property
     def Sources(self):
-        r"""<p>本次要设置的来源集合</p><p>入参限制：SourceType = PUBLIC 时，标识操作公网开关<br>SourceType = VPC 时，通过配置 VPCWhiteList，开启/关闭 VPC 白名单<br>SourceType = WOA 时，通过配置 WOAAuth，开启/关闭鉴权校验，开启鉴权时，AuthToken 字段为填</p>
+        r"""<p>本次要设置的来源集合</p><p>入参限制：SourceType = PUBLIC 时，标识操作公网开关SourceType = VPC 时，通过配置 VPCWhiteList，开启/关闭 VPC 白名单</p>
         :rtype: list of AccessSourceSetting
         """
         return self._Sources
@@ -25366,7 +25366,7 @@ class ModifyEnvAccessControlResponse(AbstractModel):
         r"""
         :param _AffectedRows: <p>本次请求影响的权限数量</p>
         :type AffectedRows: int
-        :param _Current: <p>修改之后，当前的生效的配置</p><p>SourceType = PUBLIC 表示公网链路访问配置<br>SourceType = VPC 表示 VPC 链路访问配置<br>SourceType = WOA 表示办公网链路访问配置</p>
+        :param _Current: <p>修改之后，当前的生效的配置</p><p>SourceType = PUBLIC 表示公网链路访问配置 SourceType = VPC 表示 VPC 链路访问配置</p>
         :type Current: list of AccessSourceSetting
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -25388,7 +25388,7 @@ class ModifyEnvAccessControlResponse(AbstractModel):
 
     @property
     def Current(self):
-        r"""<p>修改之后，当前的生效的配置</p><p>SourceType = PUBLIC 表示公网链路访问配置<br>SourceType = VPC 表示 VPC 链路访问配置<br>SourceType = WOA 表示办公网链路访问配置</p>
+        r"""<p>修改之后，当前的生效的配置</p><p>SourceType = PUBLIC 表示公网链路访问配置 SourceType = VPC 表示 VPC 链路访问配置</p>
         :rtype: list of AccessSourceSetting
         """
         return self._Current

@@ -95299,6 +95299,8 @@ class SearchMediaBySemanticsRequest(AbstractModel):
         :type Limit: int
         :param _Categories: <p>文件类型。匹配集合中的任意元素： <li>Video: 视频文件</li> <li>Audio: 音频文件</li> <li>Image: 图片文件</li></p>
         :type Categories: list of str
+        :param _ClassIds: <p>分类 ID 集合，匹配集合指定 ID 的分类及其所有子类。</p><li>数组长度限制：10。</li>
+        :type ClassIds: list of int
         :param _Tags: <p>标签集合，匹配集合中任意元素。</p><p>入参限制：单个标签长度限制：32个字符。数组长度限制：16。</p>
         :type Tags: list of str
         :param _Persons: <p>人物集合，匹配出现了所有传入人物的片段</p><p>入参限制：数组长度限制：16</p>
@@ -95313,6 +95315,7 @@ class SearchMediaBySemanticsRequest(AbstractModel):
         self._KnowledgeBaseId = None
         self._Limit = None
         self._Categories = None
+        self._ClassIds = None
         self._Tags = None
         self._Persons = None
         self._TaskTypes = None
@@ -95395,6 +95398,17 @@ class SearchMediaBySemanticsRequest(AbstractModel):
         self._Categories = Categories
 
     @property
+    def ClassIds(self):
+        r"""<p>分类 ID 集合，匹配集合指定 ID 的分类及其所有子类。</p><li>数组长度限制：10。</li>
+        :rtype: list of int
+        """
+        return self._ClassIds
+
+    @ClassIds.setter
+    def ClassIds(self, ClassIds):
+        self._ClassIds = ClassIds
+
+    @property
     def Tags(self):
         r"""<p>标签集合，匹配集合中任意元素。</p><p>入参限制：单个标签长度限制：32个字符。数组长度限制：16。</p>
         :rtype: list of str
@@ -95436,6 +95450,7 @@ class SearchMediaBySemanticsRequest(AbstractModel):
         self._KnowledgeBaseId = params.get("KnowledgeBaseId")
         self._Limit = params.get("Limit")
         self._Categories = params.get("Categories")
+        self._ClassIds = params.get("ClassIds")
         self._Tags = params.get("Tags")
         self._Persons = params.get("Persons")
         self._TaskTypes = params.get("TaskTypes")

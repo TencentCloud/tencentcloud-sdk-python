@@ -1372,7 +1372,7 @@ class ConnectorInfo(AbstractModel):
         :type Source: str
         :param _EnterpriseId: <p>归属企业 ID</p>
         :type EnterpriseId: str
-        :param _Type: <p>连接器类型：MCP_SERVER / A2A / API_SERVICE</p>
+        :param _Type: <p>连接器类型：MCP_SERVER / A2A / API_SERVICE / CUSTOM</p>
         :type Type: str
         :param _ServiceUrl: <p>上游服务地址</p>
         :type ServiceUrl: str
@@ -1503,7 +1503,7 @@ class ConnectorInfo(AbstractModel):
 
     @property
     def Type(self):
-        r"""<p>连接器类型：MCP_SERVER / A2A / API_SERVICE</p>
+        r"""<p>连接器类型：MCP_SERVER / A2A / API_SERVICE / CUSTOM</p>
         :rtype: str
         """
         return self._Type

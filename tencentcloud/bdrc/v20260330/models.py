@@ -2272,24 +2272,27 @@ class BackupPlan(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 实例ID
+        :param _InstanceId: <p>实例ID</p>
         :type InstanceId: str
-        :param _AutoBackupPolicyId: 备份策略ID
+        :param _AutoBackupPolicyId: <p>备份策略ID</p>
         :type AutoBackupPolicyId: str
-        :param _ModifyTime: 修改时间
+        :param _ModifyTime: <p>修改时间</p>
         :type ModifyTime: str
-        :param _CreateTime: 创建时间
+        :param _CreateTime: <p>创建时间</p>
         :type CreateTime: str
-        :param _AppId: APP ID
+        :param _AppId: <p>APP ID。<b>仅运营端查询（AppId=1）时返回</b>；普通租户查询的响应中不包含该字段。</p>
         :type AppId: int
-        :param _BackupCount: 备份数量
+        :param _BackupCount: <p>备份数量</p>
         :type BackupCount: int
-        :param _LastTriggerTime: 上次执行时间
+        :param _LastTriggerTime: <p>上次执行时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type LastTriggerTime: str
-        :param _LastTriggerError: 上次执行错误信息，如果为空表示上次执行成功。
+        :param _LastTriggerError: <p>上次执行错误信息，如果为空表示上次执行成功。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type LastTriggerError: str
+        :param _LatestBackupState: <p>备份计划最近一次备份的执行状态。该字段反映最近一次备份动作的结果，而非当前备份组的状态；备份点被删除不会改变该结果。若该备份计划从未触发过备份，则返回 null。</p><p>枚举值：</p><ul><li>SUCCESS： 最近一次备份成功</li><li>CREATING： 最近一次备份进行中</li><li>FAILED： 最近一次备份失败</li></ul><p>默认值：null</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LatestBackupState: str
         """
         self._InstanceId = None
         self._AutoBackupPolicyId = None
@@ -2299,10 +2302,11 @@ class BackupPlan(AbstractModel):
         self._BackupCount = None
         self._LastTriggerTime = None
         self._LastTriggerError = None
+        self._LatestBackupState = None
 
     @property
     def InstanceId(self):
-        r"""实例ID
+        r"""<p>实例ID</p>
         :rtype: str
         """
         return self._InstanceId
@@ -2313,7 +2317,7 @@ class BackupPlan(AbstractModel):
 
     @property
     def AutoBackupPolicyId(self):
-        r"""备份策略ID
+        r"""<p>备份策略ID</p>
         :rtype: str
         """
         return self._AutoBackupPolicyId
@@ -2324,7 +2328,7 @@ class BackupPlan(AbstractModel):
 
     @property
     def ModifyTime(self):
-        r"""修改时间
+        r"""<p>修改时间</p>
         :rtype: str
         """
         return self._ModifyTime
@@ -2335,7 +2339,7 @@ class BackupPlan(AbstractModel):
 
     @property
     def CreateTime(self):
-        r"""创建时间
+        r"""<p>创建时间</p>
         :rtype: str
         """
         return self._CreateTime
@@ -2346,7 +2350,7 @@ class BackupPlan(AbstractModel):
 
     @property
     def AppId(self):
-        r"""APP ID
+        r"""<p>APP ID。<b>仅运营端查询（AppId=1）时返回</b>；普通租户查询的响应中不包含该字段。</p>
         :rtype: int
         """
         return self._AppId
@@ -2357,7 +2361,7 @@ class BackupPlan(AbstractModel):
 
     @property
     def BackupCount(self):
-        r"""备份数量
+        r"""<p>备份数量</p>
         :rtype: int
         """
         return self._BackupCount
@@ -2368,7 +2372,7 @@ class BackupPlan(AbstractModel):
 
     @property
     def LastTriggerTime(self):
-        r"""上次执行时间
+        r"""<p>上次执行时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -2380,7 +2384,7 @@ class BackupPlan(AbstractModel):
 
     @property
     def LastTriggerError(self):
-        r"""上次执行错误信息，如果为空表示上次执行成功。
+        r"""<p>上次执行错误信息，如果为空表示上次执行成功。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -2389,6 +2393,18 @@ class BackupPlan(AbstractModel):
     @LastTriggerError.setter
     def LastTriggerError(self, LastTriggerError):
         self._LastTriggerError = LastTriggerError
+
+    @property
+    def LatestBackupState(self):
+        r"""<p>备份计划最近一次备份的执行状态。该字段反映最近一次备份动作的结果，而非当前备份组的状态；备份点被删除不会改变该结果。若该备份计划从未触发过备份，则返回 null。</p><p>枚举值：</p><ul><li>SUCCESS： 最近一次备份成功</li><li>CREATING： 最近一次备份进行中</li><li>FAILED： 最近一次备份失败</li></ul><p>默认值：null</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._LatestBackupState
+
+    @LatestBackupState.setter
+    def LatestBackupState(self, LatestBackupState):
+        self._LatestBackupState = LatestBackupState
 
 
     def _deserialize(self, params):
@@ -2400,6 +2416,7 @@ class BackupPlan(AbstractModel):
         self._BackupCount = params.get("BackupCount")
         self._LastTriggerTime = params.get("LastTriggerTime")
         self._LastTriggerError = params.get("LastTriggerError")
+        self._LatestBackupState = params.get("LatestBackupState")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -15623,9 +15640,12 @@ class PlanInfo(AbstractModel):
         :param _EnableObjectTags: <p>是否备份对象标签（仅COS备份支持）</p><p>枚举值：</p><ul><li>true： 是</li><li>false： 否</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
         :type EnableObjectTags: bool
-        :param _ProductType: <p>产品存储类型。CFS 资源返回文件系统存储类型；非 CFS 资源无存储类型，返回资源类型标识。</p><p>枚举值：</p><ul><li>SD： 文件系统通用标准型存储</li><li>HP： 文件系统通用性能性存储</li><li>TB： 文件系统Turbo标准型存储</li><li>TP： 文件系统Turbo性能型存储</li><li>THP： 文件系统Turbo吞吐型存储</li><li>CVM_AGENT： CVM 资源（非 CFS 资源时返回）</li><li>COS_AGENT： COS 资源（非 CFS 资源时返回）</li></ul>
+        :param _ProductType: <p>产品存储类型</p><p>枚举值：</p><ul><li>SD： 文件系统通用标准型存储</li><li>HP： 文件系统通用性能性存储</li><li>TB： 文件系统Turbo标准型存储</li><li>TP： 文件系统Turbo性能型存储</li><li>THP： 文件系统Turbo吞吐型存储</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ProductType: str
+        :param _LatestBackupState: <p>备份计划最近一次备份的执行状态。该字段反映最近一次备份动作的结果，而非当前备份组的状态；备份点被删除不会改变该结果。若该备份计划从未触发过备份，则返回 null。</p><p>枚举值：</p><ul><li>SUCCESS： 最近一次备份成功</li><li>CREATING： 最近一次备份进行中</li><li>FAILED： 最近一次备份失败</li></ul><p>默认值：null</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LatestBackupState: str
         """
         self._PlanId = None
         self._ResourceIds = None
@@ -15648,6 +15668,7 @@ class PlanInfo(AbstractModel):
         self._EnableObjectAcl = None
         self._EnableObjectTags = None
         self._ProductType = None
+        self._LatestBackupState = None
 
     @property
     def PlanId(self):
@@ -15876,7 +15897,7 @@ class PlanInfo(AbstractModel):
 
     @property
     def ProductType(self):
-        r"""<p>产品存储类型。CFS 资源返回文件系统存储类型；非 CFS 资源无存储类型，返回资源类型标识。</p><p>枚举值：</p><ul><li>SD： 文件系统通用标准型存储</li><li>HP： 文件系统通用性能性存储</li><li>TB： 文件系统Turbo标准型存储</li><li>TP： 文件系统Turbo性能型存储</li><li>THP： 文件系统Turbo吞吐型存储</li><li>CVM_AGENT： CVM 资源（非 CFS 资源时返回）</li><li>COS_AGENT： COS 资源（非 CFS 资源时返回）</li></ul>
+        r"""<p>产品存储类型</p><p>枚举值：</p><ul><li>SD： 文件系统通用标准型存储</li><li>HP： 文件系统通用性能性存储</li><li>TB： 文件系统Turbo标准型存储</li><li>TP： 文件系统Turbo性能型存储</li><li>THP： 文件系统Turbo吞吐型存储</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -15885,6 +15906,18 @@ class PlanInfo(AbstractModel):
     @ProductType.setter
     def ProductType(self, ProductType):
         self._ProductType = ProductType
+
+    @property
+    def LatestBackupState(self):
+        r"""<p>备份计划最近一次备份的执行状态。该字段反映最近一次备份动作的结果，而非当前备份组的状态；备份点被删除不会改变该结果。若该备份计划从未触发过备份，则返回 null。</p><p>枚举值：</p><ul><li>SUCCESS： 最近一次备份成功</li><li>CREATING： 最近一次备份进行中</li><li>FAILED： 最近一次备份失败</li></ul><p>默认值：null</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._LatestBackupState
+
+    @LatestBackupState.setter
+    def LatestBackupState(self, LatestBackupState):
+        self._LatestBackupState = LatestBackupState
 
 
     def _deserialize(self, params):
@@ -15916,6 +15949,7 @@ class PlanInfo(AbstractModel):
         self._EnableObjectAcl = params.get("EnableObjectAcl")
         self._EnableObjectTags = params.get("EnableObjectTags")
         self._ProductType = params.get("ProductType")
+        self._LatestBackupState = params.get("LatestBackupState")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

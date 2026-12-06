@@ -27872,10 +27872,13 @@ class DescribeTDEMBusinessSystemsRequest(AbstractModel):
         :type Limit: int
         :param _DemoMode: <p>演示模式开关</p>
         :type DemoMode: bool
+        :param _Keyword: <p>搜索关键词</p>
+        :type Keyword: str
         """
         self._Offset = None
         self._Limit = None
         self._DemoMode = None
+        self._Keyword = None
 
     @property
     def Offset(self):
@@ -27910,11 +27913,23 @@ class DescribeTDEMBusinessSystemsRequest(AbstractModel):
     def DemoMode(self, DemoMode):
         self._DemoMode = DemoMode
 
+    @property
+    def Keyword(self):
+        r"""<p>搜索关键词</p>
+        :rtype: str
+        """
+        return self._Keyword
+
+    @Keyword.setter
+    def Keyword(self, Keyword):
+        self._Keyword = Keyword
+
 
     def _deserialize(self, params):
         self._Offset = params.get("Offset")
         self._Limit = params.get("Limit")
         self._DemoMode = params.get("DemoMode")
+        self._Keyword = params.get("Keyword")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -32706,11 +32721,14 @@ class DescribeTDEMMetricSummaryResponse(AbstractModel):
         :param _Results: <p>批量结果，Queries 非空时返回</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Results: list of MetricSummaryBatchItem
+        :param _MaybeUncollected: <p>是否可能尚未采集该子类型的指标。单项查询中已知可能未接入采集的子类型计数为 0 时返回 true，其余情况省略。</p>
+        :type MaybeUncollected: bool
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
         self._Metrics = None
         self._Results = None
+        self._MaybeUncollected = None
         self._RequestId = None
 
     @property
@@ -32738,6 +32756,17 @@ class DescribeTDEMMetricSummaryResponse(AbstractModel):
         self._Results = Results
 
     @property
+    def MaybeUncollected(self):
+        r"""<p>是否可能尚未采集该子类型的指标。单项查询中已知可能未接入采集的子类型计数为 0 时返回 true，其余情况省略。</p>
+        :rtype: bool
+        """
+        return self._MaybeUncollected
+
+    @MaybeUncollected.setter
+    def MaybeUncollected(self, MaybeUncollected):
+        self._MaybeUncollected = MaybeUncollected
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -32762,6 +32791,7 @@ class DescribeTDEMMetricSummaryResponse(AbstractModel):
                 obj = MetricSummaryBatchItem()
                 obj._deserialize(item)
                 self._Results.append(obj)
+        self._MaybeUncollected = params.get("MaybeUncollected")
         self._RequestId = params.get("RequestId")
 
 
@@ -32986,12 +33016,15 @@ class DescribeTDEMMetricTrendResponse(AbstractModel):
         :param _Results: <p>批量结果，Queries 非空时返回</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Results: list of MetricTrendBatchItem
+        :param _MaybeUncollected: <p>是否可能尚未采集该子类型的指标。单项查询中已知可能未接入采集的子类型计数为 0 时返回 true，其余情况省略。</p>
+        :type MaybeUncollected: bool
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
         self._Granularity = None
         self._Series = None
         self._Results = None
+        self._MaybeUncollected = None
         self._RequestId = None
 
     @property
@@ -33030,6 +33063,17 @@ class DescribeTDEMMetricTrendResponse(AbstractModel):
         self._Results = Results
 
     @property
+    def MaybeUncollected(self):
+        r"""<p>是否可能尚未采集该子类型的指标。单项查询中已知可能未接入采集的子类型计数为 0 时返回 true，其余情况省略。</p>
+        :rtype: bool
+        """
+        return self._MaybeUncollected
+
+    @MaybeUncollected.setter
+    def MaybeUncollected(self, MaybeUncollected):
+        self._MaybeUncollected = MaybeUncollected
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -33055,6 +33099,7 @@ class DescribeTDEMMetricTrendResponse(AbstractModel):
                 obj = MetricTrendBatchItem()
                 obj._deserialize(item)
                 self._Results.append(obj)
+        self._MaybeUncollected = params.get("MaybeUncollected")
         self._RequestId = params.get("RequestId")
 
 

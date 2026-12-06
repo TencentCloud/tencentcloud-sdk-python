@@ -33320,22 +33320,15 @@ class DescribeBaselineItemDetectListRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Filters: <li>HostId - string - 是否必填：否 - 主机Id</li>
-<li>RuleId - int64 - 是否必填：否 - 规则Id</li>
-<li>PolicyId - int64 - 是否必填：否 - 规则Id</li>
-<li>ItemName - string - 是否必填：否 - 项名称</li>
-<li>DetectStatus - int - 是否必填：否 - 检测状态</li>
-<li>Level - int - 是否必填：否 - 风险等级</li>
-<li>StartTime - string - 是否必填：否 - 开始时间</li>
-<li>EndTime - string - 是否必填：否 - 结束时间</li>
+        :param _Filters: <li>HostId - string - 是否必填：否 - 主机Id</li><li>RuleId - int64 - 是否必填：否 - 规则Id</li><li>PolicyId - int64 - 是否必填：否 - 规则Id</li><li>ItemName - string - 是否必填：否 - 项名称</li><li>DetectStatus - int - 是否必填：否 - 检测状态</li><li>Level - int - 是否必填：否 - 风险等级</li><li>StartTime - string - 是否必填：否 - 开始时间</li><li>EndTime - string - 是否必填：否 - 结束时间</li>
         :type Filters: list of Filter
-        :param _Limit: 限制条数,默认10,最大100
+        :param _Limit: <p>限制条数,默认10,最大100</p>
         :type Limit: int
-        :param _Offset: 偏移量,默认0
+        :param _Offset: <p>偏移量,默认0</p>
         :type Offset: int
-        :param _Order: 排序方式: [ASC:升序|DESC:降序]
+        :param _Order: <p>排序方式: [ASC:升序|DESC:降序]</p>
         :type Order: str
-        :param _By: 可选排序列: [HostCount|FirstTime|LastTime]
+        :param _By: <p>可选排序列: [HostCount|FirstTime|LastTime]</p>
         :type By: str
         """
         self._Filters = None
@@ -33346,14 +33339,7 @@ class DescribeBaselineItemDetectListRequest(AbstractModel):
 
     @property
     def Filters(self):
-        r"""<li>HostId - string - 是否必填：否 - 主机Id</li>
-<li>RuleId - int64 - 是否必填：否 - 规则Id</li>
-<li>PolicyId - int64 - 是否必填：否 - 规则Id</li>
-<li>ItemName - string - 是否必填：否 - 项名称</li>
-<li>DetectStatus - int - 是否必填：否 - 检测状态</li>
-<li>Level - int - 是否必填：否 - 风险等级</li>
-<li>StartTime - string - 是否必填：否 - 开始时间</li>
-<li>EndTime - string - 是否必填：否 - 结束时间</li>
+        r"""<li>HostId - string - 是否必填：否 - 主机Id</li><li>RuleId - int64 - 是否必填：否 - 规则Id</li><li>PolicyId - int64 - 是否必填：否 - 规则Id</li><li>ItemName - string - 是否必填：否 - 项名称</li><li>DetectStatus - int - 是否必填：否 - 检测状态</li><li>Level - int - 是否必填：否 - 风险等级</li><li>StartTime - string - 是否必填：否 - 开始时间</li><li>EndTime - string - 是否必填：否 - 结束时间</li>
         :rtype: list of Filter
         """
         return self._Filters
@@ -33364,7 +33350,7 @@ class DescribeBaselineItemDetectListRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""限制条数,默认10,最大100
+        r"""<p>限制条数,默认10,最大100</p>
         :rtype: int
         """
         return self._Limit
@@ -33375,7 +33361,7 @@ class DescribeBaselineItemDetectListRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""偏移量,默认0
+        r"""<p>偏移量,默认0</p>
         :rtype: int
         """
         return self._Offset
@@ -33386,7 +33372,7 @@ class DescribeBaselineItemDetectListRequest(AbstractModel):
 
     @property
     def Order(self):
-        r"""排序方式: [ASC:升序|DESC:降序]
+        r"""<p>排序方式: [ASC:升序|DESC:降序]</p>
         :rtype: str
         """
         return self._Order
@@ -33397,7 +33383,7 @@ class DescribeBaselineItemDetectListRequest(AbstractModel):
 
     @property
     def By(self):
-        r"""可选排序列: [HostCount|FirstTime|LastTime]
+        r"""<p>可选排序列: [HostCount|FirstTime|LastTime]</p>
         :rtype: str
         """
         return self._By
@@ -33435,9 +33421,9 @@ class DescribeBaselineItemDetectListResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Total: 总数
+        :param _Total: <p>总数</p>
         :type Total: int
-        :param _List: 无
+        :param _List: <p>无</p>
         :type List: list of BaselineItemDetect
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -33448,7 +33434,7 @@ class DescribeBaselineItemDetectListResponse(AbstractModel):
 
     @property
     def Total(self):
-        r"""总数
+        r"""<p>总数</p>
         :rtype: int
         """
         return self._Total
@@ -33459,7 +33445,7 @@ class DescribeBaselineItemDetectListResponse(AbstractModel):
 
     @property
     def List(self):
-        r"""无
+        r"""<p>无</p>
         :rtype: list of BaselineItemDetect
         """
         return self._List
@@ -50310,22 +50296,19 @@ class DescribeRansomDefenseEventsListRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Limit: 分页参数 最大100条
+        :param _Limit: <p>分页参数 最大100条</p>
         :type Limit: int
-        :param _Offset: 分页参数
+        :param _Offset: <p>分页参数</p>
         :type Offset: int
-        :param _Filters: 过滤条件。
-<li>HostName- string- 主机名称</li>
-<li>Status - Uint64 - 0待处理，1已处理，2已信任</li>
-<li>HostIp- String - 主机ip</li>
+        :param _Filters: <p>过滤条件。</p><li>HostName- string- 主机名称</li><li>Status - Uint64 - 0待处理，1已处理，2已信任</li><li>HostIp- String - 主机ip</li>
         :type Filters: list of Filters
-        :param _Order: 排序方法 ASC DESC
+        :param _Order: <p>排序方法 ASC DESC</p>
         :type Order: str
-        :param _By: 排序字段支持CreateTime
+        :param _By: <p>排序字段支持CreateTime</p>
         :type By: str
-        :param _CreateBeginTime: 事件创建起始时间
+        :param _CreateBeginTime: <p>事件创建起始时间</p>
         :type CreateBeginTime: str
-        :param _CreateEndTime: 事件创建结束时间
+        :param _CreateEndTime: <p>事件创建结束时间</p>
         :type CreateEndTime: str
         """
         self._Limit = None
@@ -50338,7 +50321,7 @@ class DescribeRansomDefenseEventsListRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""分页参数 最大100条
+        r"""<p>分页参数 最大100条</p>
         :rtype: int
         """
         return self._Limit
@@ -50349,7 +50332,7 @@ class DescribeRansomDefenseEventsListRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""分页参数
+        r"""<p>分页参数</p>
         :rtype: int
         """
         return self._Offset
@@ -50360,10 +50343,7 @@ class DescribeRansomDefenseEventsListRequest(AbstractModel):
 
     @property
     def Filters(self):
-        r"""过滤条件。
-<li>HostName- string- 主机名称</li>
-<li>Status - Uint64 - 0待处理，1已处理，2已信任</li>
-<li>HostIp- String - 主机ip</li>
+        r"""<p>过滤条件。</p><li>HostName- string- 主机名称</li><li>Status - Uint64 - 0待处理，1已处理，2已信任</li><li>HostIp- String - 主机ip</li>
         :rtype: list of Filters
         """
         return self._Filters
@@ -50374,7 +50354,7 @@ class DescribeRansomDefenseEventsListRequest(AbstractModel):
 
     @property
     def Order(self):
-        r"""排序方法 ASC DESC
+        r"""<p>排序方法 ASC DESC</p>
         :rtype: str
         """
         return self._Order
@@ -50385,7 +50365,7 @@ class DescribeRansomDefenseEventsListRequest(AbstractModel):
 
     @property
     def By(self):
-        r"""排序字段支持CreateTime
+        r"""<p>排序字段支持CreateTime</p>
         :rtype: str
         """
         return self._By
@@ -50396,7 +50376,7 @@ class DescribeRansomDefenseEventsListRequest(AbstractModel):
 
     @property
     def CreateBeginTime(self):
-        r"""事件创建起始时间
+        r"""<p>事件创建起始时间</p>
         :rtype: str
         """
         return self._CreateBeginTime
@@ -50407,7 +50387,7 @@ class DescribeRansomDefenseEventsListRequest(AbstractModel):
 
     @property
     def CreateEndTime(self):
-        r"""事件创建结束时间
+        r"""<p>事件创建结束时间</p>
         :rtype: str
         """
         return self._CreateEndTime
@@ -50447,9 +50427,9 @@ class DescribeRansomDefenseEventsListResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _List: 事件列表
+        :param _List: <p>事件列表</p>
         :type List: list of RansomDefenseEvent
-        :param _TotalCount: 分页查询记录总数
+        :param _TotalCount: <p>分页查询记录总数</p>
         :type TotalCount: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -50460,7 +50440,7 @@ class DescribeRansomDefenseEventsListResponse(AbstractModel):
 
     @property
     def List(self):
-        r"""事件列表
+        r"""<p>事件列表</p>
         :rtype: list of RansomDefenseEvent
         """
         return self._List
@@ -50471,7 +50451,7 @@ class DescribeRansomDefenseEventsListResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""分页查询记录总数
+        r"""<p>分页查询记录总数</p>
         :rtype: int
         """
         return self._TotalCount
@@ -95694,49 +95674,49 @@ class RansomDefenseEvent(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Id: 事件id
+        :param _Id: <p>事件id</p>
         :type Id: int
-        :param _Uuid: 主机uuid
+        :param _Uuid: <p>主机uuid</p>
         :type Uuid: str
-        :param _Quuid: cvm uuid
+        :param _Quuid: <p>cvm uuid</p>
         :type Quuid: str
-        :param _HostName: 主机名称
+        :param _HostName: <p>主机名称</p>
         :type HostName: str
-        :param _Status: 事件状态 0待处理，1已处理，2已信任，3处理中，4已恢复备份
+        :param _Status: <p>事件状态 0待处理，1已处理，2已信任，3处理中，4已恢复备份</p>
         :type Status: int
-        :param _BaitFilePath: 被篡改文件路径
+        :param _BaitFilePath: <p>被篡改文件路径</p>
         :type BaitFilePath: str
-        :param _FilePath: 恶意文件路径
+        :param _FilePath: <p>恶意文件路径</p>
         :type FilePath: str
-        :param _Pid: 恶意进程id
+        :param _Pid: <p>恶意进程id</p>
         :type Pid: int
-        :param _PidParam: 恶意进程参数
+        :param _PidParam: <p>恶意进程参数</p>
         :type PidParam: str
-        :param _FileSize: 恶意文件大小
+        :param _FileSize: <p>恶意文件大小</p>
         :type FileSize: int
-        :param _FileMd5: 恶意文件md5
+        :param _FileMd5: <p>恶意文件md5</p>
         :type FileMd5: str
-        :param _Type: 事件类型：0加密勒索，1文件篡改
+        :param _Type: <p>事件类型：0加密勒索，1文件篡改</p>
         :type Type: int
-        :param _CreateTime: 事件发送时间
+        :param _CreateTime: <p>事件发送时间</p>
         :type CreateTime: str
-        :param _InstanceId: cvm 实例id
+        :param _InstanceId: <p>cvm 实例id</p>
         :type InstanceId: str
-        :param _ModifyTime: 事件修改事件
+        :param _ModifyTime: <p>事件修改事件</p>
         :type ModifyTime: str
-        :param _StrategyId: 策略id
+        :param _StrategyId: <p>策略id</p>
         :type StrategyId: int
-        :param _StrategyName: 策略名称
+        :param _StrategyName: <p>策略名称</p>
         :type StrategyName: str
-        :param _HostIp: 主机外网ip
+        :param _HostIp: <p>主机外网ip</p>
         :type HostIp: str
-        :param _WanIp: 主机内网ip
+        :param _WanIp: <p>主机内网ip</p>
         :type WanIp: str
-        :param _PsTree: 进程树 base64 json
+        :param _PsTree: <p>进程树 base64 json</p>
         :type PsTree: str
-        :param _ProcessStartTime: 进程启动时间
+        :param _ProcessStartTime: <p>进程启动时间</p>
         :type ProcessStartTime: str
-        :param _SnapshotNum: 主机拥有快照备份数
+        :param _SnapshotNum: <p>主机拥有快照备份数</p>
         :type SnapshotNum: int
         """
         self._Id = None
@@ -95764,7 +95744,7 @@ class RansomDefenseEvent(AbstractModel):
 
     @property
     def Id(self):
-        r"""事件id
+        r"""<p>事件id</p>
         :rtype: int
         """
         return self._Id
@@ -95775,7 +95755,7 @@ class RansomDefenseEvent(AbstractModel):
 
     @property
     def Uuid(self):
-        r"""主机uuid
+        r"""<p>主机uuid</p>
         :rtype: str
         """
         return self._Uuid
@@ -95786,7 +95766,7 @@ class RansomDefenseEvent(AbstractModel):
 
     @property
     def Quuid(self):
-        r"""cvm uuid
+        r"""<p>cvm uuid</p>
         :rtype: str
         """
         return self._Quuid
@@ -95797,7 +95777,7 @@ class RansomDefenseEvent(AbstractModel):
 
     @property
     def HostName(self):
-        r"""主机名称
+        r"""<p>主机名称</p>
         :rtype: str
         """
         return self._HostName
@@ -95808,7 +95788,7 @@ class RansomDefenseEvent(AbstractModel):
 
     @property
     def Status(self):
-        r"""事件状态 0待处理，1已处理，2已信任，3处理中，4已恢复备份
+        r"""<p>事件状态 0待处理，1已处理，2已信任，3处理中，4已恢复备份</p>
         :rtype: int
         """
         return self._Status
@@ -95819,7 +95799,7 @@ class RansomDefenseEvent(AbstractModel):
 
     @property
     def BaitFilePath(self):
-        r"""被篡改文件路径
+        r"""<p>被篡改文件路径</p>
         :rtype: str
         """
         return self._BaitFilePath
@@ -95830,7 +95810,7 @@ class RansomDefenseEvent(AbstractModel):
 
     @property
     def FilePath(self):
-        r"""恶意文件路径
+        r"""<p>恶意文件路径</p>
         :rtype: str
         """
         return self._FilePath
@@ -95841,7 +95821,7 @@ class RansomDefenseEvent(AbstractModel):
 
     @property
     def Pid(self):
-        r"""恶意进程id
+        r"""<p>恶意进程id</p>
         :rtype: int
         """
         return self._Pid
@@ -95852,7 +95832,7 @@ class RansomDefenseEvent(AbstractModel):
 
     @property
     def PidParam(self):
-        r"""恶意进程参数
+        r"""<p>恶意进程参数</p>
         :rtype: str
         """
         return self._PidParam
@@ -95863,7 +95843,7 @@ class RansomDefenseEvent(AbstractModel):
 
     @property
     def FileSize(self):
-        r"""恶意文件大小
+        r"""<p>恶意文件大小</p>
         :rtype: int
         """
         return self._FileSize
@@ -95874,7 +95854,7 @@ class RansomDefenseEvent(AbstractModel):
 
     @property
     def FileMd5(self):
-        r"""恶意文件md5
+        r"""<p>恶意文件md5</p>
         :rtype: str
         """
         return self._FileMd5
@@ -95885,7 +95865,7 @@ class RansomDefenseEvent(AbstractModel):
 
     @property
     def Type(self):
-        r"""事件类型：0加密勒索，1文件篡改
+        r"""<p>事件类型：0加密勒索，1文件篡改</p>
         :rtype: int
         """
         return self._Type
@@ -95896,7 +95876,7 @@ class RansomDefenseEvent(AbstractModel):
 
     @property
     def CreateTime(self):
-        r"""事件发送时间
+        r"""<p>事件发送时间</p>
         :rtype: str
         """
         return self._CreateTime
@@ -95907,7 +95887,7 @@ class RansomDefenseEvent(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""cvm 实例id
+        r"""<p>cvm 实例id</p>
         :rtype: str
         """
         return self._InstanceId
@@ -95918,7 +95898,7 @@ class RansomDefenseEvent(AbstractModel):
 
     @property
     def ModifyTime(self):
-        r"""事件修改事件
+        r"""<p>事件修改事件</p>
         :rtype: str
         """
         return self._ModifyTime
@@ -95929,7 +95909,7 @@ class RansomDefenseEvent(AbstractModel):
 
     @property
     def StrategyId(self):
-        r"""策略id
+        r"""<p>策略id</p>
         :rtype: int
         """
         return self._StrategyId
@@ -95940,7 +95920,7 @@ class RansomDefenseEvent(AbstractModel):
 
     @property
     def StrategyName(self):
-        r"""策略名称
+        r"""<p>策略名称</p>
         :rtype: str
         """
         return self._StrategyName
@@ -95951,7 +95931,7 @@ class RansomDefenseEvent(AbstractModel):
 
     @property
     def HostIp(self):
-        r"""主机外网ip
+        r"""<p>主机外网ip</p>
         :rtype: str
         """
         return self._HostIp
@@ -95962,7 +95942,7 @@ class RansomDefenseEvent(AbstractModel):
 
     @property
     def WanIp(self):
-        r"""主机内网ip
+        r"""<p>主机内网ip</p>
         :rtype: str
         """
         return self._WanIp
@@ -95973,7 +95953,7 @@ class RansomDefenseEvent(AbstractModel):
 
     @property
     def PsTree(self):
-        r"""进程树 base64 json
+        r"""<p>进程树 base64 json</p>
         :rtype: str
         """
         return self._PsTree
@@ -95984,7 +95964,7 @@ class RansomDefenseEvent(AbstractModel):
 
     @property
     def ProcessStartTime(self):
-        r"""进程启动时间
+        r"""<p>进程启动时间</p>
         :rtype: str
         """
         return self._ProcessStartTime
@@ -95995,7 +95975,7 @@ class RansomDefenseEvent(AbstractModel):
 
     @property
     def SnapshotNum(self):
-        r"""主机拥有快照备份数
+        r"""<p>主机拥有快照备份数</p>
         :rtype: int
         """
         return self._SnapshotNum

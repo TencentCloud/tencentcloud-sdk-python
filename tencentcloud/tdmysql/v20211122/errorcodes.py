@@ -287,6 +287,9 @@ INVALIDPARAMETERVALUE_MAINTENANCEWINDOWPARAMERROR = 'InvalidParameterValue.Maint
 # 创建实例副本数不符合规范。
 INVALIDPARAMETERVALUE_NODEREPLICASINVALIDERROR = 'InvalidParameterValue.NodeReplicasInvalidError'
 
+# 密码复杂度参数错误
+INVALIDPARAMETERVALUE_PASSWORDCOMPLEXITYPARAMERROR = 'InvalidParameterValue.PasswordComplexityParamError'
+
 # Vport范围错误。
 INVALIDPARAMETERVALUE_VPORTRANGEERROR = 'InvalidParameterValue.VportRangeError'
 

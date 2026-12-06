@@ -24305,20 +24305,17 @@ class QuestionSplitLayoutOCRRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ImageUrl: 图片/PDF的 Url 地址。要求图片经Base64编码后不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片下载时间不超过 3 秒。图片存储于腾讯云的 Url 可保障更高的下载速度和稳定性，建议图片存储于腾讯云。非腾讯云存储的 Url 速度和稳定性可能受一定影响。
+        :param _ImageUrl: <p>图片/PDF的 Url 地址。要求图片经Base64编码后不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片下载时间不超过 3 秒。图片存储于腾讯云的 Url 可保障更高的下载速度和稳定性，建议图片存储于腾讯云。非腾讯云存储的 Url 速度和稳定性可能受一定影响。</p>
         :type ImageUrl: str
-        :param _ImageBase64: 图片/PDF的 Base64 值。要求Base64不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片的 ImageUrl、ImageBase64 必须提供一个，如果都提供，只使用 ImageUrl。
+        :param _ImageBase64: <p>图片/PDF的 Base64 值。要求Base64不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片的 ImageUrl、ImageBase64 必须提供一个，如果都提供，只使用 ImageUrl。</p>
         :type ImageBase64: str
-        :param _IsPdf: 是否开启PDF识别，默认值为false，开启后可同时支持图片和PDF的识别。
+        :param _IsPdf: <p>是否开启PDF识别，默认值为false，开启后可同时支持图片和PDF的识别。</p>
         :type IsPdf: bool
-        :param _PdfPageNumber: 需要识别的PDF页面的对应页码，仅支持PDF单页识别，当上传文件为PDF且IsPdf参数值为true时有效，默认值为1。
+        :param _PdfPageNumber: <p>需要识别的PDF页面的对应页码，仅支持PDF单页识别，当上传文件为PDF且IsPdf参数值为true时有效，默认值为1。</p>
         :type PdfPageNumber: int
-        :param _EnableImageCrop: 是否开启切边增强和弯曲矫正,默认为false不开启
+        :param _EnableImageCrop: <p>是否开启切边增强和弯曲矫正,默认为false不开启,<strong>已经更新多模态大模型版本，效果强劲</strong></p>
         :type EnableImageCrop: bool
-        :param _UseNewModel: false: 使用当前默认模型返回结构化信息更全面，但检测精度一般
-true:  使用多模态推理模型，速度更快精度更高，但只返回题目最外层边框
-
-API默认false, demo默认使用的是true
+        :param _UseNewModel: <p>false: 使用当前默认模型返回结构化信息更全面，但检测精度一般<br>true:  使用多模态推理模型，速度更快精度更高，但只返回题目最外层边框</p><p>默认true</p>
         :type UseNewModel: bool
         """
         self._ImageUrl = None
@@ -24330,7 +24327,7 @@ API默认false, demo默认使用的是true
 
     @property
     def ImageUrl(self):
-        r"""图片/PDF的 Url 地址。要求图片经Base64编码后不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片下载时间不超过 3 秒。图片存储于腾讯云的 Url 可保障更高的下载速度和稳定性，建议图片存储于腾讯云。非腾讯云存储的 Url 速度和稳定性可能受一定影响。
+        r"""<p>图片/PDF的 Url 地址。要求图片经Base64编码后不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片下载时间不超过 3 秒。图片存储于腾讯云的 Url 可保障更高的下载速度和稳定性，建议图片存储于腾讯云。非腾讯云存储的 Url 速度和稳定性可能受一定影响。</p>
         :rtype: str
         """
         return self._ImageUrl
@@ -24341,7 +24338,7 @@ API默认false, demo默认使用的是true
 
     @property
     def ImageBase64(self):
-        r"""图片/PDF的 Base64 值。要求Base64不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片的 ImageUrl、ImageBase64 必须提供一个，如果都提供，只使用 ImageUrl。
+        r"""<p>图片/PDF的 Base64 值。要求Base64不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片的 ImageUrl、ImageBase64 必须提供一个，如果都提供，只使用 ImageUrl。</p>
         :rtype: str
         """
         return self._ImageBase64
@@ -24352,7 +24349,7 @@ API默认false, demo默认使用的是true
 
     @property
     def IsPdf(self):
-        r"""是否开启PDF识别，默认值为false，开启后可同时支持图片和PDF的识别。
+        r"""<p>是否开启PDF识别，默认值为false，开启后可同时支持图片和PDF的识别。</p>
         :rtype: bool
         """
         return self._IsPdf
@@ -24363,7 +24360,7 @@ API默认false, demo默认使用的是true
 
     @property
     def PdfPageNumber(self):
-        r"""需要识别的PDF页面的对应页码，仅支持PDF单页识别，当上传文件为PDF且IsPdf参数值为true时有效，默认值为1。
+        r"""<p>需要识别的PDF页面的对应页码，仅支持PDF单页识别，当上传文件为PDF且IsPdf参数值为true时有效，默认值为1。</p>
         :rtype: int
         """
         return self._PdfPageNumber
@@ -24374,7 +24371,7 @@ API默认false, demo默认使用的是true
 
     @property
     def EnableImageCrop(self):
-        r"""是否开启切边增强和弯曲矫正,默认为false不开启
+        r"""<p>是否开启切边增强和弯曲矫正,默认为false不开启,<strong>已经更新多模态大模型版本，效果强劲</strong></p>
         :rtype: bool
         """
         return self._EnableImageCrop
@@ -24385,10 +24382,7 @@ API默认false, demo默认使用的是true
 
     @property
     def UseNewModel(self):
-        r"""false: 使用当前默认模型返回结构化信息更全面，但检测精度一般
-true:  使用多模态推理模型，速度更快精度更高，但只返回题目最外层边框
-
-API默认false, demo默认使用的是true
+        r"""<p>false: 使用当前默认模型返回结构化信息更全面，但检测精度一般<br>true:  使用多模态推理模型，速度更快精度更高，但只返回题目最外层边框</p><p>默认true</p>
         :rtype: bool
         """
         return self._UseNewModel
@@ -24422,7 +24416,7 @@ class QuestionSplitLayoutOCRResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _QuestionInfo: 检测到的文本信息
+        :param _QuestionInfo: <p>检测到的文本信息</p>
         :type QuestionInfo: list of QuestionInfo
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -24432,7 +24426,7 @@ class QuestionSplitLayoutOCRResponse(AbstractModel):
 
     @property
     def QuestionInfo(self):
-        r"""检测到的文本信息
+        r"""<p>检测到的文本信息</p>
         :rtype: list of QuestionInfo
         """
         return self._QuestionInfo
@@ -24478,11 +24472,11 @@ class QuestionSplitOCRRequest(AbstractModel):
         :type IsPdf: bool
         :param _PdfPageNumber: <p>需要识别的PDF页面的对应页码，仅支持PDF单页识别，当上传文件为PDF且IsPdf参数值为true时有效，默认值为1。</p>
         :type PdfPageNumber: int
-        :param _EnableImageCrop: <p>是否开启切边增强和弯曲矫正,默认为false不开启</p>
+        :param _EnableImageCrop: <p>是否开启切边增强和弯曲矫正【<strong>更新大模型版图像切边矫正，效果强劲</strong>】,默认为false不开启</p>
         :type EnableImageCrop: bool
         :param _EnableOnlyDetectBorder: <p>是否只返回检测框，默认false</p>
         :type EnableOnlyDetectBorder: bool
-        :param _UseNewModel: <p>false: 使用当前默认模型(结构化信息更全面，但手写答案坐标精度一般)<br>true:  使用多模态推理模型，推理效果更强（题目框选、手写答案坐标定位能力更优，但不返回题目选项和题目类型信息）</p><p>API默认false, demo默认使用的是true</p>
+        :param _UseNewModel: <p>false: 使用当前默认模型(结构化信息更全面，但手写答案坐标精度一般)<br>true:  使用多模态推理模型，推理效果更强（题目框选、手写答案坐标定位能力更优，但不返回题目选项和题目类型信息）</p><p>默认true</p>
         :type UseNewModel: bool
         :param _AllowCrossColumn: <p>是否开启单题跨栏检测，默认false</p><p>true:开启，跨栏检测耗时更长（+10s）<br>false:关闭</p>
         :type AllowCrossColumn: bool
@@ -24542,7 +24536,7 @@ class QuestionSplitOCRRequest(AbstractModel):
 
     @property
     def EnableImageCrop(self):
-        r"""<p>是否开启切边增强和弯曲矫正,默认为false不开启</p>
+        r"""<p>是否开启切边增强和弯曲矫正【<strong>更新大模型版图像切边矫正，效果强劲</strong>】,默认为false不开启</p>
         :rtype: bool
         """
         return self._EnableImageCrop
@@ -24564,7 +24558,7 @@ class QuestionSplitOCRRequest(AbstractModel):
 
     @property
     def UseNewModel(self):
-        r"""<p>false: 使用当前默认模型(结构化信息更全面，但手写答案坐标精度一般)<br>true:  使用多模态推理模型，推理效果更强（题目框选、手写答案坐标定位能力更优，但不返回题目选项和题目类型信息）</p><p>API默认false, demo默认使用的是true</p>
+        r"""<p>false: 使用当前默认模型(结构化信息更全面，但手写答案坐标精度一般)<br>true:  使用多模态推理模型，推理效果更强（题目框选、手写答案坐标定位能力更优，但不返回题目选项和题目类型信息）</p><p>默认true</p>
         :rtype: bool
         """
         return self._UseNewModel

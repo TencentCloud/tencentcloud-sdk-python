@@ -17784,34 +17784,36 @@ class ReplicationPolicyInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ID: 策略ID
+        :param _ID: <p>策略ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ID: int
-        :param _Name: 策略名字
+        :param _Name: <p>策略名字</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Name: str
-        :param _Description: 策略描述信息
+        :param _Description: <p>策略描述信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Description: str
-        :param _Filters: 策略过滤条件
+        :param _Filters: <p>策略过滤条件</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Filters: list of PolicyFilter
-        :param _Override: 是否覆盖对端同名镜像
+        :param _Override: <p>是否覆盖对端同名镜像</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Override: bool
-        :param _Enabled: 是否开启
+        :param _Deletion: <p>是否删除对端同名镜像</p>
+        :type Deletion: bool
+        :param _Enabled: <p>是否开启</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Enabled: bool
-        :param _SrcResource: 源信息
+        :param _SrcResource: <p>源信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type SrcResource: str
-        :param _DestResource: 目的资源
+        :param _DestResource: <p>目的资源</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type DestResource: str
-        :param _CreationTime: 创建时间
+        :param _CreationTime: <p>创建时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type CreationTime: str
-        :param _UpdateTime: 更新时间
+        :param _UpdateTime: <p>更新时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type UpdateTime: str
         """
@@ -17820,6 +17822,7 @@ class ReplicationPolicyInfo(AbstractModel):
         self._Description = None
         self._Filters = None
         self._Override = None
+        self._Deletion = None
         self._Enabled = None
         self._SrcResource = None
         self._DestResource = None
@@ -17828,7 +17831,7 @@ class ReplicationPolicyInfo(AbstractModel):
 
     @property
     def ID(self):
-        r"""策略ID
+        r"""<p>策略ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -17840,7 +17843,7 @@ class ReplicationPolicyInfo(AbstractModel):
 
     @property
     def Name(self):
-        r"""策略名字
+        r"""<p>策略名字</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -17852,7 +17855,7 @@ class ReplicationPolicyInfo(AbstractModel):
 
     @property
     def Description(self):
-        r"""策略描述信息
+        r"""<p>策略描述信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -17864,7 +17867,7 @@ class ReplicationPolicyInfo(AbstractModel):
 
     @property
     def Filters(self):
-        r"""策略过滤条件
+        r"""<p>策略过滤条件</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of PolicyFilter
         """
@@ -17876,7 +17879,7 @@ class ReplicationPolicyInfo(AbstractModel):
 
     @property
     def Override(self):
-        r"""是否覆盖对端同名镜像
+        r"""<p>是否覆盖对端同名镜像</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: bool
         """
@@ -17887,8 +17890,19 @@ class ReplicationPolicyInfo(AbstractModel):
         self._Override = Override
 
     @property
+    def Deletion(self):
+        r"""<p>是否删除对端同名镜像</p>
+        :rtype: bool
+        """
+        return self._Deletion
+
+    @Deletion.setter
+    def Deletion(self, Deletion):
+        self._Deletion = Deletion
+
+    @property
     def Enabled(self):
-        r"""是否开启
+        r"""<p>是否开启</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: bool
         """
@@ -17900,7 +17914,7 @@ class ReplicationPolicyInfo(AbstractModel):
 
     @property
     def SrcResource(self):
-        r"""源信息
+        r"""<p>源信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -17912,7 +17926,7 @@ class ReplicationPolicyInfo(AbstractModel):
 
     @property
     def DestResource(self):
-        r"""目的资源
+        r"""<p>目的资源</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -17924,7 +17938,7 @@ class ReplicationPolicyInfo(AbstractModel):
 
     @property
     def CreationTime(self):
-        r"""创建时间
+        r"""<p>创建时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -17936,7 +17950,7 @@ class ReplicationPolicyInfo(AbstractModel):
 
     @property
     def UpdateTime(self):
-        r"""更新时间
+        r"""<p>更新时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -17958,6 +17972,7 @@ class ReplicationPolicyInfo(AbstractModel):
                 obj._deserialize(item)
                 self._Filters.append(obj)
         self._Override = params.get("Override")
+        self._Deletion = params.get("Deletion")
         self._Enabled = params.get("Enabled")
         self._SrcResource = params.get("SrcResource")
         self._DestResource = params.get("DestResource")
