@@ -1450,6 +1450,24 @@ class TcbClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribePlatformHTTPServiceCachePurgeTask(
+            self,
+            request: models.DescribePlatformHTTPServiceCachePurgeTaskRequest,
+            opts: Dict = None,
+    ) -> models.DescribePlatformHTTPServiceCachePurgeTaskResponse:
+        """
+        本接口DescribePlatformHTTPServiceCachePurgeTask为只读查询，不修改任何缓存或平台资源，仅返回指定平台下域名缓存刷新任务的状态与时间等信息。通过PurgePlatformHTTPServiceCache清除域名缓存后，可通过此接口传入任务id可查询清除任务状态、时间、缓存类型等信息。也可通过此接口查询历史任务记录。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribePlatformHTTPServiceCachePurgeTask"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribePlatformHTTPServiceCachePurgeTaskResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribePlatformHTTPServiceRoute(
             self,
             request: models.DescribePlatformHTTPServiceRouteRequest,
@@ -2245,6 +2263,24 @@ class TcbClient(AbstractClient):
         kwargs["action"] = "PurgeHTTPServiceCache"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.PurgeHTTPServiceCacheResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def PurgePlatformHTTPServiceCache(
+            self,
+            request: models.PurgePlatformHTTPServiceCacheRequest,
+            opts: Dict = None,
+    ) -> models.PurgePlatformHTTPServiceCacheResponse:
+        """
+        本接口PurgePlatformHTTPServiceCache为异步操作，清除指定平台下 HTTPService 域名的缓存，操作不可逆，仅影响指定 Domain 的缓存命中，不影响源站数据。用于清除HTTP访问服务域名缓存。支持刷新CDN和EO两种类型。清除缓存后会生成任务id，通过DescribePlatformHTTPServiceCachePurgeTask传入任务id可查询任务进度和详细信息。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "PurgePlatformHTTPServiceCache"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.PurgePlatformHTTPServiceCacheResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

@@ -32720,16 +32720,15 @@ class DescribeComplianceAssetPolicyItemListRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CustomerAssetId: 客户资产的ID。
+        :param _CustomerAssetId: <p>客户资产的ID。</p>
         :type CustomerAssetId: int
-        :param _Offset: 起始偏移量，默认为0。
+        :param _Offset: <p>起始偏移量，默认为0。</p>
         :type Offset: int
-        :param _Limit: 要获取的数据量，默认为10，最大为100。
+        :param _Limit: <p>要获取的数据量，默认为10，最大为100。</p>
         :type Limit: int
-        :param _Filters: 过滤器列表。Name字段支持
-RiskLevel， AppId
+        :param _Filters: <p>过滤器列表。Name字段支持<br>RiskLevel， AppId</p>
         :type Filters: list of ComplianceFilters
-        :param _AssetType: 资产类型 <li>ASSET_CONTAINER Docker容器</li> <li>ASSET_IMAGE Docker镜像</li> <li>ASSET_HOST Docker主机</li> <li>ASSET_K8S Kubernetes</li> <li>ASSET_CONTAINERD Containerd主机</li> <li>ASSET_CONTAINERD_CONTAINER Containerd容器</li>
+        :param _AssetType: <p>资产类型 <li>ASSET_CONTAINER Docker容器</li> <li>ASSET_IMAGE Docker镜像</li> <li>ASSET_HOST Docker主机</li> <li>ASSET_K8S Kubernetes</li> <li>ASSET_CONTAINERD Containerd主机</li> <li>ASSET_CONTAINERD_CONTAINER Containerd容器</li></p>
         :type AssetType: str
         """
         self._CustomerAssetId = None
@@ -32740,7 +32739,7 @@ RiskLevel， AppId
 
     @property
     def CustomerAssetId(self):
-        r"""客户资产的ID。
+        r"""<p>客户资产的ID。</p>
         :rtype: int
         """
         return self._CustomerAssetId
@@ -32751,7 +32750,7 @@ RiskLevel， AppId
 
     @property
     def Offset(self):
-        r"""起始偏移量，默认为0。
+        r"""<p>起始偏移量，默认为0。</p>
         :rtype: int
         """
         return self._Offset
@@ -32762,7 +32761,7 @@ RiskLevel， AppId
 
     @property
     def Limit(self):
-        r"""要获取的数据量，默认为10，最大为100。
+        r"""<p>要获取的数据量，默认为10，最大为100。</p>
         :rtype: int
         """
         return self._Limit
@@ -32773,8 +32772,7 @@ RiskLevel， AppId
 
     @property
     def Filters(self):
-        r"""过滤器列表。Name字段支持
-RiskLevel， AppId
+        r"""<p>过滤器列表。Name字段支持<br>RiskLevel， AppId</p>
         :rtype: list of ComplianceFilters
         """
         return self._Filters
@@ -32785,7 +32783,7 @@ RiskLevel， AppId
 
     @property
     def AssetType(self):
-        r"""资产类型 <li>ASSET_CONTAINER Docker容器</li> <li>ASSET_IMAGE Docker镜像</li> <li>ASSET_HOST Docker主机</li> <li>ASSET_K8S Kubernetes</li> <li>ASSET_CONTAINERD Containerd主机</li> <li>ASSET_CONTAINERD_CONTAINER Containerd容器</li>
+        r"""<p>资产类型 <li>ASSET_CONTAINER Docker容器</li> <li>ASSET_IMAGE Docker镜像</li> <li>ASSET_HOST Docker主机</li> <li>ASSET_K8S Kubernetes</li> <li>ASSET_CONTAINERD Containerd主机</li> <li>ASSET_CONTAINERD_CONTAINER Containerd容器</li></p>
         :rtype: str
         """
         return self._AssetType
@@ -32823,9 +32821,9 @@ class DescribeComplianceAssetPolicyItemListResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: 返回检测项的总数。如果用户未启用基线检查，此处返回0。
+        :param _TotalCount: <p>返回检测项的总数。如果用户未启用基线检查，此处返回0。</p>
         :type TotalCount: int
-        :param _AssetPolicyItemList: 返回某个资产下的检测项的列表。
+        :param _AssetPolicyItemList: <p>返回某个资产下的检测项的列表。</p>
         :type AssetPolicyItemList: list of ComplianceAssetPolicyItem
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -32836,7 +32834,7 @@ class DescribeComplianceAssetPolicyItemListResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""返回检测项的总数。如果用户未启用基线检查，此处返回0。
+        r"""<p>返回检测项的总数。如果用户未启用基线检查，此处返回0。</p>
         :rtype: int
         """
         return self._TotalCount
@@ -32847,7 +32845,7 @@ class DescribeComplianceAssetPolicyItemListResponse(AbstractModel):
 
     @property
     def AssetPolicyItemList(self):
-        r"""返回某个资产下的检测项的列表。
+        r"""<p>返回某个资产下的检测项的列表。</p>
         :rtype: list of ComplianceAssetPolicyItem
         """
         return self._AssetPolicyItemList

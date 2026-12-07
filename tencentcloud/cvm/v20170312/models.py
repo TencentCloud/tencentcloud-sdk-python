@@ -1536,6 +1536,102 @@ class ChcHostDeniedActions(AbstractModel):
         
 
 
+class ChcImportResult(AbstractModel):
+    r"""单个 CHC 导入任务结果详情
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SerialNumber: <p>服务器设备序列号</p>
+        :type SerialNumber: str
+        :param _ChcId: <p>CHC 唯一标识</p><p>仅当成功导入后值不为空</p>
+        :type ChcId: str
+        :param _Result: <p>服务器导入结果</p><p>枚举值：</p><ul><li>SUCCESS： 导入成功</li><li>FAILED： 导入失败</li><li>UNKNOWN： 未知异常，请联系技术支持</li></ul>
+        :type Result: str
+        :param _ErrorCode: <p>导入错误码</p><p>枚举值：</p><ul><li>SN_NOT_FOUND_IN_CMDB： 该设备 SN 在 CMDB 中未找到，请确认设备已完成上架</li><li>INVALID_BUSINESS_MODULE： 该设备所属业务模块不正确，请确认设备已完成上架</li><li>SN_ALREADY_EXISTS： 该设备 SN 已导入，请勿重复操作</li></ul><p>仅当导入任务失败时值不为空；当 Result=UNKNOWN 时为空字符串</p>
+        :type ErrorCode: str
+        :param _ErrorMsg: <p>导入错误信息</p><p>与错误码一一对应，人工可读信息</p>
+        :type ErrorMsg: str
+        """
+        self._SerialNumber = None
+        self._ChcId = None
+        self._Result = None
+        self._ErrorCode = None
+        self._ErrorMsg = None
+
+    @property
+    def SerialNumber(self):
+        r"""<p>服务器设备序列号</p>
+        :rtype: str
+        """
+        return self._SerialNumber
+
+    @SerialNumber.setter
+    def SerialNumber(self, SerialNumber):
+        self._SerialNumber = SerialNumber
+
+    @property
+    def ChcId(self):
+        r"""<p>CHC 唯一标识</p><p>仅当成功导入后值不为空</p>
+        :rtype: str
+        """
+        return self._ChcId
+
+    @ChcId.setter
+    def ChcId(self, ChcId):
+        self._ChcId = ChcId
+
+    @property
+    def Result(self):
+        r"""<p>服务器导入结果</p><p>枚举值：</p><ul><li>SUCCESS： 导入成功</li><li>FAILED： 导入失败</li><li>UNKNOWN： 未知异常，请联系技术支持</li></ul>
+        :rtype: str
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def ErrorCode(self):
+        r"""<p>导入错误码</p><p>枚举值：</p><ul><li>SN_NOT_FOUND_IN_CMDB： 该设备 SN 在 CMDB 中未找到，请确认设备已完成上架</li><li>INVALID_BUSINESS_MODULE： 该设备所属业务模块不正确，请确认设备已完成上架</li><li>SN_ALREADY_EXISTS： 该设备 SN 已导入，请勿重复操作</li></ul><p>仅当导入任务失败时值不为空；当 Result=UNKNOWN 时为空字符串</p>
+        :rtype: str
+        """
+        return self._ErrorCode
+
+    @ErrorCode.setter
+    def ErrorCode(self, ErrorCode):
+        self._ErrorCode = ErrorCode
+
+    @property
+    def ErrorMsg(self):
+        r"""<p>导入错误信息</p><p>与错误码一一对应，人工可读信息</p>
+        :rtype: str
+        """
+        return self._ErrorMsg
+
+    @ErrorMsg.setter
+    def ErrorMsg(self, ErrorMsg):
+        self._ErrorMsg = ErrorMsg
+
+
+    def _deserialize(self, params):
+        self._SerialNumber = params.get("SerialNumber")
+        self._ChcId = params.get("ChcId")
+        self._Result = params.get("Result")
+        self._ErrorCode = params.get("ErrorCode")
+        self._ErrorMsg = params.get("ErrorMsg")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ConfigureChcAssistVpcRequest(AbstractModel):
     r"""ConfigureChcAssistVpc请求参数结构体
 
@@ -5110,6 +5206,105 @@ class DescribeChcHostsResponse(AbstractModel):
                 obj = ChcHost()
                 obj._deserialize(item)
                 self._ChcHostSet.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeChcImportTaskRequest(AbstractModel):
+    r"""DescribeChcImportTask请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: <p>ImportChcHosts 接口返回的 TaskId</p>
+        :type TaskId: str
+        """
+        self._TaskId = None
+
+    @property
+    def TaskId(self):
+        r"""<p>ImportChcHosts 接口返回的 TaskId</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeChcImportTaskResponse(AbstractModel):
+    r"""DescribeChcImportTask返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskStatus: <p>导入任务状态</p><p>枚举值：</p><ul><li>RUNNING： 导入任务运行中</li><li>SUCCESS： 全部导入成功</li><li>FAILED： 全部导入失败</li><li>PARTIALLY_FAILED： 部分导入失败</li></ul>
+        :type TaskStatus: str
+        :param _TaskResultSet: <p>导入任务详情，SN 维度的结果。如果任务为 RUNNING 状态，此字段值为空数组 []</p>
+        :type TaskResultSet: list of ChcImportResult
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TaskStatus = None
+        self._TaskResultSet = None
+        self._RequestId = None
+
+    @property
+    def TaskStatus(self):
+        r"""<p>导入任务状态</p><p>枚举值：</p><ul><li>RUNNING： 导入任务运行中</li><li>SUCCESS： 全部导入成功</li><li>FAILED： 全部导入失败</li><li>PARTIALLY_FAILED： 部分导入失败</li></ul>
+        :rtype: str
+        """
+        return self._TaskStatus
+
+    @TaskStatus.setter
+    def TaskStatus(self, TaskStatus):
+        self._TaskStatus = TaskStatus
+
+    @property
+    def TaskResultSet(self):
+        r"""<p>导入任务详情，SN 维度的结果。如果任务为 RUNNING 状态，此字段值为空数组 []</p>
+        :rtype: list of ChcImportResult
+        """
+        return self._TaskResultSet
+
+    @TaskResultSet.setter
+    def TaskResultSet(self, TaskResultSet):
+        self._TaskResultSet = TaskResultSet
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TaskStatus = params.get("TaskStatus")
+        if params.get("TaskResultSet") is not None:
+            self._TaskResultSet = []
+            for item in params.get("TaskResultSet"):
+                obj = ChcImportResult()
+                obj._deserialize(item)
+                self._TaskResultSet.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -11057,6 +11252,261 @@ class ImageQuota(AbstractModel):
         if len(memeber_set) > 0:
             warnings.warn("%s fileds are useless." % ",".join(memeber_set))
         
+
+
+class ImportChcHost(AbstractModel):
+    r"""导入 CHC 物理服务器信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SerialNumber: <p>服务器设备序列号</p>
+        :type SerialNumber: str
+        :param _Cpu: <p>服务器核心数</p>
+        :type Cpu: int
+        :param _Memory: <p>服务器内存大小</p><p>单位：GB</p>
+        :type Memory: int
+        :param _Disk: <p>服务器硬盘描述</p>
+        :type Disk: str
+        :param _NetworkCardBandwidth: <p>服务器网卡带宽</p><p>枚举值：</p><ul><li>1G： 1Gbps</li><li>10G： 10Gbps</li><li>25G： 25Gbps</li><li>50G： 50Gbps</li><li>100G： 100Gbps</li><li>200G： 200Gbps</li></ul>
+        :type NetworkCardBandwidth: str
+        :param _Architecture: <p>服务器硬件架构</p><p>枚举值：</p><ul><li>X86： x86 架构</li><li>ARM： ARM 架构</li></ul>
+        :type Architecture: str
+        :param _BootMode: <p>服务器启动模式</p><p>枚举值：</p><ul><li>LEGACY： Legacy BIOS 启动方式</li><li>UEFI： UEFI 启动方式</li></ul><p>如 BIOS 中修改了启动模式，请调用 ModifyChcAttribute 接口进行修改</p>
+        :type BootMode: str
+        :param _DeviceType: <p>服务器设备型号</p>
+        :type DeviceType: str
+        :param _BmcUser: <p>服务器带外账号</p><p>无带外时传空字符串</p>
+        :type BmcUser: str
+        :param _Password: <p>服务器带外密码</p><p>无带外时传空字符串</p>
+        :type Password: str
+        """
+        self._SerialNumber = None
+        self._Cpu = None
+        self._Memory = None
+        self._Disk = None
+        self._NetworkCardBandwidth = None
+        self._Architecture = None
+        self._BootMode = None
+        self._DeviceType = None
+        self._BmcUser = None
+        self._Password = None
+
+    @property
+    def SerialNumber(self):
+        r"""<p>服务器设备序列号</p>
+        :rtype: str
+        """
+        return self._SerialNumber
+
+    @SerialNumber.setter
+    def SerialNumber(self, SerialNumber):
+        self._SerialNumber = SerialNumber
+
+    @property
+    def Cpu(self):
+        r"""<p>服务器核心数</p>
+        :rtype: int
+        """
+        return self._Cpu
+
+    @Cpu.setter
+    def Cpu(self, Cpu):
+        self._Cpu = Cpu
+
+    @property
+    def Memory(self):
+        r"""<p>服务器内存大小</p><p>单位：GB</p>
+        :rtype: int
+        """
+        return self._Memory
+
+    @Memory.setter
+    def Memory(self, Memory):
+        self._Memory = Memory
+
+    @property
+    def Disk(self):
+        r"""<p>服务器硬盘描述</p>
+        :rtype: str
+        """
+        return self._Disk
+
+    @Disk.setter
+    def Disk(self, Disk):
+        self._Disk = Disk
+
+    @property
+    def NetworkCardBandwidth(self):
+        r"""<p>服务器网卡带宽</p><p>枚举值：</p><ul><li>1G： 1Gbps</li><li>10G： 10Gbps</li><li>25G： 25Gbps</li><li>50G： 50Gbps</li><li>100G： 100Gbps</li><li>200G： 200Gbps</li></ul>
+        :rtype: str
+        """
+        return self._NetworkCardBandwidth
+
+    @NetworkCardBandwidth.setter
+    def NetworkCardBandwidth(self, NetworkCardBandwidth):
+        self._NetworkCardBandwidth = NetworkCardBandwidth
+
+    @property
+    def Architecture(self):
+        r"""<p>服务器硬件架构</p><p>枚举值：</p><ul><li>X86： x86 架构</li><li>ARM： ARM 架构</li></ul>
+        :rtype: str
+        """
+        return self._Architecture
+
+    @Architecture.setter
+    def Architecture(self, Architecture):
+        self._Architecture = Architecture
+
+    @property
+    def BootMode(self):
+        r"""<p>服务器启动模式</p><p>枚举值：</p><ul><li>LEGACY： Legacy BIOS 启动方式</li><li>UEFI： UEFI 启动方式</li></ul><p>如 BIOS 中修改了启动模式，请调用 ModifyChcAttribute 接口进行修改</p>
+        :rtype: str
+        """
+        return self._BootMode
+
+    @BootMode.setter
+    def BootMode(self, BootMode):
+        self._BootMode = BootMode
+
+    @property
+    def DeviceType(self):
+        r"""<p>服务器设备型号</p>
+        :rtype: str
+        """
+        return self._DeviceType
+
+    @DeviceType.setter
+    def DeviceType(self, DeviceType):
+        self._DeviceType = DeviceType
+
+    @property
+    def BmcUser(self):
+        r"""<p>服务器带外账号</p><p>无带外时传空字符串</p>
+        :rtype: str
+        """
+        return self._BmcUser
+
+    @BmcUser.setter
+    def BmcUser(self, BmcUser):
+        self._BmcUser = BmcUser
+
+    @property
+    def Password(self):
+        r"""<p>服务器带外密码</p><p>无带外时传空字符串</p>
+        :rtype: str
+        """
+        return self._Password
+
+    @Password.setter
+    def Password(self, Password):
+        self._Password = Password
+
+
+    def _deserialize(self, params):
+        self._SerialNumber = params.get("SerialNumber")
+        self._Cpu = params.get("Cpu")
+        self._Memory = params.get("Memory")
+        self._Disk = params.get("Disk")
+        self._NetworkCardBandwidth = params.get("NetworkCardBandwidth")
+        self._Architecture = params.get("Architecture")
+        self._BootMode = params.get("BootMode")
+        self._DeviceType = params.get("DeviceType")
+        self._BmcUser = params.get("BmcUser")
+        self._Password = params.get("Password")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ImportChcHostsRequest(AbstractModel):
+    r"""ImportChcHosts请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ChcHosts: <p>待导入的服务器信息</p><p>批量导入最多 100 台设备</p>
+        :type ChcHosts: list of ImportChcHost
+        """
+        self._ChcHosts = None
+
+    @property
+    def ChcHosts(self):
+        r"""<p>待导入的服务器信息</p><p>批量导入最多 100 台设备</p>
+        :rtype: list of ImportChcHost
+        """
+        return self._ChcHosts
+
+    @ChcHosts.setter
+    def ChcHosts(self, ChcHosts):
+        self._ChcHosts = ChcHosts
+
+
+    def _deserialize(self, params):
+        if params.get("ChcHosts") is not None:
+            self._ChcHosts = []
+            for item in params.get("ChcHosts"):
+                obj = ImportChcHost()
+                obj._deserialize(item)
+                self._ChcHosts.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ImportChcHostsResponse(AbstractModel):
+    r"""ImportChcHosts返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: <p>导入任务 TaskId，可以通过 DescribeChcImportTask 接口查询导入结果</p>
+        :type TaskId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TaskId = None
+        self._RequestId = None
+
+    @property
+    def TaskId(self):
+        r"""<p>导入任务 TaskId，可以通过 DescribeChcImportTask 接口查询导入结果</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._RequestId = params.get("RequestId")
 
 
 class ImportImageDataDisk(AbstractModel):

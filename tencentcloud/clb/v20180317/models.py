@@ -9563,6 +9563,72 @@ class CreatedKey(AbstractModel):
         
 
 
+class Credential(AbstractModel):
+    r"""Key信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Type: <p>凭证类型</p><p>枚举值：</p><ul><li>Current： 当前凭证</li><li>Previous： 旧凭证，还在保留期内</li></ul>
+        :type Type: str
+        :param _Key: <p>凭证明文</p>
+        :type Key: str
+        :param _ExpireTime: <p>Type 为 Current 时为空；Type 为 Previous 为旧凭证失效时间</p>
+        :type ExpireTime: str
+        """
+        self._Type = None
+        self._Key = None
+        self._ExpireTime = None
+
+    @property
+    def Type(self):
+        r"""<p>凭证类型</p><p>枚举值：</p><ul><li>Current： 当前凭证</li><li>Previous： 旧凭证，还在保留期内</li></ul>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def Key(self):
+        r"""<p>凭证明文</p>
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def ExpireTime(self):
+        r"""<p>Type 为 Current 时为空；Type 为 Previous 为旧凭证失效时间</p>
+        :rtype: str
+        """
+        return self._ExpireTime
+
+    @ExpireTime.setter
+    def ExpireTime(self, ExpireTime):
+        self._ExpireTime = ExpireTime
+
+
+    def _deserialize(self, params):
+        self._Type = params.get("Type")
+        self._Key = params.get("Key")
+        self._ExpireTime = params.get("ExpireTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class CreditUsage(AbstractModel):
     r"""Credit使用情况。该结构用于 CreditUsageSet 数组中的逐周期用量。
 
@@ -21883,7 +21949,7 @@ class KeyInfo(AbstractModel):
         :type ModifiedTime: str
         :param _RateLimitConfig: <p>限速信息</p>
         :type RateLimitConfig: :class:`tencentcloud.clb.v20180317.models.RateLimitConfigForKey`
-        :param _Status: <p>Key状态</p><p>枚举值：</p><ul><li>Active： 正常</li></ul>
+        :param _Status: <p>Key状态</p><p>枚举值：</p><ul><li>Active： 正常</li><li>Disabled： 禁用</li></ul>
         :type Status: str
         :param _Tags: <p>标签</p>
         :type Tags: list of TagInfo
@@ -21891,6 +21957,16 @@ class KeyInfo(AbstractModel):
         :type UserGroupId: str
         :param _UserGroupName: <p>所属的用户组名称</p>
         :type UserGroupName: str
+        :param _Credentials: <p>Key信息</p>
+        :type Credentials: list of Credential
+        :param _IsExternal: <p>是否为导入的Key，导入的Key不支持轮换</p>
+        :type IsExternal: bool
+        :param _LastRotationTime: <p>上次轮换时间</p>
+        :type LastRotationTime: str
+        :param _LastRotationResult: <p>上次轮换结果</p>
+        :type LastRotationResult: str
+        :param _NextRotationTime: <p>下次轮换时间</p>
+        :type NextRotationTime: str
         """
         self._Blocked = None
         self._BudgetId = None
@@ -21906,6 +21982,11 @@ class KeyInfo(AbstractModel):
         self._Tags = None
         self._UserGroupId = None
         self._UserGroupName = None
+        self._Credentials = None
+        self._IsExternal = None
+        self._LastRotationTime = None
+        self._LastRotationResult = None
+        self._NextRotationTime = None
 
     @property
     def Blocked(self):
@@ -22021,7 +22102,7 @@ class KeyInfo(AbstractModel):
 
     @property
     def Status(self):
-        r"""<p>Key状态</p><p>枚举值：</p><ul><li>Active： 正常</li></ul>
+        r"""<p>Key状态</p><p>枚举值：</p><ul><li>Active： 正常</li><li>Disabled： 禁用</li></ul>
         :rtype: str
         """
         return self._Status
@@ -22063,6 +22144,61 @@ class KeyInfo(AbstractModel):
     def UserGroupName(self, UserGroupName):
         self._UserGroupName = UserGroupName
 
+    @property
+    def Credentials(self):
+        r"""<p>Key信息</p>
+        :rtype: list of Credential
+        """
+        return self._Credentials
+
+    @Credentials.setter
+    def Credentials(self, Credentials):
+        self._Credentials = Credentials
+
+    @property
+    def IsExternal(self):
+        r"""<p>是否为导入的Key，导入的Key不支持轮换</p>
+        :rtype: bool
+        """
+        return self._IsExternal
+
+    @IsExternal.setter
+    def IsExternal(self, IsExternal):
+        self._IsExternal = IsExternal
+
+    @property
+    def LastRotationTime(self):
+        r"""<p>上次轮换时间</p>
+        :rtype: str
+        """
+        return self._LastRotationTime
+
+    @LastRotationTime.setter
+    def LastRotationTime(self, LastRotationTime):
+        self._LastRotationTime = LastRotationTime
+
+    @property
+    def LastRotationResult(self):
+        r"""<p>上次轮换结果</p>
+        :rtype: str
+        """
+        return self._LastRotationResult
+
+    @LastRotationResult.setter
+    def LastRotationResult(self, LastRotationResult):
+        self._LastRotationResult = LastRotationResult
+
+    @property
+    def NextRotationTime(self):
+        r"""<p>下次轮换时间</p>
+        :rtype: str
+        """
+        return self._NextRotationTime
+
+    @NextRotationTime.setter
+    def NextRotationTime(self, NextRotationTime):
+        self._NextRotationTime = NextRotationTime
+
 
     def _deserialize(self, params):
         self._Blocked = params.get("Blocked")
@@ -22091,6 +22227,16 @@ class KeyInfo(AbstractModel):
                 self._Tags.append(obj)
         self._UserGroupId = params.get("UserGroupId")
         self._UserGroupName = params.get("UserGroupName")
+        if params.get("Credentials") is not None:
+            self._Credentials = []
+            for item in params.get("Credentials"):
+                obj = Credential()
+                obj._deserialize(item)
+                self._Credentials.append(obj)
+        self._IsExternal = params.get("IsExternal")
+        self._LastRotationTime = params.get("LastRotationTime")
+        self._LastRotationResult = params.get("LastRotationResult")
+        self._NextRotationTime = params.get("NextRotationTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -33783,9 +33929,12 @@ class RegenerateKeysRequest(AbstractModel):
         :type ModelRouterId: str
         :param _KeyIds: <p>Key的ID列表</p>
         :type KeyIds: list of str
+        :param _OldKeyRetentionPeriod: <p>旧Key到期时间</p><p>取值范围：[0, 720]</p><p>单位：小时</p>
+        :type OldKeyRetentionPeriod: int
         """
         self._ModelRouterId = None
         self._KeyIds = None
+        self._OldKeyRetentionPeriod = None
 
     @property
     def ModelRouterId(self):
@@ -33809,10 +33958,22 @@ class RegenerateKeysRequest(AbstractModel):
     def KeyIds(self, KeyIds):
         self._KeyIds = KeyIds
 
+    @property
+    def OldKeyRetentionPeriod(self):
+        r"""<p>旧Key到期时间</p><p>取值范围：[0, 720]</p><p>单位：小时</p>
+        :rtype: int
+        """
+        return self._OldKeyRetentionPeriod
+
+    @OldKeyRetentionPeriod.setter
+    def OldKeyRetentionPeriod(self, OldKeyRetentionPeriod):
+        self._OldKeyRetentionPeriod = OldKeyRetentionPeriod
+
 
     def _deserialize(self, params):
         self._ModelRouterId = params.get("ModelRouterId")
         self._KeyIds = params.get("KeyIds")
+        self._OldKeyRetentionPeriod = params.get("OldKeyRetentionPeriod")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -33834,11 +33995,14 @@ class RegenerateKeysResponse(AbstractModel):
         :type FailedKeyIds: list of str
         :param _RegeneratedKeys: <p>重新生成后的Key的信息</p>
         :type RegeneratedKeys: list of RegeneratedKey
+        :param _SkippedKeyIds: <p>跳过的Key</p>
+        :type SkippedKeyIds: list of str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
         self._FailedKeyIds = None
         self._RegeneratedKeys = None
+        self._SkippedKeyIds = None
         self._RequestId = None
 
     @property
@@ -33864,6 +34028,17 @@ class RegenerateKeysResponse(AbstractModel):
         self._RegeneratedKeys = RegeneratedKeys
 
     @property
+    def SkippedKeyIds(self):
+        r"""<p>跳过的Key</p>
+        :rtype: list of str
+        """
+        return self._SkippedKeyIds
+
+    @SkippedKeyIds.setter
+    def SkippedKeyIds(self, SkippedKeyIds):
+        self._SkippedKeyIds = SkippedKeyIds
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -33883,6 +34058,7 @@ class RegenerateKeysResponse(AbstractModel):
                 obj = RegeneratedKey()
                 obj._deserialize(item)
                 self._RegeneratedKeys.append(obj)
+        self._SkippedKeyIds = params.get("SkippedKeyIds")
         self._RequestId = params.get("RequestId")
 
 
@@ -33897,9 +34073,12 @@ class RegeneratedKey(AbstractModel):
         :type Key: str
         :param _KeyId: <p>Key的ID</p>
         :type KeyId: str
+        :param _OldKeyExpireTime: <p>旧Key过期时间</p>
+        :type OldKeyExpireTime: str
         """
         self._Key = None
         self._KeyId = None
+        self._OldKeyExpireTime = None
 
     @property
     def Key(self):
@@ -33923,10 +34102,22 @@ class RegeneratedKey(AbstractModel):
     def KeyId(self, KeyId):
         self._KeyId = KeyId
 
+    @property
+    def OldKeyExpireTime(self):
+        r"""<p>旧Key过期时间</p>
+        :rtype: str
+        """
+        return self._OldKeyExpireTime
+
+    @OldKeyExpireTime.setter
+    def OldKeyExpireTime(self, OldKeyExpireTime):
+        self._OldKeyExpireTime = OldKeyExpireTime
+
 
     def _deserialize(self, params):
         self._Key = params.get("Key")
         self._KeyId = params.get("KeyId")
+        self._OldKeyExpireTime = params.get("OldKeyExpireTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

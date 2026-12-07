@@ -463,6 +463,29 @@ class HaiClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def RenewInferService(self, request):
+        r"""续费包年包月推理服务(PREPAID 专用)。POSTPAID 服务调用返回 PostpaidByHourNotSupportRenew。
+
+        :param request: Request instance for RenewInferService.
+        :type request: :class:`tencentcloud.hai.v20230812.models.RenewInferServiceRequest`
+        :rtype: :class:`tencentcloud.hai.v20230812.models.RenewInferServiceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("RenewInferService", params, headers=headers)
+            response = json.loads(body)
+            model = models.RenewInferServiceResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ResetInstancesPassword(self, request):
         r"""本接口 (ResetInstancesPassword) 用于重置实例的用户密码。
 

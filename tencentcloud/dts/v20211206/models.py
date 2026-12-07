@@ -18,6 +18,95 @@ import warnings
 from tencentcloud.common.abstract_model import AbstractModel
 
 
+class AccountOption(AbstractModel):
+    r"""账号详情
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SrcAccount: <p>源端账号</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SrcAccount: str
+        :param _SrcGrants: <p>源端账号对应的权限</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SrcGrants: str
+        :param _DstAccount: <p>目标端账号</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DstAccount: str
+        :param _DstGrants: <p>目标端账号对应的权限</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DstGrants: str
+        """
+        self._SrcAccount = None
+        self._SrcGrants = None
+        self._DstAccount = None
+        self._DstGrants = None
+
+    @property
+    def SrcAccount(self):
+        r"""<p>源端账号</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SrcAccount
+
+    @SrcAccount.setter
+    def SrcAccount(self, SrcAccount):
+        self._SrcAccount = SrcAccount
+
+    @property
+    def SrcGrants(self):
+        r"""<p>源端账号对应的权限</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SrcGrants
+
+    @SrcGrants.setter
+    def SrcGrants(self, SrcGrants):
+        self._SrcGrants = SrcGrants
+
+    @property
+    def DstAccount(self):
+        r"""<p>目标端账号</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DstAccount
+
+    @DstAccount.setter
+    def DstAccount(self, DstAccount):
+        self._DstAccount = DstAccount
+
+    @property
+    def DstGrants(self):
+        r"""<p>目标端账号对应的权限</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DstGrants
+
+    @DstGrants.setter
+    def DstGrants(self, DstGrants):
+        self._DstGrants = DstGrants
+
+
+    def _deserialize(self, params):
+        self._SrcAccount = params.get("SrcAccount")
+        self._SrcGrants = params.get("SrcGrants")
+        self._DstAccount = params.get("DstAccount")
+        self._DstGrants = params.get("DstGrants")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class AdvancedObjectsItem(AbstractModel):
     r"""数据库不一致的详情，mongodb业务用到
 
@@ -660,6 +749,8 @@ class CompareDetailInfo(AbstractModel):
         :type FullProgress: :class:`tencentcloud.dts.v20211206.models.CompareTableInfo`
         :param _IncDifference: <p>增量阶段表的校验进度</p>
         :type IncDifference: :class:`tencentcloud.dts.v20211206.models.CompareTableInfo`
+        :param _InFlight: <p>增量阶段同步中表的信息</p>
+        :type InFlight: :class:`tencentcloud.dts.v20211206.models.CompareTableInfo`
         """
         self._Difference = None
         self._Skipped = None
@@ -670,6 +761,7 @@ class CompareDetailInfo(AbstractModel):
         self._DifferenceOwner = None
         self._FullProgress = None
         self._IncDifference = None
+        self._InFlight = None
 
     @property
     def Difference(self):
@@ -770,6 +862,17 @@ class CompareDetailInfo(AbstractModel):
     def IncDifference(self, IncDifference):
         self._IncDifference = IncDifference
 
+    @property
+    def InFlight(self):
+        r"""<p>增量阶段同步中表的信息</p>
+        :rtype: :class:`tencentcloud.dts.v20211206.models.CompareTableInfo`
+        """
+        return self._InFlight
+
+    @InFlight.setter
+    def InFlight(self, InFlight):
+        self._InFlight = InFlight
+
 
     def _deserialize(self, params):
         if params.get("Difference") is not None:
@@ -799,6 +902,9 @@ class CompareDetailInfo(AbstractModel):
         if params.get("IncDifference") is not None:
             self._IncDifference = CompareTableInfo()
             self._IncDifference._deserialize(params.get("IncDifference"))
+        if params.get("InFlight") is not None:
+            self._InFlight = CompareTableInfo()
+            self._InFlight._deserialize(params.get("InFlight"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -1027,20 +1133,20 @@ class CompareOptions(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Method: 对比方式：dataCheck(完整数据对比)、sampleDataCheck(抽样数据对比)、rowsCount(行数对比), 默认为dataCheck
+        :param _Method: <p>对比方式：dataCheck(完整数据对比)、sampleDataCheck(抽样数据对比)、rowsCount(行数对比), 默认为dataCheck</p>
         :type Method: str
-        :param _SampleRate: 抽样比例;范围0,100。默认为100
+        :param _SampleRate: <p>抽样比例;范围0,100。默认为100</p>
         :type SampleRate: int
-        :param _ThreadCount: 线程数，取值1-8，默认为1
+        :param _ThreadCount: <p>线程数，取值1-8，默认为1</p>
         :type ThreadCount: int
-        :param _Type: 对比类型：builtin（内置校验）、independent（独立校验）。默认为builtin，mongodb及redis链路不支持独立校验。
+        :param _Type: <p>对比类型：builtin（内置校验）、independent（独立校验）。默认为builtin，mongodb及redis链路不支持独立校验。</p>
         :type Type: str
-        :param _CompareMode: 校验类型，枚举值：structureCheck-结构校验(目前仅postgresql支持)、full-全量校验、increment-增量校验(如果勾选了增量校验，Method只能选dataCheck)、advanceObject-数据库信息校验(目前仅mongodb支持) 
+        :param _CompareMode: <p>校验类型，枚举值：structureCheck-结构校验(目前仅postgresql支持)、full-全量校验、increment-增量校验(如果勾选了增量校验，Method只能选dataCheck)、advanceObject-数据库信息校验(目前仅mongodb支持)</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type CompareMode: list of str
-        :param _ReCheckTime: 复检次数
+        :param _ReCheckTime: <p>复检次数</p>
         :type ReCheckTime: int
-        :param _ReCheckInterval: 复检时间间隔，单位为分钟，取值 1-60
+        :param _ReCheckInterval: <p>复检时间间隔，单位为分钟，取值 1-60</p>
         :type ReCheckInterval: int
         """
         self._Method = None
@@ -1053,7 +1159,7 @@ class CompareOptions(AbstractModel):
 
     @property
     def Method(self):
-        r"""对比方式：dataCheck(完整数据对比)、sampleDataCheck(抽样数据对比)、rowsCount(行数对比), 默认为dataCheck
+        r"""<p>对比方式：dataCheck(完整数据对比)、sampleDataCheck(抽样数据对比)、rowsCount(行数对比), 默认为dataCheck</p>
         :rtype: str
         """
         return self._Method
@@ -1064,7 +1170,7 @@ class CompareOptions(AbstractModel):
 
     @property
     def SampleRate(self):
-        r"""抽样比例;范围0,100。默认为100
+        r"""<p>抽样比例;范围0,100。默认为100</p>
         :rtype: int
         """
         return self._SampleRate
@@ -1075,7 +1181,7 @@ class CompareOptions(AbstractModel):
 
     @property
     def ThreadCount(self):
-        r"""线程数，取值1-8，默认为1
+        r"""<p>线程数，取值1-8，默认为1</p>
         :rtype: int
         """
         return self._ThreadCount
@@ -1086,7 +1192,7 @@ class CompareOptions(AbstractModel):
 
     @property
     def Type(self):
-        r"""对比类型：builtin（内置校验）、independent（独立校验）。默认为builtin，mongodb及redis链路不支持独立校验。
+        r"""<p>对比类型：builtin（内置校验）、independent（独立校验）。默认为builtin，mongodb及redis链路不支持独立校验。</p>
         :rtype: str
         """
         return self._Type
@@ -1097,7 +1203,7 @@ class CompareOptions(AbstractModel):
 
     @property
     def CompareMode(self):
-        r"""校验类型，枚举值：structureCheck-结构校验(目前仅postgresql支持)、full-全量校验、increment-增量校验(如果勾选了增量校验，Method只能选dataCheck)、advanceObject-数据库信息校验(目前仅mongodb支持) 
+        r"""<p>校验类型，枚举值：structureCheck-结构校验(目前仅postgresql支持)、full-全量校验、increment-增量校验(如果勾选了增量校验，Method只能选dataCheck)、advanceObject-数据库信息校验(目前仅mongodb支持)</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of str
         """
@@ -1109,7 +1215,7 @@ class CompareOptions(AbstractModel):
 
     @property
     def ReCheckTime(self):
-        r"""复检次数
+        r"""<p>复检次数</p>
         :rtype: int
         """
         return self._ReCheckTime
@@ -1120,7 +1226,7 @@ class CompareOptions(AbstractModel):
 
     @property
     def ReCheckInterval(self):
-        r"""复检时间间隔，单位为分钟，取值 1-60
+        r"""<p>复检时间间隔，单位为分钟，取值 1-60</p>
         :rtype: int
         """
         return self._ReCheckInterval
@@ -2158,7 +2264,7 @@ class ConfigureSyncJobRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _JobId: <p>同步实例id（即标识一个同步作业），形如sync-werwfs23，可通过<a href="https://cloud.tencent.com/document/product/571/82103">DescribeSyncJobs</a>接口获取。</p>
+        :param _JobId: <p>同步实例id（即标识一个同步作业），形如sync-werwfs23，可通过<a href="https://cloud.tencent.com/document/product/571/82103">DescribeSyncJobs</a>接口获取。双向同步任务须传主任务id。</p>
         :type JobId: str
         :param _SrcAccessType: <p>源端接入类型，cdb(云数据库)、cvm(云服务器自建)、vpc(私有网络)、extranet(外网)、vpncloud(vpn接入)、dcg(专线接入)、ccn(云联网)、intranet(自研上云),注意具体可选值依赖当前链路</p>
         :type SrcAccessType: str
@@ -2166,7 +2272,7 @@ class ConfigureSyncJobRequest(AbstractModel):
         :type DstAccessType: str
         :param _Objects: <p>同步库表对象信息</p>
         :type Objects: :class:`tencentcloud.dts.v20211206.models.Objects`
-        :param _JobName: <p>同步任务名称</p>
+        :param _JobName: <p>同步任务名称，长度限制为[1,128]</p>
         :type JobName: str
         :param _JobMode: <p>配置任务模式，默认值为fullMode</p><p>枚举值：</p><ul><li>fullMode： 正常模式</li></ul>
         :type JobMode: str
@@ -2190,8 +2296,12 @@ class ConfigureSyncJobRequest(AbstractModel):
         :type DstNodeType: str
         :param _Options: <p>同步任务选项</p>
         :type Options: :class:`tencentcloud.dts.v20211206.models.Options`
+        :param _ReverseOptions: <p>反向链路的同步选项，仅SyncTopology为twoWay时有效。其中仅ConflictHandleType、ConflictHandleOption对反向链路生效，InitType需不传或传None(仅增量)，其余字段传入无效、由后端按正向配置自动生成。其他入参均作用于正向链路。</p>
+        :type ReverseOptions: :class:`tencentcloud.dts.v20211206.models.Options`
         :param _AutoRetryTimeRangeMinutes: <p>自动重试的时间段、可设置5至720分钟、0表示不重试</p>
         :type AutoRetryTimeRangeMinutes: int
+        :param _SyncTopology: <p>同步拓扑，须与任务创建时的拓扑一致，否则报错。不传视为oneWay。</p><p>枚举值：</p><ul><li>oneWay： 单向同步，默认值</li><li>twoWay： 双向同步</li></ul>
+        :type SyncTopology: str
         """
         self._JobId = None
         self._SrcAccessType = None
@@ -2209,11 +2319,13 @@ class ConfigureSyncJobRequest(AbstractModel):
         self._DstInfos = None
         self._DstNodeType = None
         self._Options = None
+        self._ReverseOptions = None
         self._AutoRetryTimeRangeMinutes = None
+        self._SyncTopology = None
 
     @property
     def JobId(self):
-        r"""<p>同步实例id（即标识一个同步作业），形如sync-werwfs23，可通过<a href="https://cloud.tencent.com/document/product/571/82103">DescribeSyncJobs</a>接口获取。</p>
+        r"""<p>同步实例id（即标识一个同步作业），形如sync-werwfs23，可通过<a href="https://cloud.tencent.com/document/product/571/82103">DescribeSyncJobs</a>接口获取。双向同步任务须传主任务id。</p>
         :rtype: str
         """
         return self._JobId
@@ -2257,7 +2369,7 @@ class ConfigureSyncJobRequest(AbstractModel):
 
     @property
     def JobName(self):
-        r"""<p>同步任务名称</p>
+        r"""<p>同步任务名称，长度限制为[1,128]</p>
         :rtype: str
         """
         return self._JobName
@@ -2388,6 +2500,17 @@ class ConfigureSyncJobRequest(AbstractModel):
         self._Options = Options
 
     @property
+    def ReverseOptions(self):
+        r"""<p>反向链路的同步选项，仅SyncTopology为twoWay时有效。其中仅ConflictHandleType、ConflictHandleOption对反向链路生效，InitType需不传或传None(仅增量)，其余字段传入无效、由后端按正向配置自动生成。其他入参均作用于正向链路。</p>
+        :rtype: :class:`tencentcloud.dts.v20211206.models.Options`
+        """
+        return self._ReverseOptions
+
+    @ReverseOptions.setter
+    def ReverseOptions(self, ReverseOptions):
+        self._ReverseOptions = ReverseOptions
+
+    @property
     def AutoRetryTimeRangeMinutes(self):
         r"""<p>自动重试的时间段、可设置5至720分钟、0表示不重试</p>
         :rtype: int
@@ -2397,6 +2520,17 @@ class ConfigureSyncJobRequest(AbstractModel):
     @AutoRetryTimeRangeMinutes.setter
     def AutoRetryTimeRangeMinutes(self, AutoRetryTimeRangeMinutes):
         self._AutoRetryTimeRangeMinutes = AutoRetryTimeRangeMinutes
+
+    @property
+    def SyncTopology(self):
+        r"""<p>同步拓扑，须与任务创建时的拓扑一致，否则报错。不传视为oneWay。</p><p>枚举值：</p><ul><li>oneWay： 单向同步，默认值</li><li>twoWay： 双向同步</li></ul>
+        :rtype: str
+        """
+        return self._SyncTopology
+
+    @SyncTopology.setter
+    def SyncTopology(self, SyncTopology):
+        self._SyncTopology = SyncTopology
 
 
     def _deserialize(self, params):
@@ -2428,7 +2562,11 @@ class ConfigureSyncJobRequest(AbstractModel):
         if params.get("Options") is not None:
             self._Options = Options()
             self._Options._deserialize(params.get("Options"))
+        if params.get("ReverseOptions") is not None:
+            self._ReverseOptions = Options()
+            self._ReverseOptions._deserialize(params.get("ReverseOptions"))
         self._AutoRetryTimeRangeMinutes = params.get("AutoRetryTimeRangeMinutes")
+        self._SyncTopology = params.get("SyncTopology")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -3178,6 +3316,10 @@ class CreateMigrationServiceRequest(AbstractModel):
         :type JobName: str
         :param _Tags: <p>标签信息</p>
         :type Tags: list of TagItem
+        :param _PurchaseMode: <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的迁移任务并返回任务id，规格、标签等在确认购买时再指定。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+        :type PurchaseMode: str
+        :param _SrcShardCount: <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+        :type SrcShardCount: int
         """
         self._SrcDatabaseType = None
         self._DstDatabaseType = None
@@ -3187,6 +3329,8 @@ class CreateMigrationServiceRequest(AbstractModel):
         self._Count = None
         self._JobName = None
         self._Tags = None
+        self._PurchaseMode = None
+        self._SrcShardCount = None
 
     @property
     def SrcDatabaseType(self):
@@ -3276,6 +3420,28 @@ class CreateMigrationServiceRequest(AbstractModel):
     def Tags(self, Tags):
         self._Tags = Tags
 
+    @property
+    def PurchaseMode(self):
+        r"""<p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的迁移任务并返回任务id，规格、标签等在确认购买时再指定。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+        :rtype: str
+        """
+        return self._PurchaseMode
+
+    @PurchaseMode.setter
+    def PurchaseMode(self, PurchaseMode):
+        self._PurchaseMode = PurchaseMode
+
+    @property
+    def SrcShardCount(self):
+        r"""<p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+        :rtype: int
+        """
+        return self._SrcShardCount
+
+    @SrcShardCount.setter
+    def SrcShardCount(self, SrcShardCount):
+        self._SrcShardCount = SrcShardCount
+
 
     def _deserialize(self, params):
         self._SrcDatabaseType = params.get("SrcDatabaseType")
@@ -3291,6 +3457,8 @@ class CreateMigrationServiceRequest(AbstractModel):
                 obj = TagItem()
                 obj._deserialize(item)
                 self._Tags.append(obj)
+        self._PurchaseMode = params.get("PurchaseMode")
+        self._SrcShardCount = params.get("SrcShardCount")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -3493,12 +3661,16 @@ class CreateSubscribeRequest(AbstractModel):
         :type Count: int
         :param _Tags: <p>实例资源标签</p>
         :type Tags: list of TagItem
-        :param _Name: <p>任务名，自定义</p>
+        :param _Name: <p>任务名，自定义，长度限制为[1,128]</p>
         :type Name: str
         :param _SubscribeVersion: <p>数据订阅版本，目前支持kafka和kafkaPro（专业版），如果不填，默认kafkaPro</p>
         :type SubscribeVersion: str
         :param _InstanceClass: <p>订阅实例规格，当前仅支持small、medium、large</p>
         :type InstanceClass: str
+        :param _PurchaseMode: <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的订阅任务并返回任务id，付费模式、时长、标签等在确认购买时再指定，仅SubscribeVersion为kafkaPro时支持。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+        :type PurchaseMode: str
+        :param _SrcShardCount: <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+        :type SrcShardCount: int
         """
         self._Product = None
         self._PayType = None
@@ -3509,6 +3681,8 @@ class CreateSubscribeRequest(AbstractModel):
         self._Name = None
         self._SubscribeVersion = None
         self._InstanceClass = None
+        self._PurchaseMode = None
+        self._SrcShardCount = None
 
     @property
     def Product(self):
@@ -3578,7 +3752,7 @@ class CreateSubscribeRequest(AbstractModel):
 
     @property
     def Name(self):
-        r"""<p>任务名，自定义</p>
+        r"""<p>任务名，自定义，长度限制为[1,128]</p>
         :rtype: str
         """
         return self._Name
@@ -3609,6 +3783,28 @@ class CreateSubscribeRequest(AbstractModel):
     def InstanceClass(self, InstanceClass):
         self._InstanceClass = InstanceClass
 
+    @property
+    def PurchaseMode(self):
+        r"""<p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的订阅任务并返回任务id，付费模式、时长、标签等在确认购买时再指定，仅SubscribeVersion为kafkaPro时支持。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+        :rtype: str
+        """
+        return self._PurchaseMode
+
+    @PurchaseMode.setter
+    def PurchaseMode(self, PurchaseMode):
+        self._PurchaseMode = PurchaseMode
+
+    @property
+    def SrcShardCount(self):
+        r"""<p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+        :rtype: int
+        """
+        return self._SrcShardCount
+
+    @SrcShardCount.setter
+    def SrcShardCount(self, SrcShardCount):
+        self._SrcShardCount = SrcShardCount
+
 
     def _deserialize(self, params):
         self._Product = params.get("Product")
@@ -3625,6 +3821,8 @@ class CreateSubscribeRequest(AbstractModel):
         self._Name = params.get("Name")
         self._SubscribeVersion = params.get("SubscribeVersion")
         self._InstanceClass = params.get("InstanceClass")
+        self._PurchaseMode = params.get("PurchaseMode")
+        self._SrcShardCount = params.get("SrcShardCount")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -3830,38 +4028,44 @@ class CreateSyncJobRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PayMode: 付款类型, 如：PrePay(表示包年包月)、PostPay(表示按时按量)
-        :type PayMode: str
-        :param _SrcDatabaseType: 源端数据库类型,如mysql,mariadb,percona,postgresql,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,tdstore(表示TDSQL TDStore版)等。
+        :param _SrcDatabaseType: <p>源端数据库类型,如mysql,mariadb,percona,postgresql,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,tdstore(表示TDSQL TDStore版),redis等。</p><p>枚举值：</p><ul><li>mysql： mysql类型数据库</li></ul>
         :type SrcDatabaseType: str
-        :param _SrcRegion: 源端数据库所在地域,如ap-guangzhou
+        :param _SrcRegion: <p>源端数据库所在地域,如ap-guangzhou</p>
         :type SrcRegion: str
-        :param _DstDatabaseType: 目标端数据库类型,如mysql,mariadb,percona,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,kafka,tdstore(表示TDSQL TDStore版)等。
+        :param _DstDatabaseType: <p>目标端数据库类型,如mysql,mariadb,percona,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,kafka,tdstore(表示TDSQL TDStore版),redis等。</p><p>枚举值：</p><ul><li>mysql： mysql类型数据库</li></ul>
         :type DstDatabaseType: str
-        :param _DstRegion: 目标端数据库所在地域,如ap-guangzhou
+        :param _DstRegion: <p>目标端数据库所在地域,如ap-guangzhou</p>
         :type DstRegion: str
-        :param _Specification: 同步任务规格，Standard:标准版，目前仅支持Standard规格。
+        :param _PayMode: <p>付款类型, 如：PrePay(表示包年包月)、PostPay(表示按时按量)</p>
+        :type PayMode: str
+        :param _Specification: <p>同步任务规格，Standard:标准版，目前仅支持Standard规格。</p>
         :type Specification: str
-        :param _TimeSpan: 购买时长（单位：月），当PayMode值为PrePay则此项配置有意义，默认为1月，取值范围为[1,100]
+        :param _TimeSpan: <p>购买时长（单位：月），当PayMode值为PrePay则此项配置有意义，默认为1月，取值范围为[1,100]</p>
         :type TimeSpan: int
-        :param _Tags: 标签信息
+        :param _Tags: <p>标签信息</p>
         :type Tags: list of TagItem
-        :param _Count: 一次购买的同步任务数量，取值范围为[1, 10]，默认为1
+        :param _Count: <p>一次购买的同步任务数量，取值范围为[1, 10]，默认为1</p>
         :type Count: int
-        :param _AutoRenew: 自动续费标识，当PayMode值为PrePay则此项配置有意义，取值为：1（表示自动续费）、0（不自动续费，默认为此值）
+        :param _AutoRenew: <p>自动续费标识，当PayMode值为PrePay则此项配置有意义，取值为：1（表示自动续费）、0（不自动续费，默认为此值）</p>
         :type AutoRenew: int
-        :param _InstanceClass: 同步链路规格，如micro,small,medium,large，默认为medium
+        :param _InstanceClass: <p>同步链路规格，如micro,small,medium,large，默认为medium</p>
         :type InstanceClass: str
-        :param _JobName: 同步任务名称
+        :param _JobName: <p>同步任务名称，长度限制为[1,128]</p>
         :type JobName: str
-        :param _ExistedJobId: 创建类似任务的现有任务Id
+        :param _SyncTopology: <p>同步拓扑，取值为twoWay时Count须为2，创建正向、反向两条链路，JobIds返回2个id，配置任务时传主任务id。仅支持mysql、cynosdbmysql两两组合的同地域链路。</p><p>枚举值：</p><ul><li>oneWay： 单向同步，默认值</li><li>twoWay： 双向同步</li></ul>
+        :type SyncTopology: str
+        :param _ExistedJobId: <p>创建类似任务的现有任务Id</p>
         :type ExistedJobId: str
+        :param _PurchaseMode: <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的同步任务并返回任务id，规格、付费模式、时长、标签等在确认购买时再指定。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+        :type PurchaseMode: str
+        :param _SrcShardCount: <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+        :type SrcShardCount: int
         """
-        self._PayMode = None
         self._SrcDatabaseType = None
         self._SrcRegion = None
         self._DstDatabaseType = None
         self._DstRegion = None
+        self._PayMode = None
         self._Specification = None
         self._TimeSpan = None
         self._Tags = None
@@ -3869,22 +4073,14 @@ class CreateSyncJobRequest(AbstractModel):
         self._AutoRenew = None
         self._InstanceClass = None
         self._JobName = None
+        self._SyncTopology = None
         self._ExistedJobId = None
-
-    @property
-    def PayMode(self):
-        r"""付款类型, 如：PrePay(表示包年包月)、PostPay(表示按时按量)
-        :rtype: str
-        """
-        return self._PayMode
-
-    @PayMode.setter
-    def PayMode(self, PayMode):
-        self._PayMode = PayMode
+        self._PurchaseMode = None
+        self._SrcShardCount = None
 
     @property
     def SrcDatabaseType(self):
-        r"""源端数据库类型,如mysql,mariadb,percona,postgresql,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,tdstore(表示TDSQL TDStore版)等。
+        r"""<p>源端数据库类型,如mysql,mariadb,percona,postgresql,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,tdstore(表示TDSQL TDStore版),redis等。</p><p>枚举值：</p><ul><li>mysql： mysql类型数据库</li></ul>
         :rtype: str
         """
         return self._SrcDatabaseType
@@ -3895,7 +4091,7 @@ class CreateSyncJobRequest(AbstractModel):
 
     @property
     def SrcRegion(self):
-        r"""源端数据库所在地域,如ap-guangzhou
+        r"""<p>源端数据库所在地域,如ap-guangzhou</p>
         :rtype: str
         """
         return self._SrcRegion
@@ -3906,7 +4102,7 @@ class CreateSyncJobRequest(AbstractModel):
 
     @property
     def DstDatabaseType(self):
-        r"""目标端数据库类型,如mysql,mariadb,percona,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,kafka,tdstore(表示TDSQL TDStore版)等。
+        r"""<p>目标端数据库类型,如mysql,mariadb,percona,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,kafka,tdstore(表示TDSQL TDStore版),redis等。</p><p>枚举值：</p><ul><li>mysql： mysql类型数据库</li></ul>
         :rtype: str
         """
         return self._DstDatabaseType
@@ -3917,7 +4113,7 @@ class CreateSyncJobRequest(AbstractModel):
 
     @property
     def DstRegion(self):
-        r"""目标端数据库所在地域,如ap-guangzhou
+        r"""<p>目标端数据库所在地域,如ap-guangzhou</p>
         :rtype: str
         """
         return self._DstRegion
@@ -3927,8 +4123,19 @@ class CreateSyncJobRequest(AbstractModel):
         self._DstRegion = DstRegion
 
     @property
+    def PayMode(self):
+        r"""<p>付款类型, 如：PrePay(表示包年包月)、PostPay(表示按时按量)</p>
+        :rtype: str
+        """
+        return self._PayMode
+
+    @PayMode.setter
+    def PayMode(self, PayMode):
+        self._PayMode = PayMode
+
+    @property
     def Specification(self):
-        r"""同步任务规格，Standard:标准版，目前仅支持Standard规格。
+        r"""<p>同步任务规格，Standard:标准版，目前仅支持Standard规格。</p>
         :rtype: str
         """
         return self._Specification
@@ -3939,7 +4146,7 @@ class CreateSyncJobRequest(AbstractModel):
 
     @property
     def TimeSpan(self):
-        r"""购买时长（单位：月），当PayMode值为PrePay则此项配置有意义，默认为1月，取值范围为[1,100]
+        r"""<p>购买时长（单位：月），当PayMode值为PrePay则此项配置有意义，默认为1月，取值范围为[1,100]</p>
         :rtype: int
         """
         return self._TimeSpan
@@ -3950,7 +4157,7 @@ class CreateSyncJobRequest(AbstractModel):
 
     @property
     def Tags(self):
-        r"""标签信息
+        r"""<p>标签信息</p>
         :rtype: list of TagItem
         """
         return self._Tags
@@ -3961,7 +4168,7 @@ class CreateSyncJobRequest(AbstractModel):
 
     @property
     def Count(self):
-        r"""一次购买的同步任务数量，取值范围为[1, 10]，默认为1
+        r"""<p>一次购买的同步任务数量，取值范围为[1, 10]，默认为1</p>
         :rtype: int
         """
         return self._Count
@@ -3972,7 +4179,7 @@ class CreateSyncJobRequest(AbstractModel):
 
     @property
     def AutoRenew(self):
-        r"""自动续费标识，当PayMode值为PrePay则此项配置有意义，取值为：1（表示自动续费）、0（不自动续费，默认为此值）
+        r"""<p>自动续费标识，当PayMode值为PrePay则此项配置有意义，取值为：1（表示自动续费）、0（不自动续费，默认为此值）</p>
         :rtype: int
         """
         return self._AutoRenew
@@ -3983,7 +4190,7 @@ class CreateSyncJobRequest(AbstractModel):
 
     @property
     def InstanceClass(self):
-        r"""同步链路规格，如micro,small,medium,large，默认为medium
+        r"""<p>同步链路规格，如micro,small,medium,large，默认为medium</p>
         :rtype: str
         """
         return self._InstanceClass
@@ -3994,7 +4201,7 @@ class CreateSyncJobRequest(AbstractModel):
 
     @property
     def JobName(self):
-        r"""同步任务名称
+        r"""<p>同步任务名称，长度限制为[1,128]</p>
         :rtype: str
         """
         return self._JobName
@@ -4004,8 +4211,19 @@ class CreateSyncJobRequest(AbstractModel):
         self._JobName = JobName
 
     @property
+    def SyncTopology(self):
+        r"""<p>同步拓扑，取值为twoWay时Count须为2，创建正向、反向两条链路，JobIds返回2个id，配置任务时传主任务id。仅支持mysql、cynosdbmysql两两组合的同地域链路。</p><p>枚举值：</p><ul><li>oneWay： 单向同步，默认值</li><li>twoWay： 双向同步</li></ul>
+        :rtype: str
+        """
+        return self._SyncTopology
+
+    @SyncTopology.setter
+    def SyncTopology(self, SyncTopology):
+        self._SyncTopology = SyncTopology
+
+    @property
     def ExistedJobId(self):
-        r"""创建类似任务的现有任务Id
+        r"""<p>创建类似任务的现有任务Id</p>
         :rtype: str
         """
         return self._ExistedJobId
@@ -4014,13 +4232,35 @@ class CreateSyncJobRequest(AbstractModel):
     def ExistedJobId(self, ExistedJobId):
         self._ExistedJobId = ExistedJobId
 
+    @property
+    def PurchaseMode(self):
+        r"""<p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的同步任务并返回任务id，规格、付费模式、时长、标签等在确认购买时再指定。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+        :rtype: str
+        """
+        return self._PurchaseMode
+
+    @PurchaseMode.setter
+    def PurchaseMode(self, PurchaseMode):
+        self._PurchaseMode = PurchaseMode
+
+    @property
+    def SrcShardCount(self):
+        r"""<p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+        :rtype: int
+        """
+        return self._SrcShardCount
+
+    @SrcShardCount.setter
+    def SrcShardCount(self, SrcShardCount):
+        self._SrcShardCount = SrcShardCount
+
 
     def _deserialize(self, params):
-        self._PayMode = params.get("PayMode")
         self._SrcDatabaseType = params.get("SrcDatabaseType")
         self._SrcRegion = params.get("SrcRegion")
         self._DstDatabaseType = params.get("DstDatabaseType")
         self._DstRegion = params.get("DstRegion")
+        self._PayMode = params.get("PayMode")
         self._Specification = params.get("Specification")
         self._TimeSpan = params.get("TimeSpan")
         if params.get("Tags") is not None:
@@ -4033,7 +4273,10 @@ class CreateSyncJobRequest(AbstractModel):
         self._AutoRenew = params.get("AutoRenew")
         self._InstanceClass = params.get("InstanceClass")
         self._JobName = params.get("JobName")
+        self._SyncTopology = params.get("SyncTopology")
         self._ExistedJobId = params.get("ExistedJobId")
+        self._PurchaseMode = params.get("PurchaseMode")
+        self._SrcShardCount = params.get("SrcShardCount")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -4051,7 +4294,7 @@ class CreateSyncJobResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _JobIds: 同步任务ids
+        :param _JobIds: <p>同步任务ids</p>
         :type JobIds: list of str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -4061,7 +4304,7 @@ class CreateSyncJobResponse(AbstractModel):
 
     @property
     def JobIds(self):
-        r"""同步任务ids
+        r"""<p>同步任务ids</p>
         :rtype: list of str
         """
         return self._JobIds
@@ -6085,6 +6328,10 @@ class DescribeCompareDiffItemsResponse(AbstractModel):
         r"""
         :param _TotalCount: <p>查询结果的数量</p>
         :type TotalCount: int
+        :param _FullCount: <p>完整不一致行数</p>
+        :type FullCount: int
+        :param _DownloadUrl: <p>完整不一致详情下载URL，仅前端下载使用。</p>
+        :type DownloadUrl: str
         :param _Items: <p>查询结果详情</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Items: list of DiffChunkItem
@@ -6092,6 +6339,8 @@ class DescribeCompareDiffItemsResponse(AbstractModel):
         :type RequestId: str
         """
         self._TotalCount = None
+        self._FullCount = None
+        self._DownloadUrl = None
         self._Items = None
         self._RequestId = None
 
@@ -6105,6 +6354,28 @@ class DescribeCompareDiffItemsResponse(AbstractModel):
     @TotalCount.setter
     def TotalCount(self, TotalCount):
         self._TotalCount = TotalCount
+
+    @property
+    def FullCount(self):
+        r"""<p>完整不一致行数</p>
+        :rtype: int
+        """
+        return self._FullCount
+
+    @FullCount.setter
+    def FullCount(self, FullCount):
+        self._FullCount = FullCount
+
+    @property
+    def DownloadUrl(self):
+        r"""<p>完整不一致详情下载URL，仅前端下载使用。</p>
+        :rtype: str
+        """
+        return self._DownloadUrl
+
+    @DownloadUrl.setter
+    def DownloadUrl(self, DownloadUrl):
+        self._DownloadUrl = DownloadUrl
 
     @property
     def Items(self):
@@ -6132,6 +6403,8 @@ class DescribeCompareDiffItemsResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._TotalCount = params.get("TotalCount")
+        self._FullCount = params.get("FullCount")
+        self._DownloadUrl = params.get("DownloadUrl")
         if params.get("Items") is not None:
             self._Items = []
             for item in params.get("Items"):
@@ -6657,6 +6930,150 @@ class DescribeConsumerGroupsResponse(AbstractModel):
             self._Items = []
             for item in params.get("Items"):
                 obj = GroupInfo()
+                obj._deserialize(item)
+                self._Items.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeMigrateAccountListRequest(AbstractModel):
+    r"""DescribeMigrateAccountList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _JobId: <p>任务ID</p>
+        :type JobId: str
+        :param _Account: <p>账号</p>
+        :type Account: str
+        :param _Limit: <p>分页</p>
+        :type Limit: int
+        :param _Offset: <p>页大小</p>
+        :type Offset: int
+        """
+        self._JobId = None
+        self._Account = None
+        self._Limit = None
+        self._Offset = None
+
+    @property
+    def JobId(self):
+        r"""<p>任务ID</p>
+        :rtype: str
+        """
+        return self._JobId
+
+    @JobId.setter
+    def JobId(self, JobId):
+        self._JobId = JobId
+
+    @property
+    def Account(self):
+        r"""<p>账号</p>
+        :rtype: str
+        """
+        return self._Account
+
+    @Account.setter
+    def Account(self, Account):
+        self._Account = Account
+
+    @property
+    def Limit(self):
+        r"""<p>分页</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def Offset(self):
+        r"""<p>页大小</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+
+    def _deserialize(self, params):
+        self._JobId = params.get("JobId")
+        self._Account = params.get("Account")
+        self._Limit = params.get("Limit")
+        self._Offset = params.get("Offset")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeMigrateAccountListResponse(AbstractModel):
+    r"""DescribeMigrateAccountList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>账号数量</p>
+        :type TotalCount: int
+        :param _Items: <p>账号详情</p>
+        :type Items: list of SourceAccountItem
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._Items = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>账号数量</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def Items(self):
+        r"""<p>账号详情</p>
+        :rtype: list of SourceAccountItem
+        """
+        return self._Items
+
+    @Items.setter
+    def Items(self, Items):
+        self._Items = Items
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("Items") is not None:
+            self._Items = []
+            for item in params.get("Items"):
+                obj = SourceAccountItem()
                 obj._deserialize(item)
                 self._Items.append(obj)
         self._RequestId = params.get("RequestId")
@@ -7273,6 +7690,21 @@ class DescribeMigrationDetailResponse(AbstractModel):
         :type DumperResumeCtrl: str
         :param _RateLimitOption: <p>任务的限速信息</p>
         :type RateLimitOption: :class:`tencentcloud.dts.v20211206.models.RateLimitOption`
+        :param _SrcShardCount: <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SrcShardCount: int
+        :param _BilledShardCount: <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BilledShardCount: int
+        :param _PurchaseMode: <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PurchaseMode: str
+        :param _PendingPaymentExpireTime: <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PendingPaymentExpireTime: str
+        :param _HasUnpaidOrder: <p>是否存在有效期内的未支付订单</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type HasUnpaidOrder: bool
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -7298,6 +7730,11 @@ class DescribeMigrationDetailResponse(AbstractModel):
         self._ErrorInfo = None
         self._DumperResumeCtrl = None
         self._RateLimitOption = None
+        self._SrcShardCount = None
+        self._BilledShardCount = None
+        self._PurchaseMode = None
+        self._PendingPaymentExpireTime = None
+        self._HasUnpaidOrder = None
         self._RequestId = None
 
     @property
@@ -7543,6 +7980,66 @@ class DescribeMigrationDetailResponse(AbstractModel):
         self._RateLimitOption = RateLimitOption
 
     @property
+    def SrcShardCount(self):
+        r"""<p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._SrcShardCount
+
+    @SrcShardCount.setter
+    def SrcShardCount(self, SrcShardCount):
+        self._SrcShardCount = SrcShardCount
+
+    @property
+    def BilledShardCount(self):
+        r"""<p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._BilledShardCount
+
+    @BilledShardCount.setter
+    def BilledShardCount(self, BilledShardCount):
+        self._BilledShardCount = BilledShardCount
+
+    @property
+    def PurchaseMode(self):
+        r"""<p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._PurchaseMode
+
+    @PurchaseMode.setter
+    def PurchaseMode(self, PurchaseMode):
+        self._PurchaseMode = PurchaseMode
+
+    @property
+    def PendingPaymentExpireTime(self):
+        r"""<p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._PendingPaymentExpireTime
+
+    @PendingPaymentExpireTime.setter
+    def PendingPaymentExpireTime(self, PendingPaymentExpireTime):
+        self._PendingPaymentExpireTime = PendingPaymentExpireTime
+
+    @property
+    def HasUnpaidOrder(self):
+        r"""<p>是否存在有效期内的未支付订单</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._HasUnpaidOrder
+
+    @HasUnpaidOrder.setter
+    def HasUnpaidOrder(self, HasUnpaidOrder):
+        self._HasUnpaidOrder = HasUnpaidOrder
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -7605,6 +8102,11 @@ class DescribeMigrationDetailResponse(AbstractModel):
         if params.get("RateLimitOption") is not None:
             self._RateLimitOption = RateLimitOption()
             self._RateLimitOption._deserialize(params.get("RateLimitOption"))
+        self._SrcShardCount = params.get("SrcShardCount")
+        self._BilledShardCount = params.get("BilledShardCount")
+        self._PurchaseMode = params.get("PurchaseMode")
+        self._PendingPaymentExpireTime = params.get("PendingPaymentExpireTime")
+        self._HasUnpaidOrder = params.get("HasUnpaidOrder")
         self._RequestId = params.get("RequestId")
 
 
@@ -8411,7 +8913,7 @@ class DescribeSubscribeDetailResponse(AbstractModel):
         :type InstanceId: str
         :param _InstanceStatus: <p>订阅的云数据库实例状态，只有订阅云数据库该值才有意义。可能值为：running, isolated, offline</p>
         :type InstanceStatus: str
-        :param _Status: <p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng</p>
+        :param _Status: <p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p>
         :type Status: str
         :param _SubsStatus: <p>订阅任务状态，可能值为：未启动notStarted, 校验中checking, 校验不通过checkNotPass, 校验通过checkPass, 启动中starting, 运行中running, 异常出错error</p>
         :type SubsStatus: str
@@ -8466,6 +8968,27 @@ class DescribeSubscribeDetailResponse(AbstractModel):
         :type ConsumerSubnetId: str
         :param _InstanceClass: <p>订阅实例规格</p>
         :type InstanceClass: str
+        :param _SrcShardCount: <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SrcShardCount: int
+        :param _BilledShardCount: <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BilledShardCount: int
+        :param _NextBilledShardCount: <p>下一计费周期生效的分片数，仅与当前生效值不同时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type NextBilledShardCount: int
+        :param _NextBilledShardTime: <p>下一计费周期分片数的生效时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type NextBilledShardTime: str
+        :param _PurchaseMode: <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PurchaseMode: str
+        :param _PendingPaymentExpireTime: <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PendingPaymentExpireTime: str
+        :param _HasUnpaidOrder: <p>是否存在有效期内的未支付订单</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type HasUnpaidOrder: bool
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -8501,6 +9024,13 @@ class DescribeSubscribeDetailResponse(AbstractModel):
         self._ConsumerVpcId = None
         self._ConsumerSubnetId = None
         self._InstanceClass = None
+        self._SrcShardCount = None
+        self._BilledShardCount = None
+        self._NextBilledShardCount = None
+        self._NextBilledShardTime = None
+        self._PurchaseMode = None
+        self._PendingPaymentExpireTime = None
+        self._HasUnpaidOrder = None
         self._RequestId = None
 
     @property
@@ -8560,7 +9090,7 @@ class DescribeSubscribeDetailResponse(AbstractModel):
 
     @property
     def Status(self):
-        r"""<p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng</p>
+        r"""<p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p>
         :rtype: str
         """
         return self._Status
@@ -8857,6 +9387,90 @@ class DescribeSubscribeDetailResponse(AbstractModel):
         self._InstanceClass = InstanceClass
 
     @property
+    def SrcShardCount(self):
+        r"""<p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._SrcShardCount
+
+    @SrcShardCount.setter
+    def SrcShardCount(self, SrcShardCount):
+        self._SrcShardCount = SrcShardCount
+
+    @property
+    def BilledShardCount(self):
+        r"""<p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._BilledShardCount
+
+    @BilledShardCount.setter
+    def BilledShardCount(self, BilledShardCount):
+        self._BilledShardCount = BilledShardCount
+
+    @property
+    def NextBilledShardCount(self):
+        r"""<p>下一计费周期生效的分片数，仅与当前生效值不同时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._NextBilledShardCount
+
+    @NextBilledShardCount.setter
+    def NextBilledShardCount(self, NextBilledShardCount):
+        self._NextBilledShardCount = NextBilledShardCount
+
+    @property
+    def NextBilledShardTime(self):
+        r"""<p>下一计费周期分片数的生效时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._NextBilledShardTime
+
+    @NextBilledShardTime.setter
+    def NextBilledShardTime(self, NextBilledShardTime):
+        self._NextBilledShardTime = NextBilledShardTime
+
+    @property
+    def PurchaseMode(self):
+        r"""<p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._PurchaseMode
+
+    @PurchaseMode.setter
+    def PurchaseMode(self, PurchaseMode):
+        self._PurchaseMode = PurchaseMode
+
+    @property
+    def PendingPaymentExpireTime(self):
+        r"""<p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._PendingPaymentExpireTime
+
+    @PendingPaymentExpireTime.setter
+    def PendingPaymentExpireTime(self, PendingPaymentExpireTime):
+        self._PendingPaymentExpireTime = PendingPaymentExpireTime
+
+    @property
+    def HasUnpaidOrder(self):
+        r"""<p>是否存在有效期内的未支付订单</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._HasUnpaidOrder
+
+    @HasUnpaidOrder.setter
+    def HasUnpaidOrder(self, HasUnpaidOrder):
+        self._HasUnpaidOrder = HasUnpaidOrder
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -8933,6 +9547,13 @@ class DescribeSubscribeDetailResponse(AbstractModel):
         self._ConsumerVpcId = params.get("ConsumerVpcId")
         self._ConsumerSubnetId = params.get("ConsumerSubnetId")
         self._InstanceClass = params.get("InstanceClass")
+        self._SrcShardCount = params.get("SrcShardCount")
+        self._BilledShardCount = params.get("BilledShardCount")
+        self._NextBilledShardCount = params.get("NextBilledShardCount")
+        self._NextBilledShardTime = params.get("NextBilledShardTime")
+        self._PurchaseMode = params.get("PurchaseMode")
+        self._PendingPaymentExpireTime = params.get("PendingPaymentExpireTime")
+        self._HasUnpaidOrder = params.get("HasUnpaidOrder")
         self._RequestId = params.get("RequestId")
 
 
@@ -8957,7 +9578,7 @@ class DescribeSubscribeJobsRequest(AbstractModel):
         :type PayType: int
         :param _Product: <p>订阅的数据库产品，目前支持 cynosdbmysql,mariadb,mongodb,mysql,percona,tdpg,tdsqlpercona(tdsqlmysql)</p>
         :type Product: str
-        :param _Status: <p>数据订阅生命周期状态，可能的值为：正常 normal, 隔离中 isolating, 已隔离 isolated, 下线中 offlining，按量转包年包月中 post2PrePayIng</p>
+        :param _Status: <p>数据订阅生命周期状态，可能的值为：正常 normal, 隔离中 isolating, 已隔离 isolated, 下线中 offlining，按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p>
         :type Status: list of str
         :param _SubsStatus: <p>数据订阅状态，可能的值为：未启动 notStarted, 校验中 checking, 校验不通过 checkNotPass, 校验通过 checkPass, 启动中 starting, 运行中 running, 异常出错 error</p>
         :type SubsStatus: list of str
@@ -9063,7 +9684,7 @@ class DescribeSubscribeJobsRequest(AbstractModel):
 
     @property
     def Status(self):
-        r"""<p>数据订阅生命周期状态，可能的值为：正常 normal, 隔离中 isolating, 已隔离 isolated, 下线中 offlining，按量转包年包月中 post2PrePayIng</p>
+        r"""<p>数据订阅生命周期状态，可能的值为：正常 normal, 隔离中 isolating, 已隔离 isolated, 下线中 offlining，按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p>
         :rtype: list of str
         """
         return self._Status
@@ -9467,11 +10088,17 @@ class DescribeSyncCompareDiffItemsResponse(AbstractModel):
         :param _Items: <p>查询结果详情</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Items: list of DiffChunkItem
+        :param _DownloadUrl: <p>完整不一致详情下载URL，仅前端下载使用。</p>
+        :type DownloadUrl: str
+        :param _FullCount: <p>完整不一致行数</p>
+        :type FullCount: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
         self._TotalCount = None
         self._Items = None
+        self._DownloadUrl = None
+        self._FullCount = None
         self._RequestId = None
 
     @property
@@ -9498,6 +10125,28 @@ class DescribeSyncCompareDiffItemsResponse(AbstractModel):
         self._Items = Items
 
     @property
+    def DownloadUrl(self):
+        r"""<p>完整不一致详情下载URL，仅前端下载使用。</p>
+        :rtype: str
+        """
+        return self._DownloadUrl
+
+    @DownloadUrl.setter
+    def DownloadUrl(self, DownloadUrl):
+        self._DownloadUrl = DownloadUrl
+
+    @property
+    def FullCount(self):
+        r"""<p>完整不一致行数</p>
+        :rtype: int
+        """
+        return self._FullCount
+
+    @FullCount.setter
+    def FullCount(self, FullCount):
+        self._FullCount = FullCount
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -9517,6 +10166,8 @@ class DescribeSyncCompareDiffItemsResponse(AbstractModel):
                 obj = DiffChunkItem()
                 obj._deserialize(item)
                 self._Items.append(obj)
+        self._DownloadUrl = params.get("DownloadUrl")
+        self._FullCount = params.get("FullCount")
         self._RequestId = params.get("RequestId")
 
 
@@ -12009,7 +12660,7 @@ class Endpoint(AbstractModel):
         :type Region: str
         :param _Role: <p>节点类型，proxy表示节点类型为主机，set表示节点类型为节点。proxy类型必须填在数组第一项。tdsqlmysql类型的源/目标配置必填</p>
         :type Role: str
-        :param _DbKernel: <p>数据库内核类型，tdsql中用于区分不同内核：percona,mariadb,mysql。注意TDSQL-C MySQL、TDSQL PostgreSQL无需填写此项值。</p>
+        :param _DbKernel: <p>数据库内核类型，tdsql中用于区分不同内核：percona,mariadb,mysql。注意TDSQL-C MySQL、TDSQL PostgreSQL无需填写此项值。<br>特别强调，通过API调用创建配置任务时，对于tdsql需要根据所选的内核版本选择对应的内核类型，mariadb、percona、mysql，对应mariadb10.1，percona 5.7，mysql 8.0</p>
         :type DbKernel: str
         :param _InstanceId: <p>数据库实例ID，格式如：cdb-powiqx8q</p>
         :type InstanceId: str
@@ -12121,7 +12772,7 @@ class Endpoint(AbstractModel):
 
     @property
     def DbKernel(self):
-        r"""<p>数据库内核类型，tdsql中用于区分不同内核：percona,mariadb,mysql。注意TDSQL-C MySQL、TDSQL PostgreSQL无需填写此项值。</p>
+        r"""<p>数据库内核类型，tdsql中用于区分不同内核：percona,mariadb,mysql。注意TDSQL-C MySQL、TDSQL PostgreSQL无需填写此项值。<br>特别强调，通过API调用创建配置任务时，对于tdsql需要根据所选的内核版本选择对应的内核类型，mariadb、percona、mysql，对应mariadb10.1，percona 5.7，mysql 8.0</p>
         :rtype: str
         """
         return self._DbKernel
@@ -13449,6 +14100,21 @@ class JobItem(AbstractModel):
         :type AutoRetryTimeRangeMinutes: int
         :param _DumperResumeCtrl: <p>全量导出可重入标识：enum::&quot;yes&quot;/&quot;no&quot;。yes表示当前任务可重入、no表示当前任务处于全量导出且不可重入阶段；如果在该值为no时重启任务导出流程不支持断点续传</p>
         :type DumperResumeCtrl: str
+        :param _SrcShardCount: <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SrcShardCount: int
+        :param _BilledShardCount: <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BilledShardCount: int
+        :param _PurchaseMode: <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PurchaseMode: str
+        :param _PendingPaymentExpireTime: <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PendingPaymentExpireTime: str
+        :param _HasUnpaidOrder: <p>是否存在有效期内的未支付订单</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type HasUnpaidOrder: bool
         """
         self._JobId = None
         self._JobName = None
@@ -13469,6 +14135,11 @@ class JobItem(AbstractModel):
         self._Tags = None
         self._AutoRetryTimeRangeMinutes = None
         self._DumperResumeCtrl = None
+        self._SrcShardCount = None
+        self._BilledShardCount = None
+        self._PurchaseMode = None
+        self._PendingPaymentExpireTime = None
+        self._HasUnpaidOrder = None
 
     @property
     def JobId(self):
@@ -13679,6 +14350,66 @@ class JobItem(AbstractModel):
     def DumperResumeCtrl(self, DumperResumeCtrl):
         self._DumperResumeCtrl = DumperResumeCtrl
 
+    @property
+    def SrcShardCount(self):
+        r"""<p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._SrcShardCount
+
+    @SrcShardCount.setter
+    def SrcShardCount(self, SrcShardCount):
+        self._SrcShardCount = SrcShardCount
+
+    @property
+    def BilledShardCount(self):
+        r"""<p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._BilledShardCount
+
+    @BilledShardCount.setter
+    def BilledShardCount(self, BilledShardCount):
+        self._BilledShardCount = BilledShardCount
+
+    @property
+    def PurchaseMode(self):
+        r"""<p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._PurchaseMode
+
+    @PurchaseMode.setter
+    def PurchaseMode(self, PurchaseMode):
+        self._PurchaseMode = PurchaseMode
+
+    @property
+    def PendingPaymentExpireTime(self):
+        r"""<p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._PendingPaymentExpireTime
+
+    @PendingPaymentExpireTime.setter
+    def PendingPaymentExpireTime(self, PendingPaymentExpireTime):
+        self._PendingPaymentExpireTime = PendingPaymentExpireTime
+
+    @property
+    def HasUnpaidOrder(self):
+        r"""<p>是否存在有效期内的未支付订单</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._HasUnpaidOrder
+
+    @HasUnpaidOrder.setter
+    def HasUnpaidOrder(self, HasUnpaidOrder):
+        self._HasUnpaidOrder = HasUnpaidOrder
+
 
     def _deserialize(self, params):
         self._JobId = params.get("JobId")
@@ -13717,6 +14448,11 @@ class JobItem(AbstractModel):
                 self._Tags.append(obj)
         self._AutoRetryTimeRangeMinutes = params.get("AutoRetryTimeRangeMinutes")
         self._DumperResumeCtrl = params.get("DumperResumeCtrl")
+        self._SrcShardCount = params.get("SrcShardCount")
+        self._BilledShardCount = params.get("BilledShardCount")
+        self._PurchaseMode = params.get("PurchaseMode")
+        self._PendingPaymentExpireTime = params.get("PendingPaymentExpireTime")
+        self._HasUnpaidOrder = params.get("HasUnpaidOrder")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -14190,6 +14926,8 @@ class MigrateOption(AbstractModel):
         :type RateLimit: :class:`tencentcloud.dts.v20211206.models.RateLimit`
         :param _SkipDdlOnError: <p>跳过报错的DDL策略</p>
         :type SkipDdlOnError: :class:`tencentcloud.dts.v20211206.models.SkipDdlOnError`
+        :param _AccountList: <p>账号列表</p>
+        :type AccountList: list of AccountOption
         """
         self._DatabaseTable = None
         self._MigrateType = None
@@ -14201,6 +14939,7 @@ class MigrateOption(AbstractModel):
         self._MigrateWay = None
         self._RateLimit = None
         self._SkipDdlOnError = None
+        self._AccountList = None
 
     @property
     def DatabaseTable(self):
@@ -14313,6 +15052,17 @@ class MigrateOption(AbstractModel):
     def SkipDdlOnError(self, SkipDdlOnError):
         self._SkipDdlOnError = SkipDdlOnError
 
+    @property
+    def AccountList(self):
+        r"""<p>账号列表</p>
+        :rtype: list of AccountOption
+        """
+        return self._AccountList
+
+    @AccountList.setter
+    def AccountList(self, AccountList):
+        self._AccountList = AccountList
+
 
     def _deserialize(self, params):
         if params.get("DatabaseTable") is not None:
@@ -14338,6 +15088,12 @@ class MigrateOption(AbstractModel):
         if params.get("SkipDdlOnError") is not None:
             self._SkipDdlOnError = SkipDdlOnError()
             self._SkipDdlOnError._deserialize(params.get("SkipDdlOnError"))
+        if params.get("AccountList") is not None:
+            self._AccountList = []
+            for item in params.get("AccountList"):
+                obj = AccountOption()
+                obj._deserialize(item)
+                self._AccountList.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -17264,17 +18020,17 @@ class ProcessProgress(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Status: 步骤的状态， 包括：notStarted(未开始)、running(运行中)、success(成功)、failed(失败)等
+        :param _Status: <p>步骤的状态， 包括：notStarted(未开始)、running(运行中)、success(成功)、failed(失败)等</p>
         :type Status: str
-        :param _Percent: 进度信息
+        :param _Percent: <p>进度信息</p>
         :type Percent: int
-        :param _StepAll: 总的步骤数
+        :param _StepAll: <p>总的步骤数</p>
         :type StepAll: int
-        :param _StepNow: 当前进行的步骤
+        :param _StepNow: <p>当前进行的步骤</p>
         :type StepNow: int
-        :param _Message: 当前步骤输出提示信息
+        :param _Message: <p>当前步骤输出提示信息</p>
         :type Message: str
-        :param _Steps: 步骤信息
+        :param _Steps: <p>步骤信息</p>
         :type Steps: list of StepDetailInfo
         """
         self._Status = None
@@ -17286,7 +18042,7 @@ class ProcessProgress(AbstractModel):
 
     @property
     def Status(self):
-        r"""步骤的状态， 包括：notStarted(未开始)、running(运行中)、success(成功)、failed(失败)等
+        r"""<p>步骤的状态， 包括：notStarted(未开始)、running(运行中)、success(成功)、failed(失败)等</p>
         :rtype: str
         """
         return self._Status
@@ -17297,7 +18053,7 @@ class ProcessProgress(AbstractModel):
 
     @property
     def Percent(self):
-        r"""进度信息
+        r"""<p>进度信息</p>
         :rtype: int
         """
         return self._Percent
@@ -17308,7 +18064,7 @@ class ProcessProgress(AbstractModel):
 
     @property
     def StepAll(self):
-        r"""总的步骤数
+        r"""<p>总的步骤数</p>
         :rtype: int
         """
         return self._StepAll
@@ -17319,7 +18075,7 @@ class ProcessProgress(AbstractModel):
 
     @property
     def StepNow(self):
-        r"""当前进行的步骤
+        r"""<p>当前进行的步骤</p>
         :rtype: int
         """
         return self._StepNow
@@ -17330,7 +18086,7 @@ class ProcessProgress(AbstractModel):
 
     @property
     def Message(self):
-        r"""当前步骤输出提示信息
+        r"""<p>当前步骤输出提示信息</p>
         :rtype: str
         """
         return self._Message
@@ -17341,7 +18097,7 @@ class ProcessProgress(AbstractModel):
 
     @property
     def Steps(self):
-        r"""步骤信息
+        r"""<p>步骤信息</p>
         :rtype: list of StepDetailInfo
         """
         return self._Steps
@@ -19215,6 +19971,57 @@ class SkippedItem(AbstractModel):
         
 
 
+class SourceAccountItem(AbstractModel):
+    r"""账号信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Account: <p>账号</p>
+        :type Account: str
+        :param _Grants: <p>权限</p>
+        :type Grants: str
+        """
+        self._Account = None
+        self._Grants = None
+
+    @property
+    def Account(self):
+        r"""<p>账号</p>
+        :rtype: str
+        """
+        return self._Account
+
+    @Account.setter
+    def Account(self, Account):
+        self._Account = Account
+
+    @property
+    def Grants(self):
+        r"""<p>权限</p>
+        :rtype: str
+        """
+        return self._Grants
+
+    @Grants.setter
+    def Grants(self, Grants):
+        self._Grants = Grants
+
+
+    def _deserialize(self, params):
+        self._Account = params.get("Account")
+        self._Grants = params.get("Grants")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class StartCompareRequest(AbstractModel):
     r"""StartCompare请求参数结构体
 
@@ -20630,17 +21437,37 @@ class SubscribeCheckStepTip(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Message: 错误或告警的详细信息
+        :param _Code: <p>错误码</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Code: str
+        :param _Message: <p>错误或告警的详细信息</p>
         :type Message: str
-        :param _HelpDoc: 帮助文档
+        :param _Solution: <p>解决方式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Solution: str
+        :param _HelpDoc: <p>帮助文档</p>
         :type HelpDoc: str
         """
+        self._Code = None
         self._Message = None
+        self._Solution = None
         self._HelpDoc = None
 
     @property
+    def Code(self):
+        r"""<p>错误码</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Code
+
+    @Code.setter
+    def Code(self, Code):
+        self._Code = Code
+
+    @property
     def Message(self):
-        r"""错误或告警的详细信息
+        r"""<p>错误或告警的详细信息</p>
         :rtype: str
         """
         return self._Message
@@ -20650,8 +21477,20 @@ class SubscribeCheckStepTip(AbstractModel):
         self._Message = Message
 
     @property
+    def Solution(self):
+        r"""<p>解决方式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Solution
+
+    @Solution.setter
+    def Solution(self, Solution):
+        self._Solution = Solution
+
+    @property
     def HelpDoc(self):
-        r"""帮助文档
+        r"""<p>帮助文档</p>
         :rtype: str
         """
         return self._HelpDoc
@@ -20662,7 +21501,9 @@ class SubscribeCheckStepTip(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._Code = params.get("Code")
         self._Message = params.get("Message")
+        self._Solution = params.get("Solution")
         self._HelpDoc = params.get("HelpDoc")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
@@ -20693,7 +21534,7 @@ class SubscribeInfo(AbstractModel):
         :type InstanceId: str
         :param _InstanceStatus: <p>云数据库状态：running 运行中，isolated 已隔离，offline 已下线。如果不是云上，此值为空</p>
         :type InstanceStatus: str
-        :param _Status: <p>数据订阅生命周期状态，可能的值为：正常 normal, 隔离中 isolating, 已隔离 isolated, 下线中 offlining, 按量转包年包月中 post2PrePayIng</p>
+        :param _Status: <p>数据订阅生命周期状态，可能的值为：正常 normal, 隔离中 isolating, 已隔离 isolated, 下线中 offlining, 按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p>
         :type Status: str
         :param _SubsStatus: <p>数据订阅状态，可能的值为：未启动 notStarted, 校验中 checking, 校验不通过 checkNotPass, 校验通过 checkPass, 启动中 starting, 运行中 running, 异常出错 error</p>
         :type SubsStatus: str
@@ -20729,6 +21570,27 @@ class SubscribeInfo(AbstractModel):
         :type InstanceClass: str
         :param _ConsumerRoutePhase: <p>新版订阅消费端路由阶段</p>
         :type ConsumerRoutePhase: str
+        :param _SrcShardCount: <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SrcShardCount: int
+        :param _BilledShardCount: <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BilledShardCount: int
+        :param _NextBilledShardCount: <p>下一计费周期生效的分片数，仅与当前生效值不同时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type NextBilledShardCount: int
+        :param _NextBilledShardTime: <p>下一计费周期分片数的生效时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type NextBilledShardTime: str
+        :param _PurchaseMode: <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PurchaseMode: str
+        :param _PendingPaymentExpireTime: <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PendingPaymentExpireTime: str
+        :param _HasUnpaidOrder: <p>是否存在有效期内的未支付订单</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type HasUnpaidOrder: bool
         """
         self._SubscribeId = None
         self._SubscribeName = None
@@ -20753,6 +21615,13 @@ class SubscribeInfo(AbstractModel):
         self._Errors = None
         self._InstanceClass = None
         self._ConsumerRoutePhase = None
+        self._SrcShardCount = None
+        self._BilledShardCount = None
+        self._NextBilledShardCount = None
+        self._NextBilledShardTime = None
+        self._PurchaseMode = None
+        self._PendingPaymentExpireTime = None
+        self._HasUnpaidOrder = None
 
     @property
     def SubscribeId(self):
@@ -20822,7 +21691,7 @@ class SubscribeInfo(AbstractModel):
 
     @property
     def Status(self):
-        r"""<p>数据订阅生命周期状态，可能的值为：正常 normal, 隔离中 isolating, 已隔离 isolated, 下线中 offlining, 按量转包年包月中 post2PrePayIng</p>
+        r"""<p>数据订阅生命周期状态，可能的值为：正常 normal, 隔离中 isolating, 已隔离 isolated, 下线中 offlining, 按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p>
         :rtype: str
         """
         return self._Status
@@ -21009,6 +21878,90 @@ class SubscribeInfo(AbstractModel):
     def ConsumerRoutePhase(self, ConsumerRoutePhase):
         self._ConsumerRoutePhase = ConsumerRoutePhase
 
+    @property
+    def SrcShardCount(self):
+        r"""<p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._SrcShardCount
+
+    @SrcShardCount.setter
+    def SrcShardCount(self, SrcShardCount):
+        self._SrcShardCount = SrcShardCount
+
+    @property
+    def BilledShardCount(self):
+        r"""<p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._BilledShardCount
+
+    @BilledShardCount.setter
+    def BilledShardCount(self, BilledShardCount):
+        self._BilledShardCount = BilledShardCount
+
+    @property
+    def NextBilledShardCount(self):
+        r"""<p>下一计费周期生效的分片数，仅与当前生效值不同时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._NextBilledShardCount
+
+    @NextBilledShardCount.setter
+    def NextBilledShardCount(self, NextBilledShardCount):
+        self._NextBilledShardCount = NextBilledShardCount
+
+    @property
+    def NextBilledShardTime(self):
+        r"""<p>下一计费周期分片数的生效时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._NextBilledShardTime
+
+    @NextBilledShardTime.setter
+    def NextBilledShardTime(self, NextBilledShardTime):
+        self._NextBilledShardTime = NextBilledShardTime
+
+    @property
+    def PurchaseMode(self):
+        r"""<p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._PurchaseMode
+
+    @PurchaseMode.setter
+    def PurchaseMode(self, PurchaseMode):
+        self._PurchaseMode = PurchaseMode
+
+    @property
+    def PendingPaymentExpireTime(self):
+        r"""<p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._PendingPaymentExpireTime
+
+    @PendingPaymentExpireTime.setter
+    def PendingPaymentExpireTime(self, PendingPaymentExpireTime):
+        self._PendingPaymentExpireTime = PendingPaymentExpireTime
+
+    @property
+    def HasUnpaidOrder(self):
+        r"""<p>是否存在有效期内的未支付订单</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._HasUnpaidOrder
+
+    @HasUnpaidOrder.setter
+    def HasUnpaidOrder(self, HasUnpaidOrder):
+        self._HasUnpaidOrder = HasUnpaidOrder
+
 
     def _deserialize(self, params):
         self._SubscribeId = params.get("SubscribeId")
@@ -21049,6 +22002,13 @@ class SubscribeInfo(AbstractModel):
                 self._Errors.append(obj)
         self._InstanceClass = params.get("InstanceClass")
         self._ConsumerRoutePhase = params.get("ConsumerRoutePhase")
+        self._SrcShardCount = params.get("SrcShardCount")
+        self._BilledShardCount = params.get("BilledShardCount")
+        self._NextBilledShardCount = params.get("NextBilledShardCount")
+        self._NextBilledShardTime = params.get("NextBilledShardTime")
+        self._PurchaseMode = params.get("PurchaseMode")
+        self._PendingPaymentExpireTime = params.get("PendingPaymentExpireTime")
+        self._HasUnpaidOrder = params.get("HasUnpaidOrder")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -21318,6 +22278,8 @@ class SyncDetailInfo(AbstractModel):
         :type CauseOfCompareDisable: str
         :param _ErrInfo: <p>任务的错误和解决方案信息</p>
         :type ErrInfo: :class:`tencentcloud.dts.v20211206.models.ErrInfo`
+        :param _CauseOfSwapDisable: <p>不能发起调反操作的原因，仅双向同步任务的组记录在不可调反时返回</p>
+        :type CauseOfSwapDisable: str
         """
         self._StepAll = None
         self._StepNow = None
@@ -21329,6 +22291,7 @@ class SyncDetailInfo(AbstractModel):
         self._StepInfos = None
         self._CauseOfCompareDisable = None
         self._ErrInfo = None
+        self._CauseOfSwapDisable = None
 
     @property
     def StepAll(self):
@@ -21441,6 +22404,17 @@ class SyncDetailInfo(AbstractModel):
     def ErrInfo(self, ErrInfo):
         self._ErrInfo = ErrInfo
 
+    @property
+    def CauseOfSwapDisable(self):
+        r"""<p>不能发起调反操作的原因，仅双向同步任务的组记录在不可调反时返回</p>
+        :rtype: str
+        """
+        return self._CauseOfSwapDisable
+
+    @CauseOfSwapDisable.setter
+    def CauseOfSwapDisable(self, CauseOfSwapDisable):
+        self._CauseOfSwapDisable = CauseOfSwapDisable
+
 
     def _deserialize(self, params):
         self._StepAll = params.get("StepAll")
@@ -21460,6 +22434,7 @@ class SyncDetailInfo(AbstractModel):
         if params.get("ErrInfo") is not None:
             self._ErrInfo = ErrInfo()
             self._ErrInfo._deserialize(params.get("ErrInfo"))
+        self._CauseOfSwapDisable = params.get("CauseOfSwapDisable")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -21487,9 +22462,9 @@ class SyncJobInfo(AbstractModel):
         :type RunMode: str
         :param _ExpectRunTime: <p>期待运行时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式（如 <code>2026-04-23T20:21:35+08:00</code>），否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
         :type ExpectRunTime: str
-        :param _AllActions: <p>支持的所有操作</p>
+        :param _AllActions: <p>支持的所有操作，待支付任务可返回PayEvent（去支付）</p>
         :type AllActions: list of str
-        :param _Actions: <p>当前状态能进行的操作</p>
+        :param _Actions: <p>当前状态能进行的操作，待支付任务可返回PayEvent（去支付）</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Actions: list of str
         :param _Options: <p>同步选项</p>
@@ -21528,7 +22503,7 @@ class SyncJobInfo(AbstractModel):
         :type CreateTime: str
         :param _StartTime: <p>开始时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式（如 <code>2026-04-23T20:21:35+08:00</code>），否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
         :type StartTime: str
-        :param _Status: <p>任务状态，UnInitialized(未初始化)、Initialized(已初始化)、Checking(校验中)、CheckPass(校验通过)、CheckNotPass(校验不通过)、ReadyRunning(准备运行)、Running(运行中)、Pausing(暂停中)、Paused(已暂停)、Stopping(停止中)、Stopped(已结束)、ResumableErr(任务错误)、Resuming(恢复中)、Failed(失败)、Released(已释放)、Resetting(重置中)、Unknown(未知)</p>
+        :param _Status: <p>任务状态，UnInitialized(未初始化)、Initialized(已初始化)、Checking(校验中)、CheckPass(校验通过)、CheckNotPass(校验不通过)、ReadyRunning(准备运行)、Running(运行中)、Pausing(暂停中)、Paused(已暂停)、Stopping(停止中)、Stopped(已结束)、ResumableErr(任务错误)、Resuming(恢复中)、Failed(失败)、Released(已释放)、Resetting(重置中)、SwappingDirection(调反中)、Unknown(未知)</p>
         :type Status: str
         :param _EndTime: <p>结束时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式（如 <code>2026-04-23T20:21:35+08:00</code>），否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
         :type EndTime: str
@@ -21536,7 +22511,7 @@ class SyncJobInfo(AbstractModel):
         :type Tags: list of TagItem
         :param _Detail: <p>同步任务运行步骤信息</p>
         :type Detail: :class:`tencentcloud.dts.v20211206.models.SyncDetailInfo`
-        :param _TradeStatus: <p>用于计费的状态，可能取值有：Normal(正常状态)、Resizing(变配中)、Renewing(续费中)、Isolating(隔离中)、Isolated(已隔离)、Offlining(下线中)、Offlined(已下线)、NotBilled(未计费)、Recovering(解隔离)、PostPay2Prepaying(按量计费转包年包月中)、PrePay2Postpaying(包年包月转按量计费中)</p>
+        :param _TradeStatus: <p>用于计费的状态，可能取值有：Normal(正常状态)、Resizing(变配中)、Renewing(续费中)、Isolating(隔离中)、Isolated(已隔离)、Offlining(下线中)、Offlined(已下线)、NotBilled(未计费)、Recovering(解隔离)、PostPay2Prepaying(按量计费转包年包月中)、PrePay2Postpaying(包年包月转按量计费中)、PendingPayment(待支付)</p>
         :type TradeStatus: str
         :param _InstanceClass: <p>同步链路规格，如micro,small,medium,large</p>
         :type InstanceClass: str
@@ -21550,6 +22525,35 @@ class SyncJobInfo(AbstractModel):
         :type AutoRetryTimeRangeMinutes: int
         :param _DumperResumeCtrl: <p>全量导出可重入标识：enum::&quot;yes&quot;/&quot;no&quot;。yes表示当前任务可重入、no表示当前任务处于全量导出且不可重入阶段；如果在该值为no时重启任务导出流程不支持断点续传</p>
         :type DumperResumeCtrl: str
+        :param _SyncTopology: <p>同步拓扑。单向同步任务不返回该字段。</p><p>枚举值：</p><ul><li>oneWay： 单向同步</li><li>twoWay： 双向同步</li></ul>
+        :type SyncTopology: str
+        :param _GroupId: <p>任务组id，组内正向、反向链路共用同一个值。单向同步任务不返回该字段</p>
+        :type GroupId: str
+        :param _GroupMembers: <p>任务组内各链路的信息，仅双向同步任务的组记录返回该字段</p>
+        :type GroupMembers: list of SyncJobInfo
+        :param _GroupMemberType: <p>链路在任务组内的角色，仅GroupMembers内的成员记录返回该字段。</p><p>枚举值：</p><ul><li>forward： 正向链路</li><li>reverse： 反向链路</li></ul>
+        :type GroupMemberType: str
+        :param _SrcShardCount: <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SrcShardCount: int
+        :param _BilledShardCount: <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BilledShardCount: int
+        :param _NextBilledShardCount: <p>下一计费周期生效的分片数，仅与当前生效值不同时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type NextBilledShardCount: int
+        :param _NextBilledShardTime: <p>下一计费周期分片数的生效时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type NextBilledShardTime: str
+        :param _PurchaseMode: <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PurchaseMode: str
+        :param _PendingPaymentExpireTime: <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PendingPaymentExpireTime: str
+        :param _HasUnpaidOrder: <p>是否存在有效期内的未支付订单</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type HasUnpaidOrder: bool
         """
         self._JobId = None
         self._JobName = None
@@ -21587,6 +22591,17 @@ class SyncJobInfo(AbstractModel):
         self._OptObjStatus = None
         self._AutoRetryTimeRangeMinutes = None
         self._DumperResumeCtrl = None
+        self._SyncTopology = None
+        self._GroupId = None
+        self._GroupMembers = None
+        self._GroupMemberType = None
+        self._SrcShardCount = None
+        self._BilledShardCount = None
+        self._NextBilledShardCount = None
+        self._NextBilledShardTime = None
+        self._PurchaseMode = None
+        self._PendingPaymentExpireTime = None
+        self._HasUnpaidOrder = None
 
     @property
     def JobId(self):
@@ -21645,7 +22660,7 @@ class SyncJobInfo(AbstractModel):
 
     @property
     def AllActions(self):
-        r"""<p>支持的所有操作</p>
+        r"""<p>支持的所有操作，待支付任务可返回PayEvent（去支付）</p>
         :rtype: list of str
         """
         return self._AllActions
@@ -21656,7 +22671,7 @@ class SyncJobInfo(AbstractModel):
 
     @property
     def Actions(self):
-        r"""<p>当前状态能进行的操作</p>
+        r"""<p>当前状态能进行的操作，待支付任务可返回PayEvent（去支付）</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of str
         """
@@ -21866,7 +22881,7 @@ class SyncJobInfo(AbstractModel):
 
     @property
     def Status(self):
-        r"""<p>任务状态，UnInitialized(未初始化)、Initialized(已初始化)、Checking(校验中)、CheckPass(校验通过)、CheckNotPass(校验不通过)、ReadyRunning(准备运行)、Running(运行中)、Pausing(暂停中)、Paused(已暂停)、Stopping(停止中)、Stopped(已结束)、ResumableErr(任务错误)、Resuming(恢复中)、Failed(失败)、Released(已释放)、Resetting(重置中)、Unknown(未知)</p>
+        r"""<p>任务状态，UnInitialized(未初始化)、Initialized(已初始化)、Checking(校验中)、CheckPass(校验通过)、CheckNotPass(校验不通过)、ReadyRunning(准备运行)、Running(运行中)、Pausing(暂停中)、Paused(已暂停)、Stopping(停止中)、Stopped(已结束)、ResumableErr(任务错误)、Resuming(恢复中)、Failed(失败)、Released(已释放)、Resetting(重置中)、SwappingDirection(调反中)、Unknown(未知)</p>
         :rtype: str
         """
         return self._Status
@@ -21910,7 +22925,7 @@ class SyncJobInfo(AbstractModel):
 
     @property
     def TradeStatus(self):
-        r"""<p>用于计费的状态，可能取值有：Normal(正常状态)、Resizing(变配中)、Renewing(续费中)、Isolating(隔离中)、Isolated(已隔离)、Offlining(下线中)、Offlined(已下线)、NotBilled(未计费)、Recovering(解隔离)、PostPay2Prepaying(按量计费转包年包月中)、PrePay2Postpaying(包年包月转按量计费中)</p>
+        r"""<p>用于计费的状态，可能取值有：Normal(正常状态)、Resizing(变配中)、Renewing(续费中)、Isolating(隔离中)、Isolated(已隔离)、Offlining(下线中)、Offlined(已下线)、NotBilled(未计费)、Recovering(解隔离)、PostPay2Prepaying(按量计费转包年包月中)、PrePay2Postpaying(包年包月转按量计费中)、PendingPayment(待支付)</p>
         :rtype: str
         """
         return self._TradeStatus
@@ -21985,6 +23000,134 @@ class SyncJobInfo(AbstractModel):
     def DumperResumeCtrl(self, DumperResumeCtrl):
         self._DumperResumeCtrl = DumperResumeCtrl
 
+    @property
+    def SyncTopology(self):
+        r"""<p>同步拓扑。单向同步任务不返回该字段。</p><p>枚举值：</p><ul><li>oneWay： 单向同步</li><li>twoWay： 双向同步</li></ul>
+        :rtype: str
+        """
+        return self._SyncTopology
+
+    @SyncTopology.setter
+    def SyncTopology(self, SyncTopology):
+        self._SyncTopology = SyncTopology
+
+    @property
+    def GroupId(self):
+        r"""<p>任务组id，组内正向、反向链路共用同一个值。单向同步任务不返回该字段</p>
+        :rtype: str
+        """
+        return self._GroupId
+
+    @GroupId.setter
+    def GroupId(self, GroupId):
+        self._GroupId = GroupId
+
+    @property
+    def GroupMembers(self):
+        r"""<p>任务组内各链路的信息，仅双向同步任务的组记录返回该字段</p>
+        :rtype: list of SyncJobInfo
+        """
+        return self._GroupMembers
+
+    @GroupMembers.setter
+    def GroupMembers(self, GroupMembers):
+        self._GroupMembers = GroupMembers
+
+    @property
+    def GroupMemberType(self):
+        r"""<p>链路在任务组内的角色，仅GroupMembers内的成员记录返回该字段。</p><p>枚举值：</p><ul><li>forward： 正向链路</li><li>reverse： 反向链路</li></ul>
+        :rtype: str
+        """
+        return self._GroupMemberType
+
+    @GroupMemberType.setter
+    def GroupMemberType(self, GroupMemberType):
+        self._GroupMemberType = GroupMemberType
+
+    @property
+    def SrcShardCount(self):
+        r"""<p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._SrcShardCount
+
+    @SrcShardCount.setter
+    def SrcShardCount(self, SrcShardCount):
+        self._SrcShardCount = SrcShardCount
+
+    @property
+    def BilledShardCount(self):
+        r"""<p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._BilledShardCount
+
+    @BilledShardCount.setter
+    def BilledShardCount(self, BilledShardCount):
+        self._BilledShardCount = BilledShardCount
+
+    @property
+    def NextBilledShardCount(self):
+        r"""<p>下一计费周期生效的分片数，仅与当前生效值不同时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._NextBilledShardCount
+
+    @NextBilledShardCount.setter
+    def NextBilledShardCount(self, NextBilledShardCount):
+        self._NextBilledShardCount = NextBilledShardCount
+
+    @property
+    def NextBilledShardTime(self):
+        r"""<p>下一计费周期分片数的生效时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._NextBilledShardTime
+
+    @NextBilledShardTime.setter
+    def NextBilledShardTime(self, NextBilledShardTime):
+        self._NextBilledShardTime = NextBilledShardTime
+
+    @property
+    def PurchaseMode(self):
+        r"""<p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._PurchaseMode
+
+    @PurchaseMode.setter
+    def PurchaseMode(self, PurchaseMode):
+        self._PurchaseMode = PurchaseMode
+
+    @property
+    def PendingPaymentExpireTime(self):
+        r"""<p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._PendingPaymentExpireTime
+
+    @PendingPaymentExpireTime.setter
+    def PendingPaymentExpireTime(self, PendingPaymentExpireTime):
+        self._PendingPaymentExpireTime = PendingPaymentExpireTime
+
+    @property
+    def HasUnpaidOrder(self):
+        r"""<p>是否存在有效期内的未支付订单</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._HasUnpaidOrder
+
+    @HasUnpaidOrder.setter
+    def HasUnpaidOrder(self, HasUnpaidOrder):
+        self._HasUnpaidOrder = HasUnpaidOrder
+
 
     def _deserialize(self, params):
         self._JobId = params.get("JobId")
@@ -22042,6 +23185,22 @@ class SyncJobInfo(AbstractModel):
         self._OptObjStatus = params.get("OptObjStatus")
         self._AutoRetryTimeRangeMinutes = params.get("AutoRetryTimeRangeMinutes")
         self._DumperResumeCtrl = params.get("DumperResumeCtrl")
+        self._SyncTopology = params.get("SyncTopology")
+        self._GroupId = params.get("GroupId")
+        if params.get("GroupMembers") is not None:
+            self._GroupMembers = []
+            for item in params.get("GroupMembers"):
+                obj = SyncJobInfo()
+                obj._deserialize(item)
+                self._GroupMembers.append(obj)
+        self._GroupMemberType = params.get("GroupMemberType")
+        self._SrcShardCount = params.get("SrcShardCount")
+        self._BilledShardCount = params.get("BilledShardCount")
+        self._NextBilledShardCount = params.get("NextBilledShardCount")
+        self._NextBilledShardTime = params.get("NextBilledShardTime")
+        self._PurchaseMode = params.get("PurchaseMode")
+        self._PendingPaymentExpireTime = params.get("PendingPaymentExpireTime")
+        self._HasUnpaidOrder = params.get("HasUnpaidOrder")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -22560,7 +23719,7 @@ class TradeInfo(AbstractModel):
         :type LastDealName: str
         :param _InstanceClass: <p>实例规格，包括：micro、small、medium、large、xlarge、2xlarge等</p>
         :type InstanceClass: str
-        :param _TradeStatus: <p>计费任务状态， normal(计费或待计费)、resizing(变配中)、reversing(冲正中，比较短暂的状态)、isolating(隔离中，比较短暂的状态)、isolated(已隔离)、offlining(下线中)、offlined(已下线)、notBilled(未计费)</p>
+        :param _TradeStatus: <p>计费任务状态， normal(计费或待计费)、resizing(变配中)、reversing(冲正中，比较短暂的状态)、isolating(隔离中，比较短暂的状态)、isolated(已隔离)、offlining(下线中)、offlined(已下线)、notBilled(未计费)、pendingPayment(待支付)</p>
         :type TradeStatus: str
         :param _ExpireTime: <p>到期时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式（如 <code>2026-04-23T20:21:35+08:00</code>），否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
         :type ExpireTime: str
@@ -22624,7 +23783,7 @@ class TradeInfo(AbstractModel):
 
     @property
     def TradeStatus(self):
-        r"""<p>计费任务状态， normal(计费或待计费)、resizing(变配中)、reversing(冲正中，比较短暂的状态)、isolating(隔离中，比较短暂的状态)、isolated(已隔离)、offlining(下线中)、offlined(已下线)、notBilled(未计费)</p>
+        r"""<p>计费任务状态， normal(计费或待计费)、resizing(变配中)、reversing(冲正中，比较短暂的状态)、isolating(隔离中，比较短暂的状态)、isolated(已隔离)、offlining(下线中)、offlined(已下线)、notBilled(未计费)、pendingPayment(待支付)</p>
         :rtype: str
         """
         return self._TradeStatus

@@ -338,6 +338,9 @@ INVALIDPARAMETER_SWAPDISKNOTSUPPORT = 'InvalidParameter.SwapDiskNotSupport'
 # 参数不包含系统盘快照。
 INVALIDPARAMETER_SYSTEMSNAPSHOTNOTFOUND = 'InvalidParameter.SystemSnapshotNotFound'
 
+# 未查询到任务信息。
+INVALIDPARAMETER_TASKIDNOTFOUND = 'InvalidParameter.TaskIdNotFound'
+
 # 参数长度超过限制。
 INVALIDPARAMETER_VALUETOOLARGE = 'InvalidParameter.ValueTooLarge'
 

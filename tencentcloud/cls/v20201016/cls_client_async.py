@@ -250,6 +250,24 @@ class ClsClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CreateApiKey(
+            self,
+            request: models.CreateApiKeyRequest,
+            opts: Dict = None,
+    ) -> models.CreateApiKeyResponse:
+        """
+        本接口用于创建API Key
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateApiKey"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateApiKeyResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreateCLSDeliverTask(
             self,
             request: models.CreateCLSDeliverTaskRequest,
@@ -1007,6 +1025,24 @@ class ClsClient(AbstractClient):
         kwargs["action"] = "DeleteAlarmShield"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DeleteAlarmShieldResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteApiKey(
+            self,
+            request: models.DeleteApiKeyRequest,
+            opts: Dict = None,
+    ) -> models.DeleteApiKeyResponse:
+        """
+        本接口用于删除API Key
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteApiKey"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteApiKeyResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -1817,6 +1853,42 @@ class ClsClient(AbstractClient):
         kwargs["action"] = "DescribeAlertRecordHistory"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeAlertRecordHistoryResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeApiKey(
+            self,
+            request: models.DescribeApiKeyRequest,
+            opts: Dict = None,
+    ) -> models.DescribeApiKeyResponse:
+        """
+        本接口用于查询API Key信息
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeApiKey"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeApiKeyResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeApiKeys(
+            self,
+            request: models.DescribeApiKeysRequest,
+            opts: Dict = None,
+    ) -> models.DescribeApiKeysResponse:
+        """
+        本接口用于查询API Key信息列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeApiKeys"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeApiKeysResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -3207,6 +3279,24 @@ class ClsClient(AbstractClient):
         kwargs["action"] = "ModifyAlarmShield"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyAlarmShieldResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyApiKeyStatus(
+            self,
+            request: models.ModifyApiKeyStatusRequest,
+            opts: Dict = None,
+    ) -> models.ModifyApiKeyStatusResponse:
+        """
+        本接口用于修改API Key状态
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyApiKeyStatus"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyApiKeyStatusResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

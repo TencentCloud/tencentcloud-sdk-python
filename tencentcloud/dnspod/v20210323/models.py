@@ -1839,9 +1839,9 @@ class CreateDomainBatchRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DomainList: 域名数组
+        :param _DomainList: <p>域名数组</p>
         :type DomainList: list of str
-        :param _RecordValue: 每个域名添加 @ 和 www 的 A 记录值，记录值为IP，如果不传此参数或者传空，将只添加域名，不添加记录。
+        :param _RecordValue: <p>每个域名添加 @ 和 www 的 A 记录值，记录值为IP，如果不传此参数或者传空，将只添加域名，不添加记录。</p>
         :type RecordValue: str
         """
         self._DomainList = None
@@ -1849,7 +1849,7 @@ class CreateDomainBatchRequest(AbstractModel):
 
     @property
     def DomainList(self):
-        r"""域名数组
+        r"""<p>域名数组</p>
         :rtype: list of str
         """
         return self._DomainList
@@ -1860,7 +1860,7 @@ class CreateDomainBatchRequest(AbstractModel):
 
     @property
     def RecordValue(self):
-        r"""每个域名添加 @ 和 www 的 A 记录值，记录值为IP，如果不传此参数或者传空，将只添加域名，不添加记录。
+        r"""<p>每个域名添加 @ 和 www 的 A 记录值，记录值为IP，如果不传此参数或者传空，将只添加域名，不添加记录。</p>
         :rtype: str
         """
         return self._RecordValue
@@ -1890,9 +1890,9 @@ class CreateDomainBatchResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DetailList: 批量添加域名信息
+        :param _DetailList: <p>批量添加域名信息</p>
         :type DetailList: list of CreateDomainBatchDetail
-        :param _JobId: 批量任务的ID
+        :param _JobId: <p>批量任务的ID</p>
         :type JobId: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -1903,7 +1903,7 @@ class CreateDomainBatchResponse(AbstractModel):
 
     @property
     def DetailList(self):
-        r"""批量添加域名信息
+        r"""<p>批量添加域名信息</p>
         :rtype: list of CreateDomainBatchDetail
         """
         return self._DetailList
@@ -1914,7 +1914,7 @@ class CreateDomainBatchResponse(AbstractModel):
 
     @property
     def JobId(self):
-        r"""批量任务的ID
+        r"""<p>批量任务的ID</p>
         :rtype: int
         """
         return self._JobId
@@ -2975,9 +2975,9 @@ class CreateRecordBatchRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DomainIdList: 域名ID，多个域名ID用英文逗号进行分割。可以通过接口DescribeDomainList查到所有的Domain以及DomainId
+        :param _DomainIdList: <p>域名ID，多个域名ID用英文逗号进行分割。可以通过接口DescribeDomainList查到所有的Domain以及DomainId</p>
         :type DomainIdList: list of str
-        :param _RecordList: 记录数组
+        :param _RecordList: <p>记录数组</p>
         :type RecordList: list of AddRecordBatch
         """
         self._DomainIdList = None
@@ -2985,7 +2985,7 @@ class CreateRecordBatchRequest(AbstractModel):
 
     @property
     def DomainIdList(self):
-        r"""域名ID，多个域名ID用英文逗号进行分割。可以通过接口DescribeDomainList查到所有的Domain以及DomainId
+        r"""<p>域名ID，多个域名ID用英文逗号进行分割。可以通过接口DescribeDomainList查到所有的Domain以及DomainId</p>
         :rtype: list of str
         """
         return self._DomainIdList
@@ -2996,7 +2996,7 @@ class CreateRecordBatchRequest(AbstractModel):
 
     @property
     def RecordList(self):
-        r"""记录数组
+        r"""<p>记录数组</p>
         :rtype: list of AddRecordBatch
         """
         return self._RecordList
@@ -3031,9 +3031,9 @@ class CreateRecordBatchResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DetailList: 批量添加域名信息
+        :param _DetailList: <p>批量添加域名信息</p>
         :type DetailList: list of CreateRecordBatchDetail
-        :param _JobId: 批量任务的ID
+        :param _JobId: <p>批量任务的ID</p>
         :type JobId: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -3044,7 +3044,7 @@ class CreateRecordBatchResponse(AbstractModel):
 
     @property
     def DetailList(self):
-        r"""批量添加域名信息
+        r"""<p>批量添加域名信息</p>
         :rtype: list of CreateRecordBatchDetail
         """
         return self._DetailList
@@ -3055,7 +3055,7 @@ class CreateRecordBatchResponse(AbstractModel):
 
     @property
     def JobId(self):
-        r"""批量任务的ID
+        r"""<p>批量任务的ID</p>
         :rtype: int
         """
         return self._JobId
@@ -3211,15 +3211,15 @@ class CreateRecordRequest(AbstractModel):
         :type RecordLine: str
         :param _Value: <p>记录值，如 IP : 200.200.200.200， CNAME : cname.dnspod.com.， MX : mail.dnspod.com.。</p>
         :type Value: str
-        :param _DomainId: <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p>
+        :param _DomainId: <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56173">DescribeDomain</a></p>
         :type DomainId: int
         :param _SubDomain: <p>主机记录，如 www，如果不传，默认为 @。</p>
         :type SubDomain: str
-        :param _RecordLineId: <p>线路的 ID，可以通过接口DescribeRecordLineList查看当前域名允许的线路信息，英文字符串，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p>
+        :param _RecordLineId: <p>线路的 ID，可以通过接口DescribeRecordLineList查看当前域名允许的线路信息，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p>
         :type RecordLineId: str
         :param _MX: <p>MX 优先级，当记录类型是 MX、HTTPS、SVCB 时必填，范围0-65535。</p><p>取值范围：[0, 65535]</p>
         :type MX: int
-        :param _TTL: <p>TTL，范围1-604800，不同套餐域名最小值不同。</p>
+        :param _TTL: <p>TTL，范围1-604800（单位：秒），不同套餐域名最小值不同。</p>
         :type TTL: int
         :param _Weight: <p>权重信息，0到100的整数。0 表示关闭，不传该参数，表示不设置权重信息。</p>
         :type Weight: int
@@ -3293,7 +3293,7 @@ class CreateRecordRequest(AbstractModel):
 
     @property
     def DomainId(self):
-        r"""<p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p>
+        r"""<p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56173">DescribeDomain</a></p>
         :rtype: int
         """
         return self._DomainId
@@ -3315,7 +3315,7 @@ class CreateRecordRequest(AbstractModel):
 
     @property
     def RecordLineId(self):
-        r"""<p>线路的 ID，可以通过接口DescribeRecordLineList查看当前域名允许的线路信息，英文字符串，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p>
+        r"""<p>线路的 ID，可以通过接口DescribeRecordLineList查看当前域名允许的线路信息，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p>
         :rtype: str
         """
         return self._RecordLineId
@@ -3337,7 +3337,7 @@ class CreateRecordRequest(AbstractModel):
 
     @property
     def TTL(self):
-        r"""<p>TTL，范围1-604800，不同套餐域名最小值不同。</p>
+        r"""<p>TTL，范围1-604800（单位：秒），不同套餐域名最小值不同。</p>
         :rtype: int
         """
         return self._TTL
@@ -3881,25 +3881,25 @@ class CreateTXTRecordRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Domain: 域名
+        :param _Domain: <p>域名</p>
         :type Domain: str
-        :param _RecordLine: 记录线路
+        :param _RecordLine: <p>记录线路</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56167">DescribeRecordLineList</a></p>
         :type RecordLine: str
-        :param _Value: 记录值，如 IP : 200.200.200.200， CNAME : cname.dnspod.com.， MX : mail.dnspod.com.。
+        :param _Value: <p>记录值，如 TXT：v=spf1 a mx ~all，IP : 200.200.200.200， CNAME : cname.dnspod.com.， MX : mail.dnspod.com.。</p>
         :type Value: str
-        :param _DomainId: 域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。
+        :param _DomainId: <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56172">DescribeDomainList</a></p>
         :type DomainId: int
-        :param _SubDomain: 主机记录，如 www，如果不传，默认为 @。
+        :param _SubDomain: <p>主机记录，如 www，如果不传，默认为 @。</p>
         :type SubDomain: str
-        :param _RecordLineId: 线路的 ID，英文字符串，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。
+        :param _RecordLineId: <p>线路的 ID，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56167">DescribeRecordLineList</a></p>
         :type RecordLineId: str
-        :param _TTL: TTL，范围1-604800，不同套餐域名最小值不同。
+        :param _TTL: <p>TTL，范围1-604800（单位：秒），不同套餐域名最小值不同。</p>
         :type TTL: int
-        :param _Status: 记录初始状态，取值范围为 ENABLE 和 DISABLE 。默认为 ENABLE ，如果传入 DISABLE，解析不会生效，也不会验证负载均衡的限制。
+        :param _Status: <p>记录初始状态，取值范围为 ENABLE 和 DISABLE 。默认为 ENABLE ，如果传入 DISABLE，解析不会生效，也不会验证负载均衡的限制。</p>
         :type Status: str
-        :param _Remark: 备注
+        :param _Remark: <p>备注</p>
         :type Remark: str
-        :param _GroupId: 记录分组 Id。
+        :param _GroupId: <p>记录分组 Id。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/83225">DescribeRecordGroupList</a></p>
         :type GroupId: int
         """
         self._Domain = None
@@ -3915,7 +3915,7 @@ class CreateTXTRecordRequest(AbstractModel):
 
     @property
     def Domain(self):
-        r"""域名
+        r"""<p>域名</p>
         :rtype: str
         """
         return self._Domain
@@ -3926,7 +3926,7 @@ class CreateTXTRecordRequest(AbstractModel):
 
     @property
     def RecordLine(self):
-        r"""记录线路
+        r"""<p>记录线路</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56167">DescribeRecordLineList</a></p>
         :rtype: str
         """
         return self._RecordLine
@@ -3937,7 +3937,7 @@ class CreateTXTRecordRequest(AbstractModel):
 
     @property
     def Value(self):
-        r"""记录值，如 IP : 200.200.200.200， CNAME : cname.dnspod.com.， MX : mail.dnspod.com.。
+        r"""<p>记录值，如 TXT：v=spf1 a mx ~all，IP : 200.200.200.200， CNAME : cname.dnspod.com.， MX : mail.dnspod.com.。</p>
         :rtype: str
         """
         return self._Value
@@ -3948,7 +3948,7 @@ class CreateTXTRecordRequest(AbstractModel):
 
     @property
     def DomainId(self):
-        r"""域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。
+        r"""<p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56172">DescribeDomainList</a></p>
         :rtype: int
         """
         return self._DomainId
@@ -3959,7 +3959,7 @@ class CreateTXTRecordRequest(AbstractModel):
 
     @property
     def SubDomain(self):
-        r"""主机记录，如 www，如果不传，默认为 @。
+        r"""<p>主机记录，如 www，如果不传，默认为 @。</p>
         :rtype: str
         """
         return self._SubDomain
@@ -3970,7 +3970,7 @@ class CreateTXTRecordRequest(AbstractModel):
 
     @property
     def RecordLineId(self):
-        r"""线路的 ID，英文字符串，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。
+        r"""<p>线路的 ID，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56167">DescribeRecordLineList</a></p>
         :rtype: str
         """
         return self._RecordLineId
@@ -3981,7 +3981,7 @@ class CreateTXTRecordRequest(AbstractModel):
 
     @property
     def TTL(self):
-        r"""TTL，范围1-604800，不同套餐域名最小值不同。
+        r"""<p>TTL，范围1-604800（单位：秒），不同套餐域名最小值不同。</p>
         :rtype: int
         """
         return self._TTL
@@ -3992,7 +3992,7 @@ class CreateTXTRecordRequest(AbstractModel):
 
     @property
     def Status(self):
-        r"""记录初始状态，取值范围为 ENABLE 和 DISABLE 。默认为 ENABLE ，如果传入 DISABLE，解析不会生效，也不会验证负载均衡的限制。
+        r"""<p>记录初始状态，取值范围为 ENABLE 和 DISABLE 。默认为 ENABLE ，如果传入 DISABLE，解析不会生效，也不会验证负载均衡的限制。</p>
         :rtype: str
         """
         return self._Status
@@ -4003,7 +4003,7 @@ class CreateTXTRecordRequest(AbstractModel):
 
     @property
     def Remark(self):
-        r"""备注
+        r"""<p>备注</p>
         :rtype: str
         """
         return self._Remark
@@ -4014,7 +4014,7 @@ class CreateTXTRecordRequest(AbstractModel):
 
     @property
     def GroupId(self):
-        r"""记录分组 Id。
+        r"""<p>记录分组 Id。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/83225">DescribeRecordGroupList</a></p>
         :rtype: int
         """
         return self._GroupId
@@ -4052,7 +4052,7 @@ class CreateTXTRecordResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _RecordId: 记录ID
+        :param _RecordId: <p>记录ID</p>
         :type RecordId: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -4062,7 +4062,7 @@ class CreateTXTRecordResponse(AbstractModel):
 
     @property
     def RecordId(self):
-        r"""记录ID
+        r"""<p>记录ID</p>
         :rtype: int
         """
         return self._RecordId
@@ -5821,7 +5821,7 @@ class DescribeDomainAnalyticsRequest(AbstractModel):
         :type StartDate: str
         :param _EndDate: <p>查询的结束时间，格式：YYYY-MM-DD</p>
         :type EndDate: str
-        :param _DnsFormat: <p>DATE:按天维度统计 HOUR:按小时维度统计</p>
+        :param _DnsFormat: <p>解析量数据格式</p><p>枚举值：</p><ul><li>DATE： 按天维度统计</li><li>HOUR： 按小时维度统计</li></ul><p>新增规范参数，同时传递DNSFormat和DnsFormat参数时，后端优先使用DNSFormat参数</p>
         :type DnsFormat: str
         :param _DomainId: <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p>
         :type DomainId: int
@@ -5872,7 +5872,7 @@ class DescribeDomainAnalyticsRequest(AbstractModel):
     def DnsFormat(self):
         warnings.warn("parameter `DnsFormat` is deprecated", DeprecationWarning) 
 
-        r"""<p>DATE:按天维度统计 HOUR:按小时维度统计</p>
+        r"""<p>解析量数据格式</p><p>枚举值：</p><ul><li>DATE： 按天维度统计</li><li>HOUR： 按小时维度统计</li></ul><p>新增规范参数，同时传递DNSFormat和DnsFormat参数时，后端优先使用DNSFormat参数</p>
         :rtype: str
         """
         return self._DnsFormat
@@ -6015,28 +6015,25 @@ class DescribeDomainAndRecordListRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _AllDomain: 搜索所有域名。AllDomain、GroupIdList、DomainList、DomainIdList 参数传任一个即可。优先级为：AllDomain > GroupIdList  > DomainList > DomainIdList。
+        :param _AllDomain: <p>搜索所有域名。AllDomain、GroupIdList、DomainList、DomainIdList 参数传任一个即可。优先级为：AllDomain &gt; GroupIdList  &gt; DomainList &gt; DomainIdList。</p>
         :type AllDomain: str
-        :param _DomainList: 要搜索的域名列表。
+        :param _DomainList: <p>要搜索的域名列表。</p>
         :type DomainList: list of str
-        :param _DomainIdList: 要搜索的域名 ID 列表。
+        :param _DomainIdList: <p>要搜索的域名 ID 列表。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56173">DescribeDomain</a></p>
         :type DomainIdList: list of int non-negative
-        :param _GroupIdList: 要搜索的域名分组 ID 列表。
+        :param _GroupIdList: <p>要搜索的域名分组 ID 列表。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/80523">DescribeDomainGroupList</a></p>
         :type GroupIdList: list of int non-negative
-        :param _RecordType: 记录类型筛选
+        :param _RecordType: <p>记录类型筛选</p>
         :type RecordType: str
-        :param _SubKeyword: 子域名筛选
+        :param _SubKeyword: <p>子域名筛选</p>
         :type SubKeyword: str
-        :param _ValueKeyword: 记录值筛选
+        :param _ValueKeyword: <p>记录值筛选</p>
         :type ValueKeyword: str
-        :param _Area: 线路筛选
+        :param _Area: <p>线路筛选</p>
         :type Area: str
-        :param _Remark: 备注筛选
+        :param _Remark: <p>备注筛选</p>
         :type Remark: str
-        :param _Enabled: 记录状态筛选
-1：正常
-0：暂停
-
+        :param _Enabled: <p>记录状态筛选<br>1：正常<br>0：暂停</p>
         :type Enabled: str
         """
         self._AllDomain = None
@@ -6052,7 +6049,7 @@ class DescribeDomainAndRecordListRequest(AbstractModel):
 
     @property
     def AllDomain(self):
-        r"""搜索所有域名。AllDomain、GroupIdList、DomainList、DomainIdList 参数传任一个即可。优先级为：AllDomain > GroupIdList  > DomainList > DomainIdList。
+        r"""<p>搜索所有域名。AllDomain、GroupIdList、DomainList、DomainIdList 参数传任一个即可。优先级为：AllDomain &gt; GroupIdList  &gt; DomainList &gt; DomainIdList。</p>
         :rtype: str
         """
         return self._AllDomain
@@ -6063,7 +6060,7 @@ class DescribeDomainAndRecordListRequest(AbstractModel):
 
     @property
     def DomainList(self):
-        r"""要搜索的域名列表。
+        r"""<p>要搜索的域名列表。</p>
         :rtype: list of str
         """
         return self._DomainList
@@ -6074,7 +6071,7 @@ class DescribeDomainAndRecordListRequest(AbstractModel):
 
     @property
     def DomainIdList(self):
-        r"""要搜索的域名 ID 列表。
+        r"""<p>要搜索的域名 ID 列表。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56173">DescribeDomain</a></p>
         :rtype: list of int non-negative
         """
         return self._DomainIdList
@@ -6085,7 +6082,7 @@ class DescribeDomainAndRecordListRequest(AbstractModel):
 
     @property
     def GroupIdList(self):
-        r"""要搜索的域名分组 ID 列表。
+        r"""<p>要搜索的域名分组 ID 列表。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/80523">DescribeDomainGroupList</a></p>
         :rtype: list of int non-negative
         """
         return self._GroupIdList
@@ -6096,7 +6093,7 @@ class DescribeDomainAndRecordListRequest(AbstractModel):
 
     @property
     def RecordType(self):
-        r"""记录类型筛选
+        r"""<p>记录类型筛选</p>
         :rtype: str
         """
         return self._RecordType
@@ -6107,7 +6104,7 @@ class DescribeDomainAndRecordListRequest(AbstractModel):
 
     @property
     def SubKeyword(self):
-        r"""子域名筛选
+        r"""<p>子域名筛选</p>
         :rtype: str
         """
         return self._SubKeyword
@@ -6118,7 +6115,7 @@ class DescribeDomainAndRecordListRequest(AbstractModel):
 
     @property
     def ValueKeyword(self):
-        r"""记录值筛选
+        r"""<p>记录值筛选</p>
         :rtype: str
         """
         return self._ValueKeyword
@@ -6129,7 +6126,7 @@ class DescribeDomainAndRecordListRequest(AbstractModel):
 
     @property
     def Area(self):
-        r"""线路筛选
+        r"""<p>线路筛选</p>
         :rtype: str
         """
         return self._Area
@@ -6140,7 +6137,7 @@ class DescribeDomainAndRecordListRequest(AbstractModel):
 
     @property
     def Remark(self):
-        r"""备注筛选
+        r"""<p>备注筛选</p>
         :rtype: str
         """
         return self._Remark
@@ -6151,10 +6148,7 @@ class DescribeDomainAndRecordListRequest(AbstractModel):
 
     @property
     def Enabled(self):
-        r"""记录状态筛选
-1：正常
-0：暂停
-
+        r"""<p>记录状态筛选<br>1：正常<br>0：暂停</p>
         :rtype: str
         """
         return self._Enabled
@@ -6192,7 +6186,7 @@ class DescribeDomainAndRecordListResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DetailList: 域名列表
+        :param _DetailList: <p>域名列表</p>
         :type DetailList: list of BatchSearchDomainInfo
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -6202,7 +6196,7 @@ class DescribeDomainAndRecordListResponse(AbstractModel):
 
     @property
     def DetailList(self):
-        r"""域名列表
+        r"""<p>域名列表</p>
         :rtype: list of BatchSearchDomainInfo
         """
         return self._DetailList
@@ -8890,13 +8884,13 @@ class DescribeRecordGroupListRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Domain: 域名
+        :param _Domain: <p>域名</p>
         :type Domain: str
-        :param _DomainId: 域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。可以通过接口DescribeDomainList查到所有的Domain以及DomainId
+        :param _DomainId: <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。可以通过接口DescribeDomainList查到所有的Domain以及DomainId</p>
         :type DomainId: int
-        :param _Offset: 分页开始位置
+        :param _Offset: <p>分页开始位置</p><p>默认值：0</p>
         :type Offset: int
-        :param _Limit: 分页每页数
+        :param _Limit: <p>分页每页数</p><p>默认值：10</p>
         :type Limit: int
         """
         self._Domain = None
@@ -8906,7 +8900,7 @@ class DescribeRecordGroupListRequest(AbstractModel):
 
     @property
     def Domain(self):
-        r"""域名
+        r"""<p>域名</p>
         :rtype: str
         """
         return self._Domain
@@ -8917,7 +8911,7 @@ class DescribeRecordGroupListRequest(AbstractModel):
 
     @property
     def DomainId(self):
-        r"""域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。可以通过接口DescribeDomainList查到所有的Domain以及DomainId
+        r"""<p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。可以通过接口DescribeDomainList查到所有的Domain以及DomainId</p>
         :rtype: int
         """
         return self._DomainId
@@ -8928,7 +8922,7 @@ class DescribeRecordGroupListRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""分页开始位置
+        r"""<p>分页开始位置</p><p>默认值：0</p>
         :rtype: int
         """
         return self._Offset
@@ -8939,7 +8933,7 @@ class DescribeRecordGroupListRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""分页每页数
+        r"""<p>分页每页数</p><p>默认值：10</p>
         :rtype: int
         """
         return self._Limit
@@ -8971,7 +8965,7 @@ class DescribeRecordGroupListResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _GroupList: 分组列表
+        :param _GroupList: <p>分组列表</p>
         :type GroupList: list of RecordGroupInfo
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -8981,7 +8975,7 @@ class DescribeRecordGroupListResponse(AbstractModel):
 
     @property
     def GroupList(self):
-        r"""分组列表
+        r"""<p>分组列表</p>
         :rtype: list of RecordGroupInfo
         """
         return self._GroupList
@@ -9926,18 +9920,14 @@ class DescribeRecordTypeRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DomainGrade: 域名等级。
-+ 旧套餐：D_FREE、D_PLUS、D_EXTRA、D_EXPERT、D_ULTRA 分别对应免费套餐、个人豪华、企业1、企业2、企业3。
-+ 新套餐：DP_FREE、DP_PLUS、DP_EXTRA、DP_EXPERT、DP_ULTRA 分别对应新免费、个人专业版、企业创业版、企业标准版、企业旗舰版。
+        :param _DomainGrade: <p>域名等级。</p><ul><li>旧套餐：D_FREE、D_PLUS、D_EXTRA、D_EXPERT、D_ULTRA 分别对应免费套餐、个人豪华、企业1、企业2、企业3。</li><li>新套餐：DP_FREE、DP_PLUS、DP_EXTRA、DP_EXPERT、DP_ULTRA 分别对应新免费、个人专业版、企业创业版、企业标准版、企业旗舰版。</li></ul>
         :type DomainGrade: str
         """
         self._DomainGrade = None
 
     @property
     def DomainGrade(self):
-        r"""域名等级。
-+ 旧套餐：D_FREE、D_PLUS、D_EXTRA、D_EXPERT、D_ULTRA 分别对应免费套餐、个人豪华、企业1、企业2、企业3。
-+ 新套餐：DP_FREE、DP_PLUS、DP_EXTRA、DP_EXPERT、DP_ULTRA 分别对应新免费、个人专业版、企业创业版、企业标准版、企业旗舰版。
+        r"""<p>域名等级。</p><ul><li>旧套餐：D_FREE、D_PLUS、D_EXTRA、D_EXPERT、D_ULTRA 分别对应免费套餐、个人豪华、企业1、企业2、企业3。</li><li>新套餐：DP_FREE、DP_PLUS、DP_EXTRA、DP_EXPERT、DP_ULTRA 分别对应新免费、个人专业版、企业创业版、企业标准版、企业旗舰版。</li></ul>
         :rtype: str
         """
         return self._DomainGrade
@@ -9966,7 +9956,7 @@ class DescribeRecordTypeResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TypeList: 记录类型列表
+        :param _TypeList: <p>记录类型列表</p>
         :type TypeList: list of str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -9976,7 +9966,7 @@ class DescribeRecordTypeResponse(AbstractModel):
 
     @property
     def TypeList(self):
-        r"""记录类型列表
+        r"""<p>记录类型列表</p>
         :rtype: list of str
         """
         return self._TypeList
@@ -16637,7 +16627,7 @@ class ModifyRecordRequest(AbstractModel):
         :type RecordLineId: str
         :param _MX: <p>MX 优先级，当记录类型是 MX、HTTPS、SVCB 时必填，范围0-65535。</p><p>取值范围：[0, 65535]</p>
         :type MX: int
-        :param _TTL: <p>TTL，范围1-604800，不同等级域名最小值不同。</p>
+        :param _TTL: <p>TTL，范围1-604800（单位：秒），不同等级域名最小值不同。</p>
         :type TTL: int
         :param _Weight: <p>权重信息，0到100的整数。0 表示关闭，不传该参数，表示不设置权重信息。</p>
         :type Weight: int
@@ -16764,7 +16754,7 @@ class ModifyRecordRequest(AbstractModel):
 
     @property
     def TTL(self):
-        r"""<p>TTL，范围1-604800，不同等级域名最小值不同。</p>
+        r"""<p>TTL，范围1-604800（单位：秒），不同等级域名最小值不同。</p>
         :rtype: int
         """
         return self._TTL

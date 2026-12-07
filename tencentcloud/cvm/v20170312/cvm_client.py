@@ -589,6 +589,35 @@ class CvmClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeChcImportTask(self, request):
+        r"""本接口 (DescribeChcImportTask) 用于查询 CHC 物理服务器导入任务的执行结果。
+
+        - 调用 ImportChcHosts 后，可通过本接口轮询任务状态及每台设备的导入详情。
+        - 任务状态包括：RUNNING（执行中）、SUCCESS（全部成功）、FAILED（全部失败）、PARTIALLY_FAILED（部分失败）。
+        - 任务执行中时，TaskResultSet 为空数组；任务结束后，返回每台设备 SN 粒度的导入结果。
+        - 导入成功的设备会返回分配的 CHC 物理服务器 ID（如 chc-xxxxxxxx）。
+        - 导入失败的设备会返回错误码（ErrorCode）和错误描述（ErrorMsg），便于定位具体原因（如 SN 重复、SN 在 CMDB 中不存在等）。
+
+        :param request: Request instance for DescribeChcImportTask.
+        :type request: :class:`tencentcloud.cvm.v20170312.models.DescribeChcImportTaskRequest`
+        :rtype: :class:`tencentcloud.cvm.v20170312.models.DescribeChcImportTaskResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeChcImportTask", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeChcImportTaskResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeDisasterRecoverGroupQuota(self, request):
         r"""本接口 (DescribeDisasterRecoverGroupQuota)用于查询[分散置放群组](https://cloud.tencent.com/document/product/213/15486)配额。
 
@@ -1432,6 +1461,37 @@ class CvmClient(AbstractClient):
             body = self.call("ExportImages", params, headers=headers)
             response = json.loads(body)
             model = models.ExportImagesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ImportChcHosts(self, request):
+        r"""本接口 (ImportChcHosts) 用于批量导入 CHC 物理服务器。
+
+        - 客户机架上架完成后，可通过本接口将设备信息批量导入到 CHC 平台。
+        - 导入为异步流程，调用成功后返回任务 ID，可通过 DescribeChcImportTask 接口轮询每台设备的导入结果。
+        - 单次请求最多导入 100 台设备，超过请分批提交。
+        - 需传入每台设备的序列号（SN）、CPU 核数、内存大小、磁盘规格、网卡带宽、硬件架构、启动模式、机型名称、BMC 账号及密码。
+        - 网卡带宽支持 1G、10G、25G、50G、100G、200G；架构支持 X86 和 ARM；启动模式支持 LEGACY（Legacy BIOS）和 UEFI。
+        - 若设备无带外，则 BMC 账号及密码可传空字符串。
+        - 若某台设备的 SN 在 CMDB 中不存在，或导入的 SN 已存在于 CHC 平台（重复导入），或业务模块不正确，该设备导入失败，不影响同批次其他设备的导入。
+
+        :param request: Request instance for ImportChcHosts.
+        :type request: :class:`tencentcloud.cvm.v20170312.models.ImportChcHostsRequest`
+        :rtype: :class:`tencentcloud.cvm.v20170312.models.ImportChcHostsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ImportChcHosts", params, headers=headers)
+            response = json.loads(body)
+            model = models.ImportChcHostsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

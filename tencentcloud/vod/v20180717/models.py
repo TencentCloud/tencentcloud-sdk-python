@@ -13483,7 +13483,7 @@ class AigcImageTaskInputFileInfo(AbstractModel):
         :type Type: str
         :param _FileId: <p>图片文件的媒体文件 ID，即该文件在云点播上的全局唯一标识符，在上传成功后由云点播后台分配。可以在 <a href="/document/product/266/7830">视频上传完成事件通知</a> 或 <a href="https://console.cloud.tencent.com/vod/media">云点播控制台</a> 获取该字段。当 Type 取值为 File 时，本参数有效。<br>说明：</p><ol><li>推荐使用小于7M的图片；</li><li>图片格式的取值为：jpeg，jpg, png, webp。</li></ol>
         :type FileId: str
-        :param _Url: <p>可访问的文件 URL。当 Type 取值为 Url 时，本参数有效。<br>说明：</p><ol><li>推荐使用小于7M的图片；</li><li>图片格式的取值为：jpeg，jpg, png, webp。</li></ol>
+        :param _Url: <p>可访问的文件 URL。当 Type 取值为 Url 时，本参数有效。说明：1. 推荐使用小于7MB的图片；2. 图片格式的取值为：jpeg，jpg, png, webp。</p>
         :type Url: str
         :param _Base64: <p>可访问的文件 Base64。当 Type 取值为 Base64 时，本参数有效。说明：</p><ol><li>所有文件的文件大小总和不能超过 7 MB，避免转为 Base64 后超出云 API 的 10 MB包大小上限；</li><li>图片格式应为：jpeg，jpg, png, webp；</li><li>不要有data:image/jpeg;base64,之类的前缀。</li></ol>
         :type Base64: str
@@ -13526,7 +13526,7 @@ class AigcImageTaskInputFileInfo(AbstractModel):
 
     @property
     def Url(self):
-        r"""<p>可访问的文件 URL。当 Type 取值为 Url 时，本参数有效。<br>说明：</p><ol><li>推荐使用小于7M的图片；</li><li>图片格式的取值为：jpeg，jpg, png, webp。</li></ol>
+        r"""<p>可访问的文件 URL。当 Type 取值为 Url 时，本参数有效。说明：1. 推荐使用小于7MB的图片；2. 图片格式的取值为：jpeg，jpg, png, webp。</p>
         :rtype: str
         """
         return self._Url
@@ -20353,6 +20353,1012 @@ class ClipTask2017(AbstractModel):
         if params.get("FileInfo") is not None:
             self._FileInfo = ClipFileInfo2017()
             self._FileInfo._deserialize(params.get("FileInfo"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloneViralContent(AbstractModel):
+    r"""爆款复刻内容/风格参数。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _UserPrompt: <p>自定义提示词，对生成视频的要求。</p>
+        :type UserPrompt: str
+        :param _Language: <p>生成视频的目标语言。</p><p>枚举值：</p><ul><li>zh： 中文。</li><li>en： 英文。</li><li>ja： 日文。</li><li>ko： 韩文。</li><li>es： 西班牙文。</li><li>pt： 葡萄牙文。</li><li>instrumental： 纯音乐无口播。</li></ul><p>默认值：不指定。</p>
+        :type Language: str
+        :param _Market: <p>目标市场。</p><p>枚举值：</p><ul><li>north_america： 北美。</li><li>europe： 欧洲。</li><li>china： 中国。</li><li>japan： 日本。</li><li>korea： 韩国。</li><li>sea： 东南亚。</li><li>brazil： 巴西。</li></ul><p>默认值：不指定。</p>
+        :type Market: str
+        :param _FissionLevel: <p>裂变程度。</p><p>枚举值：</p><ul><li>exact： 精准1:1复刻。</li><li>low： 低。</li><li>medium： 中等。</li><li>high： 高。</li></ul>
+        :type FissionLevel: str
+        """
+        self._UserPrompt = None
+        self._Language = None
+        self._Market = None
+        self._FissionLevel = None
+
+    @property
+    def UserPrompt(self):
+        r"""<p>自定义提示词，对生成视频的要求。</p>
+        :rtype: str
+        """
+        return self._UserPrompt
+
+    @UserPrompt.setter
+    def UserPrompt(self, UserPrompt):
+        self._UserPrompt = UserPrompt
+
+    @property
+    def Language(self):
+        r"""<p>生成视频的目标语言。</p><p>枚举值：</p><ul><li>zh： 中文。</li><li>en： 英文。</li><li>ja： 日文。</li><li>ko： 韩文。</li><li>es： 西班牙文。</li><li>pt： 葡萄牙文。</li><li>instrumental： 纯音乐无口播。</li></ul><p>默认值：不指定。</p>
+        :rtype: str
+        """
+        return self._Language
+
+    @Language.setter
+    def Language(self, Language):
+        self._Language = Language
+
+    @property
+    def Market(self):
+        r"""<p>目标市场。</p><p>枚举值：</p><ul><li>north_america： 北美。</li><li>europe： 欧洲。</li><li>china： 中国。</li><li>japan： 日本。</li><li>korea： 韩国。</li><li>sea： 东南亚。</li><li>brazil： 巴西。</li></ul><p>默认值：不指定。</p>
+        :rtype: str
+        """
+        return self._Market
+
+    @Market.setter
+    def Market(self, Market):
+        self._Market = Market
+
+    @property
+    def FissionLevel(self):
+        r"""<p>裂变程度。</p><p>枚举值：</p><ul><li>exact： 精准1:1复刻。</li><li>low： 低。</li><li>medium： 中等。</li><li>high： 高。</li></ul>
+        :rtype: str
+        """
+        return self._FissionLevel
+
+    @FissionLevel.setter
+    def FissionLevel(self, FissionLevel):
+        self._FissionLevel = FissionLevel
+
+
+    def _deserialize(self, params):
+        self._UserPrompt = params.get("UserPrompt")
+        self._Language = params.get("Language")
+        self._Market = params.get("Market")
+        self._FissionLevel = params.get("FissionLevel")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloneViralInputFileInfo(AbstractModel):
+    r"""爆款复刻输入文件信息。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Type: <p>输入的视频文件类型。取值有： <li>File：点播媒体文件；</li> <li>Url：可访问的 Url；</li></p>
+        :type Type: str
+        :param _FileId: <p>媒体文件 ID，即该文件在云点播上的全局唯一标识符，在上传成功后由云点播后台分配。可以在 <a href="/document/product/266/7830">视频上传完成事件通知</a> 或 <a href="https://console.cloud.tencent.com/vod/media">云点播控制台</a> 获取该字段。当 Type 取值为 File 时，本参数有效。</p>
+        :type FileId: str
+        :param _Url: <p>可访问的文件 URL。当 Type 取值为 Url 时，本参数有效。</p>
+        :type Url: str
+        """
+        self._Type = None
+        self._FileId = None
+        self._Url = None
+
+    @property
+    def Type(self):
+        r"""<p>输入的视频文件类型。取值有： <li>File：点播媒体文件；</li> <li>Url：可访问的 Url；</li></p>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def FileId(self):
+        r"""<p>媒体文件 ID，即该文件在云点播上的全局唯一标识符，在上传成功后由云点播后台分配。可以在 <a href="/document/product/266/7830">视频上传完成事件通知</a> 或 <a href="https://console.cloud.tencent.com/vod/media">云点播控制台</a> 获取该字段。当 Type 取值为 File 时，本参数有效。</p>
+        :rtype: str
+        """
+        return self._FileId
+
+    @FileId.setter
+    def FileId(self, FileId):
+        self._FileId = FileId
+
+    @property
+    def Url(self):
+        r"""<p>可访问的文件 URL。当 Type 取值为 Url 时，本参数有效。</p>
+        :rtype: str
+        """
+        return self._Url
+
+    @Url.setter
+    def Url(self, Url):
+        self._Url = Url
+
+
+    def _deserialize(self, params):
+        self._Type = params.get("Type")
+        self._FileId = params.get("FileId")
+        self._Url = params.get("Url")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloneViralOutputConfig(AbstractModel):
+    r"""爆款复刻输出配置信息。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _StorageMode: <p>存储模式。</p><p>枚举值：</p><ul><li>Temporary： 临时存储，生成的视频文件不会存储到云点播，可在事件通知中获取到临时访问的 URL，有效期 7 天。</li><li>Permanent： 永久存储，生成的视频文件将存储到云点播，可在事件通知中获取到 FileId。</li></ul><p>默认值：Temporary</p>
+        :type StorageMode: str
+        :param _MediaName: <p>输出媒体文件名，最长 64 个字符。缺省由系统指定生成文件名。</p>
+        :type MediaName: str
+        :param _ClassId: <p>分类ID，用于对媒体进行分类管理，可通过 <a href="/document/product/266/7812">创建分类</a> 接口，创建分类，获得分类 ID。<li>默认值：0，表示其他分类。</li></p>
+        :type ClassId: int
+        :param _ExpireTime: <p>输出文件的过期时间，超过该时间文件将被删除，默认为永久不过期，格式按照 ISO 8601标准表示，详见 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式说明</a>。</p>
+        :type ExpireTime: str
+        :param _Duration: <p>输出时长，必须为整数；0 表示跟随参考视频。</p><p>单位：秒。</p><p>未传或为 0 时跟随参考视频，非零时 flash 支持 4 至 15 秒、script+pro 支持 4 至 30 秒、motion+pro 支持 4 至 120 秒，且不能超过参考视频时长，负数、小数和超出当前模式档位范围的值均会报参数错误。</p>
+        :type Duration: float
+        :param _Resolution: <p>分辨率。 </p><p>入参限制：支持 720P、1080P</p>
+        :type Resolution: str
+        :param _AspectRatio: <p>宽高比。</p><p>入参限制：16:9、4:3、1:1、3:4、9:16、21:9、adaptive。adaptive 仅 pro 支持。为空时按参考视频方向选择。</p>
+        :type AspectRatio: str
+        :param _ModelTier: <p>模式。</p><p>枚举值：</p><ul><li>pro： 专业版</li><li>flash： 高级版</li></ul><p>默认值：flash</p>
+        :type ModelTier: str
+        """
+        self._StorageMode = None
+        self._MediaName = None
+        self._ClassId = None
+        self._ExpireTime = None
+        self._Duration = None
+        self._Resolution = None
+        self._AspectRatio = None
+        self._ModelTier = None
+
+    @property
+    def StorageMode(self):
+        r"""<p>存储模式。</p><p>枚举值：</p><ul><li>Temporary： 临时存储，生成的视频文件不会存储到云点播，可在事件通知中获取到临时访问的 URL，有效期 7 天。</li><li>Permanent： 永久存储，生成的视频文件将存储到云点播，可在事件通知中获取到 FileId。</li></ul><p>默认值：Temporary</p>
+        :rtype: str
+        """
+        return self._StorageMode
+
+    @StorageMode.setter
+    def StorageMode(self, StorageMode):
+        self._StorageMode = StorageMode
+
+    @property
+    def MediaName(self):
+        r"""<p>输出媒体文件名，最长 64 个字符。缺省由系统指定生成文件名。</p>
+        :rtype: str
+        """
+        return self._MediaName
+
+    @MediaName.setter
+    def MediaName(self, MediaName):
+        self._MediaName = MediaName
+
+    @property
+    def ClassId(self):
+        r"""<p>分类ID，用于对媒体进行分类管理，可通过 <a href="/document/product/266/7812">创建分类</a> 接口，创建分类，获得分类 ID。<li>默认值：0，表示其他分类。</li></p>
+        :rtype: int
+        """
+        return self._ClassId
+
+    @ClassId.setter
+    def ClassId(self, ClassId):
+        self._ClassId = ClassId
+
+    @property
+    def ExpireTime(self):
+        r"""<p>输出文件的过期时间，超过该时间文件将被删除，默认为永久不过期，格式按照 ISO 8601标准表示，详见 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式说明</a>。</p>
+        :rtype: str
+        """
+        return self._ExpireTime
+
+    @ExpireTime.setter
+    def ExpireTime(self, ExpireTime):
+        self._ExpireTime = ExpireTime
+
+    @property
+    def Duration(self):
+        r"""<p>输出时长，必须为整数；0 表示跟随参考视频。</p><p>单位：秒。</p><p>未传或为 0 时跟随参考视频，非零时 flash 支持 4 至 15 秒、script+pro 支持 4 至 30 秒、motion+pro 支持 4 至 120 秒，且不能超过参考视频时长，负数、小数和超出当前模式档位范围的值均会报参数错误。</p>
+        :rtype: float
+        """
+        return self._Duration
+
+    @Duration.setter
+    def Duration(self, Duration):
+        self._Duration = Duration
+
+    @property
+    def Resolution(self):
+        r"""<p>分辨率。 </p><p>入参限制：支持 720P、1080P</p>
+        :rtype: str
+        """
+        return self._Resolution
+
+    @Resolution.setter
+    def Resolution(self, Resolution):
+        self._Resolution = Resolution
+
+    @property
+    def AspectRatio(self):
+        r"""<p>宽高比。</p><p>入参限制：16:9、4:3、1:1、3:4、9:16、21:9、adaptive。adaptive 仅 pro 支持。为空时按参考视频方向选择。</p>
+        :rtype: str
+        """
+        return self._AspectRatio
+
+    @AspectRatio.setter
+    def AspectRatio(self, AspectRatio):
+        self._AspectRatio = AspectRatio
+
+    @property
+    def ModelTier(self):
+        r"""<p>模式。</p><p>枚举值：</p><ul><li>pro： 专业版</li><li>flash： 高级版</li></ul><p>默认值：flash</p>
+        :rtype: str
+        """
+        return self._ModelTier
+
+    @ModelTier.setter
+    def ModelTier(self, ModelTier):
+        self._ModelTier = ModelTier
+
+
+    def _deserialize(self, params):
+        self._StorageMode = params.get("StorageMode")
+        self._MediaName = params.get("MediaName")
+        self._ClassId = params.get("ClassId")
+        self._ExpireTime = params.get("ExpireTime")
+        self._Duration = params.get("Duration")
+        self._Resolution = params.get("Resolution")
+        self._AspectRatio = params.get("AspectRatio")
+        self._ModelTier = params.get("ModelTier")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloneViralPersona(AbstractModel):
+    r"""爆款复刻模特形象。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Gender: <p>模特性别</p><p>枚举值：</p><ul><li>male： 男性。</li><li>female： 女性。</li><li>any： 任何性别。</li></ul>
+        :type Gender: str
+        :param _Age: <p>年龄段。</p><p>枚举值：</p><ul><li>teenager： 少年。</li><li>youth： 青年。</li><li>middle_aged： 中年。</li><li>senior： 老年。</li></ul>
+        :type Age: str
+        :param _Ethnicity: <p>外观特征。</p><p>枚举值：</p><ul><li>caucasian： 高加索。</li><li>asian： 亚裔。</li><li>latino： 拉丁。</li><li>african： 非裔。</li><li>middle_eastern： 中东。</li></ul>
+        :type Ethnicity: str
+        :param _BodyType: <p>体型。</p><p>枚举值：</p><ul><li>slim： 苗条。</li><li>standard： 标准。</li><li>athletic： 运动型。</li><li>chubby： 圆润。</li></ul>
+        :type BodyType: str
+        :param _Images: <p>人物图片文件信息。</p>
+        :type Images: list of CloneViralInputFileInfo
+        """
+        self._Gender = None
+        self._Age = None
+        self._Ethnicity = None
+        self._BodyType = None
+        self._Images = None
+
+    @property
+    def Gender(self):
+        r"""<p>模特性别</p><p>枚举值：</p><ul><li>male： 男性。</li><li>female： 女性。</li><li>any： 任何性别。</li></ul>
+        :rtype: str
+        """
+        return self._Gender
+
+    @Gender.setter
+    def Gender(self, Gender):
+        self._Gender = Gender
+
+    @property
+    def Age(self):
+        r"""<p>年龄段。</p><p>枚举值：</p><ul><li>teenager： 少年。</li><li>youth： 青年。</li><li>middle_aged： 中年。</li><li>senior： 老年。</li></ul>
+        :rtype: str
+        """
+        return self._Age
+
+    @Age.setter
+    def Age(self, Age):
+        self._Age = Age
+
+    @property
+    def Ethnicity(self):
+        r"""<p>外观特征。</p><p>枚举值：</p><ul><li>caucasian： 高加索。</li><li>asian： 亚裔。</li><li>latino： 拉丁。</li><li>african： 非裔。</li><li>middle_eastern： 中东。</li></ul>
+        :rtype: str
+        """
+        return self._Ethnicity
+
+    @Ethnicity.setter
+    def Ethnicity(self, Ethnicity):
+        self._Ethnicity = Ethnicity
+
+    @property
+    def BodyType(self):
+        r"""<p>体型。</p><p>枚举值：</p><ul><li>slim： 苗条。</li><li>standard： 标准。</li><li>athletic： 运动型。</li><li>chubby： 圆润。</li></ul>
+        :rtype: str
+        """
+        return self._BodyType
+
+    @BodyType.setter
+    def BodyType(self, BodyType):
+        self._BodyType = BodyType
+
+    @property
+    def Images(self):
+        r"""<p>人物图片文件信息。</p>
+        :rtype: list of CloneViralInputFileInfo
+        """
+        return self._Images
+
+    @Images.setter
+    def Images(self, Images):
+        self._Images = Images
+
+
+    def _deserialize(self, params):
+        self._Gender = params.get("Gender")
+        self._Age = params.get("Age")
+        self._Ethnicity = params.get("Ethnicity")
+        self._BodyType = params.get("BodyType")
+        if params.get("Images") is not None:
+            self._Images = []
+            for item in params.get("Images"):
+                obj = CloneViralInputFileInfo()
+                obj._deserialize(item)
+                self._Images.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloneViralProduct(AbstractModel):
+    r"""爆款复刻产品信息。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Description: <p>产品描述。</p>
+        :type Description: str
+        :param _Images: <p>产品图的输入信息。</p>
+        :type Images: list of CloneViralInputFileInfo
+        """
+        self._Description = None
+        self._Images = None
+
+    @property
+    def Description(self):
+        r"""<p>产品描述。</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def Images(self):
+        r"""<p>产品图的输入信息。</p>
+        :rtype: list of CloneViralInputFileInfo
+        """
+        return self._Images
+
+    @Images.setter
+    def Images(self, Images):
+        self._Images = Images
+
+
+    def _deserialize(self, params):
+        self._Description = params.get("Description")
+        if params.get("Images") is not None:
+            self._Images = []
+            for item in params.get("Images"):
+                obj = CloneViralInputFileInfo()
+                obj._deserialize(item)
+                self._Images.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloneViralReference(AbstractModel):
+    r"""动作级补充素材：服饰套装 / 背景。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Outfits: <p>服饰套装参考图文件信息，多套按视频中的分段换装。</p>
+        :type Outfits: list of CloneViralInputFileInfo
+        :param _Backgrounds: <p>背景/场景参考图文件信息。</p>
+        :type Backgrounds: list of CloneViralInputFileInfo
+        """
+        self._Outfits = None
+        self._Backgrounds = None
+
+    @property
+    def Outfits(self):
+        r"""<p>服饰套装参考图文件信息，多套按视频中的分段换装。</p>
+        :rtype: list of CloneViralInputFileInfo
+        """
+        return self._Outfits
+
+    @Outfits.setter
+    def Outfits(self, Outfits):
+        self._Outfits = Outfits
+
+    @property
+    def Backgrounds(self):
+        r"""<p>背景/场景参考图文件信息。</p>
+        :rtype: list of CloneViralInputFileInfo
+        """
+        return self._Backgrounds
+
+    @Backgrounds.setter
+    def Backgrounds(self, Backgrounds):
+        self._Backgrounds = Backgrounds
+
+
+    def _deserialize(self, params):
+        if params.get("Outfits") is not None:
+            self._Outfits = []
+            for item in params.get("Outfits"):
+                obj = CloneViralInputFileInfo()
+                obj._deserialize(item)
+                self._Outfits.append(obj)
+        if params.get("Backgrounds") is not None:
+            self._Backgrounds = []
+            for item in params.get("Backgrounds"):
+                obj = CloneViralInputFileInfo()
+                obj._deserialize(item)
+                self._Backgrounds.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloneViralTask(AbstractModel):
+    r"""爆款复刻任务信息。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: <p>任务 ID。</p>
+        :type TaskId: str
+        :param _Status: <p>任务状态，取值：<li>PROCESSING：处理中；</li><li>FINISH：已完成。</li></p>
+        :type Status: str
+        :param _ErrCode: <p>错误码。源异常时返回非0错误码，返回0时请使用各个具体任务的 ErrCode。</p>
+        :type ErrCode: int
+        :param _ErrCodeExt: <p>扩展错误码。</p>
+        :type ErrCodeExt: str
+        :param _Message: <p>错误信息。</p>
+        :type Message: str
+        :param _Progress: <p>任务进度，取值范围 [0-100] 。</p>
+        :type Progress: int
+        :param _Input: <p>爆款复制任务输入信息。</p>
+        :type Input: :class:`tencentcloud.vod.v20180717.models.CloneViralTaskInput`
+        :param _Output: <p>爆款复制任务输出信息。</p>
+        :type Output: :class:`tencentcloud.vod.v20180717.models.CloneViralTaskOutput`
+        :param _SessionContext: <p>来源上下文，用于透传用户请求信息，任务流状态变更回调将返回该字段值，最长 1000 个字符。</p>
+        :type SessionContext: str
+        :param _SessionId: <p>用于去重的识别码，如果七天内曾有过相同的识别码的请求，则本次的请求会返回错误。最长 50 个字符，不带或者带空字符串表示不做去重。</p>
+        :type SessionId: str
+        """
+        self._TaskId = None
+        self._Status = None
+        self._ErrCode = None
+        self._ErrCodeExt = None
+        self._Message = None
+        self._Progress = None
+        self._Input = None
+        self._Output = None
+        self._SessionContext = None
+        self._SessionId = None
+
+    @property
+    def TaskId(self):
+        r"""<p>任务 ID。</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def Status(self):
+        r"""<p>任务状态，取值：<li>PROCESSING：处理中；</li><li>FINISH：已完成。</li></p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def ErrCode(self):
+        r"""<p>错误码。源异常时返回非0错误码，返回0时请使用各个具体任务的 ErrCode。</p>
+        :rtype: int
+        """
+        return self._ErrCode
+
+    @ErrCode.setter
+    def ErrCode(self, ErrCode):
+        self._ErrCode = ErrCode
+
+    @property
+    def ErrCodeExt(self):
+        r"""<p>扩展错误码。</p>
+        :rtype: str
+        """
+        return self._ErrCodeExt
+
+    @ErrCodeExt.setter
+    def ErrCodeExt(self, ErrCodeExt):
+        self._ErrCodeExt = ErrCodeExt
+
+    @property
+    def Message(self):
+        r"""<p>错误信息。</p>
+        :rtype: str
+        """
+        return self._Message
+
+    @Message.setter
+    def Message(self, Message):
+        self._Message = Message
+
+    @property
+    def Progress(self):
+        r"""<p>任务进度，取值范围 [0-100] 。</p>
+        :rtype: int
+        """
+        return self._Progress
+
+    @Progress.setter
+    def Progress(self, Progress):
+        self._Progress = Progress
+
+    @property
+    def Input(self):
+        r"""<p>爆款复制任务输入信息。</p>
+        :rtype: :class:`tencentcloud.vod.v20180717.models.CloneViralTaskInput`
+        """
+        return self._Input
+
+    @Input.setter
+    def Input(self, Input):
+        self._Input = Input
+
+    @property
+    def Output(self):
+        r"""<p>爆款复制任务输出信息。</p>
+        :rtype: :class:`tencentcloud.vod.v20180717.models.CloneViralTaskOutput`
+        """
+        return self._Output
+
+    @Output.setter
+    def Output(self, Output):
+        self._Output = Output
+
+    @property
+    def SessionContext(self):
+        r"""<p>来源上下文，用于透传用户请求信息，任务流状态变更回调将返回该字段值，最长 1000 个字符。</p>
+        :rtype: str
+        """
+        return self._SessionContext
+
+    @SessionContext.setter
+    def SessionContext(self, SessionContext):
+        self._SessionContext = SessionContext
+
+    @property
+    def SessionId(self):
+        r"""<p>用于去重的识别码，如果七天内曾有过相同的识别码的请求，则本次的请求会返回错误。最长 50 个字符，不带或者带空字符串表示不做去重。</p>
+        :rtype: str
+        """
+        return self._SessionId
+
+    @SessionId.setter
+    def SessionId(self, SessionId):
+        self._SessionId = SessionId
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._Status = params.get("Status")
+        self._ErrCode = params.get("ErrCode")
+        self._ErrCodeExt = params.get("ErrCodeExt")
+        self._Message = params.get("Message")
+        self._Progress = params.get("Progress")
+        if params.get("Input") is not None:
+            self._Input = CloneViralTaskInput()
+            self._Input._deserialize(params.get("Input"))
+        if params.get("Output") is not None:
+            self._Output = CloneViralTaskOutput()
+            self._Output._deserialize(params.get("Output"))
+        self._SessionContext = params.get("SessionContext")
+        self._SessionId = params.get("SessionId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloneViralTaskInput(AbstractModel):
+    r"""爆款复刻任务输入信息。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _FileInfos: <p>爆款复刻输入文件信息。</p>
+        :type FileInfos: list of CloneViralInputFileInfo
+        :param _Mode: <p>生成模式。</p><p>枚举值：</p><ul><li>script： 脚本级爆款复刻。</li><li>motion： 动作级爆款复刻。</li></ul><p>默认值：script</p>
+        :type Mode: str
+        :param _Product: <p>产品信息。当生成模式 为 script 和 motion 时必填。</p>
+        :type Product: :class:`tencentcloud.vod.v20180717.models.CloneViralProduct`
+        :param _Content: <p>内容/风格相关参数。</p>
+        :type Content: :class:`tencentcloud.vod.v20180717.models.CloneViralContent`
+        :param _Persona: <p>模特形象相关参数。</p>
+        :type Persona: :class:`tencentcloud.vod.v20180717.models.CloneViralPersona`
+        :param _Reference: <p>其他参考素材（如背景、服装）。</p>
+        :type Reference: :class:`tencentcloud.vod.v20180717.models.CloneViralReference`
+        :param _OutputConfig: <p>输出配置信息。</p>
+        :type OutputConfig: :class:`tencentcloud.vod.v20180717.models.CloneViralOutputConfig`
+        """
+        self._FileInfos = None
+        self._Mode = None
+        self._Product = None
+        self._Content = None
+        self._Persona = None
+        self._Reference = None
+        self._OutputConfig = None
+
+    @property
+    def FileInfos(self):
+        r"""<p>爆款复刻输入文件信息。</p>
+        :rtype: list of CloneViralInputFileInfo
+        """
+        return self._FileInfos
+
+    @FileInfos.setter
+    def FileInfos(self, FileInfos):
+        self._FileInfos = FileInfos
+
+    @property
+    def Mode(self):
+        r"""<p>生成模式。</p><p>枚举值：</p><ul><li>script： 脚本级爆款复刻。</li><li>motion： 动作级爆款复刻。</li></ul><p>默认值：script</p>
+        :rtype: str
+        """
+        return self._Mode
+
+    @Mode.setter
+    def Mode(self, Mode):
+        self._Mode = Mode
+
+    @property
+    def Product(self):
+        r"""<p>产品信息。当生成模式 为 script 和 motion 时必填。</p>
+        :rtype: :class:`tencentcloud.vod.v20180717.models.CloneViralProduct`
+        """
+        return self._Product
+
+    @Product.setter
+    def Product(self, Product):
+        self._Product = Product
+
+    @property
+    def Content(self):
+        r"""<p>内容/风格相关参数。</p>
+        :rtype: :class:`tencentcloud.vod.v20180717.models.CloneViralContent`
+        """
+        return self._Content
+
+    @Content.setter
+    def Content(self, Content):
+        self._Content = Content
+
+    @property
+    def Persona(self):
+        r"""<p>模特形象相关参数。</p>
+        :rtype: :class:`tencentcloud.vod.v20180717.models.CloneViralPersona`
+        """
+        return self._Persona
+
+    @Persona.setter
+    def Persona(self, Persona):
+        self._Persona = Persona
+
+    @property
+    def Reference(self):
+        r"""<p>其他参考素材（如背景、服装）。</p>
+        :rtype: :class:`tencentcloud.vod.v20180717.models.CloneViralReference`
+        """
+        return self._Reference
+
+    @Reference.setter
+    def Reference(self, Reference):
+        self._Reference = Reference
+
+    @property
+    def OutputConfig(self):
+        r"""<p>输出配置信息。</p>
+        :rtype: :class:`tencentcloud.vod.v20180717.models.CloneViralOutputConfig`
+        """
+        return self._OutputConfig
+
+    @OutputConfig.setter
+    def OutputConfig(self, OutputConfig):
+        self._OutputConfig = OutputConfig
+
+
+    def _deserialize(self, params):
+        if params.get("FileInfos") is not None:
+            self._FileInfos = []
+            for item in params.get("FileInfos"):
+                obj = CloneViralInputFileInfo()
+                obj._deserialize(item)
+                self._FileInfos.append(obj)
+        self._Mode = params.get("Mode")
+        if params.get("Product") is not None:
+            self._Product = CloneViralProduct()
+            self._Product._deserialize(params.get("Product"))
+        if params.get("Content") is not None:
+            self._Content = CloneViralContent()
+            self._Content._deserialize(params.get("Content"))
+        if params.get("Persona") is not None:
+            self._Persona = CloneViralPersona()
+            self._Persona._deserialize(params.get("Persona"))
+        if params.get("Reference") is not None:
+            self._Reference = CloneViralReference()
+            self._Reference._deserialize(params.get("Reference"))
+        if params.get("OutputConfig") is not None:
+            self._OutputConfig = CloneViralOutputConfig()
+            self._OutputConfig._deserialize(params.get("OutputConfig"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloneViralTaskOutput(AbstractModel):
+    r"""爆款复刻输出信息。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _FileInfos: <p>爆款复刻输出文件信息。</p>
+        :type FileInfos: list of CloneViralTaskOutputFileInfo
+        """
+        self._FileInfos = None
+
+    @property
+    def FileInfos(self):
+        r"""<p>爆款复刻输出文件信息。</p>
+        :rtype: list of CloneViralTaskOutputFileInfo
+        """
+        return self._FileInfos
+
+    @FileInfos.setter
+    def FileInfos(self, FileInfos):
+        self._FileInfos = FileInfos
+
+
+    def _deserialize(self, params):
+        if params.get("FileInfos") is not None:
+            self._FileInfos = []
+            for item in params.get("FileInfos"):
+                obj = CloneViralTaskOutputFileInfo()
+                obj._deserialize(item)
+                self._FileInfos.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloneViralTaskOutputFileInfo(AbstractModel):
+    r"""爆款复刻任务输出文件信息。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _StorageMode: <p>存储模式。</p><p>枚举值：</p><ul><li>Temporary： 临时存储，生成的视频文件不会存储到云点播，可在事件通知中获取到临时访问的 URL，有效期 7 天。</li><li>Permanent： 永久存储，生成的视频文件将存储到云点播，可在事件通知中获取到 FileId。</li></ul><p>默认值：Temporary</p>
+        :type StorageMode: str
+        :param _MediaName: <p>输出媒体文件名，最长 64 个字符。缺省由系统指定生成文件名。</p>
+        :type MediaName: str
+        :param _ClassId: <p>分类ID，用于对媒体进行分类管理，可通过 <a href="/document/product/266/7812">创建分类</a> 接口，创建分类，获得分类 ID。<li>默认值：0，表示其他分类。</li></p>
+        :type ClassId: int
+        :param _ExpireTime: <p>输出文件的过期时间，超过该时间文件将被删除，默认为永久不过期，格式按照 ISO 8601标准表示，详见 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式说明</a>。</p>
+        :type ExpireTime: str
+        :param _FileType: <p>文件类型，例如 mp4、flv 等。</p>
+        :type FileType: str
+        :param _FileId: <p>媒体文件 ID。当 StorageMode 为 Permanent 时有效。</p>
+        :type FileId: str
+        :param _FileUrl: <p>媒体文件播放地址。</p>
+        :type FileUrl: str
+        :param _MetaData: <p>输出视频的元信息。</p>
+        :type MetaData: :class:`tencentcloud.vod.v20180717.models.MediaMetaData`
+        """
+        self._StorageMode = None
+        self._MediaName = None
+        self._ClassId = None
+        self._ExpireTime = None
+        self._FileType = None
+        self._FileId = None
+        self._FileUrl = None
+        self._MetaData = None
+
+    @property
+    def StorageMode(self):
+        r"""<p>存储模式。</p><p>枚举值：</p><ul><li>Temporary： 临时存储，生成的视频文件不会存储到云点播，可在事件通知中获取到临时访问的 URL，有效期 7 天。</li><li>Permanent： 永久存储，生成的视频文件将存储到云点播，可在事件通知中获取到 FileId。</li></ul><p>默认值：Temporary</p>
+        :rtype: str
+        """
+        return self._StorageMode
+
+    @StorageMode.setter
+    def StorageMode(self, StorageMode):
+        self._StorageMode = StorageMode
+
+    @property
+    def MediaName(self):
+        r"""<p>输出媒体文件名，最长 64 个字符。缺省由系统指定生成文件名。</p>
+        :rtype: str
+        """
+        return self._MediaName
+
+    @MediaName.setter
+    def MediaName(self, MediaName):
+        self._MediaName = MediaName
+
+    @property
+    def ClassId(self):
+        r"""<p>分类ID，用于对媒体进行分类管理，可通过 <a href="/document/product/266/7812">创建分类</a> 接口，创建分类，获得分类 ID。<li>默认值：0，表示其他分类。</li></p>
+        :rtype: int
+        """
+        return self._ClassId
+
+    @ClassId.setter
+    def ClassId(self, ClassId):
+        self._ClassId = ClassId
+
+    @property
+    def ExpireTime(self):
+        r"""<p>输出文件的过期时间，超过该时间文件将被删除，默认为永久不过期，格式按照 ISO 8601标准表示，详见 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式说明</a>。</p>
+        :rtype: str
+        """
+        return self._ExpireTime
+
+    @ExpireTime.setter
+    def ExpireTime(self, ExpireTime):
+        self._ExpireTime = ExpireTime
+
+    @property
+    def FileType(self):
+        r"""<p>文件类型，例如 mp4、flv 等。</p>
+        :rtype: str
+        """
+        return self._FileType
+
+    @FileType.setter
+    def FileType(self, FileType):
+        self._FileType = FileType
+
+    @property
+    def FileId(self):
+        r"""<p>媒体文件 ID。当 StorageMode 为 Permanent 时有效。</p>
+        :rtype: str
+        """
+        return self._FileId
+
+    @FileId.setter
+    def FileId(self, FileId):
+        self._FileId = FileId
+
+    @property
+    def FileUrl(self):
+        r"""<p>媒体文件播放地址。</p>
+        :rtype: str
+        """
+        return self._FileUrl
+
+    @FileUrl.setter
+    def FileUrl(self, FileUrl):
+        self._FileUrl = FileUrl
+
+    @property
+    def MetaData(self):
+        r"""<p>输出视频的元信息。</p>
+        :rtype: :class:`tencentcloud.vod.v20180717.models.MediaMetaData`
+        """
+        return self._MetaData
+
+    @MetaData.setter
+    def MetaData(self, MetaData):
+        self._MetaData = MetaData
+
+
+    def _deserialize(self, params):
+        self._StorageMode = params.get("StorageMode")
+        self._MediaName = params.get("MediaName")
+        self._ClassId = params.get("ClassId")
+        self._ExpireTime = params.get("ExpireTime")
+        self._FileType = params.get("FileType")
+        self._FileId = params.get("FileId")
+        self._FileUrl = params.get("FileUrl")
+        if params.get("MetaData") is not None:
+            self._MetaData = MediaMetaData()
+            self._MetaData._deserialize(params.get("MetaData"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -47326,6 +48332,8 @@ class DescribeTaskDetailResponse(AbstractModel):
         :type DNATask: :class:`tencentcloud.vod.v20180717.models.DNATask`
         :param _SearchMediaBySemanticsAsync: <p>异步按语义搜索媒体任务，仅当TaskType为SearchMediaBySemanticsAsync，该字段有值。</p>
         :type SearchMediaBySemanticsAsync: :class:`tencentcloud.vod.v20180717.models.SearchMediaBySemanticsAsync`
+        :param _CloneViralTask: <p>爆款复刻信息，仅当 TaskType 为 CloneViral 时，该字段有值。</p>
+        :type CloneViralTask: :class:`tencentcloud.vod.v20180717.models.CloneViralTask`
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -47379,6 +48387,7 @@ class DescribeTaskDetailResponse(AbstractModel):
         self._VideoDepthEstimationTask = None
         self._DNATask = None
         self._SearchMediaBySemanticsAsync = None
+        self._CloneViralTask = None
         self._RequestId = None
 
     @property
@@ -47954,6 +48963,17 @@ class DescribeTaskDetailResponse(AbstractModel):
         self._SearchMediaBySemanticsAsync = SearchMediaBySemanticsAsync
 
     @property
+    def CloneViralTask(self):
+        r"""<p>爆款复刻信息，仅当 TaskType 为 CloneViral 时，该字段有值。</p>
+        :rtype: :class:`tencentcloud.vod.v20180717.models.CloneViralTask`
+        """
+        return self._CloneViralTask
+
+    @CloneViralTask.setter
+    def CloneViralTask(self, CloneViralTask):
+        self._CloneViralTask = CloneViralTask
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -48106,6 +49126,9 @@ class DescribeTaskDetailResponse(AbstractModel):
         if params.get("SearchMediaBySemanticsAsync") is not None:
             self._SearchMediaBySemanticsAsync = SearchMediaBySemanticsAsync()
             self._SearchMediaBySemanticsAsync._deserialize(params.get("SearchMediaBySemanticsAsync"))
+        if params.get("CloneViralTask") is not None:
+            self._CloneViralTask = CloneViralTask()
+            self._CloneViralTask._deserialize(params.get("CloneViralTask"))
         self._RequestId = params.get("RequestId")
 
 
@@ -52335,6 +53358,8 @@ class EventContent(AbstractModel):
         :type DescribeAigcFaceInfoAsyncCompleteEvent: :class:`tencentcloud.vod.v20180717.models.DescribeAigcFaceInfoAsyncTask`
         :param _AigcHunyuan3DCompleteEvent: <p>AIGC 混元 3D 任务信息，仅当 EventType 为 AigcHunyuan3DTaskComplete，该字段有值。</p>
         :type AigcHunyuan3DCompleteEvent: :class:`tencentcloud.vod.v20180717.models.AigcHunyuan3DTask`
+        :param _CloneViralCompleteEvent: <p>爆款复刻任务信息，仅当 EventType 为CloneViralComplete，该字段有值。</p>
+        :type CloneViralCompleteEvent: :class:`tencentcloud.vod.v20180717.models.CloneViralTask`
         """
         self._EventHandle = None
         self._EventType = None
@@ -52375,6 +53400,7 @@ class EventContent(AbstractModel):
         self._CreateAigcCustomVoiceCompleteEvent = None
         self._DescribeAigcFaceInfoAsyncCompleteEvent = None
         self._AigcHunyuan3DCompleteEvent = None
+        self._CloneViralCompleteEvent = None
 
     @property
     def EventHandle(self):
@@ -52832,6 +53858,17 @@ class EventContent(AbstractModel):
     def AigcHunyuan3DCompleteEvent(self, AigcHunyuan3DCompleteEvent):
         self._AigcHunyuan3DCompleteEvent = AigcHunyuan3DCompleteEvent
 
+    @property
+    def CloneViralCompleteEvent(self):
+        r"""<p>爆款复刻任务信息，仅当 EventType 为CloneViralComplete，该字段有值。</p>
+        :rtype: :class:`tencentcloud.vod.v20180717.models.CloneViralTask`
+        """
+        return self._CloneViralCompleteEvent
+
+    @CloneViralCompleteEvent.setter
+    def CloneViralCompleteEvent(self, CloneViralCompleteEvent):
+        self._CloneViralCompleteEvent = CloneViralCompleteEvent
+
 
     def _deserialize(self, params):
         self._EventHandle = params.get("EventHandle")
@@ -52947,6 +53984,9 @@ class EventContent(AbstractModel):
         if params.get("AigcHunyuan3DCompleteEvent") is not None:
             self._AigcHunyuan3DCompleteEvent = AigcHunyuan3DTask()
             self._AigcHunyuan3DCompleteEvent._deserialize(params.get("AigcHunyuan3DCompleteEvent"))
+        if params.get("CloneViralCompleteEvent") is not None:
+            self._CloneViralCompleteEvent = CloneViralTask()
+            self._CloneViralCompleteEvent._deserialize(params.get("CloneViralCompleteEvent"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -84756,6 +85796,8 @@ class PullUploadRequest(AbstractModel):
         :type SourceContext: str
         :param _MediaStoragePath: <p>媒体存储路径，以/开头。<br>只有<a href="https://cloud.tencent.com/document/product/266/126825">FileID + Path 模式</a>的子应用可以指定存储路径。</p>
         :type MediaStoragePath: str
+        :param _Tags: <p>标签。</p>
+        :type Tags: list of str
         """
         self._MediaUrl = None
         self._MediaType = None
@@ -84772,6 +85814,7 @@ class PullUploadRequest(AbstractModel):
         self._ExtInfo = None
         self._SourceContext = None
         self._MediaStoragePath = None
+        self._Tags = None
 
     @property
     def MediaUrl(self):
@@ -84938,6 +85981,17 @@ class PullUploadRequest(AbstractModel):
     def MediaStoragePath(self, MediaStoragePath):
         self._MediaStoragePath = MediaStoragePath
 
+    @property
+    def Tags(self):
+        r"""<p>标签。</p>
+        :rtype: list of str
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
 
     def _deserialize(self, params):
         self._MediaUrl = params.get("MediaUrl")
@@ -84955,6 +86009,7 @@ class PullUploadRequest(AbstractModel):
         self._ExtInfo = params.get("ExtInfo")
         self._SourceContext = params.get("SourceContext")
         self._MediaStoragePath = params.get("MediaStoragePath")
+        self._Tags = params.get("Tags")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

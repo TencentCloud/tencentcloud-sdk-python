@@ -2895,6 +2895,177 @@ class AnonymousLoginInfo(AbstractModel):
         
 
 
+class ApiKeyListItem(AbstractModel):
+    r"""Api Key信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ApiKeyId: <p>API Key ID</p>
+        :type ApiKeyId: str
+        :param _ApplicationId: <p>应用ID</p>
+        :type ApplicationId: str
+        :param _ApiKeyName: <p>API Key名称</p>
+        :type ApiKeyName: str
+        :param _Status: <p>状态：1启用，0禁用</p>
+        :type Status: int
+        :param _ApiKey: <p>API Key掩码</p>
+        :type ApiKey: str
+        :param _SubUin: <p>创建者子账号Uin</p>
+        :type SubUin: int
+        :param _Region: <p>地域</p>
+        :type Region: str
+        :param _LastUsedTime: <p>最近使用时间（Unix时间戳）</p>
+        :type LastUsedTime: int
+        :param _CreateTime: <p>创建时间（Unix时间戳）</p>
+        :type CreateTime: int
+        :param _UpdateTime: <p>更新时间（Unix时间戳）</p>
+        :type UpdateTime: int
+        """
+        self._ApiKeyId = None
+        self._ApplicationId = None
+        self._ApiKeyName = None
+        self._Status = None
+        self._ApiKey = None
+        self._SubUin = None
+        self._Region = None
+        self._LastUsedTime = None
+        self._CreateTime = None
+        self._UpdateTime = None
+
+    @property
+    def ApiKeyId(self):
+        r"""<p>API Key ID</p>
+        :rtype: str
+        """
+        return self._ApiKeyId
+
+    @ApiKeyId.setter
+    def ApiKeyId(self, ApiKeyId):
+        self._ApiKeyId = ApiKeyId
+
+    @property
+    def ApplicationId(self):
+        r"""<p>应用ID</p>
+        :rtype: str
+        """
+        return self._ApplicationId
+
+    @ApplicationId.setter
+    def ApplicationId(self, ApplicationId):
+        self._ApplicationId = ApplicationId
+
+    @property
+    def ApiKeyName(self):
+        r"""<p>API Key名称</p>
+        :rtype: str
+        """
+        return self._ApiKeyName
+
+    @ApiKeyName.setter
+    def ApiKeyName(self, ApiKeyName):
+        self._ApiKeyName = ApiKeyName
+
+    @property
+    def Status(self):
+        r"""<p>状态：1启用，0禁用</p>
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def ApiKey(self):
+        r"""<p>API Key掩码</p>
+        :rtype: str
+        """
+        return self._ApiKey
+
+    @ApiKey.setter
+    def ApiKey(self, ApiKey):
+        self._ApiKey = ApiKey
+
+    @property
+    def SubUin(self):
+        r"""<p>创建者子账号Uin</p>
+        :rtype: int
+        """
+        return self._SubUin
+
+    @SubUin.setter
+    def SubUin(self, SubUin):
+        self._SubUin = SubUin
+
+    @property
+    def Region(self):
+        r"""<p>地域</p>
+        :rtype: str
+        """
+        return self._Region
+
+    @Region.setter
+    def Region(self, Region):
+        self._Region = Region
+
+    @property
+    def LastUsedTime(self):
+        r"""<p>最近使用时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._LastUsedTime
+
+    @LastUsedTime.setter
+    def LastUsedTime(self, LastUsedTime):
+        self._LastUsedTime = LastUsedTime
+
+    @property
+    def CreateTime(self):
+        r"""<p>创建时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def UpdateTime(self):
+        r"""<p>更新时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+
+    def _deserialize(self, params):
+        self._ApiKeyId = params.get("ApiKeyId")
+        self._ApplicationId = params.get("ApplicationId")
+        self._ApiKeyName = params.get("ApiKeyName")
+        self._Status = params.get("Status")
+        self._ApiKey = params.get("ApiKey")
+        self._SubUin = params.get("SubUin")
+        self._Region = params.get("Region")
+        self._LastUsedTime = params.get("LastUsedTime")
+        self._CreateTime = params.get("CreateTime")
+        self._UpdateTime = params.get("UpdateTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ApplyConfigToMachineGroupRequest(AbstractModel):
     r"""ApplyConfigToMachineGroup请求参数结构体
 
@@ -9096,6 +9267,100 @@ class CreateAlarmShieldResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._TaskId = params.get("TaskId")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateApiKeyRequest(AbstractModel):
+    r"""CreateApiKey请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ApplicationId: <p>应用ID</p>
+        :type ApplicationId: str
+        :param _ApiKeyName: <p>API Key名称，可选，最长128字符</p>
+        :type ApiKeyName: str
+        """
+        self._ApplicationId = None
+        self._ApiKeyName = None
+
+    @property
+    def ApplicationId(self):
+        r"""<p>应用ID</p>
+        :rtype: str
+        """
+        return self._ApplicationId
+
+    @ApplicationId.setter
+    def ApplicationId(self, ApplicationId):
+        self._ApplicationId = ApplicationId
+
+    @property
+    def ApiKeyName(self):
+        r"""<p>API Key名称，可选，最长128字符</p>
+        :rtype: str
+        """
+        return self._ApiKeyName
+
+    @ApiKeyName.setter
+    def ApiKeyName(self, ApiKeyName):
+        self._ApiKeyName = ApiKeyName
+
+
+    def _deserialize(self, params):
+        self._ApplicationId = params.get("ApplicationId")
+        self._ApiKeyName = params.get("ApiKeyName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateApiKeyResponse(AbstractModel):
+    r"""CreateApiKey返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ApiKey: <p>创建的API Key值</p>
+        :type ApiKey: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ApiKey = None
+        self._RequestId = None
+
+    @property
+    def ApiKey(self):
+        r"""<p>创建的API Key值</p>
+        :rtype: str
+        """
+        return self._ApiKey
+
+    @ApiKey.setter
+    def ApiKey(self, ApiKey):
+        self._ApiKey = ApiKey
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._ApiKey = params.get("ApiKey")
         self._RequestId = params.get("RequestId")
 
 
@@ -19210,6 +19475,85 @@ class DeleteAlarmShieldResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DeleteApiKeyRequest(AbstractModel):
+    r"""DeleteApiKey请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ApplicationId: <p>应用ID</p>
+        :type ApplicationId: str
+        :param _ApiKeyId: <p>API Key ID</p>
+        :type ApiKeyId: str
+        """
+        self._ApplicationId = None
+        self._ApiKeyId = None
+
+    @property
+    def ApplicationId(self):
+        r"""<p>应用ID</p>
+        :rtype: str
+        """
+        return self._ApplicationId
+
+    @ApplicationId.setter
+    def ApplicationId(self, ApplicationId):
+        self._ApplicationId = ApplicationId
+
+    @property
+    def ApiKeyId(self):
+        r"""<p>API Key ID</p>
+        :rtype: str
+        """
+        return self._ApiKeyId
+
+    @ApiKeyId.setter
+    def ApiKeyId(self, ApiKeyId):
+        self._ApiKeyId = ApiKeyId
+
+
+    def _deserialize(self, params):
+        self._ApplicationId = params.get("ApplicationId")
+        self._ApiKeyId = params.get("ApiKeyId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteApiKeyResponse(AbstractModel):
+    r"""DeleteApiKey返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class DeleteCLSDeliverTaskRequest(AbstractModel):
     r"""DeleteCLSDeliverTask请求参数结构体
 
@@ -23514,6 +23858,364 @@ class DescribeAlertRecordHistoryResponse(AbstractModel):
                 obj = AlertHistoryRecord()
                 obj._deserialize(item)
                 self._Records.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeApiKeyRequest(AbstractModel):
+    r"""DescribeApiKey请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ApplicationId: <p>应用ID</p>
+        :type ApplicationId: str
+        :param _ApiKeyId: <p>API Key ID</p>
+        :type ApiKeyId: str
+        """
+        self._ApplicationId = None
+        self._ApiKeyId = None
+
+    @property
+    def ApplicationId(self):
+        r"""<p>应用ID</p>
+        :rtype: str
+        """
+        return self._ApplicationId
+
+    @ApplicationId.setter
+    def ApplicationId(self, ApplicationId):
+        self._ApplicationId = ApplicationId
+
+    @property
+    def ApiKeyId(self):
+        r"""<p>API Key ID</p>
+        :rtype: str
+        """
+        return self._ApiKeyId
+
+    @ApiKeyId.setter
+    def ApiKeyId(self, ApiKeyId):
+        self._ApiKeyId = ApiKeyId
+
+
+    def _deserialize(self, params):
+        self._ApplicationId = params.get("ApplicationId")
+        self._ApiKeyId = params.get("ApiKeyId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeApiKeyResponse(AbstractModel):
+    r"""DescribeApiKey返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ApiKeyId: <p>API Key ID</p>
+        :type ApiKeyId: str
+        :param _ApplicationId: <p>应用id</p>
+        :type ApplicationId: str
+        :param _ApiKeyName: <p>API Key名称</p>
+        :type ApiKeyName: str
+        :param _Status: <p>状态：1启用，0禁用</p>
+        :type Status: int
+        :param _ApiKey: <p>API Key值</p>
+        :type ApiKey: str
+        :param _SubUin: <p>创建者子账号Uin</p>
+        :type SubUin: int
+        :param _Region: <p>地域</p>
+        :type Region: str
+        :param _LastUsedTime: <p>最近使用时间（Unix时间戳）</p>
+        :type LastUsedTime: int
+        :param _CreateTime: <p>创建时间（Unix时间戳）</p>
+        :type CreateTime: int
+        :param _UpdateTime: <p>更新时间（Unix时间戳）</p>
+        :type UpdateTime: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ApiKeyId = None
+        self._ApplicationId = None
+        self._ApiKeyName = None
+        self._Status = None
+        self._ApiKey = None
+        self._SubUin = None
+        self._Region = None
+        self._LastUsedTime = None
+        self._CreateTime = None
+        self._UpdateTime = None
+        self._RequestId = None
+
+    @property
+    def ApiKeyId(self):
+        r"""<p>API Key ID</p>
+        :rtype: str
+        """
+        return self._ApiKeyId
+
+    @ApiKeyId.setter
+    def ApiKeyId(self, ApiKeyId):
+        self._ApiKeyId = ApiKeyId
+
+    @property
+    def ApplicationId(self):
+        r"""<p>应用id</p>
+        :rtype: str
+        """
+        return self._ApplicationId
+
+    @ApplicationId.setter
+    def ApplicationId(self, ApplicationId):
+        self._ApplicationId = ApplicationId
+
+    @property
+    def ApiKeyName(self):
+        r"""<p>API Key名称</p>
+        :rtype: str
+        """
+        return self._ApiKeyName
+
+    @ApiKeyName.setter
+    def ApiKeyName(self, ApiKeyName):
+        self._ApiKeyName = ApiKeyName
+
+    @property
+    def Status(self):
+        r"""<p>状态：1启用，0禁用</p>
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def ApiKey(self):
+        r"""<p>API Key值</p>
+        :rtype: str
+        """
+        return self._ApiKey
+
+    @ApiKey.setter
+    def ApiKey(self, ApiKey):
+        self._ApiKey = ApiKey
+
+    @property
+    def SubUin(self):
+        r"""<p>创建者子账号Uin</p>
+        :rtype: int
+        """
+        return self._SubUin
+
+    @SubUin.setter
+    def SubUin(self, SubUin):
+        self._SubUin = SubUin
+
+    @property
+    def Region(self):
+        r"""<p>地域</p>
+        :rtype: str
+        """
+        return self._Region
+
+    @Region.setter
+    def Region(self, Region):
+        self._Region = Region
+
+    @property
+    def LastUsedTime(self):
+        r"""<p>最近使用时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._LastUsedTime
+
+    @LastUsedTime.setter
+    def LastUsedTime(self, LastUsedTime):
+        self._LastUsedTime = LastUsedTime
+
+    @property
+    def CreateTime(self):
+        r"""<p>创建时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def UpdateTime(self):
+        r"""<p>更新时间（Unix时间戳）</p>
+        :rtype: int
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._ApiKeyId = params.get("ApiKeyId")
+        self._ApplicationId = params.get("ApplicationId")
+        self._ApiKeyName = params.get("ApiKeyName")
+        self._Status = params.get("Status")
+        self._ApiKey = params.get("ApiKey")
+        self._SubUin = params.get("SubUin")
+        self._Region = params.get("Region")
+        self._LastUsedTime = params.get("LastUsedTime")
+        self._CreateTime = params.get("CreateTime")
+        self._UpdateTime = params.get("UpdateTime")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeApiKeysRequest(AbstractModel):
+    r"""DescribeApiKeys请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ApplicationId: <p>应用ID</p>
+        :type ApplicationId: str
+        :param _Offset: <p>分页偏移量，默认0</p>
+        :type Offset: int
+        :param _Limit: <p>分页大小，默认20，最大100</p>
+        :type Limit: int
+        """
+        self._ApplicationId = None
+        self._Offset = None
+        self._Limit = None
+
+    @property
+    def ApplicationId(self):
+        r"""<p>应用ID</p>
+        :rtype: str
+        """
+        return self._ApplicationId
+
+    @ApplicationId.setter
+    def ApplicationId(self, ApplicationId):
+        self._ApplicationId = ApplicationId
+
+    @property
+    def Offset(self):
+        r"""<p>分页偏移量，默认0</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""<p>分页大小，默认20，最大100</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+
+    def _deserialize(self, params):
+        self._ApplicationId = params.get("ApplicationId")
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeApiKeysResponse(AbstractModel):
+    r"""DescribeApiKeys返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ApiKeys: <p>API Key列表，其中ApiKey为掩码</p>
+        :type ApiKeys: list of ApiKeyListItem
+        :param _TotalCount: <p>API Key总数</p>
+        :type TotalCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ApiKeys = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def ApiKeys(self):
+        r"""<p>API Key列表，其中ApiKey为掩码</p>
+        :rtype: list of ApiKeyListItem
+        """
+        return self._ApiKeys
+
+    @ApiKeys.setter
+    def ApiKeys(self, ApiKeys):
+        self._ApiKeys = ApiKeys
+
+    @property
+    def TotalCount(self):
+        r"""<p>API Key总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("ApiKeys") is not None:
+            self._ApiKeys = []
+            for item in params.get("ApiKeys"):
+                obj = ApiKeyListItem()
+                obj._deserialize(item)
+                self._ApiKeys.append(obj)
+        self._TotalCount = params.get("TotalCount")
         self._RequestId = params.get("RequestId")
 
 
@@ -43102,6 +43804,100 @@ class ModifyAlarmShieldRequest(AbstractModel):
 
 class ModifyAlarmShieldResponse(AbstractModel):
     r"""ModifyAlarmShield返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyApiKeyStatusRequest(AbstractModel):
+    r"""ModifyApiKeyStatus请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ApplicationId: <p>应用ID</p>
+        :type ApplicationId: str
+        :param _ApiKeyId: <p>API Key ID</p>
+        :type ApiKeyId: str
+        :param _Status: <p>目标状态：1启用，0禁用</p>
+        :type Status: int
+        """
+        self._ApplicationId = None
+        self._ApiKeyId = None
+        self._Status = None
+
+    @property
+    def ApplicationId(self):
+        r"""<p>应用ID</p>
+        :rtype: str
+        """
+        return self._ApplicationId
+
+    @ApplicationId.setter
+    def ApplicationId(self, ApplicationId):
+        self._ApplicationId = ApplicationId
+
+    @property
+    def ApiKeyId(self):
+        r"""<p>API Key ID</p>
+        :rtype: str
+        """
+        return self._ApiKeyId
+
+    @ApiKeyId.setter
+    def ApiKeyId(self, ApiKeyId):
+        self._ApiKeyId = ApiKeyId
+
+    @property
+    def Status(self):
+        r"""<p>目标状态：1启用，0禁用</p>
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+
+    def _deserialize(self, params):
+        self._ApplicationId = params.get("ApplicationId")
+        self._ApiKeyId = params.get("ApiKeyId")
+        self._Status = params.get("Status")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyApiKeyStatusResponse(AbstractModel):
+    r"""ModifyApiKeyStatus返回参数结构体
 
     """
 

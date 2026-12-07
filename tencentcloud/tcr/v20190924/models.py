@@ -18106,26 +18106,29 @@ class ReplicationRule(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Name: 同步规则名称
+        :param _Name: <p>同步规则名称</p>
         :type Name: str
-        :param _DestNamespace: 目标命名空间
+        :param _DestNamespace: <p>目标命名空间</p>
         :type DestNamespace: str
-        :param _Override: 是否覆盖
+        :param _Override: <p>是否覆盖</p>
         :type Override: bool
-        :param _Filters: 同步过滤条件
+        :param _Filters: <p>同步过滤条件</p>
         :type Filters: list of ReplicationFilter
-        :param _Deletion: 是否同步删除事件
+        :param _Deletion: <p>是否同步删除事件</p>
         :type Deletion: bool
+        :param _Enabled: <p>是否开启配置</p>
+        :type Enabled: bool
         """
         self._Name = None
         self._DestNamespace = None
         self._Override = None
         self._Filters = None
         self._Deletion = None
+        self._Enabled = None
 
     @property
     def Name(self):
-        r"""同步规则名称
+        r"""<p>同步规则名称</p>
         :rtype: str
         """
         return self._Name
@@ -18136,7 +18139,7 @@ class ReplicationRule(AbstractModel):
 
     @property
     def DestNamespace(self):
-        r"""目标命名空间
+        r"""<p>目标命名空间</p>
         :rtype: str
         """
         return self._DestNamespace
@@ -18147,7 +18150,7 @@ class ReplicationRule(AbstractModel):
 
     @property
     def Override(self):
-        r"""是否覆盖
+        r"""<p>是否覆盖</p>
         :rtype: bool
         """
         return self._Override
@@ -18158,7 +18161,7 @@ class ReplicationRule(AbstractModel):
 
     @property
     def Filters(self):
-        r"""同步过滤条件
+        r"""<p>同步过滤条件</p>
         :rtype: list of ReplicationFilter
         """
         return self._Filters
@@ -18169,7 +18172,7 @@ class ReplicationRule(AbstractModel):
 
     @property
     def Deletion(self):
-        r"""是否同步删除事件
+        r"""<p>是否同步删除事件</p>
         :rtype: bool
         """
         return self._Deletion
@@ -18177,6 +18180,17 @@ class ReplicationRule(AbstractModel):
     @Deletion.setter
     def Deletion(self, Deletion):
         self._Deletion = Deletion
+
+    @property
+    def Enabled(self):
+        r"""<p>是否开启配置</p>
+        :rtype: bool
+        """
+        return self._Enabled
+
+    @Enabled.setter
+    def Enabled(self, Enabled):
+        self._Enabled = Enabled
 
 
     def _deserialize(self, params):
@@ -18190,6 +18204,7 @@ class ReplicationRule(AbstractModel):
                 obj._deserialize(item)
                 self._Filters.append(obj)
         self._Deletion = params.get("Deletion")
+        self._Enabled = params.get("Enabled")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

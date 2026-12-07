@@ -137,6 +137,8 @@ class ApplicationItem(AbstractModel):
         :type CreatedAt: str
         :param _ApmInstanceIds: <p>该应用绑定的腾讯云 APM 实例 ID 列表。空数组表示未绑定。</p>
         :type ApmInstanceIds: list of str
+        :param _ApmBindings: <p>绑定的apm实例列表</p>
+        :type ApmBindings: list of TDEMApmBinding
         """
         self._AppId = None
         self._ProjectKey = None
@@ -149,6 +151,7 @@ class ApplicationItem(AbstractModel):
         self._Status = None
         self._CreatedAt = None
         self._ApmInstanceIds = None
+        self._ApmBindings = None
 
     @property
     def AppId(self):
@@ -271,6 +274,17 @@ class ApplicationItem(AbstractModel):
     def ApmInstanceIds(self, ApmInstanceIds):
         self._ApmInstanceIds = ApmInstanceIds
 
+    @property
+    def ApmBindings(self):
+        r"""<p>绑定的apm实例列表</p>
+        :rtype: list of TDEMApmBinding
+        """
+        return self._ApmBindings
+
+    @ApmBindings.setter
+    def ApmBindings(self, ApmBindings):
+        self._ApmBindings = ApmBindings
+
 
     def _deserialize(self, params):
         self._AppId = params.get("AppId")
@@ -284,6 +298,12 @@ class ApplicationItem(AbstractModel):
         self._Status = params.get("Status")
         self._CreatedAt = params.get("CreatedAt")
         self._ApmInstanceIds = params.get("ApmInstanceIds")
+        if params.get("ApmBindings") is not None:
+            self._ApmBindings = []
+            for item in params.get("ApmBindings"):
+                obj = TDEMApmBinding()
+                obj._deserialize(item)
+                self._ApmBindings.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -42497,12 +42517,15 @@ class ModifyTDEMApplicationRequest(AbstractModel):
         :type ExcludeIgnoredErrors: bool
         :param _ApmInstanceIds: <p>APM 实例 ID 列表</p>
         :type ApmInstanceIds: list of str
+        :param _ApmBindings: <p>apm实例绑定，传空数组则认为解绑</p>
+        :type ApmBindings: list of TDEMApmBinding
         """
         self._AppId = None
         self._Name = None
         self._Desc = None
         self._ExcludeIgnoredErrors = None
         self._ApmInstanceIds = None
+        self._ApmBindings = None
 
     @property
     def AppId(self):
@@ -42559,6 +42582,17 @@ class ModifyTDEMApplicationRequest(AbstractModel):
     def ApmInstanceIds(self, ApmInstanceIds):
         self._ApmInstanceIds = ApmInstanceIds
 
+    @property
+    def ApmBindings(self):
+        r"""<p>apm实例绑定，传空数组则认为解绑</p>
+        :rtype: list of TDEMApmBinding
+        """
+        return self._ApmBindings
+
+    @ApmBindings.setter
+    def ApmBindings(self, ApmBindings):
+        self._ApmBindings = ApmBindings
+
 
     def _deserialize(self, params):
         self._AppId = params.get("AppId")
@@ -42566,6 +42600,12 @@ class ModifyTDEMApplicationRequest(AbstractModel):
         self._Desc = params.get("Desc")
         self._ExcludeIgnoredErrors = params.get("ExcludeIgnoredErrors")
         self._ApmInstanceIds = params.get("ApmInstanceIds")
+        if params.get("ApmBindings") is not None:
+            self._ApmBindings = []
+            for item in params.get("ApmBindings"):
+                obj = TDEMApmBinding()
+                obj._deserialize(item)
+                self._ApmBindings.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -46508,6 +46548,102 @@ class SymbolicatedView(AbstractModel):
                 obj = EventFrame()
                 obj._deserialize(item)
                 self._Frames.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class TDEMApmBinding(AbstractModel):
+    r"""APM绑定参数
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>序号</p>
+        :type Id: int
+        :param _ApmRegionId: <p>apm实例所在的地域ID</p>
+        :type ApmRegionId: int
+        :param _ApmRegion: <p>apm实例所在的地域</p>
+        :type ApmRegion: str
+        :param _ApmInstanceId: <p>apm实例ID</p>
+        :type ApmInstanceId: str
+        :param _ApmInstanceName: <p>apm实例名称</p>
+        :type ApmInstanceName: str
+        """
+        self._Id = None
+        self._ApmRegionId = None
+        self._ApmRegion = None
+        self._ApmInstanceId = None
+        self._ApmInstanceName = None
+
+    @property
+    def Id(self):
+        r"""<p>序号</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def ApmRegionId(self):
+        r"""<p>apm实例所在的地域ID</p>
+        :rtype: int
+        """
+        return self._ApmRegionId
+
+    @ApmRegionId.setter
+    def ApmRegionId(self, ApmRegionId):
+        self._ApmRegionId = ApmRegionId
+
+    @property
+    def ApmRegion(self):
+        r"""<p>apm实例所在的地域</p>
+        :rtype: str
+        """
+        return self._ApmRegion
+
+    @ApmRegion.setter
+    def ApmRegion(self, ApmRegion):
+        self._ApmRegion = ApmRegion
+
+    @property
+    def ApmInstanceId(self):
+        r"""<p>apm实例ID</p>
+        :rtype: str
+        """
+        return self._ApmInstanceId
+
+    @ApmInstanceId.setter
+    def ApmInstanceId(self, ApmInstanceId):
+        self._ApmInstanceId = ApmInstanceId
+
+    @property
+    def ApmInstanceName(self):
+        r"""<p>apm实例名称</p>
+        :rtype: str
+        """
+        return self._ApmInstanceName
+
+    @ApmInstanceName.setter
+    def ApmInstanceName(self, ApmInstanceName):
+        self._ApmInstanceName = ApmInstanceName
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._ApmRegionId = params.get("ApmRegionId")
+        self._ApmRegion = params.get("ApmRegion")
+        self._ApmInstanceId = params.get("ApmInstanceId")
+        self._ApmInstanceName = params.get("ApmInstanceName")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

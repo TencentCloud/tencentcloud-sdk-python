@@ -5982,6 +5982,8 @@ CSIP:云安全中心
         :type LogType: str
         :param _LogSearch: 语句检索
         :type LogSearch: str
+        :param _NameEn: 告警名称英文（临时支持中国站英文版）
+        :type NameEn: str
         """
         self._ID = None
         self._Name = None
@@ -6012,6 +6014,7 @@ CSIP:云安全中心
         self._RiskTreatment = None
         self._LogType = None
         self._LogSearch = None
+        self._NameEn = None
 
     @property
     def ID(self):
@@ -6342,6 +6345,17 @@ CSIP:云安全中心
     def LogSearch(self, LogSearch):
         self._LogSearch = LogSearch
 
+    @property
+    def NameEn(self):
+        r"""告警名称英文（临时支持中国站英文版）
+        :rtype: str
+        """
+        return self._NameEn
+
+    @NameEn.setter
+    def NameEn(self, NameEn):
+        self._NameEn = NameEn
+
 
     def _deserialize(self, params):
         self._ID = params.get("ID")
@@ -6379,6 +6393,7 @@ CSIP:云安全中心
         self._RiskTreatment = params.get("RiskTreatment")
         self._LogType = params.get("LogType")
         self._LogSearch = params.get("LogSearch")
+        self._NameEn = params.get("NameEn")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -9882,17 +9897,17 @@ class AssetRiskItem(AbstractModel):
         :type CreateTime: str
         :param _UpdateTime: <p>更新时间</p>
         :type UpdateTime: str
-        :param _RiskStatus: <p>风险状态</p>
+        :param _RiskStatus: <p>风险状态</p><p>枚举值：</p><ul><li>0： 未修复</li><li>1： 已忽略</li><li>2： 已修复</li><li>3： 已标记处置</li><li>4： 无风险</li></ul>
         :type RiskStatus: int
         :param _RiskTitle: <p>风险名称</p>
         :type RiskTitle: str
-        :param _CheckType: <p>检查类型</p>
+        :param _CheckType: <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>
         :type CheckType: str
-        :param _Severity: <p>风险等级</p>
+        :param _Severity: <p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
         :type Severity: str
         :param _RiskRuleId: <p>风险规则ID</p>
         :type RiskRuleId: str
-        :param _Classify: <p>处置分类</p>
+        :param _Classify: <p>处置分类</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优</li></ul>
         :type Classify: str
         :param _StandardTerms: <p>等保合规</p>
         :type StandardTerms: list of StandardTerm
@@ -10024,7 +10039,7 @@ class AssetRiskItem(AbstractModel):
 
     @property
     def RiskStatus(self):
-        r"""<p>风险状态</p>
+        r"""<p>风险状态</p><p>枚举值：</p><ul><li>0： 未修复</li><li>1： 已忽略</li><li>2： 已修复</li><li>3： 已标记处置</li><li>4： 无风险</li></ul>
         :rtype: int
         """
         return self._RiskStatus
@@ -10046,7 +10061,7 @@ class AssetRiskItem(AbstractModel):
 
     @property
     def CheckType(self):
-        r"""<p>检查类型</p>
+        r"""<p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>
         :rtype: str
         """
         return self._CheckType
@@ -10057,7 +10072,7 @@ class AssetRiskItem(AbstractModel):
 
     @property
     def Severity(self):
-        r"""<p>风险等级</p>
+        r"""<p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
         :rtype: str
         """
         return self._Severity
@@ -10079,7 +10094,7 @@ class AssetRiskItem(AbstractModel):
 
     @property
     def Classify(self):
-        r"""<p>处置分类</p>
+        r"""<p>处置分类</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优</li></ul>
         :rtype: str
         """
         return self._Classify
@@ -22693,7 +22708,7 @@ class CheckRiskRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _RiskDetailId: 风险ID
+        :param _RiskDetailId: <p>风险ID</p>
         :type RiskDetailId: int
         :param _MemberId: <p>集团账号的成员id</p>
         :type MemberId: list of str
@@ -22703,7 +22718,7 @@ class CheckRiskRequest(AbstractModel):
 
     @property
     def RiskDetailId(self):
-        r"""风险ID
+        r"""<p>风险ID</p>
         :rtype: int
         """
         return self._RiskDetailId
@@ -22744,7 +22759,7 @@ class CheckRiskResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Message: 风险操作返回信息
+        :param _Message: <p>风险操作返回信息</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>
         :type Message: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -22754,7 +22769,7 @@ class CheckRiskResponse(AbstractModel):
 
     @property
     def Message(self):
-        r"""风险操作返回信息
+        r"""<p>风险操作返回信息</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>
         :rtype: str
         """
         return self._Message
@@ -22791,9 +22806,9 @@ class CheckViewRiskItem(AbstractModel):
         :type RiskRuleId: str
         :param _RiskTitle: <p>风险名称</p>
         :type RiskTitle: str
-        :param _CheckType: <p>检查类型</p>
+        :param _CheckType: <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>
         :type CheckType: str
-        :param _Severity: <p>风险等级</p>
+        :param _Severity: <p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
         :type Severity: str
         :param _RiskDesc: <p>存在1个风险项</p>
         :type RiskDesc: str
@@ -22803,7 +22818,7 @@ class CheckViewRiskItem(AbstractModel):
         :type UpdateTime: str
         :param _Provider: <p>云厂商</p>
         :type Provider: str
-        :param _RiskStatus: <p>风险状态</p>
+        :param _RiskStatus: <p>风险状态</p><p>枚举值：</p><ul><li>0： 未修复</li><li>1： 已忽略</li><li>2： 已修复</li><li>3： 已标记处置</li><li>4： 无风险</li></ul>
         :type RiskStatus: int
         :param _AssetCount: <p>受影响资产数量</p>
         :type AssetCount: int
@@ -22813,7 +22828,7 @@ class CheckViewRiskItem(AbstractModel):
         :type AssetType: str
         :param _EventType: <p>事件类型</p>
         :type EventType: str
-        :param _Classify: <p>处置分类</p>
+        :param _Classify: <p>处置分类</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优化</li></ul>
         :type Classify: str
         :param _StandardTerms: <p>cspm规范条款</p>
         :type StandardTerms: list of StandardTerm
@@ -22861,7 +22876,7 @@ class CheckViewRiskItem(AbstractModel):
 
     @property
     def CheckType(self):
-        r"""<p>检查类型</p>
+        r"""<p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>
         :rtype: str
         """
         return self._CheckType
@@ -22872,7 +22887,7 @@ class CheckViewRiskItem(AbstractModel):
 
     @property
     def Severity(self):
-        r"""<p>风险等级</p>
+        r"""<p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
         :rtype: str
         """
         return self._Severity
@@ -22927,7 +22942,7 @@ class CheckViewRiskItem(AbstractModel):
 
     @property
     def RiskStatus(self):
-        r"""<p>风险状态</p>
+        r"""<p>风险状态</p><p>枚举值：</p><ul><li>0： 未修复</li><li>1： 已忽略</li><li>2： 已修复</li><li>3： 已标记处置</li><li>4： 无风险</li></ul>
         :rtype: int
         """
         return self._RiskStatus
@@ -22982,7 +22997,7 @@ class CheckViewRiskItem(AbstractModel):
 
     @property
     def Classify(self):
-        r"""<p>处置分类</p>
+        r"""<p>处置分类</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优化</li></ul>
         :rtype: str
         """
         return self._Classify
@@ -27019,7 +27034,7 @@ class ComplianceCheckTypeItem(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CheckType: <p>检查类型</p>
+        :param _CheckType: <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>
         :type CheckType: str
         :param _Count: <p>关联检查项数量</p>
         :type Count: int
@@ -27029,7 +27044,7 @@ class ComplianceCheckTypeItem(AbstractModel):
 
     @property
     def CheckType(self):
-        r"""<p>检查类型</p>
+        r"""<p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>
         :rtype: str
         """
         return self._CheckType
@@ -48482,9 +48497,9 @@ class CustomRiskRuleDetailItem(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Status: 规则开启状态
+        :param _Status: <p>规则开启状态</p><p>枚举值：</p><ul><li>enable： 已开启</li><li>disable： 已关闭</li></ul>
         :type Status: str
-        :param _AppID: 租户ID
+        :param _AppID: <p>租户ID</p>
         :type AppID: int
         """
         self._Status = None
@@ -48492,7 +48507,7 @@ class CustomRiskRuleDetailItem(AbstractModel):
 
     @property
     def Status(self):
-        r"""规则开启状态
+        r"""<p>规则开启状态</p><p>枚举值：</p><ul><li>enable： 已开启</li><li>disable： 已关闭</li></ul>
         :rtype: str
         """
         return self._Status
@@ -48503,7 +48518,7 @@ class CustomRiskRuleDetailItem(AbstractModel):
 
     @property
     def AppID(self):
-        r"""租户ID
+        r"""<p>租户ID</p>
         :rtype: int
         """
         return self._AppID
@@ -48561,6 +48576,8 @@ class CustomRiskRuleItem(AbstractModel):
         :type AssetTypeIconURL: str
         :param _EnableDefault: <p>规则默认开启状态</p>
         :type EnableDefault: int
+        :param _SupportParams: <p>规则是否支持自定义</p><p>枚举值：</p><ul><li>0： 不支持</li><li>1： 支持</li></ul>
+        :type SupportParams: int
         """
         self._RuleID = None
         self._Provider = None
@@ -48576,6 +48593,7 @@ class CustomRiskRuleItem(AbstractModel):
         self._StandardTerms = None
         self._AssetTypeIconURL = None
         self._EnableDefault = None
+        self._SupportParams = None
 
     @property
     def RuleID(self):
@@ -48731,6 +48749,17 @@ class CustomRiskRuleItem(AbstractModel):
     def EnableDefault(self, EnableDefault):
         self._EnableDefault = EnableDefault
 
+    @property
+    def SupportParams(self):
+        r"""<p>规则是否支持自定义</p><p>枚举值：</p><ul><li>0： 不支持</li><li>1： 支持</li></ul>
+        :rtype: int
+        """
+        return self._SupportParams
+
+    @SupportParams.setter
+    def SupportParams(self, SupportParams):
+        self._SupportParams = SupportParams
+
 
     def _deserialize(self, params):
         self._RuleID = params.get("RuleID")
@@ -48752,6 +48781,7 @@ class CustomRiskRuleItem(AbstractModel):
                 self._StandardTerms.append(obj)
         self._AssetTypeIconURL = params.get("AssetTypeIconURL")
         self._EnableDefault = params.get("EnableDefault")
+        self._SupportParams = params.get("SupportParams")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -58201,13 +58231,13 @@ class DescribeAlertListRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Filter: 标签搜索筛选
+        :param _Filter: <p>标签搜索筛选</p>
         :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
-        :param _MemberId: 集团账号的成员id
+        :param _MemberId: <p>集团账号的成员id</p>
         :type MemberId: list of str
         :param _OperatedMemberId: 被调用的集团账号的成员id
         :type OperatedMemberId: list of str
-        :param _AssetType: 0:默认全部 1:资产ID 2:域名
+        :param _AssetType: <p>0:默认全部 1:资产ID 2:域名</p>
         :type AssetType: int
         """
         self._Filter = None
@@ -58217,7 +58247,7 @@ class DescribeAlertListRequest(AbstractModel):
 
     @property
     def Filter(self):
-        r"""标签搜索筛选
+        r"""<p>标签搜索筛选</p>
         :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
         """
         return self._Filter
@@ -58228,7 +58258,7 @@ class DescribeAlertListRequest(AbstractModel):
 
     @property
     def MemberId(self):
-        r"""集团账号的成员id
+        r"""<p>集团账号的成员id</p>
         :rtype: list of str
         """
         return self._MemberId
@@ -58250,7 +58280,7 @@ class DescribeAlertListRequest(AbstractModel):
 
     @property
     def AssetType(self):
-        r"""0:默认全部 1:资产ID 2:域名
+        r"""<p>0:默认全部 1:资产ID 2:域名</p>
         :rtype: int
         """
         return self._AssetType
@@ -58284,15 +58314,15 @@ class DescribeAlertListResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _AlertList: 全量告警列表
+        :param _AlertList: <p>全量告警列表</p>
         :type AlertList: list of AlertInfo
-        :param _AlertTypeCount: 告警大类数量
+        :param _AlertTypeCount: <p>告警大类数量</p>
         :type AlertTypeCount: list of TagCount
-        :param _TotalCount: 告警总数
+        :param _TotalCount: <p>告警总数</p>
         :type TotalCount: int
-        :param _ReturnCode: 0：succeed 1：timeout
+        :param _ReturnCode: <p>0：succeed 1：timeout</p>
         :type ReturnCode: int
-        :param _ReturnMsg: 返回状态信息
+        :param _ReturnMsg: <p>返回状态信息</p>
         :type ReturnMsg: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -58306,7 +58336,7 @@ class DescribeAlertListResponse(AbstractModel):
 
     @property
     def AlertList(self):
-        r"""全量告警列表
+        r"""<p>全量告警列表</p>
         :rtype: list of AlertInfo
         """
         return self._AlertList
@@ -58317,7 +58347,7 @@ class DescribeAlertListResponse(AbstractModel):
 
     @property
     def AlertTypeCount(self):
-        r"""告警大类数量
+        r"""<p>告警大类数量</p>
         :rtype: list of TagCount
         """
         return self._AlertTypeCount
@@ -58328,7 +58358,7 @@ class DescribeAlertListResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""告警总数
+        r"""<p>告警总数</p>
         :rtype: int
         """
         return self._TotalCount
@@ -58339,7 +58369,7 @@ class DescribeAlertListResponse(AbstractModel):
 
     @property
     def ReturnCode(self):
-        r"""0：succeed 1：timeout
+        r"""<p>0：succeed 1：timeout</p>
         :rtype: int
         """
         return self._ReturnCode
@@ -58350,7 +58380,7 @@ class DescribeAlertListResponse(AbstractModel):
 
     @property
     def ReturnMsg(self):
-        r"""返回状态信息
+        r"""<p>返回状态信息</p>
         :rtype: str
         """
         return self._ReturnMsg
@@ -59741,15 +59771,15 @@ class DescribeAssetRiskListRequest(AbstractModel):
         r"""
         :param _MemberId: <p>集团账号的成员id</p>
         :type MemberId: list of str
-        :param _Filters: 过滤内容
+        :param _Filters: <p>过滤内容</p>
         :type Filters: list of Filters
-        :param _Limit: 分页大小
+        :param _Limit: <p>分页大小</p>
         :type Limit: int
-        :param _Offset: 偏移量
+        :param _Offset: <p>偏移量</p>
         :type Offset: int
-        :param _Order: 排序类型
+        :param _Order: <p>排序类型</p>
         :type Order: str
-        :param _By: 排序字段
+        :param _By: <p>排序字段</p>
         :type By: str
         """
         self._MemberId = None
@@ -59772,7 +59802,7 @@ class DescribeAssetRiskListRequest(AbstractModel):
 
     @property
     def Filters(self):
-        r"""过滤内容
+        r"""<p>过滤内容</p>
         :rtype: list of Filters
         """
         return self._Filters
@@ -59783,7 +59813,7 @@ class DescribeAssetRiskListRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""分页大小
+        r"""<p>分页大小</p>
         :rtype: int
         """
         return self._Limit
@@ -59794,7 +59824,7 @@ class DescribeAssetRiskListRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""偏移量
+        r"""<p>偏移量</p>
         :rtype: int
         """
         return self._Offset
@@ -59805,7 +59835,7 @@ class DescribeAssetRiskListRequest(AbstractModel):
 
     @property
     def Order(self):
-        r"""排序类型
+        r"""<p>排序类型</p>
         :rtype: str
         """
         return self._Order
@@ -59816,7 +59846,7 @@ class DescribeAssetRiskListRequest(AbstractModel):
 
     @property
     def By(self):
-        r"""排序字段
+        r"""<p>排序字段</p>
         :rtype: str
         """
         return self._By
@@ -59855,13 +59885,13 @@ class DescribeAssetRiskListResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: 资产视角下风险数量
+        :param _TotalCount: <p>资产视角下风险数量</p>
         :type TotalCount: int
-        :param _AssetRiskList: 资产视角下风险列表
+        :param _AssetRiskList: <p>资产视角下风险列表</p>
         :type AssetRiskList: list of AssetRiskItem
-        :param _StandardNameList: 等保规范名称集合
+        :param _StandardNameList: <p>等保规范名称集合</p>
         :type StandardNameList: list of StandardItem
-        :param _AssetTypeList: 资产类型集合
+        :param _AssetTypeList: <p>资产类型集合</p>
         :type AssetTypeList: list of AttributeOptionSet
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -59874,7 +59904,7 @@ class DescribeAssetRiskListResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""资产视角下风险数量
+        r"""<p>资产视角下风险数量</p>
         :rtype: int
         """
         return self._TotalCount
@@ -59885,7 +59915,7 @@ class DescribeAssetRiskListResponse(AbstractModel):
 
     @property
     def AssetRiskList(self):
-        r"""资产视角下风险列表
+        r"""<p>资产视角下风险列表</p>
         :rtype: list of AssetRiskItem
         """
         return self._AssetRiskList
@@ -59896,7 +59926,7 @@ class DescribeAssetRiskListResponse(AbstractModel):
 
     @property
     def StandardNameList(self):
-        r"""等保规范名称集合
+        r"""<p>等保规范名称集合</p>
         :rtype: list of StandardItem
         """
         return self._StandardNameList
@@ -59907,7 +59937,7 @@ class DescribeAssetRiskListResponse(AbstractModel):
 
     @property
     def AssetTypeList(self):
-        r"""资产类型集合
+        r"""<p>资产类型集合</p>
         :rtype: list of AttributeOptionSet
         """
         return self._AssetTypeList
@@ -59958,7 +59988,7 @@ class DescribeAssetSyncTaskStatusRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TaskIDs: ["csip-xsjdjss"]
+        :param _TaskIDs: <p>[&quot;csip-xsjdjss&quot;]</p>
         :type TaskIDs: list of str
         :param _MemberId: <p>集团账号的成员id</p>
         :type MemberId: list of str
@@ -59968,7 +59998,7 @@ class DescribeAssetSyncTaskStatusRequest(AbstractModel):
 
     @property
     def TaskIDs(self):
-        r"""["csip-xsjdjss"]
+        r"""<p>[&quot;csip-xsjdjss&quot;]</p>
         :rtype: list of str
         """
         return self._TaskIDs
@@ -60009,7 +60039,7 @@ class DescribeAssetSyncTaskStatusResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TaskStatus: 资产同步任务状态
+        :param _TaskStatus: <p>资产同步任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务进行中</li></ul>
         :type TaskStatus: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -60019,7 +60049,7 @@ class DescribeAssetSyncTaskStatusResponse(AbstractModel):
 
     @property
     def TaskStatus(self):
-        r"""资产同步任务状态
+        r"""<p>资产同步任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务进行中</li></ul>
         :rtype: str
         """
         return self._TaskStatus
@@ -77720,15 +77750,15 @@ class DescribeConfigCheckRulesRequest(AbstractModel):
         r"""
         :param _MemberId: <p>集团账号的成员id</p>
         :type MemberId: list of str
-        :param _Filters: 过滤内容
+        :param _Filters: <p>过滤内容</p>
         :type Filters: list of Filters
-        :param _Limit: 分页大小
+        :param _Limit: <p>分页大小</p>
         :type Limit: int
-        :param _Offset: 偏移量
+        :param _Offset: <p>偏移量</p>
         :type Offset: int
-        :param _Order: 排序类型
+        :param _Order: <p>排序类型</p>
         :type Order: str
-        :param _By: 排序字段
+        :param _By: <p>排序字段</p>
         :type By: str
         """
         self._MemberId = None
@@ -77751,7 +77781,7 @@ class DescribeConfigCheckRulesRequest(AbstractModel):
 
     @property
     def Filters(self):
-        r"""过滤内容
+        r"""<p>过滤内容</p>
         :rtype: list of Filters
         """
         return self._Filters
@@ -77762,7 +77792,7 @@ class DescribeConfigCheckRulesRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""分页大小
+        r"""<p>分页大小</p>
         :rtype: int
         """
         return self._Limit
@@ -77773,7 +77803,7 @@ class DescribeConfigCheckRulesRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""偏移量
+        r"""<p>偏移量</p>
         :rtype: int
         """
         return self._Offset
@@ -77784,7 +77814,7 @@ class DescribeConfigCheckRulesRequest(AbstractModel):
 
     @property
     def Order(self):
-        r"""排序类型
+        r"""<p>排序类型</p>
         :rtype: str
         """
         return self._Order
@@ -77795,7 +77825,7 @@ class DescribeConfigCheckRulesRequest(AbstractModel):
 
     @property
     def By(self):
-        r"""排序字段
+        r"""<p>排序字段</p>
         :rtype: str
         """
         return self._By
@@ -77834,17 +77864,17 @@ class DescribeConfigCheckRulesResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: 风险规则数量
+        :param _TotalCount: <p>风险规则数量</p>
         :type TotalCount: int
-        :param _RuleList: 风险规则列表
+        :param _RuleList: <p>风险规则列表</p>
         :type RuleList: list of RiskRuleInfo
-        :param _ProviderList: 云厂商类型选项
+        :param _ProviderList: <p>云厂商类型选项</p>
         :type ProviderList: list of AttributeOptionSet
-        :param _RiskLevelList: 风险等级类型选项
+        :param _RiskLevelList: <p>风险等级类型选项</p>
         :type RiskLevelList: list of AttributeOptionSet
-        :param _DispositionTypeList: 处置分类选项
+        :param _DispositionTypeList: <p>处置分类选项</p>
         :type DispositionTypeList: list of AttributeOptionSet
-        :param _CheckTypeList: 检查类型选项
+        :param _CheckTypeList: <p>检查类型选项</p>
         :type CheckTypeList: list of AttributeOptionSet
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -77859,7 +77889,7 @@ class DescribeConfigCheckRulesResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""风险规则数量
+        r"""<p>风险规则数量</p>
         :rtype: int
         """
         return self._TotalCount
@@ -77870,7 +77900,7 @@ class DescribeConfigCheckRulesResponse(AbstractModel):
 
     @property
     def RuleList(self):
-        r"""风险规则列表
+        r"""<p>风险规则列表</p>
         :rtype: list of RiskRuleInfo
         """
         return self._RuleList
@@ -77881,7 +77911,7 @@ class DescribeConfigCheckRulesResponse(AbstractModel):
 
     @property
     def ProviderList(self):
-        r"""云厂商类型选项
+        r"""<p>云厂商类型选项</p>
         :rtype: list of AttributeOptionSet
         """
         return self._ProviderList
@@ -77892,7 +77922,7 @@ class DescribeConfigCheckRulesResponse(AbstractModel):
 
     @property
     def RiskLevelList(self):
-        r"""风险等级类型选项
+        r"""<p>风险等级类型选项</p>
         :rtype: list of AttributeOptionSet
         """
         return self._RiskLevelList
@@ -77903,7 +77933,7 @@ class DescribeConfigCheckRulesResponse(AbstractModel):
 
     @property
     def DispositionTypeList(self):
-        r"""处置分类选项
+        r"""<p>处置分类选项</p>
         :rtype: list of AttributeOptionSet
         """
         return self._DispositionTypeList
@@ -77914,7 +77944,7 @@ class DescribeConfigCheckRulesResponse(AbstractModel):
 
     @property
     def CheckTypeList(self):
-        r"""检查类型选项
+        r"""<p>检查类型选项</p>
         :rtype: list of AttributeOptionSet
         """
         return self._CheckTypeList
@@ -95167,9 +95197,9 @@ class DescribeExposeRisksRequest(AbstractModel):
         r"""
         :param _MemberId: <p>集团账号的成员id</p>
         :type MemberId: list of str
-        :param _ExposureID: 边界资产ID
+        :param _ExposureID: <p>边界资产ID</p>
         :type ExposureID: int
-        :param _Filters: 过滤条件
+        :param _Filters: <p>过滤条件</p>
         :type Filters: list of Filters
         """
         self._MemberId = None
@@ -95189,7 +95219,7 @@ class DescribeExposeRisksRequest(AbstractModel):
 
     @property
     def ExposureID(self):
-        r"""边界资产ID
+        r"""<p>边界资产ID</p>
         :rtype: int
         """
         return self._ExposureID
@@ -95200,7 +95230,7 @@ class DescribeExposeRisksRequest(AbstractModel):
 
     @property
     def Filters(self):
-        r"""过滤条件
+        r"""<p>过滤条件</p>
         :rtype: list of Filters
         """
         return self._Filters
@@ -95236,7 +95266,7 @@ class DescribeExposeRisksResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ExposeRiskList: 边界待处理风险列表
+        :param _ExposeRiskList: <p>边界待处理风险列表</p>
         :type ExposeRiskList: list of ExposeRiskItem
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -95246,7 +95276,7 @@ class DescribeExposeRisksResponse(AbstractModel):
 
     @property
     def ExposeRiskList(self):
-        r"""边界待处理风险列表
+        r"""<p>边界待处理风险列表</p>
         :rtype: list of ExposeRiskItem
         """
         return self._ExposeRiskList
@@ -95284,14 +95314,14 @@ class DescribeExposeRulesRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Filters: 过滤项
+        :param _Filters: <p>过滤项</p>
         :type Filters: list of Filters
         """
         self._Filters = None
 
     @property
     def Filters(self):
-        r"""过滤项
+        r"""<p>过滤项</p>
         :rtype: list of Filters
         """
         return self._Filters
@@ -95325,7 +95355,7 @@ class DescribeExposeRulesResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ExposeRuleList: 边界规则列表
+        :param _ExposeRuleList: <p>边界规则列表</p>
         :type ExposeRuleList: list of ExposeRuleItem
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -95335,7 +95365,7 @@ class DescribeExposeRulesResponse(AbstractModel):
 
     @property
     def ExposeRuleList(self):
-        r"""边界规则列表
+        r"""<p>边界规则列表</p>
         :rtype: list of ExposeRuleItem
         """
         return self._ExposeRuleList
@@ -95676,13 +95706,13 @@ class DescribeExposureStatisticsItem(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Title: 风险标题
+        :param _Title: <p>风险标题</p>
         :type Title: str
-        :param _Severity: 风险等级
+        :param _Severity: <p>风险等级</p><p>枚举值：</p><ul><li>emergency： 紧急</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
         :type Severity: str
-        :param _RuleType: 风险类型
+        :param _RuleType: <p>风险类型</p><p>枚举值：</p><ul><li>backendhost_high_baseline_risk： 边界后端主机存在弱口令或未授权访问</li><li>all_port_open： 全端口对公网开放</li><li>use_high_risk_port： 使用了高危的端口号</li><li>port_range_open： 按端口范围对公网开放</li><li>waf_access_no_acl： 已接入Waf,未配置回源ACL</li><li>use_unstandard_port： 使用了非标的端口号</li><li>unknown_asset： 发现影子资产</li><li>unaccess_asset： 资产当前无法访问</li></ul>
         :type RuleType: str
-        :param _RiskCount: 关联风险数量
+        :param _RiskCount: <p>关联风险数量</p>
         :type RiskCount: int
         """
         self._Title = None
@@ -95692,7 +95722,7 @@ class DescribeExposureStatisticsItem(AbstractModel):
 
     @property
     def Title(self):
-        r"""风险标题
+        r"""<p>风险标题</p>
         :rtype: str
         """
         return self._Title
@@ -95703,7 +95733,7 @@ class DescribeExposureStatisticsItem(AbstractModel):
 
     @property
     def Severity(self):
-        r"""风险等级
+        r"""<p>风险等级</p><p>枚举值：</p><ul><li>emergency： 紧急</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
         :rtype: str
         """
         return self._Severity
@@ -95714,7 +95744,7 @@ class DescribeExposureStatisticsItem(AbstractModel):
 
     @property
     def RuleType(self):
-        r"""风险类型
+        r"""<p>风险类型</p><p>枚举值：</p><ul><li>backendhost_high_baseline_risk： 边界后端主机存在弱口令或未授权访问</li><li>all_port_open： 全端口对公网开放</li><li>use_high_risk_port： 使用了高危的端口号</li><li>port_range_open： 按端口范围对公网开放</li><li>waf_access_no_acl： 已接入Waf,未配置回源ACL</li><li>use_unstandard_port： 使用了非标的端口号</li><li>unknown_asset： 发现影子资产</li><li>unaccess_asset： 资产当前无法访问</li></ul>
         :rtype: str
         """
         return self._RuleType
@@ -95725,7 +95755,7 @@ class DescribeExposureStatisticsItem(AbstractModel):
 
     @property
     def RiskCount(self):
-        r"""关联风险数量
+        r"""<p>关联风险数量</p>
         :rtype: int
         """
         return self._RiskCount
@@ -95933,15 +95963,15 @@ class DescribeExposuresRequest(AbstractModel):
         r"""
         :param _MemberId: <p>集团账号的成员id</p>
         :type MemberId: list of str
-        :param _Filters: 过滤内容
+        :param _Filters: <p>过滤内容</p>
         :type Filters: list of Filters
-        :param _Limit: 分页大小
+        :param _Limit: <p>分页大小</p>
         :type Limit: int
-        :param _Offset: 偏移量
+        :param _Offset: <p>偏移量</p>
         :type Offset: int
-        :param _Order: 排序类型
+        :param _Order: <p>排序类型</p>
         :type Order: str
-        :param _By: 排序字段
+        :param _By: <p>排序字段</p>
         :type By: str
         """
         self._MemberId = None
@@ -95964,7 +95994,7 @@ class DescribeExposuresRequest(AbstractModel):
 
     @property
     def Filters(self):
-        r"""过滤内容
+        r"""<p>过滤内容</p>
         :rtype: list of Filters
         """
         return self._Filters
@@ -95975,7 +96005,7 @@ class DescribeExposuresRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""分页大小
+        r"""<p>分页大小</p>
         :rtype: int
         """
         return self._Limit
@@ -95986,7 +96016,7 @@ class DescribeExposuresRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""偏移量
+        r"""<p>偏移量</p>
         :rtype: int
         """
         return self._Offset
@@ -95997,7 +96027,7 @@ class DescribeExposuresRequest(AbstractModel):
 
     @property
     def Order(self):
-        r"""排序类型
+        r"""<p>排序类型</p>
         :rtype: str
         """
         return self._Order
@@ -96008,7 +96038,7 @@ class DescribeExposuresRequest(AbstractModel):
 
     @property
     def By(self):
-        r"""排序字段
+        r"""<p>排序字段</p>
         :rtype: str
         """
         return self._By
@@ -96047,9 +96077,9 @@ class DescribeExposuresResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: 云边界分析资产数量
+        :param _TotalCount: <p>云边界分析资产数量</p>
         :type TotalCount: int
-        :param _ExposeList: 云边界分析资产列表
+        :param _ExposeList: <p>云边界分析资产列表</p>
         :type ExposeList: list of ExposesItem
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -96060,7 +96090,7 @@ class DescribeExposuresResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""云边界分析资产数量
+        r"""<p>云边界分析资产数量</p>
         :rtype: int
         """
         return self._TotalCount
@@ -96071,7 +96101,7 @@ class DescribeExposuresResponse(AbstractModel):
 
     @property
     def ExposeList(self):
-        r"""云边界分析资产列表
+        r"""<p>云边界分析资产列表</p>
         :rtype: list of ExposesItem
         """
         return self._ExposeList
@@ -106747,13 +106777,13 @@ class DescribePortDetectListRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ExposureID: 边界分析ID
+        :param _ExposureID: <p>边界分析ID</p>
         :type ExposureID: int
         :param _MemberId: <p>集团账号的成员id</p>
         :type MemberId: list of str
-        :param _Limit: 分页大小
+        :param _Limit: <p>分页大小</p>
         :type Limit: int
-        :param _Offset: 偏移量
+        :param _Offset: <p>偏移量</p>
         :type Offset: int
         """
         self._ExposureID = None
@@ -106763,7 +106793,7 @@ class DescribePortDetectListRequest(AbstractModel):
 
     @property
     def ExposureID(self):
-        r"""边界分析ID
+        r"""<p>边界分析ID</p>
         :rtype: int
         """
         return self._ExposureID
@@ -106785,7 +106815,7 @@ class DescribePortDetectListRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""分页大小
+        r"""<p>分页大小</p>
         :rtype: int
         """
         return self._Limit
@@ -106796,7 +106826,7 @@ class DescribePortDetectListRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""偏移量
+        r"""<p>偏移量</p>
         :rtype: int
         """
         return self._Offset
@@ -106828,9 +106858,9 @@ class DescribePortDetectListResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: 端口探测数量
+        :param _TotalCount: <p>端口探测数量</p>
         :type TotalCount: int
-        :param _PortDetectList: 端口探测列表
+        :param _PortDetectList: <p>端口探测列表</p>
         :type PortDetectList: list of PortDetectInfo
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -106841,7 +106871,7 @@ class DescribePortDetectListResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""端口探测数量
+        r"""<p>端口探测数量</p>
         :rtype: int
         """
         return self._TotalCount
@@ -106852,7 +106882,7 @@ class DescribePortDetectListResponse(AbstractModel):
 
     @property
     def PortDetectList(self):
-        r"""端口探测列表
+        r"""<p>端口探测列表</p>
         :rtype: list of PortDetectInfo
         """
         return self._PortDetectList
@@ -111254,21 +111284,21 @@ class DescribeRiskDetailListRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _RiskRuleId: 风险规则ID
+        :param _RiskRuleId: <p>风险规则ID</p>
         :type RiskRuleId: str
         :param _MemberId: <p>集团账号的成员id</p>
         :type MemberId: list of str
-        :param _Filters: 过滤内容
+        :param _Filters: <p>过滤内容</p>
         :type Filters: list of Filters
-        :param _Limit: 分页大小
+        :param _Limit: <p>分页大小</p>
         :type Limit: int
-        :param _Offset: 偏移量
+        :param _Offset: <p>偏移量</p>
         :type Offset: int
-        :param _Order: 排序类型
+        :param _Order: <p>排序类型</p>
         :type Order: str
-        :param _By: 排序字段
+        :param _By: <p>排序字段</p>
         :type By: str
-        :param _InstanceId: 实例ID
+        :param _InstanceId: <p>实例ID</p>
         :type InstanceId: str
         """
         self._RiskRuleId = None
@@ -111282,7 +111312,7 @@ class DescribeRiskDetailListRequest(AbstractModel):
 
     @property
     def RiskRuleId(self):
-        r"""风险规则ID
+        r"""<p>风险规则ID</p>
         :rtype: str
         """
         return self._RiskRuleId
@@ -111304,7 +111334,7 @@ class DescribeRiskDetailListRequest(AbstractModel):
 
     @property
     def Filters(self):
-        r"""过滤内容
+        r"""<p>过滤内容</p>
         :rtype: list of Filters
         """
         return self._Filters
@@ -111315,7 +111345,7 @@ class DescribeRiskDetailListRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""分页大小
+        r"""<p>分页大小</p>
         :rtype: int
         """
         return self._Limit
@@ -111326,7 +111356,7 @@ class DescribeRiskDetailListRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""偏移量
+        r"""<p>偏移量</p>
         :rtype: int
         """
         return self._Offset
@@ -111337,7 +111367,7 @@ class DescribeRiskDetailListRequest(AbstractModel):
 
     @property
     def Order(self):
-        r"""排序类型
+        r"""<p>排序类型</p>
         :rtype: str
         """
         return self._Order
@@ -111348,7 +111378,7 @@ class DescribeRiskDetailListRequest(AbstractModel):
 
     @property
     def By(self):
-        r"""排序字段
+        r"""<p>排序字段</p>
         :rtype: str
         """
         return self._By
@@ -111359,7 +111389,7 @@ class DescribeRiskDetailListRequest(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""实例ID
+        r"""<p>实例ID</p>
         :rtype: str
         """
         return self._InstanceId
@@ -111400,9 +111430,9 @@ class DescribeRiskDetailListResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: 资产视角下风险详情数量
+        :param _TotalCount: <p>资产视角下风险详情数量</p>
         :type TotalCount: int
-        :param _AssetRiskDetailList: 资产视角下风险详情列表
+        :param _AssetRiskDetailList: <p>资产视角下风险详情列表</p>
         :type AssetRiskDetailList: list of RiskDetailItem
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -111413,7 +111443,7 @@ class DescribeRiskDetailListResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""资产视角下风险详情数量
+        r"""<p>资产视角下风险详情数量</p>
         :rtype: int
         """
         return self._TotalCount
@@ -111424,7 +111454,7 @@ class DescribeRiskDetailListResponse(AbstractModel):
 
     @property
     def AssetRiskDetailList(self):
-        r"""资产视角下风险详情列表
+        r"""<p>资产视角下风险详情列表</p>
         :rtype: list of RiskDetailItem
         """
         return self._AssetRiskDetailList
@@ -111735,15 +111765,15 @@ class DescribeRiskRulesRequest(AbstractModel):
         r"""
         :param _MemberId: 集团账号的成员id
         :type MemberId: list of str
-        :param _Filters: 过滤内容
+        :param _Filters: <p>过滤内容</p>
         :type Filters: list of Filters
-        :param _Limit: 分页大小
+        :param _Limit: <p>分页大小</p>
         :type Limit: int
-        :param _Offset: 偏移量
+        :param _Offset: <p>偏移量</p>
         :type Offset: int
-        :param _Order: 排序类型
+        :param _Order: <p>排序类型</p>
         :type Order: str
-        :param _By: 排序字段
+        :param _By: <p>排序字段</p>
         :type By: str
         """
         self._MemberId = None
@@ -111766,7 +111796,7 @@ class DescribeRiskRulesRequest(AbstractModel):
 
     @property
     def Filters(self):
-        r"""过滤内容
+        r"""<p>过滤内容</p>
         :rtype: list of Filters
         """
         return self._Filters
@@ -111777,7 +111807,7 @@ class DescribeRiskRulesRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""分页大小
+        r"""<p>分页大小</p>
         :rtype: int
         """
         return self._Limit
@@ -111788,7 +111818,7 @@ class DescribeRiskRulesRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""偏移量
+        r"""<p>偏移量</p>
         :rtype: int
         """
         return self._Offset
@@ -111799,7 +111829,7 @@ class DescribeRiskRulesRequest(AbstractModel):
 
     @property
     def Order(self):
-        r"""排序类型
+        r"""<p>排序类型</p>
         :rtype: str
         """
         return self._Order
@@ -111810,7 +111840,7 @@ class DescribeRiskRulesRequest(AbstractModel):
 
     @property
     def By(self):
-        r"""排序字段
+        r"""<p>排序字段</p>
         :rtype: str
         """
         return self._By
@@ -111849,11 +111879,11 @@ class DescribeRiskRulesResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: 风险规则数量
+        :param _TotalCount: <p>风险规则数量</p>
         :type TotalCount: int
-        :param _RiskRuleList: 风险规则列表
+        :param _RiskRuleList: <p>风险规则列表</p>
         :type RiskRuleList: list of RiskRuleItem
-        :param _InstanceTypeList: 实例类型选项
+        :param _InstanceTypeList: <p>实例类型选项</p>
         :type InstanceTypeList: list of AttributeOptionSet
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -111865,7 +111895,7 @@ class DescribeRiskRulesResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""风险规则数量
+        r"""<p>风险规则数量</p>
         :rtype: int
         """
         return self._TotalCount
@@ -111876,7 +111906,7 @@ class DescribeRiskRulesResponse(AbstractModel):
 
     @property
     def RiskRuleList(self):
-        r"""风险规则列表
+        r"""<p>风险规则列表</p>
         :rtype: list of RiskRuleItem
         """
         return self._RiskRuleList
@@ -111887,7 +111917,7 @@ class DescribeRiskRulesResponse(AbstractModel):
 
     @property
     def InstanceTypeList(self):
-        r"""实例类型选项
+        r"""<p>实例类型选项</p>
         :rtype: list of AttributeOptionSet
         """
         return self._InstanceTypeList
@@ -116587,16 +116617,11 @@ class DescribeSkillScanResultRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ContentHash: ZIP 文件的 SHA256 Hash
-参数格式：sha256:<64位hex>
+        :param _ContentHash: <p>ZIP 文件的 SHA256 Hash<br>参数格式：sha256:&lt;64位hex&gt;</p>
         :type ContentHash: str
-        :param _EngineVersion: 指定引擎版本号
-取值参考：由 CreateSkillScan 接口返回
+        :param _EngineVersion: <p>指定引擎版本号<br>取值参考：由 CreateSkillScan 接口返回</p>
         :type EngineVersion: int
-        :param _ReportURLExpireHours: 报告签名地址有效期
-单位：小时
-默认值：8760（1年）
-补充说明：对返回的 ReportURL 生效
+        :param _ReportURLExpireHours: <p>报告签名地址有效期<br>单位：小时<br>默认值：8760（1年）<br>补充说明：对返回的 ReportURL 生效</p>
         :type ReportURLExpireHours: int
         """
         self._ContentHash = None
@@ -116605,8 +116630,7 @@ class DescribeSkillScanResultRequest(AbstractModel):
 
     @property
     def ContentHash(self):
-        r"""ZIP 文件的 SHA256 Hash
-参数格式：sha256:<64位hex>
+        r"""<p>ZIP 文件的 SHA256 Hash<br>参数格式：sha256:&lt;64位hex&gt;</p>
         :rtype: str
         """
         return self._ContentHash
@@ -116617,8 +116641,7 @@ class DescribeSkillScanResultRequest(AbstractModel):
 
     @property
     def EngineVersion(self):
-        r"""指定引擎版本号
-取值参考：由 CreateSkillScan 接口返回
+        r"""<p>指定引擎版本号<br>取值参考：由 CreateSkillScan 接口返回</p>
         :rtype: int
         """
         return self._EngineVersion
@@ -116629,10 +116652,7 @@ class DescribeSkillScanResultRequest(AbstractModel):
 
     @property
     def ReportURLExpireHours(self):
-        r"""报告签名地址有效期
-单位：小时
-默认值：8760（1年）
-补充说明：对返回的 ReportURL 生效
+        r"""<p>报告签名地址有效期<br>单位：小时<br>默认值：8760（1年）<br>补充说明：对返回的 ReportURL 生效</p>
         :rtype: int
         """
         return self._ReportURLExpireHours
@@ -116663,14 +116683,9 @@ class DescribeSkillScanResultResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Status: 检测状态
-枚举值：
-SUCCESS：检测完成，有结果
-SCANNING：检测进行中
-NOT_FOUND：无检测记录
-FAILED：检测失败
+        :param _Status: <p>检测状态<br>枚举值：<br>SUCCESS：检测完成，有结果<br>SCANNING：检测进行中<br>NOT_FOUND：无检测记录<br>FAILED：检测失败</p>
         :type Status: str
-        :param _Data: 检测结果详情。Status=SUCCESS 时大部分字段有值；Status=SCANNING 时仅包含 ContentHash 和 CreatedAt；Status=FAILED 时仅包含 ContentHash、FailedAt 和 Message；Status=NOT_FOUND 时仅包含 ContentHash
+        :param _Data: <p>检测结果详情。Status=SUCCESS 时大部分字段有值；Status=SCANNING 时仅包含 ContentHash 和 CreatedAt；Status=FAILED 时仅包含 ContentHash、FailedAt 和 Message；Status=NOT_FOUND 时仅包含 ContentHash</p>
         :type Data: :class:`tencentcloud.csip.v20221121.models.SkillScanItem`
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -116681,12 +116696,7 @@ FAILED：检测失败
 
     @property
     def Status(self):
-        r"""检测状态
-枚举值：
-SUCCESS：检测完成，有结果
-SCANNING：检测进行中
-NOT_FOUND：无检测记录
-FAILED：检测失败
+        r"""<p>检测状态<br>枚举值：<br>SUCCESS：检测完成，有结果<br>SCANNING：检测进行中<br>NOT_FOUND：无检测记录<br>FAILED：检测失败</p>
         :rtype: str
         """
         return self._Status
@@ -116697,7 +116707,7 @@ FAILED：检测失败
 
     @property
     def Data(self):
-        r"""检测结果详情。Status=SUCCESS 时大部分字段有值；Status=SCANNING 时仅包含 ContentHash 和 CreatedAt；Status=FAILED 时仅包含 ContentHash、FailedAt 和 Message；Status=NOT_FOUND 时仅包含 ContentHash
+        r"""<p>检测结果详情。Status=SUCCESS 时大部分字段有值；Status=SCANNING 时仅包含 ContentHash 和 CreatedAt；Status=FAILED 时仅包含 ContentHash、FailedAt 和 Message；Status=NOT_FOUND 时仅包含 ContentHash</p>
         :rtype: :class:`tencentcloud.csip.v20221121.models.SkillScanItem`
         """
         return self._Data
@@ -140095,11 +140105,11 @@ class ExposeRiskItem(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _RuleType: 规则类型
+        :param _RuleType: <p>规则类型</p><p>枚举值：</p><ul><li>backendhost_high_baseline_risk： 边界后端主机存在弱口令或未授权访问</li><li>all_port_open： 全端口对公网开放</li><li>use_high_risk_port： 使用了高危的端口号</li><li>port_range_open： 按端口范围对公网开放</li><li>waf_access_no_acl： 已接入Waf,未配置回源ACL</li><li>use_unstandard_port： 使用了非标的端口号</li><li>unknown_asset： 发现影子资产</li><li>unaccess_asset： 资产当前无法访问</li></ul>
         :type RuleType: str
-        :param _Severity: 风险等级
+        :param _Severity: <p>风险等级</p><p>枚举值：</p><ul><li>emergency： 紧急</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
         :type Severity: str
-        :param _Title: 规则名称
+        :param _Title: <p>规则名称</p>
         :type Title: str
         """
         self._RuleType = None
@@ -140108,7 +140118,7 @@ class ExposeRiskItem(AbstractModel):
 
     @property
     def RuleType(self):
-        r"""规则类型
+        r"""<p>规则类型</p><p>枚举值：</p><ul><li>backendhost_high_baseline_risk： 边界后端主机存在弱口令或未授权访问</li><li>all_port_open： 全端口对公网开放</li><li>use_high_risk_port： 使用了高危的端口号</li><li>port_range_open： 按端口范围对公网开放</li><li>waf_access_no_acl： 已接入Waf,未配置回源ACL</li><li>use_unstandard_port： 使用了非标的端口号</li><li>unknown_asset： 发现影子资产</li><li>unaccess_asset： 资产当前无法访问</li></ul>
         :rtype: str
         """
         return self._RuleType
@@ -140119,7 +140129,7 @@ class ExposeRiskItem(AbstractModel):
 
     @property
     def Severity(self):
-        r"""风险等级
+        r"""<p>风险等级</p><p>枚举值：</p><ul><li>emergency： 紧急</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
         :rtype: str
         """
         return self._Severity
@@ -140130,7 +140140,7 @@ class ExposeRiskItem(AbstractModel):
 
     @property
     def Title(self):
-        r"""规则名称
+        r"""<p>规则名称</p>
         :rtype: str
         """
         return self._Title
@@ -140161,13 +140171,13 @@ class ExposeRuleItem(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _RuleType: 规则类型
+        :param _RuleType: <p>规则类型</p><p>枚举值：</p><ul><li>backendhost_high_baseline_risk： 边界后端主机存在弱口令或未授权访问</li><li>all_port_open： 全端口对公网开放</li><li>use_high_risk_port： 使用了高危的端口号</li><li>port_range_open： 按端口范围对公网开放</li><li>waf_access_no_acl： 已接入Waf,未配置回源ACL</li><li>use_unstandard_port： 使用了非标的端口号</li><li>unknown_asset： 发现影子资产</li><li>unaccess_asset： 资产当前无法访问</li></ul>
         :type RuleType: str
-        :param _Severity: 风险等级
+        :param _Severity: <p>风险等级</p><p>枚举值：</p><ul><li>emergency： 紧急</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
         :type Severity: str
-        :param _Title: 规则名称
+        :param _Title: <p>规则名称</p>
         :type Title: str
-        :param _FixAdvice: 修复建议
+        :param _FixAdvice: <p>修复建议</p>
         :type FixAdvice: str
         """
         self._RuleType = None
@@ -140177,7 +140187,7 @@ class ExposeRuleItem(AbstractModel):
 
     @property
     def RuleType(self):
-        r"""规则类型
+        r"""<p>规则类型</p><p>枚举值：</p><ul><li>backendhost_high_baseline_risk： 边界后端主机存在弱口令或未授权访问</li><li>all_port_open： 全端口对公网开放</li><li>use_high_risk_port： 使用了高危的端口号</li><li>port_range_open： 按端口范围对公网开放</li><li>waf_access_no_acl： 已接入Waf,未配置回源ACL</li><li>use_unstandard_port： 使用了非标的端口号</li><li>unknown_asset： 发现影子资产</li><li>unaccess_asset： 资产当前无法访问</li></ul>
         :rtype: str
         """
         return self._RuleType
@@ -140188,7 +140198,7 @@ class ExposeRuleItem(AbstractModel):
 
     @property
     def Severity(self):
-        r"""风险等级
+        r"""<p>风险等级</p><p>枚举值：</p><ul><li>emergency： 紧急</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
         :rtype: str
         """
         return self._Severity
@@ -140199,7 +140209,7 @@ class ExposeRuleItem(AbstractModel):
 
     @property
     def Title(self):
-        r"""规则名称
+        r"""<p>规则名称</p>
         :rtype: str
         """
         return self._Title
@@ -140210,7 +140220,7 @@ class ExposeRuleItem(AbstractModel):
 
     @property
     def FixAdvice(self):
-        r"""修复建议
+        r"""<p>修复建议</p>
         :rtype: str
         """
         return self._FixAdvice
@@ -140335,9 +140345,9 @@ class ExposesItem(AbstractModel):
         :type Ip: str
         :param _Port: <p>端口或者端口范围</p>
         :type Port: str
-        :param _Status: <p>开放</p>
+        :param _Status: <p>开放</p><p>枚举值：</p><ul><li>close： 无法访问</li><li>open： 完全开放</li><li>acl： 受限访问</li></ul>
         :type Status: str
-        :param _RiskType: <p>风险类型</p>
+        :param _RiskType: <p>风险类型</p><p>枚举值：</p><ul><li>high_risk_port： 高危端口</li><li>no_standard_port： 非标端口</li><li>no_waf_protection： 未接入WAF防护</li><li>other： 其他</li></ul>
         :type RiskType: str
         :param _AclType: <p>acl类型</p>
         :type AclType: str
@@ -140371,7 +140381,7 @@ class ExposesItem(AbstractModel):
         :type DisplayStatus: str
         :param _DisplayRiskType: <p>端口状态</p>
         :type DisplayRiskType: str
-        :param _ScanTaskStatus: <p>扫描任务状态</p>
+        :param _ScanTaskStatus: <p>扫描任务状态</p><p>枚举值：</p><ul><li>running： 任务运行中</li><li>finish： 任务已完成</li><li>fail： 任务已失败</li><li>stop： 任务已停止</li><li>unknown： 未知</li></ul>
         :type ScanTaskStatus: str
         :param _Uuid: <p>uuid</p>
         :type Uuid: str
@@ -140387,7 +140397,7 @@ class ExposesItem(AbstractModel):
         :type PortDetectCount: int
         :param _PortDetectResult: <p>端口开放结果</p>
         :type PortDetectResult: str
-        :param _Tag: <p>标签</p>
+        :param _Tag: <p>标签</p><p>枚举值：</p><ul><li>legit_business： 合理业务</li><li>to_governance： 需要治理</li><li>temporary_open： 临时开放</li></ul>
         :type Tag: str
         :param _Comment: <p>备注</p>
         :type Comment: str
@@ -140507,7 +140517,7 @@ class ExposesItem(AbstractModel):
 
     @property
     def Status(self):
-        r"""<p>开放</p>
+        r"""<p>开放</p><p>枚举值：</p><ul><li>close： 无法访问</li><li>open： 完全开放</li><li>acl： 受限访问</li></ul>
         :rtype: str
         """
         return self._Status
@@ -140518,7 +140528,7 @@ class ExposesItem(AbstractModel):
 
     @property
     def RiskType(self):
-        r"""<p>风险类型</p>
+        r"""<p>风险类型</p><p>枚举值：</p><ul><li>high_risk_port： 高危端口</li><li>no_standard_port： 非标端口</li><li>no_waf_protection： 未接入WAF防护</li><li>other： 其他</li></ul>
         :rtype: str
         """
         return self._RiskType
@@ -140705,7 +140715,7 @@ class ExposesItem(AbstractModel):
 
     @property
     def ScanTaskStatus(self):
-        r"""<p>扫描任务状态</p>
+        r"""<p>扫描任务状态</p><p>枚举值：</p><ul><li>running： 任务运行中</li><li>finish： 任务已完成</li><li>fail： 任务已失败</li><li>stop： 任务已停止</li><li>unknown： 未知</li></ul>
         :rtype: str
         """
         return self._ScanTaskStatus
@@ -140793,7 +140803,7 @@ class ExposesItem(AbstractModel):
 
     @property
     def Tag(self):
-        r"""<p>标签</p>
+        r"""<p>标签</p><p>枚举值：</p><ul><li>legit_business： 合理业务</li><li>to_governance： 需要治理</li><li>temporary_open： 临时开放</li></ul>
         :rtype: str
         """
         return self._Tag
@@ -170413,7 +170423,7 @@ class ModifyExposureAutoTagRuleResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Message: <p>操作结果</p>
+        :param _Message: <p>操作结果</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>
         :type Message: str
         :param _HasRunningApply: <p>当前是否有正在运行的打标任务</p>
         :type HasRunningApply: bool
@@ -170426,7 +170436,7 @@ class ModifyExposureAutoTagRuleResponse(AbstractModel):
 
     @property
     def Message(self):
-        r"""<p>操作结果</p>
+        r"""<p>操作结果</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>
         :rtype: str
         """
         return self._Message
@@ -170580,13 +170590,13 @@ class ModifyExposureTagRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ExposureIDs: 云边界分析ID集合
+        :param _ExposureIDs: <p>云边界分析ID集合</p>
         :type ExposureIDs: list of int non-negative
-        :param _Tag: 标签
+        :param _Tag: <p>标签</p>
         :type Tag: str
         :param _MemberId: <p>集团账号的成员id</p>
         :type MemberId: list of str
-        :param _Comment: 备注
+        :param _Comment: <p>备注</p>
         :type Comment: str
         """
         self._ExposureIDs = None
@@ -170596,7 +170606,7 @@ class ModifyExposureTagRequest(AbstractModel):
 
     @property
     def ExposureIDs(self):
-        r"""云边界分析ID集合
+        r"""<p>云边界分析ID集合</p>
         :rtype: list of int non-negative
         """
         return self._ExposureIDs
@@ -170607,7 +170617,7 @@ class ModifyExposureTagRequest(AbstractModel):
 
     @property
     def Tag(self):
-        r"""标签
+        r"""<p>标签</p>
         :rtype: str
         """
         return self._Tag
@@ -170629,7 +170639,7 @@ class ModifyExposureTagRequest(AbstractModel):
 
     @property
     def Comment(self):
-        r"""备注
+        r"""<p>备注</p>
         :rtype: str
         """
         return self._Comment
@@ -170661,7 +170671,7 @@ class ModifyExposureTagResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Message: 更新标签操作返回信息
+        :param _Message: <p>更新标签操作返回信息</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>
         :type Message: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -170671,7 +170681,7 @@ class ModifyExposureTagResponse(AbstractModel):
 
     @property
     def Message(self):
-        r"""更新标签操作返回信息
+        r"""<p>更新标签操作返回信息</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>
         :rtype: str
         """
         return self._Message
@@ -176120,7 +176130,7 @@ class ModifyRiskScanCronConfigResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Message: <p>操作返回</p>
+        :param _Message: <p>操作返回</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>
         :type Message: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -176130,7 +176140,7 @@ class ModifyRiskScanCronConfigResponse(AbstractModel):
 
     @property
     def Message(self):
-        r"""<p>操作返回</p>
+        r"""<p>操作返回</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>
         :rtype: str
         """
         return self._Message
@@ -182126,15 +182136,15 @@ class PortDetectInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Host: 主机地址(ip或者域名)
+        :param _Host: <p>主机地址(ip或者域名)</p>
         :type Host: str
-        :param _Port: 端口
+        :param _Port: <p>端口</p>
         :type Port: int
-        :param _Protocol: 协议
+        :param _Protocol: <p>协议</p>
         :type Protocol: str
-        :param _Status: 状态
+        :param _Status: <p>状态</p><p>枚举值：</p><ul><li>open： 开放</li><li>acl： 限制访问</li><li>close： 无法访问</li></ul>
         :type Status: str
-        :param _UpdateTime: 最近发现时间
+        :param _UpdateTime: <p>最近发现时间</p>
         :type UpdateTime: str
         """
         self._Host = None
@@ -182145,7 +182155,7 @@ class PortDetectInfo(AbstractModel):
 
     @property
     def Host(self):
-        r"""主机地址(ip或者域名)
+        r"""<p>主机地址(ip或者域名)</p>
         :rtype: str
         """
         return self._Host
@@ -182156,7 +182166,7 @@ class PortDetectInfo(AbstractModel):
 
     @property
     def Port(self):
-        r"""端口
+        r"""<p>端口</p>
         :rtype: int
         """
         return self._Port
@@ -182167,7 +182177,7 @@ class PortDetectInfo(AbstractModel):
 
     @property
     def Protocol(self):
-        r"""协议
+        r"""<p>协议</p>
         :rtype: str
         """
         return self._Protocol
@@ -182178,7 +182188,7 @@ class PortDetectInfo(AbstractModel):
 
     @property
     def Status(self):
-        r"""状态
+        r"""<p>状态</p><p>枚举值：</p><ul><li>open： 开放</li><li>acl： 限制访问</li><li>close： 无法访问</li></ul>
         :rtype: str
         """
         return self._Status
@@ -182189,7 +182199,7 @@ class PortDetectInfo(AbstractModel):
 
     @property
     def UpdateTime(self):
-        r"""最近发现时间
+        r"""<p>最近发现时间</p>
         :rtype: str
         """
         return self._UpdateTime
@@ -185482,7 +185492,7 @@ class RiskCronConfig(AbstractModel):
         :type CreateAppID: int
         :param _PlanContent: <p>周期计划</p>
         :type PlanContent: str
-        :param _CronStatus: <p>周期扫描开启状态</p>
+        :param _CronStatus: <p>周期扫描开启状态</p><p>枚举值：</p><ul><li>0： 未开启</li><li>1： 已开启</li><li>2： 已关闭</li></ul>
         :type CronStatus: int
         :param _AddRuleEnableStatus: <p>新增规则是否自动加入扫描</p>
         :type AddRuleEnableStatus: bool
@@ -185522,7 +185532,7 @@ class RiskCronConfig(AbstractModel):
 
     @property
     def CronStatus(self):
-        r"""<p>周期扫描开启状态</p>
+        r"""<p>周期扫描开启状态</p><p>枚举值：</p><ul><li>0： 未开启</li><li>1： 已开启</li><li>2： 已关闭</li></ul>
         :rtype: int
         """
         return self._CronStatus
@@ -185593,7 +185603,7 @@ class RiskDetailItem(AbstractModel):
         :type CreateTime: str
         :param _UpdateTime: <p>更新时间</p>
         :type UpdateTime: str
-        :param _RiskStatus: <p>风险状态</p>
+        :param _RiskStatus: <p>风险状态</p><p>枚举值：</p><ul><li>0： 未修复</li><li>1： 已忽略</li><li>2： 已修复</li><li>3： 已标记处置</li><li>4： 无风险</li></ul>
         :type RiskStatus: int
         :param _RiskContent: <p>风险内容</p>
         :type RiskContent: str
@@ -185613,7 +185623,7 @@ class RiskDetailItem(AbstractModel):
         :type RiskId: int
         :param _RiskRuleId: <p>风险规则ID</p>
         :type RiskRuleId: str
-        :param _CheckStatus: <p>风险验证状态</p>
+        :param _CheckStatus: <p>风险验证状态</p><p>枚举值：</p><ul><li>completed： 已完成</li><li>failed： 已失败</li><li>running： 验证中</li></ul>
         :type CheckStatus: str
         :param _AppID: <p>用户AppID</p>
         :type AppID: int
@@ -185663,7 +185673,7 @@ class RiskDetailItem(AbstractModel):
 
     @property
     def RiskStatus(self):
-        r"""<p>风险状态</p>
+        r"""<p>风险状态</p><p>枚举值：</p><ul><li>0： 未修复</li><li>1： 已忽略</li><li>2： 已修复</li><li>3： 已标记处置</li><li>4： 无风险</li></ul>
         :rtype: int
         """
         return self._RiskStatus
@@ -185773,7 +185783,7 @@ class RiskDetailItem(AbstractModel):
 
     @property
     def CheckStatus(self):
-        r"""<p>风险验证状态</p>
+        r"""<p>风险验证状态</p><p>枚举值：</p><ul><li>completed： 已完成</li><li>failed： 已失败</li><li>running： 验证中</li></ul>
         :rtype: str
         """
         return self._CheckStatus
@@ -185850,23 +185860,23 @@ class RiskRuleInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _RuleID: 风险检查项ID
+        :param _RuleID: <p>风险检查项ID</p>
         :type RuleID: str
-        :param _Provider: 云厂商名称
+        :param _Provider: <p>云厂商名称</p>
         :type Provider: str
-        :param _InstanceType: 实例类型
+        :param _InstanceType: <p>实例类型</p>
         :type InstanceType: str
-        :param _RiskTitle: 风险名称
+        :param _RiskTitle: <p>风险名称</p>
         :type RiskTitle: str
-        :param _CheckType: 检查类型
+        :param _CheckType: <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>
         :type CheckType: str
-        :param _RiskLevel: 风险等级
+        :param _RiskLevel: <p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
         :type RiskLevel: str
-        :param _RiskInfluence: 风险危害
+        :param _RiskInfluence: <p>风险危害</p>
         :type RiskInfluence: str
-        :param _RiskFixAdvance: 风险修复指引报告链接
+        :param _RiskFixAdvance: <p>风险修复指引报告链接</p>
         :type RiskFixAdvance: str
-        :param _DispositionType: 边界管控
+        :param _DispositionType: <p>边界管控</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优化</li></ul>
         :type DispositionType: str
         """
         self._RuleID = None
@@ -185881,7 +185891,7 @@ class RiskRuleInfo(AbstractModel):
 
     @property
     def RuleID(self):
-        r"""风险检查项ID
+        r"""<p>风险检查项ID</p>
         :rtype: str
         """
         return self._RuleID
@@ -185892,7 +185902,7 @@ class RiskRuleInfo(AbstractModel):
 
     @property
     def Provider(self):
-        r"""云厂商名称
+        r"""<p>云厂商名称</p>
         :rtype: str
         """
         return self._Provider
@@ -185903,7 +185913,7 @@ class RiskRuleInfo(AbstractModel):
 
     @property
     def InstanceType(self):
-        r"""实例类型
+        r"""<p>实例类型</p>
         :rtype: str
         """
         return self._InstanceType
@@ -185914,7 +185924,7 @@ class RiskRuleInfo(AbstractModel):
 
     @property
     def RiskTitle(self):
-        r"""风险名称
+        r"""<p>风险名称</p>
         :rtype: str
         """
         return self._RiskTitle
@@ -185925,7 +185935,7 @@ class RiskRuleInfo(AbstractModel):
 
     @property
     def CheckType(self):
-        r"""检查类型
+        r"""<p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>
         :rtype: str
         """
         return self._CheckType
@@ -185936,7 +185946,7 @@ class RiskRuleInfo(AbstractModel):
 
     @property
     def RiskLevel(self):
-        r"""风险等级
+        r"""<p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
         :rtype: str
         """
         return self._RiskLevel
@@ -185947,7 +185957,7 @@ class RiskRuleInfo(AbstractModel):
 
     @property
     def RiskInfluence(self):
-        r"""风险危害
+        r"""<p>风险危害</p>
         :rtype: str
         """
         return self._RiskInfluence
@@ -185958,7 +185968,7 @@ class RiskRuleInfo(AbstractModel):
 
     @property
     def RiskFixAdvance(self):
-        r"""风险修复指引报告链接
+        r"""<p>风险修复指引报告链接</p>
         :rtype: str
         """
         return self._RiskFixAdvance
@@ -185969,7 +185979,7 @@ class RiskRuleInfo(AbstractModel):
 
     @property
     def DispositionType(self):
-        r"""边界管控
+        r"""<p>边界管控</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优化</li></ul>
         :rtype: str
         """
         return self._DispositionType
@@ -186006,21 +186016,21 @@ class RiskRuleItem(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ItemId: 风险检查项ID
+        :param _ItemId: <p>风险检查项ID</p>
         :type ItemId: str
-        :param _Provider: 云厂商名称
+        :param _Provider: <p>云厂商名称</p>
         :type Provider: str
-        :param _InstanceType: 实例类型
+        :param _InstanceType: <p>实例类型</p>
         :type InstanceType: str
-        :param _InstanceName: 实例类型名称
+        :param _InstanceName: <p>实例类型名称</p>
         :type InstanceName: str
-        :param _RiskTitle: 风险名称
+        :param _RiskTitle: <p>风险名称</p>
         :type RiskTitle: str
-        :param _CheckType: 检查类型
+        :param _CheckType: <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 鉴权管控</li></ul>
         :type CheckType: str
-        :param _Severity: 风险等级
+        :param _Severity: <p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
         :type Severity: str
-        :param _RiskInfluence: 风险危害
+        :param _RiskInfluence: <p>风险危害</p>
         :type RiskInfluence: str
         """
         self._ItemId = None
@@ -186034,7 +186044,7 @@ class RiskRuleItem(AbstractModel):
 
     @property
     def ItemId(self):
-        r"""风险检查项ID
+        r"""<p>风险检查项ID</p>
         :rtype: str
         """
         return self._ItemId
@@ -186045,7 +186055,7 @@ class RiskRuleItem(AbstractModel):
 
     @property
     def Provider(self):
-        r"""云厂商名称
+        r"""<p>云厂商名称</p>
         :rtype: str
         """
         return self._Provider
@@ -186056,7 +186066,7 @@ class RiskRuleItem(AbstractModel):
 
     @property
     def InstanceType(self):
-        r"""实例类型
+        r"""<p>实例类型</p>
         :rtype: str
         """
         return self._InstanceType
@@ -186067,7 +186077,7 @@ class RiskRuleItem(AbstractModel):
 
     @property
     def InstanceName(self):
-        r"""实例类型名称
+        r"""<p>实例类型名称</p>
         :rtype: str
         """
         return self._InstanceName
@@ -186078,7 +186088,7 @@ class RiskRuleItem(AbstractModel):
 
     @property
     def RiskTitle(self):
-        r"""风险名称
+        r"""<p>风险名称</p>
         :rtype: str
         """
         return self._RiskTitle
@@ -186089,7 +186099,7 @@ class RiskRuleItem(AbstractModel):
 
     @property
     def CheckType(self):
-        r"""检查类型
+        r"""<p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 鉴权管控</li></ul>
         :rtype: str
         """
         return self._CheckType
@@ -186100,7 +186110,7 @@ class RiskRuleItem(AbstractModel):
 
     @property
     def Severity(self):
-        r"""风险等级
+        r"""<p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
         :rtype: str
         """
         return self._Severity
@@ -186111,7 +186121,7 @@ class RiskRuleItem(AbstractModel):
 
     @property
     def RiskInfluence(self):
-        r"""风险危害
+        r"""<p>风险危害</p>
         :rtype: str
         """
         return self._RiskInfluence
@@ -189446,7 +189456,7 @@ class ScanTaskRecordItem(AbstractModel):
         r"""
         :param _TaskID: <p>任务ID</p>
         :type TaskID: str
-        :param _Status: <p>任务状态</p>
+        :param _Status: <p>任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务运行中</li></ul>
         :type Status: str
         :param _Progress: <p>任务进度</p>
         :type Progress: int
@@ -189456,7 +189466,7 @@ class ScanTaskRecordItem(AbstractModel):
         :type CreateTime: str
         :param _EndTime: <p>任务结束时间</p>
         :type EndTime: str
-        :param _TaskSource: <p>任务来源</p>
+        :param _TaskSource: <p>任务来源</p><p>枚举值：</p><ul><li>cspm_cron： 周期检测任务</li><li>cspm_manual： 手动检测任务</li><li>cspm_increment_asset： 增量资产检测任务</li></ul>
         :type TaskSource: str
         """
         self._TaskID = None
@@ -189480,7 +189490,7 @@ class ScanTaskRecordItem(AbstractModel):
 
     @property
     def Status(self):
-        r"""<p>任务状态</p>
+        r"""<p>任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务运行中</li></ul>
         :rtype: str
         """
         return self._Status
@@ -189535,7 +189545,7 @@ class ScanTaskRecordItem(AbstractModel):
 
     @property
     def TaskSource(self):
-        r"""<p>任务来源</p>
+        r"""<p>任务来源</p><p>枚举值：</p><ul><li>cspm_cron： 周期检测任务</li><li>cspm_manual： 手动检测任务</li><li>cspm_increment_asset： 增量资产检测任务</li></ul>
         :rtype: str
         """
         return self._TaskSource
@@ -195287,23 +195297,29 @@ class TaskInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ScanTime: 检测时间
+        :param _ScanTime: <p>检测时间</p>
         :type ScanTime: str
-        :param _TaskID: 任务ID
+        :param _TaskID: <p>任务ID</p>
         :type TaskID: str
-        :param _Status: 任务状态
+        :param _Status: <p>任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务进行中</li></ul>
         :type Status: str
-        :param _Progress: 任务进度
+        :param _Progress: <p>任务进度</p>
         :type Progress: int
+        :param _SubTaskTotal: <p>子任务总数量</p>
+        :type SubTaskTotal: int
+        :param _SubTaskFinished: <p>已完成的子任务数量</p>
+        :type SubTaskFinished: int
         """
         self._ScanTime = None
         self._TaskID = None
         self._Status = None
         self._Progress = None
+        self._SubTaskTotal = None
+        self._SubTaskFinished = None
 
     @property
     def ScanTime(self):
-        r"""检测时间
+        r"""<p>检测时间</p>
         :rtype: str
         """
         return self._ScanTime
@@ -195314,7 +195330,7 @@ class TaskInfo(AbstractModel):
 
     @property
     def TaskID(self):
-        r"""任务ID
+        r"""<p>任务ID</p>
         :rtype: str
         """
         return self._TaskID
@@ -195325,7 +195341,7 @@ class TaskInfo(AbstractModel):
 
     @property
     def Status(self):
-        r"""任务状态
+        r"""<p>任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务进行中</li></ul>
         :rtype: str
         """
         return self._Status
@@ -195336,7 +195352,7 @@ class TaskInfo(AbstractModel):
 
     @property
     def Progress(self):
-        r"""任务进度
+        r"""<p>任务进度</p>
         :rtype: int
         """
         return self._Progress
@@ -195345,12 +195361,36 @@ class TaskInfo(AbstractModel):
     def Progress(self, Progress):
         self._Progress = Progress
 
+    @property
+    def SubTaskTotal(self):
+        r"""<p>子任务总数量</p>
+        :rtype: int
+        """
+        return self._SubTaskTotal
+
+    @SubTaskTotal.setter
+    def SubTaskTotal(self, SubTaskTotal):
+        self._SubTaskTotal = SubTaskTotal
+
+    @property
+    def SubTaskFinished(self):
+        r"""<p>已完成的子任务数量</p>
+        :rtype: int
+        """
+        return self._SubTaskFinished
+
+    @SubTaskFinished.setter
+    def SubTaskFinished(self, SubTaskFinished):
+        self._SubTaskFinished = SubTaskFinished
+
 
     def _deserialize(self, params):
         self._ScanTime = params.get("ScanTime")
         self._TaskID = params.get("TaskID")
         self._Status = params.get("Status")
         self._Progress = params.get("Progress")
+        self._SubTaskTotal = params.get("SubTaskTotal")
+        self._SubTaskFinished = params.get("SubTaskFinished")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

@@ -244,3 +244,6 @@ UNSUPPORTEDOPERATION_NOTSUPPORTTERMINATEPREPAIDANDPOSTPAID = 'UnsupportedOperati
 
 # 后付费服务缩容不支持询价
 UNSUPPORTEDOPERATION_NOTSUPPORTTOINQUIRYPRICE = 'UnsupportedOperation.NotSupportToInquiryPrice'
+
+# UnsupportedOperation.PostpaidByHourNotSupportRenew
+UNSUPPORTEDOPERATION_POSTPAIDBYHOURNOTSUPPORTRENEW = 'UnsupportedOperation.PostpaidByHourNotSupportRenew'

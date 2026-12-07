@@ -16436,15 +16436,15 @@ class CheckBashRuleParamsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CheckField: 校验内容 Name或Rule ，两个都要校验时逗号分割
+        :param _CheckField: <p>校验内容 Name或Rule ，两个都要校验时逗号分割</p>
         :type CheckField: str
-        :param _EventId: 在事件列表中新增白名时需要提交事件ID
+        :param _EventId: <p>在事件列表中新增白名时需要提交事件ID</p>
         :type EventId: int
-        :param _Name: 填入的规则名称
+        :param _Name: <p>填入的规则名称</p>
         :type Name: str
-        :param _Rule: 用户填入的正则表达式："正则表达式" 需与 "提交EventId对应的命令内容" 相匹配
+        :param _Rule: <p>用户填入的正则表达式：&quot;正则表达式&quot; 需与 &quot;提交EventId对应的命令内容&quot; 相匹配</p>
         :type Rule: str
-        :param _Id: 编辑时传的规则id
+        :param _Id: <p>编辑时传的规则id</p>
         :type Id: int
         """
         self._CheckField = None
@@ -16455,7 +16455,7 @@ class CheckBashRuleParamsRequest(AbstractModel):
 
     @property
     def CheckField(self):
-        r"""校验内容 Name或Rule ，两个都要校验时逗号分割
+        r"""<p>校验内容 Name或Rule ，两个都要校验时逗号分割</p>
         :rtype: str
         """
         return self._CheckField
@@ -16466,7 +16466,7 @@ class CheckBashRuleParamsRequest(AbstractModel):
 
     @property
     def EventId(self):
-        r"""在事件列表中新增白名时需要提交事件ID
+        r"""<p>在事件列表中新增白名时需要提交事件ID</p>
         :rtype: int
         """
         return self._EventId
@@ -16477,7 +16477,7 @@ class CheckBashRuleParamsRequest(AbstractModel):
 
     @property
     def Name(self):
-        r"""填入的规则名称
+        r"""<p>填入的规则名称</p>
         :rtype: str
         """
         return self._Name
@@ -16488,7 +16488,7 @@ class CheckBashRuleParamsRequest(AbstractModel):
 
     @property
     def Rule(self):
-        r"""用户填入的正则表达式："正则表达式" 需与 "提交EventId对应的命令内容" 相匹配
+        r"""<p>用户填入的正则表达式：&quot;正则表达式&quot; 需与 &quot;提交EventId对应的命令内容&quot; 相匹配</p>
         :rtype: str
         """
         return self._Rule
@@ -16499,7 +16499,7 @@ class CheckBashRuleParamsRequest(AbstractModel):
 
     @property
     def Id(self):
-        r"""编辑时传的规则id
+        r"""<p>编辑时传的规则id</p>
         :rtype: int
         """
         return self._Id
@@ -16532,9 +16532,9 @@ class CheckBashRuleParamsResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ErrCode: 0=校验通过  1=规则名称校验不通过 2=正则表达式校验不通过
+        :param _ErrCode: <p>0=校验通过  1=规则名称校验不通过 2=正则表达式校验不通过</p>
         :type ErrCode: int
-        :param _ErrMsg: 校验信息
+        :param _ErrMsg: <p>校验信息</p>
         :type ErrMsg: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -16545,7 +16545,7 @@ class CheckBashRuleParamsResponse(AbstractModel):
 
     @property
     def ErrCode(self):
-        r"""0=校验通过  1=规则名称校验不通过 2=正则表达式校验不通过
+        r"""<p>0=校验通过  1=规则名称校验不通过 2=正则表达式校验不通过</p>
         :rtype: int
         """
         return self._ErrCode
@@ -16556,7 +16556,7 @@ class CheckBashRuleParamsResponse(AbstractModel):
 
     @property
     def ErrMsg(self):
-        r"""校验信息
+        r"""<p>校验信息</p>
         :rtype: str
         """
         return self._ErrMsg
@@ -36226,24 +36226,15 @@ class DescribeBashEventsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Limit: 返回数量，默认为10，最大值为100。
+        :param _Limit: <p>返回数量，默认为10，最大值为100。</p>
         :type Limit: int
-        :param _Filters: 过滤条件。
-<li>HostName - String - 是否必填：否 - 主机名</li>
-<li>Hostip - String - 是否必填：否 - 主机内网IP</li>
-<li>RuleCategory - Int - 是否必填：否 - 策略类型,全部或者单选(0:系统 1:用户)</li>
-<li>RuleName - String - 是否必填：否 - 策略名称</li>
-<li>RuleLevel - Int - 是否必填：否 - 威胁等级,可以多选</li>
-<li>Status - Int - 是否必填：否 - 处理状态,可多选(0:待处理 1:已处理 2:已加白  3:已忽略 4:已删除 5:已拦截)</li>
-<li>DetectBy - Int - 是否必填：否 - 数据来源,可多选(0:bash日志 1:实时监控)</li>
-<li>StartTime - String - 是否必填：否 - 开始时间</li>
-<li>EndTime - String - 是否必填：否 - 结束时间</li>
+        :param _Filters: <p>过滤条件。</p><li>HostName - String - 是否必填：否 - 主机名</li><li>Hostip - String - 是否必填：否 - 主机内网IP</li><li>RuleCategory - Int - 是否必填：否 - 策略类型,全部或者单选(0:系统 1:用户)</li><li>RuleName - String - 是否必填：否 - 策略名称</li><li>RuleLevel - Int - 是否必填：否 - 威胁等级,可以多选</li><li>Status - Int - 是否必填：否 - 处理状态,可多选(0:待处理 1:已处理 2:已加白  3:已忽略 4:已删除 5:已拦截)</li><li>DetectBy - Int - 是否必填：否 - 数据来源,可多选(0:bash日志 1:实时监控)</li><li>StartTime - String - 是否必填：否 - 开始时间</li><li>EndTime - String - 是否必填：否 - 结束时间</li>
         :type Filters: list of Filter
-        :param _Offset: 偏移量，默认为0。
+        :param _Offset: <p>偏移量，默认为0。</p>
         :type Offset: int
-        :param _Order: 排序方式：根据请求次数排序：asc-升序/desc-降序
+        :param _Order: <p>排序方式：根据请求次数排序：asc-升序/desc-降序</p>
         :type Order: str
-        :param _By: 排序字段：CreateTime-发生时间。ModifyTime-处理时间
+        :param _By: <p>排序字段：CreateTime-发生时间。ModifyTime-处理时间</p>
         :type By: str
         """
         self._Limit = None
@@ -36254,7 +36245,7 @@ class DescribeBashEventsRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""返回数量，默认为10，最大值为100。
+        r"""<p>返回数量，默认为10，最大值为100。</p>
         :rtype: int
         """
         return self._Limit
@@ -36265,16 +36256,7 @@ class DescribeBashEventsRequest(AbstractModel):
 
     @property
     def Filters(self):
-        r"""过滤条件。
-<li>HostName - String - 是否必填：否 - 主机名</li>
-<li>Hostip - String - 是否必填：否 - 主机内网IP</li>
-<li>RuleCategory - Int - 是否必填：否 - 策略类型,全部或者单选(0:系统 1:用户)</li>
-<li>RuleName - String - 是否必填：否 - 策略名称</li>
-<li>RuleLevel - Int - 是否必填：否 - 威胁等级,可以多选</li>
-<li>Status - Int - 是否必填：否 - 处理状态,可多选(0:待处理 1:已处理 2:已加白  3:已忽略 4:已删除 5:已拦截)</li>
-<li>DetectBy - Int - 是否必填：否 - 数据来源,可多选(0:bash日志 1:实时监控)</li>
-<li>StartTime - String - 是否必填：否 - 开始时间</li>
-<li>EndTime - String - 是否必填：否 - 结束时间</li>
+        r"""<p>过滤条件。</p><li>HostName - String - 是否必填：否 - 主机名</li><li>Hostip - String - 是否必填：否 - 主机内网IP</li><li>RuleCategory - Int - 是否必填：否 - 策略类型,全部或者单选(0:系统 1:用户)</li><li>RuleName - String - 是否必填：否 - 策略名称</li><li>RuleLevel - Int - 是否必填：否 - 威胁等级,可以多选</li><li>Status - Int - 是否必填：否 - 处理状态,可多选(0:待处理 1:已处理 2:已加白  3:已忽略 4:已删除 5:已拦截)</li><li>DetectBy - Int - 是否必填：否 - 数据来源,可多选(0:bash日志 1:实时监控)</li><li>StartTime - String - 是否必填：否 - 开始时间</li><li>EndTime - String - 是否必填：否 - 结束时间</li>
         :rtype: list of Filter
         """
         return self._Filters
@@ -36285,7 +36267,7 @@ class DescribeBashEventsRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""偏移量，默认为0。
+        r"""<p>偏移量，默认为0。</p>
         :rtype: int
         """
         return self._Offset
@@ -36296,7 +36278,7 @@ class DescribeBashEventsRequest(AbstractModel):
 
     @property
     def Order(self):
-        r"""排序方式：根据请求次数排序：asc-升序/desc-降序
+        r"""<p>排序方式：根据请求次数排序：asc-升序/desc-降序</p>
         :rtype: str
         """
         return self._Order
@@ -36307,7 +36289,7 @@ class DescribeBashEventsRequest(AbstractModel):
 
     @property
     def By(self):
-        r"""排序字段：CreateTime-发生时间。ModifyTime-处理时间
+        r"""<p>排序字段：CreateTime-发生时间。ModifyTime-处理时间</p>
         :rtype: str
         """
         return self._By
@@ -36345,9 +36327,9 @@ class DescribeBashEventsResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: 总条数
+        :param _TotalCount: <p>总条数</p>
         :type TotalCount: int
-        :param _List: 高危命令事件列表
+        :param _List: <p>高危命令事件列表</p>
         :type List: list of BashEvent
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -36358,7 +36340,7 @@ class DescribeBashEventsResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""总条数
+        r"""<p>总条数</p>
         :rtype: int
         """
         return self._TotalCount
@@ -36369,7 +36351,7 @@ class DescribeBashEventsResponse(AbstractModel):
 
     @property
     def List(self):
-        r"""高危命令事件列表
+        r"""<p>高危命令事件列表</p>
         :rtype: list of BashEvent
         """
         return self._List
@@ -51869,14 +51851,14 @@ class DescribeRaspEventDetailTCSSRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Id: 漏洞事件id
+        :param _Id: <p>漏洞事件id</p>
         :type Id: int
         """
         self._Id = None
 
     @property
     def Id(self):
-        r"""漏洞事件id
+        r"""<p>漏洞事件id</p>
         :rtype: int
         """
         return self._Id
@@ -51905,7 +51887,7 @@ class DescribeRaspEventDetailTCSSResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Data: 应用防护事件详情
+        :param _Data: <p>应用防护事件详情</p>
         :type Data: :class:`tencentcloud.cwp.v20180228.models.RaspEventDetail`
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -51915,7 +51897,7 @@ class DescribeRaspEventDetailTCSSResponse(AbstractModel):
 
     @property
     def Data(self):
-        r"""应用防护事件详情
+        r"""<p>应用防护事件详情</p>
         :rtype: :class:`tencentcloud.cwp.v20180228.models.RaspEventDetail`
         """
         return self._Data
@@ -53123,14 +53105,14 @@ class DescribeReverseShellEventInfoRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Id: 事件id
+        :param _Id: <p>事件id</p>
         :type Id: int
         """
         self._Id = None
 
     @property
     def Id(self):
-        r"""事件id
+        r"""<p>事件id</p>
         :rtype: int
         """
         return self._Id
@@ -53159,7 +53141,7 @@ class DescribeReverseShellEventInfoResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ReverseShellEventInfo: 反弹shell详情信息
+        :param _ReverseShellEventInfo: <p>反弹shell详情信息</p>
         :type ReverseShellEventInfo: :class:`tencentcloud.cwp.v20180228.models.ReverseShellEventInfo`
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -53169,7 +53151,7 @@ class DescribeReverseShellEventInfoResponse(AbstractModel):
 
     @property
     def ReverseShellEventInfo(self):
-        r"""反弹shell详情信息
+        r"""<p>反弹shell详情信息</p>
         :rtype: :class:`tencentcloud.cwp.v20180228.models.ReverseShellEventInfo`
         """
         return self._ReverseShellEventInfo
@@ -53204,26 +53186,15 @@ class DescribeReverseShellEventsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Limit: 返回数量，最大值为100。
+        :param _Limit: <p>返回数量，最大值为100。</p>
         :type Limit: int
-        :param _Offset: 偏移量，默认为0。
+        :param _Offset: <p>偏移量，默认为0。</p>
         :type Offset: int
-        :param _Filters: 过滤条件。
-<li>ProcName - String - 是否必填：否 - 进程名(模糊匹配进程名或父进程名)</li>
-<li>MachineName - String - 是否必填：否 - 主机名称(模糊匹配)</li>
-<li>InstanceID - String - 是否必填：否 - 实例ID(模糊匹配)</li>
-<li>IP - String - 是否必填：否 - 主机IP(内网IP或公网IP,模糊匹配)</li>
-<li>Quuid - String - 是否必填：否 - 主机QUUID(支持多个)</li>
-<li>Uuid - String - 是否必填：否 - 主机UUID</li>
-<li>Status - String - 是否必填：否 - 处理状态(0:待处理 2:已加入白名单 3:已处理 4:已忽略)</li>
-<li>DetectBy - String - 是否必填：否 - 检测方式(0:行为分析 1:命令特征检测)</li>
-<li>ID - String - 是否必填：否 - 事件ID(支持多个)</li>
-<li>CreateBeginTime - String - 是否必填：否 - 发生开始时间</li>
-<li>CreateEndTime - String - 是否必填：否 - 发生结束时间</li>
+        :param _Filters: <p>过滤条件。</p><li>ProcName - String - 是否必填：否 - 进程名(模糊匹配进程名或父进程名)</li><li>MachineName - String - 是否必填：否 - 主机名称(模糊匹配)</li><li>InstanceID - String - 是否必填：否 - 实例ID(模糊匹配)</li><li>IP - String - 是否必填：否 - 主机IP(内网IP或公网IP,模糊匹配)</li><li>Quuid - String - 是否必填：否 - 主机QUUID(支持多个)</li><li>Uuid - String - 是否必填：否 - 主机UUID</li><li>Status - String - 是否必填：否 - 处理状态(0:待处理 2:已加入白名单 3:已处理 4:已忽略)</li><li>DetectBy - String - 是否必填：否 - 检测方式(0:行为分析 1:命令特征检测)</li><li>ID - String - 是否必填：否 - 事件ID(支持多个)</li><li>CreateBeginTime - String - 是否必填：否 - 发生开始时间</li><li>CreateEndTime - String - 是否必填：否 - 发生结束时间</li>
         :type Filters: list of Filter
-        :param _Order: 排序方式：根据请求次数排序：asc-升序/desc-降序
+        :param _Order: <p>排序方式：根据请求次数排序：asc-升序/desc-降序</p>
         :type Order: str
-        :param _By: 排序字段：CreateTime-发生时间
+        :param _By: <p>排序字段：CreateTime-发生时间</p>
         :type By: str
         """
         self._Limit = None
@@ -53234,7 +53205,7 @@ class DescribeReverseShellEventsRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""返回数量，最大值为100。
+        r"""<p>返回数量，最大值为100。</p>
         :rtype: int
         """
         return self._Limit
@@ -53245,7 +53216,7 @@ class DescribeReverseShellEventsRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""偏移量，默认为0。
+        r"""<p>偏移量，默认为0。</p>
         :rtype: int
         """
         return self._Offset
@@ -53256,18 +53227,7 @@ class DescribeReverseShellEventsRequest(AbstractModel):
 
     @property
     def Filters(self):
-        r"""过滤条件。
-<li>ProcName - String - 是否必填：否 - 进程名(模糊匹配进程名或父进程名)</li>
-<li>MachineName - String - 是否必填：否 - 主机名称(模糊匹配)</li>
-<li>InstanceID - String - 是否必填：否 - 实例ID(模糊匹配)</li>
-<li>IP - String - 是否必填：否 - 主机IP(内网IP或公网IP,模糊匹配)</li>
-<li>Quuid - String - 是否必填：否 - 主机QUUID(支持多个)</li>
-<li>Uuid - String - 是否必填：否 - 主机UUID</li>
-<li>Status - String - 是否必填：否 - 处理状态(0:待处理 2:已加入白名单 3:已处理 4:已忽略)</li>
-<li>DetectBy - String - 是否必填：否 - 检测方式(0:行为分析 1:命令特征检测)</li>
-<li>ID - String - 是否必填：否 - 事件ID(支持多个)</li>
-<li>CreateBeginTime - String - 是否必填：否 - 发生开始时间</li>
-<li>CreateEndTime - String - 是否必填：否 - 发生结束时间</li>
+        r"""<p>过滤条件。</p><li>ProcName - String - 是否必填：否 - 进程名(模糊匹配进程名或父进程名)</li><li>MachineName - String - 是否必填：否 - 主机名称(模糊匹配)</li><li>InstanceID - String - 是否必填：否 - 实例ID(模糊匹配)</li><li>IP - String - 是否必填：否 - 主机IP(内网IP或公网IP,模糊匹配)</li><li>Quuid - String - 是否必填：否 - 主机QUUID(支持多个)</li><li>Uuid - String - 是否必填：否 - 主机UUID</li><li>Status - String - 是否必填：否 - 处理状态(0:待处理 2:已加入白名单 3:已处理 4:已忽略)</li><li>DetectBy - String - 是否必填：否 - 检测方式(0:行为分析 1:命令特征检测)</li><li>ID - String - 是否必填：否 - 事件ID(支持多个)</li><li>CreateBeginTime - String - 是否必填：否 - 发生开始时间</li><li>CreateEndTime - String - 是否必填：否 - 发生结束时间</li>
         :rtype: list of Filter
         """
         return self._Filters
@@ -53278,7 +53238,7 @@ class DescribeReverseShellEventsRequest(AbstractModel):
 
     @property
     def Order(self):
-        r"""排序方式：根据请求次数排序：asc-升序/desc-降序
+        r"""<p>排序方式：根据请求次数排序：asc-升序/desc-降序</p>
         :rtype: str
         """
         return self._Order
@@ -53289,7 +53249,7 @@ class DescribeReverseShellEventsRequest(AbstractModel):
 
     @property
     def By(self):
-        r"""排序字段：CreateTime-发生时间
+        r"""<p>排序字段：CreateTime-发生时间</p>
         :rtype: str
         """
         return self._By
@@ -53327,9 +53287,9 @@ class DescribeReverseShellEventsResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _List: 列表内容
+        :param _List: <p>列表内容</p>
         :type List: list of ReverseShell
-        :param _TotalCount: 总条数
+        :param _TotalCount: <p>总条数</p>
         :type TotalCount: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -53340,7 +53300,7 @@ class DescribeReverseShellEventsResponse(AbstractModel):
 
     @property
     def List(self):
-        r"""列表内容
+        r"""<p>列表内容</p>
         :rtype: list of ReverseShell
         """
         return self._List
@@ -53351,7 +53311,7 @@ class DescribeReverseShellEventsResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""总条数
+        r"""<p>总条数</p>
         :rtype: int
         """
         return self._TotalCount
@@ -85976,23 +85936,21 @@ class ModifyFileTamperRuleRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Name: 规则名称
+        :param _Name: <p>规则名称</p>
         :type Name: str
-        :param _Rules: 规则内容
+        :param _Rules: <p>规则内容</p>
         :type Rules: list of FileTamperRule
-        :param _IsGlobal: 是否全局规则(默认否) 0：否 ，1：是，全局是Uuids 可为空
+        :param _IsGlobal: <p>是否全局规则(默认否) 0：否 ，1：是，全局是Uuids 可为空</p>
         :type IsGlobal: int
-        :param _Status: 启用状态 0: 启用 1: 已关闭
+        :param _Status: <p>启用状态 0: 启用 1: 已关闭</p>
         :type Status: int
-        :param _Id: 规则id  不填或者0表示新增
+        :param _Id: <p>规则id  不填或者0表示新增</p>
         :type Id: int
-        :param _Uuids: 影响的主机uuid集合
+        :param _Uuids: <p>影响的主机uuid集合</p>
         :type Uuids: list of str
-        :param _Level: 风险等级 0：无， 1: 高危， 2:中危， 3: 低危
+        :param _Level: <p>风险等级 0：无， 1: 高危， 2:中危， 3: 低危</p>
         :type Level: int
-        :param _AddWhiteType: 加白处理类型
-<li>cur 仅对当前加白</li>
-<li>all 所有符合条件加白</li>
+        :param _AddWhiteType: <p>加白处理类型</p><li>cur 仅对当前加白</li><li>all 所有符合条件加白</li>
         :type AddWhiteType: str
         """
         self._Name = None
@@ -86006,7 +85964,7 @@ class ModifyFileTamperRuleRequest(AbstractModel):
 
     @property
     def Name(self):
-        r"""规则名称
+        r"""<p>规则名称</p>
         :rtype: str
         """
         return self._Name
@@ -86017,7 +85975,7 @@ class ModifyFileTamperRuleRequest(AbstractModel):
 
     @property
     def Rules(self):
-        r"""规则内容
+        r"""<p>规则内容</p>
         :rtype: list of FileTamperRule
         """
         return self._Rules
@@ -86028,7 +85986,7 @@ class ModifyFileTamperRuleRequest(AbstractModel):
 
     @property
     def IsGlobal(self):
-        r"""是否全局规则(默认否) 0：否 ，1：是，全局是Uuids 可为空
+        r"""<p>是否全局规则(默认否) 0：否 ，1：是，全局是Uuids 可为空</p>
         :rtype: int
         """
         return self._IsGlobal
@@ -86039,7 +85997,7 @@ class ModifyFileTamperRuleRequest(AbstractModel):
 
     @property
     def Status(self):
-        r"""启用状态 0: 启用 1: 已关闭
+        r"""<p>启用状态 0: 启用 1: 已关闭</p>
         :rtype: int
         """
         return self._Status
@@ -86050,7 +86008,7 @@ class ModifyFileTamperRuleRequest(AbstractModel):
 
     @property
     def Id(self):
-        r"""规则id  不填或者0表示新增
+        r"""<p>规则id  不填或者0表示新增</p>
         :rtype: int
         """
         return self._Id
@@ -86061,7 +86019,7 @@ class ModifyFileTamperRuleRequest(AbstractModel):
 
     @property
     def Uuids(self):
-        r"""影响的主机uuid集合
+        r"""<p>影响的主机uuid集合</p>
         :rtype: list of str
         """
         return self._Uuids
@@ -86072,7 +86030,7 @@ class ModifyFileTamperRuleRequest(AbstractModel):
 
     @property
     def Level(self):
-        r"""风险等级 0：无， 1: 高危， 2:中危， 3: 低危
+        r"""<p>风险等级 0：无， 1: 高危， 2:中危， 3: 低危</p>
         :rtype: int
         """
         return self._Level
@@ -86083,9 +86041,7 @@ class ModifyFileTamperRuleRequest(AbstractModel):
 
     @property
     def AddWhiteType(self):
-        r"""加白处理类型
-<li>cur 仅对当前加白</li>
-<li>all 所有符合条件加白</li>
+        r"""<p>加白处理类型</p><li>cur 仅对当前加白</li><li>all 所有符合条件加白</li>
         :rtype: str
         """
         return self._AddWhiteType

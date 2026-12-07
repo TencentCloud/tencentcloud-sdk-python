@@ -7387,118 +7387,184 @@ class ContainerGroupDeploy(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _GroupId: 部署组id
+        :param _GroupId: <p>部署组id</p>
         :type GroupId: str
-        :param _GroupName: 分组名称
+        :param _GroupName: <p>分组名称</p>
         :type GroupName: str
-        :param _InstanceNum: 实例总数
+        :param _InstanceNum: <p>实例总数</p>
         :type InstanceNum: int
-        :param _CurrentNum: 已启动实例总数
+        :param _CurrentNum: <p>已启动实例总数</p>
         :type CurrentNum: int
-        :param _Server: 镜像server
+        :param _Server: <p>镜像server</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Server: str
-        :param _Reponame: 镜像名，如/tsf/nginx
+        :param _Reponame: <p>无</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Reponame: str
-        :param _TagName: 镜像版本名称
+        :param _TagName: <p>镜像版本名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type TagName: str
-        :param _CpuRequest: 业务容器初始分配的 CPU 核数，对应 K8S request
+        :param _CpuRequest: <p>业务容器初始分配的 CPU 核数，对应 K8S request</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type CpuRequest: str
-        :param _CpuLimit: 业务容器最大分配的 CPU 核数，对应 K8S limit
+        :param _CpuLimit: <p>业务容器最大分配的 CPU 核数，对应 K8S limit</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type CpuLimit: str
-        :param _MemRequest: 业务容器初始分配的内存 MiB 数，对应 K8S request
+        :param _MemRequest: <p>业务容器初始分配的内存 MiB 数，对应 K8S request</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type MemRequest: str
-        :param _MemLimit: 业务容器最大分配的内存 MiB 数，对应 K8S limit
+        :param _MemLimit: <p>业务容器最大分配的内存 MiB 数，对应 K8S limit</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type MemLimit: str
-        :param _AccessType: 0:公网 1:集群内访问 2：NodePort
+        :param _AccessType: <p>0:公网 1:集群内访问 2：NodePort</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type AccessType: int
-        :param _ProtocolPorts: 端口映射
+        :param _ProtocolPorts: <p>端口映射</p>
         :type ProtocolPorts: list of ProtocolPort
-        :param _UpdateType: 更新方式：0:快速更新 1:滚动更新
+        :param _UpdateType: <p>更新方式：0:快速更新 1:滚动更新</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type UpdateType: int
-        :param _UpdateIvl: 更新间隔,单位秒
+        :param _UpdateIvl: <p>更新间隔,单位秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type UpdateIvl: int
-        :param _JvmOpts: jvm参数
+        :param _JvmOpts: <p>jvm参数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type JvmOpts: str
-        :param _SubnetId: 子网id
+        :param _SubnetId: <p>子网id</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type SubnetId: str
-        :param _AgentCpuRequest: agent容器初始分配的 CPU 核数，对应 K8S request
+        :param _AgentCpuRequest: <p>agent容器初始分配的 CPU 核数，对应 K8S request</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type AgentCpuRequest: str
-        :param _AgentCpuLimit: agent容器最大分配的 CPU 核数，对应 K8S limit
+        :param _AgentCpuLimit: <p>agent容器最大分配的 CPU 核数，对应 K8S limit</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type AgentCpuLimit: str
-        :param _AgentMemRequest: agent容器初始分配的内存 MiB 数，对应 K8S request
+        :param _AgentMemRequest: <p>agent容器初始分配的内存 MiB 数，对应 K8S request</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type AgentMemRequest: str
-        :param _AgentMemLimit: agent容器最大分配的内存 MiB 数，对应 K8S limit
+        :param _AgentMemLimit: <p>agent容器最大分配的内存 MiB 数，对应 K8S limit</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type AgentMemLimit: str
-        :param _IstioCpuRequest: istioproxy容器初始分配的 CPU 核数，对应 K8S request
+        :param _IstioCpuRequest: <p>istioproxy容器初始分配的 CPU 核数，对应 K8S request</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type IstioCpuRequest: str
-        :param _IstioCpuLimit: istioproxy容器最大分配的 CPU 核数，对应 K8S limit
+        :param _IstioCpuLimit: <p>istioproxy容器最大分配的 CPU 核数，对应 K8S limit</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type IstioCpuLimit: str
-        :param _IstioMemRequest: istioproxy容器初始分配的内存 MiB 数，对应 K8S request
+        :param _IstioMemRequest: <p>istioproxy容器初始分配的内存 MiB 数，对应 K8S request</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type IstioMemRequest: str
-        :param _IstioMemLimit: istioproxy容器最大分配的内存 MiB 数，对应 K8S limit
+        :param _IstioMemLimit: <p>istioproxy容器最大分配的内存 MiB 数，对应 K8S limit</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type IstioMemLimit: str
-        :param _Envs: 部署组的环境变量数组，这里没有展示 tsf 使用的环境变量，只展示了用户设置的环境变量。
+        :param _Envs: <p>部署组的环境变量数组，这里没有展示 tsf 使用的环境变量，只展示了用户设置的环境变量。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Envs: list of Env
-        :param _HealthCheckSettings: 健康检查配置信息，若不指定该参数，则默认不设置健康检查。
+        :param _HealthCheckSettings: <p>健康检查配置信息，若不指定该参数，则默认不设置健康检查。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type HealthCheckSettings: :class:`tencentcloud.tsf.v20180326.models.HealthCheckSettings`
-        :param _DeployAgent: 是否部署Agent容器
+        :param _DeployAgent: <p>是否部署Agent容器</p>
         :type DeployAgent: bool
-        :param _Alias: 部署组备注
+        :param _Alias: <p>部署组备注</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Alias: str
-        :param _DisableService: 是否创建 k8s service
+        :param _DisableService: <p>是否创建 k8s service</p>
         :type DisableService: bool
-        :param _HeadlessService: service 是否为 headless 类型
+        :param _HeadlessService: <p>service 是否为 headless 类型</p>
         :type HeadlessService: bool
-        :param _TcrRepoInfo: TcrRepoInfo值
+        :param _TcrRepoInfo: <p>TcrRepoInfo值</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type TcrRepoInfo: :class:`tencentcloud.tsf.v20180326.models.TcrRepoInfo`
-        :param _VolumeInfos: 数据卷信息，数组结构
+        :param _VolumeInfos: <p>数据卷信息，数组结构</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type VolumeInfos: list of VolumeInfo
-        :param _VolumeMountInfos: 数据卷挂载信息，list
+        :param _VolumeMountInfos: <p>数据卷挂载信息，list</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type VolumeMountInfos: list of VolumeMountInfo
-        :param _KubeInjectEnable: KubeInjectEnable值
+        :param _KubeInjectEnable: <p>KubeInjectEnable值</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type KubeInjectEnable: bool
-        :param _RepoType: 仓库类型 (person, tcr)
+        :param _RepoType: <p>仓库类型 (person, tcr)</p>
         :type RepoType: str
-        :param _WarmupSetting: 预热配置设置
+        :param _WarmupSetting: <p>预热配置设置</p>
         :type WarmupSetting: :class:`tencentcloud.tsf.v20180326.models.WarmupSetting`
-        :param _GatewayConfig: Envoy网关服务配置
+        :param _GatewayConfig: <p>Envoy网关服务配置</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type GatewayConfig: :class:`tencentcloud.tsf.v20180326.models.GatewayConfig`
-        :param _ContainerName: 容器名称
+        :param _ContainerName: <p>容器名称</p>
         :type ContainerName: str
-        :param _AdditionalContainerList: 附加容器列表
+        :param _AdditionalContainerList: <p>附加容器列表</p>
         :type AdditionalContainerList: list of GroupContainerInfo
-        :param _InternalContainerList: 内部容器列表
+        :param _InternalContainerList: <p>内部容器列表</p>
         :type InternalContainerList: list of GroupContainerInfo
-        :param _ServiceSettingList: service列表
+        :param _ServiceSettingList: <p>service列表</p>
         :type ServiceSettingList: list of ServiceSetting
+        :param _MeshSidecarVersion: <p>mesh版本选择</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MeshSidecarVersion: str
+        :param _ContainerKind: <p>工作负载类型</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ContainerKind: str
+        :param _CpClusterId: <p>容器平台集群 ID；空则回落为 ClusterId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CpClusterId: str
+        :param _DeployDesc: <p>部署描述</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DeployDesc: str
+        :param _ImagePullSecretList: <p>镜像拉取 Secret 名称列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ImagePullSecretList: list of str
+        :param _K8sNamespaceName: <p>实际使用的 K8s 命名空间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type K8sNamespaceName: str
+        :param _ObservabilityConfig: <p>可观测配置（agent 资源、业务日志配置等）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ObservabilityConfig: :class:`tencentcloud.tsf.v20180326.models.ObservabilityConfig`
+        :param _Partition: <p>StatefulSet 滚动更新 partition</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Partition: int
+        :param _PodManagementPolicyType: <p>StatefulSet Pod 管理策略</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PodManagementPolicyType: str
+        :param _RepoNameFromDB: <p>DB 中镜像仓库名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type RepoNameFromDB: str
+        :param _RestartPolicy: <p>Pod 重启策略</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type RestartPolicy: str
+        :param _RunArg: <p>容器启动参数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type RunArg: str
+        :param _RunCommand: <p>容器启动命令</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type RunCommand: str
+        :param _ServiceGovernanceConfig: <p>服务治理配置（开关、类型、Mesh/Istio 等）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ServiceGovernanceConfig: :class:`tencentcloud.tsf.v20180326.models.ServiceGovernanceConfig`
+        :param _StaticIpEnabled: <p>是否开启静态 IP</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type StaticIpEnabled: bool
+        :param _TagNameFromDB: <p>DB 中镜像 tag</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TagNameFromDB: str
+        :param _TsfDefaultEnvs: <p>TSF 内置环境变量名列表（展示用）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TsfDefaultEnvs: list of str
+        :param _UpdatedNum: <p>已更新实例数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type UpdatedNum: int
+        :param _VolumeInfoList: <p>数据卷定义列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type VolumeInfoList: list of VolumeInfo
+        :param _VolumeMountInfoList: <p>数据卷挂载列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type VolumeMountInfoList: list of VolumeMountInfo
+        :param _LifeCycleHookList: <p>生命周期钩子</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LifeCycleHookList: list of LifeCycleHook
+        :param _PrivilegeContainerEnable: <p>是否特权容器</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PrivilegeContainerEnable: bool
         """
         self._GroupId = None
         self._GroupName = None
@@ -7542,10 +7608,32 @@ class ContainerGroupDeploy(AbstractModel):
         self._AdditionalContainerList = None
         self._InternalContainerList = None
         self._ServiceSettingList = None
+        self._MeshSidecarVersion = None
+        self._ContainerKind = None
+        self._CpClusterId = None
+        self._DeployDesc = None
+        self._ImagePullSecretList = None
+        self._K8sNamespaceName = None
+        self._ObservabilityConfig = None
+        self._Partition = None
+        self._PodManagementPolicyType = None
+        self._RepoNameFromDB = None
+        self._RestartPolicy = None
+        self._RunArg = None
+        self._RunCommand = None
+        self._ServiceGovernanceConfig = None
+        self._StaticIpEnabled = None
+        self._TagNameFromDB = None
+        self._TsfDefaultEnvs = None
+        self._UpdatedNum = None
+        self._VolumeInfoList = None
+        self._VolumeMountInfoList = None
+        self._LifeCycleHookList = None
+        self._PrivilegeContainerEnable = None
 
     @property
     def GroupId(self):
-        r"""部署组id
+        r"""<p>部署组id</p>
         :rtype: str
         """
         return self._GroupId
@@ -7556,7 +7644,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def GroupName(self):
-        r"""分组名称
+        r"""<p>分组名称</p>
         :rtype: str
         """
         return self._GroupName
@@ -7567,7 +7655,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def InstanceNum(self):
-        r"""实例总数
+        r"""<p>实例总数</p>
         :rtype: int
         """
         return self._InstanceNum
@@ -7578,7 +7666,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def CurrentNum(self):
-        r"""已启动实例总数
+        r"""<p>已启动实例总数</p>
         :rtype: int
         """
         return self._CurrentNum
@@ -7589,7 +7677,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def Server(self):
-        r"""镜像server
+        r"""<p>镜像server</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -7601,7 +7689,9 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def Reponame(self):
-        r"""镜像名，如/tsf/nginx
+        warnings.warn("parameter `Reponame` is deprecated", DeprecationWarning) 
+
+        r"""<p>无</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -7609,11 +7699,13 @@ class ContainerGroupDeploy(AbstractModel):
 
     @Reponame.setter
     def Reponame(self, Reponame):
+        warnings.warn("parameter `Reponame` is deprecated", DeprecationWarning) 
+
         self._Reponame = Reponame
 
     @property
     def TagName(self):
-        r"""镜像版本名称
+        r"""<p>镜像版本名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -7625,7 +7717,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def CpuRequest(self):
-        r"""业务容器初始分配的 CPU 核数，对应 K8S request
+        r"""<p>业务容器初始分配的 CPU 核数，对应 K8S request</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -7637,7 +7729,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def CpuLimit(self):
-        r"""业务容器最大分配的 CPU 核数，对应 K8S limit
+        r"""<p>业务容器最大分配的 CPU 核数，对应 K8S limit</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -7649,7 +7741,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def MemRequest(self):
-        r"""业务容器初始分配的内存 MiB 数，对应 K8S request
+        r"""<p>业务容器初始分配的内存 MiB 数，对应 K8S request</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -7661,7 +7753,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def MemLimit(self):
-        r"""业务容器最大分配的内存 MiB 数，对应 K8S limit
+        r"""<p>业务容器最大分配的内存 MiB 数，对应 K8S limit</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -7673,7 +7765,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def AccessType(self):
-        r"""0:公网 1:集群内访问 2：NodePort
+        r"""<p>0:公网 1:集群内访问 2：NodePort</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -7685,7 +7777,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def ProtocolPorts(self):
-        r"""端口映射
+        r"""<p>端口映射</p>
         :rtype: list of ProtocolPort
         """
         return self._ProtocolPorts
@@ -7696,7 +7788,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def UpdateType(self):
-        r"""更新方式：0:快速更新 1:滚动更新
+        r"""<p>更新方式：0:快速更新 1:滚动更新</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -7708,7 +7800,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def UpdateIvl(self):
-        r"""更新间隔,单位秒
+        r"""<p>更新间隔,单位秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -7720,7 +7812,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def JvmOpts(self):
-        r"""jvm参数
+        r"""<p>jvm参数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -7732,7 +7824,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def SubnetId(self):
-        r"""子网id
+        r"""<p>子网id</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -7744,7 +7836,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def AgentCpuRequest(self):
-        r"""agent容器初始分配的 CPU 核数，对应 K8S request
+        r"""<p>agent容器初始分配的 CPU 核数，对应 K8S request</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -7756,7 +7848,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def AgentCpuLimit(self):
-        r"""agent容器最大分配的 CPU 核数，对应 K8S limit
+        r"""<p>agent容器最大分配的 CPU 核数，对应 K8S limit</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -7768,7 +7860,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def AgentMemRequest(self):
-        r"""agent容器初始分配的内存 MiB 数，对应 K8S request
+        r"""<p>agent容器初始分配的内存 MiB 数，对应 K8S request</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -7780,7 +7872,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def AgentMemLimit(self):
-        r"""agent容器最大分配的内存 MiB 数，对应 K8S limit
+        r"""<p>agent容器最大分配的内存 MiB 数，对应 K8S limit</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -7792,7 +7884,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def IstioCpuRequest(self):
-        r"""istioproxy容器初始分配的 CPU 核数，对应 K8S request
+        r"""<p>istioproxy容器初始分配的 CPU 核数，对应 K8S request</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -7804,7 +7896,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def IstioCpuLimit(self):
-        r"""istioproxy容器最大分配的 CPU 核数，对应 K8S limit
+        r"""<p>istioproxy容器最大分配的 CPU 核数，对应 K8S limit</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -7816,7 +7908,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def IstioMemRequest(self):
-        r"""istioproxy容器初始分配的内存 MiB 数，对应 K8S request
+        r"""<p>istioproxy容器初始分配的内存 MiB 数，对应 K8S request</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -7828,7 +7920,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def IstioMemLimit(self):
-        r"""istioproxy容器最大分配的内存 MiB 数，对应 K8S limit
+        r"""<p>istioproxy容器最大分配的内存 MiB 数，对应 K8S limit</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -7840,7 +7932,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def Envs(self):
-        r"""部署组的环境变量数组，这里没有展示 tsf 使用的环境变量，只展示了用户设置的环境变量。
+        r"""<p>部署组的环境变量数组，这里没有展示 tsf 使用的环境变量，只展示了用户设置的环境变量。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of Env
         """
@@ -7852,7 +7944,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def HealthCheckSettings(self):
-        r"""健康检查配置信息，若不指定该参数，则默认不设置健康检查。
+        r"""<p>健康检查配置信息，若不指定该参数，则默认不设置健康检查。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.tsf.v20180326.models.HealthCheckSettings`
         """
@@ -7864,7 +7956,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def DeployAgent(self):
-        r"""是否部署Agent容器
+        r"""<p>是否部署Agent容器</p>
         :rtype: bool
         """
         return self._DeployAgent
@@ -7875,7 +7967,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def Alias(self):
-        r"""部署组备注
+        r"""<p>部署组备注</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -7887,7 +7979,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def DisableService(self):
-        r"""是否创建 k8s service
+        r"""<p>是否创建 k8s service</p>
         :rtype: bool
         """
         return self._DisableService
@@ -7898,7 +7990,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def HeadlessService(self):
-        r"""service 是否为 headless 类型
+        r"""<p>service 是否为 headless 类型</p>
         :rtype: bool
         """
         return self._HeadlessService
@@ -7909,7 +8001,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def TcrRepoInfo(self):
-        r"""TcrRepoInfo值
+        r"""<p>TcrRepoInfo值</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.tsf.v20180326.models.TcrRepoInfo`
         """
@@ -7921,7 +8013,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def VolumeInfos(self):
-        r"""数据卷信息，数组结构
+        r"""<p>数据卷信息，数组结构</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of VolumeInfo
         """
@@ -7933,7 +8025,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def VolumeMountInfos(self):
-        r"""数据卷挂载信息，list
+        r"""<p>数据卷挂载信息，list</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of VolumeMountInfo
         """
@@ -7945,7 +8037,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def KubeInjectEnable(self):
-        r"""KubeInjectEnable值
+        r"""<p>KubeInjectEnable值</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: bool
         """
@@ -7957,7 +8049,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def RepoType(self):
-        r"""仓库类型 (person, tcr)
+        r"""<p>仓库类型 (person, tcr)</p>
         :rtype: str
         """
         return self._RepoType
@@ -7968,7 +8060,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def WarmupSetting(self):
-        r"""预热配置设置
+        r"""<p>预热配置设置</p>
         :rtype: :class:`tencentcloud.tsf.v20180326.models.WarmupSetting`
         """
         return self._WarmupSetting
@@ -7979,7 +8071,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def GatewayConfig(self):
-        r"""Envoy网关服务配置
+        r"""<p>Envoy网关服务配置</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.tsf.v20180326.models.GatewayConfig`
         """
@@ -7991,7 +8083,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def ContainerName(self):
-        r"""容器名称
+        r"""<p>容器名称</p>
         :rtype: str
         """
         return self._ContainerName
@@ -8002,7 +8094,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def AdditionalContainerList(self):
-        r"""附加容器列表
+        r"""<p>附加容器列表</p>
         :rtype: list of GroupContainerInfo
         """
         return self._AdditionalContainerList
@@ -8013,7 +8105,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def InternalContainerList(self):
-        r"""内部容器列表
+        r"""<p>内部容器列表</p>
         :rtype: list of GroupContainerInfo
         """
         return self._InternalContainerList
@@ -8024,7 +8116,7 @@ class ContainerGroupDeploy(AbstractModel):
 
     @property
     def ServiceSettingList(self):
-        r"""service列表
+        r"""<p>service列表</p>
         :rtype: list of ServiceSetting
         """
         return self._ServiceSettingList
@@ -8032,6 +8124,270 @@ class ContainerGroupDeploy(AbstractModel):
     @ServiceSettingList.setter
     def ServiceSettingList(self, ServiceSettingList):
         self._ServiceSettingList = ServiceSettingList
+
+    @property
+    def MeshSidecarVersion(self):
+        r"""<p>mesh版本选择</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._MeshSidecarVersion
+
+    @MeshSidecarVersion.setter
+    def MeshSidecarVersion(self, MeshSidecarVersion):
+        self._MeshSidecarVersion = MeshSidecarVersion
+
+    @property
+    def ContainerKind(self):
+        r"""<p>工作负载类型</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ContainerKind
+
+    @ContainerKind.setter
+    def ContainerKind(self, ContainerKind):
+        self._ContainerKind = ContainerKind
+
+    @property
+    def CpClusterId(self):
+        r"""<p>容器平台集群 ID；空则回落为 ClusterId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CpClusterId
+
+    @CpClusterId.setter
+    def CpClusterId(self, CpClusterId):
+        self._CpClusterId = CpClusterId
+
+    @property
+    def DeployDesc(self):
+        r"""<p>部署描述</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DeployDesc
+
+    @DeployDesc.setter
+    def DeployDesc(self, DeployDesc):
+        self._DeployDesc = DeployDesc
+
+    @property
+    def ImagePullSecretList(self):
+        r"""<p>镜像拉取 Secret 名称列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._ImagePullSecretList
+
+    @ImagePullSecretList.setter
+    def ImagePullSecretList(self, ImagePullSecretList):
+        self._ImagePullSecretList = ImagePullSecretList
+
+    @property
+    def K8sNamespaceName(self):
+        r"""<p>实际使用的 K8s 命名空间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._K8sNamespaceName
+
+    @K8sNamespaceName.setter
+    def K8sNamespaceName(self, K8sNamespaceName):
+        self._K8sNamespaceName = K8sNamespaceName
+
+    @property
+    def ObservabilityConfig(self):
+        r"""<p>可观测配置（agent 资源、业务日志配置等）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.tsf.v20180326.models.ObservabilityConfig`
+        """
+        return self._ObservabilityConfig
+
+    @ObservabilityConfig.setter
+    def ObservabilityConfig(self, ObservabilityConfig):
+        self._ObservabilityConfig = ObservabilityConfig
+
+    @property
+    def Partition(self):
+        r"""<p>StatefulSet 滚动更新 partition</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Partition
+
+    @Partition.setter
+    def Partition(self, Partition):
+        self._Partition = Partition
+
+    @property
+    def PodManagementPolicyType(self):
+        r"""<p>StatefulSet Pod 管理策略</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._PodManagementPolicyType
+
+    @PodManagementPolicyType.setter
+    def PodManagementPolicyType(self, PodManagementPolicyType):
+        self._PodManagementPolicyType = PodManagementPolicyType
+
+    @property
+    def RepoNameFromDB(self):
+        r"""<p>DB 中镜像仓库名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._RepoNameFromDB
+
+    @RepoNameFromDB.setter
+    def RepoNameFromDB(self, RepoNameFromDB):
+        self._RepoNameFromDB = RepoNameFromDB
+
+    @property
+    def RestartPolicy(self):
+        r"""<p>Pod 重启策略</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._RestartPolicy
+
+    @RestartPolicy.setter
+    def RestartPolicy(self, RestartPolicy):
+        self._RestartPolicy = RestartPolicy
+
+    @property
+    def RunArg(self):
+        r"""<p>容器启动参数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._RunArg
+
+    @RunArg.setter
+    def RunArg(self, RunArg):
+        self._RunArg = RunArg
+
+    @property
+    def RunCommand(self):
+        r"""<p>容器启动命令</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._RunCommand
+
+    @RunCommand.setter
+    def RunCommand(self, RunCommand):
+        self._RunCommand = RunCommand
+
+    @property
+    def ServiceGovernanceConfig(self):
+        r"""<p>服务治理配置（开关、类型、Mesh/Istio 等）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.tsf.v20180326.models.ServiceGovernanceConfig`
+        """
+        return self._ServiceGovernanceConfig
+
+    @ServiceGovernanceConfig.setter
+    def ServiceGovernanceConfig(self, ServiceGovernanceConfig):
+        self._ServiceGovernanceConfig = ServiceGovernanceConfig
+
+    @property
+    def StaticIpEnabled(self):
+        r"""<p>是否开启静态 IP</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._StaticIpEnabled
+
+    @StaticIpEnabled.setter
+    def StaticIpEnabled(self, StaticIpEnabled):
+        self._StaticIpEnabled = StaticIpEnabled
+
+    @property
+    def TagNameFromDB(self):
+        r"""<p>DB 中镜像 tag</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TagNameFromDB
+
+    @TagNameFromDB.setter
+    def TagNameFromDB(self, TagNameFromDB):
+        self._TagNameFromDB = TagNameFromDB
+
+    @property
+    def TsfDefaultEnvs(self):
+        r"""<p>TSF 内置环境变量名列表（展示用）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._TsfDefaultEnvs
+
+    @TsfDefaultEnvs.setter
+    def TsfDefaultEnvs(self, TsfDefaultEnvs):
+        self._TsfDefaultEnvs = TsfDefaultEnvs
+
+    @property
+    def UpdatedNum(self):
+        r"""<p>已更新实例数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._UpdatedNum
+
+    @UpdatedNum.setter
+    def UpdatedNum(self, UpdatedNum):
+        self._UpdatedNum = UpdatedNum
+
+    @property
+    def VolumeInfoList(self):
+        r"""<p>数据卷定义列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of VolumeInfo
+        """
+        return self._VolumeInfoList
+
+    @VolumeInfoList.setter
+    def VolumeInfoList(self, VolumeInfoList):
+        self._VolumeInfoList = VolumeInfoList
+
+    @property
+    def VolumeMountInfoList(self):
+        r"""<p>数据卷挂载列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of VolumeMountInfo
+        """
+        return self._VolumeMountInfoList
+
+    @VolumeMountInfoList.setter
+    def VolumeMountInfoList(self, VolumeMountInfoList):
+        self._VolumeMountInfoList = VolumeMountInfoList
+
+    @property
+    def LifeCycleHookList(self):
+        r"""<p>生命周期钩子</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of LifeCycleHook
+        """
+        return self._LifeCycleHookList
+
+    @LifeCycleHookList.setter
+    def LifeCycleHookList(self, LifeCycleHookList):
+        self._LifeCycleHookList = LifeCycleHookList
+
+    @property
+    def PrivilegeContainerEnable(self):
+        r"""<p>是否特权容器</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._PrivilegeContainerEnable
+
+    @PrivilegeContainerEnable.setter
+    def PrivilegeContainerEnable(self, PrivilegeContainerEnable):
+        self._PrivilegeContainerEnable = PrivilegeContainerEnable
 
 
     def _deserialize(self, params):
@@ -8120,6 +8476,47 @@ class ContainerGroupDeploy(AbstractModel):
                 obj = ServiceSetting()
                 obj._deserialize(item)
                 self._ServiceSettingList.append(obj)
+        self._MeshSidecarVersion = params.get("MeshSidecarVersion")
+        self._ContainerKind = params.get("ContainerKind")
+        self._CpClusterId = params.get("CpClusterId")
+        self._DeployDesc = params.get("DeployDesc")
+        self._ImagePullSecretList = params.get("ImagePullSecretList")
+        self._K8sNamespaceName = params.get("K8sNamespaceName")
+        if params.get("ObservabilityConfig") is not None:
+            self._ObservabilityConfig = ObservabilityConfig()
+            self._ObservabilityConfig._deserialize(params.get("ObservabilityConfig"))
+        self._Partition = params.get("Partition")
+        self._PodManagementPolicyType = params.get("PodManagementPolicyType")
+        self._RepoNameFromDB = params.get("RepoNameFromDB")
+        self._RestartPolicy = params.get("RestartPolicy")
+        self._RunArg = params.get("RunArg")
+        self._RunCommand = params.get("RunCommand")
+        if params.get("ServiceGovernanceConfig") is not None:
+            self._ServiceGovernanceConfig = ServiceGovernanceConfig()
+            self._ServiceGovernanceConfig._deserialize(params.get("ServiceGovernanceConfig"))
+        self._StaticIpEnabled = params.get("StaticIpEnabled")
+        self._TagNameFromDB = params.get("TagNameFromDB")
+        self._TsfDefaultEnvs = params.get("TsfDefaultEnvs")
+        self._UpdatedNum = params.get("UpdatedNum")
+        if params.get("VolumeInfoList") is not None:
+            self._VolumeInfoList = []
+            for item in params.get("VolumeInfoList"):
+                obj = VolumeInfo()
+                obj._deserialize(item)
+                self._VolumeInfoList.append(obj)
+        if params.get("VolumeMountInfoList") is not None:
+            self._VolumeMountInfoList = []
+            for item in params.get("VolumeMountInfoList"):
+                obj = VolumeMountInfo()
+                obj._deserialize(item)
+                self._VolumeMountInfoList.append(obj)
+        if params.get("LifeCycleHookList") is not None:
+            self._LifeCycleHookList = []
+            for item in params.get("LifeCycleHookList"):
+                obj = LifeCycleHook()
+                obj._deserialize(item)
+                self._LifeCycleHookList.append(obj)
+        self._PrivilegeContainerEnable = params.get("PrivilegeContainerEnable")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -8351,6 +8748,8 @@ class ContainerGroupDetail(AbstractModel):
 
     @property
     def Reponame(self):
+        warnings.warn("parameter `Reponame` is deprecated", DeprecationWarning) 
+
         r"""镜像名，如/tsf/nginx
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
@@ -8359,6 +8758,8 @@ class ContainerGroupDetail(AbstractModel):
 
     @Reponame.setter
     def Reponame(self, Reponame):
+        warnings.warn("parameter `Reponame` is deprecated", DeprecationWarning) 
+
         self._Reponame = Reponame
 
     @property
@@ -37494,6 +37895,8 @@ class ImageRepository(AbstractModel):
 
     @property
     def Reponame(self):
+        warnings.warn("parameter `Reponame` is deprecated", DeprecationWarning) 
+
         r"""仓库名,含命名空间,如tsf/nginx
         :rtype: str
         """
@@ -37501,10 +37904,14 @@ class ImageRepository(AbstractModel):
 
     @Reponame.setter
     def Reponame(self, Reponame):
+        warnings.warn("parameter `Reponame` is deprecated", DeprecationWarning) 
+
         self._Reponame = Reponame
 
     @property
     def Repotype(self):
+        warnings.warn("parameter `Repotype` is deprecated", DeprecationWarning) 
+
         r"""仓库类型
         :rtype: str
         """
@@ -37512,6 +37919,8 @@ class ImageRepository(AbstractModel):
 
     @Repotype.setter
     def Repotype(self, Repotype):
+        warnings.warn("parameter `Repotype` is deprecated", DeprecationWarning) 
+
         self._Repotype = Repotype
 
     @property
@@ -44470,6 +44879,224 @@ class Namespace(AbstractModel):
         self._NamespaceType = params.get("NamespaceType")
         self._IsHaEnable = params.get("IsHaEnable")
         self._KubeInjectEnable = params.get("KubeInjectEnable")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ObservabilityConfig(AbstractModel):
+    r"""可观测配置（agent 资源、业务日志配置等）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BusinessLogConfigIdList: <p>业务日志配置 ID 列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BusinessLogConfigIdList: list of str
+        :param _BusinessLogDeliveryConfigIdList: <p>业务日志投递配置 ID 列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BusinessLogDeliveryConfigIdList: list of str
+        :param _AgentCpuRequest: <p>Agent 容器 CPU request</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AgentCpuRequest: str
+        :param _AgentCpuLimit: <p>Agent 容器 CPU limit</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AgentCpuLimit: str
+        :param _AgentMemRequest: <p>Agent 容器内存 request</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AgentMemRequest: str
+        :param _AgentMemLimit: <p>Agent 容器内存 limit</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AgentMemLimit: str
+        :param _FullImagePath: <p>Agent 完整镜像地址（CDI/部署侧填充）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type FullImagePath: str
+        :param _ContainerName: <p>Agent 容器名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ContainerName: str
+        :param _AllEnvs: <p>Agent 全量环境变量（含平台内置）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AllEnvs: list of Env
+        :param _AllVolumeMountInfos: <p>Agent 全量挂载</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AllVolumeMountInfos: list of VolumeMountInfo
+        :param _EnableTelemetry: <p>是否开启可观测</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EnableTelemetry: bool
+        """
+        self._BusinessLogConfigIdList = None
+        self._BusinessLogDeliveryConfigIdList = None
+        self._AgentCpuRequest = None
+        self._AgentCpuLimit = None
+        self._AgentMemRequest = None
+        self._AgentMemLimit = None
+        self._FullImagePath = None
+        self._ContainerName = None
+        self._AllEnvs = None
+        self._AllVolumeMountInfos = None
+        self._EnableTelemetry = None
+
+    @property
+    def BusinessLogConfigIdList(self):
+        r"""<p>业务日志配置 ID 列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._BusinessLogConfigIdList
+
+    @BusinessLogConfigIdList.setter
+    def BusinessLogConfigIdList(self, BusinessLogConfigIdList):
+        self._BusinessLogConfigIdList = BusinessLogConfigIdList
+
+    @property
+    def BusinessLogDeliveryConfigIdList(self):
+        r"""<p>业务日志投递配置 ID 列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._BusinessLogDeliveryConfigIdList
+
+    @BusinessLogDeliveryConfigIdList.setter
+    def BusinessLogDeliveryConfigIdList(self, BusinessLogDeliveryConfigIdList):
+        self._BusinessLogDeliveryConfigIdList = BusinessLogDeliveryConfigIdList
+
+    @property
+    def AgentCpuRequest(self):
+        r"""<p>Agent 容器 CPU request</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._AgentCpuRequest
+
+    @AgentCpuRequest.setter
+    def AgentCpuRequest(self, AgentCpuRequest):
+        self._AgentCpuRequest = AgentCpuRequest
+
+    @property
+    def AgentCpuLimit(self):
+        r"""<p>Agent 容器 CPU limit</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._AgentCpuLimit
+
+    @AgentCpuLimit.setter
+    def AgentCpuLimit(self, AgentCpuLimit):
+        self._AgentCpuLimit = AgentCpuLimit
+
+    @property
+    def AgentMemRequest(self):
+        r"""<p>Agent 容器内存 request</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._AgentMemRequest
+
+    @AgentMemRequest.setter
+    def AgentMemRequest(self, AgentMemRequest):
+        self._AgentMemRequest = AgentMemRequest
+
+    @property
+    def AgentMemLimit(self):
+        r"""<p>Agent 容器内存 limit</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._AgentMemLimit
+
+    @AgentMemLimit.setter
+    def AgentMemLimit(self, AgentMemLimit):
+        self._AgentMemLimit = AgentMemLimit
+
+    @property
+    def FullImagePath(self):
+        r"""<p>Agent 完整镜像地址（CDI/部署侧填充）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._FullImagePath
+
+    @FullImagePath.setter
+    def FullImagePath(self, FullImagePath):
+        self._FullImagePath = FullImagePath
+
+    @property
+    def ContainerName(self):
+        r"""<p>Agent 容器名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ContainerName
+
+    @ContainerName.setter
+    def ContainerName(self, ContainerName):
+        self._ContainerName = ContainerName
+
+    @property
+    def AllEnvs(self):
+        r"""<p>Agent 全量环境变量（含平台内置）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of Env
+        """
+        return self._AllEnvs
+
+    @AllEnvs.setter
+    def AllEnvs(self, AllEnvs):
+        self._AllEnvs = AllEnvs
+
+    @property
+    def AllVolumeMountInfos(self):
+        r"""<p>Agent 全量挂载</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of VolumeMountInfo
+        """
+        return self._AllVolumeMountInfos
+
+    @AllVolumeMountInfos.setter
+    def AllVolumeMountInfos(self, AllVolumeMountInfos):
+        self._AllVolumeMountInfos = AllVolumeMountInfos
+
+    @property
+    def EnableTelemetry(self):
+        r"""<p>是否开启可观测</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._EnableTelemetry
+
+    @EnableTelemetry.setter
+    def EnableTelemetry(self, EnableTelemetry):
+        self._EnableTelemetry = EnableTelemetry
+
+
+    def _deserialize(self, params):
+        self._BusinessLogConfigIdList = params.get("BusinessLogConfigIdList")
+        self._BusinessLogDeliveryConfigIdList = params.get("BusinessLogDeliveryConfigIdList")
+        self._AgentCpuRequest = params.get("AgentCpuRequest")
+        self._AgentCpuLimit = params.get("AgentCpuLimit")
+        self._AgentMemRequest = params.get("AgentMemRequest")
+        self._AgentMemLimit = params.get("AgentMemLimit")
+        self._FullImagePath = params.get("FullImagePath")
+        self._ContainerName = params.get("ContainerName")
+        if params.get("AllEnvs") is not None:
+            self._AllEnvs = []
+            for item in params.get("AllEnvs"):
+                obj = Env()
+                obj._deserialize(item)
+                self._AllEnvs.append(obj)
+        if params.get("AllVolumeMountInfos") is not None:
+            self._AllVolumeMountInfos = []
+            for item in params.get("AllVolumeMountInfos"):
+                obj = VolumeMountInfo()
+                obj._deserialize(item)
+                self._AllVolumeMountInfos.append(obj)
+        self._EnableTelemetry = params.get("EnableTelemetry")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

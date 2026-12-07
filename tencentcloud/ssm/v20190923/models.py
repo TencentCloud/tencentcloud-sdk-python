@@ -27,7 +27,7 @@ class CreateProductSecretRequest(AbstractModel):
         r"""
         :param _SecretName: <p>凭据名称，同一region内不可重复，最长128字节，使用字母、数字或者 - _ 的组合，第一个字符必须为字母或者数字。</p>
         :type SecretName: str
-        :param _UserNamePrefix: <p>用户账号名前缀，由用户自行指定，长度限定在8个字符以内，<br>可选字符集包括：<br>数字字符：[0, 9]，<br>小写字符：[a, z]，<br>大写字符：[A, Z]，<br>特殊字符(全英文符号)：下划线(_)，<br>前缀必须以大写或小写字母开头。</p>
+        :param _UserNamePrefix: <p>创建的云产品账号名称。</p><p>入参限制：账号名称的格式和长度限制以对应云产品为准，并需预留轮转账号名称所需的长度。</p>
         :type UserNamePrefix: str
         :param _ProductName: <p>凭据所绑定的云产品名称，如Mysql，可以通过DescribeSupportedProducts接口获取所支持的云产品名称。</p>
         :type ProductName: str
@@ -57,6 +57,8 @@ class CreateProductSecretRequest(AbstractModel):
         :type AccountType: str
         :param _EncryptType: <p>凭据加密类型</p><p>枚举值：</p><ul><li>0： KMS 密钥</li><li>1： 软件密钥</li></ul><p>默认值：0</p>
         :type EncryptType: int
+        :param _OwnerUin: <p>创建的凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，在当前账号下创建凭据；为其他账号创建凭据时，需满足相应的账号关系、角色和权限要求。</p>
+        :type OwnerUin: str
         """
         self._SecretName = None
         self._UserNamePrefix = None
@@ -74,6 +76,7 @@ class CreateProductSecretRequest(AbstractModel):
         self._AccountRemark = None
         self._AccountType = None
         self._EncryptType = None
+        self._OwnerUin = None
 
     @property
     def SecretName(self):
@@ -88,7 +91,7 @@ class CreateProductSecretRequest(AbstractModel):
 
     @property
     def UserNamePrefix(self):
-        r"""<p>用户账号名前缀，由用户自行指定，长度限定在8个字符以内，<br>可选字符集包括：<br>数字字符：[0, 9]，<br>小写字符：[a, z]，<br>大写字符：[A, Z]，<br>特殊字符(全英文符号)：下划线(_)，<br>前缀必须以大写或小写字母开头。</p>
+        r"""<p>创建的云产品账号名称。</p><p>入参限制：账号名称的格式和长度限制以对应云产品为准，并需预留轮转账号名称所需的长度。</p>
         :rtype: str
         """
         return self._UserNamePrefix
@@ -251,6 +254,17 @@ class CreateProductSecretRequest(AbstractModel):
     def EncryptType(self, EncryptType):
         self._EncryptType = EncryptType
 
+    @property
+    def OwnerUin(self):
+        r"""<p>创建的凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，在当前账号下创建凭据；为其他账号创建凭据时，需满足相应的账号关系、角色和权限要求。</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
 
     def _deserialize(self, params):
         self._SecretName = params.get("SecretName")
@@ -279,6 +293,7 @@ class CreateProductSecretRequest(AbstractModel):
         self._AccountRemark = params.get("AccountRemark")
         self._AccountType = params.get("AccountType")
         self._EncryptType = params.get("EncryptType")
+        self._OwnerUin = params.get("OwnerUin")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -400,6 +415,8 @@ class CreateSSHKeyPairSecretRequest(AbstractModel):
         :type KmsHsmClusterId: str
         :param _EncryptType: <p>凭据加密类型</p><p>枚举值：</p><ul><li>0： KMS 密钥</li><li>1： 软件密钥</li></ul><p>默认值：0</p>
         :type EncryptType: int
+        :param _OwnerUin: <p>创建凭据的目标腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，在当前账号下创建；为其他账号创建时，需满足相应的账号关系、角色和权限要求。</p>
+        :type OwnerUin: str
         """
         self._SecretName = None
         self._ProjectId = None
@@ -409,6 +426,7 @@ class CreateSSHKeyPairSecretRequest(AbstractModel):
         self._SSHKeyName = None
         self._KmsHsmClusterId = None
         self._EncryptType = None
+        self._OwnerUin = None
 
     @property
     def SecretName(self):
@@ -498,6 +516,17 @@ class CreateSSHKeyPairSecretRequest(AbstractModel):
     def EncryptType(self, EncryptType):
         self._EncryptType = EncryptType
 
+    @property
+    def OwnerUin(self):
+        r"""<p>创建凭据的目标腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，在当前账号下创建；为其他账号创建时，需满足相应的账号关系、角色和权限要求。</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
 
     def _deserialize(self, params):
         self._SecretName = params.get("SecretName")
@@ -513,6 +542,7 @@ class CreateSSHKeyPairSecretRequest(AbstractModel):
         self._SSHKeyName = params.get("SSHKeyName")
         self._KmsHsmClusterId = params.get("KmsHsmClusterId")
         self._EncryptType = params.get("EncryptType")
+        self._OwnerUin = params.get("OwnerUin")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -655,6 +685,8 @@ class CreateSecretRequest(AbstractModel):
         :type KmsHsmClusterId: str
         :param _EncryptType: <p>凭据加密类型</p><p>枚举值：</p><ul><li>0： KMS 密钥加密</li><li>1： 软密钥加密</li></ul>
         :type EncryptType: int
+        :param _OwnerUin: <p>凭据所属的目标账号 UIN。</p><p>参数格式：不含空格、无前导零的正十进制主账号 UIN。</p><p>不传或为空时，在当前账号下创建；指定其他账号时，需要满足多账号管理授权及共享套餐等条件。</p>
+        :type OwnerUin: str
         """
         self._SecretName = None
         self._VersionId = None
@@ -667,6 +699,7 @@ class CreateSecretRequest(AbstractModel):
         self._Tags = None
         self._KmsHsmClusterId = None
         self._EncryptType = None
+        self._OwnerUin = None
 
     @property
     def SecretName(self):
@@ -789,6 +822,17 @@ class CreateSecretRequest(AbstractModel):
     def EncryptType(self, EncryptType):
         self._EncryptType = EncryptType
 
+    @property
+    def OwnerUin(self):
+        r"""<p>凭据所属的目标账号 UIN。</p><p>参数格式：不含空格、无前导零的正十进制主账号 UIN。</p><p>不传或为空时，在当前账号下创建；指定其他账号时，需要满足多账号管理授权及共享套餐等条件。</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
 
     def _deserialize(self, params):
         self._SecretName = params.get("SecretName")
@@ -807,6 +851,7 @@ class CreateSecretRequest(AbstractModel):
                 self._Tags.append(obj)
         self._KmsHsmClusterId = params.get("KmsHsmClusterId")
         self._EncryptType = params.get("EncryptType")
+        self._OwnerUin = params.get("OwnerUin")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -1027,13 +1072,16 @@ class DeleteSecretRequest(AbstractModel):
         :type RecoveryWindowInDays: int
         :param _CleanSSHKey: <p>当凭据类型为SSH密钥对凭据时，此字段有效，取值：<br>True -- 表示不仅仅清理此凭据中存储的SSH密钥信息，还会将SSH密钥对从CVM侧进行清理。注意，如果SSH密钥此时绑定了CVM实例，那么会清理失败。<br>False --  表示仅仅清理此凭据中存储的SSH密钥信息，不在CVM进侧进行清理。</p>
         :type CleanSSHKey: bool
-        :param _DeleteMode: <p>删除模式</p><p>枚举值：</p><ul><li>0： 仅删除凭据</li><li>1： 删除凭据和账号</li></ul>
+        :param _DeleteMode: <p>删除模式</p><p>枚举值：</p><ul><li>0： 仅删除凭据</li><li>1： 删除凭据和账号</li></ul><p>默认值为 0。值为 1 仅支持部分云产品凭据（SecretType 为 1 或 4）；PostgreSQL 和 MongoDB 不支持。对拟删除且非受保护的云账号，若被其他凭据引用会拒绝删除。</p>
         :type DeleteMode: int
+        :param _OwnerUin: <p>凭据所属腾讯云主账号 UIN。指定其他账号时，删除该账号下的凭据。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>
+        :type OwnerUin: str
         """
         self._SecretName = None
         self._RecoveryWindowInDays = None
         self._CleanSSHKey = None
         self._DeleteMode = None
+        self._OwnerUin = None
 
     @property
     def SecretName(self):
@@ -1070,7 +1118,7 @@ class DeleteSecretRequest(AbstractModel):
 
     @property
     def DeleteMode(self):
-        r"""<p>删除模式</p><p>枚举值：</p><ul><li>0： 仅删除凭据</li><li>1： 删除凭据和账号</li></ul>
+        r"""<p>删除模式</p><p>枚举值：</p><ul><li>0： 仅删除凭据</li><li>1： 删除凭据和账号</li></ul><p>默认值为 0。值为 1 仅支持部分云产品凭据（SecretType 为 1 或 4）；PostgreSQL 和 MongoDB 不支持。对拟删除且非受保护的云账号，若被其他凭据引用会拒绝删除。</p>
         :rtype: int
         """
         return self._DeleteMode
@@ -1079,12 +1127,24 @@ class DeleteSecretRequest(AbstractModel):
     def DeleteMode(self, DeleteMode):
         self._DeleteMode = DeleteMode
 
+    @property
+    def OwnerUin(self):
+        r"""<p>凭据所属腾讯云主账号 UIN。指定其他账号时，删除该账号下的凭据。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
 
     def _deserialize(self, params):
         self._SecretName = params.get("SecretName")
         self._RecoveryWindowInDays = params.get("RecoveryWindowInDays")
         self._CleanSSHKey = params.get("CleanSSHKey")
         self._DeleteMode = params.get("DeleteMode")
+        self._OwnerUin = params.get("OwnerUin")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -1104,9 +1164,9 @@ class DeleteSecretResponse(AbstractModel):
         r"""
         :param _SecretName: <p>指定删除的凭据名称。</p>
         :type SecretName: str
-        :param _DeleteTime: <p>凭据删除的日期，unix时间戳。</p>
+        :param _DeleteTime: <p>删除时间的 Unix 时间戳。</p><p>单位：秒</p><p>计划删除时为计划删除时间；同步立即删除时为请求处理时间；异步删除时为任务接收时间，SSM 删除任务状态可通过 FlowID 查询。</p>
         :type DeleteTime: int
-        :param _FlowID: <p>异步删除任务 ID</p>
+        :param _FlowID: <p>异步删除任务 ID</p><p>异步删除任务提交后返回，可用于调用 DescribeAsyncRequestInfo 查询 SSM 删除任务状态；同步删除和计划删除不返回此字段。云账号清理另行异步执行，SSM 任务成功不代表云账号已删除。</p>
         :type FlowID: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -1129,7 +1189,7 @@ class DeleteSecretResponse(AbstractModel):
 
     @property
     def DeleteTime(self):
-        r"""<p>凭据删除的日期，unix时间戳。</p>
+        r"""<p>删除时间的 Unix 时间戳。</p><p>单位：秒</p><p>计划删除时为计划删除时间；同步立即删除时为请求处理时间；异步删除时为任务接收时间，SSM 删除任务状态可通过 FlowID 查询。</p>
         :rtype: int
         """
         return self._DeleteTime
@@ -1140,7 +1200,7 @@ class DeleteSecretResponse(AbstractModel):
 
     @property
     def FlowID(self):
-        r"""<p>异步删除任务 ID</p>
+        r"""<p>异步删除任务 ID</p><p>异步删除任务提交后返回，可用于调用 DescribeAsyncRequestInfo 查询 SSM 删除任务状态；同步删除和计划删除不返回此字段。云账号清理另行异步执行，SSM 任务成功不代表云账号已删除。</p>
         :rtype: int
         """
         return self._FlowID
@@ -1177,11 +1237,14 @@ class DeleteSecretVersionRequest(AbstractModel):
         r"""
         :param _SecretName: <p>指定凭据名称。</p>
         :type SecretName: str
-        :param _VersionId: <p>指定该名称下需要删除的凭据的版本号。</p><p>仅支持删除自定义凭据版本。目标版本持有 Stage_Current 标签时返回 FailedOperation，须先通过 UpdateSecret 将标签迁移到其他已有版本。存在并发写入或轮转等操作、未取得共享写锁时返回 OperationDenied。</p>
+        :param _VersionId: <p>指定该名称下需要删除的凭据的版本号。</p><p>仅支持删除自定义凭据版本。目标版本持有 Stage_Current 时返回 FailedOperation，须先通过 UpdateSecret 将标签迁移到其他已有版本。同一凭据的多个版本持有 Stage_Current 时也返回 FailedOperation，须先通过 UpdateSecret 修复重复绑定。存在并发写入或轮转等操作、未取得共享写锁时返回 OperationDenied。</p>
         :type VersionId: str
+        :param _OwnerUin: <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+        :type OwnerUin: str
         """
         self._SecretName = None
         self._VersionId = None
+        self._OwnerUin = None
 
     @property
     def SecretName(self):
@@ -1196,7 +1259,7 @@ class DeleteSecretVersionRequest(AbstractModel):
 
     @property
     def VersionId(self):
-        r"""<p>指定该名称下需要删除的凭据的版本号。</p><p>仅支持删除自定义凭据版本。目标版本持有 Stage_Current 标签时返回 FailedOperation，须先通过 UpdateSecret 将标签迁移到其他已有版本。存在并发写入或轮转等操作、未取得共享写锁时返回 OperationDenied。</p>
+        r"""<p>指定该名称下需要删除的凭据的版本号。</p><p>仅支持删除自定义凭据版本。目标版本持有 Stage_Current 时返回 FailedOperation，须先通过 UpdateSecret 将标签迁移到其他已有版本。同一凭据的多个版本持有 Stage_Current 时也返回 FailedOperation，须先通过 UpdateSecret 修复重复绑定。存在并发写入或轮转等操作、未取得共享写锁时返回 OperationDenied。</p>
         :rtype: str
         """
         return self._VersionId
@@ -1205,10 +1268,22 @@ class DeleteSecretVersionRequest(AbstractModel):
     def VersionId(self, VersionId):
         self._VersionId = VersionId
 
+    @property
+    def OwnerUin(self):
+        r"""<p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
 
     def _deserialize(self, params):
         self._SecretName = params.get("SecretName")
         self._VersionId = params.get("VersionId")
+        self._OwnerUin = params.get("OwnerUin")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -1284,14 +1359,17 @@ class DescribeAsyncRequestInfoRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FlowID: 异步任务ID号
+        :param _FlowID: <p>异步任务ID号</p>
         :type FlowID: int
+        :param _OwnerUin: <p>异步任务所属凭据的腾讯云主账号 UIN。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的任务；查询其他账号的任务时，需指定任务所属账号，并满足集团账号关系、管理角色及权限校验。</p>
+        :type OwnerUin: str
         """
         self._FlowID = None
+        self._OwnerUin = None
 
     @property
     def FlowID(self):
-        r"""异步任务ID号
+        r"""<p>异步任务ID号</p>
         :rtype: int
         """
         return self._FlowID
@@ -1300,9 +1378,21 @@ class DescribeAsyncRequestInfoRequest(AbstractModel):
     def FlowID(self, FlowID):
         self._FlowID = FlowID
 
+    @property
+    def OwnerUin(self):
+        r"""<p>异步任务所属凭据的腾讯云主账号 UIN。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的任务；查询其他账号的任务时，需指定任务所属账号，并满足集团账号关系、管理角色及权限校验。</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
 
     def _deserialize(self, params):
         self._FlowID = params.get("FlowID")
+        self._OwnerUin = params.get("OwnerUin")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -1320,9 +1410,9 @@ class DescribeAsyncRequestInfoResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TaskStatus: 0:处理中，1:处理成功，2:处理失败
+        :param _TaskStatus: <p>0:处理中，1:处理成功，2:处理失败</p>
         :type TaskStatus: int
-        :param _Description: 任务描述信息。
+        :param _Description: <p>任务描述信息。</p>
         :type Description: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -1333,7 +1423,7 @@ class DescribeAsyncRequestInfoResponse(AbstractModel):
 
     @property
     def TaskStatus(self):
-        r"""0:处理中，1:处理成功，2:处理失败
+        r"""<p>0:处理中，1:处理成功，2:处理失败</p>
         :rtype: int
         """
         return self._TaskStatus
@@ -1344,7 +1434,7 @@ class DescribeAsyncRequestInfoResponse(AbstractModel):
 
     @property
     def Description(self):
-        r"""任务描述信息。
+        r"""<p>任务描述信息。</p>
         :rtype: str
         """
         return self._Description
@@ -1378,14 +1468,17 @@ class DescribeRotationDetailRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: 指定需要获取凭据轮转详细信息的凭据名称。
+        :param _SecretName: <p>指定需要获取凭据轮转详细信息的凭据名称。</p>
         :type SecretName: str
+        :param _OwnerUin: <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的凭据；查询其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+        :type OwnerUin: str
         """
         self._SecretName = None
+        self._OwnerUin = None
 
     @property
     def SecretName(self):
-        r"""指定需要获取凭据轮转详细信息的凭据名称。
+        r"""<p>指定需要获取凭据轮转详细信息的凭据名称。</p>
         :rtype: str
         """
         return self._SecretName
@@ -1394,9 +1487,21 @@ class DescribeRotationDetailRequest(AbstractModel):
     def SecretName(self, SecretName):
         self._SecretName = SecretName
 
+    @property
+    def OwnerUin(self):
+        r"""<p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的凭据；查询其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
 
     def _deserialize(self, params):
         self._SecretName = params.get("SecretName")
+        self._OwnerUin = params.get("OwnerUin")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -1414,13 +1519,13 @@ class DescribeRotationDetailResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _EnableRotation: 否允许轮转，true表示开启轮转，false表示禁止轮转。
+        :param _EnableRotation: <p>否允许轮转，true表示开启轮转，false表示禁止轮转。</p>
         :type EnableRotation: bool
-        :param _Frequency: 轮转的频率，以天为单位，默认为1天。
+        :param _Frequency: <p>凭据配置的轮转周期。云产品凭据和访问密钥凭据以天为单位。</p>
         :type Frequency: int
-        :param _LatestRotateTime: 最近一次轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。
+        :param _LatestRotateTime: <p>最近一次轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。</p>
         :type LatestRotateTime: str
-        :param _NextRotateBeginTime: 下一次开始轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。
+        :param _NextRotateBeginTime: <p>下一次开始轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。</p>
         :type NextRotateBeginTime: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -1433,7 +1538,7 @@ class DescribeRotationDetailResponse(AbstractModel):
 
     @property
     def EnableRotation(self):
-        r"""否允许轮转，true表示开启轮转，false表示禁止轮转。
+        r"""<p>否允许轮转，true表示开启轮转，false表示禁止轮转。</p>
         :rtype: bool
         """
         return self._EnableRotation
@@ -1444,7 +1549,7 @@ class DescribeRotationDetailResponse(AbstractModel):
 
     @property
     def Frequency(self):
-        r"""轮转的频率，以天为单位，默认为1天。
+        r"""<p>凭据配置的轮转周期。云产品凭据和访问密钥凭据以天为单位。</p>
         :rtype: int
         """
         return self._Frequency
@@ -1455,7 +1560,7 @@ class DescribeRotationDetailResponse(AbstractModel):
 
     @property
     def LatestRotateTime(self):
-        r"""最近一次轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。
+        r"""<p>最近一次轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。</p>
         :rtype: str
         """
         return self._LatestRotateTime
@@ -1466,7 +1571,7 @@ class DescribeRotationDetailResponse(AbstractModel):
 
     @property
     def NextRotateBeginTime(self):
-        r"""下一次开始轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。
+        r"""<p>下一次开始轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。</p>
         :rtype: str
         """
         return self._NextRotateBeginTime
@@ -1504,8 +1609,11 @@ class DescribeRotationHistoryRequest(AbstractModel):
         r"""
         :param _SecretName: <p>指定需要获取凭据轮转历史的凭据名称。</p>
         :type SecretName: str
+        :param _OwnerUin: <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>
+        :type OwnerUin: str
         """
         self._SecretName = None
+        self._OwnerUin = None
 
     @property
     def SecretName(self):
@@ -1518,9 +1626,21 @@ class DescribeRotationHistoryRequest(AbstractModel):
     def SecretName(self, SecretName):
         self._SecretName = SecretName
 
+    @property
+    def OwnerUin(self):
+        r"""<p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
 
     def _deserialize(self, params):
         self._SecretName = params.get("SecretName")
+        self._OwnerUin = params.get("OwnerUin")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -1542,7 +1662,7 @@ class DescribeRotationHistoryResponse(AbstractModel):
         :type VersionIDs: list of str
         :param _TotalCount: <p>版本号个数，可以给用户展示的版本号个数上限为10个。</p>
         :type TotalCount: int
-        :param _AccountInfoList: <p>凭据对应账号相关信息</p>
+        :param _AccountInfoList: <p>凭据对应账号相关信息</p><p>云产品凭据可返回当前、上一及历史轮转版本对应的账号信息。个别版本的账号信息获取失败时可能被跳过；无账号信息时该字段可能不返回。该列表与 VersionIDs 的数量不一定相同。</p>
         :type AccountInfoList: list of SecretAccountInfo
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -1576,7 +1696,7 @@ class DescribeRotationHistoryResponse(AbstractModel):
 
     @property
     def AccountInfoList(self):
-        r"""<p>凭据对应账号相关信息</p>
+        r"""<p>凭据对应账号相关信息</p><p>云产品凭据可返回当前、上一及历史轮转版本对应的账号信息。个别版本的账号信息获取失败时可能被跳过；无账号信息时该字段可能不返回。该列表与 VersionIDs 的数量不一定相同。</p>
         :rtype: list of SecretAccountInfo
         """
         return self._AccountInfoList
@@ -1618,8 +1738,11 @@ class DescribeSecretRequest(AbstractModel):
         r"""
         :param _SecretName: <p>指定需要获取凭据详细信息的凭据名称。</p>
         :type SecretName: str
+        :param _OwnerUin: <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的凭据；查询其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+        :type OwnerUin: str
         """
         self._SecretName = None
+        self._OwnerUin = None
 
     @property
     def SecretName(self):
@@ -1632,9 +1755,21 @@ class DescribeSecretRequest(AbstractModel):
     def SecretName(self, SecretName):
         self._SecretName = SecretName
 
+    @property
+    def OwnerUin(self):
+        r"""<p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的凭据；查询其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
 
     def _deserialize(self, params):
         self._SecretName = params.get("SecretName")
+        self._OwnerUin = params.get("OwnerUin")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -1696,8 +1831,10 @@ class DescribeSecretResponse(AbstractModel):
         :type TargetUinString: str
         :param _AccountInfoList: <p>对应云产品的账号信息</p>
         :type AccountInfoList: list of SecretAccountInfo
-        :param _NextRotationTime: 
+        :param _NextRotationTime: <p>下次轮转日期。</p><p>参数格式：YYYY-MM-DD</p><p>开启轮转且可计算下次轮转日期时返回。</p>
         :type NextRotationTime: str
+        :param _Owner: <p>凭据所属账号信息。</p><p>账号名称无法获取时可能为空。</p>
+        :type Owner: :class:`tencentcloud.ssm.v20190923.models.SecretAccount`
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -1724,6 +1861,7 @@ class DescribeSecretResponse(AbstractModel):
         self._TargetUinString = None
         self._AccountInfoList = None
         self._NextRotationTime = None
+        self._Owner = None
         self._RequestId = None
 
     @property
@@ -1970,7 +2108,7 @@ class DescribeSecretResponse(AbstractModel):
 
     @property
     def NextRotationTime(self):
-        r"""
+        r"""<p>下次轮转日期。</p><p>参数格式：YYYY-MM-DD</p><p>开启轮转且可计算下次轮转日期时返回。</p>
         :rtype: str
         """
         return self._NextRotationTime
@@ -1978,6 +2116,17 @@ class DescribeSecretResponse(AbstractModel):
     @NextRotationTime.setter
     def NextRotationTime(self, NextRotationTime):
         self._NextRotationTime = NextRotationTime
+
+    @property
+    def Owner(self):
+        r"""<p>凭据所属账号信息。</p><p>账号名称无法获取时可能为空。</p>
+        :rtype: :class:`tencentcloud.ssm.v20190923.models.SecretAccount`
+        """
+        return self._Owner
+
+    @Owner.setter
+    def Owner(self, Owner):
+        self._Owner = Owner
 
     @property
     def RequestId(self):
@@ -2020,6 +2169,9 @@ class DescribeSecretResponse(AbstractModel):
                 obj._deserialize(item)
                 self._AccountInfoList.append(obj)
         self._NextRotationTime = params.get("NextRotationTime")
+        if params.get("Owner") is not None:
+            self._Owner = SecretAccount()
+            self._Owner._deserialize(params.get("Owner"))
         self._RequestId = params.get("RequestId")
 
 
@@ -2104,14 +2256,17 @@ class DisableSecretRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: 指定停用的凭据名称。
+        :param _SecretName: <p>指定停用的凭据名称。</p>
         :type SecretName: str
+        :param _OwnerUin: <p>凭据所属腾讯云主账号 UIN。指定其他账号时，停用该账号下的凭据。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>
+        :type OwnerUin: str
         """
         self._SecretName = None
+        self._OwnerUin = None
 
     @property
     def SecretName(self):
-        r"""指定停用的凭据名称。
+        r"""<p>指定停用的凭据名称。</p>
         :rtype: str
         """
         return self._SecretName
@@ -2120,9 +2275,21 @@ class DisableSecretRequest(AbstractModel):
     def SecretName(self, SecretName):
         self._SecretName = SecretName
 
+    @property
+    def OwnerUin(self):
+        r"""<p>凭据所属腾讯云主账号 UIN。指定其他账号时，停用该账号下的凭据。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
 
     def _deserialize(self, params):
         self._SecretName = params.get("SecretName")
+        self._OwnerUin = params.get("OwnerUin")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -2140,7 +2307,7 @@ class DisableSecretResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: 停用的凭据名称。
+        :param _SecretName: <p>停用的凭据名称。</p>
         :type SecretName: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -2150,7 +2317,7 @@ class DisableSecretResponse(AbstractModel):
 
     @property
     def SecretName(self):
-        r"""停用的凭据名称。
+        r"""<p>停用的凭据名称。</p>
         :rtype: str
         """
         return self._SecretName
@@ -2183,14 +2350,17 @@ class EnableSecretRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: 指定启用凭据的名称。
+        :param _SecretName: <p>指定启用凭据的名称。</p>
         :type SecretName: str
+        :param _OwnerUin: <p>凭据所属腾讯云主账号 UIN。指定其他账号时，启用该账号下的凭据。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>
+        :type OwnerUin: str
         """
         self._SecretName = None
+        self._OwnerUin = None
 
     @property
     def SecretName(self):
-        r"""指定启用凭据的名称。
+        r"""<p>指定启用凭据的名称。</p>
         :rtype: str
         """
         return self._SecretName
@@ -2199,9 +2369,21 @@ class EnableSecretRequest(AbstractModel):
     def SecretName(self, SecretName):
         self._SecretName = SecretName
 
+    @property
+    def OwnerUin(self):
+        r"""<p>凭据所属腾讯云主账号 UIN。指定其他账号时，启用该账号下的凭据。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
 
     def _deserialize(self, params):
         self._SecretName = params.get("SecretName")
+        self._OwnerUin = params.get("OwnerUin")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -2219,7 +2401,7 @@ class EnableSecretResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: 启用的凭据名称。
+        :param _SecretName: <p>启用的凭据名称。</p>
         :type SecretName: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -2229,7 +2411,7 @@ class EnableSecretResponse(AbstractModel):
 
     @property
     def SecretName(self):
-        r"""启用的凭据名称。
+        r"""<p>启用的凭据名称。</p>
         :rtype: str
         """
         return self._SecretName
@@ -2311,17 +2493,20 @@ class GetSSHKeyPairValueRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: 凭据名称，此凭据只能为SSH密钥对凭据类型。
+        :param _SecretName: <p>凭据名称，此凭据只能为SSH密钥对凭据类型。</p><p>读取本人凭据时，SecretName 与 SSHKeyId 至少填写一项；读取其他账号分享的凭据时，必须填写 SecretName。两者同时填写时须对应同一凭据。</p>
         :type SecretName: str
-        :param _SSHKeyId: 密钥对ID，是云服务器中密钥对的唯一标识。
+        :param _SSHKeyId: <p>密钥对ID，是云服务器中密钥对的唯一标识。</p>
         :type SSHKeyId: str
+        :param _SecretOwnerAppId: <p>凭据所属账号的 AppId。</p><p>默认值：0</p><p>读取其他账号分享的凭据时，填写分享方的 AppId，并同时传入 SecretName；需满足分享授权及相关账号关系要求。不传、传 0 或传入当前账号 AppId 时，读取当前账号的凭据。</p>
+        :type SecretOwnerAppId: int
         """
         self._SecretName = None
         self._SSHKeyId = None
+        self._SecretOwnerAppId = None
 
     @property
     def SecretName(self):
-        r"""凭据名称，此凭据只能为SSH密钥对凭据类型。
+        r"""<p>凭据名称，此凭据只能为SSH密钥对凭据类型。</p><p>读取本人凭据时，SecretName 与 SSHKeyId 至少填写一项；读取其他账号分享的凭据时，必须填写 SecretName。两者同时填写时须对应同一凭据。</p>
         :rtype: str
         """
         return self._SecretName
@@ -2332,7 +2517,7 @@ class GetSSHKeyPairValueRequest(AbstractModel):
 
     @property
     def SSHKeyId(self):
-        r"""密钥对ID，是云服务器中密钥对的唯一标识。
+        r"""<p>密钥对ID，是云服务器中密钥对的唯一标识。</p>
         :rtype: str
         """
         return self._SSHKeyId
@@ -2341,10 +2526,22 @@ class GetSSHKeyPairValueRequest(AbstractModel):
     def SSHKeyId(self, SSHKeyId):
         self._SSHKeyId = SSHKeyId
 
+    @property
+    def SecretOwnerAppId(self):
+        r"""<p>凭据所属账号的 AppId。</p><p>默认值：0</p><p>读取其他账号分享的凭据时，填写分享方的 AppId，并同时传入 SecretName；需满足分享授权及相关账号关系要求。不传、传 0 或传入当前账号 AppId 时，读取当前账号的凭据。</p>
+        :rtype: int
+        """
+        return self._SecretOwnerAppId
+
+    @SecretOwnerAppId.setter
+    def SecretOwnerAppId(self, SecretOwnerAppId):
+        self._SecretOwnerAppId = SecretOwnerAppId
+
 
     def _deserialize(self, params):
         self._SecretName = params.get("SecretName")
         self._SSHKeyId = params.get("SSHKeyId")
+        self._SecretOwnerAppId = params.get("SecretOwnerAppId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -2362,19 +2559,17 @@ class GetSSHKeyPairValueResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SSHKeyID: SSH密钥对ID。
+        :param _SSHKeyID: <p>SSH密钥对ID。</p>
         :type SSHKeyID: str
-        :param _PublicKey: 公钥明文，使用base64编码。
+        :param _PublicKey: <p>公钥明文，使用base64编码。</p>
         :type PublicKey: str
-        :param _PrivateKey: 私钥明文，使用base64编码
+        :param _PrivateKey: <p>私钥明文，使用base64编码</p>
         :type PrivateKey: str
-        :param _ProjectID: 此密钥对所属的项目ID。
+        :param _ProjectID: <p>此密钥对所属的项目ID。</p>
         :type ProjectID: int
-        :param _SSHKeyDescription: SSH密钥对的描述信息。
-用户可以在CVM侧控制台对密钥对的描述信息进行修改。
+        :param _SSHKeyDescription: <p>SSH密钥对的描述信息。<br>用户可以在CVM侧控制台对密钥对的描述信息进行修改。</p>
         :type SSHKeyDescription: str
-        :param _SSHKeyName: SSH密钥对的名称。
-用户可以在CVM侧控制台对密钥对的名称进行修改。
+        :param _SSHKeyName: <p>SSH密钥对的名称。<br>用户可以在CVM侧控制台对密钥对的名称进行修改。</p>
         :type SSHKeyName: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -2389,7 +2584,7 @@ class GetSSHKeyPairValueResponse(AbstractModel):
 
     @property
     def SSHKeyID(self):
-        r"""SSH密钥对ID。
+        r"""<p>SSH密钥对ID。</p>
         :rtype: str
         """
         return self._SSHKeyID
@@ -2400,7 +2595,7 @@ class GetSSHKeyPairValueResponse(AbstractModel):
 
     @property
     def PublicKey(self):
-        r"""公钥明文，使用base64编码。
+        r"""<p>公钥明文，使用base64编码。</p>
         :rtype: str
         """
         return self._PublicKey
@@ -2411,7 +2606,7 @@ class GetSSHKeyPairValueResponse(AbstractModel):
 
     @property
     def PrivateKey(self):
-        r"""私钥明文，使用base64编码
+        r"""<p>私钥明文，使用base64编码</p>
         :rtype: str
         """
         return self._PrivateKey
@@ -2422,7 +2617,7 @@ class GetSSHKeyPairValueResponse(AbstractModel):
 
     @property
     def ProjectID(self):
-        r"""此密钥对所属的项目ID。
+        r"""<p>此密钥对所属的项目ID。</p>
         :rtype: int
         """
         return self._ProjectID
@@ -2433,8 +2628,7 @@ class GetSSHKeyPairValueResponse(AbstractModel):
 
     @property
     def SSHKeyDescription(self):
-        r"""SSH密钥对的描述信息。
-用户可以在CVM侧控制台对密钥对的描述信息进行修改。
+        r"""<p>SSH密钥对的描述信息。<br>用户可以在CVM侧控制台对密钥对的描述信息进行修改。</p>
         :rtype: str
         """
         return self._SSHKeyDescription
@@ -2445,8 +2639,7 @@ class GetSSHKeyPairValueResponse(AbstractModel):
 
     @property
     def SSHKeyName(self):
-        r"""SSH密钥对的名称。
-用户可以在CVM侧控制台对密钥对的名称进行修改。
+        r"""<p>SSH密钥对的名称。<br>用户可以在CVM侧控制台对密钥对的名称进行修改。</p>
         :rtype: str
         """
         return self._SSHKeyName
@@ -2867,14 +3060,17 @@ class ListSecretVersionIdsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: 凭据名称
+        :param _SecretName: <p>凭据名称</p>
         :type SecretName: str
+        :param _OwnerUin: <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的凭据；查询其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+        :type OwnerUin: str
         """
         self._SecretName = None
+        self._OwnerUin = None
 
     @property
     def SecretName(self):
-        r"""凭据名称
+        r"""<p>凭据名称</p>
         :rtype: str
         """
         return self._SecretName
@@ -2883,9 +3079,21 @@ class ListSecretVersionIdsRequest(AbstractModel):
     def SecretName(self, SecretName):
         self._SecretName = SecretName
 
+    @property
+    def OwnerUin(self):
+        r"""<p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的凭据；查询其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
 
     def _deserialize(self, params):
         self._SecretName = params.get("SecretName")
+        self._OwnerUin = params.get("OwnerUin")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -2903,9 +3111,9 @@ class ListSecretVersionIdsResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: 凭据名称。
+        :param _SecretName: <p>凭据名称。</p>
         :type SecretName: str
-        :param _Versions: VersionId列表。
+        :param _Versions: <p>凭据版本信息列表，包含版本号、创建时间及支持类型的版本标签。</p><p>自定义、云产品及 Redis/MongoDB 凭据的每个版本返回 VersionStages，用于查看 Stage_Current 的绑定。仅返回 Stage_Current。</p>
         :type Versions: list of VersionInfo
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -2916,7 +3124,7 @@ class ListSecretVersionIdsResponse(AbstractModel):
 
     @property
     def SecretName(self):
-        r"""凭据名称。
+        r"""<p>凭据名称。</p>
         :rtype: str
         """
         return self._SecretName
@@ -2927,7 +3135,7 @@ class ListSecretVersionIdsResponse(AbstractModel):
 
     @property
     def Versions(self):
-        r"""VersionId列表。
+        r"""<p>凭据版本信息列表，包含版本号、创建时间及支持类型的版本标签。</p><p>自定义、云产品及 Redis/MongoDB 凭据的每个版本返回 VersionStages，用于查看 Stage_Current 的绑定。仅返回 Stage_Current。</p>
         :rtype: list of VersionInfo
         """
         return self._Versions
@@ -2968,7 +3176,7 @@ class ListSecretsRequest(AbstractModel):
         r"""
         :param _Offset: <p>查询列表的起始位置，以0开始，不设置默认为0。</p>
         :type Offset: int
-        :param _Limit: <p>单次查询返回的最大数量，0或不设置则使用默认值 20。</p>
+        :param _Limit: <p>单次查询返回的最大数量。不传或传 0 时使用默认值 10。</p><p>当 OwnerUinList 包含其他账号时，最大值为 100，超过 100 返回 InvalidParameterValue。</p>
         :type Limit: int
         :param _OrderType: <p>根据创建时间的排序方式，0或者不设置则使用降序排序， 1 表示升序排序。</p>
         :type OrderType: int
@@ -2986,6 +3194,8 @@ class ListSecretsRequest(AbstractModel):
         :type EncryptType: int
         :param _InstanceID: <p>云产品实例 ID</p>
         :type InstanceID: str
+        :param _OwnerUinList: <p>指定需要查询的凭据所属账号主账号 UIN 列表。不传或传空列表时，仅查询当前账号的凭据。传入其他账号时，仅查询列表中指定账号的凭据；如需同时查询当前账号，须在列表中显式包含当前账号 UIN。</p><p>入参限制：每项为有效的数字 UIN 字符串，列表最多 100 项，重复项也计入数量限制。查询其他账号须具备相应的多账号管理权限。</p>
+        :type OwnerUinList: list of str
         """
         self._Offset = None
         self._Limit = None
@@ -2997,6 +3207,7 @@ class ListSecretsRequest(AbstractModel):
         self._ProductName = None
         self._EncryptType = None
         self._InstanceID = None
+        self._OwnerUinList = None
 
     @property
     def Offset(self):
@@ -3011,7 +3222,7 @@ class ListSecretsRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""<p>单次查询返回的最大数量，0或不设置则使用默认值 20。</p>
+        r"""<p>单次查询返回的最大数量。不传或传 0 时使用默认值 10。</p><p>当 OwnerUinList 包含其他账号时，最大值为 100，超过 100 返回 InvalidParameterValue。</p>
         :rtype: int
         """
         return self._Limit
@@ -3108,6 +3319,17 @@ class ListSecretsRequest(AbstractModel):
     def InstanceID(self, InstanceID):
         self._InstanceID = InstanceID
 
+    @property
+    def OwnerUinList(self):
+        r"""<p>指定需要查询的凭据所属账号主账号 UIN 列表。不传或传空列表时，仅查询当前账号的凭据。传入其他账号时，仅查询列表中指定账号的凭据；如需同时查询当前账号，须在列表中显式包含当前账号 UIN。</p><p>入参限制：每项为有效的数字 UIN 字符串，列表最多 100 项，重复项也计入数量限制。查询其他账号须具备相应的多账号管理权限。</p>
+        :rtype: list of str
+        """
+        return self._OwnerUinList
+
+    @OwnerUinList.setter
+    def OwnerUinList(self, OwnerUinList):
+        self._OwnerUinList = OwnerUinList
+
 
     def _deserialize(self, params):
         self._Offset = params.get("Offset")
@@ -3125,6 +3347,7 @@ class ListSecretsRequest(AbstractModel):
         self._ProductName = params.get("ProductName")
         self._EncryptType = params.get("EncryptType")
         self._InstanceID = params.get("InstanceID")
+        self._OwnerUinList = params.get("OwnerUinList")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -3480,12 +3703,15 @@ class PutSecretValueRequest(AbstractModel):
         :type SecretString: str
         :param _VersionStage: <p>为新增版本设置版本标签，仅支持 Stage_Current，大小写敏感。本接口仅支持自定义凭据。</p><p>入参限制：SecretString 和 SecretBinary 必须且只能指定一个非空值。</p>
         :type VersionStage: str
+        :param _OwnerUin: <p>凭据所属腾讯云主账号 UIN。指定其他账号时，向该账号下的凭据新增版本。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>
+        :type OwnerUin: str
         """
         self._SecretName = None
         self._VersionId = None
         self._SecretBinary = None
         self._SecretString = None
         self._VersionStage = None
+        self._OwnerUin = None
 
     @property
     def SecretName(self):
@@ -3542,6 +3768,17 @@ class PutSecretValueRequest(AbstractModel):
     def VersionStage(self, VersionStage):
         self._VersionStage = VersionStage
 
+    @property
+    def OwnerUin(self):
+        r"""<p>凭据所属腾讯云主账号 UIN。指定其他账号时，向该账号下的凭据新增版本。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
 
     def _deserialize(self, params):
         self._SecretName = params.get("SecretName")
@@ -3549,6 +3786,7 @@ class PutSecretValueRequest(AbstractModel):
         self._SecretBinary = params.get("SecretBinary")
         self._SecretString = params.get("SecretString")
         self._VersionStage = params.get("VersionStage")
+        self._OwnerUin = params.get("OwnerUin")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -3624,14 +3862,17 @@ class RestoreSecretRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: 指定需要恢复的凭据名称。
+        :param _SecretName: <p>指定需要恢复的凭据名称。</p>
         :type SecretName: str
+        :param _OwnerUin: <p>凭据所属腾讯云主账号 UIN。指定其他账号时，恢复该账号下计划删除中的凭据。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>
+        :type OwnerUin: str
         """
         self._SecretName = None
+        self._OwnerUin = None
 
     @property
     def SecretName(self):
-        r"""指定需要恢复的凭据名称。
+        r"""<p>指定需要恢复的凭据名称。</p>
         :rtype: str
         """
         return self._SecretName
@@ -3640,9 +3881,21 @@ class RestoreSecretRequest(AbstractModel):
     def SecretName(self, SecretName):
         self._SecretName = SecretName
 
+    @property
+    def OwnerUin(self):
+        r"""<p>凭据所属腾讯云主账号 UIN。指定其他账号时，恢复该账号下计划删除中的凭据。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
 
     def _deserialize(self, params):
         self._SecretName = params.get("SecretName")
+        self._OwnerUin = params.get("OwnerUin")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -3660,7 +3913,7 @@ class RestoreSecretResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: 凭据名称。
+        :param _SecretName: <p>凭据名称。</p>
         :type SecretName: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -3670,7 +3923,7 @@ class RestoreSecretResponse(AbstractModel):
 
     @property
     def SecretName(self):
-        r"""凭据名称。
+        r"""<p>凭据名称。</p>
         :rtype: str
         """
         return self._SecretName
@@ -3703,14 +3956,17 @@ class RotateProductSecretRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: 需要轮转的凭据名。
+        :param _SecretName: <p>需要轮转的凭据名。</p>
         :type SecretName: str
+        :param _OwnerUin: <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。不支持跨账号轮转访问密钥凭据。</p>
+        :type OwnerUin: str
         """
         self._SecretName = None
+        self._OwnerUin = None
 
     @property
     def SecretName(self):
-        r"""需要轮转的凭据名。
+        r"""<p>需要轮转的凭据名。</p>
         :rtype: str
         """
         return self._SecretName
@@ -3719,9 +3975,21 @@ class RotateProductSecretRequest(AbstractModel):
     def SecretName(self, SecretName):
         self._SecretName = SecretName
 
+    @property
+    def OwnerUin(self):
+        r"""<p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。不支持跨账号轮转访问密钥凭据。</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
 
     def _deserialize(self, params):
         self._SecretName = params.get("SecretName")
+        self._OwnerUin = params.get("OwnerUin")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -3739,7 +4007,7 @@ class RotateProductSecretResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FlowID: 当凭据类型为云产品凭据时（即SecretType为1，如MySQL、Tdsql等托管凭据）此字段有效，返回轮转异步任务ID号。
+        :param _FlowID: <p>当凭据类型为云产品凭据时（即SecretType为1，如MySQL、Tdsql等托管凭据）此字段有效，返回轮转异步任务ID号。</p>
         :type FlowID: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -3749,7 +4017,7 @@ class RotateProductSecretResponse(AbstractModel):
 
     @property
     def FlowID(self):
-        r"""当凭据类型为云产品凭据时（即SecretType为1，如MySQL、Tdsql等托管凭据）此字段有效，返回轮转异步任务ID号。
+        r"""<p>当凭据类型为云产品凭据时（即SecretType为1，如MySQL、Tdsql等托管凭据）此字段有效，返回轮转异步任务ID号。</p>
         :rtype: int
         """
         return self._FlowID
@@ -3773,6 +4041,72 @@ class RotateProductSecretResponse(AbstractModel):
     def _deserialize(self, params):
         self._FlowID = params.get("FlowID")
         self._RequestId = params.get("RequestId")
+
+
+class SecretAccount(AbstractModel):
+    r"""凭据账户信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AccountUin: 
+        :type AccountUin: str
+        :param _AccountName: 
+        :type AccountName: str
+        :param _AccountAppID: 
+        :type AccountAppID: str
+        """
+        self._AccountUin = None
+        self._AccountName = None
+        self._AccountAppID = None
+
+    @property
+    def AccountUin(self):
+        r"""
+        :rtype: str
+        """
+        return self._AccountUin
+
+    @AccountUin.setter
+    def AccountUin(self, AccountUin):
+        self._AccountUin = AccountUin
+
+    @property
+    def AccountName(self):
+        r"""
+        :rtype: str
+        """
+        return self._AccountName
+
+    @AccountName.setter
+    def AccountName(self, AccountName):
+        self._AccountName = AccountName
+
+    @property
+    def AccountAppID(self):
+        r"""
+        :rtype: str
+        """
+        return self._AccountAppID
+
+    @AccountAppID.setter
+    def AccountAppID(self, AccountAppID):
+        self._AccountAppID = AccountAppID
+
+
+    def _deserialize(self, params):
+        self._AccountUin = params.get("AccountUin")
+        self._AccountName = params.get("AccountName")
+        self._AccountAppID = params.get("AccountAppID")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
 
 
 class SecretAccountInfo(AbstractModel):
@@ -3909,6 +4243,8 @@ class SecretMetadata(AbstractModel):
         :type CreateUinString: str
         :param _TargetUinString: <p>所属者 UIN 字符串</p><p>用以兼容uint64,防止精度丢失</p>
         :type TargetUinString: str
+        :param _Owner: 
+        :type Owner: :class:`tencentcloud.ssm.v20190923.models.SecretAccount`
         """
         self._SecretName = None
         self._Description = None
@@ -3933,6 +4269,7 @@ class SecretMetadata(AbstractModel):
         self._EncryptSwitching = None
         self._CreateUinString = None
         self._TargetUinString = None
+        self._Owner = None
 
     @property
     def SecretName(self):
@@ -4187,6 +4524,17 @@ class SecretMetadata(AbstractModel):
     def TargetUinString(self, TargetUinString):
         self._TargetUinString = TargetUinString
 
+    @property
+    def Owner(self):
+        r"""
+        :rtype: :class:`tencentcloud.ssm.v20190923.models.SecretAccount`
+        """
+        return self._Owner
+
+    @Owner.setter
+    def Owner(self, Owner):
+        self._Owner = Owner
+
 
     def _deserialize(self, params):
         self._SecretName = params.get("SecretName")
@@ -4212,6 +4560,9 @@ class SecretMetadata(AbstractModel):
         self._EncryptSwitching = params.get("EncryptSwitching")
         self._CreateUinString = params.get("CreateUinString")
         self._TargetUinString = params.get("TargetUinString")
+        if params.get("Owner") is not None:
+            self._Owner = SecretAccount()
+            self._Owner._deserialize(params.get("Owner"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -4331,17 +4682,20 @@ class UpdateDescriptionRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: 指定需要更新描述信息的凭据名。
+        :param _SecretName: <p>指定需要更新描述信息的凭据名。</p>
         :type SecretName: str
-        :param _Description: 新的描述信息，最大长度2048个字节。
+        :param _Description: <p>新的描述信息，最大长度2048个字节。</p>
         :type Description: str
+        :param _OwnerUin: <p>凭据所属腾讯云主账号 UIN。指定其他账号时，更新该账号下凭据的描述信息。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>
+        :type OwnerUin: str
         """
         self._SecretName = None
         self._Description = None
+        self._OwnerUin = None
 
     @property
     def SecretName(self):
-        r"""指定需要更新描述信息的凭据名。
+        r"""<p>指定需要更新描述信息的凭据名。</p>
         :rtype: str
         """
         return self._SecretName
@@ -4352,7 +4706,7 @@ class UpdateDescriptionRequest(AbstractModel):
 
     @property
     def Description(self):
-        r"""新的描述信息，最大长度2048个字节。
+        r"""<p>新的描述信息，最大长度2048个字节。</p>
         :rtype: str
         """
         return self._Description
@@ -4361,10 +4715,22 @@ class UpdateDescriptionRequest(AbstractModel):
     def Description(self, Description):
         self._Description = Description
 
+    @property
+    def OwnerUin(self):
+        r"""<p>凭据所属腾讯云主账号 UIN。指定其他账号时，更新该账号下凭据的描述信息。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
 
     def _deserialize(self, params):
         self._SecretName = params.get("SecretName")
         self._Description = params.get("Description")
+        self._OwnerUin = params.get("OwnerUin")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -4382,7 +4748,7 @@ class UpdateDescriptionResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: 凭据名称。
+        :param _SecretName: <p>凭据名称。</p>
         :type SecretName: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -4392,7 +4758,7 @@ class UpdateDescriptionResponse(AbstractModel):
 
     @property
     def SecretName(self):
-        r"""凭据名称。
+        r"""<p>凭据名称。</p>
         :rtype: str
         """
         return self._SecretName
@@ -4425,26 +4791,26 @@ class UpdateRotationStatusRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SecretName: 云产品凭据名称。
+        :param _SecretName: <p>云产品凭据名称。</p>
         :type SecretName: str
-        :param _EnableRotation: 是否开启轮转。
-true -- 开启轮转；
-false -- 禁止轮转。
+        :param _EnableRotation: <p>是否开启轮转。<br>true -- 开启轮转；<br>false -- 禁止轮转。</p>
         :type EnableRotation: bool
-        :param _Frequency: 轮转周期，以天为单位，最小为30天，最大为365天。
+        :param _Frequency: <p>轮转周期，以天为单位。开启轮转时需传入符合该凭据类型要求的周期。</p>
         :type Frequency: int
-        :param _RotationBeginTime: 用户设置的期望开始轮转时间，格式为：2006-01-02 15:04:05。
-当EnableRotation为true时，如果不填RotationBeginTime，则默认填充为当前时间。
+        :param _RotationBeginTime: <p>用户设置的期望开始轮转时间。开启轮转时，不填则使用当前时间。</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p><p>入参限制：传入时须晚于当前时间。</p>
         :type RotationBeginTime: str
+        :param _OwnerUin: <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+        :type OwnerUin: str
         """
         self._SecretName = None
         self._EnableRotation = None
         self._Frequency = None
         self._RotationBeginTime = None
+        self._OwnerUin = None
 
     @property
     def SecretName(self):
-        r"""云产品凭据名称。
+        r"""<p>云产品凭据名称。</p>
         :rtype: str
         """
         return self._SecretName
@@ -4455,9 +4821,7 @@ false -- 禁止轮转。
 
     @property
     def EnableRotation(self):
-        r"""是否开启轮转。
-true -- 开启轮转；
-false -- 禁止轮转。
+        r"""<p>是否开启轮转。<br>true -- 开启轮转；<br>false -- 禁止轮转。</p>
         :rtype: bool
         """
         return self._EnableRotation
@@ -4468,7 +4832,7 @@ false -- 禁止轮转。
 
     @property
     def Frequency(self):
-        r"""轮转周期，以天为单位，最小为30天，最大为365天。
+        r"""<p>轮转周期，以天为单位。开启轮转时需传入符合该凭据类型要求的周期。</p>
         :rtype: int
         """
         return self._Frequency
@@ -4479,8 +4843,7 @@ false -- 禁止轮转。
 
     @property
     def RotationBeginTime(self):
-        r"""用户设置的期望开始轮转时间，格式为：2006-01-02 15:04:05。
-当EnableRotation为true时，如果不填RotationBeginTime，则默认填充为当前时间。
+        r"""<p>用户设置的期望开始轮转时间。开启轮转时，不填则使用当前时间。</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p><p>入参限制：传入时须晚于当前时间。</p>
         :rtype: str
         """
         return self._RotationBeginTime
@@ -4489,12 +4852,24 @@ false -- 禁止轮转。
     def RotationBeginTime(self, RotationBeginTime):
         self._RotationBeginTime = RotationBeginTime
 
+    @property
+    def OwnerUin(self):
+        r"""<p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
 
     def _deserialize(self, params):
         self._SecretName = params.get("SecretName")
         self._EnableRotation = params.get("EnableRotation")
         self._Frequency = params.get("Frequency")
         self._RotationBeginTime = params.get("RotationBeginTime")
+        self._OwnerUin = params.get("OwnerUin")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -4550,12 +4925,15 @@ class UpdateSecretRequest(AbstractModel):
         :type SecretString: str
         :param _VersionStage: <p>将 Stage_Current 标签设置或迁移到 VersionId 指定的已有版本，大小写敏感。</p><p>入参限制：支持自定义、云产品及 Redis/MongoDB 凭据；VersionId 必填。</p><p>自定义凭据可仅设置标签，也可同时更新内容；SecretString 和 SecretBinary 不能同时非空。云产品及 Redis/MongoDB 仅支持标签操作，两项内容均须省略。标签绑定版本号，原轮转流程保持不变；绑定历史版本不保证账密仍有效。</p>
         :type VersionStage: str
+        :param _OwnerUin: <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+        :type OwnerUin: str
         """
         self._SecretName = None
         self._VersionId = None
         self._SecretBinary = None
         self._SecretString = None
         self._VersionStage = None
+        self._OwnerUin = None
 
     @property
     def SecretName(self):
@@ -4612,6 +4990,17 @@ class UpdateSecretRequest(AbstractModel):
     def VersionStage(self, VersionStage):
         self._VersionStage = VersionStage
 
+    @property
+    def OwnerUin(self):
+        r"""<p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
 
     def _deserialize(self, params):
         self._SecretName = params.get("SecretName")
@@ -4619,6 +5008,7 @@ class UpdateSecretRequest(AbstractModel):
         self._SecretBinary = params.get("SecretBinary")
         self._SecretString = params.get("SecretString")
         self._VersionStage = params.get("VersionStage")
+        self._OwnerUin = params.get("OwnerUin")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

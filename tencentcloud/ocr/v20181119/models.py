@@ -24476,7 +24476,7 @@ class QuestionSplitOCRRequest(AbstractModel):
         :type EnableImageCrop: bool
         :param _EnableOnlyDetectBorder: <p>是否只返回检测框，默认false</p>
         :type EnableOnlyDetectBorder: bool
-        :param _UseNewModel: <p>false: 使用当前默认模型(结构化信息更全面，但手写答案坐标精度一般)<br>true:  使用多模态推理模型，推理效果更强（题目框选、手写答案坐标定位能力更优，但不返回题目选项和题目类型信息）</p><p>默认true</p>
+        :param _UseNewModel: <p>模型选择，默认true<br>true:  使用hunyuan多模态推理模型，推理效果更强（题目框选、手写答案坐标定位能力更优，但不返回题目选项和题目类型信息）<br>false: 使用youtu模型(结构化信息更全面，但手写答案坐标精度一般)</p>
         :type UseNewModel: bool
         :param _AllowCrossColumn: <p>是否开启单题跨栏检测，默认false</p><p>true:开启，跨栏检测耗时更长（+10s）<br>false:关闭</p>
         :type AllowCrossColumn: bool
@@ -24558,7 +24558,7 @@ class QuestionSplitOCRRequest(AbstractModel):
 
     @property
     def UseNewModel(self):
-        r"""<p>false: 使用当前默认模型(结构化信息更全面，但手写答案坐标精度一般)<br>true:  使用多模态推理模型，推理效果更强（题目框选、手写答案坐标定位能力更优，但不返回题目选项和题目类型信息）</p><p>默认true</p>
+        r"""<p>模型选择，默认true<br>true:  使用hunyuan多模态推理模型，推理效果更强（题目框选、手写答案坐标定位能力更优，但不返回题目选项和题目类型信息）<br>false: 使用youtu模型(结构化信息更全面，但手写答案坐标精度一般)</p>
         :rtype: bool
         """
         return self._UseNewModel
@@ -43331,11 +43331,17 @@ class VerifyBizLicenseEnterprise4Request(AbstractModel):
         :type LrName: str
         :param _IdNum: <p>注册登记证件号码</p>
         :type IdNum: str
+        :param _EncryptedBody: <p>请求体被加密后的密文（Base64 编码）。支持将 CreditCode、EntName、LrName、IdNum 中任意一个、多个或全部字段组成 JSON 后整包加密。启用加密时，本参数与 Encryption 均必填；已加密字段在外层传 &quot;&quot;，其余字段在外层传明文。不加密时无需传入。 示例值：/9j/cpA8uWgtLjDSY.....HmPx1Lt1A==</p>
+        :type EncryptedBody: str
+        :param _Encryption: <p>敏感数据加密信息，具体结构见左侧链接。对四要素中任意一个、多个或全部字段进行加密时，本参数与 EncryptedBody 均必填；不加密时无需传入。</p>
+        :type Encryption: :class:`tencentcloud.ocr.v20181119.models.Encryption`
         """
         self._CreditCode = None
         self._EntName = None
         self._LrName = None
         self._IdNum = None
+        self._EncryptedBody = None
+        self._Encryption = None
 
     @property
     def CreditCode(self):
@@ -43381,12 +43387,38 @@ class VerifyBizLicenseEnterprise4Request(AbstractModel):
     def IdNum(self, IdNum):
         self._IdNum = IdNum
 
+    @property
+    def EncryptedBody(self):
+        r"""<p>请求体被加密后的密文（Base64 编码）。支持将 CreditCode、EntName、LrName、IdNum 中任意一个、多个或全部字段组成 JSON 后整包加密。启用加密时，本参数与 Encryption 均必填；已加密字段在外层传 &quot;&quot;，其余字段在外层传明文。不加密时无需传入。 示例值：/9j/cpA8uWgtLjDSY.....HmPx1Lt1A==</p>
+        :rtype: str
+        """
+        return self._EncryptedBody
+
+    @EncryptedBody.setter
+    def EncryptedBody(self, EncryptedBody):
+        self._EncryptedBody = EncryptedBody
+
+    @property
+    def Encryption(self):
+        r"""<p>敏感数据加密信息，具体结构见左侧链接。对四要素中任意一个、多个或全部字段进行加密时，本参数与 EncryptedBody 均必填；不加密时无需传入。</p>
+        :rtype: :class:`tencentcloud.ocr.v20181119.models.Encryption`
+        """
+        return self._Encryption
+
+    @Encryption.setter
+    def Encryption(self, Encryption):
+        self._Encryption = Encryption
+
 
     def _deserialize(self, params):
         self._CreditCode = params.get("CreditCode")
         self._EntName = params.get("EntName")
         self._LrName = params.get("LrName")
         self._IdNum = params.get("IdNum")
+        self._EncryptedBody = params.get("EncryptedBody")
+        if params.get("Encryption") is not None:
+            self._Encryption = Encryption()
+            self._Encryption._deserialize(params.get("Encryption"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

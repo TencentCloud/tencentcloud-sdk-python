@@ -8386,10 +8386,13 @@ class CreateAvatarEditingLiveRequest(AbstractModel):
         :type ImageUrl: str
         :param _EditingType: <p>支持的编辑类型</p><p>枚举值：</p><ul><li>style_transfer： 整体风格迁移</li><li>virtual_tryon： 虚拟试穿</li><li>subject_replacement： 主体替换</li><li>background_replacement： 背景替换</li></ul><p>默认值：style_transfer</p>
         :type EditingType: str
+        :param _PublishCdnUrl: <p>转推给cdn的url地址</p>
+        :type PublishCdnUrl: str
         """
         self._ChannelId = None
         self._ImageUrl = None
         self._EditingType = None
+        self._PublishCdnUrl = None
 
     @property
     def ChannelId(self):
@@ -8424,11 +8427,23 @@ class CreateAvatarEditingLiveRequest(AbstractModel):
     def EditingType(self, EditingType):
         self._EditingType = EditingType
 
+    @property
+    def PublishCdnUrl(self):
+        r"""<p>转推给cdn的url地址</p>
+        :rtype: str
+        """
+        return self._PublishCdnUrl
+
+    @PublishCdnUrl.setter
+    def PublishCdnUrl(self, PublishCdnUrl):
+        self._PublishCdnUrl = PublishCdnUrl
+
 
     def _deserialize(self, params):
         self._ChannelId = params.get("ChannelId")
         self._ImageUrl = params.get("ImageUrl")
         self._EditingType = params.get("EditingType")
+        self._PublishCdnUrl = params.get("PublishCdnUrl")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -8452,12 +8467,15 @@ class CreateAvatarEditingLiveResponse(AbstractModel):
         :type Status: str
         :param _ChannelId: <p>通道ID，这里是待编辑的直播流的源ID</p>
         :type ChannelId: str
+        :param _RelayTaskId: <p>转推任务ID</p>
+        :type RelayTaskId: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
         self._LiveId = None
         self._Status = None
         self._ChannelId = None
+        self._RelayTaskId = None
         self._RequestId = None
 
     @property
@@ -8494,6 +8512,17 @@ class CreateAvatarEditingLiveResponse(AbstractModel):
         self._ChannelId = ChannelId
 
     @property
+    def RelayTaskId(self):
+        r"""<p>转推任务ID</p>
+        :rtype: str
+        """
+        return self._RelayTaskId
+
+    @RelayTaskId.setter
+    def RelayTaskId(self, RelayTaskId):
+        self._RelayTaskId = RelayTaskId
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -8509,6 +8538,7 @@ class CreateAvatarEditingLiveResponse(AbstractModel):
         self._LiveId = params.get("LiveId")
         self._Status = params.get("Status")
         self._ChannelId = params.get("ChannelId")
+        self._RelayTaskId = params.get("RelayTaskId")
         self._RequestId = params.get("RequestId")
 
 

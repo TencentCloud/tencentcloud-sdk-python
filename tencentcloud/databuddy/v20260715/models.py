@@ -26914,8 +26914,10 @@ class ListSemanticModelsRequest(AbstractModel):
         :type WorkspaceId: str
         :param _IdList: <p>模型ID列表，通过ListSemanticModels接口获取</p>
         :type IdList: list of str
-        :param _KeyWord: <p>关键词</p>
+        :param _KeyWord: <p>【已废弃，请改用 Keyword】为兼容存量调用方保留，与 Keyword 同时传时以 Keyword 为准</p><p>关键词</p>
         :type KeyWord: str
+        :param _Keyword: <p>关键词</p><p>规范拼写，替代 KeyWord；与 KeyWord 同时传时以本字段为准</p>
+        :type Keyword: str
         :param _OwnerList: <p>负责人列表</p>
         :type OwnerList: list of str
         :param _UpdateUserList: <p>更新人列表</p>
@@ -26942,10 +26944,13 @@ class ListSemanticModelsRequest(AbstractModel):
         :type OrphanOnly: bool
         :param _DomainIdList: <p>业务域 ID 列表，按业务域筛选。传入后通过业务域关联的标签反查命中的语义模型 ID 集合，与入参的 IdList 取并集进行查询。业务域 ID 可通过 wedata 云 API 的 ListOntologyDomains 接口获取</p>
         :type DomainIdList: list of int
+        :param _OrderBys: <p>多字段排序参数列表，数组顺序即排序优先级，同一个 Name 不得重复。Name 当前仅支持 UpdateTime-按更新时间排序；Direction 取值：Asc-升序，Desc-降序。与 OrderByUpdateTime 同时传入时以 OrderBys 为准</p>
+        :type OrderBys: list of OrderBy
         """
         self._WorkspaceId = None
         self._IdList = None
         self._KeyWord = None
+        self._Keyword = None
         self._OwnerList = None
         self._UpdateUserList = None
         self._StartUpdateTime = None
@@ -26959,6 +26964,7 @@ class ListSemanticModelsRequest(AbstractModel):
         self._CatalogSource = None
         self._OrphanOnly = None
         self._DomainIdList = None
+        self._OrderBys = None
 
     @property
     def WorkspaceId(self):
@@ -26984,7 +26990,7 @@ class ListSemanticModelsRequest(AbstractModel):
 
     @property
     def KeyWord(self):
-        r"""<p>关键词</p>
+        r"""<p>【已废弃，请改用 Keyword】为兼容存量调用方保留，与 Keyword 同时传时以 Keyword 为准</p><p>关键词</p>
         :rtype: str
         """
         return self._KeyWord
@@ -26992,6 +26998,17 @@ class ListSemanticModelsRequest(AbstractModel):
     @KeyWord.setter
     def KeyWord(self, KeyWord):
         self._KeyWord = KeyWord
+
+    @property
+    def Keyword(self):
+        r"""<p>关键词</p><p>规范拼写，替代 KeyWord；与 KeyWord 同时传时以本字段为准</p>
+        :rtype: str
+        """
+        return self._Keyword
+
+    @Keyword.setter
+    def Keyword(self, Keyword):
+        self._Keyword = Keyword
 
     @property
     def OwnerList(self):
@@ -27136,11 +27153,23 @@ class ListSemanticModelsRequest(AbstractModel):
     def DomainIdList(self, DomainIdList):
         self._DomainIdList = DomainIdList
 
+    @property
+    def OrderBys(self):
+        r"""<p>多字段排序参数列表，数组顺序即排序优先级，同一个 Name 不得重复。Name 当前仅支持 UpdateTime-按更新时间排序；Direction 取值：Asc-升序，Desc-降序。与 OrderByUpdateTime 同时传入时以 OrderBys 为准</p>
+        :rtype: list of OrderBy
+        """
+        return self._OrderBys
+
+    @OrderBys.setter
+    def OrderBys(self, OrderBys):
+        self._OrderBys = OrderBys
+
 
     def _deserialize(self, params):
         self._WorkspaceId = params.get("WorkspaceId")
         self._IdList = params.get("IdList")
         self._KeyWord = params.get("KeyWord")
+        self._Keyword = params.get("Keyword")
         self._OwnerList = params.get("OwnerList")
         self._UpdateUserList = params.get("UpdateUserList")
         self._StartUpdateTime = params.get("StartUpdateTime")
@@ -27154,6 +27183,12 @@ class ListSemanticModelsRequest(AbstractModel):
         self._CatalogSource = params.get("CatalogSource")
         self._OrphanOnly = params.get("OrphanOnly")
         self._DomainIdList = params.get("DomainIdList")
+        if params.get("OrderBys") is not None:
+            self._OrderBys = []
+            for item in params.get("OrderBys"):
+                obj = OrderBy()
+                obj._deserialize(item)
+                self._OrderBys.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -27237,6 +27272,9 @@ class ListSemanticModelsRsp(AbstractModel):
         :param _TotalPageNumber: 满足查询条件的数据总页数
 注意：此字段可能返回 null，表示取不到有效值。
         :type TotalPageNumber: int
+        :param _Items: 模型列表，与 Models 字段内容相同
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Items: list of SemanticModelVO
         """
         self._Models = None
         self._TotalCount = None
@@ -27245,6 +27283,7 @@ class ListSemanticModelsRsp(AbstractModel):
         self._PublishTotalCount = None
         self._DisableTotalCount = None
         self._TotalPageNumber = None
+        self._Items = None
 
     @property
     def Models(self):
@@ -27330,6 +27369,18 @@ class ListSemanticModelsRsp(AbstractModel):
     def TotalPageNumber(self, TotalPageNumber):
         self._TotalPageNumber = TotalPageNumber
 
+    @property
+    def Items(self):
+        r"""模型列表，与 Models 字段内容相同
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of SemanticModelVO
+        """
+        return self._Items
+
+    @Items.setter
+    def Items(self, Items):
+        self._Items = Items
+
 
     def _deserialize(self, params):
         if params.get("Models") is not None:
@@ -27344,6 +27395,12 @@ class ListSemanticModelsRsp(AbstractModel):
         self._PublishTotalCount = params.get("PublishTotalCount")
         self._DisableTotalCount = params.get("DisableTotalCount")
         self._TotalPageNumber = params.get("TotalPageNumber")
+        if params.get("Items") is not None:
+            self._Items = []
+            for item in params.get("Items"):
+                obj = SemanticModelVO()
+                obj._deserialize(item)
+                self._Items.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

@@ -10773,6 +10773,8 @@ class CreateClustersRequest(AbstractModel):
         :type AutoArchive: str
         :param _AutoArchiveDelayHours: <p>暂停后的归档处理时间</p><p>单位：时</p><p>默认值：12</p><p>仅当前集群主实例为SERVERLESS时，该参数生效</p>
         :type AutoArchiveDelayHours: int
+        :param _StorageVersion: <p>存储架构类型。 </p><p>枚举值：</p><ul><li>1.0： 1.0版本，默认值</li><li>2.0： 2.0版本</li></ul>
+        :type StorageVersion: str
         :param _ClusterLevel: <p>集群级别，可空。例如 P0, P1。（可忽略该字段）</p>
         :type ClusterLevel: str
         :param _CynosVersion: <p>内核小版本号</p>
@@ -10829,6 +10831,7 @@ class CreateClustersRequest(AbstractModel):
         self._ProxyConfig = None
         self._AutoArchive = None
         self._AutoArchiveDelayHours = None
+        self._StorageVersion = None
         self._ClusterLevel = None
         self._CynosVersion = None
         self._SyncWay = None
@@ -11331,6 +11334,17 @@ class CreateClustersRequest(AbstractModel):
         self._AutoArchiveDelayHours = AutoArchiveDelayHours
 
     @property
+    def StorageVersion(self):
+        r"""<p>存储架构类型。 </p><p>枚举值：</p><ul><li>1.0： 1.0版本，默认值</li><li>2.0： 2.0版本</li></ul>
+        :rtype: str
+        """
+        return self._StorageVersion
+
+    @StorageVersion.setter
+    def StorageVersion(self, StorageVersion):
+        self._StorageVersion = StorageVersion
+
+    @property
     def ClusterLevel(self):
         r"""<p>集群级别，可空。例如 P0, P1。（可忽略该字段）</p>
         :rtype: str
@@ -11449,6 +11463,7 @@ class CreateClustersRequest(AbstractModel):
             self._ProxyConfig._deserialize(params.get("ProxyConfig"))
         self._AutoArchive = params.get("AutoArchive")
         self._AutoArchiveDelayHours = params.get("AutoArchiveDelayHours")
+        self._StorageVersion = params.get("StorageVersion")
         self._ClusterLevel = params.get("ClusterLevel")
         self._CynosVersion = params.get("CynosVersion")
         self._SyncWay = params.get("SyncWay")

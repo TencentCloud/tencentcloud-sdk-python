@@ -176,7 +176,7 @@ class MpsClient(AbstractClient):
             opts: Dict = None,
     ) -> models.CloneVoiceResponse:
         """
-        同步接口，使用该接口从参考音频克隆一个音色
+        同步接口，使用该接口从参考音频克隆音色。克隆/设计音色数量上限默认100
         """
         
         kwargs = {}
@@ -255,6 +255,24 @@ class MpsClient(AbstractClient):
         kwargs["action"] = "CreateAgentRecordTask"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.CreateAgentRecordTaskResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateAgentWhiteModelTask(
+            self,
+            request: models.CreateAgentWhiteModelTaskRequest,
+            opts: Dict = None,
+    ) -> models.CreateAgentWhiteModelTaskResponse:
+        """
+        调用该接口，用于创建Agent白模任务。任务和产物只保留 14 天，如需长期保留请及时下载保存。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateAgentWhiteModelTask"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateAgentWhiteModelTaskResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -1745,6 +1763,24 @@ class MpsClient(AbstractClient):
         kwargs["action"] = "DescribeAgentRecordTask"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeAgentRecordTaskResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeAgentWhiteModelTask(
+            self,
+            request: models.DescribeAgentWhiteModelTaskRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAgentWhiteModelTaskResponse:
+        """
+        调用该接口，用于查询Agent录制任务的进度以及获取生成结果。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAgentWhiteModelTask"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAgentWhiteModelTaskResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -3975,24 +4011,6 @@ class MpsClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
-    async def QueryHunyuan3DTask(
-            self,
-            request: models.QueryHunyuan3DTaskRequest,
-            opts: Dict = None,
-    ) -> models.QueryHunyuan3DTaskResponse:
-        """
-        查询混元3D任务对应的结果
-        """
-        
-        kwargs = {}
-        kwargs["action"] = "QueryHunyuan3DTask"
-        kwargs["params"] = request._serialize()
-        kwargs["resp_cls"] = models.QueryHunyuan3DTaskResponse
-        kwargs["headers"] = request.headers
-        kwargs["opts"] = opts or {}
-        
-        return await self.call_and_deserialize(**kwargs)
-        
     async def QueryProject(
             self,
             request: models.QueryProjectRequest,
@@ -4132,24 +4150,6 @@ class MpsClient(AbstractClient):
         kwargs["action"] = "StopStreamPackageLinearAssemblyChannel"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.StopStreamPackageLinearAssemblyChannelResponse
-        kwargs["headers"] = request.headers
-        kwargs["opts"] = opts or {}
-        
-        return await self.call_and_deserialize(**kwargs)
-        
-    async def SubmitHunyuan3DTask(
-            self,
-            request: models.SubmitHunyuan3DTaskRequest,
-            opts: Dict = None,
-    ) -> models.SubmitHunyuan3DTaskResponse:
-        """
-        提交创建混元3D的任务
-        """
-        
-        kwargs = {}
-        kwargs["action"] = "SubmitHunyuan3DTask"
-        kwargs["params"] = request._serialize()
-        kwargs["resp_cls"] = models.SubmitHunyuan3DTaskResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

@@ -27,7 +27,7 @@ class SearchProRequest(AbstractModel):
         r"""
         :param _Query: <p>搜索词</p>
         :type Query: str
-        :param _Mode: <p>返回结果类型，不传默认为0。（<strong>通用版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>0： 公开网页信源结果<pre><code>  注：旗舰版在此模式下会额外返回一部分不影响接口耗时的“优质权威垂直信源”结果。</code></pre></li><li>1： 优质权威垂直信源结果</li><li>2： 混合结果</li></ul>
+        :param _Mode: <p>返回结果类型，不传默认为0。（<strong>仅旗舰版支持该参数</strong>）</p><p>枚举值：</p><ul><li>0： 公开网页信源结果<pre><code>  注：旗舰版在此模式下会额外返回一部分不影响接口耗时的“优质权威垂直信源”结果。</code></pre></li><li>1： 优质权威垂直信源结果</li><li>2： 混合结果</li></ul>
         :type Mode: int
         :param _Site: <p>指定网址搜索/过滤。</p><ul><li>指定网址搜索：需要查询某个特定网址的内容时，传入&quot;Site=qq.com&quot;，实现只搜索qq.com的结果；每次搜索仅支持指定一个域名。</li><li>指定网址过滤：需要排除某个特定网址的内容时，传入&quot;Site=exclude:qq.com|sohu.com&quot;，实现过滤qq.com和sohu.com的结果；每次搜索最多支持过滤五个域名。</li></ul><p>注意： 该参数与mode参数共同使用时，仅对公开网页信源结果（自然结果）生效，对优质权威垂直信源结果（VR卡）不生效。</p>
         :type Site: str
@@ -67,7 +67,7 @@ class SearchProRequest(AbstractModel):
 
     @property
     def Mode(self):
-        r"""<p>返回结果类型，不传默认为0。（<strong>通用版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>0： 公开网页信源结果<pre><code>  注：旗舰版在此模式下会额外返回一部分不影响接口耗时的“优质权威垂直信源”结果。</code></pre></li><li>1： 优质权威垂直信源结果</li><li>2： 混合结果</li></ul>
+        r"""<p>返回结果类型，不传默认为0。（<strong>仅旗舰版支持该参数</strong>）</p><p>枚举值：</p><ul><li>0： 公开网页信源结果<pre><code>  注：旗舰版在此模式下会额外返回一部分不影响接口耗时的“优质权威垂直信源”结果。</code></pre></li><li>1： 优质权威垂直信源结果</li><li>2： 混合结果</li></ul>
         :rtype: int
         """
         return self._Mode
@@ -185,7 +185,7 @@ class SearchProResponse(AbstractModel):
         :type Query: str
         :param _Pages: <p>搜索结果页面详情，格式为json字符串。</p><ul><li><p>title：结果标题</p></li><li><p>date：内容发布时间</p></li><li><p>url：内容发布源url</p></li><li><p>passage：标准摘要</p></li><li><p>content：动态摘要</p></li><li><p>site：网站名称，部分不知名站点结果可能为空</p></li><li><p>score：相关性得分，取值0～1，越靠近1表示越相关</p></li><li><p>authority_level：权威度得分，取值0～5，数值越大表示越权威（<strong>仅旗舰版返回该字段</strong>）</p></li><li><p>pics：图片列表，单个doc返回0～10条</p><ul><li>caption：图片描述</li><li>origin_url：源图url地</li></ul></li><li><p>favicon：网站图标链接，部分不知名站点结果可能为空</p></li><li><p>deeplinks：附件子链信息，单个doc最多返回10条子链信息。（<strong>仅旗舰版返回该字段，通过Deeplinks入参控制</strong>）</p><ul><li>title：子链标题</li><li>url：子链地址</li></ul></li></ul>
         :type Pages: list of str
-        :param _Version: <p>用户版本：lite/standard/flagship（极速/标准/旗舰）</p>
+        :param _Version: <p>用户版本：general/flagship（通用/旗舰）</p>
         :type Version: str
         :param _Msg: <p>提示信息</p>
         :type Msg: str
@@ -222,7 +222,7 @@ class SearchProResponse(AbstractModel):
 
     @property
     def Version(self):
-        r"""<p>用户版本：lite/standard/flagship（极速/标准/旗舰）</p>
+        r"""<p>用户版本：general/flagship（通用/旗舰）</p>
         :rtype: str
         """
         return self._Version

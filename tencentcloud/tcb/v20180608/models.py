@@ -14921,6 +14921,225 @@ class DescribePlatformEnvUsageResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribePlatformHTTPServiceCachePurgeTaskRequest(AbstractModel):
+    r"""DescribePlatformHTTPServiceCachePurgeTask请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _PlatformId: <p>平台id</p>
+        :type PlatformId: str
+        :param _Domain: <p>HTTPService域名</p>
+        :type Domain: str
+        :param _CacheType: <p>缓存类型</p><p>枚举值：</p><ul><li>EO： EO缓存</li><li>CDN： CDN缓存</li></ul><p>默认值：EO</p>
+        :type CacheType: str
+        :param _TaskId: <p>任务id，PurgeHTTPServiceCache返回的TaskId，可选</p>
+        :type TaskId: str
+        :param _PurgeType: <p>按刷新类型过滤</p><p>枚举值：</p><ul><li>PURGE_URL： URL 刷新</li><li>PURGE_PREFIX： 目录刷新</li><li>PURGE_HOST： Hostname 刷新</li></ul>
+        :type PurgeType: str
+        :param _StartTime: <p>查询开始时间，TaskId为空时，默认开始时间是7天前</p><p>参数格式：格式 YYYY-MM-DDTHH:mm:ss±HH:mmZ，时区为 UTC+0</p>
+        :type StartTime: str
+        :param _EndTime: <p>查询结束时间，TaskId为空时，默认结束时间是当前</p><p>参数格式：格式 YYYY-MM-DDTHH:mm:ss±HH:mmZ，时区为 UTC+0</p>
+        :type EndTime: str
+        :param _Offset: <p>分页偏移量。默认 0</p>
+        :type Offset: int
+        :param _Limit: <p>分页限制。默认20，最大值1000</p>
+        :type Limit: int
+        """
+        self._PlatformId = None
+        self._Domain = None
+        self._CacheType = None
+        self._TaskId = None
+        self._PurgeType = None
+        self._StartTime = None
+        self._EndTime = None
+        self._Offset = None
+        self._Limit = None
+
+    @property
+    def PlatformId(self):
+        r"""<p>平台id</p>
+        :rtype: str
+        """
+        return self._PlatformId
+
+    @PlatformId.setter
+    def PlatformId(self, PlatformId):
+        self._PlatformId = PlatformId
+
+    @property
+    def Domain(self):
+        r"""<p>HTTPService域名</p>
+        :rtype: str
+        """
+        return self._Domain
+
+    @Domain.setter
+    def Domain(self, Domain):
+        self._Domain = Domain
+
+    @property
+    def CacheType(self):
+        r"""<p>缓存类型</p><p>枚举值：</p><ul><li>EO： EO缓存</li><li>CDN： CDN缓存</li></ul><p>默认值：EO</p>
+        :rtype: str
+        """
+        return self._CacheType
+
+    @CacheType.setter
+    def CacheType(self, CacheType):
+        self._CacheType = CacheType
+
+    @property
+    def TaskId(self):
+        r"""<p>任务id，PurgeHTTPServiceCache返回的TaskId，可选</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def PurgeType(self):
+        r"""<p>按刷新类型过滤</p><p>枚举值：</p><ul><li>PURGE_URL： URL 刷新</li><li>PURGE_PREFIX： 目录刷新</li><li>PURGE_HOST： Hostname 刷新</li></ul>
+        :rtype: str
+        """
+        return self._PurgeType
+
+    @PurgeType.setter
+    def PurgeType(self, PurgeType):
+        self._PurgeType = PurgeType
+
+    @property
+    def StartTime(self):
+        r"""<p>查询开始时间，TaskId为空时，默认开始时间是7天前</p><p>参数格式：格式 YYYY-MM-DDTHH:mm:ss±HH:mmZ，时区为 UTC+0</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>查询结束时间，TaskId为空时，默认结束时间是当前</p><p>参数格式：格式 YYYY-MM-DDTHH:mm:ss±HH:mmZ，时区为 UTC+0</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def Offset(self):
+        r"""<p>分页偏移量。默认 0</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""<p>分页限制。默认20，最大值1000</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+
+    def _deserialize(self, params):
+        self._PlatformId = params.get("PlatformId")
+        self._Domain = params.get("Domain")
+        self._CacheType = params.get("CacheType")
+        self._TaskId = params.get("TaskId")
+        self._PurgeType = params.get("PurgeType")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribePlatformHTTPServiceCachePurgeTaskResponse(AbstractModel):
+    r"""DescribePlatformHTTPServiceCachePurgeTask返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Tasks: <p>任务列表</p>
+        :type Tasks: list of HTTPServiceCachePurgeTask
+        :param _TotalCount: <p>域名总数，分页查询使用总数判断是否已经拉取到所有数据</p>
+        :type TotalCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Tasks = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def Tasks(self):
+        r"""<p>任务列表</p>
+        :rtype: list of HTTPServiceCachePurgeTask
+        """
+        return self._Tasks
+
+    @Tasks.setter
+    def Tasks(self, Tasks):
+        self._Tasks = Tasks
+
+    @property
+    def TotalCount(self):
+        r"""<p>域名总数，分页查询使用总数判断是否已经拉取到所有数据</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Tasks") is not None:
+            self._Tasks = []
+            for item in params.get("Tasks"):
+                obj = HTTPServiceCachePurgeTask()
+                obj._deserialize(item)
+                self._Tasks.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        self._RequestId = params.get("RequestId")
+
+
 class DescribePlatformHTTPServiceRouteRequest(AbstractModel):
     r"""DescribePlatformHTTPServiceRoute请求参数结构体
 
@@ -21366,7 +21585,7 @@ class HTTPServiceDomainParam(AbstractModel):
 
 
 class HTTPServiceExtension(AbstractModel):
-    r"""HTTPService 路由扩展字段
+    r"""HTTPService 路由扩展字段，支持自定义headers、缓存配置、安全防护配置
 
     """
 
@@ -21376,9 +21595,12 @@ class HTTPServiceExtension(AbstractModel):
         :type HeadersHandler: :class:`tencentcloud.tcb.v20180608.models.HTTPServiceHeadersHandler`
         :param _Cache: <p>HTTPService 缓存配置，仅限自定义域名配置。包含Cache 节点缓存 / MaxAge 浏览器缓存 / CacheKey 自定义缓存键</p>
         :type Cache: :class:`tencentcloud.tcb.v20180608.models.HTTPServiceCacheSet`
+        :param _Security: <p>安全防控配置，支持 RefererControl 防盗链、IPControl IP 黑白名单、UAControl UA 过滤三个模块</p>
+        :type Security: :class:`tencentcloud.tcb.v20180608.models.HTTPServiceSecuritySet`
         """
         self._HeadersHandler = None
         self._Cache = None
+        self._Security = None
 
     @property
     def HeadersHandler(self):
@@ -21402,6 +21624,17 @@ class HTTPServiceExtension(AbstractModel):
     def Cache(self, Cache):
         self._Cache = Cache
 
+    @property
+    def Security(self):
+        r"""<p>安全防控配置，支持 RefererControl 防盗链、IPControl IP 黑白名单、UAControl UA 过滤三个模块</p>
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.HTTPServiceSecuritySet`
+        """
+        return self._Security
+
+    @Security.setter
+    def Security(self, Security):
+        self._Security = Security
+
 
     def _deserialize(self, params):
         if params.get("HeadersHandler") is not None:
@@ -21410,6 +21643,9 @@ class HTTPServiceExtension(AbstractModel):
         if params.get("Cache") is not None:
             self._Cache = HTTPServiceCacheSet()
             self._Cache._deserialize(params.get("Cache"))
+        if params.get("Security") is not None:
+            self._Security = HTTPServiceSecuritySet()
+            self._Security._deserialize(params.get("Security"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -21622,7 +21858,7 @@ class HTTPServiceQPSPerClient(AbstractModel):
         r"""
         :param _LimitBy: <p>客户端维度限频标识。限制当前资源被单个客户端调用的频率，客户端标识支持 用户ID（UserID） 或 客户端 IP（ClientIP）。UserID 包括 云开发用户 ID 或 微信 openid，如果请求无 UserID 信息，则不会限制。</p><p>枚举值：</p><ul><li>UserID： 云开发用户 ID 或 微信 openid</li><li>ClientIP： 客户端ip</li></ul>
         :type LimitBy: str
-        :param _LimitValue: <p>限制QPS值，每秒请求次数</p>
+        :param _LimitValue: <p>客户端限频值，0或者-1不限制</p><p>取值范围：[0, 30]</p>
         :type LimitValue: int
         """
         self._LimitBy = None
@@ -21641,7 +21877,7 @@ class HTTPServiceQPSPerClient(AbstractModel):
 
     @property
     def LimitValue(self):
-        r"""<p>限制QPS值，每秒请求次数</p>
+        r"""<p>客户端限频值，0或者-1不限制</p><p>取值范围：[0, 30]</p>
         :rtype: int
         """
         return self._LimitValue
@@ -22085,9 +22321,9 @@ class HTTPServiceRouteQPSPolicy(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _QPSTotal: QPS值，每秒请求次数
+        :param _QPSTotal: <p>总QPS限制，0 或者-1 表示不限制</p><p>取值范围：[100, 100000]</p><p>默认值：0</p>
         :type QPSTotal: int
-        :param _QPSPerClient: 客户端限频配置
+        :param _QPSPerClient: <p>客户端限频配置</p>
         :type QPSPerClient: :class:`tencentcloud.tcb.v20180608.models.HTTPServiceQPSPerClient`
         """
         self._QPSTotal = None
@@ -22095,7 +22331,7 @@ class HTTPServiceRouteQPSPolicy(AbstractModel):
 
     @property
     def QPSTotal(self):
-        r"""QPS值，每秒请求次数
+        r"""<p>总QPS限制，0 或者-1 表示不限制</p><p>取值范围：[100, 100000]</p><p>默认值：0</p>
         :rtype: int
         """
         return self._QPSTotal
@@ -22106,7 +22342,7 @@ class HTTPServiceRouteQPSPolicy(AbstractModel):
 
     @property
     def QPSPerClient(self):
-        r"""客户端限频配置
+        r"""<p>客户端限频配置</p>
         :rtype: :class:`tencentcloud.tcb.v20180608.models.HTTPServiceQPSPerClient`
         """
         return self._QPSPerClient
@@ -22138,9 +22374,9 @@ class HTTPServiceRuleCondition(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Target: <p>Target 匹配对象</p><p>枚举值：</p><ul><li>url_path： 请求 URI 路径（不含查询串），例：/static/logo.jpg</li><li>file_extension： 请求文件扩展名（EO 从 path 中解析），例：jpg</li><li>full_uri： 完整 URI（路径 + 查询串），例：/download?type=hd</li></ul>
+        :param _Target: <p>Target 匹配对象</p><p>枚举值：</p><ul><li>URL_PATH： 请求 URI 路径（不含查询串），例：/static/logo.jpg</li><li>FILE_EXTENSION： 请求文件扩展名（EO 从 path 中解析），例：jpg</li><li>FULL_URI： 完整 URI（路径 + 查询串），例：/download?type=hd</li></ul>
         :type Target: str
-        :param _MatchType: <p>MatchType 字符串匹配类型</p><p>枚举值：</p><ul><li>prefix：  前缀匹配</li><li>suffix： 后缀匹配</li><li>contains： 包含匹配</li><li>exact： 精确匹配</li></ul>
+        :param _MatchType: <p>MatchType 字符串匹配类型</p><p>枚举值：</p><ul><li>PREFIX：  前缀匹配</li><li>SUFFIX： 后缀匹配</li><li>CONTAINS： 包含匹配</li><li>EXACT： 精确匹配</li></ul>
         :type MatchType: str
         :param _Values: <p>Values 匹配值集合，Values 内任一命中即认为条件成立（OR 语义）</p><p>入参限制：单项 1~1024 字节，最多 30 条</p>
         :type Values: list of str
@@ -22151,7 +22387,7 @@ class HTTPServiceRuleCondition(AbstractModel):
 
     @property
     def Target(self):
-        r"""<p>Target 匹配对象</p><p>枚举值：</p><ul><li>url_path： 请求 URI 路径（不含查询串），例：/static/logo.jpg</li><li>file_extension： 请求文件扩展名（EO 从 path 中解析），例：jpg</li><li>full_uri： 完整 URI（路径 + 查询串），例：/download?type=hd</li></ul>
+        r"""<p>Target 匹配对象</p><p>枚举值：</p><ul><li>URL_PATH： 请求 URI 路径（不含查询串），例：/static/logo.jpg</li><li>FILE_EXTENSION： 请求文件扩展名（EO 从 path 中解析），例：jpg</li><li>FULL_URI： 完整 URI（路径 + 查询串），例：/download?type=hd</li></ul>
         :rtype: str
         """
         return self._Target
@@ -22162,7 +22398,7 @@ class HTTPServiceRuleCondition(AbstractModel):
 
     @property
     def MatchType(self):
-        r"""<p>MatchType 字符串匹配类型</p><p>枚举值：</p><ul><li>prefix：  前缀匹配</li><li>suffix： 后缀匹配</li><li>contains： 包含匹配</li><li>exact： 精确匹配</li></ul>
+        r"""<p>MatchType 字符串匹配类型</p><p>枚举值：</p><ul><li>PREFIX：  前缀匹配</li><li>SUFFIX： 后缀匹配</li><li>CONTAINS： 包含匹配</li><li>EXACT： 精确匹配</li></ul>
         :rtype: str
         """
         return self._MatchType
@@ -22187,6 +22423,246 @@ class HTTPServiceRuleCondition(AbstractModel):
         self._Target = params.get("Target")
         self._MatchType = params.get("MatchType")
         self._Values = params.get("Values")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class HTTPServiceSecurityRule(AbstractModel):
+    r"""HTTPServiceSecurityRule 安全规则条目
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Description: <p>前端自定义描述，最多 128 字节</p>
+        :type Description: str
+        :param _Enable: <p>规则开关：nil/true 启用，false 禁用</p>
+        :type Enable: bool
+        :param _RuleType: <p>规则类型</p><p>枚举值：</p><ul><li>BASIC： 基础防护</li><li>PRECISE： 精确匹配防护</li></ul><p>默认值：BASIC</p>
+        :type RuleType: str
+        :param _Action: <p>处置动作</p><p>枚举值：</p><ul><li>DENY： 拦截</li><li>OBSERVE： 观察</li><li>ALLOW： 放行</li></ul><p>默认值：DENY</p>
+        :type Action: str
+        :param _Priority: <p>规则优先级，仅 PRECISE 支持 Priority，数值越小优先级越高；同优先级按动作顺序 OBSERVE&gt;ALLOW&gt;DENY</p><p>取值范围：[0, 100]</p><p>默认值：0</p>
+        :type Priority: int
+        :param _Conditions: <p>基础防护与精确匹配统一条件结构；BASIC 仅允许 1 条，PRECISE 最多 20 条</p>
+        :type Conditions: list of HTTPServiceSecurityRuleCondition
+        """
+        self._Description = None
+        self._Enable = None
+        self._RuleType = None
+        self._Action = None
+        self._Priority = None
+        self._Conditions = None
+
+    @property
+    def Description(self):
+        r"""<p>前端自定义描述，最多 128 字节</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def Enable(self):
+        r"""<p>规则开关：nil/true 启用，false 禁用</p>
+        :rtype: bool
+        """
+        return self._Enable
+
+    @Enable.setter
+    def Enable(self, Enable):
+        self._Enable = Enable
+
+    @property
+    def RuleType(self):
+        r"""<p>规则类型</p><p>枚举值：</p><ul><li>BASIC： 基础防护</li><li>PRECISE： 精确匹配防护</li></ul><p>默认值：BASIC</p>
+        :rtype: str
+        """
+        return self._RuleType
+
+    @RuleType.setter
+    def RuleType(self, RuleType):
+        self._RuleType = RuleType
+
+    @property
+    def Action(self):
+        r"""<p>处置动作</p><p>枚举值：</p><ul><li>DENY： 拦截</li><li>OBSERVE： 观察</li><li>ALLOW： 放行</li></ul><p>默认值：DENY</p>
+        :rtype: str
+        """
+        return self._Action
+
+    @Action.setter
+    def Action(self, Action):
+        self._Action = Action
+
+    @property
+    def Priority(self):
+        r"""<p>规则优先级，仅 PRECISE 支持 Priority，数值越小优先级越高；同优先级按动作顺序 OBSERVE&gt;ALLOW&gt;DENY</p><p>取值范围：[0, 100]</p><p>默认值：0</p>
+        :rtype: int
+        """
+        return self._Priority
+
+    @Priority.setter
+    def Priority(self, Priority):
+        self._Priority = Priority
+
+    @property
+    def Conditions(self):
+        r"""<p>基础防护与精确匹配统一条件结构；BASIC 仅允许 1 条，PRECISE 最多 20 条</p>
+        :rtype: list of HTTPServiceSecurityRuleCondition
+        """
+        return self._Conditions
+
+    @Conditions.setter
+    def Conditions(self, Conditions):
+        self._Conditions = Conditions
+
+
+    def _deserialize(self, params):
+        self._Description = params.get("Description")
+        self._Enable = params.get("Enable")
+        self._RuleType = params.get("RuleType")
+        self._Action = params.get("Action")
+        self._Priority = params.get("Priority")
+        if params.get("Conditions") is not None:
+            self._Conditions = []
+            for item in params.get("Conditions"):
+                obj = HTTPServiceSecurityRuleCondition()
+                obj._deserialize(item)
+                self._Conditions.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class HTTPServiceSecurityRuleCondition(AbstractModel):
+    r"""HTTPService安全规则匹配条件（必填）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Target: <p>Target 匹配对象</p><p>枚举值：</p><ul><li>URL_PATH： 请求 URI 路径（不含查询串），例：/static/logo.jpg</li><li>FULL_URI： 完整 URI（路径 + 查询串），例：/download?type=hd</li><li>METHOD： 请求方法</li><li>HOST： 请求 Host</li><li>CLIENT_IP： 客户端 IP</li><li>REFERER： Referer 请求头，values规范：不需要 http(s):// 开头，填写形如 www.test.com</li><li>UA： User-Agent 请求头</li><li>HEADER： 自定义请求头</li></ul>
+        :type Target: str
+        :param _Key: <p>Key 自定义请求头名称，仅 Target=HEADER 时必填</p>
+        :type Key: str
+        :param _MatchType: <p>MatchType 字符串匹配类型</p><p>枚举值：</p><ul><li>EQ： 等于</li><li>NE： 不等于</li><li>WILDCARD_MATCH： 通配符匹配</li><li>WILDCARD_NOT_MATCH： 通配符不匹配</li><li>EMPTY： 为空</li><li>NOT_EMPTY： 不为空</li><li>EXISTS： 存在</li><li>NOT_EXISTS： 不存在</li></ul>
+        :type MatchType: str
+        :param _Values: <p>Values 匹配值集合，Values 内任一命中即认为条件成立（OR 语义）</p><p>入参限制：单项 1~1024 字节，最多 30 条</p>
+        :type Values: list of str
+        """
+        self._Target = None
+        self._Key = None
+        self._MatchType = None
+        self._Values = None
+
+    @property
+    def Target(self):
+        r"""<p>Target 匹配对象</p><p>枚举值：</p><ul><li>URL_PATH： 请求 URI 路径（不含查询串），例：/static/logo.jpg</li><li>FULL_URI： 完整 URI（路径 + 查询串），例：/download?type=hd</li><li>METHOD： 请求方法</li><li>HOST： 请求 Host</li><li>CLIENT_IP： 客户端 IP</li><li>REFERER： Referer 请求头，values规范：不需要 http(s):// 开头，填写形如 www.test.com</li><li>UA： User-Agent 请求头</li><li>HEADER： 自定义请求头</li></ul>
+        :rtype: str
+        """
+        return self._Target
+
+    @Target.setter
+    def Target(self, Target):
+        self._Target = Target
+
+    @property
+    def Key(self):
+        r"""<p>Key 自定义请求头名称，仅 Target=HEADER 时必填</p>
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def MatchType(self):
+        r"""<p>MatchType 字符串匹配类型</p><p>枚举值：</p><ul><li>EQ： 等于</li><li>NE： 不等于</li><li>WILDCARD_MATCH： 通配符匹配</li><li>WILDCARD_NOT_MATCH： 通配符不匹配</li><li>EMPTY： 为空</li><li>NOT_EMPTY： 不为空</li><li>EXISTS： 存在</li><li>NOT_EXISTS： 不存在</li></ul>
+        :rtype: str
+        """
+        return self._MatchType
+
+    @MatchType.setter
+    def MatchType(self, MatchType):
+        self._MatchType = MatchType
+
+    @property
+    def Values(self):
+        r"""<p>Values 匹配值集合，Values 内任一命中即认为条件成立（OR 语义）</p><p>入参限制：单项 1~1024 字节，最多 30 条</p>
+        :rtype: list of str
+        """
+        return self._Values
+
+    @Values.setter
+    def Values(self, Values):
+        self._Values = Values
+
+
+    def _deserialize(self, params):
+        self._Target = params.get("Target")
+        self._Key = params.get("Key")
+        self._MatchType = params.get("MatchType")
+        self._Values = params.get("Values")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class HTTPServiceSecuritySet(AbstractModel):
+    r"""HTTPServiceSecuritySet 安全防控配置（域名维度）。
+    承载三类安全能力：RefererControl 防盗链 / IPControl IP 黑白名单 / UAControl UA 过滤。
+    仅支持自定义域名；Rules 按数组顺序为优先级顺序，Rules[n-1] 优先级最高（命中即短路后续规则）。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Rules: <p>安全规则列表</p><p>入参限制：基础最多 50 条，精确最多 5 条</p>
+        :type Rules: list of HTTPServiceSecurityRule
+        """
+        self._Rules = None
+
+    @property
+    def Rules(self):
+        r"""<p>安全规则列表</p><p>入参限制：基础最多 50 条，精确最多 5 条</p>
+        :rtype: list of HTTPServiceSecurityRule
+        """
+        return self._Rules
+
+    @Rules.setter
+    def Rules(self, Rules):
+        self._Rules = Rules
+
+
+    def _deserialize(self, params):
+        if params.get("Rules") is not None:
+            self._Rules = []
+            for item in params.get("Rules"):
+                obj = HTTPServiceSecurityRule()
+                obj._deserialize(item)
+                self._Rules.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -30451,6 +30927,160 @@ class PurgeHTTPServiceCacheRequest(AbstractModel):
 
 class PurgeHTTPServiceCacheResponse(AbstractModel):
     r"""PurgeHTTPServiceCache返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CacheType: <p>需要刷新的缓存类型：TCBCDN 或 EO</p><p>枚举值：</p><ul><li>EO： EO缓存</li><li>CDN： CDN缓存</li></ul>
+        :type CacheType: str
+        :param _TaskId: <p>刷新任务ID</p>
+        :type TaskId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._CacheType = None
+        self._TaskId = None
+        self._RequestId = None
+
+    @property
+    def CacheType(self):
+        r"""<p>需要刷新的缓存类型：TCBCDN 或 EO</p><p>枚举值：</p><ul><li>EO： EO缓存</li><li>CDN： CDN缓存</li></ul>
+        :rtype: str
+        """
+        return self._CacheType
+
+    @CacheType.setter
+    def CacheType(self, CacheType):
+        self._CacheType = CacheType
+
+    @property
+    def TaskId(self):
+        r"""<p>刷新任务ID</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._CacheType = params.get("CacheType")
+        self._TaskId = params.get("TaskId")
+        self._RequestId = params.get("RequestId")
+
+
+class PurgePlatformHTTPServiceCacheRequest(AbstractModel):
+    r"""PurgePlatformHTTPServiceCache请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _PlatformId: <p>平台id</p>
+        :type PlatformId: str
+        :param _Domain: <p>HTTPService域名</p>
+        :type Domain: str
+        :param _Targets: <p>Targets</p><p>参数格式：Targets 刷新目标列表，语义随 PurgeType 变化</p><p>入参限制：单次请求最多传 20 个 Target，单条 URL/prefix/host 最长 2048</p>
+        :type Targets: list of str
+        :param _CacheType: <p>需要刷新的缓存类型：CDN 或 EO</p><p>枚举值：</p><ul><li>EO： EO缓存</li><li>CDN： CDN缓存</li></ul><p>默认值：EO</p>
+        :type CacheType: str
+        :param _PurgeType: <p>PurgeType 刷新方式（purge 粒度），TCBCDN仅支持purge_url</p><p>枚举值：</p><ul><li>PURGE_URL： URL 列表（需含协议，如 https://a.com/b.jpg）</li><li>PURGE_PREFIX： URL 前缀列表（需含协议，如 https://a.com/dir/），仅EO支持</li><li>PURGE_HOST： Hostname 列表（可为 host 或 http(s)://host），仅EO支持</li></ul><p>默认值：PURGE_URL</p>
+        :type PurgeType: str
+        """
+        self._PlatformId = None
+        self._Domain = None
+        self._Targets = None
+        self._CacheType = None
+        self._PurgeType = None
+
+    @property
+    def PlatformId(self):
+        r"""<p>平台id</p>
+        :rtype: str
+        """
+        return self._PlatformId
+
+    @PlatformId.setter
+    def PlatformId(self, PlatformId):
+        self._PlatformId = PlatformId
+
+    @property
+    def Domain(self):
+        r"""<p>HTTPService域名</p>
+        :rtype: str
+        """
+        return self._Domain
+
+    @Domain.setter
+    def Domain(self, Domain):
+        self._Domain = Domain
+
+    @property
+    def Targets(self):
+        r"""<p>Targets</p><p>参数格式：Targets 刷新目标列表，语义随 PurgeType 变化</p><p>入参限制：单次请求最多传 20 个 Target，单条 URL/prefix/host 最长 2048</p>
+        :rtype: list of str
+        """
+        return self._Targets
+
+    @Targets.setter
+    def Targets(self, Targets):
+        self._Targets = Targets
+
+    @property
+    def CacheType(self):
+        r"""<p>需要刷新的缓存类型：CDN 或 EO</p><p>枚举值：</p><ul><li>EO： EO缓存</li><li>CDN： CDN缓存</li></ul><p>默认值：EO</p>
+        :rtype: str
+        """
+        return self._CacheType
+
+    @CacheType.setter
+    def CacheType(self, CacheType):
+        self._CacheType = CacheType
+
+    @property
+    def PurgeType(self):
+        r"""<p>PurgeType 刷新方式（purge 粒度），TCBCDN仅支持purge_url</p><p>枚举值：</p><ul><li>PURGE_URL： URL 列表（需含协议，如 https://a.com/b.jpg）</li><li>PURGE_PREFIX： URL 前缀列表（需含协议，如 https://a.com/dir/），仅EO支持</li><li>PURGE_HOST： Hostname 列表（可为 host 或 http(s)://host），仅EO支持</li></ul><p>默认值：PURGE_URL</p>
+        :rtype: str
+        """
+        return self._PurgeType
+
+    @PurgeType.setter
+    def PurgeType(self, PurgeType):
+        self._PurgeType = PurgeType
+
+
+    def _deserialize(self, params):
+        self._PlatformId = params.get("PlatformId")
+        self._Domain = params.get("Domain")
+        self._Targets = params.get("Targets")
+        self._CacheType = params.get("CacheType")
+        self._PurgeType = params.get("PurgeType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PurgePlatformHTTPServiceCacheResponse(AbstractModel):
+    r"""PurgePlatformHTTPServiceCache返回参数结构体
 
     """
 

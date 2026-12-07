@@ -212,7 +212,7 @@ class MpsClient(AbstractClient):
 
 
     def CloneVoice(self, request):
-        r"""同步接口，使用该接口从参考音频克隆一个音色
+        r"""同步接口，使用该接口从参考音频克隆音色。克隆/设计音色数量上限默认100
 
         :param request: Request instance for CloneVoice.
         :type request: :class:`tencentcloud.mps.v20190612.models.CloneVoiceRequest`
@@ -317,6 +317,29 @@ class MpsClient(AbstractClient):
             body = self.call("CreateAgentRecordTask", params, headers=headers)
             response = json.loads(body)
             model = models.CreateAgentRecordTaskResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateAgentWhiteModelTask(self, request):
+        r"""调用该接口，用于创建Agent白模任务。任务和产物只保留 14 天，如需长期保留请及时下载保存。
+
+        :param request: Request instance for CreateAgentWhiteModelTask.
+        :type request: :class:`tencentcloud.mps.v20190612.models.CreateAgentWhiteModelTaskRequest`
+        :rtype: :class:`tencentcloud.mps.v20190612.models.CreateAgentWhiteModelTaskResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateAgentWhiteModelTask", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateAgentWhiteModelTaskResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -2212,6 +2235,29 @@ class MpsClient(AbstractClient):
             body = self.call("DescribeAgentRecordTask", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeAgentRecordTaskResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeAgentWhiteModelTask(self, request):
+        r"""调用该接口，用于查询Agent录制任务的进度以及获取生成结果。
+
+        :param request: Request instance for DescribeAgentWhiteModelTask.
+        :type request: :class:`tencentcloud.mps.v20190612.models.DescribeAgentWhiteModelTaskRequest`
+        :rtype: :class:`tencentcloud.mps.v20190612.models.DescribeAgentWhiteModelTaskResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeAgentWhiteModelTask", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeAgentWhiteModelTaskResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -5051,29 +5097,6 @@ class MpsClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
-    def QueryHunyuan3DTask(self, request):
-        r"""查询混元3D任务对应的结果
-
-        :param request: Request instance for QueryHunyuan3DTask.
-        :type request: :class:`tencentcloud.mps.v20190612.models.QueryHunyuan3DTaskRequest`
-        :rtype: :class:`tencentcloud.mps.v20190612.models.QueryHunyuan3DTaskResponse`
-
-        """
-        try:
-            params = request._serialize()
-            headers = request.headers
-            body = self.call("QueryHunyuan3DTask", params, headers=headers)
-            response = json.loads(body)
-            model = models.QueryHunyuan3DTaskResponse()
-            model._deserialize(response["Response"])
-            return model
-        except Exception as e:
-            if isinstance(e, TencentCloudSDKException):
-                raise
-            else:
-                raise TencentCloudSDKException(type(e).__name__, str(e))
-
-
     def QueryProject(self, request):
         r"""剧集项目查询
 
@@ -5249,29 +5272,6 @@ class MpsClient(AbstractClient):
             body = self.call("StopStreamPackageLinearAssemblyChannel", params, headers=headers)
             response = json.loads(body)
             model = models.StopStreamPackageLinearAssemblyChannelResponse()
-            model._deserialize(response["Response"])
-            return model
-        except Exception as e:
-            if isinstance(e, TencentCloudSDKException):
-                raise
-            else:
-                raise TencentCloudSDKException(type(e).__name__, str(e))
-
-
-    def SubmitHunyuan3DTask(self, request):
-        r"""提交创建混元3D的任务
-
-        :param request: Request instance for SubmitHunyuan3DTask.
-        :type request: :class:`tencentcloud.mps.v20190612.models.SubmitHunyuan3DTaskRequest`
-        :rtype: :class:`tencentcloud.mps.v20190612.models.SubmitHunyuan3DTaskResponse`
-
-        """
-        try:
-            params = request._serialize()
-            headers = request.headers
-            body = self.call("SubmitHunyuan3DTask", params, headers=headers)
-            response = json.loads(body)
-            model = models.SubmitHunyuan3DTaskResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

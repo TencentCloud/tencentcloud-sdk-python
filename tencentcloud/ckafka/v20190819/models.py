@@ -28142,7 +28142,7 @@ class ModifyTopicAttributesRequest(AbstractModel):
         r"""
         :param _InstanceId: <p>ckafka集群实例Id</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/597/40835">DescribeInstances</a></p>
         :type InstanceId: str
-        :param _TopicName: <p>主题名</p>
+        :param _TopicName: <p>主题名</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/597/40847">DescribeTopic</a></p>
         :type TopicName: str
         :param _Note: <p>主题备注</p><p>入参限制：不超过64个字符</p><p>默认值：&quot;&quot;</p>
         :type Note: str
@@ -28166,7 +28166,7 @@ class ModifyTopicAttributesRequest(AbstractModel):
         :type EnableAclRule: int
         :param _AclRuleName: <p>ACL规则名</p>
         :type AclRuleName: str
-        :param _RetentionBytes: <p>可选, 保留文件大小</p><p>取值范围：[1073741824, 1099511627776]</p><p>单位：Bytes</p><p>默认值：-1</p><p>特殊值：-1表示无限制</p>
+        :param _RetentionBytes: <p>可选, 保留文件大小</p><p>取值范围：[1073741824, 1099511627776]</p><p>单位：Bytes</p><p>特殊值：-1表示无限制</p>
         :type RetentionBytes: int
         :param _Tags: <p>标签列表</p>
         :type Tags: list of Tag
@@ -28212,7 +28212,7 @@ class ModifyTopicAttributesRequest(AbstractModel):
 
     @property
     def TopicName(self):
-        r"""<p>主题名</p>
+        r"""<p>主题名</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/597/40847">DescribeTopic</a></p>
         :rtype: str
         """
         return self._TopicName
@@ -28344,7 +28344,7 @@ class ModifyTopicAttributesRequest(AbstractModel):
 
     @property
     def RetentionBytes(self):
-        r"""<p>可选, 保留文件大小</p><p>取值范围：[1073741824, 1099511627776]</p><p>单位：Bytes</p><p>默认值：-1</p><p>特殊值：-1表示无限制</p>
+        r"""<p>可选, 保留文件大小</p><p>取值范围：[1073741824, 1099511627776]</p><p>单位：Bytes</p><p>特殊值：-1表示无限制</p>
         :rtype: int
         """
         return self._RetentionBytes

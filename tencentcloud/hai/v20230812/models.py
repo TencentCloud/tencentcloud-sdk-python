@@ -5054,6 +5054,117 @@ NO_NEED_SUPPORT表示不需支持；NOT_SUPPORT_YET表示暂未支持；ALREADY_
         
 
 
+class RenewInferServiceRequest(AbstractModel):
+    r"""RenewInferService请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ServiceId: <p>服务ID</p>
+        :type ServiceId: str
+        :param _ServiceChargePrepaid: <p>包年包月续费参数</p>
+        :type ServiceChargePrepaid: :class:`tencentcloud.hai.v20230812.models.ServiceChargePrepaid`
+        """
+        self._ServiceId = None
+        self._ServiceChargePrepaid = None
+
+    @property
+    def ServiceId(self):
+        r"""<p>服务ID</p>
+        :rtype: str
+        """
+        return self._ServiceId
+
+    @ServiceId.setter
+    def ServiceId(self, ServiceId):
+        self._ServiceId = ServiceId
+
+    @property
+    def ServiceChargePrepaid(self):
+        r"""<p>包年包月续费参数</p>
+        :rtype: :class:`tencentcloud.hai.v20230812.models.ServiceChargePrepaid`
+        """
+        return self._ServiceChargePrepaid
+
+    @ServiceChargePrepaid.setter
+    def ServiceChargePrepaid(self, ServiceChargePrepaid):
+        self._ServiceChargePrepaid = ServiceChargePrepaid
+
+
+    def _deserialize(self, params):
+        self._ServiceId = params.get("ServiceId")
+        if params.get("ServiceChargePrepaid") is not None:
+            self._ServiceChargePrepaid = ServiceChargePrepaid()
+            self._ServiceChargePrepaid._deserialize(params.get("ServiceChargePrepaid"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class RenewInferServiceResponse(AbstractModel):
+    r"""RenewInferService返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ServiceId: <p>服务ID</p>
+        :type ServiceId: str
+        :param _DealName: <p>订单号</p>
+        :type DealName: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ServiceId = None
+        self._DealName = None
+        self._RequestId = None
+
+    @property
+    def ServiceId(self):
+        r"""<p>服务ID</p>
+        :rtype: str
+        """
+        return self._ServiceId
+
+    @ServiceId.setter
+    def ServiceId(self, ServiceId):
+        self._ServiceId = ServiceId
+
+    @property
+    def DealName(self):
+        r"""<p>订单号</p>
+        :rtype: str
+        """
+        return self._DealName
+
+    @DealName.setter
+    def DealName(self, DealName):
+        self._DealName = DealName
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._ServiceId = params.get("ServiceId")
+        self._DealName = params.get("DealName")
+        self._RequestId = params.get("RequestId")
+
+
 class ResetInstancesPasswordRequest(AbstractModel):
     r"""ResetInstancesPassword请求参数结构体
 

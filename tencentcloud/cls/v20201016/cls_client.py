@@ -306,6 +306,29 @@ class ClsClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateApiKey(self, request):
+        r"""本接口用于创建API Key
+
+        :param request: Request instance for CreateApiKey.
+        :type request: :class:`tencentcloud.cls.v20201016.models.CreateApiKeyRequest`
+        :rtype: :class:`tencentcloud.cls.v20201016.models.CreateApiKeyResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateApiKey", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateApiKeyResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateCLSDeliverTask(self, request):
         r"""新建CLS投递任务
 
@@ -1269,6 +1292,29 @@ class ClsClient(AbstractClient):
             body = self.call("DeleteAlarmShield", params, headers=headers)
             response = json.loads(body)
             model = models.DeleteAlarmShieldResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteApiKey(self, request):
+        r"""本接口用于删除API Key
+
+        :param request: Request instance for DeleteApiKey.
+        :type request: :class:`tencentcloud.cls.v20201016.models.DeleteApiKeyRequest`
+        :rtype: :class:`tencentcloud.cls.v20201016.models.DeleteApiKeyResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteApiKey", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteApiKeyResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -2304,6 +2350,52 @@ class ClsClient(AbstractClient):
             body = self.call("DescribeAlertRecordHistory", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeAlertRecordHistoryResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeApiKey(self, request):
+        r"""本接口用于查询API Key信息
+
+        :param request: Request instance for DescribeApiKey.
+        :type request: :class:`tencentcloud.cls.v20201016.models.DescribeApiKeyRequest`
+        :rtype: :class:`tencentcloud.cls.v20201016.models.DescribeApiKeyResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeApiKey", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeApiKeyResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeApiKeys(self, request):
+        r"""本接口用于查询API Key信息列表
+
+        :param request: Request instance for DescribeApiKeys.
+        :type request: :class:`tencentcloud.cls.v20201016.models.DescribeApiKeysRequest`
+        :rtype: :class:`tencentcloud.cls.v20201016.models.DescribeApiKeysResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeApiKeys", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeApiKeysResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -4079,6 +4171,29 @@ class ClsClient(AbstractClient):
             body = self.call("ModifyAlarmShield", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyAlarmShieldResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyApiKeyStatus(self, request):
+        r"""本接口用于修改API Key状态
+
+        :param request: Request instance for ModifyApiKeyStatus.
+        :type request: :class:`tencentcloud.cls.v20201016.models.ModifyApiKeyStatusRequest`
+        :rtype: :class:`tencentcloud.cls.v20201016.models.ModifyApiKeyStatusResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyApiKeyStatus", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyApiKeyStatusResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

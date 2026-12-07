@@ -1764,11 +1764,14 @@ class DescribeAnnotationJobsRequest(AbstractModel):
         :type Status: int
         :param _InputPath: <p>按输入路径前缀过滤，不传不过滤</p>
         :type InputPath: str
+        :param _JobIds: <p>任务 ID 列表</p>
+        :type JobIds: list of str
         """
         self._Offset = None
         self._Limit = None
         self._Status = None
         self._InputPath = None
+        self._JobIds = None
 
     @property
     def Offset(self):
@@ -1814,12 +1817,24 @@ class DescribeAnnotationJobsRequest(AbstractModel):
     def InputPath(self, InputPath):
         self._InputPath = InputPath
 
+    @property
+    def JobIds(self):
+        r"""<p>任务 ID 列表</p>
+        :rtype: list of str
+        """
+        return self._JobIds
+
+    @JobIds.setter
+    def JobIds(self, JobIds):
+        self._JobIds = JobIds
+
 
     def _deserialize(self, params):
         self._Offset = params.get("Offset")
         self._Limit = params.get("Limit")
         self._Status = params.get("Status")
         self._InputPath = params.get("InputPath")
+        self._JobIds = params.get("JobIds")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -1974,7 +1989,7 @@ class DescribeAnnotationResultsResponse(AbstractModel):
         :type Status: int
         :param _ErrorMsg: <p>失败原因，成功为空</p>
         :type ErrorMsg: str
-        :param _Result: <p>标注结果 JSON 原文，非成功状态为空</p>
+        :param _Result: <p>标注结果文件访问清单，非成功状态为空</p>
         :type Result: str
         :param _ResultSize: <p>标注结果字节数</p>
         :type ResultSize: int
@@ -2041,7 +2056,7 @@ class DescribeAnnotationResultsResponse(AbstractModel):
 
     @property
     def Result(self):
-        r"""<p>标注结果 JSON 原文，非成功状态为空</p>
+        r"""<p>标注结果文件访问清单，非成功状态为空</p>
         :rtype: str
         """
         return self._Result
@@ -6856,11 +6871,14 @@ class ProcessParams(AbstractModel):
         :type Mode: str
         :param _Edition: <p>标注档位</p>
         :type Edition: str
+        :param _OutputList: <p>产出类型清单，取值由标注模式定义</p>
+        :type OutputList: list of str
         :param _ExtraParams: <p>通用扩展参数，json格式字符串</p>
         :type ExtraParams: str
         """
         self._Mode = None
         self._Edition = None
+        self._OutputList = None
         self._ExtraParams = None
 
     @property
@@ -6886,6 +6904,17 @@ class ProcessParams(AbstractModel):
         self._Edition = Edition
 
     @property
+    def OutputList(self):
+        r"""<p>产出类型清单，取值由标注模式定义</p>
+        :rtype: list of str
+        """
+        return self._OutputList
+
+    @OutputList.setter
+    def OutputList(self, OutputList):
+        self._OutputList = OutputList
+
+    @property
     def ExtraParams(self):
         r"""<p>通用扩展参数，json格式字符串</p>
         :rtype: str
@@ -6900,6 +6929,7 @@ class ProcessParams(AbstractModel):
     def _deserialize(self, params):
         self._Mode = params.get("Mode")
         self._Edition = params.get("Edition")
+        self._OutputList = params.get("OutputList")
         self._ExtraParams = params.get("ExtraParams")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():

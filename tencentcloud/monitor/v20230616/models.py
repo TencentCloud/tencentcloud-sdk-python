@@ -768,6 +768,8 @@ class AlarmNotifyHistory(AbstractModel):
         :type AlarmStatus: str
         :param _NotifyType: <p>通知类型，无数据、失效通知不返回该字段。</p><p>枚举值：</p><ul><li>Recovery： 恢复</li><li>FirstTrigger： 首次触发</li><li>ContinueTrigger： 持续触发</li></ul>
         :type NotifyType: str
+        :param _PolicyExists: <p>1=存在或无法判定，0=按策略库查不到</p>
+        :type PolicyExists: int
         """
         self._NotifyId = None
         self._PolicyId = None
@@ -791,6 +793,7 @@ class AlarmNotifyHistory(AbstractModel):
         self._AlarmName = None
         self._AlarmStatus = None
         self._NotifyType = None
+        self._PolicyExists = None
 
     @property
     def NotifyId(self):
@@ -1036,6 +1039,17 @@ class AlarmNotifyHistory(AbstractModel):
     def NotifyType(self, NotifyType):
         self._NotifyType = NotifyType
 
+    @property
+    def PolicyExists(self):
+        r"""<p>1=存在或无法判定，0=按策略库查不到</p>
+        :rtype: int
+        """
+        return self._PolicyExists
+
+    @PolicyExists.setter
+    def PolicyExists(self, PolicyExists):
+        self._PolicyExists = PolicyExists
+
 
     def _deserialize(self, params):
         self._NotifyId = params.get("NotifyId")
@@ -1080,6 +1094,7 @@ class AlarmNotifyHistory(AbstractModel):
         self._AlarmName = params.get("AlarmName")
         self._AlarmStatus = params.get("AlarmStatus")
         self._NotifyType = params.get("NotifyType")
+        self._PolicyExists = params.get("PolicyExists")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
