@@ -8936,23 +8936,26 @@ class DescribeChangePwdTaskRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Filters: 过滤数组。过滤数组。Name支持以下值: OperationId 任务ID TaskName 任务名
+        :param _Filters: <p>过滤数组。过滤数组。Name支持以下值: OperationId 任务ID TaskName 任务名</p>
         :type Filters: list of Filter
-        :param _DepartmentId: 所属部门ID
+        :param _DepartmentId: <p>所属部门ID</p>
         :type DepartmentId: str
-        :param _Offset: 分页偏移量，默认0
+        :param _Offset: <p>分页偏移量，默认0</p>
         :type Offset: int
-        :param _Limit: 每页条目数量，默认20
+        :param _Limit: <p>每页条目数量，默认20</p>
         :type Limit: int
+        :param _ClientPublicKey: <p>加密公钥</p><p>参数格式：SM2非压缩公钥</p><p>入参限制：130位HEX字符</p><p>传递此公钥时，会使用此公钥加密响应中的敏感信息，否则会使用默认加密策略加密。</p>
+        :type ClientPublicKey: str
         """
         self._Filters = None
         self._DepartmentId = None
         self._Offset = None
         self._Limit = None
+        self._ClientPublicKey = None
 
     @property
     def Filters(self):
-        r"""过滤数组。过滤数组。Name支持以下值: OperationId 任务ID TaskName 任务名
+        r"""<p>过滤数组。过滤数组。Name支持以下值: OperationId 任务ID TaskName 任务名</p>
         :rtype: list of Filter
         """
         return self._Filters
@@ -8963,7 +8966,7 @@ class DescribeChangePwdTaskRequest(AbstractModel):
 
     @property
     def DepartmentId(self):
-        r"""所属部门ID
+        r"""<p>所属部门ID</p>
         :rtype: str
         """
         return self._DepartmentId
@@ -8974,7 +8977,7 @@ class DescribeChangePwdTaskRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""分页偏移量，默认0
+        r"""<p>分页偏移量，默认0</p>
         :rtype: int
         """
         return self._Offset
@@ -8985,7 +8988,7 @@ class DescribeChangePwdTaskRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""每页条目数量，默认20
+        r"""<p>每页条目数量，默认20</p>
         :rtype: int
         """
         return self._Limit
@@ -8993,6 +8996,17 @@ class DescribeChangePwdTaskRequest(AbstractModel):
     @Limit.setter
     def Limit(self, Limit):
         self._Limit = Limit
+
+    @property
+    def ClientPublicKey(self):
+        r"""<p>加密公钥</p><p>参数格式：SM2非压缩公钥</p><p>入参限制：130位HEX字符</p><p>传递此公钥时，会使用此公钥加密响应中的敏感信息，否则会使用默认加密策略加密。</p>
+        :rtype: str
+        """
+        return self._ClientPublicKey
+
+    @ClientPublicKey.setter
+    def ClientPublicKey(self, ClientPublicKey):
+        self._ClientPublicKey = ClientPublicKey
 
 
     def _deserialize(self, params):
@@ -9005,6 +9019,7 @@ class DescribeChangePwdTaskRequest(AbstractModel):
         self._DepartmentId = params.get("DepartmentId")
         self._Offset = params.get("Offset")
         self._Limit = params.get("Limit")
+        self._ClientPublicKey = params.get("ClientPublicKey")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -9022,9 +9037,9 @@ class DescribeChangePwdTaskResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Tasks: 任务详情
+        :param _Tasks: <p>任务详情</p>
         :type Tasks: list of ChangePwdTaskInfo
-        :param _TotalCount: 任务总数
+        :param _TotalCount: <p>任务总数</p>
         :type TotalCount: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -9035,7 +9050,7 @@ class DescribeChangePwdTaskResponse(AbstractModel):
 
     @property
     def Tasks(self):
-        r"""任务详情
+        r"""<p>任务详情</p>
         :rtype: list of ChangePwdTaskInfo
         """
         return self._Tasks
@@ -9046,7 +9061,7 @@ class DescribeChangePwdTaskResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""任务总数
+        r"""<p>任务总数</p>
         :rtype: int
         """
         return self._TotalCount

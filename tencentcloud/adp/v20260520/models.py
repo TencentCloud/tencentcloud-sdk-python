@@ -22110,6 +22110,8 @@ class DescribeCategoryListRequest(AbstractModel):
         :type Query: str
         :param _SummaryListSwitch: <p>开关配置</p>
         :type SummaryListSwitch: :class:`tencentcloud.adp.v20260520.models.SummaryListSwitch`
+        :param _SpaceId: <p>空间ID</p>
+        :type SpaceId: str
         """
         self._KbId = None
         self._FilterList = None
@@ -22117,6 +22119,7 @@ class DescribeCategoryListRequest(AbstractModel):
         self._PageSize = None
         self._Query = None
         self._SummaryListSwitch = None
+        self._SpaceId = None
 
     @property
     def KbId(self):
@@ -22184,6 +22187,17 @@ class DescribeCategoryListRequest(AbstractModel):
     def SummaryListSwitch(self, SummaryListSwitch):
         self._SummaryListSwitch = SummaryListSwitch
 
+    @property
+    def SpaceId(self):
+        r"""<p>空间ID</p>
+        :rtype: str
+        """
+        return self._SpaceId
+
+    @SpaceId.setter
+    def SpaceId(self, SpaceId):
+        self._SpaceId = SpaceId
+
 
     def _deserialize(self, params):
         self._KbId = params.get("KbId")
@@ -22199,6 +22213,7 @@ class DescribeCategoryListRequest(AbstractModel):
         if params.get("SummaryListSwitch") is not None:
             self._SummaryListSwitch = SummaryListSwitch()
             self._SummaryListSwitch._deserialize(params.get("SummaryListSwitch"))
+        self._SpaceId = params.get("SpaceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -22726,9 +22741,12 @@ class DescribeConflictQARequest(AbstractModel):
         :type ConflictGroupId: str
         :param _KbId: <p>所属知识库 ID</p>
         :type KbId: str
+        :param _SpaceId: <p>空间ID</p>
+        :type SpaceId: str
         """
         self._ConflictGroupId = None
         self._KbId = None
+        self._SpaceId = None
 
     @property
     def ConflictGroupId(self):
@@ -22752,10 +22770,22 @@ class DescribeConflictQARequest(AbstractModel):
     def KbId(self, KbId):
         self._KbId = KbId
 
+    @property
+    def SpaceId(self):
+        r"""<p>空间ID</p>
+        :rtype: str
+        """
+        return self._SpaceId
+
+    @SpaceId.setter
+    def SpaceId(self, SpaceId):
+        self._SpaceId = SpaceId
+
 
     def _deserialize(self, params):
         self._ConflictGroupId = params.get("ConflictGroupId")
         self._KbId = params.get("KbId")
+        self._SpaceId = params.get("SpaceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -22829,11 +22859,14 @@ class DescribeConflictQASummaryListRequest(AbstractModel):
         :type PageNumber: int
         :param _PageSize: <p>每页数量，默认 10，最大 100</p>
         :type PageSize: int
+        :param _SpaceId: <p>空间ID</p>
+        :type SpaceId: str
         """
         self._KbId = None
         self._FilterList = None
         self._PageNumber = None
         self._PageSize = None
+        self._SpaceId = None
 
     @property
     def KbId(self):
@@ -22879,6 +22912,17 @@ class DescribeConflictQASummaryListRequest(AbstractModel):
     def PageSize(self, PageSize):
         self._PageSize = PageSize
 
+    @property
+    def SpaceId(self):
+        r"""<p>空间ID</p>
+        :rtype: str
+        """
+        return self._SpaceId
+
+    @SpaceId.setter
+    def SpaceId(self, SpaceId):
+        self._SpaceId = SpaceId
+
 
     def _deserialize(self, params):
         self._KbId = params.get("KbId")
@@ -22890,6 +22934,7 @@ class DescribeConflictQASummaryListRequest(AbstractModel):
                 self._FilterList.append(obj)
         self._PageNumber = params.get("PageNumber")
         self._PageSize = params.get("PageSize")
+        self._SpaceId = params.get("SpaceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -24035,10 +24080,13 @@ class DescribeDocRequest(AbstractModel):
         :type KbId: str
         :param _ReadMask: <p>字段掩码：当前支持的 Path：DocLink.CosUrl，其他未列举的字段默认都返回</p>
         :type ReadMask: :class:`tencentcloud.adp.v20260520.models.FieldMask`
+        :param _SpaceId: <p>空间ID</p>
+        :type SpaceId: str
         """
         self._DocId = None
         self._KbId = None
         self._ReadMask = None
+        self._SpaceId = None
 
     @property
     def DocId(self):
@@ -24073,6 +24121,17 @@ class DescribeDocRequest(AbstractModel):
     def ReadMask(self, ReadMask):
         self._ReadMask = ReadMask
 
+    @property
+    def SpaceId(self):
+        r"""<p>空间ID</p>
+        :rtype: str
+        """
+        return self._SpaceId
+
+    @SpaceId.setter
+    def SpaceId(self, SpaceId):
+        self._SpaceId = SpaceId
+
 
     def _deserialize(self, params):
         self._DocId = params.get("DocId")
@@ -24080,6 +24139,7 @@ class DescribeDocRequest(AbstractModel):
         if params.get("ReadMask") is not None:
             self._ReadMask = FieldMask()
             self._ReadMask._deserialize(params.get("ReadMask"))
+        self._SpaceId = params.get("SpaceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -24241,7 +24301,7 @@ class DescribeDocSummaryListRequest(AbstractModel):
         r"""
         :param _KbId: <p>所属知识库 ID</p>
         :type KbId: str
-        :param _FilterList: <p>过滤条件（多个 Filter 之间为 AND 关系，同一 Filter 的多个 Values 为 OR 关系）：Status-文档状态,枚举值,精确匹配; CategoryId-分类ID,精确匹配; SourceType-文档来源类型,枚举值,精确匹配; EffectiveDomain-生效作用域,精确匹配; CreateTime-创建时间,Unix秒,BETWEEN 传 [起始秒,结束秒]; UpdateTime-更新时间,Unix秒,BETWEEN 传 [起始秒,结束秒]</p>
+        :param _FilterList: <p>过滤条件（多个 Filter 之间为 AND 关系，同一 Filter 的多个 Values 为 OR 关系）：Status-文档状态,枚举值,精确匹配; CategoryId-分类ID,精确匹配; SourceType-文档来源类型,枚举值,精确匹配; EffectiveDomain-生效作用域,精确匹配; IsCreatedQa-是否创建过问答,布尔值,true或false; CreateTime-创建时间,Unix秒,BETWEEN 传 [起始秒,结束秒]; UpdateTime-更新时间,Unix秒,BETWEEN 传 [起始秒,结束秒]</p>
         :type FilterList: list of Filter
         :param _PageNumber: <p>分页页码，从 0 开始</p>
         :type PageNumber: int
@@ -24251,6 +24311,8 @@ class DescribeDocSummaryListRequest(AbstractModel):
         :type Query: :class:`tencentcloud.adp.v20260520.models.DocQuery`
         :param _SummaryListSwitch: <p>开关配置</p>
         :type SummaryListSwitch: :class:`tencentcloud.adp.v20260520.models.SummaryListSwitch`
+        :param _SpaceId: <p>空间ID</p>
+        :type SpaceId: str
         """
         self._KbId = None
         self._FilterList = None
@@ -24258,6 +24320,7 @@ class DescribeDocSummaryListRequest(AbstractModel):
         self._PageSize = None
         self._Query = None
         self._SummaryListSwitch = None
+        self._SpaceId = None
 
     @property
     def KbId(self):
@@ -24272,7 +24335,7 @@ class DescribeDocSummaryListRequest(AbstractModel):
 
     @property
     def FilterList(self):
-        r"""<p>过滤条件（多个 Filter 之间为 AND 关系，同一 Filter 的多个 Values 为 OR 关系）：Status-文档状态,枚举值,精确匹配; CategoryId-分类ID,精确匹配; SourceType-文档来源类型,枚举值,精确匹配; EffectiveDomain-生效作用域,精确匹配; CreateTime-创建时间,Unix秒,BETWEEN 传 [起始秒,结束秒]; UpdateTime-更新时间,Unix秒,BETWEEN 传 [起始秒,结束秒]</p>
+        r"""<p>过滤条件（多个 Filter 之间为 AND 关系，同一 Filter 的多个 Values 为 OR 关系）：Status-文档状态,枚举值,精确匹配; CategoryId-分类ID,精确匹配; SourceType-文档来源类型,枚举值,精确匹配; EffectiveDomain-生效作用域,精确匹配; IsCreatedQa-是否创建过问答,布尔值,true或false; CreateTime-创建时间,Unix秒,BETWEEN 传 [起始秒,结束秒]; UpdateTime-更新时间,Unix秒,BETWEEN 传 [起始秒,结束秒]</p>
         :rtype: list of Filter
         """
         return self._FilterList
@@ -24325,6 +24388,17 @@ class DescribeDocSummaryListRequest(AbstractModel):
     def SummaryListSwitch(self, SummaryListSwitch):
         self._SummaryListSwitch = SummaryListSwitch
 
+    @property
+    def SpaceId(self):
+        r"""<p>空间ID</p>
+        :rtype: str
+        """
+        return self._SpaceId
+
+    @SpaceId.setter
+    def SpaceId(self, SpaceId):
+        self._SpaceId = SpaceId
+
 
     def _deserialize(self, params):
         self._KbId = params.get("KbId")
@@ -24342,6 +24416,7 @@ class DescribeDocSummaryListRequest(AbstractModel):
         if params.get("SummaryListSwitch") is not None:
             self._SummaryListSwitch = SummaryListSwitch()
             self._SummaryListSwitch._deserialize(params.get("SummaryListSwitch"))
+        self._SpaceId = params.get("SpaceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -24787,6 +24862,8 @@ class DescribeLabelRequest(AbstractModel):
         :type Limit: int
         :param _Query: <p>关键词搜索</p>
         :type Query: str
+        :param _SpaceId: <p>空间ID</p>
+        :type SpaceId: str
         """
         self._KbId = None
         self._LabelId = None
@@ -24794,6 +24871,7 @@ class DescribeLabelRequest(AbstractModel):
         self._LastTermId = None
         self._Limit = None
         self._Query = None
+        self._SpaceId = None
 
     @property
     def KbId(self):
@@ -24861,6 +24939,17 @@ class DescribeLabelRequest(AbstractModel):
     def Query(self, Query):
         self._Query = Query
 
+    @property
+    def SpaceId(self):
+        r"""<p>空间ID</p>
+        :rtype: str
+        """
+        return self._SpaceId
+
+    @SpaceId.setter
+    def SpaceId(self, SpaceId):
+        self._SpaceId = SpaceId
+
 
     def _deserialize(self, params):
         self._KbId = params.get("KbId")
@@ -24874,6 +24963,7 @@ class DescribeLabelRequest(AbstractModel):
         self._LastTermId = params.get("LastTermId")
         self._Limit = params.get("Limit")
         self._Query = params.get("Query")
+        self._SpaceId = params.get("SpaceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -24950,6 +25040,8 @@ class DescribeLabelSummaryListRequest(AbstractModel):
         :type Query: str
         :param _SummaryListSwitch: <p>开关配置</p>
         :type SummaryListSwitch: :class:`tencentcloud.adp.v20260520.models.SummaryListSwitch`
+        :param _SpaceId: <p>空间ID</p>
+        :type SpaceId: str
         """
         self._KbId = None
         self._FilterList = None
@@ -24957,6 +25049,7 @@ class DescribeLabelSummaryListRequest(AbstractModel):
         self._PageSize = None
         self._Query = None
         self._SummaryListSwitch = None
+        self._SpaceId = None
 
     @property
     def KbId(self):
@@ -25024,6 +25117,17 @@ class DescribeLabelSummaryListRequest(AbstractModel):
     def SummaryListSwitch(self, SummaryListSwitch):
         self._SummaryListSwitch = SummaryListSwitch
 
+    @property
+    def SpaceId(self):
+        r"""<p>空间ID</p>
+        :rtype: str
+        """
+        return self._SpaceId
+
+    @SpaceId.setter
+    def SpaceId(self, SpaceId):
+        self._SpaceId = SpaceId
+
 
     def _deserialize(self, params):
         self._KbId = params.get("KbId")
@@ -25039,6 +25143,7 @@ class DescribeLabelSummaryListRequest(AbstractModel):
         if params.get("SummaryListSwitch") is not None:
             self._SummaryListSwitch = SummaryListSwitch()
             self._SummaryListSwitch._deserialize(params.get("SummaryListSwitch"))
+        self._SpaceId = params.get("SpaceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -26998,9 +27103,12 @@ class DescribeQARequest(AbstractModel):
         :type KbId: str
         :param _QaId: <p>QA ID</p>
         :type QaId: str
+        :param _SpaceId: <p>空间ID</p>
+        :type SpaceId: str
         """
         self._KbId = None
         self._QaId = None
+        self._SpaceId = None
 
     @property
     def KbId(self):
@@ -27024,10 +27132,22 @@ class DescribeQARequest(AbstractModel):
     def QaId(self, QaId):
         self._QaId = QaId
 
+    @property
+    def SpaceId(self):
+        r"""<p>空间ID</p>
+        :rtype: str
+        """
+        return self._SpaceId
+
+    @SpaceId.setter
+    def SpaceId(self, SpaceId):
+        self._SpaceId = SpaceId
+
 
     def _deserialize(self, params):
         self._KbId = params.get("KbId")
         self._QaId = params.get("QaId")
+        self._SpaceId = params.get("SpaceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -27174,6 +27294,8 @@ class DescribeQASummaryListRequest(AbstractModel):
         :type Query: :class:`tencentcloud.adp.v20260520.models.QAQuery`
         :param _SummaryListSwitch: <p>开关配置</p>
         :type SummaryListSwitch: :class:`tencentcloud.adp.v20260520.models.SummaryListSwitch`
+        :param _SpaceId: <p>空间ID</p>
+        :type SpaceId: str
         """
         self._KbId = None
         self._FilterList = None
@@ -27181,6 +27303,7 @@ class DescribeQASummaryListRequest(AbstractModel):
         self._PageSize = None
         self._Query = None
         self._SummaryListSwitch = None
+        self._SpaceId = None
 
     @property
     def KbId(self):
@@ -27248,6 +27371,17 @@ class DescribeQASummaryListRequest(AbstractModel):
     def SummaryListSwitch(self, SummaryListSwitch):
         self._SummaryListSwitch = SummaryListSwitch
 
+    @property
+    def SpaceId(self):
+        r"""<p>空间ID</p>
+        :rtype: str
+        """
+        return self._SpaceId
+
+    @SpaceId.setter
+    def SpaceId(self, SpaceId):
+        self._SpaceId = SpaceId
+
 
     def _deserialize(self, params):
         self._KbId = params.get("KbId")
@@ -27265,6 +27399,7 @@ class DescribeQASummaryListRequest(AbstractModel):
         if params.get("SummaryListSwitch") is not None:
             self._SummaryListSwitch = SummaryListSwitch()
             self._SummaryListSwitch._deserialize(params.get("SummaryListSwitch"))
+        self._SpaceId = params.get("SpaceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -44991,6 +45126,8 @@ class ReleaseRecord(AbstractModel):
         :type UpdateTime: str
         :param _Updater: 发布人
         :type Updater: str
+        :param _CompareMode: 对比模式(创建时固化)。枚举值: 0:老版配置对比: 读 t_release_config, 调用 DescribeReleasePreviewList, 1:结构化对比: 读结构化快照, 调用 DescribeReleaseShapePreview
+        :type CompareMode: int
         """
         self._CanExport = None
         self._CanRollback = None
@@ -45004,6 +45141,7 @@ class ReleaseRecord(AbstractModel):
         self._SuccessCount = None
         self._UpdateTime = None
         self._Updater = None
+        self._CompareMode = None
 
     @property
     def CanExport(self):
@@ -45137,6 +45275,17 @@ class ReleaseRecord(AbstractModel):
     def Updater(self, Updater):
         self._Updater = Updater
 
+    @property
+    def CompareMode(self):
+        r"""对比模式(创建时固化)。枚举值: 0:老版配置对比: 读 t_release_config, 调用 DescribeReleasePreviewList, 1:结构化对比: 读结构化快照, 调用 DescribeReleaseShapePreview
+        :rtype: int
+        """
+        return self._CompareMode
+
+    @CompareMode.setter
+    def CompareMode(self, CompareMode):
+        self._CompareMode = CompareMode
+
 
     def _deserialize(self, params):
         self._CanExport = params.get("CanExport")
@@ -45151,6 +45300,7 @@ class ReleaseRecord(AbstractModel):
         self._SuccessCount = params.get("SuccessCount")
         self._UpdateTime = params.get("UpdateTime")
         self._Updater = params.get("Updater")
+        self._CompareMode = params.get("CompareMode")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

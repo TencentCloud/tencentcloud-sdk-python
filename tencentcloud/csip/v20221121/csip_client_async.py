@@ -12785,6 +12785,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyLogAnalysisCLSDeliveryDetail(
+            self,
+            request: models.ModifyLogAnalysisCLSDeliveryDetailRequest,
+            opts: Dict = None,
+    ) -> models.ModifyLogAnalysisCLSDeliveryDetailResponse:
+        """
+        保存CLS投递规则
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyLogAnalysisCLSDeliveryDetail"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyLogAnalysisCLSDeliveryDetailResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyLoginWhiteCustomEDR(
             self,
             request: models.ModifyLoginWhiteCustomEDRRequest,

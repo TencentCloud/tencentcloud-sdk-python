@@ -9177,21 +9177,33 @@ class DataPoint(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Dimensions: 实例对象维度组合
+        :param _Dimensions: <p>实例对象维度组合</p>
         :type Dimensions: list of Dimension
-        :param _Timestamps: 时间戳数组，表示那些时间点有数据，缺失的时间戳，没有数据点，可以理解为掉点了
+        :param _Timestamps: <p>时间戳数组，表示那些时间点有数据，缺失的时间戳，没有数据点，可以理解为掉点了</p>
         :type Timestamps: list of float
-        :param _Values: 监控值数组，该数组和Timestamps一一对应
+        :param _Values: <p>监控值数组，该数组和Timestamps一一对应</p>
         :type Values: list of float
-        :param _MaxValues: 监控值数组，该数组和Timestamps一一对应
+        :param _MaxValues: <p>监控值数组，该数组和Timestamps一一对应</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type MaxValues: list of float
-        :param _MinValues: 监控值数组，该数组和Timestamps一一对应
+        :param _MinValues: <p>监控值数组，该数组和Timestamps一一对应</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type MinValues: list of float
-        :param _AvgValues: 监控值数组，该数组和Timestamps一一对应
+        :param _AvgValues: <p>监控值数组，该数组和Timestamps一一对应</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type AvgValues: list of float
+        :param _P50Values: <p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type P50Values: list of float
+        :param _P90Values: <p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type P90Values: list of float
+        :param _P95Values: <p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type P95Values: list of float
+        :param _P99Values: <p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type P99Values: list of float
         """
         self._Dimensions = None
         self._Timestamps = None
@@ -9199,10 +9211,14 @@ class DataPoint(AbstractModel):
         self._MaxValues = None
         self._MinValues = None
         self._AvgValues = None
+        self._P50Values = None
+        self._P90Values = None
+        self._P95Values = None
+        self._P99Values = None
 
     @property
     def Dimensions(self):
-        r"""实例对象维度组合
+        r"""<p>实例对象维度组合</p>
         :rtype: list of Dimension
         """
         return self._Dimensions
@@ -9213,7 +9229,7 @@ class DataPoint(AbstractModel):
 
     @property
     def Timestamps(self):
-        r"""时间戳数组，表示那些时间点有数据，缺失的时间戳，没有数据点，可以理解为掉点了
+        r"""<p>时间戳数组，表示那些时间点有数据，缺失的时间戳，没有数据点，可以理解为掉点了</p>
         :rtype: list of float
         """
         return self._Timestamps
@@ -9224,7 +9240,7 @@ class DataPoint(AbstractModel):
 
     @property
     def Values(self):
-        r"""监控值数组，该数组和Timestamps一一对应
+        r"""<p>监控值数组，该数组和Timestamps一一对应</p>
         :rtype: list of float
         """
         return self._Values
@@ -9235,7 +9251,7 @@ class DataPoint(AbstractModel):
 
     @property
     def MaxValues(self):
-        r"""监控值数组，该数组和Timestamps一一对应
+        r"""<p>监控值数组，该数组和Timestamps一一对应</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of float
         """
@@ -9247,7 +9263,7 @@ class DataPoint(AbstractModel):
 
     @property
     def MinValues(self):
-        r"""监控值数组，该数组和Timestamps一一对应
+        r"""<p>监控值数组，该数组和Timestamps一一对应</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of float
         """
@@ -9259,7 +9275,7 @@ class DataPoint(AbstractModel):
 
     @property
     def AvgValues(self):
-        r"""监控值数组，该数组和Timestamps一一对应
+        r"""<p>监控值数组，该数组和Timestamps一一对应</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of float
         """
@@ -9268,6 +9284,54 @@ class DataPoint(AbstractModel):
     @AvgValues.setter
     def AvgValues(self, AvgValues):
         self._AvgValues = AvgValues
+
+    @property
+    def P50Values(self):
+        r"""<p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of float
+        """
+        return self._P50Values
+
+    @P50Values.setter
+    def P50Values(self, P50Values):
+        self._P50Values = P50Values
+
+    @property
+    def P90Values(self):
+        r"""<p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of float
+        """
+        return self._P90Values
+
+    @P90Values.setter
+    def P90Values(self, P90Values):
+        self._P90Values = P90Values
+
+    @property
+    def P95Values(self):
+        r"""<p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of float
+        """
+        return self._P95Values
+
+    @P95Values.setter
+    def P95Values(self, P95Values):
+        self._P95Values = P95Values
+
+    @property
+    def P99Values(self):
+        r"""<p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of float
+        """
+        return self._P99Values
+
+    @P99Values.setter
+    def P99Values(self, P99Values):
+        self._P99Values = P99Values
 
 
     def _deserialize(self, params):
@@ -9282,6 +9346,10 @@ class DataPoint(AbstractModel):
         self._MaxValues = params.get("MaxValues")
         self._MinValues = params.get("MinValues")
         self._AvgValues = params.get("AvgValues")
+        self._P50Values = params.get("P50Values")
+        self._P90Values = params.get("P90Values")
+        self._P95Values = params.get("P95Values")
+        self._P99Values = params.get("P99Values")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -37287,6 +37355,8 @@ class PrometheusClusterAgentBasic(AbstractModel):
         :type PrivateLinkIP: str
         :param _OpenDefaultRecord: <p>是否开启默认预聚合规则</p>
         :type OpenDefaultRecord: bool
+        :param _ScrapeInterval: <p>全局采集间隔</p>
+        :type ScrapeInterval: str
         """
         self._Region = None
         self._ClusterType = None
@@ -37300,6 +37370,7 @@ class PrometheusClusterAgentBasic(AbstractModel):
         self._CollectAll = None
         self._PrivateLinkIP = None
         self._OpenDefaultRecord = None
+        self._ScrapeInterval = None
 
     @property
     def Region(self):
@@ -37433,6 +37504,17 @@ class PrometheusClusterAgentBasic(AbstractModel):
     def OpenDefaultRecord(self, OpenDefaultRecord):
         self._OpenDefaultRecord = OpenDefaultRecord
 
+    @property
+    def ScrapeInterval(self):
+        r"""<p>全局采集间隔</p>
+        :rtype: str
+        """
+        return self._ScrapeInterval
+
+    @ScrapeInterval.setter
+    def ScrapeInterval(self, ScrapeInterval):
+        self._ScrapeInterval = ScrapeInterval
+
 
     def _deserialize(self, params):
         self._Region = params.get("Region")
@@ -37454,6 +37536,7 @@ class PrometheusClusterAgentBasic(AbstractModel):
         self._CollectAll = params.get("CollectAll")
         self._PrivateLinkIP = params.get("PrivateLinkIP")
         self._OpenDefaultRecord = params.get("OpenDefaultRecord")
+        self._ScrapeInterval = params.get("ScrapeInterval")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

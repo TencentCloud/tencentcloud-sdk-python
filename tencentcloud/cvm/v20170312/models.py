@@ -675,14 +675,14 @@ class Attribute(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _UserData: 实例的自定义数据。
+        :param _UserData: <p>实例的自定义数据。</p>
         :type UserData: str
         """
         self._UserData = None
 
     @property
     def UserData(self):
-        r"""实例的自定义数据。
+        r"""<p>实例的自定义数据。</p>
         :rtype: str
         """
         return self._UserData

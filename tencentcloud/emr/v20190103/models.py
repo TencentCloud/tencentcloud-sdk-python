@@ -9313,6 +9313,87 @@ class DeployYarnConfResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeAirflowDagSourceRequest(AbstractModel):
+    r"""DescribeAirflowDagSource请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InstanceId: <p>实例id</p>
+        :type InstanceId: str
+        """
+        self._InstanceId = None
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例id</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAirflowDagSourceResponse(AbstractModel):
+    r"""DescribeAirflowDagSource返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DagSource: <p>dag源</p>
+        :type DagSource: :class:`tencentcloud.emr.v20190103.models.AirflowDagSourceInput`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._DagSource = None
+        self._RequestId = None
+
+    @property
+    def DagSource(self):
+        r"""<p>dag源</p>
+        :rtype: :class:`tencentcloud.emr.v20190103.models.AirflowDagSourceInput`
+        """
+        return self._DagSource
+
+    @DagSource.setter
+    def DagSource(self, DagSource):
+        self._DagSource = DagSource
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("DagSource") is not None:
+            self._DagSource = AirflowDagSourceInput()
+            self._DagSource._deserialize(params.get("DagSource"))
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeAutoScaleGroupGlobalConfRequest(AbstractModel):
     r"""DescribeAutoScaleGroupGlobalConf请求参数结构体
 
@@ -28516,6 +28597,104 @@ class MetricTags(AbstractModel):
         if len(memeber_set) > 0:
             warnings.warn("%s fileds are useless." % ",".join(memeber_set))
         
+
+
+class ModifyAirflowDagSourceRequest(AbstractModel):
+    r"""ModifyAirflowDagSource请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InstanceId: <p>实例id</p>
+        :type InstanceId: str
+        :param _DagSource: <p>dag目录源</p>
+        :type DagSource: :class:`tencentcloud.emr.v20190103.models.AirflowDagSourceInput`
+        :param _Credential: <p>dag目录凭证</p>
+        :type Credential: :class:`tencentcloud.emr.v20190103.models.AirflowGitCredentialInput`
+        """
+        self._InstanceId = None
+        self._DagSource = None
+        self._Credential = None
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例id</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def DagSource(self):
+        r"""<p>dag目录源</p>
+        :rtype: :class:`tencentcloud.emr.v20190103.models.AirflowDagSourceInput`
+        """
+        return self._DagSource
+
+    @DagSource.setter
+    def DagSource(self, DagSource):
+        self._DagSource = DagSource
+
+    @property
+    def Credential(self):
+        r"""<p>dag目录凭证</p>
+        :rtype: :class:`tencentcloud.emr.v20190103.models.AirflowGitCredentialInput`
+        """
+        return self._Credential
+
+    @Credential.setter
+    def Credential(self, Credential):
+        self._Credential = Credential
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        if params.get("DagSource") is not None:
+            self._DagSource = AirflowDagSourceInput()
+            self._DagSource._deserialize(params.get("DagSource"))
+        if params.get("Credential") is not None:
+            self._Credential = AirflowGitCredentialInput()
+            self._Credential._deserialize(params.get("Credential"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyAirflowDagSourceResponse(AbstractModel):
+    r"""ModifyAirflowDagSource返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
 
 
 class ModifyAutoRenewFlagRequest(AbstractModel):

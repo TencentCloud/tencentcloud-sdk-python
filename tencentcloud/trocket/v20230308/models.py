@@ -276,6 +276,15 @@ class ConsumeGroupItem(AbstractModel):
         :type ConsumeModel: str
         :param _DeadLetterTargetTopic: <p>自定义的死信Topic名称</p>
         :type DeadLetterTargetTopic: str
+        :param _UpdateTime: <p>资源更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type UpdateTime: int
+        :param _LiteSubModel: <p>Lite 订阅模式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LiteSubModel: str
+        :param _LiteSubWildcard: <p>Lite 是否通配订阅</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LiteSubWildcard: bool
         """
         self._InstanceId = None
         self._ConsumerGroup = None
@@ -293,6 +302,9 @@ class ConsumeGroupItem(AbstractModel):
         self._RetryPolicy = None
         self._ConsumeModel = None
         self._DeadLetterTargetTopic = None
+        self._UpdateTime = None
+        self._LiteSubModel = None
+        self._LiteSubWildcard = None
 
     @property
     def InstanceId(self):
@@ -475,6 +487,42 @@ class ConsumeGroupItem(AbstractModel):
     def DeadLetterTargetTopic(self, DeadLetterTargetTopic):
         self._DeadLetterTargetTopic = DeadLetterTargetTopic
 
+    @property
+    def UpdateTime(self):
+        r"""<p>资源更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def LiteSubModel(self):
+        r"""<p>Lite 订阅模式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._LiteSubModel
+
+    @LiteSubModel.setter
+    def LiteSubModel(self, LiteSubModel):
+        self._LiteSubModel = LiteSubModel
+
+    @property
+    def LiteSubWildcard(self):
+        r"""<p>Lite 是否通配订阅</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._LiteSubWildcard
+
+    @LiteSubWildcard.setter
+    def LiteSubWildcard(self, LiteSubWildcard):
+        self._LiteSubWildcard = LiteSubWildcard
+
 
     def _deserialize(self, params):
         self._InstanceId = params.get("InstanceId")
@@ -500,6 +548,9 @@ class ConsumeGroupItem(AbstractModel):
             self._RetryPolicy._deserialize(params.get("RetryPolicy"))
         self._ConsumeModel = params.get("ConsumeModel")
         self._DeadLetterTargetTopic = params.get("DeadLetterTargetTopic")
+        self._UpdateTime = params.get("UpdateTime")
+        self._LiteSubModel = params.get("LiteSubModel")
+        self._LiteSubWildcard = params.get("LiteSubWildcard")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -517,24 +568,23 @@ class ConsumerClient(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ClientId: 客户端ID
+        :param _ClientId: <p>客户端ID</p>
         :type ClientId: str
-        :param _ClientAddr: 客户端地址
+        :param _ClientAddr: <p>客户端地址</p>
         :type ClientAddr: str
-        :param _Language: 客户端SDK语言
+        :param _Language: <p>客户端SDK语言</p>
         :type Language: str
-        :param _Version: 客户端SDK版本
+        :param _Version: <p>客户端SDK版本</p>
         :type Version: str
-        :param _ConsumerLag: 客户端消费堆积
+        :param _ConsumerLag: <p>客户端消费堆积</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ConsumerLag: int
-        :param _ChannelProtocol: 消费者客户端类型，枚举值如下：
-
-- grpc：GRPC协议
-- remoting：Remoting协议
-- http：HTTP协议
+        :param _ChannelProtocol: <p>消费者客户端类型，枚举值如下：</p><ul><li>grpc：GRPC协议</li><li>remoting：Remoting协议</li><li>http：HTTP协议</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ChannelProtocol: str
+        :param _ConsumerLabel: <p>开启灰度消费特性后，此值为消费者实例的灰度标签</p><p>参数格式：gray-label</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ConsumerLabel: str
         """
         self._ClientId = None
         self._ClientAddr = None
@@ -542,10 +592,11 @@ class ConsumerClient(AbstractModel):
         self._Version = None
         self._ConsumerLag = None
         self._ChannelProtocol = None
+        self._ConsumerLabel = None
 
     @property
     def ClientId(self):
-        r"""客户端ID
+        r"""<p>客户端ID</p>
         :rtype: str
         """
         return self._ClientId
@@ -556,7 +607,7 @@ class ConsumerClient(AbstractModel):
 
     @property
     def ClientAddr(self):
-        r"""客户端地址
+        r"""<p>客户端地址</p>
         :rtype: str
         """
         return self._ClientAddr
@@ -567,7 +618,7 @@ class ConsumerClient(AbstractModel):
 
     @property
     def Language(self):
-        r"""客户端SDK语言
+        r"""<p>客户端SDK语言</p>
         :rtype: str
         """
         return self._Language
@@ -578,7 +629,7 @@ class ConsumerClient(AbstractModel):
 
     @property
     def Version(self):
-        r"""客户端SDK版本
+        r"""<p>客户端SDK版本</p>
         :rtype: str
         """
         return self._Version
@@ -589,7 +640,7 @@ class ConsumerClient(AbstractModel):
 
     @property
     def ConsumerLag(self):
-        r"""客户端消费堆积
+        r"""<p>客户端消费堆积</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -601,11 +652,7 @@ class ConsumerClient(AbstractModel):
 
     @property
     def ChannelProtocol(self):
-        r"""消费者客户端类型，枚举值如下：
-
-- grpc：GRPC协议
-- remoting：Remoting协议
-- http：HTTP协议
+        r"""<p>消费者客户端类型，枚举值如下：</p><ul><li>grpc：GRPC协议</li><li>remoting：Remoting协议</li><li>http：HTTP协议</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -615,6 +662,18 @@ class ConsumerClient(AbstractModel):
     def ChannelProtocol(self, ChannelProtocol):
         self._ChannelProtocol = ChannelProtocol
 
+    @property
+    def ConsumerLabel(self):
+        r"""<p>开启灰度消费特性后，此值为消费者实例的灰度标签</p><p>参数格式：gray-label</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ConsumerLabel
+
+    @ConsumerLabel.setter
+    def ConsumerLabel(self, ConsumerLabel):
+        self._ConsumerLabel = ConsumerLabel
+
 
     def _deserialize(self, params):
         self._ClientId = params.get("ClientId")
@@ -623,6 +682,7 @@ class ConsumerClient(AbstractModel):
         self._Version = params.get("Version")
         self._ConsumerLag = params.get("ConsumerLag")
         self._ChannelProtocol = params.get("ChannelProtocol")
+        self._ConsumerLabel = params.get("ConsumerLabel")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -1250,6 +1310,10 @@ class CreateConsumerGroupRequest(AbstractModel):
         :type LiteTopic: str
         :param _DeadLetterTargetTopic: <p>自定义死信 Topic</p><p>非必选，死信消息默认投递到系统死信 Topic</p>
         :type DeadLetterTargetTopic: str
+        :param _LiteSubWildcard: <p>是否开启通配符订阅</p><p>默认值：false</p>
+        :type LiteSubWildcard: bool
+        :param _LiteSubModel: <p>轻量消息的订阅模式</p><p>枚举值：</p><ul><li>Shared： 共享模式</li><li>Exclusive： 排他模式</li></ul><p>默认值：Shared</p>
+        :type LiteSubModel: str
         """
         self._InstanceId = None
         self._MaxRetryTimes = None
@@ -1261,6 +1325,8 @@ class CreateConsumerGroupRequest(AbstractModel):
         self._RetryPolicy = None
         self._LiteTopic = None
         self._DeadLetterTargetTopic = None
+        self._LiteSubWildcard = None
+        self._LiteSubModel = None
 
     @property
     def InstanceId(self):
@@ -1372,6 +1438,28 @@ class CreateConsumerGroupRequest(AbstractModel):
     def DeadLetterTargetTopic(self, DeadLetterTargetTopic):
         self._DeadLetterTargetTopic = DeadLetterTargetTopic
 
+    @property
+    def LiteSubWildcard(self):
+        r"""<p>是否开启通配符订阅</p><p>默认值：false</p>
+        :rtype: bool
+        """
+        return self._LiteSubWildcard
+
+    @LiteSubWildcard.setter
+    def LiteSubWildcard(self, LiteSubWildcard):
+        self._LiteSubWildcard = LiteSubWildcard
+
+    @property
+    def LiteSubModel(self):
+        r"""<p>轻量消息的订阅模式</p><p>枚举值：</p><ul><li>Shared： 共享模式</li><li>Exclusive： 排他模式</li></ul><p>默认值：Shared</p>
+        :rtype: str
+        """
+        return self._LiteSubModel
+
+    @LiteSubModel.setter
+    def LiteSubModel(self, LiteSubModel):
+        self._LiteSubModel = LiteSubModel
+
 
     def _deserialize(self, params):
         self._InstanceId = params.get("InstanceId")
@@ -1391,6 +1479,8 @@ class CreateConsumerGroupRequest(AbstractModel):
             self._RetryPolicy._deserialize(params.get("RetryPolicy"))
         self._LiteTopic = params.get("LiteTopic")
         self._DeadLetterTargetTopic = params.get("DeadLetterTargetTopic")
+        self._LiteSubWildcard = params.get("LiteSubWildcard")
+        self._LiteSubModel = params.get("LiteSubModel")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -4228,9 +4318,20 @@ class DescribeConsumerGroupResponse(AbstractModel):
         :param _ConsumeModel: <p>消费模式</p><p>枚举值：</p><ul><li>CLUSTERING： 集群/广播消费</li><li>LITE： LiteTopic消费</li></ul><p>默认值：CLUSTERING</p>
         :type ConsumeModel: str
         :param _LiteTopic: <p>订阅的轻量主题（仅适用于轻量消费模式）</p>
+注意：此字段可能返回 null，表示取不到有效值。
         :type LiteTopic: str
         :param _DeadLetterTargetTopic: <p>自定义死信Topic</p>
+注意：此字段可能返回 null，表示取不到有效值。
         :type DeadLetterTargetTopic: str
+        :param _UpdateTime: <p>资源更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type UpdateTime: int
+        :param _LiteSubWildcard: <p>是否开启通配符订阅</p><p>默认值：false</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LiteSubWildcard: bool
+        :param _LiteSubModel: <p>轻量消息的订阅模式</p><p>枚举值：</p><ul><li>Shared： 共享模式</li><li>Exclusive： 排他模式</li></ul><p>默认值：Shared</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LiteSubModel: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -4248,6 +4349,9 @@ class DescribeConsumerGroupResponse(AbstractModel):
         self._ConsumeModel = None
         self._LiteTopic = None
         self._DeadLetterTargetTopic = None
+        self._UpdateTime = None
+        self._LiteSubWildcard = None
+        self._LiteSubModel = None
         self._RequestId = None
 
     @property
@@ -4385,6 +4489,7 @@ class DescribeConsumerGroupResponse(AbstractModel):
     @property
     def LiteTopic(self):
         r"""<p>订阅的轻量主题（仅适用于轻量消费模式）</p>
+注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
         return self._LiteTopic
@@ -4396,6 +4501,7 @@ class DescribeConsumerGroupResponse(AbstractModel):
     @property
     def DeadLetterTargetTopic(self):
         r"""<p>自定义死信Topic</p>
+注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
         return self._DeadLetterTargetTopic
@@ -4403,6 +4509,42 @@ class DescribeConsumerGroupResponse(AbstractModel):
     @DeadLetterTargetTopic.setter
     def DeadLetterTargetTopic(self, DeadLetterTargetTopic):
         self._DeadLetterTargetTopic = DeadLetterTargetTopic
+
+    @property
+    def UpdateTime(self):
+        r"""<p>资源更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def LiteSubWildcard(self):
+        r"""<p>是否开启通配符订阅</p><p>默认值：false</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._LiteSubWildcard
+
+    @LiteSubWildcard.setter
+    def LiteSubWildcard(self, LiteSubWildcard):
+        self._LiteSubWildcard = LiteSubWildcard
+
+    @property
+    def LiteSubModel(self):
+        r"""<p>轻量消息的订阅模式</p><p>枚举值：</p><ul><li>Shared： 共享模式</li><li>Exclusive： 排他模式</li></ul><p>默认值：Shared</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._LiteSubModel
+
+    @LiteSubModel.setter
+    def LiteSubModel(self, LiteSubModel):
+        self._LiteSubModel = LiteSubModel
 
     @property
     def RequestId(self):
@@ -4433,6 +4575,9 @@ class DescribeConsumerGroupResponse(AbstractModel):
         self._ConsumeModel = params.get("ConsumeModel")
         self._LiteTopic = params.get("LiteTopic")
         self._DeadLetterTargetTopic = params.get("DeadLetterTargetTopic")
+        self._UpdateTime = params.get("UpdateTime")
+        self._LiteSubWildcard = params.get("LiteSubWildcard")
+        self._LiteSubModel = params.get("LiteSubModel")
         self._RequestId = params.get("RequestId")
 
 
@@ -6912,6 +7057,12 @@ class DescribeMessageResponse(AbstractModel):
         :param _DelayMessageStatus: <p>5.x 时间轮定时消息状态，仅在查询定时消息（命中 RMQ_SYS_WHEEL_TIMER）时返回。枚举值：PENDING（未到期）、DELIVERED（已到期投递）、RECALLED（已撤回）、NOT_FOUND（消息不存在）、UNSUPPORTED（该消息类型不支持状态查询，如 4.x DelayLevel 延迟消息）。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type DelayMessageStatus: str
+        :param _DuplicateMessagesCount: <p>同 UniqKey/MsgId 命中的消息总条数，为 0 时表示没有重复消息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DuplicateMessagesCount: int
+        :param _DuplicateMessages: <p>同 UniqKey/MsgId 命中的其它消息列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DuplicateMessages: list of DuplicateMessageItem
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -6925,6 +7076,8 @@ class DescribeMessageResponse(AbstractModel):
         self._LiteTopic = None
         self._MessageTracksCount = None
         self._DelayMessageStatus = None
+        self._DuplicateMessagesCount = None
+        self._DuplicateMessages = None
         self._RequestId = None
 
     @property
@@ -7042,6 +7195,30 @@ class DescribeMessageResponse(AbstractModel):
         self._DelayMessageStatus = DelayMessageStatus
 
     @property
+    def DuplicateMessagesCount(self):
+        r"""<p>同 UniqKey/MsgId 命中的消息总条数，为 0 时表示没有重复消息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._DuplicateMessagesCount
+
+    @DuplicateMessagesCount.setter
+    def DuplicateMessagesCount(self, DuplicateMessagesCount):
+        self._DuplicateMessagesCount = DuplicateMessagesCount
+
+    @property
+    def DuplicateMessages(self):
+        r"""<p>同 UniqKey/MsgId 命中的其它消息列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of DuplicateMessageItem
+        """
+        return self._DuplicateMessages
+
+    @DuplicateMessages.setter
+    def DuplicateMessages(self, DuplicateMessages):
+        self._DuplicateMessages = DuplicateMessages
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -7069,6 +7246,13 @@ class DescribeMessageResponse(AbstractModel):
         self._LiteTopic = params.get("LiteTopic")
         self._MessageTracksCount = params.get("MessageTracksCount")
         self._DelayMessageStatus = params.get("DelayMessageStatus")
+        self._DuplicateMessagesCount = params.get("DuplicateMessagesCount")
+        if params.get("DuplicateMessages") is not None:
+            self._DuplicateMessages = []
+            for item in params.get("DuplicateMessages"):
+                obj = DuplicateMessageItem()
+                obj._deserialize(item)
+                self._DuplicateMessages.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -9025,6 +9209,9 @@ class DescribeTopicResponse(AbstractModel):
         :type AutoExpireDelete: bool
         :param _AutoExpireTime: <p>自动过期时间</p><p>单位：分钟</p><p>仅适用于轻量主题</p>
         :type AutoExpireTime: int
+        :param _UpdateTime: <p>主题的更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type UpdateTime: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -9040,6 +9227,7 @@ class DescribeTopicResponse(AbstractModel):
         self._MsgTTL = None
         self._AutoExpireDelete = None
         self._AutoExpireTime = None
+        self._UpdateTime = None
         self._RequestId = None
 
     @property
@@ -9175,6 +9363,18 @@ class DescribeTopicResponse(AbstractModel):
         self._AutoExpireTime = AutoExpireTime
 
     @property
+    def UpdateTime(self):
+        r"""<p>主题的更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -9204,6 +9404,7 @@ class DescribeTopicResponse(AbstractModel):
         self._MsgTTL = params.get("MsgTTL")
         self._AutoExpireDelete = params.get("AutoExpireDelete")
         self._AutoExpireTime = params.get("AutoExpireTime")
+        self._UpdateTime = params.get("UpdateTime")
         self._RequestId = params.get("RequestId")
 
 
@@ -9650,6 +9851,112 @@ SourceTopicHasUnconsumedMessages 源集群主题存在未消费消息。
         self._Reason = params.get("Reason")
         self._ReasonList = params.get("ReasonList")
         self._RequestId = params.get("RequestId")
+
+
+class DuplicateMessageItem(AbstractModel):
+    r"""同 UniqKey/MsgId 命中的其它消息项
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Body: 消息体
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Body: str
+        :param _Properties: 详情参数
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Properties: str
+        :param _ProduceTime: 生产时间
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProduceTime: str
+        :param _MessageId: 消息ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MessageId: str
+        :param _ProducerAddr: 生产者地址
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProducerAddr: str
+        """
+        self._Body = None
+        self._Properties = None
+        self._ProduceTime = None
+        self._MessageId = None
+        self._ProducerAddr = None
+
+    @property
+    def Body(self):
+        r"""消息体
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Body
+
+    @Body.setter
+    def Body(self, Body):
+        self._Body = Body
+
+    @property
+    def Properties(self):
+        r"""详情参数
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Properties
+
+    @Properties.setter
+    def Properties(self, Properties):
+        self._Properties = Properties
+
+    @property
+    def ProduceTime(self):
+        r"""生产时间
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ProduceTime
+
+    @ProduceTime.setter
+    def ProduceTime(self, ProduceTime):
+        self._ProduceTime = ProduceTime
+
+    @property
+    def MessageId(self):
+        r"""消息ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._MessageId
+
+    @MessageId.setter
+    def MessageId(self, MessageId):
+        self._MessageId = MessageId
+
+    @property
+    def ProducerAddr(self):
+        r"""生产者地址
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ProducerAddr
+
+    @ProducerAddr.setter
+    def ProducerAddr(self, ProducerAddr):
+        self._ProducerAddr = ProducerAddr
+
+
+    def _deserialize(self, params):
+        self._Body = params.get("Body")
+        self._Properties = params.get("Properties")
+        self._ProduceTime = params.get("ProduceTime")
+        self._MessageId = params.get("MessageId")
+        self._ProducerAddr = params.get("ProducerAddr")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
 
 
 class Endpoint(AbstractModel):
@@ -11205,27 +11512,30 @@ class MessageItem(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _MsgId: 消息ID
+        :param _MsgId: <p>消息ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type MsgId: str
-        :param _Tags: 消息tag
+        :param _Tags: <p>消息tag</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Tags: str
-        :param _Keys: 消息key
+        :param _Keys: <p>消息key</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Keys: str
-        :param _ProducerAddr: 客户端地址	
+        :param _ProducerAddr: <p>客户端地址</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ProducerAddr: str
-        :param _ProduceTime: 消息发送时间	
+        :param _ProduceTime: <p>消息发送时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ProduceTime: str
-        :param _DeadLetterResendTimes: 死信重发次数	
+        :param _DeadLetterResendTimes: <p>死信重发次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type DeadLetterResendTimes: int
-        :param _DeadLetterResendSuccessTimes: 死信重发成功次数
+        :param _DeadLetterResendSuccessTimes: <p>死信重发成功次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type DeadLetterResendSuccessTimes: int
+        :param _EnterDeadLetterTime: <p>消息进入死信队列的时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EnterDeadLetterTime: str
         """
         self._MsgId = None
         self._Tags = None
@@ -11234,10 +11544,11 @@ class MessageItem(AbstractModel):
         self._ProduceTime = None
         self._DeadLetterResendTimes = None
         self._DeadLetterResendSuccessTimes = None
+        self._EnterDeadLetterTime = None
 
     @property
     def MsgId(self):
-        r"""消息ID
+        r"""<p>消息ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -11249,7 +11560,7 @@ class MessageItem(AbstractModel):
 
     @property
     def Tags(self):
-        r"""消息tag
+        r"""<p>消息tag</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -11261,7 +11572,7 @@ class MessageItem(AbstractModel):
 
     @property
     def Keys(self):
-        r"""消息key
+        r"""<p>消息key</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -11273,7 +11584,7 @@ class MessageItem(AbstractModel):
 
     @property
     def ProducerAddr(self):
-        r"""客户端地址	
+        r"""<p>客户端地址</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -11285,7 +11596,7 @@ class MessageItem(AbstractModel):
 
     @property
     def ProduceTime(self):
-        r"""消息发送时间	
+        r"""<p>消息发送时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -11297,7 +11608,7 @@ class MessageItem(AbstractModel):
 
     @property
     def DeadLetterResendTimes(self):
-        r"""死信重发次数	
+        r"""<p>死信重发次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -11309,7 +11620,7 @@ class MessageItem(AbstractModel):
 
     @property
     def DeadLetterResendSuccessTimes(self):
-        r"""死信重发成功次数
+        r"""<p>死信重发成功次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -11318,6 +11629,18 @@ class MessageItem(AbstractModel):
     @DeadLetterResendSuccessTimes.setter
     def DeadLetterResendSuccessTimes(self, DeadLetterResendSuccessTimes):
         self._DeadLetterResendSuccessTimes = DeadLetterResendSuccessTimes
+
+    @property
+    def EnterDeadLetterTime(self):
+        r"""<p>消息进入死信队列的时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._EnterDeadLetterTime
+
+    @EnterDeadLetterTime.setter
+    def EnterDeadLetterTime(self, EnterDeadLetterTime):
+        self._EnterDeadLetterTime = EnterDeadLetterTime
 
 
     def _deserialize(self, params):
@@ -11328,6 +11651,7 @@ class MessageItem(AbstractModel):
         self._ProduceTime = params.get("ProduceTime")
         self._DeadLetterResendTimes = params.get("DeadLetterResendTimes")
         self._DeadLetterResendSuccessTimes = params.get("DeadLetterResendSuccessTimes")
+        self._EnterDeadLetterTime = params.get("EnterDeadLetterTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -13253,7 +13577,7 @@ class PutConsumerRouteConfigRequest(AbstractModel):
         :type InstanceId: str
         :param _Group: <p>消费组</p>
         :type Group: str
-        :param _Rules: <p>路由规则</p>
+        :param _Rules: <p>路由规则</p><p>覆盖式写入</p>
         :type Rules: list of RouteRule
         """
         self._Topic = None
@@ -13296,7 +13620,7 @@ class PutConsumerRouteConfigRequest(AbstractModel):
 
     @property
     def Rules(self):
-        r"""<p>路由规则</p>
+        r"""<p>路由规则</p><p>覆盖式写入</p>
         :rtype: list of RouteRule
         """
         return self._Rules
@@ -13864,6 +14188,61 @@ class ResetConsumerGroupOffsetResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class ResourcePermVo(AbstractModel):
+    r"""Topic&Group粒度鉴权下，权限明细
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _PermRead: <p>是否有消息的读权限</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PermRead: bool
+        :param _PermWrite: <p>是否有消息的写权限</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PermWrite: bool
+        """
+        self._PermRead = None
+        self._PermWrite = None
+
+    @property
+    def PermRead(self):
+        r"""<p>是否有消息的读权限</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._PermRead
+
+    @PermRead.setter
+    def PermRead(self, PermRead):
+        self._PermRead = PermRead
+
+    @property
+    def PermWrite(self):
+        r"""<p>是否有消息的写权限</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._PermWrite
+
+    @PermWrite.setter
+    def PermWrite(self, PermWrite):
+        self._PermWrite = PermWrite
+
+
+    def _deserialize(self, params):
+        self._PermRead = params.get("PermRead")
+        self._PermWrite = params.get("PermWrite")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class RetryPolicy(AbstractModel):
     r"""重试策略
 
@@ -13928,27 +14307,33 @@ class RoleItem(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _RoleName: 角色名称
+        :param _RoleName: <p>角色名称</p>
         :type RoleName: str
-        :param _PermRead: 是否开启消费
+        :param _PermRead: <p>是否开启消费</p>
         :type PermRead: bool
-        :param _PermWrite: 是否开启生产
+        :param _PermWrite: <p>是否开启生产</p>
         :type PermWrite: bool
-        :param _AccessKey: Access Key
+        :param _AccessKey: <p>Access Key</p>
         :type AccessKey: str
-        :param _SecretKey: Secret Key
+        :param _SecretKey: <p>Secret Key</p>
         :type SecretKey: str
-        :param _Remark: 备注信息
+        :param _Remark: <p>备注信息</p>
         :type Remark: str
-        :param _CreatedTime: 角色的创建时间，**Unix时间戳（毫秒）**
+        :param _CreatedTime: <p>角色的创建时间，<strong>Unix时间戳（毫秒）</strong></p>
         :type CreatedTime: int
-        :param _ModifiedTime: 角色的更新时间，**Unix时间戳（毫秒）**
+        :param _ModifiedTime: <p>角色的更新时间，<strong>Unix时间戳（毫秒）</strong></p>
         :type ModifiedTime: int
-        :param _PermType: 权限类型，默认按集群授权（Cluster：集群级别；TopicAndGroup：主题&消费组级别）
+        :param _PermType: <p>权限类型，默认按集群授权（Cluster：集群级别；TopicAndGroup：主题&amp;消费组级别）</p>
         :type PermType: str
-        :param _DetailedRolePerms: Topic和Group维度权限配置
+        :param _DetailedRolePerms: <p>Topic和Group维度权限配置</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type DetailedRolePerms: list of DetailedRolePerm
+        :param _TopicPerm: <p>此角色对相关Topic的权限明细</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TopicPerm: :class:`tencentcloud.trocket.v20230308.models.ResourcePermVo`
+        :param _GroupPerm: <p>此角色对相关ConsumeGroup的权限明细</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type GroupPerm: :class:`tencentcloud.trocket.v20230308.models.ResourcePermVo`
         """
         self._RoleName = None
         self._PermRead = None
@@ -13960,10 +14345,12 @@ class RoleItem(AbstractModel):
         self._ModifiedTime = None
         self._PermType = None
         self._DetailedRolePerms = None
+        self._TopicPerm = None
+        self._GroupPerm = None
 
     @property
     def RoleName(self):
-        r"""角色名称
+        r"""<p>角色名称</p>
         :rtype: str
         """
         return self._RoleName
@@ -13974,7 +14361,7 @@ class RoleItem(AbstractModel):
 
     @property
     def PermRead(self):
-        r"""是否开启消费
+        r"""<p>是否开启消费</p>
         :rtype: bool
         """
         return self._PermRead
@@ -13985,7 +14372,7 @@ class RoleItem(AbstractModel):
 
     @property
     def PermWrite(self):
-        r"""是否开启生产
+        r"""<p>是否开启生产</p>
         :rtype: bool
         """
         return self._PermWrite
@@ -13996,7 +14383,7 @@ class RoleItem(AbstractModel):
 
     @property
     def AccessKey(self):
-        r"""Access Key
+        r"""<p>Access Key</p>
         :rtype: str
         """
         return self._AccessKey
@@ -14007,7 +14394,7 @@ class RoleItem(AbstractModel):
 
     @property
     def SecretKey(self):
-        r"""Secret Key
+        r"""<p>Secret Key</p>
         :rtype: str
         """
         return self._SecretKey
@@ -14018,7 +14405,7 @@ class RoleItem(AbstractModel):
 
     @property
     def Remark(self):
-        r"""备注信息
+        r"""<p>备注信息</p>
         :rtype: str
         """
         return self._Remark
@@ -14029,7 +14416,7 @@ class RoleItem(AbstractModel):
 
     @property
     def CreatedTime(self):
-        r"""角色的创建时间，**Unix时间戳（毫秒）**
+        r"""<p>角色的创建时间，<strong>Unix时间戳（毫秒）</strong></p>
         :rtype: int
         """
         return self._CreatedTime
@@ -14040,7 +14427,7 @@ class RoleItem(AbstractModel):
 
     @property
     def ModifiedTime(self):
-        r"""角色的更新时间，**Unix时间戳（毫秒）**
+        r"""<p>角色的更新时间，<strong>Unix时间戳（毫秒）</strong></p>
         :rtype: int
         """
         return self._ModifiedTime
@@ -14051,7 +14438,7 @@ class RoleItem(AbstractModel):
 
     @property
     def PermType(self):
-        r"""权限类型，默认按集群授权（Cluster：集群级别；TopicAndGroup：主题&消费组级别）
+        r"""<p>权限类型，默认按集群授权（Cluster：集群级别；TopicAndGroup：主题&amp;消费组级别）</p>
         :rtype: str
         """
         return self._PermType
@@ -14062,7 +14449,7 @@ class RoleItem(AbstractModel):
 
     @property
     def DetailedRolePerms(self):
-        r"""Topic和Group维度权限配置
+        r"""<p>Topic和Group维度权限配置</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of DetailedRolePerm
         """
@@ -14071,6 +14458,30 @@ class RoleItem(AbstractModel):
     @DetailedRolePerms.setter
     def DetailedRolePerms(self, DetailedRolePerms):
         self._DetailedRolePerms = DetailedRolePerms
+
+    @property
+    def TopicPerm(self):
+        r"""<p>此角色对相关Topic的权限明细</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.trocket.v20230308.models.ResourcePermVo`
+        """
+        return self._TopicPerm
+
+    @TopicPerm.setter
+    def TopicPerm(self, TopicPerm):
+        self._TopicPerm = TopicPerm
+
+    @property
+    def GroupPerm(self):
+        r"""<p>此角色对相关ConsumeGroup的权限明细</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.trocket.v20230308.models.ResourcePermVo`
+        """
+        return self._GroupPerm
+
+    @GroupPerm.setter
+    def GroupPerm(self, GroupPerm):
+        self._GroupPerm = GroupPerm
 
 
     def _deserialize(self, params):
@@ -14089,6 +14500,12 @@ class RoleItem(AbstractModel):
                 obj = DetailedRolePerm()
                 obj._deserialize(item)
                 self._DetailedRolePerms.append(obj)
+        if params.get("TopicPerm") is not None:
+            self._TopicPerm = ResourcePermVo()
+            self._TopicPerm._deserialize(params.get("TopicPerm"))
+        if params.get("GroupPerm") is not None:
+            self._GroupPerm = ResourcePermVo()
+            self._GroupPerm._deserialize(params.get("GroupPerm"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -15663,6 +16080,12 @@ class TopicItem(AbstractModel):
         :param _AutoExpireTime: <p>LITE 类型 Topic 专用：自动过期时间</p><p>单位：分钟</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type AutoExpireTime: int
+        :param _CreateTime: <p>主题创建时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CreateTime: int
+        :param _UpdateTime: <p>主题更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type UpdateTime: int
         """
         self._InstanceId = None
         self._Topic = None
@@ -15677,6 +16100,8 @@ class TopicItem(AbstractModel):
         self._TagList = None
         self._AutoExpireDelete = None
         self._AutoExpireTime = None
+        self._CreateTime = None
+        self._UpdateTime = None
 
     @property
     def InstanceId(self):
@@ -15827,6 +16252,30 @@ class TopicItem(AbstractModel):
     def AutoExpireTime(self, AutoExpireTime):
         self._AutoExpireTime = AutoExpireTime
 
+    @property
+    def CreateTime(self):
+        r"""<p>主题创建时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def UpdateTime(self):
+        r"""<p>主题更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
 
     def _deserialize(self, params):
         self._InstanceId = params.get("InstanceId")
@@ -15847,6 +16296,8 @@ class TopicItem(AbstractModel):
                 self._TagList.append(obj)
         self._AutoExpireDelete = params.get("AutoExpireDelete")
         self._AutoExpireTime = params.get("AutoExpireTime")
+        self._CreateTime = params.get("CreateTime")
+        self._UpdateTime = params.get("UpdateTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

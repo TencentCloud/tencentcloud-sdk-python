@@ -8214,6 +8214,8 @@ class CreateModelRouterRequest(AbstractModel):
         :type ImageConfig: :class:`tencentcloud.clb.v20180317.models.ImageConfig`
         :param _RealtimeConfig: <p>可选的 Realtime 路由配置，提供此参数时预置 realtime 能力的路由策略。</p><p>支持 SimpleShuffle、LeastBusy、CostBasedRouting；省略配置子字段时默认 RoutingStrategy=SimpleShuffle、NumRetries=2。配置及子字段不接受 null。</p>
         :type RealtimeConfig: :class:`tencentcloud.clb.v20180317.models.RealtimeConfig`
+        :param _InferenceTimeoutSeconds: <p>推理总时限，单位秒，取值 1～900，不传默认 300</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+        :type InferenceTimeoutSeconds: int
         """
         self._ModelRouterType = None
         self._BudgetId = None
@@ -8238,6 +8240,7 @@ class CreateModelRouterRequest(AbstractModel):
         self._DecisionsConfig = None
         self._ImageConfig = None
         self._RealtimeConfig = None
+        self._InferenceTimeoutSeconds = None
 
     @property
     def ModelRouterType(self):
@@ -8492,6 +8495,17 @@ class CreateModelRouterRequest(AbstractModel):
     def RealtimeConfig(self, RealtimeConfig):
         self._RealtimeConfig = RealtimeConfig
 
+    @property
+    def InferenceTimeoutSeconds(self):
+        r"""<p>推理总时限，单位秒，取值 1～900，不传默认 300</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+        :rtype: int
+        """
+        return self._InferenceTimeoutSeconds
+
+    @InferenceTimeoutSeconds.setter
+    def InferenceTimeoutSeconds(self, InferenceTimeoutSeconds):
+        self._InferenceTimeoutSeconds = InferenceTimeoutSeconds
+
 
     def _deserialize(self, params):
         self._ModelRouterType = params.get("ModelRouterType")
@@ -8542,6 +8556,7 @@ class CreateModelRouterRequest(AbstractModel):
         if params.get("RealtimeConfig") is not None:
             self._RealtimeConfig = RealtimeConfig()
             self._RealtimeConfig._deserialize(params.get("RealtimeConfig"))
+        self._InferenceTimeoutSeconds = params.get("InferenceTimeoutSeconds")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -9318,6 +9333,10 @@ class CreateUserGroupRequest(AbstractModel):
         :type Models: list of str
         :param _Tags: <p>标签列表，最多50个。</p>
         :type Tags: list of TagInfo
+        :param _RotationConfig: <p>Key轮转设置</p>
+        :type RotationConfig: :class:`tencentcloud.clb.v20180317.models.RotationConfig`
+        :param _QoSPriority: <p>用户组的业务优先级，用于QoS功能。</p><p>取值范围：[0, 2]</p><p>优先级数值越小，优先级越高。例如0即对应P0优先级。支持3档优先级配置。未配置时，将继承实例配置的默认业务优先级。</p>
+        :type QoSPriority: int
         """
         self._ModelRouterId = None
         self._UserGroupName = None
@@ -9328,6 +9347,8 @@ class CreateUserGroupRequest(AbstractModel):
         self._KeyIds = None
         self._Models = None
         self._Tags = None
+        self._RotationConfig = None
+        self._QoSPriority = None
 
     @property
     def ModelRouterId(self):
@@ -9428,6 +9449,28 @@ class CreateUserGroupRequest(AbstractModel):
     def Tags(self, Tags):
         self._Tags = Tags
 
+    @property
+    def RotationConfig(self):
+        r"""<p>Key轮转设置</p>
+        :rtype: :class:`tencentcloud.clb.v20180317.models.RotationConfig`
+        """
+        return self._RotationConfig
+
+    @RotationConfig.setter
+    def RotationConfig(self, RotationConfig):
+        self._RotationConfig = RotationConfig
+
+    @property
+    def QoSPriority(self):
+        r"""<p>用户组的业务优先级，用于QoS功能。</p><p>取值范围：[0, 2]</p><p>优先级数值越小，优先级越高。例如0即对应P0优先级。支持3档优先级配置。未配置时，将继承实例配置的默认业务优先级。</p>
+        :rtype: int
+        """
+        return self._QoSPriority
+
+    @QoSPriority.setter
+    def QoSPriority(self, QoSPriority):
+        self._QoSPriority = QoSPriority
+
 
     def _deserialize(self, params):
         self._ModelRouterId = params.get("ModelRouterId")
@@ -9444,6 +9487,10 @@ class CreateUserGroupRequest(AbstractModel):
                 obj = TagInfo()
                 obj._deserialize(item)
                 self._Tags.append(obj)
+        if params.get("RotationConfig") is not None:
+            self._RotationConfig = RotationConfig()
+            self._RotationConfig._deserialize(params.get("RotationConfig"))
+        self._QoSPriority = params.get("QoSPriority")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -31303,6 +31350,8 @@ class ModifyModelRouterAttributesRequest(AbstractModel):
         :type RealtimeConfig: :class:`tencentcloud.clb.v20180317.models.RealtimeConfig`
         :param _QoSConfig: <p>QoS配置</p>
         :type QoSConfig: :class:`tencentcloud.clb.v20180317.models.QoSConfig`
+        :param _InferenceTimeoutSeconds: <p>修改推理总时限（秒），取值 30～900，不传表示不修改。修改是异步任务，任务成功后才生效。</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+        :type InferenceTimeoutSeconds: int
         """
         self._ModelRouterId = None
         self._CertId = None
@@ -31321,6 +31370,7 @@ class ModifyModelRouterAttributesRequest(AbstractModel):
         self._Port = None
         self._RealtimeConfig = None
         self._QoSConfig = None
+        self._InferenceTimeoutSeconds = None
 
     @property
     def ModelRouterId(self):
@@ -31509,6 +31559,17 @@ class ModifyModelRouterAttributesRequest(AbstractModel):
     def QoSConfig(self, QoSConfig):
         self._QoSConfig = QoSConfig
 
+    @property
+    def InferenceTimeoutSeconds(self):
+        r"""<p>修改推理总时限（秒），取值 30～900，不传表示不修改。修改是异步任务，任务成功后才生效。</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+        :rtype: int
+        """
+        return self._InferenceTimeoutSeconds
+
+    @InferenceTimeoutSeconds.setter
+    def InferenceTimeoutSeconds(self, InferenceTimeoutSeconds):
+        self._InferenceTimeoutSeconds = InferenceTimeoutSeconds
+
 
     def _deserialize(self, params):
         self._ModelRouterId = params.get("ModelRouterId")
@@ -31548,6 +31609,7 @@ class ModifyModelRouterAttributesRequest(AbstractModel):
         if params.get("QoSConfig") is not None:
             self._QoSConfig = QoSConfig()
             self._QoSConfig._deserialize(params.get("QoSConfig"))
+        self._InferenceTimeoutSeconds = params.get("InferenceTimeoutSeconds")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -32818,6 +32880,10 @@ class ModifyUserGroupAttributesRequest(AbstractModel):
         :type Models: list of str
         :param _UserGroupName: <p>用户组名称。不传则不修改；传入时长度不超过255个字符、同实例下唯一。</p>
         :type UserGroupName: str
+        :param _RotationConfig: <p>Key轮转设置</p>
+        :type RotationConfig: :class:`tencentcloud.clb.v20180317.models.RotationConfig`
+        :param _QoSPriority: <p>用户组的业务优先级，用于QoS功能。</p><p>取值范围：[0, 2]</p><p>优先级数值越小，优先级越高。例如0即对应P0优先级。支持3档优先级配置。未配置时，将继承实例配置的默认业务优先级。</p>
+        :type QoSPriority: int
         """
         self._ModelRouterId = None
         self._UserGroupId = None
@@ -32825,6 +32891,8 @@ class ModifyUserGroupAttributesRequest(AbstractModel):
         self._IntentRouters = None
         self._Models = None
         self._UserGroupName = None
+        self._RotationConfig = None
+        self._QoSPriority = None
 
     @property
     def ModelRouterId(self):
@@ -32892,6 +32960,28 @@ class ModifyUserGroupAttributesRequest(AbstractModel):
     def UserGroupName(self, UserGroupName):
         self._UserGroupName = UserGroupName
 
+    @property
+    def RotationConfig(self):
+        r"""<p>Key轮转设置</p>
+        :rtype: :class:`tencentcloud.clb.v20180317.models.RotationConfig`
+        """
+        return self._RotationConfig
+
+    @RotationConfig.setter
+    def RotationConfig(self, RotationConfig):
+        self._RotationConfig = RotationConfig
+
+    @property
+    def QoSPriority(self):
+        r"""<p>用户组的业务优先级，用于QoS功能。</p><p>取值范围：[0, 2]</p><p>优先级数值越小，优先级越高。例如0即对应P0优先级。支持3档优先级配置。未配置时，将继承实例配置的默认业务优先级。</p>
+        :rtype: int
+        """
+        return self._QoSPriority
+
+    @QoSPriority.setter
+    def QoSPriority(self, QoSPriority):
+        self._QoSPriority = QoSPriority
+
 
     def _deserialize(self, params):
         self._ModelRouterId = params.get("ModelRouterId")
@@ -32900,6 +32990,10 @@ class ModifyUserGroupAttributesRequest(AbstractModel):
         self._IntentRouters = params.get("IntentRouters")
         self._Models = params.get("Models")
         self._UserGroupName = params.get("UserGroupName")
+        if params.get("RotationConfig") is not None:
+            self._RotationConfig = RotationConfig()
+            self._RotationConfig._deserialize(params.get("RotationConfig"))
+        self._QoSPriority = params.get("QoSPriority")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -35456,6 +35550,147 @@ class RewriteTarget(AbstractModel):
         self._RewriteCode = params.get("RewriteCode")
         self._TakeUrl = params.get("TakeUrl")
         self._RewriteType = params.get("RewriteType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class RotationConfig(AbstractModel):
+    r"""自动轮换配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Enabled: <p>是否开启轮转</p>
+        :type Enabled: bool
+        :param _PeriodUnit: <p>轮转间隔单位</p><p>枚举值：</p><ul><li>Week： 周</li><li>Month： 月</li></ul>
+        :type PeriodUnit: str
+        :param _PeriodInterval: <p>轮转间隔，Week：1、2；Month：1、2、3</p><p>取值范围：[1, 3]</p>
+        :type PeriodInterval: int
+        :param _DayOfWeek: <p>每周几轮转</p><p>取值范围：[1, 7]</p>
+        :type DayOfWeek: int
+        :param _DayOfMonth: <p>每月几号轮转</p><p>取值范围：[1, 31]</p>
+        :type DayOfMonth: int
+        :param _Time: <p>轮转时间，取值：00:00～23:59</p>
+        :type Time: str
+        :param _OldKeyRetentionPeriod: <p>旧凭证过期时间，取值0～720，并且不超过一个周期</p><p>取值范围：[0, 720]</p>
+        :type OldKeyRetentionPeriod: int
+        :param _NextRotationTime: <p>下次轮转时间</p>
+        :type NextRotationTime: str
+        """
+        self._Enabled = None
+        self._PeriodUnit = None
+        self._PeriodInterval = None
+        self._DayOfWeek = None
+        self._DayOfMonth = None
+        self._Time = None
+        self._OldKeyRetentionPeriod = None
+        self._NextRotationTime = None
+
+    @property
+    def Enabled(self):
+        r"""<p>是否开启轮转</p>
+        :rtype: bool
+        """
+        return self._Enabled
+
+    @Enabled.setter
+    def Enabled(self, Enabled):
+        self._Enabled = Enabled
+
+    @property
+    def PeriodUnit(self):
+        r"""<p>轮转间隔单位</p><p>枚举值：</p><ul><li>Week： 周</li><li>Month： 月</li></ul>
+        :rtype: str
+        """
+        return self._PeriodUnit
+
+    @PeriodUnit.setter
+    def PeriodUnit(self, PeriodUnit):
+        self._PeriodUnit = PeriodUnit
+
+    @property
+    def PeriodInterval(self):
+        r"""<p>轮转间隔，Week：1、2；Month：1、2、3</p><p>取值范围：[1, 3]</p>
+        :rtype: int
+        """
+        return self._PeriodInterval
+
+    @PeriodInterval.setter
+    def PeriodInterval(self, PeriodInterval):
+        self._PeriodInterval = PeriodInterval
+
+    @property
+    def DayOfWeek(self):
+        r"""<p>每周几轮转</p><p>取值范围：[1, 7]</p>
+        :rtype: int
+        """
+        return self._DayOfWeek
+
+    @DayOfWeek.setter
+    def DayOfWeek(self, DayOfWeek):
+        self._DayOfWeek = DayOfWeek
+
+    @property
+    def DayOfMonth(self):
+        r"""<p>每月几号轮转</p><p>取值范围：[1, 31]</p>
+        :rtype: int
+        """
+        return self._DayOfMonth
+
+    @DayOfMonth.setter
+    def DayOfMonth(self, DayOfMonth):
+        self._DayOfMonth = DayOfMonth
+
+    @property
+    def Time(self):
+        r"""<p>轮转时间，取值：00:00～23:59</p>
+        :rtype: str
+        """
+        return self._Time
+
+    @Time.setter
+    def Time(self, Time):
+        self._Time = Time
+
+    @property
+    def OldKeyRetentionPeriod(self):
+        r"""<p>旧凭证过期时间，取值0～720，并且不超过一个周期</p><p>取值范围：[0, 720]</p>
+        :rtype: int
+        """
+        return self._OldKeyRetentionPeriod
+
+    @OldKeyRetentionPeriod.setter
+    def OldKeyRetentionPeriod(self, OldKeyRetentionPeriod):
+        self._OldKeyRetentionPeriod = OldKeyRetentionPeriod
+
+    @property
+    def NextRotationTime(self):
+        r"""<p>下次轮转时间</p>
+        :rtype: str
+        """
+        return self._NextRotationTime
+
+    @NextRotationTime.setter
+    def NextRotationTime(self, NextRotationTime):
+        self._NextRotationTime = NextRotationTime
+
+
+    def _deserialize(self, params):
+        self._Enabled = params.get("Enabled")
+        self._PeriodUnit = params.get("PeriodUnit")
+        self._PeriodInterval = params.get("PeriodInterval")
+        self._DayOfWeek = params.get("DayOfWeek")
+        self._DayOfMonth = params.get("DayOfMonth")
+        self._Time = params.get("Time")
+        self._OldKeyRetentionPeriod = params.get("OldKeyRetentionPeriod")
+        self._NextRotationTime = params.get("NextRotationTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -41112,6 +41347,11 @@ class UserGroupInfo(AbstractModel):
         :type CreatedTime: str
         :param _ModifiedTime: <p>修改时间。「未分组」虚拟分组不返回此字段。</p>
         :type ModifiedTime: str
+        :param _RotationConfig: <p>Key轮转配置</p>
+        :type RotationConfig: :class:`tencentcloud.clb.v20180317.models.RotationConfig`
+        :param _QoSPriority: <p>用户组配置的业务优先级。</p><p>未设置及未分组项返回 null。上述请求到达后，将沿用实例级别的默认优先级。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type QoSPriority: int
         """
         self._UserGroupId = None
         self._UserGroupName = None
@@ -41129,6 +41369,8 @@ class UserGroupInfo(AbstractModel):
         self._Tags = None
         self._CreatedTime = None
         self._ModifiedTime = None
+        self._RotationConfig = None
+        self._QoSPriority = None
 
     @property
     def UserGroupId(self):
@@ -41308,6 +41550,29 @@ class UserGroupInfo(AbstractModel):
     def ModifiedTime(self, ModifiedTime):
         self._ModifiedTime = ModifiedTime
 
+    @property
+    def RotationConfig(self):
+        r"""<p>Key轮转配置</p>
+        :rtype: :class:`tencentcloud.clb.v20180317.models.RotationConfig`
+        """
+        return self._RotationConfig
+
+    @RotationConfig.setter
+    def RotationConfig(self, RotationConfig):
+        self._RotationConfig = RotationConfig
+
+    @property
+    def QoSPriority(self):
+        r"""<p>用户组配置的业务优先级。</p><p>未设置及未分组项返回 null。上述请求到达后，将沿用实例级别的默认优先级。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._QoSPriority
+
+    @QoSPriority.setter
+    def QoSPriority(self, QoSPriority):
+        self._QoSPriority = QoSPriority
+
 
     def _deserialize(self, params):
         self._UserGroupId = params.get("UserGroupId")
@@ -41336,6 +41601,10 @@ class UserGroupInfo(AbstractModel):
                 self._Tags.append(obj)
         self._CreatedTime = params.get("CreatedTime")
         self._ModifiedTime = params.get("ModifiedTime")
+        if params.get("RotationConfig") is not None:
+            self._RotationConfig = RotationConfig()
+            self._RotationConfig._deserialize(params.get("RotationConfig"))
+        self._QoSPriority = params.get("QoSPriority")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

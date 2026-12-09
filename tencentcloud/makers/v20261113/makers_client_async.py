@@ -25,6 +25,24 @@ class MakersClient(AbstractClient):
     _endpoint = 'makers.tencentcloudapi.com'
     _service = 'makers'
 
+    async def BindDatabase(
+            self,
+            request: models.BindDatabaseRequest,
+            opts: Dict = None,
+    ) -> models.BindDatabaseResponse:
+        """
+        把 READY 的库绑到同站点项目。下次部署按别名注入 {Alias}_URL、{Alias}_PUBLISHABLE_KEY、{Alias}_SECRET_KEY。别名缺省 MY_PG。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "BindDatabase"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.BindDatabaseResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def BlockProject(
             self,
             request: models.BlockProjectRequest,
@@ -56,6 +74,24 @@ class MakersClient(AbstractClient):
         kwargs["action"] = "CancelDeployment"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.CancelDeploymentResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateDatabase(
+            self,
+            request: models.CreateDatabaseRequest,
+            opts: Dict = None,
+    ) -> models.CreateDatabaseResponse:
+        """
+        创建平台托管 PostgreSQL。同步完成，成功时 Status 为 READY。库地域用 DatabaseRegion，不能用公共参数 Region。可选在就绪后绑定到项目。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateDatabase"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateDatabaseResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -133,6 +169,24 @@ class MakersClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeleteDatabase(
+            self,
+            request: models.DeleteDatabaseRequest,
+            opts: Dict = None,
+    ) -> models.DeleteDatabaseResponse:
+        """
+        删除平台托管 PostgreSQL。已经是 DELETED 时直接成功。MIGRATING 时拒绝。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteDatabase"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteDatabaseResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DeleteProject(
             self,
             request: models.DeleteProjectRequest,
@@ -205,6 +259,78 @@ class MakersClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeAgentMetricsByZone(
+            self,
+            request: models.DescribeAgentMetricsByZoneRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAgentMetricsByZoneResponse:
+        """
+        查询站点维度 Agent 调用、模型调用、错误率、平均耗时、Token 消耗 KPI 概览、时序图表及按项目分页明细。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAgentMetricsByZone"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAgentMetricsByZoneResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeBlobStats(
+            self,
+            request: models.DescribeBlobStatsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeBlobStatsResponse:
+        """
+        查询站点或指定项目下 Blob 的读写请求次数、上下行流量时序以及存储容量快照曲线。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeBlobStats"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeBlobStatsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCloudFunctionMetrics(
+            self,
+            request: models.DescribeCloudFunctionMetricsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCloudFunctionMetricsResponse:
+        """
+        查询云函数或 Agent 的调用次数、执行时长、内存占用、资源使用量、状态码分布、错误率与路径 Top 时序数据。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCloudFunctionMetrics"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCloudFunctionMetricsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCloudFunctionProjectRequestCount(
+            self,
+            request: models.DescribeCloudFunctionProjectRequestCountRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCloudFunctionProjectRequestCountResponse:
+        """
+        查询指定时间范围内站点下各项目的云函数或 Agent 请求总数，按请求数倒序返回最多 1000 个项目。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCloudFunctionProjectRequestCount"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCloudFunctionProjectRequestCountResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeCosTempToken(
             self,
             request: models.DescribeCosTempTokenRequest,
@@ -218,6 +344,96 @@ class MakersClient(AbstractClient):
         kwargs["action"] = "DescribeCosTempToken"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeCosTempTokenResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeDatabaseBindings(
+            self,
+            request: models.DescribeDatabaseBindingsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeDatabaseBindingsResponse:
+        """
+        列出某库已绑定的项目，按绑定时间降序。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeDatabaseBindings"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeDatabaseBindingsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeDatabaseDetail(
+            self,
+            request: models.DescribeDatabaseDetailRequest,
+            opts: Dict = None,
+    ) -> models.DescribeDatabaseDetailResponse:
+        """
+        查询单个平台托管 PostgreSQL。不存在或不属于当前账号时返回 InvalidParameter。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeDatabaseDetail"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeDatabaseDetailResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeDatabaseObjects(
+            self,
+            request: models.DescribeDatabaseObjectsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeDatabaseObjectsResponse:
+        """
+        列出 public 下的表和视图。库必须 READY。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeDatabaseObjects"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeDatabaseObjectsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeDatabaseQuota(
+            self,
+            request: models.DescribeDatabaseQuotaRequest,
+            opts: Dict = None,
+    ) -> models.DescribeDatabaseQuotaResponse:
+        """
+        查询账号库数配额。Used 按 AppId 统计未删除的库。Limit 由入参 Plan 决定，缺省 plan-free。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeDatabaseQuota"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeDatabaseQuotaResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeDatabases(
+            self,
+            request: models.DescribeDatabasesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeDatabasesResponse:
+        """
+        列出该 AppId 下未删除的库，按创建时间降序。不传 PageSize 时返回全部。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeDatabases"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeDatabasesResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -277,6 +493,24 @@ class MakersClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeProjectDatabases(
+            self,
+            request: models.DescribeProjectDatabasesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeProjectDatabasesResponse:
+        """
+        列出某项目已绑定的库，按绑定时间降序。已删除的库不出现。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeProjectDatabases"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeProjectDatabasesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeProjectEnvs(
             self,
             request: models.DescribeProjectEnvsRequest,
@@ -313,6 +547,60 @@ class MakersClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeTimingFunctionAnalysisData(
+            self,
+            request: models.DescribeTimingFunctionAnalysisDataRequest,
+            opts: Dict = None,
+    ) -> models.DescribeTimingFunctionAnalysisDataResponse:
+        """
+        查询站点或项目下边缘函数的执行次数、CPU 耗时、挂钟耗时及分位时序数据。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeTimingFunctionAnalysisData"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeTimingFunctionAnalysisDataResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeTimingFunctionRequestCountData(
+            self,
+            request: models.DescribeTimingFunctionRequestCountDataRequest,
+            opts: Dict = None,
+    ) -> models.DescribeTimingFunctionRequestCountDataResponse:
+        """
+        查询站点或项目下边缘函数总请求数、执行成功数与执行异常数三条时序曲线。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeTimingFunctionRequestCountData"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeTimingFunctionRequestCountDataResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeTimingL7StatusCategoryData(
+            self,
+            request: models.DescribeTimingL7StatusCategoryDataRequest,
+            opts: Dict = None,
+    ) -> models.DescribeTimingL7StatusCategoryDataResponse:
+        """
+        查询站点或指定项目下 1XX、2XX、3XX、4XX、5XX 五类 L7 状态码请求数时序曲线。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeTimingL7StatusCategoryData"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeTimingL7StatusCategoryDataResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeZoneCustomDomains(
             self,
             request: models.DescribeZoneCustomDomainsRequest,
@@ -326,6 +614,60 @@ class MakersClient(AbstractClient):
         kwargs["action"] = "DescribeZoneCustomDomains"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeZoneCustomDomainsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeZoneL7AnalysisData(
+            self,
+            request: models.DescribeZoneL7AnalysisDataRequest,
+            opts: Dict = None,
+    ) -> models.DescribeZoneL7AnalysisDataResponse:
+        """
+        查询 Makers 站点级 L7 访问时序数据（流量、请求数、带宽），后台自动合并泛域名与非泛域名用量。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeZoneL7AnalysisData"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeZoneL7AnalysisDataResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ExecuteDatabaseStatement(
+            self,
+            request: models.ExecuteDatabaseStatementRequest,
+            opts: Dict = None,
+    ) -> models.ExecuteDatabaseStatementResponse:
+        """
+        通过客户本身的 admin 账号来执行 PostgreSQL 数据库的管理操作。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ExecuteDatabaseStatement"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ExecuteDatabaseStatementResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyDatabaseBinding(
+            self,
+            request: models.ModifyDatabaseBindingRequest,
+            opts: Dict = None,
+    ) -> models.ModifyDatabaseBindingResponse:
+        """
+        修改已有绑定的别名。别名不变时直接成功。没有这条绑定返回 ResourceNotFound。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyDatabaseBinding"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyDatabaseBindingResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -385,6 +727,24 @@ class MakersClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def RevealDatabaseCredential(
+            self,
+            request: models.RevealDatabaseCredentialRequest,
+            opts: Dict = None,
+    ) -> models.RevealDatabaseCredentialResponse:
+        """
+        下发 Data API 的 pk_、sk_ 和地址。库必须 READY。Scope 只接受 authenticator。不返回数据库密码。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "RevealDatabaseCredential"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.RevealDatabaseCredentialResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def RevertDeployment(
             self,
             request: models.RevertDeploymentRequest,
@@ -398,6 +758,42 @@ class MakersClient(AbstractClient):
         kwargs["action"] = "RevertDeployment"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.RevertDeploymentResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def RotateDatabaseCredential(
+            self,
+            request: models.RotateDatabaseCredentialRequest,
+            opts: Dict = None,
+    ) -> models.RotateDatabaseCredentialResponse:
+        """
+        更新密钥信息 PUBLISHABLE_KEY ，SECRET_KEY，更新后旧密钥立即失效。项目需要重新部署才能更新到新的密钥，过程中访问会中断。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "RotateDatabaseCredential"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.RotateDatabaseCredentialResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def UnbindDatabase(
+            self,
+            request: models.UnbindDatabaseRequest,
+            opts: Dict = None,
+    ) -> models.UnbindDatabaseResponse:
+        """
+        删除一条数据库和项目的绑定。不删库、不删项目。没有这条绑定返回 ResourceNotFound。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "UnbindDatabase"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.UnbindDatabaseResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

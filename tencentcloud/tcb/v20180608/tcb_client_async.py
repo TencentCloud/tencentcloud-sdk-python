@@ -207,6 +207,24 @@ class TcbClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CreateAuthUser(
+            self,
+            request: models.CreateAuthUserRequest,
+            opts: Dict = None,
+    ) -> models.CreateAuthUserResponse:
+        """
+        [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-创建认证用户
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateAuthUser"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateAuthUserResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreateBillDeal(
             self,
             request: models.CreateBillDealRequest,
@@ -246,6 +264,25 @@ class TcbClient(AbstractClient):
         kwargs["action"] = "CreateCloudApp"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.CreateCloudAppResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateCustomAuthProvider(
+            self,
+            request: models.CreateCustomAuthProviderRequest,
+            opts: Dict = None,
+    ) -> models.CreateCustomAuthProviderResponse:
+        """
+        [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-创建自定义OAuth2/OIDC Provider(需先打开CustomOauthEnabled)。
+        注：微信小程序、微信公众号、微信开放平台、钉钉和飞书的身份源使用AuthV3版本的[添加第三方身份源](https://cloud.tencent.com/document/api/876/129357)接口来创建。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateCustomAuthProvider"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateCustomAuthProviderResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -554,6 +591,24 @@ class TcbClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeleteAuthUser(
+            self,
+            request: models.DeleteAuthUserRequest,
+            opts: Dict = None,
+    ) -> models.DeleteAuthUserResponse:
+        """
+        [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-删除认证用户，支持批量Id及软删除
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteAuthUser"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteAuthUserResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DeleteCloudApp(
             self,
             request: models.DeleteCloudAppRequest,
@@ -585,6 +640,25 @@ class TcbClient(AbstractClient):
         kwargs["action"] = "DeleteCloudAppVersion"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DeleteCloudAppVersionResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteCustomAuthProvider(
+            self,
+            request: models.DeleteCustomAuthProviderRequest,
+            opts: Dict = None,
+    ) -> models.DeleteCustomAuthProviderResponse:
+        """
+        [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-删除指定自定义OAuth Provider。
+        注：微信小程序、微信公众号、微信开放平台、钉钉和飞书的身份源使用AuthV3版本的[删除第三方身份源](https://cloud.tencent.com/document/api/876/129356)接口来删除。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteCustomAuthProvider"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteCustomAuthProviderResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -746,6 +820,24 @@ class TcbClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeAuthConfig(
+            self,
+            request: models.DescribeAuthConfigRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAuthConfigResponse:
+        """
+        [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-查询当前环境Auth服务配置(敏感字段掩码)
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAuthConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAuthConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeAuthDomains(
             self,
             request: models.DescribeAuthDomainsRequest,
@@ -761,6 +853,42 @@ class TcbClient(AbstractClient):
         kwargs["action"] = "DescribeAuthDomains"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeAuthDomainsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeAuthUser(
+            self,
+            request: models.DescribeAuthUserRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAuthUserResponse:
+        """
+        [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-查询认证用户详情，返回包含Factors/Identities的完整用户对象
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAuthUser"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAuthUserResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeAuthUsers(
+            self,
+            request: models.DescribeAuthUsersRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAuthUsersResponse:
+        """
+        [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-用于查询某环境下的认证用户，常出现在用户管理列表场景
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAuthUsers"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAuthUsersResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -1040,6 +1168,43 @@ class TcbClient(AbstractClient):
         kwargs["action"] = "DescribeCurveData"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeCurveDataResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCustomAuthProvider(
+            self,
+            request: models.DescribeCustomAuthProviderRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCustomAuthProviderResponse:
+        """
+        [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-查询指定自定义OAuth Provider详情
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCustomAuthProvider"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCustomAuthProviderResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCustomAuthProviders(
+            self,
+            request: models.DescribeCustomAuthProvidersRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCustomAuthProvidersResponse:
+        """
+        [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-查询当前环境已配置的自定义OAuth Provider，可按Type过滤。
+        注：微信小程序、微信公众号、微信开放平台、钉钉和飞书的身份源使用AuthV3版本的[获取第三方身份源列表](https://cloud.tencent.com/document/api/876/129353)接口查询。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCustomAuthProviders"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCustomAuthProvidersResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -1910,6 +2075,60 @@ class TcbClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyAuthConfig(
+            self,
+            request: models.ModifyAuthConfigRequest,
+            opts: Dict = None,
+    ) -> models.ModifyAuthConfigResponse:
+        """
+        [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-增量修改当前环境Auth服务配置(PATCH语义，未传字段保持不变)
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyAuthConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyAuthConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyAuthEmailTemplate(
+            self,
+            request: models.ModifyAuthEmailTemplateRequest,
+            opts: Dict = None,
+    ) -> models.ModifyAuthEmailTemplateResponse:
+        """
+        [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-把指定Auth邮件模板正文置空以恢复内置默认模板
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyAuthEmailTemplate"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyAuthEmailTemplateResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyAuthUser(
+            self,
+            request: models.ModifyAuthUserRequest,
+            opts: Dict = None,
+    ) -> models.ModifyAuthUserResponse:
+        """
+        [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-更新认证用户，支持增量PATCH语义、封禁/解封
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyAuthUser"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyAuthUserResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyClient(
             self,
             request: models.ModifyClientRequest,
@@ -1942,6 +2161,25 @@ class TcbClient(AbstractClient):
         kwargs["action"] = "ModifyClsTopic"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyClsTopicResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyCustomAuthProvider(
+            self,
+            request: models.ModifyCustomAuthProviderRequest,
+            opts: Dict = None,
+    ) -> models.ModifyCustomAuthProviderResponse:
+        """
+        [身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-增量修改自定义OAuth Provider(PATCH语义)。
+        注：微信小程序、微信公众号、微信开放平台、钉钉和飞书的身份源可使用AuthV3版本的[修改第三方身份源](https://cloud.tencent.com/document/api/876/129350)接口来修改。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyCustomAuthProvider"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyCustomAuthProviderResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

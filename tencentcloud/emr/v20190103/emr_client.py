@@ -420,6 +420,29 @@ class EmrClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeAirflowDagSource(self, request):
+        r"""查询Airflow Dag目录源
+
+        :param request: Request instance for DescribeAirflowDagSource.
+        :type request: :class:`tencentcloud.emr.v20190103.models.DescribeAirflowDagSourceRequest`
+        :rtype: :class:`tencentcloud.emr.v20190103.models.DescribeAirflowDagSourceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeAirflowDagSource", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeAirflowDagSourceResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeAutoScaleGroupGlobalConf(self, request):
         r"""获取自动扩缩容全局配置
 
@@ -1654,6 +1677,29 @@ class EmrClient(AbstractClient):
             body = self.call("InstallSoftware", params, headers=headers)
             response = json.loads(body)
             model = models.InstallSoftwareResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyAirflowDagSource(self, request):
+        r"""测试Airflow Dag源是否可达
+
+        :param request: Request instance for ModifyAirflowDagSource.
+        :type request: :class:`tencentcloud.emr.v20190103.models.ModifyAirflowDagSourceRequest`
+        :rtype: :class:`tencentcloud.emr.v20190103.models.ModifyAirflowDagSourceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyAirflowDagSource", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyAirflowDagSourceResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

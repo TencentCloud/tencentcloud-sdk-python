@@ -18,6 +18,839 @@ import warnings
 from tencentcloud.common.abstract_model import AbstractModel
 
 
+class AgentMetricChart(AbstractModel):
+    r"""Agent 时序图表
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Key: <p>图表标识</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Key: str
+        :param _Title: <p>图表标题</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Title: str
+        :param _Unit: <p>单位</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Unit: str
+        :param _IsMultiLine: <p>是否多条曲线</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type IsMultiLine: bool
+        :param _Series: <p>时序数据点列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Series: list of AgentMetricPoint
+        """
+        self._Key = None
+        self._Title = None
+        self._Unit = None
+        self._IsMultiLine = None
+        self._Series = None
+
+    @property
+    def Key(self):
+        r"""<p>图表标识</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def Title(self):
+        r"""<p>图表标题</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Title
+
+    @Title.setter
+    def Title(self, Title):
+        self._Title = Title
+
+    @property
+    def Unit(self):
+        r"""<p>单位</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Unit
+
+    @Unit.setter
+    def Unit(self, Unit):
+        self._Unit = Unit
+
+    @property
+    def IsMultiLine(self):
+        r"""<p>是否多条曲线</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._IsMultiLine
+
+    @IsMultiLine.setter
+    def IsMultiLine(self, IsMultiLine):
+        self._IsMultiLine = IsMultiLine
+
+    @property
+    def Series(self):
+        r"""<p>时序数据点列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of AgentMetricPoint
+        """
+        return self._Series
+
+    @Series.setter
+    def Series(self, Series):
+        self._Series = Series
+
+
+    def _deserialize(self, params):
+        self._Key = params.get("Key")
+        self._Title = params.get("Title")
+        self._Unit = params.get("Unit")
+        self._IsMultiLine = params.get("IsMultiLine")
+        if params.get("Series") is not None:
+            self._Series = []
+            for item in params.get("Series"):
+                obj = AgentMetricPoint()
+                obj._deserialize(item)
+                self._Series.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AgentMetricPoint(AbstractModel):
+    r"""Agent 图表数据点
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: <p>Unix 秒时间戳</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Name: int
+        :param _Data: <p>指标值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Data: float
+        :param _Type: <p>多曲线场景下的序列名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Type: str
+        """
+        self._Name = None
+        self._Data = None
+        self._Type = None
+
+    @property
+    def Name(self):
+        r"""<p>Unix 秒时间戳</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Data(self):
+        r"""<p>指标值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: float
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def Type(self):
+        r"""<p>多曲线场景下的序列名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Data = params.get("Data")
+        self._Type = params.get("Type")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AgentOverviewItem(AbstractModel):
+    r"""Agent 概览指标卡
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Key: <p>指标标识，如 agent_call、model_call、model_error_rate、model_avg_latency、token_total、avg_token_per_model</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Key: str
+        :param _Label: <p>指标展示名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Label: str
+        :param _Value: <p>指标数值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Value: float
+        :param _Unit: <p>单位，如 %、s</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Unit: str
+        :param _Yoy: <p>环比/同比变化百分比</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Yoy: float
+        :param _DeltaSemantic: <p>变化语义：higherIsBetter 或 lowerIsBetter</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DeltaSemantic: str
+        """
+        self._Key = None
+        self._Label = None
+        self._Value = None
+        self._Unit = None
+        self._Yoy = None
+        self._DeltaSemantic = None
+
+    @property
+    def Key(self):
+        r"""<p>指标标识，如 agent_call、model_call、model_error_rate、model_avg_latency、token_total、avg_token_per_model</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def Label(self):
+        r"""<p>指标展示名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Label
+
+    @Label.setter
+    def Label(self, Label):
+        self._Label = Label
+
+    @property
+    def Value(self):
+        r"""<p>指标数值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: float
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+    @property
+    def Unit(self):
+        r"""<p>单位，如 %、s</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Unit
+
+    @Unit.setter
+    def Unit(self, Unit):
+        self._Unit = Unit
+
+    @property
+    def Yoy(self):
+        r"""<p>环比/同比变化百分比</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: float
+        """
+        return self._Yoy
+
+    @Yoy.setter
+    def Yoy(self, Yoy):
+        self._Yoy = Yoy
+
+    @property
+    def DeltaSemantic(self):
+        r"""<p>变化语义：higherIsBetter 或 lowerIsBetter</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DeltaSemantic
+
+    @DeltaSemantic.setter
+    def DeltaSemantic(self, DeltaSemantic):
+        self._DeltaSemantic = DeltaSemantic
+
+
+    def _deserialize(self, params):
+        self._Key = params.get("Key")
+        self._Label = params.get("Label")
+        self._Value = params.get("Value")
+        self._Unit = params.get("Unit")
+        self._Yoy = params.get("Yoy")
+        self._DeltaSemantic = params.get("DeltaSemantic")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AgentZoneProjectMetric(AbstractModel):
+    r"""站点下单个 Agent 项目的调用明细
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ProjectId: <p>项目 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProjectId: str
+        :param _ProjectName: <p>项目名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProjectName: str
+        :param _AgentCall: <p>Agent 调用次数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AgentCall: int
+        :param _ModelCall: <p>模型调用次数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ModelCall: int
+        """
+        self._ProjectId = None
+        self._ProjectName = None
+        self._AgentCall = None
+        self._ModelCall = None
+
+    @property
+    def ProjectId(self):
+        r"""<p>项目 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def ProjectName(self):
+        r"""<p>项目名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ProjectName
+
+    @ProjectName.setter
+    def ProjectName(self, ProjectName):
+        self._ProjectName = ProjectName
+
+    @property
+    def AgentCall(self):
+        r"""<p>Agent 调用次数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._AgentCall
+
+    @AgentCall.setter
+    def AgentCall(self, AgentCall):
+        self._AgentCall = AgentCall
+
+    @property
+    def ModelCall(self):
+        r"""<p>模型调用次数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._ModelCall
+
+    @ModelCall.setter
+    def ModelCall(self, ModelCall):
+        self._ModelCall = ModelCall
+
+
+    def _deserialize(self, params):
+        self._ProjectId = params.get("ProjectId")
+        self._ProjectName = params.get("ProjectName")
+        self._AgentCall = params.get("AgentCall")
+        self._ModelCall = params.get("ModelCall")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AnalysisFilter(AbstractModel):
+    r"""分析查询过滤条件
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Key: <p>过滤字段名，如 domain、host、functionName</p>
+        :type Key: str
+        :param _Operator: <p>运算符：equals、notEquals、include、notInclude、startWith、notStartWith、endWith、notEndWith</p>
+        :type Operator: str
+        :param _Value: <p>过滤值列表</p>
+        :type Value: list of str
+        """
+        self._Key = None
+        self._Operator = None
+        self._Value = None
+
+    @property
+    def Key(self):
+        r"""<p>过滤字段名，如 domain、host、functionName</p>
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def Operator(self):
+        r"""<p>运算符：equals、notEquals、include、notInclude、startWith、notStartWith、endWith、notEndWith</p>
+        :rtype: str
+        """
+        return self._Operator
+
+    @Operator.setter
+    def Operator(self, Operator):
+        self._Operator = Operator
+
+    @property
+    def Value(self):
+        r"""<p>过滤值列表</p>
+        :rtype: list of str
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+
+    def _deserialize(self, params):
+        self._Key = params.get("Key")
+        self._Operator = params.get("Operator")
+        self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class BindDatabaseRequest(AbstractModel):
+    r"""BindDatabase请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        :type ZoneId: str
+        :param _DatabaseId: <p>平台托管 PostgreSQL 的库 ID，数据库必须处于 READY 状态。</p><p>库 ID。只有 READY 可以绑</p>
+        :type DatabaseId: str
+        :param _ProjectId: <p>项目 ID。</p><p>项目 ID。与库须在同一站点</p>
+        :type ProjectId: str
+        :param _Alias: <p>环境变量前缀，以字母开头，仅含字母、数字和下划线，最长 63 个字符；同一项目内唯一。 默认为 MY_PG。</p><p>环境变量前缀，默认 MY_PG。^[A-Za-z][A-Za-z0-9_]{0,62}$，同一项目内唯一</p>
+        :type Alias: str
+        """
+        self._ZoneId = None
+        self._DatabaseId = None
+        self._ProjectId = None
+        self._Alias = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def DatabaseId(self):
+        r"""<p>平台托管 PostgreSQL 的库 ID，数据库必须处于 READY 状态。</p><p>库 ID。只有 READY 可以绑</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def ProjectId(self):
+        r"""<p>项目 ID。</p><p>项目 ID。与库须在同一站点</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def Alias(self):
+        r"""<p>环境变量前缀，以字母开头，仅含字母、数字和下划线，最长 63 个字符；同一项目内唯一。 默认为 MY_PG。</p><p>环境变量前缀，默认 MY_PG。^[A-Za-z][A-Za-z0-9_]{0,62}$，同一项目内唯一</p>
+        :rtype: str
+        """
+        return self._Alias
+
+    @Alias.setter
+    def Alias(self, Alias):
+        self._Alias = Alias
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._DatabaseId = params.get("DatabaseId")
+        self._ProjectId = params.get("ProjectId")
+        self._Alias = params.get("Alias")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class BindDatabaseResponse(AbstractModel):
+    r"""BindDatabase返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BindingId: <p>绑定记录 ID，以 pgbind- 开头。</p><p>绑定记录 ID，pgbind- 开头</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BindingId: str
+        :param _DatabaseId: <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DatabaseId: str
+        :param _ProjectId: <p>项目 ID。</p><p>项目 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProjectId: str
+        :param _Alias: <p>绑定的环境变量前缀。</p><p>别名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Alias: str
+        :param _CreatedOn: <p>创建时间。</p><p>创建时间，ISO 8601</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CreatedOn: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._BindingId = None
+        self._DatabaseId = None
+        self._ProjectId = None
+        self._Alias = None
+        self._CreatedOn = None
+        self._RequestId = None
+
+    @property
+    def BindingId(self):
+        r"""<p>绑定记录 ID，以 pgbind- 开头。</p><p>绑定记录 ID，pgbind- 开头</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._BindingId
+
+    @BindingId.setter
+    def BindingId(self, BindingId):
+        self._BindingId = BindingId
+
+    @property
+    def DatabaseId(self):
+        r"""<p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def ProjectId(self):
+        r"""<p>项目 ID。</p><p>项目 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def Alias(self):
+        r"""<p>绑定的环境变量前缀。</p><p>别名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Alias
+
+    @Alias.setter
+    def Alias(self, Alias):
+        self._Alias = Alias
+
+    @property
+    def CreatedOn(self):
+        r"""<p>创建时间。</p><p>创建时间，ISO 8601</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CreatedOn
+
+    @CreatedOn.setter
+    def CreatedOn(self, CreatedOn):
+        self._CreatedOn = CreatedOn
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._BindingId = params.get("BindingId")
+        self._DatabaseId = params.get("DatabaseId")
+        self._ProjectId = params.get("ProjectId")
+        self._Alias = params.get("Alias")
+        self._CreatedOn = params.get("CreatedOn")
+        self._RequestId = params.get("RequestId")
+
+
+class BlobStoragePoint(AbstractModel):
+    r"""Blob 存储容量快照点
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SnapshotTime: <p>快照时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SnapshotTime: str
+        :param _TotalSizeBytes: <p>存储总大小（字节）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TotalSizeBytes: int
+        :param _ObjectCount: <p>对象总数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ObjectCount: int
+        """
+        self._SnapshotTime = None
+        self._TotalSizeBytes = None
+        self._ObjectCount = None
+
+    @property
+    def SnapshotTime(self):
+        r"""<p>快照时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SnapshotTime
+
+    @SnapshotTime.setter
+    def SnapshotTime(self, SnapshotTime):
+        self._SnapshotTime = SnapshotTime
+
+    @property
+    def TotalSizeBytes(self):
+        r"""<p>存储总大小（字节）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._TotalSizeBytes
+
+    @TotalSizeBytes.setter
+    def TotalSizeBytes(self, TotalSizeBytes):
+        self._TotalSizeBytes = TotalSizeBytes
+
+    @property
+    def ObjectCount(self):
+        r"""<p>对象总数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._ObjectCount
+
+    @ObjectCount.setter
+    def ObjectCount(self, ObjectCount):
+        self._ObjectCount = ObjectCount
+
+
+    def _deserialize(self, params):
+        self._SnapshotTime = params.get("SnapshotTime")
+        self._TotalSizeBytes = params.get("TotalSizeBytes")
+        self._ObjectCount = params.get("ObjectCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class BlobTimeSeriesItem(AbstractModel):
+    r"""Blob 请求与流量时序点
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TimeBucket: <p>时间桶标识</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TimeBucket: str
+        :param _SimpleOps: <p>简单操作（读）次数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SimpleOps: int
+        :param _ComplexOps: <p>复杂操作（写）次数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ComplexOps: int
+        :param _EgressBytes: <p>外网出流量（字节）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EgressBytes: int
+        :param _IngressBytes: <p>入流量（字节）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type IngressBytes: int
+        """
+        self._TimeBucket = None
+        self._SimpleOps = None
+        self._ComplexOps = None
+        self._EgressBytes = None
+        self._IngressBytes = None
+
+    @property
+    def TimeBucket(self):
+        r"""<p>时间桶标识</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TimeBucket
+
+    @TimeBucket.setter
+    def TimeBucket(self, TimeBucket):
+        self._TimeBucket = TimeBucket
+
+    @property
+    def SimpleOps(self):
+        r"""<p>简单操作（读）次数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._SimpleOps
+
+    @SimpleOps.setter
+    def SimpleOps(self, SimpleOps):
+        self._SimpleOps = SimpleOps
+
+    @property
+    def ComplexOps(self):
+        r"""<p>复杂操作（写）次数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._ComplexOps
+
+    @ComplexOps.setter
+    def ComplexOps(self, ComplexOps):
+        self._ComplexOps = ComplexOps
+
+    @property
+    def EgressBytes(self):
+        r"""<p>外网出流量（字节）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._EgressBytes
+
+    @EgressBytes.setter
+    def EgressBytes(self, EgressBytes):
+        self._EgressBytes = EgressBytes
+
+    @property
+    def IngressBytes(self):
+        r"""<p>入流量（字节）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._IngressBytes
+
+    @IngressBytes.setter
+    def IngressBytes(self, IngressBytes):
+        self._IngressBytes = IngressBytes
+
+
+    def _deserialize(self, params):
+        self._TimeBucket = params.get("TimeBucket")
+        self._SimpleOps = params.get("SimpleOps")
+        self._ComplexOps = params.get("ComplexOps")
+        self._EgressBytes = params.get("EgressBytes")
+        self._IngressBytes = params.get("IngressBytes")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class BlockProjectRequest(AbstractModel):
     r"""BlockProject请求参数结构体
 
@@ -223,6 +1056,1086 @@ class CancelDeploymentResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class CloudFunctionErrorRatePoint(AbstractModel):
+    r"""云函数与 Agent 错误率时序点
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Ts: <p>桶起点 UTC 毫秒时间戳</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Ts: int
+        :param _ErrorCount: <p>错误请求数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ErrorCount: int
+        :param _TotalCount: <p>总请求数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TotalCount: int
+        :param _ErrorRate: <p>错误率（0~1）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ErrorRate: float
+        """
+        self._Ts = None
+        self._ErrorCount = None
+        self._TotalCount = None
+        self._ErrorRate = None
+
+    @property
+    def Ts(self):
+        r"""<p>桶起点 UTC 毫秒时间戳</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Ts
+
+    @Ts.setter
+    def Ts(self, Ts):
+        self._Ts = Ts
+
+    @property
+    def ErrorCount(self):
+        r"""<p>错误请求数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._ErrorCount
+
+    @ErrorCount.setter
+    def ErrorCount(self, ErrorCount):
+        self._ErrorCount = ErrorCount
+
+    @property
+    def TotalCount(self):
+        r"""<p>总请求数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def ErrorRate(self):
+        r"""<p>错误率（0~1）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: float
+        """
+        return self._ErrorRate
+
+    @ErrorRate.setter
+    def ErrorRate(self, ErrorRate):
+        self._ErrorRate = ErrorRate
+
+
+    def _deserialize(self, params):
+        self._Ts = params.get("Ts")
+        self._ErrorCount = params.get("ErrorCount")
+        self._TotalCount = params.get("TotalCount")
+        self._ErrorRate = params.get("ErrorRate")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloudFunctionMaxAvgPoint(AbstractModel):
+    r"""云函数与 Agent 最大值与均值时序点
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Ts: <p>桶起点 UTC 毫秒时间戳</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Ts: int
+        :param _Max: <p>区间峰值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Max: float
+        :param _Avg: <p>区间均值，无调用时为 null</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Avg: float
+        """
+        self._Ts = None
+        self._Max = None
+        self._Avg = None
+
+    @property
+    def Ts(self):
+        r"""<p>桶起点 UTC 毫秒时间戳</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Ts
+
+    @Ts.setter
+    def Ts(self, Ts):
+        self._Ts = Ts
+
+    @property
+    def Max(self):
+        r"""<p>区间峰值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: float
+        """
+        return self._Max
+
+    @Max.setter
+    def Max(self, Max):
+        self._Max = Max
+
+    @property
+    def Avg(self):
+        r"""<p>区间均值，无调用时为 null</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: float
+        """
+        return self._Avg
+
+    @Avg.setter
+    def Avg(self, Avg):
+        self._Avg = Avg
+
+
+    def _deserialize(self, params):
+        self._Ts = params.get("Ts")
+        self._Max = params.get("Max")
+        self._Avg = params.get("Avg")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloudFunctionMemDurationPoint(AbstractModel):
+    r"""云函数与 Agent 资源使用量时序点
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Ts: <p>桶起点 UTC 毫秒时间戳</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Ts: int
+        :param _Sum: <p>资源使用量（MB·ms）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Sum: float
+        :param _GbSeconds: <p>计费口径 GB·s</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type GbSeconds: float
+        """
+        self._Ts = None
+        self._Sum = None
+        self._GbSeconds = None
+
+    @property
+    def Ts(self):
+        r"""<p>桶起点 UTC 毫秒时间戳</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Ts
+
+    @Ts.setter
+    def Ts(self, Ts):
+        self._Ts = Ts
+
+    @property
+    def Sum(self):
+        r"""<p>资源使用量（MB·ms）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: float
+        """
+        return self._Sum
+
+    @Sum.setter
+    def Sum(self, Sum):
+        self._Sum = Sum
+
+    @property
+    def GbSeconds(self):
+        r"""<p>计费口径 GB·s</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: float
+        """
+        return self._GbSeconds
+
+    @GbSeconds.setter
+    def GbSeconds(self, GbSeconds):
+        self._GbSeconds = GbSeconds
+
+
+    def _deserialize(self, params):
+        self._Ts = params.get("Ts")
+        self._Sum = params.get("Sum")
+        self._GbSeconds = params.get("GbSeconds")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloudFunctionMetricsData(AbstractModel):
+    r"""云函数与 Agent 时序指标响应体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Interval: <p>聚合粒度：5min、hour、day</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Interval: str
+        :param _Site: <p>站点大区：mainland、intl</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Site: str
+        :param _ProjectType: <p>项目类型回显：cloud_function 或 agent，未传为 null</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProjectType: str
+        :param _Scope: <p>查询作用域</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Scope: :class:`tencentcloud.makers.v20261113.models.CloudFunctionMetricsScope`
+        :param _StartTime: <p>对齐后的查询起始 UTC 毫秒时间戳</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type StartTime: int
+        :param _EndTime: <p>对齐后的查询结束 UTC 毫秒时间戳</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EndTime: int
+        :param _Series: <p>各指标时序数据</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Series: :class:`tencentcloud.makers.v20261113.models.CloudFunctionMetricsSeries`
+        """
+        self._Interval = None
+        self._Site = None
+        self._ProjectType = None
+        self._Scope = None
+        self._StartTime = None
+        self._EndTime = None
+        self._Series = None
+
+    @property
+    def Interval(self):
+        r"""<p>聚合粒度：5min、hour、day</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Interval
+
+    @Interval.setter
+    def Interval(self, Interval):
+        self._Interval = Interval
+
+    @property
+    def Site(self):
+        r"""<p>站点大区：mainland、intl</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Site
+
+    @Site.setter
+    def Site(self, Site):
+        self._Site = Site
+
+    @property
+    def ProjectType(self):
+        r"""<p>项目类型回显：cloud_function 或 agent，未传为 null</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ProjectType
+
+    @ProjectType.setter
+    def ProjectType(self, ProjectType):
+        self._ProjectType = ProjectType
+
+    @property
+    def Scope(self):
+        r"""<p>查询作用域</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.makers.v20261113.models.CloudFunctionMetricsScope`
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def StartTime(self):
+        r"""<p>对齐后的查询起始 UTC 毫秒时间戳</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>对齐后的查询结束 UTC 毫秒时间戳</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def Series(self):
+        r"""<p>各指标时序数据</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.makers.v20261113.models.CloudFunctionMetricsSeries`
+        """
+        return self._Series
+
+    @Series.setter
+    def Series(self, Series):
+        self._Series = Series
+
+
+    def _deserialize(self, params):
+        self._Interval = params.get("Interval")
+        self._Site = params.get("Site")
+        self._ProjectType = params.get("ProjectType")
+        if params.get("Scope") is not None:
+            self._Scope = CloudFunctionMetricsScope()
+            self._Scope._deserialize(params.get("Scope"))
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        if params.get("Series") is not None:
+            self._Series = CloudFunctionMetricsSeries()
+            self._Series._deserialize(params.get("Series"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloudFunctionMetricsScope(AbstractModel):
+    r"""云函数与 Agent 时序指标查询作用域
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AppId: <p>账号 AppId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AppId: str
+        :param _ZoneId: <p>站点 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ZoneId: str
+        :param _ProjectId: <p>项目 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProjectId: str
+        """
+        self._AppId = None
+        self._ZoneId = None
+        self._ProjectId = None
+
+    @property
+    def AppId(self):
+        r"""<p>账号 AppId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._AppId
+
+    @AppId.setter
+    def AppId(self, AppId):
+        self._AppId = AppId
+
+    @property
+    def ZoneId(self):
+        r"""<p>站点 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def ProjectId(self):
+        r"""<p>项目 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+
+    def _deserialize(self, params):
+        self._AppId = params.get("AppId")
+        self._ZoneId = params.get("ZoneId")
+        self._ProjectId = params.get("ProjectId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloudFunctionMetricsSeries(AbstractModel):
+    r"""云函数与 Agent 各指标时序集合（按 Metrics 参数按需返回）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestCount: <p>调用次数时序</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type RequestCount: list of CloudFunctionRequestCountPoint
+        :param _Duration: <p>执行时长（ms）时序</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Duration: list of CloudFunctionMaxAvgPoint
+        :param _MemUsage: <p>内存占用时序</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MemUsage: list of CloudFunctionMaxAvgPoint
+        :param _MemDuration: <p>资源使用量时序</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MemDuration: list of CloudFunctionMemDurationPoint
+        :param _StatusCode: <p>状态码分布时序</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type StatusCode: list of CloudFunctionStatusCodePoint
+        :param _PathTop: <p>请求路径 Top 列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PathTop: list of CloudFunctionPathTopItem
+        :param _ErrorRate: <p>错误率时序</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ErrorRate: list of CloudFunctionErrorRatePoint
+        """
+        self._RequestCount = None
+        self._Duration = None
+        self._MemUsage = None
+        self._MemDuration = None
+        self._StatusCode = None
+        self._PathTop = None
+        self._ErrorRate = None
+
+    @property
+    def RequestCount(self):
+        r"""<p>调用次数时序</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of CloudFunctionRequestCountPoint
+        """
+        return self._RequestCount
+
+    @RequestCount.setter
+    def RequestCount(self, RequestCount):
+        self._RequestCount = RequestCount
+
+    @property
+    def Duration(self):
+        r"""<p>执行时长（ms）时序</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of CloudFunctionMaxAvgPoint
+        """
+        return self._Duration
+
+    @Duration.setter
+    def Duration(self, Duration):
+        self._Duration = Duration
+
+    @property
+    def MemUsage(self):
+        r"""<p>内存占用时序</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of CloudFunctionMaxAvgPoint
+        """
+        return self._MemUsage
+
+    @MemUsage.setter
+    def MemUsage(self, MemUsage):
+        self._MemUsage = MemUsage
+
+    @property
+    def MemDuration(self):
+        r"""<p>资源使用量时序</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of CloudFunctionMemDurationPoint
+        """
+        return self._MemDuration
+
+    @MemDuration.setter
+    def MemDuration(self, MemDuration):
+        self._MemDuration = MemDuration
+
+    @property
+    def StatusCode(self):
+        r"""<p>状态码分布时序</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of CloudFunctionStatusCodePoint
+        """
+        return self._StatusCode
+
+    @StatusCode.setter
+    def StatusCode(self, StatusCode):
+        self._StatusCode = StatusCode
+
+    @property
+    def PathTop(self):
+        r"""<p>请求路径 Top 列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of CloudFunctionPathTopItem
+        """
+        return self._PathTop
+
+    @PathTop.setter
+    def PathTop(self, PathTop):
+        self._PathTop = PathTop
+
+    @property
+    def ErrorRate(self):
+        r"""<p>错误率时序</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of CloudFunctionErrorRatePoint
+        """
+        return self._ErrorRate
+
+    @ErrorRate.setter
+    def ErrorRate(self, ErrorRate):
+        self._ErrorRate = ErrorRate
+
+
+    def _deserialize(self, params):
+        if params.get("RequestCount") is not None:
+            self._RequestCount = []
+            for item in params.get("RequestCount"):
+                obj = CloudFunctionRequestCountPoint()
+                obj._deserialize(item)
+                self._RequestCount.append(obj)
+        if params.get("Duration") is not None:
+            self._Duration = []
+            for item in params.get("Duration"):
+                obj = CloudFunctionMaxAvgPoint()
+                obj._deserialize(item)
+                self._Duration.append(obj)
+        if params.get("MemUsage") is not None:
+            self._MemUsage = []
+            for item in params.get("MemUsage"):
+                obj = CloudFunctionMaxAvgPoint()
+                obj._deserialize(item)
+                self._MemUsage.append(obj)
+        if params.get("MemDuration") is not None:
+            self._MemDuration = []
+            for item in params.get("MemDuration"):
+                obj = CloudFunctionMemDurationPoint()
+                obj._deserialize(item)
+                self._MemDuration.append(obj)
+        if params.get("StatusCode") is not None:
+            self._StatusCode = []
+            for item in params.get("StatusCode"):
+                obj = CloudFunctionStatusCodePoint()
+                obj._deserialize(item)
+                self._StatusCode.append(obj)
+        if params.get("PathTop") is not None:
+            self._PathTop = []
+            for item in params.get("PathTop"):
+                obj = CloudFunctionPathTopItem()
+                obj._deserialize(item)
+                self._PathTop.append(obj)
+        if params.get("ErrorRate") is not None:
+            self._ErrorRate = []
+            for item in params.get("ErrorRate"):
+                obj = CloudFunctionErrorRatePoint()
+                obj._deserialize(item)
+                self._ErrorRate.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloudFunctionPathTopItem(AbstractModel):
+    r"""云函数与 Agent 请求路径 Top 项
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Path: <p>请求路径</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Path: str
+        :param _Calls: <p>调用次数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Calls: int
+        """
+        self._Path = None
+        self._Calls = None
+
+    @property
+    def Path(self):
+        r"""<p>请求路径</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Path
+
+    @Path.setter
+    def Path(self, Path):
+        self._Path = Path
+
+    @property
+    def Calls(self):
+        r"""<p>调用次数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Calls
+
+    @Calls.setter
+    def Calls(self, Calls):
+        self._Calls = Calls
+
+
+    def _deserialize(self, params):
+        self._Path = params.get("Path")
+        self._Calls = params.get("Calls")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloudFunctionProjectRequestCountData(AbstractModel):
+    r"""按项目聚合云函数与 Agent 请求数响应体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Site: <p>站点大区：mainland、intl</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Site: str
+        :param _Scope: <p>查询作用域</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Scope: :class:`tencentcloud.makers.v20261113.models.CloudFunctionProjectRequestCountScope`
+        :param _StartTime: <p>对齐后的查询起始 UTC 毫秒时间戳</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type StartTime: int
+        :param _EndTime: <p>对齐后的查询结束 UTC 毫秒时间戳</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EndTime: int
+        :param _Items: <p>按请求数倒序的项目列表，最多 1000 条</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Items: list of CloudFunctionProjectRequestCountItem
+        """
+        self._Site = None
+        self._Scope = None
+        self._StartTime = None
+        self._EndTime = None
+        self._Items = None
+
+    @property
+    def Site(self):
+        r"""<p>站点大区：mainland、intl</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Site
+
+    @Site.setter
+    def Site(self, Site):
+        self._Site = Site
+
+    @property
+    def Scope(self):
+        r"""<p>查询作用域</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.makers.v20261113.models.CloudFunctionProjectRequestCountScope`
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def StartTime(self):
+        r"""<p>对齐后的查询起始 UTC 毫秒时间戳</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>对齐后的查询结束 UTC 毫秒时间戳</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def Items(self):
+        r"""<p>按请求数倒序的项目列表，最多 1000 条</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of CloudFunctionProjectRequestCountItem
+        """
+        return self._Items
+
+    @Items.setter
+    def Items(self, Items):
+        self._Items = Items
+
+
+    def _deserialize(self, params):
+        self._Site = params.get("Site")
+        if params.get("Scope") is not None:
+            self._Scope = CloudFunctionProjectRequestCountScope()
+            self._Scope._deserialize(params.get("Scope"))
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        if params.get("Items") is not None:
+            self._Items = []
+            for item in params.get("Items"):
+                obj = CloudFunctionProjectRequestCountItem()
+                obj._deserialize(item)
+                self._Items.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloudFunctionProjectRequestCountItem(AbstractModel):
+    r"""单个项目的云函数与 Agent 请求数汇总
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ProjectId: <p>项目 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProjectId: str
+        :param _RequestCount: <p>时间范围内总请求数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type RequestCount: int
+        """
+        self._ProjectId = None
+        self._RequestCount = None
+
+    @property
+    def ProjectId(self):
+        r"""<p>项目 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def RequestCount(self):
+        r"""<p>时间范围内总请求数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._RequestCount
+
+    @RequestCount.setter
+    def RequestCount(self, RequestCount):
+        self._RequestCount = RequestCount
+
+
+    def _deserialize(self, params):
+        self._ProjectId = params.get("ProjectId")
+        self._RequestCount = params.get("RequestCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloudFunctionProjectRequestCountScope(AbstractModel):
+    r"""按项目聚合云函数与 Agent 请求数查询作用域
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AppId: <p>账号 AppId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AppId: str
+        :param _ZoneId: <p>站点 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ZoneId: str
+        :param _ProjectType: <p>项目类型：cloud_function 或 agent</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProjectType: str
+        """
+        self._AppId = None
+        self._ZoneId = None
+        self._ProjectType = None
+
+    @property
+    def AppId(self):
+        r"""<p>账号 AppId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._AppId
+
+    @AppId.setter
+    def AppId(self, AppId):
+        self._AppId = AppId
+
+    @property
+    def ZoneId(self):
+        r"""<p>站点 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def ProjectType(self):
+        r"""<p>项目类型：cloud_function 或 agent</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ProjectType
+
+    @ProjectType.setter
+    def ProjectType(self, ProjectType):
+        self._ProjectType = ProjectType
+
+
+    def _deserialize(self, params):
+        self._AppId = params.get("AppId")
+        self._ZoneId = params.get("ZoneId")
+        self._ProjectType = params.get("ProjectType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloudFunctionRequestCountPoint(AbstractModel):
+    r"""云函数与 Agent 请求数时序点
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Ts: <p>桶起点 UTC 毫秒时间戳</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Ts: int
+        :param _Value: <p>调用次数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Value: int
+        """
+        self._Ts = None
+        self._Value = None
+
+    @property
+    def Ts(self):
+        r"""<p>桶起点 UTC 毫秒时间戳</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Ts
+
+    @Ts.setter
+    def Ts(self, Ts):
+        self._Ts = Ts
+
+    @property
+    def Value(self):
+        r"""<p>调用次数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+
+    def _deserialize(self, params):
+        self._Ts = params.get("Ts")
+        self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloudFunctionStatusCodePoint(AbstractModel):
+    r"""云函数与 Agent 应用层状态码分布时序点
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Ts: <p>桶起点 UTC 毫秒时间戳</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Ts: int
+        :param _Code2xx: <p>2xx 次数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Code2xx: int
+        :param _Code3xx: <p>3xx 次数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Code3xx: int
+        :param _Code4xx: <p>4xx 次数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Code4xx: int
+        :param _Code5xx: <p>5xx 次数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Code5xx: int
+        """
+        self._Ts = None
+        self._Code2xx = None
+        self._Code3xx = None
+        self._Code4xx = None
+        self._Code5xx = None
+
+    @property
+    def Ts(self):
+        r"""<p>桶起点 UTC 毫秒时间戳</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Ts
+
+    @Ts.setter
+    def Ts(self, Ts):
+        self._Ts = Ts
+
+    @property
+    def Code2xx(self):
+        r"""<p>2xx 次数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Code2xx
+
+    @Code2xx.setter
+    def Code2xx(self, Code2xx):
+        self._Code2xx = Code2xx
+
+    @property
+    def Code3xx(self):
+        r"""<p>3xx 次数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Code3xx
+
+    @Code3xx.setter
+    def Code3xx(self, Code3xx):
+        self._Code3xx = Code3xx
+
+    @property
+    def Code4xx(self):
+        r"""<p>4xx 次数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Code4xx
+
+    @Code4xx.setter
+    def Code4xx(self, Code4xx):
+        self._Code4xx = Code4xx
+
+    @property
+    def Code5xx(self):
+        r"""<p>5xx 次数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Code5xx
+
+    @Code5xx.setter
+    def Code5xx(self, Code5xx):
+        self._Code5xx = Code5xx
+
+
+    def _deserialize(self, params):
+        self._Ts = params.get("Ts")
+        self._Code2xx = params.get("Code2xx")
+        self._Code3xx = params.get("Code3xx")
+        self._Code4xx = params.get("Code4xx")
+        self._Code5xx = params.get("Code5xx")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class CosCredentials(AbstractModel):
     r"""COS 临时密钥
 
@@ -293,6 +2206,383 @@ class CosCredentials(AbstractModel):
         if len(memeber_set) > 0:
             warnings.warn("%s fileds are useless." % ",".join(memeber_set))
         
+
+
+class CreateDatabaseRequest(AbstractModel):
+    r"""CreateDatabase请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        :type ZoneId: str
+        :param _Name: <p>库名 1–31 字符，小写字母开头，仅含小写字母、数字或下划线，不允许保留字。</p><p>数据库名称。最长 31，^[a-z][a-z0-9_]{0,30}$，且不能是保留字</p>
+        :type Name: str
+        :param _DatabaseRegion: <p>数据库地域：ap-guangzhou 或 ap-singapore。不能用公共参数 Region 替代。</p><p>库所在地域。ap-guangzhou、ap-singapore</p>
+        :type DatabaseRegion: str
+        :param _ProjectId: <p>要绑定的项目 ID。省略则不绑定。</p><p>项目 ID。缺省不绑定；传入则库 READY 后绑定，别名缺省为 Name</p>
+        :type ProjectId: str
+        :param _Alias: <p>绑定别名，只在指定 ProjectId 时生效；默认为 Name，同一项目内唯一。</p><p>只在同时传入 ProjectId 时生效。缺省为 Name。^[A-Za-z][A-Za-z0-9_]{0,62}$，同一项目内唯一</p>
+        :type Alias: str
+        :param _DisplayName: <p>展示名，最长 128，默认等于 Name。</p><p>展示名。最长 128，默认等于 Name</p>
+        :type DisplayName: str
+        """
+        self._ZoneId = None
+        self._Name = None
+        self._DatabaseRegion = None
+        self._ProjectId = None
+        self._Alias = None
+        self._DisplayName = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def Name(self):
+        r"""<p>库名 1–31 字符，小写字母开头，仅含小写字母、数字或下划线，不允许保留字。</p><p>数据库名称。最长 31，^[a-z][a-z0-9_]{0,30}$，且不能是保留字</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def DatabaseRegion(self):
+        r"""<p>数据库地域：ap-guangzhou 或 ap-singapore。不能用公共参数 Region 替代。</p><p>库所在地域。ap-guangzhou、ap-singapore</p>
+        :rtype: str
+        """
+        return self._DatabaseRegion
+
+    @DatabaseRegion.setter
+    def DatabaseRegion(self, DatabaseRegion):
+        self._DatabaseRegion = DatabaseRegion
+
+    @property
+    def ProjectId(self):
+        r"""<p>要绑定的项目 ID。省略则不绑定。</p><p>项目 ID。缺省不绑定；传入则库 READY 后绑定，别名缺省为 Name</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def Alias(self):
+        r"""<p>绑定别名，只在指定 ProjectId 时生效；默认为 Name，同一项目内唯一。</p><p>只在同时传入 ProjectId 时生效。缺省为 Name。^[A-Za-z][A-Za-z0-9_]{0,62}$，同一项目内唯一</p>
+        :rtype: str
+        """
+        return self._Alias
+
+    @Alias.setter
+    def Alias(self, Alias):
+        self._Alias = Alias
+
+    @property
+    def DisplayName(self):
+        r"""<p>展示名，最长 128，默认等于 Name。</p><p>展示名。最长 128，默认等于 Name</p>
+        :rtype: str
+        """
+        return self._DisplayName
+
+    @DisplayName.setter
+    def DisplayName(self, DisplayName):
+        self._DisplayName = DisplayName
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._Name = params.get("Name")
+        self._DatabaseRegion = params.get("DatabaseRegion")
+        self._ProjectId = params.get("ProjectId")
+        self._Alias = params.get("Alias")
+        self._DisplayName = params.get("DisplayName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateDatabaseResponse(AbstractModel):
+    r"""CreateDatabase返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatabaseId: <p>平台托管 PostgreSQL 的库 ID。</p><p>平台托管 PostgreSQL 的库 ID，makers- 加 8 位小写字母或数字</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DatabaseId: str
+        :param _Name: <p>数据库名称。</p><p>数据库名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Name: str
+        :param _DisplayName: <p>数据库展示名称。</p><p>展示名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DisplayName: str
+        :param _Plan: <p>生效套餐，配额按此套餐计算。</p><p>按站点推导的套餐。plan-free、plan-makers-pro、plan-makers-business。库数上限按这个套餐算</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Plan: str
+        :param _Region: <p>数据库所在地域，不是公共请求接入地域。</p><p>库所在地域。ap-guangzhou、ap-singapore。这是库地域，不是公共参数 Region</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Region: str
+        :param _ZoneId: <p>数据库归属工作空间。</p><p>库归属站点</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ZoneId: str
+        :param _Status: <p>库状态：CREATING、READY、MIGRATING、DELETING、DELETED 或 FAILED。</p><p>库状态。CREATING、READY、MIGRATING、DELETING、DELETED、FAILED</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Status: str
+        :param _FailureCode: <p>建库失败码，例如 ProvisionFailed；成功时为 null。</p><p>失败码。成功时为空</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type FailureCode: str
+        :param _StorageOverLimit: <p>是否因存储超限被设为只读；读取失败时为 false。</p><p>存储达到配额、库已被设为只读时为 true。查询失败按 false</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type StorageOverLimit: bool
+        :param _DataApiHost: <p>Data API 主机名；不可用时不返回。</p><p>Data API 主机名。未知地域时不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DataApiHost: str
+        :param _DataApiUrl: <p>Data API 地址；不可用时不返回。</p><p>Data API 地址，https://{DataApiHost}/rest/v1。未知地域时不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DataApiUrl: str
+        :param _PublishableKey: <p>Data API 可公开密钥，以 pk_ 开头；没有时不返回。</p><p>Data API 可公开密钥，pk_ 开头。台账里没有时不返回。sk_ 只在 RevealDatabaseCredential 下发</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PublishableKey: str
+        :param _CreatedOn: <p>创建时间。</p><p>创建时间，ISO 8601</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CreatedOn: str
+        :param _ModifiedOn: <p>最后修改时间。</p><p>最后修改时间，ISO 8601</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ModifiedOn: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._DatabaseId = None
+        self._Name = None
+        self._DisplayName = None
+        self._Plan = None
+        self._Region = None
+        self._ZoneId = None
+        self._Status = None
+        self._FailureCode = None
+        self._StorageOverLimit = None
+        self._DataApiHost = None
+        self._DataApiUrl = None
+        self._PublishableKey = None
+        self._CreatedOn = None
+        self._ModifiedOn = None
+        self._RequestId = None
+
+    @property
+    def DatabaseId(self):
+        r"""<p>平台托管 PostgreSQL 的库 ID。</p><p>平台托管 PostgreSQL 的库 ID，makers- 加 8 位小写字母或数字</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def Name(self):
+        r"""<p>数据库名称。</p><p>数据库名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def DisplayName(self):
+        r"""<p>数据库展示名称。</p><p>展示名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DisplayName
+
+    @DisplayName.setter
+    def DisplayName(self, DisplayName):
+        self._DisplayName = DisplayName
+
+    @property
+    def Plan(self):
+        r"""<p>生效套餐，配额按此套餐计算。</p><p>按站点推导的套餐。plan-free、plan-makers-pro、plan-makers-business。库数上限按这个套餐算</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Plan
+
+    @Plan.setter
+    def Plan(self, Plan):
+        self._Plan = Plan
+
+    @property
+    def Region(self):
+        r"""<p>数据库所在地域，不是公共请求接入地域。</p><p>库所在地域。ap-guangzhou、ap-singapore。这是库地域，不是公共参数 Region</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Region
+
+    @Region.setter
+    def Region(self, Region):
+        self._Region = Region
+
+    @property
+    def ZoneId(self):
+        r"""<p>数据库归属工作空间。</p><p>库归属站点</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def Status(self):
+        r"""<p>库状态：CREATING、READY、MIGRATING、DELETING、DELETED 或 FAILED。</p><p>库状态。CREATING、READY、MIGRATING、DELETING、DELETED、FAILED</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def FailureCode(self):
+        r"""<p>建库失败码，例如 ProvisionFailed；成功时为 null。</p><p>失败码。成功时为空</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._FailureCode
+
+    @FailureCode.setter
+    def FailureCode(self, FailureCode):
+        self._FailureCode = FailureCode
+
+    @property
+    def StorageOverLimit(self):
+        r"""<p>是否因存储超限被设为只读；读取失败时为 false。</p><p>存储达到配额、库已被设为只读时为 true。查询失败按 false</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._StorageOverLimit
+
+    @StorageOverLimit.setter
+    def StorageOverLimit(self, StorageOverLimit):
+        self._StorageOverLimit = StorageOverLimit
+
+    @property
+    def DataApiHost(self):
+        r"""<p>Data API 主机名；不可用时不返回。</p><p>Data API 主机名。未知地域时不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DataApiHost
+
+    @DataApiHost.setter
+    def DataApiHost(self, DataApiHost):
+        self._DataApiHost = DataApiHost
+
+    @property
+    def DataApiUrl(self):
+        r"""<p>Data API 地址；不可用时不返回。</p><p>Data API 地址，https://{DataApiHost}/rest/v1。未知地域时不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DataApiUrl
+
+    @DataApiUrl.setter
+    def DataApiUrl(self, DataApiUrl):
+        self._DataApiUrl = DataApiUrl
+
+    @property
+    def PublishableKey(self):
+        r"""<p>Data API 可公开密钥，以 pk_ 开头；没有时不返回。</p><p>Data API 可公开密钥，pk_ 开头。台账里没有时不返回。sk_ 只在 RevealDatabaseCredential 下发</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._PublishableKey
+
+    @PublishableKey.setter
+    def PublishableKey(self, PublishableKey):
+        self._PublishableKey = PublishableKey
+
+    @property
+    def CreatedOn(self):
+        r"""<p>创建时间。</p><p>创建时间，ISO 8601</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CreatedOn
+
+    @CreatedOn.setter
+    def CreatedOn(self, CreatedOn):
+        self._CreatedOn = CreatedOn
+
+    @property
+    def ModifiedOn(self):
+        r"""<p>最后修改时间。</p><p>最后修改时间，ISO 8601</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ModifiedOn
+
+    @ModifiedOn.setter
+    def ModifiedOn(self, ModifiedOn):
+        self._ModifiedOn = ModifiedOn
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._DatabaseId = params.get("DatabaseId")
+        self._Name = params.get("Name")
+        self._DisplayName = params.get("DisplayName")
+        self._Plan = params.get("Plan")
+        self._Region = params.get("Region")
+        self._ZoneId = params.get("ZoneId")
+        self._Status = params.get("Status")
+        self._FailureCode = params.get("FailureCode")
+        self._StorageOverLimit = params.get("StorageOverLimit")
+        self._DataApiHost = params.get("DataApiHost")
+        self._DataApiUrl = params.get("DataApiUrl")
+        self._PublishableKey = params.get("PublishableKey")
+        self._CreatedOn = params.get("CreatedOn")
+        self._ModifiedOn = params.get("ModifiedOn")
+        self._RequestId = params.get("RequestId")
 
 
 class CreateDeploymentRequest(AbstractModel):
@@ -1383,6 +3673,603 @@ class CustomDomainItem(AbstractModel):
         
 
 
+class Database(AbstractModel):
+    r"""平台托管 PostgreSQL 数据库
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatabaseId: <p>平台托管 PostgreSQL 的库 ID，makers- 加 8 位小写字母或数字</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DatabaseId: str
+        :param _Name: <p>数据库名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Name: str
+        :param _DisplayName: <p>展示名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DisplayName: str
+        :param _Plan: <p>按站点推导的套餐。plan-free、plan-makers-pro、plan-makers-business。库数上限按这个套餐算</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Plan: str
+        :param _Region: <p>库所在地域。ap-guangzhou、ap-singapore。这是库地域，不是公共参数 Region</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Region: str
+        :param _ZoneId: <p>库归属站点</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ZoneId: str
+        :param _Status: <p>库状态。CREATING、READY、MIGRATING、DELETING、DELETED、FAILED</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Status: str
+        :param _FailureCode: <p>失败码。成功时为空</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type FailureCode: str
+        :param _StorageOverLimit: <p>存储达到配额、库已被设为只读时为 true。查询失败按 false</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type StorageOverLimit: bool
+        :param _DataApiHost: <p>Data API 主机名。未知地域时不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DataApiHost: str
+        :param _DataApiUrl: <p>Data API 地址，https://{DataApiHost}/rest/v1。未知地域时不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DataApiUrl: str
+        :param _PublishableKey: <p>Data API 可公开密钥，pk_ 开头。台账里没有时不返回。sk_ 只在 RevealDatabaseCredential 下发</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PublishableKey: str
+        :param _CreatedOn: <p>创建时间，ISO 8601</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CreatedOn: str
+        :param _ModifiedOn: <p>最后修改时间，ISO 8601</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ModifiedOn: str
+        """
+        self._DatabaseId = None
+        self._Name = None
+        self._DisplayName = None
+        self._Plan = None
+        self._Region = None
+        self._ZoneId = None
+        self._Status = None
+        self._FailureCode = None
+        self._StorageOverLimit = None
+        self._DataApiHost = None
+        self._DataApiUrl = None
+        self._PublishableKey = None
+        self._CreatedOn = None
+        self._ModifiedOn = None
+
+    @property
+    def DatabaseId(self):
+        r"""<p>平台托管 PostgreSQL 的库 ID，makers- 加 8 位小写字母或数字</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def Name(self):
+        r"""<p>数据库名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def DisplayName(self):
+        r"""<p>展示名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DisplayName
+
+    @DisplayName.setter
+    def DisplayName(self, DisplayName):
+        self._DisplayName = DisplayName
+
+    @property
+    def Plan(self):
+        r"""<p>按站点推导的套餐。plan-free、plan-makers-pro、plan-makers-business。库数上限按这个套餐算</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Plan
+
+    @Plan.setter
+    def Plan(self, Plan):
+        self._Plan = Plan
+
+    @property
+    def Region(self):
+        r"""<p>库所在地域。ap-guangzhou、ap-singapore。这是库地域，不是公共参数 Region</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Region
+
+    @Region.setter
+    def Region(self, Region):
+        self._Region = Region
+
+    @property
+    def ZoneId(self):
+        r"""<p>库归属站点</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def Status(self):
+        r"""<p>库状态。CREATING、READY、MIGRATING、DELETING、DELETED、FAILED</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def FailureCode(self):
+        r"""<p>失败码。成功时为空</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._FailureCode
+
+    @FailureCode.setter
+    def FailureCode(self, FailureCode):
+        self._FailureCode = FailureCode
+
+    @property
+    def StorageOverLimit(self):
+        r"""<p>存储达到配额、库已被设为只读时为 true。查询失败按 false</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._StorageOverLimit
+
+    @StorageOverLimit.setter
+    def StorageOverLimit(self, StorageOverLimit):
+        self._StorageOverLimit = StorageOverLimit
+
+    @property
+    def DataApiHost(self):
+        r"""<p>Data API 主机名。未知地域时不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DataApiHost
+
+    @DataApiHost.setter
+    def DataApiHost(self, DataApiHost):
+        self._DataApiHost = DataApiHost
+
+    @property
+    def DataApiUrl(self):
+        r"""<p>Data API 地址，https://{DataApiHost}/rest/v1。未知地域时不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DataApiUrl
+
+    @DataApiUrl.setter
+    def DataApiUrl(self, DataApiUrl):
+        self._DataApiUrl = DataApiUrl
+
+    @property
+    def PublishableKey(self):
+        r"""<p>Data API 可公开密钥，pk_ 开头。台账里没有时不返回。sk_ 只在 RevealDatabaseCredential 下发</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._PublishableKey
+
+    @PublishableKey.setter
+    def PublishableKey(self, PublishableKey):
+        self._PublishableKey = PublishableKey
+
+    @property
+    def CreatedOn(self):
+        r"""<p>创建时间，ISO 8601</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CreatedOn
+
+    @CreatedOn.setter
+    def CreatedOn(self, CreatedOn):
+        self._CreatedOn = CreatedOn
+
+    @property
+    def ModifiedOn(self):
+        r"""<p>最后修改时间，ISO 8601</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ModifiedOn
+
+    @ModifiedOn.setter
+    def ModifiedOn(self, ModifiedOn):
+        self._ModifiedOn = ModifiedOn
+
+
+    def _deserialize(self, params):
+        self._DatabaseId = params.get("DatabaseId")
+        self._Name = params.get("Name")
+        self._DisplayName = params.get("DisplayName")
+        self._Plan = params.get("Plan")
+        self._Region = params.get("Region")
+        self._ZoneId = params.get("ZoneId")
+        self._Status = params.get("Status")
+        self._FailureCode = params.get("FailureCode")
+        self._StorageOverLimit = params.get("StorageOverLimit")
+        self._DataApiHost = params.get("DataApiHost")
+        self._DataApiUrl = params.get("DataApiUrl")
+        self._PublishableKey = params.get("PublishableKey")
+        self._CreatedOn = params.get("CreatedOn")
+        self._ModifiedOn = params.get("ModifiedOn")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DatabaseBinding(AbstractModel):
+    r"""数据库已绑定的项目
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BindingId: <p>绑定记录 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BindingId: str
+        :param _ProjectId: <p>项目 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProjectId: str
+        :param _Alias: <p>环境变量前缀</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Alias: str
+        :param _CreatedOn: <p>绑定时间，ISO 8601</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CreatedOn: str
+        """
+        self._BindingId = None
+        self._ProjectId = None
+        self._Alias = None
+        self._CreatedOn = None
+
+    @property
+    def BindingId(self):
+        r"""<p>绑定记录 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._BindingId
+
+    @BindingId.setter
+    def BindingId(self, BindingId):
+        self._BindingId = BindingId
+
+    @property
+    def ProjectId(self):
+        r"""<p>项目 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def Alias(self):
+        r"""<p>环境变量前缀</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Alias
+
+    @Alias.setter
+    def Alias(self, Alias):
+        self._Alias = Alias
+
+    @property
+    def CreatedOn(self):
+        r"""<p>绑定时间，ISO 8601</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CreatedOn
+
+    @CreatedOn.setter
+    def CreatedOn(self, CreatedOn):
+        self._CreatedOn = CreatedOn
+
+
+    def _deserialize(self, params):
+        self._BindingId = params.get("BindingId")
+        self._ProjectId = params.get("ProjectId")
+        self._Alias = params.get("Alias")
+        self._CreatedOn = params.get("CreatedOn")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DatabaseFilter(AbstractModel):
+    r"""数据库列表过滤条件
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: <p>库名前缀匹配，LIKE 通配符已转义。最长 64</p>
+        :type Name: str
+        :param _Status: <p>精确匹配。CREATING、READY、MIGRATING、DELETING、FAILED。不接受 DELETED</p>
+        :type Status: str
+        :param _Region: <p>库地域精确匹配。ap-guangzhou、ap-singapore</p>
+        :type Region: str
+        :param _ZoneId: <p>站点精确匹配。最长 64</p>
+        :type ZoneId: str
+        """
+        self._Name = None
+        self._Status = None
+        self._Region = None
+        self._ZoneId = None
+
+    @property
+    def Name(self):
+        r"""<p>库名前缀匹配，LIKE 通配符已转义。最长 64</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Status(self):
+        r"""<p>精确匹配。CREATING、READY、MIGRATING、DELETING、FAILED。不接受 DELETED</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Region(self):
+        r"""<p>库地域精确匹配。ap-guangzhou、ap-singapore</p>
+        :rtype: str
+        """
+        return self._Region
+
+    @Region.setter
+    def Region(self, Region):
+        self._Region = Region
+
+    @property
+    def ZoneId(self):
+        r"""<p>站点精确匹配。最长 64</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Status = params.get("Status")
+        self._Region = params.get("Region")
+        self._ZoneId = params.get("ZoneId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DatabaseTable(AbstractModel):
+    r"""public 下的表或视图
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: <p>表名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Name: str
+        :param _Type: <p>BASE TABLE、VIEW 等</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Type: str
+        """
+        self._Name = None
+        self._Type = None
+
+    @property
+    def Name(self):
+        r"""<p>表名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Type(self):
+        r"""<p>BASE TABLE、VIEW 等</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Type = params.get("Type")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteDatabaseRequest(AbstractModel):
+    r"""DeleteDatabase请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        :type ZoneId: str
+        :param _DatabaseId: <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+        :type DatabaseId: str
+        """
+        self._ZoneId = None
+        self._DatabaseId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def DatabaseId(self):
+        r"""<p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._DatabaseId = params.get("DatabaseId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteDatabaseResponse(AbstractModel):
+    r"""DeleteDatabase返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatabaseId: <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DatabaseId: str
+        :param _Status: <p>成功时为 DELETED。</p><p>成功为 DELETED</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Status: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._DatabaseId = None
+        self._Status = None
+        self._RequestId = None
+
+    @property
+    def DatabaseId(self):
+        r"""<p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def Status(self):
+        r"""<p>成功时为 DELETED。</p><p>成功为 DELETED</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._DatabaseId = params.get("DatabaseId")
+        self._Status = params.get("Status")
+        self._RequestId = params.get("RequestId")
+
+
 class DeleteProjectCustomDomainsRequest(AbstractModel):
     r"""DeleteProjectCustomDomains请求参数结构体
 
@@ -2161,6 +5048,759 @@ class DeploymentFilter(AbstractModel):
         
 
 
+class DescribeAgentMetricsByZoneRequest(AbstractModel):
+    r"""DescribeAgentMetricsByZone请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers 站点 ID</p>
+        :type ZoneId: str
+        :param _StartTime: <p>开始时间，Unix 秒（与 EndTime 配合；不传时按 TimeRange 生效）</p>
+        :type StartTime: int
+        :param _EndTime: <p>结束时间，Unix 秒</p>
+        :type EndTime: int
+        :param _TimeRange: <p>快捷时间范围：15min、30min、1hour、6hour、24hour、3day、7day、14day、30day，默认 24hour</p>
+        :type TimeRange: str
+        :param _Environment: <p>环境过滤：all、production、preview，默认 all</p>
+        :type Environment: str
+        :param _Offset: <p>页号（从 0 起，跳过条数 = Offset × Limit），仅作用于 Projects 明细</p>
+        :type Offset: int
+        :param _Limit: <p>每页项目数上限（1~100，默认 10），仅作用于 Projects 明细</p>
+        :type Limit: int
+        """
+        self._ZoneId = None
+        self._StartTime = None
+        self._EndTime = None
+        self._TimeRange = None
+        self._Environment = None
+        self._Offset = None
+        self._Limit = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers 站点 ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def StartTime(self):
+        r"""<p>开始时间，Unix 秒（与 EndTime 配合；不传时按 TimeRange 生效）</p>
+        :rtype: int
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>结束时间，Unix 秒</p>
+        :rtype: int
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def TimeRange(self):
+        r"""<p>快捷时间范围：15min、30min、1hour、6hour、24hour、3day、7day、14day、30day，默认 24hour</p>
+        :rtype: str
+        """
+        return self._TimeRange
+
+    @TimeRange.setter
+    def TimeRange(self, TimeRange):
+        self._TimeRange = TimeRange
+
+    @property
+    def Environment(self):
+        r"""<p>环境过滤：all、production、preview，默认 all</p>
+        :rtype: str
+        """
+        return self._Environment
+
+    @Environment.setter
+    def Environment(self, Environment):
+        self._Environment = Environment
+
+    @property
+    def Offset(self):
+        r"""<p>页号（从 0 起，跳过条数 = Offset × Limit），仅作用于 Projects 明细</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""<p>每页项目数上限（1~100，默认 10），仅作用于 Projects 明细</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._TimeRange = params.get("TimeRange")
+        self._Environment = params.get("Environment")
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAgentMetricsByZoneResponse(AbstractModel):
+    r"""DescribeAgentMetricsByZone返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Overview: <p>概览 KPI 指标列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Overview: list of AgentOverviewItem
+        :param _Charts: <p>时序图表列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Charts: list of AgentMetricChart
+        :param _Total: <p>站点下全量 Agent 项目数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Total: int
+        :param _Projects: <p>当前页按项目拆分的明细列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Projects: list of AgentZoneProjectMetric
+        :param _HitLimit: <p>是否触达 APM 单次返回上限</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type HitLimit: bool
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Overview = None
+        self._Charts = None
+        self._Total = None
+        self._Projects = None
+        self._HitLimit = None
+        self._RequestId = None
+
+    @property
+    def Overview(self):
+        r"""<p>概览 KPI 指标列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of AgentOverviewItem
+        """
+        return self._Overview
+
+    @Overview.setter
+    def Overview(self, Overview):
+        self._Overview = Overview
+
+    @property
+    def Charts(self):
+        r"""<p>时序图表列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of AgentMetricChart
+        """
+        return self._Charts
+
+    @Charts.setter
+    def Charts(self, Charts):
+        self._Charts = Charts
+
+    @property
+    def Total(self):
+        r"""<p>站点下全量 Agent 项目数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Total
+
+    @Total.setter
+    def Total(self, Total):
+        self._Total = Total
+
+    @property
+    def Projects(self):
+        r"""<p>当前页按项目拆分的明细列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of AgentZoneProjectMetric
+        """
+        return self._Projects
+
+    @Projects.setter
+    def Projects(self, Projects):
+        self._Projects = Projects
+
+    @property
+    def HitLimit(self):
+        r"""<p>是否触达 APM 单次返回上限</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._HitLimit
+
+    @HitLimit.setter
+    def HitLimit(self, HitLimit):
+        self._HitLimit = HitLimit
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Overview") is not None:
+            self._Overview = []
+            for item in params.get("Overview"):
+                obj = AgentOverviewItem()
+                obj._deserialize(item)
+                self._Overview.append(obj)
+        if params.get("Charts") is not None:
+            self._Charts = []
+            for item in params.get("Charts"):
+                obj = AgentMetricChart()
+                obj._deserialize(item)
+                self._Charts.append(obj)
+        self._Total = params.get("Total")
+        if params.get("Projects") is not None:
+            self._Projects = []
+            for item in params.get("Projects"):
+                obj = AgentZoneProjectMetric()
+                obj._deserialize(item)
+                self._Projects.append(obj)
+        self._HitLimit = params.get("HitLimit")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeBlobStatsRequest(AbstractModel):
+    r"""DescribeBlobStats请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers 站点 ID</p>
+        :type ZoneId: str
+        :param _Granularity: <p>聚合粒度：5min、1hour、1day</p>
+        :type Granularity: str
+        :param _StartTime: <p>UTC 开始时间，格式 YYYY-MM-DD HH:mm:ss</p>
+        :type StartTime: str
+        :param _EndTime: <p>UTC 结束时间，格式 YYYY-MM-DD HH:mm:ss</p>
+        :type EndTime: str
+        :param _ProjectId: <p>项目 ID，不传则按站点汇总</p>
+        :type ProjectId: str
+        :param _TimezoneOffset: <p>时区偏移（分钟，UTC 以东为正，如 UTC+8 为 480）</p>
+        :type TimezoneOffset: int
+        """
+        self._ZoneId = None
+        self._Granularity = None
+        self._StartTime = None
+        self._EndTime = None
+        self._ProjectId = None
+        self._TimezoneOffset = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers 站点 ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def Granularity(self):
+        r"""<p>聚合粒度：5min、1hour、1day</p>
+        :rtype: str
+        """
+        return self._Granularity
+
+    @Granularity.setter
+    def Granularity(self, Granularity):
+        self._Granularity = Granularity
+
+    @property
+    def StartTime(self):
+        r"""<p>UTC 开始时间，格式 YYYY-MM-DD HH:mm:ss</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>UTC 结束时间，格式 YYYY-MM-DD HH:mm:ss</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def ProjectId(self):
+        r"""<p>项目 ID，不传则按站点汇总</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def TimezoneOffset(self):
+        r"""<p>时区偏移（分钟，UTC 以东为正，如 UTC+8 为 480）</p>
+        :rtype: int
+        """
+        return self._TimezoneOffset
+
+    @TimezoneOffset.setter
+    def TimezoneOffset(self, TimezoneOffset):
+        self._TimezoneOffset = TimezoneOffset
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._Granularity = params.get("Granularity")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._ProjectId = params.get("ProjectId")
+        self._TimezoneOffset = params.get("TimezoneOffset")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeBlobStatsResponse(AbstractModel):
+    r"""DescribeBlobStats返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TimeSeries: <p>请求与流量时序列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TimeSeries: list of BlobTimeSeriesItem
+        :param _Storage: <p>存储容量快照曲线</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Storage: list of BlobStoragePoint
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TimeSeries = None
+        self._Storage = None
+        self._RequestId = None
+
+    @property
+    def TimeSeries(self):
+        r"""<p>请求与流量时序列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of BlobTimeSeriesItem
+        """
+        return self._TimeSeries
+
+    @TimeSeries.setter
+    def TimeSeries(self, TimeSeries):
+        self._TimeSeries = TimeSeries
+
+    @property
+    def Storage(self):
+        r"""<p>存储容量快照曲线</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of BlobStoragePoint
+        """
+        return self._Storage
+
+    @Storage.setter
+    def Storage(self, Storage):
+        self._Storage = Storage
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("TimeSeries") is not None:
+            self._TimeSeries = []
+            for item in params.get("TimeSeries"):
+                obj = BlobTimeSeriesItem()
+                obj._deserialize(item)
+                self._TimeSeries.append(obj)
+        if params.get("Storage") is not None:
+            self._Storage = []
+            for item in params.get("Storage"):
+                obj = BlobStoragePoint()
+                obj._deserialize(item)
+                self._Storage.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCloudFunctionMetricsRequest(AbstractModel):
+    r"""DescribeCloudFunctionMetrics请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers 站点 ID</p>
+        :type ZoneId: str
+        :param _StartTime: <p>开始时间，带显式时区的严格 ISO 8601（Z 或 ±HH:mm）</p>
+        :type StartTime: str
+        :param _EndTime: <p>结束时间，格式同 StartTime</p>
+        :type EndTime: str
+        :param _Interval: <p>聚合粒度：5min（跨度 ≤ 3 天）、hour（≤ 8 天）、day（≤ 32 天）</p>
+        :type Interval: str
+        :param _Metrics: <p>非空指标列表：request_count、duration、mem_usage、mem_duration、status_code、path_top、error_rate</p>
+        :type Metrics: list of str
+        :param _ProjectId: <p>项目 ID，按单项目过滤</p>
+        :type ProjectId: str
+        :param _ProjectType: <p>项目类型：cloud_function、agent</p>
+        :type ProjectType: str
+        :param _Env: <p>部署环境 slug（大小写敏感）：Production、Preview</p>
+        :type Env: str
+        """
+        self._ZoneId = None
+        self._StartTime = None
+        self._EndTime = None
+        self._Interval = None
+        self._Metrics = None
+        self._ProjectId = None
+        self._ProjectType = None
+        self._Env = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers 站点 ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def StartTime(self):
+        r"""<p>开始时间，带显式时区的严格 ISO 8601（Z 或 ±HH:mm）</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>结束时间，格式同 StartTime</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def Interval(self):
+        r"""<p>聚合粒度：5min（跨度 ≤ 3 天）、hour（≤ 8 天）、day（≤ 32 天）</p>
+        :rtype: str
+        """
+        return self._Interval
+
+    @Interval.setter
+    def Interval(self, Interval):
+        self._Interval = Interval
+
+    @property
+    def Metrics(self):
+        r"""<p>非空指标列表：request_count、duration、mem_usage、mem_duration、status_code、path_top、error_rate</p>
+        :rtype: list of str
+        """
+        return self._Metrics
+
+    @Metrics.setter
+    def Metrics(self, Metrics):
+        self._Metrics = Metrics
+
+    @property
+    def ProjectId(self):
+        r"""<p>项目 ID，按单项目过滤</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def ProjectType(self):
+        r"""<p>项目类型：cloud_function、agent</p>
+        :rtype: str
+        """
+        return self._ProjectType
+
+    @ProjectType.setter
+    def ProjectType(self, ProjectType):
+        self._ProjectType = ProjectType
+
+    @property
+    def Env(self):
+        r"""<p>部署环境 slug（大小写敏感）：Production、Preview</p>
+        :rtype: str
+        """
+        return self._Env
+
+    @Env.setter
+    def Env(self, Env):
+        self._Env = Env
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._Interval = params.get("Interval")
+        self._Metrics = params.get("Metrics")
+        self._ProjectId = params.get("ProjectId")
+        self._ProjectType = params.get("ProjectType")
+        self._Env = params.get("Env")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCloudFunctionMetricsResponse(AbstractModel):
+    r"""DescribeCloudFunctionMetrics返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>时序指标数据</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Data: :class:`tencentcloud.makers.v20261113.models.CloudFunctionMetricsData`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>时序指标数据</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.makers.v20261113.models.CloudFunctionMetricsData`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = CloudFunctionMetricsData()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCloudFunctionProjectRequestCountRequest(AbstractModel):
+    r"""DescribeCloudFunctionProjectRequestCount请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers 站点 ID</p>
+        :type ZoneId: str
+        :param _StartTime: <p>开始时间，带显式时区的严格 ISO 8601；跨度上限 32 天</p>
+        :type StartTime: str
+        :param _EndTime: <p>结束时间，格式同 StartTime</p>
+        :type EndTime: str
+        :param _ProjectType: <p>项目类型：cloud_function、agent</p>
+        :type ProjectType: str
+        """
+        self._ZoneId = None
+        self._StartTime = None
+        self._EndTime = None
+        self._ProjectType = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers 站点 ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def StartTime(self):
+        r"""<p>开始时间，带显式时区的严格 ISO 8601；跨度上限 32 天</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>结束时间，格式同 StartTime</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def ProjectType(self):
+        r"""<p>项目类型：cloud_function、agent</p>
+        :rtype: str
+        """
+        return self._ProjectType
+
+    @ProjectType.setter
+    def ProjectType(self, ProjectType):
+        self._ProjectType = ProjectType
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._ProjectType = params.get("ProjectType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCloudFunctionProjectRequestCountResponse(AbstractModel):
+    r"""DescribeCloudFunctionProjectRequestCount返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>项目请求数聚合结果</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Data: :class:`tencentcloud.makers.v20261113.models.CloudFunctionProjectRequestCountData`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>项目请求数聚合结果</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.makers.v20261113.models.CloudFunctionProjectRequestCountData`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = CloudFunctionProjectRequestCountData()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeCosTempTokenRequest(AbstractModel):
     r"""DescribeCosTempToken请求参数结构体
 
@@ -2356,6 +5996,854 @@ class DescribeCosTempTokenResponse(AbstractModel):
         if params.get("Credentials") is not None:
             self._Credentials = CosCredentials()
             self._Credentials._deserialize(params.get("Credentials"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeDatabaseBindingsRequest(AbstractModel):
+    r"""DescribeDatabaseBindings请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        :type ZoneId: str
+        :param _DatabaseId: <p>库 ID</p>
+        :type DatabaseId: str
+        """
+        self._ZoneId = None
+        self._DatabaseId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def DatabaseId(self):
+        r"""<p>库 ID</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._DatabaseId = params.get("DatabaseId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeDatabaseBindingsResponse(AbstractModel):
+    r"""DescribeDatabaseBindings返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Bindings: <p>绑定列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Bindings: list of DatabaseBinding
+        :param _TotalCount: <p>总条数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TotalCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Bindings = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def Bindings(self):
+        r"""<p>绑定列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of DatabaseBinding
+        """
+        return self._Bindings
+
+    @Bindings.setter
+    def Bindings(self, Bindings):
+        self._Bindings = Bindings
+
+    @property
+    def TotalCount(self):
+        r"""<p>总条数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Bindings") is not None:
+            self._Bindings = []
+            for item in params.get("Bindings"):
+                obj = DatabaseBinding()
+                obj._deserialize(item)
+                self._Bindings.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeDatabaseDetailRequest(AbstractModel):
+    r"""DescribeDatabaseDetail请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        :type ZoneId: str
+        :param _DatabaseId: <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID，makers- 加 8 位小写字母或数字</p>
+        :type DatabaseId: str
+        """
+        self._ZoneId = None
+        self._DatabaseId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def DatabaseId(self):
+        r"""<p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID，makers- 加 8 位小写字母或数字</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._DatabaseId = params.get("DatabaseId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeDatabaseDetailResponse(AbstractModel):
+    r"""DescribeDatabaseDetail返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatabaseId: <p>平台托管 PostgreSQL 的库 ID。</p><p>平台托管 PostgreSQL 的库 ID，makers- 加 8 位小写字母或数字</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DatabaseId: str
+        :param _Name: <p>数据库名称。</p><p>数据库名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Name: str
+        :param _DisplayName: <p>数据库展示名称。</p><p>展示名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DisplayName: str
+        :param _Plan: <p>生效套餐，配额按此套餐计算。</p><p>按站点推导的套餐。plan-free、plan-makers-pro、plan-makers-business。库数上限按这个套餐算</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Plan: str
+        :param _Region: <p>数据库所在地域，不是公共请求接入地域。</p><p>库所在地域。ap-guangzhou、ap-singapore。这是库地域，不是公共参数 Region</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Region: str
+        :param _ZoneId: <p>数据库归属工作空间。</p><p>库归属站点</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ZoneId: str
+        :param _Status: <p>库状态：CREATING、READY、MIGRATING、DELETING、DELETED 或 FAILED。</p><p>库状态。CREATING、READY、MIGRATING、DELETING、DELETED、FAILED</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Status: str
+        :param _FailureCode: <p>建库失败码，例如 ProvisionFailed；成功时为 null。</p><p>失败码。成功时为空</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type FailureCode: str
+        :param _StorageOverLimit: <p>是否因存储超限被设为只读；读取失败时为 false。</p><p>存储达到配额、库已被设为只读时为 true。查询失败按 false</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type StorageOverLimit: bool
+        :param _DataApiHost: <p>Data API 主机名；不可用时不返回。</p><p>Data API 主机名。未知地域时不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DataApiHost: str
+        :param _DataApiUrl: <p>Data API 地址；不可用时不返回。</p><p>Data API 地址，https://{DataApiHost}/rest/v1。未知地域时不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DataApiUrl: str
+        :param _PublishableKey: <p>Data API 可公开密钥，以 pk_ 开头；没有时不返回。</p><p>Data API 可公开密钥，pk_ 开头。台账里没有时不返回。sk_ 只在 RevealDatabaseCredential 下发</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PublishableKey: str
+        :param _CreatedOn: <p>创建时间。</p><p>创建时间，ISO 8601</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CreatedOn: str
+        :param _ModifiedOn: <p>最后修改时间。</p><p>最后修改时间，ISO 8601</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ModifiedOn: str
+        :param _StorageUsedBytes: <p>数据库实际磁盘用量（字节）；仅 READY 且读到用量时返回，缺省不等于 0。</p>
+        :type StorageUsedBytes: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._DatabaseId = None
+        self._Name = None
+        self._DisplayName = None
+        self._Plan = None
+        self._Region = None
+        self._ZoneId = None
+        self._Status = None
+        self._FailureCode = None
+        self._StorageOverLimit = None
+        self._DataApiHost = None
+        self._DataApiUrl = None
+        self._PublishableKey = None
+        self._CreatedOn = None
+        self._ModifiedOn = None
+        self._StorageUsedBytes = None
+        self._RequestId = None
+
+    @property
+    def DatabaseId(self):
+        r"""<p>平台托管 PostgreSQL 的库 ID。</p><p>平台托管 PostgreSQL 的库 ID，makers- 加 8 位小写字母或数字</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def Name(self):
+        r"""<p>数据库名称。</p><p>数据库名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def DisplayName(self):
+        r"""<p>数据库展示名称。</p><p>展示名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DisplayName
+
+    @DisplayName.setter
+    def DisplayName(self, DisplayName):
+        self._DisplayName = DisplayName
+
+    @property
+    def Plan(self):
+        r"""<p>生效套餐，配额按此套餐计算。</p><p>按站点推导的套餐。plan-free、plan-makers-pro、plan-makers-business。库数上限按这个套餐算</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Plan
+
+    @Plan.setter
+    def Plan(self, Plan):
+        self._Plan = Plan
+
+    @property
+    def Region(self):
+        r"""<p>数据库所在地域，不是公共请求接入地域。</p><p>库所在地域。ap-guangzhou、ap-singapore。这是库地域，不是公共参数 Region</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Region
+
+    @Region.setter
+    def Region(self, Region):
+        self._Region = Region
+
+    @property
+    def ZoneId(self):
+        r"""<p>数据库归属工作空间。</p><p>库归属站点</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def Status(self):
+        r"""<p>库状态：CREATING、READY、MIGRATING、DELETING、DELETED 或 FAILED。</p><p>库状态。CREATING、READY、MIGRATING、DELETING、DELETED、FAILED</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def FailureCode(self):
+        r"""<p>建库失败码，例如 ProvisionFailed；成功时为 null。</p><p>失败码。成功时为空</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._FailureCode
+
+    @FailureCode.setter
+    def FailureCode(self, FailureCode):
+        self._FailureCode = FailureCode
+
+    @property
+    def StorageOverLimit(self):
+        r"""<p>是否因存储超限被设为只读；读取失败时为 false。</p><p>存储达到配额、库已被设为只读时为 true。查询失败按 false</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._StorageOverLimit
+
+    @StorageOverLimit.setter
+    def StorageOverLimit(self, StorageOverLimit):
+        self._StorageOverLimit = StorageOverLimit
+
+    @property
+    def DataApiHost(self):
+        r"""<p>Data API 主机名；不可用时不返回。</p><p>Data API 主机名。未知地域时不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DataApiHost
+
+    @DataApiHost.setter
+    def DataApiHost(self, DataApiHost):
+        self._DataApiHost = DataApiHost
+
+    @property
+    def DataApiUrl(self):
+        r"""<p>Data API 地址；不可用时不返回。</p><p>Data API 地址，https://{DataApiHost}/rest/v1。未知地域时不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DataApiUrl
+
+    @DataApiUrl.setter
+    def DataApiUrl(self, DataApiUrl):
+        self._DataApiUrl = DataApiUrl
+
+    @property
+    def PublishableKey(self):
+        r"""<p>Data API 可公开密钥，以 pk_ 开头；没有时不返回。</p><p>Data API 可公开密钥，pk_ 开头。台账里没有时不返回。sk_ 只在 RevealDatabaseCredential 下发</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._PublishableKey
+
+    @PublishableKey.setter
+    def PublishableKey(self, PublishableKey):
+        self._PublishableKey = PublishableKey
+
+    @property
+    def CreatedOn(self):
+        r"""<p>创建时间。</p><p>创建时间，ISO 8601</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CreatedOn
+
+    @CreatedOn.setter
+    def CreatedOn(self, CreatedOn):
+        self._CreatedOn = CreatedOn
+
+    @property
+    def ModifiedOn(self):
+        r"""<p>最后修改时间。</p><p>最后修改时间，ISO 8601</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ModifiedOn
+
+    @ModifiedOn.setter
+    def ModifiedOn(self, ModifiedOn):
+        self._ModifiedOn = ModifiedOn
+
+    @property
+    def StorageUsedBytes(self):
+        r"""<p>数据库实际磁盘用量（字节）；仅 READY 且读到用量时返回，缺省不等于 0。</p>
+        :rtype: int
+        """
+        return self._StorageUsedBytes
+
+    @StorageUsedBytes.setter
+    def StorageUsedBytes(self, StorageUsedBytes):
+        self._StorageUsedBytes = StorageUsedBytes
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._DatabaseId = params.get("DatabaseId")
+        self._Name = params.get("Name")
+        self._DisplayName = params.get("DisplayName")
+        self._Plan = params.get("Plan")
+        self._Region = params.get("Region")
+        self._ZoneId = params.get("ZoneId")
+        self._Status = params.get("Status")
+        self._FailureCode = params.get("FailureCode")
+        self._StorageOverLimit = params.get("StorageOverLimit")
+        self._DataApiHost = params.get("DataApiHost")
+        self._DataApiUrl = params.get("DataApiUrl")
+        self._PublishableKey = params.get("PublishableKey")
+        self._CreatedOn = params.get("CreatedOn")
+        self._ModifiedOn = params.get("ModifiedOn")
+        self._StorageUsedBytes = params.get("StorageUsedBytes")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeDatabaseObjectsRequest(AbstractModel):
+    r"""DescribeDatabaseObjects请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        :type ZoneId: str
+        :param _DatabaseId: <p>库 ID。库必须 READY</p>
+        :type DatabaseId: str
+        """
+        self._ZoneId = None
+        self._DatabaseId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def DatabaseId(self):
+        r"""<p>库 ID。库必须 READY</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._DatabaseId = params.get("DatabaseId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeDatabaseObjectsResponse(AbstractModel):
+    r"""DescribeDatabaseObjects返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatabaseId: <p>库 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DatabaseId: str
+        :param _Tables: <p>public 下的表和视图</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Tables: list of DatabaseTable
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._DatabaseId = None
+        self._Tables = None
+        self._RequestId = None
+
+    @property
+    def DatabaseId(self):
+        r"""<p>库 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def Tables(self):
+        r"""<p>public 下的表和视图</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of DatabaseTable
+        """
+        return self._Tables
+
+    @Tables.setter
+    def Tables(self, Tables):
+        self._Tables = Tables
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._DatabaseId = params.get("DatabaseId")
+        if params.get("Tables") is not None:
+            self._Tables = []
+            for item in params.get("Tables"):
+                obj = DatabaseTable()
+                obj._deserialize(item)
+                self._Tables.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeDatabaseQuotaRequest(AbstractModel):
+    r"""DescribeDatabaseQuota请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        :type ZoneId: str
+        """
+        self._ZoneId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeDatabaseQuotaResponse(AbstractModel):
+    r"""DescribeDatabaseQuota返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Plan: <p>回显入参套餐。缺省 plan-free</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Plan: str
+        :param _Limit: <p>该套餐的库数上限。白名单 AppId 为 9007199254740991，表示不封顶</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Limit: int
+        :param _Used: <p>该 AppId 下未删除的库数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Used: int
+        :param _StorageQuotaMb: <p>套餐单库存储上限（MB）</p><p>默认值：100</p><p>Free 100、Pro 8192、Business 153600。</p>
+        :type StorageQuotaMb: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Plan = None
+        self._Limit = None
+        self._Used = None
+        self._StorageQuotaMb = None
+        self._RequestId = None
+
+    @property
+    def Plan(self):
+        r"""<p>回显入参套餐。缺省 plan-free</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Plan
+
+    @Plan.setter
+    def Plan(self, Plan):
+        self._Plan = Plan
+
+    @property
+    def Limit(self):
+        r"""<p>该套餐的库数上限。白名单 AppId 为 9007199254740991，表示不封顶</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def Used(self):
+        r"""<p>该 AppId 下未删除的库数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Used
+
+    @Used.setter
+    def Used(self, Used):
+        self._Used = Used
+
+    @property
+    def StorageQuotaMb(self):
+        r"""<p>套餐单库存储上限（MB）</p><p>默认值：100</p><p>Free 100、Pro 8192、Business 153600。</p>
+        :rtype: int
+        """
+        return self._StorageQuotaMb
+
+    @StorageQuotaMb.setter
+    def StorageQuotaMb(self, StorageQuotaMb):
+        self._StorageQuotaMb = StorageQuotaMb
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Plan = params.get("Plan")
+        self._Limit = params.get("Limit")
+        self._Used = params.get("Used")
+        self._StorageQuotaMb = params.get("StorageQuotaMb")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeDatabasesRequest(AbstractModel):
+    r"""DescribeDatabases请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        :type ZoneId: str
+        :param _PageNumber: <p>页码，从 1 起。不传 PageSize 时被忽略</p>
+        :type PageNumber: int
+        :param _PageSize: <p>每页条数，1~100。不传则返回全部</p>
+        :type PageSize: int
+        :param _Filters: <p>过滤条件。一个对象</p>
+        :type Filters: :class:`tencentcloud.makers.v20261113.models.DatabaseFilter`
+        """
+        self._ZoneId = None
+        self._PageNumber = None
+        self._PageSize = None
+        self._Filters = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def PageNumber(self):
+        r"""<p>页码，从 1 起。不传 PageSize 时被忽略</p>
+        :rtype: int
+        """
+        return self._PageNumber
+
+    @PageNumber.setter
+    def PageNumber(self, PageNumber):
+        self._PageNumber = PageNumber
+
+    @property
+    def PageSize(self):
+        r"""<p>每页条数，1~100。不传则返回全部</p>
+        :rtype: int
+        """
+        return self._PageSize
+
+    @PageSize.setter
+    def PageSize(self, PageSize):
+        self._PageSize = PageSize
+
+    @property
+    def Filters(self):
+        r"""<p>过滤条件。一个对象</p>
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DatabaseFilter`
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._PageNumber = params.get("PageNumber")
+        self._PageSize = params.get("PageSize")
+        if params.get("Filters") is not None:
+            self._Filters = DatabaseFilter()
+            self._Filters._deserialize(params.get("Filters"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeDatabasesResponse(AbstractModel):
+    r"""DescribeDatabases返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Databases: <p>数据库列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Databases: list of Database
+        :param _TotalCount: <p>过滤后的总条数，忽略分页</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TotalCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Databases = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def Databases(self):
+        r"""<p>数据库列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of Database
+        """
+        return self._Databases
+
+    @Databases.setter
+    def Databases(self, Databases):
+        self._Databases = Databases
+
+    @property
+    def TotalCount(self):
+        r"""<p>过滤后的总条数，忽略分页</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Databases") is not None:
+            self._Databases = []
+            for item in params.get("Databases"):
+                obj = Database()
+                obj._deserialize(item)
+                self._Databases.append(obj)
+        self._TotalCount = params.get("TotalCount")
         self._RequestId = params.get("RequestId")
 
 
@@ -2831,6 +7319,124 @@ class DescribeEnvironmentsResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeProjectDatabasesRequest(AbstractModel):
+    r"""DescribeProjectDatabases请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        :type ZoneId: str
+        :param _ProjectId: <p>项目 ID。</p><p>项目 ID</p>
+        :type ProjectId: str
+        """
+        self._ZoneId = None
+        self._ProjectId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def ProjectId(self):
+        r"""<p>项目 ID。</p><p>项目 ID</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._ProjectId = params.get("ProjectId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeProjectDatabasesResponse(AbstractModel):
+    r"""DescribeProjectDatabases返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Databases: <p>项目绑定的未删除数据库。</p><p>已绑定的库</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Databases: list of ProjectDatabase
+        :param _TotalCount: <p>匹配的总条数。</p><p>总条数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TotalCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Databases = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def Databases(self):
+        r"""<p>项目绑定的未删除数据库。</p><p>已绑定的库</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ProjectDatabase
+        """
+        return self._Databases
+
+    @Databases.setter
+    def Databases(self, Databases):
+        self._Databases = Databases
+
+    @property
+    def TotalCount(self):
+        r"""<p>匹配的总条数。</p><p>总条数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Databases") is not None:
+            self._Databases = []
+            for item in params.get("Databases"):
+                obj = ProjectDatabase()
+                obj._deserialize(item)
+                self._Databases.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeProjectEnvsRequest(AbstractModel):
     r"""DescribeProjectEnvs请求参数结构体
 
@@ -3175,6 +7781,634 @@ class DescribeProjectsResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeTimingFunctionAnalysisDataRequest(AbstractModel):
+    r"""DescribeTimingFunctionAnalysisData请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers 站点 ID</p>
+        :type ZoneId: str
+        :param _StartTime: <p>开始时间，ISO 8601 带时区</p>
+        :type StartTime: str
+        :param _EndTime: <p>结束时间，ISO 8601 带时区</p>
+        :type EndTime: str
+        :param _Interval: <p>时间粒度：min、5min、hour、day</p>
+        :type Interval: str
+        :param _MetricNames: <p>指标名列表：function_requestCount、function_cpuCostTime、function_wallClockTime 及 p50/p90/p99 分位指标</p>
+        :type MetricNames: list of str
+        :param _Filters: <p>过滤条件列表</p>
+        :type Filters: list of AnalysisFilter
+        :param _Area: <p>统计地域：global、mainland、overseas</p>
+        :type Area: str
+        :param _ProjectId: <p>项目 ID</p>
+        :type ProjectId: str
+        :param _Env: <p>部署环境 slug</p>
+        :type Env: str
+        :param _Hosts: <p>指定域名列表</p>
+        :type Hosts: list of str
+        """
+        self._ZoneId = None
+        self._StartTime = None
+        self._EndTime = None
+        self._Interval = None
+        self._MetricNames = None
+        self._Filters = None
+        self._Area = None
+        self._ProjectId = None
+        self._Env = None
+        self._Hosts = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers 站点 ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def StartTime(self):
+        r"""<p>开始时间，ISO 8601 带时区</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>结束时间，ISO 8601 带时区</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def Interval(self):
+        r"""<p>时间粒度：min、5min、hour、day</p>
+        :rtype: str
+        """
+        return self._Interval
+
+    @Interval.setter
+    def Interval(self, Interval):
+        self._Interval = Interval
+
+    @property
+    def MetricNames(self):
+        r"""<p>指标名列表：function_requestCount、function_cpuCostTime、function_wallClockTime 及 p50/p90/p99 分位指标</p>
+        :rtype: list of str
+        """
+        return self._MetricNames
+
+    @MetricNames.setter
+    def MetricNames(self, MetricNames):
+        self._MetricNames = MetricNames
+
+    @property
+    def Filters(self):
+        r"""<p>过滤条件列表</p>
+        :rtype: list of AnalysisFilter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Area(self):
+        r"""<p>统计地域：global、mainland、overseas</p>
+        :rtype: str
+        """
+        return self._Area
+
+    @Area.setter
+    def Area(self, Area):
+        self._Area = Area
+
+    @property
+    def ProjectId(self):
+        r"""<p>项目 ID</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def Env(self):
+        r"""<p>部署环境 slug</p>
+        :rtype: str
+        """
+        return self._Env
+
+    @Env.setter
+    def Env(self, Env):
+        self._Env = Env
+
+    @property
+    def Hosts(self):
+        r"""<p>指定域名列表</p>
+        :rtype: list of str
+        """
+        return self._Hosts
+
+    @Hosts.setter
+    def Hosts(self, Hosts):
+        self._Hosts = Hosts
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._Interval = params.get("Interval")
+        self._MetricNames = params.get("MetricNames")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = AnalysisFilter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Area = params.get("Area")
+        self._ProjectId = params.get("ProjectId")
+        self._Env = params.get("Env")
+        self._Hosts = params.get("Hosts")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeTimingFunctionAnalysisDataResponse(AbstractModel):
+    r"""DescribeTimingFunctionAnalysisData返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>边缘函数时序数据列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Data: list of L7AnalysisDataItem
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>边缘函数时序数据列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of L7AnalysisDataItem
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = []
+            for item in params.get("Data"):
+                obj = L7AnalysisDataItem()
+                obj._deserialize(item)
+                self._Data.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeTimingFunctionRequestCountDataRequest(AbstractModel):
+    r"""DescribeTimingFunctionRequestCountData请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers 站点 ID</p>
+        :type ZoneId: str
+        :param _StartTime: <p>开始时间，ISO 8601 带时区</p>
+        :type StartTime: str
+        :param _EndTime: <p>结束时间，ISO 8601 带时区</p>
+        :type EndTime: str
+        :param _Interval: <p>时间粒度：min、5min、hour、day</p>
+        :type Interval: str
+        :param _Area: <p>统计地域：global、mainland、overseas</p>
+        :type Area: str
+        :param _ProjectId: <p>项目 ID</p>
+        :type ProjectId: str
+        :param _Env: <p>部署环境 slug</p>
+        :type Env: str
+        :param _Hosts: <p>指定域名列表</p>
+        :type Hosts: list of str
+        """
+        self._ZoneId = None
+        self._StartTime = None
+        self._EndTime = None
+        self._Interval = None
+        self._Area = None
+        self._ProjectId = None
+        self._Env = None
+        self._Hosts = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers 站点 ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def StartTime(self):
+        r"""<p>开始时间，ISO 8601 带时区</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>结束时间，ISO 8601 带时区</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def Interval(self):
+        r"""<p>时间粒度：min、5min、hour、day</p>
+        :rtype: str
+        """
+        return self._Interval
+
+    @Interval.setter
+    def Interval(self, Interval):
+        self._Interval = Interval
+
+    @property
+    def Area(self):
+        r"""<p>统计地域：global、mainland、overseas</p>
+        :rtype: str
+        """
+        return self._Area
+
+    @Area.setter
+    def Area(self, Area):
+        self._Area = Area
+
+    @property
+    def ProjectId(self):
+        r"""<p>项目 ID</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def Env(self):
+        r"""<p>部署环境 slug</p>
+        :rtype: str
+        """
+        return self._Env
+
+    @Env.setter
+    def Env(self, Env):
+        self._Env = Env
+
+    @property
+    def Hosts(self):
+        r"""<p>指定域名列表</p>
+        :rtype: list of str
+        """
+        return self._Hosts
+
+    @Hosts.setter
+    def Hosts(self, Hosts):
+        self._Hosts = Hosts
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._Interval = params.get("Interval")
+        self._Area = params.get("Area")
+        self._ProjectId = params.get("ProjectId")
+        self._Env = params.get("Env")
+        self._Hosts = params.get("Hosts")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeTimingFunctionRequestCountDataResponse(AbstractModel):
+    r"""DescribeTimingFunctionRequestCountData返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>总请求数/执行成功/执行异常三条曲线</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Data: list of GroupedTypeValueItem
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>总请求数/执行成功/执行异常三条曲线</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of GroupedTypeValueItem
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = []
+            for item in params.get("Data"):
+                obj = GroupedTypeValueItem()
+                obj._deserialize(item)
+                self._Data.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeTimingL7StatusCategoryDataRequest(AbstractModel):
+    r"""DescribeTimingL7StatusCategoryData请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers 站点 ID</p>
+        :type ZoneId: str
+        :param _StartTime: <p>开始时间，ISO 8601 带时区</p>
+        :type StartTime: str
+        :param _EndTime: <p>结束时间，ISO 8601 带时区</p>
+        :type EndTime: str
+        :param _Interval: <p>时间粒度：min、5min、hour、day</p>
+        :type Interval: str
+        :param _Filters: <p>过滤条件列表</p>
+        :type Filters: list of AnalysisFilter
+        :param _Area: <p>统计地域：global、mainland、overseas</p>
+        :type Area: str
+        :param _ProjectId: <p>项目 ID，按单项目过滤</p>
+        :type ProjectId: str
+        :param _Env: <p>部署环境 slug</p>
+        :type Env: str
+        :param _Hosts: <p>指定域名列表（优先于 ProjectId 自动查域名）</p>
+        :type Hosts: list of str
+        """
+        self._ZoneId = None
+        self._StartTime = None
+        self._EndTime = None
+        self._Interval = None
+        self._Filters = None
+        self._Area = None
+        self._ProjectId = None
+        self._Env = None
+        self._Hosts = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers 站点 ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def StartTime(self):
+        r"""<p>开始时间，ISO 8601 带时区</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>结束时间，ISO 8601 带时区</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def Interval(self):
+        r"""<p>时间粒度：min、5min、hour、day</p>
+        :rtype: str
+        """
+        return self._Interval
+
+    @Interval.setter
+    def Interval(self, Interval):
+        self._Interval = Interval
+
+    @property
+    def Filters(self):
+        r"""<p>过滤条件列表</p>
+        :rtype: list of AnalysisFilter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Area(self):
+        r"""<p>统计地域：global、mainland、overseas</p>
+        :rtype: str
+        """
+        return self._Area
+
+    @Area.setter
+    def Area(self, Area):
+        self._Area = Area
+
+    @property
+    def ProjectId(self):
+        r"""<p>项目 ID，按单项目过滤</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def Env(self):
+        r"""<p>部署环境 slug</p>
+        :rtype: str
+        """
+        return self._Env
+
+    @Env.setter
+    def Env(self, Env):
+        self._Env = Env
+
+    @property
+    def Hosts(self):
+        r"""<p>指定域名列表（优先于 ProjectId 自动查域名）</p>
+        :rtype: list of str
+        """
+        return self._Hosts
+
+    @Hosts.setter
+    def Hosts(self, Hosts):
+        self._Hosts = Hosts
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._Interval = params.get("Interval")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = AnalysisFilter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Area = params.get("Area")
+        self._ProjectId = params.get("ProjectId")
+        self._Env = params.get("Env")
+        self._Hosts = params.get("Hosts")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeTimingL7StatusCategoryDataResponse(AbstractModel):
+    r"""DescribeTimingL7StatusCategoryData返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>按状态码分类的 5 条时序曲线</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Data: list of GroupedTypeValueItem
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>按状态码分类的 5 条时序曲线</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of GroupedTypeValueItem
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = []
+            for item in params.get("Data"):
+                obj = GroupedTypeValueItem()
+                obj._deserialize(item)
+                self._Data.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeZoneCustomDomainsRequest(AbstractModel):
     r"""DescribeZoneCustomDomains请求参数结构体
 
@@ -3310,6 +8544,152 @@ class DescribeZoneCustomDomainsResponse(AbstractModel):
                 obj = ZoneDomain()
                 obj._deserialize(item)
                 self._PagesDomains.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeZoneL7AnalysisDataRequest(AbstractModel):
+    r"""DescribeZoneL7AnalysisData请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers 站点 ID</p>
+        :type ZoneId: str
+        :param _StartTime: <p>开始时间，ISO 8601 带时区，如 2026-12-08T15:00:00+08:00；跨度上限 32 天</p>
+        :type StartTime: str
+        :param _EndTime: <p>结束时间，ISO 8601 带时区</p>
+        :type EndTime: str
+        :param _Interval: <p>时间粒度：min、5min、hour、day</p>
+        :type Interval: str
+        :param _MetricNames: <p>指标名列表，如 l7Flow_flux、l7Flow_request、l7Flow_bandwidth</p>
+        :type MetricNames: list of str
+        """
+        self._ZoneId = None
+        self._StartTime = None
+        self._EndTime = None
+        self._Interval = None
+        self._MetricNames = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers 站点 ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def StartTime(self):
+        r"""<p>开始时间，ISO 8601 带时区，如 2026-12-08T15:00:00+08:00；跨度上限 32 天</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>结束时间，ISO 8601 带时区</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def Interval(self):
+        r"""<p>时间粒度：min、5min、hour、day</p>
+        :rtype: str
+        """
+        return self._Interval
+
+    @Interval.setter
+    def Interval(self, Interval):
+        self._Interval = Interval
+
+    @property
+    def MetricNames(self):
+        r"""<p>指标名列表，如 l7Flow_flux、l7Flow_request、l7Flow_bandwidth</p>
+        :rtype: list of str
+        """
+        return self._MetricNames
+
+    @MetricNames.setter
+    def MetricNames(self, MetricNames):
+        self._MetricNames = MetricNames
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._Interval = params.get("Interval")
+        self._MetricNames = params.get("MetricNames")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeZoneL7AnalysisDataResponse(AbstractModel):
+    r"""DescribeZoneL7AnalysisData返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>L7 访问时序数据列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Data: list of L7AnalysisDataItem
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>L7 访问时序数据列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of L7AnalysisDataItem
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = []
+            for item in params.get("Data"):
+                obj = L7AnalysisDataItem()
+                obj._deserialize(item)
+                self._Data.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -3776,6 +9156,235 @@ class EnvironmentEnvVar(AbstractModel):
         
 
 
+class ExecuteDatabaseStatementRequest(AbstractModel):
+    r"""ExecuteDatabaseStatement请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatabaseId: <p>平台托管 PostgreSQL 的库 ID，数据库必须处于 READY 状态。</p>
+        :type DatabaseId: str
+        :param _Scope: <p>仅支持 ADMIN，兼容历史小写 admin。</p>
+        :type Scope: str
+        :param _SQL: <p>待执行 SQL，最长 10000 字符；控制台代执行，每条 15 秒、最多返回 200 行。</p>
+        :type SQL: str
+        :param _Parameters: <p>绑定参数，JSON 数组字符串。使用时仅允许一条 SQL。</p>
+        :type Parameters: str
+        :param _ZoneId: <p>工作空间 ID，必须属于当前账号。</p>
+        :type ZoneId: str
+        """
+        self._DatabaseId = None
+        self._Scope = None
+        self._SQL = None
+        self._Parameters = None
+        self._ZoneId = None
+
+    @property
+    def DatabaseId(self):
+        r"""<p>平台托管 PostgreSQL 的库 ID，数据库必须处于 READY 状态。</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def Scope(self):
+        r"""<p>仅支持 ADMIN，兼容历史小写 admin。</p>
+        :rtype: str
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def SQL(self):
+        r"""<p>待执行 SQL，最长 10000 字符；控制台代执行，每条 15 秒、最多返回 200 行。</p>
+        :rtype: str
+        """
+        return self._SQL
+
+    @SQL.setter
+    def SQL(self, SQL):
+        self._SQL = SQL
+
+    @property
+    def Parameters(self):
+        r"""<p>绑定参数，JSON 数组字符串。使用时仅允许一条 SQL。</p>
+        :rtype: str
+        """
+        return self._Parameters
+
+    @Parameters.setter
+    def Parameters(self, Parameters):
+        self._Parameters = Parameters
+
+    @property
+    def ZoneId(self):
+        r"""<p>工作空间 ID，必须属于当前账号。</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+
+    def _deserialize(self, params):
+        self._DatabaseId = params.get("DatabaseId")
+        self._Scope = params.get("Scope")
+        self._SQL = params.get("SQL")
+        self._Parameters = params.get("Parameters")
+        self._ZoneId = params.get("ZoneId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ExecuteDatabaseStatementResponse(AbstractModel):
+    r"""ExecuteDatabaseStatement返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatabaseId: <p>平台托管 PostgreSQL 的库 ID。</p>
+        :type DatabaseId: str
+        :param _Scope: <p>实际执行范围，回显 ADMIN。</p>
+        :type Scope: str
+        :param _Command: <p>最后一条语句的 PostgreSQL 命令标签。</p>
+        :type Command: str
+        :param _RowCount: <p>最后一条语句影响或返回的行数。</p>
+        :type RowCount: int
+        :param _Rows: <p>最后一条语句的行结果，JSON 数组字符串。</p>
+        :type Rows: str
+        :param _Truncated: <p>最后一条语句的结果是否截断。</p>
+        :type Truncated: bool
+        :param _Results: <p>逐条结果的 JSON 数组字符串；解码后的 Rows 是数组。</p>
+        :type Results: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._DatabaseId = None
+        self._Scope = None
+        self._Command = None
+        self._RowCount = None
+        self._Rows = None
+        self._Truncated = None
+        self._Results = None
+        self._RequestId = None
+
+    @property
+    def DatabaseId(self):
+        r"""<p>平台托管 PostgreSQL 的库 ID。</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def Scope(self):
+        r"""<p>实际执行范围，回显 ADMIN。</p>
+        :rtype: str
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def Command(self):
+        r"""<p>最后一条语句的 PostgreSQL 命令标签。</p>
+        :rtype: str
+        """
+        return self._Command
+
+    @Command.setter
+    def Command(self, Command):
+        self._Command = Command
+
+    @property
+    def RowCount(self):
+        r"""<p>最后一条语句影响或返回的行数。</p>
+        :rtype: int
+        """
+        return self._RowCount
+
+    @RowCount.setter
+    def RowCount(self, RowCount):
+        self._RowCount = RowCount
+
+    @property
+    def Rows(self):
+        r"""<p>最后一条语句的行结果，JSON 数组字符串。</p>
+        :rtype: str
+        """
+        return self._Rows
+
+    @Rows.setter
+    def Rows(self, Rows):
+        self._Rows = Rows
+
+    @property
+    def Truncated(self):
+        r"""<p>最后一条语句的结果是否截断。</p>
+        :rtype: bool
+        """
+        return self._Truncated
+
+    @Truncated.setter
+    def Truncated(self, Truncated):
+        self._Truncated = Truncated
+
+    @property
+    def Results(self):
+        r"""<p>逐条结果的 JSON 数组字符串；解码后的 Rows 是数组。</p>
+        :rtype: str
+        """
+        return self._Results
+
+    @Results.setter
+    def Results(self, Results):
+        self._Results = Results
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._DatabaseId = params.get("DatabaseId")
+        self._Scope = params.get("Scope")
+        self._Command = params.get("Command")
+        self._RowCount = params.get("RowCount")
+        self._Rows = params.get("Rows")
+        self._Truncated = params.get("Truncated")
+        self._Results = params.get("Results")
+        self._RequestId = params.get("RequestId")
+
+
 class FileVerification(AbstractModel):
     r"""文件归属校验信息
 
@@ -3886,6 +9495,83 @@ class ForceRedirectConfig(AbstractModel):
         
 
 
+class GroupedTypeValueItem(AbstractModel):
+    r"""分组时序曲线（如状态码分类或执行状态）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Type: <p>分组标识，如 1XX~5XX 或 total/ok/exception</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Type: str
+        :param _Legend: <p>曲线图例名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Legend: str
+        :param _TypeValue: <p>该分组下的指标时序列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TypeValue: list of MetricTypeValue
+        """
+        self._Type = None
+        self._Legend = None
+        self._TypeValue = None
+
+    @property
+    def Type(self):
+        r"""<p>分组标识，如 1XX~5XX 或 total/ok/exception</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def Legend(self):
+        r"""<p>曲线图例名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Legend
+
+    @Legend.setter
+    def Legend(self, Legend):
+        self._Legend = Legend
+
+    @property
+    def TypeValue(self):
+        r"""<p>该分组下的指标时序列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of MetricTypeValue
+        """
+        return self._TypeValue
+
+    @TypeValue.setter
+    def TypeValue(self, TypeValue):
+        self._TypeValue = TypeValue
+
+
+    def _deserialize(self, params):
+        self._Type = params.get("Type")
+        self._Legend = params.get("Legend")
+        if params.get("TypeValue") is not None:
+            self._TypeValue = []
+            for item in params.get("TypeValue"):
+                obj = MetricTypeValue()
+                obj._deserialize(item)
+                self._TypeValue.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class HstsConfig(AbstractModel):
     r"""HSTS 配置
 
@@ -3973,6 +9659,337 @@ class HstsConfig(AbstractModel):
         if len(memeber_set) > 0:
             warnings.warn("%s fileds are useless." % ",".join(memeber_set))
         
+
+
+class L7AnalysisDataItem(AbstractModel):
+    r"""L7 或边缘函数时序数据块
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TypeValue: <p>各指标时序数据列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TypeValue: list of MetricTypeValue
+        """
+        self._TypeValue = None
+
+    @property
+    def TypeValue(self):
+        r"""<p>各指标时序数据列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of MetricTypeValue
+        """
+        return self._TypeValue
+
+    @TypeValue.setter
+    def TypeValue(self, TypeValue):
+        self._TypeValue = TypeValue
+
+
+    def _deserialize(self, params):
+        if params.get("TypeValue") is not None:
+            self._TypeValue = []
+            for item in params.get("TypeValue"):
+                obj = MetricTypeValue()
+                obj._deserialize(item)
+                self._TypeValue.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MetricTypeValue(AbstractModel):
+    r"""单指标时序与汇总统计
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MetricName: <p>指标名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MetricName: str
+        :param _Sum: <p>区间累计值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Sum: float
+        :param _Max: <p>区间最大值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Max: float
+        :param _Avg: <p>区间均值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Avg: float
+        :param _Detail: <p>时序明细点</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Detail: list of TimingDetail
+        """
+        self._MetricName = None
+        self._Sum = None
+        self._Max = None
+        self._Avg = None
+        self._Detail = None
+
+    @property
+    def MetricName(self):
+        r"""<p>指标名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._MetricName
+
+    @MetricName.setter
+    def MetricName(self, MetricName):
+        self._MetricName = MetricName
+
+    @property
+    def Sum(self):
+        r"""<p>区间累计值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: float
+        """
+        return self._Sum
+
+    @Sum.setter
+    def Sum(self, Sum):
+        self._Sum = Sum
+
+    @property
+    def Max(self):
+        r"""<p>区间最大值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: float
+        """
+        return self._Max
+
+    @Max.setter
+    def Max(self, Max):
+        self._Max = Max
+
+    @property
+    def Avg(self):
+        r"""<p>区间均值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: float
+        """
+        return self._Avg
+
+    @Avg.setter
+    def Avg(self, Avg):
+        self._Avg = Avg
+
+    @property
+    def Detail(self):
+        r"""<p>时序明细点</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of TimingDetail
+        """
+        return self._Detail
+
+    @Detail.setter
+    def Detail(self, Detail):
+        self._Detail = Detail
+
+
+    def _deserialize(self, params):
+        self._MetricName = params.get("MetricName")
+        self._Sum = params.get("Sum")
+        self._Max = params.get("Max")
+        self._Avg = params.get("Avg")
+        if params.get("Detail") is not None:
+            self._Detail = []
+            for item in params.get("Detail"):
+                obj = TimingDetail()
+                obj._deserialize(item)
+                self._Detail.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyDatabaseBindingRequest(AbstractModel):
+    r"""ModifyDatabaseBinding请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        :type ZoneId: str
+        :param _DatabaseId: <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+        :type DatabaseId: str
+        :param _ProjectId: <p>项目 ID。</p><p>项目 ID</p>
+        :type ProjectId: str
+        :param _Alias: <p>环境变量前缀，以字母开头，仅含字母、数字和下划线，最长 63 个字符；同一项目内唯一。</p><p>新的环境变量前缀。^[A-Za-z][A-Za-z0-9_]{0,62}$，同一项目内唯一</p>
+        :type Alias: str
+        """
+        self._ZoneId = None
+        self._DatabaseId = None
+        self._ProjectId = None
+        self._Alias = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def DatabaseId(self):
+        r"""<p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def ProjectId(self):
+        r"""<p>项目 ID。</p><p>项目 ID</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def Alias(self):
+        r"""<p>环境变量前缀，以字母开头，仅含字母、数字和下划线，最长 63 个字符；同一项目内唯一。</p><p>新的环境变量前缀。^[A-Za-z][A-Za-z0-9_]{0,62}$，同一项目内唯一</p>
+        :rtype: str
+        """
+        return self._Alias
+
+    @Alias.setter
+    def Alias(self, Alias):
+        self._Alias = Alias
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._DatabaseId = params.get("DatabaseId")
+        self._ProjectId = params.get("ProjectId")
+        self._Alias = params.get("Alias")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyDatabaseBindingResponse(AbstractModel):
+    r"""ModifyDatabaseBinding返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BindingId: <p>绑定记录 ID，以 pgbind- 开头。</p><p>绑定记录 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BindingId: str
+        :param _DatabaseId: <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DatabaseId: str
+        :param _ProjectId: <p>项目 ID。</p><p>项目 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProjectId: str
+        :param _Alias: <p>绑定的环境变量前缀。</p><p>别名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Alias: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._BindingId = None
+        self._DatabaseId = None
+        self._ProjectId = None
+        self._Alias = None
+        self._RequestId = None
+
+    @property
+    def BindingId(self):
+        r"""<p>绑定记录 ID，以 pgbind- 开头。</p><p>绑定记录 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._BindingId
+
+    @BindingId.setter
+    def BindingId(self, BindingId):
+        self._BindingId = BindingId
+
+    @property
+    def DatabaseId(self):
+        r"""<p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def ProjectId(self):
+        r"""<p>项目 ID。</p><p>项目 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def Alias(self):
+        r"""<p>绑定的环境变量前缀。</p><p>别名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Alias
+
+    @Alias.setter
+    def Alias(self, Alias):
+        self._Alias = Alias
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._BindingId = params.get("BindingId")
+        self._DatabaseId = params.get("DatabaseId")
+        self._ProjectId = params.get("ProjectId")
+        self._Alias = params.get("Alias")
+        self._RequestId = params.get("RequestId")
 
 
 class ModifyProjectEnvsRequest(AbstractModel):
@@ -5090,6 +11107,163 @@ class Project(AbstractModel):
         
 
 
+class ProjectDatabase(AbstractModel):
+    r"""项目已绑定的数据库
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BindingId: <p>绑定记录 ID，pgbind- 开头</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BindingId: str
+        :param _DatabaseId: <p>库 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DatabaseId: str
+        :param _Name: <p>数据库名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Name: str
+        :param _DisplayName: <p>展示名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DisplayName: str
+        :param _Status: <p>库状态</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Status: str
+        :param _StorageOverLimit: <p>存储是否已超限被设为只读</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type StorageOverLimit: bool
+        :param _Alias: <p>环境变量前缀</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Alias: str
+        :param _DataApiUrl: <p>Data API 地址。没有时不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DataApiUrl: str
+        """
+        self._BindingId = None
+        self._DatabaseId = None
+        self._Name = None
+        self._DisplayName = None
+        self._Status = None
+        self._StorageOverLimit = None
+        self._Alias = None
+        self._DataApiUrl = None
+
+    @property
+    def BindingId(self):
+        r"""<p>绑定记录 ID，pgbind- 开头</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._BindingId
+
+    @BindingId.setter
+    def BindingId(self, BindingId):
+        self._BindingId = BindingId
+
+    @property
+    def DatabaseId(self):
+        r"""<p>库 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def Name(self):
+        r"""<p>数据库名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def DisplayName(self):
+        r"""<p>展示名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DisplayName
+
+    @DisplayName.setter
+    def DisplayName(self, DisplayName):
+        self._DisplayName = DisplayName
+
+    @property
+    def Status(self):
+        r"""<p>库状态</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def StorageOverLimit(self):
+        r"""<p>存储是否已超限被设为只读</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._StorageOverLimit
+
+    @StorageOverLimit.setter
+    def StorageOverLimit(self, StorageOverLimit):
+        self._StorageOverLimit = StorageOverLimit
+
+    @property
+    def Alias(self):
+        r"""<p>环境变量前缀</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Alias
+
+    @Alias.setter
+    def Alias(self, Alias):
+        self._Alias = Alias
+
+    @property
+    def DataApiUrl(self):
+        r"""<p>Data API 地址。没有时不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DataApiUrl
+
+    @DataApiUrl.setter
+    def DataApiUrl(self, DataApiUrl):
+        self._DataApiUrl = DataApiUrl
+
+
+    def _deserialize(self, params):
+        self._BindingId = params.get("BindingId")
+        self._DatabaseId = params.get("DatabaseId")
+        self._Name = params.get("Name")
+        self._DisplayName = params.get("DisplayName")
+        self._Status = params.get("Status")
+        self._StorageOverLimit = params.get("StorageOverLimit")
+        self._Alias = params.get("Alias")
+        self._DataApiUrl = params.get("DataApiUrl")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ProjectDeployment(AbstractModel):
     r"""项目最近一次部署
 
@@ -5510,6 +11684,202 @@ class Regions(AbstractModel):
         
 
 
+class RevealDatabaseCredentialRequest(AbstractModel):
+    r"""RevealDatabaseCredential请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        :type ZoneId: str
+        :param _DatabaseId: <p>平台托管 PostgreSQL 的库 ID，数据库必须处于 READY 状态。</p><p>库 ID。库必须 READY</p>
+        :type DatabaseId: str
+        :param _Scope: <p>凭据范围，仅接受 authenticator；缺省也是 authenticator。</p><p>只接受 authenticator。不传等同 authenticator</p>
+        :type Scope: str
+        """
+        self._ZoneId = None
+        self._DatabaseId = None
+        self._Scope = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def DatabaseId(self):
+        r"""<p>平台托管 PostgreSQL 的库 ID，数据库必须处于 READY 状态。</p><p>库 ID。库必须 READY</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def Scope(self):
+        r"""<p>凭据范围，仅接受 authenticator；缺省也是 authenticator。</p><p>只接受 authenticator。不传等同 authenticator</p>
+        :rtype: str
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._DatabaseId = params.get("DatabaseId")
+        self._Scope = params.get("Scope")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class RevealDatabaseCredentialResponse(AbstractModel):
+    r"""RevealDatabaseCredential返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatabaseId: <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DatabaseId: str
+        :param _Scope: <p>固定为 authenticator。</p><p>固定 authenticator</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Scope: str
+        :param _PublishableKey: <p>Data API 可公开密钥，以 pk_ 开头；没有时不返回。</p><p>pk_ 开头。台账里没有时不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PublishableKey: str
+        :param _SecretKey: <p>只在服务端使用，以 sk_ 开头；没有时不返回。</p><p>sk_ 开头。只能放服务端。台账里没有时不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SecretKey: str
+        :param _DataApiHost: <p>Data API 主机名；不可用时不返回。</p><p>Data API 主机名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DataApiHost: str
+        :param _DataApiUrl: <p>Data API 地址；不可用时不返回。</p><p>https://{DataApiHost}/rest/v1</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DataApiUrl: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._DatabaseId = None
+        self._Scope = None
+        self._PublishableKey = None
+        self._SecretKey = None
+        self._DataApiHost = None
+        self._DataApiUrl = None
+        self._RequestId = None
+
+    @property
+    def DatabaseId(self):
+        r"""<p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def Scope(self):
+        r"""<p>固定为 authenticator。</p><p>固定 authenticator</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def PublishableKey(self):
+        r"""<p>Data API 可公开密钥，以 pk_ 开头；没有时不返回。</p><p>pk_ 开头。台账里没有时不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._PublishableKey
+
+    @PublishableKey.setter
+    def PublishableKey(self, PublishableKey):
+        self._PublishableKey = PublishableKey
+
+    @property
+    def SecretKey(self):
+        r"""<p>只在服务端使用，以 sk_ 开头；没有时不返回。</p><p>sk_ 开头。只能放服务端。台账里没有时不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SecretKey
+
+    @SecretKey.setter
+    def SecretKey(self, SecretKey):
+        self._SecretKey = SecretKey
+
+    @property
+    def DataApiHost(self):
+        r"""<p>Data API 主机名；不可用时不返回。</p><p>Data API 主机名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DataApiHost
+
+    @DataApiHost.setter
+    def DataApiHost(self, DataApiHost):
+        self._DataApiHost = DataApiHost
+
+    @property
+    def DataApiUrl(self):
+        r"""<p>Data API 地址；不可用时不返回。</p><p>https://{DataApiHost}/rest/v1</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DataApiUrl
+
+    @DataApiUrl.setter
+    def DataApiUrl(self, DataApiUrl):
+        self._DataApiUrl = DataApiUrl
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._DatabaseId = params.get("DatabaseId")
+        self._Scope = params.get("Scope")
+        self._PublishableKey = params.get("PublishableKey")
+        self._SecretKey = params.get("SecretKey")
+        self._DataApiHost = params.get("DataApiHost")
+        self._DataApiUrl = params.get("DataApiUrl")
+        self._RequestId = params.get("RequestId")
+
+
 class RevertDeploymentRequest(AbstractModel):
     r"""RevertDeployment请求参数结构体
 
@@ -5618,6 +11988,130 @@ class RevertDeploymentResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._DeploymentId = params.get("DeploymentId")
+        self._RequestId = params.get("RequestId")
+
+
+class RotateDatabaseCredentialRequest(AbstractModel):
+    r"""RotateDatabaseCredential请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>工作空间 ID，必须属于当前账号。</p>
+        :type ZoneId: str
+        :param _DatabaseId: <p>平台托管 PostgreSQL 的库 ID。库必须处于 READY 状态。</p>
+        :type DatabaseId: str
+        :param _CredentialType: <p>PUBLISHABLE_KEY：只轮换 PublishableKey；SECRET_KEY：只轮换 SecretKey；ALL：同时轮换两把。无默认值。</p>
+        :type CredentialType: str
+        """
+        self._ZoneId = None
+        self._DatabaseId = None
+        self._CredentialType = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>工作空间 ID，必须属于当前账号。</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def DatabaseId(self):
+        r"""<p>平台托管 PostgreSQL 的库 ID。库必须处于 READY 状态。</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def CredentialType(self):
+        r"""<p>PUBLISHABLE_KEY：只轮换 PublishableKey；SECRET_KEY：只轮换 SecretKey；ALL：同时轮换两把。无默认值。</p>
+        :rtype: str
+        """
+        return self._CredentialType
+
+    @CredentialType.setter
+    def CredentialType(self, CredentialType):
+        self._CredentialType = CredentialType
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._DatabaseId = params.get("DatabaseId")
+        self._CredentialType = params.get("CredentialType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class RotateDatabaseCredentialResponse(AbstractModel):
+    r"""RotateDatabaseCredential返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DatabaseId: <p>已轮换密钥的数据库 ID。</p>
+        :type DatabaseId: str
+        :param _CredentialType: <p>本次轮换的范围，与请求值一致。</p>
+        :type CredentialType: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._DatabaseId = None
+        self._CredentialType = None
+        self._RequestId = None
+
+    @property
+    def DatabaseId(self):
+        r"""<p>已轮换密钥的数据库 ID。</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def CredentialType(self):
+        r"""<p>本次轮换的范围，与请求值一致。</p>
+        :rtype: str
+        """
+        return self._CredentialType
+
+    @CredentialType.setter
+    def CredentialType(self, CredentialType):
+        self._CredentialType = CredentialType
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._DatabaseId = params.get("DatabaseId")
+        self._CredentialType = params.get("CredentialType")
         self._RequestId = params.get("RequestId")
 
 
@@ -5797,6 +12291,206 @@ class TenantTokenData(AbstractModel):
         if len(memeber_set) > 0:
             warnings.warn("%s fileds are useless." % ",".join(memeber_set))
         
+
+
+class TimingDetail(AbstractModel):
+    r"""时序数据点
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Timestamp: <p>Unix 秒时间戳</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Timestamp: int
+        :param _Value: <p>该时间点指标值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Value: float
+        """
+        self._Timestamp = None
+        self._Value = None
+
+    @property
+    def Timestamp(self):
+        r"""<p>Unix 秒时间戳</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Timestamp
+
+    @Timestamp.setter
+    def Timestamp(self, Timestamp):
+        self._Timestamp = Timestamp
+
+    @property
+    def Value(self):
+        r"""<p>该时间点指标值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: float
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+
+    def _deserialize(self, params):
+        self._Timestamp = params.get("Timestamp")
+        self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class UnbindDatabaseRequest(AbstractModel):
+    r"""UnbindDatabase请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        :type ZoneId: str
+        :param _DatabaseId: <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+        :type DatabaseId: str
+        :param _ProjectId: <p>项目 ID。</p><p>项目 ID</p>
+        :type ProjectId: str
+        """
+        self._ZoneId = None
+        self._DatabaseId = None
+        self._ProjectId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>工作空间 ID，必须属于当前账号。</p><p>Makers 站点 ID。站点守卫用来确认站点属于当前账号</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def DatabaseId(self):
+        r"""<p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def ProjectId(self):
+        r"""<p>项目 ID。</p><p>项目 ID</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._DatabaseId = params.get("DatabaseId")
+        self._ProjectId = params.get("ProjectId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class UnbindDatabaseResponse(AbstractModel):
+    r"""UnbindDatabase返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BindingId: <p>绑定记录 ID，以 pgbind- 开头。</p><p>绑定记录 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BindingId: str
+        :param _DatabaseId: <p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DatabaseId: str
+        :param _ProjectId: <p>项目 ID。</p><p>项目 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProjectId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._BindingId = None
+        self._DatabaseId = None
+        self._ProjectId = None
+        self._RequestId = None
+
+    @property
+    def BindingId(self):
+        r"""<p>绑定记录 ID，以 pgbind- 开头。</p><p>绑定记录 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._BindingId
+
+    @BindingId.setter
+    def BindingId(self, BindingId):
+        self._BindingId = BindingId
+
+    @property
+    def DatabaseId(self):
+        r"""<p>平台托管 PostgreSQL 的库 ID。</p><p>库 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DatabaseId
+
+    @DatabaseId.setter
+    def DatabaseId(self, DatabaseId):
+        self._DatabaseId = DatabaseId
+
+    @property
+    def ProjectId(self):
+        r"""<p>项目 ID。</p><p>项目 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._BindingId = params.get("BindingId")
+        self._DatabaseId = params.get("DatabaseId")
+        self._ProjectId = params.get("ProjectId")
+        self._RequestId = params.get("RequestId")
 
 
 class ZoneDomain(AbstractModel):

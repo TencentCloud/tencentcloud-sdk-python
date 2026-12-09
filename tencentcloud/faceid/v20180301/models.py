@@ -4086,14 +4086,14 @@ class GetActionSequenceRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ActionType: 默认不需要使用。
+        :param _ActionType: <p>默认不需要使用。</p>
         :type ActionType: str
         """
         self._ActionType = None
 
     @property
     def ActionType(self):
-        r"""默认不需要使用。
+        r"""<p>默认不需要使用。</p>
         :rtype: str
         """
         return self._ActionType
@@ -4122,8 +4122,7 @@ class GetActionSequenceResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ActionSequence: 动作顺序，例如：2,1 or 1,2。
-- 1代表张嘴，2代表闭眼。
+        :param _ActionSequence: <p>动作顺序，例如：2,1 or 1,2。- 1代表张嘴，2代表眨眼。</p>
         :type ActionSequence: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -4133,8 +4132,7 @@ class GetActionSequenceResponse(AbstractModel):
 
     @property
     def ActionSequence(self):
-        r"""动作顺序，例如：2,1 or 1,2。
-- 1代表张嘴，2代表闭眼。
+        r"""<p>动作顺序，例如：2,1 or 1,2。- 1代表张嘴，2代表眨眼。</p>
         :rtype: str
         """
         return self._ActionSequence

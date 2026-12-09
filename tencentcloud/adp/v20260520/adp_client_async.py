@@ -1616,7 +1616,7 @@ class AdpClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeQAResponse:
         """
-        查询 QA 详情
+        查询问答详情
         """
         
         kwargs = {}
@@ -1634,7 +1634,7 @@ class AdpClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeQASummaryListResponse:
         """
-        查询 QA 列表
+        查询问答列表
         """
         
         kwargs = {}

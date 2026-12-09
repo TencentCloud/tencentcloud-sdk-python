@@ -4087,6 +4087,336 @@ class CellContent(AbstractModel):
         
 
 
+class ChatMultimodalOCRRequest(AbstractModel):
+    r"""ChatMultimodalOCR请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Model: <p>模型名称，当前仅支持 youtu-vl-ocr。</p>
+        :type Model: str
+        :param _Messages: <p>对话消息数组。至少包含一条 Role=user 的消息，且 user 消息中必须包含一张图片（通过 Contents 中 Type=image_url 的元素传入）。</p>
+        :type Messages: list of Message
+        :param _Stream: <p>是否以流式 SSE 返回。</p><p>- false（默认）：同步返回 JSON；</p><p>- true：返回 text/event-stream 流，服务端每 15 秒发送一次心跳帧，核心计算完成后一次性下发结果帧与终止帧。</p><p>当 OCR 整链路耗时可能超过云网关同步超时（30 秒）时建议开启。</p>
+        :type Stream: bool
+        :param _Temperature: <p>采样温度，可选，默认 0。</p>
+        :type Temperature: float
+        :param _MaxTokens: <p>最大输出 Token 数，可选，默认 4096。</p>
+        :type MaxTokens: int
+        """
+        self._Model = None
+        self._Messages = None
+        self._Stream = None
+        self._Temperature = None
+        self._MaxTokens = None
+
+    @property
+    def Model(self):
+        r"""<p>模型名称，当前仅支持 youtu-vl-ocr。</p>
+        :rtype: str
+        """
+        return self._Model
+
+    @Model.setter
+    def Model(self, Model):
+        self._Model = Model
+
+    @property
+    def Messages(self):
+        r"""<p>对话消息数组。至少包含一条 Role=user 的消息，且 user 消息中必须包含一张图片（通过 Contents 中 Type=image_url 的元素传入）。</p>
+        :rtype: list of Message
+        """
+        return self._Messages
+
+    @Messages.setter
+    def Messages(self, Messages):
+        self._Messages = Messages
+
+    @property
+    def Stream(self):
+        r"""<p>是否以流式 SSE 返回。</p><p>- false（默认）：同步返回 JSON；</p><p>- true：返回 text/event-stream 流，服务端每 15 秒发送一次心跳帧，核心计算完成后一次性下发结果帧与终止帧。</p><p>当 OCR 整链路耗时可能超过云网关同步超时（30 秒）时建议开启。</p>
+        :rtype: bool
+        """
+        return self._Stream
+
+    @Stream.setter
+    def Stream(self, Stream):
+        self._Stream = Stream
+
+    @property
+    def Temperature(self):
+        r"""<p>采样温度，可选，默认 0。</p>
+        :rtype: float
+        """
+        return self._Temperature
+
+    @Temperature.setter
+    def Temperature(self, Temperature):
+        self._Temperature = Temperature
+
+    @property
+    def MaxTokens(self):
+        r"""<p>最大输出 Token 数，可选，默认 4096。</p>
+        :rtype: int
+        """
+        return self._MaxTokens
+
+    @MaxTokens.setter
+    def MaxTokens(self, MaxTokens):
+        self._MaxTokens = MaxTokens
+
+
+    def _deserialize(self, params):
+        self._Model = params.get("Model")
+        if params.get("Messages") is not None:
+            self._Messages = []
+            for item in params.get("Messages"):
+                obj = Message()
+                obj._deserialize(item)
+                self._Messages.append(obj)
+        self._Stream = params.get("Stream")
+        self._Temperature = params.get("Temperature")
+        self._MaxTokens = params.get("MaxTokens")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ChatMultimodalOCRResponse(AbstractModel):
+    r"""ChatMultimodalOCR返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Created: <p>响应生成时间，Unix 秒级时间戳。</p>
+        :type Created: int
+        :param _Id: <p>响应 ID，与 RequestId 一致。</p>
+        :type Id: str
+        :param _Model: <p>实际使用的模型名称。</p>
+        :type Model: str
+        :param _Choices: <p>推理结果列表。当前固定返回 1 条。</p>
+        :type Choices: list of Choice
+        :param _Usage: <p>Token 使用统计，用于计费对账。</p>
+        :type Usage: :class:`tencentcloud.ocr.v20181119.models.Usage`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。本接口为流式响应接口，当请求成功时，RequestId 会被放在 HTTP 响应的 Header "X-TC-RequestId" 中。
+        :type RequestId: str
+        """
+        self._Created = None
+        self._Id = None
+        self._Model = None
+        self._Choices = None
+        self._Usage = None
+        self._RequestId = None
+
+    @property
+    def Created(self):
+        r"""<p>响应生成时间，Unix 秒级时间戳。</p>
+        :rtype: int
+        """
+        return self._Created
+
+    @Created.setter
+    def Created(self, Created):
+        self._Created = Created
+
+    @property
+    def Id(self):
+        r"""<p>响应 ID，与 RequestId 一致。</p>
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Model(self):
+        r"""<p>实际使用的模型名称。</p>
+        :rtype: str
+        """
+        return self._Model
+
+    @Model.setter
+    def Model(self, Model):
+        self._Model = Model
+
+    @property
+    def Choices(self):
+        r"""<p>推理结果列表。当前固定返回 1 条。</p>
+        :rtype: list of Choice
+        """
+        return self._Choices
+
+    @Choices.setter
+    def Choices(self, Choices):
+        self._Choices = Choices
+
+    @property
+    def Usage(self):
+        r"""<p>Token 使用统计，用于计费对账。</p>
+        :rtype: :class:`tencentcloud.ocr.v20181119.models.Usage`
+        """
+        return self._Usage
+
+    @Usage.setter
+    def Usage(self, Usage):
+        self._Usage = Usage
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。本接口为流式响应接口，当请求成功时，RequestId 会被放在 HTTP 响应的 Header "X-TC-RequestId" 中。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Created = params.get("Created")
+        self._Id = params.get("Id")
+        self._Model = params.get("Model")
+        if params.get("Choices") is not None:
+            self._Choices = []
+            for item in params.get("Choices"):
+                obj = Choice()
+                obj._deserialize(item)
+                self._Choices.append(obj)
+        if params.get("Usage") is not None:
+            self._Usage = Usage()
+            self._Usage._deserialize(params.get("Usage"))
+        self._RequestId = params.get("RequestId")
+
+
+class Choice(AbstractModel):
+    r"""单条推理结果
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Index: <p>结果序号，从 0 开始。</p>
+        :type Index: int
+        :param _FinishReason: <p>结束原因，正常完成时为 stop。</p>
+        :type FinishReason: str
+        :param _Message: <p>完整结果消息，同步模式返回。Content 字段为 OCRContent 的 JSON 字符串，客户端需要再做一次 JSON 反序列化。</p>
+        :type Message: :class:`tencentcloud.ocr.v20181119.models.ChoiceMessage`
+        """
+        self._Index = None
+        self._FinishReason = None
+        self._Message = None
+
+    @property
+    def Index(self):
+        r"""<p>结果序号，从 0 开始。</p>
+        :rtype: int
+        """
+        return self._Index
+
+    @Index.setter
+    def Index(self, Index):
+        self._Index = Index
+
+    @property
+    def FinishReason(self):
+        r"""<p>结束原因，正常完成时为 stop。</p>
+        :rtype: str
+        """
+        return self._FinishReason
+
+    @FinishReason.setter
+    def FinishReason(self, FinishReason):
+        self._FinishReason = FinishReason
+
+    @property
+    def Message(self):
+        r"""<p>完整结果消息，同步模式返回。Content 字段为 OCRContent 的 JSON 字符串，客户端需要再做一次 JSON 反序列化。</p>
+        :rtype: :class:`tencentcloud.ocr.v20181119.models.ChoiceMessage`
+        """
+        return self._Message
+
+    @Message.setter
+    def Message(self, Message):
+        self._Message = Message
+
+
+    def _deserialize(self, params):
+        self._Index = params.get("Index")
+        self._FinishReason = params.get("FinishReason")
+        if params.get("Message") is not None:
+            self._Message = ChoiceMessage()
+            self._Message._deserialize(params.get("Message"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ChoiceMessage(AbstractModel):
+    r"""推理结果消息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Role: <p>固定为 assistant。</p>
+        :type Role: str
+        :param _Content: <p>OCRContent 的 JSON 字符串。顶层字段 type 为 general / structured / parsing / deepthink 之一，对应填充 lines / fields / document / answer 字段。详见响应参数示例。</p>
+        :type Content: str
+        """
+        self._Role = None
+        self._Content = None
+
+    @property
+    def Role(self):
+        r"""<p>固定为 assistant。</p>
+        :rtype: str
+        """
+        return self._Role
+
+    @Role.setter
+    def Role(self, Role):
+        self._Role = Role
+
+    @property
+    def Content(self):
+        r"""<p>OCRContent 的 JSON 字符串。顶层字段 type 为 general / structured / parsing / deepthink 之一，对应填充 lines / fields / document / answer 字段。详见响应参数示例。</p>
+        :rtype: str
+        """
+        return self._Content
+
+    @Content.setter
+    def Content(self, Content):
+        self._Content = Content
+
+
+    def _deserialize(self, params):
+        self._Role = params.get("Role")
+        self._Content = params.get("Content")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ClassifyDetectInfo(AbstractModel):
     r"""卡证智能分类结果
 
@@ -13216,12 +13546,15 @@ class GenerateVLEmbeddingResponse(AbstractModel):
         :type InputTokens: int
         :param _TotalTokens: <p>总 Token 数。</p>
         :type TotalTokens: int
+        :param _InputTokensDetails: <p>输入 token 用量明细，按输入模态拆分，某模态无输入时对应字段为 0。</p>
+        :type InputTokensDetails: :class:`tencentcloud.ocr.v20181119.models.InputTokensDetailsObject`
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
         self._Data = None
         self._InputTokens = None
         self._TotalTokens = None
+        self._InputTokensDetails = None
         self._RequestId = None
 
     @property
@@ -13258,6 +13591,17 @@ class GenerateVLEmbeddingResponse(AbstractModel):
         self._TotalTokens = TotalTokens
 
     @property
+    def InputTokensDetails(self):
+        r"""<p>输入 token 用量明细，按输入模态拆分，某模态无输入时对应字段为 0。</p>
+        :rtype: :class:`tencentcloud.ocr.v20181119.models.InputTokensDetailsObject`
+        """
+        return self._InputTokensDetails
+
+    @InputTokensDetails.setter
+    def InputTokensDetails(self, InputTokensDetails):
+        self._InputTokensDetails = InputTokensDetails
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -13278,6 +13622,9 @@ class GenerateVLEmbeddingResponse(AbstractModel):
                 self._Data.append(obj)
         self._InputTokens = params.get("InputTokens")
         self._TotalTokens = params.get("TotalTokens")
+        if params.get("InputTokensDetails") is not None:
+            self._InputTokensDetails = InputTokensDetailsObject()
+            self._InputTokensDetails._deserialize(params.get("InputTokensDetails"))
         self._RequestId = params.get("RequestId")
 
 
@@ -15379,6 +15726,72 @@ class ImageSize(AbstractModel):
     def _deserialize(self, params):
         self._Width = params.get("Width")
         self._Height = params.get("Height")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class InputTokensDetailsObject(AbstractModel):
+    r"""用于统计token数
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TextTokens: <p>文本输入消耗的 token 数。</p>
+        :type TextTokens: int
+        :param _ImageTokens: <p>图片输入消耗的 token 数。</p>
+        :type ImageTokens: int
+        :param _VideoTokens: <p>视频输入消耗的 token 数。</p>
+        :type VideoTokens: int
+        """
+        self._TextTokens = None
+        self._ImageTokens = None
+        self._VideoTokens = None
+
+    @property
+    def TextTokens(self):
+        r"""<p>文本输入消耗的 token 数。</p>
+        :rtype: int
+        """
+        return self._TextTokens
+
+    @TextTokens.setter
+    def TextTokens(self, TextTokens):
+        self._TextTokens = TextTokens
+
+    @property
+    def ImageTokens(self):
+        r"""<p>图片输入消耗的 token 数。</p>
+        :rtype: int
+        """
+        return self._ImageTokens
+
+    @ImageTokens.setter
+    def ImageTokens(self, ImageTokens):
+        self._ImageTokens = ImageTokens
+
+    @property
+    def VideoTokens(self):
+        r"""<p>视频输入消耗的 token 数。</p>
+        :rtype: int
+        """
+        return self._VideoTokens
+
+    @VideoTokens.setter
+    def VideoTokens(self, VideoTokens):
+        self._VideoTokens = VideoTokens
+
+
+    def _deserialize(self, params):
+        self._TextTokens = params.get("TextTokens")
+        self._ImageTokens = params.get("ImageTokens")
+        self._VideoTokens = params.get("VideoTokens")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -18895,6 +19308,189 @@ class MedicalInvoiceItem(AbstractModel):
         if params.get("Coord") is not None:
             self._Coord = Rect()
             self._Coord._deserialize(params.get("Coord"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class Message(AbstractModel):
+    r"""对话消息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Role: <p>角色，支持：system、user、assistant。</p><p>- system：系统提示词；</p><p>- user：用户提示词+图片输入；</p><p>- assistant：预留给未来多轮对话，当前请求中会被忽略。</p>
+        :type Role: str
+        :param _Content: <p>纯文本内容。与 Contents 二选一；若同时传递，Contents 优先。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Content: str
+        :param _Contents: <p>多模态内容数组，支持文本+图片组合。与 Content 二选一；若同时传递，Contents 优先。推荐使用。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Contents: list of MessageContent
+        """
+        self._Role = None
+        self._Content = None
+        self._Contents = None
+
+    @property
+    def Role(self):
+        r"""<p>角色，支持：system、user、assistant。</p><p>- system：系统提示词；</p><p>- user：用户提示词+图片输入；</p><p>- assistant：预留给未来多轮对话，当前请求中会被忽略。</p>
+        :rtype: str
+        """
+        return self._Role
+
+    @Role.setter
+    def Role(self, Role):
+        self._Role = Role
+
+    @property
+    def Content(self):
+        r"""<p>纯文本内容。与 Contents 二选一；若同时传递，Contents 优先。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Content
+
+    @Content.setter
+    def Content(self, Content):
+        self._Content = Content
+
+    @property
+    def Contents(self):
+        r"""<p>多模态内容数组，支持文本+图片组合。与 Content 二选一；若同时传递，Contents 优先。推荐使用。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of MessageContent
+        """
+        return self._Contents
+
+    @Contents.setter
+    def Contents(self, Contents):
+        self._Contents = Contents
+
+
+    def _deserialize(self, params):
+        self._Role = params.get("Role")
+        self._Content = params.get("Content")
+        if params.get("Contents") is not None:
+            self._Contents = []
+            for item in params.get("Contents"):
+                obj = MessageContent()
+                obj._deserialize(item)
+                self._Contents.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MessageContent(AbstractModel):
+    r"""多模态消息元素
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Type: <p>元素类型，支持：text、image_url。</p>
+        :type Type: str
+        :param _Text: <p>文本内容，当 Type=text 时必填。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Text: str
+        :param _ImageUrl: <p>图片引用，当 Type=image_url 时必填。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ImageUrl: :class:`tencentcloud.ocr.v20181119.models.MessageImageUrl`
+        """
+        self._Type = None
+        self._Text = None
+        self._ImageUrl = None
+
+    @property
+    def Type(self):
+        r"""<p>元素类型，支持：text、image_url。</p>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def Text(self):
+        r"""<p>文本内容，当 Type=text 时必填。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Text
+
+    @Text.setter
+    def Text(self, Text):
+        self._Text = Text
+
+    @property
+    def ImageUrl(self):
+        r"""<p>图片引用，当 Type=image_url 时必填。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.ocr.v20181119.models.MessageImageUrl`
+        """
+        return self._ImageUrl
+
+    @ImageUrl.setter
+    def ImageUrl(self, ImageUrl):
+        self._ImageUrl = ImageUrl
+
+
+    def _deserialize(self, params):
+        self._Type = params.get("Type")
+        self._Text = params.get("Text")
+        if params.get("ImageUrl") is not None:
+            self._ImageUrl = MessageImageUrl()
+            self._ImageUrl._deserialize(params.get("ImageUrl"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MessageImageUrl(AbstractModel):
+    r"""图片引用
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Url: <p>图片 URL 或 Base64 Data URI。</p><p>- HTTP(S) URL：如 https://host/path/image.jpg，不允许内网地址；</p><p>- Base64 Data URI：如 data:image/png;base64,iVBORw0KGgo...；</p><p>- 支持格式：PNG、JPG、JPEG、BMP、WEBP、TIFF；</p><p>- 文件大小：≤ 10 MB；</p><p>- 单边分辨率：20 ~ 10000 px；</p><p>- 单次请求图片数：≤ 1 张。</p>
+        :type Url: str
+        """
+        self._Url = None
+
+    @property
+    def Url(self):
+        r"""<p>图片 URL 或 Base64 Data URI。</p><p>- HTTP(S) URL：如 https://host/path/image.jpg，不允许内网地址；</p><p>- Base64 Data URI：如 data:image/png;base64,iVBORw0KGgo...；</p><p>- 支持格式：PNG、JPG、JPEG、BMP、WEBP、TIFF；</p><p>- 文件大小：≤ 10 MB；</p><p>- 单边分辨率：20 ~ 10000 px；</p><p>- 单次请求图片数：≤ 1 张。</p>
+        :rtype: str
+        """
+        return self._Url
+
+    @Url.setter
+    def Url(self, Url):
+        self._Url = Url
+
+
+    def _deserialize(self, params):
+        self._Url = params.get("Url")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -37197,6 +37793,72 @@ class TrainTicketOCRResponse(AbstractModel):
         self._ReceiptNumber = params.get("ReceiptNumber")
         self._IsReceipt = params.get("IsReceipt")
         self._RequestId = params.get("RequestId")
+
+
+class Usage(AbstractModel):
+    r"""Token 使用统计
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _PromptTokens: <p>输入 Token 数，包含文本 Token 与图像视觉 Token。</p>
+        :type PromptTokens: int
+        :param _CompletionTokens: <p>输出 Token 数，按 OCR 结果 JSON 字符串计算。</p>
+        :type CompletionTokens: int
+        :param _TotalTokens: <p>总 Token 数 = PromptTokens + CompletionTokens，作为计费口径。</p>
+        :type TotalTokens: int
+        """
+        self._PromptTokens = None
+        self._CompletionTokens = None
+        self._TotalTokens = None
+
+    @property
+    def PromptTokens(self):
+        r"""<p>输入 Token 数，包含文本 Token 与图像视觉 Token。</p>
+        :rtype: int
+        """
+        return self._PromptTokens
+
+    @PromptTokens.setter
+    def PromptTokens(self, PromptTokens):
+        self._PromptTokens = PromptTokens
+
+    @property
+    def CompletionTokens(self):
+        r"""<p>输出 Token 数，按 OCR 结果 JSON 字符串计算。</p>
+        :rtype: int
+        """
+        return self._CompletionTokens
+
+    @CompletionTokens.setter
+    def CompletionTokens(self, CompletionTokens):
+        self._CompletionTokens = CompletionTokens
+
+    @property
+    def TotalTokens(self):
+        r"""<p>总 Token 数 = PromptTokens + CompletionTokens，作为计费口径。</p>
+        :rtype: int
+        """
+        return self._TotalTokens
+
+    @TotalTokens.setter
+    def TotalTokens(self, TotalTokens):
+        self._TotalTokens = TotalTokens
+
+
+    def _deserialize(self, params):
+        self._PromptTokens = params.get("PromptTokens")
+        self._CompletionTokens = params.get("CompletionTokens")
+        self._TotalTokens = params.get("TotalTokens")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
 
 
 class UsedCarPurchaseInvoice(AbstractModel):

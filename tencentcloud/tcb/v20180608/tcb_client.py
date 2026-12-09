@@ -253,6 +253,29 @@ class TcbClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateAuthUser(self, request):
+        r"""[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-创建认证用户
+
+        :param request: Request instance for CreateAuthUser.
+        :type request: :class:`tencentcloud.tcb.v20180608.models.CreateAuthUserRequest`
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.CreateAuthUserResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateAuthUser", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateAuthUserResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateBillDeal(self, request):
         r"""创建云开发产品计费订单，用于以下几种场景：
         1. 购买云开发环境
@@ -298,6 +321,30 @@ class TcbClient(AbstractClient):
             body = self.call("CreateCloudApp", params, headers=headers)
             response = json.loads(body)
             model = models.CreateCloudAppResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateCustomAuthProvider(self, request):
+        r"""[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-创建自定义OAuth2/OIDC Provider(需先打开CustomOauthEnabled)。
+        注：微信小程序、微信公众号、微信开放平台、钉钉和飞书的身份源使用AuthV3版本的[添加第三方身份源](https://cloud.tencent.com/document/api/876/129357)接口来创建。
+
+        :param request: Request instance for CreateCustomAuthProvider.
+        :type request: :class:`tencentcloud.tcb.v20180608.models.CreateCustomAuthProviderRequest`
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.CreateCustomAuthProviderResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateCustomAuthProvider", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateCustomAuthProviderResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -685,6 +732,29 @@ class TcbClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DeleteAuthUser(self, request):
+        r"""[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-删除认证用户，支持批量Id及软删除
+
+        :param request: Request instance for DeleteAuthUser.
+        :type request: :class:`tencentcloud.tcb.v20180608.models.DeleteAuthUserRequest`
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.DeleteAuthUserResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteAuthUser", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteAuthUserResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DeleteCloudApp(self, request):
         r"""删除云应用服务
 
@@ -722,6 +792,30 @@ class TcbClient(AbstractClient):
             body = self.call("DeleteCloudAppVersion", params, headers=headers)
             response = json.loads(body)
             model = models.DeleteCloudAppVersionResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteCustomAuthProvider(self, request):
+        r"""[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-删除指定自定义OAuth Provider。
+        注：微信小程序、微信公众号、微信开放平台、钉钉和飞书的身份源使用AuthV3版本的[删除第三方身份源](https://cloud.tencent.com/document/api/876/129356)接口来删除。
+
+        :param request: Request instance for DeleteCustomAuthProvider.
+        :type request: :class:`tencentcloud.tcb.v20180608.models.DeleteCustomAuthProviderRequest`
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.DeleteCustomAuthProviderResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteCustomAuthProvider", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteCustomAuthProviderResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -927,6 +1021,29 @@ class TcbClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeAuthConfig(self, request):
+        r"""[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-查询当前环境Auth服务配置(敏感字段掩码)
+
+        :param request: Request instance for DescribeAuthConfig.
+        :type request: :class:`tencentcloud.tcb.v20180608.models.DescribeAuthConfigRequest`
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.DescribeAuthConfigResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeAuthConfig", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeAuthConfigResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeAuthDomains(self, request):
         r"""本接口用于获取当前环境的安全域名列表。
         云开发会校验网页应用请求的来源域名，您需要将来源域名加入到WEB安全域名列表中。
@@ -943,6 +1060,52 @@ class TcbClient(AbstractClient):
             body = self.call("DescribeAuthDomains", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeAuthDomainsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeAuthUser(self, request):
+        r"""[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-查询认证用户详情，返回包含Factors/Identities的完整用户对象
+
+        :param request: Request instance for DescribeAuthUser.
+        :type request: :class:`tencentcloud.tcb.v20180608.models.DescribeAuthUserRequest`
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.DescribeAuthUserResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeAuthUser", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeAuthUserResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeAuthUsers(self, request):
+        r"""[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-用于查询某环境下的认证用户，常出现在用户管理列表场景
+
+        :param request: Request instance for DescribeAuthUsers.
+        :type request: :class:`tencentcloud.tcb.v20180608.models.DescribeAuthUsersRequest`
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.DescribeAuthUsersResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeAuthUsers", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeAuthUsersResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -1297,6 +1460,53 @@ class TcbClient(AbstractClient):
             body = self.call("DescribeCurveData", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeCurveDataResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCustomAuthProvider(self, request):
+        r"""[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-查询指定自定义OAuth Provider详情
+
+        :param request: Request instance for DescribeCustomAuthProvider.
+        :type request: :class:`tencentcloud.tcb.v20180608.models.DescribeCustomAuthProviderRequest`
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.DescribeCustomAuthProviderResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCustomAuthProvider", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCustomAuthProviderResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCustomAuthProviders(self, request):
+        r"""[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-查询当前环境已配置的自定义OAuth Provider，可按Type过滤。
+        注：微信小程序、微信公众号、微信开放平台、钉钉和飞书的身份源使用AuthV3版本的[获取第三方身份源列表](https://cloud.tencent.com/document/api/876/129353)接口查询。
+
+        :param request: Request instance for DescribeCustomAuthProviders.
+        :type request: :class:`tencentcloud.tcb.v20180608.models.DescribeCustomAuthProvidersRequest`
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.DescribeCustomAuthProvidersResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCustomAuthProviders", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCustomAuthProvidersResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -2391,6 +2601,75 @@ class TcbClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifyAuthConfig(self, request):
+        r"""[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-增量修改当前环境Auth服务配置(PATCH语义，未传字段保持不变)
+
+        :param request: Request instance for ModifyAuthConfig.
+        :type request: :class:`tencentcloud.tcb.v20180608.models.ModifyAuthConfigRequest`
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.ModifyAuthConfigResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyAuthConfig", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyAuthConfigResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyAuthEmailTemplate(self, request):
+        r"""[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-把指定Auth邮件模板正文置空以恢复内置默认模板
+
+        :param request: Request instance for ModifyAuthEmailTemplate.
+        :type request: :class:`tencentcloud.tcb.v20180608.models.ModifyAuthEmailTemplateRequest`
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.ModifyAuthEmailTemplateResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyAuthEmailTemplate", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyAuthEmailTemplateResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyAuthUser(self, request):
+        r"""[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-更新认证用户，支持增量PATCH语义、封禁/解封
+
+        :param request: Request instance for ModifyAuthUser.
+        :type request: :class:`tencentcloud.tcb.v20180608.models.ModifyAuthUserRequest`
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.ModifyAuthUserResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyAuthUser", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyAuthUserResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyClient(self, request):
         r"""修改客户端配置。采用增量更新策略，仅更新请求中传入的非空字段，未传入的字段保持原值不变。支持修改客户端基本信息（名称、图标、描述、主页地址）、安全域名、允许的 Scope 列表、Token 有效期、会话控制策略及启用状态等配置。
         Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户端 ID 等于环境 ID 且客户端尚未创建时，将自动创建默认客户端配置。
@@ -2429,6 +2708,30 @@ class TcbClient(AbstractClient):
             body = self.call("ModifyClsTopic", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyClsTopicResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyCustomAuthProvider(self, request):
+        r"""[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-增量修改自定义OAuth Provider(PATCH语义)。
+        注：微信小程序、微信公众号、微信开放平台、钉钉和飞书的身份源可使用AuthV3版本的[修改第三方身份源](https://cloud.tencent.com/document/api/876/129350)接口来修改。
+
+        :param request: Request instance for ModifyCustomAuthProvider.
+        :type request: :class:`tencentcloud.tcb.v20180608.models.ModifyCustomAuthProviderRequest`
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.ModifyCustomAuthProviderResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyCustomAuthProvider", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyCustomAuthProviderResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

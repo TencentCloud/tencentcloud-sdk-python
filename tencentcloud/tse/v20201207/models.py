@@ -18,6 +18,57 @@ import warnings
 from tencentcloud.common.abstract_model import AbstractModel
 
 
+class AIGWAISourceProbeInfo(AbstractModel):
+    r"""数据库探测信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Version: <p>探测到的数据库服务端版本</p>
+        :type Version: str
+        :param _LatencyMs: <p>本次探测的连接耗时（毫秒）</p>
+        :type LatencyMs: int
+        """
+        self._Version = None
+        self._LatencyMs = None
+
+    @property
+    def Version(self):
+        r"""<p>探测到的数据库服务端版本</p>
+        :rtype: str
+        """
+        return self._Version
+
+    @Version.setter
+    def Version(self, Version):
+        self._Version = Version
+
+    @property
+    def LatencyMs(self):
+        r"""<p>本次探测的连接耗时（毫秒）</p>
+        :rtype: int
+        """
+        return self._LatencyMs
+
+    @LatencyMs.setter
+    def LatencyMs(self, LatencyMs):
+        self._LatencyMs = LatencyMs
+
+
+    def _deserialize(self, params):
+        self._Version = params.get("Version")
+        self._LatencyMs = params.get("LatencyMs")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class AIGWAKSKCredentialConfig(AbstractModel):
     r"""aksk类型密钥
 
@@ -69,6 +120,57 @@ class AIGWAKSKCredentialConfig(AbstractModel):
         
 
 
+class AIGWAllowedModel(AbstractModel):
+    r"""模型和供应商明细
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Model: <p>模型名称。</p>
+        :type Model: str
+        :param _Provider: <p>模型供应商标识；请求按所属接口要求填写，历史响应可能省略。</p>
+        :type Provider: str
+        """
+        self._Model = None
+        self._Provider = None
+
+    @property
+    def Model(self):
+        r"""<p>模型名称。</p>
+        :rtype: str
+        """
+        return self._Model
+
+    @Model.setter
+    def Model(self, Model):
+        self._Model = Model
+
+    @property
+    def Provider(self):
+        r"""<p>模型供应商标识；请求按所属接口要求填写，历史响应可能省略。</p>
+        :rtype: str
+        """
+        return self._Provider
+
+    @Provider.setter
+    def Provider(self, Provider):
+        self._Provider = Provider
+
+
+    def _deserialize(self, params):
+        self._Model = params.get("Model")
+        self._Provider = params.get("Provider")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class AIGWAuthModelScopeItem(AbstractModel):
     r"""AI网关授权模型访问范围
 
@@ -84,11 +186,15 @@ class AIGWAuthModelScopeItem(AbstractModel):
         :type ModelScope: :class:`tencentcloud.tse.v20201207.models.AIGWModelScope`
         :param _EffectiveModelNames: <p>MAG 已展开、保序去重后的可用模型名称列表</p>
         :type EffectiveModelNames: list of str
+        :param _EffectiveAllowedModels: <p>最终生效的模型与供应商明细。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EffectiveAllowedModels: list of AIGWAllowedModel
         """
         self._PrincipalId = None
         self._PrincipalName = None
         self._ModelScope = None
         self._EffectiveModelNames = None
+        self._EffectiveAllowedModels = None
 
     @property
     def PrincipalId(self):
@@ -134,6 +240,18 @@ class AIGWAuthModelScopeItem(AbstractModel):
     def EffectiveModelNames(self, EffectiveModelNames):
         self._EffectiveModelNames = EffectiveModelNames
 
+    @property
+    def EffectiveAllowedModels(self):
+        r"""<p>最终生效的模型与供应商明细。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of AIGWAllowedModel
+        """
+        return self._EffectiveAllowedModels
+
+    @EffectiveAllowedModels.setter
+    def EffectiveAllowedModels(self, EffectiveAllowedModels):
+        self._EffectiveAllowedModels = EffectiveAllowedModels
+
 
     def _deserialize(self, params):
         self._PrincipalId = params.get("PrincipalId")
@@ -142,6 +260,309 @@ class AIGWAuthModelScopeItem(AbstractModel):
             self._ModelScope = AIGWModelScope()
             self._ModelScope._deserialize(params.get("ModelScope"))
         self._EffectiveModelNames = params.get("EffectiveModelNames")
+        if params.get("EffectiveAllowedModels") is not None:
+            self._EffectiveAllowedModels = []
+            for item in params.get("EffectiveAllowedModels"):
+                obj = AIGWAllowedModel()
+                obj._deserialize(item)
+                self._EffectiveAllowedModels.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AIGWAutoRouteConfig(AbstractModel):
+    r"""AI 网关 AUTO 智能路由配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DefaultModelServiceId: <p>默认模型服务 ID，属于该实例。意图未命中、低于置信度阈值或识别失败时转发到这里。</p>
+        :type DefaultModelServiceId: str
+        :param _IntentModelServiceId: <p>运行时意图识别使用的模型服务 ID，须属于当前网关。</p>
+        :type IntentModelServiceId: str
+        :param _Rules: <p>至少 2 条，意图不能重复，目标至少覆盖 2 个不同的模型服务。规则条数上限按网关实例的 AutoRouteRuleCount 配额校验。</p>
+        :type Rules: list of AIGWAutoRouteRule
+        :param _ConfidenceThreshold: <p>创建和修改必填，0～1。</p>
+        :type ConfidenceThreshold: float
+        :param _DefaultModelServiceName: <p>默认模型服务名称。仅查询返回，保存时忽略。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DefaultModelServiceName: str
+        :param _IntentModelServiceName: <p>意图识别模型服务名称。仅查询返回，保存时忽略。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type IntentModelServiceName: str
+        :param _CompressionEnabled: <p>是否开启智能压缩，缺省 false。开启后平台按内置配置压缩工具结果内容，按内容形态自动选择压缩器，CCR 可找回原文；要求实例具备上下文压缩资格，不满足时返回 OperationDenied.OperationDenied。修改模型 API 时按完整替换，不传等同关闭；路由策略改为非 AUTO 时自动关闭。查询返回当前开关，生效进度见 CompressionStatus。</p>
+        :type CompressionEnabled: bool
+        :param _CompressionStatus: <p>智能压缩状态，只读，仅查询返回，提交时忽略。取值：Disabled 未开启；Enabling 开启中（资源准备与配置下发进行中）；Enabled 已生效；Disabling 关闭中；Failed 失败（原因见 CompressionError）。</p>
+        :type CompressionStatus: str
+        :param _CompressionError: <p>智能压缩失败原因，只读，仅查询返回，提交时忽略。CompressionStatus 为 Failed 时为脱敏后的失败原因，最长 256 字符；其他状态为空字符串。</p>
+        :type CompressionError: str
+        """
+        self._DefaultModelServiceId = None
+        self._IntentModelServiceId = None
+        self._Rules = None
+        self._ConfidenceThreshold = None
+        self._DefaultModelServiceName = None
+        self._IntentModelServiceName = None
+        self._CompressionEnabled = None
+        self._CompressionStatus = None
+        self._CompressionError = None
+
+    @property
+    def DefaultModelServiceId(self):
+        r"""<p>默认模型服务 ID，属于该实例。意图未命中、低于置信度阈值或识别失败时转发到这里。</p>
+        :rtype: str
+        """
+        return self._DefaultModelServiceId
+
+    @DefaultModelServiceId.setter
+    def DefaultModelServiceId(self, DefaultModelServiceId):
+        self._DefaultModelServiceId = DefaultModelServiceId
+
+    @property
+    def IntentModelServiceId(self):
+        r"""<p>运行时意图识别使用的模型服务 ID，须属于当前网关。</p>
+        :rtype: str
+        """
+        return self._IntentModelServiceId
+
+    @IntentModelServiceId.setter
+    def IntentModelServiceId(self, IntentModelServiceId):
+        self._IntentModelServiceId = IntentModelServiceId
+
+    @property
+    def Rules(self):
+        r"""<p>至少 2 条，意图不能重复，目标至少覆盖 2 个不同的模型服务。规则条数上限按网关实例的 AutoRouteRuleCount 配额校验。</p>
+        :rtype: list of AIGWAutoRouteRule
+        """
+        return self._Rules
+
+    @Rules.setter
+    def Rules(self, Rules):
+        self._Rules = Rules
+
+    @property
+    def ConfidenceThreshold(self):
+        r"""<p>创建和修改必填，0～1。</p>
+        :rtype: float
+        """
+        return self._ConfidenceThreshold
+
+    @ConfidenceThreshold.setter
+    def ConfidenceThreshold(self, ConfidenceThreshold):
+        self._ConfidenceThreshold = ConfidenceThreshold
+
+    @property
+    def DefaultModelServiceName(self):
+        r"""<p>默认模型服务名称。仅查询返回，保存时忽略。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DefaultModelServiceName
+
+    @DefaultModelServiceName.setter
+    def DefaultModelServiceName(self, DefaultModelServiceName):
+        self._DefaultModelServiceName = DefaultModelServiceName
+
+    @property
+    def IntentModelServiceName(self):
+        r"""<p>意图识别模型服务名称。仅查询返回，保存时忽略。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._IntentModelServiceName
+
+    @IntentModelServiceName.setter
+    def IntentModelServiceName(self, IntentModelServiceName):
+        self._IntentModelServiceName = IntentModelServiceName
+
+    @property
+    def CompressionEnabled(self):
+        r"""<p>是否开启智能压缩，缺省 false。开启后平台按内置配置压缩工具结果内容，按内容形态自动选择压缩器，CCR 可找回原文；要求实例具备上下文压缩资格，不满足时返回 OperationDenied.OperationDenied。修改模型 API 时按完整替换，不传等同关闭；路由策略改为非 AUTO 时自动关闭。查询返回当前开关，生效进度见 CompressionStatus。</p>
+        :rtype: bool
+        """
+        return self._CompressionEnabled
+
+    @CompressionEnabled.setter
+    def CompressionEnabled(self, CompressionEnabled):
+        self._CompressionEnabled = CompressionEnabled
+
+    @property
+    def CompressionStatus(self):
+        r"""<p>智能压缩状态，只读，仅查询返回，提交时忽略。取值：Disabled 未开启；Enabling 开启中（资源准备与配置下发进行中）；Enabled 已生效；Disabling 关闭中；Failed 失败（原因见 CompressionError）。</p>
+        :rtype: str
+        """
+        return self._CompressionStatus
+
+    @CompressionStatus.setter
+    def CompressionStatus(self, CompressionStatus):
+        self._CompressionStatus = CompressionStatus
+
+    @property
+    def CompressionError(self):
+        r"""<p>智能压缩失败原因，只读，仅查询返回，提交时忽略。CompressionStatus 为 Failed 时为脱敏后的失败原因，最长 256 字符；其他状态为空字符串。</p>
+        :rtype: str
+        """
+        return self._CompressionError
+
+    @CompressionError.setter
+    def CompressionError(self, CompressionError):
+        self._CompressionError = CompressionError
+
+
+    def _deserialize(self, params):
+        self._DefaultModelServiceId = params.get("DefaultModelServiceId")
+        self._IntentModelServiceId = params.get("IntentModelServiceId")
+        if params.get("Rules") is not None:
+            self._Rules = []
+            for item in params.get("Rules"):
+                obj = AIGWAutoRouteRule()
+                obj._deserialize(item)
+                self._Rules.append(obj)
+        self._ConfidenceThreshold = params.get("ConfidenceThreshold")
+        self._DefaultModelServiceName = params.get("DefaultModelServiceName")
+        self._IntentModelServiceName = params.get("IntentModelServiceName")
+        self._CompressionEnabled = params.get("CompressionEnabled")
+        self._CompressionStatus = params.get("CompressionStatus")
+        self._CompressionError = params.get("CompressionError")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AIGWAutoRouteRule(AbstractModel):
+    r"""AI 网关 AUTO 智能路由规则
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ModelServiceId: <p>目标模型服务 ID，必须属于该模型 API 的 ListModelServiceId。</p>
+        :type ModelServiceId: str
+        :param _IntentCode: <p>内置意图代码，与 IntentId 二选一。</p><p>枚举值：</p><ul><li>Coder： 代码编写</li><li>Math： 数学计算</li><li>Translation： 翻译</li><li>Flash： 快速问答</li><li>Complex： 复杂推理</li></ul>
+        :type IntentCode: str
+        :param _IntentId: <p>自定义意图 ID，与 IntentCode 二选一。</p>
+        :type IntentId: str
+        :param _IntentName: <p>意图展示名。仅查询返回，保存时忽略。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type IntentName: str
+        :param _ModelServiceName: <p>目标模型服务名称。仅查询返回，保存时忽略。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ModelServiceName: str
+        :param _ModelName: <p>目标服务当前的指定模型名。仅查询返回，保存时忽略。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ModelName: str
+        :param _Source: <p>规则来源。不传时保存 Manual。枚举值：Recommend 智能推荐，Manual 手动添加。</p>
+        :type Source: str
+        """
+        self._ModelServiceId = None
+        self._IntentCode = None
+        self._IntentId = None
+        self._IntentName = None
+        self._ModelServiceName = None
+        self._ModelName = None
+        self._Source = None
+
+    @property
+    def ModelServiceId(self):
+        r"""<p>目标模型服务 ID，必须属于该模型 API 的 ListModelServiceId。</p>
+        :rtype: str
+        """
+        return self._ModelServiceId
+
+    @ModelServiceId.setter
+    def ModelServiceId(self, ModelServiceId):
+        self._ModelServiceId = ModelServiceId
+
+    @property
+    def IntentCode(self):
+        r"""<p>内置意图代码，与 IntentId 二选一。</p><p>枚举值：</p><ul><li>Coder： 代码编写</li><li>Math： 数学计算</li><li>Translation： 翻译</li><li>Flash： 快速问答</li><li>Complex： 复杂推理</li></ul>
+        :rtype: str
+        """
+        return self._IntentCode
+
+    @IntentCode.setter
+    def IntentCode(self, IntentCode):
+        self._IntentCode = IntentCode
+
+    @property
+    def IntentId(self):
+        r"""<p>自定义意图 ID，与 IntentCode 二选一。</p>
+        :rtype: str
+        """
+        return self._IntentId
+
+    @IntentId.setter
+    def IntentId(self, IntentId):
+        self._IntentId = IntentId
+
+    @property
+    def IntentName(self):
+        r"""<p>意图展示名。仅查询返回，保存时忽略。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._IntentName
+
+    @IntentName.setter
+    def IntentName(self, IntentName):
+        self._IntentName = IntentName
+
+    @property
+    def ModelServiceName(self):
+        r"""<p>目标模型服务名称。仅查询返回，保存时忽略。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ModelServiceName
+
+    @ModelServiceName.setter
+    def ModelServiceName(self, ModelServiceName):
+        self._ModelServiceName = ModelServiceName
+
+    @property
+    def ModelName(self):
+        r"""<p>目标服务当前的指定模型名。仅查询返回，保存时忽略。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ModelName
+
+    @ModelName.setter
+    def ModelName(self, ModelName):
+        self._ModelName = ModelName
+
+    @property
+    def Source(self):
+        r"""<p>规则来源。不传时保存 Manual。枚举值：Recommend 智能推荐，Manual 手动添加。</p>
+        :rtype: str
+        """
+        return self._Source
+
+    @Source.setter
+    def Source(self, Source):
+        self._Source = Source
+
+
+    def _deserialize(self, params):
+        self._ModelServiceId = params.get("ModelServiceId")
+        self._IntentCode = params.get("IntentCode")
+        self._IntentId = params.get("IntentId")
+        self._IntentName = params.get("IntentName")
+        self._ModelServiceName = params.get("ModelServiceName")
+        self._ModelName = params.get("ModelName")
+        self._Source = params.get("Source")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -393,9 +814,12 @@ class AIGWConsumerModelScope(AbstractModel):
         :type ScopeType: str
         :param _AllowList: <p>模型授权白名单列表</p>
         :type AllowList: list of str
+        :param _AllowedModels: <p>模型和供应商明细</p>
+        :type AllowedModels: list of AIGWAllowedModel
         """
         self._ScopeType = None
         self._AllowList = None
+        self._AllowedModels = None
 
     @property
     def ScopeType(self):
@@ -419,10 +843,27 @@ class AIGWConsumerModelScope(AbstractModel):
     def AllowList(self, AllowList):
         self._AllowList = AllowList
 
+    @property
+    def AllowedModels(self):
+        r"""<p>模型和供应商明细</p>
+        :rtype: list of AIGWAllowedModel
+        """
+        return self._AllowedModels
+
+    @AllowedModels.setter
+    def AllowedModels(self, AllowedModels):
+        self._AllowedModels = AllowedModels
+
 
     def _deserialize(self, params):
         self._ScopeType = params.get("ScopeType")
         self._AllowList = params.get("AllowList")
+        if params.get("AllowedModels") is not None:
+            self._AllowedModels = []
+            for item in params.get("AllowedModels"):
+                obj = AIGWAllowedModel()
+                obj._deserialize(item)
+                self._AllowedModels.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -923,12 +1364,15 @@ class AIGWIntentRouteRule(AbstractModel):
         :type IntentName: str
         :param _StandardModelName: <p>当前意图路由规则中目标 ModelServiceId 对应的标准模型名称；为空表示未配置。仅对应 TIONE 模型服务时可配置。非空值最长 256 字节，支持中文、英文、数字、下划线和短横线，须以中文、英文或数字开头。同一网关内不同模型 API 不得使用相同的标准模型名称；同一模型 API 内同一模型服务在多处配置时须保持一致。</p>
         :type StandardModelName: str
+        :param _Target: <p>意图路由的二级路由配置</p>
+        :type Target: :class:`tencentcloud.tse.v20201207.models.AIGWIntentRouteTarget`
         """
         self._IntentCode = None
         self._ModelServiceId = None
         self._IntentId = None
         self._IntentName = None
         self._StandardModelName = None
+        self._Target = None
 
     @property
     def IntentCode(self):
@@ -985,6 +1429,17 @@ class AIGWIntentRouteRule(AbstractModel):
     def StandardModelName(self, StandardModelName):
         self._StandardModelName = StandardModelName
 
+    @property
+    def Target(self):
+        r"""<p>意图路由的二级路由配置</p>
+        :rtype: :class:`tencentcloud.tse.v20201207.models.AIGWIntentRouteTarget`
+        """
+        return self._Target
+
+    @Target.setter
+    def Target(self, Target):
+        self._Target = Target
+
 
     def _deserialize(self, params):
         self._IntentCode = params.get("IntentCode")
@@ -992,6 +1447,82 @@ class AIGWIntentRouteRule(AbstractModel):
         self._IntentId = params.get("IntentId")
         self._IntentName = params.get("IntentName")
         self._StandardModelName = params.get("StandardModelName")
+        if params.get("Target") is not None:
+            self._Target = AIGWIntentRouteTarget()
+            self._Target._deserialize(params.get("Target"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AIGWIntentRouteTarget(AbstractModel):
+    r"""AI网关意图二级路由配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SelectedTypes: <p>二级路由的策略</p>
+        :type SelectedTypes: list of str
+        :param _WeightedConfig: <p>权重路由配置</p>
+        :type WeightedConfig: list of CloudNativeAPIGatewayLLMModelServiceRouteWeightedStrategy
+        :param _LatencyPriorityConfig: <p>延迟路由配置</p>
+        :type LatencyPriorityConfig: :class:`tencentcloud.tse.v20201207.models.AIGWLatencyPriorityConfig`
+        """
+        self._SelectedTypes = None
+        self._WeightedConfig = None
+        self._LatencyPriorityConfig = None
+
+    @property
+    def SelectedTypes(self):
+        r"""<p>二级路由的策略</p>
+        :rtype: list of str
+        """
+        return self._SelectedTypes
+
+    @SelectedTypes.setter
+    def SelectedTypes(self, SelectedTypes):
+        self._SelectedTypes = SelectedTypes
+
+    @property
+    def WeightedConfig(self):
+        r"""<p>权重路由配置</p>
+        :rtype: list of CloudNativeAPIGatewayLLMModelServiceRouteWeightedStrategy
+        """
+        return self._WeightedConfig
+
+    @WeightedConfig.setter
+    def WeightedConfig(self, WeightedConfig):
+        self._WeightedConfig = WeightedConfig
+
+    @property
+    def LatencyPriorityConfig(self):
+        r"""<p>延迟路由配置</p>
+        :rtype: :class:`tencentcloud.tse.v20201207.models.AIGWLatencyPriorityConfig`
+        """
+        return self._LatencyPriorityConfig
+
+    @LatencyPriorityConfig.setter
+    def LatencyPriorityConfig(self, LatencyPriorityConfig):
+        self._LatencyPriorityConfig = LatencyPriorityConfig
+
+
+    def _deserialize(self, params):
+        self._SelectedTypes = params.get("SelectedTypes")
+        if params.get("WeightedConfig") is not None:
+            self._WeightedConfig = []
+            for item in params.get("WeightedConfig"):
+                obj = CloudNativeAPIGatewayLLMModelServiceRouteWeightedStrategy()
+                obj._deserialize(item)
+                self._WeightedConfig.append(obj)
+        if params.get("LatencyPriorityConfig") is not None:
+            self._LatencyPriorityConfig = AIGWLatencyPriorityConfig()
+            self._LatencyPriorityConfig._deserialize(params.get("LatencyPriorityConfig"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -1156,44 +1687,22 @@ class AIGWLLMHealthCheckSetting(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _HealthCheckIntervalSecond: <p>检查间隔</p>
-        :type HealthCheckIntervalSecond: int
-        :param _HealthCheckTimeout: <p>检查超时时间</p>
-        :type HealthCheckTimeout: int
         :param _HealthCheckFailThreshold: <p>检查失败阈值</p>
         :type HealthCheckFailThreshold: int
+        :param _HealthCheckIntervalSecond: <p>检查间隔</p>
+        :type HealthCheckIntervalSecond: int
         :param _HealthCheckRecoverThreshold: <p>检查恢复阈值</p>
         :type HealthCheckRecoverThreshold: int
+        :param _HealthCheckTimeout: <p>检查超时时间</p>
+        :type HealthCheckTimeout: int
         :param _HealthCheckPath: <p>检查路径</p>
         :type HealthCheckPath: str
         """
-        self._HealthCheckIntervalSecond = None
-        self._HealthCheckTimeout = None
         self._HealthCheckFailThreshold = None
+        self._HealthCheckIntervalSecond = None
         self._HealthCheckRecoverThreshold = None
+        self._HealthCheckTimeout = None
         self._HealthCheckPath = None
-
-    @property
-    def HealthCheckIntervalSecond(self):
-        r"""<p>检查间隔</p>
-        :rtype: int
-        """
-        return self._HealthCheckIntervalSecond
-
-    @HealthCheckIntervalSecond.setter
-    def HealthCheckIntervalSecond(self, HealthCheckIntervalSecond):
-        self._HealthCheckIntervalSecond = HealthCheckIntervalSecond
-
-    @property
-    def HealthCheckTimeout(self):
-        r"""<p>检查超时时间</p>
-        :rtype: int
-        """
-        return self._HealthCheckTimeout
-
-    @HealthCheckTimeout.setter
-    def HealthCheckTimeout(self, HealthCheckTimeout):
-        self._HealthCheckTimeout = HealthCheckTimeout
 
     @property
     def HealthCheckFailThreshold(self):
@@ -1207,6 +1716,17 @@ class AIGWLLMHealthCheckSetting(AbstractModel):
         self._HealthCheckFailThreshold = HealthCheckFailThreshold
 
     @property
+    def HealthCheckIntervalSecond(self):
+        r"""<p>检查间隔</p>
+        :rtype: int
+        """
+        return self._HealthCheckIntervalSecond
+
+    @HealthCheckIntervalSecond.setter
+    def HealthCheckIntervalSecond(self, HealthCheckIntervalSecond):
+        self._HealthCheckIntervalSecond = HealthCheckIntervalSecond
+
+    @property
     def HealthCheckRecoverThreshold(self):
         r"""<p>检查恢复阈值</p>
         :rtype: int
@@ -1216,6 +1736,17 @@ class AIGWLLMHealthCheckSetting(AbstractModel):
     @HealthCheckRecoverThreshold.setter
     def HealthCheckRecoverThreshold(self, HealthCheckRecoverThreshold):
         self._HealthCheckRecoverThreshold = HealthCheckRecoverThreshold
+
+    @property
+    def HealthCheckTimeout(self):
+        r"""<p>检查超时时间</p>
+        :rtype: int
+        """
+        return self._HealthCheckTimeout
+
+    @HealthCheckTimeout.setter
+    def HealthCheckTimeout(self, HealthCheckTimeout):
+        self._HealthCheckTimeout = HealthCheckTimeout
 
     @property
     def HealthCheckPath(self):
@@ -1230,10 +1761,10 @@ class AIGWLLMHealthCheckSetting(AbstractModel):
 
 
     def _deserialize(self, params):
-        self._HealthCheckIntervalSecond = params.get("HealthCheckIntervalSecond")
-        self._HealthCheckTimeout = params.get("HealthCheckTimeout")
         self._HealthCheckFailThreshold = params.get("HealthCheckFailThreshold")
+        self._HealthCheckIntervalSecond = params.get("HealthCheckIntervalSecond")
         self._HealthCheckRecoverThreshold = params.get("HealthCheckRecoverThreshold")
+        self._HealthCheckTimeout = params.get("HealthCheckTimeout")
         self._HealthCheckPath = params.get("HealthCheckPath")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
@@ -1691,9 +2222,9 @@ class AIGWLogConfig(AbstractModel):
         :type RequestLogPayloadMaxSize: int
         :param _ResponseLogPayloadMaxSize: <p>日志记录的响应body的最大字节数</p><p>取值范围：[512, 1048576]</p><p>EnableResponseLogPayloads 为true时必填</p>
         :type ResponseLogPayloadMaxSize: int
-        :param _RequestLogPayloadMode: <p>请求 payload access log 输出模式</p><p>枚举值：</p><ul><li>raw： access log 中 body 记录客户端原始请求</li><li>processed： access log 中 body 记录 AI 网关协议适配、改写、归一化后的 OpenAI-compatible 内容</li></ul>
+        :param _RequestLogPayloadMode: <p>请求 payload access log 输出模式。MCP情况下不需要传入</p><p>枚举值：</p><ul><li>raw： access log 中 body 记录客户端原始请求</li><li>processed： access log 中 body 记录 AI 网关协议适配、改写、归一化后的 OpenAI-compatible 内容</li></ul>
         :type RequestLogPayloadMode: str
-        :param _ResponseLogPayloadMode: <p>上游原始 payload access log 输出模式</p><p>枚举值：</p><ul><li>raw： access log 中 body 记录客户端原始上游响应</li><li>processed： access log 中 body 记录 AI 网关协议适配、改写、归一化后的 OpenAI-compatible 内容</li></ul>
+        :param _ResponseLogPayloadMode: <p>上游原始 payload access log 输出模式。MCP情况下不需要传入</p><p>枚举值：</p><ul><li>raw： access log 中 body 记录客户端原始上游响应</li><li>processed： access log 中 body 记录 AI 网关协议适配、改写、归一化后的 OpenAI-compatible 内容</li></ul>
         :type ResponseLogPayloadMode: str
         :param _RequestLogPayloadTruncationPolicy: <p>请求 Body 大小裁剪策略</p><p>枚举值：</p><ul><li>Bounded： 裁剪大小</li><li>UnBounded： 不裁剪大小</li></ul>
         :type RequestLogPayloadTruncationPolicy: str
@@ -1755,7 +2286,7 @@ class AIGWLogConfig(AbstractModel):
 
     @property
     def RequestLogPayloadMode(self):
-        r"""<p>请求 payload access log 输出模式</p><p>枚举值：</p><ul><li>raw： access log 中 body 记录客户端原始请求</li><li>processed： access log 中 body 记录 AI 网关协议适配、改写、归一化后的 OpenAI-compatible 内容</li></ul>
+        r"""<p>请求 payload access log 输出模式。MCP情况下不需要传入</p><p>枚举值：</p><ul><li>raw： access log 中 body 记录客户端原始请求</li><li>processed： access log 中 body 记录 AI 网关协议适配、改写、归一化后的 OpenAI-compatible 内容</li></ul>
         :rtype: str
         """
         return self._RequestLogPayloadMode
@@ -1766,7 +2297,7 @@ class AIGWLogConfig(AbstractModel):
 
     @property
     def ResponseLogPayloadMode(self):
-        r"""<p>上游原始 payload access log 输出模式</p><p>枚举值：</p><ul><li>raw： access log 中 body 记录客户端原始上游响应</li><li>processed： access log 中 body 记录 AI 网关协议适配、改写、归一化后的 OpenAI-compatible 内容</li></ul>
+        r"""<p>上游原始 payload access log 输出模式。MCP情况下不需要传入</p><p>枚举值：</p><ul><li>raw： access log 中 body 记录客户端原始上游响应</li><li>processed： access log 中 body 记录 AI 网关协议适配、改写、归一化后的 OpenAI-compatible 内容</li></ul>
         :rtype: str
         """
         return self._ResponseLogPayloadMode
@@ -1910,14 +2441,14 @@ class AIGWModelNameRoute(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ModelNames: <p>用于入口路由匹配的模型名称或别名列表。配置 ModelNameRoute 时须提供 1-50 项，每项为 1-128 个 Unicode 字符的合法 UTF-8 字符串，不允许空值或重复项。按原始模型名称精确匹配，区分大小写，不自动去除首尾空白。</p>
+        :param _ModelNames: <p>模型名称和别名列表；对象存在即启用</p>
         :type ModelNames: list of str
         """
         self._ModelNames = None
 
     @property
     def ModelNames(self):
-        r"""<p>用于入口路由匹配的模型名称或别名列表。配置 ModelNameRoute 时须提供 1-50 项，每项为 1-128 个 Unicode 字符的合法 UTF-8 字符串，不允许空值或重复项。按原始模型名称精确匹配，区分大小写，不自动去除首尾空白。</p>
+        r"""<p>模型名称和别名列表；对象存在即启用</p>
         :rtype: list of str
         """
         return self._ModelNames
@@ -2003,10 +2534,19 @@ class AIGWModelScope(AbstractModel):
         :type AllowList: list of str
         :param _MagRefs: <p>模型访问组，ScopeType=MAG时设置</p>
         :type MagRefs: list of str
+        :param _AllowedModels: <p>允许访问的模型与供应商列表；设置后以该列表作为模型范围。</p>
+        :type AllowedModels: list of AIGWAllowedModel
+        :param _TimeWindow: <p>ALL 或 MAG 范围的统一时间窗，与 ModelTimeWindows 互斥。</p>
+        :type TimeWindow: :class:`tencentcloud.tse.v20201207.models.AIGWTimeWindowConfig`
+        :param _ModelTimeWindows: <p>ALLOWLIST 范围内各模型与供应商组合的时间窗。</p>
+        :type ModelTimeWindows: list of AIGWModelTimeWindow
         """
         self._ScopeType = None
         self._AllowList = None
         self._MagRefs = None
+        self._AllowedModels = None
+        self._TimeWindow = None
+        self._ModelTimeWindows = None
 
     @property
     def ScopeType(self):
@@ -2041,11 +2581,145 @@ class AIGWModelScope(AbstractModel):
     def MagRefs(self, MagRefs):
         self._MagRefs = MagRefs
 
+    @property
+    def AllowedModels(self):
+        r"""<p>允许访问的模型与供应商列表；设置后以该列表作为模型范围。</p>
+        :rtype: list of AIGWAllowedModel
+        """
+        return self._AllowedModels
+
+    @AllowedModels.setter
+    def AllowedModels(self, AllowedModels):
+        self._AllowedModels = AllowedModels
+
+    @property
+    def TimeWindow(self):
+        r"""<p>ALL 或 MAG 范围的统一时间窗，与 ModelTimeWindows 互斥。</p>
+        :rtype: :class:`tencentcloud.tse.v20201207.models.AIGWTimeWindowConfig`
+        """
+        return self._TimeWindow
+
+    @TimeWindow.setter
+    def TimeWindow(self, TimeWindow):
+        self._TimeWindow = TimeWindow
+
+    @property
+    def ModelTimeWindows(self):
+        r"""<p>ALLOWLIST 范围内各模型与供应商组合的时间窗。</p>
+        :rtype: list of AIGWModelTimeWindow
+        """
+        return self._ModelTimeWindows
+
+    @ModelTimeWindows.setter
+    def ModelTimeWindows(self, ModelTimeWindows):
+        self._ModelTimeWindows = ModelTimeWindows
+
 
     def _deserialize(self, params):
         self._ScopeType = params.get("ScopeType")
         self._AllowList = params.get("AllowList")
         self._MagRefs = params.get("MagRefs")
+        if params.get("AllowedModels") is not None:
+            self._AllowedModels = []
+            for item in params.get("AllowedModels"):
+                obj = AIGWAllowedModel()
+                obj._deserialize(item)
+                self._AllowedModels.append(obj)
+        if params.get("TimeWindow") is not None:
+            self._TimeWindow = AIGWTimeWindowConfig()
+            self._TimeWindow._deserialize(params.get("TimeWindow"))
+        if params.get("ModelTimeWindows") is not None:
+            self._ModelTimeWindows = []
+            for item in params.get("ModelTimeWindows"):
+                obj = AIGWModelTimeWindow()
+                obj._deserialize(item)
+                self._ModelTimeWindows.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AIGWModelTimeWindow(AbstractModel):
+    r"""单个模型所配置的时间窗
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Model: <p>模型名称。</p>
+        :type Model: str
+        :param _Provider: <p>模型供应商标识；请求按所属接口要求填写，历史响应可能省略。</p>
+        :type Provider: str
+        :param _Enabled: <p>是否启用时间窗；false 表示不限制时间。</p>
+        :type Enabled: bool
+        :param _Rules: <p>同一挂载点内的时间窗规则，满足任一规则即有效，最多 3 条。</p>
+        :type Rules: list of AIGWTimeWindowRule
+        """
+        self._Model = None
+        self._Provider = None
+        self._Enabled = None
+        self._Rules = None
+
+    @property
+    def Model(self):
+        r"""<p>模型名称。</p>
+        :rtype: str
+        """
+        return self._Model
+
+    @Model.setter
+    def Model(self, Model):
+        self._Model = Model
+
+    @property
+    def Provider(self):
+        r"""<p>模型供应商标识；请求按所属接口要求填写，历史响应可能省略。</p>
+        :rtype: str
+        """
+        return self._Provider
+
+    @Provider.setter
+    def Provider(self, Provider):
+        self._Provider = Provider
+
+    @property
+    def Enabled(self):
+        r"""<p>是否启用时间窗；false 表示不限制时间。</p>
+        :rtype: bool
+        """
+        return self._Enabled
+
+    @Enabled.setter
+    def Enabled(self, Enabled):
+        self._Enabled = Enabled
+
+    @property
+    def Rules(self):
+        r"""<p>同一挂载点内的时间窗规则，满足任一规则即有效，最多 3 条。</p>
+        :rtype: list of AIGWTimeWindowRule
+        """
+        return self._Rules
+
+    @Rules.setter
+    def Rules(self, Rules):
+        self._Rules = Rules
+
+
+    def _deserialize(self, params):
+        self._Model = params.get("Model")
+        self._Provider = params.get("Provider")
+        self._Enabled = params.get("Enabled")
+        if params.get("Rules") is not None:
+            self._Rules = []
+            for item in params.get("Rules"):
+                obj = AIGWTimeWindowRule()
+                obj._deserialize(item)
+                self._Rules.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -2377,6 +3051,87 @@ class AIGWRouteModelServiceConfig(AbstractModel):
         
 
 
+class AIGWRouteSessionAffinityConfig(AbstractModel):
+    r"""模型路由会话亲和配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Enabled: <p>是否开启会话亲和</p>
+        :type Enabled: bool
+        :param _SessionKeySource: <p>亲和参数类型</p><p>枚举值：</p><ul><li>header： 请求头</li><li>consumer： 消费者</li></ul>
+        :type SessionKeySource: str
+        :param _TTLSeconds: <p>亲和有效时间</p><p>单位：秒（s）</p>
+        :type TTLSeconds: int
+        :param _HeaderName: <p>请求头参数名</p>
+        :type HeaderName: str
+        """
+        self._Enabled = None
+        self._SessionKeySource = None
+        self._TTLSeconds = None
+        self._HeaderName = None
+
+    @property
+    def Enabled(self):
+        r"""<p>是否开启会话亲和</p>
+        :rtype: bool
+        """
+        return self._Enabled
+
+    @Enabled.setter
+    def Enabled(self, Enabled):
+        self._Enabled = Enabled
+
+    @property
+    def SessionKeySource(self):
+        r"""<p>亲和参数类型</p><p>枚举值：</p><ul><li>header： 请求头</li><li>consumer： 消费者</li></ul>
+        :rtype: str
+        """
+        return self._SessionKeySource
+
+    @SessionKeySource.setter
+    def SessionKeySource(self, SessionKeySource):
+        self._SessionKeySource = SessionKeySource
+
+    @property
+    def TTLSeconds(self):
+        r"""<p>亲和有效时间</p><p>单位：秒（s）</p>
+        :rtype: int
+        """
+        return self._TTLSeconds
+
+    @TTLSeconds.setter
+    def TTLSeconds(self, TTLSeconds):
+        self._TTLSeconds = TTLSeconds
+
+    @property
+    def HeaderName(self):
+        r"""<p>请求头参数名</p>
+        :rtype: str
+        """
+        return self._HeaderName
+
+    @HeaderName.setter
+    def HeaderName(self, HeaderName):
+        self._HeaderName = HeaderName
+
+
+    def _deserialize(self, params):
+        self._Enabled = params.get("Enabled")
+        self._SessionKeySource = params.get("SessionKeySource")
+        self._TTLSeconds = params.get("TTLSeconds")
+        self._HeaderName = params.get("HeaderName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class AIGWSensitiveWordRoute(AbstractModel):
     r"""AI GW Sensitive Word Route
 
@@ -2386,15 +3141,15 @@ class AIGWSensitiveWordRoute(AbstractModel):
         r"""
         :param _Enabled: <p>是否开启</p>
         :type Enabled: bool
-        :param _ModelServiceRefs: <p>命中敏感词后的候选模型服务 ID 列表。Enabled=true 时必填，成员不得为空或重复；数量受网关模型服务绑定配额限制。</p>
+        :param _ModelServiceRefs: <p>模型API ID列表</p>
         :type ModelServiceRefs: list of str
-        :param _ModelServiceNames: <p>与 ModelServiceRefs 一一对应的模型服务名称列表，仅由查询接口返回；不作为请求路由配置。</p>
+        :param _ModelServiceNames: <p>查询接口会返回模型API的Name列表</p>
         :type ModelServiceNames: list of str
-        :param _SelectedTypes: <p>路由方法</p><p>枚举值：</p><ul><li>Weighted： 权重路由</li><li>ModelName： 按模型名称路由</li></ul>
+        :param _SelectedTypes: <p>路由方式</p><p>枚举值：</p><ul><li>Weighted： 权重路由</li><li>ModelName： 按模型名称路由</li></ul>
         :type SelectedTypes: list of str
         :param _WeightedConfig: <p>权重路由配置</p>
         :type WeightedConfig: list of CloudNativeAPIGatewayLLMModelServiceRouteWeightedStrategy
-        :param _ModelNameConfig: <p>按请求模型名称匹配目标模型服务的路由配置，在 SelectedTypes=[ModelName] 时使用。</p>
+        :param _ModelNameConfig: <p>路由名称路由配置</p>
         :type ModelNameConfig: list of CloudNativeAPIGatewayLLMModelServiceRouteModelNameStrategy
         :param _StandardModelName: <p>敏感词路由单模型直选时的标准模型名称。仅在 Enabled=true、SelectedTypes 为空且 ModelServiceRefs 只有一个模型服务时可设置；使用 Weighted 或 ModelName 策略时应在相应配置条目中填写。仅对应 TIONE 模型服务时可配置。非空值最长 256 字节，支持中文、英文、数字、下划线和短横线，须以中文、英文或数字开头。同一网关内不同模型 API 不得使用相同的标准模型名称；同一模型 API 内同一模型服务在多处配置时须保持一致。</p>
         :type StandardModelName: str
@@ -2420,7 +3175,7 @@ class AIGWSensitiveWordRoute(AbstractModel):
 
     @property
     def ModelServiceRefs(self):
-        r"""<p>命中敏感词后的候选模型服务 ID 列表。Enabled=true 时必填，成员不得为空或重复；数量受网关模型服务绑定配额限制。</p>
+        r"""<p>模型API ID列表</p>
         :rtype: list of str
         """
         return self._ModelServiceRefs
@@ -2431,7 +3186,7 @@ class AIGWSensitiveWordRoute(AbstractModel):
 
     @property
     def ModelServiceNames(self):
-        r"""<p>与 ModelServiceRefs 一一对应的模型服务名称列表，仅由查询接口返回；不作为请求路由配置。</p>
+        r"""<p>查询接口会返回模型API的Name列表</p>
         :rtype: list of str
         """
         return self._ModelServiceNames
@@ -2442,7 +3197,7 @@ class AIGWSensitiveWordRoute(AbstractModel):
 
     @property
     def SelectedTypes(self):
-        r"""<p>路由方法</p><p>枚举值：</p><ul><li>Weighted： 权重路由</li><li>ModelName： 按模型名称路由</li></ul>
+        r"""<p>路由方式</p><p>枚举值：</p><ul><li>Weighted： 权重路由</li><li>ModelName： 按模型名称路由</li></ul>
         :rtype: list of str
         """
         return self._SelectedTypes
@@ -2464,7 +3219,7 @@ class AIGWSensitiveWordRoute(AbstractModel):
 
     @property
     def ModelNameConfig(self):
-        r"""<p>按请求模型名称匹配目标模型服务的路由配置，在 SelectedTypes=[ModelName] 时使用。</p>
+        r"""<p>路由名称路由配置</p>
         :rtype: list of CloudNativeAPIGatewayLLMModelServiceRouteModelNameStrategy
         """
         return self._ModelNameConfig
@@ -2696,6 +3451,173 @@ class AIGWTagFilter(AbstractModel):
         
 
 
+class AIGWTimeWindowConfig(AbstractModel):
+    r"""对于ScopeType为ALL/MAG时的时间窗
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Enabled: <p>是否启用时间窗；false 表示不限制时间。</p>
+        :type Enabled: bool
+        :param _Rules: <p>同一挂载点内的时间窗规则，满足任一规则即有效，最多 3 条。</p>
+        :type Rules: list of AIGWTimeWindowRule
+        """
+        self._Enabled = None
+        self._Rules = None
+
+    @property
+    def Enabled(self):
+        r"""<p>是否启用时间窗；false 表示不限制时间。</p>
+        :rtype: bool
+        """
+        return self._Enabled
+
+    @Enabled.setter
+    def Enabled(self, Enabled):
+        self._Enabled = Enabled
+
+    @property
+    def Rules(self):
+        r"""<p>同一挂载点内的时间窗规则，满足任一规则即有效，最多 3 条。</p>
+        :rtype: list of AIGWTimeWindowRule
+        """
+        return self._Rules
+
+    @Rules.setter
+    def Rules(self, Rules):
+        self._Rules = Rules
+
+
+    def _deserialize(self, params):
+        self._Enabled = params.get("Enabled")
+        if params.get("Rules") is not None:
+            self._Rules = []
+            for item in params.get("Rules"):
+                obj = AIGWTimeWindowRule()
+                obj._deserialize(item)
+                self._Rules.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AIGWTimeWindowRule(AbstractModel):
+    r"""单个时间窗规则
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: <p>时间窗规则名称。</p>
+        :type Name: str
+        :param _Priority: <p>时间窗规则优先级，未指定时按 100 处理。</p>
+        :type Priority: int
+        :param _Weekdays: <p>生效星期列表，1 表示周一，7 表示周日。</p>
+        :type Weekdays: list of int
+        :param _StartTime: <p>规则开始时间，格式 HH:mm。</p>
+        :type StartTime: str
+        :param _EndTime: <p>规则结束时间，格式 HH:mm。</p>
+        :type EndTime: str
+        :param _CurrentHit: <p>只读；按网关时区计算当前是否命中规则，请求传入时忽略。</p>
+        :type CurrentHit: bool
+        """
+        self._Name = None
+        self._Priority = None
+        self._Weekdays = None
+        self._StartTime = None
+        self._EndTime = None
+        self._CurrentHit = None
+
+    @property
+    def Name(self):
+        r"""<p>时间窗规则名称。</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Priority(self):
+        r"""<p>时间窗规则优先级，未指定时按 100 处理。</p>
+        :rtype: int
+        """
+        return self._Priority
+
+    @Priority.setter
+    def Priority(self, Priority):
+        self._Priority = Priority
+
+    @property
+    def Weekdays(self):
+        r"""<p>生效星期列表，1 表示周一，7 表示周日。</p>
+        :rtype: list of int
+        """
+        return self._Weekdays
+
+    @Weekdays.setter
+    def Weekdays(self, Weekdays):
+        self._Weekdays = Weekdays
+
+    @property
+    def StartTime(self):
+        r"""<p>规则开始时间，格式 HH:mm。</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>规则结束时间，格式 HH:mm。</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def CurrentHit(self):
+        r"""<p>只读；按网关时区计算当前是否命中规则，请求传入时忽略。</p>
+        :rtype: bool
+        """
+        return self._CurrentHit
+
+    @CurrentHit.setter
+    def CurrentHit(self, CurrentHit):
+        self._CurrentHit = CurrentHit
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Priority = params.get("Priority")
+        self._Weekdays = params.get("Weekdays")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._CurrentHit = params.get("CurrentHit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class AIGWTokenLengthRoute(AbstractModel):
     r"""AI 网关token长度路由配置
 
@@ -2837,6 +3759,134 @@ class AIGWTokenLengthRouteRule(AbstractModel):
         
 
 
+class APIKeyValidity(AbstractModel):
+    r"""消费者私有 API Key 有效期配置。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Mode: <p>有效期模式：Permanent（永久）、Date（指定日期）、Duration（相对期限）。必填，区分大小写。</p>
+        :type Mode: str
+        :param _Date: <p>Mode=Date 时必填，格式 YYYY-MM-DD；按 TimeZone 当日最后一个有效整数秒计算。不允许其他模式携带，最终到期不得超过五个自然年。</p>
+        :type Date: str
+        :param _Amount: <p>Mode=Duration 时必填，正整数；Unit=Day 时最大 1827、Month 时最大 60、Year 时最大 5，且最终到期不得超过五个自然年。其他模式禁止携带。</p>
+        :type Amount: int
+        :param _Unit: <p>Mode=Duration 时必填，枚举 Day、Month、Year。其他模式禁止携带。</p>
+        :type Unit: str
+        :param _TimeZone: <p>Mode=Date 或 Duration 时必填，IANA 时区，例如 Asia/Shanghai；不接受空值或 Local。Permanent 模式禁止携带。</p>
+        :type TimeZone: str
+        :param _ReminderDays: <p>到期前提醒天数。有限期省略时默认 [30,7,1]；最多 10 个不重复的整数，范围 1–1827，按降序保存。关闭提醒请显式设置 DisableReminder=true。后端兼容空数组关闭提醒，但云 API 转发可能省略空数组，不能仅依赖 [] 表达关闭意图。Permanent 仅允许空提醒配置。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ReminderDays: list of int
+        :param _DisableReminder: <p>是否关闭临期提醒。true 时将提醒天数清空；须省略 ReminderDays 或传空数组，不允许与非空 ReminderDays 同时设置。false 或省略时沿用 ReminderDays 规则，有限期未传 ReminderDays 默认 [30,7,1]。本字段不修改密钥的有效期、启停状态或明文展示次数。</p>
+        :type DisableReminder: bool
+        """
+        self._Mode = None
+        self._Date = None
+        self._Amount = None
+        self._Unit = None
+        self._TimeZone = None
+        self._ReminderDays = None
+        self._DisableReminder = None
+
+    @property
+    def Mode(self):
+        r"""<p>有效期模式：Permanent（永久）、Date（指定日期）、Duration（相对期限）。必填，区分大小写。</p>
+        :rtype: str
+        """
+        return self._Mode
+
+    @Mode.setter
+    def Mode(self, Mode):
+        self._Mode = Mode
+
+    @property
+    def Date(self):
+        r"""<p>Mode=Date 时必填，格式 YYYY-MM-DD；按 TimeZone 当日最后一个有效整数秒计算。不允许其他模式携带，最终到期不得超过五个自然年。</p>
+        :rtype: str
+        """
+        return self._Date
+
+    @Date.setter
+    def Date(self, Date):
+        self._Date = Date
+
+    @property
+    def Amount(self):
+        r"""<p>Mode=Duration 时必填，正整数；Unit=Day 时最大 1827、Month 时最大 60、Year 时最大 5，且最终到期不得超过五个自然年。其他模式禁止携带。</p>
+        :rtype: int
+        """
+        return self._Amount
+
+    @Amount.setter
+    def Amount(self, Amount):
+        self._Amount = Amount
+
+    @property
+    def Unit(self):
+        r"""<p>Mode=Duration 时必填，枚举 Day、Month、Year。其他模式禁止携带。</p>
+        :rtype: str
+        """
+        return self._Unit
+
+    @Unit.setter
+    def Unit(self, Unit):
+        self._Unit = Unit
+
+    @property
+    def TimeZone(self):
+        r"""<p>Mode=Date 或 Duration 时必填，IANA 时区，例如 Asia/Shanghai；不接受空值或 Local。Permanent 模式禁止携带。</p>
+        :rtype: str
+        """
+        return self._TimeZone
+
+    @TimeZone.setter
+    def TimeZone(self, TimeZone):
+        self._TimeZone = TimeZone
+
+    @property
+    def ReminderDays(self):
+        r"""<p>到期前提醒天数。有限期省略时默认 [30,7,1]；最多 10 个不重复的整数，范围 1–1827，按降序保存。关闭提醒请显式设置 DisableReminder=true。后端兼容空数组关闭提醒，但云 API 转发可能省略空数组，不能仅依赖 [] 表达关闭意图。Permanent 仅允许空提醒配置。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of int
+        """
+        return self._ReminderDays
+
+    @ReminderDays.setter
+    def ReminderDays(self, ReminderDays):
+        self._ReminderDays = ReminderDays
+
+    @property
+    def DisableReminder(self):
+        r"""<p>是否关闭临期提醒。true 时将提醒天数清空；须省略 ReminderDays 或传空数组，不允许与非空 ReminderDays 同时设置。false 或省略时沿用 ReminderDays 规则，有限期未传 ReminderDays 默认 [30,7,1]。本字段不修改密钥的有效期、启停状态或明文展示次数。</p>
+        :rtype: bool
+        """
+        return self._DisableReminder
+
+    @DisableReminder.setter
+    def DisableReminder(self, DisableReminder):
+        self._DisableReminder = DisableReminder
+
+
+    def _deserialize(self, params):
+        self._Mode = params.get("Mode")
+        self._Date = params.get("Date")
+        self._Amount = params.get("Amount")
+        self._Unit = params.get("Unit")
+        self._TimeZone = params.get("TimeZone")
+        self._ReminderDays = params.get("ReminderDays")
+        self._DisableReminder = params.get("DisableReminder")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class AccurateQpsThreshold(AbstractModel):
     r"""云原生网关限流插件参数限流的精确Qps阈值
 
@@ -2903,11 +3953,14 @@ class AddCloudNativeAPIGatewayConsumerGroupAuthRequest(AbstractModel):
         :type ResourceId: str
         :param _ConsumerGroupIds: <p>消费者组 ID 列表（每个 ID 以 cg- 开头），长度 1-10。</p>
         :type ConsumerGroupIds: list of str
+        :param _ModelScopes: <p>AI网关模型可用范围</p>
+        :type ModelScopes: list of AIGWModelScope
         """
         self._GatewayId = None
         self._ResourceType = None
         self._ResourceId = None
         self._ConsumerGroupIds = None
+        self._ModelScopes = None
 
     @property
     def GatewayId(self):
@@ -2953,12 +4006,29 @@ class AddCloudNativeAPIGatewayConsumerGroupAuthRequest(AbstractModel):
     def ConsumerGroupIds(self, ConsumerGroupIds):
         self._ConsumerGroupIds = ConsumerGroupIds
 
+    @property
+    def ModelScopes(self):
+        r"""<p>AI网关模型可用范围</p>
+        :rtype: list of AIGWModelScope
+        """
+        return self._ModelScopes
+
+    @ModelScopes.setter
+    def ModelScopes(self, ModelScopes):
+        self._ModelScopes = ModelScopes
+
 
     def _deserialize(self, params):
         self._GatewayId = params.get("GatewayId")
         self._ResourceType = params.get("ResourceType")
         self._ResourceId = params.get("ResourceId")
         self._ConsumerGroupIds = params.get("ConsumerGroupIds")
+        if params.get("ModelScopes") is not None:
+            self._ModelScopes = []
+            for item in params.get("ModelScopes"):
+                obj = AIGWModelScope()
+                obj._deserialize(item)
+                self._ModelScopes.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -3730,9 +4800,12 @@ class AutoSecretKey(AbstractModel):
         :param _Description: <p>密钥描述。长度 ≤ 200，可为空。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Description: str
+        :param _Validity: <p>消费者私有 API Key 有效期配置，仅网关版本 &gt;= 3.9.9 支持。省略时默认 90 天、Asia/Shanghai（可受服务端策略限制）；旧版本省略仍为永久，显式传入则拒绝。不可为 null；不接受客户端过期时间戳。</p>
+        :type Validity: :class:`tencentcloud.tse.v20201207.models.APIKeyValidity`
         """
         self._Name = None
         self._Description = None
+        self._Validity = None
 
     @property
     def Name(self):
@@ -3758,10 +4831,24 @@ class AutoSecretKey(AbstractModel):
     def Description(self, Description):
         self._Description = Description
 
+    @property
+    def Validity(self):
+        r"""<p>消费者私有 API Key 有效期配置，仅网关版本 &gt;= 3.9.9 支持。省略时默认 90 天、Asia/Shanghai（可受服务端策略限制）；旧版本省略仍为永久，显式传入则拒绝。不可为 null；不接受客户端过期时间戳。</p>
+        :rtype: :class:`tencentcloud.tse.v20201207.models.APIKeyValidity`
+        """
+        return self._Validity
+
+    @Validity.setter
+    def Validity(self, Validity):
+        self._Validity = Validity
+
 
     def _deserialize(self, params):
         self._Name = params.get("Name")
         self._Description = params.get("Description")
+        if params.get("Validity") is not None:
+            self._Validity = APIKeyValidity()
+            self._Validity._deserialize(params.get("Validity"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -4162,7 +5249,7 @@ class CNAPIGwConsumer(AbstractModel):
         :type CreateTime: str
         :param _ModifyTime: <p>更新时间 yyyy-MM-dd hh:mm:ss</p>
         :type ModifyTime: str
-        :param _Priority: <p>消费者优先级</p><p>枚举值：</p><ul><li>Low： 低优先级</li><li>Medium： 中优先级</li><li>High： 高优先级</li></ul>
+        :param _Priority: <p>消费者优先级</p><p>枚举值：</p><ul><li>High： 高优</li><li>Medium： 中优</li><li>Low： 低优</li></ul>
         :type Priority: str
         :param _Description: <p>描述</p>
 注意：此字段可能返回 null，表示取不到有效值。
@@ -4170,12 +5257,30 @@ class CNAPIGwConsumer(AbstractModel):
         :param _ConsumerGroups: <p>消费者分组</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ConsumerGroups: list of CNAPIGwConsumerGroup
-        :param _SyncStatus: <p>同步状态</p><p>枚举值：</p><ul><li>Success： 成功</li><li>Fail： 失败</li></ul>
+        :param _SyncStatus: <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li></ul>
         :type SyncStatus: str
-        :param _SourceType: <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 已删除</li></ul>
+        :param _SourceType: <p>资源类型</p><p>枚举值：</p><ul><li>ModelService： 模型服务</li><li>Consumer： 消费者</li><li>SecretKey： 密钥</li></ul>
         :type SourceType: str
         :param _SyncedVersion: <p>同步版本</p>
         :type SyncedVersion: str
+        :param _DisplayName: <p>消费者展示名称；目录同步对象可与登录名不同。</p>
+        :type DisplayName: str
+        :param _UserName: <p>消费者登录名称。</p>
+        :type UserName: str
+        :param _Status: <p>目录消费者状态：active / disabled / soft_deleted。保留存量接口原始值，不转换为 AIGW 枚举。</p>
+        :type Status: str
+        :param _Origin: <p>消费者来源：manual / sync；保留目录隔离和同步对象只读规则。</p>
+        :type Origin: str
+        :param _SyncSourceId: <p>产生该消费者的同步源 ID；手工消费者可为空。</p>
+        :type SyncSourceId: str
+        :param _ExternalId: <p>对象在外部目录中的稳定标识；手工消费者可为空。</p>
+        :type ExternalId: str
+        :param _ModelScope: <p>模型可用范围</p>
+        :type ModelScope: :class:`tencentcloud.tse.v20201207.models.AIGWModelScope`
+        :param _EffectiveAllowedModels: <p>生效的模型 + 供应商明细</p>
+        :type EffectiveAllowedModels: list of AIGWAllowedModel
+        :param _ConsumerInheritModelScope: <p>从消费者组继承的模型范围</p>
+        :type ConsumerInheritModelScope: :class:`tencentcloud.tse.v20201207.models.AIGWConsumerModelScope`
         """
         self._ConsumerId = None
         self._Name = None
@@ -4187,6 +5292,15 @@ class CNAPIGwConsumer(AbstractModel):
         self._SyncStatus = None
         self._SourceType = None
         self._SyncedVersion = None
+        self._DisplayName = None
+        self._UserName = None
+        self._Status = None
+        self._Origin = None
+        self._SyncSourceId = None
+        self._ExternalId = None
+        self._ModelScope = None
+        self._EffectiveAllowedModels = None
+        self._ConsumerInheritModelScope = None
 
     @property
     def ConsumerId(self):
@@ -4234,7 +5348,7 @@ class CNAPIGwConsumer(AbstractModel):
 
     @property
     def Priority(self):
-        r"""<p>消费者优先级</p><p>枚举值：</p><ul><li>Low： 低优先级</li><li>Medium： 中优先级</li><li>High： 高优先级</li></ul>
+        r"""<p>消费者优先级</p><p>枚举值：</p><ul><li>High： 高优</li><li>Medium： 中优</li><li>Low： 低优</li></ul>
         :rtype: str
         """
         return self._Priority
@@ -4269,7 +5383,7 @@ class CNAPIGwConsumer(AbstractModel):
 
     @property
     def SyncStatus(self):
-        r"""<p>同步状态</p><p>枚举值：</p><ul><li>Success： 成功</li><li>Fail： 失败</li></ul>
+        r"""<p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li></ul>
         :rtype: str
         """
         return self._SyncStatus
@@ -4280,7 +5394,7 @@ class CNAPIGwConsumer(AbstractModel):
 
     @property
     def SourceType(self):
-        r"""<p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 已删除</li></ul>
+        r"""<p>资源类型</p><p>枚举值：</p><ul><li>ModelService： 模型服务</li><li>Consumer： 消费者</li><li>SecretKey： 密钥</li></ul>
         :rtype: str
         """
         return self._SourceType
@@ -4300,6 +5414,105 @@ class CNAPIGwConsumer(AbstractModel):
     def SyncedVersion(self, SyncedVersion):
         self._SyncedVersion = SyncedVersion
 
+    @property
+    def DisplayName(self):
+        r"""<p>消费者展示名称；目录同步对象可与登录名不同。</p>
+        :rtype: str
+        """
+        return self._DisplayName
+
+    @DisplayName.setter
+    def DisplayName(self, DisplayName):
+        self._DisplayName = DisplayName
+
+    @property
+    def UserName(self):
+        r"""<p>消费者登录名称。</p>
+        :rtype: str
+        """
+        return self._UserName
+
+    @UserName.setter
+    def UserName(self, UserName):
+        self._UserName = UserName
+
+    @property
+    def Status(self):
+        r"""<p>目录消费者状态：active / disabled / soft_deleted。保留存量接口原始值，不转换为 AIGW 枚举。</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Origin(self):
+        r"""<p>消费者来源：manual / sync；保留目录隔离和同步对象只读规则。</p>
+        :rtype: str
+        """
+        return self._Origin
+
+    @Origin.setter
+    def Origin(self, Origin):
+        self._Origin = Origin
+
+    @property
+    def SyncSourceId(self):
+        r"""<p>产生该消费者的同步源 ID；手工消费者可为空。</p>
+        :rtype: str
+        """
+        return self._SyncSourceId
+
+    @SyncSourceId.setter
+    def SyncSourceId(self, SyncSourceId):
+        self._SyncSourceId = SyncSourceId
+
+    @property
+    def ExternalId(self):
+        r"""<p>对象在外部目录中的稳定标识；手工消费者可为空。</p>
+        :rtype: str
+        """
+        return self._ExternalId
+
+    @ExternalId.setter
+    def ExternalId(self, ExternalId):
+        self._ExternalId = ExternalId
+
+    @property
+    def ModelScope(self):
+        r"""<p>模型可用范围</p>
+        :rtype: :class:`tencentcloud.tse.v20201207.models.AIGWModelScope`
+        """
+        return self._ModelScope
+
+    @ModelScope.setter
+    def ModelScope(self, ModelScope):
+        self._ModelScope = ModelScope
+
+    @property
+    def EffectiveAllowedModels(self):
+        r"""<p>生效的模型 + 供应商明细</p>
+        :rtype: list of AIGWAllowedModel
+        """
+        return self._EffectiveAllowedModels
+
+    @EffectiveAllowedModels.setter
+    def EffectiveAllowedModels(self, EffectiveAllowedModels):
+        self._EffectiveAllowedModels = EffectiveAllowedModels
+
+    @property
+    def ConsumerInheritModelScope(self):
+        r"""<p>从消费者组继承的模型范围</p>
+        :rtype: :class:`tencentcloud.tse.v20201207.models.AIGWConsumerModelScope`
+        """
+        return self._ConsumerInheritModelScope
+
+    @ConsumerInheritModelScope.setter
+    def ConsumerInheritModelScope(self, ConsumerInheritModelScope):
+        self._ConsumerInheritModelScope = ConsumerInheritModelScope
+
 
     def _deserialize(self, params):
         self._ConsumerId = params.get("ConsumerId")
@@ -4317,6 +5530,24 @@ class CNAPIGwConsumer(AbstractModel):
         self._SyncStatus = params.get("SyncStatus")
         self._SourceType = params.get("SourceType")
         self._SyncedVersion = params.get("SyncedVersion")
+        self._DisplayName = params.get("DisplayName")
+        self._UserName = params.get("UserName")
+        self._Status = params.get("Status")
+        self._Origin = params.get("Origin")
+        self._SyncSourceId = params.get("SyncSourceId")
+        self._ExternalId = params.get("ExternalId")
+        if params.get("ModelScope") is not None:
+            self._ModelScope = AIGWModelScope()
+            self._ModelScope._deserialize(params.get("ModelScope"))
+        if params.get("EffectiveAllowedModels") is not None:
+            self._EffectiveAllowedModels = []
+            for item in params.get("EffectiveAllowedModels"):
+                obj = AIGWAllowedModel()
+                obj._deserialize(item)
+                self._EffectiveAllowedModels.append(obj)
+        if params.get("ConsumerInheritModelScope") is not None:
+            self._ConsumerInheritModelScope = AIGWConsumerModelScope()
+            self._ConsumerInheritModelScope._deserialize(params.get("ConsumerInheritModelScope"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -4349,12 +5580,18 @@ class CNAPIGwConsumerGroup(AbstractModel):
         :param _BindCount: <p>绑定的消费者数量</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type BindCount: int
-        :param _SyncStatus: <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li></ul>
+        :param _SyncStatus: <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li><li>Succes： 成功</li></ul>
         :type SyncStatus: str
-        :param _SourceType: <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公有</li></ul>
+        :param _SourceType: <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 资源已删除</li></ul>
         :type SourceType: str
         :param _SyncedVersion: <p>同步版本</p>
         :type SyncedVersion: str
+        :param _ExternalId: <p>只读保留的组织部门外部标识，仅 SoftDeleted 对象返回；用于后续删除检查，不在基础信息页面展示。</p>
+        :type ExternalId: str
+        :param _ModelScope: <p>组的模型可用范围</p>
+        :type ModelScope: :class:`tencentcloud.tse.v20201207.models.AIGWModelScope`
+        :param _EffectiveAllowedModels: <p>生效的模型 + 供应商明细</p>
+        :type EffectiveAllowedModels: list of AIGWAllowedModel
         """
         self._ConsumerGroupId = None
         self._Name = None
@@ -4366,6 +5603,9 @@ class CNAPIGwConsumerGroup(AbstractModel):
         self._SyncStatus = None
         self._SourceType = None
         self._SyncedVersion = None
+        self._ExternalId = None
+        self._ModelScope = None
+        self._EffectiveAllowedModels = None
 
     @property
     def ConsumerGroupId(self):
@@ -4447,7 +5687,7 @@ class CNAPIGwConsumerGroup(AbstractModel):
 
     @property
     def SyncStatus(self):
-        r"""<p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li></ul>
+        r"""<p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li><li>Succes： 成功</li></ul>
         :rtype: str
         """
         return self._SyncStatus
@@ -4458,7 +5698,7 @@ class CNAPIGwConsumerGroup(AbstractModel):
 
     @property
     def SourceType(self):
-        r"""<p>资源类型</p><p>枚举值：</p><ul><li>Public： 公有</li></ul>
+        r"""<p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 资源已删除</li></ul>
         :rtype: str
         """
         return self._SourceType
@@ -4478,6 +5718,39 @@ class CNAPIGwConsumerGroup(AbstractModel):
     def SyncedVersion(self, SyncedVersion):
         self._SyncedVersion = SyncedVersion
 
+    @property
+    def ExternalId(self):
+        r"""<p>只读保留的组织部门外部标识，仅 SoftDeleted 对象返回；用于后续删除检查，不在基础信息页面展示。</p>
+        :rtype: str
+        """
+        return self._ExternalId
+
+    @ExternalId.setter
+    def ExternalId(self, ExternalId):
+        self._ExternalId = ExternalId
+
+    @property
+    def ModelScope(self):
+        r"""<p>组的模型可用范围</p>
+        :rtype: :class:`tencentcloud.tse.v20201207.models.AIGWModelScope`
+        """
+        return self._ModelScope
+
+    @ModelScope.setter
+    def ModelScope(self, ModelScope):
+        self._ModelScope = ModelScope
+
+    @property
+    def EffectiveAllowedModels(self):
+        r"""<p>生效的模型 + 供应商明细</p>
+        :rtype: list of AIGWAllowedModel
+        """
+        return self._EffectiveAllowedModels
+
+    @EffectiveAllowedModels.setter
+    def EffectiveAllowedModels(self, EffectiveAllowedModels):
+        self._EffectiveAllowedModels = EffectiveAllowedModels
+
 
     def _deserialize(self, params):
         self._ConsumerGroupId = params.get("ConsumerGroupId")
@@ -4490,6 +5763,16 @@ class CNAPIGwConsumerGroup(AbstractModel):
         self._SyncStatus = params.get("SyncStatus")
         self._SourceType = params.get("SourceType")
         self._SyncedVersion = params.get("SyncedVersion")
+        self._ExternalId = params.get("ExternalId")
+        if params.get("ModelScope") is not None:
+            self._ModelScope = AIGWModelScope()
+            self._ModelScope._deserialize(params.get("ModelScope"))
+        if params.get("EffectiveAllowedModels") is not None:
+            self._EffectiveAllowedModels = []
+            for item in params.get("EffectiveAllowedModels"):
+                obj = AIGWAllowedModel()
+                obj._deserialize(item)
+                self._EffectiveAllowedModels.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -4621,17 +5904,20 @@ class CNAPIGwCreateCommonResult(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ID: 对应的id 值
+        :param _ID: <p>对应的id 值</p>
         :type ID: str
-        :param _Success: 是否成功
+        :param _Success: <p>是否成功</p>
         :type Success: bool
+        :param _Probe: <p>数据库来源创建/修改时的连通性复测结果</p>
+        :type Probe: :class:`tencentcloud.tse.v20201207.models.AIGWAISourceProbeInfo`
         """
         self._ID = None
         self._Success = None
+        self._Probe = None
 
     @property
     def ID(self):
-        r"""对应的id 值
+        r"""<p>对应的id 值</p>
         :rtype: str
         """
         return self._ID
@@ -4642,7 +5928,7 @@ class CNAPIGwCreateCommonResult(AbstractModel):
 
     @property
     def Success(self):
-        r"""是否成功
+        r"""<p>是否成功</p>
         :rtype: bool
         """
         return self._Success
@@ -4651,10 +5937,24 @@ class CNAPIGwCreateCommonResult(AbstractModel):
     def Success(self, Success):
         self._Success = Success
 
+    @property
+    def Probe(self):
+        r"""<p>数据库来源创建/修改时的连通性复测结果</p>
+        :rtype: :class:`tencentcloud.tse.v20201207.models.AIGWAISourceProbeInfo`
+        """
+        return self._Probe
+
+    @Probe.setter
+    def Probe(self, Probe):
+        self._Probe = Probe
+
 
     def _deserialize(self, params):
         self._ID = params.get("ID")
         self._Success = params.get("Success")
+        if params.get("Probe") is not None:
+            self._Probe = AIGWAISourceProbeInfo()
+            self._Probe._deserialize(params.get("Probe"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -4696,11 +5996,11 @@ class CNAPIGwSecretKey(AbstractModel):
         :type ModifyTime: str
         :param _Name: <p>密钥名字</p>
         :type Name: str
-        :param _OAuthCredentialConfig: <p>OAuth2凭证配置</p>
+        :param _OAuthCredentialConfig: <p>OAuth凭证配置</p>
         :type OAuthCredentialConfig: :class:`tencentcloud.tse.v20201207.models.AIGWOAuthCredentialConfig`
         :param _OIDCCredentialConfig: <p>OIDC凭证配置</p>
         :type OIDCCredentialConfig: :class:`tencentcloud.tse.v20201207.models.AIGWOIDCCredentialConfig`
-        :param _Provider: <p>Agent 密钥类型</p>
+        :param _Provider: <p>secret key provider方</p><p>枚举值：</p><ul><li>Dify： Dify</li></ul>
         :type Provider: str
         :param _ResourceType: <p>密钥归属资源类型。</p><p>枚举值：</p><ul><li>Consumer： 消费者</li><li>ModelService： 模型服务</li></ul>
         :type ResourceType: str
@@ -4712,11 +6012,11 @@ class CNAPIGwSecretKey(AbstractModel):
         :type SecretValue: str
         :param _Status: <p>状态。</p><p>枚举值：</p><ul><li>Enable： 启用</li><li>Disable： 禁用</li></ul>
         :type Status: str
-        :param _SyncStatus: <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li><li>Success： 成功</li></ul>
+        :param _SyncStatus: <p>同步状态</p>
         :type SyncStatus: str
-        :param _SourceType: <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 资源删除</li></ul>
+        :param _SourceType: <p>来源类型</p>
         :type SourceType: str
-        :param _SyncedVersion: <p>同步版本</p>
+        :param _SyncedVersion: <p>已同步版本</p>
         :type SyncedVersion: str
         :param _AKSKCredentialConfig: <p>AK/SK凭证配置</p>
         :type AKSKCredentialConfig: :class:`tencentcloud.tse.v20201207.models.AIGWAKSKCredentialConfig`
@@ -4740,6 +6040,26 @@ class CNAPIGwSecretKey(AbstractModel):
         :type CreationSource: str
         :param _BatchId: <p>可选返回字段，仅 IncludeCreationInfo=true 且 ResourceType=Consumer 时存在。批量创建填原批次 ID，非批量为空字符串。来源关联随密钥保留，不因批次结果过期而消失；此字段不表示批次结果或明文仍可读取。</p>
         :type BatchId: str
+        :param _ExpireTime: <p>最后一个有效整数秒，UTC RFC3339；其后一秒起到期。永久或不适用时为空字符串。</p>
+        :type ExpireTime: str
+        :param _ExpireDate: <p>到期日，按 ExpireTimeZone 返回 YYYY-MM-DD；永久或不适用时为空字符串。</p>
+        :type ExpireDate: str
+        :param _ExpireTimeZone: <p>到期时间的 IANA 时区，如 Asia/Shanghai；永久或不适用时为空字符串。</p>
+        :type ExpireTimeZone: str
+        :param _ReminderDays: <p>到期前提醒天数，降序排列；无提醒、永久或不适用时为空数组。</p>
+        :type ReminderDays: list of int
+        :param _ExpireVersion: <p>有效期乐观锁版本，修改时作为 ExpectedExpireVersion 传回；不适用时为 0。</p>
+        :type ExpireVersion: int
+        :param _ExpirationStatus: <p>有效期状态：NotApplicable、Permanent、Valid、ExpiringSoon、Expired；ExpiringSoon 表示剩余有效期不超过 7 天。</p>
+        :type ExpirationStatus: str
+        :param _ExpirationSyncStatus: <p>有效期配置同步状态：NotApplicable、Pending、CPApplied、Failed。CPApplied 表示控制面应用完成，不代表全部数据面已确认。</p>
+        :type ExpirationSyncStatus: str
+        :param _DisableReason: <p>禁用原因：空字符串、Manual、Expired、Unknown。</p>
+        :type DisableReason: str
+        :param _RecoveryTime: <p>恢复启用时间，UTC RFC3339；无记录或不适用时为空字符串。</p>
+        :type RecoveryTime: str
+        :param _CanRevealSecretValue: <p>是否允许通过专用查看接口读取 API Key 明文；综合密钥状态、到期状态与当前调用方权限判断。</p>
+        :type CanRevealSecretValue: bool
         """
         self._BindCount = None
         self._CanBind = None
@@ -4773,6 +6093,16 @@ class CNAPIGwSecretKey(AbstractModel):
         self._CredentialGenerateType = None
         self._CreationSource = None
         self._BatchId = None
+        self._ExpireTime = None
+        self._ExpireDate = None
+        self._ExpireTimeZone = None
+        self._ReminderDays = None
+        self._ExpireVersion = None
+        self._ExpirationStatus = None
+        self._ExpirationSyncStatus = None
+        self._DisableReason = None
+        self._RecoveryTime = None
+        self._CanRevealSecretValue = None
 
     @property
     def BindCount(self):
@@ -4890,7 +6220,7 @@ class CNAPIGwSecretKey(AbstractModel):
 
     @property
     def OAuthCredentialConfig(self):
-        r"""<p>OAuth2凭证配置</p>
+        r"""<p>OAuth凭证配置</p>
         :rtype: :class:`tencentcloud.tse.v20201207.models.AIGWOAuthCredentialConfig`
         """
         return self._OAuthCredentialConfig
@@ -4912,7 +6242,7 @@ class CNAPIGwSecretKey(AbstractModel):
 
     @property
     def Provider(self):
-        r"""<p>Agent 密钥类型</p>
+        r"""<p>secret key provider方</p><p>枚举值：</p><ul><li>Dify： Dify</li></ul>
         :rtype: str
         """
         return self._Provider
@@ -4978,7 +6308,7 @@ class CNAPIGwSecretKey(AbstractModel):
 
     @property
     def SyncStatus(self):
-        r"""<p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li><li>Success： 成功</li></ul>
+        r"""<p>同步状态</p>
         :rtype: str
         """
         return self._SyncStatus
@@ -4989,7 +6319,7 @@ class CNAPIGwSecretKey(AbstractModel):
 
     @property
     def SourceType(self):
-        r"""<p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 资源删除</li></ul>
+        r"""<p>来源类型</p>
         :rtype: str
         """
         return self._SourceType
@@ -5000,7 +6330,7 @@ class CNAPIGwSecretKey(AbstractModel):
 
     @property
     def SyncedVersion(self):
-        r"""<p>同步版本</p>
+        r"""<p>已同步版本</p>
         :rtype: str
         """
         return self._SyncedVersion
@@ -5130,6 +6460,116 @@ class CNAPIGwSecretKey(AbstractModel):
     def BatchId(self, BatchId):
         self._BatchId = BatchId
 
+    @property
+    def ExpireTime(self):
+        r"""<p>最后一个有效整数秒，UTC RFC3339；其后一秒起到期。永久或不适用时为空字符串。</p>
+        :rtype: str
+        """
+        return self._ExpireTime
+
+    @ExpireTime.setter
+    def ExpireTime(self, ExpireTime):
+        self._ExpireTime = ExpireTime
+
+    @property
+    def ExpireDate(self):
+        r"""<p>到期日，按 ExpireTimeZone 返回 YYYY-MM-DD；永久或不适用时为空字符串。</p>
+        :rtype: str
+        """
+        return self._ExpireDate
+
+    @ExpireDate.setter
+    def ExpireDate(self, ExpireDate):
+        self._ExpireDate = ExpireDate
+
+    @property
+    def ExpireTimeZone(self):
+        r"""<p>到期时间的 IANA 时区，如 Asia/Shanghai；永久或不适用时为空字符串。</p>
+        :rtype: str
+        """
+        return self._ExpireTimeZone
+
+    @ExpireTimeZone.setter
+    def ExpireTimeZone(self, ExpireTimeZone):
+        self._ExpireTimeZone = ExpireTimeZone
+
+    @property
+    def ReminderDays(self):
+        r"""<p>到期前提醒天数，降序排列；无提醒、永久或不适用时为空数组。</p>
+        :rtype: list of int
+        """
+        return self._ReminderDays
+
+    @ReminderDays.setter
+    def ReminderDays(self, ReminderDays):
+        self._ReminderDays = ReminderDays
+
+    @property
+    def ExpireVersion(self):
+        r"""<p>有效期乐观锁版本，修改时作为 ExpectedExpireVersion 传回；不适用时为 0。</p>
+        :rtype: int
+        """
+        return self._ExpireVersion
+
+    @ExpireVersion.setter
+    def ExpireVersion(self, ExpireVersion):
+        self._ExpireVersion = ExpireVersion
+
+    @property
+    def ExpirationStatus(self):
+        r"""<p>有效期状态：NotApplicable、Permanent、Valid、ExpiringSoon、Expired；ExpiringSoon 表示剩余有效期不超过 7 天。</p>
+        :rtype: str
+        """
+        return self._ExpirationStatus
+
+    @ExpirationStatus.setter
+    def ExpirationStatus(self, ExpirationStatus):
+        self._ExpirationStatus = ExpirationStatus
+
+    @property
+    def ExpirationSyncStatus(self):
+        r"""<p>有效期配置同步状态：NotApplicable、Pending、CPApplied、Failed。CPApplied 表示控制面应用完成，不代表全部数据面已确认。</p>
+        :rtype: str
+        """
+        return self._ExpirationSyncStatus
+
+    @ExpirationSyncStatus.setter
+    def ExpirationSyncStatus(self, ExpirationSyncStatus):
+        self._ExpirationSyncStatus = ExpirationSyncStatus
+
+    @property
+    def DisableReason(self):
+        r"""<p>禁用原因：空字符串、Manual、Expired、Unknown。</p>
+        :rtype: str
+        """
+        return self._DisableReason
+
+    @DisableReason.setter
+    def DisableReason(self, DisableReason):
+        self._DisableReason = DisableReason
+
+    @property
+    def RecoveryTime(self):
+        r"""<p>恢复启用时间，UTC RFC3339；无记录或不适用时为空字符串。</p>
+        :rtype: str
+        """
+        return self._RecoveryTime
+
+    @RecoveryTime.setter
+    def RecoveryTime(self, RecoveryTime):
+        self._RecoveryTime = RecoveryTime
+
+    @property
+    def CanRevealSecretValue(self):
+        r"""<p>是否允许通过专用查看接口读取 API Key 明文；综合密钥状态、到期状态与当前调用方权限判断。</p>
+        :rtype: bool
+        """
+        return self._CanRevealSecretValue
+
+    @CanRevealSecretValue.setter
+    def CanRevealSecretValue(self, CanRevealSecretValue):
+        self._CanRevealSecretValue = CanRevealSecretValue
+
 
     def _deserialize(self, params):
         self._BindCount = params.get("BindCount")
@@ -5192,6 +6632,16 @@ class CNAPIGwSecretKey(AbstractModel):
         self._CredentialGenerateType = params.get("CredentialGenerateType")
         self._CreationSource = params.get("CreationSource")
         self._BatchId = params.get("BatchId")
+        self._ExpireTime = params.get("ExpireTime")
+        self._ExpireDate = params.get("ExpireDate")
+        self._ExpireTimeZone = params.get("ExpireTimeZone")
+        self._ReminderDays = params.get("ReminderDays")
+        self._ExpireVersion = params.get("ExpireVersion")
+        self._ExpirationStatus = params.get("ExpirationStatus")
+        self._ExpirationSyncStatus = params.get("ExpirationSyncStatus")
+        self._DisableReason = params.get("DisableReason")
+        self._RecoveryTime = params.get("RecoveryTime")
+        self._CanRevealSecretValue = params.get("CanRevealSecretValue")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -5209,17 +6659,31 @@ class CNAPIGwSecretKeyList(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: 总数
-        :type TotalCount: int
-        :param _SecretKeys: 密钥列表
+        :param _SecretKeys: <p>密钥列表</p>
         :type SecretKeys: list of CNAPIGwSecretKey
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _ExpiringSoonCount: <p>当前可见且启用的、7 天内到期的消费者私有 API Key 数量；按基础筛选统计，不受分页及 ExpirationStatus 筛选影响。不适用时为 0。</p>
+        :type ExpiringSoonCount: int
         """
-        self._TotalCount = None
         self._SecretKeys = None
+        self._TotalCount = None
+        self._ExpiringSoonCount = None
+
+    @property
+    def SecretKeys(self):
+        r"""<p>密钥列表</p>
+        :rtype: list of CNAPIGwSecretKey
+        """
+        return self._SecretKeys
+
+    @SecretKeys.setter
+    def SecretKeys(self, SecretKeys):
+        self._SecretKeys = SecretKeys
 
     @property
     def TotalCount(self):
-        r"""总数
+        r"""<p>总数</p>
         :rtype: int
         """
         return self._TotalCount
@@ -5229,25 +6693,26 @@ class CNAPIGwSecretKeyList(AbstractModel):
         self._TotalCount = TotalCount
 
     @property
-    def SecretKeys(self):
-        r"""密钥列表
-        :rtype: list of CNAPIGwSecretKey
+    def ExpiringSoonCount(self):
+        r"""<p>当前可见且启用的、7 天内到期的消费者私有 API Key 数量；按基础筛选统计，不受分页及 ExpirationStatus 筛选影响。不适用时为 0。</p>
+        :rtype: int
         """
-        return self._SecretKeys
+        return self._ExpiringSoonCount
 
-    @SecretKeys.setter
-    def SecretKeys(self, SecretKeys):
-        self._SecretKeys = SecretKeys
+    @ExpiringSoonCount.setter
+    def ExpiringSoonCount(self, ExpiringSoonCount):
+        self._ExpiringSoonCount = ExpiringSoonCount
 
 
     def _deserialize(self, params):
-        self._TotalCount = params.get("TotalCount")
         if params.get("SecretKeys") is not None:
             self._SecretKeys = []
             for item in params.get("SecretKeys"):
                 obj = CNAPIGwSecretKey()
                 obj._deserialize(item)
                 self._SecretKeys.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        self._ExpiringSoonCount = params.get("ExpiringSoonCount")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -7004,39 +8469,39 @@ class CloudNativeAPIGatewayLLMModelService(AbstractModel):
         :type SecretKeyIds: list of str
         :param _ModelRewriteRules: <p>模型改写规则</p>
         :type ModelRewriteRules: list of AIGWModelRewriteRule
-        :param _SourceId: <p>服务来源ID</p>
+        :param _SourceId: <p>服务来源</p>
         :type SourceId: str
         :param _Namespace: <p>命名空间</p>
         :type Namespace: str
         :param _ServiceName: <p>服务名称</p>
         :type ServiceName: str
-        :param _Protocol: <p>协议</p>
+        :param _Protocol: <p>命名空间</p>
         :type Protocol: str
         :param _ExtParams: <p>扩展参数</p>
         :type ExtParams: list of KeyValue
-        :param _CustomProviderName: <p>自定义供应商名称</p>
+        :param _CustomProviderName: <p>模型自定义供应商名称</p>
         :type CustomProviderName: str
         :param _KeyRotationEnabled: <p>是否开启密钥轮转</p>
         :type KeyRotationEnabled: bool
-        :param _KeyRotationPeriodDays: <p>密钥轮转周期</p><p>单位：天数</p>
+        :param _KeyRotationPeriodDays: <p>密钥轮转周期</p><p>单位：天</p>
         :type KeyRotationPeriodDays: int
         :param _ExternalInstanceId: <p>外部服务来源ID</p>
         :type ExternalInstanceId: str
-        :param _LoadBalanceConfig: <p>负载均衡配置</p>
+        :param _LoadBalanceConfig: <p>负载均衡配置。</p>
         :type LoadBalanceConfig: :class:`tencentcloud.tse.v20201207.models.AIGWLoadBalanceConfig`
-        :param _PublishStatus: <p>模型服务是否发布到广场</p><p>枚举值：</p><ul><li>Published： 已发布</li><li>Unpublished： 未发布</li></ul>
-        :type PublishStatus: str
-        :param _CanPublish: <p>模型服务是否可以发布</p>
+        :param _CanPublish: <p>是否可以发布到广场</p>
         :type CanPublish: bool
-        :param _SyncStatus: <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li><li>Success： 成功</li></ul>
+        :param _PublishStatus: <p>发布状态</p><p>枚举值：</p><ul><li>Unpublished： 未发布</li><li>Published： 已发布</li></ul>
+        :type PublishStatus: str
+        :param _SyncStatus: <p>同步状态</p><p>枚举值：</p><ul><li>Success： 成功</li><li>Fail： 失败</li></ul>
         :type SyncStatus: str
-        :param _SourceType: <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDelete： 资源删除</li></ul>
+        :param _SourceType: <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 资源删除</li></ul>
         :type SourceType: str
         :param _SyncedVersion: <p>同步版本</p>
         :type SyncedVersion: str
-        :param _Status: <p>健康状态</p><p>枚举值：</p><ul><li>Error： 异常</li></ul>
+        :param _Status: <p>模型服务状态</p><p>枚举值：</p><ul><li>Online：  已上线</li><li>Offline： 已下线</li><li>Error： 健康检查异常</li></ul>
         :type Status: str
-        :param _EnableHealthCheck: <p>是否开启健康检查</p>
+        :param _EnableHealthCheck: <p>是否启用健康检查</p>
         :type EnableHealthCheck: bool
         :param _HealthCheck: <p>健康检查配置</p>
         :type HealthCheck: :class:`tencentcloud.tse.v20201207.models.AIGWLLMHealthCheckSetting`
@@ -7044,6 +8509,8 @@ class CloudNativeAPIGatewayLLMModelService(AbstractModel):
         :type LengthLimitConfig: :class:`tencentcloud.tse.v20201207.models.AIGWLengthLimitConfig`
         :param _SmartBalance: <p>智能负载均衡配置。</p>
         :type SmartBalance: :class:`tencentcloud.tse.v20201207.models.AIGWSmartBalanceConfig`
+        :param _CustomProviderId: <p>模型自定义供应商 ID</p>
+        :type CustomProviderId: str
         """
         self._Id = None
         self._Name = None
@@ -7080,8 +8547,8 @@ class CloudNativeAPIGatewayLLMModelService(AbstractModel):
         self._KeyRotationPeriodDays = None
         self._ExternalInstanceId = None
         self._LoadBalanceConfig = None
-        self._PublishStatus = None
         self._CanPublish = None
+        self._PublishStatus = None
         self._SyncStatus = None
         self._SourceType = None
         self._SyncedVersion = None
@@ -7090,6 +8557,7 @@ class CloudNativeAPIGatewayLLMModelService(AbstractModel):
         self._HealthCheck = None
         self._LengthLimitConfig = None
         self._SmartBalance = None
+        self._CustomProviderId = None
 
     @property
     def Id(self):
@@ -7368,7 +8836,7 @@ class CloudNativeAPIGatewayLLMModelService(AbstractModel):
 
     @property
     def SourceId(self):
-        r"""<p>服务来源ID</p>
+        r"""<p>服务来源</p>
         :rtype: str
         """
         return self._SourceId
@@ -7401,7 +8869,7 @@ class CloudNativeAPIGatewayLLMModelService(AbstractModel):
 
     @property
     def Protocol(self):
-        r"""<p>协议</p>
+        r"""<p>命名空间</p>
         :rtype: str
         """
         return self._Protocol
@@ -7423,7 +8891,7 @@ class CloudNativeAPIGatewayLLMModelService(AbstractModel):
 
     @property
     def CustomProviderName(self):
-        r"""<p>自定义供应商名称</p>
+        r"""<p>模型自定义供应商名称</p>
         :rtype: str
         """
         return self._CustomProviderName
@@ -7445,7 +8913,7 @@ class CloudNativeAPIGatewayLLMModelService(AbstractModel):
 
     @property
     def KeyRotationPeriodDays(self):
-        r"""<p>密钥轮转周期</p><p>单位：天数</p>
+        r"""<p>密钥轮转周期</p><p>单位：天</p>
         :rtype: int
         """
         return self._KeyRotationPeriodDays
@@ -7467,7 +8935,7 @@ class CloudNativeAPIGatewayLLMModelService(AbstractModel):
 
     @property
     def LoadBalanceConfig(self):
-        r"""<p>负载均衡配置</p>
+        r"""<p>负载均衡配置。</p>
         :rtype: :class:`tencentcloud.tse.v20201207.models.AIGWLoadBalanceConfig`
         """
         return self._LoadBalanceConfig
@@ -7477,19 +8945,8 @@ class CloudNativeAPIGatewayLLMModelService(AbstractModel):
         self._LoadBalanceConfig = LoadBalanceConfig
 
     @property
-    def PublishStatus(self):
-        r"""<p>模型服务是否发布到广场</p><p>枚举值：</p><ul><li>Published： 已发布</li><li>Unpublished： 未发布</li></ul>
-        :rtype: str
-        """
-        return self._PublishStatus
-
-    @PublishStatus.setter
-    def PublishStatus(self, PublishStatus):
-        self._PublishStatus = PublishStatus
-
-    @property
     def CanPublish(self):
-        r"""<p>模型服务是否可以发布</p>
+        r"""<p>是否可以发布到广场</p>
         :rtype: bool
         """
         return self._CanPublish
@@ -7499,8 +8956,19 @@ class CloudNativeAPIGatewayLLMModelService(AbstractModel):
         self._CanPublish = CanPublish
 
     @property
+    def PublishStatus(self):
+        r"""<p>发布状态</p><p>枚举值：</p><ul><li>Unpublished： 未发布</li><li>Published： 已发布</li></ul>
+        :rtype: str
+        """
+        return self._PublishStatus
+
+    @PublishStatus.setter
+    def PublishStatus(self, PublishStatus):
+        self._PublishStatus = PublishStatus
+
+    @property
     def SyncStatus(self):
-        r"""<p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li><li>Success： 成功</li></ul>
+        r"""<p>同步状态</p><p>枚举值：</p><ul><li>Success： 成功</li><li>Fail： 失败</li></ul>
         :rtype: str
         """
         return self._SyncStatus
@@ -7511,7 +8979,7 @@ class CloudNativeAPIGatewayLLMModelService(AbstractModel):
 
     @property
     def SourceType(self):
-        r"""<p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDelete： 资源删除</li></ul>
+        r"""<p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 资源删除</li></ul>
         :rtype: str
         """
         return self._SourceType
@@ -7533,7 +9001,7 @@ class CloudNativeAPIGatewayLLMModelService(AbstractModel):
 
     @property
     def Status(self):
-        r"""<p>健康状态</p><p>枚举值：</p><ul><li>Error： 异常</li></ul>
+        r"""<p>模型服务状态</p><p>枚举值：</p><ul><li>Online：  已上线</li><li>Offline： 已下线</li><li>Error： 健康检查异常</li></ul>
         :rtype: str
         """
         return self._Status
@@ -7544,7 +9012,7 @@ class CloudNativeAPIGatewayLLMModelService(AbstractModel):
 
     @property
     def EnableHealthCheck(self):
-        r"""<p>是否开启健康检查</p>
+        r"""<p>是否启用健康检查</p>
         :rtype: bool
         """
         return self._EnableHealthCheck
@@ -7585,6 +9053,17 @@ class CloudNativeAPIGatewayLLMModelService(AbstractModel):
     @SmartBalance.setter
     def SmartBalance(self, SmartBalance):
         self._SmartBalance = SmartBalance
+
+    @property
+    def CustomProviderId(self):
+        r"""<p>模型自定义供应商 ID</p>
+        :rtype: str
+        """
+        return self._CustomProviderId
+
+    @CustomProviderId.setter
+    def CustomProviderId(self, CustomProviderId):
+        self._CustomProviderId = CustomProviderId
 
 
     def _deserialize(self, params):
@@ -7641,8 +9120,8 @@ class CloudNativeAPIGatewayLLMModelService(AbstractModel):
         if params.get("LoadBalanceConfig") is not None:
             self._LoadBalanceConfig = AIGWLoadBalanceConfig()
             self._LoadBalanceConfig._deserialize(params.get("LoadBalanceConfig"))
-        self._PublishStatus = params.get("PublishStatus")
         self._CanPublish = params.get("CanPublish")
+        self._PublishStatus = params.get("PublishStatus")
         self._SyncStatus = params.get("SyncStatus")
         self._SourceType = params.get("SourceType")
         self._SyncedVersion = params.get("SyncedVersion")
@@ -7657,6 +9136,7 @@ class CloudNativeAPIGatewayLLMModelService(AbstractModel):
         if params.get("SmartBalance") is not None:
             self._SmartBalance = AIGWSmartBalanceConfig()
             self._SmartBalance._deserialize(params.get("SmartBalance"))
+        self._CustomProviderId = params.get("CustomProviderId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -7674,7 +9154,7 @@ class CloudNativeAPIGatewayLLMModelServiceRoute(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SelectedTypes: <p>生效的路由算法类型：权重路由，模型名称路由、参数路由等Weighted/ModelName/Query (预留多个，暂时只能填写一个)</p>
+        :param _SelectedTypes: <p>生效的路由策略，数组中必须恰好填写一项。顶层支持 Weighted（权重）、ModelName（模型名称）、IntentRoute（意图识别）、LatencyPriority（延迟优先）、TokenLengthRoute（Token 长度）、CacheAwareRoute（缓存感知）和 Auto（智能路由）。TokenLengthRoute 的二级目标支持 ModelService（固定模型服务）、Weighted 和 LatencyPriority。选择 Auto 时须填写 AutoRouteConfig，网关版本须为 3.9.9 或更高并支持智能路由。开启 AUTO 智能压缩时，场景须为文本生成（Chat）。</p>
         :type SelectedTypes: list of str
         :param _WeightedConfig: <p>权重路由配置，最多10个</p>
         :type WeightedConfig: list of CloudNativeAPIGatewayLLMModelServiceRouteWeightedStrategy
@@ -7686,8 +9166,15 @@ class CloudNativeAPIGatewayLLMModelServiceRoute(AbstractModel):
         :type LatencyPriorityConfig: :class:`tencentcloud.tse.v20201207.models.AIGWLatencyPriorityConfig`
         :param _CacheAwareRouteConfig: <p>前缀缓存感知路由</p>
         :type CacheAwareRouteConfig: :class:`tencentcloud.tse.v20201207.models.AIGWCacheAwareRouteConfig`
-        :param _TokenLengthRouteConfig: <p>按请求 Token 长度选择模型服务的路由配置。</p>
+        :param _TokenLengthRouteConfig: <p>token 长度路</p>
         :type TokenLengthRouteConfig: :class:`tencentcloud.tse.v20201207.models.AIGWTokenLengthRoute`
+        :param _RouteSessionAffinityConfig: <p>路由会话亲和配置</p>
+        :type RouteSessionAffinityConfig: :class:`tencentcloud.tse.v20201207.models.AIGWRouteSessionAffinityConfig`
+        :param _AutoRouteConfig: <p>AUTO 智能路由配置。SelectedTypes 为 Auto 时必填。</p>
+        :type AutoRouteConfig: :class:`tencentcloud.tse.v20201207.models.AIGWAutoRouteConfig`
+        :param _CaseInsensitive: <p>模型名称匹配是否忽略大小写。开启后按 ModelName 路由时，请求模型名与 MatchModelName 规则比较不区分大小写。仅网关版本 &gt;= 3.9.9 支持，低版本返回该字段为 null。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CaseInsensitive: bool
         """
         self._SelectedTypes = None
         self._WeightedConfig = None
@@ -7696,10 +9183,13 @@ class CloudNativeAPIGatewayLLMModelServiceRoute(AbstractModel):
         self._LatencyPriorityConfig = None
         self._CacheAwareRouteConfig = None
         self._TokenLengthRouteConfig = None
+        self._RouteSessionAffinityConfig = None
+        self._AutoRouteConfig = None
+        self._CaseInsensitive = None
 
     @property
     def SelectedTypes(self):
-        r"""<p>生效的路由算法类型：权重路由，模型名称路由、参数路由等Weighted/ModelName/Query (预留多个，暂时只能填写一个)</p>
+        r"""<p>生效的路由策略，数组中必须恰好填写一项。顶层支持 Weighted（权重）、ModelName（模型名称）、IntentRoute（意图识别）、LatencyPriority（延迟优先）、TokenLengthRoute（Token 长度）、CacheAwareRoute（缓存感知）和 Auto（智能路由）。TokenLengthRoute 的二级目标支持 ModelService（固定模型服务）、Weighted 和 LatencyPriority。选择 Auto 时须填写 AutoRouteConfig，网关版本须为 3.9.9 或更高并支持智能路由。开启 AUTO 智能压缩时，场景须为文本生成（Chat）。</p>
         :rtype: list of str
         """
         return self._SelectedTypes
@@ -7765,7 +9255,7 @@ class CloudNativeAPIGatewayLLMModelServiceRoute(AbstractModel):
 
     @property
     def TokenLengthRouteConfig(self):
-        r"""<p>按请求 Token 长度选择模型服务的路由配置。</p>
+        r"""<p>token 长度路</p>
         :rtype: :class:`tencentcloud.tse.v20201207.models.AIGWTokenLengthRoute`
         """
         return self._TokenLengthRouteConfig
@@ -7773,6 +9263,40 @@ class CloudNativeAPIGatewayLLMModelServiceRoute(AbstractModel):
     @TokenLengthRouteConfig.setter
     def TokenLengthRouteConfig(self, TokenLengthRouteConfig):
         self._TokenLengthRouteConfig = TokenLengthRouteConfig
+
+    @property
+    def RouteSessionAffinityConfig(self):
+        r"""<p>路由会话亲和配置</p>
+        :rtype: :class:`tencentcloud.tse.v20201207.models.AIGWRouteSessionAffinityConfig`
+        """
+        return self._RouteSessionAffinityConfig
+
+    @RouteSessionAffinityConfig.setter
+    def RouteSessionAffinityConfig(self, RouteSessionAffinityConfig):
+        self._RouteSessionAffinityConfig = RouteSessionAffinityConfig
+
+    @property
+    def AutoRouteConfig(self):
+        r"""<p>AUTO 智能路由配置。SelectedTypes 为 Auto 时必填。</p>
+        :rtype: :class:`tencentcloud.tse.v20201207.models.AIGWAutoRouteConfig`
+        """
+        return self._AutoRouteConfig
+
+    @AutoRouteConfig.setter
+    def AutoRouteConfig(self, AutoRouteConfig):
+        self._AutoRouteConfig = AutoRouteConfig
+
+    @property
+    def CaseInsensitive(self):
+        r"""<p>模型名称匹配是否忽略大小写。开启后按 ModelName 路由时，请求模型名与 MatchModelName 规则比较不区分大小写。仅网关版本 &gt;= 3.9.9 支持，低版本返回该字段为 null。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._CaseInsensitive
+
+    @CaseInsensitive.setter
+    def CaseInsensitive(self, CaseInsensitive):
+        self._CaseInsensitive = CaseInsensitive
 
 
     def _deserialize(self, params):
@@ -7801,6 +9325,13 @@ class CloudNativeAPIGatewayLLMModelServiceRoute(AbstractModel):
         if params.get("TokenLengthRouteConfig") is not None:
             self._TokenLengthRouteConfig = AIGWTokenLengthRoute()
             self._TokenLengthRouteConfig._deserialize(params.get("TokenLengthRouteConfig"))
+        if params.get("RouteSessionAffinityConfig") is not None:
+            self._RouteSessionAffinityConfig = AIGWRouteSessionAffinityConfig()
+            self._RouteSessionAffinityConfig._deserialize(params.get("RouteSessionAffinityConfig"))
+        if params.get("AutoRouteConfig") is not None:
+            self._AutoRouteConfig = AIGWAutoRouteConfig()
+            self._AutoRouteConfig._deserialize(params.get("AutoRouteConfig"))
+        self._CaseInsensitive = params.get("CaseInsensitive")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -12165,27 +13696,27 @@ class CreateCloudNativeAPIGatewayConsumerRequest(AbstractModel):
         :type GatewayId: str
         :param _Name: <p>消费者名称，最长 60 字符。同一网关下唯一。</p>
         :type Name: str
-        :param _Priority: <p>消费者优先级，默认medium</p><p>枚举值：</p><ul><li>Low： 低优先级</li><li>Medium： 中优先级</li><li>High： 高优先级</li></ul>
+        :param _Priority: <p>优先级</p><p>枚举值：</p><ul><li>High： 高优</li><li>Medium： 中优</li><li>Low： 低优</li></ul>
         :type Priority: str
         :param _Description: <p>消费者描述。最长 200 字符。</p>
         :type Description: str
-        :param _SecretBindType: <p>密钥关联方式，三选一枚举。不传时兼容老逻辑（等价于 None 或 Existing，取决于是否传 SecretKeyId）。</p><p>枚举值：</p><ul><li>Existing： 选择已有密钥</li><li>AutoGenerate： 自动生成并关联密钥</li><li>None： 暂不关联密钥</li></ul><p>默认值：None</p>
-        :type SecretBindType: str
-        :param _AutoSecretKey: <p>自动生成密钥的参数体。仅当 SecretBindType=&quot;AutoGenerate&quot; 时必填，其他分支禁止携带，否则返回 InvalidParameterValue.CreateError。</p>
-        :type AutoSecretKey: :class:`tencentcloud.tse.v20201207.models.AutoSecretKey`
         :param _OperationSource: <p>调用业务来源，可选 Legacy 或 CustomOrganization；省略或空串按 Legacy。Legacy 保持原行为，CustomOrganization 用于自定义组织架构。该字段不替代鉴权，不改变资源归属，不覆盖 RequestSource。来源保存在操作记录请求内容中。</p>
         :type OperationSource: str
         :param _Status: <p>仅 CustomOrganization 使用 Active 或 Disabled，默认 Active。Legacy 不新增状态行为。</p>
         :type Status: str
+        :param _SecretBindType: <p>密钥关联方式，三选一枚举。不传时兼容老逻辑（等价于 None 或 Existing，取决于是否传 SecretKeyId）</p><p>枚举值：</p><ul><li>Existing： 选择已有密钥</li><li>AutoGenerate： 自动生成并关联密钥</li><li>None： 暂不关联密钥</li></ul><p>默认值：None</p>
+        :type SecretBindType: str
+        :param _AutoSecretKey: <p>自动生成密钥的参数体。仅当 SecretBindType=&quot;AutoGenerate&quot; 时必填，其他分支禁止携带，否则返回 InvalidParameterValue.CreateError。</p>
+        :type AutoSecretKey: :class:`tencentcloud.tse.v20201207.models.AutoSecretKey`
         """
         self._GatewayId = None
         self._Name = None
         self._Priority = None
         self._Description = None
-        self._SecretBindType = None
-        self._AutoSecretKey = None
         self._OperationSource = None
         self._Status = None
+        self._SecretBindType = None
+        self._AutoSecretKey = None
 
     @property
     def GatewayId(self):
@@ -12211,7 +13742,7 @@ class CreateCloudNativeAPIGatewayConsumerRequest(AbstractModel):
 
     @property
     def Priority(self):
-        r"""<p>消费者优先级，默认medium</p><p>枚举值：</p><ul><li>Low： 低优先级</li><li>Medium： 中优先级</li><li>High： 高优先级</li></ul>
+        r"""<p>优先级</p><p>枚举值：</p><ul><li>High： 高优</li><li>Medium： 中优</li><li>Low： 低优</li></ul>
         :rtype: str
         """
         return self._Priority
@@ -12230,28 +13761,6 @@ class CreateCloudNativeAPIGatewayConsumerRequest(AbstractModel):
     @Description.setter
     def Description(self, Description):
         self._Description = Description
-
-    @property
-    def SecretBindType(self):
-        r"""<p>密钥关联方式，三选一枚举。不传时兼容老逻辑（等价于 None 或 Existing，取决于是否传 SecretKeyId）。</p><p>枚举值：</p><ul><li>Existing： 选择已有密钥</li><li>AutoGenerate： 自动生成并关联密钥</li><li>None： 暂不关联密钥</li></ul><p>默认值：None</p>
-        :rtype: str
-        """
-        return self._SecretBindType
-
-    @SecretBindType.setter
-    def SecretBindType(self, SecretBindType):
-        self._SecretBindType = SecretBindType
-
-    @property
-    def AutoSecretKey(self):
-        r"""<p>自动生成密钥的参数体。仅当 SecretBindType=&quot;AutoGenerate&quot; 时必填，其他分支禁止携带，否则返回 InvalidParameterValue.CreateError。</p>
-        :rtype: :class:`tencentcloud.tse.v20201207.models.AutoSecretKey`
-        """
-        return self._AutoSecretKey
-
-    @AutoSecretKey.setter
-    def AutoSecretKey(self, AutoSecretKey):
-        self._AutoSecretKey = AutoSecretKey
 
     @property
     def OperationSource(self):
@@ -12275,18 +13784,40 @@ class CreateCloudNativeAPIGatewayConsumerRequest(AbstractModel):
     def Status(self, Status):
         self._Status = Status
 
+    @property
+    def SecretBindType(self):
+        r"""<p>密钥关联方式，三选一枚举。不传时兼容老逻辑（等价于 None 或 Existing，取决于是否传 SecretKeyId）</p><p>枚举值：</p><ul><li>Existing： 选择已有密钥</li><li>AutoGenerate： 自动生成并关联密钥</li><li>None： 暂不关联密钥</li></ul><p>默认值：None</p>
+        :rtype: str
+        """
+        return self._SecretBindType
+
+    @SecretBindType.setter
+    def SecretBindType(self, SecretBindType):
+        self._SecretBindType = SecretBindType
+
+    @property
+    def AutoSecretKey(self):
+        r"""<p>自动生成密钥的参数体。仅当 SecretBindType=&quot;AutoGenerate&quot; 时必填，其他分支禁止携带，否则返回 InvalidParameterValue.CreateError。</p>
+        :rtype: :class:`tencentcloud.tse.v20201207.models.AutoSecretKey`
+        """
+        return self._AutoSecretKey
+
+    @AutoSecretKey.setter
+    def AutoSecretKey(self, AutoSecretKey):
+        self._AutoSecretKey = AutoSecretKey
+
 
     def _deserialize(self, params):
         self._GatewayId = params.get("GatewayId")
         self._Name = params.get("Name")
         self._Priority = params.get("Priority")
         self._Description = params.get("Description")
+        self._OperationSource = params.get("OperationSource")
+        self._Status = params.get("Status")
         self._SecretBindType = params.get("SecretBindType")
         if params.get("AutoSecretKey") is not None:
             self._AutoSecretKey = AutoSecretKey()
             self._AutoSecretKey._deserialize(params.get("AutoSecretKey"))
-        self._OperationSource = params.get("OperationSource")
-        self._Status = params.get("Status")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -12365,7 +13896,7 @@ class CreateCloudNativeAPIGatewayLLMModelAPIRequest(AbstractModel):
         :type BasePath: str
         :param _Description: <p>模型 API 描述。最长 200 字符。</p>
         :type Description: str
-        :param _ModelServiceRoute: <p>多模型服务路由策略。ListModelServiceId 多于 1 项时必填。</p>
+        :param _ModelServiceRoute: 多模型服务路由策略。AUTO 智能压缩通过 AutoRouteConfig.CompressionEnabled 控制；修改路由为整体替换，不传此开关视为关闭智能压缩。
         :type ModelServiceRoute: :class:`tencentcloud.tse.v20201207.models.CloudNativeAPIGatewayLLMModelServiceRoute`
         :param _MatchHeaders: <p>Header 路由匹配规则。当前仅支持 Operator=exact。</p>
         :type MatchHeaders: list of AIGWKVMatch
@@ -12379,7 +13910,7 @@ class CreateCloudNativeAPIGatewayLLMModelAPIRequest(AbstractModel):
         :type LogConfig: :class:`tencentcloud.tse.v20201207.models.AIGWLogConfig`
         :param _MaxDocumentsConfig: <p>Rerank场景最大文档数高级配置</p>
         :type MaxDocumentsConfig: :class:`tencentcloud.tse.v20201207.models.AIGWRerankMaxDocumentsConfig`
-        :param _SensitiveWordRoute: <p>敏感词路由配置</p>
+        :param _SensitiveWordRoute: 敏感信息路由配置。PolicyIds 可选择已启用且生效范围覆盖本模型 API 的内容安全策略，最多 10 个，不得重复。
         :type SensitiveWordRoute: :class:`tencentcloud.tse.v20201207.models.AIGWSensitiveWordRoute`
         :param _PriorityScheduleConfig: <p>请求优先级调度配置</p>
         :type PriorityScheduleConfig: :class:`tencentcloud.tse.v20201207.models.AIGWPriorityScheduleConfig`
@@ -12498,7 +14029,7 @@ class CreateCloudNativeAPIGatewayLLMModelAPIRequest(AbstractModel):
 
     @property
     def ModelServiceRoute(self):
-        r"""<p>多模型服务路由策略。ListModelServiceId 多于 1 项时必填。</p>
+        r"""多模型服务路由策略。AUTO 智能压缩通过 AutoRouteConfig.CompressionEnabled 控制；修改路由为整体替换，不传此开关视为关闭智能压缩。
         :rtype: :class:`tencentcloud.tse.v20201207.models.CloudNativeAPIGatewayLLMModelServiceRoute`
         """
         return self._ModelServiceRoute
@@ -12575,7 +14106,7 @@ class CreateCloudNativeAPIGatewayLLMModelAPIRequest(AbstractModel):
 
     @property
     def SensitiveWordRoute(self):
-        r"""<p>敏感词路由配置</p>
+        r"""敏感信息路由配置。PolicyIds 可选择已启用且生效范围覆盖本模型 API 的内容安全策略，最多 10 个，不得重复。
         :rtype: :class:`tencentcloud.tse.v20201207.models.AIGWSensitiveWordRoute`
         """
         return self._SensitiveWordRoute
@@ -12743,7 +14274,7 @@ class CreateCloudNativeAPIGatewayLLMModelServiceRequest(AbstractModel):
         :type GatewayId: str
         :param _Name: <p>服务名称，最长60个字符，支持中英文大小写、数字及分隔符（“-”、“_”)，不能以数字和分隔符开头，不能以分隔符结尾。</p>
         :type Name: str
-        :param _ServiceType: <p>服务类型。目前仅支持 LLMService。</p><p>枚举值：</p><ul><li>LLMService： 大语言模型服务</li></ul>
+        :param _ServiceType: <p>服务类型。目前仅支持 LLMService。枚举值：LLMService： 大语言模型服务</p>
         :type ServiceType: str
         :param _ModelProvider: <p>选择模型提供商, 选项：OpenAI、Anthropic、Azure OpenAI等。</p>
         :type ModelProvider: str
@@ -12767,15 +14298,15 @@ class CreateCloudNativeAPIGatewayLLMModelServiceRequest(AbstractModel):
         :type Description: str
         :param _UpstreamURL: <p>服务提供商自定义 url</p>
         :type UpstreamURL: str
-        :param _ConnectTimeout: <p>连接超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：10000</p>
+        :param _ConnectTimeout: <p>连接超时时间取值范围：[1, 3600000]单位：毫秒默认值：10000</p>
         :type ConnectTimeout: int
-        :param _WriteTimeout: <p>写入超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
+        :param _WriteTimeout: <p>写入超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
         :type WriteTimeout: int
-        :param _ReadTimeout: <p>读取超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
+        :param _ReadTimeout: <p>读取超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
         :type ReadTimeout: int
-        :param _Retries: <p>重试次数</p><p>取值范围：[0, 5]</p><p>单位：次</p><p>默认值：0</p>
+        :param _Retries: <p>重试次数取值范围：[0, 5]单位：次默认值：0</p>
         :type Retries: int
-        :param _UpstreamUrlMode: <p>路径拼接模式</p><p>枚举值：</p><ul><li>FixedPath： 固定地址</li><li>AutoConcat： 自动拼接</li></ul>
+        :param _UpstreamUrlMode: <p>路径拼接模式枚举值：FixedPath： 固定地址AutoConcat： 自动拼接</p>
         :type UpstreamUrlMode: str
         :param _SNI: <p>sni</p>
         :type SNI: str
@@ -12783,32 +14314,34 @@ class CreateCloudNativeAPIGatewayLLMModelServiceRequest(AbstractModel):
         :type QuotaLimit: :class:`tencentcloud.tse.v20201207.models.AIGWLLMQuotaLimit`
         :param _Tags: <p>标签</p>
         :type Tags: list of str
-        :param _ModelRewriteRules: <p>模型改写规则</p>
+        :param _ModelRewriteRules: <p>参数改写规则</p>
         :type ModelRewriteRules: list of AIGWModelRewriteRule
-        :param _SourceId: <p>服务来源ID</p>
-        :type SourceId: str
-        :param _Namespace: <p>服务来源命名空间</p>
-        :type Namespace: str
-        :param _ServiceName: <p>服务来源服务名</p>
-        :type ServiceName: str
-        :param _Protocol: <p>服务来源协议</p>
-        :type Protocol: str
-        :param _ExtParams: <p>扩展参数</p>
-        :type ExtParams: list of KeyValue
-        :param _CustomProviderName: <p>自定义供应商名字</p>
+        :param _CustomProviderName: <p>模型自定义供应商名称</p>
         :type CustomProviderName: str
-        :param _KeyRotationEnabled: <p>是否开启密钥轮转</p>
-        :type KeyRotationEnabled: bool
-        :param _KeyRotationPeriodDays: <p>密钥轮转周期</p><p>单位：天数</p>
-        :type KeyRotationPeriodDays: int
+        :param _CustomProviderId: <p>模型自定义供应商 ID</p>
+        :type CustomProviderId: str
         :param _ExternalInstanceId: <p>外部服务来源ID</p>
         :type ExternalInstanceId: str
+        :param _ExtParams: <p>其他参数</p>
+        :type ExtParams: list of KeyValue
+        :param _KeyRotationEnabled: <p>密钥轮转开关</p>
+        :type KeyRotationEnabled: bool
+        :param _KeyRotationPeriodDays: <p>密钥轮转周期单位：天数</p>
+        :type KeyRotationPeriodDays: int
+        :param _SourceId: <p>来源服务 ID。</p>
+        :type SourceId: str
+        :param _Namespace: <p>命名空间。</p>
+        :type Namespace: str
+        :param _ServiceName: <p>服务名称。</p>
+        :type ServiceName: str
+        :param _Protocol: <p>协议类型，如 OpenAI、Custom。</p>
+        :type Protocol: str
         :param _LoadBalanceConfig: <p>负载均衡配置</p>
         :type LoadBalanceConfig: :class:`tencentcloud.tse.v20201207.models.AIGWLoadBalanceConfig`
-        :param _LengthLimitConfig: <p>内容长度限制配置</p>
-        :type LengthLimitConfig: :class:`tencentcloud.tse.v20201207.models.AIGWLengthLimitConfig`
         :param _SmartBalance: <p>智能负载均衡配置</p>
         :type SmartBalance: :class:`tencentcloud.tse.v20201207.models.AIGWSmartBalanceConfig`
+        :param _LengthLimitConfig: <p>内容长度限制配置</p>
+        :type LengthLimitConfig: :class:`tencentcloud.tse.v20201207.models.AIGWLengthLimitConfig`
         """
         self._GatewayId = None
         self._Name = None
@@ -12833,18 +14366,19 @@ class CreateCloudNativeAPIGatewayLLMModelServiceRequest(AbstractModel):
         self._QuotaLimit = None
         self._Tags = None
         self._ModelRewriteRules = None
+        self._CustomProviderName = None
+        self._CustomProviderId = None
+        self._ExternalInstanceId = None
+        self._ExtParams = None
+        self._KeyRotationEnabled = None
+        self._KeyRotationPeriodDays = None
         self._SourceId = None
         self._Namespace = None
         self._ServiceName = None
         self._Protocol = None
-        self._ExtParams = None
-        self._CustomProviderName = None
-        self._KeyRotationEnabled = None
-        self._KeyRotationPeriodDays = None
-        self._ExternalInstanceId = None
         self._LoadBalanceConfig = None
-        self._LengthLimitConfig = None
         self._SmartBalance = None
+        self._LengthLimitConfig = None
 
     @property
     def GatewayId(self):
@@ -12870,7 +14404,7 @@ class CreateCloudNativeAPIGatewayLLMModelServiceRequest(AbstractModel):
 
     @property
     def ServiceType(self):
-        r"""<p>服务类型。目前仅支持 LLMService。</p><p>枚举值：</p><ul><li>LLMService： 大语言模型服务</li></ul>
+        r"""<p>服务类型。目前仅支持 LLMService。枚举值：LLMService： 大语言模型服务</p>
         :rtype: str
         """
         return self._ServiceType
@@ -13002,7 +14536,7 @@ class CreateCloudNativeAPIGatewayLLMModelServiceRequest(AbstractModel):
 
     @property
     def ConnectTimeout(self):
-        r"""<p>连接超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：10000</p>
+        r"""<p>连接超时时间取值范围：[1, 3600000]单位：毫秒默认值：10000</p>
         :rtype: int
         """
         return self._ConnectTimeout
@@ -13013,7 +14547,7 @@ class CreateCloudNativeAPIGatewayLLMModelServiceRequest(AbstractModel):
 
     @property
     def WriteTimeout(self):
-        r"""<p>写入超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
+        r"""<p>写入超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
         :rtype: int
         """
         return self._WriteTimeout
@@ -13024,7 +14558,7 @@ class CreateCloudNativeAPIGatewayLLMModelServiceRequest(AbstractModel):
 
     @property
     def ReadTimeout(self):
-        r"""<p>读取超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
+        r"""<p>读取超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
         :rtype: int
         """
         return self._ReadTimeout
@@ -13035,7 +14569,7 @@ class CreateCloudNativeAPIGatewayLLMModelServiceRequest(AbstractModel):
 
     @property
     def Retries(self):
-        r"""<p>重试次数</p><p>取值范围：[0, 5]</p><p>单位：次</p><p>默认值：0</p>
+        r"""<p>重试次数取值范围：[0, 5]单位：次默认值：0</p>
         :rtype: int
         """
         return self._Retries
@@ -13046,7 +14580,7 @@ class CreateCloudNativeAPIGatewayLLMModelServiceRequest(AbstractModel):
 
     @property
     def UpstreamUrlMode(self):
-        r"""<p>路径拼接模式</p><p>枚举值：</p><ul><li>FixedPath： 固定地址</li><li>AutoConcat： 自动拼接</li></ul>
+        r"""<p>路径拼接模式枚举值：FixedPath： 固定地址AutoConcat： 自动拼接</p>
         :rtype: str
         """
         return self._UpstreamUrlMode
@@ -13090,7 +14624,7 @@ class CreateCloudNativeAPIGatewayLLMModelServiceRequest(AbstractModel):
 
     @property
     def ModelRewriteRules(self):
-        r"""<p>模型改写规则</p>
+        r"""<p>参数改写规则</p>
         :rtype: list of AIGWModelRewriteRule
         """
         return self._ModelRewriteRules
@@ -13100,63 +14634,8 @@ class CreateCloudNativeAPIGatewayLLMModelServiceRequest(AbstractModel):
         self._ModelRewriteRules = ModelRewriteRules
 
     @property
-    def SourceId(self):
-        r"""<p>服务来源ID</p>
-        :rtype: str
-        """
-        return self._SourceId
-
-    @SourceId.setter
-    def SourceId(self, SourceId):
-        self._SourceId = SourceId
-
-    @property
-    def Namespace(self):
-        r"""<p>服务来源命名空间</p>
-        :rtype: str
-        """
-        return self._Namespace
-
-    @Namespace.setter
-    def Namespace(self, Namespace):
-        self._Namespace = Namespace
-
-    @property
-    def ServiceName(self):
-        r"""<p>服务来源服务名</p>
-        :rtype: str
-        """
-        return self._ServiceName
-
-    @ServiceName.setter
-    def ServiceName(self, ServiceName):
-        self._ServiceName = ServiceName
-
-    @property
-    def Protocol(self):
-        r"""<p>服务来源协议</p>
-        :rtype: str
-        """
-        return self._Protocol
-
-    @Protocol.setter
-    def Protocol(self, Protocol):
-        self._Protocol = Protocol
-
-    @property
-    def ExtParams(self):
-        r"""<p>扩展参数</p>
-        :rtype: list of KeyValue
-        """
-        return self._ExtParams
-
-    @ExtParams.setter
-    def ExtParams(self, ExtParams):
-        self._ExtParams = ExtParams
-
-    @property
     def CustomProviderName(self):
-        r"""<p>自定义供应商名字</p>
+        r"""<p>模型自定义供应商名称</p>
         :rtype: str
         """
         return self._CustomProviderName
@@ -13166,26 +14645,15 @@ class CreateCloudNativeAPIGatewayLLMModelServiceRequest(AbstractModel):
         self._CustomProviderName = CustomProviderName
 
     @property
-    def KeyRotationEnabled(self):
-        r"""<p>是否开启密钥轮转</p>
-        :rtype: bool
+    def CustomProviderId(self):
+        r"""<p>模型自定义供应商 ID</p>
+        :rtype: str
         """
-        return self._KeyRotationEnabled
+        return self._CustomProviderId
 
-    @KeyRotationEnabled.setter
-    def KeyRotationEnabled(self, KeyRotationEnabled):
-        self._KeyRotationEnabled = KeyRotationEnabled
-
-    @property
-    def KeyRotationPeriodDays(self):
-        r"""<p>密钥轮转周期</p><p>单位：天数</p>
-        :rtype: int
-        """
-        return self._KeyRotationPeriodDays
-
-    @KeyRotationPeriodDays.setter
-    def KeyRotationPeriodDays(self, KeyRotationPeriodDays):
-        self._KeyRotationPeriodDays = KeyRotationPeriodDays
+    @CustomProviderId.setter
+    def CustomProviderId(self, CustomProviderId):
+        self._CustomProviderId = CustomProviderId
 
     @property
     def ExternalInstanceId(self):
@@ -13199,6 +14667,83 @@ class CreateCloudNativeAPIGatewayLLMModelServiceRequest(AbstractModel):
         self._ExternalInstanceId = ExternalInstanceId
 
     @property
+    def ExtParams(self):
+        r"""<p>其他参数</p>
+        :rtype: list of KeyValue
+        """
+        return self._ExtParams
+
+    @ExtParams.setter
+    def ExtParams(self, ExtParams):
+        self._ExtParams = ExtParams
+
+    @property
+    def KeyRotationEnabled(self):
+        r"""<p>密钥轮转开关</p>
+        :rtype: bool
+        """
+        return self._KeyRotationEnabled
+
+    @KeyRotationEnabled.setter
+    def KeyRotationEnabled(self, KeyRotationEnabled):
+        self._KeyRotationEnabled = KeyRotationEnabled
+
+    @property
+    def KeyRotationPeriodDays(self):
+        r"""<p>密钥轮转周期单位：天数</p>
+        :rtype: int
+        """
+        return self._KeyRotationPeriodDays
+
+    @KeyRotationPeriodDays.setter
+    def KeyRotationPeriodDays(self, KeyRotationPeriodDays):
+        self._KeyRotationPeriodDays = KeyRotationPeriodDays
+
+    @property
+    def SourceId(self):
+        r"""<p>来源服务 ID。</p>
+        :rtype: str
+        """
+        return self._SourceId
+
+    @SourceId.setter
+    def SourceId(self, SourceId):
+        self._SourceId = SourceId
+
+    @property
+    def Namespace(self):
+        r"""<p>命名空间。</p>
+        :rtype: str
+        """
+        return self._Namespace
+
+    @Namespace.setter
+    def Namespace(self, Namespace):
+        self._Namespace = Namespace
+
+    @property
+    def ServiceName(self):
+        r"""<p>服务名称。</p>
+        :rtype: str
+        """
+        return self._ServiceName
+
+    @ServiceName.setter
+    def ServiceName(self, ServiceName):
+        self._ServiceName = ServiceName
+
+    @property
+    def Protocol(self):
+        r"""<p>协议类型，如 OpenAI、Custom。</p>
+        :rtype: str
+        """
+        return self._Protocol
+
+    @Protocol.setter
+    def Protocol(self, Protocol):
+        self._Protocol = Protocol
+
+    @property
     def LoadBalanceConfig(self):
         r"""<p>负载均衡配置</p>
         :rtype: :class:`tencentcloud.tse.v20201207.models.AIGWLoadBalanceConfig`
@@ -13210,17 +14755,6 @@ class CreateCloudNativeAPIGatewayLLMModelServiceRequest(AbstractModel):
         self._LoadBalanceConfig = LoadBalanceConfig
 
     @property
-    def LengthLimitConfig(self):
-        r"""<p>内容长度限制配置</p>
-        :rtype: :class:`tencentcloud.tse.v20201207.models.AIGWLengthLimitConfig`
-        """
-        return self._LengthLimitConfig
-
-    @LengthLimitConfig.setter
-    def LengthLimitConfig(self, LengthLimitConfig):
-        self._LengthLimitConfig = LengthLimitConfig
-
-    @property
     def SmartBalance(self):
         r"""<p>智能负载均衡配置</p>
         :rtype: :class:`tencentcloud.tse.v20201207.models.AIGWSmartBalanceConfig`
@@ -13230,6 +14764,17 @@ class CreateCloudNativeAPIGatewayLLMModelServiceRequest(AbstractModel):
     @SmartBalance.setter
     def SmartBalance(self, SmartBalance):
         self._SmartBalance = SmartBalance
+
+    @property
+    def LengthLimitConfig(self):
+        r"""<p>内容长度限制配置</p>
+        :rtype: :class:`tencentcloud.tse.v20201207.models.AIGWLengthLimitConfig`
+        """
+        return self._LengthLimitConfig
+
+    @LengthLimitConfig.setter
+    def LengthLimitConfig(self, LengthLimitConfig):
+        self._LengthLimitConfig = LengthLimitConfig
 
 
     def _deserialize(self, params):
@@ -13267,29 +14812,30 @@ class CreateCloudNativeAPIGatewayLLMModelServiceRequest(AbstractModel):
                 obj = AIGWModelRewriteRule()
                 obj._deserialize(item)
                 self._ModelRewriteRules.append(obj)
-        self._SourceId = params.get("SourceId")
-        self._Namespace = params.get("Namespace")
-        self._ServiceName = params.get("ServiceName")
-        self._Protocol = params.get("Protocol")
+        self._CustomProviderName = params.get("CustomProviderName")
+        self._CustomProviderId = params.get("CustomProviderId")
+        self._ExternalInstanceId = params.get("ExternalInstanceId")
         if params.get("ExtParams") is not None:
             self._ExtParams = []
             for item in params.get("ExtParams"):
                 obj = KeyValue()
                 obj._deserialize(item)
                 self._ExtParams.append(obj)
-        self._CustomProviderName = params.get("CustomProviderName")
         self._KeyRotationEnabled = params.get("KeyRotationEnabled")
         self._KeyRotationPeriodDays = params.get("KeyRotationPeriodDays")
-        self._ExternalInstanceId = params.get("ExternalInstanceId")
+        self._SourceId = params.get("SourceId")
+        self._Namespace = params.get("Namespace")
+        self._ServiceName = params.get("ServiceName")
+        self._Protocol = params.get("Protocol")
         if params.get("LoadBalanceConfig") is not None:
             self._LoadBalanceConfig = AIGWLoadBalanceConfig()
             self._LoadBalanceConfig._deserialize(params.get("LoadBalanceConfig"))
-        if params.get("LengthLimitConfig") is not None:
-            self._LengthLimitConfig = AIGWLengthLimitConfig()
-            self._LengthLimitConfig._deserialize(params.get("LengthLimitConfig"))
         if params.get("SmartBalance") is not None:
             self._SmartBalance = AIGWSmartBalanceConfig()
             self._SmartBalance._deserialize(params.get("SmartBalance"))
+        if params.get("LengthLimitConfig") is not None:
+            self._LengthLimitConfig = AIGWLengthLimitConfig()
+            self._LengthLimitConfig._deserialize(params.get("LengthLimitConfig"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -14294,28 +15840,30 @@ class CreateCloudNativeAPIGatewaySecretKeyRequest(AbstractModel):
         r"""
         :param _GatewayId: <p>实例 ID</p>
         :type GatewayId: str
-        :param _SecretType: <p>密钥协议类型。</p><p>枚举值：</p><ul><li>ApiKey</li><li>Basic</li><li>Hmac</li><li>OAuth2</li><li>JWT</li></ul>
-        :type SecretType: str
-        :param _Name: <p>密钥名称，2-60 字符。</p>
-        :type Name: str
         :param _GenerateType: <p>密钥生成方式。</p><p>枚举值：</p><ul><li>System：系统自动生成</li><li>Custom：用户自定义（需传 SecretValue）</li><li>KMS：使用 KMS 密钥（需传 KmsKeyName 与 KmsKeyVersion）</li></ul>
         :type GenerateType: str
+        :param _Name: <p>密钥名称，2-60 字符。</p>
+        :type Name: str
         :param _ResourceType: <p>密钥归属资源类型。</p><p>枚举值：</p><ul><li>Consumer：消费者</li><li>ModelService：模型服务</li></ul>
         :type ResourceType: str
-        :param _KmsKeyName: <p>KMS 密钥名称。GenerateType=KMS 时必填。</p>
-        :type KmsKeyName: str
-        :param _KmsKeyVersion: <p>KMS 密钥版本。GenerateType=KMS 时必填。</p>
-        :type KmsKeyVersion: str
-        :param _SecretValue: <p>密钥值，长度 8-256。GenerateType=Custom 时必填。</p>
-        :type SecretValue: str
+        :param _SecretType: <p>密钥协议类型。</p><p>枚举值：</p><ul><li>ApiKey</li><li>Basic</li><li>Hmac</li><li>OAuth2</li><li>JWT</li></ul>
+        :type SecretType: str
         :param _Description: <p>密钥描述。最长 200 字符。</p>
         :type Description: str
         :param _JWTCredentialConfig: <p>JWT凭证配置</p>
         :type JWTCredentialConfig: :class:`tencentcloud.tse.v20201207.models.AIGWJWTCredentialConfig`
+        :param _KmsKeyName: <p>KMS 密钥名称。GenerateType=KMS 时必填。</p>
+        :type KmsKeyName: str
+        :param _KmsKeyVersion: <p>KMS 密钥版本。GenerateType=KMS 时必填。</p>
+        :type KmsKeyVersion: str
         :param _OAuthCredentialConfig: <p>OAuth2.0凭证配置</p>
         :type OAuthCredentialConfig: :class:`tencentcloud.tse.v20201207.models.AIGWOAuthCredentialConfig`
         :param _OIDCCredentialConfig: <p>OIDC凭证配置</p>
         :type OIDCCredentialConfig: :class:`tencentcloud.tse.v20201207.models.AIGWOIDCCredentialConfig`
+        :param _Provider: <p>第三方平台类型</p><p>枚举值：</p><ul><li>Dify： Dify平台</li></ul>
+        :type Provider: str
+        :param _SecretValue: <p>密钥值，长度 8-256。GenerateType=Custom 时必填。</p>
+        :type SecretValue: str
         :param _AKSKCredentialConfig: <p>AK/SK凭证配置</p>
         :type AKSKCredentialConfig: :class:`tencentcloud.tse.v20201207.models.AIGWAKSKCredentialConfig`
         :param _CAMCredentialConfig: <p>CAM凭证配置</p>
@@ -14328,28 +15876,29 @@ class CreateCloudNativeAPIGatewaySecretKeyRequest(AbstractModel):
         :type QueryParamCredentialConfig: :class:`tencentcloud.tse.v20201207.models.AIGWQueryParamCredentialConfig`
         :param _BasicCredentialConfig: <p>Basic Auth凭证配置</p>
         :type BasicCredentialConfig: :class:`tencentcloud.tse.v20201207.models.AIGWBasicCredentialConfig`
-        :param _Provider: <p>第三方平台类型</p><p>枚举值：</p><ul><li>Dify： Dify平台</li></ul>
-        :type Provider: str
+        :param _Validity: <p>消费者私有 API Key 有效期配置，仅网关版本 &gt;= 3.9.9 支持。省略时默认 90 天、Asia/Shanghai（可受服务端策略限制）；旧版本省略仍为永久，显式传入则拒绝。不可为 null；不接受客户端过期时间戳。 仅 ResourceType=Consumer 且 SecretType=ApiKey 可配置；KMS 有限期受服务端同步能力限制。</p>
+        :type Validity: :class:`tencentcloud.tse.v20201207.models.APIKeyValidity`
         """
         self._GatewayId = None
-        self._SecretType = None
-        self._Name = None
         self._GenerateType = None
+        self._Name = None
         self._ResourceType = None
-        self._KmsKeyName = None
-        self._KmsKeyVersion = None
-        self._SecretValue = None
+        self._SecretType = None
         self._Description = None
         self._JWTCredentialConfig = None
+        self._KmsKeyName = None
+        self._KmsKeyVersion = None
         self._OAuthCredentialConfig = None
         self._OIDCCredentialConfig = None
+        self._Provider = None
+        self._SecretValue = None
         self._AKSKCredentialConfig = None
         self._CAMCredentialConfig = None
         self._BearerTokenCredentialConfig = None
         self._CustomHeaderCredentialConfig = None
         self._QueryParamCredentialConfig = None
         self._BasicCredentialConfig = None
-        self._Provider = None
+        self._Validity = None
 
     @property
     def GatewayId(self):
@@ -14363,15 +15912,15 @@ class CreateCloudNativeAPIGatewaySecretKeyRequest(AbstractModel):
         self._GatewayId = GatewayId
 
     @property
-    def SecretType(self):
-        r"""<p>密钥协议类型。</p><p>枚举值：</p><ul><li>ApiKey</li><li>Basic</li><li>Hmac</li><li>OAuth2</li><li>JWT</li></ul>
+    def GenerateType(self):
+        r"""<p>密钥生成方式。</p><p>枚举值：</p><ul><li>System：系统自动生成</li><li>Custom：用户自定义（需传 SecretValue）</li><li>KMS：使用 KMS 密钥（需传 KmsKeyName 与 KmsKeyVersion）</li></ul>
         :rtype: str
         """
-        return self._SecretType
+        return self._GenerateType
 
-    @SecretType.setter
-    def SecretType(self, SecretType):
-        self._SecretType = SecretType
+    @GenerateType.setter
+    def GenerateType(self, GenerateType):
+        self._GenerateType = GenerateType
 
     @property
     def Name(self):
@@ -14385,17 +15934,6 @@ class CreateCloudNativeAPIGatewaySecretKeyRequest(AbstractModel):
         self._Name = Name
 
     @property
-    def GenerateType(self):
-        r"""<p>密钥生成方式。</p><p>枚举值：</p><ul><li>System：系统自动生成</li><li>Custom：用户自定义（需传 SecretValue）</li><li>KMS：使用 KMS 密钥（需传 KmsKeyName 与 KmsKeyVersion）</li></ul>
-        :rtype: str
-        """
-        return self._GenerateType
-
-    @GenerateType.setter
-    def GenerateType(self, GenerateType):
-        self._GenerateType = GenerateType
-
-    @property
     def ResourceType(self):
         r"""<p>密钥归属资源类型。</p><p>枚举值：</p><ul><li>Consumer：消费者</li><li>ModelService：模型服务</li></ul>
         :rtype: str
@@ -14407,37 +15945,15 @@ class CreateCloudNativeAPIGatewaySecretKeyRequest(AbstractModel):
         self._ResourceType = ResourceType
 
     @property
-    def KmsKeyName(self):
-        r"""<p>KMS 密钥名称。GenerateType=KMS 时必填。</p>
+    def SecretType(self):
+        r"""<p>密钥协议类型。</p><p>枚举值：</p><ul><li>ApiKey</li><li>Basic</li><li>Hmac</li><li>OAuth2</li><li>JWT</li></ul>
         :rtype: str
         """
-        return self._KmsKeyName
+        return self._SecretType
 
-    @KmsKeyName.setter
-    def KmsKeyName(self, KmsKeyName):
-        self._KmsKeyName = KmsKeyName
-
-    @property
-    def KmsKeyVersion(self):
-        r"""<p>KMS 密钥版本。GenerateType=KMS 时必填。</p>
-        :rtype: str
-        """
-        return self._KmsKeyVersion
-
-    @KmsKeyVersion.setter
-    def KmsKeyVersion(self, KmsKeyVersion):
-        self._KmsKeyVersion = KmsKeyVersion
-
-    @property
-    def SecretValue(self):
-        r"""<p>密钥值，长度 8-256。GenerateType=Custom 时必填。</p>
-        :rtype: str
-        """
-        return self._SecretValue
-
-    @SecretValue.setter
-    def SecretValue(self, SecretValue):
-        self._SecretValue = SecretValue
+    @SecretType.setter
+    def SecretType(self, SecretType):
+        self._SecretType = SecretType
 
     @property
     def Description(self):
@@ -14462,6 +15978,28 @@ class CreateCloudNativeAPIGatewaySecretKeyRequest(AbstractModel):
         self._JWTCredentialConfig = JWTCredentialConfig
 
     @property
+    def KmsKeyName(self):
+        r"""<p>KMS 密钥名称。GenerateType=KMS 时必填。</p>
+        :rtype: str
+        """
+        return self._KmsKeyName
+
+    @KmsKeyName.setter
+    def KmsKeyName(self, KmsKeyName):
+        self._KmsKeyName = KmsKeyName
+
+    @property
+    def KmsKeyVersion(self):
+        r"""<p>KMS 密钥版本。GenerateType=KMS 时必填。</p>
+        :rtype: str
+        """
+        return self._KmsKeyVersion
+
+    @KmsKeyVersion.setter
+    def KmsKeyVersion(self, KmsKeyVersion):
+        self._KmsKeyVersion = KmsKeyVersion
+
+    @property
     def OAuthCredentialConfig(self):
         r"""<p>OAuth2.0凭证配置</p>
         :rtype: :class:`tencentcloud.tse.v20201207.models.AIGWOAuthCredentialConfig`
@@ -14482,6 +16020,28 @@ class CreateCloudNativeAPIGatewaySecretKeyRequest(AbstractModel):
     @OIDCCredentialConfig.setter
     def OIDCCredentialConfig(self, OIDCCredentialConfig):
         self._OIDCCredentialConfig = OIDCCredentialConfig
+
+    @property
+    def Provider(self):
+        r"""<p>第三方平台类型</p><p>枚举值：</p><ul><li>Dify： Dify平台</li></ul>
+        :rtype: str
+        """
+        return self._Provider
+
+    @Provider.setter
+    def Provider(self, Provider):
+        self._Provider = Provider
+
+    @property
+    def SecretValue(self):
+        r"""<p>密钥值，长度 8-256。GenerateType=Custom 时必填。</p>
+        :rtype: str
+        """
+        return self._SecretValue
+
+    @SecretValue.setter
+    def SecretValue(self, SecretValue):
+        self._SecretValue = SecretValue
 
     @property
     def AKSKCredentialConfig(self):
@@ -14550,36 +16110,37 @@ class CreateCloudNativeAPIGatewaySecretKeyRequest(AbstractModel):
         self._BasicCredentialConfig = BasicCredentialConfig
 
     @property
-    def Provider(self):
-        r"""<p>第三方平台类型</p><p>枚举值：</p><ul><li>Dify： Dify平台</li></ul>
-        :rtype: str
+    def Validity(self):
+        r"""<p>消费者私有 API Key 有效期配置，仅网关版本 &gt;= 3.9.9 支持。省略时默认 90 天、Asia/Shanghai（可受服务端策略限制）；旧版本省略仍为永久，显式传入则拒绝。不可为 null；不接受客户端过期时间戳。 仅 ResourceType=Consumer 且 SecretType=ApiKey 可配置；KMS 有限期受服务端同步能力限制。</p>
+        :rtype: :class:`tencentcloud.tse.v20201207.models.APIKeyValidity`
         """
-        return self._Provider
+        return self._Validity
 
-    @Provider.setter
-    def Provider(self, Provider):
-        self._Provider = Provider
+    @Validity.setter
+    def Validity(self, Validity):
+        self._Validity = Validity
 
 
     def _deserialize(self, params):
         self._GatewayId = params.get("GatewayId")
-        self._SecretType = params.get("SecretType")
-        self._Name = params.get("Name")
         self._GenerateType = params.get("GenerateType")
+        self._Name = params.get("Name")
         self._ResourceType = params.get("ResourceType")
-        self._KmsKeyName = params.get("KmsKeyName")
-        self._KmsKeyVersion = params.get("KmsKeyVersion")
-        self._SecretValue = params.get("SecretValue")
+        self._SecretType = params.get("SecretType")
         self._Description = params.get("Description")
         if params.get("JWTCredentialConfig") is not None:
             self._JWTCredentialConfig = AIGWJWTCredentialConfig()
             self._JWTCredentialConfig._deserialize(params.get("JWTCredentialConfig"))
+        self._KmsKeyName = params.get("KmsKeyName")
+        self._KmsKeyVersion = params.get("KmsKeyVersion")
         if params.get("OAuthCredentialConfig") is not None:
             self._OAuthCredentialConfig = AIGWOAuthCredentialConfig()
             self._OAuthCredentialConfig._deserialize(params.get("OAuthCredentialConfig"))
         if params.get("OIDCCredentialConfig") is not None:
             self._OIDCCredentialConfig = AIGWOIDCCredentialConfig()
             self._OIDCCredentialConfig._deserialize(params.get("OIDCCredentialConfig"))
+        self._Provider = params.get("Provider")
+        self._SecretValue = params.get("SecretValue")
         if params.get("AKSKCredentialConfig") is not None:
             self._AKSKCredentialConfig = AIGWAKSKCredentialConfig()
             self._AKSKCredentialConfig._deserialize(params.get("AKSKCredentialConfig"))
@@ -14598,7 +16159,9 @@ class CreateCloudNativeAPIGatewaySecretKeyRequest(AbstractModel):
         if params.get("BasicCredentialConfig") is not None:
             self._BasicCredentialConfig = AIGWBasicCredentialConfig()
             self._BasicCredentialConfig._deserialize(params.get("BasicCredentialConfig"))
-        self._Provider = params.get("Provider")
+        if params.get("Validity") is not None:
+            self._Validity = APIKeyValidity()
+            self._Validity._deserialize(params.get("Validity"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -17267,7 +18830,7 @@ class CustomGuardrailAuthConfig(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _AuthType: <p>网关访问审核引擎的鉴权方式：none 无鉴权（创建默认值）；api_key 在指定 HTTP Header 中发送凭据。与客户端访问 AI 网关时使用的鉴权相互独立。none 模式不应携带 HeaderName 或 ApiKey。</p>
+        :param _AuthType: <p>鉴权类型可取 none、api_key、hmac、oauth2。修改时省略已有凭据可继续使用。</p>
         :type AuthType: str
         :param _HeaderName: <p>api_key 模式的鉴权 Header 名，例如 X-Audit-Key 或 Authorization。需为有效 Header 名；不能使用 Content-Type、Accept 或 x-cngw-audit- 前缀的保留名称。不建议使用 Host、Content-Length 等会影响 HTTP 协议语义的头。</p>
         :type HeaderName: str
@@ -17280,7 +18843,7 @@ class CustomGuardrailAuthConfig(AbstractModel):
 
     @property
     def AuthType(self):
-        r"""<p>网关访问审核引擎的鉴权方式：none 无鉴权（创建默认值）；api_key 在指定 HTTP Header 中发送凭据。与客户端访问 AI 网关时使用的鉴权相互独立。none 模式不应携带 HeaderName 或 ApiKey。</p>
+        r"""<p>鉴权类型可取 none、api_key、hmac、oauth2。修改时省略已有凭据可继续使用。</p>
         :rtype: str
         """
         return self._AuthType
@@ -17333,7 +18896,7 @@ class CustomGuardrailAuthConfigInput(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _AuthType: <p>审核引擎鉴权方式，必须显式选择 none（无鉴权）或 api_key（Header 密钥）；无鉴权也必须填写 none，不再自动补齐。api_key 时 HeaderName 和 ApiKey 必填；与客户端访问网关的鉴权独立。</p>
+        :param _AuthType: <p>鉴权类型可取 none、api_key、hmac、oauth2。修改时省略已有凭据可继续使用。</p>
         :type AuthType: str
         :param _HeaderName: <p>AuthType=api_key 时必填的有效 HTTP Header 名，例如 X-Audit-Key 或 Authorization；禁止协议保留头。AuthType=none 时不得填写。</p>
         :type HeaderName: str
@@ -17346,7 +18909,7 @@ class CustomGuardrailAuthConfigInput(AbstractModel):
 
     @property
     def AuthType(self):
-        r"""<p>审核引擎鉴权方式，必须显式选择 none（无鉴权）或 api_key（Header 密钥）；无鉴权也必须填写 none，不再自动补齐。api_key 时 HeaderName 和 ApiKey 必填；与客户端访问网关的鉴权独立。</p>
+        r"""<p>鉴权类型可取 none、api_key、hmac、oauth2。修改时省略已有凭据可继续使用。</p>
         :rtype: str
         """
         return self._AuthType
@@ -17399,7 +18962,7 @@ class CustomGuardrailAuthConfigPatch(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _AuthType: <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。审核引擎鉴权方式，必须显式选择 none（无鉴权）或 api_key（Header 密钥）；无鉴权也必须填写 none，不再自动补齐。api_key 时 HeaderName 和 ApiKey 必填；与客户端访问网关的鉴权独立。</p>
+        :param _AuthType: <p>鉴权类型可取 none、api_key、hmac、oauth2。修改时省略已有凭据可继续使用。</p>
         :type AuthType: str
         :param _HeaderName: <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。AuthType=api_key 时必填的有效 HTTP Header 名，例如 X-Audit-Key 或 Authorization；禁止协议保留头。AuthType=none 时不得填写。</p>
         :type HeaderName: str
@@ -17415,7 +18978,7 @@ class CustomGuardrailAuthConfigPatch(AbstractModel):
 
     @property
     def AuthType(self):
-        r"""<p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。审核引擎鉴权方式，必须显式选择 none（无鉴权）或 api_key（Header 密钥）；无鉴权也必须填写 none，不再自动补齐。api_key 时 HeaderName 和 ApiKey 必填；与客户端访问网关的鉴权独立。</p>
+        r"""<p>鉴权类型可取 none、api_key、hmac、oauth2。修改时省略已有凭据可继续使用。</p>
         :rtype: str
         """
         return self._AuthType
@@ -17480,13 +19043,13 @@ class CustomGuardrailBehaviorConfig(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Direction: <p>审核方向：input 只审核业务请求，output 只审核业务响应，both 两者均审核；创建默认 input。送审包及审核日志使用 request/response 表示方向，不使用 input/output。</p>
+        :param _Direction: <p>检测方向支持 input、output 和 both。</p>
         :type Direction: str
         :param _HandleAction: <p>命中后的处理：block 执行阻断或符合条件的输出替换；observe 仅观察记录命中，不执行命中阻断或替换。创建默认 block。审核调用异常另由 FailureMode 处理，不应把 observe 当作所有故障无条件放行。</p>
         :type HandleAction: str
         :param _TimeoutMs: <p>审核调用超时，单位毫秒，范围 50～5000，创建默认 500。不是整个模型生成/SSE 连接的总时长限制；流式多批次分别发生审核 HTTP 调用。应按引擎网络及处理耗时设置，示例中的 5000 是显式测试值，不是默认值。</p>
         :type TimeoutMs: int
-        :param _FailureMode: <p>审核失败时的策略：open 尝试失败放行（创建默认值，有内容未审核即放行风险）；closed 失败关闭。此项处理网络、超时、响应契约等异常，不改变正常 block 判定。open 不能绕过所有 Relay 安全/生命周期错误，也不保证已派发业务请求可安全重放。</p>
+        :param _FailureMode: <p>审核服务和审核中转出错时均按本策略处理，open 放行，closed 拦截。</p>
         :type FailureMode: str
         """
         self._Direction = None
@@ -17496,7 +19059,7 @@ class CustomGuardrailBehaviorConfig(AbstractModel):
 
     @property
     def Direction(self):
-        r"""<p>审核方向：input 只审核业务请求，output 只审核业务响应，both 两者均审核；创建默认 input。送审包及审核日志使用 request/response 表示方向，不使用 input/output。</p>
+        r"""<p>检测方向支持 input、output 和 both。</p>
         :rtype: str
         """
         return self._Direction
@@ -17529,7 +19092,7 @@ class CustomGuardrailBehaviorConfig(AbstractModel):
 
     @property
     def FailureMode(self):
-        r"""<p>审核失败时的策略：open 尝试失败放行（创建默认值，有内容未审核即放行风险）；closed 失败关闭。此项处理网络、超时、响应契约等异常，不改变正常 block 判定。open 不能绕过所有 Relay 安全/生命周期错误，也不保证已派发业务请求可安全重放。</p>
+        r"""<p>审核服务和审核中转出错时均按本策略处理，open 放行，closed 拦截。</p>
         :rtype: str
         """
         return self._FailureMode
@@ -17561,13 +19124,13 @@ class CustomGuardrailBehaviorConfigInput(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Direction: <p>必填，仅允许 input（仅输入）或 both（输入加输出），与控制台一致；不允许 output、空值或省略。送审包方向使用 request/response。</p>
+        :param _Direction: <p>检测方向支持 input、output 和 both。</p>
         :type Direction: str
         :param _HandleAction: <p>必填，observe 只观察记录，block 执行命中阻断或符合条件的输出替换。不再自动补默认值。审核异常另由 FailureMode 处理。</p>
         :type HandleAction: str
         :param _TimeoutMs: <p>必填整数，50～5000 毫秒，0 无效且不再代表默认值。控制台初始显示 500，但 API 调用方仍须传入。这是每次审核 HTTP 调用的超时，不是整个模型生成或 SSE 连接时长。</p>
         :type TimeoutMs: int
-        :param _FailureMode: <p>必填，open 为异常时尝试放行（存在未审核内容放行风险），closed 为异常时拦截；不得省略或为空。不改变正常命中结论，open 不能绕过所有 Relay 安全或生命周期错误。</p>
+        :param _FailureMode: <p>审核服务和审核中转出错时均按本策略处理，open 放行，closed 拦截。</p>
         :type FailureMode: str
         """
         self._Direction = None
@@ -17577,7 +19140,7 @@ class CustomGuardrailBehaviorConfigInput(AbstractModel):
 
     @property
     def Direction(self):
-        r"""<p>必填，仅允许 input（仅输入）或 both（输入加输出），与控制台一致；不允许 output、空值或省略。送审包方向使用 request/response。</p>
+        r"""<p>检测方向支持 input、output 和 both。</p>
         :rtype: str
         """
         return self._Direction
@@ -17610,7 +19173,7 @@ class CustomGuardrailBehaviorConfigInput(AbstractModel):
 
     @property
     def FailureMode(self):
-        r"""<p>必填，open 为异常时尝试放行（存在未审核内容放行风险），closed 为异常时拦截；不得省略或为空。不改变正常命中结论，open 不能绕过所有 Relay 安全或生命周期错误。</p>
+        r"""<p>审核服务和审核中转出错时均按本策略处理，open 放行，closed 拦截。</p>
         :rtype: str
         """
         return self._FailureMode
@@ -17642,13 +19205,13 @@ class CustomGuardrailBehaviorConfigPatch(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Direction: <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。必填，仅允许 input（仅输入）或 both（输入加输出），与控制台一致；不允许 output、空值或省略。送审包方向使用 request/response。</p>
+        :param _Direction: <p>检测方向支持 input、output 和 both。</p>
         :type Direction: str
         :param _HandleAction: <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。必填，observe 只观察记录，block 执行命中阻断或符合条件的输出替换。不再自动补默认值。审核异常另由 FailureMode 处理。</p>
         :type HandleAction: str
         :param _TimeoutMs: <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。必填整数，50～5000 毫秒，0 无效且不再代表默认值。控制台初始显示 500，但 API 调用方仍须传入。这是每次审核 HTTP 调用的超时，不是整个模型生成或 SSE 连接时长。</p>
         :type TimeoutMs: int
-        :param _FailureMode: <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。必填，open 为异常时尝试放行（存在未审核内容放行风险），closed 为异常时拦截；不得省略或为空。不改变正常命中结论，open 不能绕过所有 Relay 安全或生命周期错误。</p>
+        :param _FailureMode: <p>审核服务和审核中转出错时均按本策略处理，open 放行，closed 拦截。</p>
         :type FailureMode: str
         """
         self._Direction = None
@@ -17658,7 +19221,7 @@ class CustomGuardrailBehaviorConfigPatch(AbstractModel):
 
     @property
     def Direction(self):
-        r"""<p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。必填，仅允许 input（仅输入）或 both（输入加输出），与控制台一致；不允许 output、空值或省略。送审包方向使用 request/response。</p>
+        r"""<p>检测方向支持 input、output 和 both。</p>
         :rtype: str
         """
         return self._Direction
@@ -17691,7 +19254,7 @@ class CustomGuardrailBehaviorConfigPatch(AbstractModel):
 
     @property
     def FailureMode(self):
-        r"""<p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。必填，open 为异常时尝试放行（存在未审核内容放行风险），closed 为异常时拦截；不得省略或为空。不改变正常命中结论，open 不能绕过所有 Relay 安全或生命周期错误。</p>
+        r"""<p>审核服务和审核中转出错时均按本策略处理，open 放行，closed 拦截。</p>
         :rtype: str
         """
         return self._FailureMode
@@ -26492,9 +28055,9 @@ class DescribeCloudNativeAPIGatewayConsumerGroupListRequest(AbstractModel):
         r"""
         :param _GatewayId: <p>网关实例id</p>
         :type GatewayId: str
-        :param _Limit: <p>每页条数，范围 [1, 100]，默认 10。</p>
+        :param _Limit: <p>必填，每页条数范围 [1, 100]，作用于整个合并列表。</p>
         :type Limit: int
-        :param _Offset: <p>起始位置，从 0 开始。</p>
+        :param _Offset: <p>整个合并列表的起始位置，从 0 开始。</p>
         :type Offset: int
         """
         self._GatewayId = None
@@ -26514,7 +28077,7 @@ class DescribeCloudNativeAPIGatewayConsumerGroupListRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""<p>每页条数，范围 [1, 100]，默认 10。</p>
+        r"""<p>必填，每页条数范围 [1, 100]，作用于整个合并列表。</p>
         :rtype: int
         """
         return self._Limit
@@ -26525,7 +28088,7 @@ class DescribeCloudNativeAPIGatewayConsumerGroupListRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""<p>起始位置，从 0 开始。</p>
+        r"""<p>整个合并列表的起始位置，从 0 开始。</p>
         :rtype: int
         """
         return self._Offset
@@ -26556,7 +28119,7 @@ class DescribeCloudNativeAPIGatewayConsumerGroupListResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Result: <p>分组列表</p>
+        :param _Result: <p>普通查询返回合并列表及总数，保持原字段结构。存量组保留 cg-*，部门用 UUID；部门 Status 映射为 Enable/Disable（soft_deleted 原样），BindCount 为直属成员数，缺失时间返回空字符串。SourceType 保持公共资源来源语义，实例内部门为 Private，SyncedVersion 为空。授权资源查询仍为原组列表。</p>
         :type Result: :class:`tencentcloud.tse.v20201207.models.CNAPIGwConsumerGroupList`
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -26566,7 +28129,7 @@ class DescribeCloudNativeAPIGatewayConsumerGroupListResponse(AbstractModel):
 
     @property
     def Result(self):
-        r"""<p>分组列表</p>
+        r"""<p>普通查询返回合并列表及总数，保持原字段结构。存量组保留 cg-*，部门用 UUID；部门 Status 映射为 Enable/Disable（soft_deleted 原样），BindCount 为直属成员数，缺失时间返回空字符串。SourceType 保持公共资源来源语义，实例内部门为 Private，SyncedVersion 为空。授权资源查询仍为原组列表。</p>
         :rtype: :class:`tencentcloud.tse.v20201207.models.CNAPIGwConsumerGroupList`
         """
         return self._Result
@@ -28991,31 +30554,31 @@ class DescribeCloudNativeAPIGatewaySecretKeyListRequest(AbstractModel):
         r"""
         :param _GatewayId: <p>实例 ID</p>
         :type GatewayId: str
-        :param _Limit: <p>每页数量，最大20个</p>
+        :param _Limit: <p>每页条数，范围 [1, 100]，默认 10。</p>
         :type Limit: int
-        :param _Offset: <p>起始值</p>
+        :param _Offset: <p>起始位置，从 0 开始。</p>
         :type Offset: int
-        :param _ResourceType: <p>资源类型：</p><ul><li>Consumer: 消费者</li><li>LLM: 模型服务</li></ul>
-        :type ResourceType: str
-        :param _ResourceId: <p>资源id</p>
-        :type ResourceId: str
-        :param _UseToBind: <p>是否展示可以用于绑定信息,true/false</p>
-        :type UseToBind: bool
-        :param _Filters: <p>Key 可选：</p><ul><li>SecretType:  密钥类型 ApiKey</li><li>GenerateType:  生成方式，例如 KMS</li><li>Status: 状态 Enable/Disable</li></ul>
+        :param _Filters: <p>过滤条件。支持 Status、GenerateType、SecretType、CredentialGenerateType、CreationSource，以及 ExpirationStatus。ExpirationStatus 取 Permanent、Valid、ExpiringSoon、Expired；Values 不能为空，不接受 NotApplicable，仅支持 ResourceType=Consumer 或省略。不同字段 AND，同字段多值 OR。</p>
         :type Filters: list of Filter
-        :param _Keyword: <p>检索关键字</p>
+        :param _Keyword: <p>模糊匹配密钥名称。</p>
         :type Keyword: str
+        :param _ResourceId: <p>对应资源的 ID（消费者 ID 或模型服务 ID）。</p>
+        :type ResourceId: str
+        :param _ResourceType: <p>密钥归属资源类型。UseToBind=true 时必填。</p><p>枚举值：</p><ul><li>Consumer：消费者</li><li>ModelService：模型服务</li></ul>
+        :type ResourceType: str
+        :param _UseToBind: <p>是否用于绑定场景。true 时返回可被绑定到指定资源的密钥。</p>
+        :type UseToBind: bool
         :param _IncludeCreationInfo: <p>可选 Boolean，默认 false。仅传 true 且返回记录 ResourceType=Consumer 时，额外返回 CredentialGenerateType、CreationSource、BatchId；省略或 false 时不返回这三个字段，原字段和返回结构保持不变。此参数只控制展示字段，不控制 Filters 是否生效。</p>
         :type IncludeCreationInfo: bool
         """
         self._GatewayId = None
         self._Limit = None
         self._Offset = None
-        self._ResourceType = None
-        self._ResourceId = None
-        self._UseToBind = None
         self._Filters = None
         self._Keyword = None
+        self._ResourceId = None
+        self._ResourceType = None
+        self._UseToBind = None
         self._IncludeCreationInfo = None
 
     @property
@@ -29031,7 +30594,7 @@ class DescribeCloudNativeAPIGatewaySecretKeyListRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""<p>每页数量，最大20个</p>
+        r"""<p>每页条数，范围 [1, 100]，默认 10。</p>
         :rtype: int
         """
         return self._Limit
@@ -29042,7 +30605,7 @@ class DescribeCloudNativeAPIGatewaySecretKeyListRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""<p>起始值</p>
+        r"""<p>起始位置，从 0 开始。</p>
         :rtype: int
         """
         return self._Offset
@@ -29052,41 +30615,8 @@ class DescribeCloudNativeAPIGatewaySecretKeyListRequest(AbstractModel):
         self._Offset = Offset
 
     @property
-    def ResourceType(self):
-        r"""<p>资源类型：</p><ul><li>Consumer: 消费者</li><li>LLM: 模型服务</li></ul>
-        :rtype: str
-        """
-        return self._ResourceType
-
-    @ResourceType.setter
-    def ResourceType(self, ResourceType):
-        self._ResourceType = ResourceType
-
-    @property
-    def ResourceId(self):
-        r"""<p>资源id</p>
-        :rtype: str
-        """
-        return self._ResourceId
-
-    @ResourceId.setter
-    def ResourceId(self, ResourceId):
-        self._ResourceId = ResourceId
-
-    @property
-    def UseToBind(self):
-        r"""<p>是否展示可以用于绑定信息,true/false</p>
-        :rtype: bool
-        """
-        return self._UseToBind
-
-    @UseToBind.setter
-    def UseToBind(self, UseToBind):
-        self._UseToBind = UseToBind
-
-    @property
     def Filters(self):
-        r"""<p>Key 可选：</p><ul><li>SecretType:  密钥类型 ApiKey</li><li>GenerateType:  生成方式，例如 KMS</li><li>Status: 状态 Enable/Disable</li></ul>
+        r"""<p>过滤条件。支持 Status、GenerateType、SecretType、CredentialGenerateType、CreationSource，以及 ExpirationStatus。ExpirationStatus 取 Permanent、Valid、ExpiringSoon、Expired；Values 不能为空，不接受 NotApplicable，仅支持 ResourceType=Consumer 或省略。不同字段 AND，同字段多值 OR。</p>
         :rtype: list of Filter
         """
         return self._Filters
@@ -29097,7 +30627,7 @@ class DescribeCloudNativeAPIGatewaySecretKeyListRequest(AbstractModel):
 
     @property
     def Keyword(self):
-        r"""<p>检索关键字</p>
+        r"""<p>模糊匹配密钥名称。</p>
         :rtype: str
         """
         return self._Keyword
@@ -29105,6 +30635,39 @@ class DescribeCloudNativeAPIGatewaySecretKeyListRequest(AbstractModel):
     @Keyword.setter
     def Keyword(self, Keyword):
         self._Keyword = Keyword
+
+    @property
+    def ResourceId(self):
+        r"""<p>对应资源的 ID（消费者 ID 或模型服务 ID）。</p>
+        :rtype: str
+        """
+        return self._ResourceId
+
+    @ResourceId.setter
+    def ResourceId(self, ResourceId):
+        self._ResourceId = ResourceId
+
+    @property
+    def ResourceType(self):
+        r"""<p>密钥归属资源类型。UseToBind=true 时必填。</p><p>枚举值：</p><ul><li>Consumer：消费者</li><li>ModelService：模型服务</li></ul>
+        :rtype: str
+        """
+        return self._ResourceType
+
+    @ResourceType.setter
+    def ResourceType(self, ResourceType):
+        self._ResourceType = ResourceType
+
+    @property
+    def UseToBind(self):
+        r"""<p>是否用于绑定场景。true 时返回可被绑定到指定资源的密钥。</p>
+        :rtype: bool
+        """
+        return self._UseToBind
+
+    @UseToBind.setter
+    def UseToBind(self, UseToBind):
+        self._UseToBind = UseToBind
 
     @property
     def IncludeCreationInfo(self):
@@ -29122,9 +30685,6 @@ class DescribeCloudNativeAPIGatewaySecretKeyListRequest(AbstractModel):
         self._GatewayId = params.get("GatewayId")
         self._Limit = params.get("Limit")
         self._Offset = params.get("Offset")
-        self._ResourceType = params.get("ResourceType")
-        self._ResourceId = params.get("ResourceId")
-        self._UseToBind = params.get("UseToBind")
         if params.get("Filters") is not None:
             self._Filters = []
             for item in params.get("Filters"):
@@ -29132,6 +30692,9 @@ class DescribeCloudNativeAPIGatewaySecretKeyListRequest(AbstractModel):
                 obj._deserialize(item)
                 self._Filters.append(obj)
         self._Keyword = params.get("Keyword")
+        self._ResourceId = params.get("ResourceId")
+        self._ResourceType = params.get("ResourceType")
+        self._UseToBind = params.get("UseToBind")
         self._IncludeCreationInfo = params.get("IncludeCreationInfo")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
@@ -36652,9 +38215,9 @@ class Filter(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Name: 过滤参数名
+        :param _Name: <p>过滤参数名</p>
         :type Name: str
-        :param _Values: 过滤参数值
+        :param _Values: <p>过滤参数值</p>
         :type Values: list of str
         """
         self._Name = None
@@ -36662,7 +38225,7 @@ class Filter(AbstractModel):
 
     @property
     def Name(self):
-        r"""过滤参数名
+        r"""<p>过滤参数名</p>
         :rtype: str
         """
         return self._Name
@@ -36673,7 +38236,7 @@ class Filter(AbstractModel):
 
     @property
     def Values(self):
-        r"""过滤参数值
+        r"""<p>过滤参数值</p>
         :rtype: list of str
         """
         return self._Values
@@ -44425,9 +45988,9 @@ class ModifyCloudNativeAPIGatewayLLMModelAPIRequest(AbstractModel):
         :type BasePath: str
         :param _Description: <p>模型 API 描述。最长 200 字符。</p>
         :type Description: str
-        :param _ListModelServiceId: <p>关联的模型服务 ID 列表，长度 1-10。</p>
+        :param _ListModelServiceId: <p>关联的模型服务 ID 列表，长度 1-10。修改模型服务路由时，须同时传入非空的 ListModelServiceId 和 ModelServiceRoute，两个字段也可同时省略。</p>
         :type ListModelServiceId: list of str
-        :param _ModelServiceRoute: <p>多模型服务路由策略。ListModelServiceId 多于 1 项时必填。</p>
+        :param _ModelServiceRoute: <p>多模型服务路由策略。AUTO 智能压缩通过 AutoRouteConfig.CompressionEnabled 控制；修改路由为整体替换，不传此开关视为关闭智能压缩。修改模型服务路由时，须同时传入 ModelServiceRoute 和非空的 ListModelServiceId，两个字段也可同时省略。</p>
         :type ModelServiceRoute: :class:`tencentcloud.tse.v20201207.models.CloudNativeAPIGatewayLLMModelServiceRoute`
         :param _MatchHeaders: <p>Header 路由匹配规则。当前仅支持 Operator=exact。</p>
         :type MatchHeaders: list of AIGWKVMatch
@@ -44443,7 +46006,7 @@ class ModifyCloudNativeAPIGatewayLLMModelAPIRequest(AbstractModel):
         :type LogConfig: :class:`tencentcloud.tse.v20201207.models.AIGWLogConfig`
         :param _MaxDocumentsConfig: <p>AI 网关Rerank场景最大文档数限制配置</p>
         :type MaxDocumentsConfig: :class:`tencentcloud.tse.v20201207.models.AIGWRerankMaxDocumentsConfig`
-        :param _SensitiveWordRoute: <p>敏感词路由配置</p>
+        :param _SensitiveWordRoute: 敏感信息路由配置。PolicyIds 可选择已启用且生效范围覆盖本模型 API 的内容安全策略，最多 10 个，不得重复。
         :type SensitiveWordRoute: :class:`tencentcloud.tse.v20201207.models.AIGWSensitiveWordRoute`
         :param _PriorityScheduleConfig: <p>请求优先级配置</p>
         :type PriorityScheduleConfig: :class:`tencentcloud.tse.v20201207.models.AIGWPriorityScheduleConfig`
@@ -44525,7 +46088,7 @@ class ModifyCloudNativeAPIGatewayLLMModelAPIRequest(AbstractModel):
 
     @property
     def ListModelServiceId(self):
-        r"""<p>关联的模型服务 ID 列表，长度 1-10。</p>
+        r"""<p>关联的模型服务 ID 列表，长度 1-10。修改模型服务路由时，须同时传入非空的 ListModelServiceId 和 ModelServiceRoute，两个字段也可同时省略。</p>
         :rtype: list of str
         """
         return self._ListModelServiceId
@@ -44536,7 +46099,7 @@ class ModifyCloudNativeAPIGatewayLLMModelAPIRequest(AbstractModel):
 
     @property
     def ModelServiceRoute(self):
-        r"""<p>多模型服务路由策略。ListModelServiceId 多于 1 项时必填。</p>
+        r"""<p>多模型服务路由策略。AUTO 智能压缩通过 AutoRouteConfig.CompressionEnabled 控制；修改路由为整体替换，不传此开关视为关闭智能压缩。修改模型服务路由时，须同时传入 ModelServiceRoute 和非空的 ListModelServiceId，两个字段也可同时省略。</p>
         :rtype: :class:`tencentcloud.tse.v20201207.models.CloudNativeAPIGatewayLLMModelServiceRoute`
         """
         return self._ModelServiceRoute
@@ -44624,7 +46187,7 @@ class ModifyCloudNativeAPIGatewayLLMModelAPIRequest(AbstractModel):
 
     @property
     def SensitiveWordRoute(self):
-        r"""<p>敏感词路由配置</p>
+        r"""敏感信息路由配置。PolicyIds 可选择已启用且生效范围覆盖本模型 API 的内容安全策略，最多 10 个，不得重复。
         :rtype: :class:`tencentcloud.tse.v20201207.models.AIGWSensitiveWordRoute`
         """
         return self._SensitiveWordRoute
@@ -44819,6 +46382,8 @@ class ModifyCloudNativeAPIGatewayLLMModelServiceRequest(AbstractModel):
         :type LengthLimitConfig: :class:`tencentcloud.tse.v20201207.models.AIGWLengthLimitConfig`
         :param _SmartBalance: <p>智能负载均衡配置</p>
         :type SmartBalance: :class:`tencentcloud.tse.v20201207.models.AIGWSmartBalanceConfig`
+        :param _CustomProviderId: <p>模型自定义供应商 ID</p>
+        :type CustomProviderId: str
         """
         self._GatewayId = None
         self._ModelServiceId = None
@@ -44852,6 +46417,7 @@ class ModifyCloudNativeAPIGatewayLLMModelServiceRequest(AbstractModel):
         self._LoadBalanceConfig = None
         self._LengthLimitConfig = None
         self._SmartBalance = None
+        self._CustomProviderId = None
 
     @property
     def GatewayId(self):
@@ -45205,6 +46771,17 @@ class ModifyCloudNativeAPIGatewayLLMModelServiceRequest(AbstractModel):
     def SmartBalance(self, SmartBalance):
         self._SmartBalance = SmartBalance
 
+    @property
+    def CustomProviderId(self):
+        r"""<p>模型自定义供应商 ID</p>
+        :rtype: str
+        """
+        return self._CustomProviderId
+
+    @CustomProviderId.setter
+    def CustomProviderId(self, CustomProviderId):
+        self._CustomProviderId = CustomProviderId
+
 
     def _deserialize(self, params):
         self._GatewayId = params.get("GatewayId")
@@ -45261,6 +46838,7 @@ class ModifyCloudNativeAPIGatewayLLMModelServiceRequest(AbstractModel):
         if params.get("SmartBalance") is not None:
             self._SmartBalance = AIGWSmartBalanceConfig()
             self._SmartBalance._deserialize(params.get("SmartBalance"))
+        self._CustomProviderId = params.get("CustomProviderId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -45908,14 +47486,14 @@ class ModifyCloudNativeAPIGatewaySecretKeyStatusRequest(AbstractModel):
         r"""
         :param _GatewayId: <p>实例 ID</p>
         :type GatewayId: str
-        :param _Status: <p>密钥状态。</p><p>枚举值：</p><ul><li>Enable：启用</li><li>Disable：禁用</li></ul>
-        :type Status: str
         :param _SecretKeyId: <p>密钥 ID（以 secret- 开头）。</p>
         :type SecretKeyId: str
+        :param _Status: <p>密钥状态。</p><p>枚举值：</p><ul><li>Enable：启用</li><li>Disable：禁用</li></ul>
+        :type Status: str
         """
         self._GatewayId = None
-        self._Status = None
         self._SecretKeyId = None
+        self._Status = None
 
     @property
     def GatewayId(self):
@@ -45929,17 +47507,6 @@ class ModifyCloudNativeAPIGatewaySecretKeyStatusRequest(AbstractModel):
         self._GatewayId = GatewayId
 
     @property
-    def Status(self):
-        r"""<p>密钥状态。</p><p>枚举值：</p><ul><li>Enable：启用</li><li>Disable：禁用</li></ul>
-        :rtype: str
-        """
-        return self._Status
-
-    @Status.setter
-    def Status(self, Status):
-        self._Status = Status
-
-    @property
     def SecretKeyId(self):
         r"""<p>密钥 ID（以 secret- 开头）。</p>
         :rtype: str
@@ -45950,11 +47517,22 @@ class ModifyCloudNativeAPIGatewaySecretKeyStatusRequest(AbstractModel):
     def SecretKeyId(self, SecretKeyId):
         self._SecretKeyId = SecretKeyId
 
+    @property
+    def Status(self):
+        r"""<p>密钥状态。</p><p>枚举值：</p><ul><li>Enable：启用</li><li>Disable：禁用</li></ul>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
 
     def _deserialize(self, params):
         self._GatewayId = params.get("GatewayId")
-        self._Status = params.get("Status")
         self._SecretKeyId = params.get("SecretKeyId")
+        self._Status = params.get("Status")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -48475,10 +50053,34 @@ class NetworkAccessControl(AbstractModel):
         :type CidrWhiteList: list of str
         :param _CidrBlackList: 黑名单列表
         :type CidrBlackList: list of str
+        :param _AccessControlSource: 访问策略来源：GlobalConfig / Custom。Describe 回填；Modify 入参不传默认 Custom。
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AccessControlSource: str
+        :param _GlobalConfigId: 全局配置ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type GlobalConfigId: str
+        :param _ConfigName: 引用配置名（Describe 回填）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ConfigName: str
+        :param _ConfigType: 引用配置的 Type（Describe 回填）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ConfigType: str
+        :param _SyncStatus: 同步状态：pushing / synced / failed（Describe 回填）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SyncStatus: str
+        :param _SyncMessage: 同步失败原因（Describe 回填）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SyncMessage: str
         """
         self._Mode = None
         self._CidrWhiteList = None
         self._CidrBlackList = None
+        self._AccessControlSource = None
+        self._GlobalConfigId = None
+        self._ConfigName = None
+        self._ConfigType = None
+        self._SyncStatus = None
+        self._SyncMessage = None
 
     @property
     def Mode(self):
@@ -48513,11 +50115,89 @@ class NetworkAccessControl(AbstractModel):
     def CidrBlackList(self, CidrBlackList):
         self._CidrBlackList = CidrBlackList
 
+    @property
+    def AccessControlSource(self):
+        r"""访问策略来源：GlobalConfig / Custom。Describe 回填；Modify 入参不传默认 Custom。
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._AccessControlSource
+
+    @AccessControlSource.setter
+    def AccessControlSource(self, AccessControlSource):
+        self._AccessControlSource = AccessControlSource
+
+    @property
+    def GlobalConfigId(self):
+        r"""全局配置ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._GlobalConfigId
+
+    @GlobalConfigId.setter
+    def GlobalConfigId(self, GlobalConfigId):
+        self._GlobalConfigId = GlobalConfigId
+
+    @property
+    def ConfigName(self):
+        r"""引用配置名（Describe 回填）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ConfigName
+
+    @ConfigName.setter
+    def ConfigName(self, ConfigName):
+        self._ConfigName = ConfigName
+
+    @property
+    def ConfigType(self):
+        r"""引用配置的 Type（Describe 回填）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ConfigType
+
+    @ConfigType.setter
+    def ConfigType(self, ConfigType):
+        self._ConfigType = ConfigType
+
+    @property
+    def SyncStatus(self):
+        r"""同步状态：pushing / synced / failed（Describe 回填）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SyncStatus
+
+    @SyncStatus.setter
+    def SyncStatus(self, SyncStatus):
+        self._SyncStatus = SyncStatus
+
+    @property
+    def SyncMessage(self):
+        r"""同步失败原因（Describe 回填）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SyncMessage
+
+    @SyncMessage.setter
+    def SyncMessage(self, SyncMessage):
+        self._SyncMessage = SyncMessage
+
 
     def _deserialize(self, params):
         self._Mode = params.get("Mode")
         self._CidrWhiteList = params.get("CidrWhiteList")
         self._CidrBlackList = params.get("CidrBlackList")
+        self._AccessControlSource = params.get("AccessControlSource")
+        self._GlobalConfigId = params.get("GlobalConfigId")
+        self._ConfigName = params.get("ConfigName")
+        self._ConfigType = params.get("ConfigType")
+        self._SyncStatus = params.get("SyncStatus")
+        self._SyncMessage = params.get("SyncMessage")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

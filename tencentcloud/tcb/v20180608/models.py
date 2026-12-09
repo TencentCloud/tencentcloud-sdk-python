@@ -1241,6 +1241,852 @@ class AssumeRoleForAllocatedEnvResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class AuthConfig(AbstractModel):
+    r"""认证配置对象
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CustomOauthEnabled: <p>启用自定义OAuth Provider</p>
+        :type CustomOauthEnabled: bool
+        :param _DisableSignup: <p>关闭注册</p>
+        :type DisableSignup: bool
+        :param _ExternalAnonymousUsersEnabled: <p>允许匿名用户</p>
+        :type ExternalAnonymousUsersEnabled: bool
+        :param _ExternalAppleAdditionalClientIds: <p>Apple 附加client id。<br>在主 Client ID 之外，追加该 provider 可接受的其他 Client ID，用于 id_token 的 aud 校验白名单。仅 grant_type=id_token 登录（原生 SDK 登录）；授权码流程只用主 Client ID。<br>使用场景：<br>Apple 的 Web 登录用 Services ID，iOS/macOS 原生「Sign in with Apple」用 App Bundle ID，两者 ID 不同，都需被接受。</p>
+        :type ExternalAppleAdditionalClientIds: str
+        :param _ExternalAppleClientId: <p>apple OAuth client id</p>
+        :type ExternalAppleClientId: str
+        :param _ExternalAppleEnabled: <p>apple 启用开关</p>
+        :type ExternalAppleEnabled: bool
+        :param _ExternalAppleSecret: <p>apple OAuth client secret(敏感)</p>
+        :type ExternalAppleSecret: str
+        :param _ExternalEmailEnabled: <p>启用邮箱登录</p>
+        :type ExternalEmailEnabled: bool
+        :param _ExternalEmailMagicLinkEnabled: <p>启用邮箱MagicLink</p>
+        :type ExternalEmailMagicLinkEnabled: bool
+        :param _ExternalPhoneEnabled: <p>启用手机号登录</p>
+        :type ExternalPhoneEnabled: bool
+        :param _MailerAllowUnverifiedEmailSignIns: <p>允许未验证邮箱登录</p>
+        :type MailerAllowUnverifiedEmailSignIns: bool
+        :param _MailerAUTOCONFIRM: <p>免邮箱验证</p>
+        :type MailerAUTOCONFIRM: bool
+        :param _MailerOtpExp: <p>邮件OTP过期(秒)</p>
+        :type MailerOtpExp: int
+        :param _MailerOtpLength: <p>邮件OTP长度</p>
+        :type MailerOtpLength: int
+        :param _MailerSecureEmailChangeEnabled: <p>安全邮箱变更</p>
+        :type MailerSecureEmailChangeEnabled: bool
+        :param _RateLimitAnonymousUsers: <p>匿名用户请求上限</p>
+        :type RateLimitAnonymousUsers: int
+        :param _RateLimitEmailSent: <p>每小时发信上限</p>
+        :type RateLimitEmailSent: int
+        :param _RateLimitOtp: <p>每小时OTP上限</p>
+        :type RateLimitOtp: int
+        :param _RateLimitSmsSent: <p>每小时发短信上限</p>
+        :type RateLimitSmsSent: int
+        :param _RateLimitTokenRefresh: <p>5分钟token refresh上限</p>
+        :type RateLimitTokenRefresh: int
+        :param _RateLimitVerify: <p>5分钟verify上限</p>
+        :type RateLimitVerify: int
+        :param _SmsAUTOCONFIRM: <p>是否免短信验证直接确认手机号</p>
+        :type SmsAUTOCONFIRM: bool
+        :param _SmsOtpExp: <p>短信OTP过期时间(秒)</p>
+        :type SmsOtpExp: int
+        :param _SmsOtpLength: <p>短信OTP长度</p>
+        :type SmsOtpLength: int
+        :param _SmsProvider: <p>短信服务商(twilio/messagebird/textlocal/vonage等)</p>
+        :type SmsProvider: str
+        :param _SmsTestOtp: <p>测试用固定OTP(手机号:验证码,多个逗号分隔)</p>
+        :type SmsTestOtp: str
+        :param _SmtpAdminEmail: <p>SMTP管理员邮箱</p>
+        :type SmtpAdminEmail: str
+        :param _SmtpHeaders: <p>自定义SMTP头(JSON)</p>
+        :type SmtpHeaders: str
+        :param _SmtpHost: <p>SMTP主机</p>
+        :type SmtpHost: str
+        :param _SmtpLoggingEnabled: <p>SMTP日志</p>
+        :type SmtpLoggingEnabled: bool
+        :param _SmtpMaxFrequency: <p>最短发信间隔(秒)</p>
+        :type SmtpMaxFrequency: int
+        :param _SmtpPass: <p>SMTP密码(敏感)</p>
+        :type SmtpPass: str
+        :param _SmtpPort: <p>SMTP端口</p>
+        :type SmtpPort: int
+        :param _SmtpSenderName: <p>发件人名称</p>
+        :type SmtpSenderName: str
+        :param _SmtpUser: <p>SMTP用户</p>
+        :type SmtpUser: str
+        :param _UriAllowList: <p>重定向白名单(CSV)</p>
+        :type UriAllowList: str
+        :param _SecurityUpdatePwdCurrentPwd: <p>更新时需要输入当前密码</p>
+        :type SecurityUpdatePwdCurrentPwd: bool
+        :param _ExternalAppleEmailOptional: <p>允许没有电子邮件地址的用户使用</p>
+        :type ExternalAppleEmailOptional: bool
+        :param _SmsTestOtpValidUntil: <p>测试OTP有效期截止时间</p>
+        :type SmsTestOtpValidUntil: str
+        :param _SmsBYOAuthType: <p>BYO短信授权方式(secret_key=自填密钥,默认;assume_role=CAM策略授权,仅腾讯云,发送时按envID取STS临时凭证,无需托管密钥)</p>
+        :type SmsBYOAuthType: str
+        :param _SmsBYOSecretId: <p>BYO短信 SecretId(阿里云为AccessKey ID;auth_type=secret_key时必填,明文存储可回显)</p>
+        :type SmsBYOSecretId: str
+        :param _SmsBYOSecretKey: <p>BYO短信 SecretKey(阿里云为AccessKey Secret;敏感,加密落库,回读掩码)</p>
+        :type SmsBYOSecretKey: str
+        :param _SmsBYOCredentialKeyId: <p>BYO短信凭据keyID(凭据管理服务托管密钥的引用,与自填密钥二选一)</p>
+        :type SmsBYOCredentialKeyId: str
+        :param _SmsBYOSdkAppId: <p>腾讯云短信 SDK AppId(仅腾讯云;阿里云无需填写)</p>
+        :type SmsBYOSdkAppId: str
+        :param _SmsBYOSignName: <p>短信签名(腾讯云/阿里云通用)</p>
+        :type SmsBYOSignName: str
+        :param _SmsBYOTemplateId: <p>短信模板ID(阿里云填模板CODE;模板变量固定为${code})</p>
+        :type SmsBYOTemplateId: str
+        :param _SmsBYOSenderId: <p>短信SenderId(可选,仅腾讯云国际/港澳台短信,国内必须为空)</p>
+        :type SmsBYOSenderId: str
+        :param _SmsBYOTemplateExtendParam: <p>当短信自定义模板含多个占位符时，平台只负责生成验证码值，其余占位符由调用方在此提供。  无需提供验证码对应的占位的值，验证码由云开发平台侧生成。 如果是命名占位的服务商的短信模板，这里的参数按照需要对应的占位的key和value，会按照对应的key和value在发送短信时，填充到模板中。 如果是序号占位的服务商的短信模板，这里的参数不需要key, 只需要填写对应的value, 会按照填写的顺序依次填充到模板中。</p><p>参数格式：必须是json类型的字符串</p>
+        :type SmsBYOTemplateExtendParam: str
+        :param _SmsBYOType: <p>短信验证码发送通道类型。</p><p>枚举值：</p><ul><li>template： 自定义短信模板配置，需要配置对应的短信服务商使用<br>腾讯云 · 凭据管理服务托管（keyID(云开发平台-扩展功能-授权管理界面获取， 如果不填会默认创建一个key) + ak/sk）<br>&quot;Config&quot;: {<br>  &quot;SmsBYOType&quot;: &quot;template&quot;,<br>  &quot;SmsProvider&quot;: &quot;tencent&quot;,<br>  &quot;SmsBYOAuthType&quot;: &quot;secret_key&quot;,<br>  &quot;SmsBYOSdkAppId&quot;: &quot;1400000000&quot;,<br>  &quot;SmsBYOSignName&quot;: &quot;签名&quot;,<br>  &quot;SmsBYOTemplateId&quot;: &quot;123456&quot;,<br>  &quot;SmsBYOCredentialKeyId&quot;: &quot;smsLoginKey_tencent_cn&quot;,<br>  &quot;SmsBYOSecretId&quot;: &quot;AKID-xxx&quot;,<br>  &quot;SmsBYOSecretKey&quot;: &quot;sk-xxx&quot;<br>}<br>腾讯云 · CAM 策略授权（仅限同一个uin账号下）<br>&quot;Config&quot;: {<br>  &quot;SmsBYOType&quot;: &quot;template&quot;,<br>  &quot;SmsProvider&quot;: &quot;tencent&quot;,<br>  &quot;SmsBYOAuthType&quot;: &quot;assume_role&quot;,<br>  &quot;SmsBYOSdkAppId&quot;: &quot;1400000000&quot;,<br>  &quot;SmsBYOSignName&quot;: &quot;签名&quot;,<br>  &quot;SmsBYOTemplateId&quot;: &quot;123456&quot;<br>}</li><li>function： 使用云函数作为短信发送通道，需配合 CloudFunction 参数使用</li></ul>
+        :type SmsBYOType: str
+        :param _SmsBYOFunctionName: <p>发送验证码的云函数名，当前仅支持 SendVerificationCode。</p><p>函数入参：</p><ul><li>Mobile：字符串（手机号，连续 E.164 格式，如 +8613800000000）</li><li>VerificationCode：字符串（验证码，如 123456）</li></ul><p>函数返回值：</p><ul><li>ErrorCode：int（0 表示成功，非 0 表示失败）</li><li>ErrorMessage：字符串（ErrorCode 非 0 时返回错误信息）</li></ul>
+        :type SmsBYOFunctionName: str
+        :param _ExternalGoogleEnabled: <p>Google 登录总开关。默认 false。关闭后 /authorize?provider=google 与 signInWithIdToken（google issuer）均不可用</p>
+        :type ExternalGoogleEnabled: bool
+        :param _ExternalGoogleClientId: <p>Google Cloud Console 创建的 OAuth Client ID（通常是 xxx.apps.googleusercontent.com）。</p>
+        :type ExternalGoogleClientId: str
+        :param _ExternalGoogleSecret: <p>Google Client Id对应的Client Secret（GOCSPX- 前缀）。</p>
+        :type ExternalGoogleSecret: str
+        :param _ExternalGoogleAdditionalClientIds: <p>Google附加的Client ID。<br>在主 Client ID 之外，追加该 provider 可接受的其他 Client ID，用于 id_token 的 aud 校验白名单。仅 grant_type=id_token 登录（原生 SDK 登录）；授权码流程只用主 Client ID。<br>使用场景：<br>Web / iOS / Android 在 Google Cloud Console 是三个独立 OAuth Client，client_id 各不相同。原生端用 Google SDK 登录拿到的 id_token，其 aud 是平台自己的 client_id，不是 Web 端的。不配则报 Unacceptable audience in id_token。</p>
+        :type ExternalGoogleAdditionalClientIds: str
+        :param _ExternalGoogleSkipNonceCheck: <p>Google跳过 OIDC id_token 的 nonce 校验。默认 false。仅当第三方端自身不回传 nonce 时才开，开启会削弱重放防护，生产不建议</p>
+        :type ExternalGoogleSkipNonceCheck: bool
+        """
+        self._CustomOauthEnabled = None
+        self._DisableSignup = None
+        self._ExternalAnonymousUsersEnabled = None
+        self._ExternalAppleAdditionalClientIds = None
+        self._ExternalAppleClientId = None
+        self._ExternalAppleEnabled = None
+        self._ExternalAppleSecret = None
+        self._ExternalEmailEnabled = None
+        self._ExternalEmailMagicLinkEnabled = None
+        self._ExternalPhoneEnabled = None
+        self._MailerAllowUnverifiedEmailSignIns = None
+        self._MailerAUTOCONFIRM = None
+        self._MailerOtpExp = None
+        self._MailerOtpLength = None
+        self._MailerSecureEmailChangeEnabled = None
+        self._RateLimitAnonymousUsers = None
+        self._RateLimitEmailSent = None
+        self._RateLimitOtp = None
+        self._RateLimitSmsSent = None
+        self._RateLimitTokenRefresh = None
+        self._RateLimitVerify = None
+        self._SmsAUTOCONFIRM = None
+        self._SmsOtpExp = None
+        self._SmsOtpLength = None
+        self._SmsProvider = None
+        self._SmsTestOtp = None
+        self._SmtpAdminEmail = None
+        self._SmtpHeaders = None
+        self._SmtpHost = None
+        self._SmtpLoggingEnabled = None
+        self._SmtpMaxFrequency = None
+        self._SmtpPass = None
+        self._SmtpPort = None
+        self._SmtpSenderName = None
+        self._SmtpUser = None
+        self._UriAllowList = None
+        self._SecurityUpdatePwdCurrentPwd = None
+        self._ExternalAppleEmailOptional = None
+        self._SmsTestOtpValidUntil = None
+        self._SmsBYOAuthType = None
+        self._SmsBYOSecretId = None
+        self._SmsBYOSecretKey = None
+        self._SmsBYOCredentialKeyId = None
+        self._SmsBYOSdkAppId = None
+        self._SmsBYOSignName = None
+        self._SmsBYOTemplateId = None
+        self._SmsBYOSenderId = None
+        self._SmsBYOTemplateExtendParam = None
+        self._SmsBYOType = None
+        self._SmsBYOFunctionName = None
+        self._ExternalGoogleEnabled = None
+        self._ExternalGoogleClientId = None
+        self._ExternalGoogleSecret = None
+        self._ExternalGoogleAdditionalClientIds = None
+        self._ExternalGoogleSkipNonceCheck = None
+
+    @property
+    def CustomOauthEnabled(self):
+        r"""<p>启用自定义OAuth Provider</p>
+        :rtype: bool
+        """
+        return self._CustomOauthEnabled
+
+    @CustomOauthEnabled.setter
+    def CustomOauthEnabled(self, CustomOauthEnabled):
+        self._CustomOauthEnabled = CustomOauthEnabled
+
+    @property
+    def DisableSignup(self):
+        r"""<p>关闭注册</p>
+        :rtype: bool
+        """
+        return self._DisableSignup
+
+    @DisableSignup.setter
+    def DisableSignup(self, DisableSignup):
+        self._DisableSignup = DisableSignup
+
+    @property
+    def ExternalAnonymousUsersEnabled(self):
+        r"""<p>允许匿名用户</p>
+        :rtype: bool
+        """
+        return self._ExternalAnonymousUsersEnabled
+
+    @ExternalAnonymousUsersEnabled.setter
+    def ExternalAnonymousUsersEnabled(self, ExternalAnonymousUsersEnabled):
+        self._ExternalAnonymousUsersEnabled = ExternalAnonymousUsersEnabled
+
+    @property
+    def ExternalAppleAdditionalClientIds(self):
+        r"""<p>Apple 附加client id。<br>在主 Client ID 之外，追加该 provider 可接受的其他 Client ID，用于 id_token 的 aud 校验白名单。仅 grant_type=id_token 登录（原生 SDK 登录）；授权码流程只用主 Client ID。<br>使用场景：<br>Apple 的 Web 登录用 Services ID，iOS/macOS 原生「Sign in with Apple」用 App Bundle ID，两者 ID 不同，都需被接受。</p>
+        :rtype: str
+        """
+        return self._ExternalAppleAdditionalClientIds
+
+    @ExternalAppleAdditionalClientIds.setter
+    def ExternalAppleAdditionalClientIds(self, ExternalAppleAdditionalClientIds):
+        self._ExternalAppleAdditionalClientIds = ExternalAppleAdditionalClientIds
+
+    @property
+    def ExternalAppleClientId(self):
+        r"""<p>apple OAuth client id</p>
+        :rtype: str
+        """
+        return self._ExternalAppleClientId
+
+    @ExternalAppleClientId.setter
+    def ExternalAppleClientId(self, ExternalAppleClientId):
+        self._ExternalAppleClientId = ExternalAppleClientId
+
+    @property
+    def ExternalAppleEnabled(self):
+        r"""<p>apple 启用开关</p>
+        :rtype: bool
+        """
+        return self._ExternalAppleEnabled
+
+    @ExternalAppleEnabled.setter
+    def ExternalAppleEnabled(self, ExternalAppleEnabled):
+        self._ExternalAppleEnabled = ExternalAppleEnabled
+
+    @property
+    def ExternalAppleSecret(self):
+        r"""<p>apple OAuth client secret(敏感)</p>
+        :rtype: str
+        """
+        return self._ExternalAppleSecret
+
+    @ExternalAppleSecret.setter
+    def ExternalAppleSecret(self, ExternalAppleSecret):
+        self._ExternalAppleSecret = ExternalAppleSecret
+
+    @property
+    def ExternalEmailEnabled(self):
+        r"""<p>启用邮箱登录</p>
+        :rtype: bool
+        """
+        return self._ExternalEmailEnabled
+
+    @ExternalEmailEnabled.setter
+    def ExternalEmailEnabled(self, ExternalEmailEnabled):
+        self._ExternalEmailEnabled = ExternalEmailEnabled
+
+    @property
+    def ExternalEmailMagicLinkEnabled(self):
+        r"""<p>启用邮箱MagicLink</p>
+        :rtype: bool
+        """
+        return self._ExternalEmailMagicLinkEnabled
+
+    @ExternalEmailMagicLinkEnabled.setter
+    def ExternalEmailMagicLinkEnabled(self, ExternalEmailMagicLinkEnabled):
+        self._ExternalEmailMagicLinkEnabled = ExternalEmailMagicLinkEnabled
+
+    @property
+    def ExternalPhoneEnabled(self):
+        r"""<p>启用手机号登录</p>
+        :rtype: bool
+        """
+        return self._ExternalPhoneEnabled
+
+    @ExternalPhoneEnabled.setter
+    def ExternalPhoneEnabled(self, ExternalPhoneEnabled):
+        self._ExternalPhoneEnabled = ExternalPhoneEnabled
+
+    @property
+    def MailerAllowUnverifiedEmailSignIns(self):
+        r"""<p>允许未验证邮箱登录</p>
+        :rtype: bool
+        """
+        return self._MailerAllowUnverifiedEmailSignIns
+
+    @MailerAllowUnverifiedEmailSignIns.setter
+    def MailerAllowUnverifiedEmailSignIns(self, MailerAllowUnverifiedEmailSignIns):
+        self._MailerAllowUnverifiedEmailSignIns = MailerAllowUnverifiedEmailSignIns
+
+    @property
+    def MailerAUTOCONFIRM(self):
+        r"""<p>免邮箱验证</p>
+        :rtype: bool
+        """
+        return self._MailerAUTOCONFIRM
+
+    @MailerAUTOCONFIRM.setter
+    def MailerAUTOCONFIRM(self, MailerAUTOCONFIRM):
+        self._MailerAUTOCONFIRM = MailerAUTOCONFIRM
+
+    @property
+    def MailerOtpExp(self):
+        r"""<p>邮件OTP过期(秒)</p>
+        :rtype: int
+        """
+        return self._MailerOtpExp
+
+    @MailerOtpExp.setter
+    def MailerOtpExp(self, MailerOtpExp):
+        self._MailerOtpExp = MailerOtpExp
+
+    @property
+    def MailerOtpLength(self):
+        r"""<p>邮件OTP长度</p>
+        :rtype: int
+        """
+        return self._MailerOtpLength
+
+    @MailerOtpLength.setter
+    def MailerOtpLength(self, MailerOtpLength):
+        self._MailerOtpLength = MailerOtpLength
+
+    @property
+    def MailerSecureEmailChangeEnabled(self):
+        r"""<p>安全邮箱变更</p>
+        :rtype: bool
+        """
+        return self._MailerSecureEmailChangeEnabled
+
+    @MailerSecureEmailChangeEnabled.setter
+    def MailerSecureEmailChangeEnabled(self, MailerSecureEmailChangeEnabled):
+        self._MailerSecureEmailChangeEnabled = MailerSecureEmailChangeEnabled
+
+    @property
+    def RateLimitAnonymousUsers(self):
+        r"""<p>匿名用户请求上限</p>
+        :rtype: int
+        """
+        return self._RateLimitAnonymousUsers
+
+    @RateLimitAnonymousUsers.setter
+    def RateLimitAnonymousUsers(self, RateLimitAnonymousUsers):
+        self._RateLimitAnonymousUsers = RateLimitAnonymousUsers
+
+    @property
+    def RateLimitEmailSent(self):
+        r"""<p>每小时发信上限</p>
+        :rtype: int
+        """
+        return self._RateLimitEmailSent
+
+    @RateLimitEmailSent.setter
+    def RateLimitEmailSent(self, RateLimitEmailSent):
+        self._RateLimitEmailSent = RateLimitEmailSent
+
+    @property
+    def RateLimitOtp(self):
+        r"""<p>每小时OTP上限</p>
+        :rtype: int
+        """
+        return self._RateLimitOtp
+
+    @RateLimitOtp.setter
+    def RateLimitOtp(self, RateLimitOtp):
+        self._RateLimitOtp = RateLimitOtp
+
+    @property
+    def RateLimitSmsSent(self):
+        r"""<p>每小时发短信上限</p>
+        :rtype: int
+        """
+        return self._RateLimitSmsSent
+
+    @RateLimitSmsSent.setter
+    def RateLimitSmsSent(self, RateLimitSmsSent):
+        self._RateLimitSmsSent = RateLimitSmsSent
+
+    @property
+    def RateLimitTokenRefresh(self):
+        r"""<p>5分钟token refresh上限</p>
+        :rtype: int
+        """
+        return self._RateLimitTokenRefresh
+
+    @RateLimitTokenRefresh.setter
+    def RateLimitTokenRefresh(self, RateLimitTokenRefresh):
+        self._RateLimitTokenRefresh = RateLimitTokenRefresh
+
+    @property
+    def RateLimitVerify(self):
+        r"""<p>5分钟verify上限</p>
+        :rtype: int
+        """
+        return self._RateLimitVerify
+
+    @RateLimitVerify.setter
+    def RateLimitVerify(self, RateLimitVerify):
+        self._RateLimitVerify = RateLimitVerify
+
+    @property
+    def SmsAUTOCONFIRM(self):
+        r"""<p>是否免短信验证直接确认手机号</p>
+        :rtype: bool
+        """
+        return self._SmsAUTOCONFIRM
+
+    @SmsAUTOCONFIRM.setter
+    def SmsAUTOCONFIRM(self, SmsAUTOCONFIRM):
+        self._SmsAUTOCONFIRM = SmsAUTOCONFIRM
+
+    @property
+    def SmsOtpExp(self):
+        r"""<p>短信OTP过期时间(秒)</p>
+        :rtype: int
+        """
+        return self._SmsOtpExp
+
+    @SmsOtpExp.setter
+    def SmsOtpExp(self, SmsOtpExp):
+        self._SmsOtpExp = SmsOtpExp
+
+    @property
+    def SmsOtpLength(self):
+        r"""<p>短信OTP长度</p>
+        :rtype: int
+        """
+        return self._SmsOtpLength
+
+    @SmsOtpLength.setter
+    def SmsOtpLength(self, SmsOtpLength):
+        self._SmsOtpLength = SmsOtpLength
+
+    @property
+    def SmsProvider(self):
+        r"""<p>短信服务商(twilio/messagebird/textlocal/vonage等)</p>
+        :rtype: str
+        """
+        return self._SmsProvider
+
+    @SmsProvider.setter
+    def SmsProvider(self, SmsProvider):
+        self._SmsProvider = SmsProvider
+
+    @property
+    def SmsTestOtp(self):
+        r"""<p>测试用固定OTP(手机号:验证码,多个逗号分隔)</p>
+        :rtype: str
+        """
+        return self._SmsTestOtp
+
+    @SmsTestOtp.setter
+    def SmsTestOtp(self, SmsTestOtp):
+        self._SmsTestOtp = SmsTestOtp
+
+    @property
+    def SmtpAdminEmail(self):
+        r"""<p>SMTP管理员邮箱</p>
+        :rtype: str
+        """
+        return self._SmtpAdminEmail
+
+    @SmtpAdminEmail.setter
+    def SmtpAdminEmail(self, SmtpAdminEmail):
+        self._SmtpAdminEmail = SmtpAdminEmail
+
+    @property
+    def SmtpHeaders(self):
+        r"""<p>自定义SMTP头(JSON)</p>
+        :rtype: str
+        """
+        return self._SmtpHeaders
+
+    @SmtpHeaders.setter
+    def SmtpHeaders(self, SmtpHeaders):
+        self._SmtpHeaders = SmtpHeaders
+
+    @property
+    def SmtpHost(self):
+        r"""<p>SMTP主机</p>
+        :rtype: str
+        """
+        return self._SmtpHost
+
+    @SmtpHost.setter
+    def SmtpHost(self, SmtpHost):
+        self._SmtpHost = SmtpHost
+
+    @property
+    def SmtpLoggingEnabled(self):
+        r"""<p>SMTP日志</p>
+        :rtype: bool
+        """
+        return self._SmtpLoggingEnabled
+
+    @SmtpLoggingEnabled.setter
+    def SmtpLoggingEnabled(self, SmtpLoggingEnabled):
+        self._SmtpLoggingEnabled = SmtpLoggingEnabled
+
+    @property
+    def SmtpMaxFrequency(self):
+        r"""<p>最短发信间隔(秒)</p>
+        :rtype: int
+        """
+        return self._SmtpMaxFrequency
+
+    @SmtpMaxFrequency.setter
+    def SmtpMaxFrequency(self, SmtpMaxFrequency):
+        self._SmtpMaxFrequency = SmtpMaxFrequency
+
+    @property
+    def SmtpPass(self):
+        r"""<p>SMTP密码(敏感)</p>
+        :rtype: str
+        """
+        return self._SmtpPass
+
+    @SmtpPass.setter
+    def SmtpPass(self, SmtpPass):
+        self._SmtpPass = SmtpPass
+
+    @property
+    def SmtpPort(self):
+        r"""<p>SMTP端口</p>
+        :rtype: int
+        """
+        return self._SmtpPort
+
+    @SmtpPort.setter
+    def SmtpPort(self, SmtpPort):
+        self._SmtpPort = SmtpPort
+
+    @property
+    def SmtpSenderName(self):
+        r"""<p>发件人名称</p>
+        :rtype: str
+        """
+        return self._SmtpSenderName
+
+    @SmtpSenderName.setter
+    def SmtpSenderName(self, SmtpSenderName):
+        self._SmtpSenderName = SmtpSenderName
+
+    @property
+    def SmtpUser(self):
+        r"""<p>SMTP用户</p>
+        :rtype: str
+        """
+        return self._SmtpUser
+
+    @SmtpUser.setter
+    def SmtpUser(self, SmtpUser):
+        self._SmtpUser = SmtpUser
+
+    @property
+    def UriAllowList(self):
+        r"""<p>重定向白名单(CSV)</p>
+        :rtype: str
+        """
+        return self._UriAllowList
+
+    @UriAllowList.setter
+    def UriAllowList(self, UriAllowList):
+        self._UriAllowList = UriAllowList
+
+    @property
+    def SecurityUpdatePwdCurrentPwd(self):
+        r"""<p>更新时需要输入当前密码</p>
+        :rtype: bool
+        """
+        return self._SecurityUpdatePwdCurrentPwd
+
+    @SecurityUpdatePwdCurrentPwd.setter
+    def SecurityUpdatePwdCurrentPwd(self, SecurityUpdatePwdCurrentPwd):
+        self._SecurityUpdatePwdCurrentPwd = SecurityUpdatePwdCurrentPwd
+
+    @property
+    def ExternalAppleEmailOptional(self):
+        r"""<p>允许没有电子邮件地址的用户使用</p>
+        :rtype: bool
+        """
+        return self._ExternalAppleEmailOptional
+
+    @ExternalAppleEmailOptional.setter
+    def ExternalAppleEmailOptional(self, ExternalAppleEmailOptional):
+        self._ExternalAppleEmailOptional = ExternalAppleEmailOptional
+
+    @property
+    def SmsTestOtpValidUntil(self):
+        r"""<p>测试OTP有效期截止时间</p>
+        :rtype: str
+        """
+        return self._SmsTestOtpValidUntil
+
+    @SmsTestOtpValidUntil.setter
+    def SmsTestOtpValidUntil(self, SmsTestOtpValidUntil):
+        self._SmsTestOtpValidUntil = SmsTestOtpValidUntil
+
+    @property
+    def SmsBYOAuthType(self):
+        r"""<p>BYO短信授权方式(secret_key=自填密钥,默认;assume_role=CAM策略授权,仅腾讯云,发送时按envID取STS临时凭证,无需托管密钥)</p>
+        :rtype: str
+        """
+        return self._SmsBYOAuthType
+
+    @SmsBYOAuthType.setter
+    def SmsBYOAuthType(self, SmsBYOAuthType):
+        self._SmsBYOAuthType = SmsBYOAuthType
+
+    @property
+    def SmsBYOSecretId(self):
+        r"""<p>BYO短信 SecretId(阿里云为AccessKey ID;auth_type=secret_key时必填,明文存储可回显)</p>
+        :rtype: str
+        """
+        return self._SmsBYOSecretId
+
+    @SmsBYOSecretId.setter
+    def SmsBYOSecretId(self, SmsBYOSecretId):
+        self._SmsBYOSecretId = SmsBYOSecretId
+
+    @property
+    def SmsBYOSecretKey(self):
+        r"""<p>BYO短信 SecretKey(阿里云为AccessKey Secret;敏感,加密落库,回读掩码)</p>
+        :rtype: str
+        """
+        return self._SmsBYOSecretKey
+
+    @SmsBYOSecretKey.setter
+    def SmsBYOSecretKey(self, SmsBYOSecretKey):
+        self._SmsBYOSecretKey = SmsBYOSecretKey
+
+    @property
+    def SmsBYOCredentialKeyId(self):
+        r"""<p>BYO短信凭据keyID(凭据管理服务托管密钥的引用,与自填密钥二选一)</p>
+        :rtype: str
+        """
+        return self._SmsBYOCredentialKeyId
+
+    @SmsBYOCredentialKeyId.setter
+    def SmsBYOCredentialKeyId(self, SmsBYOCredentialKeyId):
+        self._SmsBYOCredentialKeyId = SmsBYOCredentialKeyId
+
+    @property
+    def SmsBYOSdkAppId(self):
+        r"""<p>腾讯云短信 SDK AppId(仅腾讯云;阿里云无需填写)</p>
+        :rtype: str
+        """
+        return self._SmsBYOSdkAppId
+
+    @SmsBYOSdkAppId.setter
+    def SmsBYOSdkAppId(self, SmsBYOSdkAppId):
+        self._SmsBYOSdkAppId = SmsBYOSdkAppId
+
+    @property
+    def SmsBYOSignName(self):
+        r"""<p>短信签名(腾讯云/阿里云通用)</p>
+        :rtype: str
+        """
+        return self._SmsBYOSignName
+
+    @SmsBYOSignName.setter
+    def SmsBYOSignName(self, SmsBYOSignName):
+        self._SmsBYOSignName = SmsBYOSignName
+
+    @property
+    def SmsBYOTemplateId(self):
+        r"""<p>短信模板ID(阿里云填模板CODE;模板变量固定为${code})</p>
+        :rtype: str
+        """
+        return self._SmsBYOTemplateId
+
+    @SmsBYOTemplateId.setter
+    def SmsBYOTemplateId(self, SmsBYOTemplateId):
+        self._SmsBYOTemplateId = SmsBYOTemplateId
+
+    @property
+    def SmsBYOSenderId(self):
+        r"""<p>短信SenderId(可选,仅腾讯云国际/港澳台短信,国内必须为空)</p>
+        :rtype: str
+        """
+        return self._SmsBYOSenderId
+
+    @SmsBYOSenderId.setter
+    def SmsBYOSenderId(self, SmsBYOSenderId):
+        self._SmsBYOSenderId = SmsBYOSenderId
+
+    @property
+    def SmsBYOTemplateExtendParam(self):
+        r"""<p>当短信自定义模板含多个占位符时，平台只负责生成验证码值，其余占位符由调用方在此提供。  无需提供验证码对应的占位的值，验证码由云开发平台侧生成。 如果是命名占位的服务商的短信模板，这里的参数按照需要对应的占位的key和value，会按照对应的key和value在发送短信时，填充到模板中。 如果是序号占位的服务商的短信模板，这里的参数不需要key, 只需要填写对应的value, 会按照填写的顺序依次填充到模板中。</p><p>参数格式：必须是json类型的字符串</p>
+        :rtype: str
+        """
+        return self._SmsBYOTemplateExtendParam
+
+    @SmsBYOTemplateExtendParam.setter
+    def SmsBYOTemplateExtendParam(self, SmsBYOTemplateExtendParam):
+        self._SmsBYOTemplateExtendParam = SmsBYOTemplateExtendParam
+
+    @property
+    def SmsBYOType(self):
+        r"""<p>短信验证码发送通道类型。</p><p>枚举值：</p><ul><li>template： 自定义短信模板配置，需要配置对应的短信服务商使用<br>腾讯云 · 凭据管理服务托管（keyID(云开发平台-扩展功能-授权管理界面获取， 如果不填会默认创建一个key) + ak/sk）<br>&quot;Config&quot;: {<br>  &quot;SmsBYOType&quot;: &quot;template&quot;,<br>  &quot;SmsProvider&quot;: &quot;tencent&quot;,<br>  &quot;SmsBYOAuthType&quot;: &quot;secret_key&quot;,<br>  &quot;SmsBYOSdkAppId&quot;: &quot;1400000000&quot;,<br>  &quot;SmsBYOSignName&quot;: &quot;签名&quot;,<br>  &quot;SmsBYOTemplateId&quot;: &quot;123456&quot;,<br>  &quot;SmsBYOCredentialKeyId&quot;: &quot;smsLoginKey_tencent_cn&quot;,<br>  &quot;SmsBYOSecretId&quot;: &quot;AKID-xxx&quot;,<br>  &quot;SmsBYOSecretKey&quot;: &quot;sk-xxx&quot;<br>}<br>腾讯云 · CAM 策略授权（仅限同一个uin账号下）<br>&quot;Config&quot;: {<br>  &quot;SmsBYOType&quot;: &quot;template&quot;,<br>  &quot;SmsProvider&quot;: &quot;tencent&quot;,<br>  &quot;SmsBYOAuthType&quot;: &quot;assume_role&quot;,<br>  &quot;SmsBYOSdkAppId&quot;: &quot;1400000000&quot;,<br>  &quot;SmsBYOSignName&quot;: &quot;签名&quot;,<br>  &quot;SmsBYOTemplateId&quot;: &quot;123456&quot;<br>}</li><li>function： 使用云函数作为短信发送通道，需配合 CloudFunction 参数使用</li></ul>
+        :rtype: str
+        """
+        return self._SmsBYOType
+
+    @SmsBYOType.setter
+    def SmsBYOType(self, SmsBYOType):
+        self._SmsBYOType = SmsBYOType
+
+    @property
+    def SmsBYOFunctionName(self):
+        r"""<p>发送验证码的云函数名，当前仅支持 SendVerificationCode。</p><p>函数入参：</p><ul><li>Mobile：字符串（手机号，连续 E.164 格式，如 +8613800000000）</li><li>VerificationCode：字符串（验证码，如 123456）</li></ul><p>函数返回值：</p><ul><li>ErrorCode：int（0 表示成功，非 0 表示失败）</li><li>ErrorMessage：字符串（ErrorCode 非 0 时返回错误信息）</li></ul>
+        :rtype: str
+        """
+        return self._SmsBYOFunctionName
+
+    @SmsBYOFunctionName.setter
+    def SmsBYOFunctionName(self, SmsBYOFunctionName):
+        self._SmsBYOFunctionName = SmsBYOFunctionName
+
+    @property
+    def ExternalGoogleEnabled(self):
+        r"""<p>Google 登录总开关。默认 false。关闭后 /authorize?provider=google 与 signInWithIdToken（google issuer）均不可用</p>
+        :rtype: bool
+        """
+        return self._ExternalGoogleEnabled
+
+    @ExternalGoogleEnabled.setter
+    def ExternalGoogleEnabled(self, ExternalGoogleEnabled):
+        self._ExternalGoogleEnabled = ExternalGoogleEnabled
+
+    @property
+    def ExternalGoogleClientId(self):
+        r"""<p>Google Cloud Console 创建的 OAuth Client ID（通常是 xxx.apps.googleusercontent.com）。</p>
+        :rtype: str
+        """
+        return self._ExternalGoogleClientId
+
+    @ExternalGoogleClientId.setter
+    def ExternalGoogleClientId(self, ExternalGoogleClientId):
+        self._ExternalGoogleClientId = ExternalGoogleClientId
+
+    @property
+    def ExternalGoogleSecret(self):
+        r"""<p>Google Client Id对应的Client Secret（GOCSPX- 前缀）。</p>
+        :rtype: str
+        """
+        return self._ExternalGoogleSecret
+
+    @ExternalGoogleSecret.setter
+    def ExternalGoogleSecret(self, ExternalGoogleSecret):
+        self._ExternalGoogleSecret = ExternalGoogleSecret
+
+    @property
+    def ExternalGoogleAdditionalClientIds(self):
+        r"""<p>Google附加的Client ID。<br>在主 Client ID 之外，追加该 provider 可接受的其他 Client ID，用于 id_token 的 aud 校验白名单。仅 grant_type=id_token 登录（原生 SDK 登录）；授权码流程只用主 Client ID。<br>使用场景：<br>Web / iOS / Android 在 Google Cloud Console 是三个独立 OAuth Client，client_id 各不相同。原生端用 Google SDK 登录拿到的 id_token，其 aud 是平台自己的 client_id，不是 Web 端的。不配则报 Unacceptable audience in id_token。</p>
+        :rtype: str
+        """
+        return self._ExternalGoogleAdditionalClientIds
+
+    @ExternalGoogleAdditionalClientIds.setter
+    def ExternalGoogleAdditionalClientIds(self, ExternalGoogleAdditionalClientIds):
+        self._ExternalGoogleAdditionalClientIds = ExternalGoogleAdditionalClientIds
+
+    @property
+    def ExternalGoogleSkipNonceCheck(self):
+        r"""<p>Google跳过 OIDC id_token 的 nonce 校验。默认 false。仅当第三方端自身不回传 nonce 时才开，开启会削弱重放防护，生产不建议</p>
+        :rtype: bool
+        """
+        return self._ExternalGoogleSkipNonceCheck
+
+    @ExternalGoogleSkipNonceCheck.setter
+    def ExternalGoogleSkipNonceCheck(self, ExternalGoogleSkipNonceCheck):
+        self._ExternalGoogleSkipNonceCheck = ExternalGoogleSkipNonceCheck
+
+
+    def _deserialize(self, params):
+        self._CustomOauthEnabled = params.get("CustomOauthEnabled")
+        self._DisableSignup = params.get("DisableSignup")
+        self._ExternalAnonymousUsersEnabled = params.get("ExternalAnonymousUsersEnabled")
+        self._ExternalAppleAdditionalClientIds = params.get("ExternalAppleAdditionalClientIds")
+        self._ExternalAppleClientId = params.get("ExternalAppleClientId")
+        self._ExternalAppleEnabled = params.get("ExternalAppleEnabled")
+        self._ExternalAppleSecret = params.get("ExternalAppleSecret")
+        self._ExternalEmailEnabled = params.get("ExternalEmailEnabled")
+        self._ExternalEmailMagicLinkEnabled = params.get("ExternalEmailMagicLinkEnabled")
+        self._ExternalPhoneEnabled = params.get("ExternalPhoneEnabled")
+        self._MailerAllowUnverifiedEmailSignIns = params.get("MailerAllowUnverifiedEmailSignIns")
+        self._MailerAUTOCONFIRM = params.get("MailerAUTOCONFIRM")
+        self._MailerOtpExp = params.get("MailerOtpExp")
+        self._MailerOtpLength = params.get("MailerOtpLength")
+        self._MailerSecureEmailChangeEnabled = params.get("MailerSecureEmailChangeEnabled")
+        self._RateLimitAnonymousUsers = params.get("RateLimitAnonymousUsers")
+        self._RateLimitEmailSent = params.get("RateLimitEmailSent")
+        self._RateLimitOtp = params.get("RateLimitOtp")
+        self._RateLimitSmsSent = params.get("RateLimitSmsSent")
+        self._RateLimitTokenRefresh = params.get("RateLimitTokenRefresh")
+        self._RateLimitVerify = params.get("RateLimitVerify")
+        self._SmsAUTOCONFIRM = params.get("SmsAUTOCONFIRM")
+        self._SmsOtpExp = params.get("SmsOtpExp")
+        self._SmsOtpLength = params.get("SmsOtpLength")
+        self._SmsProvider = params.get("SmsProvider")
+        self._SmsTestOtp = params.get("SmsTestOtp")
+        self._SmtpAdminEmail = params.get("SmtpAdminEmail")
+        self._SmtpHeaders = params.get("SmtpHeaders")
+        self._SmtpHost = params.get("SmtpHost")
+        self._SmtpLoggingEnabled = params.get("SmtpLoggingEnabled")
+        self._SmtpMaxFrequency = params.get("SmtpMaxFrequency")
+        self._SmtpPass = params.get("SmtpPass")
+        self._SmtpPort = params.get("SmtpPort")
+        self._SmtpSenderName = params.get("SmtpSenderName")
+        self._SmtpUser = params.get("SmtpUser")
+        self._UriAllowList = params.get("UriAllowList")
+        self._SecurityUpdatePwdCurrentPwd = params.get("SecurityUpdatePwdCurrentPwd")
+        self._ExternalAppleEmailOptional = params.get("ExternalAppleEmailOptional")
+        self._SmsTestOtpValidUntil = params.get("SmsTestOtpValidUntil")
+        self._SmsBYOAuthType = params.get("SmsBYOAuthType")
+        self._SmsBYOSecretId = params.get("SmsBYOSecretId")
+        self._SmsBYOSecretKey = params.get("SmsBYOSecretKey")
+        self._SmsBYOCredentialKeyId = params.get("SmsBYOCredentialKeyId")
+        self._SmsBYOSdkAppId = params.get("SmsBYOSdkAppId")
+        self._SmsBYOSignName = params.get("SmsBYOSignName")
+        self._SmsBYOTemplateId = params.get("SmsBYOTemplateId")
+        self._SmsBYOSenderId = params.get("SmsBYOSenderId")
+        self._SmsBYOTemplateExtendParam = params.get("SmsBYOTemplateExtendParam")
+        self._SmsBYOType = params.get("SmsBYOType")
+        self._SmsBYOFunctionName = params.get("SmsBYOFunctionName")
+        self._ExternalGoogleEnabled = params.get("ExternalGoogleEnabled")
+        self._ExternalGoogleClientId = params.get("ExternalGoogleClientId")
+        self._ExternalGoogleSecret = params.get("ExternalGoogleSecret")
+        self._ExternalGoogleAdditionalClientIds = params.get("ExternalGoogleAdditionalClientIds")
+        self._ExternalGoogleSkipNonceCheck = params.get("ExternalGoogleSkipNonceCheck")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class AuthDomain(AbstractModel):
     r"""合法域名
 
@@ -1350,6 +2196,383 @@ class AuthDomain(AbstractModel):
         self._Status = params.get("Status")
         self._CreateTime = params.get("CreateTime")
         self._UpdateTime = params.get("UpdateTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AuthIdentity(AbstractModel):
+    r"""第三方Identity
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _IdentityId: <p>identity 记录自身的唯一 Id</p>
+        :type IdentityId: str
+        :param _Id: <p>Identity ID</p>
+        :type Id: str
+        :param _UserId: <p>用户UUID</p>
+        :type UserId: str
+        :param _Provider: <p>提供商</p>
+        :type Provider: str
+        :param _IdentityData: <p>Identity数据。因云API不支持对象类型，返回为 JSON 字符串</p>
+        :type IdentityData: str
+        :param _Email: <p>邮箱</p>
+        :type Email: str
+        :param _LastSignInAt: <p>最近登录时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :type LastSignInAt: str
+        :param _CreatedAt: <p>创建时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :type CreatedAt: str
+        :param _UpdatedAt: <p>更新时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :type UpdatedAt: str
+        """
+        self._IdentityId = None
+        self._Id = None
+        self._UserId = None
+        self._Provider = None
+        self._IdentityData = None
+        self._Email = None
+        self._LastSignInAt = None
+        self._CreatedAt = None
+        self._UpdatedAt = None
+
+    @property
+    def IdentityId(self):
+        r"""<p>identity 记录自身的唯一 Id</p>
+        :rtype: str
+        """
+        return self._IdentityId
+
+    @IdentityId.setter
+    def IdentityId(self, IdentityId):
+        self._IdentityId = IdentityId
+
+    @property
+    def Id(self):
+        r"""<p>Identity ID</p>
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def UserId(self):
+        r"""<p>用户UUID</p>
+        :rtype: str
+        """
+        return self._UserId
+
+    @UserId.setter
+    def UserId(self, UserId):
+        self._UserId = UserId
+
+    @property
+    def Provider(self):
+        r"""<p>提供商</p>
+        :rtype: str
+        """
+        return self._Provider
+
+    @Provider.setter
+    def Provider(self, Provider):
+        self._Provider = Provider
+
+    @property
+    def IdentityData(self):
+        r"""<p>Identity数据。因云API不支持对象类型，返回为 JSON 字符串</p>
+        :rtype: str
+        """
+        return self._IdentityData
+
+    @IdentityData.setter
+    def IdentityData(self, IdentityData):
+        self._IdentityData = IdentityData
+
+    @property
+    def Email(self):
+        r"""<p>邮箱</p>
+        :rtype: str
+        """
+        return self._Email
+
+    @Email.setter
+    def Email(self, Email):
+        self._Email = Email
+
+    @property
+    def LastSignInAt(self):
+        r"""<p>最近登录时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :rtype: str
+        """
+        return self._LastSignInAt
+
+    @LastSignInAt.setter
+    def LastSignInAt(self, LastSignInAt):
+        self._LastSignInAt = LastSignInAt
+
+    @property
+    def CreatedAt(self):
+        r"""<p>创建时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :rtype: str
+        """
+        return self._CreatedAt
+
+    @CreatedAt.setter
+    def CreatedAt(self, CreatedAt):
+        self._CreatedAt = CreatedAt
+
+    @property
+    def UpdatedAt(self):
+        r"""<p>更新时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :rtype: str
+        """
+        return self._UpdatedAt
+
+    @UpdatedAt.setter
+    def UpdatedAt(self, UpdatedAt):
+        self._UpdatedAt = UpdatedAt
+
+
+    def _deserialize(self, params):
+        self._IdentityId = params.get("IdentityId")
+        self._Id = params.get("Id")
+        self._UserId = params.get("UserId")
+        self._Provider = params.get("Provider")
+        self._IdentityData = params.get("IdentityData")
+        self._Email = params.get("Email")
+        self._LastSignInAt = params.get("LastSignInAt")
+        self._CreatedAt = params.get("CreatedAt")
+        self._UpdatedAt = params.get("UpdatedAt")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AuthUser(AbstractModel):
+    r"""认证用户对象
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>用户UUID</p>
+        :type Id: str
+        :param _AUD: <p>AUD</p>
+        :type AUD: str
+        :param _Role: <p>角色，默认authenticated</p>
+        :type Role: str
+        :param _Email: <p>邮箱</p>
+        :type Email: str
+        :param _EmailConfirmedAt: <p>邮箱确认时间(RFC3339)(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :type EmailConfirmedAt: str
+        :param _Phone: <p>手机号</p>
+        :type Phone: str
+        :param _PhoneConfirmedAt: <p>手机确认时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :type PhoneConfirmedAt: str
+        :param _ConfirmedAt: <p>用户首次确认时间</p>
+        :type ConfirmedAt: str
+        :param _AppMetadata: <p>管理员维度metadata(用户不可改)。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;role&quot;:&quot;admin&quot;}</p>
+        :type AppMetadata: str
+        :param _UserMetadata: <p>用户自定义资料。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;username&quot;:&quot;alice&quot;}</p>
+        :type UserMetadata: str
+        :param _CreatedAt: <p>创建时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :type CreatedAt: str
+        :param _UpdatedAt: <p>更新时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :type UpdatedAt: str
+        :param _Identities: <p>用户的身份（登录方式）列表，一个用户可绑定多个 identity。</p>
+        :type Identities: list of AuthIdentity
+        """
+        self._Id = None
+        self._AUD = None
+        self._Role = None
+        self._Email = None
+        self._EmailConfirmedAt = None
+        self._Phone = None
+        self._PhoneConfirmedAt = None
+        self._ConfirmedAt = None
+        self._AppMetadata = None
+        self._UserMetadata = None
+        self._CreatedAt = None
+        self._UpdatedAt = None
+        self._Identities = None
+
+    @property
+    def Id(self):
+        r"""<p>用户UUID</p>
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def AUD(self):
+        r"""<p>AUD</p>
+        :rtype: str
+        """
+        return self._AUD
+
+    @AUD.setter
+    def AUD(self, AUD):
+        self._AUD = AUD
+
+    @property
+    def Role(self):
+        r"""<p>角色，默认authenticated</p>
+        :rtype: str
+        """
+        return self._Role
+
+    @Role.setter
+    def Role(self, Role):
+        self._Role = Role
+
+    @property
+    def Email(self):
+        r"""<p>邮箱</p>
+        :rtype: str
+        """
+        return self._Email
+
+    @Email.setter
+    def Email(self, Email):
+        self._Email = Email
+
+    @property
+    def EmailConfirmedAt(self):
+        r"""<p>邮箱确认时间(RFC3339)(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :rtype: str
+        """
+        return self._EmailConfirmedAt
+
+    @EmailConfirmedAt.setter
+    def EmailConfirmedAt(self, EmailConfirmedAt):
+        self._EmailConfirmedAt = EmailConfirmedAt
+
+    @property
+    def Phone(self):
+        r"""<p>手机号</p>
+        :rtype: str
+        """
+        return self._Phone
+
+    @Phone.setter
+    def Phone(self, Phone):
+        self._Phone = Phone
+
+    @property
+    def PhoneConfirmedAt(self):
+        r"""<p>手机确认时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :rtype: str
+        """
+        return self._PhoneConfirmedAt
+
+    @PhoneConfirmedAt.setter
+    def PhoneConfirmedAt(self, PhoneConfirmedAt):
+        self._PhoneConfirmedAt = PhoneConfirmedAt
+
+    @property
+    def ConfirmedAt(self):
+        r"""<p>用户首次确认时间</p>
+        :rtype: str
+        """
+        return self._ConfirmedAt
+
+    @ConfirmedAt.setter
+    def ConfirmedAt(self, ConfirmedAt):
+        self._ConfirmedAt = ConfirmedAt
+
+    @property
+    def AppMetadata(self):
+        r"""<p>管理员维度metadata(用户不可改)。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;role&quot;:&quot;admin&quot;}</p>
+        :rtype: str
+        """
+        return self._AppMetadata
+
+    @AppMetadata.setter
+    def AppMetadata(self, AppMetadata):
+        self._AppMetadata = AppMetadata
+
+    @property
+    def UserMetadata(self):
+        r"""<p>用户自定义资料。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;username&quot;:&quot;alice&quot;}</p>
+        :rtype: str
+        """
+        return self._UserMetadata
+
+    @UserMetadata.setter
+    def UserMetadata(self, UserMetadata):
+        self._UserMetadata = UserMetadata
+
+    @property
+    def CreatedAt(self):
+        r"""<p>创建时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :rtype: str
+        """
+        return self._CreatedAt
+
+    @CreatedAt.setter
+    def CreatedAt(self, CreatedAt):
+        self._CreatedAt = CreatedAt
+
+    @property
+    def UpdatedAt(self):
+        r"""<p>更新时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :rtype: str
+        """
+        return self._UpdatedAt
+
+    @UpdatedAt.setter
+    def UpdatedAt(self, UpdatedAt):
+        self._UpdatedAt = UpdatedAt
+
+    @property
+    def Identities(self):
+        r"""<p>用户的身份（登录方式）列表，一个用户可绑定多个 identity。</p>
+        :rtype: list of AuthIdentity
+        """
+        return self._Identities
+
+    @Identities.setter
+    def Identities(self, Identities):
+        self._Identities = Identities
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._AUD = params.get("AUD")
+        self._Role = params.get("Role")
+        self._Email = params.get("Email")
+        self._EmailConfirmedAt = params.get("EmailConfirmedAt")
+        self._Phone = params.get("Phone")
+        self._PhoneConfirmedAt = params.get("PhoneConfirmedAt")
+        self._ConfirmedAt = params.get("ConfirmedAt")
+        self._AppMetadata = params.get("AppMetadata")
+        self._UserMetadata = params.get("UserMetadata")
+        self._CreatedAt = params.get("CreatedAt")
+        self._UpdatedAt = params.get("UpdatedAt")
+        if params.get("Identities") is not None:
+            self._Identities = []
+            for item in params.get("Identities"):
+                obj = AuthIdentity()
+                obj._deserialize(item)
+                self._Identities.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -4200,6 +5423,192 @@ class CreateAuthDomainResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class CreateAuthUserRequest(AbstractModel):
+    r"""CreateAuthUser请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EnvId: <p>环境id</p>
+        :type EnvId: str
+        :param _Email: <p>邮箱。Email/Phone 至少填一个。最大 320 字符。</p>
+        :type Email: str
+        :param _Phone: <p>手机号。Email/Phone 至少填一个。最大 32 字符。</p>
+        :type Phone: str
+        :param _Password: <p>密码(不传即不设置；显式传空串=设置空密码)。最大 128 字符。</p>
+        :type Password: str
+        :param _EmailConfirm: <p>免验证直接标记邮箱已确认</p>
+        :type EmailConfirm: bool
+        :param _PhoneConfirm: <p>免验证直接标记手机已确认</p>
+        :type PhoneConfirm: bool
+        :param _UserMetadata: <p>用户自定义资料。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;username&quot;:&quot;alice&quot;}</p>
+        :type UserMetadata: str
+        :param _AppMetadata: <p>管理员维度metadata(用户不可改)。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;role&quot;:&quot;admin&quot;}</p>
+        :type AppMetadata: str
+        """
+        self._EnvId = None
+        self._Email = None
+        self._Phone = None
+        self._Password = None
+        self._EmailConfirm = None
+        self._PhoneConfirm = None
+        self._UserMetadata = None
+        self._AppMetadata = None
+
+    @property
+    def EnvId(self):
+        r"""<p>环境id</p>
+        :rtype: str
+        """
+        return self._EnvId
+
+    @EnvId.setter
+    def EnvId(self, EnvId):
+        self._EnvId = EnvId
+
+    @property
+    def Email(self):
+        r"""<p>邮箱。Email/Phone 至少填一个。最大 320 字符。</p>
+        :rtype: str
+        """
+        return self._Email
+
+    @Email.setter
+    def Email(self, Email):
+        self._Email = Email
+
+    @property
+    def Phone(self):
+        r"""<p>手机号。Email/Phone 至少填一个。最大 32 字符。</p>
+        :rtype: str
+        """
+        return self._Phone
+
+    @Phone.setter
+    def Phone(self, Phone):
+        self._Phone = Phone
+
+    @property
+    def Password(self):
+        r"""<p>密码(不传即不设置；显式传空串=设置空密码)。最大 128 字符。</p>
+        :rtype: str
+        """
+        return self._Password
+
+    @Password.setter
+    def Password(self, Password):
+        self._Password = Password
+
+    @property
+    def EmailConfirm(self):
+        r"""<p>免验证直接标记邮箱已确认</p>
+        :rtype: bool
+        """
+        return self._EmailConfirm
+
+    @EmailConfirm.setter
+    def EmailConfirm(self, EmailConfirm):
+        self._EmailConfirm = EmailConfirm
+
+    @property
+    def PhoneConfirm(self):
+        r"""<p>免验证直接标记手机已确认</p>
+        :rtype: bool
+        """
+        return self._PhoneConfirm
+
+    @PhoneConfirm.setter
+    def PhoneConfirm(self, PhoneConfirm):
+        self._PhoneConfirm = PhoneConfirm
+
+    @property
+    def UserMetadata(self):
+        r"""<p>用户自定义资料。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;username&quot;:&quot;alice&quot;}</p>
+        :rtype: str
+        """
+        return self._UserMetadata
+
+    @UserMetadata.setter
+    def UserMetadata(self, UserMetadata):
+        self._UserMetadata = UserMetadata
+
+    @property
+    def AppMetadata(self):
+        r"""<p>管理员维度metadata(用户不可改)。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;role&quot;:&quot;admin&quot;}</p>
+        :rtype: str
+        """
+        return self._AppMetadata
+
+    @AppMetadata.setter
+    def AppMetadata(self, AppMetadata):
+        self._AppMetadata = AppMetadata
+
+
+    def _deserialize(self, params):
+        self._EnvId = params.get("EnvId")
+        self._Email = params.get("Email")
+        self._Phone = params.get("Phone")
+        self._Password = params.get("Password")
+        self._EmailConfirm = params.get("EmailConfirm")
+        self._PhoneConfirm = params.get("PhoneConfirm")
+        self._UserMetadata = params.get("UserMetadata")
+        self._AppMetadata = params.get("AppMetadata")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateAuthUserResponse(AbstractModel):
+    r"""CreateAuthUser返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _User: <p>创建后的用户对象</p>
+        :type User: :class:`tencentcloud.tcb.v20180608.models.AuthUser`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._User = None
+        self._RequestId = None
+
+    @property
+    def User(self):
+        r"""<p>创建后的用户对象</p>
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.AuthUser`
+        """
+        return self._User
+
+    @User.setter
+    def User(self, User):
+        self._User = User
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("User") is not None:
+            self._User = AuthUser()
+            self._User._deserialize(params.get("User"))
+        self._RequestId = params.get("RequestId")
+
+
 class CreateBillDealRequest(AbstractModel):
     r"""CreateBillDeal请求参数结构体
 
@@ -4962,6 +6371,432 @@ class CreateCloudAppResponse(AbstractModel):
         self._BuildId = params.get("BuildId")
         self._VersionName = params.get("VersionName")
         self._ServiceName = params.get("ServiceName")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateCustomAuthProviderRequest(AbstractModel):
+    r"""CreateCustomAuthProvider请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EnvId: <p>环境id</p>
+        :type EnvId: str
+        :param _ProviderType: <p>身份源类型，创建后不可改。最大 256 字符。</p><p>枚举值：</p><ul><li>oauth2： oauth2类型</li><li>oidc： oidc类型</li><li>saml： saml类型</li><li>cas： cas类型</li></ul>
+        :type ProviderType: str
+        :param _Identifier: <p>Provider标识，oautha2或者oidc类型必须以custom:开头。最大 128 字符。<br>SAML 创建时建议始终传 Identifier，如果不传，删除SAML类型只能拿 Id（UUID）去删，如果SAMLIdentifier这样响应有、回传可删，形成闭环。</p>
+        :type Identifier: str
+        :param _Name: <p>展示名。最大 128 字符。</p>
+        :type Name: str
+        :param _ClientId: <p>OAuth client id</p>
+        :type ClientId: str
+        :param _ClientSecret: <p>OAuth client secret(明文传入，服务端加密落库；响应中永不出现)。最大 512 字符。</p>
+        :type ClientSecret: str
+        :param _AcceptableClientIds: <p>OIDC多audience。最多支持 100 个。</p>
+        :type AcceptableClientIds: list of str
+        :param _Scopes: <p>请求scope</p>
+        :type Scopes: list of str
+        :param _AttributeMapping: <p>用户属性映射规则。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;email&quot;:&quot;$.email&quot;}</p>
+        :type AttributeMapping: str
+        :param _CustomClaimsAllowList: <p>把指定 claim 透传进 JWT 的 custom_claims，供 RLS 策略使用</p>
+        :type CustomClaimsAllowList: list of str
+        :param _AuthorizationParams: <p>额外授权查询参数。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;prompt&quot;:&quot;consent&quot;}</p>
+        :type AuthorizationParams: str
+        :param _Enabled: <p>启停开关</p>
+        :type Enabled: bool
+        :param _EmailOptional: <p>允许不返回email</p>
+        :type EmailOptional: bool
+        :param _Issuer: <p>OIDC Issuer(仅oidc)。最大 512 字符。</p>
+        :type Issuer: str
+        :param _DiscoveryUrl: <p>OIDC Discovery URL(仅oidc)。最大 1024 字符。</p>
+        :type DiscoveryUrl: str
+        :param _SkipNonceCheck: <p>跳过nonce校验(仅oidc)</p>
+        :type SkipNonceCheck: bool
+        :param _AuthorizationUrl: <p>授权端点(仅oauth2)。最大 1024 字符。</p>
+        :type AuthorizationUrl: str
+        :param _TokenUrl: <p>Token端点(仅oauth2)</p>
+        :type TokenUrl: str
+        :param _UserInfoUrl: <p>用户信息查询端点</p>
+        :type UserInfoUrl: str
+        :param _JwksUri: <p>JWKS URI(仅oauth2)。最大 1024 字符。</p>
+        :type JwksUri: str
+        :param _MetadataXml: <p>IdP 在内网/无发布地址，管理员从 IdP 控制台导出 XML 粘贴</p>
+        :type MetadataXml: str
+        :param _MetadataUrl: <p>IdP 有公网可达的元数据发布地址（Okta、Entra ID、Keycloak 都有），证书轮换时无需人工更新</p>
+        :type MetadataUrl: str
+        :param _NameIdFormat: <p>控制 SP 发起认证请求时 AuthnRequest.NameIDPolicy.Format 的值，即「要求 IdP 用什么形式标识用户」。影响登录后拿到的用户 ID 形态。</p><p>枚举值：</p><ul><li>不传： 用户ID以SP 元数据声明 persistent，大多数 IdP，可以获取到稳定不透明 ID（如 UUID）。</li><li>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress： 用户 ID 即邮箱（会转小写，同时回填 email），IdP 用邮箱做主体，或你希望 SAML 用户与邮箱账户打通。</li><li>urn:oasis:names:tc:SAML:2.0:nameid-format:persistent： 显式要求持久 ID，某些 IdP 要求显式声明。</li><li>urn:oasis:names:tc:SAML:2.0:nameid-format:transient： 每次断言都变的临时 ID，基本别用：无法识别同一用户（代码注释明确说它不能用于标识用户）。</li><li>urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified： SP不指定，由 IdP 决定，IdP 不接受任何 format 要求时的兜底。</li></ul>
+        :type NameIdFormat: str
+        :param _NameAttribute: <p>可选，CAS 专属，ProviderType=cas 时生效。CAS IdP serviceValidate 响应中用户名属性的取值键，即从认证成功报文里提取用户唯一标识的字段名。未配置时数据面按 “user”取值。支持点路径下钻嵌套结构，如 attributes.uid</p><p>默认值：user</p>
+        :type NameAttribute: str
+        """
+        self._EnvId = None
+        self._ProviderType = None
+        self._Identifier = None
+        self._Name = None
+        self._ClientId = None
+        self._ClientSecret = None
+        self._AcceptableClientIds = None
+        self._Scopes = None
+        self._AttributeMapping = None
+        self._CustomClaimsAllowList = None
+        self._AuthorizationParams = None
+        self._Enabled = None
+        self._EmailOptional = None
+        self._Issuer = None
+        self._DiscoveryUrl = None
+        self._SkipNonceCheck = None
+        self._AuthorizationUrl = None
+        self._TokenUrl = None
+        self._UserInfoUrl = None
+        self._JwksUri = None
+        self._MetadataXml = None
+        self._MetadataUrl = None
+        self._NameIdFormat = None
+        self._NameAttribute = None
+
+    @property
+    def EnvId(self):
+        r"""<p>环境id</p>
+        :rtype: str
+        """
+        return self._EnvId
+
+    @EnvId.setter
+    def EnvId(self, EnvId):
+        self._EnvId = EnvId
+
+    @property
+    def ProviderType(self):
+        r"""<p>身份源类型，创建后不可改。最大 256 字符。</p><p>枚举值：</p><ul><li>oauth2： oauth2类型</li><li>oidc： oidc类型</li><li>saml： saml类型</li><li>cas： cas类型</li></ul>
+        :rtype: str
+        """
+        return self._ProviderType
+
+    @ProviderType.setter
+    def ProviderType(self, ProviderType):
+        self._ProviderType = ProviderType
+
+    @property
+    def Identifier(self):
+        r"""<p>Provider标识，oautha2或者oidc类型必须以custom:开头。最大 128 字符。<br>SAML 创建时建议始终传 Identifier，如果不传，删除SAML类型只能拿 Id（UUID）去删，如果SAMLIdentifier这样响应有、回传可删，形成闭环。</p>
+        :rtype: str
+        """
+        return self._Identifier
+
+    @Identifier.setter
+    def Identifier(self, Identifier):
+        self._Identifier = Identifier
+
+    @property
+    def Name(self):
+        r"""<p>展示名。最大 128 字符。</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def ClientId(self):
+        r"""<p>OAuth client id</p>
+        :rtype: str
+        """
+        return self._ClientId
+
+    @ClientId.setter
+    def ClientId(self, ClientId):
+        self._ClientId = ClientId
+
+    @property
+    def ClientSecret(self):
+        r"""<p>OAuth client secret(明文传入，服务端加密落库；响应中永不出现)。最大 512 字符。</p>
+        :rtype: str
+        """
+        return self._ClientSecret
+
+    @ClientSecret.setter
+    def ClientSecret(self, ClientSecret):
+        self._ClientSecret = ClientSecret
+
+    @property
+    def AcceptableClientIds(self):
+        r"""<p>OIDC多audience。最多支持 100 个。</p>
+        :rtype: list of str
+        """
+        return self._AcceptableClientIds
+
+    @AcceptableClientIds.setter
+    def AcceptableClientIds(self, AcceptableClientIds):
+        self._AcceptableClientIds = AcceptableClientIds
+
+    @property
+    def Scopes(self):
+        r"""<p>请求scope</p>
+        :rtype: list of str
+        """
+        return self._Scopes
+
+    @Scopes.setter
+    def Scopes(self, Scopes):
+        self._Scopes = Scopes
+
+    @property
+    def AttributeMapping(self):
+        r"""<p>用户属性映射规则。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;email&quot;:&quot;$.email&quot;}</p>
+        :rtype: str
+        """
+        return self._AttributeMapping
+
+    @AttributeMapping.setter
+    def AttributeMapping(self, AttributeMapping):
+        self._AttributeMapping = AttributeMapping
+
+    @property
+    def CustomClaimsAllowList(self):
+        r"""<p>把指定 claim 透传进 JWT 的 custom_claims，供 RLS 策略使用</p>
+        :rtype: list of str
+        """
+        return self._CustomClaimsAllowList
+
+    @CustomClaimsAllowList.setter
+    def CustomClaimsAllowList(self, CustomClaimsAllowList):
+        self._CustomClaimsAllowList = CustomClaimsAllowList
+
+    @property
+    def AuthorizationParams(self):
+        r"""<p>额外授权查询参数。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;prompt&quot;:&quot;consent&quot;}</p>
+        :rtype: str
+        """
+        return self._AuthorizationParams
+
+    @AuthorizationParams.setter
+    def AuthorizationParams(self, AuthorizationParams):
+        self._AuthorizationParams = AuthorizationParams
+
+    @property
+    def Enabled(self):
+        r"""<p>启停开关</p>
+        :rtype: bool
+        """
+        return self._Enabled
+
+    @Enabled.setter
+    def Enabled(self, Enabled):
+        self._Enabled = Enabled
+
+    @property
+    def EmailOptional(self):
+        r"""<p>允许不返回email</p>
+        :rtype: bool
+        """
+        return self._EmailOptional
+
+    @EmailOptional.setter
+    def EmailOptional(self, EmailOptional):
+        self._EmailOptional = EmailOptional
+
+    @property
+    def Issuer(self):
+        r"""<p>OIDC Issuer(仅oidc)。最大 512 字符。</p>
+        :rtype: str
+        """
+        return self._Issuer
+
+    @Issuer.setter
+    def Issuer(self, Issuer):
+        self._Issuer = Issuer
+
+    @property
+    def DiscoveryUrl(self):
+        r"""<p>OIDC Discovery URL(仅oidc)。最大 1024 字符。</p>
+        :rtype: str
+        """
+        return self._DiscoveryUrl
+
+    @DiscoveryUrl.setter
+    def DiscoveryUrl(self, DiscoveryUrl):
+        self._DiscoveryUrl = DiscoveryUrl
+
+    @property
+    def SkipNonceCheck(self):
+        r"""<p>跳过nonce校验(仅oidc)</p>
+        :rtype: bool
+        """
+        return self._SkipNonceCheck
+
+    @SkipNonceCheck.setter
+    def SkipNonceCheck(self, SkipNonceCheck):
+        self._SkipNonceCheck = SkipNonceCheck
+
+    @property
+    def AuthorizationUrl(self):
+        r"""<p>授权端点(仅oauth2)。最大 1024 字符。</p>
+        :rtype: str
+        """
+        return self._AuthorizationUrl
+
+    @AuthorizationUrl.setter
+    def AuthorizationUrl(self, AuthorizationUrl):
+        self._AuthorizationUrl = AuthorizationUrl
+
+    @property
+    def TokenUrl(self):
+        r"""<p>Token端点(仅oauth2)</p>
+        :rtype: str
+        """
+        return self._TokenUrl
+
+    @TokenUrl.setter
+    def TokenUrl(self, TokenUrl):
+        self._TokenUrl = TokenUrl
+
+    @property
+    def UserInfoUrl(self):
+        r"""<p>用户信息查询端点</p>
+        :rtype: str
+        """
+        return self._UserInfoUrl
+
+    @UserInfoUrl.setter
+    def UserInfoUrl(self, UserInfoUrl):
+        self._UserInfoUrl = UserInfoUrl
+
+    @property
+    def JwksUri(self):
+        r"""<p>JWKS URI(仅oauth2)。最大 1024 字符。</p>
+        :rtype: str
+        """
+        return self._JwksUri
+
+    @JwksUri.setter
+    def JwksUri(self, JwksUri):
+        self._JwksUri = JwksUri
+
+    @property
+    def MetadataXml(self):
+        r"""<p>IdP 在内网/无发布地址，管理员从 IdP 控制台导出 XML 粘贴</p>
+        :rtype: str
+        """
+        return self._MetadataXml
+
+    @MetadataXml.setter
+    def MetadataXml(self, MetadataXml):
+        self._MetadataXml = MetadataXml
+
+    @property
+    def MetadataUrl(self):
+        r"""<p>IdP 有公网可达的元数据发布地址（Okta、Entra ID、Keycloak 都有），证书轮换时无需人工更新</p>
+        :rtype: str
+        """
+        return self._MetadataUrl
+
+    @MetadataUrl.setter
+    def MetadataUrl(self, MetadataUrl):
+        self._MetadataUrl = MetadataUrl
+
+    @property
+    def NameIdFormat(self):
+        r"""<p>控制 SP 发起认证请求时 AuthnRequest.NameIDPolicy.Format 的值，即「要求 IdP 用什么形式标识用户」。影响登录后拿到的用户 ID 形态。</p><p>枚举值：</p><ul><li>不传： 用户ID以SP 元数据声明 persistent，大多数 IdP，可以获取到稳定不透明 ID（如 UUID）。</li><li>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress： 用户 ID 即邮箱（会转小写，同时回填 email），IdP 用邮箱做主体，或你希望 SAML 用户与邮箱账户打通。</li><li>urn:oasis:names:tc:SAML:2.0:nameid-format:persistent： 显式要求持久 ID，某些 IdP 要求显式声明。</li><li>urn:oasis:names:tc:SAML:2.0:nameid-format:transient： 每次断言都变的临时 ID，基本别用：无法识别同一用户（代码注释明确说它不能用于标识用户）。</li><li>urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified： SP不指定，由 IdP 决定，IdP 不接受任何 format 要求时的兜底。</li></ul>
+        :rtype: str
+        """
+        return self._NameIdFormat
+
+    @NameIdFormat.setter
+    def NameIdFormat(self, NameIdFormat):
+        self._NameIdFormat = NameIdFormat
+
+    @property
+    def NameAttribute(self):
+        r"""<p>可选，CAS 专属，ProviderType=cas 时生效。CAS IdP serviceValidate 响应中用户名属性的取值键，即从认证成功报文里提取用户唯一标识的字段名。未配置时数据面按 “user”取值。支持点路径下钻嵌套结构，如 attributes.uid</p><p>默认值：user</p>
+        :rtype: str
+        """
+        return self._NameAttribute
+
+    @NameAttribute.setter
+    def NameAttribute(self, NameAttribute):
+        self._NameAttribute = NameAttribute
+
+
+    def _deserialize(self, params):
+        self._EnvId = params.get("EnvId")
+        self._ProviderType = params.get("ProviderType")
+        self._Identifier = params.get("Identifier")
+        self._Name = params.get("Name")
+        self._ClientId = params.get("ClientId")
+        self._ClientSecret = params.get("ClientSecret")
+        self._AcceptableClientIds = params.get("AcceptableClientIds")
+        self._Scopes = params.get("Scopes")
+        self._AttributeMapping = params.get("AttributeMapping")
+        self._CustomClaimsAllowList = params.get("CustomClaimsAllowList")
+        self._AuthorizationParams = params.get("AuthorizationParams")
+        self._Enabled = params.get("Enabled")
+        self._EmailOptional = params.get("EmailOptional")
+        self._Issuer = params.get("Issuer")
+        self._DiscoveryUrl = params.get("DiscoveryUrl")
+        self._SkipNonceCheck = params.get("SkipNonceCheck")
+        self._AuthorizationUrl = params.get("AuthorizationUrl")
+        self._TokenUrl = params.get("TokenUrl")
+        self._UserInfoUrl = params.get("UserInfoUrl")
+        self._JwksUri = params.get("JwksUri")
+        self._MetadataXml = params.get("MetadataXml")
+        self._MetadataUrl = params.get("MetadataUrl")
+        self._NameIdFormat = params.get("NameIdFormat")
+        self._NameAttribute = params.get("NameAttribute")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateCustomAuthProviderResponse(AbstractModel):
+    r"""CreateCustomAuthProvider返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Provider: <p>创建后的Provider</p>
+        :type Provider: :class:`tencentcloud.tcb.v20180608.models.CustomAuthProvider`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Provider = None
+        self._RequestId = None
+
+    @property
+    def Provider(self):
+        r"""<p>创建后的Provider</p>
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.CustomAuthProvider`
+        """
+        return self._Provider
+
+    @Provider.setter
+    def Provider(self, Provider):
+        self._Provider = Provider
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Provider") is not None:
+            self._Provider = CustomAuthProvider()
+            self._Provider._deserialize(params.get("Provider"))
         self._RequestId = params.get("RequestId")
 
 
@@ -7042,6 +8877,359 @@ class CreateUserResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class CustomAuthProvider(AbstractModel):
+    r"""自定义OAuth Provider
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>Provider主键(UUID)</p>
+        :type Id: str
+        :param _Identifier: <p>Provider标识(以custom:开头)</p>
+        :type Identifier: str
+        :param _ProviderType: <p>身份源类型，创建后不可改。最大 256 字符。</p><p>枚举值：</p><ul><li>oauth2： oauth2类型</li><li>oidc： oidc类型</li><li>saml： saml类型</li><li>cas： cas类型</li></ul>
+        :type ProviderType: str
+        :param _Name: <p>展示名</p>
+        :type Name: str
+        :param _ClientId: <p>OAuth client id</p>
+        :type ClientId: str
+        :param _AcceptableClientIds: <p>OIDC多audience。最多支持 100 个。</p>
+        :type AcceptableClientIds: list of str
+        :param _Scopes: <p>请求scope</p>
+        :type Scopes: list of str
+        :param _AttributeMapping: <p>用户属性映射规则。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;email&quot;:&quot;$.email&quot;}</p>
+        :type AttributeMapping: str
+        :param _AuthorizationParams: <p>额外授权查询参数。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;prompt&quot;:&quot;consent&quot;}</p>
+        :type AuthorizationParams: str
+        :param _Enabled: <p>启停开关</p>
+        :type Enabled: bool
+        :param _EmailOptional: <p>允许不返回email</p>
+        :type EmailOptional: bool
+        :param _Issuer: <p>OIDC Issuer(仅oidc)</p>
+        :type Issuer: str
+        :param _DiscoveryUrl: <p>OIDC Discovery URL(仅oidc)</p>
+        :type DiscoveryUrl: str
+        :param _SkipNonceCheck: <p>跳过nonce校验(仅oidc)</p>
+        :type SkipNonceCheck: bool
+        :param _AuthorizationUrl: <p>授权端点(仅oauth2)</p>
+        :type AuthorizationUrl: str
+        :param _TokenUrl: <p>Token端点(仅oauth2)</p>
+        :type TokenUrl: str
+        :param _UserInfoUrl: <p>查询用户端点</p>
+        :type UserInfoUrl: str
+        :param _JwksUri: <p>JWKS URI(仅oauth2)</p>
+        :type JwksUri: str
+        :param _CreatedAt: <p>创建时间(RFC3339)(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :type CreatedAt: str
+        :param _UpdatedAt: <p>更新时间(RFC3339)(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :type UpdatedAt: str
+        :param _Saml: <p>SAML 协议的专属配置对象，即该身份源对接的 IdP 元数据与断言解析规则。仅当身份源类型为 SAML（ProviderType=saml）时返回；OAuth/OIDC、CAS 身份源的响应中不含该字段</p>
+        :type Saml: :class:`tencentcloud.tcb.v20180608.models.CustomSamlProvider`
+        :param _NameAttribute: <p>可选，CAS 专属，ProviderType=cas 时生效。<br>CAS IdP serviceValidate 响应中用户名属性的取值键，即从认证成功报文里提取用户唯一标识的字段名。未配置时数据面按 “user”取值。支持点路径下钻嵌套结构，如 attributes.uid</p><p>默认值：user</p>
+        :type NameAttribute: str
+        """
+        self._Id = None
+        self._Identifier = None
+        self._ProviderType = None
+        self._Name = None
+        self._ClientId = None
+        self._AcceptableClientIds = None
+        self._Scopes = None
+        self._AttributeMapping = None
+        self._AuthorizationParams = None
+        self._Enabled = None
+        self._EmailOptional = None
+        self._Issuer = None
+        self._DiscoveryUrl = None
+        self._SkipNonceCheck = None
+        self._AuthorizationUrl = None
+        self._TokenUrl = None
+        self._UserInfoUrl = None
+        self._JwksUri = None
+        self._CreatedAt = None
+        self._UpdatedAt = None
+        self._Saml = None
+        self._NameAttribute = None
+
+    @property
+    def Id(self):
+        r"""<p>Provider主键(UUID)</p>
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Identifier(self):
+        r"""<p>Provider标识(以custom:开头)</p>
+        :rtype: str
+        """
+        return self._Identifier
+
+    @Identifier.setter
+    def Identifier(self, Identifier):
+        self._Identifier = Identifier
+
+    @property
+    def ProviderType(self):
+        r"""<p>身份源类型，创建后不可改。最大 256 字符。</p><p>枚举值：</p><ul><li>oauth2： oauth2类型</li><li>oidc： oidc类型</li><li>saml： saml类型</li><li>cas： cas类型</li></ul>
+        :rtype: str
+        """
+        return self._ProviderType
+
+    @ProviderType.setter
+    def ProviderType(self, ProviderType):
+        self._ProviderType = ProviderType
+
+    @property
+    def Name(self):
+        r"""<p>展示名</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def ClientId(self):
+        r"""<p>OAuth client id</p>
+        :rtype: str
+        """
+        return self._ClientId
+
+    @ClientId.setter
+    def ClientId(self, ClientId):
+        self._ClientId = ClientId
+
+    @property
+    def AcceptableClientIds(self):
+        r"""<p>OIDC多audience。最多支持 100 个。</p>
+        :rtype: list of str
+        """
+        return self._AcceptableClientIds
+
+    @AcceptableClientIds.setter
+    def AcceptableClientIds(self, AcceptableClientIds):
+        self._AcceptableClientIds = AcceptableClientIds
+
+    @property
+    def Scopes(self):
+        r"""<p>请求scope</p>
+        :rtype: list of str
+        """
+        return self._Scopes
+
+    @Scopes.setter
+    def Scopes(self, Scopes):
+        self._Scopes = Scopes
+
+    @property
+    def AttributeMapping(self):
+        r"""<p>用户属性映射规则。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;email&quot;:&quot;$.email&quot;}</p>
+        :rtype: str
+        """
+        return self._AttributeMapping
+
+    @AttributeMapping.setter
+    def AttributeMapping(self, AttributeMapping):
+        self._AttributeMapping = AttributeMapping
+
+    @property
+    def AuthorizationParams(self):
+        r"""<p>额外授权查询参数。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;prompt&quot;:&quot;consent&quot;}</p>
+        :rtype: str
+        """
+        return self._AuthorizationParams
+
+    @AuthorizationParams.setter
+    def AuthorizationParams(self, AuthorizationParams):
+        self._AuthorizationParams = AuthorizationParams
+
+    @property
+    def Enabled(self):
+        r"""<p>启停开关</p>
+        :rtype: bool
+        """
+        return self._Enabled
+
+    @Enabled.setter
+    def Enabled(self, Enabled):
+        self._Enabled = Enabled
+
+    @property
+    def EmailOptional(self):
+        r"""<p>允许不返回email</p>
+        :rtype: bool
+        """
+        return self._EmailOptional
+
+    @EmailOptional.setter
+    def EmailOptional(self, EmailOptional):
+        self._EmailOptional = EmailOptional
+
+    @property
+    def Issuer(self):
+        r"""<p>OIDC Issuer(仅oidc)</p>
+        :rtype: str
+        """
+        return self._Issuer
+
+    @Issuer.setter
+    def Issuer(self, Issuer):
+        self._Issuer = Issuer
+
+    @property
+    def DiscoveryUrl(self):
+        r"""<p>OIDC Discovery URL(仅oidc)</p>
+        :rtype: str
+        """
+        return self._DiscoveryUrl
+
+    @DiscoveryUrl.setter
+    def DiscoveryUrl(self, DiscoveryUrl):
+        self._DiscoveryUrl = DiscoveryUrl
+
+    @property
+    def SkipNonceCheck(self):
+        r"""<p>跳过nonce校验(仅oidc)</p>
+        :rtype: bool
+        """
+        return self._SkipNonceCheck
+
+    @SkipNonceCheck.setter
+    def SkipNonceCheck(self, SkipNonceCheck):
+        self._SkipNonceCheck = SkipNonceCheck
+
+    @property
+    def AuthorizationUrl(self):
+        r"""<p>授权端点(仅oauth2)</p>
+        :rtype: str
+        """
+        return self._AuthorizationUrl
+
+    @AuthorizationUrl.setter
+    def AuthorizationUrl(self, AuthorizationUrl):
+        self._AuthorizationUrl = AuthorizationUrl
+
+    @property
+    def TokenUrl(self):
+        r"""<p>Token端点(仅oauth2)</p>
+        :rtype: str
+        """
+        return self._TokenUrl
+
+    @TokenUrl.setter
+    def TokenUrl(self, TokenUrl):
+        self._TokenUrl = TokenUrl
+
+    @property
+    def UserInfoUrl(self):
+        r"""<p>查询用户端点</p>
+        :rtype: str
+        """
+        return self._UserInfoUrl
+
+    @UserInfoUrl.setter
+    def UserInfoUrl(self, UserInfoUrl):
+        self._UserInfoUrl = UserInfoUrl
+
+    @property
+    def JwksUri(self):
+        r"""<p>JWKS URI(仅oauth2)</p>
+        :rtype: str
+        """
+        return self._JwksUri
+
+    @JwksUri.setter
+    def JwksUri(self, JwksUri):
+        self._JwksUri = JwksUri
+
+    @property
+    def CreatedAt(self):
+        r"""<p>创建时间(RFC3339)(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :rtype: str
+        """
+        return self._CreatedAt
+
+    @CreatedAt.setter
+    def CreatedAt(self, CreatedAt):
+        self._CreatedAt = CreatedAt
+
+    @property
+    def UpdatedAt(self):
+        r"""<p>更新时间(RFC3339)(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :rtype: str
+        """
+        return self._UpdatedAt
+
+    @UpdatedAt.setter
+    def UpdatedAt(self, UpdatedAt):
+        self._UpdatedAt = UpdatedAt
+
+    @property
+    def Saml(self):
+        r"""<p>SAML 协议的专属配置对象，即该身份源对接的 IdP 元数据与断言解析规则。仅当身份源类型为 SAML（ProviderType=saml）时返回；OAuth/OIDC、CAS 身份源的响应中不含该字段</p>
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.CustomSamlProvider`
+        """
+        return self._Saml
+
+    @Saml.setter
+    def Saml(self, Saml):
+        self._Saml = Saml
+
+    @property
+    def NameAttribute(self):
+        r"""<p>可选，CAS 专属，ProviderType=cas 时生效。<br>CAS IdP serviceValidate 响应中用户名属性的取值键，即从认证成功报文里提取用户唯一标识的字段名。未配置时数据面按 “user”取值。支持点路径下钻嵌套结构，如 attributes.uid</p><p>默认值：user</p>
+        :rtype: str
+        """
+        return self._NameAttribute
+
+    @NameAttribute.setter
+    def NameAttribute(self, NameAttribute):
+        self._NameAttribute = NameAttribute
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._Identifier = params.get("Identifier")
+        self._ProviderType = params.get("ProviderType")
+        self._Name = params.get("Name")
+        self._ClientId = params.get("ClientId")
+        self._AcceptableClientIds = params.get("AcceptableClientIds")
+        self._Scopes = params.get("Scopes")
+        self._AttributeMapping = params.get("AttributeMapping")
+        self._AuthorizationParams = params.get("AuthorizationParams")
+        self._Enabled = params.get("Enabled")
+        self._EmailOptional = params.get("EmailOptional")
+        self._Issuer = params.get("Issuer")
+        self._DiscoveryUrl = params.get("DiscoveryUrl")
+        self._SkipNonceCheck = params.get("SkipNonceCheck")
+        self._AuthorizationUrl = params.get("AuthorizationUrl")
+        self._TokenUrl = params.get("TokenUrl")
+        self._UserInfoUrl = params.get("UserInfoUrl")
+        self._JwksUri = params.get("JwksUri")
+        self._CreatedAt = params.get("CreatedAt")
+        self._UpdatedAt = params.get("UpdatedAt")
+        if params.get("Saml") is not None:
+            self._Saml = CustomSamlProvider()
+            self._Saml._deserialize(params.get("Saml"))
+        self._NameAttribute = params.get("NameAttribute")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class CustomLogConfig(AbstractModel):
     r"""安全网关自定义日志配置
 
@@ -7143,6 +9331,102 @@ class CustomLogConfig(AbstractModel):
         self._NeedRspHeaderLog = params.get("NeedRspHeaderLog")
         self._LogSetId = params.get("LogSetId")
         self._LogTopicId = params.get("LogTopicId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CustomSamlProvider(AbstractModel):
+    r"""自定义saml身份源配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AttributeMapping: <p>IdP 断言里的属性 → 本地用户元数据的映射规则。<br>注意：未配置时，返回里没有这个键——此时登录后用户拿不到任何属性，只有 NameID 作为标识（通常表现为没有邮箱/姓名）。</p>
+        :type AttributeMapping: str
+        :param _EntityId: <p>从 IdP 元数据里解析出的 entityID，是 IdP 在全球唯一的身份标识，SP 用它校验收到的断言确实来自该 IdP（签发者校验），也用于标识元数据归属。<br>注意：修改 metadata 时 EntityID 必须和已注册的一致，否则会校验不通过报错。</p>
+        :type EntityId: str
+        :param _MetadataXml: <p>IdP 的 SAML 元数据 XML 落库内容，里面包含 SSO 跳转地址（SingleSignOnService）、绑定方式（HTTP-POST/HTTP-Redirect）、签名证书（X509Certificate）等，是每次登录发断言验证的实际依据。</p><p>场景与注意：<br>用 MetadataUrl 创建时，服务端会拉取并存成 MetadataXml，所以返回里两个都有值；<br>只传 XML 不传 URL 的场景有过期风险：IdP 证书过期前必须人工重新上传 XML，否则登录会失败。</p>
+        :type MetadataXml: str
+        :param _NameIdFormat: <p>SP 发 AuthnRequest 时要求的 NameIDPolicy.Format，决定 IdP 用什么形式返回用户主体标识。<br>示例值：<br>不传，运行时按 SP 默认的 persistent 处理；<br>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress — 主体即邮箱（会被转小写并回填 email）；<br>urn:oasis:names:tc:SAML:2.0:nameid-format:persistent — 稳定不透明 ID（如 UUID）；<br>urn:oasis:names:tc:SAML:2.0:nameid-format:transient — 每次都变（不要用于生产，无法识别用户）；<br>urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified — 由 IdP 决定；</p>
+        :type NameIdFormat: str
+        :param _MetadataUrl: <p>IdP 元数据的 HTTPS 来源地址，是「自维护」选项。<br>场景与优势：登录时（ACS 阶段）若判定元数据已陈旧（IsSAMLMetadataStale），服务端会自动重新拉取并更新 MetadataXml——IdP 轮换证书时无需人工介入。</p>
+        :type MetadataUrl: str
+        """
+        self._AttributeMapping = None
+        self._EntityId = None
+        self._MetadataXml = None
+        self._NameIdFormat = None
+        self._MetadataUrl = None
+
+    @property
+    def AttributeMapping(self):
+        r"""<p>IdP 断言里的属性 → 本地用户元数据的映射规则。<br>注意：未配置时，返回里没有这个键——此时登录后用户拿不到任何属性，只有 NameID 作为标识（通常表现为没有邮箱/姓名）。</p>
+        :rtype: str
+        """
+        return self._AttributeMapping
+
+    @AttributeMapping.setter
+    def AttributeMapping(self, AttributeMapping):
+        self._AttributeMapping = AttributeMapping
+
+    @property
+    def EntityId(self):
+        r"""<p>从 IdP 元数据里解析出的 entityID，是 IdP 在全球唯一的身份标识，SP 用它校验收到的断言确实来自该 IdP（签发者校验），也用于标识元数据归属。<br>注意：修改 metadata 时 EntityID 必须和已注册的一致，否则会校验不通过报错。</p>
+        :rtype: str
+        """
+        return self._EntityId
+
+    @EntityId.setter
+    def EntityId(self, EntityId):
+        self._EntityId = EntityId
+
+    @property
+    def MetadataXml(self):
+        r"""<p>IdP 的 SAML 元数据 XML 落库内容，里面包含 SSO 跳转地址（SingleSignOnService）、绑定方式（HTTP-POST/HTTP-Redirect）、签名证书（X509Certificate）等，是每次登录发断言验证的实际依据。</p><p>场景与注意：<br>用 MetadataUrl 创建时，服务端会拉取并存成 MetadataXml，所以返回里两个都有值；<br>只传 XML 不传 URL 的场景有过期风险：IdP 证书过期前必须人工重新上传 XML，否则登录会失败。</p>
+        :rtype: str
+        """
+        return self._MetadataXml
+
+    @MetadataXml.setter
+    def MetadataXml(self, MetadataXml):
+        self._MetadataXml = MetadataXml
+
+    @property
+    def NameIdFormat(self):
+        r"""<p>SP 发 AuthnRequest 时要求的 NameIDPolicy.Format，决定 IdP 用什么形式返回用户主体标识。<br>示例值：<br>不传，运行时按 SP 默认的 persistent 处理；<br>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress — 主体即邮箱（会被转小写并回填 email）；<br>urn:oasis:names:tc:SAML:2.0:nameid-format:persistent — 稳定不透明 ID（如 UUID）；<br>urn:oasis:names:tc:SAML:2.0:nameid-format:transient — 每次都变（不要用于生产，无法识别用户）；<br>urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified — 由 IdP 决定；</p>
+        :rtype: str
+        """
+        return self._NameIdFormat
+
+    @NameIdFormat.setter
+    def NameIdFormat(self, NameIdFormat):
+        self._NameIdFormat = NameIdFormat
+
+    @property
+    def MetadataUrl(self):
+        r"""<p>IdP 元数据的 HTTPS 来源地址，是「自维护」选项。<br>场景与优势：登录时（ACS 阶段）若判定元数据已陈旧（IsSAMLMetadataStale），服务端会自动重新拉取并更新 MetadataXml——IdP 轮换证书时无需人工介入。</p>
+        :rtype: str
+        """
+        return self._MetadataUrl
+
+    @MetadataUrl.setter
+    def MetadataUrl(self, MetadataUrl):
+        self._MetadataUrl = MetadataUrl
+
+
+    def _deserialize(self, params):
+        self._AttributeMapping = params.get("AttributeMapping")
+        self._EntityId = params.get("EntityId")
+        self._MetadataXml = params.get("MetadataXml")
+        self._NameIdFormat = params.get("NameIdFormat")
+        self._MetadataUrl = params.get("MetadataUrl")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -7633,6 +9917,145 @@ class DeleteAuthDomainResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DeleteAuthUserRequest(AbstractModel):
+    r"""DeleteAuthUser请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EnvId: <p>环境id</p>
+        :type EnvId: str
+        :param _Id: <p>单个用户UUID(与Ids二选一)</p>
+        :type Id: str
+        :param _Ids: <p>批量用户UUID(与Id二选一)。最多支持 100 个。</p>
+        :type Ids: list of str
+        :param _ShouldSoftDelete: <p>是否软删除(保留用户行，清凭证)</p>
+        :type ShouldSoftDelete: bool
+        """
+        self._EnvId = None
+        self._Id = None
+        self._Ids = None
+        self._ShouldSoftDelete = None
+
+    @property
+    def EnvId(self):
+        r"""<p>环境id</p>
+        :rtype: str
+        """
+        return self._EnvId
+
+    @EnvId.setter
+    def EnvId(self, EnvId):
+        self._EnvId = EnvId
+
+    @property
+    def Id(self):
+        r"""<p>单个用户UUID(与Ids二选一)</p>
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Ids(self):
+        r"""<p>批量用户UUID(与Id二选一)。最多支持 100 个。</p>
+        :rtype: list of str
+        """
+        return self._Ids
+
+    @Ids.setter
+    def Ids(self, Ids):
+        self._Ids = Ids
+
+    @property
+    def ShouldSoftDelete(self):
+        r"""<p>是否软删除(保留用户行，清凭证)</p>
+        :rtype: bool
+        """
+        return self._ShouldSoftDelete
+
+    @ShouldSoftDelete.setter
+    def ShouldSoftDelete(self, ShouldSoftDelete):
+        self._ShouldSoftDelete = ShouldSoftDelete
+
+
+    def _deserialize(self, params):
+        self._EnvId = params.get("EnvId")
+        self._Id = params.get("Id")
+        self._Ids = params.get("Ids")
+        self._ShouldSoftDelete = params.get("ShouldSoftDelete")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteAuthUserResponse(AbstractModel):
+    r"""DeleteAuthUser返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SuccessCount: <p>成功删除数</p>
+        :type SuccessCount: int
+        :param _FailedCount: <p>失败数</p>
+        :type FailedCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._SuccessCount = None
+        self._FailedCount = None
+        self._RequestId = None
+
+    @property
+    def SuccessCount(self):
+        r"""<p>成功删除数</p>
+        :rtype: int
+        """
+        return self._SuccessCount
+
+    @SuccessCount.setter
+    def SuccessCount(self, SuccessCount):
+        self._SuccessCount = SuccessCount
+
+    @property
+    def FailedCount(self):
+        r"""<p>失败数</p>
+        :rtype: int
+        """
+        return self._FailedCount
+
+    @FailedCount.setter
+    def FailedCount(self, FailedCount):
+        self._FailedCount = FailedCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._SuccessCount = params.get("SuccessCount")
+        self._FailedCount = params.get("FailedCount")
+        self._RequestId = params.get("RequestId")
+
+
 class DeleteCloudAppRequest(AbstractModel):
     r"""DeleteCloudApp请求参数结构体
 
@@ -7863,6 +10286,100 @@ class DeleteCloudAppVersionResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._Result = params.get("Result")
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteCustomAuthProviderRequest(AbstractModel):
+    r"""DeleteCustomAuthProvider请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EnvId: <p>环境id</p>
+        :type EnvId: str
+        :param _Identifier: <p>Provider标识(custom:开头)。最大 128 字符。</p>
+        :type Identifier: str
+        :param _Type: <p>身份源类型。SAML / CAS 删除时必须带 Type, 否则会按照其他类型删除，导致删除失败报错。</p><p>枚举值：</p><ul><li>oauth2： 删除oauth类型的身份源</li><li>oidc： 删除oidc类型的身份源</li><li>cas： 删除cas类型的身份源</li><li>saml： 删除saml类型的身份源</li></ul><p>默认值：oauth2</p>
+        :type Type: str
+        """
+        self._EnvId = None
+        self._Identifier = None
+        self._Type = None
+
+    @property
+    def EnvId(self):
+        r"""<p>环境id</p>
+        :rtype: str
+        """
+        return self._EnvId
+
+    @EnvId.setter
+    def EnvId(self, EnvId):
+        self._EnvId = EnvId
+
+    @property
+    def Identifier(self):
+        r"""<p>Provider标识(custom:开头)。最大 128 字符。</p>
+        :rtype: str
+        """
+        return self._Identifier
+
+    @Identifier.setter
+    def Identifier(self, Identifier):
+        self._Identifier = Identifier
+
+    @property
+    def Type(self):
+        r"""<p>身份源类型。SAML / CAS 删除时必须带 Type, 否则会按照其他类型删除，导致删除失败报错。</p><p>枚举值：</p><ul><li>oauth2： 删除oauth类型的身份源</li><li>oidc： 删除oidc类型的身份源</li><li>cas： 删除cas类型的身份源</li><li>saml： 删除saml类型的身份源</li></ul><p>默认值：oauth2</p>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+
+    def _deserialize(self, params):
+        self._EnvId = params.get("EnvId")
+        self._Identifier = params.get("Identifier")
+        self._Type = params.get("Type")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteCustomAuthProviderResponse(AbstractModel):
+    r"""DeleteCustomAuthProvider返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
         self._RequestId = params.get("RequestId")
 
 
@@ -8730,6 +11247,102 @@ class DescribeApiKeyListResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeAuthConfigRequest(AbstractModel):
+    r"""DescribeAuthConfig请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EnvId: <p>环境id</p>
+        :type EnvId: str
+        """
+        self._EnvId = None
+
+    @property
+    def EnvId(self):
+        r"""<p>环境id</p>
+        :rtype: str
+        """
+        return self._EnvId
+
+    @EnvId.setter
+    def EnvId(self, EnvId):
+        self._EnvId = EnvId
+
+
+    def _deserialize(self, params):
+        self._EnvId = params.get("EnvId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAuthConfigResponse(AbstractModel):
+    r"""DescribeAuthConfig返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Config: <p>认证配置对象;敏感字段回读为<strong>**</strong>。字段详见 AuthConfig 数据结构。</p>
+        :type Config: :class:`tencentcloud.tcb.v20180608.models.AuthConfig`
+        :param _Version: <p>当前配置版本号(用于乐观锁)</p>
+        :type Version: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Config = None
+        self._Version = None
+        self._RequestId = None
+
+    @property
+    def Config(self):
+        r"""<p>认证配置对象;敏感字段回读为<strong>**</strong>。字段详见 AuthConfig 数据结构。</p>
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.AuthConfig`
+        """
+        return self._Config
+
+    @Config.setter
+    def Config(self, Config):
+        self._Config = Config
+
+    @property
+    def Version(self):
+        r"""<p>当前配置版本号(用于乐观锁)</p>
+        :rtype: int
+        """
+        return self._Version
+
+    @Version.setter
+    def Version(self, Version):
+        self._Version = Version
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Config") is not None:
+            self._Config = AuthConfig()
+            self._Config._deserialize(params.get("Config"))
+        self._Version = params.get("Version")
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeAuthDomainsRequest(AbstractModel):
     r"""DescribeAuthDomains请求参数结构体
 
@@ -8811,6 +11424,246 @@ class DescribeAuthDomainsResponse(AbstractModel):
                 obj = AuthDomain()
                 obj._deserialize(item)
                 self._Domains.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeAuthUserRequest(AbstractModel):
+    r"""DescribeAuthUser请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EnvId: <p>环境id</p>
+        :type EnvId: str
+        :param _Id: <p>用户UUID</p>
+        :type Id: str
+        """
+        self._EnvId = None
+        self._Id = None
+
+    @property
+    def EnvId(self):
+        r"""<p>环境id</p>
+        :rtype: str
+        """
+        return self._EnvId
+
+    @EnvId.setter
+    def EnvId(self, EnvId):
+        self._EnvId = EnvId
+
+    @property
+    def Id(self):
+        r"""<p>用户UUID</p>
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+
+    def _deserialize(self, params):
+        self._EnvId = params.get("EnvId")
+        self._Id = params.get("Id")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAuthUserResponse(AbstractModel):
+    r"""DescribeAuthUser返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _User: <p>用户对象</p>
+        :type User: :class:`tencentcloud.tcb.v20180608.models.AuthUser`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._User = None
+        self._RequestId = None
+
+    @property
+    def User(self):
+        r"""<p>用户对象</p>
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.AuthUser`
+        """
+        return self._User
+
+    @User.setter
+    def User(self, User):
+        self._User = User
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("User") is not None:
+            self._User = AuthUser()
+            self._User._deserialize(params.get("User"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeAuthUsersRequest(AbstractModel):
+    r"""DescribeAuthUsers请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EnvId: <p>环境id</p>
+        :type EnvId: str
+        :param _PageNumber: <p>页码，从 1 开始。不传默认为 1，最小值为 1。</p>
+        :type PageNumber: int
+        :param _PageSize: <p>每页条数。不传默认为 50，取值范围 1~1000。</p>
+        :type PageSize: int
+        :param _Filter: <p>模糊匹配串，命中邮箱(email LIKE '%Filter%')或用户资料中的全名(user_metadata.full_name ILIKE '%Filter%')。不传则不过滤。</p>
+        :type Filter: str
+        """
+        self._EnvId = None
+        self._PageNumber = None
+        self._PageSize = None
+        self._Filter = None
+
+    @property
+    def EnvId(self):
+        r"""<p>环境id</p>
+        :rtype: str
+        """
+        return self._EnvId
+
+    @EnvId.setter
+    def EnvId(self, EnvId):
+        self._EnvId = EnvId
+
+    @property
+    def PageNumber(self):
+        r"""<p>页码，从 1 开始。不传默认为 1，最小值为 1。</p>
+        :rtype: int
+        """
+        return self._PageNumber
+
+    @PageNumber.setter
+    def PageNumber(self, PageNumber):
+        self._PageNumber = PageNumber
+
+    @property
+    def PageSize(self):
+        r"""<p>每页条数。不传默认为 50，取值范围 1~1000。</p>
+        :rtype: int
+        """
+        return self._PageSize
+
+    @PageSize.setter
+    def PageSize(self, PageSize):
+        self._PageSize = PageSize
+
+    @property
+    def Filter(self):
+        r"""<p>模糊匹配串，命中邮箱(email LIKE '%Filter%')或用户资料中的全名(user_metadata.full_name ILIKE '%Filter%')。不传则不过滤。</p>
+        :rtype: str
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._EnvId = params.get("EnvId")
+        self._PageNumber = params.get("PageNumber")
+        self._PageSize = params.get("PageSize")
+        self._Filter = params.get("Filter")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAuthUsersResponse(AbstractModel):
+    r"""DescribeAuthUsers返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _UserSet: <p>用户列表</p>
+        :type UserSet: list of AuthUser
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._UserSet = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def UserSet(self):
+        r"""<p>用户列表</p>
+        :rtype: list of AuthUser
+        """
+        return self._UserSet
+
+    @UserSet.setter
+    def UserSet(self, UserSet):
+        self._UserSet = UserSet
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("UserSet") is not None:
+            self._UserSet = []
+            for item in params.get("UserSet"):
+                obj = AuthUser()
+                obj._deserialize(item)
+                self._UserSet.append(obj)
+        self._TotalCount = params.get("TotalCount")
         self._RequestId = params.get("RequestId")
 
 
@@ -11677,8 +14530,6 @@ class DescribeCreditsUsageDetailRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Modules: <p>模块列表</p><p>枚举值：</p><ul><li>FLEXDB： 文档数据库</li><li>TDSQL： MYSQL数据库</li><li>SCF： 云函数</li><li>AI： 大模型</li><li>EKS： 云托管</li><li>COS： 云存储</li><li>HOSTING： 静态托管</li><li>Auth： 用户权限</li><li>APIInvocation： API调用</li><li>HTTPInvocation： HTTP调用</li><li>VM： 主机</li><li>Workflow： 工作流</li><li>Other： 其他</li><li>PostgreSQL： PostgreSQL</li><li>Token： Token</li></ul>
-        :type Modules: list of str
         :param _StartDate: <p>开始日期</p>
         :type StartDate: str
         :param _EndDate: <p>结束日期</p>
@@ -11687,23 +14538,14 @@ class DescribeCreditsUsageDetailRequest(AbstractModel):
         :type NeedUsageDetails: bool
         :param _EnvId: <p>环境id</p>
         :type EnvId: str
+        :param _Modules: <p>模块列表</p><p>枚举值：</p><ul><li>FLEXDB： 文档数据库</li><li>TDSQL： MYSQL数据库</li><li>SCF： 云函数</li><li>AI： 大模型</li><li>EKS： 云托管</li><li>COS： 云存储</li><li>HOSTING： 静态托管</li><li>Auth： 用户权限</li><li>APIInvocation： API调用</li><li>HTTPInvocation： HTTP调用</li><li>VM： 主机</li><li>Workflow： 工作流</li><li>Other： 其他</li><li>PostgreSQL： PostgreSQL</li><li>Token： Token</li><li>TCB_CI： TCB构建</li><li>StableIP： 固定IP</li><li>CBF： 云函数2.0</li></ul><p>若不传递该参数，默认返回所有可能存在的模块</p>
+        :type Modules: list of str
         """
-        self._Modules = None
         self._StartDate = None
         self._EndDate = None
         self._NeedUsageDetails = None
         self._EnvId = None
-
-    @property
-    def Modules(self):
-        r"""<p>模块列表</p><p>枚举值：</p><ul><li>FLEXDB： 文档数据库</li><li>TDSQL： MYSQL数据库</li><li>SCF： 云函数</li><li>AI： 大模型</li><li>EKS： 云托管</li><li>COS： 云存储</li><li>HOSTING： 静态托管</li><li>Auth： 用户权限</li><li>APIInvocation： API调用</li><li>HTTPInvocation： HTTP调用</li><li>VM： 主机</li><li>Workflow： 工作流</li><li>Other： 其他</li><li>PostgreSQL： PostgreSQL</li><li>Token： Token</li></ul>
-        :rtype: list of str
-        """
-        return self._Modules
-
-    @Modules.setter
-    def Modules(self, Modules):
-        self._Modules = Modules
+        self._Modules = None
 
     @property
     def StartDate(self):
@@ -11749,13 +14591,24 @@ class DescribeCreditsUsageDetailRequest(AbstractModel):
     def EnvId(self, EnvId):
         self._EnvId = EnvId
 
+    @property
+    def Modules(self):
+        r"""<p>模块列表</p><p>枚举值：</p><ul><li>FLEXDB： 文档数据库</li><li>TDSQL： MYSQL数据库</li><li>SCF： 云函数</li><li>AI： 大模型</li><li>EKS： 云托管</li><li>COS： 云存储</li><li>HOSTING： 静态托管</li><li>Auth： 用户权限</li><li>APIInvocation： API调用</li><li>HTTPInvocation： HTTP调用</li><li>VM： 主机</li><li>Workflow： 工作流</li><li>Other： 其他</li><li>PostgreSQL： PostgreSQL</li><li>Token： Token</li><li>TCB_CI： TCB构建</li><li>StableIP： 固定IP</li><li>CBF： 云函数2.0</li></ul><p>若不传递该参数，默认返回所有可能存在的模块</p>
+        :rtype: list of str
+        """
+        return self._Modules
+
+    @Modules.setter
+    def Modules(self, Modules):
+        self._Modules = Modules
+
 
     def _deserialize(self, params):
-        self._Modules = params.get("Modules")
         self._StartDate = params.get("StartDate")
         self._EndDate = params.get("EndDate")
         self._NeedUsageDetails = params.get("NeedUsageDetails")
         self._EnvId = params.get("EnvId")
+        self._Modules = params.get("Modules")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -12269,6 +15122,216 @@ class DescribeCurveDataResponse(AbstractModel):
         self._Time = params.get("Time")
         self._NewValues = params.get("NewValues")
         self._Statistics = params.get("Statistics")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCustomAuthProviderRequest(AbstractModel):
+    r"""DescribeCustomAuthProvider请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EnvId: <p>环境id</p>
+        :type EnvId: str
+        :param _Identifier: <p>Provider标识(custom:开头)。最大 128 字符。</p>
+        :type Identifier: str
+        :param _Type: <p>身份源类型。SAML / CAS 时必须带 Type。</p><p>枚举值：</p><ul><li>oauth2： 删除oauth类型的身份源</li><li>oidc： 删除oidc类型的身份源</li><li>cas： 删除cas类型的身份源</li><li>saml： 删除saml类型的身份源</li></ul>
+        :type Type: str
+        """
+        self._EnvId = None
+        self._Identifier = None
+        self._Type = None
+
+    @property
+    def EnvId(self):
+        r"""<p>环境id</p>
+        :rtype: str
+        """
+        return self._EnvId
+
+    @EnvId.setter
+    def EnvId(self, EnvId):
+        self._EnvId = EnvId
+
+    @property
+    def Identifier(self):
+        r"""<p>Provider标识(custom:开头)。最大 128 字符。</p>
+        :rtype: str
+        """
+        return self._Identifier
+
+    @Identifier.setter
+    def Identifier(self, Identifier):
+        self._Identifier = Identifier
+
+    @property
+    def Type(self):
+        r"""<p>身份源类型。SAML / CAS 时必须带 Type。</p><p>枚举值：</p><ul><li>oauth2： 删除oauth类型的身份源</li><li>oidc： 删除oidc类型的身份源</li><li>cas： 删除cas类型的身份源</li><li>saml： 删除saml类型的身份源</li></ul>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+
+    def _deserialize(self, params):
+        self._EnvId = params.get("EnvId")
+        self._Identifier = params.get("Identifier")
+        self._Type = params.get("Type")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCustomAuthProviderResponse(AbstractModel):
+    r"""DescribeCustomAuthProvider返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Provider: <p>Provider详情</p>
+        :type Provider: :class:`tencentcloud.tcb.v20180608.models.CustomAuthProvider`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Provider = None
+        self._RequestId = None
+
+    @property
+    def Provider(self):
+        r"""<p>Provider详情</p>
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.CustomAuthProvider`
+        """
+        return self._Provider
+
+    @Provider.setter
+    def Provider(self, Provider):
+        self._Provider = Provider
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Provider") is not None:
+            self._Provider = CustomAuthProvider()
+            self._Provider._deserialize(params.get("Provider"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCustomAuthProvidersRequest(AbstractModel):
+    r"""DescribeCustomAuthProviders请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EnvId: <p>环境id</p>
+        :type EnvId: str
+        :param _Type: <p>身份源类型。SAML / CAS 时必须带 Type。最大 256 字符。</p><p>枚举值：</p><ul><li>oauth2： 删除oauth类型的身份源</li><li>oidc： 删除oidc类型的身份源</li><li>cas： 删除cas类型的身份源</li><li>saml： 删除saml类型的身份源</li></ul>
+        :type Type: str
+        """
+        self._EnvId = None
+        self._Type = None
+
+    @property
+    def EnvId(self):
+        r"""<p>环境id</p>
+        :rtype: str
+        """
+        return self._EnvId
+
+    @EnvId.setter
+    def EnvId(self, EnvId):
+        self._EnvId = EnvId
+
+    @property
+    def Type(self):
+        r"""<p>身份源类型。SAML / CAS 时必须带 Type。最大 256 字符。</p><p>枚举值：</p><ul><li>oauth2： 删除oauth类型的身份源</li><li>oidc： 删除oidc类型的身份源</li><li>cas： 删除cas类型的身份源</li><li>saml： 删除saml类型的身份源</li></ul>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+
+    def _deserialize(self, params):
+        self._EnvId = params.get("EnvId")
+        self._Type = params.get("Type")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCustomAuthProvidersResponse(AbstractModel):
+    r"""DescribeCustomAuthProviders返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Providers: <p>Provider列表</p>
+        :type Providers: list of CustomAuthProvider
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Providers = None
+        self._RequestId = None
+
+    @property
+    def Providers(self):
+        r"""<p>Provider列表</p>
+        :rtype: list of CustomAuthProvider
+        """
+        return self._Providers
+
+    @Providers.setter
+    def Providers(self, Providers):
+        self._Providers = Providers
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Providers") is not None:
+            self._Providers = []
+            for item in params.get("Providers"):
+                obj = CustomAuthProvider()
+                obj._deserialize(item)
+                self._Providers.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -14436,8 +17499,6 @@ class DescribePlatformCreditsUsageDetailRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Modules: <p>模块列表</p><p>枚举值：</p><ul><li>FLEXDB： 文档数据库</li><li>TDSQL： MYSQL数据库</li><li>SCF： 云函数</li><li>AI： 大模型</li><li>EKS： 云托管</li><li>COS： 云存储</li><li>HOSTING： 静态托管</li><li>Auth： 用户权限</li><li>APIInvocation： API调用</li><li>HTTPInvocation： HTTP调用</li><li>VM： 主机</li><li>Workflow： 工作流</li><li>Other： 其他</li><li>PostgreSQL： PostgreSQL</li><li>Token： Token</li></ul>
-        :type Modules: list of str
         :param _StartDate: <p>开始日期</p><p>参数格式：YYYY-MM-DD</p>
         :type StartDate: str
         :param _EndDate: <p>结束日期</p><p>参数格式：YYYY-MM-DD</p>
@@ -14446,26 +17507,17 @@ class DescribePlatformCreditsUsageDetailRequest(AbstractModel):
         :type NeedUsageDetails: bool
         :param _PlatformId: <p>平台版套餐id</p>
         :type PlatformId: str
+        :param _Modules: <p>模块列表</p><p>枚举值：</p><ul><li>FLEXDB： 文档数据库</li><li>TDSQL： MYSQL数据库</li><li>SCF： 云函数</li><li>AI： 大模型</li><li>EKS： 云托管</li><li>COS： 云存储</li><li>HOSTING： 静态托管</li><li>Auth： 用户权限</li><li>APIInvocation： API调用</li><li>HTTPInvocation： HTTP调用</li><li>VM： 主机</li><li>Workflow： 工作流</li><li>Other： 其他</li><li>PostgreSQL： PostgreSQL</li><li>Token： Token</li><li>CBF： 云函数2.0</li></ul><p>若不传递该参数，默认返回所有可能存在的模块</p>
+        :type Modules: list of str
         :param _QueryLevel: <p>查询返回数据时间界别</p><p>枚举值：</p><ul><li>Daily： 按照天级别返回数据</li><li>Hourly： 按照小时级别返回数据</li></ul><p>默认值：Daily</p><p>部分数据按照天级别统计，无法按照小时级别返回</p>
         :type QueryLevel: str
         """
-        self._Modules = None
         self._StartDate = None
         self._EndDate = None
         self._NeedUsageDetails = None
         self._PlatformId = None
+        self._Modules = None
         self._QueryLevel = None
-
-    @property
-    def Modules(self):
-        r"""<p>模块列表</p><p>枚举值：</p><ul><li>FLEXDB： 文档数据库</li><li>TDSQL： MYSQL数据库</li><li>SCF： 云函数</li><li>AI： 大模型</li><li>EKS： 云托管</li><li>COS： 云存储</li><li>HOSTING： 静态托管</li><li>Auth： 用户权限</li><li>APIInvocation： API调用</li><li>HTTPInvocation： HTTP调用</li><li>VM： 主机</li><li>Workflow： 工作流</li><li>Other： 其他</li><li>PostgreSQL： PostgreSQL</li><li>Token： Token</li></ul>
-        :rtype: list of str
-        """
-        return self._Modules
-
-    @Modules.setter
-    def Modules(self, Modules):
-        self._Modules = Modules
 
     @property
     def StartDate(self):
@@ -14512,6 +17564,17 @@ class DescribePlatformCreditsUsageDetailRequest(AbstractModel):
         self._PlatformId = PlatformId
 
     @property
+    def Modules(self):
+        r"""<p>模块列表</p><p>枚举值：</p><ul><li>FLEXDB： 文档数据库</li><li>TDSQL： MYSQL数据库</li><li>SCF： 云函数</li><li>AI： 大模型</li><li>EKS： 云托管</li><li>COS： 云存储</li><li>HOSTING： 静态托管</li><li>Auth： 用户权限</li><li>APIInvocation： API调用</li><li>HTTPInvocation： HTTP调用</li><li>VM： 主机</li><li>Workflow： 工作流</li><li>Other： 其他</li><li>PostgreSQL： PostgreSQL</li><li>Token： Token</li><li>CBF： 云函数2.0</li></ul><p>若不传递该参数，默认返回所有可能存在的模块</p>
+        :rtype: list of str
+        """
+        return self._Modules
+
+    @Modules.setter
+    def Modules(self, Modules):
+        self._Modules = Modules
+
+    @property
     def QueryLevel(self):
         r"""<p>查询返回数据时间界别</p><p>枚举值：</p><ul><li>Daily： 按照天级别返回数据</li><li>Hourly： 按照小时级别返回数据</li></ul><p>默认值：Daily</p><p>部分数据按照天级别统计，无法按照小时级别返回</p>
         :rtype: str
@@ -14524,11 +17587,11 @@ class DescribePlatformCreditsUsageDetailRequest(AbstractModel):
 
 
     def _deserialize(self, params):
-        self._Modules = params.get("Modules")
         self._StartDate = params.get("StartDate")
         self._EndDate = params.get("EndDate")
         self._NeedUsageDetails = params.get("NeedUsageDetails")
         self._PlatformId = params.get("PlatformId")
+        self._Modules = params.get("Modules")
         self._QueryLevel = params.get("QueryLevel")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
@@ -20745,7 +23808,7 @@ class HTTPServiceCacheKeyParams(AbstractModel):
         :type QueryStringSwitch: str
         :param _QueryStringAction: <p>QueryStringSwitch=on 时必填</p><p>枚举值：</p><ul><li>includeCustom： 白名单</li><li>excludeCustom： 黑名单</li></ul>
         :type QueryStringAction: str
-        :param _QueryStringValues: <p>参数名列表</p><p>入参限制：最多 30 项，单项 1~128 字节</p>
+        :param _QueryStringValues: <p>参数名列表</p><p>入参限制：最多 100 项，单项 1～128 字节，仅支持大小写字母、数字、下划线（_）和连字符（-）</p>
         :type QueryStringValues: list of str
         """
         self._FullURLCache = None
@@ -20788,7 +23851,7 @@ class HTTPServiceCacheKeyParams(AbstractModel):
 
     @property
     def QueryStringValues(self):
-        r"""<p>参数名列表</p><p>入参限制：最多 30 项，单项 1~128 字节</p>
+        r"""<p>参数名列表</p><p>入参限制：最多 100 项，单项 1～128 字节，仅支持大小写字母、数字、下划线（_）和连字符（-）</p>
         :rtype: list of str
         """
         return self._QueryStringValues
@@ -21595,7 +24658,7 @@ class HTTPServiceExtension(AbstractModel):
         :type HeadersHandler: :class:`tencentcloud.tcb.v20180608.models.HTTPServiceHeadersHandler`
         :param _Cache: <p>HTTPService 缓存配置，仅限自定义域名配置。包含Cache 节点缓存 / MaxAge 浏览器缓存 / CacheKey 自定义缓存键</p>
         :type Cache: :class:`tencentcloud.tcb.v20180608.models.HTTPServiceCacheSet`
-        :param _Security: <p>安全防控配置，支持 RefererControl 防盗链、IPControl IP 黑白名单、UAControl UA 过滤三个模块</p>
+        :param _Security: <p>安全防护配置。BASIC 支持 Referer、客户端 IP、UA 防护；PRECISE 支持 URL 路径、完整 URI、请求方法、Host、客户端 IP、Referer、UA 及自定义请求头条件</p>
         :type Security: :class:`tencentcloud.tcb.v20180608.models.HTTPServiceSecuritySet`
         """
         self._HeadersHandler = None
@@ -21626,7 +24689,7 @@ class HTTPServiceExtension(AbstractModel):
 
     @property
     def Security(self):
-        r"""<p>安全防控配置，支持 RefererControl 防盗链、IPControl IP 黑白名单、UAControl UA 过滤三个模块</p>
+        r"""<p>安全防护配置。BASIC 支持 Referer、客户端 IP、UA 防护；PRECISE 支持 URL 路径、完整 URI、请求方法、Host、客户端 IP、Referer、UA 及自定义请求头条件</p>
         :rtype: :class:`tencentcloud.tcb.v20180608.models.HTTPServiceSecuritySet`
         """
         return self._Security
@@ -22378,7 +25441,7 @@ class HTTPServiceRuleCondition(AbstractModel):
         :type Target: str
         :param _MatchType: <p>MatchType 字符串匹配类型</p><p>枚举值：</p><ul><li>PREFIX：  前缀匹配</li><li>SUFFIX： 后缀匹配</li><li>CONTAINS： 包含匹配</li><li>EXACT： 精确匹配</li></ul>
         :type MatchType: str
-        :param _Values: <p>Values 匹配值集合，Values 内任一命中即认为条件成立（OR 语义）</p><p>入参限制：单项 1~1024 字节，最多 30 条</p>
+        :param _Values: <p>Values 匹配值集合，Values 内任一命中即认为条件成立（OR 语义）</p><p>入参限制：单项 1~1024 字节，最多 100 条</p>
         :type Values: list of str
         """
         self._Target = None
@@ -22409,7 +25472,7 @@ class HTTPServiceRuleCondition(AbstractModel):
 
     @property
     def Values(self):
-        r"""<p>Values 匹配值集合，Values 内任一命中即认为条件成立（OR 语义）</p><p>入参限制：单项 1~1024 字节，最多 30 条</p>
+        r"""<p>Values 匹配值集合，Values 内任一命中即认为条件成立（OR 语义）</p><p>入参限制：单项 1~1024 字节，最多 100 条</p>
         :rtype: list of str
         """
         return self._Values
@@ -22556,13 +25619,13 @@ class HTTPServiceSecurityRuleCondition(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Target: <p>Target 匹配对象</p><p>枚举值：</p><ul><li>URL_PATH： 请求 URI 路径（不含查询串），例：/static/logo.jpg</li><li>FULL_URI： 完整 URI（路径 + 查询串），例：/download?type=hd</li><li>METHOD： 请求方法</li><li>HOST： 请求 Host</li><li>CLIENT_IP： 客户端 IP</li><li>REFERER： Referer 请求头，values规范：不需要 http(s):// 开头，填写形如 www.test.com</li><li>UA： User-Agent 请求头</li><li>HEADER： 自定义请求头</li></ul>
+        :param _Target: <p>Target 匹配对象，BASIC Target：仅支持 CLIENT_IP、REFERER、UA，其他 Target 仅用于 PRECISE</p><p>枚举值：</p><ul><li>URL_PATH： 请求 URI 路径（不含查询串），例：/static/logo.jpg</li><li>FULL_URI： 完整 URI（路径 + 查询串），例：/download?type=hd</li><li>METHOD： 请求方法，仅支持 EQ、NE</li><li>HOST： 请求 Host</li><li>CLIENT_IP： 客户端 IP。仅支持 EQ、NE；Values仅支持 IPv4 单 IP 或 IPv4 CIDR，不支持 IPv6</li><li>REFERER： Referer 请求头原始值，协议参与匹配；EQ/NE 按完整字符串匹配，HTTP/HTTPS 需分别配置</li><li>UA： User-Agent 请求头</li><li>HEADER： 自定义请求头</li></ul>
         :type Target: str
-        :param _Key: <p>Key 自定义请求头名称，仅 Target=HEADER 时必填</p>
+        :param _Key: <p>Key 自定义请求头名称，仅 Target=HEADER 时必填，其他 Target 不得填写。长度为 1～64 字节，仅支持大小写英文字母、数字及以下字符：!、#、%、*、+、-、.、^、_、~</p>
         :type Key: str
         :param _MatchType: <p>MatchType 字符串匹配类型</p><p>枚举值：</p><ul><li>EQ： 等于</li><li>NE： 不等于</li><li>WILDCARD_MATCH： 通配符匹配</li><li>WILDCARD_NOT_MATCH： 通配符不匹配</li><li>EMPTY： 为空</li><li>NOT_EMPTY： 不为空</li><li>EXISTS： 存在</li><li>NOT_EXISTS： 不存在</li></ul>
         :type MatchType: str
-        :param _Values: <p>Values 匹配值集合，Values 内任一命中即认为条件成立（OR 语义）</p><p>入参限制：单项 1~1024 字节，最多 30 条</p>
+        :param _Values: <p>Values 匹配值集合，Values 内任一命中即认为条件成立（OR 语义）</p><p>入参限制：Values 内任一命中即认为条件成立（OR 语义）。单项 1～1024 字节，最多 100 条。EQ、NE、WILDCARD_MATCH、WILDCARD_NOT_MATCH 至少传 1 项；EMPTY、NOT_EMPTY、EXISTS、NOT_EXISTS 不得传 Values。</p>
         :type Values: list of str
         """
         self._Target = None
@@ -22572,7 +25635,7 @@ class HTTPServiceSecurityRuleCondition(AbstractModel):
 
     @property
     def Target(self):
-        r"""<p>Target 匹配对象</p><p>枚举值：</p><ul><li>URL_PATH： 请求 URI 路径（不含查询串），例：/static/logo.jpg</li><li>FULL_URI： 完整 URI（路径 + 查询串），例：/download?type=hd</li><li>METHOD： 请求方法</li><li>HOST： 请求 Host</li><li>CLIENT_IP： 客户端 IP</li><li>REFERER： Referer 请求头，values规范：不需要 http(s):// 开头，填写形如 www.test.com</li><li>UA： User-Agent 请求头</li><li>HEADER： 自定义请求头</li></ul>
+        r"""<p>Target 匹配对象，BASIC Target：仅支持 CLIENT_IP、REFERER、UA，其他 Target 仅用于 PRECISE</p><p>枚举值：</p><ul><li>URL_PATH： 请求 URI 路径（不含查询串），例：/static/logo.jpg</li><li>FULL_URI： 完整 URI（路径 + 查询串），例：/download?type=hd</li><li>METHOD： 请求方法，仅支持 EQ、NE</li><li>HOST： 请求 Host</li><li>CLIENT_IP： 客户端 IP。仅支持 EQ、NE；Values仅支持 IPv4 单 IP 或 IPv4 CIDR，不支持 IPv6</li><li>REFERER： Referer 请求头原始值，协议参与匹配；EQ/NE 按完整字符串匹配，HTTP/HTTPS 需分别配置</li><li>UA： User-Agent 请求头</li><li>HEADER： 自定义请求头</li></ul>
         :rtype: str
         """
         return self._Target
@@ -22583,7 +25646,7 @@ class HTTPServiceSecurityRuleCondition(AbstractModel):
 
     @property
     def Key(self):
-        r"""<p>Key 自定义请求头名称，仅 Target=HEADER 时必填</p>
+        r"""<p>Key 自定义请求头名称，仅 Target=HEADER 时必填，其他 Target 不得填写。长度为 1～64 字节，仅支持大小写英文字母、数字及以下字符：!、#、%、*、+、-、.、^、_、~</p>
         :rtype: str
         """
         return self._Key
@@ -22605,7 +25668,7 @@ class HTTPServiceSecurityRuleCondition(AbstractModel):
 
     @property
     def Values(self):
-        r"""<p>Values 匹配值集合，Values 内任一命中即认为条件成立（OR 语义）</p><p>入参限制：单项 1~1024 字节，最多 30 条</p>
+        r"""<p>Values 匹配值集合，Values 内任一命中即认为条件成立（OR 语义）</p><p>入参限制：Values 内任一命中即认为条件成立（OR 语义）。单项 1～1024 字节，最多 100 条。EQ、NE、WILDCARD_MATCH、WILDCARD_NOT_MATCH 至少传 1 项；EMPTY、NOT_EMPTY、EXISTS、NOT_EXISTS 不得传 Values。</p>
         :rtype: list of str
         """
         return self._Values
@@ -22631,22 +25694,22 @@ class HTTPServiceSecurityRuleCondition(AbstractModel):
 
 
 class HTTPServiceSecuritySet(AbstractModel):
-    r"""HTTPServiceSecuritySet 安全防控配置（域名维度）。
-    承载三类安全能力：RefererControl 防盗链 / IPControl IP 黑白名单 / UAControl UA 过滤。
-    仅支持自定义域名；Rules 按数组顺序为优先级顺序，Rules[n-1] 优先级最高（命中即短路后续规则）。
+    r"""HTTPServiceSecuritySet 安全防控配置（域名维度）。仅支持自定义域名。
+    BASIC 支持 Referer、客户端 IP、UA 防护；PRECISE 支持 URL 路径、完整 URI、请求方法、Host、客户端 IP、Referer、UA 及自定义请求头条件。
+    规则优先级说明：仅 PRECISE 支持 Priority，数值越小优先级越高，未设置按 0 处理；同优先级按 OBSERVE → ALLOW → DENY 顺序评估。OBSERVE 命中后继续评估，ALLOW/DENY 命中后终止。
 
     """
 
     def __init__(self):
         r"""
-        :param _Rules: <p>安全规则列表</p><p>入参限制：基础最多 50 条，精确最多 5 条</p>
+        :param _Rules: <p>安全规则列表</p><p>入参限制：基础防护默认最多 100 条，精确匹配最多 5 条；精确匹配实际可用数量受环境套餐限制</p>
         :type Rules: list of HTTPServiceSecurityRule
         """
         self._Rules = None
 
     @property
     def Rules(self):
-        r"""<p>安全规则列表</p><p>入参限制：基础最多 50 条，精确最多 5 条</p>
+        r"""<p>安全规则列表</p><p>入参限制：基础防护默认最多 100 条，精确匹配最多 5 条；精确匹配实际可用数量受环境套餐限制</p>
         :rtype: list of HTTPServiceSecurityRule
         """
         return self._Rules
@@ -25472,6 +28535,382 @@ class ModifyAIModelStatusResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class ModifyAuthConfigRequest(AbstractModel):
+    r"""ModifyAuthConfig请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EnvId: <p>环境id</p>
+        :type EnvId: str
+        :param _Config: <p>认证配置对象(扁平PascalCase键,PATCH语义)。字段详见 AuthConfig 数据结构。</p>
+        :type Config: :class:`tencentcloud.tcb.v20180608.models.AuthConfig`
+        """
+        self._EnvId = None
+        self._Config = None
+
+    @property
+    def EnvId(self):
+        r"""<p>环境id</p>
+        :rtype: str
+        """
+        return self._EnvId
+
+    @EnvId.setter
+    def EnvId(self, EnvId):
+        self._EnvId = EnvId
+
+    @property
+    def Config(self):
+        r"""<p>认证配置对象(扁平PascalCase键,PATCH语义)。字段详见 AuthConfig 数据结构。</p>
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.AuthConfig`
+        """
+        return self._Config
+
+    @Config.setter
+    def Config(self, Config):
+        self._Config = Config
+
+
+    def _deserialize(self, params):
+        self._EnvId = params.get("EnvId")
+        if params.get("Config") is not None:
+            self._Config = AuthConfig()
+            self._Config._deserialize(params.get("Config"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyAuthConfigResponse(AbstractModel):
+    r"""ModifyAuthConfig返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyAuthEmailTemplateRequest(AbstractModel):
+    r"""ModifyAuthEmailTemplate请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EnvId: <p>环境id</p>
+        :type EnvId: str
+        :param _Template: <p>模板枚举：invite/confirmation/recovery/email_change/magic_link/reauthentication。最大 256 字符。</p>
+        :type Template: str
+        """
+        self._EnvId = None
+        self._Template = None
+
+    @property
+    def EnvId(self):
+        r"""<p>环境id</p>
+        :rtype: str
+        """
+        return self._EnvId
+
+    @EnvId.setter
+    def EnvId(self, EnvId):
+        self._EnvId = EnvId
+
+    @property
+    def Template(self):
+        r"""<p>模板枚举：invite/confirmation/recovery/email_change/magic_link/reauthentication。最大 256 字符。</p>
+        :rtype: str
+        """
+        return self._Template
+
+    @Template.setter
+    def Template(self, Template):
+        self._Template = Template
+
+
+    def _deserialize(self, params):
+        self._EnvId = params.get("EnvId")
+        self._Template = params.get("Template")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyAuthEmailTemplateResponse(AbstractModel):
+    r"""ModifyAuthEmailTemplate返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyAuthUserRequest(AbstractModel):
+    r"""ModifyAuthUser请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EnvId: <p>环境id</p>
+        :type EnvId: str
+        :param _Id: <p>用户UUID</p>
+        :type Id: str
+        :param _Email: <p>邮箱(可选)</p>
+        :type Email: str
+        :param _Phone: <p>手机号(可选)</p>
+        :type Phone: str
+        :param _Password: <p>密码(可选)</p>
+        :type Password: str
+        :param _EmailConfirm: <p>直接标记邮箱已确认</p>
+        :type EmailConfirm: bool
+        :param _PhoneConfirm: <p>直接标记手机已确认</p>
+        :type PhoneConfirm: bool
+        :param _UserMetadata: <p>用户自定义资料。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;username&quot;:&quot;alice&quot;}</p>
+        :type UserMetadata: str
+        :param _AppMetadata: <p>管理员维度metadata(用户不可改)。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;role&quot;:&quot;admin&quot;}</p>
+        :type AppMetadata: str
+        :param _BanDuration: <p>封禁时长：&quot;876000h&quot;=永久封禁；&quot;none&quot;=解封。最大 32 字符。</p>
+        :type BanDuration: str
+        """
+        self._EnvId = None
+        self._Id = None
+        self._Email = None
+        self._Phone = None
+        self._Password = None
+        self._EmailConfirm = None
+        self._PhoneConfirm = None
+        self._UserMetadata = None
+        self._AppMetadata = None
+        self._BanDuration = None
+
+    @property
+    def EnvId(self):
+        r"""<p>环境id</p>
+        :rtype: str
+        """
+        return self._EnvId
+
+    @EnvId.setter
+    def EnvId(self, EnvId):
+        self._EnvId = EnvId
+
+    @property
+    def Id(self):
+        r"""<p>用户UUID</p>
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Email(self):
+        r"""<p>邮箱(可选)</p>
+        :rtype: str
+        """
+        return self._Email
+
+    @Email.setter
+    def Email(self, Email):
+        self._Email = Email
+
+    @property
+    def Phone(self):
+        r"""<p>手机号(可选)</p>
+        :rtype: str
+        """
+        return self._Phone
+
+    @Phone.setter
+    def Phone(self, Phone):
+        self._Phone = Phone
+
+    @property
+    def Password(self):
+        r"""<p>密码(可选)</p>
+        :rtype: str
+        """
+        return self._Password
+
+    @Password.setter
+    def Password(self, Password):
+        self._Password = Password
+
+    @property
+    def EmailConfirm(self):
+        r"""<p>直接标记邮箱已确认</p>
+        :rtype: bool
+        """
+        return self._EmailConfirm
+
+    @EmailConfirm.setter
+    def EmailConfirm(self, EmailConfirm):
+        self._EmailConfirm = EmailConfirm
+
+    @property
+    def PhoneConfirm(self):
+        r"""<p>直接标记手机已确认</p>
+        :rtype: bool
+        """
+        return self._PhoneConfirm
+
+    @PhoneConfirm.setter
+    def PhoneConfirm(self, PhoneConfirm):
+        self._PhoneConfirm = PhoneConfirm
+
+    @property
+    def UserMetadata(self):
+        r"""<p>用户自定义资料。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;username&quot;:&quot;alice&quot;}</p>
+        :rtype: str
+        """
+        return self._UserMetadata
+
+    @UserMetadata.setter
+    def UserMetadata(self, UserMetadata):
+        self._UserMetadata = UserMetadata
+
+    @property
+    def AppMetadata(self):
+        r"""<p>管理员维度metadata(用户不可改)。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;role&quot;:&quot;admin&quot;}</p>
+        :rtype: str
+        """
+        return self._AppMetadata
+
+    @AppMetadata.setter
+    def AppMetadata(self, AppMetadata):
+        self._AppMetadata = AppMetadata
+
+    @property
+    def BanDuration(self):
+        r"""<p>封禁时长：&quot;876000h&quot;=永久封禁；&quot;none&quot;=解封。最大 32 字符。</p>
+        :rtype: str
+        """
+        return self._BanDuration
+
+    @BanDuration.setter
+    def BanDuration(self, BanDuration):
+        self._BanDuration = BanDuration
+
+
+    def _deserialize(self, params):
+        self._EnvId = params.get("EnvId")
+        self._Id = params.get("Id")
+        self._Email = params.get("Email")
+        self._Phone = params.get("Phone")
+        self._Password = params.get("Password")
+        self._EmailConfirm = params.get("EmailConfirm")
+        self._PhoneConfirm = params.get("PhoneConfirm")
+        self._UserMetadata = params.get("UserMetadata")
+        self._AppMetadata = params.get("AppMetadata")
+        self._BanDuration = params.get("BanDuration")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyAuthUserResponse(AbstractModel):
+    r"""ModifyAuthUser返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _User: <p>更新后的用户对象</p>
+        :type User: :class:`tencentcloud.tcb.v20180608.models.AuthUser`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._User = None
+        self._RequestId = None
+
+    @property
+    def User(self):
+        r"""<p>更新后的用户对象</p>
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.AuthUser`
+        """
+        return self._User
+
+    @User.setter
+    def User(self, User):
+        self._User = User
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("User") is not None:
+            self._User = AuthUser()
+            self._User._deserialize(params.get("User"))
+        self._RequestId = params.get("RequestId")
+
+
 class ModifyClientRequest(AbstractModel):
     r"""ModifyClient请求参数结构体
 
@@ -25672,6 +29111,447 @@ class ModifyClsTopicResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyCustomAuthProviderRequest(AbstractModel):
+    r"""ModifyCustomAuthProvider请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EnvId: <p>环境id</p>
+        :type EnvId: str
+        :param _Identifier: <p>Provider标识，oautha2或者oidc类型必须以custom:开头。最大 128 字符。SAML 创建时建议始终传 Identifier，如果不传，删除SAML类型只能拿 Id（UUID）去删，如果SAMLIdentifier这样响应有、回传可删，形成闭环。</p>
+        :type Identifier: str
+        :param _Name: <p>展示名。最大 128 字符。</p>
+        :type Name: str
+        :param _ClientId: <p>OAuth client id</p>
+        :type ClientId: str
+        :param _ClientSecret: <p>OAuth client secret(明文；响应中永不出现)。最大 512 字符。</p>
+        :type ClientSecret: str
+        :param _AcceptableClientIds: <p>OIDC多audience。最多支持 100 个。</p>
+        :type AcceptableClientIds: list of str
+        :param _Scopes: <p>请求scope</p>
+        :type Scopes: list of str
+        :param _PKCEEnabled: <p>PKCEEnabled</p>
+        :type PKCEEnabled: bool
+        :param _AttributeMapping: <p>用户属性映射规则。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;email&quot;:&quot;$.email&quot;}</p>
+        :type AttributeMapping: str
+        :param _CustomClaimsAllowList: <p>把指定 claim 透传进 JWT 的 custom_claims，供 RLS 策略使用</p>
+        :type CustomClaimsAllowList: list of str
+        :param _AuthorizationParams: <p>额外授权查询参数。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;prompt&quot;:&quot;consent&quot;}</p>
+        :type AuthorizationParams: str
+        :param _Enabled: <p>启停开关</p>
+        :type Enabled: bool
+        :param _EmailOptional: <p>允许不返回email</p>
+        :type EmailOptional: bool
+        :param _Issuer: <p>OIDC Issuer(仅oidc)。最大 512 字符。</p>
+        :type Issuer: str
+        :param _DiscoveryUrl: <p>OIDC Discovery URL(仅oidc)。最大 1024 字符。</p>
+        :type DiscoveryUrl: str
+        :param _SkipNonceCheck: <p>跳过nonce校验(仅oidc)</p>
+        :type SkipNonceCheck: bool
+        :param _AuthorizationUrl: <p>授权端点(仅oauth2)。最大 1024 字符。</p>
+        :type AuthorizationUrl: str
+        :param _TokenUrl: <p>Token端点(仅oauth2)</p>
+        :type TokenUrl: str
+        :param _UserInfoUrl: <p>查询用户信息端点</p>
+        :type UserInfoUrl: str
+        :param _JwksUri: <p>JWKS URI(仅oauth2)。最大 1024 字符。</p>
+        :type JwksUri: str
+        :param _MetadataXml: <p>IdP 在内网/无发布地址，管理员从 IdP 控制台导出 XML 粘贴</p>
+        :type MetadataXml: str
+        :param _MetadataUrl: <p>IdP 有公网可达的元数据发布地址（Okta、Entra ID、Keycloak 都有），证书轮换时无需人工更新</p>
+        :type MetadataUrl: str
+        :param _NameIdFormat: <p>控制 SP 发起认证请求时 AuthnRequest.NameIDPolicy.Format 的值，即「要求 IdP 用什么形式标识用户」。影响登录后拿到的用户 ID 形态。</p><p>枚举值：</p><ul><li>不传： 用户ID以SP 元数据声明 persistent，大多数 IdP，可以获取到稳定不透明 ID（如 UUID）。</li><li>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress： 用户 ID 即邮箱（会转小写，同时回填 email），IdP 用邮箱做主体，或你希望 SAML 用户与邮箱账户打通。</li><li>urn:oasis:names:tc:SAML:2.0:nameid-format:persistent： 显式要求持久 ID，某些 IdP 要求显式声明。</li><li>urn:oasis:names:tc:SAML:2.0:nameid-format:transient： 每次断言都变的临时 ID，基本别用：无法识别同一用户（代码注释明确说它不能用于标识用户）。</li><li>urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified： SP不指定，由 IdP 决定，IdP 不接受任何 format 要求时的兜底。</li></ul>
+        :type NameIdFormat: str
+        :param _ProviderType: <p>身份源类型，创建后不可改。最大 256 字符。</p><p>枚举值：</p><ul><li>oauth2： oauth2类型</li><li>oidc： oidc类型</li><li>saml： saml类型</li><li>cas： cas类型</li></ul>
+        :type ProviderType: str
+        :param _NameAttribute: <p>可选，CAS 专属，ProviderType=cas 时生效。CAS IdP serviceValidate 响应中用户名属性的取值键，即从认证成功报文里提取用户唯一标识的字段名。未配置时数据面按 “user”取值。支持点路径下钻嵌套结构，如 attributes.uid</p><p>默认值：user</p>
+        :type NameAttribute: str
+        """
+        self._EnvId = None
+        self._Identifier = None
+        self._Name = None
+        self._ClientId = None
+        self._ClientSecret = None
+        self._AcceptableClientIds = None
+        self._Scopes = None
+        self._PKCEEnabled = None
+        self._AttributeMapping = None
+        self._CustomClaimsAllowList = None
+        self._AuthorizationParams = None
+        self._Enabled = None
+        self._EmailOptional = None
+        self._Issuer = None
+        self._DiscoveryUrl = None
+        self._SkipNonceCheck = None
+        self._AuthorizationUrl = None
+        self._TokenUrl = None
+        self._UserInfoUrl = None
+        self._JwksUri = None
+        self._MetadataXml = None
+        self._MetadataUrl = None
+        self._NameIdFormat = None
+        self._ProviderType = None
+        self._NameAttribute = None
+
+    @property
+    def EnvId(self):
+        r"""<p>环境id</p>
+        :rtype: str
+        """
+        return self._EnvId
+
+    @EnvId.setter
+    def EnvId(self, EnvId):
+        self._EnvId = EnvId
+
+    @property
+    def Identifier(self):
+        r"""<p>Provider标识，oautha2或者oidc类型必须以custom:开头。最大 128 字符。SAML 创建时建议始终传 Identifier，如果不传，删除SAML类型只能拿 Id（UUID）去删，如果SAMLIdentifier这样响应有、回传可删，形成闭环。</p>
+        :rtype: str
+        """
+        return self._Identifier
+
+    @Identifier.setter
+    def Identifier(self, Identifier):
+        self._Identifier = Identifier
+
+    @property
+    def Name(self):
+        r"""<p>展示名。最大 128 字符。</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def ClientId(self):
+        r"""<p>OAuth client id</p>
+        :rtype: str
+        """
+        return self._ClientId
+
+    @ClientId.setter
+    def ClientId(self, ClientId):
+        self._ClientId = ClientId
+
+    @property
+    def ClientSecret(self):
+        r"""<p>OAuth client secret(明文；响应中永不出现)。最大 512 字符。</p>
+        :rtype: str
+        """
+        return self._ClientSecret
+
+    @ClientSecret.setter
+    def ClientSecret(self, ClientSecret):
+        self._ClientSecret = ClientSecret
+
+    @property
+    def AcceptableClientIds(self):
+        r"""<p>OIDC多audience。最多支持 100 个。</p>
+        :rtype: list of str
+        """
+        return self._AcceptableClientIds
+
+    @AcceptableClientIds.setter
+    def AcceptableClientIds(self, AcceptableClientIds):
+        self._AcceptableClientIds = AcceptableClientIds
+
+    @property
+    def Scopes(self):
+        r"""<p>请求scope</p>
+        :rtype: list of str
+        """
+        return self._Scopes
+
+    @Scopes.setter
+    def Scopes(self, Scopes):
+        self._Scopes = Scopes
+
+    @property
+    def PKCEEnabled(self):
+        r"""<p>PKCEEnabled</p>
+        :rtype: bool
+        """
+        return self._PKCEEnabled
+
+    @PKCEEnabled.setter
+    def PKCEEnabled(self, PKCEEnabled):
+        self._PKCEEnabled = PKCEEnabled
+
+    @property
+    def AttributeMapping(self):
+        r"""<p>用户属性映射规则。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;email&quot;:&quot;$.email&quot;}</p>
+        :rtype: str
+        """
+        return self._AttributeMapping
+
+    @AttributeMapping.setter
+    def AttributeMapping(self, AttributeMapping):
+        self._AttributeMapping = AttributeMapping
+
+    @property
+    def CustomClaimsAllowList(self):
+        r"""<p>把指定 claim 透传进 JWT 的 custom_claims，供 RLS 策略使用</p>
+        :rtype: list of str
+        """
+        return self._CustomClaimsAllowList
+
+    @CustomClaimsAllowList.setter
+    def CustomClaimsAllowList(self, CustomClaimsAllowList):
+        self._CustomClaimsAllowList = CustomClaimsAllowList
+
+    @property
+    def AuthorizationParams(self):
+        r"""<p>额外授权查询参数。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;prompt&quot;:&quot;consent&quot;}</p>
+        :rtype: str
+        """
+        return self._AuthorizationParams
+
+    @AuthorizationParams.setter
+    def AuthorizationParams(self, AuthorizationParams):
+        self._AuthorizationParams = AuthorizationParams
+
+    @property
+    def Enabled(self):
+        r"""<p>启停开关</p>
+        :rtype: bool
+        """
+        return self._Enabled
+
+    @Enabled.setter
+    def Enabled(self, Enabled):
+        self._Enabled = Enabled
+
+    @property
+    def EmailOptional(self):
+        r"""<p>允许不返回email</p>
+        :rtype: bool
+        """
+        return self._EmailOptional
+
+    @EmailOptional.setter
+    def EmailOptional(self, EmailOptional):
+        self._EmailOptional = EmailOptional
+
+    @property
+    def Issuer(self):
+        r"""<p>OIDC Issuer(仅oidc)。最大 512 字符。</p>
+        :rtype: str
+        """
+        return self._Issuer
+
+    @Issuer.setter
+    def Issuer(self, Issuer):
+        self._Issuer = Issuer
+
+    @property
+    def DiscoveryUrl(self):
+        r"""<p>OIDC Discovery URL(仅oidc)。最大 1024 字符。</p>
+        :rtype: str
+        """
+        return self._DiscoveryUrl
+
+    @DiscoveryUrl.setter
+    def DiscoveryUrl(self, DiscoveryUrl):
+        self._DiscoveryUrl = DiscoveryUrl
+
+    @property
+    def SkipNonceCheck(self):
+        r"""<p>跳过nonce校验(仅oidc)</p>
+        :rtype: bool
+        """
+        return self._SkipNonceCheck
+
+    @SkipNonceCheck.setter
+    def SkipNonceCheck(self, SkipNonceCheck):
+        self._SkipNonceCheck = SkipNonceCheck
+
+    @property
+    def AuthorizationUrl(self):
+        r"""<p>授权端点(仅oauth2)。最大 1024 字符。</p>
+        :rtype: str
+        """
+        return self._AuthorizationUrl
+
+    @AuthorizationUrl.setter
+    def AuthorizationUrl(self, AuthorizationUrl):
+        self._AuthorizationUrl = AuthorizationUrl
+
+    @property
+    def TokenUrl(self):
+        r"""<p>Token端点(仅oauth2)</p>
+        :rtype: str
+        """
+        return self._TokenUrl
+
+    @TokenUrl.setter
+    def TokenUrl(self, TokenUrl):
+        self._TokenUrl = TokenUrl
+
+    @property
+    def UserInfoUrl(self):
+        r"""<p>查询用户信息端点</p>
+        :rtype: str
+        """
+        return self._UserInfoUrl
+
+    @UserInfoUrl.setter
+    def UserInfoUrl(self, UserInfoUrl):
+        self._UserInfoUrl = UserInfoUrl
+
+    @property
+    def JwksUri(self):
+        r"""<p>JWKS URI(仅oauth2)。最大 1024 字符。</p>
+        :rtype: str
+        """
+        return self._JwksUri
+
+    @JwksUri.setter
+    def JwksUri(self, JwksUri):
+        self._JwksUri = JwksUri
+
+    @property
+    def MetadataXml(self):
+        r"""<p>IdP 在内网/无发布地址，管理员从 IdP 控制台导出 XML 粘贴</p>
+        :rtype: str
+        """
+        return self._MetadataXml
+
+    @MetadataXml.setter
+    def MetadataXml(self, MetadataXml):
+        self._MetadataXml = MetadataXml
+
+    @property
+    def MetadataUrl(self):
+        r"""<p>IdP 有公网可达的元数据发布地址（Okta、Entra ID、Keycloak 都有），证书轮换时无需人工更新</p>
+        :rtype: str
+        """
+        return self._MetadataUrl
+
+    @MetadataUrl.setter
+    def MetadataUrl(self, MetadataUrl):
+        self._MetadataUrl = MetadataUrl
+
+    @property
+    def NameIdFormat(self):
+        r"""<p>控制 SP 发起认证请求时 AuthnRequest.NameIDPolicy.Format 的值，即「要求 IdP 用什么形式标识用户」。影响登录后拿到的用户 ID 形态。</p><p>枚举值：</p><ul><li>不传： 用户ID以SP 元数据声明 persistent，大多数 IdP，可以获取到稳定不透明 ID（如 UUID）。</li><li>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress： 用户 ID 即邮箱（会转小写，同时回填 email），IdP 用邮箱做主体，或你希望 SAML 用户与邮箱账户打通。</li><li>urn:oasis:names:tc:SAML:2.0:nameid-format:persistent： 显式要求持久 ID，某些 IdP 要求显式声明。</li><li>urn:oasis:names:tc:SAML:2.0:nameid-format:transient： 每次断言都变的临时 ID，基本别用：无法识别同一用户（代码注释明确说它不能用于标识用户）。</li><li>urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified： SP不指定，由 IdP 决定，IdP 不接受任何 format 要求时的兜底。</li></ul>
+        :rtype: str
+        """
+        return self._NameIdFormat
+
+    @NameIdFormat.setter
+    def NameIdFormat(self, NameIdFormat):
+        self._NameIdFormat = NameIdFormat
+
+    @property
+    def ProviderType(self):
+        r"""<p>身份源类型，创建后不可改。最大 256 字符。</p><p>枚举值：</p><ul><li>oauth2： oauth2类型</li><li>oidc： oidc类型</li><li>saml： saml类型</li><li>cas： cas类型</li></ul>
+        :rtype: str
+        """
+        return self._ProviderType
+
+    @ProviderType.setter
+    def ProviderType(self, ProviderType):
+        self._ProviderType = ProviderType
+
+    @property
+    def NameAttribute(self):
+        r"""<p>可选，CAS 专属，ProviderType=cas 时生效。CAS IdP serviceValidate 响应中用户名属性的取值键，即从认证成功报文里提取用户唯一标识的字段名。未配置时数据面按 “user”取值。支持点路径下钻嵌套结构，如 attributes.uid</p><p>默认值：user</p>
+        :rtype: str
+        """
+        return self._NameAttribute
+
+    @NameAttribute.setter
+    def NameAttribute(self, NameAttribute):
+        self._NameAttribute = NameAttribute
+
+
+    def _deserialize(self, params):
+        self._EnvId = params.get("EnvId")
+        self._Identifier = params.get("Identifier")
+        self._Name = params.get("Name")
+        self._ClientId = params.get("ClientId")
+        self._ClientSecret = params.get("ClientSecret")
+        self._AcceptableClientIds = params.get("AcceptableClientIds")
+        self._Scopes = params.get("Scopes")
+        self._PKCEEnabled = params.get("PKCEEnabled")
+        self._AttributeMapping = params.get("AttributeMapping")
+        self._CustomClaimsAllowList = params.get("CustomClaimsAllowList")
+        self._AuthorizationParams = params.get("AuthorizationParams")
+        self._Enabled = params.get("Enabled")
+        self._EmailOptional = params.get("EmailOptional")
+        self._Issuer = params.get("Issuer")
+        self._DiscoveryUrl = params.get("DiscoveryUrl")
+        self._SkipNonceCheck = params.get("SkipNonceCheck")
+        self._AuthorizationUrl = params.get("AuthorizationUrl")
+        self._TokenUrl = params.get("TokenUrl")
+        self._UserInfoUrl = params.get("UserInfoUrl")
+        self._JwksUri = params.get("JwksUri")
+        self._MetadataXml = params.get("MetadataXml")
+        self._MetadataUrl = params.get("MetadataUrl")
+        self._NameIdFormat = params.get("NameIdFormat")
+        self._ProviderType = params.get("ProviderType")
+        self._NameAttribute = params.get("NameAttribute")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyCustomAuthProviderResponse(AbstractModel):
+    r"""ModifyCustomAuthProvider返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Provider: <p>修改后Provider</p>
+        :type Provider: :class:`tencentcloud.tcb.v20180608.models.CustomAuthProvider`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Provider = None
+        self._RequestId = None
+
+    @property
+    def Provider(self):
+        r"""<p>修改后Provider</p>
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.CustomAuthProvider`
+        """
+        return self._Provider
+
+    @Provider.setter
+    def Provider(self, Provider):
+        self._Provider = Provider
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Provider") is not None:
+            self._Provider = CustomAuthProvider()
+            self._Provider._deserialize(params.get("Provider"))
         self._RequestId = params.get("RequestId")
 
 
@@ -28502,7 +32382,7 @@ class PGConfig(AbstractModel):
         :type PGSpec: str
         :param _PGStorage: <p>磁盘大小</p><p>单位：GB</p>
         :type PGStorage: int
-        :param _TenantType: <p>实例类型（微型/标准）</p><p>参数格式：SHARED：微型，DEDICATED：标准； 仅满足要求的套餐支持标准；仅有标准pg支持指定pg参数（如规格、磁盘）</p>
+        :param _TenantType: <p>实例类型（微型/标准）</p><ul><li>SHARED：微型</li><li>DEDICATED：标准</li><li>仅满足要求的套餐支持标准pg；仅有标准pg支持指定pg参数（如规格、磁盘）</li></ul>
         :type TenantType: str
         """
         self._PGSpec = None
@@ -28533,7 +32413,7 @@ class PGConfig(AbstractModel):
 
     @property
     def TenantType(self):
-        r"""<p>实例类型（微型/标准）</p><p>参数格式：SHARED：微型，DEDICATED：标准； 仅满足要求的套餐支持标准；仅有标准pg支持指定pg参数（如规格、磁盘）</p>
+        r"""<p>实例类型（微型/标准）</p><ul><li>SHARED：微型</li><li>DEDICATED：标准</li><li>仅满足要求的套餐支持标准pg；仅有标准pg支持指定pg参数（如规格、磁盘）</li></ul>
         :rtype: str
         """
         return self._TenantType

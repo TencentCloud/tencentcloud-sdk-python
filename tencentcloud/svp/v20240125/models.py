@@ -239,26 +239,38 @@ class DescribeSavingPlanCoverageRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _StartDate: 费用起始日期，格式yyyy-MM-dd
+        :param _StartDate: <p>费用起始日期，格式yyyy-MM-dd</p>
         :type StartDate: str
-        :param _EndDate: 费用结束日期，格式yyyy-MM-dd
+        :param _EndDate: <p>费用结束日期，格式yyyy-MM-dd</p>
         :type EndDate: str
-        :param _Offset: 分页偏移量，Offset=0表示第一页，如果Limit=100，则Offset=100表示第二页，Offset=200表示第三页，以此类推
+        :param _Offset: <p>分页偏移量，Offset=0表示第一页，如果Limit=100，则Offset=100表示第二页，Offset=200表示第三页，以此类推</p>
         :type Offset: int
-        :param _Limit: 数量，最大值为200
+        :param _Limit: <p>数量，最大值为200</p>
         :type Limit: int
-        :param _PeriodType: 取值包括1（缺省值）和2，1表示按天统计覆盖率，2表示按月统计覆盖率，此参数仅影响返回的RateSet聚合粒度，不影响返回的DetailSet
+        :param _PeriodType: <p>取值包括1（缺省值）和2，1表示按天统计覆盖率，2表示按月统计覆盖率，此参数仅影响返回的RateSet聚合粒度，不影响返回的DetailSet</p>
         :type PeriodType: int
+        :param _ProductCode: <p>产品编码</p>
+        :type ProductCode: str
+        :param _SubProductCode: <p>子产品编码</p>
+        :type SubProductCode: str
+        :param _RegionId: <p>地域id</p>
+        :type RegionId: int
+        :param _ActionType: <p>交易类型编码</p><p>枚举值：</p><ul><li>postpay_deduct_h： 小时结</li><li>postpay_deduct_d： 日结</li><li>postpay_deduct_m： 月结</li></ul>
+        :type ActionType: str
         """
         self._StartDate = None
         self._EndDate = None
         self._Offset = None
         self._Limit = None
         self._PeriodType = None
+        self._ProductCode = None
+        self._SubProductCode = None
+        self._RegionId = None
+        self._ActionType = None
 
     @property
     def StartDate(self):
-        r"""费用起始日期，格式yyyy-MM-dd
+        r"""<p>费用起始日期，格式yyyy-MM-dd</p>
         :rtype: str
         """
         return self._StartDate
@@ -269,7 +281,7 @@ class DescribeSavingPlanCoverageRequest(AbstractModel):
 
     @property
     def EndDate(self):
-        r"""费用结束日期，格式yyyy-MM-dd
+        r"""<p>费用结束日期，格式yyyy-MM-dd</p>
         :rtype: str
         """
         return self._EndDate
@@ -280,7 +292,7 @@ class DescribeSavingPlanCoverageRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""分页偏移量，Offset=0表示第一页，如果Limit=100，则Offset=100表示第二页，Offset=200表示第三页，以此类推
+        r"""<p>分页偏移量，Offset=0表示第一页，如果Limit=100，则Offset=100表示第二页，Offset=200表示第三页，以此类推</p>
         :rtype: int
         """
         return self._Offset
@@ -291,7 +303,7 @@ class DescribeSavingPlanCoverageRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""数量，最大值为200
+        r"""<p>数量，最大值为200</p>
         :rtype: int
         """
         return self._Limit
@@ -302,7 +314,7 @@ class DescribeSavingPlanCoverageRequest(AbstractModel):
 
     @property
     def PeriodType(self):
-        r"""取值包括1（缺省值）和2，1表示按天统计覆盖率，2表示按月统计覆盖率，此参数仅影响返回的RateSet聚合粒度，不影响返回的DetailSet
+        r"""<p>取值包括1（缺省值）和2，1表示按天统计覆盖率，2表示按月统计覆盖率，此参数仅影响返回的RateSet聚合粒度，不影响返回的DetailSet</p>
         :rtype: int
         """
         return self._PeriodType
@@ -311,6 +323,50 @@ class DescribeSavingPlanCoverageRequest(AbstractModel):
     def PeriodType(self, PeriodType):
         self._PeriodType = PeriodType
 
+    @property
+    def ProductCode(self):
+        r"""<p>产品编码</p>
+        :rtype: str
+        """
+        return self._ProductCode
+
+    @ProductCode.setter
+    def ProductCode(self, ProductCode):
+        self._ProductCode = ProductCode
+
+    @property
+    def SubProductCode(self):
+        r"""<p>子产品编码</p>
+        :rtype: str
+        """
+        return self._SubProductCode
+
+    @SubProductCode.setter
+    def SubProductCode(self, SubProductCode):
+        self._SubProductCode = SubProductCode
+
+    @property
+    def RegionId(self):
+        r"""<p>地域id</p>
+        :rtype: int
+        """
+        return self._RegionId
+
+    @RegionId.setter
+    def RegionId(self, RegionId):
+        self._RegionId = RegionId
+
+    @property
+    def ActionType(self):
+        r"""<p>交易类型编码</p><p>枚举值：</p><ul><li>postpay_deduct_h： 小时结</li><li>postpay_deduct_d： 日结</li><li>postpay_deduct_m： 月结</li></ul>
+        :rtype: str
+        """
+        return self._ActionType
+
+    @ActionType.setter
+    def ActionType(self, ActionType):
+        self._ActionType = ActionType
+
 
     def _deserialize(self, params):
         self._StartDate = params.get("StartDate")
@@ -318,6 +374,10 @@ class DescribeSavingPlanCoverageRequest(AbstractModel):
         self._Offset = params.get("Offset")
         self._Limit = params.get("Limit")
         self._PeriodType = params.get("PeriodType")
+        self._ProductCode = params.get("ProductCode")
+        self._SubProductCode = params.get("SubProductCode")
+        self._RegionId = params.get("RegionId")
+        self._ActionType = params.get("ActionType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -335,11 +395,11 @@ class DescribeSavingPlanCoverageResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DetailSet: 节省计划覆盖率明细数据
+        :param _DetailSet: <p>节省计划覆盖率明细数据</p>
         :type DetailSet: list of SavingPlanCoverageDetail
-        :param _RateSet: 节省计划覆盖率聚合数据
+        :param _RateSet: <p>节省计划覆盖率聚合数据</p>
         :type RateSet: list of SavingPlanCoverageRate
-        :param _TotalCount: 查询命中的节省计划覆盖率明细数据总条数
+        :param _TotalCount: <p>查询命中的节省计划覆盖率明细数据总条数</p>
         :type TotalCount: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -351,7 +411,7 @@ class DescribeSavingPlanCoverageResponse(AbstractModel):
 
     @property
     def DetailSet(self):
-        r"""节省计划覆盖率明细数据
+        r"""<p>节省计划覆盖率明细数据</p>
         :rtype: list of SavingPlanCoverageDetail
         """
         return self._DetailSet
@@ -362,7 +422,7 @@ class DescribeSavingPlanCoverageResponse(AbstractModel):
 
     @property
     def RateSet(self):
-        r"""节省计划覆盖率聚合数据
+        r"""<p>节省计划覆盖率聚合数据</p>
         :rtype: list of SavingPlanCoverageRate
         """
         return self._RateSet
@@ -373,7 +433,7 @@ class DescribeSavingPlanCoverageResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""查询命中的节省计划覆盖率明细数据总条数
+        r"""<p>查询命中的节省计划覆盖率明细数据总条数</p>
         :rtype: int
         """
         return self._TotalCount
@@ -1004,6 +1064,10 @@ class SavingPlanCoverageDetail(AbstractModel):
         :type BillingItemName: str
         :param _SubProductName: <p>子产品名称</p>
         :type SubProductName: str
+        :param _ActionType: <p>交易类型编码</p>
+        :type ActionType: str
+        :param _ActionName: <p>交易类型名称</p>
+        :type ActionName: str
         """
         self._ResourceId = None
         self._RegionId = None
@@ -1022,6 +1086,8 @@ class SavingPlanCoverageDetail(AbstractModel):
         self._SubBillingItemName = None
         self._BillingItemName = None
         self._SubProductName = None
+        self._ActionType = None
+        self._ActionName = None
 
     @property
     def ResourceId(self):
@@ -1210,6 +1276,28 @@ class SavingPlanCoverageDetail(AbstractModel):
     def SubProductName(self, SubProductName):
         self._SubProductName = SubProductName
 
+    @property
+    def ActionType(self):
+        r"""<p>交易类型编码</p>
+        :rtype: str
+        """
+        return self._ActionType
+
+    @ActionType.setter
+    def ActionType(self, ActionType):
+        self._ActionType = ActionType
+
+    @property
+    def ActionName(self):
+        r"""<p>交易类型名称</p>
+        :rtype: str
+        """
+        return self._ActionName
+
+    @ActionName.setter
+    def ActionName(self, ActionName):
+        self._ActionName = ActionName
+
 
     def _deserialize(self, params):
         self._ResourceId = params.get("ResourceId")
@@ -1229,6 +1317,8 @@ class SavingPlanCoverageDetail(AbstractModel):
         self._SubBillingItemName = params.get("SubBillingItemName")
         self._BillingItemName = params.get("BillingItemName")
         self._SubProductName = params.get("SubProductName")
+        self._ActionType = params.get("ActionType")
+        self._ActionName = params.get("ActionName")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -1246,17 +1336,23 @@ class SavingPlanCoverageRate(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DatePoint: 聚合时间维度，按天聚合格式为yyyy-MM-dd，按月聚合格式为yyyy-MM
+        :param _DatePoint: <p>聚合时间维度，按天聚合格式为yyyy-MM-dd，按月聚合格式为yyyy-MM</p>
         :type DatePoint: str
-        :param _Rate: 覆盖率结果，取值[0, 100]
+        :param _Rate: <p>覆盖率结果，取值[0, 100]</p>
         :type Rate: float
+        :param _SpCoveredAmount: <p>节省计划覆盖金额（即节省计划支付金额）</p>
+        :type SpCoveredAmount: float
+        :param _SpUncoveredAmount: <p>节省计划未覆盖金额（即优惠后总价）</p>
+        :type SpUncoveredAmount: float
         """
         self._DatePoint = None
         self._Rate = None
+        self._SpCoveredAmount = None
+        self._SpUncoveredAmount = None
 
     @property
     def DatePoint(self):
-        r"""聚合时间维度，按天聚合格式为yyyy-MM-dd，按月聚合格式为yyyy-MM
+        r"""<p>聚合时间维度，按天聚合格式为yyyy-MM-dd，按月聚合格式为yyyy-MM</p>
         :rtype: str
         """
         return self._DatePoint
@@ -1267,7 +1363,7 @@ class SavingPlanCoverageRate(AbstractModel):
 
     @property
     def Rate(self):
-        r"""覆盖率结果，取值[0, 100]
+        r"""<p>覆盖率结果，取值[0, 100]</p>
         :rtype: float
         """
         return self._Rate
@@ -1276,10 +1372,34 @@ class SavingPlanCoverageRate(AbstractModel):
     def Rate(self, Rate):
         self._Rate = Rate
 
+    @property
+    def SpCoveredAmount(self):
+        r"""<p>节省计划覆盖金额（即节省计划支付金额）</p>
+        :rtype: float
+        """
+        return self._SpCoveredAmount
+
+    @SpCoveredAmount.setter
+    def SpCoveredAmount(self, SpCoveredAmount):
+        self._SpCoveredAmount = SpCoveredAmount
+
+    @property
+    def SpUncoveredAmount(self):
+        r"""<p>节省计划未覆盖金额（即优惠后总价）</p>
+        :rtype: float
+        """
+        return self._SpUncoveredAmount
+
+    @SpUncoveredAmount.setter
+    def SpUncoveredAmount(self, SpUncoveredAmount):
+        self._SpUncoveredAmount = SpUncoveredAmount
+
 
     def _deserialize(self, params):
         self._DatePoint = params.get("DatePoint")
         self._Rate = params.get("Rate")
+        self._SpCoveredAmount = params.get("SpCoveredAmount")
+        self._SpUncoveredAmount = params.get("SpUncoveredAmount")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

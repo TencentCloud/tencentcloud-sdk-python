@@ -3589,6 +3589,10 @@ class CreateJobConfigRequest(AbstractModel):
         :type ConfigScope: int
         :param _StateCOSBucket: <p>状态桶名字</p>
         :type StateCOSBucket: str
+        :param _SessionClusterSerialId: <p>Session集群SerialId</p>
+        :type SessionClusterSerialId: str
+        :param _ScheduleInterval: <p>增量作业调度间隔(秒)</p>
+        :type ScheduleInterval: int
         """
         self._JobId = None
         self._EntrypointClass = None
@@ -3632,6 +3636,8 @@ class CreateJobConfigRequest(AbstractModel):
         self._OperatorName = None
         self._ConfigScope = None
         self._StateCOSBucket = None
+        self._SessionClusterSerialId = None
+        self._ScheduleInterval = None
 
     @property
     def JobId(self):
@@ -4095,6 +4101,28 @@ class CreateJobConfigRequest(AbstractModel):
     def StateCOSBucket(self, StateCOSBucket):
         self._StateCOSBucket = StateCOSBucket
 
+    @property
+    def SessionClusterSerialId(self):
+        r"""<p>Session集群SerialId</p>
+        :rtype: str
+        """
+        return self._SessionClusterSerialId
+
+    @SessionClusterSerialId.setter
+    def SessionClusterSerialId(self, SessionClusterSerialId):
+        self._SessionClusterSerialId = SessionClusterSerialId
+
+    @property
+    def ScheduleInterval(self):
+        r"""<p>增量作业调度间隔(秒)</p>
+        :rtype: int
+        """
+        return self._ScheduleInterval
+
+    @ScheduleInterval.setter
+    def ScheduleInterval(self, ScheduleInterval):
+        self._ScheduleInterval = ScheduleInterval
+
 
     def _deserialize(self, params):
         self._JobId = params.get("JobId")
@@ -4160,6 +4188,8 @@ class CreateJobConfigRequest(AbstractModel):
         self._OperatorName = params.get("OperatorName")
         self._ConfigScope = params.get("ConfigScope")
         self._StateCOSBucket = params.get("StateCOSBucket")
+        self._SessionClusterSerialId = params.get("SessionClusterSerialId")
+        self._ScheduleInterval = params.get("ScheduleInterval")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -4220,34 +4250,38 @@ class CreateJobRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Name: 作业名称，允许输入长度小于50个字符的中文、英文、数字、-（横线）、_（下划线）、.（点），且符号必须半角字符。注意作业名不能和现有作业同名
+        :param _Name: <p>作业名称，允许输入长度小于50个字符的中文、英文、数字、-（横线）、_（下划线）、.（点），且符号必须半角字符。注意作业名不能和现有作业同名</p>
         :type Name: str
-        :param _JobType: 作业的类型，1 表示 SQL 作业，2 表示 JAR 作业
+        :param _JobType: <p>作业的类型，1 表示 SQL 作业，2 表示 JAR 作业</p>
         :type JobType: int
-        :param _ClusterType: 集群的类型，1 表示共享集群，2 表示独享集群
+        :param _ClusterType: <p>集群的类型，1 表示共享集群，2 表示独享集群</p>
         :type ClusterType: int
-        :param _ClusterId: 当 ClusterType=2 时，必选，用来指定该作业提交的独享集群 ID
+        :param _ClusterId: <p>当 ClusterType=2 时，必选，用来指定该作业提交的独享集群 ID</p>
         :type ClusterId: str
-        :param _CuMem: 设置每 CU 的内存规格，单位为 GB，支持 2、4、8、16（需申请开通白名单后使用）。默认为 4，即 1 CU 对应 4 GB 的运行内存
+        :param _CuMem: <p>设置每 CU 的内存规格，单位为 GB，支持 2、4、8、16（需申请开通白名单后使用）。默认为 4，即 1 CU 对应 4 GB 的运行内存</p>
         :type CuMem: int
-        :param _Remark: 作业的备注信息，可以随意设置
+        :param _Remark: <p>作业的备注信息，可以随意设置</p>
         :type Remark: str
-        :param _FolderId: 作业名所属文件夹ID，根目录为"root"
+        :param _FolderId: <p>作业名所属文件夹ID，根目录为&quot;root&quot;</p>
         :type FolderId: str
-        :param _FlinkVersion: 作业运行的Flink版本
+        :param _FlinkVersion: <p>作业运行的Flink版本</p>
         :type FlinkVersion: str
-        :param _WorkSpaceId: 工作空间 SerialId
+        :param _WorkSpaceId: <p>工作空间 SerialId</p>
         :type WorkSpaceId: str
-        :param _Tags: 作业标签
+        :param _Tags: <p>作业标签</p>
         :type Tags: list of Tag
-        :param _Description: 作业描述
+        :param _Description: <p>作业描述</p>
         :type Description: str
-        :param _OpenJobDefaultAlarm: 开启默认告警
+        :param _OpenJobDefaultAlarm: <p>开启默认告警</p>
         :type OpenJobDefaultAlarm: int
-        :param _Uid: 用户Uid
+        :param _Uid: <p>用户Uid</p>
         :type Uid: int
-        :param _JdkVersion: jdk版本
+        :param _JdkVersion: <p>jdk版本</p>
         :type JdkVersion: str
+        :param _RunningMode: <p>运行模式</p><p>枚举值：</p><ul><li>0： 流</li><li>1： 批</li><li>2： 增量</li></ul>
+        :type RunningMode: int
+        :param _ScheduleEnabled: <p>增量作业开启调度</p>
+        :type ScheduleEnabled: int
         """
         self._Name = None
         self._JobType = None
@@ -4263,10 +4297,12 @@ class CreateJobRequest(AbstractModel):
         self._OpenJobDefaultAlarm = None
         self._Uid = None
         self._JdkVersion = None
+        self._RunningMode = None
+        self._ScheduleEnabled = None
 
     @property
     def Name(self):
-        r"""作业名称，允许输入长度小于50个字符的中文、英文、数字、-（横线）、_（下划线）、.（点），且符号必须半角字符。注意作业名不能和现有作业同名
+        r"""<p>作业名称，允许输入长度小于50个字符的中文、英文、数字、-（横线）、_（下划线）、.（点），且符号必须半角字符。注意作业名不能和现有作业同名</p>
         :rtype: str
         """
         return self._Name
@@ -4277,7 +4313,7 @@ class CreateJobRequest(AbstractModel):
 
     @property
     def JobType(self):
-        r"""作业的类型，1 表示 SQL 作业，2 表示 JAR 作业
+        r"""<p>作业的类型，1 表示 SQL 作业，2 表示 JAR 作业</p>
         :rtype: int
         """
         return self._JobType
@@ -4288,7 +4324,7 @@ class CreateJobRequest(AbstractModel):
 
     @property
     def ClusterType(self):
-        r"""集群的类型，1 表示共享集群，2 表示独享集群
+        r"""<p>集群的类型，1 表示共享集群，2 表示独享集群</p>
         :rtype: int
         """
         return self._ClusterType
@@ -4299,7 +4335,7 @@ class CreateJobRequest(AbstractModel):
 
     @property
     def ClusterId(self):
-        r"""当 ClusterType=2 时，必选，用来指定该作业提交的独享集群 ID
+        r"""<p>当 ClusterType=2 时，必选，用来指定该作业提交的独享集群 ID</p>
         :rtype: str
         """
         return self._ClusterId
@@ -4310,7 +4346,7 @@ class CreateJobRequest(AbstractModel):
 
     @property
     def CuMem(self):
-        r"""设置每 CU 的内存规格，单位为 GB，支持 2、4、8、16（需申请开通白名单后使用）。默认为 4，即 1 CU 对应 4 GB 的运行内存
+        r"""<p>设置每 CU 的内存规格，单位为 GB，支持 2、4、8、16（需申请开通白名单后使用）。默认为 4，即 1 CU 对应 4 GB 的运行内存</p>
         :rtype: int
         """
         return self._CuMem
@@ -4321,7 +4357,7 @@ class CreateJobRequest(AbstractModel):
 
     @property
     def Remark(self):
-        r"""作业的备注信息，可以随意设置
+        r"""<p>作业的备注信息，可以随意设置</p>
         :rtype: str
         """
         return self._Remark
@@ -4332,7 +4368,7 @@ class CreateJobRequest(AbstractModel):
 
     @property
     def FolderId(self):
-        r"""作业名所属文件夹ID，根目录为"root"
+        r"""<p>作业名所属文件夹ID，根目录为&quot;root&quot;</p>
         :rtype: str
         """
         return self._FolderId
@@ -4343,7 +4379,7 @@ class CreateJobRequest(AbstractModel):
 
     @property
     def FlinkVersion(self):
-        r"""作业运行的Flink版本
+        r"""<p>作业运行的Flink版本</p>
         :rtype: str
         """
         return self._FlinkVersion
@@ -4354,7 +4390,7 @@ class CreateJobRequest(AbstractModel):
 
     @property
     def WorkSpaceId(self):
-        r"""工作空间 SerialId
+        r"""<p>工作空间 SerialId</p>
         :rtype: str
         """
         return self._WorkSpaceId
@@ -4365,7 +4401,7 @@ class CreateJobRequest(AbstractModel):
 
     @property
     def Tags(self):
-        r"""作业标签
+        r"""<p>作业标签</p>
         :rtype: list of Tag
         """
         return self._Tags
@@ -4376,7 +4412,7 @@ class CreateJobRequest(AbstractModel):
 
     @property
     def Description(self):
-        r"""作业描述
+        r"""<p>作业描述</p>
         :rtype: str
         """
         return self._Description
@@ -4387,7 +4423,7 @@ class CreateJobRequest(AbstractModel):
 
     @property
     def OpenJobDefaultAlarm(self):
-        r"""开启默认告警
+        r"""<p>开启默认告警</p>
         :rtype: int
         """
         return self._OpenJobDefaultAlarm
@@ -4398,7 +4434,7 @@ class CreateJobRequest(AbstractModel):
 
     @property
     def Uid(self):
-        r"""用户Uid
+        r"""<p>用户Uid</p>
         :rtype: int
         """
         return self._Uid
@@ -4409,7 +4445,7 @@ class CreateJobRequest(AbstractModel):
 
     @property
     def JdkVersion(self):
-        r"""jdk版本
+        r"""<p>jdk版本</p>
         :rtype: str
         """
         return self._JdkVersion
@@ -4417,6 +4453,28 @@ class CreateJobRequest(AbstractModel):
     @JdkVersion.setter
     def JdkVersion(self, JdkVersion):
         self._JdkVersion = JdkVersion
+
+    @property
+    def RunningMode(self):
+        r"""<p>运行模式</p><p>枚举值：</p><ul><li>0： 流</li><li>1： 批</li><li>2： 增量</li></ul>
+        :rtype: int
+        """
+        return self._RunningMode
+
+    @RunningMode.setter
+    def RunningMode(self, RunningMode):
+        self._RunningMode = RunningMode
+
+    @property
+    def ScheduleEnabled(self):
+        r"""<p>增量作业开启调度</p>
+        :rtype: int
+        """
+        return self._ScheduleEnabled
+
+    @ScheduleEnabled.setter
+    def ScheduleEnabled(self, ScheduleEnabled):
+        self._ScheduleEnabled = ScheduleEnabled
 
 
     def _deserialize(self, params):
@@ -4439,6 +4497,8 @@ class CreateJobRequest(AbstractModel):
         self._OpenJobDefaultAlarm = params.get("OpenJobDefaultAlarm")
         self._Uid = params.get("Uid")
         self._JdkVersion = params.get("JdkVersion")
+        self._RunningMode = params.get("RunningMode")
+        self._ScheduleEnabled = params.get("ScheduleEnabled")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -4456,7 +4516,7 @@ class CreateJobResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _JobId: 作业Id
+        :param _JobId: <p>作业Id</p>
         :type JobId: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -4466,7 +4526,7 @@ class CreateJobResponse(AbstractModel):
 
     @property
     def JobId(self):
-        r"""作业Id
+        r"""<p>作业Id</p>
         :rtype: str
         """
         return self._JobId
@@ -5126,15 +5186,15 @@ class CreateResourceConfigRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ResourceId: 资源ID
+        :param _ResourceId: <p>资源ID</p>
         :type ResourceId: str
-        :param _ResourceLoc: 位置信息
+        :param _ResourceLoc: <p>位置信息</p>
         :type ResourceLoc: :class:`tencentcloud.oceanus.v20190422.models.ResourceLoc`
-        :param _Remark: 资源描述信息
+        :param _Remark: <p>资源描述信息</p>
         :type Remark: str
-        :param _AutoDelete: 1： 资源版本达到上限，自动删除最早可删除的版本
+        :param _AutoDelete: <p>1： 资源版本达到上限，自动删除最早可删除的版本</p>
         :type AutoDelete: int
-        :param _WorkSpaceId: 工作空间 SerialId
+        :param _WorkSpaceId: <p>工作空间 SerialId</p>
         :type WorkSpaceId: str
         """
         self._ResourceId = None
@@ -5145,7 +5205,7 @@ class CreateResourceConfigRequest(AbstractModel):
 
     @property
     def ResourceId(self):
-        r"""资源ID
+        r"""<p>资源ID</p>
         :rtype: str
         """
         return self._ResourceId
@@ -5156,7 +5216,7 @@ class CreateResourceConfigRequest(AbstractModel):
 
     @property
     def ResourceLoc(self):
-        r"""位置信息
+        r"""<p>位置信息</p>
         :rtype: :class:`tencentcloud.oceanus.v20190422.models.ResourceLoc`
         """
         return self._ResourceLoc
@@ -5167,7 +5227,7 @@ class CreateResourceConfigRequest(AbstractModel):
 
     @property
     def Remark(self):
-        r"""资源描述信息
+        r"""<p>资源描述信息</p>
         :rtype: str
         """
         return self._Remark
@@ -5178,7 +5238,7 @@ class CreateResourceConfigRequest(AbstractModel):
 
     @property
     def AutoDelete(self):
-        r"""1： 资源版本达到上限，自动删除最早可删除的版本
+        r"""<p>1： 资源版本达到上限，自动删除最早可删除的版本</p>
         :rtype: int
         """
         return self._AutoDelete
@@ -5189,7 +5249,7 @@ class CreateResourceConfigRequest(AbstractModel):
 
     @property
     def WorkSpaceId(self):
-        r"""工作空间 SerialId
+        r"""<p>工作空间 SerialId</p>
         :rtype: str
         """
         return self._WorkSpaceId
@@ -5224,7 +5284,7 @@ class CreateResourceConfigResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Version: 资源版本ID
+        :param _Version: <p>资源版本ID</p>
         :type Version: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -5234,7 +5294,7 @@ class CreateResourceConfigResponse(AbstractModel):
 
     @property
     def Version(self):
-        r"""资源版本ID
+        r"""<p>资源版本ID</p>
         :rtype: int
         """
         return self._Version
@@ -5267,19 +5327,19 @@ class CreateResourceRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ResourceLoc: 资源位置
+        :param _ResourceLoc: <p>资源位置</p>
         :type ResourceLoc: :class:`tencentcloud.oceanus.v20190422.models.ResourceLoc`
-        :param _ResourceType: 资源类型。目前只支持 JAR，取值为 1
+        :param _ResourceType: <p>资源类型。目前只支持 JAR，取值为 1</p>
         :type ResourceType: int
-        :param _Remark: 资源描述
+        :param _Remark: <p>资源描述</p>
         :type Remark: str
-        :param _Name: 资源名称
+        :param _Name: <p>资源名称</p>
         :type Name: str
-        :param _ResourceConfigRemark: 资源版本描述
+        :param _ResourceConfigRemark: <p>资源版本描述</p>
         :type ResourceConfigRemark: str
-        :param _FolderId: 目录ID
+        :param _FolderId: <p>目录ID</p>
         :type FolderId: str
-        :param _WorkSpaceId: 工作空间 SerialId
+        :param _WorkSpaceId: <p>工作空间 SerialId</p>
         :type WorkSpaceId: str
         """
         self._ResourceLoc = None
@@ -5292,7 +5352,7 @@ class CreateResourceRequest(AbstractModel):
 
     @property
     def ResourceLoc(self):
-        r"""资源位置
+        r"""<p>资源位置</p>
         :rtype: :class:`tencentcloud.oceanus.v20190422.models.ResourceLoc`
         """
         return self._ResourceLoc
@@ -5303,7 +5363,7 @@ class CreateResourceRequest(AbstractModel):
 
     @property
     def ResourceType(self):
-        r"""资源类型。目前只支持 JAR，取值为 1
+        r"""<p>资源类型。目前只支持 JAR，取值为 1</p>
         :rtype: int
         """
         return self._ResourceType
@@ -5314,7 +5374,7 @@ class CreateResourceRequest(AbstractModel):
 
     @property
     def Remark(self):
-        r"""资源描述
+        r"""<p>资源描述</p>
         :rtype: str
         """
         return self._Remark
@@ -5325,7 +5385,7 @@ class CreateResourceRequest(AbstractModel):
 
     @property
     def Name(self):
-        r"""资源名称
+        r"""<p>资源名称</p>
         :rtype: str
         """
         return self._Name
@@ -5336,7 +5396,7 @@ class CreateResourceRequest(AbstractModel):
 
     @property
     def ResourceConfigRemark(self):
-        r"""资源版本描述
+        r"""<p>资源版本描述</p>
         :rtype: str
         """
         return self._ResourceConfigRemark
@@ -5347,7 +5407,7 @@ class CreateResourceRequest(AbstractModel):
 
     @property
     def FolderId(self):
-        r"""目录ID
+        r"""<p>目录ID</p>
         :rtype: str
         """
         return self._FolderId
@@ -5358,7 +5418,7 @@ class CreateResourceRequest(AbstractModel):
 
     @property
     def WorkSpaceId(self):
-        r"""工作空间 SerialId
+        r"""<p>工作空间 SerialId</p>
         :rtype: str
         """
         return self._WorkSpaceId
@@ -5395,9 +5455,9 @@ class CreateResourceResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ResourceId: 资源ID
+        :param _ResourceId: <p>资源ID</p>
         :type ResourceId: str
-        :param _Version: 资源版本
+        :param _Version: <p>资源版本</p>
         :type Version: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -5408,7 +5468,7 @@ class CreateResourceResponse(AbstractModel):
 
     @property
     def ResourceId(self):
-        r"""资源ID
+        r"""<p>资源ID</p>
         :rtype: str
         """
         return self._ResourceId
@@ -5419,7 +5479,7 @@ class CreateResourceResponse(AbstractModel):
 
     @property
     def Version(self):
-        r"""资源版本
+        r"""<p>资源版本</p>
         :rtype: int
         """
         return self._Version
@@ -5667,17 +5727,20 @@ class CreateWorkSpaceRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _WorkSpaceName: 工作空间名称
+        :param _WorkSpaceName: <p>工作空间名称</p>
         :type WorkSpaceName: str
-        :param _Description: 项目空间备注
+        :param _Description: <p>项目空间备注</p>
         :type Description: str
+        :param _Tags: <p>空间标签</p>
+        :type Tags: list of Tag
         """
         self._WorkSpaceName = None
         self._Description = None
+        self._Tags = None
 
     @property
     def WorkSpaceName(self):
-        r"""工作空间名称
+        r"""<p>工作空间名称</p>
         :rtype: str
         """
         return self._WorkSpaceName
@@ -5688,7 +5751,7 @@ class CreateWorkSpaceRequest(AbstractModel):
 
     @property
     def Description(self):
-        r"""项目空间备注
+        r"""<p>项目空间备注</p>
         :rtype: str
         """
         return self._Description
@@ -5697,10 +5760,27 @@ class CreateWorkSpaceRequest(AbstractModel):
     def Description(self, Description):
         self._Description = Description
 
+    @property
+    def Tags(self):
+        r"""<p>空间标签</p>
+        :rtype: list of Tag
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
 
     def _deserialize(self, params):
         self._WorkSpaceName = params.get("WorkSpaceName")
         self._Description = params.get("Description")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = Tag()
+                obj._deserialize(item)
+                self._Tags.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -5718,7 +5798,7 @@ class CreateWorkSpaceResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _WorkSpaceId: 工作空间 SerialId
+        :param _WorkSpaceId: <p>工作空间 SerialId</p>
         :type WorkSpaceId: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -5728,7 +5808,7 @@ class CreateWorkSpaceResponse(AbstractModel):
 
     @property
     def WorkSpaceId(self):
-        r"""工作空间 SerialId
+        r"""<p>工作空间 SerialId</p>
         :rtype: str
         """
         return self._WorkSpaceId
@@ -6491,6 +6571,42 @@ class DeleteWorkSpaceResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DeletedTag(AbstractModel):
+    r"""需要删除的Tag数据结构
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TagKey: <p>tag key名字</p>
+        :type TagKey: str
+        """
+        self._TagKey = None
+
+    @property
+    def TagKey(self):
+        r"""<p>tag key名字</p>
+        :rtype: str
+        """
+        return self._TagKey
+
+    @TagKey.setter
+    def TagKey(self, TagKey):
+        self._TagKey = TagKey
+
+
+    def _deserialize(self, params):
+        self._TagKey = params.get("TagKey")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class DescribeClustersRequest(AbstractModel):
     r"""DescribeClusters请求参数结构体
 
@@ -7064,20 +7180,23 @@ class DescribeJobDetailRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Path: flink rest api 路径
+        :param _Path: <p>flink rest api 路径</p>
         :type Path: str
-        :param _JobSerialId: 作业id
+        :param _JobSerialId: <p>作业id</p>
         :type JobSerialId: str
-        :param _Method: 请求rest api 方法
+        :param _Method: <p>请求rest api 方法</p>
         :type Method: str
+        :param _JobInstanceSerialId: <p>作业实例id</p>
+        :type JobInstanceSerialId: str
         """
         self._Path = None
         self._JobSerialId = None
         self._Method = None
+        self._JobInstanceSerialId = None
 
     @property
     def Path(self):
-        r"""flink rest api 路径
+        r"""<p>flink rest api 路径</p>
         :rtype: str
         """
         return self._Path
@@ -7088,7 +7207,7 @@ class DescribeJobDetailRequest(AbstractModel):
 
     @property
     def JobSerialId(self):
-        r"""作业id
+        r"""<p>作业id</p>
         :rtype: str
         """
         return self._JobSerialId
@@ -7099,7 +7218,7 @@ class DescribeJobDetailRequest(AbstractModel):
 
     @property
     def Method(self):
-        r"""请求rest api 方法
+        r"""<p>请求rest api 方法</p>
         :rtype: str
         """
         return self._Method
@@ -7108,11 +7227,23 @@ class DescribeJobDetailRequest(AbstractModel):
     def Method(self, Method):
         self._Method = Method
 
+    @property
+    def JobInstanceSerialId(self):
+        r"""<p>作业实例id</p>
+        :rtype: str
+        """
+        return self._JobInstanceSerialId
+
+    @JobInstanceSerialId.setter
+    def JobInstanceSerialId(self, JobInstanceSerialId):
+        self._JobInstanceSerialId = JobInstanceSerialId
+
 
     def _deserialize(self, params):
         self._Path = params.get("Path")
         self._JobSerialId = params.get("JobSerialId")
         self._Method = params.get("Method")
+        self._JobInstanceSerialId = params.get("JobInstanceSerialId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -7130,7 +7261,7 @@ class DescribeJobDetailResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Data: flink rest api 响应
+        :param _Data: <p>flink rest api 响应</p>
         :type Data: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -7140,7 +7271,7 @@ class DescribeJobDetailResponse(AbstractModel):
 
     @property
     def Data(self):
-        r"""flink rest api 响应
+        r"""<p>flink rest api 响应</p>
         :rtype: str
         """
         return self._Data
@@ -7415,20 +7546,23 @@ class DescribeJobRuntimeInfoRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _JobId: 作业ID
+        :param _JobId: <p>作业ID</p>
         :type JobId: str
-        :param _WorkSpaceId: 工作空间ID
+        :param _WorkSpaceId: <p>工作空间ID</p>
         :type WorkSpaceId: str
-        :param _IncludeInfo: 作业运行信息 key
+        :param _IncludeInfo: <p>作业运行信息 key</p>
         :type IncludeInfo: list of str
+        :param _JobInstanceSerialId: <p>实例id</p>
+        :type JobInstanceSerialId: str
         """
         self._JobId = None
         self._WorkSpaceId = None
         self._IncludeInfo = None
+        self._JobInstanceSerialId = None
 
     @property
     def JobId(self):
-        r"""作业ID
+        r"""<p>作业ID</p>
         :rtype: str
         """
         return self._JobId
@@ -7439,7 +7573,7 @@ class DescribeJobRuntimeInfoRequest(AbstractModel):
 
     @property
     def WorkSpaceId(self):
-        r"""工作空间ID
+        r"""<p>工作空间ID</p>
         :rtype: str
         """
         return self._WorkSpaceId
@@ -7450,7 +7584,7 @@ class DescribeJobRuntimeInfoRequest(AbstractModel):
 
     @property
     def IncludeInfo(self):
-        r"""作业运行信息 key
+        r"""<p>作业运行信息 key</p>
         :rtype: list of str
         """
         return self._IncludeInfo
@@ -7459,11 +7593,23 @@ class DescribeJobRuntimeInfoRequest(AbstractModel):
     def IncludeInfo(self, IncludeInfo):
         self._IncludeInfo = IncludeInfo
 
+    @property
+    def JobInstanceSerialId(self):
+        r"""<p>实例id</p>
+        :rtype: str
+        """
+        return self._JobInstanceSerialId
+
+    @JobInstanceSerialId.setter
+    def JobInstanceSerialId(self, JobInstanceSerialId):
+        self._JobInstanceSerialId = JobInstanceSerialId
+
 
     def _deserialize(self, params):
         self._JobId = params.get("JobId")
         self._WorkSpaceId = params.get("WorkSpaceId")
         self._IncludeInfo = params.get("IncludeInfo")
+        self._JobInstanceSerialId = params.get("JobInstanceSerialId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -7481,7 +7627,7 @@ class DescribeJobRuntimeInfoResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _JobRuntimeInfo: 作业运行时信息
+        :param _JobRuntimeInfo: <p>作业运行时信息</p>
         :type JobRuntimeInfo: list of JobRuntimeInfo
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -7491,7 +7637,7 @@ class DescribeJobRuntimeInfoResponse(AbstractModel):
 
     @property
     def JobRuntimeInfo(self):
-        r"""作业运行时信息
+        r"""<p>作业运行时信息</p>
         :rtype: list of JobRuntimeInfo
         """
         return self._JobRuntimeInfo
@@ -10126,23 +10272,26 @@ class FetchSqlGatewayStatementResultRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ClusterId: 集群ID
+        :param _ClusterId: <p>集群ID</p>
         :type ClusterId: str
-        :param _SessionId: Sql Gateway会话ID
+        :param _SessionId: <p>Sql Gateway会话ID</p>
         :type SessionId: str
-        :param _OperationHandleId: sql的查询id
+        :param _OperationHandleId: <p>sql的查询id</p>
         :type OperationHandleId: str
-        :param _ResultUri: 下一条结果的获取url，首次获取执行结果时可以为空，当获取下一批查询结果时需要传递
+        :param _ResultUri: <p>下一条结果的获取url，首次获取执行结果时可以为空，当获取下一批查询结果时需要传递</p>
         :type ResultUri: str
+        :param _FlinkVersion: <p>flink version</p>
+        :type FlinkVersion: str
         """
         self._ClusterId = None
         self._SessionId = None
         self._OperationHandleId = None
         self._ResultUri = None
+        self._FlinkVersion = None
 
     @property
     def ClusterId(self):
-        r"""集群ID
+        r"""<p>集群ID</p>
         :rtype: str
         """
         return self._ClusterId
@@ -10153,7 +10302,7 @@ class FetchSqlGatewayStatementResultRequest(AbstractModel):
 
     @property
     def SessionId(self):
-        r"""Sql Gateway会话ID
+        r"""<p>Sql Gateway会话ID</p>
         :rtype: str
         """
         return self._SessionId
@@ -10164,7 +10313,7 @@ class FetchSqlGatewayStatementResultRequest(AbstractModel):
 
     @property
     def OperationHandleId(self):
-        r"""sql的查询id
+        r"""<p>sql的查询id</p>
         :rtype: str
         """
         return self._OperationHandleId
@@ -10175,7 +10324,7 @@ class FetchSqlGatewayStatementResultRequest(AbstractModel):
 
     @property
     def ResultUri(self):
-        r"""下一条结果的获取url，首次获取执行结果时可以为空，当获取下一批查询结果时需要传递
+        r"""<p>下一条结果的获取url，首次获取执行结果时可以为空，当获取下一批查询结果时需要传递</p>
         :rtype: str
         """
         return self._ResultUri
@@ -10184,12 +10333,24 @@ class FetchSqlGatewayStatementResultRequest(AbstractModel):
     def ResultUri(self, ResultUri):
         self._ResultUri = ResultUri
 
+    @property
+    def FlinkVersion(self):
+        r"""<p>flink version</p>
+        :rtype: str
+        """
+        return self._FlinkVersion
+
+    @FlinkVersion.setter
+    def FlinkVersion(self, FlinkVersion):
+        self._FlinkVersion = FlinkVersion
+
 
     def _deserialize(self, params):
         self._ClusterId = params.get("ClusterId")
         self._SessionId = params.get("SessionId")
         self._OperationHandleId = params.get("OperationHandleId")
         self._ResultUri = params.get("ResultUri")
+        self._FlinkVersion = params.get("FlinkVersion")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -10207,24 +10368,27 @@ class FetchSqlGatewayStatementResultResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ErrorMessage: 错误信息
+        :param _ErrorMessage: <p>错误信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ErrorMessage: list of str
-        :param _ResultType: 返回类型
+        :param _ResultType: <p>返回类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ResultType: str
-        :param _IsQueryResult: 是否DQL结果
+        :param _IsQueryResult: <p>是否DQL结果</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type IsQueryResult: bool
-        :param _ResultKind: 结果类型
+        :param _ResultKind: <p>结果类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ResultKind: str
-        :param _Results: 结果
+        :param _Results: <p>结果</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Results: :class:`tencentcloud.oceanus.v20190422.models.StatementResult`
-        :param _NextResultUri: 下一次请求的uri
+        :param _NextResultUri: <p>下一次请求的uri</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type NextResultUri: str
+        :param _JobID: <p>jobId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type JobID: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -10234,11 +10398,12 @@ class FetchSqlGatewayStatementResultResponse(AbstractModel):
         self._ResultKind = None
         self._Results = None
         self._NextResultUri = None
+        self._JobID = None
         self._RequestId = None
 
     @property
     def ErrorMessage(self):
-        r"""错误信息
+        r"""<p>错误信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of str
         """
@@ -10250,7 +10415,7 @@ class FetchSqlGatewayStatementResultResponse(AbstractModel):
 
     @property
     def ResultType(self):
-        r"""返回类型
+        r"""<p>返回类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -10262,7 +10427,7 @@ class FetchSqlGatewayStatementResultResponse(AbstractModel):
 
     @property
     def IsQueryResult(self):
-        r"""是否DQL结果
+        r"""<p>是否DQL结果</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: bool
         """
@@ -10274,7 +10439,7 @@ class FetchSqlGatewayStatementResultResponse(AbstractModel):
 
     @property
     def ResultKind(self):
-        r"""结果类型
+        r"""<p>结果类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -10286,7 +10451,7 @@ class FetchSqlGatewayStatementResultResponse(AbstractModel):
 
     @property
     def Results(self):
-        r"""结果
+        r"""<p>结果</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.oceanus.v20190422.models.StatementResult`
         """
@@ -10298,7 +10463,7 @@ class FetchSqlGatewayStatementResultResponse(AbstractModel):
 
     @property
     def NextResultUri(self):
-        r"""下一次请求的uri
+        r"""<p>下一次请求的uri</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -10307,6 +10472,18 @@ class FetchSqlGatewayStatementResultResponse(AbstractModel):
     @NextResultUri.setter
     def NextResultUri(self, NextResultUri):
         self._NextResultUri = NextResultUri
+
+    @property
+    def JobID(self):
+        r"""<p>jobId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._JobID
+
+    @JobID.setter
+    def JobID(self, JobID):
+        self._JobID = JobID
 
     @property
     def RequestId(self):
@@ -10329,6 +10506,7 @@ class FetchSqlGatewayStatementResultResponse(AbstractModel):
             self._Results = StatementResult()
             self._Results._deserialize(params.get("Results"))
         self._NextResultUri = params.get("NextResultUri")
+        self._JobID = params.get("JobID")
         self._RequestId = params.get("RequestId")
 
 
@@ -12342,6 +12520,57 @@ class JobInstanceForSubmissionLog(AbstractModel):
         
 
 
+class JobRunningOrder(AbstractModel):
+    r"""本次启动的每个作业及其新建实例的编号
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _JobId: <p>作业id</p>
+        :type JobId: str
+        :param _RunningOrderId: <p>作业启动的实例序号</p>
+        :type RunningOrderId: int
+        """
+        self._JobId = None
+        self._RunningOrderId = None
+
+    @property
+    def JobId(self):
+        r"""<p>作业id</p>
+        :rtype: str
+        """
+        return self._JobId
+
+    @JobId.setter
+    def JobId(self, JobId):
+        self._JobId = JobId
+
+    @property
+    def RunningOrderId(self):
+        r"""<p>作业启动的实例序号</p>
+        :rtype: int
+        """
+        return self._RunningOrderId
+
+    @RunningOrderId.setter
+    def RunningOrderId(self, RunningOrderId):
+        self._RunningOrderId = RunningOrderId
+
+
+    def _deserialize(self, params):
+        self._JobId = params.get("JobId")
+        self._RunningOrderId = params.get("RunningOrderId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class JobRuntimeInfo(AbstractModel):
     r"""作业运行时信息
 
@@ -12555,6 +12784,29 @@ class JobV1(AbstractModel):
         :type IsEvent: bool
         :param _IsAlarm: <p>是否告警</p>
         :type IsAlarm: bool
+        :param _SessionName: <p>Session名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SessionName: str
+        :param _SessionClusterSerialId: <p>Session集群SerialId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SessionClusterSerialId: str
+        :param _RunningMode: <p>运行模式</p><p>枚举值：</p><ul><li>0： 流</li><li>1： 批</li><li>2： 增量</li></ul>
+        :type RunningMode: int
+        :param _RecentStatuses: <p>最近运行状态数组</p>
+        :type RecentStatuses: list of int
+        :param _JobInstanceCount: <p>作业实例数</p>
+        :type JobInstanceCount: int
+        :param _ScheduleInterval: <p>增量作业调度间隔(秒)</p>
+        :type ScheduleInterval: int
+        :param _NextRunTime: <p>增量作业下次触发时间</p>
+        :type NextRunTime: str
+        :param _ScheduleEnabled: <p>开启调度</p>
+        :type ScheduleEnabled: int
+        :param _RecentInstances: <p>最近运行实例</p>
+        :type RecentInstances: list of RecentInstance
+        :param _SessionClusterStatus: <p>session集群状态</p><p>枚举值：</p><ul><li>3： 运行中</li><li>1： 停止</li><li>2： 开启中</li><li>4： 开启失败</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SessionClusterStatus: int
         """
         self._JobId = None
         self._Region = None
@@ -12610,6 +12862,16 @@ class JobV1(AbstractModel):
         self._StartupPoint = None
         self._IsEvent = None
         self._IsAlarm = None
+        self._SessionName = None
+        self._SessionClusterSerialId = None
+        self._RunningMode = None
+        self._RecentStatuses = None
+        self._JobInstanceCount = None
+        self._ScheduleInterval = None
+        self._NextRunTime = None
+        self._ScheduleEnabled = None
+        self._RecentInstances = None
+        self._SessionClusterStatus = None
 
     @property
     def JobId(self):
@@ -13248,6 +13510,119 @@ class JobV1(AbstractModel):
     def IsAlarm(self, IsAlarm):
         self._IsAlarm = IsAlarm
 
+    @property
+    def SessionName(self):
+        r"""<p>Session名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SessionName
+
+    @SessionName.setter
+    def SessionName(self, SessionName):
+        self._SessionName = SessionName
+
+    @property
+    def SessionClusterSerialId(self):
+        r"""<p>Session集群SerialId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SessionClusterSerialId
+
+    @SessionClusterSerialId.setter
+    def SessionClusterSerialId(self, SessionClusterSerialId):
+        self._SessionClusterSerialId = SessionClusterSerialId
+
+    @property
+    def RunningMode(self):
+        r"""<p>运行模式</p><p>枚举值：</p><ul><li>0： 流</li><li>1： 批</li><li>2： 增量</li></ul>
+        :rtype: int
+        """
+        return self._RunningMode
+
+    @RunningMode.setter
+    def RunningMode(self, RunningMode):
+        self._RunningMode = RunningMode
+
+    @property
+    def RecentStatuses(self):
+        r"""<p>最近运行状态数组</p>
+        :rtype: list of int
+        """
+        return self._RecentStatuses
+
+    @RecentStatuses.setter
+    def RecentStatuses(self, RecentStatuses):
+        self._RecentStatuses = RecentStatuses
+
+    @property
+    def JobInstanceCount(self):
+        r"""<p>作业实例数</p>
+        :rtype: int
+        """
+        return self._JobInstanceCount
+
+    @JobInstanceCount.setter
+    def JobInstanceCount(self, JobInstanceCount):
+        self._JobInstanceCount = JobInstanceCount
+
+    @property
+    def ScheduleInterval(self):
+        r"""<p>增量作业调度间隔(秒)</p>
+        :rtype: int
+        """
+        return self._ScheduleInterval
+
+    @ScheduleInterval.setter
+    def ScheduleInterval(self, ScheduleInterval):
+        self._ScheduleInterval = ScheduleInterval
+
+    @property
+    def NextRunTime(self):
+        r"""<p>增量作业下次触发时间</p>
+        :rtype: str
+        """
+        return self._NextRunTime
+
+    @NextRunTime.setter
+    def NextRunTime(self, NextRunTime):
+        self._NextRunTime = NextRunTime
+
+    @property
+    def ScheduleEnabled(self):
+        r"""<p>开启调度</p>
+        :rtype: int
+        """
+        return self._ScheduleEnabled
+
+    @ScheduleEnabled.setter
+    def ScheduleEnabled(self, ScheduleEnabled):
+        self._ScheduleEnabled = ScheduleEnabled
+
+    @property
+    def RecentInstances(self):
+        r"""<p>最近运行实例</p>
+        :rtype: list of RecentInstance
+        """
+        return self._RecentInstances
+
+    @RecentInstances.setter
+    def RecentInstances(self, RecentInstances):
+        self._RecentInstances = RecentInstances
+
+    @property
+    def SessionClusterStatus(self):
+        r"""<p>session集群状态</p><p>枚举值：</p><ul><li>3： 运行中</li><li>1： 停止</li><li>2： 开启中</li><li>4： 开启失败</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._SessionClusterStatus
+
+    @SessionClusterStatus.setter
+    def SessionClusterStatus(self, SessionClusterStatus):
+        self._SessionClusterStatus = SessionClusterStatus
+
 
     def _deserialize(self, params):
         self._JobId = params.get("JobId")
@@ -13311,6 +13686,21 @@ class JobV1(AbstractModel):
         self._StartupPoint = params.get("StartupPoint")
         self._IsEvent = params.get("IsEvent")
         self._IsAlarm = params.get("IsAlarm")
+        self._SessionName = params.get("SessionName")
+        self._SessionClusterSerialId = params.get("SessionClusterSerialId")
+        self._RunningMode = params.get("RunningMode")
+        self._RecentStatuses = params.get("RecentStatuses")
+        self._JobInstanceCount = params.get("JobInstanceCount")
+        self._ScheduleInterval = params.get("ScheduleInterval")
+        self._NextRunTime = params.get("NextRunTime")
+        self._ScheduleEnabled = params.get("ScheduleEnabled")
+        if params.get("RecentInstances") is not None:
+            self._RecentInstances = []
+            for item in params.get("RecentInstances"):
+                obj = RecentInstance()
+                obj._deserialize(item)
+                self._RecentInstances.append(obj)
+        self._SessionClusterStatus = params.get("SessionClusterStatus")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -13782,20 +14172,22 @@ class ModifyJobRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _JobId: 作业Id
+        :param _JobId: <p>作业Id</p>
         :type JobId: str
-        :param _Name: 作业名称，支持长度小于50的中文/英文/数字/”-”/”_”/”.”，不能重名
+        :param _Name: <p>作业名称，支持长度小于50的中文/英文/数字/”-”/”_”/”.”，不能重名</p>
         :type Name: str
-        :param _Remark: 描述
+        :param _Remark: <p>描述</p>
         :type Remark: str
-        :param _TargetFolderId: 拖拽文件需传入此参数
+        :param _TargetFolderId: <p>拖拽文件需传入此参数</p>
         :type TargetFolderId: str
-        :param _WorkSpaceId: 工作空间 SerialId
+        :param _WorkSpaceId: <p>工作空间 SerialId</p>
         :type WorkSpaceId: str
-        :param _Description: 作业描述
+        :param _Description: <p>作业描述</p>
         :type Description: str
-        :param _ContinueAlarm: 停止持续告警
+        :param _ContinueAlarm: <p>停止持续告警</p>
         :type ContinueAlarm: int
+        :param _ScheduleEnabled: <p>增量作业调度开关</p>
+        :type ScheduleEnabled: int
         """
         self._JobId = None
         self._Name = None
@@ -13804,10 +14196,11 @@ class ModifyJobRequest(AbstractModel):
         self._WorkSpaceId = None
         self._Description = None
         self._ContinueAlarm = None
+        self._ScheduleEnabled = None
 
     @property
     def JobId(self):
-        r"""作业Id
+        r"""<p>作业Id</p>
         :rtype: str
         """
         return self._JobId
@@ -13818,7 +14211,7 @@ class ModifyJobRequest(AbstractModel):
 
     @property
     def Name(self):
-        r"""作业名称，支持长度小于50的中文/英文/数字/”-”/”_”/”.”，不能重名
+        r"""<p>作业名称，支持长度小于50的中文/英文/数字/”-”/”_”/”.”，不能重名</p>
         :rtype: str
         """
         return self._Name
@@ -13829,7 +14222,7 @@ class ModifyJobRequest(AbstractModel):
 
     @property
     def Remark(self):
-        r"""描述
+        r"""<p>描述</p>
         :rtype: str
         """
         return self._Remark
@@ -13840,7 +14233,7 @@ class ModifyJobRequest(AbstractModel):
 
     @property
     def TargetFolderId(self):
-        r"""拖拽文件需传入此参数
+        r"""<p>拖拽文件需传入此参数</p>
         :rtype: str
         """
         return self._TargetFolderId
@@ -13851,7 +14244,7 @@ class ModifyJobRequest(AbstractModel):
 
     @property
     def WorkSpaceId(self):
-        r"""工作空间 SerialId
+        r"""<p>工作空间 SerialId</p>
         :rtype: str
         """
         return self._WorkSpaceId
@@ -13862,7 +14255,7 @@ class ModifyJobRequest(AbstractModel):
 
     @property
     def Description(self):
-        r"""作业描述
+        r"""<p>作业描述</p>
         :rtype: str
         """
         return self._Description
@@ -13873,7 +14266,7 @@ class ModifyJobRequest(AbstractModel):
 
     @property
     def ContinueAlarm(self):
-        r"""停止持续告警
+        r"""<p>停止持续告警</p>
         :rtype: int
         """
         return self._ContinueAlarm
@@ -13881,6 +14274,17 @@ class ModifyJobRequest(AbstractModel):
     @ContinueAlarm.setter
     def ContinueAlarm(self, ContinueAlarm):
         self._ContinueAlarm = ContinueAlarm
+
+    @property
+    def ScheduleEnabled(self):
+        r"""<p>增量作业调度开关</p>
+        :rtype: int
+        """
+        return self._ScheduleEnabled
+
+    @ScheduleEnabled.setter
+    def ScheduleEnabled(self, ScheduleEnabled):
+        self._ScheduleEnabled = ScheduleEnabled
 
 
     def _deserialize(self, params):
@@ -13891,6 +14295,7 @@ class ModifyJobRequest(AbstractModel):
         self._WorkSpaceId = params.get("WorkSpaceId")
         self._Description = params.get("Description")
         self._ContinueAlarm = params.get("ContinueAlarm")
+        self._ScheduleEnabled = params.get("ScheduleEnabled")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -14075,20 +14480,26 @@ class ModifyWorkSpaceRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _WorkSpaceId: 工作空间 SerialId
+        :param _WorkSpaceId: <p>工作空间 SerialId</p>
         :type WorkSpaceId: str
-        :param _WorkSpaceName: 待修改的工作空间名称
+        :param _WorkSpaceName: <p>待修改的工作空间名称</p>
         :type WorkSpaceName: str
-        :param _Description: 待修改的工作空间备注
+        :param _Description: <p>待修改的工作空间备注</p>
         :type Description: str
+        :param _ReplaceTags: <p>可替换标签</p>
+        :type ReplaceTags: list of Tag
+        :param _DeleteTags: <p>需删除标签</p>
+        :type DeleteTags: list of DeletedTag
         """
         self._WorkSpaceId = None
         self._WorkSpaceName = None
         self._Description = None
+        self._ReplaceTags = None
+        self._DeleteTags = None
 
     @property
     def WorkSpaceId(self):
-        r"""工作空间 SerialId
+        r"""<p>工作空间 SerialId</p>
         :rtype: str
         """
         return self._WorkSpaceId
@@ -14099,7 +14510,7 @@ class ModifyWorkSpaceRequest(AbstractModel):
 
     @property
     def WorkSpaceName(self):
-        r"""待修改的工作空间名称
+        r"""<p>待修改的工作空间名称</p>
         :rtype: str
         """
         return self._WorkSpaceName
@@ -14110,7 +14521,7 @@ class ModifyWorkSpaceRequest(AbstractModel):
 
     @property
     def Description(self):
-        r"""待修改的工作空间备注
+        r"""<p>待修改的工作空间备注</p>
         :rtype: str
         """
         return self._Description
@@ -14119,11 +14530,45 @@ class ModifyWorkSpaceRequest(AbstractModel):
     def Description(self, Description):
         self._Description = Description
 
+    @property
+    def ReplaceTags(self):
+        r"""<p>可替换标签</p>
+        :rtype: list of Tag
+        """
+        return self._ReplaceTags
+
+    @ReplaceTags.setter
+    def ReplaceTags(self, ReplaceTags):
+        self._ReplaceTags = ReplaceTags
+
+    @property
+    def DeleteTags(self):
+        r"""<p>需删除标签</p>
+        :rtype: list of DeletedTag
+        """
+        return self._DeleteTags
+
+    @DeleteTags.setter
+    def DeleteTags(self, DeleteTags):
+        self._DeleteTags = DeleteTags
+
 
     def _deserialize(self, params):
         self._WorkSpaceId = params.get("WorkSpaceId")
         self._WorkSpaceName = params.get("WorkSpaceName")
         self._Description = params.get("Description")
+        if params.get("ReplaceTags") is not None:
+            self._ReplaceTags = []
+            for item in params.get("ReplaceTags"):
+                obj = Tag()
+                obj._deserialize(item)
+                self._ReplaceTags.append(obj)
+        if params.get("DeleteTags") is not None:
+            self._DeleteTags = []
+            for item in params.get("DeleteTags"):
+                obj = DeletedTag()
+                obj._deserialize(item)
+                self._DeleteTags.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -14534,6 +14979,87 @@ class Property(AbstractModel):
     def _deserialize(self, params):
         self._Key = params.get("Key")
         self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class RecentInstance(AbstractModel):
+    r"""RecentInstance
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _JobInstanceId: <p>实例id</p>
+        :type JobInstanceId: int
+        :param _Status: <p>状态</p><p>枚举值：</p><ul><li>1： 创建</li><li>2： 运行中</li><li>3： 部署中</li><li>4： 完成</li><li>5： 故障</li><li>6： 停止</li><li>-1： 历史</li></ul>
+        :type Status: int
+        :param _StartTime: <p>开始时间</p>
+        :type StartTime: str
+        :param _StopTime: <p>结束时间</p>
+        :type StopTime: str
+        """
+        self._JobInstanceId = None
+        self._Status = None
+        self._StartTime = None
+        self._StopTime = None
+
+    @property
+    def JobInstanceId(self):
+        r"""<p>实例id</p>
+        :rtype: int
+        """
+        return self._JobInstanceId
+
+    @JobInstanceId.setter
+    def JobInstanceId(self, JobInstanceId):
+        self._JobInstanceId = JobInstanceId
+
+    @property
+    def Status(self):
+        r"""<p>状态</p><p>枚举值：</p><ul><li>1： 创建</li><li>2： 运行中</li><li>3： 部署中</li><li>4： 完成</li><li>5： 故障</li><li>6： 停止</li><li>-1： 历史</li></ul>
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def StartTime(self):
+        r"""<p>开始时间</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def StopTime(self):
+        r"""<p>结束时间</p>
+        :rtype: str
+        """
+        return self._StopTime
+
+    @StopTime.setter
+    def StopTime(self, StopTime):
+        self._StopTime = StopTime
+
+
+    def _deserialize(self, params):
+        self._JobInstanceId = params.get("JobInstanceId")
+        self._Status = params.get("Status")
+        self._StartTime = params.get("StartTime")
+        self._StopTime = params.get("StopTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -16182,26 +16708,26 @@ class RunJobDescription(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _JobId: 作业Id
+        :param _JobId: <p>作业Id</p>
         :type JobId: str
-        :param _RunType: 运行类型，1：启动，2：恢复
+        :param _RunType: <p>运行类型，1：启动，2：恢复</p>
         :type RunType: int
-        :param _StartMode: 兼容旧版 SQL 类型作业启动参数：指定数据源消费起始时间点（建议传值）
-保证参数为 LATEST、EARLIEST、T+Timestamp （例:T1557394288000）
+        :param _StartMode: <p>兼容旧版 SQL 类型作业启动参数：指定数据源消费起始时间点（建议传值）<br>保证参数为 LATEST、EARLIEST、T+Timestamp （例:T1557394288000）</p>
         :type StartMode: str
-        :param _JobConfigVersion: 当前作业的某个版本
-（不传默认为非草稿的作业版本）
+        :param _JobConfigVersion: <p>当前作业的某个版本<br>（不传默认为非草稿的作业版本）</p>
         :type JobConfigVersion: int
-        :param _SavepointPath: Savepoint路径
+        :param _SavepointPath: <p>Savepoint路径</p>
         :type SavepointPath: str
-        :param _SavepointId: Savepoint的Id
+        :param _SavepointId: <p>Savepoint的Id</p>
         :type SavepointId: str
-        :param _UseOldSystemConnector: 使用历史版本系统依赖
+        :param _UseOldSystemConnector: <p>使用历史版本系统依赖</p>
         :type UseOldSystemConnector: bool
-        :param _CustomTimestamp: 自定义时间戳
+        :param _CustomTimestamp: <p>自定义时间戳</p>
         :type CustomTimestamp: int
-        :param _KafkaScanMode: timestamp; latest-offset;  earliest-offset; 任选一种
+        :param _KafkaScanMode: <p>timestamp; latest-offset;  earliest-offset; 任选一种</p>
         :type KafkaScanMode: str
+        :param _RuntimeVars: <p>变量</p>
+        :type RuntimeVars: list of RuntimeVar
         """
         self._JobId = None
         self._RunType = None
@@ -16212,10 +16738,11 @@ class RunJobDescription(AbstractModel):
         self._UseOldSystemConnector = None
         self._CustomTimestamp = None
         self._KafkaScanMode = None
+        self._RuntimeVars = None
 
     @property
     def JobId(self):
-        r"""作业Id
+        r"""<p>作业Id</p>
         :rtype: str
         """
         return self._JobId
@@ -16226,7 +16753,7 @@ class RunJobDescription(AbstractModel):
 
     @property
     def RunType(self):
-        r"""运行类型，1：启动，2：恢复
+        r"""<p>运行类型，1：启动，2：恢复</p>
         :rtype: int
         """
         return self._RunType
@@ -16237,8 +16764,7 @@ class RunJobDescription(AbstractModel):
 
     @property
     def StartMode(self):
-        r"""兼容旧版 SQL 类型作业启动参数：指定数据源消费起始时间点（建议传值）
-保证参数为 LATEST、EARLIEST、T+Timestamp （例:T1557394288000）
+        r"""<p>兼容旧版 SQL 类型作业启动参数：指定数据源消费起始时间点（建议传值）<br>保证参数为 LATEST、EARLIEST、T+Timestamp （例:T1557394288000）</p>
         :rtype: str
         """
         return self._StartMode
@@ -16249,8 +16775,7 @@ class RunJobDescription(AbstractModel):
 
     @property
     def JobConfigVersion(self):
-        r"""当前作业的某个版本
-（不传默认为非草稿的作业版本）
+        r"""<p>当前作业的某个版本<br>（不传默认为非草稿的作业版本）</p>
         :rtype: int
         """
         return self._JobConfigVersion
@@ -16261,7 +16786,7 @@ class RunJobDescription(AbstractModel):
 
     @property
     def SavepointPath(self):
-        r"""Savepoint路径
+        r"""<p>Savepoint路径</p>
         :rtype: str
         """
         return self._SavepointPath
@@ -16272,7 +16797,7 @@ class RunJobDescription(AbstractModel):
 
     @property
     def SavepointId(self):
-        r"""Savepoint的Id
+        r"""<p>Savepoint的Id</p>
         :rtype: str
         """
         return self._SavepointId
@@ -16283,7 +16808,7 @@ class RunJobDescription(AbstractModel):
 
     @property
     def UseOldSystemConnector(self):
-        r"""使用历史版本系统依赖
+        r"""<p>使用历史版本系统依赖</p>
         :rtype: bool
         """
         return self._UseOldSystemConnector
@@ -16294,7 +16819,7 @@ class RunJobDescription(AbstractModel):
 
     @property
     def CustomTimestamp(self):
-        r"""自定义时间戳
+        r"""<p>自定义时间戳</p>
         :rtype: int
         """
         return self._CustomTimestamp
@@ -16305,7 +16830,7 @@ class RunJobDescription(AbstractModel):
 
     @property
     def KafkaScanMode(self):
-        r"""timestamp; latest-offset;  earliest-offset; 任选一种
+        r"""<p>timestamp; latest-offset;  earliest-offset; 任选一种</p>
         :rtype: str
         """
         return self._KafkaScanMode
@@ -16313,6 +16838,17 @@ class RunJobDescription(AbstractModel):
     @KafkaScanMode.setter
     def KafkaScanMode(self, KafkaScanMode):
         self._KafkaScanMode = KafkaScanMode
+
+    @property
+    def RuntimeVars(self):
+        r"""<p>变量</p>
+        :rtype: list of RuntimeVar
+        """
+        return self._RuntimeVars
+
+    @RuntimeVars.setter
+    def RuntimeVars(self, RuntimeVars):
+        self._RuntimeVars = RuntimeVars
 
 
     def _deserialize(self, params):
@@ -16325,6 +16861,12 @@ class RunJobDescription(AbstractModel):
         self._UseOldSystemConnector = params.get("UseOldSystemConnector")
         self._CustomTimestamp = params.get("CustomTimestamp")
         self._KafkaScanMode = params.get("KafkaScanMode")
+        if params.get("RuntimeVars") is not None:
+            self._RuntimeVars = []
+            for item in params.get("RuntimeVars"):
+                obj = RuntimeVar()
+                obj._deserialize(item)
+                self._RuntimeVars.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -16342,9 +16884,9 @@ class RunJobsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _RunJobDescriptions: 批量启动作业的描述信息
+        :param _RunJobDescriptions: <p>批量启动作业的描述信息</p>
         :type RunJobDescriptions: list of RunJobDescription
-        :param _WorkSpaceId: 工作空间 SerialId
+        :param _WorkSpaceId: <p>工作空间 SerialId</p>
         :type WorkSpaceId: str
         """
         self._RunJobDescriptions = None
@@ -16352,7 +16894,7 @@ class RunJobsRequest(AbstractModel):
 
     @property
     def RunJobDescriptions(self):
-        r"""批量启动作业的描述信息
+        r"""<p>批量启动作业的描述信息</p>
         :rtype: list of RunJobDescription
         """
         return self._RunJobDescriptions
@@ -16363,7 +16905,7 @@ class RunJobsRequest(AbstractModel):
 
     @property
     def WorkSpaceId(self):
-        r"""工作空间 SerialId
+        r"""<p>工作空间 SerialId</p>
         :rtype: str
         """
         return self._WorkSpaceId
@@ -16398,10 +16940,24 @@ class RunJobsResponse(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _JobRunningOrders: <p>作业启动的实例</p>
+        :type JobRunningOrders: list of JobRunningOrder
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
+        self._JobRunningOrders = None
         self._RequestId = None
+
+    @property
+    def JobRunningOrders(self):
+        r"""<p>作业启动的实例</p>
+        :rtype: list of JobRunningOrder
+        """
+        return self._JobRunningOrders
+
+    @JobRunningOrders.setter
+    def JobRunningOrders(self, JobRunningOrders):
+        self._JobRunningOrders = JobRunningOrders
 
     @property
     def RequestId(self):
@@ -16416,6 +16972,12 @@ class RunJobsResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        if params.get("JobRunningOrders") is not None:
+            self._JobRunningOrders = []
+            for item in params.get("JobRunningOrders"):
+                obj = JobRunningOrder()
+                obj._deserialize(item)
+                self._JobRunningOrders.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -16558,6 +17120,72 @@ class RunSqlGatewayStatementResponse(AbstractModel):
         self._SessionId = params.get("SessionId")
         self._OperationHandleId = params.get("OperationHandleId")
         self._RequestId = params.get("RequestId")
+
+
+class RuntimeVar(AbstractModel):
+    r"""该节点本次实际下发的变量列表
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Key: <p>变量key</p>
+        :type Key: str
+        :param _Value: <p>变量value</p>
+        :type Value: str
+        :param _Type: <p>变量type</p><p>枚举值：</p><ul><li>system： 系统变量</li><li>constant： 常亮</li><li>global： 全局变量</li></ul>
+        :type Type: str
+        """
+        self._Key = None
+        self._Value = None
+        self._Type = None
+
+    @property
+    def Key(self):
+        r"""<p>变量key</p>
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def Value(self):
+        r"""<p>变量value</p>
+        :rtype: str
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+    @property
+    def Type(self):
+        r"""<p>变量type</p><p>枚举值：</p><ul><li>system： 系统变量</li><li>constant： 常亮</li><li>global： 全局变量</li></ul>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+
+    def _deserialize(self, params):
+        self._Key = params.get("Key")
+        self._Value = params.get("Value")
+        self._Type = params.get("Type")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
 
 
 class Savepoint(AbstractModel):
@@ -18417,17 +19045,20 @@ class StopJobDescription(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _JobId: 作业Id
+        :param _JobId: <p>作业Id</p>
         :type JobId: str
-        :param _StopType: 停止类型，1 停止 2 暂停
+        :param _StopType: <p>停止类型，1 停止 2 暂停</p>
         :type StopType: int
+        :param _JobInstanceSerialId: <p>实例id</p>
+        :type JobInstanceSerialId: str
         """
         self._JobId = None
         self._StopType = None
+        self._JobInstanceSerialId = None
 
     @property
     def JobId(self):
-        r"""作业Id
+        r"""<p>作业Id</p>
         :rtype: str
         """
         return self._JobId
@@ -18438,7 +19069,7 @@ class StopJobDescription(AbstractModel):
 
     @property
     def StopType(self):
-        r"""停止类型，1 停止 2 暂停
+        r"""<p>停止类型，1 停止 2 暂停</p>
         :rtype: int
         """
         return self._StopType
@@ -18447,10 +19078,22 @@ class StopJobDescription(AbstractModel):
     def StopType(self, StopType):
         self._StopType = StopType
 
+    @property
+    def JobInstanceSerialId(self):
+        r"""<p>实例id</p>
+        :rtype: str
+        """
+        return self._JobInstanceSerialId
+
+    @JobInstanceSerialId.setter
+    def JobInstanceSerialId(self, JobInstanceSerialId):
+        self._JobInstanceSerialId = JobInstanceSerialId
+
 
     def _deserialize(self, params):
         self._JobId = params.get("JobId")
         self._StopType = params.get("StopType")
+        self._JobInstanceSerialId = params.get("JobInstanceSerialId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -19355,11 +19998,11 @@ class TriggerJobSavepointRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _JobId: 作业 SerialId
+        :param _JobId: <p>作业 SerialId</p>
         :type JobId: str
-        :param _Description: 描述
+        :param _Description: <p>描述</p>
         :type Description: str
-        :param _WorkSpaceId: 工作空间 SerialId
+        :param _WorkSpaceId: <p>工作空间 SerialId</p>
         :type WorkSpaceId: str
         """
         self._JobId = None
@@ -19368,7 +20011,7 @@ class TriggerJobSavepointRequest(AbstractModel):
 
     @property
     def JobId(self):
-        r"""作业 SerialId
+        r"""<p>作业 SerialId</p>
         :rtype: str
         """
         return self._JobId
@@ -19379,7 +20022,7 @@ class TriggerJobSavepointRequest(AbstractModel):
 
     @property
     def Description(self):
-        r"""描述
+        r"""<p>描述</p>
         :rtype: str
         """
         return self._Description
@@ -19390,7 +20033,7 @@ class TriggerJobSavepointRequest(AbstractModel):
 
     @property
     def WorkSpaceId(self):
-        r"""工作空间 SerialId
+        r"""<p>工作空间 SerialId</p>
         :rtype: str
         """
         return self._WorkSpaceId
@@ -19421,15 +20064,15 @@ class TriggerJobSavepointResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SavepointTrigger: 是否成功
+        :param _SavepointTrigger: <p>是否成功</p>
         :type SavepointTrigger: bool
-        :param _ErrorMsg: 错误消息
+        :param _ErrorMsg: <p>错误消息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ErrorMsg: str
-        :param _FinalSavepointPath: 快照路径
+        :param _FinalSavepointPath: <p>快照路径</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type FinalSavepointPath: str
-        :param _SavepointId: 快照 ID
+        :param _SavepointId: <p>快照 ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type SavepointId: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -19443,7 +20086,7 @@ class TriggerJobSavepointResponse(AbstractModel):
 
     @property
     def SavepointTrigger(self):
-        r"""是否成功
+        r"""<p>是否成功</p>
         :rtype: bool
         """
         return self._SavepointTrigger
@@ -19454,7 +20097,7 @@ class TriggerJobSavepointResponse(AbstractModel):
 
     @property
     def ErrorMsg(self):
-        r"""错误消息
+        r"""<p>错误消息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -19466,7 +20109,7 @@ class TriggerJobSavepointResponse(AbstractModel):
 
     @property
     def FinalSavepointPath(self):
-        r"""快照路径
+        r"""<p>快照路径</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -19478,7 +20121,7 @@ class TriggerJobSavepointResponse(AbstractModel):
 
     @property
     def SavepointId(self):
-        r"""快照 ID
+        r"""<p>快照 ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -20159,37 +20802,40 @@ class WorkSpaceSetItem(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SerialId: 工作空间 SerialId
+        :param _SerialId: <p>工作空间 SerialId</p>
         :type SerialId: str
-        :param _AppId: 用户 APPID
+        :param _AppId: <p>用户 APPID</p>
         :type AppId: int
-        :param _OwnerUin: 主账号 UIN
+        :param _OwnerUin: <p>主账号 UIN</p>
         :type OwnerUin: str
-        :param _CreatorUin: 创建者 UIN
+        :param _CreatorUin: <p>创建者 UIN</p>
         :type CreatorUin: str
-        :param _WorkSpaceName: 工作空间名称
+        :param _WorkSpaceName: <p>工作空间名称</p>
         :type WorkSpaceName: str
-        :param _Region: 区域
+        :param _Region: <p>区域</p>
         :type Region: str
-        :param _CreateTime: 创建时间
+        :param _CreateTime: <p>创建时间</p>
         :type CreateTime: str
-        :param _UpdateTime: 更新时间
+        :param _UpdateTime: <p>更新时间</p>
         :type UpdateTime: str
-        :param _Status: 1 未初始化 2 可用  -1 已删除
+        :param _Status: <p>1 未初始化 2 可用  -1 已删除</p>
         :type Status: int
-        :param _Description: 工作空间描述
+        :param _Description: <p>工作空间描述</p>
         :type Description: str
-        :param _ClusterGroupSetItem: 工作空间包含集群信息
+        :param _ClusterGroupSetItem: <p>工作空间包含集群信息</p>
         :type ClusterGroupSetItem: list of ClusterGroupSetItem
-        :param _RoleAuth: 工作空间角色的信息
+        :param _RoleAuth: <p>工作空间角色的信息</p>
         :type RoleAuth: list of RoleAuth
-        :param _RoleAuthCount: 工作空间成员数量
+        :param _RoleAuthCount: <p>工作空间成员数量</p>
         :type RoleAuthCount: int
-        :param _WorkSpaceId: 工作空间 SerialId
+        :param _WorkSpaceId: <p>工作空间 SerialId</p>
         :type WorkSpaceId: str
-        :param _JobsCount: 1
+        :param _JobsCount: <p>1</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type JobsCount: int
+        :param _Tags: <p>空间标签</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Tags: list of Tag
         """
         self._SerialId = None
         self._AppId = None
@@ -20206,10 +20852,11 @@ class WorkSpaceSetItem(AbstractModel):
         self._RoleAuthCount = None
         self._WorkSpaceId = None
         self._JobsCount = None
+        self._Tags = None
 
     @property
     def SerialId(self):
-        r"""工作空间 SerialId
+        r"""<p>工作空间 SerialId</p>
         :rtype: str
         """
         return self._SerialId
@@ -20220,7 +20867,7 @@ class WorkSpaceSetItem(AbstractModel):
 
     @property
     def AppId(self):
-        r"""用户 APPID
+        r"""<p>用户 APPID</p>
         :rtype: int
         """
         return self._AppId
@@ -20231,7 +20878,7 @@ class WorkSpaceSetItem(AbstractModel):
 
     @property
     def OwnerUin(self):
-        r"""主账号 UIN
+        r"""<p>主账号 UIN</p>
         :rtype: str
         """
         return self._OwnerUin
@@ -20242,7 +20889,7 @@ class WorkSpaceSetItem(AbstractModel):
 
     @property
     def CreatorUin(self):
-        r"""创建者 UIN
+        r"""<p>创建者 UIN</p>
         :rtype: str
         """
         return self._CreatorUin
@@ -20253,7 +20900,7 @@ class WorkSpaceSetItem(AbstractModel):
 
     @property
     def WorkSpaceName(self):
-        r"""工作空间名称
+        r"""<p>工作空间名称</p>
         :rtype: str
         """
         return self._WorkSpaceName
@@ -20264,7 +20911,7 @@ class WorkSpaceSetItem(AbstractModel):
 
     @property
     def Region(self):
-        r"""区域
+        r"""<p>区域</p>
         :rtype: str
         """
         return self._Region
@@ -20275,7 +20922,7 @@ class WorkSpaceSetItem(AbstractModel):
 
     @property
     def CreateTime(self):
-        r"""创建时间
+        r"""<p>创建时间</p>
         :rtype: str
         """
         return self._CreateTime
@@ -20286,7 +20933,7 @@ class WorkSpaceSetItem(AbstractModel):
 
     @property
     def UpdateTime(self):
-        r"""更新时间
+        r"""<p>更新时间</p>
         :rtype: str
         """
         return self._UpdateTime
@@ -20297,7 +20944,7 @@ class WorkSpaceSetItem(AbstractModel):
 
     @property
     def Status(self):
-        r"""1 未初始化 2 可用  -1 已删除
+        r"""<p>1 未初始化 2 可用  -1 已删除</p>
         :rtype: int
         """
         return self._Status
@@ -20308,7 +20955,7 @@ class WorkSpaceSetItem(AbstractModel):
 
     @property
     def Description(self):
-        r"""工作空间描述
+        r"""<p>工作空间描述</p>
         :rtype: str
         """
         return self._Description
@@ -20319,7 +20966,7 @@ class WorkSpaceSetItem(AbstractModel):
 
     @property
     def ClusterGroupSetItem(self):
-        r"""工作空间包含集群信息
+        r"""<p>工作空间包含集群信息</p>
         :rtype: list of ClusterGroupSetItem
         """
         return self._ClusterGroupSetItem
@@ -20330,7 +20977,7 @@ class WorkSpaceSetItem(AbstractModel):
 
     @property
     def RoleAuth(self):
-        r"""工作空间角色的信息
+        r"""<p>工作空间角色的信息</p>
         :rtype: list of RoleAuth
         """
         return self._RoleAuth
@@ -20341,7 +20988,7 @@ class WorkSpaceSetItem(AbstractModel):
 
     @property
     def RoleAuthCount(self):
-        r"""工作空间成员数量
+        r"""<p>工作空间成员数量</p>
         :rtype: int
         """
         return self._RoleAuthCount
@@ -20352,7 +20999,7 @@ class WorkSpaceSetItem(AbstractModel):
 
     @property
     def WorkSpaceId(self):
-        r"""工作空间 SerialId
+        r"""<p>工作空间 SerialId</p>
         :rtype: str
         """
         return self._WorkSpaceId
@@ -20363,7 +21010,7 @@ class WorkSpaceSetItem(AbstractModel):
 
     @property
     def JobsCount(self):
-        r"""1
+        r"""<p>1</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -20372,6 +21019,18 @@ class WorkSpaceSetItem(AbstractModel):
     @JobsCount.setter
     def JobsCount(self, JobsCount):
         self._JobsCount = JobsCount
+
+    @property
+    def Tags(self):
+        r"""<p>空间标签</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of Tag
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
 
 
     def _deserialize(self, params):
@@ -20400,6 +21059,12 @@ class WorkSpaceSetItem(AbstractModel):
         self._RoleAuthCount = params.get("RoleAuthCount")
         self._WorkSpaceId = params.get("WorkSpaceId")
         self._JobsCount = params.get("JobsCount")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = Tag()
+                obj._deserialize(item)
+                self._Tags.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

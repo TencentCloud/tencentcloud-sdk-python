@@ -13454,6 +13454,72 @@ class ImageStorageSource(AbstractModel):
         
 
 
+class InitScript(AbstractModel):
+    r"""WAA初始化脚本配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Type: <p>脚本内容类型。可选值为 powershell、python。未配置时默认为 powershell。使用 python 时，镜像需预装 Python 3。</p><p>枚举值：</p><ul><li>powershell： 脚本内容为powershell，不填写即为默认powershell</li><li>python： 脚本内容为python</li></ul>
+        :type Type: str
+        :param _Content: <p>UTF-8 编码的脚本正文，最大 32 KiB（32,768 字节），不能包含空字符（NUL）。启动实例时显式传入空字符串 &quot;&quot; 可禁用本次脚本。</p>
+        :type Content: str
+        :param _TimeoutSeconds: <p>脚本执行的超时时间，单位为秒。取值为 1 至 300 的整数，未配置时默认为 300 秒。</p><p>取值范围：[1, 300]</p><p>单位：秒</p>
+        :type TimeoutSeconds: int
+        """
+        self._Type = None
+        self._Content = None
+        self._TimeoutSeconds = None
+
+    @property
+    def Type(self):
+        r"""<p>脚本内容类型。可选值为 powershell、python。未配置时默认为 powershell。使用 python 时，镜像需预装 Python 3。</p><p>枚举值：</p><ul><li>powershell： 脚本内容为powershell，不填写即为默认powershell</li><li>python： 脚本内容为python</li></ul>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def Content(self):
+        r"""<p>UTF-8 编码的脚本正文，最大 32 KiB（32,768 字节），不能包含空字符（NUL）。启动实例时显式传入空字符串 &quot;&quot; 可禁用本次脚本。</p>
+        :rtype: str
+        """
+        return self._Content
+
+    @Content.setter
+    def Content(self, Content):
+        self._Content = Content
+
+    @property
+    def TimeoutSeconds(self):
+        r"""<p>脚本执行的超时时间，单位为秒。取值为 1 至 300 的整数，未配置时默认为 300 秒。</p><p>取值范围：[1, 300]</p><p>单位：秒</p>
+        :rtype: int
+        """
+        return self._TimeoutSeconds
+
+    @TimeoutSeconds.setter
+    def TimeoutSeconds(self, TimeoutSeconds):
+        self._TimeoutSeconds = TimeoutSeconds
+
+
+    def _deserialize(self, params):
+        self._Type = params.get("Type")
+        self._Content = params.get("Content")
+        self._TimeoutSeconds = params.get("TimeoutSeconds")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class InlineDataInfo(AbstractModel):
     r"""文件内容数据信息
 
@@ -15474,6 +15540,57 @@ class RejectRegistryRecordResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class Resolution(AbstractModel):
+    r"""分辨率配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Width: <p>桌面分辨率的宽度，单位为像素。取值范围为 640–4096，含边界。</p><p>单位：像素</p>
+        :type Width: int
+        :param _Height: <p>桌面分辨率的高度，单位为像素。取值范围为 480–2160，含边界。</p><p>单位：像素</p>
+        :type Height: int
+        """
+        self._Width = None
+        self._Height = None
+
+    @property
+    def Width(self):
+        r"""<p>桌面分辨率的宽度，单位为像素。取值范围为 640–4096，含边界。</p><p>单位：像素</p>
+        :rtype: int
+        """
+        return self._Width
+
+    @Width.setter
+    def Width(self, Width):
+        self._Width = Width
+
+    @property
+    def Height(self):
+        r"""<p>桌面分辨率的高度，单位为像素。取值范围为 480–2160，含边界。</p><p>单位：像素</p>
+        :rtype: int
+        """
+        return self._Height
+
+    @Height.setter
+    def Height(self, Height):
+        self._Height = Height
+
+
+    def _deserialize(self, params):
+        self._Width = params.get("Width")
+        self._Height = params.get("Height")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ResourceConfiguration(AbstractModel):
     r"""资源配置
 
@@ -16875,6 +16992,8 @@ class StartSandboxInstanceRequest(AbstractModel):
         :type StorageMounts: list of StorageMount
         :param _StartMode: <p>实例启动模式。DEFAULT：使用原有同步创建流程，为默认值；WAIT_UNTIL_HEALTHY：使用持久化后台创建流程，受理后可能返回 STARTING，需查询实例状态确认最终结果，当前仅支持WAA沙箱和GPU沙箱。</p>
         :type StartMode: str
+        :param _ComputerConfiguration: <p>桌面电脑环境类沙箱配置</p>
+        :type ComputerConfiguration: :class:`tencentcloud.ags.v20250920.models.ComputerConfiguration`
         """
         self._ToolId = None
         self._ToolName = None
@@ -16888,6 +17007,7 @@ class StartSandboxInstanceRequest(AbstractModel):
         self._Metadata = None
         self._StorageMounts = None
         self._StartMode = None
+        self._ComputerConfiguration = None
 
     @property
     def ToolId(self):
@@ -17021,6 +17141,17 @@ class StartSandboxInstanceRequest(AbstractModel):
     def StartMode(self, StartMode):
         self._StartMode = StartMode
 
+    @property
+    def ComputerConfiguration(self):
+        r"""<p>桌面电脑环境类沙箱配置</p>
+        :rtype: :class:`tencentcloud.ags.v20250920.models.ComputerConfiguration`
+        """
+        return self._ComputerConfiguration
+
+    @ComputerConfiguration.setter
+    def ComputerConfiguration(self, ComputerConfiguration):
+        self._ComputerConfiguration = ComputerConfiguration
+
 
     def _deserialize(self, params):
         self._ToolId = params.get("ToolId")
@@ -17052,6 +17183,9 @@ class StartSandboxInstanceRequest(AbstractModel):
                 obj._deserialize(item)
                 self._StorageMounts.append(obj)
         self._StartMode = params.get("StartMode")
+        if params.get("ComputerConfiguration") is not None:
+            self._ComputerConfiguration = ComputerConfiguration()
+            self._ComputerConfiguration._deserialize(params.get("ComputerConfiguration"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -19615,8 +19749,14 @@ class WAAConfiguration(AbstractModel):
         r"""
         :param _ImageId: <p>自定义waa镜像ID</p>
         :type ImageId: str
+        :param _Resolution: <p>WAA 沙箱的桌面分辨率配置，单位为像素。</p>
+        :type Resolution: :class:`tencentcloud.ags.v20250920.models.Resolution`
+        :param _InitScript: <p>WAA 沙箱实例的一次性初始化脚本，在实例交付前执行。</p>
+        :type InitScript: :class:`tencentcloud.ags.v20250920.models.InitScript`
         """
         self._ImageId = None
+        self._Resolution = None
+        self._InitScript = None
 
     @property
     def ImageId(self):
@@ -19629,9 +19769,37 @@ class WAAConfiguration(AbstractModel):
     def ImageId(self, ImageId):
         self._ImageId = ImageId
 
+    @property
+    def Resolution(self):
+        r"""<p>WAA 沙箱的桌面分辨率配置，单位为像素。</p>
+        :rtype: :class:`tencentcloud.ags.v20250920.models.Resolution`
+        """
+        return self._Resolution
+
+    @Resolution.setter
+    def Resolution(self, Resolution):
+        self._Resolution = Resolution
+
+    @property
+    def InitScript(self):
+        r"""<p>WAA 沙箱实例的一次性初始化脚本，在实例交付前执行。</p>
+        :rtype: :class:`tencentcloud.ags.v20250920.models.InitScript`
+        """
+        return self._InitScript
+
+    @InitScript.setter
+    def InitScript(self, InitScript):
+        self._InitScript = InitScript
+
 
     def _deserialize(self, params):
         self._ImageId = params.get("ImageId")
+        if params.get("Resolution") is not None:
+            self._Resolution = Resolution()
+            self._Resolution._deserialize(params.get("Resolution"))
+        if params.get("InitScript") is not None:
+            self._InitScript = InitScript()
+            self._InitScript._deserialize(params.get("InitScript"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

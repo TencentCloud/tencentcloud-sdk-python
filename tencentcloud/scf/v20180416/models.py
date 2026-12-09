@@ -6138,9 +6138,9 @@ class GetLayerVersionRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _LayerName: 层名称
+        :param _LayerName: <p>层名称</p>
         :type LayerName: str
-        :param _LayerVersion: 版本号
+        :param _LayerVersion: <p>版本号</p>
         :type LayerVersion: int
         """
         self._LayerName = None
@@ -6148,7 +6148,7 @@ class GetLayerVersionRequest(AbstractModel):
 
     @property
     def LayerName(self):
-        r"""层名称
+        r"""<p>层名称</p>
         :rtype: str
         """
         return self._LayerName
@@ -6159,7 +6159,7 @@ class GetLayerVersionRequest(AbstractModel):
 
     @property
     def LayerVersion(self):
-        r"""版本号
+        r"""<p>版本号</p>
         :rtype: int
         """
         return self._LayerVersion
@@ -6189,11 +6189,11 @@ class GetLayerVersionResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CompatibleRuntimes: 适配的运行时
+        :param _CompatibleRuntimes: <p>适配的运行时</p>
         :type CompatibleRuntimes: list of str
-        :param _CodeSha256: 层中版本文件的SHA256编码
+        :param _CodeSha256: <p>层中版本文件的SHA256编码</p>
         :type CodeSha256: str
-        :param _Location: 层中版本文件的下载地址
+        :param _Location: <p>层中版本文件的下载地址</p>
         :type Location: str
         :param _AddTime: 版本的创建时间
         :type AddTime: str
@@ -6201,9 +6201,9 @@ class GetLayerVersionResponse(AbstractModel):
         :type Description: str
         :param _LicenseInfo: 许可证信息
         :type LicenseInfo: str
-        :param _LayerVersion: 版本号
+        :param _LayerVersion: <p>版本号</p>
         :type LayerVersion: int
-        :param _LayerName: 层名称
+        :param _LayerName: <p>层名称</p>
         :type LayerName: str
         :param _Status: 层的具体版本当前状态，状态值[参考此处](https://cloud.tencent.com/document/product/583/115197#.E5.B1.82.EF.BC.88Layer.EF.BC.89.E7.8A.B6.E6.80.81)
         :type Status: str
@@ -6223,7 +6223,7 @@ class GetLayerVersionResponse(AbstractModel):
 
     @property
     def CompatibleRuntimes(self):
-        r"""适配的运行时
+        r"""<p>适配的运行时</p>
         :rtype: list of str
         """
         return self._CompatibleRuntimes
@@ -6234,7 +6234,7 @@ class GetLayerVersionResponse(AbstractModel):
 
     @property
     def CodeSha256(self):
-        r"""层中版本文件的SHA256编码
+        r"""<p>层中版本文件的SHA256编码</p>
         :rtype: str
         """
         return self._CodeSha256
@@ -6245,7 +6245,7 @@ class GetLayerVersionResponse(AbstractModel):
 
     @property
     def Location(self):
-        r"""层中版本文件的下载地址
+        r"""<p>层中版本文件的下载地址</p>
         :rtype: str
         """
         return self._Location
@@ -6289,7 +6289,7 @@ class GetLayerVersionResponse(AbstractModel):
 
     @property
     def LayerVersion(self):
-        r"""版本号
+        r"""<p>版本号</p>
         :rtype: int
         """
         return self._LayerVersion
@@ -6300,7 +6300,7 @@ class GetLayerVersionResponse(AbstractModel):
 
     @property
     def LayerName(self):
-        r"""层名称
+        r"""<p>层名称</p>
         :rtype: str
         """
         return self._LayerName
@@ -8306,15 +8306,15 @@ class ListCustomDomainsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Offset: 偏移量，默认0
+        :param _Offset: <p>数据偏移量，取值为非负整数，默认值为 0。</p>
         :type Offset: int
-        :param _Limit: 容量，默认20
+        :param _Limit: <p>返回数据长度，取值为非负整数，默认值为 20。传入 0 时返回空列表，Total 仍返回符合查询条件的总数。</p>
         :type Limit: int
-        :param _OrderBy: 取值范围：AddTime，ModTime， 默认AddTime
+        :param _OrderBy: <p>取值范围：AddTime，ModTime， 默认AddTime</p>
         :type OrderBy: str
-        :param _Order: 取值范围：DESC, ASC 默认DESC
+        :param _Order: <p>取值范围：DESC, ASC 默认DESC</p>
         :type Order: str
-        :param _Filters: 过滤条件
+        :param _Filters: <p>过滤条件</p>
         :type Filters: list of Filter
         """
         self._Offset = None
@@ -8325,7 +8325,7 @@ class ListCustomDomainsRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""偏移量，默认0
+        r"""<p>数据偏移量，取值为非负整数，默认值为 0。</p>
         :rtype: int
         """
         return self._Offset
@@ -8336,7 +8336,7 @@ class ListCustomDomainsRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""容量，默认20
+        r"""<p>返回数据长度，取值为非负整数，默认值为 20。传入 0 时返回空列表，Total 仍返回符合查询条件的总数。</p>
         :rtype: int
         """
         return self._Limit
@@ -8347,7 +8347,7 @@ class ListCustomDomainsRequest(AbstractModel):
 
     @property
     def OrderBy(self):
-        r"""取值范围：AddTime，ModTime， 默认AddTime
+        r"""<p>取值范围：AddTime，ModTime， 默认AddTime</p>
         :rtype: str
         """
         return self._OrderBy
@@ -8358,7 +8358,7 @@ class ListCustomDomainsRequest(AbstractModel):
 
     @property
     def Order(self):
-        r"""取值范围：DESC, ASC 默认DESC
+        r"""<p>取值范围：DESC, ASC 默认DESC</p>
         :rtype: str
         """
         return self._Order
@@ -8369,7 +8369,7 @@ class ListCustomDomainsRequest(AbstractModel):
 
     @property
     def Filters(self):
-        r"""过滤条件
+        r"""<p>过滤条件</p>
         :rtype: list of Filter
         """
         return self._Filters
@@ -8407,9 +8407,9 @@ class ListCustomDomainsResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Total: 总数
+        :param _Total: <p>总数</p>
         :type Total: int
-        :param _Domains: 域名列表信息
+        :param _Domains: <p>域名列表信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Domains: list of DomainInfo
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -8421,7 +8421,7 @@ class ListCustomDomainsResponse(AbstractModel):
 
     @property
     def Total(self):
-        r"""总数
+        r"""<p>总数</p>
         :rtype: int
         """
         return self._Total
@@ -8432,7 +8432,7 @@ class ListCustomDomainsResponse(AbstractModel):
 
     @property
     def Domains(self):
-        r"""域名列表信息
+        r"""<p>域名列表信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of DomainInfo
         """
@@ -8472,34 +8472,21 @@ class ListFunctionsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Order: 以升序还是降序的方式返回结果，可选值 ASC 和 DESC
+        :param _Order: <p>以升序还是降序的方式返回结果，可选值 ASC 和 DESC</p>
         :type Order: str
-        :param _Orderby: 根据哪个字段进行返回结果排序,支持以下字段：AddTime, ModTime, FunctionName
+        :param _Orderby: <p>根据哪个字段进行返回结果排序,支持以下字段：AddTime, ModTime, FunctionName</p>
         :type Orderby: str
-        :param _Offset: 数据偏移量，默认值为 0
+        :param _Offset: <p>数据偏移量，取值为非负整数，默认值为 0。</p>
         :type Offset: int
-        :param _Limit: 返回数据长度，默认值为 20
+        :param _Limit: <p>返回数据长度，默认值为 20</p>
         :type Limit: int
-        :param _SearchKey: 支持FunctionName模糊匹配
+        :param _SearchKey: <p>支持FunctionName模糊匹配</p>
         :type SearchKey: str
-        :param _Namespace: 命名空间
+        :param _Namespace: <p>命名空间</p>
         :type Namespace: str
-        :param _Description: 函数描述，支持模糊搜索
+        :param _Description: <p>函数描述，支持模糊搜索</p>
         :type Description: str
-        :param _Filters: `过滤特定属性或者有特定标签的函数。`
-- 传值方式 
-   key-value 进行传值
-    例如："Filters": [{ "Name": "Status", "Values": ["CreateFailed","Creating"]}, {"Name": "Type","Values": ["HTTP"]}]上述条件的函数是，函数状态为创建失败或者创建中，且函数类型为 HTTP 函数
-- `如果通过标签进行过滤：`Filter 中  Name 字段需要以 `tag-` 起始，`-` 后跟着标签名称，`Values` 指定对应的标签值
-   示例值："Filters": [{"Name":"tag-dmtest","Values":["dmtest"]}]
-- `入参限制：`
-`Filter`:对应的`Name`支持的字段有：
-`单 Value Filter`支持的 `Name` 字段入参：['VpcId', 'SubnetId', 'ClsTopicId', 'ClsLogsetId', 'Role', 'CfsId', 'CfsMountInsId', 'Eip'] 
-`多 Value Filter`支持的 `Name` 字段入参：['Status', 'Runtime', 'Type', 'PublicNetStatus', 'AsyncRunEnable', 'TraceEnable', 'Stamp']
-
-单次 API 请求的`Filters` 的上限为`10`, 即Filters 最多有 10个 {"Name":"","Values":[]} `Name -Values` 的键值对。`Filter.Values`的上限，由 `Filter` 的 `Name` 决定。
-1.[ VpcId', 'SubnetId', 'ClsTopicId', 'ClsLogsetId', 'Role', 'CfsId', 'CfsMountInsId', 'Eip' ] 过滤的 Name 为这些属性时， Values `只能传一个值`
- 2.['Status', 'Runtime', 'Type', 'PublicNetStatus', 'AsyncRunEnable', 'TraceEnable', 'Stamp'] 过滤的Name 为这些属性时 ，Values `至多可以传20个值`
+        :param _Filters: <p><code>过滤特定属性或者有特定标签的函数。</code></p><ul><li>传值方式<br> key-value 进行传值<br>  例如：&quot;Filters&quot;: [{ &quot;Name&quot;: &quot;Status&quot;, &quot;Values&quot;: [&quot;CreateFailed&quot;,&quot;Creating&quot;]}, {&quot;Name&quot;: &quot;Type&quot;,&quot;Values&quot;: [&quot;HTTP&quot;]}]上述条件的函数是，函数状态为创建失败或者创建中，且函数类型为 HTTP 函数</li><li><code>如果通过标签进行过滤：</code>Filter 中  Name 字段需要以 <code>tag-</code> 起始，<code>-</code> 后跟着标签名称，<code>Values</code> 指定对应的标签值<br> 示例值：&quot;Filters&quot;: [{&quot;Name&quot;:&quot;tag-dmtest&quot;,&quot;Values&quot;:[&quot;dmtest&quot;]}]</li><li><code>入参限制：</code><br><code>Filter</code>:对应的<code>Name</code>支持的字段有：<br><code>单 Value Filter</code>支持的 <code>Name</code> 字段入参：[&#39;VpcId&#39;, &#39;SubnetId&#39;, &#39;ClsTopicId&#39;, &#39;ClsLogsetId&#39;, &#39;Role&#39;, &#39;CfsId&#39;, &#39;CfsMountInsId&#39;, &#39;Eip&#39;]<br><code>多 Value Filter</code>支持的 <code>Name</code> 字段入参：[&#39;Status&#39;, &#39;Runtime&#39;, &#39;Type&#39;, &#39;PublicNetStatus&#39;, &#39;AsyncRunEnable&#39;, &#39;TraceEnable&#39;, &#39;Stamp&#39;]</li></ul><p>单次 API 请求的<code>Filters</code> 的上限为<code>10</code>, 即Filters 最多有 10个 {&quot;Name&quot;:&quot;&quot;,&quot;Values&quot;:[]} <code>Name -Values</code> 的键值对。<code>Filter.Values</code>的上限，由 <code>Filter</code> 的 <code>Name</code> 决定。<br>1.[ VpcId&#39;, &#39;SubnetId&#39;, &#39;ClsTopicId&#39;, &#39;ClsLogsetId&#39;, &#39;Role&#39;, &#39;CfsId&#39;, &#39;CfsMountInsId&#39;, &#39;Eip&#39; ] 过滤的 Name 为这些属性时， Values <code>只能传一个值</code><br> 2.[&#39;Status&#39;, &#39;Runtime&#39;, &#39;Type&#39;, &#39;PublicNetStatus&#39;, &#39;AsyncRunEnable&#39;, &#39;TraceEnable&#39;, &#39;Stamp&#39;] 过滤的Name 为这些属性时 ，Values <code>至多可以传20个值</code></p>
         :type Filters: list of Filter
         """
         self._Order = None
@@ -8513,7 +8500,7 @@ class ListFunctionsRequest(AbstractModel):
 
     @property
     def Order(self):
-        r"""以升序还是降序的方式返回结果，可选值 ASC 和 DESC
+        r"""<p>以升序还是降序的方式返回结果，可选值 ASC 和 DESC</p>
         :rtype: str
         """
         return self._Order
@@ -8524,7 +8511,7 @@ class ListFunctionsRequest(AbstractModel):
 
     @property
     def Orderby(self):
-        r"""根据哪个字段进行返回结果排序,支持以下字段：AddTime, ModTime, FunctionName
+        r"""<p>根据哪个字段进行返回结果排序,支持以下字段：AddTime, ModTime, FunctionName</p>
         :rtype: str
         """
         return self._Orderby
@@ -8535,7 +8522,7 @@ class ListFunctionsRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""数据偏移量，默认值为 0
+        r"""<p>数据偏移量，取值为非负整数，默认值为 0。</p>
         :rtype: int
         """
         return self._Offset
@@ -8546,7 +8533,7 @@ class ListFunctionsRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""返回数据长度，默认值为 20
+        r"""<p>返回数据长度，默认值为 20</p>
         :rtype: int
         """
         return self._Limit
@@ -8557,7 +8544,7 @@ class ListFunctionsRequest(AbstractModel):
 
     @property
     def SearchKey(self):
-        r"""支持FunctionName模糊匹配
+        r"""<p>支持FunctionName模糊匹配</p>
         :rtype: str
         """
         return self._SearchKey
@@ -8568,7 +8555,7 @@ class ListFunctionsRequest(AbstractModel):
 
     @property
     def Namespace(self):
-        r"""命名空间
+        r"""<p>命名空间</p>
         :rtype: str
         """
         return self._Namespace
@@ -8579,7 +8566,7 @@ class ListFunctionsRequest(AbstractModel):
 
     @property
     def Description(self):
-        r"""函数描述，支持模糊搜索
+        r"""<p>函数描述，支持模糊搜索</p>
         :rtype: str
         """
         return self._Description
@@ -8590,20 +8577,7 @@ class ListFunctionsRequest(AbstractModel):
 
     @property
     def Filters(self):
-        r"""`过滤特定属性或者有特定标签的函数。`
-- 传值方式 
-   key-value 进行传值
-    例如："Filters": [{ "Name": "Status", "Values": ["CreateFailed","Creating"]}, {"Name": "Type","Values": ["HTTP"]}]上述条件的函数是，函数状态为创建失败或者创建中，且函数类型为 HTTP 函数
-- `如果通过标签进行过滤：`Filter 中  Name 字段需要以 `tag-` 起始，`-` 后跟着标签名称，`Values` 指定对应的标签值
-   示例值："Filters": [{"Name":"tag-dmtest","Values":["dmtest"]}]
-- `入参限制：`
-`Filter`:对应的`Name`支持的字段有：
-`单 Value Filter`支持的 `Name` 字段入参：['VpcId', 'SubnetId', 'ClsTopicId', 'ClsLogsetId', 'Role', 'CfsId', 'CfsMountInsId', 'Eip'] 
-`多 Value Filter`支持的 `Name` 字段入参：['Status', 'Runtime', 'Type', 'PublicNetStatus', 'AsyncRunEnable', 'TraceEnable', 'Stamp']
-
-单次 API 请求的`Filters` 的上限为`10`, 即Filters 最多有 10个 {"Name":"","Values":[]} `Name -Values` 的键值对。`Filter.Values`的上限，由 `Filter` 的 `Name` 决定。
-1.[ VpcId', 'SubnetId', 'ClsTopicId', 'ClsLogsetId', 'Role', 'CfsId', 'CfsMountInsId', 'Eip' ] 过滤的 Name 为这些属性时， Values `只能传一个值`
- 2.['Status', 'Runtime', 'Type', 'PublicNetStatus', 'AsyncRunEnable', 'TraceEnable', 'Stamp'] 过滤的Name 为这些属性时 ，Values `至多可以传20个值`
+        r"""<p><code>过滤特定属性或者有特定标签的函数。</code></p><ul><li>传值方式<br> key-value 进行传值<br>  例如：&quot;Filters&quot;: [{ &quot;Name&quot;: &quot;Status&quot;, &quot;Values&quot;: [&quot;CreateFailed&quot;,&quot;Creating&quot;]}, {&quot;Name&quot;: &quot;Type&quot;,&quot;Values&quot;: [&quot;HTTP&quot;]}]上述条件的函数是，函数状态为创建失败或者创建中，且函数类型为 HTTP 函数</li><li><code>如果通过标签进行过滤：</code>Filter 中  Name 字段需要以 <code>tag-</code> 起始，<code>-</code> 后跟着标签名称，<code>Values</code> 指定对应的标签值<br> 示例值：&quot;Filters&quot;: [{&quot;Name&quot;:&quot;tag-dmtest&quot;,&quot;Values&quot;:[&quot;dmtest&quot;]}]</li><li><code>入参限制：</code><br><code>Filter</code>:对应的<code>Name</code>支持的字段有：<br><code>单 Value Filter</code>支持的 <code>Name</code> 字段入参：[&#39;VpcId&#39;, &#39;SubnetId&#39;, &#39;ClsTopicId&#39;, &#39;ClsLogsetId&#39;, &#39;Role&#39;, &#39;CfsId&#39;, &#39;CfsMountInsId&#39;, &#39;Eip&#39;]<br><code>多 Value Filter</code>支持的 <code>Name</code> 字段入参：[&#39;Status&#39;, &#39;Runtime&#39;, &#39;Type&#39;, &#39;PublicNetStatus&#39;, &#39;AsyncRunEnable&#39;, &#39;TraceEnable&#39;, &#39;Stamp&#39;]</li></ul><p>单次 API 请求的<code>Filters</code> 的上限为<code>10</code>, 即Filters 最多有 10个 {&quot;Name&quot;:&quot;&quot;,&quot;Values&quot;:[]} <code>Name -Values</code> 的键值对。<code>Filter.Values</code>的上限，由 <code>Filter</code> 的 <code>Name</code> 决定。<br>1.[ VpcId&#39;, &#39;SubnetId&#39;, &#39;ClsTopicId&#39;, &#39;ClsLogsetId&#39;, &#39;Role&#39;, &#39;CfsId&#39;, &#39;CfsMountInsId&#39;, &#39;Eip&#39; ] 过滤的 Name 为这些属性时， Values <code>只能传一个值</code><br> 2.[&#39;Status&#39;, &#39;Runtime&#39;, &#39;Type&#39;, &#39;PublicNetStatus&#39;, &#39;AsyncRunEnable&#39;, &#39;TraceEnable&#39;, &#39;Stamp&#39;] 过滤的Name 为这些属性时 ，Values <code>至多可以传20个值</code></p>
         :rtype: list of Filter
         """
         return self._Filters
@@ -8644,9 +8618,9 @@ class ListFunctionsResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Functions: 函数列表
+        :param _Functions: <p>函数列表</p>
         :type Functions: list of Function
-        :param _TotalCount: 总数
+        :param _TotalCount: <p>总数</p>
         :type TotalCount: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -8657,7 +8631,7 @@ class ListFunctionsResponse(AbstractModel):
 
     @property
     def Functions(self):
-        r"""函数列表
+        r"""<p>函数列表</p>
         :rtype: list of Function
         """
         return self._Functions
@@ -8668,7 +8642,7 @@ class ListFunctionsResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""总数
+        r"""<p>总数</p>
         :rtype: int
         """
         return self._TotalCount
@@ -8950,7 +8924,7 @@ class ListNamespacesRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Limit: 返回数据长度，默认值为 20
+        :param _Limit: <p>返回数据长度，取值为非负整数，默认值为 20。传入 0 时返回空列表，TotalCount 仍返回符合条件的命名空间总数。</p>
         :type Limit: int
         :param _Offset: 数据的偏移量，默认值为 0
         :type Offset: int
@@ -8969,7 +8943,7 @@ class ListNamespacesRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""返回数据长度，默认值为 20
+        r"""<p>返回数据长度，取值为非负整数，默认值为 20。传入 0 时返回空列表，TotalCount 仍返回符合条件的命名空间总数。</p>
         :rtype: int
         """
         return self._Limit
@@ -9114,21 +9088,19 @@ class ListTriggersRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FunctionName: 函数名称
+        :param _FunctionName: <p>函数名称</p>
         :type FunctionName: str
-        :param _Namespace: 命名空间，默认是default
+        :param _Namespace: <p>命名空间，默认是default</p>
         :type Namespace: str
-        :param _Offset: 数据偏移量，默认值为 0
+        :param _Offset: <p>数据偏移量，取值为非负整数，默认值为 0。</p>
         :type Offset: int
-        :param _Limit: 返回数据长度，默认值为 20
+        :param _Limit: <p>返回数据长度，取值为非负整数，默认值为 20。传入 0 时返回空列表，TotalCount 仍返回符合查询条件的总数。</p>
         :type Limit: int
-        :param _OrderBy: 根据哪个字段进行返回结果排序,支持以下字段：add_time，mod_time，默认mod_time
+        :param _OrderBy: <p>根据哪个字段进行返回结果排序,支持以下字段：add_time，mod_time，默认mod_time</p>
         :type OrderBy: str
-        :param _Order: 以升序还是降序的方式返回结果，可选值 ASC 和 DESC，默认DESC
+        :param _Order: <p>以升序还是降序的方式返回结果，可选值 ASC 和 DESC，默认DESC</p>
         :type Order: str
-        :param _Filters: * Qualifier: 函数版本，别名
-* TriggerName: 函数触发器名称
-* Description: 函数触发器描述
+        :param _Filters: <ul><li>Qualifier: 函数版本，别名</li><li>TriggerName: 函数触发器名称</li><li>Description: 函数触发器描述</li></ul>
         :type Filters: list of Filter
         """
         self._FunctionName = None
@@ -9141,7 +9113,7 @@ class ListTriggersRequest(AbstractModel):
 
     @property
     def FunctionName(self):
-        r"""函数名称
+        r"""<p>函数名称</p>
         :rtype: str
         """
         return self._FunctionName
@@ -9152,7 +9124,7 @@ class ListTriggersRequest(AbstractModel):
 
     @property
     def Namespace(self):
-        r"""命名空间，默认是default
+        r"""<p>命名空间，默认是default</p>
         :rtype: str
         """
         return self._Namespace
@@ -9163,7 +9135,7 @@ class ListTriggersRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""数据偏移量，默认值为 0
+        r"""<p>数据偏移量，取值为非负整数，默认值为 0。</p>
         :rtype: int
         """
         return self._Offset
@@ -9174,7 +9146,7 @@ class ListTriggersRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""返回数据长度，默认值为 20
+        r"""<p>返回数据长度，取值为非负整数，默认值为 20。传入 0 时返回空列表，TotalCount 仍返回符合查询条件的总数。</p>
         :rtype: int
         """
         return self._Limit
@@ -9185,7 +9157,7 @@ class ListTriggersRequest(AbstractModel):
 
     @property
     def OrderBy(self):
-        r"""根据哪个字段进行返回结果排序,支持以下字段：add_time，mod_time，默认mod_time
+        r"""<p>根据哪个字段进行返回结果排序,支持以下字段：add_time，mod_time，默认mod_time</p>
         :rtype: str
         """
         return self._OrderBy
@@ -9196,7 +9168,7 @@ class ListTriggersRequest(AbstractModel):
 
     @property
     def Order(self):
-        r"""以升序还是降序的方式返回结果，可选值 ASC 和 DESC，默认DESC
+        r"""<p>以升序还是降序的方式返回结果，可选值 ASC 和 DESC，默认DESC</p>
         :rtype: str
         """
         return self._Order
@@ -9207,9 +9179,7 @@ class ListTriggersRequest(AbstractModel):
 
     @property
     def Filters(self):
-        r"""* Qualifier: 函数版本，别名
-* TriggerName: 函数触发器名称
-* Description: 函数触发器描述
+        r"""<ul><li>Qualifier: 函数版本，别名</li><li>TriggerName: 函数触发器名称</li><li>Description: 函数触发器描述</li></ul>
         :rtype: list of Filter
         """
         return self._Filters
@@ -9249,9 +9219,9 @@ class ListTriggersResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: 触发器总数
+        :param _TotalCount: <p>触发器总数</p>
         :type TotalCount: int
-        :param _Triggers: 触发器列表
+        :param _Triggers: <p>触发器列表</p>
         :type Triggers: list of TriggerInfo
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -9262,7 +9232,7 @@ class ListTriggersResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""触发器总数
+        r"""<p>触发器总数</p>
         :rtype: int
         """
         return self._TotalCount
@@ -9273,7 +9243,7 @@ class ListTriggersResponse(AbstractModel):
 
     @property
     def Triggers(self):
-        r"""触发器列表
+        r"""<p>触发器列表</p>
         :rtype: list of TriggerInfo
         """
         return self._Triggers
@@ -9312,17 +9282,17 @@ class ListVersionByFunctionRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FunctionName: 函数名
+        :param _FunctionName: <p>函数名</p>
         :type FunctionName: str
-        :param _Namespace: 函数所在命名空间
+        :param _Namespace: <p>函数所在命名空间</p>
         :type Namespace: str
-        :param _Offset: 数据偏移量，默认值为 0
+        :param _Offset: <p>数据偏移量，取值为非负整数，默认值为 0。</p>
         :type Offset: int
-        :param _Limit: 返回数据长度，默认值为 20
+        :param _Limit: <p>返回的版本数量，取值为非负整数。省略时按服务端默认条数分页，如需固定条数，请显式填写。传入 0 时返回全部可见版本，包含 $LATEST，并忽略 Offset。传入正数且 Offset 为 0 时，$LATEST 计入返回条数。</p>
         :type Limit: int
-        :param _Order: 以升序还是降序的方式返回结果，可选值 ASC 和 DESC
+        :param _Order: <p>以升序还是降序的方式返回结果，可选值 ASC 和 DESC</p>
         :type Order: str
-        :param _OrderBy: 根据哪个字段进行返回结果排序,支持以下字段：AddTime, ModTime
+        :param _OrderBy: <p>根据哪个字段进行返回结果排序,支持以下字段：AddTime, ModTime</p>
         :type OrderBy: str
         """
         self._FunctionName = None
@@ -9334,7 +9304,7 @@ class ListVersionByFunctionRequest(AbstractModel):
 
     @property
     def FunctionName(self):
-        r"""函数名
+        r"""<p>函数名</p>
         :rtype: str
         """
         return self._FunctionName
@@ -9345,7 +9315,7 @@ class ListVersionByFunctionRequest(AbstractModel):
 
     @property
     def Namespace(self):
-        r"""函数所在命名空间
+        r"""<p>函数所在命名空间</p>
         :rtype: str
         """
         return self._Namespace
@@ -9356,7 +9326,7 @@ class ListVersionByFunctionRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""数据偏移量，默认值为 0
+        r"""<p>数据偏移量，取值为非负整数，默认值为 0。</p>
         :rtype: int
         """
         return self._Offset
@@ -9367,7 +9337,7 @@ class ListVersionByFunctionRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""返回数据长度，默认值为 20
+        r"""<p>返回的版本数量，取值为非负整数。省略时按服务端默认条数分页，如需固定条数，请显式填写。传入 0 时返回全部可见版本，包含 $LATEST，并忽略 Offset。传入正数且 Offset 为 0 时，$LATEST 计入返回条数。</p>
         :rtype: int
         """
         return self._Limit
@@ -9378,7 +9348,7 @@ class ListVersionByFunctionRequest(AbstractModel):
 
     @property
     def Order(self):
-        r"""以升序还是降序的方式返回结果，可选值 ASC 和 DESC
+        r"""<p>以升序还是降序的方式返回结果，可选值 ASC 和 DESC</p>
         :rtype: str
         """
         return self._Order
@@ -9389,7 +9359,7 @@ class ListVersionByFunctionRequest(AbstractModel):
 
     @property
     def OrderBy(self):
-        r"""根据哪个字段进行返回结果排序,支持以下字段：AddTime, ModTime
+        r"""<p>根据哪个字段进行返回结果排序,支持以下字段：AddTime, ModTime</p>
         :rtype: str
         """
         return self._OrderBy
@@ -9423,11 +9393,11 @@ class ListVersionByFunctionResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FunctionVersion: 函数版本。
+        :param _FunctionVersion: <p>函数版本。</p>
         :type FunctionVersion: list of str
-        :param _Versions: 函数版本列表。
+        :param _Versions: <p>函数版本列表。</p>
         :type Versions: list of FunctionVersion
-        :param _TotalCount: 函数版本总数。
+        :param _TotalCount: <p>函数版本总数。</p>
         :type TotalCount: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -9439,7 +9409,7 @@ class ListVersionByFunctionResponse(AbstractModel):
 
     @property
     def FunctionVersion(self):
-        r"""函数版本。
+        r"""<p>函数版本。</p>
         :rtype: list of str
         """
         return self._FunctionVersion
@@ -9450,7 +9420,7 @@ class ListVersionByFunctionResponse(AbstractModel):
 
     @property
     def Versions(self):
-        r"""函数版本列表。
+        r"""<p>函数版本列表。</p>
         :rtype: list of FunctionVersion
         """
         return self._Versions
@@ -9461,7 +9431,7 @@ class ListVersionByFunctionResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""函数版本总数。
+        r"""<p>函数版本总数。</p>
         :rtype: int
         """
         return self._TotalCount
@@ -10497,17 +10467,17 @@ class PublishLayerVersionRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _LayerName: 层名称，支持26个英文字母大小写、数字、连接符和下划线，第一个字符只能以字母开头，最后一个字符不能为连接符或者下划线，名称长度1-64
+        :param _LayerName: <p>层名称，支持26个英文字母大小写、数字、连接符和下划线，第一个字符只能以字母开头，最后一个字符不能为连接符或者下划线，名称长度为 2–60 个字符</p>
         :type LayerName: str
-        :param _CompatibleRuntimes: 层适用的运行时，可多选，可选的值对应函数的 Runtime 可选值。
+        :param _CompatibleRuntimes: <p>层适用的运行时，可多选，可选的值对应函数的 Runtime 可选值。</p>
         :type CompatibleRuntimes: list of str
-        :param _Content: 层的文件来源或文件内容
+        :param _Content: <p>层的文件来源或文件内容</p>
         :type Content: :class:`tencentcloud.scf.v20180416.models.Code`
-        :param _Description: 层的版本的描述
+        :param _Description: <p>层的版本的描述</p>
         :type Description: str
-        :param _LicenseInfo: 层的软件许可证
+        :param _LicenseInfo: <p>层的软件许可证</p>
         :type LicenseInfo: str
-        :param _Tags: 层Tag 参数，以键值对数组形式传入
+        :param _Tags: <p>层Tag 参数，以键值对数组形式传入</p>
         :type Tags: list of Tag
         """
         self._LayerName = None
@@ -10519,7 +10489,7 @@ class PublishLayerVersionRequest(AbstractModel):
 
     @property
     def LayerName(self):
-        r"""层名称，支持26个英文字母大小写、数字、连接符和下划线，第一个字符只能以字母开头，最后一个字符不能为连接符或者下划线，名称长度1-64
+        r"""<p>层名称，支持26个英文字母大小写、数字、连接符和下划线，第一个字符只能以字母开头，最后一个字符不能为连接符或者下划线，名称长度为 2–60 个字符</p>
         :rtype: str
         """
         return self._LayerName
@@ -10530,7 +10500,7 @@ class PublishLayerVersionRequest(AbstractModel):
 
     @property
     def CompatibleRuntimes(self):
-        r"""层适用的运行时，可多选，可选的值对应函数的 Runtime 可选值。
+        r"""<p>层适用的运行时，可多选，可选的值对应函数的 Runtime 可选值。</p>
         :rtype: list of str
         """
         return self._CompatibleRuntimes
@@ -10541,7 +10511,7 @@ class PublishLayerVersionRequest(AbstractModel):
 
     @property
     def Content(self):
-        r"""层的文件来源或文件内容
+        r"""<p>层的文件来源或文件内容</p>
         :rtype: :class:`tencentcloud.scf.v20180416.models.Code`
         """
         return self._Content
@@ -10552,7 +10522,7 @@ class PublishLayerVersionRequest(AbstractModel):
 
     @property
     def Description(self):
-        r"""层的版本的描述
+        r"""<p>层的版本的描述</p>
         :rtype: str
         """
         return self._Description
@@ -10563,7 +10533,7 @@ class PublishLayerVersionRequest(AbstractModel):
 
     @property
     def LicenseInfo(self):
-        r"""层的软件许可证
+        r"""<p>层的软件许可证</p>
         :rtype: str
         """
         return self._LicenseInfo
@@ -10574,7 +10544,7 @@ class PublishLayerVersionRequest(AbstractModel):
 
     @property
     def Tags(self):
-        r"""层Tag 参数，以键值对数组形式传入
+        r"""<p>层Tag 参数，以键值对数组形式传入</p>
         :rtype: list of Tag
         """
         return self._Tags
@@ -10615,7 +10585,7 @@ class PublishLayerVersionResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _LayerVersion: 本次创建的层的版本号
+        :param _LayerVersion: <p>本次创建的层的版本号</p>
         :type LayerVersion: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -10625,7 +10595,7 @@ class PublishLayerVersionResponse(AbstractModel):
 
     @property
     def LayerVersion(self):
-        r"""本次创建的层的版本号
+        r"""<p>本次创建的层的版本号</p>
         :rtype: int
         """
         return self._LayerVersion
@@ -11073,11 +11043,11 @@ class PutReservedConcurrencyConfigRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FunctionName: 需要设置最大独占配额的函数的名称
+        :param _FunctionName: <p>需要设置最大独占配额的函数的名称</p>
         :type FunctionName: str
-        :param _ReservedConcurrencyMem: 函数最大独占配额，注：函数的最大独占配额内存总和上限：用户总并发内存配额 - 12800
+        :param _ReservedConcurrencyMem: <p>函数最大独占配额，取值为非负整数，单位为 MB。实际可配置额度受账号、命名空间的可用配额和函数当前并发配置限制。传入 0 表示尝试将最大独占配额设为 0。如需解除最大独占配额，请调用 DeleteReservedConcurrencyConfig。</p>
         :type ReservedConcurrencyMem: int
-        :param _Namespace: 函数所属命名空间，默认为default
+        :param _Namespace: <p>函数所属命名空间，默认为default</p>
         :type Namespace: str
         """
         self._FunctionName = None
@@ -11086,7 +11056,7 @@ class PutReservedConcurrencyConfigRequest(AbstractModel):
 
     @property
     def FunctionName(self):
-        r"""需要设置最大独占配额的函数的名称
+        r"""<p>需要设置最大独占配额的函数的名称</p>
         :rtype: str
         """
         return self._FunctionName
@@ -11097,7 +11067,7 @@ class PutReservedConcurrencyConfigRequest(AbstractModel):
 
     @property
     def ReservedConcurrencyMem(self):
-        r"""函数最大独占配额，注：函数的最大独占配额内存总和上限：用户总并发内存配额 - 12800
+        r"""<p>函数最大独占配额，取值为非负整数，单位为 MB。实际可配置额度受账号、命名空间的可用配额和函数当前并发配置限制。传入 0 表示尝试将最大独占配额设为 0。如需解除最大独占配额，请调用 DeleteReservedConcurrencyConfig。</p>
         :rtype: int
         """
         return self._ReservedConcurrencyMem
@@ -11108,7 +11078,7 @@ class PutReservedConcurrencyConfigRequest(AbstractModel):
 
     @property
     def Namespace(self):
-        r"""函数所属命名空间，默认为default
+        r"""<p>函数所属命名空间，默认为default</p>
         :rtype: str
         """
         return self._Namespace

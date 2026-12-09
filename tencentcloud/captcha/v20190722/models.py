@@ -3257,8 +3257,6 @@ class DescribeCaptchaResultResponse(AbstractModel):
         :param _DeviceRiskCategory: <p>设备风险大类</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type DeviceRiskCategory: str
-        :param _Score: <p>验证码评分</p><p>取值0-100，分值越高，风险越大</p>
-        :type Score: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -3269,7 +3267,6 @@ class DescribeCaptchaResultResponse(AbstractModel):
         self._EvilBitmap = None
         self._SubmitCaptchaTime = None
         self._DeviceRiskCategory = None
-        self._Score = None
         self._RequestId = None
 
     @property
@@ -3352,17 +3349,6 @@ class DescribeCaptchaResultResponse(AbstractModel):
         self._DeviceRiskCategory = DeviceRiskCategory
 
     @property
-    def Score(self):
-        r"""<p>验证码评分</p><p>取值0-100，分值越高，风险越大</p>
-        :rtype: int
-        """
-        return self._Score
-
-    @Score.setter
-    def Score(self, Score):
-        self._Score = Score
-
-    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -3382,7 +3368,6 @@ class DescribeCaptchaResultResponse(AbstractModel):
         self._EvilBitmap = params.get("EvilBitmap")
         self._SubmitCaptchaTime = params.get("SubmitCaptchaTime")
         self._DeviceRiskCategory = params.get("DeviceRiskCategory")
-        self._Score = params.get("Score")
         self._RequestId = params.get("RequestId")
 
 

@@ -26,6 +26,29 @@ class CloudappClient(AbstractClient):
     _service = 'cloudapp'
 
 
+    def DescribeCloudappLicense(self, request):
+        r"""查询云应用 License 信息
+
+        :param request: Request instance for DescribeCloudappLicense.
+        :type request: :class:`tencentcloud.cloudapp.v20220530.models.DescribeCloudappLicenseRequest`
+        :rtype: :class:`tencentcloud.cloudapp.v20220530.models.DescribeCloudappLicenseResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCloudappLicense", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCloudappLicenseResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeLicense(self, request):
         r"""# DescribeLicense
 
@@ -176,6 +199,50 @@ class CloudappClient(AbstractClient):
             body = self.call("IssueLicense", params, headers=headers)
             response = json.loads(body)
             model = models.IssueLicenseResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def SendMeasures(self, request):
+        r"""按量计费项使用量推送，用于结算费用。
+
+        ## 调用前提
+        - 已存在一条后付费资源记录（购买后付费商品后由系统创建）。
+        - 该资源的 pay_mode = 0（后付费）。
+        - 调用方 UIN 与该资源的服务商 UIN 一致。
+
+        ## 注意事项
+        1. 上报存在时间窗口，如果 EndTime 超过时间窗口，上报时数据会被丢弃并报错。接入时可以联系确认时间窗口大小。
+        2. 需要在每月1号8点之前将上月用量尽数上报，否则可能会导致上月用量在下月结算情况。
+        3. 若用量跨月且用量结束时间为0点，则用量默认归属于上个月的账单中，如需归属当月可联系对接人修改配置。例如：用量开始时间11月30日0点，用量结束时间12月1日0点，系统根据用量结束时间所在月份归属账单，针对0点临界值默认归属于11月份的账单中。
+        4. 若用量跨月且结束时间非0点，则基于结束时间所在月份归属到对应月的账单中。例如：用量开始时间11月30日23:10:10，用量结束时间12月1日0:10:10，因结束时间为12月份，则该笔用量将在12月份出账。
+
+
+        ## 常见错误处理
+        | 错误信息 | 原因 | 排查方向 |
+        |---|---|---|
+        | resource not found | 未找到匹配的后付费资源 | 检查 CloudappId 是否正确，资源是否已销毁 |
+        | dosage type not found | 同一 CloudappId 下存在多个后付费资源且未指定 DosageType | 请求中传入 DosageType 参数 |
+        | goods config invalid | 商品配置中缺少 dosage_attributes | 联系运营确认后付费商品配置是否正确 |
+        | invalid report date format | 时间格式不符合 RFC3339 规范 | 确保时间格式为 YYYY-MM-DDTHH:mm:ss+08:00 |
+        | data time exceeds the processing window | 用量时间超出计费处理窗口 | 使用当前时间附近的时间窗口（建议不超过 24 小时） |
+
+        :param request: Request instance for SendMeasures.
+        :type request: :class:`tencentcloud.cloudapp.v20220530.models.SendMeasuresRequest`
+        :rtype: :class:`tencentcloud.cloudapp.v20220530.models.SendMeasuresResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("SendMeasures", params, headers=headers)
+            response = json.loads(body)
+            model = models.SendMeasuresResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

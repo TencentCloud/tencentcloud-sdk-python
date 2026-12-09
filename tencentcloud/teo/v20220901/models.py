@@ -14747,7 +14747,7 @@ class CreateRealtimeLogDeliveryTaskRequest(AbstractModel):
         :type LogType: str
         :param _TaskName: <p>实时日志投递任务的名称，格式为数字、英文、-和_组合，最多 200 个字符。</p>
         :type TaskName: str
-        :param _TaskType: <p>实时日志投递任务类型，取值有：<ul><li>cls: 推送到腾讯云 CLS；</li><li>custom_endpoint：推送到自定义 HTTP(S) 地址；</li><li>s3：推送到 S3 兼容（兼容 SigV4 鉴权算法）的对象存储的地址；</li><li>aws_s3：推送到 AWS S3 存储桶地址，使用 IAM 角色授权，免长期密钥，仅适用于 AWS 原生 S3；</li><li>log_analysis：推送到 EdgeOne 日志分析，仅当 <code>LogType = l7-access-logs</code> 或 <code>web-attack</code> 时支持。</li></ul></p>
+        :param _TaskType: <p>实时日志投递任务类型，取值有：<ul><li>cls: 推送到腾讯云 CLS；</li><li>custom_endpoint：推送到自定义 HTTP(S) 地址；</li><li>s3：推送到 S3 兼容（兼容 SigV4 鉴权算法）的对象存储的地址，当 <code>LogType = web-attack</code> 时不支持该任务类型；</li><li>aws_s3：推送到 AWS S3 存储桶地址，使用 IAM 角色授权，免长期密钥，仅适用于 AWS 原生 S3；</li><li>edgeone_logstore：推送到 EdgeOne 日志库，作为<a href="https://cloud.tencent.com/document/product/1552/124661"> EdgeOne 日志分析</a> 的数据来源。仅当 <code>LogType = l7-access-logs</code> 或 <code>web-attack</code> 时支持。</li><li><s>log_analysis：推送到 EdgeOne 日志分析。</s><strong>注意</strong>：此类型已废弃不再支持新增，如需继续推送日志到 EdgeOne 日志分析功能使用，请使用 edgeone_logstore 作为替代。</li></ul></p>
         :type TaskType: str
         :param _EntityList: <p>实时日志投递任务对应的实体列表。取值示例如下：<ul><li>七层域名：domain.example.com</li><li>四层代理实例：sid-2s69eb5wcms7</li><li>边缘函数实例：test-zone-2mxigizoh9l9-1257626257</li></ul></p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1552/103413">DescribeL4Proxy</a></p>
         :type EntityList: list of str
@@ -14771,6 +14771,8 @@ class CreateRealtimeLogDeliveryTaskRequest(AbstractModel):
         :type S3: :class:`tencentcloud.teo.v20220901.models.S3`
         :param _AWSS3: <p>AWS S3 的对象存储的配置信息，使用 IAM 角色授权，免长期密钥，仅适用于 AWS 原生 S3 。当 TaskType 为 aws_s3 时，该参数必填。</p>
         :type AWSS3: :class:`tencentcloud.teo.v20220901.models.AWSS3`
+        :param _LogStoreDeliveryInfo: <p>推送到 EdgeOne 日志库的配置信息，作为 <a href="https://cloud.tencent.com/document/product/1552/124661"> EdgeOne 日志分析</a>  的数据来源。当 <code>TaskType</code> = <code>edgeone_logstore</code> 时，该参数必填。<br>指定的日志库可以是当前账号下任意有权限站点的日志库，允许投递到跨站点的日志库。<br>可通过 <code>DescribeLogStores</code> 查询当前拥有的日志库，仅可选择 <code>LogType</code> + <code>Area</code> 与当前推送任务相同的日志库作为投递目标。<br>若无可用的日志库，可先通过 <code>CreateLogStore</code> 接口创建对应日志库。</p>
+        :type LogStoreDeliveryInfo: :class:`tencentcloud.teo.v20220901.models.LogStoreDeliveryInfo`
         """
         self._ZoneId = None
         self._Area = None
@@ -14788,6 +14790,7 @@ class CreateRealtimeLogDeliveryTaskRequest(AbstractModel):
         self._CustomEndpoint = None
         self._S3 = None
         self._AWSS3 = None
+        self._LogStoreDeliveryInfo = None
 
     @property
     def ZoneId(self):
@@ -14835,7 +14838,7 @@ class CreateRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def TaskType(self):
-        r"""<p>实时日志投递任务类型，取值有：<ul><li>cls: 推送到腾讯云 CLS；</li><li>custom_endpoint：推送到自定义 HTTP(S) 地址；</li><li>s3：推送到 S3 兼容（兼容 SigV4 鉴权算法）的对象存储的地址；</li><li>aws_s3：推送到 AWS S3 存储桶地址，使用 IAM 角色授权，免长期密钥，仅适用于 AWS 原生 S3；</li><li>log_analysis：推送到 EdgeOne 日志分析，仅当 <code>LogType = l7-access-logs</code> 或 <code>web-attack</code> 时支持。</li></ul></p>
+        r"""<p>实时日志投递任务类型，取值有：<ul><li>cls: 推送到腾讯云 CLS；</li><li>custom_endpoint：推送到自定义 HTTP(S) 地址；</li><li>s3：推送到 S3 兼容（兼容 SigV4 鉴权算法）的对象存储的地址，当 <code>LogType = web-attack</code> 时不支持该任务类型；</li><li>aws_s3：推送到 AWS S3 存储桶地址，使用 IAM 角色授权，免长期密钥，仅适用于 AWS 原生 S3；</li><li>edgeone_logstore：推送到 EdgeOne 日志库，作为<a href="https://cloud.tencent.com/document/product/1552/124661"> EdgeOne 日志分析</a> 的数据来源。仅当 <code>LogType = l7-access-logs</code> 或 <code>web-attack</code> 时支持。</li><li><s>log_analysis：推送到 EdgeOne 日志分析。</s><strong>注意</strong>：此类型已废弃不再支持新增，如需继续推送日志到 EdgeOne 日志分析功能使用，请使用 edgeone_logstore 作为替代。</li></ul></p>
         :rtype: str
         """
         return self._TaskType
@@ -14965,6 +14968,17 @@ class CreateRealtimeLogDeliveryTaskRequest(AbstractModel):
     def AWSS3(self, AWSS3):
         self._AWSS3 = AWSS3
 
+    @property
+    def LogStoreDeliveryInfo(self):
+        r"""<p>推送到 EdgeOne 日志库的配置信息，作为 <a href="https://cloud.tencent.com/document/product/1552/124661"> EdgeOne 日志分析</a>  的数据来源。当 <code>TaskType</code> = <code>edgeone_logstore</code> 时，该参数必填。<br>指定的日志库可以是当前账号下任意有权限站点的日志库，允许投递到跨站点的日志库。<br>可通过 <code>DescribeLogStores</code> 查询当前拥有的日志库，仅可选择 <code>LogType</code> + <code>Area</code> 与当前推送任务相同的日志库作为投递目标。<br>若无可用的日志库，可先通过 <code>CreateLogStore</code> 接口创建对应日志库。</p>
+        :rtype: :class:`tencentcloud.teo.v20220901.models.LogStoreDeliveryInfo`
+        """
+        return self._LogStoreDeliveryInfo
+
+    @LogStoreDeliveryInfo.setter
+    def LogStoreDeliveryInfo(self, LogStoreDeliveryInfo):
+        self._LogStoreDeliveryInfo = LogStoreDeliveryInfo
+
 
     def _deserialize(self, params):
         self._ZoneId = params.get("ZoneId")
@@ -15008,6 +15022,9 @@ class CreateRealtimeLogDeliveryTaskRequest(AbstractModel):
         if params.get("AWSS3") is not None:
             self._AWSS3 = AWSS3()
             self._AWSS3._deserialize(params.get("AWSS3"))
+        if params.get("LogStoreDeliveryInfo") is not None:
+            self._LogStoreDeliveryInfo = LogStoreDeliveryInfo()
+            self._LogStoreDeliveryInfo._deserialize(params.get("LogStoreDeliveryInfo"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -31295,17 +31312,13 @@ class DescribeRealtimeLogDeliveryTasksRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: 站点 ID。
+        :param _ZoneId: <p>站点 ID。</p>
         :type ZoneId: str
-        :param _Offset: 分页查询偏移量。默认值：0。
+        :param _Offset: <p>分页查询偏移量。默认值：0。</p>
         :type Offset: int
-        :param _Limit: 分页查询限制数目。默认值：20，最大值：1000。
+        :param _Limit: <p>分页查询限制数目。默认值：20，最大值：1000。</p>
         :type Limit: int
-        :param _Filters: 过滤条件，Filters.Values 的上限为 20。该参数不填写时，返回当前 zone-id 下所有实时日志投递任务信息。详细的过滤条件如下：
-<li>task-id：按照实时日志投递任务 ID进行过滤。不支持模糊查询。</li>
-<li>task-name：按照实时日志投递任务名称进行过滤。支持模糊查询，使用模糊查询时，仅支持填写一个实时日志投递任务名称。</li>
-<li>entity-list：按照实时日志投递任务对应的实体进行过滤。不支持模糊查询。示例值：domain.example.com 或者 sid-2s69eb5wcms7。</li>
-<li>task-type：按照实时日志投递任务类型进行过滤。不支持模糊查询。可选项如下：<br>   cls: 推送到腾讯云 CLS；<br>   custom_endpoint：推送到自定义 HTTP(S) 地址；<br>   s3：推送到 AWS S3 兼容存储桶地址；<br>   log_analysis：推送到 EdgeOne 日志分析。</li>
+        :param _Filters: <p>过滤条件，Filters.Values 的上限为 20。该参数不填写时，返回当前 zone-id 下所有实时日志投递任务信息。详细的过滤条件如下：</p><li>task-id：按照实时日志投递任务 ID进行过滤。不支持模糊查询。</li><li>task-name：按照实时日志投递任务名称进行过滤。支持模糊查询，使用模糊查询时，仅支持填写一个实时日志投递任务名称。</li><li>entity-list：按照实时日志投递任务对应的实体进行过滤。不支持模糊查询。示例值：domain.example.com 或者 sid-2s69eb5wcms7。</li><li>task-type：按照实时日志投递任务类型进行过滤。不支持模糊查询。可选项如下：<br>   cls: 推送到腾讯云 CLS；<br>   custom_endpoint：推送到自定义 HTTP(S) 地址；<br>   s3：推送到 S3 兼容（兼容 SigV4 鉴权算法）的对象存储的地址；<br>   log_analysis：推送到 EdgeOne 日志分析。<br>   aws_s3：推送到 AWS S3 存储桶地址。<br>   edgeone_logstore：推送到 EdgeOne 日志库。</li>
         :type Filters: list of AdvancedFilter
         """
         self._ZoneId = None
@@ -31315,7 +31328,7 @@ class DescribeRealtimeLogDeliveryTasksRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""站点 ID。
+        r"""<p>站点 ID。</p>
         :rtype: str
         """
         return self._ZoneId
@@ -31326,7 +31339,7 @@ class DescribeRealtimeLogDeliveryTasksRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""分页查询偏移量。默认值：0。
+        r"""<p>分页查询偏移量。默认值：0。</p>
         :rtype: int
         """
         return self._Offset
@@ -31337,7 +31350,7 @@ class DescribeRealtimeLogDeliveryTasksRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""分页查询限制数目。默认值：20，最大值：1000。
+        r"""<p>分页查询限制数目。默认值：20，最大值：1000。</p>
         :rtype: int
         """
         return self._Limit
@@ -31348,11 +31361,7 @@ class DescribeRealtimeLogDeliveryTasksRequest(AbstractModel):
 
     @property
     def Filters(self):
-        r"""过滤条件，Filters.Values 的上限为 20。该参数不填写时，返回当前 zone-id 下所有实时日志投递任务信息。详细的过滤条件如下：
-<li>task-id：按照实时日志投递任务 ID进行过滤。不支持模糊查询。</li>
-<li>task-name：按照实时日志投递任务名称进行过滤。支持模糊查询，使用模糊查询时，仅支持填写一个实时日志投递任务名称。</li>
-<li>entity-list：按照实时日志投递任务对应的实体进行过滤。不支持模糊查询。示例值：domain.example.com 或者 sid-2s69eb5wcms7。</li>
-<li>task-type：按照实时日志投递任务类型进行过滤。不支持模糊查询。可选项如下：<br>   cls: 推送到腾讯云 CLS；<br>   custom_endpoint：推送到自定义 HTTP(S) 地址；<br>   s3：推送到 AWS S3 兼容存储桶地址；<br>   log_analysis：推送到 EdgeOne 日志分析。</li>
+        r"""<p>过滤条件，Filters.Values 的上限为 20。该参数不填写时，返回当前 zone-id 下所有实时日志投递任务信息。详细的过滤条件如下：</p><li>task-id：按照实时日志投递任务 ID进行过滤。不支持模糊查询。</li><li>task-name：按照实时日志投递任务名称进行过滤。支持模糊查询，使用模糊查询时，仅支持填写一个实时日志投递任务名称。</li><li>entity-list：按照实时日志投递任务对应的实体进行过滤。不支持模糊查询。示例值：domain.example.com 或者 sid-2s69eb5wcms7。</li><li>task-type：按照实时日志投递任务类型进行过滤。不支持模糊查询。可选项如下：<br>   cls: 推送到腾讯云 CLS；<br>   custom_endpoint：推送到自定义 HTTP(S) 地址；<br>   s3：推送到 S3 兼容（兼容 SigV4 鉴权算法）的对象存储的地址；<br>   log_analysis：推送到 EdgeOne 日志分析。<br>   aws_s3：推送到 AWS S3 存储桶地址。<br>   edgeone_logstore：推送到 EdgeOne 日志库。</li>
         :rtype: list of AdvancedFilter
         """
         return self._Filters
@@ -31389,9 +31398,9 @@ class DescribeRealtimeLogDeliveryTasksResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: 符合查询条件的实时日志投递任务个数。
+        :param _TotalCount: <p>符合查询条件的实时日志投递任务个数。</p>
         :type TotalCount: int
-        :param _RealtimeLogDeliveryTasks: 符合查询条件的所有实时日志投递任务列表。
+        :param _RealtimeLogDeliveryTasks: <p>符合查询条件的所有实时日志投递任务列表。</p>
         :type RealtimeLogDeliveryTasks: list of RealtimeLogDeliveryTask
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -31402,7 +31411,7 @@ class DescribeRealtimeLogDeliveryTasksResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""符合查询条件的实时日志投递任务个数。
+        r"""<p>符合查询条件的实时日志投递任务个数。</p>
         :rtype: int
         """
         return self._TotalCount
@@ -31413,7 +31422,7 @@ class DescribeRealtimeLogDeliveryTasksResponse(AbstractModel):
 
     @property
     def RealtimeLogDeliveryTasks(self):
-        r"""符合查询条件的所有实时日志投递任务列表。
+        r"""<p>符合查询条件的所有实时日志投递任务列表。</p>
         :rtype: list of RealtimeLogDeliveryTask
         """
         return self._RealtimeLogDeliveryTasks
@@ -48620,6 +48629,57 @@ class LogItem(AbstractModel):
         
 
 
+class LogStoreDeliveryInfo(AbstractModel):
+    r"""投递到 EdgeOne 日志库的配置信息，可通过 DescribeLogStores 接口查询可配置的日志库。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>推送目标日志库所属站点 ID。</p>
+        :type ZoneId: str
+        :param _LogStoreId: <p>推送目标日志库的 ID 。</p>
+        :type LogStoreId: str
+        """
+        self._ZoneId = None
+        self._LogStoreId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>推送目标日志库所属站点 ID。</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def LogStoreId(self):
+        r"""<p>推送目标日志库的 ID 。</p>
+        :rtype: str
+        """
+        return self._LogStoreId
+
+    @LogStoreId.setter
+    def LogStoreId(self, LogStoreId):
+        self._LogStoreId = LogStoreId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._LogStoreId = params.get("LogStoreId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ManagedRuleAction(AbstractModel):
     r"""托管规则的项配置
 
@@ -62181,15 +62241,15 @@ class RealtimeLogDeliveryTask(AbstractModel):
         :type TaskId: str
         :param _TaskName: <p>实时日志投递任务的名称。</p>
         :type TaskName: str
-        :param _DeliveryStatus: <p>实时日志投递任务的状态，取值有： <li>enabled: 已启用；</li> <li>disabled: 已停用；</li><li>deleted: 异常删除状态，请检查目的地腾讯云 CLS 日志集/日志主题是否已被删除。</li></p>
+        :param _DeliveryStatus: <p>实时日志投递任务的状态，取值有： <ul><li>enabled: 已启用；</li> <li>disabled: 已停用；</li><li>deleted: 异常删除状态，请检查推送目的地是否还能正常接收日志。</li></ul></p>
         :type DeliveryStatus: str
-        :param _TaskType: <p>实时日志投递任务类型，取值有： <ul><li>cls: 推送到腾讯云 CLS；</li> <li>custom_endpoint：推送到自定义 HTTP(S) 地址；</li> <li>s3：推送到 S3 兼容（兼容 SigV4 鉴权算法）的对象存储的地址；</li><li>aws_s3：推送到 AWS S3 存储桶地址；</li><li>log_analysis：推送到 EdgeOne 日志分析。</li></ul></p>
+        :param _TaskType: <p>实时日志投递任务类型，取值有： <ul><li>cls: 推送到腾讯云 CLS；</li> <li>custom_endpoint：推送到自定义 HTTP(S) 地址；</li> <li>s3：推送到 S3 兼容（兼容 SigV4 鉴权算法）的对象存储的地址；</li><li>aws_s3：推送到 AWS S3 存储桶地址；</li><li>edgeone_logstore：推送到 EdgeOne 日志库，作为<a href="https://cloud.tencent.com/document/product/1552/124661"> EdgeOne 日志分析</a> 的数据来源。</li><li>log_analysis：推送到 EdgeOne 日志分析。</li></ul></p>
         :type TaskType: str
-        :param _EntityList: <p>实时日志投递任务对应的实体（七层域名或者四层代理实例）列表。取值示例如下： <li>七层域名：domain.example.com；</li> <li>四层代理实例：sid-2s69eb5wcms7。</li></p>
+        :param _EntityList: <p>实时日志投递任务对应的实体（七层域名或者四层代理实例）列表。取值示例如下： <ul><li>七层域名：domain.example.com；</li> <li>四层代理实例：sid-2s69eb5wcms7。</li></ul></p>
         :type EntityList: list of str
-        :param _LogType: <p>数据投递类型，取值有： <li>l7-access-logs：七层访问日志；</li><li>application：四层代理日志；</li> <li>function：边缘函数运行日志；</li> <li>web-attack：托管规则日志；</li> <li>domain：站点加速日志；</li> <li>web-rateLiming：速率限制和 CC 攻击防护日志；</li><li>web-rule：自定义规则日志；</li> <li>web-bot：Bot 管理日志。</li></p>
+        :param _LogType: <p>数据投递类型，取值有： <ul><li>l7-access-logs：七层访问日志；</li><li>application：四层代理日志；</li> <li>function：边缘函数运行日志；</li> <li>web-attack：托管规则日志；</li> <li>domain：站点加速日志；</li> <li>web-rateLiming：速率限制和 CC 攻击防护日志；</li><li>web-rule：自定义规则日志；</li> <li>web-bot：Bot 管理日志。</li></ul></p>
         :type LogType: str
-        :param _Area: <p>数据投递区域，取值有： <li>mainland：中国大陆境内；</li> <li>overseas：全球（不含中国大陆）。</li></p>
+        :param _Area: <p>数据投递区域，取值有： <ul><li>mainland：中国大陆境内；</li> <li>overseas：全球（不含中国大陆）。</li></ul></p>
         :type Area: str
         :param _Fields: <p>投递的预设字段列表。</p>
         :type Fields: list of str
@@ -62201,7 +62261,7 @@ class RealtimeLogDeliveryTask(AbstractModel):
         :type DeliveryConditions: list of DeliveryCondition
         :param _Sample: <p>采样比例，采用千分制，取值范围为1-1000，例如：605 表示采样比例为 60.5%。</p>
         :type Sample: int
-        :param _LogFormat: <p>日志投递的输出格式。出参为 null 时表示为默认格式，默认格式逻辑如下：</p><li>当 TaskType 取值为 custom_endpoint 时，默认格式为多个 JSON 对象组成的数组，每个 JSON 对象为一条日志；</li><li>当 TaskType 取值为 s3 时，默认格式为 JSON Lines。</li>
+        :param _LogFormat: <p>日志投递的输出格式。出参为 null 时表示为默认格式，默认格式逻辑如下：<ul><li>当 TaskType 取值为 custom_endpoint 时，默认格式为多个 JSON 对象组成的数组，每个 JSON 对象为一条日志；</li><li>当 TaskType 取值为 s3 时，默认格式为 JSON Lines。</li></ul></p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type LogFormat: :class:`tencentcloud.teo.v20220901.models.LogFormat`
         :param _CLS: <p>CLS 的配置信息。</p>
@@ -62216,6 +62276,9 @@ class RealtimeLogDeliveryTask(AbstractModel):
         :param _AWSS3: <p>AWS S3 的对象存储的配置信息，使用 IAM 角色授权，免长期密钥，仅适用于 AWS 原生 S3 。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type AWSS3: :class:`tencentcloud.teo.v20220901.models.AWSS3`
+        :param _LogStoreDeliveryInfo: <p>投递到 EdgeOne 日志库的配置信息。仅 TaskType = edgeone_logstore 或 TaskType = log_analysis 的任务有返回。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LogStoreDeliveryInfo: :class:`tencentcloud.teo.v20220901.models.LogStoreDeliveryInfo`
         :param _CreateTime: <p>创建时间。</p>
         :type CreateTime: str
         :param _UpdateTime: <p>更新时间。</p>
@@ -62238,6 +62301,7 @@ class RealtimeLogDeliveryTask(AbstractModel):
         self._CustomEndpoint = None
         self._S3 = None
         self._AWSS3 = None
+        self._LogStoreDeliveryInfo = None
         self._CreateTime = None
         self._UpdateTime = None
 
@@ -62265,7 +62329,7 @@ class RealtimeLogDeliveryTask(AbstractModel):
 
     @property
     def DeliveryStatus(self):
-        r"""<p>实时日志投递任务的状态，取值有： <li>enabled: 已启用；</li> <li>disabled: 已停用；</li><li>deleted: 异常删除状态，请检查目的地腾讯云 CLS 日志集/日志主题是否已被删除。</li></p>
+        r"""<p>实时日志投递任务的状态，取值有： <ul><li>enabled: 已启用；</li> <li>disabled: 已停用；</li><li>deleted: 异常删除状态，请检查推送目的地是否还能正常接收日志。</li></ul></p>
         :rtype: str
         """
         return self._DeliveryStatus
@@ -62276,7 +62340,7 @@ class RealtimeLogDeliveryTask(AbstractModel):
 
     @property
     def TaskType(self):
-        r"""<p>实时日志投递任务类型，取值有： <ul><li>cls: 推送到腾讯云 CLS；</li> <li>custom_endpoint：推送到自定义 HTTP(S) 地址；</li> <li>s3：推送到 S3 兼容（兼容 SigV4 鉴权算法）的对象存储的地址；</li><li>aws_s3：推送到 AWS S3 存储桶地址；</li><li>log_analysis：推送到 EdgeOne 日志分析。</li></ul></p>
+        r"""<p>实时日志投递任务类型，取值有： <ul><li>cls: 推送到腾讯云 CLS；</li> <li>custom_endpoint：推送到自定义 HTTP(S) 地址；</li> <li>s3：推送到 S3 兼容（兼容 SigV4 鉴权算法）的对象存储的地址；</li><li>aws_s3：推送到 AWS S3 存储桶地址；</li><li>edgeone_logstore：推送到 EdgeOne 日志库，作为<a href="https://cloud.tencent.com/document/product/1552/124661"> EdgeOne 日志分析</a> 的数据来源。</li><li>log_analysis：推送到 EdgeOne 日志分析。</li></ul></p>
         :rtype: str
         """
         return self._TaskType
@@ -62287,7 +62351,7 @@ class RealtimeLogDeliveryTask(AbstractModel):
 
     @property
     def EntityList(self):
-        r"""<p>实时日志投递任务对应的实体（七层域名或者四层代理实例）列表。取值示例如下： <li>七层域名：domain.example.com；</li> <li>四层代理实例：sid-2s69eb5wcms7。</li></p>
+        r"""<p>实时日志投递任务对应的实体（七层域名或者四层代理实例）列表。取值示例如下： <ul><li>七层域名：domain.example.com；</li> <li>四层代理实例：sid-2s69eb5wcms7。</li></ul></p>
         :rtype: list of str
         """
         return self._EntityList
@@ -62298,7 +62362,7 @@ class RealtimeLogDeliveryTask(AbstractModel):
 
     @property
     def LogType(self):
-        r"""<p>数据投递类型，取值有： <li>l7-access-logs：七层访问日志；</li><li>application：四层代理日志；</li> <li>function：边缘函数运行日志；</li> <li>web-attack：托管规则日志；</li> <li>domain：站点加速日志；</li> <li>web-rateLiming：速率限制和 CC 攻击防护日志；</li><li>web-rule：自定义规则日志；</li> <li>web-bot：Bot 管理日志。</li></p>
+        r"""<p>数据投递类型，取值有： <ul><li>l7-access-logs：七层访问日志；</li><li>application：四层代理日志；</li> <li>function：边缘函数运行日志；</li> <li>web-attack：托管规则日志；</li> <li>domain：站点加速日志；</li> <li>web-rateLiming：速率限制和 CC 攻击防护日志；</li><li>web-rule：自定义规则日志；</li> <li>web-bot：Bot 管理日志。</li></ul></p>
         :rtype: str
         """
         return self._LogType
@@ -62309,7 +62373,7 @@ class RealtimeLogDeliveryTask(AbstractModel):
 
     @property
     def Area(self):
-        r"""<p>数据投递区域，取值有： <li>mainland：中国大陆境内；</li> <li>overseas：全球（不含中国大陆）。</li></p>
+        r"""<p>数据投递区域，取值有： <ul><li>mainland：中国大陆境内；</li> <li>overseas：全球（不含中国大陆）。</li></ul></p>
         :rtype: str
         """
         return self._Area
@@ -62375,7 +62439,7 @@ class RealtimeLogDeliveryTask(AbstractModel):
 
     @property
     def LogFormat(self):
-        r"""<p>日志投递的输出格式。出参为 null 时表示为默认格式，默认格式逻辑如下：</p><li>当 TaskType 取值为 custom_endpoint 时，默认格式为多个 JSON 对象组成的数组，每个 JSON 对象为一条日志；</li><li>当 TaskType 取值为 s3 时，默认格式为 JSON Lines。</li>
+        r"""<p>日志投递的输出格式。出参为 null 时表示为默认格式，默认格式逻辑如下：<ul><li>当 TaskType 取值为 custom_endpoint 时，默认格式为多个 JSON 对象组成的数组，每个 JSON 对象为一条日志；</li><li>当 TaskType 取值为 s3 时，默认格式为 JSON Lines。</li></ul></p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.teo.v20220901.models.LogFormat`
         """
@@ -62432,6 +62496,18 @@ class RealtimeLogDeliveryTask(AbstractModel):
     @AWSS3.setter
     def AWSS3(self, AWSS3):
         self._AWSS3 = AWSS3
+
+    @property
+    def LogStoreDeliveryInfo(self):
+        r"""<p>投递到 EdgeOne 日志库的配置信息。仅 TaskType = edgeone_logstore 或 TaskType = log_analysis 的任务有返回。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.teo.v20220901.models.LogStoreDeliveryInfo`
+        """
+        return self._LogStoreDeliveryInfo
+
+    @LogStoreDeliveryInfo.setter
+    def LogStoreDeliveryInfo(self, LogStoreDeliveryInfo):
+        self._LogStoreDeliveryInfo = LogStoreDeliveryInfo
 
     @property
     def CreateTime(self):
@@ -62499,6 +62575,9 @@ class RealtimeLogDeliveryTask(AbstractModel):
         if params.get("AWSS3") is not None:
             self._AWSS3 = AWSS3()
             self._AWSS3._deserialize(params.get("AWSS3"))
+        if params.get("LogStoreDeliveryInfo") is not None:
+            self._LogStoreDeliveryInfo = LogStoreDeliveryInfo()
+            self._LogStoreDeliveryInfo._deserialize(params.get("LogStoreDeliveryInfo"))
         self._CreateTime = params.get("CreateTime")
         self._UpdateTime = params.get("UpdateTime")
         memeber_set = set(params.keys())

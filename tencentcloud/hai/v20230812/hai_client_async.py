@@ -331,6 +331,24 @@ class HaiClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def InquirePriceDeleteService(
+            self,
+            request: models.InquirePriceDeleteServiceRequest,
+            opts: Dict = None,
+    ) -> models.InquirePriceDeleteServiceResponse:
+        """
+        销毁包年包月推理服务-退款询价。POSTPAID服务不支持询价，返回UnsupportedOperation.NotSupportInquirePrice；PREPAID已隔离/欠费服务退款为0。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "InquirePriceDeleteService"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.InquirePriceDeleteServiceResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def InquirePriceRunInstances(
             self,
             request: models.InquirePriceRunInstancesRequest,

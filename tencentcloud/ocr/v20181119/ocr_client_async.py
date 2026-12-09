@@ -183,6 +183,30 @@ class OcrClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ChatMultimodalOCR(
+            self,
+            request: models.ChatMultimodalOCRRequest,
+            opts: Dict = None,
+    ) -> models.ChatMultimodalOCRResponse:
+        """
+        多模态 OCR 接口，基于视觉语言大模型（youtu-vl-ocr）提供通用文字识别、结构化信息抽取、文档版面解析和深度图像理解四类能力。
+
+        输入遵循 OpenAI Chat Completions 的多模态消息结构（Messages[].Contents[]），输出结果通过 Choices[0].Message.Content 承载一个 OCRContent 的 JSON 字符串，顶层 type 字段决定具体任务类型：general / structured / parsing / deepthink。
+
+        支持同步 JSON（Stream=false）与流式 SSE（Stream=true）两种响应模式。对于端到端耗时可能超过云网关 30 秒同步超时的任务（例如文档版面解析），建议使用流式模式，服务端每 15 秒发送一次心跳帧保活连接。
+
+        默认接口请求频率限制：按 AppId 维度做并发名额管控，超限返回 FailedOperation.EngineServerLimitExceeded。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ChatMultimodalOCR"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ChatMultimodalOCRResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ClassifyDetectOCR(
             self,
             request: models.ClassifyDetectOCRRequest,

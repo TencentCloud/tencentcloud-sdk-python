@@ -1989,7 +1989,7 @@ class DescribeAnnotationResultsResponse(AbstractModel):
         :type Status: int
         :param _ErrorMsg: <p>失败原因，成功为空</p>
         :type ErrorMsg: str
-        :param _Result: <p>标注结果文件访问清单，非成功状态为空</p>
+        :param _Result: <p>任务成功时返回 JSON 字符串，有两种形态：  标注结果内容：ego_semantic(默认模式)、ego_semantic_custom直接返回标注结果本身，无需额外下载； 结果文件预签名访问清单，按 url 下载，有效期 1 小时。</p>
         :type Result: str
         :param _ResultSize: <p>标注结果字节数</p>
         :type ResultSize: int
@@ -2056,7 +2056,7 @@ class DescribeAnnotationResultsResponse(AbstractModel):
 
     @property
     def Result(self):
-        r"""<p>标注结果文件访问清单，非成功状态为空</p>
+        r"""<p>任务成功时返回 JSON 字符串，有两种形态：  标注结果内容：ego_semantic(默认模式)、ego_semantic_custom直接返回标注结果本身，无需额外下载； 结果文件预签名访问清单，按 url 下载，有效期 1 小时。</p>
         :rtype: str
         """
         return self._Result

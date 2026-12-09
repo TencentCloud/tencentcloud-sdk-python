@@ -4449,14 +4449,14 @@ class DeleteDomainBatchRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DomainList: 域名数组
+        :param _DomainList: <p>域名数组</p>
         :type DomainList: list of str
         """
         self._DomainList = None
 
     @property
     def DomainList(self):
-        r"""域名数组
+        r"""<p>域名数组</p>
         :rtype: list of str
         """
         return self._DomainList
@@ -4485,9 +4485,9 @@ class DeleteDomainBatchResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _JobId: 任务 ID
+        :param _JobId: <p>任务 ID</p>
         :type JobId: int
-        :param _DetailList: 任务详情数组
+        :param _DetailList: <p>任务详情数组</p>
         :type DetailList: list of DeleteDomainBatchDetail
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -4498,7 +4498,7 @@ class DeleteDomainBatchResponse(AbstractModel):
 
     @property
     def JobId(self):
-        r"""任务 ID
+        r"""<p>任务 ID</p>
         :rtype: int
         """
         return self._JobId
@@ -4509,7 +4509,7 @@ class DeleteDomainBatchResponse(AbstractModel):
 
     @property
     def DetailList(self):
-        r"""任务详情数组
+        r"""<p>任务详情数组</p>
         :rtype: list of DeleteDomainBatchDetail
         """
         return self._DetailList

@@ -19025,11 +19025,11 @@ class DescribeAreaBillBandwidthAndFluxListRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _StartTime: 起始时间点，格式为yyyy-mm-dd HH:MM:SS。
+        :param _StartTime: <p>起始时间点，使用UTC格式时间，例如：2019-01-08T10:00:00+08:00。注意：北京时间值为 UTC 时间值 + 8 小时，格式按照 ISO 8601 标准表示，详见 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式说明</a>。</p><p>参数格式：2019-01-08T10:00:00+08:00</p>
         :type StartTime: str
-        :param _EndTime: 结束时间点，格式为yyyy-mm-dd HH:MM:SS，起始和结束时间跨度不支持超过1天。
+        :param _EndTime: <p>结束时间点，使用UTC格式时间，例如：2019-01-08T10:00:00+08:00。注意：北京时间值为 UTC 时间值 + 8 小时，格式按照 ISO 8601 标准表示，详见 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式说明</a>。起始和结束时间跨度不支持超过1天。</p><p>参数格式：2019-01-08T10:00:00+08:00</p>
         :type EndTime: str
-        :param _PlayDomains: 直播播放域名，若不填，表示总体数据。
+        :param _PlayDomains: <p>直播播放域名，若不填，表示总体数据。</p>
         :type PlayDomains: list of str
         """
         self._StartTime = None
@@ -19038,7 +19038,7 @@ class DescribeAreaBillBandwidthAndFluxListRequest(AbstractModel):
 
     @property
     def StartTime(self):
-        r"""起始时间点，格式为yyyy-mm-dd HH:MM:SS。
+        r"""<p>起始时间点，使用UTC格式时间，例如：2019-01-08T10:00:00+08:00。注意：北京时间值为 UTC 时间值 + 8 小时，格式按照 ISO 8601 标准表示，详见 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式说明</a>。</p><p>参数格式：2019-01-08T10:00:00+08:00</p>
         :rtype: str
         """
         return self._StartTime
@@ -19049,7 +19049,7 @@ class DescribeAreaBillBandwidthAndFluxListRequest(AbstractModel):
 
     @property
     def EndTime(self):
-        r"""结束时间点，格式为yyyy-mm-dd HH:MM:SS，起始和结束时间跨度不支持超过1天。
+        r"""<p>结束时间点，使用UTC格式时间，例如：2019-01-08T10:00:00+08:00。注意：北京时间值为 UTC 时间值 + 8 小时，格式按照 ISO 8601 标准表示，详见 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式说明</a>。起始和结束时间跨度不支持超过1天。</p><p>参数格式：2019-01-08T10:00:00+08:00</p>
         :rtype: str
         """
         return self._EndTime
@@ -19060,7 +19060,7 @@ class DescribeAreaBillBandwidthAndFluxListRequest(AbstractModel):
 
     @property
     def PlayDomains(self):
-        r"""直播播放域名，若不填，表示总体数据。
+        r"""<p>直播播放域名，若不填，表示总体数据。</p>
         :rtype: list of str
         """
         return self._PlayDomains
@@ -19091,7 +19091,7 @@ class DescribeAreaBillBandwidthAndFluxListResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DataInfoList: 明细数据信息。
+        :param _DataInfoList: <p>明细数据信息。</p>
         :type DataInfoList: list of BillAreaInfo
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -19101,7 +19101,7 @@ class DescribeAreaBillBandwidthAndFluxListResponse(AbstractModel):
 
     @property
     def DataInfoList(self):
-        r"""明细数据信息。
+        r"""<p>明细数据信息。</p>
         :rtype: list of BillAreaInfo
         """
         return self._DataInfoList

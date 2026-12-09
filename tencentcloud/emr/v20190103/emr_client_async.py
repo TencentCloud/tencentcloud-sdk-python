@@ -334,6 +334,24 @@ class EmrClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeAirflowDagSource(
+            self,
+            request: models.DescribeAirflowDagSourceRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAirflowDagSourceResponse:
+        """
+        查询Airflow Dag目录源
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAirflowDagSource"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAirflowDagSourceResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeAutoScaleGroupGlobalConf(
             self,
             request: models.DescribeAutoScaleGroupGlobalConfRequest,
@@ -1302,6 +1320,24 @@ class EmrClient(AbstractClient):
         kwargs["action"] = "InstallSoftware"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.InstallSoftwareResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyAirflowDagSource(
+            self,
+            request: models.ModifyAirflowDagSourceRequest,
+            opts: Dict = None,
+    ) -> models.ModifyAirflowDagSourceResponse:
+        """
+        测试Airflow Dag源是否可达
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyAirflowDagSource"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyAirflowDagSourceResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

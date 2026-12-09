@@ -22274,12 +22274,15 @@ class TextToSpeechResponse(AbstractModel):
         :type Alignments: list of AlignmentItem
         :param _TotalDurationMs: <p>音频时长</p>
         :type TotalDurationMs: int
+        :param _ExtraInfo: <p>&lt;p&gt;扩展信息&lt;p&gt;</p>
+        :type ExtraInfo: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
         self._Audio = None
         self._Alignments = None
         self._TotalDurationMs = None
+        self._ExtraInfo = None
         self._RequestId = None
 
     @property
@@ -22316,6 +22319,17 @@ class TextToSpeechResponse(AbstractModel):
         self._TotalDurationMs = TotalDurationMs
 
     @property
+    def ExtraInfo(self):
+        r"""<p>&lt;p&gt;扩展信息&lt;p&gt;</p>
+        :rtype: str
+        """
+        return self._ExtraInfo
+
+    @ExtraInfo.setter
+    def ExtraInfo(self, ExtraInfo):
+        self._ExtraInfo = ExtraInfo
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -22336,6 +22350,7 @@ class TextToSpeechResponse(AbstractModel):
                 obj._deserialize(item)
                 self._Alignments.append(obj)
         self._TotalDurationMs = params.get("TotalDurationMs")
+        self._ExtraInfo = params.get("ExtraInfo")
         self._RequestId = params.get("RequestId")
 
 

@@ -16321,6 +16321,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifyLogAnalysisCLSDeliveryDetail(self, request):
+        r"""保存CLS投递规则
+
+        :param request: Request instance for ModifyLogAnalysisCLSDeliveryDetail.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifyLogAnalysisCLSDeliveryDetailRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifyLogAnalysisCLSDeliveryDetailResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyLogAnalysisCLSDeliveryDetail", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyLogAnalysisCLSDeliveryDetailResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyLoginWhiteCustomEDR(self, request):
         r"""修改 CSC 异常登录自定义白名单，全量覆盖保存（未传字段视为清空）。本接口不触发历史告警回扫；查重时排除自身；规则不存在返回 ResourceNotFound。
 

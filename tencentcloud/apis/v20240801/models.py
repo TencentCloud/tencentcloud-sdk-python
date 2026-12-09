@@ -337,26 +337,32 @@ class AgentAppModelServiceDTO(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ID: 模型服务ID
+        :param _ID: <p>模型服务ID</p>
         :type ID: str
-        :param _InvokeLimitConfigStatus: 是否开启流量控制
+        :param _InvokeLimitConfigStatus: <p>是否开启流量控制</p>
         :type InvokeLimitConfigStatus: bool
-        :param _InvokeLimitConfig: 流量控制
+        :param _InvokeLimitConfig: <p>流量控制</p>
         :type InvokeLimitConfig: :class:`tencentcloud.apis.v20240801.models.InvokeLimitConfigDTO`
-        :param _TokenLimitStatus: 是否开启token控制
+        :param _TokenLimitStatus: <p>是否开启token控制</p>
         :type TokenLimitStatus: bool
-        :param _TokenLimitConfig: token控制
+        :param _TokenLimitConfig: <p>token控制</p>
         :type TokenLimitConfig: :class:`tencentcloud.apis.v20240801.models.TokenLimitConfigDTO`
+        :param _AllowedModels: <p>允许访问的模型列表</p>
+        :type AllowedModels: list of str
+        :param _AgentCredentialID: <p>凭据ID</p>
+        :type AgentCredentialID: str
         """
         self._ID = None
         self._InvokeLimitConfigStatus = None
         self._InvokeLimitConfig = None
         self._TokenLimitStatus = None
         self._TokenLimitConfig = None
+        self._AllowedModels = None
+        self._AgentCredentialID = None
 
     @property
     def ID(self):
-        r"""模型服务ID
+        r"""<p>模型服务ID</p>
         :rtype: str
         """
         return self._ID
@@ -369,7 +375,7 @@ class AgentAppModelServiceDTO(AbstractModel):
     def InvokeLimitConfigStatus(self):
         warnings.warn("parameter `InvokeLimitConfigStatus` is deprecated", DeprecationWarning) 
 
-        r"""是否开启流量控制
+        r"""<p>是否开启流量控制</p>
         :rtype: bool
         """
         return self._InvokeLimitConfigStatus
@@ -384,7 +390,7 @@ class AgentAppModelServiceDTO(AbstractModel):
     def InvokeLimitConfig(self):
         warnings.warn("parameter `InvokeLimitConfig` is deprecated", DeprecationWarning) 
 
-        r"""流量控制
+        r"""<p>流量控制</p>
         :rtype: :class:`tencentcloud.apis.v20240801.models.InvokeLimitConfigDTO`
         """
         return self._InvokeLimitConfig
@@ -399,7 +405,7 @@ class AgentAppModelServiceDTO(AbstractModel):
     def TokenLimitStatus(self):
         warnings.warn("parameter `TokenLimitStatus` is deprecated", DeprecationWarning) 
 
-        r"""是否开启token控制
+        r"""<p>是否开启token控制</p>
         :rtype: bool
         """
         return self._TokenLimitStatus
@@ -414,7 +420,7 @@ class AgentAppModelServiceDTO(AbstractModel):
     def TokenLimitConfig(self):
         warnings.warn("parameter `TokenLimitConfig` is deprecated", DeprecationWarning) 
 
-        r"""token控制
+        r"""<p>token控制</p>
         :rtype: :class:`tencentcloud.apis.v20240801.models.TokenLimitConfigDTO`
         """
         return self._TokenLimitConfig
@@ -424,6 +430,28 @@ class AgentAppModelServiceDTO(AbstractModel):
         warnings.warn("parameter `TokenLimitConfig` is deprecated", DeprecationWarning) 
 
         self._TokenLimitConfig = TokenLimitConfig
+
+    @property
+    def AllowedModels(self):
+        r"""<p>允许访问的模型列表</p>
+        :rtype: list of str
+        """
+        return self._AllowedModels
+
+    @AllowedModels.setter
+    def AllowedModels(self, AllowedModels):
+        self._AllowedModels = AllowedModels
+
+    @property
+    def AgentCredentialID(self):
+        r"""<p>凭据ID</p>
+        :rtype: str
+        """
+        return self._AgentCredentialID
+
+    @AgentCredentialID.setter
+    def AgentCredentialID(self, AgentCredentialID):
+        self._AgentCredentialID = AgentCredentialID
 
 
     def _deserialize(self, params):
@@ -436,6 +464,8 @@ class AgentAppModelServiceDTO(AbstractModel):
         if params.get("TokenLimitConfig") is not None:
             self._TokenLimitConfig = TokenLimitConfigDTO()
             self._TokenLimitConfig._deserialize(params.get("TokenLimitConfig"))
+        self._AllowedModels = params.get("AllowedModels")
+        self._AgentCredentialID = params.get("AgentCredentialID")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -2008,7 +2038,7 @@ class CreateMcpServerRequest(AbstractModel):
         r"""
         :param _Mode: <p>模式：proxy代理模式； wrap封装模式；</p>
         :type Mode: str
-        :param _McpVersion: <p>版本号：2024-11-05 2025-03-26</p>
+        :param _McpVersion: <p>版本号：2024-11-05 2025-03-26 2025-06-18 2025-11-25 2026-07-28</p>
         :type McpVersion: str
         :param _InstanceID: <p>实例ID</p>
         :type InstanceID: str
@@ -2044,7 +2074,7 @@ class CreateMcpServerRequest(AbstractModel):
         :type CustomHttpHost: str
         :param _HttpHostType: <p>Http 请求host类型：useRequestHost 保持源请求；host targetHost 修正为源站host；  customHost 自定义host</p>
         :type HttpHostType: str
-        :param _Timeout: <p>请求的超时时间</p>
+        :param _Timeout: <p>请求的超时时间</p><p>单位：秒</p>
         :type Timeout: int
         :param _McpSecurityRules: <p>安全规则集</p>
         :type McpSecurityRules: list of McpSecurityRule
@@ -2105,7 +2135,7 @@ class CreateMcpServerRequest(AbstractModel):
 
     @property
     def McpVersion(self):
-        r"""<p>版本号：2024-11-05 2025-03-26</p>
+        r"""<p>版本号：2024-11-05 2025-03-26 2025-06-18 2025-11-25 2026-07-28</p>
         :rtype: str
         """
         return self._McpVersion
@@ -2311,7 +2341,7 @@ class CreateMcpServerRequest(AbstractModel):
 
     @property
     def Timeout(self):
-        r"""<p>请求的超时时间</p>
+        r"""<p>请求的超时时间</p><p>单位：秒</p>
         :rtype: int
         """
         return self._Timeout
@@ -6497,7 +6527,7 @@ class DescribeMcpServerResponseVO(AbstractModel):
         :param _HttpHostType: <p>Http 请求host类型 useRequestHost 保持源请求host targetHost 修正为源站host  customHost 自定义host</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type HttpHostType: str
-        :param _Timeout: <p>请求的超时时间</p>
+        :param _Timeout: <p>请求的超时时间，单位：秒</p><p>单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Timeout: int
         :param _Mode: <p>mcp server模式</p>
@@ -6933,7 +6963,7 @@ class DescribeMcpServerResponseVO(AbstractModel):
 
     @property
     def Timeout(self):
-        r"""<p>请求的超时时间</p>
+        r"""<p>请求的超时时间，单位：秒</p><p>单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -9709,7 +9739,7 @@ class HealthCheckConfigDTO(AbstractModel):
         :param _ValidHealthCheckStatusCode: 状态码
 注意：此字段可能返回 null，表示取不到有效值。
         :type ValidHealthCheckStatusCode: list of int
-        :param _HealthCheckTimeout: 请求的超时时间
+        :param _HealthCheckTimeout: <p>请求的超时时间</p><p>单位：秒</p><p>请求的超时时间，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type HealthCheckTimeout: int
         """
@@ -9743,7 +9773,7 @@ class HealthCheckConfigDTO(AbstractModel):
 
     @property
     def HealthCheckTimeout(self):
-        r"""请求的超时时间
+        r"""<p>请求的超时时间</p><p>单位：秒</p><p>请求的超时时间，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -9849,16 +9879,16 @@ class InvokeLimitConfigDTO(AbstractModel):
         :param _SlidingWindowMaxNum: 滑动窗口最大请求数
 注意：此字段可能返回 null，表示取不到有效值。
         :type SlidingWindowMaxNum: int
-        :param _SlidingWindowSize: 滑动窗口长度
+        :param _SlidingWindowSize: <p>滑动窗口长度</p><p>单位：秒</p><p>滑动窗口长度，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type SlidingWindowSize: int
         :param _TimeWindow: 时间窗口最大请求数
 注意：此字段可能返回 null，表示取不到有效值。
         :type TimeWindow: int
-        :param _TimeWindowInterval: 时间窗口长度
+        :param _TimeWindowInterval: <p>时间窗口长度</p><p>单位：秒</p><p>时间窗口长度，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type TimeWindowInterval: int
-        :param _Timeout: 请求的超时时间
+        :param _Timeout: <p>请求的超时时间</p><p>单位：秒</p><p>请求的超时时间，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Timeout: int
         """
@@ -9948,7 +9978,7 @@ class InvokeLimitConfigDTO(AbstractModel):
 
     @property
     def SlidingWindowSize(self):
-        r"""滑动窗口长度
+        r"""<p>滑动窗口长度</p><p>单位：秒</p><p>滑动窗口长度，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -9972,7 +10002,7 @@ class InvokeLimitConfigDTO(AbstractModel):
 
     @property
     def TimeWindowInterval(self):
-        r"""时间窗口长度
+        r"""<p>时间窗口长度</p><p>单位：秒</p><p>时间窗口长度，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -9984,7 +10014,7 @@ class InvokeLimitConfigDTO(AbstractModel):
 
     @property
     def Timeout(self):
-        r"""请求的超时时间
+        r"""<p>请求的超时时间</p><p>单位：秒</p><p>请求的超时时间，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -11801,7 +11831,7 @@ class ModifyModelRequest(AbstractModel):
         :type CheckTargetCertsError: bool
         :param _HttpProtocolVersion: <p>http协议版本：1.1/2.0</p>
         :type HttpProtocolVersion: str
-        :param _ModelID: <p>model ID</p>
+        :param _ModelID: <p>模型提供方给出的模型标识</p>
         :type ModelID: str
         :param _Description: <p>描述</p>
         :type Description: str
@@ -11919,7 +11949,7 @@ class ModifyModelRequest(AbstractModel):
 
     @property
     def ModelID(self):
-        r"""<p>model ID</p>
+        r"""<p>模型提供方给出的模型标识</p>
         :rtype: str
         """
         return self._ModelID
@@ -14058,7 +14088,7 @@ class ServiceVO(AbstractModel):
         :param _CustomMatch: <p>自定义匹配条件</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type CustomMatch: :class:`tencentcloud.apis.v20240801.models.CustomMatch`
-        :param _Timeout: <p>请求的超时时间</p>
+        :param _Timeout: <p>请求的超时时间，单位：秒</p><p>单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Timeout: int
         :param _McpServerNum: <p>绑定的mcp server数量</p>
@@ -14975,7 +15005,7 @@ class ServiceVO(AbstractModel):
 
     @property
     def Timeout(self):
-        r"""<p>请求的超时时间</p>
+        r"""<p>请求的超时时间，单位：秒</p><p>单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """

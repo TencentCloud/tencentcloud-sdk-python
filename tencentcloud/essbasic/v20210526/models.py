@@ -24412,26 +24412,32 @@ class HasAuthOrganization(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _OrganizationOpenId: 授权企业openid，
+        :param _OrganizationOpenId: <p>授权企业openid，</p>
         :type OrganizationOpenId: str
-        :param _OrganizationName: 授权企业名称	
+        :param _OrganizationName: <p>授权企业名称</p>
         :type OrganizationName: str
-        :param _AuthorizedOrganizationOpenId: 被授权企业openid，
+        :param _AuthorizedOrganizationOpenId: <p>被授权企业openid，</p>
         :type AuthorizedOrganizationOpenId: str
-        :param _AuthorizedOrganizationName: 被授权企业名称	
+        :param _AuthorizedOrganizationName: <p>被授权企业名称</p>
         :type AuthorizedOrganizationName: str
-        :param _AuthorizeTime: 授权时间，格式为时间戳，单位s	
+        :param _AuthorizeTime: <p>授权时间，格式为时间戳，单位s</p>
         :type AuthorizeTime: int
+        :param _SealIds: <p>授权印章id（仅当授权方式为印章授权时有值）</p>
+        :type SealIds: list of str
+        :param _SealTypes: <p>授权印章类型（仅当授权方式为印章类型授权时有值）</p>
+        :type SealTypes: list of str
         """
         self._OrganizationOpenId = None
         self._OrganizationName = None
         self._AuthorizedOrganizationOpenId = None
         self._AuthorizedOrganizationName = None
         self._AuthorizeTime = None
+        self._SealIds = None
+        self._SealTypes = None
 
     @property
     def OrganizationOpenId(self):
-        r"""授权企业openid，
+        r"""<p>授权企业openid，</p>
         :rtype: str
         """
         return self._OrganizationOpenId
@@ -24442,7 +24448,7 @@ class HasAuthOrganization(AbstractModel):
 
     @property
     def OrganizationName(self):
-        r"""授权企业名称	
+        r"""<p>授权企业名称</p>
         :rtype: str
         """
         return self._OrganizationName
@@ -24453,7 +24459,7 @@ class HasAuthOrganization(AbstractModel):
 
     @property
     def AuthorizedOrganizationOpenId(self):
-        r"""被授权企业openid，
+        r"""<p>被授权企业openid，</p>
         :rtype: str
         """
         return self._AuthorizedOrganizationOpenId
@@ -24464,7 +24470,7 @@ class HasAuthOrganization(AbstractModel):
 
     @property
     def AuthorizedOrganizationName(self):
-        r"""被授权企业名称	
+        r"""<p>被授权企业名称</p>
         :rtype: str
         """
         return self._AuthorizedOrganizationName
@@ -24475,7 +24481,7 @@ class HasAuthOrganization(AbstractModel):
 
     @property
     def AuthorizeTime(self):
-        r"""授权时间，格式为时间戳，单位s	
+        r"""<p>授权时间，格式为时间戳，单位s</p>
         :rtype: int
         """
         return self._AuthorizeTime
@@ -24484,6 +24490,28 @@ class HasAuthOrganization(AbstractModel):
     def AuthorizeTime(self, AuthorizeTime):
         self._AuthorizeTime = AuthorizeTime
 
+    @property
+    def SealIds(self):
+        r"""<p>授权印章id（仅当授权方式为印章授权时有值）</p>
+        :rtype: list of str
+        """
+        return self._SealIds
+
+    @SealIds.setter
+    def SealIds(self, SealIds):
+        self._SealIds = SealIds
+
+    @property
+    def SealTypes(self):
+        r"""<p>授权印章类型（仅当授权方式为印章类型授权时有值）</p>
+        :rtype: list of str
+        """
+        return self._SealTypes
+
+    @SealTypes.setter
+    def SealTypes(self, SealTypes):
+        self._SealTypes = SealTypes
+
 
     def _deserialize(self, params):
         self._OrganizationOpenId = params.get("OrganizationOpenId")
@@ -24491,6 +24519,8 @@ class HasAuthOrganization(AbstractModel):
         self._AuthorizedOrganizationOpenId = params.get("AuthorizedOrganizationOpenId")
         self._AuthorizedOrganizationName = params.get("AuthorizedOrganizationName")
         self._AuthorizeTime = params.get("AuthorizeTime")
+        self._SealIds = params.get("SealIds")
+        self._SealTypes = params.get("SealTypes")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

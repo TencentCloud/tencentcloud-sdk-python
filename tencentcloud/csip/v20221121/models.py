@@ -9907,7 +9907,7 @@ class AssetRiskItem(AbstractModel):
         :type Severity: str
         :param _RiskRuleId: <p>风险规则ID</p>
         :type RiskRuleId: str
-        :param _Classify: <p>处置分类</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优</li></ul>
+        :param _Classify: <p>处置分类</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优化</li></ul>
         :type Classify: str
         :param _StandardTerms: <p>等保合规</p>
         :type StandardTerms: list of StandardTerm
@@ -10094,7 +10094,7 @@ class AssetRiskItem(AbstractModel):
 
     @property
     def Classify(self):
-        r"""<p>处置分类</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优</li></ul>
+        r"""<p>处置分类</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优化</li></ul>
         :rtype: str
         """
         return self._Classify
@@ -153300,6 +153300,293 @@ class Location(AbstractModel):
         
 
 
+class LogAnalysisDeliveryCategory(AbstractModel):
+    r"""一个日志分类的投递配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Product: <p>产品名称</p>
+        :type Product: str
+        :param _LogCategory: <p>日志分类</p>
+        :type LogCategory: str
+        :param _Switch: <p>分类级投递开关 0关闭 1开启</p>
+        :type Switch: int
+        :param _DeliveryStatus: <p>分类级聚合投递状态，只读字段，写入时忽略。0未配置 1正常 2异常 4已关闭</p>
+        :type DeliveryStatus: int
+        :param _RuleGroups: <p>该分类下的全部投递规则组。请求即完整集合：库里存在而本次未提交的规则组会被删除</p>
+        :type RuleGroups: list of LogAnalysisDeliveryRuleGroup
+        """
+        self._Product = None
+        self._LogCategory = None
+        self._Switch = None
+        self._DeliveryStatus = None
+        self._RuleGroups = None
+
+    @property
+    def Product(self):
+        r"""<p>产品名称</p>
+        :rtype: str
+        """
+        return self._Product
+
+    @Product.setter
+    def Product(self, Product):
+        self._Product = Product
+
+    @property
+    def LogCategory(self):
+        r"""<p>日志分类</p>
+        :rtype: str
+        """
+        return self._LogCategory
+
+    @LogCategory.setter
+    def LogCategory(self, LogCategory):
+        self._LogCategory = LogCategory
+
+    @property
+    def Switch(self):
+        r"""<p>分类级投递开关 0关闭 1开启</p>
+        :rtype: int
+        """
+        return self._Switch
+
+    @Switch.setter
+    def Switch(self, Switch):
+        self._Switch = Switch
+
+    @property
+    def DeliveryStatus(self):
+        r"""<p>分类级聚合投递状态，只读字段，写入时忽略。0未配置 1正常 2异常 4已关闭</p>
+        :rtype: int
+        """
+        return self._DeliveryStatus
+
+    @DeliveryStatus.setter
+    def DeliveryStatus(self, DeliveryStatus):
+        self._DeliveryStatus = DeliveryStatus
+
+    @property
+    def RuleGroups(self):
+        r"""<p>该分类下的全部投递规则组。请求即完整集合：库里存在而本次未提交的规则组会被删除</p>
+        :rtype: list of LogAnalysisDeliveryRuleGroup
+        """
+        return self._RuleGroups
+
+    @RuleGroups.setter
+    def RuleGroups(self, RuleGroups):
+        self._RuleGroups = RuleGroups
+
+
+    def _deserialize(self, params):
+        self._Product = params.get("Product")
+        self._LogCategory = params.get("LogCategory")
+        self._Switch = params.get("Switch")
+        self._DeliveryStatus = params.get("DeliveryStatus")
+        if params.get("RuleGroups") is not None:
+            self._RuleGroups = []
+            for item in params.get("RuleGroups"):
+                obj = LogAnalysisDeliveryRuleGroup()
+                obj._deserialize(item)
+                self._RuleGroups.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LogAnalysisDeliveryRuleGroup(AbstractModel):
+    r"""单个投递规则组：一批日志子类型投递到一个目标。规则组没有ID，数组下标即编号
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _LogSubCategory: <p>该组投递的日志子分类</p>
+        :type LogSubCategory: list of str
+        :param _IsAllSubCategory: <p>是否投递该分类下全部子分类 0否 1是</p>
+        :type IsAllSubCategory: int
+        :param _Region: <p>目标地域</p>
+        :type Region: str
+        :param _LogsetId: <p>日志集ID</p>
+        :type LogsetId: str
+        :param _LogsetName: <p>日志集名称</p>
+        :type LogsetName: str
+        :param _TopicId: <p>Kafka TopicId / CLS TopicId</p>
+        :type TopicId: str
+        :param _TopicName: <p>Kafka TopicName</p>
+        :type TopicName: str
+        :param _InstanceId: <p>CLS投递任务ID，只读字段，写入时忽略</p>
+        :type InstanceId: str
+        :param _DeliveryStatus: <p>本规则组的投递状态，只读字段，写入时忽略</p>
+        :type DeliveryStatus: int
+        :param _ErrorInfo: <p>本规则组的错误信息，只读字段，写入时忽略</p>
+        :type ErrorInfo: str
+        :param _UpdateTime: <p>最近更新时间，只读字段，写入时忽略</p>
+        :type UpdateTime: str
+        """
+        self._LogSubCategory = None
+        self._IsAllSubCategory = None
+        self._Region = None
+        self._LogsetId = None
+        self._LogsetName = None
+        self._TopicId = None
+        self._TopicName = None
+        self._InstanceId = None
+        self._DeliveryStatus = None
+        self._ErrorInfo = None
+        self._UpdateTime = None
+
+    @property
+    def LogSubCategory(self):
+        r"""<p>该组投递的日志子分类</p>
+        :rtype: list of str
+        """
+        return self._LogSubCategory
+
+    @LogSubCategory.setter
+    def LogSubCategory(self, LogSubCategory):
+        self._LogSubCategory = LogSubCategory
+
+    @property
+    def IsAllSubCategory(self):
+        r"""<p>是否投递该分类下全部子分类 0否 1是</p>
+        :rtype: int
+        """
+        return self._IsAllSubCategory
+
+    @IsAllSubCategory.setter
+    def IsAllSubCategory(self, IsAllSubCategory):
+        self._IsAllSubCategory = IsAllSubCategory
+
+    @property
+    def Region(self):
+        r"""<p>目标地域</p>
+        :rtype: str
+        """
+        return self._Region
+
+    @Region.setter
+    def Region(self, Region):
+        self._Region = Region
+
+    @property
+    def LogsetId(self):
+        r"""<p>日志集ID</p>
+        :rtype: str
+        """
+        return self._LogsetId
+
+    @LogsetId.setter
+    def LogsetId(self, LogsetId):
+        self._LogsetId = LogsetId
+
+    @property
+    def LogsetName(self):
+        r"""<p>日志集名称</p>
+        :rtype: str
+        """
+        return self._LogsetName
+
+    @LogsetName.setter
+    def LogsetName(self, LogsetName):
+        self._LogsetName = LogsetName
+
+    @property
+    def TopicId(self):
+        r"""<p>Kafka TopicId / CLS TopicId</p>
+        :rtype: str
+        """
+        return self._TopicId
+
+    @TopicId.setter
+    def TopicId(self, TopicId):
+        self._TopicId = TopicId
+
+    @property
+    def TopicName(self):
+        r"""<p>Kafka TopicName</p>
+        :rtype: str
+        """
+        return self._TopicName
+
+    @TopicName.setter
+    def TopicName(self, TopicName):
+        self._TopicName = TopicName
+
+    @property
+    def InstanceId(self):
+        r"""<p>CLS投递任务ID，只读字段，写入时忽略</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def DeliveryStatus(self):
+        r"""<p>本规则组的投递状态，只读字段，写入时忽略</p>
+        :rtype: int
+        """
+        return self._DeliveryStatus
+
+    @DeliveryStatus.setter
+    def DeliveryStatus(self, DeliveryStatus):
+        self._DeliveryStatus = DeliveryStatus
+
+    @property
+    def ErrorInfo(self):
+        r"""<p>本规则组的错误信息，只读字段，写入时忽略</p>
+        :rtype: str
+        """
+        return self._ErrorInfo
+
+    @ErrorInfo.setter
+    def ErrorInfo(self, ErrorInfo):
+        self._ErrorInfo = ErrorInfo
+
+    @property
+    def UpdateTime(self):
+        r"""<p>最近更新时间，只读字段，写入时忽略</p>
+        :rtype: str
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+
+    def _deserialize(self, params):
+        self._LogSubCategory = params.get("LogSubCategory")
+        self._IsAllSubCategory = params.get("IsAllSubCategory")
+        self._Region = params.get("Region")
+        self._LogsetId = params.get("LogsetId")
+        self._LogsetName = params.get("LogsetName")
+        self._TopicId = params.get("TopicId")
+        self._TopicName = params.get("TopicName")
+        self._InstanceId = params.get("InstanceId")
+        self._DeliveryStatus = params.get("DeliveryStatus")
+        self._ErrorInfo = params.get("ErrorInfo")
+        self._UpdateTime = params.get("UpdateTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class LogAppCollectPath(AbstractModel):
     r"""应用日志采集路径
 
@@ -171736,6 +172023,90 @@ class ModifyImageVulWhitelistRequest(AbstractModel):
 
 class ModifyImageVulWhitelistResponse(AbstractModel):
     r"""ModifyImageVulWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyLogAnalysisCLSDeliveryDetailRequest(AbstractModel):
+    r"""ModifyLogAnalysisCLSDeliveryDetail请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _DeliveryCategories: <p>按日志分类聚合的投递配置</p>
+        :type DeliveryCategories: list of LogAnalysisDeliveryCategory
+        """
+        self._MemberId = None
+        self._DeliveryCategories = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def DeliveryCategories(self):
+        r"""<p>按日志分类聚合的投递配置</p>
+        :rtype: list of LogAnalysisDeliveryCategory
+        """
+        return self._DeliveryCategories
+
+    @DeliveryCategories.setter
+    def DeliveryCategories(self, DeliveryCategories):
+        self._DeliveryCategories = DeliveryCategories
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("DeliveryCategories") is not None:
+            self._DeliveryCategories = []
+            for item in params.get("DeliveryCategories"):
+                obj = LogAnalysisDeliveryCategory()
+                obj._deserialize(item)
+                self._DeliveryCategories.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyLogAnalysisCLSDeliveryDetailResponse(AbstractModel):
+    r"""ModifyLogAnalysisCLSDeliveryDetail返回参数结构体
 
     """
 

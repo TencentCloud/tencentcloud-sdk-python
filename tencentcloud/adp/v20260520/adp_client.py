@@ -2052,7 +2052,7 @@ class AdpClient(AbstractClient):
 
 
     def DescribeQA(self, request):
-        r"""查询 QA 详情
+        r"""查询问答详情
 
         :param request: Request instance for DescribeQA.
         :type request: :class:`tencentcloud.adp.v20260520.models.DescribeQARequest`
@@ -2075,7 +2075,7 @@ class AdpClient(AbstractClient):
 
 
     def DescribeQASummaryList(self, request):
-        r"""查询 QA 列表
+        r"""查询问答列表
 
         :param request: Request instance for DescribeQASummaryList.
         :type request: :class:`tencentcloud.adp.v20260520.models.DescribeQASummaryListRequest`

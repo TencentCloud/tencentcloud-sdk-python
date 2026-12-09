@@ -18,6 +18,147 @@ import warnings
 from tencentcloud.common.abstract_model import AbstractModel
 
 
+class DescribeCloudappLicenseRequest(AbstractModel):
+    r"""DescribeCloudappLicense请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CloudappId: <p>云应用实例 ID</p>
+        :type CloudappId: str
+        """
+        self._CloudappId = None
+
+    @property
+    def CloudappId(self):
+        r"""<p>云应用实例 ID</p>
+        :rtype: str
+        """
+        return self._CloudappId
+
+    @CloudappId.setter
+    def CloudappId(self, CloudappId):
+        self._CloudappId = CloudappId
+
+
+    def _deserialize(self, params):
+        self._CloudappId = params.get("CloudappId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCloudappLicenseResponse(AbstractModel):
+    r"""DescribeCloudappLicense返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MainLicense: <p>主商品 License 信息</p>
+        :type MainLicense: :class:`tencentcloud.cloudapp.v20220530.models.License`
+        :param _AdditionLicenseList: <p>增购项 License 信息</p>
+        :type AdditionLicenseList: list of License
+        :param _DosageItems: <p>按量计费项信息</p>
+        :type DosageItems: list of DosageInfo
+        :param _ResourcePacks: <p>资源包信息</p>
+        :type ResourcePacks: list of ResourcePackLicense
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._MainLicense = None
+        self._AdditionLicenseList = None
+        self._DosageItems = None
+        self._ResourcePacks = None
+        self._RequestId = None
+
+    @property
+    def MainLicense(self):
+        r"""<p>主商品 License 信息</p>
+        :rtype: :class:`tencentcloud.cloudapp.v20220530.models.License`
+        """
+        return self._MainLicense
+
+    @MainLicense.setter
+    def MainLicense(self, MainLicense):
+        self._MainLicense = MainLicense
+
+    @property
+    def AdditionLicenseList(self):
+        r"""<p>增购项 License 信息</p>
+        :rtype: list of License
+        """
+        return self._AdditionLicenseList
+
+    @AdditionLicenseList.setter
+    def AdditionLicenseList(self, AdditionLicenseList):
+        self._AdditionLicenseList = AdditionLicenseList
+
+    @property
+    def DosageItems(self):
+        r"""<p>按量计费项信息</p>
+        :rtype: list of DosageInfo
+        """
+        return self._DosageItems
+
+    @DosageItems.setter
+    def DosageItems(self, DosageItems):
+        self._DosageItems = DosageItems
+
+    @property
+    def ResourcePacks(self):
+        r"""<p>资源包信息</p>
+        :rtype: list of ResourcePackLicense
+        """
+        return self._ResourcePacks
+
+    @ResourcePacks.setter
+    def ResourcePacks(self, ResourcePacks):
+        self._ResourcePacks = ResourcePacks
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("MainLicense") is not None:
+            self._MainLicense = License()
+            self._MainLicense._deserialize(params.get("MainLicense"))
+        if params.get("AdditionLicenseList") is not None:
+            self._AdditionLicenseList = []
+            for item in params.get("AdditionLicenseList"):
+                obj = License()
+                obj._deserialize(item)
+                self._AdditionLicenseList.append(obj)
+        if params.get("DosageItems") is not None:
+            self._DosageItems = []
+            for item in params.get("DosageItems"):
+                obj = DosageInfo()
+                obj._deserialize(item)
+                self._DosageItems.append(obj)
+        if params.get("ResourcePacks") is not None:
+            self._ResourcePacks = []
+            for item in params.get("ResourcePacks"):
+                obj = ResourcePackLicense()
+                obj._deserialize(item)
+                self._ResourcePacks.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeLicenseRequest(AbstractModel):
     r"""DescribeLicense请求参数结构体
 
@@ -143,6 +284,239 @@ class DisplayMetadata(AbstractModel):
     def _deserialize(self, params):
         self._Name = params.get("Name")
         self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DosageAttribute(AbstractModel):
+    r"""按量计费推量数据属性
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AttributeKey: <p>属性 KEY</p>
+        :type AttributeKey: str
+        :param _AttributeValue: <p>属性值</p>
+        :type AttributeValue: str
+        """
+        self._AttributeKey = None
+        self._AttributeValue = None
+
+    @property
+    def AttributeKey(self):
+        r"""<p>属性 KEY</p>
+        :rtype: str
+        """
+        return self._AttributeKey
+
+    @AttributeKey.setter
+    def AttributeKey(self, AttributeKey):
+        self._AttributeKey = AttributeKey
+
+    @property
+    def AttributeValue(self):
+        r"""<p>属性值</p>
+        :rtype: str
+        """
+        return self._AttributeValue
+
+    @AttributeValue.setter
+    def AttributeValue(self, AttributeValue):
+        self._AttributeValue = AttributeValue
+
+
+    def _deserialize(self, params):
+        self._AttributeKey = params.get("AttributeKey")
+        self._AttributeValue = params.get("AttributeValue")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DosageData(AbstractModel):
+    r"""按量计费推量数据
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DosageId: <p>用量唯一ID，用来标识唯一一条用量</p>
+        :type DosageId: str
+        :param _Dosage: <p>用量值（长整型数值）。需要小数数值时，可按用量单位缩放(小时-&gt;秒)，或者按10^8放大。dosage&gt;=0</p>
+        :type Dosage: int
+        :param _StartTime: <p>开始时间，格式固定为：yyyy-MM-dd HH:mm:ss。以北京时间为时区。</p>
+        :type StartTime: str
+        :param _EndTime: <p>结束时间，格式固定为：yyyy-MM-dd HH:mm:ss。以北京时间为时区。</p><p>如果是时长类型用量，Dosage取值需和 EndTime、StartTime的间隔时间保持一致，即满足 Dosage = EndTime - StartTime。EndTime不能低于计量的时间窗口</p>
+        :type EndTime: str
+        :param _Attributes: <p>推量数据属性</p>
+        :type Attributes: list of DosageAttribute
+        """
+        self._DosageId = None
+        self._Dosage = None
+        self._StartTime = None
+        self._EndTime = None
+        self._Attributes = None
+
+    @property
+    def DosageId(self):
+        r"""<p>用量唯一ID，用来标识唯一一条用量</p>
+        :rtype: str
+        """
+        return self._DosageId
+
+    @DosageId.setter
+    def DosageId(self, DosageId):
+        self._DosageId = DosageId
+
+    @property
+    def Dosage(self):
+        r"""<p>用量值（长整型数值）。需要小数数值时，可按用量单位缩放(小时-&gt;秒)，或者按10^8放大。dosage&gt;=0</p>
+        :rtype: int
+        """
+        return self._Dosage
+
+    @Dosage.setter
+    def Dosage(self, Dosage):
+        self._Dosage = Dosage
+
+    @property
+    def StartTime(self):
+        r"""<p>开始时间，格式固定为：yyyy-MM-dd HH:mm:ss。以北京时间为时区。</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>结束时间，格式固定为：yyyy-MM-dd HH:mm:ss。以北京时间为时区。</p><p>如果是时长类型用量，Dosage取值需和 EndTime、StartTime的间隔时间保持一致，即满足 Dosage = EndTime - StartTime。EndTime不能低于计量的时间窗口</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def Attributes(self):
+        r"""<p>推量数据属性</p>
+        :rtype: list of DosageAttribute
+        """
+        return self._Attributes
+
+    @Attributes.setter
+    def Attributes(self, Attributes):
+        self._Attributes = Attributes
+
+
+    def _deserialize(self, params):
+        self._DosageId = params.get("DosageId")
+        self._Dosage = params.get("Dosage")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        if params.get("Attributes") is not None:
+            self._Attributes = []
+            for item in params.get("Attributes"):
+                obj = DosageAttribute()
+                obj._deserialize(item)
+                self._Attributes.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DosageInfo(AbstractModel):
+    r"""按量计费开通信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DosageType: <p>推量参数</p>
+        :type DosageType: str
+        :param _Status: <p>按量计费项状态</p>
+        :type Status: str
+        :param _ActivationDate: <p>按量计费项激活时间</p><p>参数格式：2025-11-28T18:10:00+08:00</p>
+        :type ActivationDate: str
+        :param _DeactivationDate: <p>按量计费项失活时间</p><p>参数格式：2025-11-28T18:10:00+08:00</p>
+        :type DeactivationDate: str
+        """
+        self._DosageType = None
+        self._Status = None
+        self._ActivationDate = None
+        self._DeactivationDate = None
+
+    @property
+    def DosageType(self):
+        r"""<p>推量参数</p>
+        :rtype: str
+        """
+        return self._DosageType
+
+    @DosageType.setter
+    def DosageType(self, DosageType):
+        self._DosageType = DosageType
+
+    @property
+    def Status(self):
+        r"""<p>按量计费项状态</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def ActivationDate(self):
+        r"""<p>按量计费项激活时间</p><p>参数格式：2025-11-28T18:10:00+08:00</p>
+        :rtype: str
+        """
+        return self._ActivationDate
+
+    @ActivationDate.setter
+    def ActivationDate(self, ActivationDate):
+        self._ActivationDate = ActivationDate
+
+    @property
+    def DeactivationDate(self):
+        r"""<p>按量计费项失活时间</p><p>参数格式：2025-11-28T18:10:00+08:00</p>
+        :rtype: str
+        """
+        return self._DeactivationDate
+
+    @DeactivationDate.setter
+    def DeactivationDate(self, DeactivationDate):
+        self._DeactivationDate = DeactivationDate
+
+
+    def _deserialize(self, params):
+        self._DosageType = params.get("DosageType")
+        self._Status = params.get("Status")
+        self._ActivationDate = params.get("ActivationDate")
+        self._DeactivationDate = params.get("DeactivationDate")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -832,6 +1206,122 @@ class PartnerLicenseData(AbstractModel):
         
 
 
+class ResourcePackLicense(AbstractModel):
+    r"""资源包license信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _LicenseId: <p>licenseID</p>
+        :type LicenseId: str
+        :param _ActivationDate: <p>激活时间</p>
+        :type ActivationDate: str
+        :param _ExpirationDate: <p>过期时间</p>
+        :type ExpirationDate: str
+        :param _Status: <p>license状态</p><p>枚举值：</p><ul><li>Active： 已激活</li><li>Expired： 已过期</li><li>Isolated： 已隔离</li><li>Destroyed： 已销毁</li></ul>
+        :type Status: str
+        :param _AuthorizedSpecification: <p>license规格</p>
+        :type AuthorizedSpecification: list of SaleParam
+        :param _ResourceId: <p>资源ID</p>
+        :type ResourceId: str
+        """
+        self._LicenseId = None
+        self._ActivationDate = None
+        self._ExpirationDate = None
+        self._Status = None
+        self._AuthorizedSpecification = None
+        self._ResourceId = None
+
+    @property
+    def LicenseId(self):
+        r"""<p>licenseID</p>
+        :rtype: str
+        """
+        return self._LicenseId
+
+    @LicenseId.setter
+    def LicenseId(self, LicenseId):
+        self._LicenseId = LicenseId
+
+    @property
+    def ActivationDate(self):
+        r"""<p>激活时间</p>
+        :rtype: str
+        """
+        return self._ActivationDate
+
+    @ActivationDate.setter
+    def ActivationDate(self, ActivationDate):
+        self._ActivationDate = ActivationDate
+
+    @property
+    def ExpirationDate(self):
+        r"""<p>过期时间</p>
+        :rtype: str
+        """
+        return self._ExpirationDate
+
+    @ExpirationDate.setter
+    def ExpirationDate(self, ExpirationDate):
+        self._ExpirationDate = ExpirationDate
+
+    @property
+    def Status(self):
+        r"""<p>license状态</p><p>枚举值：</p><ul><li>Active： 已激活</li><li>Expired： 已过期</li><li>Isolated： 已隔离</li><li>Destroyed： 已销毁</li></ul>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def AuthorizedSpecification(self):
+        r"""<p>license规格</p>
+        :rtype: list of SaleParam
+        """
+        return self._AuthorizedSpecification
+
+    @AuthorizedSpecification.setter
+    def AuthorizedSpecification(self, AuthorizedSpecification):
+        self._AuthorizedSpecification = AuthorizedSpecification
+
+    @property
+    def ResourceId(self):
+        r"""<p>资源ID</p>
+        :rtype: str
+        """
+        return self._ResourceId
+
+    @ResourceId.setter
+    def ResourceId(self, ResourceId):
+        self._ResourceId = ResourceId
+
+
+    def _deserialize(self, params):
+        self._LicenseId = params.get("LicenseId")
+        self._ActivationDate = params.get("ActivationDate")
+        self._ExpirationDate = params.get("ExpirationDate")
+        self._Status = params.get("Status")
+        if params.get("AuthorizedSpecification") is not None:
+            self._AuthorizedSpecification = []
+            for item in params.get("AuthorizedSpecification"):
+                obj = SaleParam()
+                obj._deserialize(item)
+                self._AuthorizedSpecification.append(obj)
+        self._ResourceId = params.get("ResourceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class SaleParam(AbstractModel):
     r"""表示商品 SKU 的单个售卖参数
 
@@ -1024,6 +1514,120 @@ class SaleParam(AbstractModel):
         if len(memeber_set) > 0:
             warnings.warn("%s fileds are useless." % ",".join(memeber_set))
         
+
+
+class SendMeasuresRequest(AbstractModel):
+    r"""SendMeasures请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CloudappId: <p>云应用实例 ID</p>
+        :type CloudappId: str
+        :param _ReportDate: <p>用量推送时间</p>
+        :type ReportDate: str
+        :param _DosageList: <p>用量明细列表</p>
+        :type DosageList: list of DosageData
+        :param _DosageType: <p>用量推送参数，取值为云应用商品后付费项定义的推量参数（ID）</p>
+        :type DosageType: str
+        """
+        self._CloudappId = None
+        self._ReportDate = None
+        self._DosageList = None
+        self._DosageType = None
+
+    @property
+    def CloudappId(self):
+        r"""<p>云应用实例 ID</p>
+        :rtype: str
+        """
+        return self._CloudappId
+
+    @CloudappId.setter
+    def CloudappId(self, CloudappId):
+        self._CloudappId = CloudappId
+
+    @property
+    def ReportDate(self):
+        r"""<p>用量推送时间</p>
+        :rtype: str
+        """
+        return self._ReportDate
+
+    @ReportDate.setter
+    def ReportDate(self, ReportDate):
+        self._ReportDate = ReportDate
+
+    @property
+    def DosageList(self):
+        r"""<p>用量明细列表</p>
+        :rtype: list of DosageData
+        """
+        return self._DosageList
+
+    @DosageList.setter
+    def DosageList(self, DosageList):
+        self._DosageList = DosageList
+
+    @property
+    def DosageType(self):
+        r"""<p>用量推送参数，取值为云应用商品后付费项定义的推量参数（ID）</p>
+        :rtype: str
+        """
+        return self._DosageType
+
+    @DosageType.setter
+    def DosageType(self, DosageType):
+        self._DosageType = DosageType
+
+
+    def _deserialize(self, params):
+        self._CloudappId = params.get("CloudappId")
+        self._ReportDate = params.get("ReportDate")
+        if params.get("DosageList") is not None:
+            self._DosageList = []
+            for item in params.get("DosageList"):
+                obj = DosageData()
+                obj._deserialize(item)
+                self._DosageList.append(obj)
+        self._DosageType = params.get("DosageType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SendMeasuresResponse(AbstractModel):
+    r"""SendMeasures返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
 
 
 class VerifyLicenseRequest(AbstractModel):

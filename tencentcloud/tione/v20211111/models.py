@@ -55761,6 +55761,57 @@ class ResourcePermission(AbstractModel):
         
 
 
+class ResourceReservationConfig(AbstractModel):
+    r"""重启保留资源配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Enable: <p>是否开启重启保留资源</p><p>默认值：false</p><p>开启后，任务自动重启时会为新任务保留原任务占用的节点资源，保留时长由 ReserveDurationInHours 指定；新任务开始调度后自动释放。</p>
+        :type Enable: bool
+        :param _ReserveDurationInHours: <p>重启保留资源的保留时长</p><p>取值范围：[1, 9999]</p><p>单位：小时</p><p>仅在 Enable 为 true 时生效；Enable 为 true 时该值必须大于 0。</p>
+        :type ReserveDurationInHours: int
+        """
+        self._Enable = None
+        self._ReserveDurationInHours = None
+
+    @property
+    def Enable(self):
+        r"""<p>是否开启重启保留资源</p><p>默认值：false</p><p>开启后，任务自动重启时会为新任务保留原任务占用的节点资源，保留时长由 ReserveDurationInHours 指定；新任务开始调度后自动释放。</p>
+        :rtype: bool
+        """
+        return self._Enable
+
+    @Enable.setter
+    def Enable(self, Enable):
+        self._Enable = Enable
+
+    @property
+    def ReserveDurationInHours(self):
+        r"""<p>重启保留资源的保留时长</p><p>取值范围：[1, 9999]</p><p>单位：小时</p><p>仅在 Enable 为 true 时生效；Enable 为 true 时该值必须大于 0。</p>
+        :rtype: int
+        """
+        return self._ReserveDurationInHours
+
+    @ReserveDurationInHours.setter
+    def ReserveDurationInHours(self, ReserveDurationInHours):
+        self._ReserveDurationInHours = ReserveDurationInHours
+
+
+    def _deserialize(self, params):
+        self._Enable = params.get("Enable")
+        self._ReserveDurationInHours = params.get("ReserveDurationInHours")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ResourceSpec(AbstractModel):
     r"""TI资源规格
 
@@ -56383,9 +56434,21 @@ class SchedulePolicy(AbstractModel):
         :param _BackOffLimit: <p>异常重启次数</p><p>取值范围：[0, 100]</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type BackOffLimit: int
+        :param _CrossResourceGroupScheduling: <p>是否支持跨资源组调度</p><p>默认值：false</p><p>开启后，任务调度策略中会带上跨资源组调度标记</p>
+        :type CrossResourceGroupScheduling: bool
+        :param _DisableTaskFailureAsRestartTrigger: <p>是否关闭任务失败作为重启触发条件</p><p>默认值：false</p><ul><li>取值含义：true 表示关闭任务失败触发，false 表示开启（默认，任务失败即重启）。</li><li>本字段单独为 true 不会关闭重启，仍为任务失败即重启。</li><li>只有与 CheckNodeFailureAsRestartTrigger 同时为 true，才改为节点故障触发（判定规则见该字段）。</li></ul>
+        :type DisableTaskFailureAsRestartTrigger: bool
+        :param _CheckNodeFailureAsRestartTrigger: <p>是否开启节点故障作为重启触发条件</p><p>默认值：false</p><ul><li>取值含义：true 表示开启节点故障触发，false 表示关闭（默认）。</li><li>生效条件：需与 DisableTaskFailureAsRestartTrigger 同时为 true。</li><li>生效后行为：任务失败后先确认节点故障，确认后才重启，超时未确认则不重启。</li><li>未同时为 true 时（含本字段单独为 true）：任务失败即重启。</li></ul>
+        :type CheckNodeFailureAsRestartTrigger: bool
+        :param _ResourceReservationConfig: <p>重启保留资源配置</p>
+        :type ResourceReservationConfig: :class:`tencentcloud.tione.v20211111.models.ResourceReservationConfig`
         """
         self._PriorityClass = None
         self._BackOffLimit = None
+        self._CrossResourceGroupScheduling = None
+        self._DisableTaskFailureAsRestartTrigger = None
+        self._CheckNodeFailureAsRestartTrigger = None
+        self._ResourceReservationConfig = None
 
     @property
     def PriorityClass(self):
@@ -56411,10 +56474,60 @@ class SchedulePolicy(AbstractModel):
     def BackOffLimit(self, BackOffLimit):
         self._BackOffLimit = BackOffLimit
 
+    @property
+    def CrossResourceGroupScheduling(self):
+        r"""<p>是否支持跨资源组调度</p><p>默认值：false</p><p>开启后，任务调度策略中会带上跨资源组调度标记</p>
+        :rtype: bool
+        """
+        return self._CrossResourceGroupScheduling
+
+    @CrossResourceGroupScheduling.setter
+    def CrossResourceGroupScheduling(self, CrossResourceGroupScheduling):
+        self._CrossResourceGroupScheduling = CrossResourceGroupScheduling
+
+    @property
+    def DisableTaskFailureAsRestartTrigger(self):
+        r"""<p>是否关闭任务失败作为重启触发条件</p><p>默认值：false</p><ul><li>取值含义：true 表示关闭任务失败触发，false 表示开启（默认，任务失败即重启）。</li><li>本字段单独为 true 不会关闭重启，仍为任务失败即重启。</li><li>只有与 CheckNodeFailureAsRestartTrigger 同时为 true，才改为节点故障触发（判定规则见该字段）。</li></ul>
+        :rtype: bool
+        """
+        return self._DisableTaskFailureAsRestartTrigger
+
+    @DisableTaskFailureAsRestartTrigger.setter
+    def DisableTaskFailureAsRestartTrigger(self, DisableTaskFailureAsRestartTrigger):
+        self._DisableTaskFailureAsRestartTrigger = DisableTaskFailureAsRestartTrigger
+
+    @property
+    def CheckNodeFailureAsRestartTrigger(self):
+        r"""<p>是否开启节点故障作为重启触发条件</p><p>默认值：false</p><ul><li>取值含义：true 表示开启节点故障触发，false 表示关闭（默认）。</li><li>生效条件：需与 DisableTaskFailureAsRestartTrigger 同时为 true。</li><li>生效后行为：任务失败后先确认节点故障，确认后才重启，超时未确认则不重启。</li><li>未同时为 true 时（含本字段单独为 true）：任务失败即重启。</li></ul>
+        :rtype: bool
+        """
+        return self._CheckNodeFailureAsRestartTrigger
+
+    @CheckNodeFailureAsRestartTrigger.setter
+    def CheckNodeFailureAsRestartTrigger(self, CheckNodeFailureAsRestartTrigger):
+        self._CheckNodeFailureAsRestartTrigger = CheckNodeFailureAsRestartTrigger
+
+    @property
+    def ResourceReservationConfig(self):
+        r"""<p>重启保留资源配置</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ResourceReservationConfig`
+        """
+        return self._ResourceReservationConfig
+
+    @ResourceReservationConfig.setter
+    def ResourceReservationConfig(self, ResourceReservationConfig):
+        self._ResourceReservationConfig = ResourceReservationConfig
+
 
     def _deserialize(self, params):
         self._PriorityClass = params.get("PriorityClass")
         self._BackOffLimit = params.get("BackOffLimit")
+        self._CrossResourceGroupScheduling = params.get("CrossResourceGroupScheduling")
+        self._DisableTaskFailureAsRestartTrigger = params.get("DisableTaskFailureAsRestartTrigger")
+        self._CheckNodeFailureAsRestartTrigger = params.get("CheckNodeFailureAsRestartTrigger")
+        if params.get("ResourceReservationConfig") is not None:
+            self._ResourceReservationConfig = ResourceReservationConfig()
+            self._ResourceReservationConfig._deserialize(params.get("ResourceReservationConfig"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

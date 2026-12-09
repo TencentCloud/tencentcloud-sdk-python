@@ -52352,6 +52352,10 @@ class VodCloudStorageEvent(AbstractModel):
         :type VideoList: list of VideoList
         :param _IsStaticEvent: <p>是否为图片事件</p><p>枚举值：</p><ul><li>true： 图片事件</li><li>false： 视频事件</li></ul>
         :type IsStaticEvent: bool
+        :param _Data: <p>事件自定义参数</p>
+        :type Data: str
+        :param _UploadStatus: <p>事件录像上传状态，Finished: 全部上传成功 Partial: 部分上传成功 Failed: 上传失败</p>
+        :type UploadStatus: str
         """
         self._EventId = None
         self._ThumbnailUrl = None
@@ -52359,6 +52363,8 @@ class VodCloudStorageEvent(AbstractModel):
         self._EventEndTime = None
         self._VideoList = None
         self._IsStaticEvent = None
+        self._Data = None
+        self._UploadStatus = None
 
     @property
     def EventId(self):
@@ -52426,6 +52432,28 @@ class VodCloudStorageEvent(AbstractModel):
     def IsStaticEvent(self, IsStaticEvent):
         self._IsStaticEvent = IsStaticEvent
 
+    @property
+    def Data(self):
+        r"""<p>事件自定义参数</p>
+        :rtype: str
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def UploadStatus(self):
+        r"""<p>事件录像上传状态，Finished: 全部上传成功 Partial: 部分上传成功 Failed: 上传失败</p>
+        :rtype: str
+        """
+        return self._UploadStatus
+
+    @UploadStatus.setter
+    def UploadStatus(self, UploadStatus):
+        self._UploadStatus = UploadStatus
+
 
     def _deserialize(self, params):
         self._EventId = params.get("EventId")
@@ -52439,6 +52467,8 @@ class VodCloudStorageEvent(AbstractModel):
                 obj._deserialize(item)
                 self._VideoList.append(obj)
         self._IsStaticEvent = params.get("IsStaticEvent")
+        self._Data = params.get("Data")
+        self._UploadStatus = params.get("UploadStatus")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

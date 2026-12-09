@@ -3182,6 +3182,87 @@ class ImageInfo(AbstractModel):
         
 
 
+class InquirePriceDeleteServiceRequest(AbstractModel):
+    r"""InquirePriceDeleteService请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ServiceId: <p>服务ID</p>
+        :type ServiceId: str
+        """
+        self._ServiceId = None
+
+    @property
+    def ServiceId(self):
+        r"""<p>服务ID</p>
+        :rtype: str
+        """
+        return self._ServiceId
+
+    @ServiceId.setter
+    def ServiceId(self, ServiceId):
+        self._ServiceId = ServiceId
+
+
+    def _deserialize(self, params):
+        self._ServiceId = params.get("ServiceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class InquirePriceDeleteServiceResponse(AbstractModel):
+    r"""InquirePriceDeleteService返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ServiceRefund: <p>退款信息</p>
+        :type ServiceRefund: :class:`tencentcloud.hai.v20230812.models.ServiceRefundDetail`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ServiceRefund = None
+        self._RequestId = None
+
+    @property
+    def ServiceRefund(self):
+        r"""<p>退款信息</p>
+        :rtype: :class:`tencentcloud.hai.v20230812.models.ServiceRefundDetail`
+        """
+        return self._ServiceRefund
+
+    @ServiceRefund.setter
+    def ServiceRefund(self, ServiceRefund):
+        self._ServiceRefund = ServiceRefund
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("ServiceRefund") is not None:
+            self._ServiceRefund = ServiceRefundDetail()
+            self._ServiceRefund._deserialize(params.get("ServiceRefund"))
+        self._RequestId = params.get("RequestId")
+
+
 class InquirePriceRunInstancesRequest(AbstractModel):
     r"""InquirePriceRunInstances请求参数结构体
 
@@ -6208,6 +6289,72 @@ class ServicePriceDetail(AbstractModel):
         if params.get("ServicePrice") is not None:
             self._ServicePrice = ItemPrice()
             self._ServicePrice._deserialize(params.get("ServicePrice"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ServiceRefundDetail(AbstractModel):
+    r"""销毁服务退款信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ServiceId: <p>服务ID</p>
+        :type ServiceId: str
+        :param _Refunds: <p>退款金额（元）</p>
+        :type Refunds: float
+        :param _PriceDetail: <p>价格计算详情（计费公式）</p>
+        :type PriceDetail: str
+        """
+        self._ServiceId = None
+        self._Refunds = None
+        self._PriceDetail = None
+
+    @property
+    def ServiceId(self):
+        r"""<p>服务ID</p>
+        :rtype: str
+        """
+        return self._ServiceId
+
+    @ServiceId.setter
+    def ServiceId(self, ServiceId):
+        self._ServiceId = ServiceId
+
+    @property
+    def Refunds(self):
+        r"""<p>退款金额（元）</p>
+        :rtype: float
+        """
+        return self._Refunds
+
+    @Refunds.setter
+    def Refunds(self, Refunds):
+        self._Refunds = Refunds
+
+    @property
+    def PriceDetail(self):
+        r"""<p>价格计算详情（计费公式）</p>
+        :rtype: str
+        """
+        return self._PriceDetail
+
+    @PriceDetail.setter
+    def PriceDetail(self, PriceDetail):
+        self._PriceDetail = PriceDetail
+
+
+    def _deserialize(self, params):
+        self._ServiceId = params.get("ServiceId")
+        self._Refunds = params.get("Refunds")
+        self._PriceDetail = params.get("PriceDetail")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

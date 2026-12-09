@@ -794,7 +794,7 @@ class AddAntiFakeUrlRequest(AbstractModel):
         :type Domain: str
         :param _Name: 名称
         :type Name: str
-        :param _Uri: uri
+        :param _Uri: 需要防护的 URL 路径
         :type Uri: str
         """
         self._Domain = None
@@ -825,7 +825,7 @@ class AddAntiFakeUrlRequest(AbstractModel):
 
     @property
     def Uri(self):
-        r"""uri
+        r"""需要防护的 URL 路径
         :rtype: str
         """
         return self._Uri
@@ -1062,7 +1062,7 @@ class AddAreaBanAreasRequest(AbstractModel):
         :type Domain: str
         :param _Areas: 需要新增的封禁地域
         :type Areas: list of str
-        :param _Edition: waf版本信息，spart-waf或者clb-waf，其他无效，请一定填写
+        :param _Edition: waf版本信息，sparta-waf或者clb-waf，其他无效，请一定填写
         :type Edition: str
         :param _JobType: 规则执行的方式，TimedJob为定时执行，CronJob为周期执行
         :type JobType: str
@@ -1099,7 +1099,7 @@ class AddAreaBanAreasRequest(AbstractModel):
 
     @property
     def Edition(self):
-        r"""waf版本信息，spart-waf或者clb-waf，其他无效，请一定填写
+        r"""waf版本信息，sparta-waf或者clb-waf，其他无效，请一定填写
         :rtype: str
         """
         return self._Edition
@@ -8730,7 +8730,7 @@ class BatchIpAccessControlItem(AbstractModel):
         :type ValidTs: int
         :param _Hosts: 域名列表
         :type Hosts: list of str
-        :param _RuleId: 55101145
+        :param _RuleId: 黑白名单规则 ID
         :type RuleId: int
         :param _IpList: IP列表
         :type IpList: list of str
@@ -8862,7 +8862,7 @@ class BatchIpAccessControlItem(AbstractModel):
 
     @property
     def RuleId(self):
-        r"""55101145
+        r"""黑白名单规则 ID
         :rtype: int
         """
         return self._RuleId
@@ -20435,15 +20435,15 @@ class DescribeAccessHistogramRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TopicId: 老版本查询的日志主题ID，新版本传空字符串即可
+        :param _TopicId: <p>老版本查询的日志主题ID，新版本传空字符串即可</p><p>可通过查询日志主题列表接口 DescribeTopics 获取或在控制台查看</p>
         :type TopicId: str
-        :param _From: 要查询的日志的起始时间，Unix时间戳，单位ms
+        :param _From: <p>要查询的日志的起始时间，Unix时间戳，单位ms</p>
         :type From: int
-        :param _To: 要查询的日志的结束时间，Unix时间戳，单位ms
+        :param _To: <p>要查询的日志的结束时间，Unix时间戳，单位ms</p>
         :type To: int
-        :param _Query: 查询语句，语句长度最大为4096
+        :param _Query: <p>查询语句，语句长度最大为4096</p>
         :type Query: str
-        :param _Interval: 柱状图间隔时间差，单位ms
+        :param _Interval: <p>柱状图间隔时间差，单位ms</p>
         :type Interval: int
         """
         self._TopicId = None
@@ -20454,7 +20454,7 @@ class DescribeAccessHistogramRequest(AbstractModel):
 
     @property
     def TopicId(self):
-        r"""老版本查询的日志主题ID，新版本传空字符串即可
+        r"""<p>老版本查询的日志主题ID，新版本传空字符串即可</p><p>可通过查询日志主题列表接口 DescribeTopics 获取或在控制台查看</p>
         :rtype: str
         """
         return self._TopicId
@@ -20465,7 +20465,7 @@ class DescribeAccessHistogramRequest(AbstractModel):
 
     @property
     def From(self):
-        r"""要查询的日志的起始时间，Unix时间戳，单位ms
+        r"""<p>要查询的日志的起始时间，Unix时间戳，单位ms</p>
         :rtype: int
         """
         return self._From
@@ -20476,7 +20476,7 @@ class DescribeAccessHistogramRequest(AbstractModel):
 
     @property
     def To(self):
-        r"""要查询的日志的结束时间，Unix时间戳，单位ms
+        r"""<p>要查询的日志的结束时间，Unix时间戳，单位ms</p>
         :rtype: int
         """
         return self._To
@@ -20487,7 +20487,7 @@ class DescribeAccessHistogramRequest(AbstractModel):
 
     @property
     def Query(self):
-        r"""查询语句，语句长度最大为4096
+        r"""<p>查询语句，语句长度最大为4096</p>
         :rtype: str
         """
         return self._Query
@@ -20498,7 +20498,7 @@ class DescribeAccessHistogramRequest(AbstractModel):
 
     @property
     def Interval(self):
-        r"""柱状图间隔时间差，单位ms
+        r"""<p>柱状图间隔时间差，单位ms</p>
         :rtype: int
         """
         return self._Interval
@@ -20531,11 +20531,11 @@ class DescribeAccessHistogramResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Interval: 柱状图间隔时间差，单位ms
+        :param _Interval: <p>柱状图间隔时间差，单位ms</p>
         :type Interval: int
-        :param _TotalCount: 满足条件的日志条数
+        :param _TotalCount: <p>满足条件的日志条数</p>
         :type TotalCount: int
-        :param _HistogramInfos: 注意：此字段可能返回 null，表示取不到有效值
+        :param _HistogramInfos: <p>注意：此字段可能返回 null，表示取不到有效值</p>
         :type HistogramInfos: list of AccessHistogramItem
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -20547,7 +20547,7 @@ class DescribeAccessHistogramResponse(AbstractModel):
 
     @property
     def Interval(self):
-        r"""柱状图间隔时间差，单位ms
+        r"""<p>柱状图间隔时间差，单位ms</p>
         :rtype: int
         """
         return self._Interval
@@ -20558,7 +20558,7 @@ class DescribeAccessHistogramResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""满足条件的日志条数
+        r"""<p>满足条件的日志条数</p>
         :rtype: int
         """
         return self._TotalCount
@@ -20569,7 +20569,7 @@ class DescribeAccessHistogramResponse(AbstractModel):
 
     @property
     def HistogramInfos(self):
-        r"""注意：此字段可能返回 null，表示取不到有效值
+        r"""<p>注意：此字段可能返回 null，表示取不到有效值</p>
         :rtype: list of AccessHistogramItem
         """
         return self._HistogramInfos
@@ -28177,21 +28177,21 @@ class DescribeHistogramRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FromTime: 起始时间
+        :param _FromTime: <p>起始时间</p>
         :type FromTime: str
-        :param _ToTime: 结束时间
+        :param _ToTime: <p>结束时间</p>
         :type ToTime: str
-        :param _QueryField: 聚类字段，ip为ip聚合，art为响应耗时聚合，url为url聚合，local为ip转化的城市聚合,qps为每秒请求数峰值的聚合，up为上行带宽峰值聚合，down为下行带峰值聚合
+        :param _QueryField: <p>聚类字段，ip为ip聚合，art为响应耗时聚合，url为url聚合，local为ip转化的城市聚合,qps为每秒请求数峰值的聚合，up为上行带宽峰值聚合，down为下行带峰值聚合</p>
         :type QueryField: str
-        :param _Source: 条件，access为访问日志，attack为攻击日志
+        :param _Source: <p>条件，access为访问日志，attack为攻击日志</p>
         :type Source: str
-        :param _Host: 兼容Host，逐步淘汰Host字段
+        :param _Host: <p>兼容Host，逐步淘汰Host字段</p>
         :type Host: str
-        :param _Edition: 只有两个值有效，sparta-waf，clb-waf，不传则不过滤
+        :param _Edition: <p>只有两个值有效，sparta-waf，clb-waf，不传则不过滤</p>
         :type Edition: str
-        :param _InstanceID: WAF实例ID，不传则不过滤
+        :param _InstanceID: <p>WAF实例ID，不传则不过滤</p>
         :type InstanceID: str
-        :param _Domain: 域名过滤，不传则不过滤，用于替代Host字段，逐步淘汰Host
+        :param _Domain: <p>域名过滤，不传则不过滤，用于替代Host字段，逐步淘汰Host</p>
         :type Domain: str
         """
         self._FromTime = None
@@ -28205,7 +28205,7 @@ class DescribeHistogramRequest(AbstractModel):
 
     @property
     def FromTime(self):
-        r"""起始时间
+        r"""<p>起始时间</p>
         :rtype: str
         """
         return self._FromTime
@@ -28216,7 +28216,7 @@ class DescribeHistogramRequest(AbstractModel):
 
     @property
     def ToTime(self):
-        r"""结束时间
+        r"""<p>结束时间</p>
         :rtype: str
         """
         return self._ToTime
@@ -28227,7 +28227,7 @@ class DescribeHistogramRequest(AbstractModel):
 
     @property
     def QueryField(self):
-        r"""聚类字段，ip为ip聚合，art为响应耗时聚合，url为url聚合，local为ip转化的城市聚合,qps为每秒请求数峰值的聚合，up为上行带宽峰值聚合，down为下行带峰值聚合
+        r"""<p>聚类字段，ip为ip聚合，art为响应耗时聚合，url为url聚合，local为ip转化的城市聚合,qps为每秒请求数峰值的聚合，up为上行带宽峰值聚合，down为下行带峰值聚合</p>
         :rtype: str
         """
         return self._QueryField
@@ -28238,7 +28238,7 @@ class DescribeHistogramRequest(AbstractModel):
 
     @property
     def Source(self):
-        r"""条件，access为访问日志，attack为攻击日志
+        r"""<p>条件，access为访问日志，attack为攻击日志</p>
         :rtype: str
         """
         return self._Source
@@ -28249,7 +28249,7 @@ class DescribeHistogramRequest(AbstractModel):
 
     @property
     def Host(self):
-        r"""兼容Host，逐步淘汰Host字段
+        r"""<p>兼容Host，逐步淘汰Host字段</p>
         :rtype: str
         """
         return self._Host
@@ -28260,7 +28260,7 @@ class DescribeHistogramRequest(AbstractModel):
 
     @property
     def Edition(self):
-        r"""只有两个值有效，sparta-waf，clb-waf，不传则不过滤
+        r"""<p>只有两个值有效，sparta-waf，clb-waf，不传则不过滤</p>
         :rtype: str
         """
         return self._Edition
@@ -28271,7 +28271,7 @@ class DescribeHistogramRequest(AbstractModel):
 
     @property
     def InstanceID(self):
-        r"""WAF实例ID，不传则不过滤
+        r"""<p>WAF实例ID，不传则不过滤</p>
         :rtype: str
         """
         return self._InstanceID
@@ -28282,7 +28282,7 @@ class DescribeHistogramRequest(AbstractModel):
 
     @property
     def Domain(self):
-        r"""域名过滤，不传则不过滤，用于替代Host字段，逐步淘汰Host
+        r"""<p>域名过滤，不传则不过滤，用于替代Host字段，逐步淘汰Host</p>
         :rtype: str
         """
         return self._Domain
@@ -28318,7 +28318,7 @@ class DescribeHistogramResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Histogram: 统计数据
+        :param _Histogram: <p>统计数据</p>
         :type Histogram: list of str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -28328,7 +28328,7 @@ class DescribeHistogramResponse(AbstractModel):
 
     @property
     def Histogram(self):
-        r"""统计数据
+        r"""<p>统计数据</p>
         :rtype: list of str
         """
         return self._Histogram
@@ -63392,21 +63392,21 @@ class SearchAccessLogRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TopicId: 客户要查询的日志主题ID，每个客户都有对应的一个主题，新版本此字段填空字符串
+        :param _TopicId: <p>客户要查询的日志主题ID，每个客户都有对应的一个主题，新版本此字段填空字符串</p><p>可通过查询日志主题列表接口 DescribeTopics 获取或在控制台查看</p>
         :type TopicId: str
-        :param _From: 要查询的日志的起始时间，Unix时间戳，单位ms
+        :param _From: <p>要查询的日志的起始时间，Unix时间戳，单位ms</p>
         :type From: int
-        :param _To: 要查询的日志的结束时间，Unix时间戳，单位ms
+        :param _To: <p>要查询的日志的结束时间，Unix时间戳，单位ms</p>
         :type To: int
-        :param _Query: 查询语句，语句长度最大为4096
+        :param _Query: <p>查询语句，语句长度最大为4096</p>
         :type Query: str
-        :param _Limit: 单次查询返回的日志条数，最大值为100
+        :param _Limit: <p>单次查询返回的日志条数，最大值为100</p>
         :type Limit: int
-        :param _Context: 新版本此字段失效，填空字符串，翻页使用Page
+        :param _Context: <p>新版本此字段失效，填空字符串，翻页使用Page</p>
         :type Context: str
-        :param _Sort: 日志接口是否按时间排序返回；可选值：asc(升序)、desc(降序)，默认为 desc
+        :param _Sort: <p>日志接口是否按时间排序返回；可选值：asc(升序)、desc(降序)，默认为 desc</p>
         :type Sort: str
-        :param _Page: 第几页，从0开始。新版本接口字段
+        :param _Page: <p>第几页，从0开始。新版本接口字段</p>
         :type Page: int
         """
         self._TopicId = None
@@ -63420,7 +63420,7 @@ class SearchAccessLogRequest(AbstractModel):
 
     @property
     def TopicId(self):
-        r"""客户要查询的日志主题ID，每个客户都有对应的一个主题，新版本此字段填空字符串
+        r"""<p>客户要查询的日志主题ID，每个客户都有对应的一个主题，新版本此字段填空字符串</p><p>可通过查询日志主题列表接口 DescribeTopics 获取或在控制台查看</p>
         :rtype: str
         """
         return self._TopicId
@@ -63431,7 +63431,7 @@ class SearchAccessLogRequest(AbstractModel):
 
     @property
     def From(self):
-        r"""要查询的日志的起始时间，Unix时间戳，单位ms
+        r"""<p>要查询的日志的起始时间，Unix时间戳，单位ms</p>
         :rtype: int
         """
         return self._From
@@ -63442,7 +63442,7 @@ class SearchAccessLogRequest(AbstractModel):
 
     @property
     def To(self):
-        r"""要查询的日志的结束时间，Unix时间戳，单位ms
+        r"""<p>要查询的日志的结束时间，Unix时间戳，单位ms</p>
         :rtype: int
         """
         return self._To
@@ -63453,7 +63453,7 @@ class SearchAccessLogRequest(AbstractModel):
 
     @property
     def Query(self):
-        r"""查询语句，语句长度最大为4096
+        r"""<p>查询语句，语句长度最大为4096</p>
         :rtype: str
         """
         return self._Query
@@ -63464,7 +63464,7 @@ class SearchAccessLogRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""单次查询返回的日志条数，最大值为100
+        r"""<p>单次查询返回的日志条数，最大值为100</p>
         :rtype: int
         """
         return self._Limit
@@ -63475,7 +63475,7 @@ class SearchAccessLogRequest(AbstractModel):
 
     @property
     def Context(self):
-        r"""新版本此字段失效，填空字符串，翻页使用Page
+        r"""<p>新版本此字段失效，填空字符串，翻页使用Page</p>
         :rtype: str
         """
         return self._Context
@@ -63486,7 +63486,7 @@ class SearchAccessLogRequest(AbstractModel):
 
     @property
     def Sort(self):
-        r"""日志接口是否按时间排序返回；可选值：asc(升序)、desc(降序)，默认为 desc
+        r"""<p>日志接口是否按时间排序返回；可选值：asc(升序)、desc(降序)，默认为 desc</p>
         :rtype: str
         """
         return self._Sort
@@ -63497,7 +63497,7 @@ class SearchAccessLogRequest(AbstractModel):
 
     @property
     def Page(self):
-        r"""第几页，从0开始。新版本接口字段
+        r"""<p>第几页，从0开始。新版本接口字段</p>
         :rtype: int
         """
         return self._Page
@@ -63533,20 +63533,17 @@ class SearchAccessLogResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Context: 新接口此字段失效，默认返回空字符串
+        :param _Context: <p>新接口此字段失效，默认返回空字符串</p>
         :type Context: str
-        :param _ListOver: 日志查询结果是否全部返回，其中，“true”表示结果返回，“false”表示结果为返回
+        :param _ListOver: <p>日志查询结果是否全部返回，其中，“true”表示结果返回，“false”表示结果为返回</p>
         :type ListOver: bool
-        :param _Analysis: 返回的是否为分析结果，其中，“true”表示返回分析结果，“false”表示未返回分析结果
+        :param _Analysis: <p>返回的是否为分析结果，其中，“true”表示返回分析结果，“false”表示未返回分析结果</p>
         :type Analysis: bool
-        :param _ColNames: 如果Analysis为True，则返回分析结果的列名，否则为空
-注意：此字段可能返回 null，表示取不到有效值。
+        :param _ColNames: <p>如果Analysis为True，则返回分析结果的列名，否则为空<br>注意：此字段可能返回 null，表示取不到有效值。</p>
         :type ColNames: list of str
-        :param _Results: 日志查询结果；当Analysis为True时，可能返回为null
-注意：此字段可能返回 null，表示取不到有效值
+        :param _Results: <p>日志查询结果；当Analysis为True时，可能返回为null<br>注意：此字段可能返回 null，表示取不到有效值</p>
         :type Results: list of AccessLogInfo
-        :param _AnalysisResults: 日志分析结果；当Analysis为False时，可能返回为null
-注意：此字段可能返回 null，表示取不到有效值
+        :param _AnalysisResults: <p>日志分析结果；当Analysis为False时，可能返回为null<br>注意：此字段可能返回 null，表示取不到有效值</p>
         :type AnalysisResults: list of AccessLogItems
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -63561,7 +63558,7 @@ class SearchAccessLogResponse(AbstractModel):
 
     @property
     def Context(self):
-        r"""新接口此字段失效，默认返回空字符串
+        r"""<p>新接口此字段失效，默认返回空字符串</p>
         :rtype: str
         """
         return self._Context
@@ -63572,7 +63569,7 @@ class SearchAccessLogResponse(AbstractModel):
 
     @property
     def ListOver(self):
-        r"""日志查询结果是否全部返回，其中，“true”表示结果返回，“false”表示结果为返回
+        r"""<p>日志查询结果是否全部返回，其中，“true”表示结果返回，“false”表示结果为返回</p>
         :rtype: bool
         """
         return self._ListOver
@@ -63583,7 +63580,7 @@ class SearchAccessLogResponse(AbstractModel):
 
     @property
     def Analysis(self):
-        r"""返回的是否为分析结果，其中，“true”表示返回分析结果，“false”表示未返回分析结果
+        r"""<p>返回的是否为分析结果，其中，“true”表示返回分析结果，“false”表示未返回分析结果</p>
         :rtype: bool
         """
         return self._Analysis
@@ -63596,8 +63593,7 @@ class SearchAccessLogResponse(AbstractModel):
     def ColNames(self):
         warnings.warn("parameter `ColNames` is deprecated", DeprecationWarning) 
 
-        r"""如果Analysis为True，则返回分析结果的列名，否则为空
-注意：此字段可能返回 null，表示取不到有效值。
+        r"""<p>如果Analysis为True，则返回分析结果的列名，否则为空<br>注意：此字段可能返回 null，表示取不到有效值。</p>
         :rtype: list of str
         """
         return self._ColNames
@@ -63610,8 +63606,7 @@ class SearchAccessLogResponse(AbstractModel):
 
     @property
     def Results(self):
-        r"""日志查询结果；当Analysis为True时，可能返回为null
-注意：此字段可能返回 null，表示取不到有效值
+        r"""<p>日志查询结果；当Analysis为True时，可能返回为null<br>注意：此字段可能返回 null，表示取不到有效值</p>
         :rtype: list of AccessLogInfo
         """
         return self._Results
@@ -63624,8 +63619,7 @@ class SearchAccessLogResponse(AbstractModel):
     def AnalysisResults(self):
         warnings.warn("parameter `AnalysisResults` is deprecated", DeprecationWarning) 
 
-        r"""日志分析结果；当Analysis为False时，可能返回为null
-注意：此字段可能返回 null，表示取不到有效值
+        r"""<p>日志分析结果；当Analysis为False时，可能返回为null<br>注意：此字段可能返回 null，表示取不到有效值</p>
         :rtype: list of AccessLogItems
         """
         return self._AnalysisResults

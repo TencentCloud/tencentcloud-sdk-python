@@ -3527,7 +3527,7 @@ class MemberMap(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Name: 健
+        :param _Name: <p>键</p>
         :type Name: str
         :param _Value: 值
         :type Value: str
@@ -3540,7 +3540,7 @@ class MemberMap(AbstractModel):
 
     @property
     def Name(self):
-        r"""健
+        r"""<p>键</p>
         :rtype: str
         """
         return self._Name
