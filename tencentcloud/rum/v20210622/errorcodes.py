@@ -59,6 +59,9 @@ FAILEDOPERATION_QUERYTIMEOUT = 'FailedOperation.QueryTimeout'
 # 内部错误。
 INTERNALERROR = 'InternalError'
 
+# 服务端熔断打开 / 紧急降级开关 / 依赖服务暂不可用
+INTERNALERROR_SERVICEUNAVAILABLE = 'InternalError.ServiceUnavailable'
+
 # 无效的过滤器
 INVALIDFILTER = 'InvalidFilter'
 

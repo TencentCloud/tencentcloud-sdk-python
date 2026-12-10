@@ -701,6 +701,9 @@ class AgentVersionItem(AbstractModel):
         :param _ModifiedTime: 更新时间，RFC3339 UTC 格式（如 2026-08-10T15:30:00Z）
 注意：此字段可能返回 null，表示取不到有效值。
         :type ModifiedTime: str
+        :param _Description: <p>版本发布说明；未填写时不下发该字段</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Description: str
         """
         self._VersionId = None
         self._VersionName = None
@@ -711,6 +714,7 @@ class AgentVersionItem(AbstractModel):
         self._SessionCount = None
         self._CreatedTime = None
         self._ModifiedTime = None
+        self._Description = None
 
     @property
     def VersionId(self):
@@ -820,6 +824,18 @@ class AgentVersionItem(AbstractModel):
     def ModifiedTime(self, ModifiedTime):
         self._ModifiedTime = ModifiedTime
 
+    @property
+    def Description(self):
+        r"""<p>版本发布说明；未填写时不下发该字段</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
 
     def _deserialize(self, params):
         self._VersionId = params.get("VersionId")
@@ -831,6 +847,7 @@ class AgentVersionItem(AbstractModel):
         self._SessionCount = params.get("SessionCount")
         self._CreatedTime = params.get("CreatedTime")
         self._ModifiedTime = params.get("ModifiedTime")
+        self._Description = params.get("Description")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -1676,6 +1693,650 @@ class ConnectorRefInput(AbstractModel):
         if len(memeber_set) > 0:
             warnings.warn("%s fileds are useless." % ",".join(memeber_set))
         
+
+
+class CreateAgentMemoryEditRequest(AbstractModel):
+    r"""CreateAgentMemoryEdit请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AgentId: <p>Agent 业务 ID</p>
+        :type AgentId: str
+        :param _VersionId: <p>Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离</p>
+        :type VersionId: str
+        :param _Scope: <p>记忆作用域：AGENT（该版本的共享记忆，仅创建人与管理员）/ USER（调用者本人的个人记忆）</p>
+        :type Scope: str
+        :param _Instruction: <p>自然语言指令。去除首尾空白后不能为空，且不超过 2000 个 Unicode 字符（按码点计）</p>
+        :type Instruction: str
+        :param _ClientToken: <p>防重复点击令牌，最长 64 个字符。同一 Space 同一令牌只生成一条修改，之后返回首次的结果。可空</p>
+        :type ClientToken: str
+        """
+        self._AgentId = None
+        self._VersionId = None
+        self._Scope = None
+        self._Instruction = None
+        self._ClientToken = None
+
+    @property
+    def AgentId(self):
+        r"""<p>Agent 业务 ID</p>
+        :rtype: str
+        """
+        return self._AgentId
+
+    @AgentId.setter
+    def AgentId(self, AgentId):
+        self._AgentId = AgentId
+
+    @property
+    def VersionId(self):
+        r"""<p>Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离</p>
+        :rtype: str
+        """
+        return self._VersionId
+
+    @VersionId.setter
+    def VersionId(self, VersionId):
+        self._VersionId = VersionId
+
+    @property
+    def Scope(self):
+        r"""<p>记忆作用域：AGENT（该版本的共享记忆，仅创建人与管理员）/ USER（调用者本人的个人记忆）</p>
+        :rtype: str
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def Instruction(self):
+        r"""<p>自然语言指令。去除首尾空白后不能为空，且不超过 2000 个 Unicode 字符（按码点计）</p>
+        :rtype: str
+        """
+        return self._Instruction
+
+    @Instruction.setter
+    def Instruction(self, Instruction):
+        self._Instruction = Instruction
+
+    @property
+    def ClientToken(self):
+        r"""<p>防重复点击令牌，最长 64 个字符。同一 Space 同一令牌只生成一条修改，之后返回首次的结果。可空</p>
+        :rtype: str
+        """
+        return self._ClientToken
+
+    @ClientToken.setter
+    def ClientToken(self, ClientToken):
+        self._ClientToken = ClientToken
+
+
+    def _deserialize(self, params):
+        self._AgentId = params.get("AgentId")
+        self._VersionId = params.get("VersionId")
+        self._Scope = params.get("Scope")
+        self._Instruction = params.get("Instruction")
+        self._ClientToken = params.get("ClientToken")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateAgentMemoryEditResponse(AbstractModel):
+    r"""CreateAgentMemoryEdit返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Scope: <p>回显</p>
+        :type Scope: str
+        :param _Status: <p>受理状态：通常 QUEUED；Scope=USER 且本人尚无记忆时为 NO_CHANGE；提交平台失败为 FAILED</p>
+        :type Status: str
+        :param _FailureReason: <p>Status=FAILED 时的失败原因</p>
+        :type FailureReason: str
+        :param _CreatedTime: <p>创建时间（RFC3339，UTC）</p>
+        :type CreatedTime: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Scope = None
+        self._Status = None
+        self._FailureReason = None
+        self._CreatedTime = None
+        self._RequestId = None
+
+    @property
+    def Scope(self):
+        r"""<p>回显</p>
+        :rtype: str
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def Status(self):
+        r"""<p>受理状态：通常 QUEUED；Scope=USER 且本人尚无记忆时为 NO_CHANGE；提交平台失败为 FAILED</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def FailureReason(self):
+        r"""<p>Status=FAILED 时的失败原因</p>
+        :rtype: str
+        """
+        return self._FailureReason
+
+    @FailureReason.setter
+    def FailureReason(self, FailureReason):
+        self._FailureReason = FailureReason
+
+    @property
+    def CreatedTime(self):
+        r"""<p>创建时间（RFC3339，UTC）</p>
+        :rtype: str
+        """
+        return self._CreatedTime
+
+    @CreatedTime.setter
+    def CreatedTime(self, CreatedTime):
+        self._CreatedTime = CreatedTime
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Scope = params.get("Scope")
+        self._Status = params.get("Status")
+        self._FailureReason = params.get("FailureReason")
+        self._CreatedTime = params.get("CreatedTime")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateAgentMemoryEvolutionReviewRequest(AbstractModel):
+    r"""CreateAgentMemoryEvolutionReview请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AgentId: Agent 业务 ID
+        :type AgentId: str
+        :param _VersionId: Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离
+        :type VersionId: str
+        :param _EvolutionId: 进化记录 ID（DescribeAgentMemoryEvolutionList / DescribeMemoryEvolutionReviewList 返回）
+        :type EvolutionId: str
+        :param _Decision: 审批决定：APPROVE（发布所有未驳回的变更）/ REJECT（整轮驳回）
+        :type Decision: str
+        :param _Reason: 审批理由，最长 512 个字符，可空
+        :type Reason: str
+        :param _ClientToken: 防重复点击令牌，最长 64 个字符。同一轮同一令牌只产生一次审批，之后返回首次的结果（可能已是终态）。可空
+        :type ClientToken: str
+        """
+        self._AgentId = None
+        self._VersionId = None
+        self._EvolutionId = None
+        self._Decision = None
+        self._Reason = None
+        self._ClientToken = None
+
+    @property
+    def AgentId(self):
+        r"""Agent 业务 ID
+        :rtype: str
+        """
+        return self._AgentId
+
+    @AgentId.setter
+    def AgentId(self, AgentId):
+        self._AgentId = AgentId
+
+    @property
+    def VersionId(self):
+        r"""Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离
+        :rtype: str
+        """
+        return self._VersionId
+
+    @VersionId.setter
+    def VersionId(self, VersionId):
+        self._VersionId = VersionId
+
+    @property
+    def EvolutionId(self):
+        r"""进化记录 ID（DescribeAgentMemoryEvolutionList / DescribeMemoryEvolutionReviewList 返回）
+        :rtype: str
+        """
+        return self._EvolutionId
+
+    @EvolutionId.setter
+    def EvolutionId(self, EvolutionId):
+        self._EvolutionId = EvolutionId
+
+    @property
+    def Decision(self):
+        r"""审批决定：APPROVE（发布所有未驳回的变更）/ REJECT（整轮驳回）
+        :rtype: str
+        """
+        return self._Decision
+
+    @Decision.setter
+    def Decision(self, Decision):
+        self._Decision = Decision
+
+    @property
+    def Reason(self):
+        r"""审批理由，最长 512 个字符，可空
+        :rtype: str
+        """
+        return self._Reason
+
+    @Reason.setter
+    def Reason(self, Reason):
+        self._Reason = Reason
+
+    @property
+    def ClientToken(self):
+        r"""防重复点击令牌，最长 64 个字符。同一轮同一令牌只产生一次审批，之后返回首次的结果（可能已是终态）。可空
+        :rtype: str
+        """
+        return self._ClientToken
+
+    @ClientToken.setter
+    def ClientToken(self, ClientToken):
+        self._ClientToken = ClientToken
+
+
+    def _deserialize(self, params):
+        self._AgentId = params.get("AgentId")
+        self._VersionId = params.get("VersionId")
+        self._EvolutionId = params.get("EvolutionId")
+        self._Decision = params.get("Decision")
+        self._Reason = params.get("Reason")
+        self._ClientToken = params.get("ClientToken")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateAgentMemoryEvolutionReviewResponse(AbstractModel):
+    r"""CreateAgentMemoryEvolutionReview返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EvolutionId: 进化记录 ID
+        :type EvolutionId: str
+        :param _ReviewId: 审批 ID
+        :type ReviewId: str
+        :param _Status: 审批状态：受理时恒为 SUBMITTING（整轮驳回也一样，后台首次跟踪后变为 REJECTED）；命中 ClientToken 时是首次审批当前的状态，可能已是终态
+        :type Status: str
+        :param _AcceptedChangeCount: 发布的变更数，取自 kinfra 审批响应；响应没拿到时用最近一次拉全后的计数
+        :type AcceptedChangeCount: int
+        :param _RejectedChangeCount: 未发布（被单条驳回）的变更数
+        :type RejectedChangeCount: int
+        :param _Reviewer: 审批人
+        :type Reviewer: :class:`tencentcloud.workbuddyenterprise.v20260709.models.MemberRef`
+        :param _CreatedTime: 审批时间（RFC3339，UTC）
+        :type CreatedTime: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._EvolutionId = None
+        self._ReviewId = None
+        self._Status = None
+        self._AcceptedChangeCount = None
+        self._RejectedChangeCount = None
+        self._Reviewer = None
+        self._CreatedTime = None
+        self._RequestId = None
+
+    @property
+    def EvolutionId(self):
+        r"""进化记录 ID
+        :rtype: str
+        """
+        return self._EvolutionId
+
+    @EvolutionId.setter
+    def EvolutionId(self, EvolutionId):
+        self._EvolutionId = EvolutionId
+
+    @property
+    def ReviewId(self):
+        r"""审批 ID
+        :rtype: str
+        """
+        return self._ReviewId
+
+    @ReviewId.setter
+    def ReviewId(self, ReviewId):
+        self._ReviewId = ReviewId
+
+    @property
+    def Status(self):
+        r"""审批状态：受理时恒为 SUBMITTING（整轮驳回也一样，后台首次跟踪后变为 REJECTED）；命中 ClientToken 时是首次审批当前的状态，可能已是终态
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def AcceptedChangeCount(self):
+        r"""发布的变更数，取自 kinfra 审批响应；响应没拿到时用最近一次拉全后的计数
+        :rtype: int
+        """
+        return self._AcceptedChangeCount
+
+    @AcceptedChangeCount.setter
+    def AcceptedChangeCount(self, AcceptedChangeCount):
+        self._AcceptedChangeCount = AcceptedChangeCount
+
+    @property
+    def RejectedChangeCount(self):
+        r"""未发布（被单条驳回）的变更数
+        :rtype: int
+        """
+        return self._RejectedChangeCount
+
+    @RejectedChangeCount.setter
+    def RejectedChangeCount(self, RejectedChangeCount):
+        self._RejectedChangeCount = RejectedChangeCount
+
+    @property
+    def Reviewer(self):
+        r"""审批人
+        :rtype: :class:`tencentcloud.workbuddyenterprise.v20260709.models.MemberRef`
+        """
+        return self._Reviewer
+
+    @Reviewer.setter
+    def Reviewer(self, Reviewer):
+        self._Reviewer = Reviewer
+
+    @property
+    def CreatedTime(self):
+        r"""审批时间（RFC3339，UTC）
+        :rtype: str
+        """
+        return self._CreatedTime
+
+    @CreatedTime.setter
+    def CreatedTime(self, CreatedTime):
+        self._CreatedTime = CreatedTime
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._EvolutionId = params.get("EvolutionId")
+        self._ReviewId = params.get("ReviewId")
+        self._Status = params.get("Status")
+        self._AcceptedChangeCount = params.get("AcceptedChangeCount")
+        self._RejectedChangeCount = params.get("RejectedChangeCount")
+        if params.get("Reviewer") is not None:
+            self._Reviewer = MemberRef()
+            self._Reviewer._deserialize(params.get("Reviewer"))
+        self._CreatedTime = params.get("CreatedTime")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateAgentMemoryImportRequest(AbstractModel):
+    r"""CreateAgentMemoryImport请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AgentId: <p>Agent 业务 ID</p>
+        :type AgentId: str
+        :param _VersionId: <p>Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离</p>
+        :type VersionId: str
+        :param _Scope: <p>记忆作用域：AGENT / USER</p>
+        :type Scope: str
+        :param _Content: <p>纯文本或 Markdown，最多 100000 个 Unicode 字符（按码点计），切分后最多 50 段。文件导入由前端读取 txt / md 内容后放入此字段</p>
+        :type Content: str
+        :param _ClientToken: <p>防重复点击令牌，最长 64 个字符。相同令牌返回首次导入的结果。可空</p>
+        :type ClientToken: str
+        """
+        self._AgentId = None
+        self._VersionId = None
+        self._Scope = None
+        self._Content = None
+        self._ClientToken = None
+
+    @property
+    def AgentId(self):
+        r"""<p>Agent 业务 ID</p>
+        :rtype: str
+        """
+        return self._AgentId
+
+    @AgentId.setter
+    def AgentId(self, AgentId):
+        self._AgentId = AgentId
+
+    @property
+    def VersionId(self):
+        r"""<p>Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离</p>
+        :rtype: str
+        """
+        return self._VersionId
+
+    @VersionId.setter
+    def VersionId(self, VersionId):
+        self._VersionId = VersionId
+
+    @property
+    def Scope(self):
+        r"""<p>记忆作用域：AGENT / USER</p>
+        :rtype: str
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def Content(self):
+        r"""<p>纯文本或 Markdown，最多 100000 个 Unicode 字符（按码点计），切分后最多 50 段。文件导入由前端读取 txt / md 内容后放入此字段</p>
+        :rtype: str
+        """
+        return self._Content
+
+    @Content.setter
+    def Content(self, Content):
+        self._Content = Content
+
+    @property
+    def ClientToken(self):
+        r"""<p>防重复点击令牌，最长 64 个字符。相同令牌返回首次导入的结果。可空</p>
+        :rtype: str
+        """
+        return self._ClientToken
+
+    @ClientToken.setter
+    def ClientToken(self, ClientToken):
+        self._ClientToken = ClientToken
+
+
+    def _deserialize(self, params):
+        self._AgentId = params.get("AgentId")
+        self._VersionId = params.get("VersionId")
+        self._Scope = params.get("Scope")
+        self._Content = params.get("Content")
+        self._ClientToken = params.get("ClientToken")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateAgentMemoryImportResponse(AbstractModel):
+    r"""CreateAgentMemoryImport返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ImportId: <p>导入 ID</p>
+        :type ImportId: str
+        :param _Scope: <p>回显</p>
+        :type Scope: str
+        :param _Status: <p>受理状态：全部段已提交为 RUNNING；只提交了一部分为 PARTIAL_FAILED；一段都没提交上为 FAILED</p>
+        :type Status: str
+        :param _SegmentCount: <p>切分后的总段数</p>
+        :type SegmentCount: int
+        :param _SubmittedCount: <p>已提交给平台的段数</p>
+        :type SubmittedCount: int
+        :param _CreatedTime: <p>创建时间（RFC3339，UTC）</p>
+        :type CreatedTime: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ImportId = None
+        self._Scope = None
+        self._Status = None
+        self._SegmentCount = None
+        self._SubmittedCount = None
+        self._CreatedTime = None
+        self._RequestId = None
+
+    @property
+    def ImportId(self):
+        r"""<p>导入 ID</p>
+        :rtype: str
+        """
+        return self._ImportId
+
+    @ImportId.setter
+    def ImportId(self, ImportId):
+        self._ImportId = ImportId
+
+    @property
+    def Scope(self):
+        r"""<p>回显</p>
+        :rtype: str
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def Status(self):
+        r"""<p>受理状态：全部段已提交为 RUNNING；只提交了一部分为 PARTIAL_FAILED；一段都没提交上为 FAILED</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def SegmentCount(self):
+        r"""<p>切分后的总段数</p>
+        :rtype: int
+        """
+        return self._SegmentCount
+
+    @SegmentCount.setter
+    def SegmentCount(self, SegmentCount):
+        self._SegmentCount = SegmentCount
+
+    @property
+    def SubmittedCount(self):
+        r"""<p>已提交给平台的段数</p>
+        :rtype: int
+        """
+        return self._SubmittedCount
+
+    @SubmittedCount.setter
+    def SubmittedCount(self, SubmittedCount):
+        self._SubmittedCount = SubmittedCount
+
+    @property
+    def CreatedTime(self):
+        r"""<p>创建时间（RFC3339，UTC）</p>
+        :rtype: str
+        """
+        return self._CreatedTime
+
+    @CreatedTime.setter
+    def CreatedTime(self, CreatedTime):
+        self._CreatedTime = CreatedTime
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._ImportId = params.get("ImportId")
+        self._Scope = params.get("Scope")
+        self._Status = params.get("Status")
+        self._SegmentCount = params.get("SegmentCount")
+        self._SubmittedCount = params.get("SubmittedCount")
+        self._CreatedTime = params.get("CreatedTime")
+        self._RequestId = params.get("RequestId")
 
 
 class CreateAgentRequest(AbstractModel):
@@ -3424,6 +4085,652 @@ class DescribeAgentListResponse(AbstractModel):
                 obj = AgentItem()
                 obj._deserialize(item)
                 self._AgentSet.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeAgentMemoryEvolutionListRequest(AbstractModel):
+    r"""DescribeAgentMemoryEvolutionList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AgentId: Agent 业务 ID
+        :type AgentId: str
+        :param _VersionId: Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离
+        :type VersionId: str
+        :param _Status: 按整体状态过滤：GENERATING / PENDING_REVIEW / SUBMITTING / SUCCEEDED / REJECTED / FAILED / EXPIRED；不传不过滤
+        :type Status: str
+        :param _Offset: 偏移量，从 0 开始，缺省 0
+        :type Offset: int
+        :param _Limit: 返回数量，缺省 20，最大 100
+        :type Limit: int
+        """
+        self._AgentId = None
+        self._VersionId = None
+        self._Status = None
+        self._Offset = None
+        self._Limit = None
+
+    @property
+    def AgentId(self):
+        r"""Agent 业务 ID
+        :rtype: str
+        """
+        return self._AgentId
+
+    @AgentId.setter
+    def AgentId(self, AgentId):
+        self._AgentId = AgentId
+
+    @property
+    def VersionId(self):
+        r"""Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离
+        :rtype: str
+        """
+        return self._VersionId
+
+    @VersionId.setter
+    def VersionId(self, VersionId):
+        self._VersionId = VersionId
+
+    @property
+    def Status(self):
+        r"""按整体状态过滤：GENERATING / PENDING_REVIEW / SUBMITTING / SUCCEEDED / REJECTED / FAILED / EXPIRED；不传不过滤
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Offset(self):
+        r"""偏移量，从 0 开始，缺省 0
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""返回数量，缺省 20，最大 100
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+
+    def _deserialize(self, params):
+        self._AgentId = params.get("AgentId")
+        self._VersionId = params.get("VersionId")
+        self._Status = params.get("Status")
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAgentMemoryEvolutionListResponse(AbstractModel):
+    r"""DescribeAgentMemoryEvolutionList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: 满足过滤条件的进化记录总数
+        :type TotalCount: int
+        :param _EvolutionSet: 进化记录列表（分页后），最近创建的在前；空为 []
+        :type EvolutionSet: list of MemoryEvolution
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._EvolutionSet = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""满足过滤条件的进化记录总数
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def EvolutionSet(self):
+        r"""进化记录列表（分页后），最近创建的在前；空为 []
+        :rtype: list of MemoryEvolution
+        """
+        return self._EvolutionSet
+
+    @EvolutionSet.setter
+    def EvolutionSet(self, EvolutionSet):
+        self._EvolutionSet = EvolutionSet
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("EvolutionSet") is not None:
+            self._EvolutionSet = []
+            for item in params.get("EvolutionSet"):
+                obj = MemoryEvolution()
+                obj._deserialize(item)
+                self._EvolutionSet.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeAgentMemoryEvolutionRequest(AbstractModel):
+    r"""DescribeAgentMemoryEvolution请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AgentId: <p>Agent 业务 ID</p>
+        :type AgentId: str
+        :param _VersionId: <p>Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离</p>
+        :type VersionId: str
+        :param _EvolutionId: <p>进化记录 ID（DescribeAgentMemoryEvolutionList / DescribeMemoryEvolutionReviewList 返回）</p>
+        :type EvolutionId: str
+        :param _Offset: <p>偏移量，从 0 开始，缺省 0</p>
+        :type Offset: int
+        :param _Limit: <p>返回数量，缺省 20，最大 100</p>
+        :type Limit: int
+        """
+        self._AgentId = None
+        self._VersionId = None
+        self._EvolutionId = None
+        self._Offset = None
+        self._Limit = None
+
+    @property
+    def AgentId(self):
+        r"""<p>Agent 业务 ID</p>
+        :rtype: str
+        """
+        return self._AgentId
+
+    @AgentId.setter
+    def AgentId(self, AgentId):
+        self._AgentId = AgentId
+
+    @property
+    def VersionId(self):
+        r"""<p>Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离</p>
+        :rtype: str
+        """
+        return self._VersionId
+
+    @VersionId.setter
+    def VersionId(self, VersionId):
+        self._VersionId = VersionId
+
+    @property
+    def EvolutionId(self):
+        r"""<p>进化记录 ID（DescribeAgentMemoryEvolutionList / DescribeMemoryEvolutionReviewList 返回）</p>
+        :rtype: str
+        """
+        return self._EvolutionId
+
+    @EvolutionId.setter
+    def EvolutionId(self, EvolutionId):
+        self._EvolutionId = EvolutionId
+
+    @property
+    def Offset(self):
+        r"""<p>偏移量，从 0 开始，缺省 0</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""<p>返回数量，缺省 20，最大 100</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+
+    def _deserialize(self, params):
+        self._AgentId = params.get("AgentId")
+        self._VersionId = params.get("VersionId")
+        self._EvolutionId = params.get("EvolutionId")
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAgentMemoryEvolutionResponse(AbstractModel):
+    r"""DescribeAgentMemoryEvolution返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EvolutionId: <p>进化记录 ID</p>
+        :type EvolutionId: str
+        :param _VersionName: <p>版本名称</p>
+        :type VersionName: str
+        :param _Status: <p>整体状态，取值同 MemoryEvolution.Status</p>
+        :type Status: str
+        :param _ReviewStatus: <p>审核状态，取值同 MemoryEvolution.ReviewStatus；不适用时不返回</p>
+        :type ReviewStatus: str
+        :param _EffectStatus: <p>生效状态，取值同 MemoryEvolution.EffectStatus；不适用时不返回</p>
+        :type EffectStatus: str
+        :param _CreatedTime: <p>创建时间（RFC3339，UTC）</p>
+        :type CreatedTime: str
+        :param _ExpiredTime: <p>到期时间（RFC3339，UTC），估算值：创建时间 + 72 小时</p>
+        :type ExpiredTime: str
+        :param _UnconfirmedConflictGroupCount: <p>还没选边的冲突组数（被单条驳回的变更不计）</p>
+        :type UnconfirmedConflictGroupCount: int
+        :param _RejectedChangeCount: <p>被单条驳回的变更数</p>
+        :type RejectedChangeCount: int
+        :param _TotalCount: <p>变更总数</p>
+        :type TotalCount: int
+        :param _ChangeSet: <p>变更列表（分页后）；有冲突组的变更排在最前</p>
+        :type ChangeSet: list of MemoryEvolutionChange
+        :param _ChangesUnavailable: <p>为 true 表示变更暂时读取失败（只会出现在已结束的记录上），不能当作“这一轮没有变更”</p>
+        :type ChangesUnavailable: bool
+        :param _ReviewHistorySet: <p>审批历史，最近的在前；空为 []</p>
+        :type ReviewHistorySet: list of MemoryEvolutionReview
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._EvolutionId = None
+        self._VersionName = None
+        self._Status = None
+        self._ReviewStatus = None
+        self._EffectStatus = None
+        self._CreatedTime = None
+        self._ExpiredTime = None
+        self._UnconfirmedConflictGroupCount = None
+        self._RejectedChangeCount = None
+        self._TotalCount = None
+        self._ChangeSet = None
+        self._ChangesUnavailable = None
+        self._ReviewHistorySet = None
+        self._RequestId = None
+
+    @property
+    def EvolutionId(self):
+        r"""<p>进化记录 ID</p>
+        :rtype: str
+        """
+        return self._EvolutionId
+
+    @EvolutionId.setter
+    def EvolutionId(self, EvolutionId):
+        self._EvolutionId = EvolutionId
+
+    @property
+    def VersionName(self):
+        r"""<p>版本名称</p>
+        :rtype: str
+        """
+        return self._VersionName
+
+    @VersionName.setter
+    def VersionName(self, VersionName):
+        self._VersionName = VersionName
+
+    @property
+    def Status(self):
+        r"""<p>整体状态，取值同 MemoryEvolution.Status</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def ReviewStatus(self):
+        r"""<p>审核状态，取值同 MemoryEvolution.ReviewStatus；不适用时不返回</p>
+        :rtype: str
+        """
+        return self._ReviewStatus
+
+    @ReviewStatus.setter
+    def ReviewStatus(self, ReviewStatus):
+        self._ReviewStatus = ReviewStatus
+
+    @property
+    def EffectStatus(self):
+        r"""<p>生效状态，取值同 MemoryEvolution.EffectStatus；不适用时不返回</p>
+        :rtype: str
+        """
+        return self._EffectStatus
+
+    @EffectStatus.setter
+    def EffectStatus(self, EffectStatus):
+        self._EffectStatus = EffectStatus
+
+    @property
+    def CreatedTime(self):
+        r"""<p>创建时间（RFC3339，UTC）</p>
+        :rtype: str
+        """
+        return self._CreatedTime
+
+    @CreatedTime.setter
+    def CreatedTime(self, CreatedTime):
+        self._CreatedTime = CreatedTime
+
+    @property
+    def ExpiredTime(self):
+        r"""<p>到期时间（RFC3339，UTC），估算值：创建时间 + 72 小时</p>
+        :rtype: str
+        """
+        return self._ExpiredTime
+
+    @ExpiredTime.setter
+    def ExpiredTime(self, ExpiredTime):
+        self._ExpiredTime = ExpiredTime
+
+    @property
+    def UnconfirmedConflictGroupCount(self):
+        r"""<p>还没选边的冲突组数（被单条驳回的变更不计）</p>
+        :rtype: int
+        """
+        return self._UnconfirmedConflictGroupCount
+
+    @UnconfirmedConflictGroupCount.setter
+    def UnconfirmedConflictGroupCount(self, UnconfirmedConflictGroupCount):
+        self._UnconfirmedConflictGroupCount = UnconfirmedConflictGroupCount
+
+    @property
+    def RejectedChangeCount(self):
+        r"""<p>被单条驳回的变更数</p>
+        :rtype: int
+        """
+        return self._RejectedChangeCount
+
+    @RejectedChangeCount.setter
+    def RejectedChangeCount(self, RejectedChangeCount):
+        self._RejectedChangeCount = RejectedChangeCount
+
+    @property
+    def TotalCount(self):
+        r"""<p>变更总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def ChangeSet(self):
+        r"""<p>变更列表（分页后）；有冲突组的变更排在最前</p>
+        :rtype: list of MemoryEvolutionChange
+        """
+        return self._ChangeSet
+
+    @ChangeSet.setter
+    def ChangeSet(self, ChangeSet):
+        self._ChangeSet = ChangeSet
+
+    @property
+    def ChangesUnavailable(self):
+        r"""<p>为 true 表示变更暂时读取失败（只会出现在已结束的记录上），不能当作“这一轮没有变更”</p>
+        :rtype: bool
+        """
+        return self._ChangesUnavailable
+
+    @ChangesUnavailable.setter
+    def ChangesUnavailable(self, ChangesUnavailable):
+        self._ChangesUnavailable = ChangesUnavailable
+
+    @property
+    def ReviewHistorySet(self):
+        r"""<p>审批历史，最近的在前；空为 []</p>
+        :rtype: list of MemoryEvolutionReview
+        """
+        return self._ReviewHistorySet
+
+    @ReviewHistorySet.setter
+    def ReviewHistorySet(self, ReviewHistorySet):
+        self._ReviewHistorySet = ReviewHistorySet
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._EvolutionId = params.get("EvolutionId")
+        self._VersionName = params.get("VersionName")
+        self._Status = params.get("Status")
+        self._ReviewStatus = params.get("ReviewStatus")
+        self._EffectStatus = params.get("EffectStatus")
+        self._CreatedTime = params.get("CreatedTime")
+        self._ExpiredTime = params.get("ExpiredTime")
+        self._UnconfirmedConflictGroupCount = params.get("UnconfirmedConflictGroupCount")
+        self._RejectedChangeCount = params.get("RejectedChangeCount")
+        self._TotalCount = params.get("TotalCount")
+        if params.get("ChangeSet") is not None:
+            self._ChangeSet = []
+            for item in params.get("ChangeSet"):
+                obj = MemoryEvolutionChange()
+                obj._deserialize(item)
+                self._ChangeSet.append(obj)
+        self._ChangesUnavailable = params.get("ChangesUnavailable")
+        if params.get("ReviewHistorySet") is not None:
+            self._ReviewHistorySet = []
+            for item in params.get("ReviewHistorySet"):
+                obj = MemoryEvolutionReview()
+                obj._deserialize(item)
+                self._ReviewHistorySet.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeAgentMemorySummaryRequest(AbstractModel):
+    r"""DescribeAgentMemorySummary请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AgentId: Agent 业务 ID
+        :type AgentId: str
+        :param _VersionId: Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离
+        :type VersionId: str
+        """
+        self._AgentId = None
+        self._VersionId = None
+
+    @property
+    def AgentId(self):
+        r"""Agent 业务 ID
+        :rtype: str
+        """
+        return self._AgentId
+
+    @AgentId.setter
+    def AgentId(self, AgentId):
+        self._AgentId = AgentId
+
+    @property
+    def VersionId(self):
+        r"""Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离
+        :rtype: str
+        """
+        return self._VersionId
+
+    @VersionId.setter
+    def VersionId(self, VersionId):
+        self._VersionId = VersionId
+
+
+    def _deserialize(self, params):
+        self._AgentId = params.get("AgentId")
+        self._VersionId = params.get("VersionId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAgentMemorySummaryResponse(AbstractModel):
+    r"""DescribeAgentMemorySummary返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AgentId: 回显
+        :type AgentId: str
+        :param _VersionId: 回显
+        :type VersionId: str
+        :param _MemoryEnabled: Agent 当前的记忆开关。关闭时已有概览照常返回
+        :type MemoryEnabled: bool
+        :param _AgentMemory: 该版本的共享记忆（Agent 级）。仅创建人与管理员可见
+        :type AgentMemory: :class:`tencentcloud.workbuddyenterprise.v20260709.models.MemoryScopeSummary`
+        :param _UserMemory: 调用者本人的个人记忆，Visible 恒为 true
+        :type UserMemory: :class:`tencentcloud.workbuddyenterprise.v20260709.models.MemoryScopeSummary`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._AgentId = None
+        self._VersionId = None
+        self._MemoryEnabled = None
+        self._AgentMemory = None
+        self._UserMemory = None
+        self._RequestId = None
+
+    @property
+    def AgentId(self):
+        r"""回显
+        :rtype: str
+        """
+        return self._AgentId
+
+    @AgentId.setter
+    def AgentId(self, AgentId):
+        self._AgentId = AgentId
+
+    @property
+    def VersionId(self):
+        r"""回显
+        :rtype: str
+        """
+        return self._VersionId
+
+    @VersionId.setter
+    def VersionId(self, VersionId):
+        self._VersionId = VersionId
+
+    @property
+    def MemoryEnabled(self):
+        r"""Agent 当前的记忆开关。关闭时已有概览照常返回
+        :rtype: bool
+        """
+        return self._MemoryEnabled
+
+    @MemoryEnabled.setter
+    def MemoryEnabled(self, MemoryEnabled):
+        self._MemoryEnabled = MemoryEnabled
+
+    @property
+    def AgentMemory(self):
+        r"""该版本的共享记忆（Agent 级）。仅创建人与管理员可见
+        :rtype: :class:`tencentcloud.workbuddyenterprise.v20260709.models.MemoryScopeSummary`
+        """
+        return self._AgentMemory
+
+    @AgentMemory.setter
+    def AgentMemory(self, AgentMemory):
+        self._AgentMemory = AgentMemory
+
+    @property
+    def UserMemory(self):
+        r"""调用者本人的个人记忆，Visible 恒为 true
+        :rtype: :class:`tencentcloud.workbuddyenterprise.v20260709.models.MemoryScopeSummary`
+        """
+        return self._UserMemory
+
+    @UserMemory.setter
+    def UserMemory(self, UserMemory):
+        self._UserMemory = UserMemory
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._AgentId = params.get("AgentId")
+        self._VersionId = params.get("VersionId")
+        self._MemoryEnabled = params.get("MemoryEnabled")
+        if params.get("AgentMemory") is not None:
+            self._AgentMemory = MemoryScopeSummary()
+            self._AgentMemory._deserialize(params.get("AgentMemory"))
+        if params.get("UserMemory") is not None:
+            self._UserMemory = MemoryScopeSummary()
+            self._UserMemory._deserialize(params.get("UserMemory"))
         self._RequestId = params.get("RequestId")
 
 
@@ -5432,6 +6739,155 @@ class DescribeExternalAgentResponse(AbstractModel):
                 obj = A2ASkillItem()
                 obj._deserialize(item)
                 self._A2ASkillSet.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeMemoryEvolutionReviewListRequest(AbstractModel):
+    r"""DescribeMemoryEvolutionReviewList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Filters: 过滤条件数组，多个 Filter 之间为 AND，同一 Filter 内多个 Values 为 OR。支持的 Name：Status（可多值，取值同整体状态，不传返回所有状态）、AgentId、EvolutionId
+        :type Filters: list of Filter
+        :param _Offset: 偏移量，从 0 开始，缺省 0
+        :type Offset: int
+        :param _Limit: 返回数量，缺省 20，最大 100
+        :type Limit: int
+        """
+        self._Filters = None
+        self._Offset = None
+        self._Limit = None
+
+    @property
+    def Filters(self):
+        r"""过滤条件数组，多个 Filter 之间为 AND，同一 Filter 内多个 Values 为 OR。支持的 Name：Status（可多值，取值同整体状态，不传返回所有状态）、AgentId、EvolutionId
+        :rtype: list of Filter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Offset(self):
+        r"""偏移量，从 0 开始，缺省 0
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""返回数量，缺省 20，最大 100
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+
+    def _deserialize(self, params):
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = Filter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeMemoryEvolutionReviewListResponse(AbstractModel):
+    r"""DescribeMemoryEvolutionReviewList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: 满足过滤条件的总数
+        :type TotalCount: int
+        :param _ExpiringSoonCount: 待审中 48 小时内到期的数量
+        :type ExpiringSoonCount: int
+        :param _ReviewSet: 待办列表（分页后），最近创建的在前；空为 []
+        :type ReviewSet: list of MemoryEvolutionTodo
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._ExpiringSoonCount = None
+        self._ReviewSet = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""满足过滤条件的总数
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def ExpiringSoonCount(self):
+        r"""待审中 48 小时内到期的数量
+        :rtype: int
+        """
+        return self._ExpiringSoonCount
+
+    @ExpiringSoonCount.setter
+    def ExpiringSoonCount(self, ExpiringSoonCount):
+        self._ExpiringSoonCount = ExpiringSoonCount
+
+    @property
+    def ReviewSet(self):
+        r"""待办列表（分页后），最近创建的在前；空为 []
+        :rtype: list of MemoryEvolutionTodo
+        """
+        return self._ReviewSet
+
+    @ReviewSet.setter
+    def ReviewSet(self, ReviewSet):
+        self._ReviewSet = ReviewSet
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        self._ExpiringSoonCount = params.get("ExpiringSoonCount")
+        if params.get("ReviewSet") is not None:
+            self._ReviewSet = []
+            for item in params.get("ReviewSet"):
+                obj = MemoryEvolutionTodo()
+                obj._deserialize(item)
+                self._ReviewSet.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -7718,6 +9174,1609 @@ class Header(AbstractModel):
         
 
 
+class MemberRef(AbstractModel):
+    r"""记忆接口里的用户标识
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _UserId: 用户 ID：云上为子账号 Uin，云下为 WB 用户 ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type UserId: str
+        :param _UserIdType: 用户 ID 类型：TENCENTCLOUD（云上子账号 Uin）/ UID（云下 WB 用户 ID）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type UserIdType: str
+        :param _DisplayName: 展示名。仅云下 REST 返回（创建操作时快照）；云上不返回，由前端按用户 ID 反查
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DisplayName: str
+        """
+        self._UserId = None
+        self._UserIdType = None
+        self._DisplayName = None
+
+    @property
+    def UserId(self):
+        r"""用户 ID：云上为子账号 Uin，云下为 WB 用户 ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._UserId
+
+    @UserId.setter
+    def UserId(self, UserId):
+        self._UserId = UserId
+
+    @property
+    def UserIdType(self):
+        r"""用户 ID 类型：TENCENTCLOUD（云上子账号 Uin）/ UID（云下 WB 用户 ID）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._UserIdType
+
+    @UserIdType.setter
+    def UserIdType(self, UserIdType):
+        self._UserIdType = UserIdType
+
+    @property
+    def DisplayName(self):
+        r"""展示名。仅云下 REST 返回（创建操作时快照）；云上不返回，由前端按用户 ID 反查
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DisplayName
+
+    @DisplayName.setter
+    def DisplayName(self, DisplayName):
+        self._DisplayName = DisplayName
+
+
+    def _deserialize(self, params):
+        self._UserId = params.get("UserId")
+        self._UserIdType = params.get("UserIdType")
+        self._DisplayName = params.get("DisplayName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MemoryConflictDecision(AbstractModel):
+    r"""对一个冲突组的选择
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ConflictGroupId: 冲突组 ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ConflictGroupId: str
+        :param _Candidate: 选择：SIDE_N（N 为正整数），或 REJECT（整组驳回，不发布任何一方）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Candidate: str
+        """
+        self._ConflictGroupId = None
+        self._Candidate = None
+
+    @property
+    def ConflictGroupId(self):
+        r"""冲突组 ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ConflictGroupId
+
+    @ConflictGroupId.setter
+    def ConflictGroupId(self, ConflictGroupId):
+        self._ConflictGroupId = ConflictGroupId
+
+    @property
+    def Candidate(self):
+        r"""选择：SIDE_N（N 为正整数），或 REJECT（整组驳回，不发布任何一方）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Candidate
+
+    @Candidate.setter
+    def Candidate(self, Candidate):
+        self._Candidate = Candidate
+
+
+    def _deserialize(self, params):
+        self._ConflictGroupId = params.get("ConflictGroupId")
+        self._Candidate = params.get("Candidate")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MemoryEditStatus(AbstractModel):
+    r"""一次对话修改的状态
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Status: <p>对话修改状态：QUEUED（排队）/ RUNNING（处理中）/ SUCCEEDED（完成）/ NO_CHANGE（无需修改，合法结果而非失败）/ FAILED（失败）/ NEEDS_REVIEW（待核对）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Status: str
+        :param _FailureReason: <p>失败原因，仅 FAILED / NEEDS_REVIEW 返回：DREAM_UNAVAILABLE / RATE_LIMITED / TASK_FAILED / RECEIPT_EXPIRED / SUBMIT_INTERRUPTED</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type FailureReason: str
+        :param _EntriesWritten: <p>写入的条目数，仅 SUCCEEDED / NO_CHANGE 返回；0 是合法值（字段缺失与 0 含义不同）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EntriesWritten: int
+        :param _InstructionDigest: <p>指令的前 100 个字符</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type InstructionDigest: str
+        :param _Operator: <p>操作人</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Operator: :class:`tencentcloud.workbuddyenterprise.v20260709.models.MemberRef`
+        :param _CreatedTime: <p>创建时间（RFC3339，UTC）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CreatedTime: str
+        :param _FinishedTime: <p>结束时间（RFC3339，UTC），未结束不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type FinishedTime: str
+        """
+        self._Status = None
+        self._FailureReason = None
+        self._EntriesWritten = None
+        self._InstructionDigest = None
+        self._Operator = None
+        self._CreatedTime = None
+        self._FinishedTime = None
+
+    @property
+    def Status(self):
+        r"""<p>对话修改状态：QUEUED（排队）/ RUNNING（处理中）/ SUCCEEDED（完成）/ NO_CHANGE（无需修改，合法结果而非失败）/ FAILED（失败）/ NEEDS_REVIEW（待核对）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def FailureReason(self):
+        r"""<p>失败原因，仅 FAILED / NEEDS_REVIEW 返回：DREAM_UNAVAILABLE / RATE_LIMITED / TASK_FAILED / RECEIPT_EXPIRED / SUBMIT_INTERRUPTED</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._FailureReason
+
+    @FailureReason.setter
+    def FailureReason(self, FailureReason):
+        self._FailureReason = FailureReason
+
+    @property
+    def EntriesWritten(self):
+        r"""<p>写入的条目数，仅 SUCCEEDED / NO_CHANGE 返回；0 是合法值（字段缺失与 0 含义不同）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._EntriesWritten
+
+    @EntriesWritten.setter
+    def EntriesWritten(self, EntriesWritten):
+        self._EntriesWritten = EntriesWritten
+
+    @property
+    def InstructionDigest(self):
+        r"""<p>指令的前 100 个字符</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._InstructionDigest
+
+    @InstructionDigest.setter
+    def InstructionDigest(self, InstructionDigest):
+        self._InstructionDigest = InstructionDigest
+
+    @property
+    def Operator(self):
+        r"""<p>操作人</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.workbuddyenterprise.v20260709.models.MemberRef`
+        """
+        return self._Operator
+
+    @Operator.setter
+    def Operator(self, Operator):
+        self._Operator = Operator
+
+    @property
+    def CreatedTime(self):
+        r"""<p>创建时间（RFC3339，UTC）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CreatedTime
+
+    @CreatedTime.setter
+    def CreatedTime(self, CreatedTime):
+        self._CreatedTime = CreatedTime
+
+    @property
+    def FinishedTime(self):
+        r"""<p>结束时间（RFC3339，UTC），未结束不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._FinishedTime
+
+    @FinishedTime.setter
+    def FinishedTime(self, FinishedTime):
+        self._FinishedTime = FinishedTime
+
+
+    def _deserialize(self, params):
+        self._Status = params.get("Status")
+        self._FailureReason = params.get("FailureReason")
+        self._EntriesWritten = params.get("EntriesWritten")
+        self._InstructionDigest = params.get("InstructionDigest")
+        if params.get("Operator") is not None:
+            self._Operator = MemberRef()
+            self._Operator._deserialize(params.get("Operator"))
+        self._CreatedTime = params.get("CreatedTime")
+        self._FinishedTime = params.get("FinishedTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MemoryEvolution(AbstractModel):
+    r"""一轮进化的概要
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EvolutionId: <p>进化记录 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EvolutionId: str
+        :param _Status: <p>整体状态：GENERATING（生成中）/ PENDING_REVIEW（待审）/ SUBMITTING（提交中）/ SUCCEEDED（成功）/ REJECTED（已驳回）/ FAILED（失败）/ EXPIRED（已过期）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Status: str
+        :param _ReviewStatus: <p>审核状态：PENDING（待审核）/ APPROVED（已通过）/ PARTIALLY_APPROVED（部分通过）/ REJECTED（已驳回）/ INVALID（已失效）。由 Status 与审批记录派生，不适用时不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ReviewStatus: str
+        :param _EffectStatus: <p>生效状态：APPLYING（生效中）/ EFFECTIVE（已生效）/ PARTIALLY_EFFECTIVE（部分生效，暂无数据来源，现阶段不会出现）/ FAILED（生效失败）。不适用时不返回；调用方对未知取值需兜底</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EffectStatus: str
+        :param _ChangeCount: <p>这一轮的变更总数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ChangeCount: int
+        :param _RejectedChangeCount: <p>被单条驳回（本轮不发布）的变更数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type RejectedChangeCount: int
+        :param _UnconfirmedConflictGroupCount: <p>还没选边的冲突组数（被单条驳回的变更不计）。大于 0 时不能批准</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type UnconfirmedConflictGroupCount: int
+        :param _CreatedTime: <p>创建时间（RFC3339，UTC）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CreatedTime: str
+        :param _ExpiredTime: <p>到期时间（RFC3339，UTC），估算值：创建时间 + 72 小时</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ExpiredTime: str
+        """
+        self._EvolutionId = None
+        self._Status = None
+        self._ReviewStatus = None
+        self._EffectStatus = None
+        self._ChangeCount = None
+        self._RejectedChangeCount = None
+        self._UnconfirmedConflictGroupCount = None
+        self._CreatedTime = None
+        self._ExpiredTime = None
+
+    @property
+    def EvolutionId(self):
+        r"""<p>进化记录 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._EvolutionId
+
+    @EvolutionId.setter
+    def EvolutionId(self, EvolutionId):
+        self._EvolutionId = EvolutionId
+
+    @property
+    def Status(self):
+        r"""<p>整体状态：GENERATING（生成中）/ PENDING_REVIEW（待审）/ SUBMITTING（提交中）/ SUCCEEDED（成功）/ REJECTED（已驳回）/ FAILED（失败）/ EXPIRED（已过期）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def ReviewStatus(self):
+        r"""<p>审核状态：PENDING（待审核）/ APPROVED（已通过）/ PARTIALLY_APPROVED（部分通过）/ REJECTED（已驳回）/ INVALID（已失效）。由 Status 与审批记录派生，不适用时不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ReviewStatus
+
+    @ReviewStatus.setter
+    def ReviewStatus(self, ReviewStatus):
+        self._ReviewStatus = ReviewStatus
+
+    @property
+    def EffectStatus(self):
+        r"""<p>生效状态：APPLYING（生效中）/ EFFECTIVE（已生效）/ PARTIALLY_EFFECTIVE（部分生效，暂无数据来源，现阶段不会出现）/ FAILED（生效失败）。不适用时不返回；调用方对未知取值需兜底</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._EffectStatus
+
+    @EffectStatus.setter
+    def EffectStatus(self, EffectStatus):
+        self._EffectStatus = EffectStatus
+
+    @property
+    def ChangeCount(self):
+        r"""<p>这一轮的变更总数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._ChangeCount
+
+    @ChangeCount.setter
+    def ChangeCount(self, ChangeCount):
+        self._ChangeCount = ChangeCount
+
+    @property
+    def RejectedChangeCount(self):
+        r"""<p>被单条驳回（本轮不发布）的变更数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._RejectedChangeCount
+
+    @RejectedChangeCount.setter
+    def RejectedChangeCount(self, RejectedChangeCount):
+        self._RejectedChangeCount = RejectedChangeCount
+
+    @property
+    def UnconfirmedConflictGroupCount(self):
+        r"""<p>还没选边的冲突组数（被单条驳回的变更不计）。大于 0 时不能批准</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._UnconfirmedConflictGroupCount
+
+    @UnconfirmedConflictGroupCount.setter
+    def UnconfirmedConflictGroupCount(self, UnconfirmedConflictGroupCount):
+        self._UnconfirmedConflictGroupCount = UnconfirmedConflictGroupCount
+
+    @property
+    def CreatedTime(self):
+        r"""<p>创建时间（RFC3339，UTC）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CreatedTime
+
+    @CreatedTime.setter
+    def CreatedTime(self, CreatedTime):
+        self._CreatedTime = CreatedTime
+
+    @property
+    def ExpiredTime(self):
+        r"""<p>到期时间（RFC3339，UTC），估算值：创建时间 + 72 小时</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ExpiredTime
+
+    @ExpiredTime.setter
+    def ExpiredTime(self, ExpiredTime):
+        self._ExpiredTime = ExpiredTime
+
+
+    def _deserialize(self, params):
+        self._EvolutionId = params.get("EvolutionId")
+        self._Status = params.get("Status")
+        self._ReviewStatus = params.get("ReviewStatus")
+        self._EffectStatus = params.get("EffectStatus")
+        self._ChangeCount = params.get("ChangeCount")
+        self._RejectedChangeCount = params.get("RejectedChangeCount")
+        self._UnconfirmedConflictGroupCount = params.get("UnconfirmedConflictGroupCount")
+        self._CreatedTime = params.get("CreatedTime")
+        self._ExpiredTime = params.get("ExpiredTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MemoryEvolutionChange(AbstractModel):
+    r"""一条待审变更
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ChangeId: <p>变更 ID，使用 kinfra 返回的 ID，只在所属进化记录下有效</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ChangeId: str
+        :param _Operation: <p>变更操作：ADD / UPDATE / DELETE。UPDATE / DELETE 暂无目标条目 ID 与修改前正文</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Operation: str
+        :param _Domain: <p>领域标识（平台 kebab-case 标识，中文展示名的映射待定）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Domain: str
+        :param _Topic: <p>主题标识（平台 kebab-case 标识）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Topic: str
+        :param _Title: <p>标题</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Title: str
+        :param _Body: <p>正文</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Body: str
+        :param _Rationale: <p>变更理由</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Rationale: str
+        :param _SupportCount: <p>支持这条变更的人数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SupportCount: int
+        :param _Rejected: <p>true 表示本条在本轮不发布</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Rejected: bool
+        :param _RejectReason: <p>驳回原因，Rejected 为 true 时有值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type RejectReason: str
+        :param _SourceSet: <p>脱敏来源</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SourceSet: list of MemoryEvolutionSource
+        :param _ConflictGroupSet: <p>冲突组；一条变更可以有多个</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ConflictGroupSet: list of MemoryEvolutionConflict
+        """
+        self._ChangeId = None
+        self._Operation = None
+        self._Domain = None
+        self._Topic = None
+        self._Title = None
+        self._Body = None
+        self._Rationale = None
+        self._SupportCount = None
+        self._Rejected = None
+        self._RejectReason = None
+        self._SourceSet = None
+        self._ConflictGroupSet = None
+
+    @property
+    def ChangeId(self):
+        r"""<p>变更 ID，使用 kinfra 返回的 ID，只在所属进化记录下有效</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ChangeId
+
+    @ChangeId.setter
+    def ChangeId(self, ChangeId):
+        self._ChangeId = ChangeId
+
+    @property
+    def Operation(self):
+        r"""<p>变更操作：ADD / UPDATE / DELETE。UPDATE / DELETE 暂无目标条目 ID 与修改前正文</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Operation
+
+    @Operation.setter
+    def Operation(self, Operation):
+        self._Operation = Operation
+
+    @property
+    def Domain(self):
+        r"""<p>领域标识（平台 kebab-case 标识，中文展示名的映射待定）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Domain
+
+    @Domain.setter
+    def Domain(self, Domain):
+        self._Domain = Domain
+
+    @property
+    def Topic(self):
+        r"""<p>主题标识（平台 kebab-case 标识）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Topic
+
+    @Topic.setter
+    def Topic(self, Topic):
+        self._Topic = Topic
+
+    @property
+    def Title(self):
+        r"""<p>标题</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Title
+
+    @Title.setter
+    def Title(self, Title):
+        self._Title = Title
+
+    @property
+    def Body(self):
+        r"""<p>正文</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Body
+
+    @Body.setter
+    def Body(self, Body):
+        self._Body = Body
+
+    @property
+    def Rationale(self):
+        r"""<p>变更理由</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Rationale
+
+    @Rationale.setter
+    def Rationale(self, Rationale):
+        self._Rationale = Rationale
+
+    @property
+    def SupportCount(self):
+        r"""<p>支持这条变更的人数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._SupportCount
+
+    @SupportCount.setter
+    def SupportCount(self, SupportCount):
+        self._SupportCount = SupportCount
+
+    @property
+    def Rejected(self):
+        r"""<p>true 表示本条在本轮不发布</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._Rejected
+
+    @Rejected.setter
+    def Rejected(self, Rejected):
+        self._Rejected = Rejected
+
+    @property
+    def RejectReason(self):
+        r"""<p>驳回原因，Rejected 为 true 时有值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._RejectReason
+
+    @RejectReason.setter
+    def RejectReason(self, RejectReason):
+        self._RejectReason = RejectReason
+
+    @property
+    def SourceSet(self):
+        r"""<p>脱敏来源</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of MemoryEvolutionSource
+        """
+        return self._SourceSet
+
+    @SourceSet.setter
+    def SourceSet(self, SourceSet):
+        self._SourceSet = SourceSet
+
+    @property
+    def ConflictGroupSet(self):
+        r"""<p>冲突组；一条变更可以有多个</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of MemoryEvolutionConflict
+        """
+        return self._ConflictGroupSet
+
+    @ConflictGroupSet.setter
+    def ConflictGroupSet(self, ConflictGroupSet):
+        self._ConflictGroupSet = ConflictGroupSet
+
+
+    def _deserialize(self, params):
+        self._ChangeId = params.get("ChangeId")
+        self._Operation = params.get("Operation")
+        self._Domain = params.get("Domain")
+        self._Topic = params.get("Topic")
+        self._Title = params.get("Title")
+        self._Body = params.get("Body")
+        self._Rationale = params.get("Rationale")
+        self._SupportCount = params.get("SupportCount")
+        self._Rejected = params.get("Rejected")
+        self._RejectReason = params.get("RejectReason")
+        if params.get("SourceSet") is not None:
+            self._SourceSet = []
+            for item in params.get("SourceSet"):
+                obj = MemoryEvolutionSource()
+                obj._deserialize(item)
+                self._SourceSet.append(obj)
+        if params.get("ConflictGroupSet") is not None:
+            self._ConflictGroupSet = []
+            for item in params.get("ConflictGroupSet"):
+                obj = MemoryEvolutionConflict()
+                obj._deserialize(item)
+                self._ConflictGroupSet.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MemoryEvolutionConflict(AbstractModel):
+    r"""一个冲突组
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ConflictGroupId: <p>冲突组 ID，只在所属进化记录下有效</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ConflictGroupId: str
+        :param _Point: <p>冲突点</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Point: str
+        :param _SideSet: <p>冲突的各方</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SideSet: list of MemoryEvolutionSide
+        :param _DefaultCandidate: <p>默认候选：SIDE_N 或 REJECT</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DefaultCandidate: str
+        :param _ChosenCandidate: <p>已选候选：SIDE_N，或 REJECT（整组驳回，不发布任何一方）；空串表示还没选</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ChosenCandidate: str
+        :param _Confirmed: <p>是否已确认。批准前所有未被驳回的变更下的冲突组都必须已确认</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Confirmed: bool
+        """
+        self._ConflictGroupId = None
+        self._Point = None
+        self._SideSet = None
+        self._DefaultCandidate = None
+        self._ChosenCandidate = None
+        self._Confirmed = None
+
+    @property
+    def ConflictGroupId(self):
+        r"""<p>冲突组 ID，只在所属进化记录下有效</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ConflictGroupId
+
+    @ConflictGroupId.setter
+    def ConflictGroupId(self, ConflictGroupId):
+        self._ConflictGroupId = ConflictGroupId
+
+    @property
+    def Point(self):
+        r"""<p>冲突点</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Point
+
+    @Point.setter
+    def Point(self, Point):
+        self._Point = Point
+
+    @property
+    def SideSet(self):
+        r"""<p>冲突的各方</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of MemoryEvolutionSide
+        """
+        return self._SideSet
+
+    @SideSet.setter
+    def SideSet(self, SideSet):
+        self._SideSet = SideSet
+
+    @property
+    def DefaultCandidate(self):
+        r"""<p>默认候选：SIDE_N 或 REJECT</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DefaultCandidate
+
+    @DefaultCandidate.setter
+    def DefaultCandidate(self, DefaultCandidate):
+        self._DefaultCandidate = DefaultCandidate
+
+    @property
+    def ChosenCandidate(self):
+        r"""<p>已选候选：SIDE_N，或 REJECT（整组驳回，不发布任何一方）；空串表示还没选</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ChosenCandidate
+
+    @ChosenCandidate.setter
+    def ChosenCandidate(self, ChosenCandidate):
+        self._ChosenCandidate = ChosenCandidate
+
+    @property
+    def Confirmed(self):
+        r"""<p>是否已确认。批准前所有未被驳回的变更下的冲突组都必须已确认</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._Confirmed
+
+    @Confirmed.setter
+    def Confirmed(self, Confirmed):
+        self._Confirmed = Confirmed
+
+
+    def _deserialize(self, params):
+        self._ConflictGroupId = params.get("ConflictGroupId")
+        self._Point = params.get("Point")
+        if params.get("SideSet") is not None:
+            self._SideSet = []
+            for item in params.get("SideSet"):
+                obj = MemoryEvolutionSide()
+                obj._deserialize(item)
+                self._SideSet.append(obj)
+        self._DefaultCandidate = params.get("DefaultCandidate")
+        self._ChosenCandidate = params.get("ChosenCandidate")
+        self._Confirmed = params.get("Confirmed")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MemoryEvolutionReview(AbstractModel):
+    r"""一次审批的历史记录
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ReviewId: 审批 ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ReviewId: str
+        :param _Decision: 审批决定：APPROVE / REJECT
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Decision: str
+        :param _Reason: 审批理由
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Reason: str
+        :param _Reviewer: 审批人
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Reviewer: :class:`tencentcloud.workbuddyenterprise.v20260709.models.MemberRef`
+        :param _Result: 这次审批的最终结果：SUCCEEDED / REJECTED / FAILED / NEEDS_REVIEW；跟踪中为空串
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Result: str
+        :param _CreatedTime: 审批时间（RFC3339，UTC）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CreatedTime: str
+        """
+        self._ReviewId = None
+        self._Decision = None
+        self._Reason = None
+        self._Reviewer = None
+        self._Result = None
+        self._CreatedTime = None
+
+    @property
+    def ReviewId(self):
+        r"""审批 ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ReviewId
+
+    @ReviewId.setter
+    def ReviewId(self, ReviewId):
+        self._ReviewId = ReviewId
+
+    @property
+    def Decision(self):
+        r"""审批决定：APPROVE / REJECT
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Decision
+
+    @Decision.setter
+    def Decision(self, Decision):
+        self._Decision = Decision
+
+    @property
+    def Reason(self):
+        r"""审批理由
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Reason
+
+    @Reason.setter
+    def Reason(self, Reason):
+        self._Reason = Reason
+
+    @property
+    def Reviewer(self):
+        r"""审批人
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.workbuddyenterprise.v20260709.models.MemberRef`
+        """
+        return self._Reviewer
+
+    @Reviewer.setter
+    def Reviewer(self, Reviewer):
+        self._Reviewer = Reviewer
+
+    @property
+    def Result(self):
+        r"""这次审批的最终结果：SUCCEEDED / REJECTED / FAILED / NEEDS_REVIEW；跟踪中为空串
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def CreatedTime(self):
+        r"""审批时间（RFC3339，UTC）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CreatedTime
+
+    @CreatedTime.setter
+    def CreatedTime(self, CreatedTime):
+        self._CreatedTime = CreatedTime
+
+
+    def _deserialize(self, params):
+        self._ReviewId = params.get("ReviewId")
+        self._Decision = params.get("Decision")
+        self._Reason = params.get("Reason")
+        if params.get("Reviewer") is not None:
+            self._Reviewer = MemberRef()
+            self._Reviewer._deserialize(params.get("Reviewer"))
+        self._Result = params.get("Result")
+        self._CreatedTime = params.get("CreatedTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MemoryEvolutionSide(AbstractModel):
+    r"""冲突的一方
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Candidate: 候选值：SIDE_1 / SIDE_2 / …
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Candidate: str
+        :param _Statement: 这一方的陈述
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Statement: str
+        :param _SupportCount: 支持这一方的人数
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SupportCount: int
+        """
+        self._Candidate = None
+        self._Statement = None
+        self._SupportCount = None
+
+    @property
+    def Candidate(self):
+        r"""候选值：SIDE_1 / SIDE_2 / …
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Candidate
+
+    @Candidate.setter
+    def Candidate(self, Candidate):
+        self._Candidate = Candidate
+
+    @property
+    def Statement(self):
+        r"""这一方的陈述
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Statement
+
+    @Statement.setter
+    def Statement(self, Statement):
+        self._Statement = Statement
+
+    @property
+    def SupportCount(self):
+        r"""支持这一方的人数
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._SupportCount
+
+    @SupportCount.setter
+    def SupportCount(self, SupportCount):
+        self._SupportCount = SupportCount
+
+
+    def _deserialize(self, params):
+        self._Candidate = params.get("Candidate")
+        self._Statement = params.get("Statement")
+        self._SupportCount = params.get("SupportCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MemoryEvolutionSource(AbstractModel):
+    r"""变更的脱敏来源。不返回来源 Space（能反查到具体用户）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Domain: 来源的领域标识（脱敏）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Domain: str
+        :param _Topic: 来源的主题标识（脱敏）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Topic: str
+        """
+        self._Domain = None
+        self._Topic = None
+
+    @property
+    def Domain(self):
+        r"""来源的领域标识（脱敏）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Domain
+
+    @Domain.setter
+    def Domain(self, Domain):
+        self._Domain = Domain
+
+    @property
+    def Topic(self):
+        r"""来源的主题标识（脱敏）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Topic
+
+    @Topic.setter
+    def Topic(self, Topic):
+        self._Topic = Topic
+
+
+    def _deserialize(self, params):
+        self._Domain = params.get("Domain")
+        self._Topic = params.get("Topic")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MemoryEvolutionTodo(AbstractModel):
+    r"""跨 Agent 待办里的一轮进化：MemoryEvolution 的字段加上所属 Agent 与版本
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EvolutionId: <p>进化记录 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EvolutionId: str
+        :param _Status: <p>整体状态：GENERATING（生成中）/ PENDING_REVIEW（待审）/ SUBMITTING（提交中）/ SUCCEEDED（成功）/ REJECTED（已驳回）/ FAILED（失败）/ EXPIRED（已过期）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Status: str
+        :param _ReviewStatus: <p>审核状态：PENDING（待审核）/ APPROVED（已通过）/ PARTIALLY_APPROVED（部分通过）/ REJECTED（已驳回）/ INVALID（已失效）。由 Status 与审批记录派生，不适用时不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ReviewStatus: str
+        :param _EffectStatus: <p>生效状态：APPLYING（生效中）/ EFFECTIVE（已生效）/ PARTIALLY_EFFECTIVE（部分生效，暂无数据来源，现阶段不会出现）/ FAILED（生效失败）。不适用时不返回；调用方对未知取值需兜底</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EffectStatus: str
+        :param _ChangeCount: <p>这一轮的变更总数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ChangeCount: int
+        :param _RejectedChangeCount: <p>被单条驳回（本轮不发布）的变更数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type RejectedChangeCount: int
+        :param _UnconfirmedConflictGroupCount: <p>还没选边的冲突组数（被单条驳回的变更不计）。大于 0 时不能批准</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type UnconfirmedConflictGroupCount: int
+        :param _CreatedTime: <p>创建时间（RFC3339，UTC）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CreatedTime: str
+        :param _ExpiredTime: <p>到期时间（RFC3339，UTC），估算值：创建时间 + 72 小时</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ExpiredTime: str
+        :param _AgentId: <p>Agent 业务 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AgentId: str
+        :param _AgentName: <p>Agent 名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AgentName: str
+        :param _VersionId: <p>Agent 版本 ID（十进制字符串）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type VersionId: str
+        :param _VersionName: <p>版本名称，如 prod-3</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type VersionName: str
+        """
+        self._EvolutionId = None
+        self._Status = None
+        self._ReviewStatus = None
+        self._EffectStatus = None
+        self._ChangeCount = None
+        self._RejectedChangeCount = None
+        self._UnconfirmedConflictGroupCount = None
+        self._CreatedTime = None
+        self._ExpiredTime = None
+        self._AgentId = None
+        self._AgentName = None
+        self._VersionId = None
+        self._VersionName = None
+
+    @property
+    def EvolutionId(self):
+        r"""<p>进化记录 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._EvolutionId
+
+    @EvolutionId.setter
+    def EvolutionId(self, EvolutionId):
+        self._EvolutionId = EvolutionId
+
+    @property
+    def Status(self):
+        r"""<p>整体状态：GENERATING（生成中）/ PENDING_REVIEW（待审）/ SUBMITTING（提交中）/ SUCCEEDED（成功）/ REJECTED（已驳回）/ FAILED（失败）/ EXPIRED（已过期）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def ReviewStatus(self):
+        r"""<p>审核状态：PENDING（待审核）/ APPROVED（已通过）/ PARTIALLY_APPROVED（部分通过）/ REJECTED（已驳回）/ INVALID（已失效）。由 Status 与审批记录派生，不适用时不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ReviewStatus
+
+    @ReviewStatus.setter
+    def ReviewStatus(self, ReviewStatus):
+        self._ReviewStatus = ReviewStatus
+
+    @property
+    def EffectStatus(self):
+        r"""<p>生效状态：APPLYING（生效中）/ EFFECTIVE（已生效）/ PARTIALLY_EFFECTIVE（部分生效，暂无数据来源，现阶段不会出现）/ FAILED（生效失败）。不适用时不返回；调用方对未知取值需兜底</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._EffectStatus
+
+    @EffectStatus.setter
+    def EffectStatus(self, EffectStatus):
+        self._EffectStatus = EffectStatus
+
+    @property
+    def ChangeCount(self):
+        r"""<p>这一轮的变更总数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._ChangeCount
+
+    @ChangeCount.setter
+    def ChangeCount(self, ChangeCount):
+        self._ChangeCount = ChangeCount
+
+    @property
+    def RejectedChangeCount(self):
+        r"""<p>被单条驳回（本轮不发布）的变更数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._RejectedChangeCount
+
+    @RejectedChangeCount.setter
+    def RejectedChangeCount(self, RejectedChangeCount):
+        self._RejectedChangeCount = RejectedChangeCount
+
+    @property
+    def UnconfirmedConflictGroupCount(self):
+        r"""<p>还没选边的冲突组数（被单条驳回的变更不计）。大于 0 时不能批准</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._UnconfirmedConflictGroupCount
+
+    @UnconfirmedConflictGroupCount.setter
+    def UnconfirmedConflictGroupCount(self, UnconfirmedConflictGroupCount):
+        self._UnconfirmedConflictGroupCount = UnconfirmedConflictGroupCount
+
+    @property
+    def CreatedTime(self):
+        r"""<p>创建时间（RFC3339，UTC）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CreatedTime
+
+    @CreatedTime.setter
+    def CreatedTime(self, CreatedTime):
+        self._CreatedTime = CreatedTime
+
+    @property
+    def ExpiredTime(self):
+        r"""<p>到期时间（RFC3339，UTC），估算值：创建时间 + 72 小时</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ExpiredTime
+
+    @ExpiredTime.setter
+    def ExpiredTime(self, ExpiredTime):
+        self._ExpiredTime = ExpiredTime
+
+    @property
+    def AgentId(self):
+        r"""<p>Agent 业务 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._AgentId
+
+    @AgentId.setter
+    def AgentId(self, AgentId):
+        self._AgentId = AgentId
+
+    @property
+    def AgentName(self):
+        r"""<p>Agent 名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._AgentName
+
+    @AgentName.setter
+    def AgentName(self, AgentName):
+        self._AgentName = AgentName
+
+    @property
+    def VersionId(self):
+        r"""<p>Agent 版本 ID（十进制字符串）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._VersionId
+
+    @VersionId.setter
+    def VersionId(self, VersionId):
+        self._VersionId = VersionId
+
+    @property
+    def VersionName(self):
+        r"""<p>版本名称，如 prod-3</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._VersionName
+
+    @VersionName.setter
+    def VersionName(self, VersionName):
+        self._VersionName = VersionName
+
+
+    def _deserialize(self, params):
+        self._EvolutionId = params.get("EvolutionId")
+        self._Status = params.get("Status")
+        self._ReviewStatus = params.get("ReviewStatus")
+        self._EffectStatus = params.get("EffectStatus")
+        self._ChangeCount = params.get("ChangeCount")
+        self._RejectedChangeCount = params.get("RejectedChangeCount")
+        self._UnconfirmedConflictGroupCount = params.get("UnconfirmedConflictGroupCount")
+        self._CreatedTime = params.get("CreatedTime")
+        self._ExpiredTime = params.get("ExpiredTime")
+        self._AgentId = params.get("AgentId")
+        self._AgentName = params.get("AgentName")
+        self._VersionId = params.get("VersionId")
+        self._VersionName = params.get("VersionName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MemoryImportStatus(AbstractModel):
+    r"""一次导入的状态
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ImportId: <p>导入 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ImportId: str
+        :param _Status: <p>导入状态：RUNNING（处理中）/ SUCCEEDED（全部成功）/ PARTIAL_FAILED（部分段失败或未提交）/ FAILED（全部失败）/ NEEDS_REVIEW（待核对）。进入终态时概览已刷新（刷新重试用尽的情况除外）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Status: str
+        :param _SegmentCount: <p>切分后的总段数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SegmentCount: int
+        :param _SubmittedCount: <p>已提交给平台的段数；小于 SegmentCount 说明提交中途失败</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SubmittedCount: int
+        :param _SucceededCount: <p>平台处理成功的段数。不等于写入的条目数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SucceededCount: int
+        :param _FailedCount: <p>平台处理失败的段数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type FailedCount: int
+        :param _Operator: <p>操作人</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Operator: :class:`tencentcloud.workbuddyenterprise.v20260709.models.MemberRef`
+        :param _CreatedTime: <p>创建时间（RFC3339，UTC）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CreatedTime: str
+        :param _FinishedTime: <p>结束时间（RFC3339，UTC），未结束不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type FinishedTime: str
+        """
+        self._ImportId = None
+        self._Status = None
+        self._SegmentCount = None
+        self._SubmittedCount = None
+        self._SucceededCount = None
+        self._FailedCount = None
+        self._Operator = None
+        self._CreatedTime = None
+        self._FinishedTime = None
+
+    @property
+    def ImportId(self):
+        r"""<p>导入 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ImportId
+
+    @ImportId.setter
+    def ImportId(self, ImportId):
+        self._ImportId = ImportId
+
+    @property
+    def Status(self):
+        r"""<p>导入状态：RUNNING（处理中）/ SUCCEEDED（全部成功）/ PARTIAL_FAILED（部分段失败或未提交）/ FAILED（全部失败）/ NEEDS_REVIEW（待核对）。进入终态时概览已刷新（刷新重试用尽的情况除外）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def SegmentCount(self):
+        r"""<p>切分后的总段数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._SegmentCount
+
+    @SegmentCount.setter
+    def SegmentCount(self, SegmentCount):
+        self._SegmentCount = SegmentCount
+
+    @property
+    def SubmittedCount(self):
+        r"""<p>已提交给平台的段数；小于 SegmentCount 说明提交中途失败</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._SubmittedCount
+
+    @SubmittedCount.setter
+    def SubmittedCount(self, SubmittedCount):
+        self._SubmittedCount = SubmittedCount
+
+    @property
+    def SucceededCount(self):
+        r"""<p>平台处理成功的段数。不等于写入的条目数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._SucceededCount
+
+    @SucceededCount.setter
+    def SucceededCount(self, SucceededCount):
+        self._SucceededCount = SucceededCount
+
+    @property
+    def FailedCount(self):
+        r"""<p>平台处理失败的段数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._FailedCount
+
+    @FailedCount.setter
+    def FailedCount(self, FailedCount):
+        self._FailedCount = FailedCount
+
+    @property
+    def Operator(self):
+        r"""<p>操作人</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.workbuddyenterprise.v20260709.models.MemberRef`
+        """
+        return self._Operator
+
+    @Operator.setter
+    def Operator(self, Operator):
+        self._Operator = Operator
+
+    @property
+    def CreatedTime(self):
+        r"""<p>创建时间（RFC3339，UTC）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CreatedTime
+
+    @CreatedTime.setter
+    def CreatedTime(self, CreatedTime):
+        self._CreatedTime = CreatedTime
+
+    @property
+    def FinishedTime(self):
+        r"""<p>结束时间（RFC3339，UTC），未结束不返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._FinishedTime
+
+    @FinishedTime.setter
+    def FinishedTime(self, FinishedTime):
+        self._FinishedTime = FinishedTime
+
+
+    def _deserialize(self, params):
+        self._ImportId = params.get("ImportId")
+        self._Status = params.get("Status")
+        self._SegmentCount = params.get("SegmentCount")
+        self._SubmittedCount = params.get("SubmittedCount")
+        self._SucceededCount = params.get("SucceededCount")
+        self._FailedCount = params.get("FailedCount")
+        if params.get("Operator") is not None:
+            self._Operator = MemberRef()
+            self._Operator._deserialize(params.get("Operator"))
+        self._CreatedTime = params.get("CreatedTime")
+        self._FinishedTime = params.get("FinishedTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MemoryScopeSummary(AbstractModel):
+    r"""一级记忆（Agent 级或个人级）的概览与最近一次修改 / 导入
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Visible: 调用者是否可见该级记忆。Agent 级仅创建人与管理员可见，其他人为 false 且不含任何内容
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Visible: bool
+        :param _Summary: 平台已保存的概览，空串表示尚未生成或还没有记忆。只读已保存的，不触发重新生成，可能落后于最新写入
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Summary: str
+        :param _GeneratedTime: 概览的生成时间（RFC3339，UTC）；没有概览时不返回
+注意：此字段可能返回 null，表示取不到有效值。
+        :type GeneratedTime: str
+        :param _SummaryUnavailable: 为 true 表示读取概览失败（平台暂时不可用），应提示稍后重试，不能当作“尚无概览”；最近一次修改 / 导入来自本地记录，不受影响
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SummaryUnavailable: bool
+        :param _LatestEdit: 最近一次对话修改；没修改过不返回
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LatestEdit: :class:`tencentcloud.workbuddyenterprise.v20260709.models.MemoryEditStatus`
+        :param _LatestImport: 最近一次导入；没导入过不返回
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LatestImport: :class:`tencentcloud.workbuddyenterprise.v20260709.models.MemoryImportStatus`
+        """
+        self._Visible = None
+        self._Summary = None
+        self._GeneratedTime = None
+        self._SummaryUnavailable = None
+        self._LatestEdit = None
+        self._LatestImport = None
+
+    @property
+    def Visible(self):
+        r"""调用者是否可见该级记忆。Agent 级仅创建人与管理员可见，其他人为 false 且不含任何内容
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._Visible
+
+    @Visible.setter
+    def Visible(self, Visible):
+        self._Visible = Visible
+
+    @property
+    def Summary(self):
+        r"""平台已保存的概览，空串表示尚未生成或还没有记忆。只读已保存的，不触发重新生成，可能落后于最新写入
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Summary
+
+    @Summary.setter
+    def Summary(self, Summary):
+        self._Summary = Summary
+
+    @property
+    def GeneratedTime(self):
+        r"""概览的生成时间（RFC3339，UTC）；没有概览时不返回
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._GeneratedTime
+
+    @GeneratedTime.setter
+    def GeneratedTime(self, GeneratedTime):
+        self._GeneratedTime = GeneratedTime
+
+    @property
+    def SummaryUnavailable(self):
+        r"""为 true 表示读取概览失败（平台暂时不可用），应提示稍后重试，不能当作“尚无概览”；最近一次修改 / 导入来自本地记录，不受影响
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._SummaryUnavailable
+
+    @SummaryUnavailable.setter
+    def SummaryUnavailable(self, SummaryUnavailable):
+        self._SummaryUnavailable = SummaryUnavailable
+
+    @property
+    def LatestEdit(self):
+        r"""最近一次对话修改；没修改过不返回
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.workbuddyenterprise.v20260709.models.MemoryEditStatus`
+        """
+        return self._LatestEdit
+
+    @LatestEdit.setter
+    def LatestEdit(self, LatestEdit):
+        self._LatestEdit = LatestEdit
+
+    @property
+    def LatestImport(self):
+        r"""最近一次导入；没导入过不返回
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.workbuddyenterprise.v20260709.models.MemoryImportStatus`
+        """
+        return self._LatestImport
+
+    @LatestImport.setter
+    def LatestImport(self, LatestImport):
+        self._LatestImport = LatestImport
+
+
+    def _deserialize(self, params):
+        self._Visible = params.get("Visible")
+        self._Summary = params.get("Summary")
+        self._GeneratedTime = params.get("GeneratedTime")
+        self._SummaryUnavailable = params.get("SummaryUnavailable")
+        if params.get("LatestEdit") is not None:
+            self._LatestEdit = MemoryEditStatus()
+            self._LatestEdit._deserialize(params.get("LatestEdit"))
+        if params.get("LatestImport") is not None:
+            self._LatestImport = MemoryImportStatus()
+            self._LatestImport._deserialize(params.get("LatestImport"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class MessageEvent(AbstractModel):
     r"""消息事件
 
@@ -7828,6 +10887,87 @@ class MessageEvent(AbstractModel):
         
 
 
+class MessageEventContentBlock(AbstractModel):
+    r"""消息中的文本片段或附件引用，按顺序组成用户可见内容。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Type: <p>内容块类型，用于区分文本和附件。</p><p>枚举值：</p><ul><li>TEXT： 文本内容块，使用 Text 字段。</li><li>ATTACHMENT： 附件内容块，使用 ArtifactId 和 FileName 字段。</li></ul>
+        :type Type: str
+        :param _Text: <p>文本内容块的文本；Type 为 TEXT 时用于按顺序展示用户输入。</p>
+        :type Text: str
+        :param _ArtifactId: <p>附件对应的会话物料 ID，Type 为 ATTACHMENT 时用于识别附件并获取下载链接。</p>
+        :type ArtifactId: str
+        :param _FileName: <p>附件展示文件名，Type 为 ATTACHMENT 时可用于展示文件控件。</p>
+        :type FileName: str
+        """
+        self._Type = None
+        self._Text = None
+        self._ArtifactId = None
+        self._FileName = None
+
+    @property
+    def Type(self):
+        r"""<p>内容块类型，用于区分文本和附件。</p><p>枚举值：</p><ul><li>TEXT： 文本内容块，使用 Text 字段。</li><li>ATTACHMENT： 附件内容块，使用 ArtifactId 和 FileName 字段。</li></ul>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def Text(self):
+        r"""<p>文本内容块的文本；Type 为 TEXT 时用于按顺序展示用户输入。</p>
+        :rtype: str
+        """
+        return self._Text
+
+    @Text.setter
+    def Text(self, Text):
+        self._Text = Text
+
+    @property
+    def ArtifactId(self):
+        r"""<p>附件对应的会话物料 ID，Type 为 ATTACHMENT 时用于识别附件并获取下载链接。</p>
+        :rtype: str
+        """
+        return self._ArtifactId
+
+    @ArtifactId.setter
+    def ArtifactId(self, ArtifactId):
+        self._ArtifactId = ArtifactId
+
+    @property
+    def FileName(self):
+        r"""<p>附件展示文件名，Type 为 ATTACHMENT 时可用于展示文件控件。</p>
+        :rtype: str
+        """
+        return self._FileName
+
+    @FileName.setter
+    def FileName(self, FileName):
+        self._FileName = FileName
+
+
+    def _deserialize(self, params):
+        self._Type = params.get("Type")
+        self._Text = params.get("Text")
+        self._ArtifactId = params.get("ArtifactId")
+        self._FileName = params.get("FileName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class MessageEventMessage(AbstractModel):
     r"""消息内容
 
@@ -7841,9 +10981,12 @@ class MessageEventMessage(AbstractModel):
         :param _TokenUsage: <p>Token用量</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type TokenUsage: :class:`tencentcloud.workbuddyenterprise.v20260709.models.TokenUsage`
+        :param _ContentBlockSet: <p>用户消息的有序内容块列表，包含文本和附件。</p><p>按顺序渲染各内容块；Type 为 TEXT 时显示 Text，为 ATTACHMENT 时可根据 FileName 和 ArtifactId 显示附件控件。有内容块时避免重复渲染 Content；内容块缺省时回退显示 Content。旧消息只有文件名时不能从文本推断附件 ID。</p>
+        :type ContentBlockSet: list of MessageEventContentBlock
         """
         self._Content = None
         self._TokenUsage = None
+        self._ContentBlockSet = None
 
     @property
     def Content(self):
@@ -7869,12 +11012,29 @@ class MessageEventMessage(AbstractModel):
     def TokenUsage(self, TokenUsage):
         self._TokenUsage = TokenUsage
 
+    @property
+    def ContentBlockSet(self):
+        r"""<p>用户消息的有序内容块列表，包含文本和附件。</p><p>按顺序渲染各内容块；Type 为 TEXT 时显示 Text，为 ATTACHMENT 时可根据 FileName 和 ArtifactId 显示附件控件。有内容块时避免重复渲染 Content；内容块缺省时回退显示 Content。旧消息只有文件名时不能从文本推断附件 ID。</p>
+        :rtype: list of MessageEventContentBlock
+        """
+        return self._ContentBlockSet
+
+    @ContentBlockSet.setter
+    def ContentBlockSet(self, ContentBlockSet):
+        self._ContentBlockSet = ContentBlockSet
+
 
     def _deserialize(self, params):
         self._Content = params.get("Content")
         if params.get("TokenUsage") is not None:
             self._TokenUsage = TokenUsage()
             self._TokenUsage._deserialize(params.get("TokenUsage"))
+        if params.get("ContentBlockSet") is not None:
+            self._ContentBlockSet = []
+            for item in params.get("ContentBlockSet"):
+                obj = MessageEventContentBlock()
+                obj._deserialize(item)
+                self._ContentBlockSet.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -8494,6 +11654,242 @@ class ModifyAgentA2AConfigResponse(AbstractModel):
         if params.get("A2AConfig") is not None:
             self._A2AConfig = A2AConfig()
             self._A2AConfig._deserialize(params.get("A2AConfig"))
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyAgentMemoryEvolutionChangeRequest(AbstractModel):
+    r"""ModifyAgentMemoryEvolutionChange请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AgentId: Agent 业务 ID
+        :type AgentId: str
+        :param _VersionId: Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离
+        :type VersionId: str
+        :param _EvolutionId: 进化记录 ID（DescribeAgentMemoryEvolutionList / DescribeMemoryEvolutionReviewList 返回）
+        :type EvolutionId: str
+        :param _ChangeId: 变更 ID（DescribeAgentMemoryEvolution 返回的 ChangeSet[].ChangeId）
+        :type ChangeId: str
+        :param _Title: 新标题；未传不改；去除首尾空白后不能为空，最长 200 个字符
+        :type Title: str
+        :param _Body: 新正文；未传不改；不能为空，最长 10000 个字符
+        :type Body: str
+        :param _Rejected: true 驳回本条（本轮不发布）；false 取消驳回；未传不改
+        :type Rejected: bool
+        :param _RejectReason: 驳回原因，只在 Rejected=true 时使用，最长 512 个字符（超出截断）
+        :type RejectReason: str
+        :param _ConflictDecisionSet: 给本条变更下的冲突组选边；同一冲突组不能重复
+        :type ConflictDecisionSet: list of MemoryConflictDecision
+        """
+        self._AgentId = None
+        self._VersionId = None
+        self._EvolutionId = None
+        self._ChangeId = None
+        self._Title = None
+        self._Body = None
+        self._Rejected = None
+        self._RejectReason = None
+        self._ConflictDecisionSet = None
+
+    @property
+    def AgentId(self):
+        r"""Agent 业务 ID
+        :rtype: str
+        """
+        return self._AgentId
+
+    @AgentId.setter
+    def AgentId(self, AgentId):
+        self._AgentId = AgentId
+
+    @property
+    def VersionId(self):
+        r"""Agent 版本 ID（十进制字符串，与 DescribeAgentVersionList 返回的一致）。必须属于该 Agent；记忆按版本隔离
+        :rtype: str
+        """
+        return self._VersionId
+
+    @VersionId.setter
+    def VersionId(self, VersionId):
+        self._VersionId = VersionId
+
+    @property
+    def EvolutionId(self):
+        r"""进化记录 ID（DescribeAgentMemoryEvolutionList / DescribeMemoryEvolutionReviewList 返回）
+        :rtype: str
+        """
+        return self._EvolutionId
+
+    @EvolutionId.setter
+    def EvolutionId(self, EvolutionId):
+        self._EvolutionId = EvolutionId
+
+    @property
+    def ChangeId(self):
+        r"""变更 ID（DescribeAgentMemoryEvolution 返回的 ChangeSet[].ChangeId）
+        :rtype: str
+        """
+        return self._ChangeId
+
+    @ChangeId.setter
+    def ChangeId(self, ChangeId):
+        self._ChangeId = ChangeId
+
+    @property
+    def Title(self):
+        r"""新标题；未传不改；去除首尾空白后不能为空，最长 200 个字符
+        :rtype: str
+        """
+        return self._Title
+
+    @Title.setter
+    def Title(self, Title):
+        self._Title = Title
+
+    @property
+    def Body(self):
+        r"""新正文；未传不改；不能为空，最长 10000 个字符
+        :rtype: str
+        """
+        return self._Body
+
+    @Body.setter
+    def Body(self, Body):
+        self._Body = Body
+
+    @property
+    def Rejected(self):
+        r"""true 驳回本条（本轮不发布）；false 取消驳回；未传不改
+        :rtype: bool
+        """
+        return self._Rejected
+
+    @Rejected.setter
+    def Rejected(self, Rejected):
+        self._Rejected = Rejected
+
+    @property
+    def RejectReason(self):
+        r"""驳回原因，只在 Rejected=true 时使用，最长 512 个字符（超出截断）
+        :rtype: str
+        """
+        return self._RejectReason
+
+    @RejectReason.setter
+    def RejectReason(self, RejectReason):
+        self._RejectReason = RejectReason
+
+    @property
+    def ConflictDecisionSet(self):
+        r"""给本条变更下的冲突组选边；同一冲突组不能重复
+        :rtype: list of MemoryConflictDecision
+        """
+        return self._ConflictDecisionSet
+
+    @ConflictDecisionSet.setter
+    def ConflictDecisionSet(self, ConflictDecisionSet):
+        self._ConflictDecisionSet = ConflictDecisionSet
+
+
+    def _deserialize(self, params):
+        self._AgentId = params.get("AgentId")
+        self._VersionId = params.get("VersionId")
+        self._EvolutionId = params.get("EvolutionId")
+        self._ChangeId = params.get("ChangeId")
+        self._Title = params.get("Title")
+        self._Body = params.get("Body")
+        self._Rejected = params.get("Rejected")
+        self._RejectReason = params.get("RejectReason")
+        if params.get("ConflictDecisionSet") is not None:
+            self._ConflictDecisionSet = []
+            for item in params.get("ConflictDecisionSet"):
+                obj = MemoryConflictDecision()
+                obj._deserialize(item)
+                self._ConflictDecisionSet.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyAgentMemoryEvolutionChangeResponse(AbstractModel):
+    r"""ModifyAgentMemoryEvolutionChange返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Change: 修正后的该条变更
+        :type Change: :class:`tencentcloud.workbuddyenterprise.v20260709.models.MemoryEvolutionChange`
+        :param _UnconfirmedConflictGroupCount: 修正后这一轮仍未确认的冲突组数
+        :type UnconfirmedConflictGroupCount: int
+        :param _RejectedChangeCount: 修正后这一轮被单条驳回的变更数
+        :type RejectedChangeCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Change = None
+        self._UnconfirmedConflictGroupCount = None
+        self._RejectedChangeCount = None
+        self._RequestId = None
+
+    @property
+    def Change(self):
+        r"""修正后的该条变更
+        :rtype: :class:`tencentcloud.workbuddyenterprise.v20260709.models.MemoryEvolutionChange`
+        """
+        return self._Change
+
+    @Change.setter
+    def Change(self, Change):
+        self._Change = Change
+
+    @property
+    def UnconfirmedConflictGroupCount(self):
+        r"""修正后这一轮仍未确认的冲突组数
+        :rtype: int
+        """
+        return self._UnconfirmedConflictGroupCount
+
+    @UnconfirmedConflictGroupCount.setter
+    def UnconfirmedConflictGroupCount(self, UnconfirmedConflictGroupCount):
+        self._UnconfirmedConflictGroupCount = UnconfirmedConflictGroupCount
+
+    @property
+    def RejectedChangeCount(self):
+        r"""修正后这一轮被单条驳回的变更数
+        :rtype: int
+        """
+        return self._RejectedChangeCount
+
+    @RejectedChangeCount.setter
+    def RejectedChangeCount(self, RejectedChangeCount):
+        self._RejectedChangeCount = RejectedChangeCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Change") is not None:
+            self._Change = MemoryEvolutionChange()
+            self._Change._deserialize(params.get("Change"))
+        self._UnconfirmedConflictGroupCount = params.get("UnconfirmedConflictGroupCount")
+        self._RejectedChangeCount = params.get("RejectedChangeCount")
         self._RequestId = params.get("RequestId")
 
 
@@ -11199,4 +14595,269 @@ class UnbindExternalAgentResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._Status = params.get("Status")
+        self._RequestId = params.get("RequestId")
+
+
+class UploadHeader(AbstractModel):
+    r"""直传 PUT 需要原样携带的请求头
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: <p>请求头名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Name: str
+        :param _Value: <p>请求头取值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Value: str
+        """
+        self._Name = None
+        self._Value = None
+
+    @property
+    def Name(self):
+        r"""<p>请求头名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Value(self):
+        r"""<p>请求头取值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class UploadSessionAttachmentRequest(AbstractModel):
+    r"""UploadSessionAttachment请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SessionId: <p>目标会话 ID。内容、登记、确认三种模式都必须传。</p>
+        :type SessionId: str
+        :param _FileName: <p>文件名，含扩展名；服务端只取 basename，会剥掉路径。内容模式与登记模式必填，确认模式可省略。</p>
+        :type FileName: str
+        :param _FileContent: <p>文件原始字节的标准 Base64（去掉 data:...;base64, 前缀），空字符串表示空文件。仅内容模式使用：与 FileSize、ArtifactId 三者互斥。受云 API 请求包 10 MB 限制，原文件约 7.5 MB 以内；更大的文件改用 FileSize 登记直传。</p>
+        :type FileContent: str
+        :param _FileSize: <p>登记模式必填：声明的文件字节数，必须与实际上传的字节数一致，也是直传 PUT 的长度约束。与 FileContent、ArtifactId 互斥。超过服务端上限返回 InvalidParameterValue.AttachmentTooLarge。</p>
+        :type FileSize: int
+        :param _ArtifactId: <p>确认模式必填：登记步骤返回的产物 ID。确认成功后该 ID 才能随 ACP session/prompt 引用。与 FileContent、FileSize 互斥；同一 ID 可重复确认（幂等）。</p>
+        :type ArtifactId: str
+        :param _ContentType: <p>文件 MIME 类型，未知时可省略，省略时按扩展名推断。登记模式下该值写入直传签名，PUT 时必须原样带上同一个值，否则存储拒绝。</p>
+        :type ContentType: str
+        """
+        self._SessionId = None
+        self._FileName = None
+        self._FileContent = None
+        self._FileSize = None
+        self._ArtifactId = None
+        self._ContentType = None
+
+    @property
+    def SessionId(self):
+        r"""<p>目标会话 ID。内容、登记、确认三种模式都必须传。</p>
+        :rtype: str
+        """
+        return self._SessionId
+
+    @SessionId.setter
+    def SessionId(self, SessionId):
+        self._SessionId = SessionId
+
+    @property
+    def FileName(self):
+        r"""<p>文件名，含扩展名；服务端只取 basename，会剥掉路径。内容模式与登记模式必填，确认模式可省略。</p>
+        :rtype: str
+        """
+        return self._FileName
+
+    @FileName.setter
+    def FileName(self, FileName):
+        self._FileName = FileName
+
+    @property
+    def FileContent(self):
+        r"""<p>文件原始字节的标准 Base64（去掉 data:...;base64, 前缀），空字符串表示空文件。仅内容模式使用：与 FileSize、ArtifactId 三者互斥。受云 API 请求包 10 MB 限制，原文件约 7.5 MB 以内；更大的文件改用 FileSize 登记直传。</p>
+        :rtype: str
+        """
+        return self._FileContent
+
+    @FileContent.setter
+    def FileContent(self, FileContent):
+        self._FileContent = FileContent
+
+    @property
+    def FileSize(self):
+        r"""<p>登记模式必填：声明的文件字节数，必须与实际上传的字节数一致，也是直传 PUT 的长度约束。与 FileContent、ArtifactId 互斥。超过服务端上限返回 InvalidParameterValue.AttachmentTooLarge。</p>
+        :rtype: int
+        """
+        return self._FileSize
+
+    @FileSize.setter
+    def FileSize(self, FileSize):
+        self._FileSize = FileSize
+
+    @property
+    def ArtifactId(self):
+        r"""<p>确认模式必填：登记步骤返回的产物 ID。确认成功后该 ID 才能随 ACP session/prompt 引用。与 FileContent、FileSize 互斥；同一 ID 可重复确认（幂等）。</p>
+        :rtype: str
+        """
+        return self._ArtifactId
+
+    @ArtifactId.setter
+    def ArtifactId(self, ArtifactId):
+        self._ArtifactId = ArtifactId
+
+    @property
+    def ContentType(self):
+        r"""<p>文件 MIME 类型，未知时可省略，省略时按扩展名推断。登记模式下该值写入直传签名，PUT 时必须原样带上同一个值，否则存储拒绝。</p>
+        :rtype: str
+        """
+        return self._ContentType
+
+    @ContentType.setter
+    def ContentType(self, ContentType):
+        self._ContentType = ContentType
+
+
+    def _deserialize(self, params):
+        self._SessionId = params.get("SessionId")
+        self._FileName = params.get("FileName")
+        self._FileContent = params.get("FileContent")
+        self._FileSize = params.get("FileSize")
+        self._ArtifactId = params.get("ArtifactId")
+        self._ContentType = params.get("ContentType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class UploadSessionAttachmentResponse(AbstractModel):
+    r"""UploadSessionAttachment返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ArtifactId: <p>会话产物 ID，随 ACP session/prompt 的 _meta[&quot;codebuddy.ai&quot;].artifactIds 下发；三种模式都会返回。</p>
+        :type ArtifactId: str
+        :param _UploadUrl: <p>仅登记模式返回：COS 预签名上传地址。含签名凭据，禁止写日志或持久化。前端对该地址发 PUT，body 为文件本身。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type UploadUrl: str
+        :param _UploadHeaders: <p>仅登记模式返回：PUT 必须原样携带的请求头。当前只含 Content-Type；Content-Length 由浏览器自动生成，其值必须等于登记时的 FileSize。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type UploadHeaders: list of UploadHeader
+        :param _UploadExpiredTime: <p>仅登记模式返回：UploadUrl 的失效时间，RFC3339 UTC，默认登记后 30 分钟。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type UploadExpiredTime: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ArtifactId = None
+        self._UploadUrl = None
+        self._UploadHeaders = None
+        self._UploadExpiredTime = None
+        self._RequestId = None
+
+    @property
+    def ArtifactId(self):
+        r"""<p>会话产物 ID，随 ACP session/prompt 的 _meta[&quot;codebuddy.ai&quot;].artifactIds 下发；三种模式都会返回。</p>
+        :rtype: str
+        """
+        return self._ArtifactId
+
+    @ArtifactId.setter
+    def ArtifactId(self, ArtifactId):
+        self._ArtifactId = ArtifactId
+
+    @property
+    def UploadUrl(self):
+        r"""<p>仅登记模式返回：COS 预签名上传地址。含签名凭据，禁止写日志或持久化。前端对该地址发 PUT，body 为文件本身。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._UploadUrl
+
+    @UploadUrl.setter
+    def UploadUrl(self, UploadUrl):
+        self._UploadUrl = UploadUrl
+
+    @property
+    def UploadHeaders(self):
+        r"""<p>仅登记模式返回：PUT 必须原样携带的请求头。当前只含 Content-Type；Content-Length 由浏览器自动生成，其值必须等于登记时的 FileSize。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of UploadHeader
+        """
+        return self._UploadHeaders
+
+    @UploadHeaders.setter
+    def UploadHeaders(self, UploadHeaders):
+        self._UploadHeaders = UploadHeaders
+
+    @property
+    def UploadExpiredTime(self):
+        r"""<p>仅登记模式返回：UploadUrl 的失效时间，RFC3339 UTC，默认登记后 30 分钟。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._UploadExpiredTime
+
+    @UploadExpiredTime.setter
+    def UploadExpiredTime(self, UploadExpiredTime):
+        self._UploadExpiredTime = UploadExpiredTime
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._ArtifactId = params.get("ArtifactId")
+        self._UploadUrl = params.get("UploadUrl")
+        if params.get("UploadHeaders") is not None:
+            self._UploadHeaders = []
+            for item in params.get("UploadHeaders"):
+                obj = UploadHeader()
+                obj._deserialize(item)
+                self._UploadHeaders.append(obj)
+        self._UploadExpiredTime = params.get("UploadExpiredTime")
         self._RequestId = params.get("RequestId")

@@ -1241,6 +1241,287 @@ class ClientToken(AbstractModel):
         
 
 
+class ClusterInfo(AbstractModel):
+    r"""集群基本字段
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ClusterId: <p>集群ID</p>
+        :type ClusterId: str
+        :param _Name: <p>集群名</p>
+        :type Name: str
+        :param _Zone: <p>子网所在的可用区</p>
+        :type Zone: str
+        :param _Type: <p>集群类型, 可填goosefs</p>
+        :type Type: str
+        :param _Status: <p>集群状态 ACTIVE(运行中), CREATING(创建中), DESTROYING(销毁中), FAIL(创建失败),Expanding(扩容中)</p>
+        :type Status: str
+        :param _VpcId: <p>vpc ID</p>
+        :type VpcId: str
+        :param _SubnetId: <p>子网ID</p>
+        :type SubnetId: str
+        :param _CreateTime: <p>创建时间</p>
+        :type CreateTime: str
+        :param _ModifyTime: <p>更新属性时间</p>
+        :type ModifyTime: str
+        :param _Tag: <p>Tag数组</p>
+        :type Tag: list of Tag
+        :param _SoftVersion: <p>集群版本号</p>
+        :type SoftVersion: str
+        :param _ClusterDeployType: <p>集群部署模式</p>
+        :type ClusterDeployType: str
+        :param _DataCapacity: <p>集群容量，master 托管模式时=纳管 worker 容量</p>
+        :type DataCapacity: int
+        :param _MasterNodeCount: <p>master 节点数量</p>
+        :type MasterNodeCount: int
+        :param _WorkerNodeCount: <p>worker 节点数量</p>
+        :type WorkerNodeCount: int
+        :param _ClientNodeCount: <p>client 节点数</p>
+        :type ClientNodeCount: int
+        :param _OwnerUin: <p>拥有者Uin</p>
+        :type OwnerUin: int
+        """
+        self._ClusterId = None
+        self._Name = None
+        self._Zone = None
+        self._Type = None
+        self._Status = None
+        self._VpcId = None
+        self._SubnetId = None
+        self._CreateTime = None
+        self._ModifyTime = None
+        self._Tag = None
+        self._SoftVersion = None
+        self._ClusterDeployType = None
+        self._DataCapacity = None
+        self._MasterNodeCount = None
+        self._WorkerNodeCount = None
+        self._ClientNodeCount = None
+        self._OwnerUin = None
+
+    @property
+    def ClusterId(self):
+        r"""<p>集群ID</p>
+        :rtype: str
+        """
+        return self._ClusterId
+
+    @ClusterId.setter
+    def ClusterId(self, ClusterId):
+        self._ClusterId = ClusterId
+
+    @property
+    def Name(self):
+        r"""<p>集群名</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Zone(self):
+        r"""<p>子网所在的可用区</p>
+        :rtype: str
+        """
+        return self._Zone
+
+    @Zone.setter
+    def Zone(self, Zone):
+        self._Zone = Zone
+
+    @property
+    def Type(self):
+        r"""<p>集群类型, 可填goosefs</p>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def Status(self):
+        r"""<p>集群状态 ACTIVE(运行中), CREATING(创建中), DESTROYING(销毁中), FAIL(创建失败),Expanding(扩容中)</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def VpcId(self):
+        r"""<p>vpc ID</p>
+        :rtype: str
+        """
+        return self._VpcId
+
+    @VpcId.setter
+    def VpcId(self, VpcId):
+        self._VpcId = VpcId
+
+    @property
+    def SubnetId(self):
+        r"""<p>子网ID</p>
+        :rtype: str
+        """
+        return self._SubnetId
+
+    @SubnetId.setter
+    def SubnetId(self, SubnetId):
+        self._SubnetId = SubnetId
+
+    @property
+    def CreateTime(self):
+        r"""<p>创建时间</p>
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def ModifyTime(self):
+        r"""<p>更新属性时间</p>
+        :rtype: str
+        """
+        return self._ModifyTime
+
+    @ModifyTime.setter
+    def ModifyTime(self, ModifyTime):
+        self._ModifyTime = ModifyTime
+
+    @property
+    def Tag(self):
+        r"""<p>Tag数组</p>
+        :rtype: list of Tag
+        """
+        return self._Tag
+
+    @Tag.setter
+    def Tag(self, Tag):
+        self._Tag = Tag
+
+    @property
+    def SoftVersion(self):
+        r"""<p>集群版本号</p>
+        :rtype: str
+        """
+        return self._SoftVersion
+
+    @SoftVersion.setter
+    def SoftVersion(self, SoftVersion):
+        self._SoftVersion = SoftVersion
+
+    @property
+    def ClusterDeployType(self):
+        r"""<p>集群部署模式</p>
+        :rtype: str
+        """
+        return self._ClusterDeployType
+
+    @ClusterDeployType.setter
+    def ClusterDeployType(self, ClusterDeployType):
+        self._ClusterDeployType = ClusterDeployType
+
+    @property
+    def DataCapacity(self):
+        r"""<p>集群容量，master 托管模式时=纳管 worker 容量</p>
+        :rtype: int
+        """
+        return self._DataCapacity
+
+    @DataCapacity.setter
+    def DataCapacity(self, DataCapacity):
+        self._DataCapacity = DataCapacity
+
+    @property
+    def MasterNodeCount(self):
+        r"""<p>master 节点数量</p>
+        :rtype: int
+        """
+        return self._MasterNodeCount
+
+    @MasterNodeCount.setter
+    def MasterNodeCount(self, MasterNodeCount):
+        self._MasterNodeCount = MasterNodeCount
+
+    @property
+    def WorkerNodeCount(self):
+        r"""<p>worker 节点数量</p>
+        :rtype: int
+        """
+        return self._WorkerNodeCount
+
+    @WorkerNodeCount.setter
+    def WorkerNodeCount(self, WorkerNodeCount):
+        self._WorkerNodeCount = WorkerNodeCount
+
+    @property
+    def ClientNodeCount(self):
+        r"""<p>client 节点数</p>
+        :rtype: int
+        """
+        return self._ClientNodeCount
+
+    @ClientNodeCount.setter
+    def ClientNodeCount(self, ClientNodeCount):
+        self._ClientNodeCount = ClientNodeCount
+
+    @property
+    def OwnerUin(self):
+        r"""<p>拥有者Uin</p>
+        :rtype: int
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
+
+    def _deserialize(self, params):
+        self._ClusterId = params.get("ClusterId")
+        self._Name = params.get("Name")
+        self._Zone = params.get("Zone")
+        self._Type = params.get("Type")
+        self._Status = params.get("Status")
+        self._VpcId = params.get("VpcId")
+        self._SubnetId = params.get("SubnetId")
+        self._CreateTime = params.get("CreateTime")
+        self._ModifyTime = params.get("ModifyTime")
+        if params.get("Tag") is not None:
+            self._Tag = []
+            for item in params.get("Tag"):
+                obj = Tag()
+                obj._deserialize(item)
+                self._Tag.append(obj)
+        self._SoftVersion = params.get("SoftVersion")
+        self._ClusterDeployType = params.get("ClusterDeployType")
+        self._DataCapacity = params.get("DataCapacity")
+        self._MasterNodeCount = params.get("MasterNodeCount")
+        self._WorkerNodeCount = params.get("WorkerNodeCount")
+        self._ClientNodeCount = params.get("ClientNodeCount")
+        self._OwnerUin = params.get("OwnerUin")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ClusterMountAttr(AbstractModel):
     r"""客户端集群挂载信息
 
@@ -6348,6 +6629,120 @@ class LinuxNodeAttribute(AbstractModel):
         if len(memeber_set) > 0:
             warnings.warn("%s fileds are useless." % ",".join(memeber_set))
         
+
+
+class ListClustersRequest(AbstractModel):
+    r"""ListClusters请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Offset: 偏移量
+        :type Offset: int
+        :param _Limit: 每页的数量
+        :type Limit: int
+        """
+        self._Offset = None
+        self._Limit = None
+
+    @property
+    def Offset(self):
+        r"""偏移量
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""每页的数量
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+
+    def _deserialize(self, params):
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ListClustersResponse(AbstractModel):
+    r"""ListClusters返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: 总共的文件系统数量
+        :type TotalCount: int
+        :param _ClusterInfoList: 集群基本字段列表
+        :type ClusterInfoList: list of ClusterInfo
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._ClusterInfoList = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""总共的文件系统数量
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def ClusterInfoList(self):
+        r"""集群基本字段列表
+        :rtype: list of ClusterInfo
+        """
+        return self._ClusterInfoList
+
+    @ClusterInfoList.setter
+    def ClusterInfoList(self, ClusterInfoList):
+        self._ClusterInfoList = ClusterInfoList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("ClusterInfoList") is not None:
+            self._ClusterInfoList = []
+            for item in params.get("ClusterInfoList"):
+                obj = ClusterInfo()
+                obj._deserialize(item)
+                self._ClusterInfoList.append(obj)
+        self._RequestId = params.get("RequestId")
 
 
 class ListLoadTasksRequest(AbstractModel):

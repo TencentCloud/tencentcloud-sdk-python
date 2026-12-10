@@ -14649,6 +14649,12 @@ class PreCacheImage(AbstractModel):
         :type ReadyTime: str
         :param _LastUsedTime: <p>该预热镜像最近一次被沙箱实例使用时间</p>
         :type LastUsedTime: str
+        :param _IdleTTL: <p>镜像预热闲置过期清理配置</p>
+        :type IdleTTL: str
+        :param _ExpireTime: <p>预计镜像预热过期清理时间</p>
+        :type ExpireTime: str
+        :param _PreCacheImageRepositoryId: <p>镜像仓库ID</p>
+        :type PreCacheImageRepositoryId: str
         """
         self._Image = None
         self._ImageDigest = None
@@ -14660,6 +14666,9 @@ class PreCacheImage(AbstractModel):
         self._CachedImageSizeBytes = None
         self._ReadyTime = None
         self._LastUsedTime = None
+        self._IdleTTL = None
+        self._ExpireTime = None
+        self._PreCacheImageRepositoryId = None
 
     @property
     def Image(self):
@@ -14771,6 +14780,39 @@ class PreCacheImage(AbstractModel):
     def LastUsedTime(self, LastUsedTime):
         self._LastUsedTime = LastUsedTime
 
+    @property
+    def IdleTTL(self):
+        r"""<p>镜像预热闲置过期清理配置</p>
+        :rtype: str
+        """
+        return self._IdleTTL
+
+    @IdleTTL.setter
+    def IdleTTL(self, IdleTTL):
+        self._IdleTTL = IdleTTL
+
+    @property
+    def ExpireTime(self):
+        r"""<p>预计镜像预热过期清理时间</p>
+        :rtype: str
+        """
+        return self._ExpireTime
+
+    @ExpireTime.setter
+    def ExpireTime(self, ExpireTime):
+        self._ExpireTime = ExpireTime
+
+    @property
+    def PreCacheImageRepositoryId(self):
+        r"""<p>镜像仓库ID</p>
+        :rtype: str
+        """
+        return self._PreCacheImageRepositoryId
+
+    @PreCacheImageRepositoryId.setter
+    def PreCacheImageRepositoryId(self, PreCacheImageRepositoryId):
+        self._PreCacheImageRepositoryId = PreCacheImageRepositoryId
+
 
     def _deserialize(self, params):
         self._Image = params.get("Image")
@@ -14783,6 +14825,9 @@ class PreCacheImage(AbstractModel):
         self._CachedImageSizeBytes = params.get("CachedImageSizeBytes")
         self._ReadyTime = params.get("ReadyTime")
         self._LastUsedTime = params.get("LastUsedTime")
+        self._IdleTTL = params.get("IdleTTL")
+        self._ExpireTime = params.get("ExpireTime")
+        self._PreCacheImageRepositoryId = params.get("PreCacheImageRepositoryId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -18687,6 +18732,8 @@ class UpdateSandboxToolRequest(AbstractModel):
         :type ComputerConfiguration: :class:`tencentcloud.ags.v20250920.models.ComputerConfiguration`
         :param _StorageMounts: <p>按挂载名称更新沙箱工具已有镜像卷的镜像来源和镜像内目录。</p><p>入参限制：每项须提供已有镜像卷的 Name，以及 StorageSource.Image 中的 Reference 和 ImageRegistryType。同一请求中的 Name 须唯一。Reference 须包含镜像标签或 SHA-256 摘要。</p><p>取值参考：[{&quot;Name&quot;:&quot;runtime&quot;,&quot;StorageSource&quot;:{&quot;Image&quot;:{&quot;Reference&quot;:&quot;ccr.ccs.tencentyun.com/example/runtime:v2&quot;,&quot;ImageRegistryType&quot;:&quot;personal&quot;,&quot;SubPath&quot;:&quot;assets&quot;}}}]</p><p>省略本参数或传空数组时保留原配置。SubPath 省略时保留原目录，传空字符串时使用镜像根目录，传非空路径时使用指定目录。工具沿用原有 MountPath 和 ReadOnly，镜像摘要由服务解析。</p>
         :type StorageMounts: list of StorageMount
+        :param _LogConfiguration: 
+        :type LogConfiguration: :class:`tencentcloud.ags.v20250920.models.LogConfiguration`
         """
         self._ToolId = None
         self._Description = None
@@ -18695,6 +18742,7 @@ class UpdateSandboxToolRequest(AbstractModel):
         self._CustomConfiguration = None
         self._ComputerConfiguration = None
         self._StorageMounts = None
+        self._LogConfiguration = None
 
     @property
     def ToolId(self):
@@ -18773,6 +18821,17 @@ class UpdateSandboxToolRequest(AbstractModel):
     def StorageMounts(self, StorageMounts):
         self._StorageMounts = StorageMounts
 
+    @property
+    def LogConfiguration(self):
+        r"""
+        :rtype: :class:`tencentcloud.ags.v20250920.models.LogConfiguration`
+        """
+        return self._LogConfiguration
+
+    @LogConfiguration.setter
+    def LogConfiguration(self, LogConfiguration):
+        self._LogConfiguration = LogConfiguration
+
 
     def _deserialize(self, params):
         self._ToolId = params.get("ToolId")
@@ -18798,6 +18857,9 @@ class UpdateSandboxToolRequest(AbstractModel):
                 obj = StorageMount()
                 obj._deserialize(item)
                 self._StorageMounts.append(obj)
+        if params.get("LogConfiguration") is not None:
+            self._LogConfiguration = LogConfiguration()
+            self._LogConfiguration._deserialize(params.get("LogConfiguration"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

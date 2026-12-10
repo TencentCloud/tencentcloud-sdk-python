@@ -1339,7 +1339,7 @@ class KmsClient(AbstractClient):
 
 
     def PostQuantumCryptoSign(self, request):
-        r"""使用后量子密码算法签名验签密钥进行签名。
+        r"""基于开源PQC代码实现的Dilithium后量子密码算法签名验签密钥进行签名。基于NIST标准的密码机实现的ML-DSA验签，详见SignByAsymmetricKey接口
 
         :param request: Request instance for PostQuantumCryptoSign.
         :type request: :class:`tencentcloud.kms.v20190118.models.PostQuantumCryptoSignRequest`
@@ -1362,7 +1362,7 @@ class KmsClient(AbstractClient):
 
 
     def PostQuantumCryptoVerify(self, request):
-        r"""使用后量子密码算法密钥对签名进行验证。
+        r"""基于开源PQC代码实现的Dilithium后量子密码算法签名验签密钥进行验签。基于NIST标准的密码机实现的ML-DSA签名，详见VerifyByAsymmetricKey接口
 
         :param request: Request instance for PostQuantumCryptoVerify.
         :type request: :class:`tencentcloud.kms.v20190118.models.PostQuantumCryptoVerifyRequest`
@@ -1479,6 +1479,7 @@ class KmsClient(AbstractClient):
     def SignByAsymmetricKey(self, request):
         r"""非对称密钥签名。
         注意：只有 KeyUsage 为 ASYMMETRIC_SIGN_VERIFY_SM2、ASYMMETRIC_SIGN_VERIFY_ECC 或其他支持的 ASYMMETRIC_SIGN_VERIFY_${ALGORITHM} 的密钥才可以使用签名功能。
+        支持的算法：SM2DSA，ECC_P256_R1，ECDSA384_SHA384，RSA_PSS_SHA_256，RSA_PKCS1_SHA_256，RSA_PSS_SHA_384，RSA_PKCS1_SHA_384，RSA_PSS_SHA_512，RSA_PKCS1_SHA_512 ，ECC_SECG_P256K1，ECC_NIST_P521，ED25519，ML_DSA_SHAKE_256（用于ML-DSA的签名验签算法）等
 
         :param request: Request instance for SignByAsymmetricKey.
         :type request: :class:`tencentcloud.kms.v20190118.models.SignByAsymmetricKeyRequest`
@@ -1617,6 +1618,7 @@ class KmsClient(AbstractClient):
 
     def VerifyByAsymmetricKey(self, request):
         r"""使用非对称密钥验签
+        支持的算法：SM2DSA，ECC_P256_R1，ECDSA384_SHA384，RSA_PSS_SHA_256，RSA_PKCS1_SHA_256，RSA_PSS_SHA_384，RSA_PKCS1_SHA_384，RSA_PSS_SHA_512，RSA_PKCS1_SHA_512 ,ECC_SECG_P256K1，ECC_NIST_P521，ED25519，ML_DSA_SHAKE_256（ML-DSA 签名算法）等
 
         :param request: Request instance for VerifyByAsymmetricKey.
         :type request: :class:`tencentcloud.kms.v20190118.models.VerifyByAsymmetricKeyRequest`

@@ -900,6 +900,29 @@ class GoosefsClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ListClusters(self, request):
+        r"""列出所有 GooseFS 集群
+
+        :param request: Request instance for ListClusters.
+        :type request: :class:`tencentcloud.goosefs.v20220519.models.ListClustersRequest`
+        :rtype: :class:`tencentcloud.goosefs.v20220519.models.ListClustersResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ListClusters", params, headers=headers)
+            response = json.loads(body)
+            model = models.ListClustersResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ListLoadTasks(self, request):
         r"""列出该集群下所有预热任务。注意，该接口需要 GooseFS 集群版本 ≥ 1.5.1。
 

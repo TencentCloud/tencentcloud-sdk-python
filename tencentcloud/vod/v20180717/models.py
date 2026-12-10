@@ -95004,9 +95004,9 @@ class SceneAigcImageOutputConfig(AbstractModel):
         :type AspectRatio: str
         :param _EncodeConfig: <p>输出图片编码格式参数。</p>
         :type EncodeConfig: :class:`tencentcloud.vod.v20180717.models.ImageSceneAigcEncodeConfig`
-        :param _ImageWidth: <p>输出图像宽度，<strong>仅AI扩图场景有效</strong>。</p>
+        :param _ImageWidth: <p>输出图像宽度，<strong>仅 <code>outpainting (AI扩图)</code>、<code>ai_try_on (AI换装)</code> 场景有效</strong>。</p>
         :type ImageWidth: int
-        :param _ImageHeight: <p>输出图像高度，<strong>仅AI扩图场景有效</strong>。</p>
+        :param _ImageHeight: <p>输出图像高度，<strong>仅 <code>outpainting (AI扩图)</code>、<code>ai_try_on (AI换装)</code> 场景有效</strong>。</p>
         :type ImageHeight: int
         :param _Resolution: <p>输出分辨率。仅<code>ai_try_on</code>场景有效。可选值：1K、2K、4K。</p>
         :type Resolution: str
@@ -95089,7 +95089,7 @@ class SceneAigcImageOutputConfig(AbstractModel):
 
     @property
     def ImageWidth(self):
-        r"""<p>输出图像宽度，<strong>仅AI扩图场景有效</strong>。</p>
+        r"""<p>输出图像宽度，<strong>仅 <code>outpainting (AI扩图)</code>、<code>ai_try_on (AI换装)</code> 场景有效</strong>。</p>
         :rtype: int
         """
         return self._ImageWidth
@@ -95100,7 +95100,7 @@ class SceneAigcImageOutputConfig(AbstractModel):
 
     @property
     def ImageHeight(self):
-        r"""<p>输出图像高度，<strong>仅AI扩图场景有效</strong>。</p>
+        r"""<p>输出图像高度，<strong>仅 <code>outpainting (AI扩图)</code>、<code>ai_try_on (AI换装)</code> 场景有效</strong>。</p>
         :rtype: int
         """
         return self._ImageHeight

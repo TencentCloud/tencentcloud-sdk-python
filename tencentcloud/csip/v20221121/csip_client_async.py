@@ -8795,6 +8795,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeLogAnalysisAccessConfig(
+            self,
+            request: models.DescribeLogAnalysisAccessConfigRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisAccessConfigResponse:
+        """
+        查询日志接入概览信息列表。返回当前版本配置、检索页的 V1 栏，以及存储页和投递页使用的可配置产品列表。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisAccessConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisAccessConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeLoginTypeGlobalConf(
             self,
             request: models.DescribeLoginTypeGlobalConfRequest,
@@ -12798,6 +12816,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "ModifyLogAnalysisCLSDeliveryDetail"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyLogAnalysisCLSDeliveryDetailResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyLogAnalysisStoreRegion(
+            self,
+            request: models.ModifyLogAnalysisStoreRegionRequest,
+            opts: Dict = None,
+    ) -> models.ModifyLogAnalysisStoreRegionResponse:
+        """
+        保存用户存储地域
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyLogAnalysisStoreRegion"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyLogAnalysisStoreRegionResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

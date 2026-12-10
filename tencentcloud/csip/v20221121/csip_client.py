@@ -11226,6 +11226,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeLogAnalysisAccessConfig(self, request):
+        r"""查询日志接入概览信息列表。返回当前版本配置、检索页的 V1 栏，以及存储页和投递页使用的可配置产品列表。
+
+        :param request: Request instance for DescribeLogAnalysisAccessConfig.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisAccessConfigRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisAccessConfigResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeLogAnalysisAccessConfig", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeLogAnalysisAccessConfigResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeLoginTypeGlobalConf(self, request):
         r"""获取防卸载全局配置
 
@@ -16335,6 +16358,29 @@ class CsipClient(AbstractClient):
             body = self.call("ModifyLogAnalysisCLSDeliveryDetail", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyLogAnalysisCLSDeliveryDetailResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyLogAnalysisStoreRegion(self, request):
+        r"""保存用户存储地域
+
+        :param request: Request instance for ModifyLogAnalysisStoreRegion.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifyLogAnalysisStoreRegionRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifyLogAnalysisStoreRegionResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyLogAnalysisStoreRegion", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyLogAnalysisStoreRegionResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

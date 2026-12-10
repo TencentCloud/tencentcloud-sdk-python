@@ -157,11 +157,11 @@ class AsymmetricRsaDecryptRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _KeyId: CMK的唯一标识
+        :param _KeyId: <p>CMK的唯一标识</p>
         :type KeyId: str
-        :param _Ciphertext: 使用PublicKey加密的密文，Base64编码
+        :param _Ciphertext: <p>使用PublicKey加密的密文，Base64编码</p>
         :type Ciphertext: str
-        :param _Algorithm: 在使用公钥加密时对应的算法：当前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256
+        :param _Algorithm: <p>在使用公钥加密时对应的算法：当前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256</p>
         :type Algorithm: str
         """
         self._KeyId = None
@@ -170,7 +170,7 @@ class AsymmetricRsaDecryptRequest(AbstractModel):
 
     @property
     def KeyId(self):
-        r"""CMK的唯一标识
+        r"""<p>CMK的唯一标识</p>
         :rtype: str
         """
         return self._KeyId
@@ -181,7 +181,7 @@ class AsymmetricRsaDecryptRequest(AbstractModel):
 
     @property
     def Ciphertext(self):
-        r"""使用PublicKey加密的密文，Base64编码
+        r"""<p>使用PublicKey加密的密文，Base64编码</p>
         :rtype: str
         """
         return self._Ciphertext
@@ -192,7 +192,7 @@ class AsymmetricRsaDecryptRequest(AbstractModel):
 
     @property
     def Algorithm(self):
-        r"""在使用公钥加密时对应的算法：当前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256
+        r"""<p>在使用公钥加密时对应的算法：当前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256</p>
         :rtype: str
         """
         return self._Algorithm
@@ -223,9 +223,9 @@ class AsymmetricRsaDecryptResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _KeyId: CMK的唯一标识
+        :param _KeyId: <p>CMK的唯一标识</p>
         :type KeyId: str
-        :param _Plaintext: 解密后的明文，base64编码
+        :param _Plaintext: <p>解密后的明文，base64编码</p>
         :type Plaintext: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -236,7 +236,7 @@ class AsymmetricRsaDecryptResponse(AbstractModel):
 
     @property
     def KeyId(self):
-        r"""CMK的唯一标识
+        r"""<p>CMK的唯一标识</p>
         :rtype: str
         """
         return self._KeyId
@@ -247,7 +247,7 @@ class AsymmetricRsaDecryptResponse(AbstractModel):
 
     @property
     def Plaintext(self):
-        r"""解密后的明文，base64编码
+        r"""<p>解密后的明文，base64编码</p>
         :rtype: str
         """
         return self._Plaintext
@@ -767,7 +767,7 @@ class CreateKeyRequest(AbstractModel):
         :type Type: int
         :param _Tags: <p>标签列表</p>
         :type Tags: list of Tag
-        :param _HsmClusterId: <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。</p>
+        :param _HsmClusterId: <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。可通过查询 HSM 集群列表接口获取或在控制台查看</p>
         :type HsmClusterId: str
         """
         self._Alias = None
@@ -834,7 +834,7 @@ class CreateKeyRequest(AbstractModel):
 
     @property
     def HsmClusterId(self):
-        r"""<p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。</p>
+        r"""<p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。可通过查询 HSM 集群列表接口获取或在控制台查看</p>
         :rtype: str
         """
         return self._HsmClusterId
@@ -1972,14 +1972,14 @@ class DeleteImportedKeyMaterialRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _KeyId: 指定需要删除密钥材料的EXTERNAL CMK。
+        :param _KeyId: <p>指定需要删除密钥材料的EXTERNAL CMK。可通过查询主密钥列表接口获取或在控制台 CMK 列表查看。</p>
         :type KeyId: str
         """
         self._KeyId = None
 
     @property
     def KeyId(self):
-        r"""指定需要删除密钥材料的EXTERNAL CMK。
+        r"""<p>指定需要删除密钥材料的EXTERNAL CMK。可通过查询主密钥列表接口获取或在控制台 CMK 列表查看。</p>
         :rtype: str
         """
         return self._KeyId
@@ -2198,9 +2198,9 @@ class DescribeDataKeysRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DataKeyIds: 查询DataKey的ID列表，批量查询一次最多支持100个DataKeyId
+        :param _DataKeyIds: <p>查询DataKey的ID列表，批量查询一次最多支持100个DataKeyId。可通过数据密钥列表接口获取或在控制台查看。</p>
         :type DataKeyIds: list of str
-        :param _MemberAccount: 可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。
+        :param _MemberAccount: <p>可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。</p>
         :type MemberAccount: :class:`tencentcloud.kms.v20190118.models.MemberAccount`
         """
         self._DataKeyIds = None
@@ -2208,7 +2208,7 @@ class DescribeDataKeysRequest(AbstractModel):
 
     @property
     def DataKeyIds(self):
-        r"""查询DataKey的ID列表，批量查询一次最多支持100个DataKeyId
+        r"""<p>查询DataKey的ID列表，批量查询一次最多支持100个DataKeyId。可通过数据密钥列表接口获取或在控制台查看。</p>
         :rtype: list of str
         """
         return self._DataKeyIds
@@ -2219,7 +2219,7 @@ class DescribeDataKeysRequest(AbstractModel):
 
     @property
     def MemberAccount(self):
-        r"""可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。
+        r"""<p>可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。</p>
         :rtype: :class:`tencentcloud.kms.v20190118.models.MemberAccount`
         """
         return self._MemberAccount
@@ -2251,7 +2251,7 @@ class DescribeDataKeysResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DataKeyMetadatas: 返回数据密钥属性信息列表
+        :param _DataKeyMetadatas: <p>返回数据密钥属性信息列表</p>
         :type DataKeyMetadatas: list of DataKeyMetadata
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -2261,7 +2261,7 @@ class DescribeDataKeysResponse(AbstractModel):
 
     @property
     def DataKeyMetadatas(self):
-        r"""返回数据密钥属性信息列表
+        r"""<p>返回数据密钥属性信息列表</p>
         :rtype: list of DataKeyMetadata
         """
         return self._DataKeyMetadatas
@@ -2397,9 +2397,9 @@ class DescribeKeysRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _KeyIds: 查询CMK的ID列表，批量查询一次最多支持100个KeyId
+        :param _KeyIds: <p>查询CMK的ID列表，批量查询一次最多支持100个KeyId。可通过查询主密钥列表接口获取或在控制台 CMK 列表查看。</p>
         :type KeyIds: list of str
-        :param _MemberAccount: 可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。
+        :param _MemberAccount: <p>可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。</p>
         :type MemberAccount: :class:`tencentcloud.kms.v20190118.models.MemberAccount`
         """
         self._KeyIds = None
@@ -2407,7 +2407,7 @@ class DescribeKeysRequest(AbstractModel):
 
     @property
     def KeyIds(self):
-        r"""查询CMK的ID列表，批量查询一次最多支持100个KeyId
+        r"""<p>查询CMK的ID列表，批量查询一次最多支持100个KeyId。可通过查询主密钥列表接口获取或在控制台 CMK 列表查看。</p>
         :rtype: list of str
         """
         return self._KeyIds
@@ -2418,7 +2418,7 @@ class DescribeKeysRequest(AbstractModel):
 
     @property
     def MemberAccount(self):
-        r"""可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。
+        r"""<p>可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。</p>
         :rtype: :class:`tencentcloud.kms.v20190118.models.MemberAccount`
         """
         return self._MemberAccount
@@ -2450,7 +2450,7 @@ class DescribeKeysResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _KeyMetadatas: 返回的属性信息列表
+        :param _KeyMetadatas: <p>返回的属性信息列表</p>
         :type KeyMetadatas: list of KeyMetadata
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -2460,7 +2460,7 @@ class DescribeKeysResponse(AbstractModel):
 
     @property
     def KeyMetadatas(self):
-        r"""返回的属性信息列表
+        r"""<p>返回的属性信息列表</p>
         :rtype: list of KeyMetadata
         """
         return self._KeyMetadatas
@@ -2498,14 +2498,14 @@ class DescribeWhiteBoxDecryptKeyRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _KeyId: 白盒密钥的全局唯一标识符
+        :param _KeyId: <p>白盒密钥的全局唯一标识符</p>
         :type KeyId: str
         """
         self._KeyId = None
 
     @property
     def KeyId(self):
-        r"""白盒密钥的全局唯一标识符
+        r"""<p>白盒密钥的全局唯一标识符</p>
         :rtype: str
         """
         return self._KeyId
@@ -2534,7 +2534,7 @@ class DescribeWhiteBoxDecryptKeyResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DecryptKey: 白盒解密密钥，base64编码
+        :param _DecryptKey: <p>白盒解密密钥，base64编码</p>
         :type DecryptKey: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -2544,7 +2544,7 @@ class DescribeWhiteBoxDecryptKeyResponse(AbstractModel):
 
     @property
     def DecryptKey(self):
-        r"""白盒解密密钥，base64编码
+        r"""<p>白盒解密密钥，base64编码</p>
         :rtype: str
         """
         return self._DecryptKey
@@ -2991,9 +2991,9 @@ class DeviceFingerprint(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Identity: 指纹信息，由设备指纹采集工具采集获得，格式满足正则表达式：^[0-9a-f]{8}[\-][0-9a-f]{14}[\-][0-9a-f]{14}[\-][0-9a-f]{14}[\-][0-9a-f]{16}$
+        :param _Identity: <p>指纹信息，由设备指纹采集工具采集获得，格式满足正则表达式：^[0-9a-f]{8}[-][0-9a-f]{14}[-][0-9a-f]{14}[-][0-9a-f]{14}[-][0-9a-f]{16}$</p>
         :type Identity: str
-        :param _Description: 描述信息，如：IP，设备名称等，最大1024字节
+        :param _Description: <p>描述信息，如：IP，设备名称等，最大1024字节</p>
         :type Description: str
         """
         self._Identity = None
@@ -3001,7 +3001,7 @@ class DeviceFingerprint(AbstractModel):
 
     @property
     def Identity(self):
-        r"""指纹信息，由设备指纹采集工具采集获得，格式满足正则表达式：^[0-9a-f]{8}[\-][0-9a-f]{14}[\-][0-9a-f]{14}[\-][0-9a-f]{14}[\-][0-9a-f]{16}$
+        r"""<p>指纹信息，由设备指纹采集工具采集获得，格式满足正则表达式：^[0-9a-f]{8}[-][0-9a-f]{14}[-][0-9a-f]{14}[-][0-9a-f]{14}[-][0-9a-f]{16}$</p>
         :rtype: str
         """
         return self._Identity
@@ -3012,7 +3012,7 @@ class DeviceFingerprint(AbstractModel):
 
     @property
     def Description(self):
-        r"""描述信息，如：IP，设备名称等，最大1024字节
+        r"""<p>描述信息，如：IP，设备名称等，最大1024字节</p>
         :rtype: str
         """
         return self._Description
@@ -4059,14 +4059,14 @@ class EnableWhiteBoxKeysRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _KeyIds: 白盒密钥的全局唯一标识符列表。注意：要确保所有提供的KeyId是格式有效的，没有重复，个数不超过50个，并且都是有效存在的。
+        :param _KeyIds: <p>白盒密钥的全局唯一标识符列表。注意：要确保所有提供的KeyId是格式有效的，没有重复，个数不超过50个，并且都是有效存在的。</p>
         :type KeyIds: list of str
         """
         self._KeyIds = None
 
     @property
     def KeyIds(self):
-        r"""白盒密钥的全局唯一标识符列表。注意：要确保所有提供的KeyId是格式有效的，没有重复，个数不超过50个，并且都是有效存在的。
+        r"""<p>白盒密钥的全局唯一标识符列表。注意：要确保所有提供的KeyId是格式有效的，没有重复，个数不超过50个，并且都是有效存在的。</p>
         :rtype: list of str
         """
         return self._KeyIds
@@ -4936,11 +4936,11 @@ class GetDataKeyPlaintextRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DataKeyId: 数据密钥的唯一标志符
+        :param _DataKeyId: <p>数据密钥的唯一标志符</p>
         :type DataKeyId: str
-        :param _EncryptionPublicKey: PEM 格式公钥字符串，支持 RSA2048 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。
+        :param _EncryptionPublicKey: <p>PEM 格式公钥字符串，支持 RSA2048 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。</p>
         :type EncryptionPublicKey: str
-        :param _EncryptionAlgorithm: 非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256。若为空，则默认为 SM2。
+        :param _EncryptionAlgorithm: <p>非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256。若为空，则默认为 SM2。</p>
         :type EncryptionAlgorithm: str
         """
         self._DataKeyId = None
@@ -4949,7 +4949,7 @@ class GetDataKeyPlaintextRequest(AbstractModel):
 
     @property
     def DataKeyId(self):
-        r"""数据密钥的唯一标志符
+        r"""<p>数据密钥的唯一标志符</p>
         :rtype: str
         """
         return self._DataKeyId
@@ -4960,7 +4960,7 @@ class GetDataKeyPlaintextRequest(AbstractModel):
 
     @property
     def EncryptionPublicKey(self):
-        r"""PEM 格式公钥字符串，支持 RSA2048 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。
+        r"""<p>PEM 格式公钥字符串，支持 RSA2048 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。</p>
         :rtype: str
         """
         return self._EncryptionPublicKey
@@ -4971,7 +4971,7 @@ class GetDataKeyPlaintextRequest(AbstractModel):
 
     @property
     def EncryptionAlgorithm(self):
-        r"""非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256。若为空，则默认为 SM2。
+        r"""<p>非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256。若为空，则默认为 SM2。</p>
         :rtype: str
         """
         return self._EncryptionAlgorithm
@@ -5002,7 +5002,7 @@ class GetDataKeyPlaintextResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Plaintext: 若调用时未提供 EncryptionPublicKey，该字段值为 Base64 编码的明文，需进行 Base64 解码以获取明文。 若调用时提供了 EncryptionPublicKey，则该字段值为使用 EncryptionPublicKey 公钥进行非对称加密后的 Base64 编码的密文。需在 Base64 解码后，使用用户上传的公钥对应的私钥进行进一步解密，以获取明文。
+        :param _Plaintext: <p>若调用时未提供 EncryptionPublicKey，该字段值为 Base64 编码的明文，需进行 Base64 解码以获取明文。 若调用时提供了 EncryptionPublicKey，则该字段值为使用 EncryptionPublicKey 公钥进行非对称加密后的 Base64 编码的密文。需在 Base64 解码后，使用用户上传的公钥对应的私钥进行进一步解密，以获取明文。</p>
         :type Plaintext: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -5012,7 +5012,7 @@ class GetDataKeyPlaintextResponse(AbstractModel):
 
     @property
     def Plaintext(self):
-        r"""若调用时未提供 EncryptionPublicKey，该字段值为 Base64 编码的明文，需进行 Base64 解码以获取明文。 若调用时提供了 EncryptionPublicKey，则该字段值为使用 EncryptionPublicKey 公钥进行非对称加密后的 Base64 编码的密文。需在 Base64 解码后，使用用户上传的公钥对应的私钥进行进一步解密，以获取明文。
+        r"""<p>若调用时未提供 EncryptionPublicKey，该字段值为 Base64 编码的明文，需进行 Base64 解码以获取明文。 若调用时提供了 EncryptionPublicKey，则该字段值为使用 EncryptionPublicKey 公钥进行非对称加密后的 Base64 编码的密文。需在 Base64 解码后，使用用户上传的公钥对应的私钥进行进一步解密，以获取明文。</p>
         :rtype: str
         """
         return self._Plaintext
@@ -5141,11 +5141,11 @@ class GetParametersForImportRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _KeyId: CMK的唯一标识，获取密钥参数的CMK必须是EXTERNAL类型，即在CreateKey时指定Type=2 类型的CMK。
+        :param _KeyId: <p>CMK的唯一标识，获取密钥参数的CMK必须是EXTERNAL类型，即在CreateKey时指定Type=2 类型的CMK。</p>
         :type KeyId: str
-        :param _WrappingAlgorithm: 指定加密密钥材料的算法，目前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256
+        :param _WrappingAlgorithm: <p>指定加密密钥材料的算法，目前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256</p>
         :type WrappingAlgorithm: str
-        :param _WrappingKeySpec: 指定加密密钥材料的类型，目前只支持RSA_2048
+        :param _WrappingKeySpec: <p>指定加密密钥材料的类型，目前只支持RSA_2048</p>
         :type WrappingKeySpec: str
         """
         self._KeyId = None
@@ -5154,7 +5154,7 @@ class GetParametersForImportRequest(AbstractModel):
 
     @property
     def KeyId(self):
-        r"""CMK的唯一标识，获取密钥参数的CMK必须是EXTERNAL类型，即在CreateKey时指定Type=2 类型的CMK。
+        r"""<p>CMK的唯一标识，获取密钥参数的CMK必须是EXTERNAL类型，即在CreateKey时指定Type=2 类型的CMK。</p>
         :rtype: str
         """
         return self._KeyId
@@ -5165,7 +5165,7 @@ class GetParametersForImportRequest(AbstractModel):
 
     @property
     def WrappingAlgorithm(self):
-        r"""指定加密密钥材料的算法，目前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256
+        r"""<p>指定加密密钥材料的算法，目前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256</p>
         :rtype: str
         """
         return self._WrappingAlgorithm
@@ -5176,7 +5176,7 @@ class GetParametersForImportRequest(AbstractModel):
 
     @property
     def WrappingKeySpec(self):
-        r"""指定加密密钥材料的类型，目前只支持RSA_2048
+        r"""<p>指定加密密钥材料的类型，目前只支持RSA_2048</p>
         :rtype: str
         """
         return self._WrappingKeySpec
@@ -5207,13 +5207,13 @@ class GetParametersForImportResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _KeyId: CMK的唯一标识，用于指定目标导入密钥材料的CMK。
+        :param _KeyId: <p>CMK的唯一标识，用于指定目标导入密钥材料的CMK。</p>
         :type KeyId: str
-        :param _ImportToken: 导入密钥材料需要的token，用于作为 ImportKeyMaterial 的参数。
+        :param _ImportToken: <p>导入密钥材料需要的token，用于作为 ImportKeyMaterial 的参数。</p>
         :type ImportToken: str
-        :param _PublicKey: 用于加密密钥材料的RSA公钥，base64编码。使用PublicKey base64解码后的公钥将导入密钥进行加密后作为 ImportKeyMaterial 的参数。
+        :param _PublicKey: <p>用于加密密钥材料的RSA公钥，base64编码。使用PublicKey base64解码后的公钥将导入密钥进行加密后作为 ImportKeyMaterial 的参数。</p>
         :type PublicKey: str
-        :param _ParametersValidTo: 该导出token和公钥的有效期，超过该时间后无法导入，需要重新调用GetParametersForImport获取。
+        :param _ParametersValidTo: <p>该导出token和公钥的有效期，超过该时间后无法导入，需要重新调用GetParametersForImport获取。</p>
         :type ParametersValidTo: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -5226,7 +5226,7 @@ class GetParametersForImportResponse(AbstractModel):
 
     @property
     def KeyId(self):
-        r"""CMK的唯一标识，用于指定目标导入密钥材料的CMK。
+        r"""<p>CMK的唯一标识，用于指定目标导入密钥材料的CMK。</p>
         :rtype: str
         """
         return self._KeyId
@@ -5237,7 +5237,7 @@ class GetParametersForImportResponse(AbstractModel):
 
     @property
     def ImportToken(self):
-        r"""导入密钥材料需要的token，用于作为 ImportKeyMaterial 的参数。
+        r"""<p>导入密钥材料需要的token，用于作为 ImportKeyMaterial 的参数。</p>
         :rtype: str
         """
         return self._ImportToken
@@ -5248,7 +5248,7 @@ class GetParametersForImportResponse(AbstractModel):
 
     @property
     def PublicKey(self):
-        r"""用于加密密钥材料的RSA公钥，base64编码。使用PublicKey base64解码后的公钥将导入密钥进行加密后作为 ImportKeyMaterial 的参数。
+        r"""<p>用于加密密钥材料的RSA公钥，base64编码。使用PublicKey base64解码后的公钥将导入密钥进行加密后作为 ImportKeyMaterial 的参数。</p>
         :rtype: str
         """
         return self._PublicKey
@@ -5259,7 +5259,7 @@ class GetParametersForImportResponse(AbstractModel):
 
     @property
     def ParametersValidTo(self):
-        r"""该导出token和公钥的有效期，超过该时间后无法导入，需要重新调用GetParametersForImport获取。
+        r"""<p>该导出token和公钥的有效期，超过该时间后无法导入，需要重新调用GetParametersForImport获取。</p>
         :rtype: int
         """
         return self._ParametersValidTo
@@ -5295,14 +5295,14 @@ class GetPublicKeyRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _KeyId: CMK的唯一标识。
+        :param _KeyId: <p>CMK的唯一标识。</p>
         :type KeyId: str
         """
         self._KeyId = None
 
     @property
     def KeyId(self):
-        r"""CMK的唯一标识。
+        r"""<p>CMK的唯一标识。</p>
         :rtype: str
         """
         return self._KeyId
@@ -5331,11 +5331,11 @@ class GetPublicKeyResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _KeyId: CMK的唯一标识。
+        :param _KeyId: <p>CMK的唯一标识。</p>
         :type KeyId: str
-        :param _PublicKey: 经过base64编码的公钥内容。
+        :param _PublicKey: <p>经过base64编码的公钥内容。</p>
         :type PublicKey: str
-        :param _PublicKeyPem: PEM格式的公钥内容。
+        :param _PublicKeyPem: <p>PEM格式的公钥内容。</p>
         :type PublicKeyPem: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -5347,7 +5347,7 @@ class GetPublicKeyResponse(AbstractModel):
 
     @property
     def KeyId(self):
-        r"""CMK的唯一标识。
+        r"""<p>CMK的唯一标识。</p>
         :rtype: str
         """
         return self._KeyId
@@ -5358,7 +5358,7 @@ class GetPublicKeyResponse(AbstractModel):
 
     @property
     def PublicKey(self):
-        r"""经过base64编码的公钥内容。
+        r"""<p>经过base64编码的公钥内容。</p>
         :rtype: str
         """
         return self._PublicKey
@@ -5369,7 +5369,7 @@ class GetPublicKeyResponse(AbstractModel):
 
     @property
     def PublicKeyPem(self):
-        r"""PEM格式的公钥内容。
+        r"""<p>PEM格式的公钥内容。</p>
         :rtype: str
         """
         return self._PublicKeyPem
@@ -5892,20 +5892,19 @@ class ImportDataKeyRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DataKeyName: 数据密钥的名称
+        :param _DataKeyName: <p>数据密钥的名称</p>
         :type DataKeyName: str
-        :param _ImportKeyMaterial: 如果导入的是明文数据密钥，则是base64 转换后的明文数据密钥，  如果导入的是密文数据密钥，则是由KMS GenerateDataKey接口生成的密文数据密钥。
+        :param _ImportKeyMaterial: <p>如果导入的是明文数据密钥，则是base64 转换后的明文数据密钥，  如果导入的是密文数据密钥，则是由KMS GenerateDataKey接口生成的密文数据密钥。</p>
         :type ImportKeyMaterial: str
-        :param _ImportType: 1:密文导入(由KMS接口生成的密文数据密钥)，2:明文导入。
+        :param _ImportType: <p>1:密文导入(由KMS接口生成的密文数据密钥)，2:明文导入。</p>
         :type ImportType: int
-        :param _Description: 数据密钥 的描述，最大100字节
+        :param _Description: <p>数据密钥 的描述，最大100字节</p>
         :type Description: str
-        :param _KeyId: 当导入密文数据密钥时，无需传入根密钥,如果传入会校验此KeyId是否和密文中一致。
-当导入明文数据密钥，KeyId 不能为空，会根据指定的根密钥加密数据密钥。
+        :param _KeyId: <p>当导入密文数据密钥时，无需传入根密钥,如果传入会校验此KeyId是否和密文中一致。<br>当导入明文数据密钥，KeyId 不能为空，会根据指定的根密钥加密数据密钥。</p>
         :type KeyId: str
-        :param _HsmClusterId: KMS 独享版对应的 HSM 集群 ID。如果指定HsmClusterId，表明根密钥在此集群里，会校验KeyId是否和HsmClusterId对应。
+        :param _HsmClusterId: <p>KMS 独享版对应的 HSM 集群 ID。如果指定HsmClusterId，表明根密钥在此集群里，会校验KeyId是否和HsmClusterId对应。HsmClusterId可通过查询 HSM 集群列表接口获取或在控制台查看</p>
         :type HsmClusterId: str
-        :param _Tags: 标签列表
+        :param _Tags: <p>标签列表</p>
         :type Tags: list of Tag
         """
         self._DataKeyName = None
@@ -5918,7 +5917,7 @@ class ImportDataKeyRequest(AbstractModel):
 
     @property
     def DataKeyName(self):
-        r"""数据密钥的名称
+        r"""<p>数据密钥的名称</p>
         :rtype: str
         """
         return self._DataKeyName
@@ -5929,7 +5928,7 @@ class ImportDataKeyRequest(AbstractModel):
 
     @property
     def ImportKeyMaterial(self):
-        r"""如果导入的是明文数据密钥，则是base64 转换后的明文数据密钥，  如果导入的是密文数据密钥，则是由KMS GenerateDataKey接口生成的密文数据密钥。
+        r"""<p>如果导入的是明文数据密钥，则是base64 转换后的明文数据密钥，  如果导入的是密文数据密钥，则是由KMS GenerateDataKey接口生成的密文数据密钥。</p>
         :rtype: str
         """
         return self._ImportKeyMaterial
@@ -5940,7 +5939,7 @@ class ImportDataKeyRequest(AbstractModel):
 
     @property
     def ImportType(self):
-        r"""1:密文导入(由KMS接口生成的密文数据密钥)，2:明文导入。
+        r"""<p>1:密文导入(由KMS接口生成的密文数据密钥)，2:明文导入。</p>
         :rtype: int
         """
         return self._ImportType
@@ -5951,7 +5950,7 @@ class ImportDataKeyRequest(AbstractModel):
 
     @property
     def Description(self):
-        r"""数据密钥 的描述，最大100字节
+        r"""<p>数据密钥 的描述，最大100字节</p>
         :rtype: str
         """
         return self._Description
@@ -5962,8 +5961,7 @@ class ImportDataKeyRequest(AbstractModel):
 
     @property
     def KeyId(self):
-        r"""当导入密文数据密钥时，无需传入根密钥,如果传入会校验此KeyId是否和密文中一致。
-当导入明文数据密钥，KeyId 不能为空，会根据指定的根密钥加密数据密钥。
+        r"""<p>当导入密文数据密钥时，无需传入根密钥,如果传入会校验此KeyId是否和密文中一致。<br>当导入明文数据密钥，KeyId 不能为空，会根据指定的根密钥加密数据密钥。</p>
         :rtype: str
         """
         return self._KeyId
@@ -5974,7 +5972,7 @@ class ImportDataKeyRequest(AbstractModel):
 
     @property
     def HsmClusterId(self):
-        r"""KMS 独享版对应的 HSM 集群 ID。如果指定HsmClusterId，表明根密钥在此集群里，会校验KeyId是否和HsmClusterId对应。
+        r"""<p>KMS 独享版对应的 HSM 集群 ID。如果指定HsmClusterId，表明根密钥在此集群里，会校验KeyId是否和HsmClusterId对应。HsmClusterId可通过查询 HSM 集群列表接口获取或在控制台查看</p>
         :rtype: str
         """
         return self._HsmClusterId
@@ -5985,7 +5983,7 @@ class ImportDataKeyRequest(AbstractModel):
 
     @property
     def Tags(self):
-        r"""标签列表
+        r"""<p>标签列表</p>
         :rtype: list of Tag
         """
         return self._Tags
@@ -6025,13 +6023,13 @@ class ImportDataKeyResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _KeyId: CMK的全局唯一标识
+        :param _KeyId: <p>CMK的全局唯一标识</p>
         :type KeyId: str
-        :param _DataKeyId: DataKey的全局唯一标识  否  官网/国内&国际站展示
+        :param _DataKeyId: <p>DataKey的全局唯一标识</p>
         :type DataKeyId: str
-        :param _TagCode: 标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误
+        :param _TagCode: <p>标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误</p>
         :type TagCode: int
-        :param _TagMsg: 标签操作的返回信息
+        :param _TagMsg: <p>标签操作的返回信息</p>
         :type TagMsg: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -6044,7 +6042,7 @@ class ImportDataKeyResponse(AbstractModel):
 
     @property
     def KeyId(self):
-        r"""CMK的全局唯一标识
+        r"""<p>CMK的全局唯一标识</p>
         :rtype: str
         """
         return self._KeyId
@@ -6055,7 +6053,7 @@ class ImportDataKeyResponse(AbstractModel):
 
     @property
     def DataKeyId(self):
-        r"""DataKey的全局唯一标识  否  官网/国内&国际站展示
+        r"""<p>DataKey的全局唯一标识</p>
         :rtype: str
         """
         return self._DataKeyId
@@ -6066,7 +6064,7 @@ class ImportDataKeyResponse(AbstractModel):
 
     @property
     def TagCode(self):
-        r"""标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误
+        r"""<p>标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误</p>
         :rtype: int
         """
         return self._TagCode
@@ -6077,7 +6075,7 @@ class ImportDataKeyResponse(AbstractModel):
 
     @property
     def TagMsg(self):
-        r"""标签操作的返回信息
+        r"""<p>标签操作的返回信息</p>
         :rtype: str
         """
         return self._TagMsg
@@ -6873,7 +6871,7 @@ class ListDataKeyDetailRequest(AbstractModel):
         :type SearchKeyAlias: str
         :param _Origin: <p>根据DateKey类型筛选， &quot;TENCENT_KMS&quot; 表示筛选密钥材料由KMS创建的数据密钥， &quot;EXTERNAL&quot; 表示筛选密钥材料需要用户导入的 EXTERNAL类型数据密钥，&quot;ALL&quot; 或者不设置表示两种类型都查询，大小写敏感。</p>
         :type Origin: str
-        :param _HsmClusterId: <p>KMS 高级版对应的 HSM 集群 ID。当指定集群ID时查询集群的密钥列表；当指定default时,查询公有云共享版的密钥列表；当为空，默认查询所有的密钥列表包括集群和非集群。</p>
+        :param _HsmClusterId: <p>KMS 高级版对应的 HSM 集群 ID。当指定集群ID时查询集群的密钥列表；当指定default时,查询公有云共享版的密钥列表；当为空，默认查询所有的密钥列表包括集群和非集群。可通过查询 HSM 集群列表接口获取或在控制台集群页查看。</p>
         :type HsmClusterId: str
         :param _KeyId: <p>根密钥全局唯一标识符</p>
         :type KeyId: str
@@ -6976,7 +6974,7 @@ class ListDataKeyDetailRequest(AbstractModel):
 
     @property
     def HsmClusterId(self):
-        r"""<p>KMS 高级版对应的 HSM 集群 ID。当指定集群ID时查询集群的密钥列表；当指定default时,查询公有云共享版的密钥列表；当为空，默认查询所有的密钥列表包括集群和非集群。</p>
+        r"""<p>KMS 高级版对应的 HSM 集群 ID。当指定集群ID时查询集群的密钥列表；当指定default时,查询公有云共享版的密钥列表；当为空，默认查询所有的密钥列表包括集群和非集群。可通过查询 HSM 集群列表接口获取或在控制台集群页查看。</p>
         :rtype: str
         """
         return self._HsmClusterId
@@ -7133,13 +7131,13 @@ class ListDataKeysRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Offset: 含义跟 SQL 查询的 Offset 一致，表示本次获取从按一定顺序排列数组的第 Offset 个元素开始，缺省为0
+        :param _Offset: <p>含义跟 SQL 查询的 Offset 一致，表示本次获取从按一定顺序排列数组的第 Offset 个元素开始，缺省为0</p>
         :type Offset: int
-        :param _Limit: 含义跟 SQL 查询的 Limit 一致，表示本次最多获取 Limit 个元素。缺省值为10，最大值为200
+        :param _Limit: <p>含义跟 SQL 查询的 Limit 一致，表示本次最多获取 Limit 个元素。缺省值为10，最大值为200</p>
         :type Limit: int
-        :param _Role: 根据创建者角色筛选，默认 0 表示用户自己创建的数据密钥， 1 表示授权其它云产品自动创建的数据密钥
+        :param _Role: <p>根据创建者角色筛选，默认 0 表示用户自己创建的数据密钥， 1 表示授权其它云产品自动创建的数据密钥</p>
         :type Role: int
-        :param _HsmClusterId: KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）
+        :param _HsmClusterId: <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。可通过查询 HSM 集群列表接口获取或在控制台集群页查看。</p>
         :type HsmClusterId: str
         """
         self._Offset = None
@@ -7149,7 +7147,7 @@ class ListDataKeysRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""含义跟 SQL 查询的 Offset 一致，表示本次获取从按一定顺序排列数组的第 Offset 个元素开始，缺省为0
+        r"""<p>含义跟 SQL 查询的 Offset 一致，表示本次获取从按一定顺序排列数组的第 Offset 个元素开始，缺省为0</p>
         :rtype: int
         """
         return self._Offset
@@ -7160,7 +7158,7 @@ class ListDataKeysRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""含义跟 SQL 查询的 Limit 一致，表示本次最多获取 Limit 个元素。缺省值为10，最大值为200
+        r"""<p>含义跟 SQL 查询的 Limit 一致，表示本次最多获取 Limit 个元素。缺省值为10，最大值为200</p>
         :rtype: int
         """
         return self._Limit
@@ -7171,7 +7169,7 @@ class ListDataKeysRequest(AbstractModel):
 
     @property
     def Role(self):
-        r"""根据创建者角色筛选，默认 0 表示用户自己创建的数据密钥， 1 表示授权其它云产品自动创建的数据密钥
+        r"""<p>根据创建者角色筛选，默认 0 表示用户自己创建的数据密钥， 1 表示授权其它云产品自动创建的数据密钥</p>
         :rtype: int
         """
         return self._Role
@@ -7182,7 +7180,7 @@ class ListDataKeysRequest(AbstractModel):
 
     @property
     def HsmClusterId(self):
-        r"""KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）
+        r"""<p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。可通过查询 HSM 集群列表接口获取或在控制台集群页查看。</p>
         :rtype: str
         """
         return self._HsmClusterId
@@ -7214,9 +7212,9 @@ class ListDataKeysResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DataKeys: 数据密钥Id列表数组
+        :param _DataKeys: <p>数据密钥Id列表数组</p>
         :type DataKeys: list of DataKey
-        :param _TotalCount: 数据密钥的总数量
+        :param _TotalCount: <p>数据密钥的总数量</p>
         :type TotalCount: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -7227,7 +7225,7 @@ class ListDataKeysResponse(AbstractModel):
 
     @property
     def DataKeys(self):
-        r"""数据密钥Id列表数组
+        r"""<p>数据密钥Id列表数组</p>
         :rtype: list of DataKey
         """
         return self._DataKeys
@@ -7238,7 +7236,7 @@ class ListDataKeysResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""数据密钥的总数量
+        r"""<p>数据密钥的总数量</p>
         :rtype: int
         """
         return self._TotalCount
@@ -7295,7 +7293,7 @@ class ListKeyDetailRequest(AbstractModel):
         :type KeyUsage: str
         :param _TagFilters: <p>标签过滤条件</p>
         :type TagFilters: list of TagFilter
-        :param _HsmClusterId: <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。当指定集群ID时查询集群的密钥列表；当指定default时,查询公有云共享版的密钥列表；当为空，默认查询所有的密钥列表包括集群和非集群。</p>
+        :param _HsmClusterId: <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。当指定集群ID时查询集群的密钥列表；当指定default时,查询公有云共享版的密钥列表；当为空，默认查询所有的密钥列表包括集群和非集群。可通过查询 HSM 集群列表接口获取或在控制台集群页查看。</p>
         :type HsmClusterId: str
         :param _MemberAccounts: <p>可信服务成员账号信息数组</p>
         :type MemberAccounts: list of MemberAccount
@@ -7413,7 +7411,7 @@ class ListKeyDetailRequest(AbstractModel):
 
     @property
     def HsmClusterId(self):
-        r"""<p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。当指定集群ID时查询集群的密钥列表；当指定default时,查询公有云共享版的密钥列表；当为空，默认查询所有的密钥列表包括集群和非集群。</p>
+        r"""<p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。当指定集群ID时查询集群的密钥列表；当指定default时,查询公有云共享版的密钥列表；当为空，默认查询所有的密钥列表包括集群和非集群。可通过查询 HSM 集群列表接口获取或在控制台集群页查看。</p>
         :rtype: str
         """
         return self._HsmClusterId
@@ -7536,13 +7534,13 @@ class ListKeysRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Offset: 含义跟 SQL 查询的 Offset 一致，表示本次获取从按一定顺序排列数组的第 Offset 个元素开始，缺省为0
+        :param _Offset: <p>含义跟 SQL 查询的 Offset 一致，表示本次获取从按一定顺序排列数组的第 Offset 个元素开始，缺省为0</p>
         :type Offset: int
-        :param _Limit: 含义跟 SQL 查询的 Limit 一致，表示本次获最多获取 Limit 个元素。缺省值为10，最大值为200
+        :param _Limit: <p>含义跟 SQL 查询的 Limit 一致，表示本次最多获取 Limit 个元素。缺省值为10，最大值为200</p>
         :type Limit: int
-        :param _Role: 根据创建者角色筛选，默认 0 表示用户自己创建的cmk， 1 表示授权其它云产品自动创建的cmk
+        :param _Role: <p>根据创建者角色筛选，默认 0 表示用户自己创建的cmk， 1 表示授权其它云产品自动创建的cmk</p>
         :type Role: int
-        :param _HsmClusterId: KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。
+        :param _HsmClusterId: <p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。可通过查询 HSM 集群列表接口获取或在控制台集群页查看。</p>
         :type HsmClusterId: str
         """
         self._Offset = None
@@ -7552,7 +7550,7 @@ class ListKeysRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""含义跟 SQL 查询的 Offset 一致，表示本次获取从按一定顺序排列数组的第 Offset 个元素开始，缺省为0
+        r"""<p>含义跟 SQL 查询的 Offset 一致，表示本次获取从按一定顺序排列数组的第 Offset 个元素开始，缺省为0</p>
         :rtype: int
         """
         return self._Offset
@@ -7563,7 +7561,7 @@ class ListKeysRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""含义跟 SQL 查询的 Limit 一致，表示本次获最多获取 Limit 个元素。缺省值为10，最大值为200
+        r"""<p>含义跟 SQL 查询的 Limit 一致，表示本次最多获取 Limit 个元素。缺省值为10，最大值为200</p>
         :rtype: int
         """
         return self._Limit
@@ -7574,7 +7572,7 @@ class ListKeysRequest(AbstractModel):
 
     @property
     def Role(self):
-        r"""根据创建者角色筛选，默认 0 表示用户自己创建的cmk， 1 表示授权其它云产品自动创建的cmk
+        r"""<p>根据创建者角色筛选，默认 0 表示用户自己创建的cmk， 1 表示授权其它云产品自动创建的cmk</p>
         :rtype: int
         """
         return self._Role
@@ -7585,7 +7583,7 @@ class ListKeysRequest(AbstractModel):
 
     @property
     def HsmClusterId(self):
-        r"""KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。
+        r"""<p>KMS 高级版对应的 HSM 集群 ID（仅对 KMS 独占版/托管版服务实例有效）。可通过查询 HSM 集群列表接口获取或在控制台集群页查看。</p>
         :rtype: str
         """
         return self._HsmClusterId
@@ -7617,9 +7615,9 @@ class ListKeysResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Keys: CMK列表数组
+        :param _Keys: <p>CMK列表数组</p>
         :type Keys: list of Key
-        :param _TotalCount: CMK的总数量
+        :param _TotalCount: <p>CMK的总数量</p>
         :type TotalCount: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -7630,7 +7628,7 @@ class ListKeysResponse(AbstractModel):
 
     @property
     def Keys(self):
-        r"""CMK列表数组
+        r"""<p>CMK列表数组</p>
         :rtype: list of Key
         """
         return self._Keys
@@ -7641,7 +7639,7 @@ class ListKeysResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""CMK的总数量
+        r"""<p>CMK的总数量</p>
         :rtype: int
         """
         return self._TotalCount
@@ -8998,9 +8996,9 @@ class TagFilter(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TagKey: 标签键
+        :param _TagKey: <p>标签键</p>
         :type TagKey: str
-        :param _TagValue: 标签值
+        :param _TagValue: <p>标签值</p>
         :type TagValue: list of str
         """
         self._TagKey = None
@@ -9008,7 +9006,7 @@ class TagFilter(AbstractModel):
 
     @property
     def TagKey(self):
-        r"""标签键
+        r"""<p>标签键</p>
         :rtype: str
         """
         return self._TagKey
@@ -9019,7 +9017,7 @@ class TagFilter(AbstractModel):
 
     @property
     def TagValue(self):
-        r"""标签值
+        r"""<p>标签值</p>
         :rtype: list of str
         """
         return self._TagValue

@@ -13270,11 +13270,11 @@ class GenerateTextEmbeddingRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Model: <p>选择生成向量的模型（不同模型计费单价不同）。取值：</p><ul><li>0：text-embedding-0.6b</li><li>1：text-embedding-4b</li></ul>
+        :param _Model: <p>选择生成向量的模型（不同模型计费单价不同）。取值：</p><ul><li>0：text-embedding-flash</li><li>1：text-embedding</li></ul>
         :type Model: str
         :param _Inputs: <p>输入文本列表。单次最多 7 条，单条不超过 2000 字符。</p>
         :type Inputs: list of str
-        :param _TextType: <p>文本向量化类型。取值：</p><ul><li>query：查询文本，用于检索场景的查询侧</li><li>document：文档文本，用于检索场景的文档侧</li></ul><p>默认为 document</p>
+        :param _TextType: <p>文本向量化类型。取值：</p><ul><li>query：查询文本，用于检索场景的查询侧</li><li>document：文档文本，用于检索场景的文档侧</li></ul><p>默认值：document</p>
         :type TextType: str
         :param _Instruction: <p>自定义任务指令词，用于指定向量化任务。最大 2000 字符。不传时按 TextType 使用系统默认指令词。</p>
         :type Instruction: str
@@ -13286,7 +13286,7 @@ class GenerateTextEmbeddingRequest(AbstractModel):
 
     @property
     def Model(self):
-        r"""<p>选择生成向量的模型（不同模型计费单价不同）。取值：</p><ul><li>0：text-embedding-0.6b</li><li>1：text-embedding-4b</li></ul>
+        r"""<p>选择生成向量的模型（不同模型计费单价不同）。取值：</p><ul><li>0：text-embedding-flash</li><li>1：text-embedding</li></ul>
         :rtype: str
         """
         return self._Model
@@ -13308,7 +13308,7 @@ class GenerateTextEmbeddingRequest(AbstractModel):
 
     @property
     def TextType(self):
-        r"""<p>文本向量化类型。取值：</p><ul><li>query：查询文本，用于检索场景的查询侧</li><li>document：文档文本，用于检索场景的文档侧</li></ul><p>默认为 document</p>
+        r"""<p>文本向量化类型。取值：</p><ul><li>query：查询文本，用于检索场景的查询侧</li><li>document：文档文本，用于检索场景的文档侧</li></ul><p>默认值：document</p>
         :rtype: str
         """
         return self._TextType
@@ -13429,7 +13429,7 @@ class GenerateVLEmbeddingRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Model: <p>选择生成向量的模型。取值：</p><ul><li>0：vl-embedding-4b</li><li>1：vl-embedding-8b</li><li>2：vl-embedding-2b</li></ul>
+        :param _Model: <p>选择生成向量的模型。取值：</p><ul><li>0：vl-embedding-4b</li><li>1：vl-embedding-8b</li><li>2：vl-embedding-flash</li></ul>
         :type Model: str
         :param _Type: <p>内容类型标识。取值：</p><ul><li>1：文本</li><li>2：图像 URL</li><li>3：视频 URL</li><li>4：图文混合</li></ul>
         :type Type: str
@@ -13451,7 +13451,7 @@ class GenerateVLEmbeddingRequest(AbstractModel):
 
     @property
     def Model(self):
-        r"""<p>选择生成向量的模型。取值：</p><ul><li>0：vl-embedding-4b</li><li>1：vl-embedding-8b</li><li>2：vl-embedding-2b</li></ul>
+        r"""<p>选择生成向量的模型。取值：</p><ul><li>0：vl-embedding-4b</li><li>1：vl-embedding-8b</li><li>2：vl-embedding-flash</li></ul>
         :rtype: str
         """
         return self._Model

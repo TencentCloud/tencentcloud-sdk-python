@@ -969,6 +969,11 @@ def test_import_msp_v20180319():
     from tencentcloud.msp.v20180319 import models
 
 
+def test_import_nexa_v20260713():
+    from tencentcloud.nexa.v20260713 import nexa_client
+    from tencentcloud.nexa.v20260713 import models
+
+
 def test_import_nlp_v20190408():
     from tencentcloud.nlp.v20190408 import nlp_client
     from tencentcloud.nlp.v20190408 import models

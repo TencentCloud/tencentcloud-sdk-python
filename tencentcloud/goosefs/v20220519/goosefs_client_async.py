@@ -709,6 +709,24 @@ class GoosefsClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ListClusters(
+            self,
+            request: models.ListClustersRequest,
+            opts: Dict = None,
+    ) -> models.ListClustersResponse:
+        """
+        列出所有 GooseFS 集群
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ListClusters"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ListClustersResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ListLoadTasks(
             self,
             request: models.ListLoadTasksRequest,

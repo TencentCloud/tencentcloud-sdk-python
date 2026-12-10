@@ -1625,7 +1625,7 @@ class BookingEvent(AbstractModel):
         r"""
         :param _BookingScene: <p>预约场景。例如：预订机票、预订酒店</p>
         :type BookingScene: str
-        :param _BookingTime: <p>预约时间。要求符合ISO-8601标准的带时区的毫秒级时间，格式&quot;YYYY-MM-DDTHH:mm:ss.sssZ&quot; ，例如&quot;2025-10-19T09:11:10.145+08:00&quot;。</p>
+        :param _BookingTime: <p>预约时间。要求符合ISO-8601标准的带相对UTC时区偏移的毫秒级时间，格式&quot;YYYY-MM-DDTHH:mm:ss.sssZ&quot; ，例如&quot;2025-10-19T09:11:10.145+08:00&quot;。</p>
         :type BookingTime: str
         :param _BookingId: <p>预约单唯一ID。</p>
         :type BookingId: str
@@ -1650,7 +1650,7 @@ class BookingEvent(AbstractModel):
 
     @property
     def BookingTime(self):
-        r"""<p>预约时间。要求符合ISO-8601标准的带时区的毫秒级时间，格式&quot;YYYY-MM-DDTHH:mm:ss.sssZ&quot; ，例如&quot;2025-10-19T09:11:10.145+08:00&quot;。</p>
+        r"""<p>预约时间。要求符合ISO-8601标准的带相对UTC时区偏移的毫秒级时间，格式&quot;YYYY-MM-DDTHH:mm:ss.sssZ&quot; ，例如&quot;2025-10-19T09:11:10.145+08:00&quot;。</p>
         :rtype: str
         """
         return self._BookingTime
@@ -5414,7 +5414,7 @@ class LuckyDrawEvent(AbstractModel):
         :type PromotionName: str
         :param _Description: <p>营销活动描述</p>
         :type Description: str
-        :param _InviterUserId: <p>邀请人ID</p>
+        :param _InviterUserId: <p>邀请人ID。客户系统中的用户ID。</p>
         :type InviterUserId: str
         :param _LuckyDrawCount: <p>抽奖次数</p><p>单位：次数</p>
         :type LuckyDrawCount: int
@@ -5466,7 +5466,7 @@ class LuckyDrawEvent(AbstractModel):
 
     @property
     def InviterUserId(self):
-        r"""<p>邀请人ID</p>
+        r"""<p>邀请人ID。客户系统中的用户ID。</p>
         :rtype: str
         """
         return self._InviterUserId
@@ -5543,7 +5543,7 @@ class Merchant(AbstractModel):
         :type MerchantId: str
         :param _Name: <p>商家名称</p>
         :type Name: str
-        :param _RegisterTime: <p>商家的注册时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p>
+        :param _RegisterTime: <p>商家的注册时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p>
         :type RegisterTime: str
         :param _Category: <p>商家类别代码</p><p>参数格式：符合ISO 18245标准的4位编号</p>
         :type Category: str
@@ -5604,7 +5604,7 @@ class Merchant(AbstractModel):
 
     @property
     def RegisterTime(self):
-        r"""<p>商家的注册时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p>
+        r"""<p>商家的注册时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p>
         :rtype: str
         """
         return self._RegisterTime
@@ -6567,7 +6567,7 @@ class Promotion(AbstractModel):
         :type PromotionName: str
         :param _Description: <p>营销活动描述</p>
         :type Description: str
-        :param _InviterUserId: <p>邀请人ID</p>
+        :param _InviterUserId: <p>邀请人ID。客户系统中的用户ID。</p>
         :type InviterUserId: str
         :param _Coupon: <p>优惠券</p>
         :type Coupon: :class:`tencentcloud.rce.v20260130.models.Coupon`
@@ -6616,7 +6616,7 @@ class Promotion(AbstractModel):
 
     @property
     def InviterUserId(self):
-        r"""<p>邀请人ID</p>
+        r"""<p>邀请人ID。客户系统中的用户ID。</p>
         :rtype: str
         """
         return self._InviterUserId
@@ -6855,7 +6855,7 @@ class RedeemEvent(AbstractModel):
         :type PromotionName: str
         :param _Description: <p>营销活动描述</p>
         :type Description: str
-        :param _InviterUserId: <p>邀请人ID</p>
+        :param _InviterUserId: <p>邀请人ID。客户系统中的用户ID。</p>
         :type InviterUserId: str
         :param _Order: <p>兑奖关联的订单信息</p>
         :type Order: :class:`tencentcloud.rce.v20260130.models.Order`
@@ -6907,7 +6907,7 @@ class RedeemEvent(AbstractModel):
 
     @property
     def InviterUserId(self):
-        r"""<p>邀请人ID</p>
+        r"""<p>邀请人ID。客户系统中的用户ID。</p>
         :rtype: str
         """
         return self._InviterUserId
@@ -7780,7 +7780,7 @@ class ScanCodeEvent(AbstractModel):
         :type PromotionName: str
         :param _Description: <p>营销活动描述</p>
         :type Description: str
-        :param _InviterUserId: <p>邀请人ID</p>
+        :param _InviterUserId: <p>邀请人ID。客户系统中的用户ID。</p>
         :type InviterUserId: str
         :param _Cust: <p>与RCE约定的定制化信息，为K:V 格式的对象数组， 示例：[{&quot;Key&quot;: &quot;ApproverName&quot;, &quot;Value&quot;: &quot;bob&quot;},{&quot;Key&quot;:&quot;ApproverPhone&quot;,&quot;Value&quot;: &quot;+86131****5678&quot;}]</p>
         :type Cust: list of Cust
@@ -7838,7 +7838,7 @@ class ScanCodeEvent(AbstractModel):
 
     @property
     def InviterUserId(self):
-        r"""<p>邀请人ID</p>
+        r"""<p>邀请人ID。客户系统中的用户ID。</p>
         :rtype: str
         """
         return self._InviterUserId

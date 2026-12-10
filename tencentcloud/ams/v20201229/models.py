@@ -240,6 +240,8 @@ class AudioResult(AbstractModel):
         :type RequestId: str
         :param _AIGCRecognitionResults: <p>AIGC音频片段审核结果</p>
         :type AIGCRecognitionResults: list of AIGCRecognitionResult
+        :param _HitSnippetInfos: <p>命中信息</p>
+        :type HitSnippetInfos: list of HitSnippetInfos
         """
         self._HitFlag = None
         self._Label = None
@@ -263,6 +265,7 @@ class AudioResult(AbstractModel):
         self._Sentences = None
         self._RequestId = None
         self._AIGCRecognitionResults = None
+        self._HitSnippetInfos = None
 
     @property
     def HitFlag(self):
@@ -506,6 +509,17 @@ class AudioResult(AbstractModel):
     def AIGCRecognitionResults(self, AIGCRecognitionResults):
         self._AIGCRecognitionResults = AIGCRecognitionResults
 
+    @property
+    def HitSnippetInfos(self):
+        r"""<p>命中信息</p>
+        :rtype: list of HitSnippetInfos
+        """
+        return self._HitSnippetInfos
+
+    @HitSnippetInfos.setter
+    def HitSnippetInfos(self, HitSnippetInfos):
+        self._HitSnippetInfos = HitSnippetInfos
+
 
     def _deserialize(self, params):
         self._HitFlag = params.get("HitFlag")
@@ -575,6 +589,12 @@ class AudioResult(AbstractModel):
                 obj = AIGCRecognitionResult()
                 obj._deserialize(item)
                 self._AIGCRecognitionResults.append(obj)
+        if params.get("HitSnippetInfos") is not None:
+            self._HitSnippetInfos = []
+            for item in params.get("HitSnippetInfos"):
+                obj = HitSnippetInfos()
+                obj._deserialize(item)
+                self._HitSnippetInfos.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

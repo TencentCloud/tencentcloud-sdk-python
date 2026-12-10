@@ -78,31 +78,39 @@ class CreateEtcdInstanceRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Name: etcd实例名称
+        :param _Name: <p>etcd实例名称</p>
         :type Name: str
-        :param _VpcId: etcd所属vpc
+        :param _VpcId: <p>etcd所属vpc</p>
         :type VpcId: str
-        :param _ServiceSubnetId: etcd对外提供访问ip地址所在子网
+        :param _ServiceSubnetId: <p>etcd对外提供访问ip地址所在子网</p>
         :type ServiceSubnetId: str
-        :param _SubnetIds: etcd部署子网
+        :param _SubnetIds: <p>etcd部署子网</p>
         :type SubnetIds: list of str
-        :param _EtcdVersion: etcd版本
+        :param _EtcdVersion: <p>etcd版本</p>
         :type EtcdVersion: str
-        :param _Size: etcd节点个数，可选范围: 1, 3, 5, 7, 9
+        :param _Size: <p>etcd节点个数，可选范围: 1, 3, 5</p>
         :type Size: int
-        :param _Description: etcd集群描述信息
+        :param _Description: <p>etcd集群描述信息</p>
         :type Description: str
-        :param _AdvancedSettings: 高级设置
+        :param _Cpu: <p>节点cpu</p>
+        :type Cpu: int
+        :param _Mem: <p>节点内存</p>
+        :type Mem: int
+        :param _StorageType: <p>节点存储类型</p>
+        :type StorageType: str
+        :param _AdvancedSettings: <p>高级设置</p>
         :type AdvancedSettings: :class:`tencentcloud.cetcd.v20220325.models.EtcdAdvancedSettings`
-        :param _ChargeType: 付费类型：
-PREPAID 预付费
-POSTPAID_BY_HOUR 后付费按小时付费
+        :param _SecurityGroupIds: <p>实例绑定安全组列表</p>
+        :type SecurityGroupIds: list of str
+        :param _Tags: <p>腾讯云标签</p>
+        :type Tags: list of Tag
+        :param _ChargeType: <p>付费类型：<br>PREPAID 预付费<br>POSTPAID_BY_HOUR 后付费按小时付费</p>
         :type ChargeType: str
-        :param _ChargePrepaid: 预付费相关配置
+        :param _ChargePrepaid: <p>预付费相关配置</p>
         :type ChargePrepaid: :class:`tencentcloud.cetcd.v20220325.models.ChargePrepaidConfig`
-        :param _DiskSize: 存储大小GB
+        :param _DiskSize: <p>存储大小GB</p>
         :type DiskSize: int
-        :param _DeletionProtection: 删除保护，true 删除保护开启；false删除保护关闭
+        :param _DeletionProtection: <p>删除保护，true 删除保护开启；false删除保护关闭</p>
         :type DeletionProtection: bool
         """
         self._Name = None
@@ -112,7 +120,12 @@ POSTPAID_BY_HOUR 后付费按小时付费
         self._EtcdVersion = None
         self._Size = None
         self._Description = None
+        self._Cpu = None
+        self._Mem = None
+        self._StorageType = None
         self._AdvancedSettings = None
+        self._SecurityGroupIds = None
+        self._Tags = None
         self._ChargeType = None
         self._ChargePrepaid = None
         self._DiskSize = None
@@ -120,7 +133,7 @@ POSTPAID_BY_HOUR 后付费按小时付费
 
     @property
     def Name(self):
-        r"""etcd实例名称
+        r"""<p>etcd实例名称</p>
         :rtype: str
         """
         return self._Name
@@ -131,7 +144,7 @@ POSTPAID_BY_HOUR 后付费按小时付费
 
     @property
     def VpcId(self):
-        r"""etcd所属vpc
+        r"""<p>etcd所属vpc</p>
         :rtype: str
         """
         return self._VpcId
@@ -142,7 +155,7 @@ POSTPAID_BY_HOUR 后付费按小时付费
 
     @property
     def ServiceSubnetId(self):
-        r"""etcd对外提供访问ip地址所在子网
+        r"""<p>etcd对外提供访问ip地址所在子网</p>
         :rtype: str
         """
         return self._ServiceSubnetId
@@ -153,7 +166,7 @@ POSTPAID_BY_HOUR 后付费按小时付费
 
     @property
     def SubnetIds(self):
-        r"""etcd部署子网
+        r"""<p>etcd部署子网</p>
         :rtype: list of str
         """
         return self._SubnetIds
@@ -164,7 +177,7 @@ POSTPAID_BY_HOUR 后付费按小时付费
 
     @property
     def EtcdVersion(self):
-        r"""etcd版本
+        r"""<p>etcd版本</p>
         :rtype: str
         """
         return self._EtcdVersion
@@ -175,7 +188,7 @@ POSTPAID_BY_HOUR 后付费按小时付费
 
     @property
     def Size(self):
-        r"""etcd节点个数，可选范围: 1, 3, 5, 7, 9
+        r"""<p>etcd节点个数，可选范围: 1, 3, 5</p>
         :rtype: int
         """
         return self._Size
@@ -186,7 +199,7 @@ POSTPAID_BY_HOUR 后付费按小时付费
 
     @property
     def Description(self):
-        r"""etcd集群描述信息
+        r"""<p>etcd集群描述信息</p>
         :rtype: str
         """
         return self._Description
@@ -196,8 +209,41 @@ POSTPAID_BY_HOUR 后付费按小时付费
         self._Description = Description
 
     @property
+    def Cpu(self):
+        r"""<p>节点cpu</p>
+        :rtype: int
+        """
+        return self._Cpu
+
+    @Cpu.setter
+    def Cpu(self, Cpu):
+        self._Cpu = Cpu
+
+    @property
+    def Mem(self):
+        r"""<p>节点内存</p>
+        :rtype: int
+        """
+        return self._Mem
+
+    @Mem.setter
+    def Mem(self, Mem):
+        self._Mem = Mem
+
+    @property
+    def StorageType(self):
+        r"""<p>节点存储类型</p>
+        :rtype: str
+        """
+        return self._StorageType
+
+    @StorageType.setter
+    def StorageType(self, StorageType):
+        self._StorageType = StorageType
+
+    @property
     def AdvancedSettings(self):
-        r"""高级设置
+        r"""<p>高级设置</p>
         :rtype: :class:`tencentcloud.cetcd.v20220325.models.EtcdAdvancedSettings`
         """
         return self._AdvancedSettings
@@ -207,10 +253,30 @@ POSTPAID_BY_HOUR 后付费按小时付费
         self._AdvancedSettings = AdvancedSettings
 
     @property
+    def SecurityGroupIds(self):
+        r"""<p>实例绑定安全组列表</p>
+        :rtype: list of str
+        """
+        return self._SecurityGroupIds
+
+    @SecurityGroupIds.setter
+    def SecurityGroupIds(self, SecurityGroupIds):
+        self._SecurityGroupIds = SecurityGroupIds
+
+    @property
+    def Tags(self):
+        r"""<p>腾讯云标签</p>
+        :rtype: list of Tag
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+    @property
     def ChargeType(self):
-        r"""付费类型：
-PREPAID 预付费
-POSTPAID_BY_HOUR 后付费按小时付费
+        r"""<p>付费类型：<br>PREPAID 预付费<br>POSTPAID_BY_HOUR 后付费按小时付费</p>
         :rtype: str
         """
         return self._ChargeType
@@ -221,7 +287,7 @@ POSTPAID_BY_HOUR 后付费按小时付费
 
     @property
     def ChargePrepaid(self):
-        r"""预付费相关配置
+        r"""<p>预付费相关配置</p>
         :rtype: :class:`tencentcloud.cetcd.v20220325.models.ChargePrepaidConfig`
         """
         return self._ChargePrepaid
@@ -232,7 +298,7 @@ POSTPAID_BY_HOUR 后付费按小时付费
 
     @property
     def DiskSize(self):
-        r"""存储大小GB
+        r"""<p>存储大小GB</p>
         :rtype: int
         """
         return self._DiskSize
@@ -243,7 +309,7 @@ POSTPAID_BY_HOUR 后付费按小时付费
 
     @property
     def DeletionProtection(self):
-        r"""删除保护，true 删除保护开启；false删除保护关闭
+        r"""<p>删除保护，true 删除保护开启；false删除保护关闭</p>
         :rtype: bool
         """
         return self._DeletionProtection
@@ -261,9 +327,19 @@ POSTPAID_BY_HOUR 后付费按小时付费
         self._EtcdVersion = params.get("EtcdVersion")
         self._Size = params.get("Size")
         self._Description = params.get("Description")
+        self._Cpu = params.get("Cpu")
+        self._Mem = params.get("Mem")
+        self._StorageType = params.get("StorageType")
         if params.get("AdvancedSettings") is not None:
             self._AdvancedSettings = EtcdAdvancedSettings()
             self._AdvancedSettings._deserialize(params.get("AdvancedSettings"))
+        self._SecurityGroupIds = params.get("SecurityGroupIds")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = Tag()
+                obj._deserialize(item)
+                self._Tags.append(obj)
         self._ChargeType = params.get("ChargeType")
         if params.get("ChargePrepaid") is not None:
             self._ChargePrepaid = ChargePrepaidConfig()
@@ -287,7 +363,7 @@ class CreateEtcdInstanceResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 创建etcd实例的Id
+        :param _InstanceId: <p>创建etcd实例的Id</p>
         :type InstanceId: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -297,7 +373,7 @@ class CreateEtcdInstanceResponse(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""创建etcd实例的Id
+        r"""<p>创建etcd实例的Id</p>
         :rtype: str
         """
         return self._InstanceId
@@ -3319,6 +3395,57 @@ class ResizeEtcdInstanceResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._RequestId = params.get("RequestId")
+
+
+class Tag(AbstractModel):
+    r"""腾讯云标签
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Key: 标签键
+        :type Key: str
+        :param _Value: 标签值
+        :type Value: str
+        """
+        self._Key = None
+        self._Value = None
+
+    @property
+    def Key(self):
+        r"""标签键
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def Value(self):
+        r"""标签值
+        :rtype: str
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+
+    def _deserialize(self, params):
+        self._Key = params.get("Key")
+        self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
 
 
 class TaskStepInfo(AbstractModel):

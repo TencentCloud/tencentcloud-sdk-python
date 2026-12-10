@@ -13708,6 +13708,8 @@ class CreateInferenceServiceRequest(AbstractModel):
         :type NetworkConfig: str
         :param _LoraBindings: <p>可选：创建时一并挂载的 LoRA 模型版本（首次启动即生效）</p>
         :type LoraBindings: list of LoraAdapterBinding
+        :param _AutoCreateApiKey: <p>未指定 ApiKeyIds 时，是否自动创建默认 API Key，默认 true。传 false 时，服务创建后不绑定任何 Key，需要再调用 CreateApiKey / BindApiKey 绑定后才能鉴权调用。指定了非空 ApiKeyIds 时，这个参数不生效。</p>
+        :type AutoCreateApiKey: bool
         """
         self._Name = None
         self._ModelUid = None
@@ -13733,6 +13735,7 @@ class CreateInferenceServiceRequest(AbstractModel):
         self._RuntimeEnv = None
         self._NetworkConfig = None
         self._LoraBindings = None
+        self._AutoCreateApiKey = None
 
     @property
     def Name(self):
@@ -13998,6 +14001,17 @@ class CreateInferenceServiceRequest(AbstractModel):
     def LoraBindings(self, LoraBindings):
         self._LoraBindings = LoraBindings
 
+    @property
+    def AutoCreateApiKey(self):
+        r"""<p>未指定 ApiKeyIds 时，是否自动创建默认 API Key，默认 true。传 false 时，服务创建后不绑定任何 Key，需要再调用 CreateApiKey / BindApiKey 绑定后才能鉴权调用。指定了非空 ApiKeyIds 时，这个参数不生效。</p>
+        :rtype: bool
+        """
+        return self._AutoCreateApiKey
+
+    @AutoCreateApiKey.setter
+    def AutoCreateApiKey(self, AutoCreateApiKey):
+        self._AutoCreateApiKey = AutoCreateApiKey
+
 
     def _deserialize(self, params):
         self._Name = params.get("Name")
@@ -14034,6 +14048,7 @@ class CreateInferenceServiceRequest(AbstractModel):
                 obj = LoraAdapterBinding()
                 obj._deserialize(item)
                 self._LoraBindings.append(obj)
+        self._AutoCreateApiKey = params.get("AutoCreateApiKey")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -18827,7 +18842,7 @@ class CreatePartitionQueueRequest(AbstractModel):
         :type ResourceUsages: list of ResourceUsage
         :param _QueueType: <p>队列类型：1-独占型，2-共享型</p>
         :type QueueType: int
-        :param _QueueName: <p>队列名称</p>
+        :param _QueueName: <p>队列编码（不可变 code）：透传时按 RFC1123 校验并作为队列的固定标识；未透传时系统自动生成（格式 dlc-rg-xxxxxxxx）。落库后不可修改</p>
         :type QueueName: str
         :param _Alias: <p>队列别名（显示名）：用户可见、可修改；未提供时等于最终 QueueName。可与其它队列重复</p>
         :type Alias: str
@@ -18882,7 +18897,7 @@ class CreatePartitionQueueRequest(AbstractModel):
 
     @property
     def QueueName(self):
-        r"""<p>队列名称</p>
+        r"""<p>队列编码（不可变 code）：透传时按 RFC1123 校验并作为队列的固定标识；未透传时系统自动生成（格式 dlc-rg-xxxxxxxx）。落库后不可修改</p>
         :rtype: str
         """
         return self._QueueName
@@ -68022,6 +68037,8 @@ class ListApiKeysRequest(AbstractModel):
         :type Filters: list of Filter
         :param _SortFields: <p>排序字段列表</p>
         :type SortFields: list of SortField
+        :param _ServiceId: <p>按推理服务 ID 过滤（在服务端过滤）。效果和 Filters 里传 Name=ServiceId 一样，两种都传时以这个参数为准。服务不存在时返回空列表。</p>
+        :type ServiceId: str
         """
         self._Page = None
         self._PageSize = None
@@ -68029,6 +68046,7 @@ class ListApiKeysRequest(AbstractModel):
         self._EndTime = None
         self._Filters = None
         self._SortFields = None
+        self._ServiceId = None
 
     @property
     def Page(self):
@@ -68096,6 +68114,17 @@ class ListApiKeysRequest(AbstractModel):
     def SortFields(self, SortFields):
         self._SortFields = SortFields
 
+    @property
+    def ServiceId(self):
+        r"""<p>按推理服务 ID 过滤（在服务端过滤）。效果和 Filters 里传 Name=ServiceId 一样，两种都传时以这个参数为准。服务不存在时返回空列表。</p>
+        :rtype: str
+        """
+        return self._ServiceId
+
+    @ServiceId.setter
+    def ServiceId(self, ServiceId):
+        self._ServiceId = ServiceId
+
 
     def _deserialize(self, params):
         self._Page = params.get("Page")
@@ -68114,6 +68143,7 @@ class ListApiKeysRequest(AbstractModel):
                 obj = SortField()
                 obj._deserialize(item)
                 self._SortFields.append(obj)
+        self._ServiceId = params.get("ServiceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

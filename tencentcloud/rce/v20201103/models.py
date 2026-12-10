@@ -973,17 +973,17 @@ class InputCreateNameListFront(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ListName: 名单名称
+        :param _ListName: <p>名单名称</p>
         :type ListName: str
-        :param _ListType: 名单类型 [1 黑名单 2白名单]
+        :param _ListType: <p>名单类型 [1 黑名单 2白名单]</p>
         :type ListType: int
-        :param _DataType: 数据类型[1 手机号 2 qqOpenId 3 2echatOpenId 4 ip 6 idfa 7 imei]
+        :param _DataType: <p>数据类型</p><p>枚举值：</p><ul><li>1： 手机号</li><li>2： qqOpenId</li><li>3： wechatOpenId</li><li>4： ip</li><li>6： idfa</li><li>7： imei</li></ul>
         :type DataType: int
-        :param _Remark: 描述
+        :param _Remark: <p>描述</p>
         :type Remark: str
-        :param _EncryptionType: 加密类型[0 无需加密 1 MD5加密 2 SHA256加密]
+        :param _EncryptionType: <p>加密类型[0 无需加密 1 MD5加密 2 SHA256加密]</p>
         :type EncryptionType: int
-        :param _SceneCode: 场景Code，all_scene代表全部场景
+        :param _SceneCode: <p>场景Code，all_scene代表全部场景</p>
         :type SceneCode: str
         """
         self._ListName = None
@@ -995,7 +995,7 @@ class InputCreateNameListFront(AbstractModel):
 
     @property
     def ListName(self):
-        r"""名单名称
+        r"""<p>名单名称</p>
         :rtype: str
         """
         return self._ListName
@@ -1006,7 +1006,7 @@ class InputCreateNameListFront(AbstractModel):
 
     @property
     def ListType(self):
-        r"""名单类型 [1 黑名单 2白名单]
+        r"""<p>名单类型 [1 黑名单 2白名单]</p>
         :rtype: int
         """
         return self._ListType
@@ -1017,7 +1017,7 @@ class InputCreateNameListFront(AbstractModel):
 
     @property
     def DataType(self):
-        r"""数据类型[1 手机号 2 qqOpenId 3 2echatOpenId 4 ip 6 idfa 7 imei]
+        r"""<p>数据类型</p><p>枚举值：</p><ul><li>1： 手机号</li><li>2： qqOpenId</li><li>3： wechatOpenId</li><li>4： ip</li><li>6： idfa</li><li>7： imei</li></ul>
         :rtype: int
         """
         return self._DataType
@@ -1028,7 +1028,7 @@ class InputCreateNameListFront(AbstractModel):
 
     @property
     def Remark(self):
-        r"""描述
+        r"""<p>描述</p>
         :rtype: str
         """
         return self._Remark
@@ -1039,7 +1039,7 @@ class InputCreateNameListFront(AbstractModel):
 
     @property
     def EncryptionType(self):
-        r"""加密类型[0 无需加密 1 MD5加密 2 SHA256加密]
+        r"""<p>加密类型[0 无需加密 1 MD5加密 2 SHA256加密]</p>
         :rtype: int
         """
         return self._EncryptionType
@@ -1050,7 +1050,7 @@ class InputCreateNameListFront(AbstractModel):
 
     @property
     def SceneCode(self):
-        r"""场景Code，all_scene代表全部场景
+        r"""<p>场景Code，all_scene代表全部场景</p>
         :rtype: str
         """
         return self._SceneCode
@@ -1152,14 +1152,14 @@ class InputDeleteNameListData(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _NameListDataIdList: 黑白名单数据ID集合
+        :param _NameListDataIdList: <p>黑白名单数据ID集合</p>
         :type NameListDataIdList: list of int
         """
         self._NameListDataIdList = None
 
     @property
     def NameListDataIdList(self):
-        r"""黑白名单数据ID集合
+        r"""<p>黑白名单数据ID集合</p>
         :rtype: list of int
         """
         return self._NameListDataIdList

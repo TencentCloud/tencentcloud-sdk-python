@@ -2909,6 +2909,8 @@ class ChannelCreateBatchQuickSignUrlRequest(AbstractModel):
         :type CanSkipReadFlow: bool
         :param _ExpiredOn: <p>链接的有效时间，单位为秒。取值范围为 30分钟（1800）-90天（7776000）。如果不传，默认有效期为30分钟。</p><p>注意：</p><ol><li><code>出于安全性考虑，若有效期大于30分钟，同设备24小时内点击链接查看合同需要进行手机验证码校验。此校验将会扣除短信份额，不建议通过设置此值来缓存签署链接，建议在用户需要签署的时候临时生成链接。</code></li><li><code>动态签署方链接暂不支持修改过期时间。</code></li></ol>
         :type ExpiredOn: int
+        :param _JumpToDetail: <p>批量签署场景下，是否跳过列表页，直接展示合同详情页。- true，跳过列表页- false (默认) 展示列表页</p>
+        :type JumpToDetail: bool
         """
         self._FlowApproverInfo = None
         self._Agent = None
@@ -2926,6 +2928,7 @@ class ChannelCreateBatchQuickSignUrlRequest(AbstractModel):
         self._PresetApproverInfo = None
         self._CanSkipReadFlow = None
         self._ExpiredOn = None
+        self._JumpToDetail = None
 
     @property
     def FlowApproverInfo(self):
@@ -3103,6 +3106,17 @@ class ChannelCreateBatchQuickSignUrlRequest(AbstractModel):
     def ExpiredOn(self, ExpiredOn):
         self._ExpiredOn = ExpiredOn
 
+    @property
+    def JumpToDetail(self):
+        r"""<p>批量签署场景下，是否跳过列表页，直接展示合同详情页。- true，跳过列表页- false (默认) 展示列表页</p>
+        :rtype: bool
+        """
+        return self._JumpToDetail
+
+    @JumpToDetail.setter
+    def JumpToDetail(self, JumpToDetail):
+        self._JumpToDetail = JumpToDetail
+
 
     def _deserialize(self, params):
         if params.get("FlowApproverInfo") is not None:
@@ -3131,6 +3145,7 @@ class ChannelCreateBatchQuickSignUrlRequest(AbstractModel):
             self._PresetApproverInfo._deserialize(params.get("PresetApproverInfo"))
         self._CanSkipReadFlow = params.get("CanSkipReadFlow")
         self._ExpiredOn = params.get("ExpiredOn")
+        self._JumpToDetail = params.get("JumpToDetail")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

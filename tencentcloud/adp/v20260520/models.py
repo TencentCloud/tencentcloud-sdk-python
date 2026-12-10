@@ -11410,6 +11410,10 @@ class ConsumptionDetail(AbstractModel):
         :type Usage: :class:`tencentcloud.adp.v20260520.models.ConsumptionUsage`
         :param _UserName: <p>用户名称</p>
         :type UserName: str
+        :param _SpaceId: <p>明细所属空间 ID，无空间归属时为空</p>
+        :type SpaceId: str
+        :param _ResourceId: <p>明细对应的原始资源 ID，无资源归属时为空</p>
+        :type ResourceId: str
         """
         self._Classification = None
         self._EventTime = None
@@ -11418,6 +11422,8 @@ class ConsumptionDetail(AbstractModel):
         self._SpaceName = None
         self._Usage = None
         self._UserName = None
+        self._SpaceId = None
+        self._ResourceId = None
 
     @property
     def Classification(self):
@@ -11496,6 +11502,28 @@ class ConsumptionDetail(AbstractModel):
     def UserName(self, UserName):
         self._UserName = UserName
 
+    @property
+    def SpaceId(self):
+        r"""<p>明细所属空间 ID，无空间归属时为空</p>
+        :rtype: str
+        """
+        return self._SpaceId
+
+    @SpaceId.setter
+    def SpaceId(self, SpaceId):
+        self._SpaceId = SpaceId
+
+    @property
+    def ResourceId(self):
+        r"""<p>明细对应的原始资源 ID，无资源归属时为空</p>
+        :rtype: str
+        """
+        return self._ResourceId
+
+    @ResourceId.setter
+    def ResourceId(self, ResourceId):
+        self._ResourceId = ResourceId
+
 
     def _deserialize(self, params):
         if params.get("Classification") is not None:
@@ -11509,6 +11537,8 @@ class ConsumptionDetail(AbstractModel):
             self._Usage = ConsumptionUsage()
             self._Usage._deserialize(params.get("Usage"))
         self._UserName = params.get("UserName")
+        self._SpaceId = params.get("SpaceId")
+        self._ResourceId = params.get("ResourceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -37199,7 +37229,7 @@ class ModelUsageDetail(AbstractModel):
         :type IsDefaultKB: bool
         :param _ModelName: <p>模型名称</p>
         :type ModelName: str
-        :param _ResourceConsumptionList: <p>MODEL 域单次调用的消耗计量列表（权威字段）：按单位+label 分项列出每类计量。unit=TOKEN 时 label 区分 Token 子类别（input/output/avg_*/cache_*），label 为空表示 total_tokens；unit=PAGE_COUNT 表示模型消耗页数</p>
+        :param _ResourceConsumptionList: <p>MODEL 域单次调用的消耗计量列表（权威字段）：按单位+label 分项列出每类计量。unit=TOKEN 时 label 区分 Token 子类别(input、output、avg、cache)，label 为空表示 total_tokens；unit=PAGE_COUNT 表示模型消耗页数</p>
         :type ResourceConsumptionList: list of ResourceConsumption
         """
         self._ApiKeyDisplay = None
@@ -37278,7 +37308,7 @@ class ModelUsageDetail(AbstractModel):
 
     @property
     def ResourceConsumptionList(self):
-        r"""<p>MODEL 域单次调用的消耗计量列表（权威字段）：按单位+label 分项列出每类计量。unit=TOKEN 时 label 区分 Token 子类别（input/output/avg_*/cache_*），label 为空表示 total_tokens；unit=PAGE_COUNT 表示模型消耗页数</p>
+        r"""<p>MODEL 域单次调用的消耗计量列表（权威字段）：按单位+label 分项列出每类计量。unit=TOKEN 时 label 区分 Token 子类别(input、output、avg、cache)，label 为空表示 total_tokens；unit=PAGE_COUNT 表示模型消耗页数</p>
         :rtype: list of ResourceConsumption
         """
         return self._ResourceConsumptionList
@@ -37326,7 +37356,7 @@ class ModelUsageSummary(AbstractModel):
         :type IsDefaultKB: bool
         :param _ModelName: <p>模型名称，标识使用的 AI 模型</p>
         :type ModelName: str
-        :param _ResourceConsumptionList: <p>MODEL 域消耗计量列表（权威字段）：按单位+label 分项列出每类计量。unit=TOKEN 时 label 区分 Token 子类别（input/output/avg_*/cache_*），label 为空表示 total_tokens；unit=PAGE_COUNT 表示模型消耗页数</p>
+        :param _ResourceConsumptionList: <p>MODEL 域消耗计量列表（权威字段）：按单位+label 分项列出每类计量。unit=TOKEN 时 label 区分 Token 子类别(input、output、avg、cache)，label 为空表示 total_tokens；unit=PAGE_COUNT 表示模型消耗页数</p>
         :type ResourceConsumptionList: list of ResourceConsumption
         """
         self._CallCount = None
@@ -37381,7 +37411,7 @@ class ModelUsageSummary(AbstractModel):
 
     @property
     def ResourceConsumptionList(self):
-        r"""<p>MODEL 域消耗计量列表（权威字段）：按单位+label 分项列出每类计量。unit=TOKEN 时 label 区分 Token 子类别（input/output/avg_*/cache_*），label 为空表示 total_tokens；unit=PAGE_COUNT 表示模型消耗页数</p>
+        r"""<p>MODEL 域消耗计量列表（权威字段）：按单位+label 分项列出每类计量。unit=TOKEN 时 label 区分 Token 子类别(input、output、avg、cache)，label 为空表示 total_tokens；unit=PAGE_COUNT 表示模型消耗页数</p>
         :rtype: list of ResourceConsumption
         """
         return self._ResourceConsumptionList

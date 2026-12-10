@@ -26,6 +26,15 @@ FAILEDOPERATION_AGENTNOROUTINGCONFIG = 'FailedOperation.AgentNoRoutingConfig'
 # FailedOperation.EntitlementNotFound
 FAILEDOPERATION_ENTITLEMENTNOTFOUND = 'FailedOperation.EntitlementNotFound'
 
+# FailedOperation.EvolutionConflictUnconfirmed
+FAILEDOPERATION_EVOLUTIONCONFLICTUNCONFIRMED = 'FailedOperation.EvolutionConflictUnconfirmed'
+
+# FailedOperation.EvolutionNotPending
+FAILEDOPERATION_EVOLUTIONNOTPENDING = 'FailedOperation.EvolutionNotPending'
+
+# FailedOperation.EvolutionRejected
+FAILEDOPERATION_EVOLUTIONREJECTED = 'FailedOperation.EvolutionRejected'
+
 # FailedOperation.ExternalBindFailed
 FAILEDOPERATION_EXTERNALBINDFAILED = 'FailedOperation.ExternalBindFailed'
 
@@ -37,6 +46,9 @@ FAILEDOPERATION_EXTERNALREGISTERFAILED = 'FailedOperation.ExternalRegisterFailed
 
 # FailedOperation.IdentityServiceError
 FAILEDOPERATION_IDENTITYSERVICEERROR = 'FailedOperation.IdentityServiceError'
+
+# FailedOperation.MemoryDisabled
+FAILEDOPERATION_MEMORYDISABLED = 'FailedOperation.MemoryDisabled'
 
 # FailedOperation.RoutingDuplicateVersion
 FAILEDOPERATION_ROUTINGDUPLICATEVERSION = 'FailedOperation.RoutingDuplicateVersion'
@@ -176,6 +188,9 @@ INVALIDPARAMETER_AGENTNAMELENGTH = 'InvalidParameter.AgentNameLength'
 # InvalidParameter.AgentNoPublishedVersion
 INVALIDPARAMETER_AGENTNOPUBLISHEDVERSION = 'InvalidParameter.AgentNoPublishedVersion'
 
+# InvalidParameter.ChangeIDRequired
+INVALIDPARAMETER_CHANGEIDREQUIRED = 'InvalidParameter.ChangeIDRequired'
+
 # InvalidParameter.ConnectorRequest
 INVALIDPARAMETER_CONNECTORREQUEST = 'InvalidParameter.ConnectorRequest'
 
@@ -190,6 +205,9 @@ INVALIDPARAMETER_ENDPOINTREQUIRED = 'InvalidParameter.EndpointRequired'
 
 # InvalidParameter.EnterpriseIDRequired
 INVALIDPARAMETER_ENTERPRISEIDREQUIRED = 'InvalidParameter.EnterpriseIDRequired'
+
+# InvalidParameter.EvolutionIDRequired
+INVALIDPARAMETER_EVOLUTIONIDREQUIRED = 'InvalidParameter.EvolutionIDRequired'
 
 # InvalidParameter.ExternalAgentIDRequired
 INVALIDPARAMETER_EXTERNALAGENTIDREQUIRED = 'InvalidParameter.ExternalAgentIDRequired'
@@ -227,14 +245,47 @@ INVALIDPARAMETER_TRACINGREQUEST = 'InvalidParameter.TracingRequest'
 # InvalidParameter.VersionIDRequired
 INVALIDPARAMETER_VERSIONIDREQUIRED = 'InvalidParameter.VersionIDRequired'
 
+# 附件大小超过服务允许的上限。
+INVALIDPARAMETERVALUE_ATTACHMENTTOOLARGE = 'InvalidParameterValue.AttachmentTooLarge'
+
+# InvalidParameterValue.InvalidClientToken
+INVALIDPARAMETERVALUE_INVALIDCLIENTTOKEN = 'InvalidParameterValue.InvalidClientToken'
+
 # InvalidParameterValue.InvalidConnectorSource
 INVALIDPARAMETERVALUE_INVALIDCONNECTORSOURCE = 'InvalidParameterValue.InvalidConnectorSource'
 
 # InvalidParameterValue.InvalidConnectorStatus
 INVALIDPARAMETERVALUE_INVALIDCONNECTORSTATUS = 'InvalidParameterValue.InvalidConnectorStatus'
 
+# InvalidParameterValue.InvalidEvolutionEdit
+INVALIDPARAMETERVALUE_INVALIDEVOLUTIONEDIT = 'InvalidParameterValue.InvalidEvolutionEdit'
+
+# InvalidParameterValue.InvalidEvolutionStatus
+INVALIDPARAMETERVALUE_INVALIDEVOLUTIONSTATUS = 'InvalidParameterValue.InvalidEvolutionStatus'
+
 # InvalidParameterValue.InvalidMemoryEnabled
 INVALIDPARAMETERVALUE_INVALIDMEMORYENABLED = 'InvalidParameterValue.InvalidMemoryEnabled'
+
+# InvalidParameterValue.InvalidMemoryScope
+INVALIDPARAMETERVALUE_INVALIDMEMORYSCOPE = 'InvalidParameterValue.InvalidMemoryScope'
+
+# InvalidParameterValue.InvalidReviewDecision
+INVALIDPARAMETERVALUE_INVALIDREVIEWDECISION = 'InvalidParameterValue.InvalidReviewDecision'
+
+# InvalidParameterValue.InvalidReviewReason
+INVALIDPARAMETERVALUE_INVALIDREVIEWREASON = 'InvalidParameterValue.InvalidReviewReason'
+
+# InvalidParameterValue.InvalidVersionID
+INVALIDPARAMETERVALUE_INVALIDVERSIONID = 'InvalidParameterValue.InvalidVersionID'
+
+# InvalidParameterValue.MemoryContentEmpty
+INVALIDPARAMETERVALUE_MEMORYCONTENTEMPTY = 'InvalidParameterValue.MemoryContentEmpty'
+
+# InvalidParameterValue.MemoryContentTooLong
+INVALIDPARAMETERVALUE_MEMORYCONTENTTOOLONG = 'InvalidParameterValue.MemoryContentTooLong'
+
+# InvalidParameterValue.MemoryImportTooLarge
+INVALIDPARAMETERVALUE_MEMORYIMPORTTOOLARGE = 'InvalidParameterValue.MemoryImportTooLarge'
 
 # InvalidParameterValue.SwitchableModelList
 INVALIDPARAMETERVALUE_SWITCHABLEMODELLIST = 'InvalidParameterValue.SwitchableModelList'
@@ -248,11 +299,20 @@ MISSINGPARAMETER_UINREQUIRED = 'MissingParameter.UinRequired'
 # ResourceInUse.AgentIDConflict
 RESOURCEINUSE_AGENTIDCONFLICT = 'ResourceInUse.AgentIDConflict'
 
+# ResourceInUse.MemoryEvolutionBusy
+RESOURCEINUSE_MEMORYEVOLUTIONBUSY = 'ResourceInUse.MemoryEvolutionBusy'
+
+# ResourceInUse.MemoryImportRunning
+RESOURCEINUSE_MEMORYIMPORTRUNNING = 'ResourceInUse.MemoryImportRunning'
+
 # ResourceNotFound.Agent
 RESOURCENOTFOUND_AGENT = 'ResourceNotFound.Agent'
 
 # ResourceNotFound.ExternalAgent
 RESOURCENOTFOUND_EXTERNALAGENT = 'ResourceNotFound.ExternalAgent'
+
+# ResourceNotFound.MemoryRecord
+RESOURCENOTFOUND_MEMORYRECORD = 'ResourceNotFound.MemoryRecord'
 
 # ResourceNotFound.Session
 RESOURCENOTFOUND_SESSION = 'ResourceNotFound.Session'
@@ -272,17 +332,35 @@ RESOURCEUNAVAILABLE_CHATTOKENUNAVAILABLE = 'ResourceUnavailable.ChatTokenUnavail
 # ResourceUnavailable.IdentityNotConfigured
 RESOURCEUNAVAILABLE_IDENTITYNOTCONFIGURED = 'ResourceUnavailable.IdentityNotConfigured'
 
+# ResourceUnavailable.MemoryBackend
+RESOURCEUNAVAILABLE_MEMORYBACKEND = 'ResourceUnavailable.MemoryBackend'
+
 # ResourceUnavailable.RuntimeAPIUnavailable
 RESOURCEUNAVAILABLE_RUNTIMEAPIUNAVAILABLE = 'ResourceUnavailable.RuntimeAPIUnavailable'
 
+# 会话附件服务暂时不可用，原件授权、写入或确认未完成。
+RESOURCEUNAVAILABLE_SESSIONARTIFACTSERVICEUNAVAILABLE = 'ResourceUnavailable.SessionArtifactServiceUnavailable'
+
 # UnauthorizedOperation.AccountNotAuthorized
 UNAUTHORIZEDOPERATION_ACCOUNTNOTAUTHORIZED = 'UnauthorizedOperation.AccountNotAuthorized'
+
+# UnauthorizedOperation.Default
+UNAUTHORIZEDOPERATION_DEFAULT = 'UnauthorizedOperation.Default'
+
+# UnauthorizedOperation.MemoryPermissionDenied
+UNAUTHORIZEDOPERATION_MEMORYPERMISSIONDENIED = 'UnauthorizedOperation.MemoryPermissionDenied'
 
 # UnauthorizedOperation.NotConnectorOwner
 UNAUTHORIZEDOPERATION_NOTCONNECTOROWNER = 'UnauthorizedOperation.NotConnectorOwner'
 
 # UnauthorizedOperation.UnprovisionedTenant
 UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT = 'UnauthorizedOperation.UnprovisionedTenant'
+
+# UnsupportedOperation.MemoryDreamUnavailable
+UNSUPPORTEDOPERATION_MEMORYDREAMUNAVAILABLE = 'UnsupportedOperation.MemoryDreamUnavailable'
+
+# UnsupportedOperation.MemoryEvolutionNotAvailable
+UNSUPPORTEDOPERATION_MEMORYEVOLUTIONNOTAVAILABLE = 'UnsupportedOperation.MemoryEvolutionNotAvailable'
 
 # UnsupportedOperation.MemoryNotAvailable
 UNSUPPORTEDOPERATION_MEMORYNOTAVAILABLE = 'UnsupportedOperation.MemoryNotAvailable'

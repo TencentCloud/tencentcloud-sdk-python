@@ -238,6 +238,9 @@ class EssbasicClient(AbstractClient):
         4. 该接口返回的签署链接适用于APP集成的场景，支持APP打开或浏览器直接打开，**不支持微信小程序嵌入**。配置方式请参考：[跳转电子签H5](https://qian.tencent.com/developers/partner/openqianh5)。
         6. 因h5涉及人脸身份认证能力基于慧眼人脸核身，对Android和iOS系统均有一定要求， 因此<font color='red'>App嵌入H5签署合同需要按照慧眼提供的<a href="https://cloud.tencent.com/document/product/1007/61076">慧眼人脸核身兼容性文档</a>做兼容性适配</font>。
         7. <font color='red'>iframe 嵌入暂不支持人脸相关操作</font>，包括设置密码等需要进行的人脸核验。
+        8. 生成批量签署或合同组签署链接时，需通过以下参数重新指定签署配置( `SignatureTypes`和`ApproverSignTypes`的配置将覆盖合同发起时设置的签名类型和身份认证方式，并应用于本次生成的批量签署或合同组签署链接。)
+           - `SignatureTypes`：指定签名类型；未传入时，<font color='red'>默认使用手写签名</font>。
+           - `ApproverSignTypes`：指定签署人的身份认证方式；未传入时，<font color='red'>i默认使用人脸认证</font>。
         """
         
         kwargs = {}

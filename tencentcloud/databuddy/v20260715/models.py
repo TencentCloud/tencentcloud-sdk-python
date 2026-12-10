@@ -884,12 +884,15 @@ class AnalysisSpaceListItem(AbstractModel):
         :param _ModifyTime: <p>最新更新时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ModifyTime: str
-        :param _Health: 健康度汇总（2026-11），用于列表页健康状态标签。
+        :param _Health: <p>健康度汇总（2026-11），用于列表页健康状态标签。</p>
         :type Health: :class:`tencentcloud.databuddy.v20260715.models.AnalysisAgentHealth`
         :param _PrepareStatus: <p>数据资产准备状态：READY / PREPARING / FAILED；PREPARING 时前端应禁用对话等入口</p>
         :type PrepareStatus: str
         :param _PrepareError: <p>最近一次准备失败的原因，仅 FAILED 时有值</p>
         :type PrepareError: str
+        :param _KbId: <p>分析智能体绑定知识库id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type KbId: str
         """
         self._AnalysisSpaceId = None
         self._Name = None
@@ -906,6 +909,7 @@ class AnalysisSpaceListItem(AbstractModel):
         self._Health = None
         self._PrepareStatus = None
         self._PrepareError = None
+        self._KbId = None
 
     @property
     def AnalysisSpaceId(self):
@@ -1047,7 +1051,7 @@ class AnalysisSpaceListItem(AbstractModel):
 
     @property
     def Health(self):
-        r"""健康度汇总（2026-11），用于列表页健康状态标签。
+        r"""<p>健康度汇总（2026-11），用于列表页健康状态标签。</p>
         :rtype: :class:`tencentcloud.databuddy.v20260715.models.AnalysisAgentHealth`
         """
         return self._Health
@@ -1078,6 +1082,18 @@ class AnalysisSpaceListItem(AbstractModel):
     def PrepareError(self, PrepareError):
         self._PrepareError = PrepareError
 
+    @property
+    def KbId(self):
+        r"""<p>分析智能体绑定知识库id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._KbId
+
+    @KbId.setter
+    def KbId(self, KbId):
+        self._KbId = KbId
+
 
     def _deserialize(self, params):
         self._AnalysisSpaceId = params.get("AnalysisSpaceId")
@@ -1097,6 +1113,7 @@ class AnalysisSpaceListItem(AbstractModel):
             self._Health._deserialize(params.get("Health"))
         self._PrepareStatus = params.get("PrepareStatus")
         self._PrepareError = params.get("PrepareError")
+        self._KbId = params.get("KbId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -8902,14 +8919,11 @@ class DeleteComputeRequest(AbstractModel):
         :type WorkspaceId: str
         :param _ComputeResourceId: 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
         :type ComputeResourceId: str
-        :param _ResourceId: [已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
-        :type ResourceId: str
         :param _ForceDelete: 是否强制删除
         :type ForceDelete: bool
         """
         self._WorkspaceId = None
         self._ComputeResourceId = None
-        self._ResourceId = None
         self._ForceDelete = None
 
     @property
@@ -8935,17 +8949,6 @@ class DeleteComputeRequest(AbstractModel):
         self._ComputeResourceId = ComputeResourceId
 
     @property
-    def ResourceId(self):
-        r"""[已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
-        :rtype: str
-        """
-        return self._ResourceId
-
-    @ResourceId.setter
-    def ResourceId(self, ResourceId):
-        self._ResourceId = ResourceId
-
-    @property
     def ForceDelete(self):
         r"""是否强制删除
         :rtype: bool
@@ -8960,7 +8963,6 @@ class DeleteComputeRequest(AbstractModel):
     def _deserialize(self, params):
         self._WorkspaceId = params.get("WorkspaceId")
         self._ComputeResourceId = params.get("ComputeResourceId")
-        self._ResourceId = params.get("ResourceId")
         self._ForceDelete = params.get("ForceDelete")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
@@ -17300,22 +17302,26 @@ class GetQueryRunRsp(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Content: 执行内容
+        :param _Content: <p>执行内容</p>
         :type Content: str
-        :param _CostTime: 执行耗时(毫秒)
+        :param _CostTime: <p>执行耗时(毫秒)</p>
         :type CostTime: str
-        :param _CreateTime: 执行开始时间
+        :param _CreateTime: <p>执行开始时间</p>
         :type CreateTime: str
-        :param _DashBoardConf: Dashboard 配置
+        :param _DashBoardConf: <p>Dashboard 配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
         :type DashBoardConf: str
-        :param _Data: 结果数据
+        :param _Data: <p>结果数据</p>
         :type Data: str
-        :param _ResultFilePath: 结果文件路径
+        :param _ResultFilePath: <p>结果文件路径</p>
         :type ResultFilePath: str
-        :param _ResultSchema: 结果字段列表
+        :param _ResultSchema: <p>结果字段列表</p>
         :type ResultSchema: list of QueryResultColumn
-        :param _TotalCount: 结果总行数
+        :param _TotalCount: <p>结果总行数</p>
         :type TotalCount: str
+        :param _DashboardConf: <p>Dashboard 配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DashboardConf: str
         """
         self._Content = None
         self._CostTime = None
@@ -17325,10 +17331,11 @@ class GetQueryRunRsp(AbstractModel):
         self._ResultFilePath = None
         self._ResultSchema = None
         self._TotalCount = None
+        self._DashboardConf = None
 
     @property
     def Content(self):
-        r"""执行内容
+        r"""<p>执行内容</p>
         :rtype: str
         """
         return self._Content
@@ -17339,7 +17346,7 @@ class GetQueryRunRsp(AbstractModel):
 
     @property
     def CostTime(self):
-        r"""执行耗时(毫秒)
+        r"""<p>执行耗时(毫秒)</p>
         :rtype: str
         """
         return self._CostTime
@@ -17350,7 +17357,7 @@ class GetQueryRunRsp(AbstractModel):
 
     @property
     def CreateTime(self):
-        r"""执行开始时间
+        r"""<p>执行开始时间</p>
         :rtype: str
         """
         return self._CreateTime
@@ -17361,7 +17368,8 @@ class GetQueryRunRsp(AbstractModel):
 
     @property
     def DashBoardConf(self):
-        r"""Dashboard 配置
+        r"""<p>Dashboard 配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
         return self._DashBoardConf
@@ -17372,7 +17380,7 @@ class GetQueryRunRsp(AbstractModel):
 
     @property
     def Data(self):
-        r"""结果数据
+        r"""<p>结果数据</p>
         :rtype: str
         """
         return self._Data
@@ -17383,7 +17391,7 @@ class GetQueryRunRsp(AbstractModel):
 
     @property
     def ResultFilePath(self):
-        r"""结果文件路径
+        r"""<p>结果文件路径</p>
         :rtype: str
         """
         return self._ResultFilePath
@@ -17394,7 +17402,7 @@ class GetQueryRunRsp(AbstractModel):
 
     @property
     def ResultSchema(self):
-        r"""结果字段列表
+        r"""<p>结果字段列表</p>
         :rtype: list of QueryResultColumn
         """
         return self._ResultSchema
@@ -17405,7 +17413,7 @@ class GetQueryRunRsp(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""结果总行数
+        r"""<p>结果总行数</p>
         :rtype: str
         """
         return self._TotalCount
@@ -17413,6 +17421,18 @@ class GetQueryRunRsp(AbstractModel):
     @TotalCount.setter
     def TotalCount(self, TotalCount):
         self._TotalCount = TotalCount
+
+    @property
+    def DashboardConf(self):
+        r"""<p>Dashboard 配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DashboardConf
+
+    @DashboardConf.setter
+    def DashboardConf(self, DashboardConf):
+        self._DashboardConf = DashboardConf
 
 
     def _deserialize(self, params):
@@ -17429,6 +17449,7 @@ class GetQueryRunRsp(AbstractModel):
                 obj._deserialize(item)
                 self._ResultSchema.append(obj)
         self._TotalCount = params.get("TotalCount")
+        self._DashboardConf = params.get("DashboardConf")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -27903,7 +27924,7 @@ class ListTagsRequest(AbstractModel):
         r"""
         :param _WorkspaceId: <p>工作空间ID（必填）</p>
         :type WorkspaceId: str
-        :param _TagIds: <p>标签ID列表（可选，精确过滤，多个ID用数组传入）</p><p>来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]</p>
+        :param _TagIds: <p>标签ID列表（可选，精确过滤，多个ID用数组传入）<br>来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]</p>
         :type TagIds: list of str
         :param _TagNames: <p>标签名称列表（可选，精确查询，多个名称用数组传入；KeyWord 优先级更高）</p>
         :type TagNames: list of str
@@ -27911,7 +27932,7 @@ class ListTagsRequest(AbstractModel):
         :type Control: int
         :param _Types: <p>标签类型列表（可选，多选，不传默认查询类型1和2）</p><p>枚举值：</p><ul><li>1：GOVERNANCE_LABEL：治理标签</li><li>2：CUSTOM_LABEL：自定义标签</li><li>3：PROPERTY_LABEL：属性标签</li><li>4：DESENSITIZATION_LABEL：脱敏标签</li></ul>
         :type Types: list of int
-        :param _KeyWord: <p>关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
+        :param _KeyWord: <p>已废弃，请使用Keyword。关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
         :type KeyWord: str
         :param _OrderBy: <p>排序方式列表（可选），不传默认按 ID 降序；每项格式为 "字段名 方向"</p><p>支持字段：</p><ul><li>CreateTime：创建时间</li><li>Id：标签ID</li></ul><p>支持方向：asc（升序）、desc（降序），不区分大小写</p><p>⚠️ 字段名或方向非法时返回参数错误</p>
         :type OrderBy: list of str
@@ -27927,6 +27948,8 @@ class ListTagsRequest(AbstractModel):
         :type PageNumber: int
         :param _PageSize: <p>每页返回数量（可选），默认10，最小10，最大200</p>
         :type PageSize: int
+        :param _Keyword: <p>关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
+        :type Keyword: str
         """
         self._WorkspaceId = None
         self._TagIds = None
@@ -27941,6 +27964,7 @@ class ListTagsRequest(AbstractModel):
         self._Shared = None
         self._PageNumber = None
         self._PageSize = None
+        self._Keyword = None
 
     @property
     def WorkspaceId(self):
@@ -27955,7 +27979,7 @@ class ListTagsRequest(AbstractModel):
 
     @property
     def TagIds(self):
-        r"""<p>标签ID列表（可选，精确过滤，多个ID用数组传入）</p><p>来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]</p>
+        r"""<p>标签ID列表（可选，精确过滤，多个ID用数组传入）<br>来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]</p>
         :rtype: list of str
         """
         return self._TagIds
@@ -27999,7 +28023,7 @@ class ListTagsRequest(AbstractModel):
 
     @property
     def KeyWord(self):
-        r"""<p>关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
+        r"""<p>已废弃，请使用Keyword。关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
         :rtype: str
         """
         return self._KeyWord
@@ -28085,6 +28109,17 @@ class ListTagsRequest(AbstractModel):
     def PageSize(self, PageSize):
         self._PageSize = PageSize
 
+    @property
+    def Keyword(self):
+        r"""<p>关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
+        :rtype: str
+        """
+        return self._Keyword
+
+    @Keyword.setter
+    def Keyword(self, Keyword):
+        self._Keyword = Keyword
+
 
     def _deserialize(self, params):
         self._WorkspaceId = params.get("WorkspaceId")
@@ -28100,6 +28135,7 @@ class ListTagsRequest(AbstractModel):
         self._Shared = params.get("Shared")
         self._PageNumber = params.get("PageNumber")
         self._PageSize = params.get("PageSize")
+        self._Keyword = params.get("Keyword")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -40551,12 +40587,9 @@ class StartComputeRequest(AbstractModel):
         :type WorkspaceId: str
         :param _ComputeResourceId: 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
         :type ComputeResourceId: str
-        :param _ResourceId: [已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
-        :type ResourceId: str
         """
         self._WorkspaceId = None
         self._ComputeResourceId = None
-        self._ResourceId = None
 
     @property
     def WorkspaceId(self):
@@ -40580,22 +40613,10 @@ class StartComputeRequest(AbstractModel):
     def ComputeResourceId(self, ComputeResourceId):
         self._ComputeResourceId = ComputeResourceId
 
-    @property
-    def ResourceId(self):
-        r"""[已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
-        :rtype: str
-        """
-        return self._ResourceId
-
-    @ResourceId.setter
-    def ResourceId(self, ResourceId):
-        self._ResourceId = ResourceId
-
 
     def _deserialize(self, params):
         self._WorkspaceId = params.get("WorkspaceId")
         self._ComputeResourceId = params.get("ComputeResourceId")
-        self._ResourceId = params.get("ResourceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -40698,12 +40719,9 @@ class StopComputeRequest(AbstractModel):
         :type WorkspaceId: str
         :param _ComputeResourceId: 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
         :type ComputeResourceId: str
-        :param _ResourceId: [已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
-        :type ResourceId: str
         """
         self._WorkspaceId = None
         self._ComputeResourceId = None
-        self._ResourceId = None
 
     @property
     def WorkspaceId(self):
@@ -40727,22 +40745,10 @@ class StopComputeRequest(AbstractModel):
     def ComputeResourceId(self, ComputeResourceId):
         self._ComputeResourceId = ComputeResourceId
 
-    @property
-    def ResourceId(self):
-        r"""[已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
-        :rtype: str
-        """
-        return self._ResourceId
-
-    @ResourceId.setter
-    def ResourceId(self, ResourceId):
-        self._ResourceId = ResourceId
-
 
     def _deserialize(self, params):
         self._WorkspaceId = params.get("WorkspaceId")
         self._ComputeResourceId = params.get("ComputeResourceId")
-        self._ResourceId = params.get("ResourceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

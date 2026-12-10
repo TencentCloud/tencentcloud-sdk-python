@@ -372,9 +372,15 @@ class ContactCollectInfo(AbstractModel):
         :type ContactName: str
         :param _ContactPhone: 联系人电话
         :type ContactPhone: str
+        :param _Id: 
+        :type Id: int
+        :param _CreateTime: 
+        :type CreateTime: str
         """
         self._ContactName = None
         self._ContactPhone = None
+        self._Id = None
+        self._CreateTime = None
 
     @property
     def ContactName(self):
@@ -398,10 +404,34 @@ class ContactCollectInfo(AbstractModel):
     def ContactPhone(self, ContactPhone):
         self._ContactPhone = ContactPhone
 
+    @property
+    def Id(self):
+        r"""
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def CreateTime(self):
+        r"""
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
 
     def _deserialize(self, params):
         self._ContactName = params.get("ContactName")
         self._ContactPhone = params.get("ContactPhone")
+        self._Id = params.get("Id")
+        self._CreateTime = params.get("CreateTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -9017,6 +9047,10 @@ OTHER: 其他
         :type Wechat: str
         :param _Email: 邮箱
         :type Email: str
+        :param _Id: 
+        :type Id: int
+        :param _CreateTime: 
+        :type CreateTime: str
         """
         self._IDCardNumber = None
         self._IDCardType = None
@@ -9027,6 +9061,8 @@ OTHER: 其他
         self._Position = None
         self._Wechat = None
         self._Email = None
+        self._Id = None
+        self._CreateTime = None
 
     @property
     def IDCardNumber(self):
@@ -9131,6 +9167,28 @@ OTHER: 其他
     def Email(self, Email):
         self._Email = Email
 
+    @property
+    def Id(self):
+        r"""
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def CreateTime(self):
+        r"""
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
 
     def _deserialize(self, params):
         self._IDCardNumber = params.get("IDCardNumber")
@@ -9142,6 +9200,8 @@ OTHER: 其他
         self._Position = params.get("Position")
         self._Wechat = params.get("Wechat")
         self._Email = params.get("Email")
+        self._Id = params.get("Id")
+        self._CreateTime = params.get("CreateTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -9276,10 +9336,16 @@ class PersonnelVisitCar(AbstractModel):
         :type DriverName: str
         :param _DriverNumber: 驾驶人身份证号
         :type DriverNumber: str
+        :param _Id: 
+        :type Id: int
+        :param _CreateTime: 
+        :type CreateTime: str
         """
         self._CarNumber = None
         self._DriverName = None
         self._DriverNumber = None
+        self._Id = None
+        self._CreateTime = None
 
     @property
     def CarNumber(self):
@@ -9314,11 +9380,35 @@ class PersonnelVisitCar(AbstractModel):
     def DriverNumber(self, DriverNumber):
         self._DriverNumber = DriverNumber
 
+    @property
+    def Id(self):
+        r"""
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def CreateTime(self):
+        r"""
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
 
     def _deserialize(self, params):
         self._CarNumber = params.get("CarNumber")
         self._DriverName = params.get("DriverName")
         self._DriverNumber = params.get("DriverNumber")
+        self._Id = params.get("Id")
+        self._CreateTime = params.get("CreateTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
