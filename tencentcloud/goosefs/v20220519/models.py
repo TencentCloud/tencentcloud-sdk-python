@@ -6638,9 +6638,9 @@ class ListClustersRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Offset: 偏移量
+        :param _Offset: <p>偏移量</p>
         :type Offset: int
-        :param _Limit: 每页的数量
+        :param _Limit: <p>每页的数量</p>
         :type Limit: int
         """
         self._Offset = None
@@ -6648,7 +6648,7 @@ class ListClustersRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""偏移量
+        r"""<p>偏移量</p>
         :rtype: int
         """
         return self._Offset
@@ -6659,7 +6659,7 @@ class ListClustersRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""每页的数量
+        r"""<p>每页的数量</p>
         :rtype: int
         """
         return self._Limit
@@ -6689,9 +6689,9 @@ class ListClustersResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: 总共的文件系统数量
+        :param _TotalCount: <p>总共的文件系统数量</p>
         :type TotalCount: int
-        :param _ClusterInfoList: 集群基本字段列表
+        :param _ClusterInfoList: <p>集群基本字段列表</p>
         :type ClusterInfoList: list of ClusterInfo
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -6702,7 +6702,7 @@ class ListClustersResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""总共的文件系统数量
+        r"""<p>总共的文件系统数量</p>
         :rtype: int
         """
         return self._TotalCount
@@ -6713,7 +6713,7 @@ class ListClustersResponse(AbstractModel):
 
     @property
     def ClusterInfoList(self):
-        r"""集群基本字段列表
+        r"""<p>集群基本字段列表</p>
         :rtype: list of ClusterInfo
         """
         return self._ClusterInfoList

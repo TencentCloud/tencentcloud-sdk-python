@@ -385,3 +385,6 @@ UNAUTHORIZEDOPERATION_PERMISSIONDENIED = 'UnauthorizedOperation.PermissionDenied
 
 # 获取最大节点数错误。
 UNSUPPORTEDOPERATION_GETMAXNODENUMERROR = 'UnsupportedOperation.GetMaxNodeNumError'
+
+# SQLMode参数检查失败
+UNSUPPORTEDOPERATION_SQLMODECHECKERROR = 'UnsupportedOperation.SQLModeCheckError'

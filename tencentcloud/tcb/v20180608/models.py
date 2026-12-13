@@ -15620,6 +15620,36 @@ class DescribeEnvInfoRequest(AbstractModel):
 
     """
 
+    def __init__(self):
+        r"""
+        :param _EnvId: <p>环境Id</p>
+        :type EnvId: str
+        """
+        self._EnvId = None
+
+    @property
+    def EnvId(self):
+        r"""<p>环境Id</p>
+        :rtype: str
+        """
+        return self._EnvId
+
+    @EnvId.setter
+    def EnvId(self, EnvId):
+        self._EnvId = EnvId
+
+
+    def _deserialize(self, params):
+        self._EnvId = params.get("EnvId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
 
 class DescribeEnvInfoResponse(AbstractModel):
     r"""DescribeEnvInfo返回参数结构体
@@ -20866,6 +20896,8 @@ class EnvBillingInfoItem(AbstractModel):
         :type EnvCharged: str
         :param _EnvActivated: <p>是否已激活，可取值：yes/no。</p>
         :type EnvActivated: str
+        :param _EnvQps: <p>环境QPS配置信息</p>
+        :type EnvQps: :class:`tencentcloud.tcb.v20180608.models.QpsConfig`
         """
         self._EnvId = None
         self._PackageId = None
@@ -20884,6 +20916,7 @@ class EnvBillingInfoItem(AbstractModel):
         self._ExtPackageType = None
         self._EnvCharged = None
         self._EnvActivated = None
+        self._EnvQps = None
 
     @property
     def EnvId(self):
@@ -21072,6 +21105,17 @@ class EnvBillingInfoItem(AbstractModel):
     def EnvActivated(self, EnvActivated):
         self._EnvActivated = EnvActivated
 
+    @property
+    def EnvQps(self):
+        r"""<p>环境QPS配置信息</p>
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.QpsConfig`
+        """
+        return self._EnvQps
+
+    @EnvQps.setter
+    def EnvQps(self, EnvQps):
+        self._EnvQps = EnvQps
+
 
     def _deserialize(self, params):
         self._EnvId = params.get("EnvId")
@@ -21093,6 +21137,9 @@ class EnvBillingInfoItem(AbstractModel):
         self._ExtPackageType = params.get("ExtPackageType")
         self._EnvCharged = params.get("EnvCharged")
         self._EnvActivated = params.get("EnvActivated")
+        if params.get("EnvQps") is not None:
+            self._EnvQps = QpsConfig()
+            self._EnvQps._deserialize(params.get("EnvQps"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -21123,18 +21170,23 @@ class EnvInfo(AbstractModel):
         :param _Status: <p>环境状态。包含以下取值：</p><li>NORMAL：正常可用</li><li>UNAVAILABLE：服务不可用，可能是尚未初始化或者初始化过程中</li>
         :type Status: str
         :param _Databases: <p>数据库列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
         :type Databases: list of DatabasesInfo
         :param _Storages: <p>存储列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
         :type Storages: list of StorageInfo
         :param _Functions: <p>函数列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
         :type Functions: list of FunctionInfo
         :param _PackageId: <p>tcb产品套餐ID，参考DescribePackages接口的返回值。</p>
         :type PackageId: str
         :param _PackageName: <p>套餐中文名称，参考DescribePackages接口的返回值。</p>
         :type PackageName: str
         :param _LogServices: <p>云日志服务列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
         :type LogServices: list of LogServiceInfo
         :param _StaticStorages: <p>静态资源信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
         :type StaticStorages: list of StaticStorageInfo
         :param _IsAutoDegrade: <p>是否到期自动降为免费版</p>
         :type IsAutoDegrade: bool
@@ -21147,8 +21199,10 @@ class EnvInfo(AbstractModel):
         :param _Region: <p>环境所属地域</p>
         :type Region: str
         :param _Tags: <p>环境标签列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
         :type Tags: list of Tag
         :param _CustomLogServices: <p>自定义日志服务</p>
+注意：此字段可能返回 null，表示取不到有效值。
         :type CustomLogServices: list of ClsInfo
         :param _EnvType: <p>环境类型：baas, run, hoting, weda</p>
         :type EnvType: str
@@ -21164,6 +21218,8 @@ class EnvInfo(AbstractModel):
         :type Meta: list of KVPair
         :param _PostgreSQL: <p>pg信息</p>
         :type PostgreSQL: list of PostgreSQLInfo
+        :param _PlatformId: <p>平台版套餐id</p>
+        :type PlatformId: str
         """
         self._EnvId = None
         self._Source = None
@@ -21192,6 +21248,7 @@ class EnvInfo(AbstractModel):
         self._Recycle = None
         self._Meta = None
         self._PostgreSQL = None
+        self._PlatformId = None
 
     @property
     def EnvId(self):
@@ -21262,6 +21319,7 @@ class EnvInfo(AbstractModel):
     @property
     def Databases(self):
         r"""<p>数据库列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of DatabasesInfo
         """
         return self._Databases
@@ -21273,6 +21331,7 @@ class EnvInfo(AbstractModel):
     @property
     def Storages(self):
         r"""<p>存储列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of StorageInfo
         """
         return self._Storages
@@ -21284,6 +21343,7 @@ class EnvInfo(AbstractModel):
     @property
     def Functions(self):
         r"""<p>函数列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of FunctionInfo
         """
         return self._Functions
@@ -21317,6 +21377,7 @@ class EnvInfo(AbstractModel):
     @property
     def LogServices(self):
         r"""<p>云日志服务列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of LogServiceInfo
         """
         return self._LogServices
@@ -21328,6 +21389,7 @@ class EnvInfo(AbstractModel):
     @property
     def StaticStorages(self):
         r"""<p>静态资源信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of StaticStorageInfo
         """
         return self._StaticStorages
@@ -21394,6 +21456,7 @@ class EnvInfo(AbstractModel):
     @property
     def Tags(self):
         r"""<p>环境标签列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of Tag
         """
         return self._Tags
@@ -21405,6 +21468,7 @@ class EnvInfo(AbstractModel):
     @property
     def CustomLogServices(self):
         r"""<p>自定义日志服务</p>
+注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of ClsInfo
         """
         return self._CustomLogServices
@@ -21490,6 +21554,17 @@ class EnvInfo(AbstractModel):
     def PostgreSQL(self, PostgreSQL):
         self._PostgreSQL = PostgreSQL
 
+    @property
+    def PlatformId(self):
+        r"""<p>平台版套餐id</p>
+        :rtype: str
+        """
+        return self._PlatformId
+
+    @PlatformId.setter
+    def PlatformId(self, PlatformId):
+        self._PlatformId = PlatformId
+
 
     def _deserialize(self, params):
         self._EnvId = params.get("EnvId")
@@ -21564,6 +21639,7 @@ class EnvInfo(AbstractModel):
                 obj = PostgreSQLInfo()
                 obj._deserialize(item)
                 self._PostgreSQL.append(obj)
+        self._PlatformId = params.get("PlatformId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -22464,18 +22540,20 @@ class FunctionInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Namespace: 命名空间
+        :param _Namespace: <p>命名空间</p>
         :type Namespace: str
-        :param _Region: 所属地域。
-当前支持ap-shanghai
+        :param _Region: <p>所属地域。<br>当前支持ap-shanghai</p>
         :type Region: str
+        :param _Backend: <p>backend</p>
+        :type Backend: str
         """
         self._Namespace = None
         self._Region = None
+        self._Backend = None
 
     @property
     def Namespace(self):
-        r"""命名空间
+        r"""<p>命名空间</p>
         :rtype: str
         """
         return self._Namespace
@@ -22486,8 +22564,7 @@ class FunctionInfo(AbstractModel):
 
     @property
     def Region(self):
-        r"""所属地域。
-当前支持ap-shanghai
+        r"""<p>所属地域。<br>当前支持ap-shanghai</p>
         :rtype: str
         """
         return self._Region
@@ -22496,10 +22573,22 @@ class FunctionInfo(AbstractModel):
     def Region(self, Region):
         self._Region = Region
 
+    @property
+    def Backend(self):
+        r"""<p>backend</p>
+        :rtype: str
+        """
+        return self._Backend
+
+    @Backend.setter
+    def Backend(self, Backend):
+        self._Backend = Backend
+
 
     def _deserialize(self, params):
         self._Namespace = params.get("Namespace")
         self._Region = params.get("Region")
+        self._Backend = params.get("Backend")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -27007,17 +27096,17 @@ class LogServiceInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _LogsetName: log名
+        :param _LogsetName: <p>log名</p>
         :type LogsetName: str
-        :param _LogsetId: log-id
+        :param _LogsetId: <p>log-id</p>
         :type LogsetId: str
-        :param _TopicName: topic名
+        :param _TopicName: <p>topic名</p>
         :type TopicName: str
-        :param _TopicId: topic-id
+        :param _TopicId: <p>topic-id</p>
         :type TopicId: str
-        :param _Region: cls日志所属地域
+        :param _Region: <p>cls日志所属地域</p>
         :type Region: str
-        :param _Period: topic保存时长 默认7天
+        :param _Period: <p>topic保存时长 默认7天</p>
         :type Period: int
         """
         self._LogsetName = None
@@ -27029,7 +27118,7 @@ class LogServiceInfo(AbstractModel):
 
     @property
     def LogsetName(self):
-        r"""log名
+        r"""<p>log名</p>
         :rtype: str
         """
         return self._LogsetName
@@ -27040,7 +27129,7 @@ class LogServiceInfo(AbstractModel):
 
     @property
     def LogsetId(self):
-        r"""log-id
+        r"""<p>log-id</p>
         :rtype: str
         """
         return self._LogsetId
@@ -27051,7 +27140,7 @@ class LogServiceInfo(AbstractModel):
 
     @property
     def TopicName(self):
-        r"""topic名
+        r"""<p>topic名</p>
         :rtype: str
         """
         return self._TopicName
@@ -27062,7 +27151,7 @@ class LogServiceInfo(AbstractModel):
 
     @property
     def TopicId(self):
-        r"""topic-id
+        r"""<p>topic-id</p>
         :rtype: str
         """
         return self._TopicId
@@ -27073,7 +27162,7 @@ class LogServiceInfo(AbstractModel):
 
     @property
     def Region(self):
-        r"""cls日志所属地域
+        r"""<p>cls日志所属地域</p>
         :rtype: str
         """
         return self._Region
@@ -27084,7 +27173,7 @@ class LogServiceInfo(AbstractModel):
 
     @property
     def Period(self):
-        r"""topic保存时长 默认7天
+        r"""<p>topic保存时长 默认7天</p>
         :rtype: int
         """
         return self._Period
@@ -35174,6 +35263,57 @@ class PushPGUserMigrationsResponse(AbstractModel):
     def _deserialize(self, params):
         self._TaskId = params.get("TaskId")
         self._RequestId = params.get("RequestId")
+
+
+class QpsConfig(AbstractModel):
+    r"""环境qps配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _QpsQuota: 
+        :type QpsQuota: int
+        :param _QpsCustomLimit: 
+        :type QpsCustomLimit: int
+        """
+        self._QpsQuota = None
+        self._QpsCustomLimit = None
+
+    @property
+    def QpsQuota(self):
+        r"""
+        :rtype: int
+        """
+        return self._QpsQuota
+
+    @QpsQuota.setter
+    def QpsQuota(self, QpsQuota):
+        self._QpsQuota = QpsQuota
+
+    @property
+    def QpsCustomLimit(self):
+        r"""
+        :rtype: int
+        """
+        return self._QpsCustomLimit
+
+    @QpsCustomLimit.setter
+    def QpsCustomLimit(self, QpsCustomLimit):
+        self._QpsCustomLimit = QpsCustomLimit
+
+
+    def _deserialize(self, params):
+        self._QpsQuota = params.get("QpsQuota")
+        self._QpsCustomLimit = params.get("QpsCustomLimit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
 
 
 class ReleaseEnvRequest(AbstractModel):

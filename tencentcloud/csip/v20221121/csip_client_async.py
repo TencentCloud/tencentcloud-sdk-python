@@ -12803,6 +12803,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyLogAnalysisAccessConfig(
+            self,
+            request: models.ModifyLogAnalysisAccessConfigRequest,
+            opts: Dict = None,
+    ) -> models.ModifyLogAnalysisAccessConfigResponse:
+        """
+        修改日志接入概览信息
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyLogAnalysisAccessConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyLogAnalysisAccessConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyLogAnalysisCLSDeliveryDetail(
             self,
             request: models.ModifyLogAnalysisCLSDeliveryDetailRequest,

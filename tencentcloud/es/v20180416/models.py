@@ -14718,6 +14718,184 @@ class GpuInfo(AbstractModel):
         
 
 
+class GrayBatch(AbstractModel):
+    r"""灰度计划中的一个执行批次。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BatchIndex: <p>灰度批次</p>
+        :type BatchIndex: int
+        :param _Nodes: <p>节点灰度状态</p>
+        :type Nodes: list of GrayNodeState
+        """
+        self._BatchIndex = None
+        self._Nodes = None
+
+    @property
+    def BatchIndex(self):
+        r"""<p>灰度批次</p>
+        :rtype: int
+        """
+        return self._BatchIndex
+
+    @BatchIndex.setter
+    def BatchIndex(self, BatchIndex):
+        self._BatchIndex = BatchIndex
+
+    @property
+    def Nodes(self):
+        r"""<p>节点灰度状态</p>
+        :rtype: list of GrayNodeState
+        """
+        return self._Nodes
+
+    @Nodes.setter
+    def Nodes(self, Nodes):
+        self._Nodes = Nodes
+
+
+    def _deserialize(self, params):
+        self._BatchIndex = params.get("BatchIndex")
+        if params.get("Nodes") is not None:
+            self._Nodes = []
+            for item in params.get("Nodes"):
+                obj = GrayNodeState()
+                obj._deserialize(item)
+                self._Nodes.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class GrayNodeState(AbstractModel):
+    r"""单个节点在灰度流程中的灰度状态。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _NodeId: <p>节点ID</p>
+        :type NodeId: str
+        :param _Status: <p>节点灰度状态</p><p>枚举值：</p><ul><li>todo： 待开始</li><li>running： 进行中</li><li>done： 已完成</li><li>failed： 失败</li></ul>
+        :type Status: str
+        """
+        self._NodeId = None
+        self._Status = None
+
+    @property
+    def NodeId(self):
+        r"""<p>节点ID</p>
+        :rtype: str
+        """
+        return self._NodeId
+
+    @NodeId.setter
+    def NodeId(self, NodeId):
+        self._NodeId = NodeId
+
+    @property
+    def Status(self):
+        r"""<p>节点灰度状态</p><p>枚举值：</p><ul><li>todo： 待开始</li><li>running： 进行中</li><li>done： 已完成</li><li>failed： 失败</li></ul>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+
+    def _deserialize(self, params):
+        self._NodeId = params.get("NodeId")
+        self._Status = params.get("Status")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class GrayUpgradeOperation(AbstractModel):
+    r"""灰度升级流程详情
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Status: <p>灰度升级流程状态</p><p>枚举值：</p><ul><li>rolling： 滚动中</li><li>waiting_decision： 待决策</li><li>rolling_back： 回滚中</li><li>succeeded： 已成功</li><li>rolled_back： 已回滚</li><li>failed： 失败</li></ul>
+        :type Status: str
+        :param _AvailableActions: <p>灰度流程当前节点可执行动作</p><p>枚举值：</p><ul><li>continue： 继续</li><li>replace： 下线并补扩恢复</li><li>pause： 暂停</li></ul>
+        :type AvailableActions: list of str
+        :param _Batches: <p>灰度批次详情</p>
+        :type Batches: list of GrayBatch
+        """
+        self._Status = None
+        self._AvailableActions = None
+        self._Batches = None
+
+    @property
+    def Status(self):
+        r"""<p>灰度升级流程状态</p><p>枚举值：</p><ul><li>rolling： 滚动中</li><li>waiting_decision： 待决策</li><li>rolling_back： 回滚中</li><li>succeeded： 已成功</li><li>rolled_back： 已回滚</li><li>failed： 失败</li></ul>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def AvailableActions(self):
+        r"""<p>灰度流程当前节点可执行动作</p><p>枚举值：</p><ul><li>continue： 继续</li><li>replace： 下线并补扩恢复</li><li>pause： 暂停</li></ul>
+        :rtype: list of str
+        """
+        return self._AvailableActions
+
+    @AvailableActions.setter
+    def AvailableActions(self, AvailableActions):
+        self._AvailableActions = AvailableActions
+
+    @property
+    def Batches(self):
+        r"""<p>灰度批次详情</p>
+        :rtype: list of GrayBatch
+        """
+        return self._Batches
+
+    @Batches.setter
+    def Batches(self, Batches):
+        self._Batches = Batches
+
+
+    def _deserialize(self, params):
+        self._Status = params.get("Status")
+        self._AvailableActions = params.get("AvailableActions")
+        if params.get("Batches") is not None:
+            self._Batches = []
+            for item in params.get("Batches"):
+                obj = GrayBatch()
+                obj._deserialize(item)
+                self._Batches.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class IndexMetaField(AbstractModel):
     r"""索引元数据字段
 
@@ -23134,6 +23312,8 @@ class Operation(AbstractModel):
         :type AutoScaleTag: int
         :param _SuspendedReason: <p>流程异常原因</p>
         :type SuspendedReason: str
+        :param _GrayUpgrade: <p>灰度升级详情</p>
+        :type GrayUpgrade: :class:`tencentcloud.es.v20180416.models.GrayUpgradeOperation`
         """
         self._Id = None
         self._StartTime = None
@@ -23146,6 +23326,7 @@ class Operation(AbstractModel):
         self._SubAccountUin = None
         self._AutoScaleTag = None
         self._SuspendedReason = None
+        self._GrayUpgrade = None
 
     @property
     def Id(self):
@@ -23269,6 +23450,17 @@ class Operation(AbstractModel):
     def SuspendedReason(self, SuspendedReason):
         self._SuspendedReason = SuspendedReason
 
+    @property
+    def GrayUpgrade(self):
+        r"""<p>灰度升级详情</p>
+        :rtype: :class:`tencentcloud.es.v20180416.models.GrayUpgradeOperation`
+        """
+        return self._GrayUpgrade
+
+    @GrayUpgrade.setter
+    def GrayUpgrade(self, GrayUpgrade):
+        self._GrayUpgrade = GrayUpgrade
+
 
     def _deserialize(self, params):
         self._Id = params.get("Id")
@@ -23289,6 +23481,9 @@ class Operation(AbstractModel):
         self._SubAccountUin = params.get("SubAccountUin")
         self._AutoScaleTag = params.get("AutoScaleTag")
         self._SuspendedReason = params.get("SuspendedReason")
+        if params.get("GrayUpgrade") is not None:
+            self._GrayUpgrade = GrayUpgradeOperation()
+            self._GrayUpgrade._deserialize(params.get("GrayUpgrade"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -24724,11 +24919,17 @@ class RestartInstanceRequest(AbstractModel):
         :type RestartMode: int
         :param _UpgradeKernel: <p>重启时选择是否升级内核patch版本</p>
         :type UpgradeKernel: bool
+        :param _EnableGrayUpgrade: <p>是否启用灰度升级功能</p>
+        :type EnableGrayUpgrade: bool
+        :param _AcceptUnhealthyRisk: <p>是否接受灰度流程导致集群不健康风险，如yellow状态</p>
+        :type AcceptUnhealthyRisk: bool
         """
         self._InstanceId = None
         self._ForceRestart = None
         self._RestartMode = None
         self._UpgradeKernel = None
+        self._EnableGrayUpgrade = None
+        self._AcceptUnhealthyRisk = None
 
     @property
     def InstanceId(self):
@@ -24774,12 +24975,36 @@ class RestartInstanceRequest(AbstractModel):
     def UpgradeKernel(self, UpgradeKernel):
         self._UpgradeKernel = UpgradeKernel
 
+    @property
+    def EnableGrayUpgrade(self):
+        r"""<p>是否启用灰度升级功能</p>
+        :rtype: bool
+        """
+        return self._EnableGrayUpgrade
+
+    @EnableGrayUpgrade.setter
+    def EnableGrayUpgrade(self, EnableGrayUpgrade):
+        self._EnableGrayUpgrade = EnableGrayUpgrade
+
+    @property
+    def AcceptUnhealthyRisk(self):
+        r"""<p>是否接受灰度流程导致集群不健康风险，如yellow状态</p>
+        :rtype: bool
+        """
+        return self._AcceptUnhealthyRisk
+
+    @AcceptUnhealthyRisk.setter
+    def AcceptUnhealthyRisk(self, AcceptUnhealthyRisk):
+        self._AcceptUnhealthyRisk = AcceptUnhealthyRisk
+
 
     def _deserialize(self, params):
         self._InstanceId = params.get("InstanceId")
         self._ForceRestart = params.get("ForceRestart")
         self._RestartMode = params.get("RestartMode")
         self._UpgradeKernel = params.get("UpgradeKernel")
+        self._EnableGrayUpgrade = params.get("EnableGrayUpgrade")
+        self._AcceptUnhealthyRisk = params.get("AcceptUnhealthyRisk")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -30855,32 +31080,36 @@ class UpgradeInstanceRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 实例ID
+        :param _InstanceId: <p>实例ID</p>
         :type InstanceId: str
-        :param _EsVersion: 目标ES版本，支持：”6.4.3“, "6.8.2"，"7.5.1", "7.10.1", "7.14.2"
+        :param _EsVersion: <p>目标ES版本，支持：”6.4.3“, &quot;6.8.2&quot;，&quot;7.5.1&quot;, &quot;7.10.1&quot;, &quot;7.14.2&quot;</p>
         :type EsVersion: str
-        :param _CheckOnly: 是否只做升级检查，默认值为false
+        :param _CheckOnly: <p>是否只做升级检查，默认值为false</p>
         :type CheckOnly: bool
-        :param _LicenseType: 目标商业特性版本：<li>oss 开源版</li><li>basic 基础版</li>当前仅在5.6.4升级6.x版本时使用，默认值为basic
+        :param _LicenseType: <p>目标商业特性版本：<li>oss 开源版</li><li>basic 基础版</li>当前仅在5.6.4升级6.x版本时使用，默认值为basic</p>
         :type LicenseType: str
-        :param _BasicSecurityType: 6.8（及以上版本）基础版是否开启xpack security认证<li>1：不开启</li><li>2：开启</li>
+        :param _BasicSecurityType: <p>6.8（及以上版本）基础版是否开启xpack security认证<li>1：不开启</li><li>2：开启</li></p>
         :type BasicSecurityType: int
-        :param _UpgradeMode: 升级方式：<li>scale 蓝绿变更</li><li>restart 滚动重启</li>默认值为scale
+        :param _UpgradeMode: <p>升级方式：<li>scale 蓝绿变更</li><li>restart 滚动重启</li>默认值为scale</p>
         :type UpgradeMode: str
-        :param _CosBackup: 升级版本前是否对集群进行备份，默认不备份
+        :param _CosBackup: <p>升级版本前是否对集群进行备份，默认不备份</p>
         :type CosBackup: bool
-        :param _SkipCheckForceRestart: 滚动模式时，是否跳过检查，进行强制重启。默认值为false
+        :param _SkipCheckForceRestart: <p>滚动模式时，是否跳过检查，进行强制重启。默认值为false</p>
         :type SkipCheckForceRestart: bool
-        :param _CvmDelayOnlineTime: cvm延迟上架参数
+        :param _CvmDelayOnlineTime: <p>cvm延迟上架参数</p>
         :type CvmDelayOnlineTime: int
-        :param _ShardAllocationConcurrents: 分片迁移并发数
+        :param _ShardAllocationConcurrents: <p>分片迁移并发数</p>
         :type ShardAllocationConcurrents: int
-        :param _ShardAllocationBytes: 分片迁移并发速度
+        :param _ShardAllocationBytes: <p>分片迁移并发速度</p>
         :type ShardAllocationBytes: int
-        :param _EnableScheduleRecoverGroup: 是否开启置放群组异步任务
+        :param _EnableScheduleRecoverGroup: <p>是否开启置放群组异步任务</p>
         :type EnableScheduleRecoverGroup: bool
-        :param _EnableScheduleOperationDuration: 置放群组异步任务时间段
+        :param _EnableScheduleOperationDuration: <p>置放群组异步任务时间段</p>
         :type EnableScheduleOperationDuration: :class:`tencentcloud.es.v20180416.models.EnableScheduleOperationDuration`
+        :param _EnableGrayUpgrade: <p>是否启用灰度升级功能</p>
+        :type EnableGrayUpgrade: bool
+        :param _AcceptUnhealthyRisk: <p>是否接受灰度流程导致集群不健康风险，如yellow状态</p>
+        :type AcceptUnhealthyRisk: bool
         """
         self._InstanceId = None
         self._EsVersion = None
@@ -30895,10 +31124,12 @@ class UpgradeInstanceRequest(AbstractModel):
         self._ShardAllocationBytes = None
         self._EnableScheduleRecoverGroup = None
         self._EnableScheduleOperationDuration = None
+        self._EnableGrayUpgrade = None
+        self._AcceptUnhealthyRisk = None
 
     @property
     def InstanceId(self):
-        r"""实例ID
+        r"""<p>实例ID</p>
         :rtype: str
         """
         return self._InstanceId
@@ -30909,7 +31140,7 @@ class UpgradeInstanceRequest(AbstractModel):
 
     @property
     def EsVersion(self):
-        r"""目标ES版本，支持：”6.4.3“, "6.8.2"，"7.5.1", "7.10.1", "7.14.2"
+        r"""<p>目标ES版本，支持：”6.4.3“, &quot;6.8.2&quot;，&quot;7.5.1&quot;, &quot;7.10.1&quot;, &quot;7.14.2&quot;</p>
         :rtype: str
         """
         return self._EsVersion
@@ -30920,7 +31151,7 @@ class UpgradeInstanceRequest(AbstractModel):
 
     @property
     def CheckOnly(self):
-        r"""是否只做升级检查，默认值为false
+        r"""<p>是否只做升级检查，默认值为false</p>
         :rtype: bool
         """
         return self._CheckOnly
@@ -30931,7 +31162,7 @@ class UpgradeInstanceRequest(AbstractModel):
 
     @property
     def LicenseType(self):
-        r"""目标商业特性版本：<li>oss 开源版</li><li>basic 基础版</li>当前仅在5.6.4升级6.x版本时使用，默认值为basic
+        r"""<p>目标商业特性版本：<li>oss 开源版</li><li>basic 基础版</li>当前仅在5.6.4升级6.x版本时使用，默认值为basic</p>
         :rtype: str
         """
         return self._LicenseType
@@ -30942,7 +31173,7 @@ class UpgradeInstanceRequest(AbstractModel):
 
     @property
     def BasicSecurityType(self):
-        r"""6.8（及以上版本）基础版是否开启xpack security认证<li>1：不开启</li><li>2：开启</li>
+        r"""<p>6.8（及以上版本）基础版是否开启xpack security认证<li>1：不开启</li><li>2：开启</li></p>
         :rtype: int
         """
         return self._BasicSecurityType
@@ -30953,7 +31184,7 @@ class UpgradeInstanceRequest(AbstractModel):
 
     @property
     def UpgradeMode(self):
-        r"""升级方式：<li>scale 蓝绿变更</li><li>restart 滚动重启</li>默认值为scale
+        r"""<p>升级方式：<li>scale 蓝绿变更</li><li>restart 滚动重启</li>默认值为scale</p>
         :rtype: str
         """
         return self._UpgradeMode
@@ -30964,7 +31195,7 @@ class UpgradeInstanceRequest(AbstractModel):
 
     @property
     def CosBackup(self):
-        r"""升级版本前是否对集群进行备份，默认不备份
+        r"""<p>升级版本前是否对集群进行备份，默认不备份</p>
         :rtype: bool
         """
         return self._CosBackup
@@ -30975,7 +31206,7 @@ class UpgradeInstanceRequest(AbstractModel):
 
     @property
     def SkipCheckForceRestart(self):
-        r"""滚动模式时，是否跳过检查，进行强制重启。默认值为false
+        r"""<p>滚动模式时，是否跳过检查，进行强制重启。默认值为false</p>
         :rtype: bool
         """
         return self._SkipCheckForceRestart
@@ -30986,7 +31217,7 @@ class UpgradeInstanceRequest(AbstractModel):
 
     @property
     def CvmDelayOnlineTime(self):
-        r"""cvm延迟上架参数
+        r"""<p>cvm延迟上架参数</p>
         :rtype: int
         """
         return self._CvmDelayOnlineTime
@@ -30997,7 +31228,7 @@ class UpgradeInstanceRequest(AbstractModel):
 
     @property
     def ShardAllocationConcurrents(self):
-        r"""分片迁移并发数
+        r"""<p>分片迁移并发数</p>
         :rtype: int
         """
         return self._ShardAllocationConcurrents
@@ -31008,7 +31239,7 @@ class UpgradeInstanceRequest(AbstractModel):
 
     @property
     def ShardAllocationBytes(self):
-        r"""分片迁移并发速度
+        r"""<p>分片迁移并发速度</p>
         :rtype: int
         """
         return self._ShardAllocationBytes
@@ -31019,7 +31250,7 @@ class UpgradeInstanceRequest(AbstractModel):
 
     @property
     def EnableScheduleRecoverGroup(self):
-        r"""是否开启置放群组异步任务
+        r"""<p>是否开启置放群组异步任务</p>
         :rtype: bool
         """
         return self._EnableScheduleRecoverGroup
@@ -31030,7 +31261,7 @@ class UpgradeInstanceRequest(AbstractModel):
 
     @property
     def EnableScheduleOperationDuration(self):
-        r"""置放群组异步任务时间段
+        r"""<p>置放群组异步任务时间段</p>
         :rtype: :class:`tencentcloud.es.v20180416.models.EnableScheduleOperationDuration`
         """
         return self._EnableScheduleOperationDuration
@@ -31038,6 +31269,28 @@ class UpgradeInstanceRequest(AbstractModel):
     @EnableScheduleOperationDuration.setter
     def EnableScheduleOperationDuration(self, EnableScheduleOperationDuration):
         self._EnableScheduleOperationDuration = EnableScheduleOperationDuration
+
+    @property
+    def EnableGrayUpgrade(self):
+        r"""<p>是否启用灰度升级功能</p>
+        :rtype: bool
+        """
+        return self._EnableGrayUpgrade
+
+    @EnableGrayUpgrade.setter
+    def EnableGrayUpgrade(self, EnableGrayUpgrade):
+        self._EnableGrayUpgrade = EnableGrayUpgrade
+
+    @property
+    def AcceptUnhealthyRisk(self):
+        r"""<p>是否接受灰度流程导致集群不健康风险，如yellow状态</p>
+        :rtype: bool
+        """
+        return self._AcceptUnhealthyRisk
+
+    @AcceptUnhealthyRisk.setter
+    def AcceptUnhealthyRisk(self, AcceptUnhealthyRisk):
+        self._AcceptUnhealthyRisk = AcceptUnhealthyRisk
 
 
     def _deserialize(self, params):
@@ -31056,6 +31309,8 @@ class UpgradeInstanceRequest(AbstractModel):
         if params.get("EnableScheduleOperationDuration") is not None:
             self._EnableScheduleOperationDuration = EnableScheduleOperationDuration()
             self._EnableScheduleOperationDuration._deserialize(params.get("EnableScheduleOperationDuration"))
+        self._EnableGrayUpgrade = params.get("EnableGrayUpgrade")
+        self._AcceptUnhealthyRisk = params.get("AcceptUnhealthyRisk")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

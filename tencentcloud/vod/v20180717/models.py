@@ -872,6 +872,8 @@ class AdaptiveDynamicStreamingTaskInput(AbstractModel):
         :type SubtitleInfoSet: list of SubtitleInfoInput
         :param _DrmInfo: <p>第三方DRM加密信息。暂不支持任务流的方式使用第三方DRM信息发起任务。</p>
         :type DrmInfo: :class:`tencentcloud.vod.v20180717.models.ThirdPartyDrmInfo`
+        :param _OutputObjectPath: <p>输出文件的保存路径。</p><p>需要设置OutputAsIndependentMedia=ON<br>需要与 <a href="https://cloud.tencent.com/document/product/266/126825">FileID + Path 模式</a>的应用配合使用</p>
+        :type OutputObjectPath: str
         """
         self._Definition = None
         self._WatermarkSet = None
@@ -881,6 +883,7 @@ class AdaptiveDynamicStreamingTaskInput(AbstractModel):
         self._SubtitleSet = None
         self._SubtitleInfoSet = None
         self._DrmInfo = None
+        self._OutputObjectPath = None
 
     @property
     def Definition(self):
@@ -970,6 +973,17 @@ class AdaptiveDynamicStreamingTaskInput(AbstractModel):
     def DrmInfo(self, DrmInfo):
         self._DrmInfo = DrmInfo
 
+    @property
+    def OutputObjectPath(self):
+        r"""<p>输出文件的保存路径。</p><p>需要设置OutputAsIndependentMedia=ON<br>需要与 <a href="https://cloud.tencent.com/document/product/266/126825">FileID + Path 模式</a>的应用配合使用</p>
+        :rtype: str
+        """
+        return self._OutputObjectPath
+
+    @OutputObjectPath.setter
+    def OutputObjectPath(self, OutputObjectPath):
+        self._OutputObjectPath = OutputObjectPath
+
 
     def _deserialize(self, params):
         self._Definition = params.get("Definition")
@@ -998,6 +1012,7 @@ class AdaptiveDynamicStreamingTaskInput(AbstractModel):
         if params.get("DrmInfo") is not None:
             self._DrmInfo = ThirdPartyDrmInfo()
             self._DrmInfo._deserialize(params.get("DrmInfo"))
+        self._OutputObjectPath = params.get("OutputObjectPath")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -13607,8 +13622,14 @@ class AigcImageTaskOutput(AbstractModel):
         r"""
         :param _FileInfos: <p>AIGC 生图任务的输出文件信息。</p>
         :type FileInfos: list of AigcImageTaskOutputFileInfo
+        :param _Usage: <p>AIGC 生图任务的用量。</p>
+        :type Usage: :class:`tencentcloud.vod.v20180717.models.AigcImageTaskUsage`
+        :param _SvgUsage: <p>AIGC 生图任务的AVG用量。</p>
+        :type SvgUsage: :class:`tencentcloud.vod.v20180717.models.AigcImageTaskSvgUsage`
         """
         self._FileInfos = None
+        self._Usage = None
+        self._SvgUsage = None
 
     @property
     def FileInfos(self):
@@ -13621,6 +13642,28 @@ class AigcImageTaskOutput(AbstractModel):
     def FileInfos(self, FileInfos):
         self._FileInfos = FileInfos
 
+    @property
+    def Usage(self):
+        r"""<p>AIGC 生图任务的用量。</p>
+        :rtype: :class:`tencentcloud.vod.v20180717.models.AigcImageTaskUsage`
+        """
+        return self._Usage
+
+    @Usage.setter
+    def Usage(self, Usage):
+        self._Usage = Usage
+
+    @property
+    def SvgUsage(self):
+        r"""<p>AIGC 生图任务的AVG用量。</p>
+        :rtype: :class:`tencentcloud.vod.v20180717.models.AigcImageTaskSvgUsage`
+        """
+        return self._SvgUsage
+
+    @SvgUsage.setter
+    def SvgUsage(self, SvgUsage):
+        self._SvgUsage = SvgUsage
+
 
     def _deserialize(self, params):
         if params.get("FileInfos") is not None:
@@ -13629,6 +13672,12 @@ class AigcImageTaskOutput(AbstractModel):
                 obj = AigcImageTaskOutputFileInfo()
                 obj._deserialize(item)
                 self._FileInfos.append(obj)
+        if params.get("Usage") is not None:
+            self._Usage = AigcImageTaskUsage()
+            self._Usage._deserialize(params.get("Usage"))
+        if params.get("SvgUsage") is not None:
+            self._SvgUsage = AigcImageTaskSvgUsage()
+            self._SvgUsage._deserialize(params.get("SvgUsage"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -13782,6 +13831,168 @@ class AigcImageTaskOutputFileInfo(AbstractModel):
         
 
 
+class AigcImageTaskSvgUsage(AbstractModel):
+    r"""AIGC 生图任务的SVG用量。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InputTokens: <p>本次任务输入 Token 数</p>
+        :type InputTokens: int
+        :param _Model: <p>本次任务使用的模型名称</p>
+        :type Model: str
+        :param _OutputTokens: <p>本次任务输出 Token 数</p>
+        :type OutputTokens: int
+        :param _ReasoningTokens: <p>本次任务思考 Token 数</p>
+        :type ReasoningTokens: int
+        :param _TotalTokens: <p>本次任务总 Token 数</p>
+        :type TotalTokens: int
+        """
+        self._InputTokens = None
+        self._Model = None
+        self._OutputTokens = None
+        self._ReasoningTokens = None
+        self._TotalTokens = None
+
+    @property
+    def InputTokens(self):
+        r"""<p>本次任务输入 Token 数</p>
+        :rtype: int
+        """
+        return self._InputTokens
+
+    @InputTokens.setter
+    def InputTokens(self, InputTokens):
+        self._InputTokens = InputTokens
+
+    @property
+    def Model(self):
+        r"""<p>本次任务使用的模型名称</p>
+        :rtype: str
+        """
+        return self._Model
+
+    @Model.setter
+    def Model(self, Model):
+        self._Model = Model
+
+    @property
+    def OutputTokens(self):
+        r"""<p>本次任务输出 Token 数</p>
+        :rtype: int
+        """
+        return self._OutputTokens
+
+    @OutputTokens.setter
+    def OutputTokens(self, OutputTokens):
+        self._OutputTokens = OutputTokens
+
+    @property
+    def ReasoningTokens(self):
+        r"""<p>本次任务思考 Token 数</p>
+        :rtype: int
+        """
+        return self._ReasoningTokens
+
+    @ReasoningTokens.setter
+    def ReasoningTokens(self, ReasoningTokens):
+        self._ReasoningTokens = ReasoningTokens
+
+    @property
+    def TotalTokens(self):
+        r"""<p>本次任务总 Token 数</p>
+        :rtype: int
+        """
+        return self._TotalTokens
+
+    @TotalTokens.setter
+    def TotalTokens(self, TotalTokens):
+        self._TotalTokens = TotalTokens
+
+
+    def _deserialize(self, params):
+        self._InputTokens = params.get("InputTokens")
+        self._Model = params.get("Model")
+        self._OutputTokens = params.get("OutputTokens")
+        self._ReasoningTokens = params.get("ReasoningTokens")
+        self._TotalTokens = params.get("TotalTokens")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AigcImageTaskUsage(AbstractModel):
+    r"""AIGC 生图任务的用量。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InputTextTokens: <p>输入文本的 Token 数目。</p>
+        :type InputTextTokens: int
+        :param _InputImageTokens: <p>输入图片的 Token 数目</p>
+        :type InputImageTokens: int
+        :param _OutputImageTokens: <p>输出图片的 Token 数目</p>
+        :type OutputImageTokens: int
+        """
+        self._InputTextTokens = None
+        self._InputImageTokens = None
+        self._OutputImageTokens = None
+
+    @property
+    def InputTextTokens(self):
+        r"""<p>输入文本的 Token 数目。</p>
+        :rtype: int
+        """
+        return self._InputTextTokens
+
+    @InputTextTokens.setter
+    def InputTextTokens(self, InputTextTokens):
+        self._InputTextTokens = InputTextTokens
+
+    @property
+    def InputImageTokens(self):
+        r"""<p>输入图片的 Token 数目</p>
+        :rtype: int
+        """
+        return self._InputImageTokens
+
+    @InputImageTokens.setter
+    def InputImageTokens(self, InputImageTokens):
+        self._InputImageTokens = InputImageTokens
+
+    @property
+    def OutputImageTokens(self):
+        r"""<p>输出图片的 Token 数目</p>
+        :rtype: int
+        """
+        return self._OutputImageTokens
+
+    @OutputImageTokens.setter
+    def OutputImageTokens(self, OutputImageTokens):
+        self._OutputImageTokens = OutputImageTokens
+
+
+    def _deserialize(self, params):
+        self._InputTextTokens = params.get("InputTextTokens")
+        self._InputImageTokens = params.get("InputImageTokens")
+        self._OutputImageTokens = params.get("OutputImageTokens")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class AigcModelQuota(AbstractModel):
     r"""AIGC 单配额模型。
 
@@ -13791,7 +14002,7 @@ class AigcModelQuota(AbstractModel):
         r"""
         :param _ModelName: <p>模型名称。</p>
         :type ModelName: str
-        :param _QuotaLimit: <p>任务的配额数。</p><p>单位：张/秒。</p><ul><li>当 QuotaType 为 Image 时，单位为张；</li><li>当 QuotaType 为 Video 时，单位为秒；</li></ul>
+        :param _QuotaLimit: <p>任务的配额数。</p><p>单位按 QuotaType 区分：</p><ul><li>当 QuotaType 为 Image 时，单位为张；</li><li>当 QuotaType 为 Video 时，单位为秒；</li></ul>
         :type QuotaLimit: int
         :param _ModelVersion: <p>模型版本。</p>
         :type ModelVersion: str
@@ -13813,7 +14024,7 @@ class AigcModelQuota(AbstractModel):
 
     @property
     def QuotaLimit(self):
-        r"""<p>任务的配额数。</p><p>单位：张/秒。</p><ul><li>当 QuotaType 为 Image 时，单位为张；</li><li>当 QuotaType 为 Video 时，单位为秒；</li></ul>
+        r"""<p>任务的配额数。</p><p>单位按 QuotaType 区分：</p><ul><li>当 QuotaType 为 Image 时，单位为张；</li><li>当 QuotaType 为 Video 时，单位为秒；</li></ul>
         :rtype: int
         """
         return self._QuotaLimit
@@ -13861,7 +14072,7 @@ class AigcModelQuotaWithUsage(AbstractModel):
         :type ModelVersion: str
         :param _QuotaLimit: <p>任务的配额数。</p><p>单位：张/秒。</p><ul><li>当 QuotaType 为 Image 时，单位为张；</li><li>当 QuotaType 为 Video 时，单位为秒；</li></ul>
         :type QuotaLimit: int
-        :param _Usage: <p>已经使用的用量数</p><p>单位：</p><ul><li>当QuotaLimit=Image时，单位为张</li><li>当QuotaLimit=Video时，单位为秒</li></ul>
+        :param _Usage: <p>已经使用的用量数。</p><p>单位按 QuotaType 区分：</p><ul><li>当 QuotaType 为 Image 时，单位为张；</li><li>当 QuotaType 为 Video 时，单位为秒；</li></ul>
         :type Usage: int
         """
         self._ModelName = None
@@ -13904,7 +14115,7 @@ class AigcModelQuotaWithUsage(AbstractModel):
 
     @property
     def Usage(self):
-        r"""<p>已经使用的用量数</p><p>单位：</p><ul><li>当QuotaLimit=Image时，单位为张</li><li>当QuotaLimit=Video时，单位为秒</li></ul>
+        r"""<p>已经使用的用量数。</p><p>单位按 QuotaType 区分：</p><ul><li>当 QuotaType 为 Image 时，单位为张；</li><li>当 QuotaType 为 Video 时，单位为秒；</li></ul>
         :rtype: int
         """
         return self._Usage
@@ -16131,7 +16342,7 @@ class AigcVideoTaskOutput(AbstractModel):
         :type FileInfos: list of AigcVideoTaskOutputFileInfo
         :param _ProcedureTaskIds: <p>任务类型为 Procedure 的任务 ID。若发起<a href="https://cloud.tencent.com/document/product/266/126239">创建 AIGC 生视频任务</a>时指定了任务流模板(Procedure)，当该任务流模板指定了 MediaProcessTask、AiAnalysisTask、AiRecognitionTask 中的一个或多个时发起该任务。</p>
         :type ProcedureTaskIds: list of str
-        :param _TotalInputVideoDuration: <p>输入视频时长。</p>
+        :param _TotalInputVideoDuration: <p>输入视频时长，单位：秒。</p>
         :type TotalInputVideoDuration: int
         :param _Usage: <p>AIGC 生视频任务的用量信息。</p>
         :type Usage: :class:`tencentcloud.vod.v20180717.models.AigcVideoTaskUsage`
@@ -16165,7 +16376,7 @@ class AigcVideoTaskOutput(AbstractModel):
 
     @property
     def TotalInputVideoDuration(self):
-        r"""<p>输入视频时长。</p>
+        r"""<p>输入视频时长，单位：秒。</p>
         :rtype: int
         """
         return self._TotalInputVideoDuration
@@ -16398,7 +16609,7 @@ class AigcVideoTaskUsage(AbstractModel):
         :type InputSeconds: int
         :param _OutputSeconds: <p>输出视频时长。</p><p>单位：秒。</p><p>所有模型版本取值均有效。</p>
         :type OutputSeconds: int
-        :param _TotalSeconds: <p>输入输出总时长。</p><p>默认值：秒。</p><p> 仅使用 Hailuo(H3/H3-Max)、wand-vega-video(1.0-lite/1.0-pro/1.5-pro)、Wan(3.0/3.0-prime) 时取值有效。</p>
+        :param _TotalSeconds: <p>输入输出总时长，单位：秒。</p><p>默认值：秒。</p><p> 仅使用 Hailuo(H3/H3-Max)、wand-vega-video(1.0-lite/1.0-pro/1.5-pro)、Wan(3.0/3.0-prime) 时取值有效。</p>
         :type TotalSeconds: int
         """
         self._InputTokens = None
@@ -16465,7 +16676,7 @@ class AigcVideoTaskUsage(AbstractModel):
 
     @property
     def TotalSeconds(self):
-        r"""<p>输入输出总时长。</p><p>默认值：秒。</p><p> 仅使用 Hailuo(H3/H3-Max)、wand-vega-video(1.0-lite/1.0-pro/1.5-pro)、Wan(3.0/3.0-prime) 时取值有效。</p>
+        r"""<p>输入输出总时长，单位：秒。</p><p>默认值：秒。</p><p> 仅使用 Hailuo(H3/H3-Max)、wand-vega-video(1.0-lite/1.0-pro/1.5-pro)、Wan(3.0/3.0-prime) 时取值有效。</p>
         :rtype: int
         """
         return self._TotalSeconds
@@ -17189,9 +17400,9 @@ class AreaCLSTargetInfo(AbstractModel):
 <li>ap-shanghai：上海；</li>
 <li>ap-singapore：新加坡。</li>
         :type CLSRegion: str
-        :param _TopicId: 投递的目标主题 ID。
+        :param _TopicId: <p>投递的目标日志主题 ID，可在 CLS 控制台的主题列表查看，或通过 CLS 查询日志主题接口（DescribeTopics）获取。</p>
         :type TopicId: str
-        :param _LogsetId: 投递的目标集 ID。
+        :param _LogsetId: <p>投递的目标日志集 ID，可在 CLS 控制台的日志集列表查看，或通过 CLS 查询日志集接口（DescribeLogsets）获取。</p>
         :type LogsetId: str
         :param _Switch: 日志投递状态。
  ON：启用；
@@ -17223,7 +17434,7 @@ class AreaCLSTargetInfo(AbstractModel):
 
     @property
     def TopicId(self):
-        r"""投递的目标主题 ID。
+        r"""<p>投递的目标日志主题 ID，可在 CLS 控制台的主题列表查看，或通过 CLS 查询日志主题接口（DescribeTopics）获取。</p>
         :rtype: str
         """
         return self._TopicId
@@ -17234,7 +17445,7 @@ class AreaCLSTargetInfo(AbstractModel):
 
     @property
     def LogsetId(self):
-        r"""投递的目标集 ID。
+        r"""<p>投递的目标日志集 ID，可在 CLS 控制台的日志集列表查看，或通过 CLS 查询日志集接口（DescribeLogsets）获取。</p>
         :rtype: str
         """
         return self._LogsetId
@@ -25442,7 +25653,7 @@ class CreateAigcAdvancedCustomElementRequest(AbstractModel):
         :type ElementDescription: str
         :param _ReferenceType: <p>主体参考方式。通过视频定制的主体和通过图片定制的主体的可用范围不同。</p><p>枚举值：</p><ul><li>video_refer： 视频角色主体，此时将参考element_video_list定义主体外表。</li><li>image_refer： 多图主体，此时将参考element_image_list定义主体外表。</li></ul>
         :type ReferenceType: str
-        :param _ElementVoiceId: <p>主体音色，可绑定音色库中已有音色。</p><ul><li>当前参数为空时，当前主体不绑定音色。</li><li>仅视频定制的主体支持绑定音色。</li></ul>
+        :param _ElementVoiceId: <p>主体音色，可绑定音色库中已有音色。</p><ul><li>当前参数为空时，当前主体不绑定音色。</li><li>仅视频定制的主体支持绑定音色。<br>音色 ID 可在云点播控制台的音色库页面查看，或通过查询音色列表（DescribeVoices）接口获取。</li></ul>
         :type ElementVoiceId: str
         :param _ElementVideoList: <p>主体参考视频，可通过视频设定主体及其细节。</p><ul><li>可上传有声视频，有声视频包含人声则触发音色定制（定制+入音色库+与主体绑定）</li><li>参考视频时当前参数必填，参考图片时当前参数无效</li><li>用key:value承载，如下：<br><pre><code>{  &quot;refer_videos&quot;:[    {      &quot;video_url&quot;:&quot;video_url_1&quot;    }  ]}</code></pre>● 视频格式仅支持MP4/MOV<br>● 仅支持时长介于3s～8s之间、宽高比例需为16:9或9:16的1080P视频<br>● 至多仅支持上传1段视频，视频大小不超过200MB<br>● video_url参数值不得为空</li></ul>
         :type ElementVideoList: str
@@ -25518,7 +25729,7 @@ class CreateAigcAdvancedCustomElementRequest(AbstractModel):
 
     @property
     def ElementVoiceId(self):
-        r"""<p>主体音色，可绑定音色库中已有音色。</p><ul><li>当前参数为空时，当前主体不绑定音色。</li><li>仅视频定制的主体支持绑定音色。</li></ul>
+        r"""<p>主体音色，可绑定音色库中已有音色。</p><ul><li>当前参数为空时，当前主体不绑定音色。</li><li>仅视频定制的主体支持绑定音色。<br>音色 ID 可在云点播控制台的音色库页面查看，或通过查询音色列表（DescribeVoices）接口获取。</li></ul>
         :rtype: str
         """
         return self._ElementVoiceId
@@ -27029,7 +27240,7 @@ class CreateAigcCustomVoiceRequest(AbstractModel):
         :type VoiceName: str
         :param _VoiceUrl: <p>音色数据文件获取链接，支持 .mp3 / .wav / .mp4 / .mov 格式的音视频文件。音频中人声需干净无杂音，有且只能有一种人声，时长不短于 5 秒且不长于 30 秒。</p>
         :type VoiceUrl: str
-        :param _VideoId: <p>历史作品 ID，可通过引用历史作品提供音频素材。</p>
+        :param _VideoId: <p>历史作品 ID，可通过引用历史作品提供音频素材。<br>历史作品的 VideoId 即该作品的媒体文件 ID，可在云点播控制台的媒资列表中查看。</p>
         :type VideoId: str
         :param _DisableModeration: <p>若已开通海外自定义音色库，可传入<code>True</code>使用海外自定义音色库。</p><p>枚举值：</p><ul><li>True： 使用海外自定义音色库。</li><li>False： 不使用海外自定义音色库。</li></ul>
         :type DisableModeration: str
@@ -27084,7 +27295,7 @@ class CreateAigcCustomVoiceRequest(AbstractModel):
 
     @property
     def VideoId(self):
-        r"""<p>历史作品 ID，可通过引用历史作品提供音频素材。</p>
+        r"""<p>历史作品 ID，可通过引用历史作品提供音频素材。<br>历史作品的 VideoId 即该作品的媒体文件 ID，可在云点播控制台的媒资列表中查看。</p>
         :rtype: str
         """
         return self._VideoId
@@ -28313,7 +28524,7 @@ class CreateAigcSubjectRequest(AbstractModel):
         :type SubjectImages: list of str
         :param _SubjectVideos: <p>视频参考支持上传 1 个主体视频</p><ul><li>注1：仅参考生viduq2-pro模型支持使用视频主体</li><li>注2：最多支持上传 1个5秒 的视频</li><li>注3：视频支持 mp4、avi、mov格式</li><li>注4：视频像素不能小于 128*128，且比例需要小于1:4或者4:1，且大小不超过100M。</li></ul>
         :type SubjectVideos: list of str
-        :param _VoiceId: <p>主体音色Id，该信息仅在创建音视频直出任务时使用</p><ul><li>注1：不传音色id 生成音视频直出任务时，系统会自动推荐音色</li><li>注2：q2-pro不支持使用音色id</li></ul>
+        :param _VoiceId: <p>主体音色Id，该信息仅在创建音视频直出任务时使用</p><ul><li>注1：不传音色id 生成音视频直出任务时，系统会自动推荐音色</li><li>注2：q2-pro不支持使用音色id<br>音色 ID 可在云点播控制台的音色库页面查看，或通过查询音色列表（DescribeVoices）接口获取。</li></ul>
         :type VoiceId: str
         :param _SessionId: <p>用于去重的识别码，如果三天内曾有过相同的识别码的请求，则本次的请求会返回错误。最长 50 个字符，不带或者带空字符串表示不做去重。</p>
         :type SessionId: str
@@ -28377,7 +28588,7 @@ class CreateAigcSubjectRequest(AbstractModel):
 
     @property
     def VoiceId(self):
-        r"""<p>主体音色Id，该信息仅在创建音视频直出任务时使用</p><ul><li>注1：不传音色id 生成音视频直出任务时，系统会自动推荐音色</li><li>注2：q2-pro不支持使用音色id</li></ul>
+        r"""<p>主体音色Id，该信息仅在创建音视频直出任务时使用</p><ul><li>注1：不传音色id 生成音视频直出任务时，系统会自动推荐音色</li><li>注2：q2-pro不支持使用音色id<br>音色 ID 可在云点播控制台的音色库页面查看，或通过查询音色列表（DescribeVoices）接口获取。</li></ul>
         :rtype: str
         """
         return self._VoiceId
@@ -28845,7 +29056,7 @@ class CreateAigcVideoTaskRequest(AbstractModel):
         :type ModelName: str
         :param _ModelVersion: <p>模型版本。取值：<br>当 ModelName 是 Hailuo，可选值为 02、2.3、2.3-fast、H3、H3_regen、H3-Max；<br>当 ModelName 是 Kling，可选值为 1.6、2.0、2.1、2.5、2.6、O1、3.0、3.0-Omni、3.0-turbo、scene；<br>当 ModelName 是 Vidu，可选值为 q2、q2-pro、q2-turbo、q3、q3-pro、q3-turbo、q3-mix、q3-drama、q3-ad、scene、avatar-q2-pro、avatar-q2-turbo、lip-sync；<br>当 ModelName 是 GV，可选值为 3.1、3.1-fast、3.1-lite、omni；<br>当 ModelName 是 OS，可选值为 2.0；<br>当 ModelName 是 Hunyuan，可选值为 1.5、3d_2.0；<br>当 ModelName 是 Mingmou，可选值为 1.0；<br>当 ModelName 是 PixVerse，可选值为 v5.6、v6、c1；</p>
         :type ModelVersion: str
-        :param _FileInfos: <p>用于描述模型在生成视频时要使用的资源文件，分为<strong>首尾帧模式、参考图片/视频/声音生成、视频编辑等模式</strong>。</p><p><strong>首尾帧视频生成</strong>：<strong>首帧图片的Usage字段为FirstFrame，尾帧图片的Usage字段为LastFrame</strong>，支持各一张，可以单独传首帧，不能单独传尾帧。<strong>首尾帧生成会参考图片比例</strong>。<br><strong>参考图片/视频/声音生成</strong>：可传入单个或者多个图片/视频/声音作为参考，<strong>Usage字段为Reference</strong>；<strong>参考模式，可以调整生成视频的宽高比例</strong>。<br><strong>视频编辑</strong>：Vidu、Kling可输入视频进行编辑。传入视频的同时也可以传入图片，<strong>图片的Usage字段为Reference</strong>。</p><p>注意：</p><ol><li>图片大小不超过10M。</li><li>支持的图片格式：jpeg、jpg、png。x0b</li><li>关于模型某个版本是否支持参考图片/视频/声音、首尾帧、视频编辑等功能，可向我们索取文档或者参考原厂文档信息。</li></ol>
+        :param _FileInfos: <p>用于描述模型在生成视频时要使用的资源文件，分为<strong>首尾帧模式、参考图片/视频/声音生成、视频编辑等模式</strong>。</p><p><strong>首尾帧视频生成</strong>：<strong>首帧图片的Usage字段为FirstFrame，尾帧图片的Usage字段为LastFrame</strong>，支持各一张，可以单独传首帧，不能单独传尾帧。<strong>首尾帧生成会参考图片比例</strong>。<br><strong>参考图片/视频/声音生成</strong>：可传入单个或者多个图片/视频/声音作为参考，<strong>Usage字段为Reference</strong>；<strong>参考模式，可以调整生成视频的宽高比例</strong>。<br><strong>视频编辑</strong>：Vidu、Kling可输入视频进行编辑。传入视频的同时也可以传入图片，<strong>图片的Usage字段为Reference</strong>。</p><p>注意：</p><ol><li>图片大小不超过10M。</li><li>支持的图片格式：jpeg、jpg、png。</li><li>关于模型某个版本是否支持参考图片/视频/声音、首尾帧、视频编辑等功能，可向我们索取文档或者参考原厂文档信息。</li></ol>
         :type FileInfos: list of AigcVideoTaskInputFileInfo
         :param _SubjectInfos: <p>主体输入信息。</p>
         :type SubjectInfos: list of AigcVideoTaskInputSubjectInfo
@@ -28933,7 +29144,7 @@ class CreateAigcVideoTaskRequest(AbstractModel):
 
     @property
     def FileInfos(self):
-        r"""<p>用于描述模型在生成视频时要使用的资源文件，分为<strong>首尾帧模式、参考图片/视频/声音生成、视频编辑等模式</strong>。</p><p><strong>首尾帧视频生成</strong>：<strong>首帧图片的Usage字段为FirstFrame，尾帧图片的Usage字段为LastFrame</strong>，支持各一张，可以单独传首帧，不能单独传尾帧。<strong>首尾帧生成会参考图片比例</strong>。<br><strong>参考图片/视频/声音生成</strong>：可传入单个或者多个图片/视频/声音作为参考，<strong>Usage字段为Reference</strong>；<strong>参考模式，可以调整生成视频的宽高比例</strong>。<br><strong>视频编辑</strong>：Vidu、Kling可输入视频进行编辑。传入视频的同时也可以传入图片，<strong>图片的Usage字段为Reference</strong>。</p><p>注意：</p><ol><li>图片大小不超过10M。</li><li>支持的图片格式：jpeg、jpg、png。x0b</li><li>关于模型某个版本是否支持参考图片/视频/声音、首尾帧、视频编辑等功能，可向我们索取文档或者参考原厂文档信息。</li></ol>
+        r"""<p>用于描述模型在生成视频时要使用的资源文件，分为<strong>首尾帧模式、参考图片/视频/声音生成、视频编辑等模式</strong>。</p><p><strong>首尾帧视频生成</strong>：<strong>首帧图片的Usage字段为FirstFrame，尾帧图片的Usage字段为LastFrame</strong>，支持各一张，可以单独传首帧，不能单独传尾帧。<strong>首尾帧生成会参考图片比例</strong>。<br><strong>参考图片/视频/声音生成</strong>：可传入单个或者多个图片/视频/声音作为参考，<strong>Usage字段为Reference</strong>；<strong>参考模式，可以调整生成视频的宽高比例</strong>。<br><strong>视频编辑</strong>：Vidu、Kling可输入视频进行编辑。传入视频的同时也可以传入图片，<strong>图片的Usage字段为Reference</strong>。</p><p>注意：</p><ol><li>图片大小不超过10M。</li><li>支持的图片格式：jpeg、jpg、png。</li><li>关于模型某个版本是否支持参考图片/视频/声音、首尾帧、视频编辑等功能，可向我们索取文档或者参考原厂文档信息。</li></ol>
         :rtype: list of AigcVideoTaskInputFileInfo
         """
         return self._FileInfos
@@ -30388,9 +30599,9 @@ class CreateEnhanceMediaTemplateRequest(AbstractModel):
         :type Name: str
         :param _Comment: 模板描述信息，长度限制：256 个字符。
         :type Comment: str
-        :param _RebuildVideoInfo: 音画质重生视频控制控制信息。
+        :param _RebuildVideoInfo: <p>音画质重生视频控制信息。</p>
         :type RebuildVideoInfo: :class:`tencentcloud.vod.v20180717.models.RebuildVideoInfo`
-        :param _RebuildAudioInfo: 音画质重生音频控制控制信息。
+        :param _RebuildAudioInfo: <p>音画质重生音频控制信息。</p>
         :type RebuildAudioInfo: :class:`tencentcloud.vod.v20180717.models.RebuildAudioInfo`
         :param _TargetVideoInfo: 输出目标视频控制信息。
         :type TargetVideoInfo: :class:`tencentcloud.vod.v20180717.models.RebuildMediaTargetVideoStream`
@@ -30464,7 +30675,7 @@ class CreateEnhanceMediaTemplateRequest(AbstractModel):
 
     @property
     def RebuildVideoInfo(self):
-        r"""音画质重生视频控制控制信息。
+        r"""<p>音画质重生视频控制信息。</p>
         :rtype: :class:`tencentcloud.vod.v20180717.models.RebuildVideoInfo`
         """
         return self._RebuildVideoInfo
@@ -30475,7 +30686,7 @@ class CreateEnhanceMediaTemplateRequest(AbstractModel):
 
     @property
     def RebuildAudioInfo(self):
-        r"""音画质重生音频控制控制信息。
+        r"""<p>音画质重生音频控制信息。</p>
         :rtype: :class:`tencentcloud.vod.v20180717.models.RebuildAudioInfo`
         """
         return self._RebuildAudioInfo
@@ -32832,9 +33043,9 @@ class CreateRebuildMediaTemplateRequest(AbstractModel):
         :type Name: str
         :param _Comment: 模板描述。
         :type Comment: str
-        :param _RebuildVideoInfo: 音画质重生视频控制控制信息。
+        :param _RebuildVideoInfo: <p>音画质重生视频控制信息。</p>
         :type RebuildVideoInfo: :class:`tencentcloud.vod.v20180717.models.RebuildVideoInfo`
-        :param _RebuildAudioInfo: 音画质重生音频控制控制信息。
+        :param _RebuildAudioInfo: <p>音画质重生音频控制信息。</p>
         :type RebuildAudioInfo: :class:`tencentcloud.vod.v20180717.models.RebuildAudioInfo`
         :param _TargetVideoInfo: 输出目标视频控制信息。
         :type TargetVideoInfo: :class:`tencentcloud.vod.v20180717.models.RebuildMediaTargetVideoStream`
@@ -32908,7 +33119,7 @@ class CreateRebuildMediaTemplateRequest(AbstractModel):
 
     @property
     def RebuildVideoInfo(self):
-        r"""音画质重生视频控制控制信息。
+        r"""<p>音画质重生视频控制信息。</p>
         :rtype: :class:`tencentcloud.vod.v20180717.models.RebuildVideoInfo`
         """
         return self._RebuildVideoInfo
@@ -32919,7 +33130,7 @@ class CreateRebuildMediaTemplateRequest(AbstractModel):
 
     @property
     def RebuildAudioInfo(self):
-        r"""音画质重生音频控制控制信息。
+        r"""<p>音画质重生音频控制信息。</p>
         :rtype: :class:`tencentcloud.vod.v20180717.models.RebuildAudioInfo`
         """
         return self._RebuildAudioInfo
@@ -39971,7 +40182,7 @@ class DescribeAigcQuotasRequest(AbstractModel):
         :type QuotaType: str
         :param _ApiToken: <p>仅当QuotaType=Text时有效，用于选择需要进行配额限制ApiToken</p>
         :type ApiToken: str
-        :param _Limit: <p>分页返回的记录条数，将返回第 Offset 到第 Offset+Limit-1 条。</p><p>取值范围：[1, 100]</p><p>默认值：10</p>
+        :param _Limit: <p>分页返回的记录条数，将返回第 Offset 到第 Offset+Limit-1 条。<br>填 0 或不填时默认返回 10 条。</p><p>取值范围：[0, 100]</p><p>默认值：10</p>
         :type Limit: int
         :param _Offset: <p>分页返回的起始偏移量，默认值：0。将返回第 Offset 到第 Offset+Limit-1 条。</p><p>默认值：0</p>
         :type Offset: int
@@ -40017,7 +40228,7 @@ class DescribeAigcQuotasRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""<p>分页返回的记录条数，将返回第 Offset 到第 Offset+Limit-1 条。</p><p>取值范围：[1, 100]</p><p>默认值：10</p>
+        r"""<p>分页返回的记录条数，将返回第 Offset 到第 Offset+Limit-1 条。<br>填 0 或不填时默认返回 10 条。</p><p>取值范围：[0, 100]</p><p>默认值：10</p>
         :rtype: int
         """
         return self._Limit
@@ -45885,7 +46096,7 @@ class DescribeProcedureTemplatesRequest(AbstractModel):
         :type Offset: int
         :param _Limit: <p>返回记录条数，默认值：10，最大值：100。</p>
         :type Limit: int
-        :param _SortBy: <p>指定字段对返回结果进行生序或者降序Sort.Field 目前只支持 CreateTime 。Sort.Order 为 desc（降序）或者 asc（升序）</p><p>入参限制：当前仅支持排序字段为CreateTime</p>
+        :param _SortBy: <p>指定字段对返回结果进行升序或者降序。Sort.Field 目前只支持 CreateTime 。Sort.Order 为 desc（降序）或者 asc（升序）</p><p>入参限制：当前仅支持排序字段为CreateTime</p>
         :type SortBy: list of SortBy
         """
         self._SubAppId = None
@@ -45952,7 +46163,7 @@ class DescribeProcedureTemplatesRequest(AbstractModel):
 
     @property
     def SortBy(self):
-        r"""<p>指定字段对返回结果进行生序或者降序Sort.Field 目前只支持 CreateTime 。Sort.Order 为 desc（降序）或者 asc（升序）</p><p>入参限制：当前仅支持排序字段为CreateTime</p>
+        r"""<p>指定字段对返回结果进行升序或者降序。Sort.Field 目前只支持 CreateTime 。Sort.Order 为 desc（降序）或者 asc（升序）</p><p>入参限制：当前仅支持排序字段为CreateTime</p>
         :rtype: list of SortBy
         """
         return self._SortBy
@@ -49590,8 +49801,7 @@ class DescribeVodDomainsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Domains: 域名列表。当该字段不填时，则默认列出所有域名信息。本字段限制如下：
-<li>域名个数度最大为 20。</li>
+        :param _Domains: <p>域名列表。当该字段不填时，则默认列出所有域名信息。本字段限制如下：</p><li>域名个数最大为 20。</li>
         :type Domains: list of str
         :param _Limit: 分页拉取的最大返回结果数。默认值：20。
         :type Limit: int
@@ -49607,8 +49817,7 @@ class DescribeVodDomainsRequest(AbstractModel):
 
     @property
     def Domains(self):
-        r"""域名列表。当该字段不填时，则默认列出所有域名信息。本字段限制如下：
-<li>域名个数度最大为 20。</li>
+        r"""<p>域名列表。当该字段不填时，则默认列出所有域名信息。本字段限制如下：</p><li>域名个数最大为 20。</li>
         :rtype: list of str
         """
         return self._Domains
@@ -61307,7 +61516,7 @@ class ListFilesRequest(AbstractModel):
         :type Prefix: str
         :param _Delimiter: 一个字符的分隔符，用于对对象键进行分组。所有对象键中从 prefix 或从头（如未指定 prefix）到首个 delimiter 之间相同的部分将作为 CommonPrefixes 下的一个 Prefix 节点。被分组的对象键不再出现在后续对象列表中。
         :type Delimiter: str
-        :param _MaxKeys: ys 	 单次返回最大的条目数量，默认值为100，最小为1，最大为100。
+        :param _MaxKeys: <p>单次返回最大的条目数量，默认值为100，最小为1，最大为100。</p>
         :type MaxKeys: int
         :param _Marker: 起始对象键标记
         :type Marker: str
@@ -61356,7 +61565,7 @@ class ListFilesRequest(AbstractModel):
 
     @property
     def MaxKeys(self):
-        r"""ys 	 单次返回最大的条目数量，默认值为100，最小为1，最大为100。
+        r"""<p>单次返回最大的条目数量，默认值为100，最小为1，最大为100。</p>
         :rtype: int
         """
         return self._MaxKeys
@@ -61582,7 +61791,7 @@ class LiveRealTimeClipRequest(AbstractModel):
         :type Host: str
         :param _StreamInfo: <p>剪辑的直播流信息：</p><li>默认剪辑直播原始流。</li><li>当StreamInfo中指定的Type为Transcoding，则剪辑TemplateId对应的直播转码流。</li>
         :type StreamInfo: :class:`tencentcloud.vod.v20180717.models.LiveRealTimeClipStreamInfo`
-        :param _ExtInfo: <p>系统保留字段，请勿填写。</p>
+        :param _ExtInfo: <p>系统保留字段。</p>
         :type ExtInfo: str
         """
         self._StreamId = None
@@ -61745,7 +61954,7 @@ class LiveRealTimeClipRequest(AbstractModel):
 
     @property
     def ExtInfo(self):
-        r"""<p>系统保留字段，请勿填写。</p>
+        r"""<p>系统保留字段。</p>
         :rtype: str
         """
         return self._ExtInfo
@@ -62506,7 +62715,7 @@ class MPSAiAnalysisTaskInput(AbstractModel):
         r"""
         :param _Definition: <p>视频内容分析模板 ID。</p>
         :type Definition: int
-        :param _ExtendedParameter: <p>扩展参数，其值为序列化的 json字符串。注意：此参数为定制需求参数，参考如下：<a href="https://cloud.tencent.com/document/product/862/101530">智能檫除</a><a href="https://cloud.tencent.com/document/product/862/112098">智能拆条</a><a href="https://cloud.tencent.com/document/product/862/107280">高光集锦</a><a href="https://cloud.tencent.com/document/product/862/112112">智能横转竖</a></p>
+        :param _ExtendedParameter: <p>扩展参数，其值为序列化的 json字符串。注意：此参数为定制需求参数，参考如下：<a href="https://cloud.tencent.com/document/product/862/101530">智能擦除</a><a href="https://cloud.tencent.com/document/product/862/112098">智能拆条</a><a href="https://cloud.tencent.com/document/product/862/107280">高光集锦</a><a href="https://cloud.tencent.com/document/product/862/112112">智能横转竖</a></p>
         :type ExtendedParameter: str
         """
         self._Definition = None
@@ -62525,7 +62734,7 @@ class MPSAiAnalysisTaskInput(AbstractModel):
 
     @property
     def ExtendedParameter(self):
-        r"""<p>扩展参数，其值为序列化的 json字符串。注意：此参数为定制需求参数，参考如下：<a href="https://cloud.tencent.com/document/product/862/101530">智能檫除</a><a href="https://cloud.tencent.com/document/product/862/112098">智能拆条</a><a href="https://cloud.tencent.com/document/product/862/107280">高光集锦</a><a href="https://cloud.tencent.com/document/product/862/112112">智能横转竖</a></p>
+        r"""<p>扩展参数，其值为序列化的 json字符串。注意：此参数为定制需求参数，参考如下：<a href="https://cloud.tencent.com/document/product/862/101530">智能擦除</a><a href="https://cloud.tencent.com/document/product/862/112098">智能拆条</a><a href="https://cloud.tencent.com/document/product/862/107280">高光集锦</a><a href="https://cloud.tencent.com/document/product/862/112112">智能横转竖</a></p>
         :rtype: str
         """
         return self._ExtendedParameter
@@ -63119,13 +63328,7 @@ class MPSOutputFile(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FileType: 文件类型。用于标识 MPS 视频处理任务执行结果中的特定返回文件。
-取值：<li>AiAnalysis.DeLogo.Video: 智能擦除任务中产生的擦除后视频文件，默认以原文件类型存储；</li><li>AiAnalysis.DeLogo.OriginSubtitle: 智能擦除任务中基于画面提取的字幕文件；</li><li>AiAnalysis.DeLogo.TranslateSubtitle: 智能擦除任务中基于画面提取的字幕翻译文件。</li><li>MediaProcess.Transcode.Video: 音视频增强任务中增强后的音视频文件，默认以转码文件类型存储。</li>
-<li>AiAnalysis.HorizontalToVerticalTask.Video: 横转竖任务中生成的视频文件，默认以智能媒体文件类型存储。</li>
-<li>AiAnalysis.VideoRemakeTaskk.Video: 智能去重任务中生成的视频文件，默认以智能媒体文件类型存储。</li>
-<li>AiAnalysis.SegmentTask.Video: 智能拆条任务中生成的视频文件，默认以智能媒体文件类型存储。</li>
-<li>SmartErase.Video: 智能擦除任务中生成的视频文件，默认以智能媒体文件类型存储。</li>
-
+        :param _FileType: <p>文件类型。用于标识 MPS 视频处理任务执行结果中的特定返回文件。<br>取值：<li>AiAnalysis.DeLogo.Video: 智能擦除任务中产生的擦除后视频文件，默认以原文件类型存储；</li><li>AiAnalysis.DeLogo.OriginSubtitle: 智能擦除任务中基于画面提取的字幕文件；</li><li>AiAnalysis.DeLogo.TranslateSubtitle: 智能擦除任务中基于画面提取的字幕翻译文件。</li><li>MediaProcess.Transcode.Video: 音视频增强任务中增强后的音视频文件，默认以转码文件类型存储。</li></p><li>AiAnalysis.HorizontalToVerticalTask.Video: 横转竖任务中生成的视频文件，默认以智能媒体文件类型存储。</li><li>AiAnalysis.VideoRemakeTask.Video: 智能去重任务中生成的视频文件，默认以智能媒体文件类型存储。</li><li>AiAnalysis.SegmentTask.Video: 智能拆条任务中生成的视频文件，默认以智能媒体文件类型存储。</li><li>SmartErase.Video: 智能擦除任务中生成的视频文件，默认以智能媒体文件类型存储。</li>
         :type FileType: str
         :param _StorageMode: 存储形式。用于表示该结果文件的存储形式，取值有：<li> Permanent：永久存储；</li><li> Temporary：临时存储。</li>
         :type StorageMode: str
@@ -63147,13 +63350,7 @@ class MPSOutputFile(AbstractModel):
 
     @property
     def FileType(self):
-        r"""文件类型。用于标识 MPS 视频处理任务执行结果中的特定返回文件。
-取值：<li>AiAnalysis.DeLogo.Video: 智能擦除任务中产生的擦除后视频文件，默认以原文件类型存储；</li><li>AiAnalysis.DeLogo.OriginSubtitle: 智能擦除任务中基于画面提取的字幕文件；</li><li>AiAnalysis.DeLogo.TranslateSubtitle: 智能擦除任务中基于画面提取的字幕翻译文件。</li><li>MediaProcess.Transcode.Video: 音视频增强任务中增强后的音视频文件，默认以转码文件类型存储。</li>
-<li>AiAnalysis.HorizontalToVerticalTask.Video: 横转竖任务中生成的视频文件，默认以智能媒体文件类型存储。</li>
-<li>AiAnalysis.VideoRemakeTaskk.Video: 智能去重任务中生成的视频文件，默认以智能媒体文件类型存储。</li>
-<li>AiAnalysis.SegmentTask.Video: 智能拆条任务中生成的视频文件，默认以智能媒体文件类型存储。</li>
-<li>SmartErase.Video: 智能擦除任务中生成的视频文件，默认以智能媒体文件类型存储。</li>
-
+        r"""<p>文件类型。用于标识 MPS 视频处理任务执行结果中的特定返回文件。<br>取值：<li>AiAnalysis.DeLogo.Video: 智能擦除任务中产生的擦除后视频文件，默认以原文件类型存储；</li><li>AiAnalysis.DeLogo.OriginSubtitle: 智能擦除任务中基于画面提取的字幕文件；</li><li>AiAnalysis.DeLogo.TranslateSubtitle: 智能擦除任务中基于画面提取的字幕翻译文件。</li><li>MediaProcess.Transcode.Video: 音视频增强任务中增强后的音视频文件，默认以转码文件类型存储。</li></p><li>AiAnalysis.HorizontalToVerticalTask.Video: 横转竖任务中生成的视频文件，默认以智能媒体文件类型存储。</li><li>AiAnalysis.VideoRemakeTask.Video: 智能去重任务中生成的视频文件，默认以智能媒体文件类型存储。</li><li>AiAnalysis.SegmentTask.Video: 智能拆条任务中生成的视频文件，默认以智能媒体文件类型存储。</li><li>SmartErase.Video: 智能擦除任务中生成的视频文件，默认以智能媒体文件类型存储。</li>
         :rtype: str
         """
         return self._FileType
@@ -65189,11 +65386,11 @@ class MPSSubtitleBoardConfig(AbstractModel):
         r"""
         :param _SubtitleBoardConfigSwitch: <p>字幕压制模块背景配置开关，0关闭，1开启，默认0</p>
         :type SubtitleBoardConfigSwitch: int
-        :param _BoardX: <p>字幕背景底板的x轴坐标位置；支持像素和百分比格式： - 像素：Npx，N范围：[-4096,4096]。 - 百分百：N%，N范围：[-100,100]；例如10%表示字幕背景底板x坐标=10%*源视频宽度。 默认值：0px。 注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图： <img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
+        :param _BoardX: <p>字幕背景底板的x轴坐标位置，取值为整数，单位由 BoardXUnit 指定： - 当 BoardXUnit 为 0（默认，像素）时，取值即像素值，范围为 [-4096,4096]。 - 当 BoardXUnit 为 1（百分比）时，取值表示源视频宽度的百分比，范围为 [-100,100]，例如 10 表示字幕背景底板 x 坐标为源视频宽度的 10%。 默认值：0。 注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图： <img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
         :type BoardX: int
         :param _BoardXUnit: <p>BoardX单位, 0 像素，1百分比，默认为0，像素</p>
         :type BoardXUnit: int
-        :param _BoardY: <p>字幕背景底板的y轴坐标位置；支持像素和百分比格式： - 像素：Npx，N范围：[0,4096]。 - 百分百：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。 不传表示不开启字幕背景底板。 注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图： <img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
+        :param _BoardY: <p>字幕背景底板的y轴坐标位置，取值为整数，单位由 BoardYUnit 指定： - 当 BoardYUnit 为 0（默认，像素）时，取值即像素值，范围为 [0,4096]。 - 当 BoardYUnit 为 1（百分比）时，取值表示源视频高度的百分比，范围为 [0,100]，例如 10 表示字幕背景底板 y 坐标为源视频高度的 10%。 不传表示不开启字幕背景底板。 注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图： <img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
         :type BoardY: int
         :param _BoardYUnit: <p>BoardY单位, 0 像素，1百分比，默认为0，像素</p>
         :type BoardYUnit: int
@@ -65235,7 +65432,7 @@ class MPSSubtitleBoardConfig(AbstractModel):
 
     @property
     def BoardX(self):
-        r"""<p>字幕背景底板的x轴坐标位置；支持像素和百分比格式： - 像素：Npx，N范围：[-4096,4096]。 - 百分百：N%，N范围：[-100,100]；例如10%表示字幕背景底板x坐标=10%*源视频宽度。 默认值：0px。 注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图： <img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
+        r"""<p>字幕背景底板的x轴坐标位置，取值为整数，单位由 BoardXUnit 指定： - 当 BoardXUnit 为 0（默认，像素）时，取值即像素值，范围为 [-4096,4096]。 - 当 BoardXUnit 为 1（百分比）时，取值表示源视频宽度的百分比，范围为 [-100,100]，例如 10 表示字幕背景底板 x 坐标为源视频宽度的 10%。 默认值：0。 注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图： <img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
         :rtype: int
         """
         return self._BoardX
@@ -65257,7 +65454,7 @@ class MPSSubtitleBoardConfig(AbstractModel):
 
     @property
     def BoardY(self):
-        r"""<p>字幕背景底板的y轴坐标位置；支持像素和百分比格式： - 像素：Npx，N范围：[0,4096]。 - 百分百：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。 不传表示不开启字幕背景底板。 注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图： <img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
+        r"""<p>字幕背景底板的y轴坐标位置，取值为整数，单位由 BoardYUnit 指定： - 当 BoardYUnit 为 0（默认，像素）时，取值即像素值，范围为 [0,4096]。 - 当 BoardYUnit 为 1（百分比）时，取值表示源视频高度的百分比，范围为 [0,100]，例如 10 表示字幕背景底板 y 坐标为源视频高度的 10%。 不传表示不开启字幕背景底板。 注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图： <img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
         :rtype: int
         """
         return self._BoardY
@@ -65377,7 +65574,7 @@ class MPSSubtitleEmbedConfig(AbstractModel):
         :type FontType: str
         :param _FontPath: <p>自定义字体文件url地址</p>
         :type FontPath: str
-        :param _FontSize: <p>字体大小，不指定则以字幕文件中为准。支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：(0,4096]。</li><li>百分百：N%，N范围：(0,100]；例如10%表示字幕字体大小=10%*源视频高度。</li></ul><p>不填且字幕文件无设置时，默认源视频高度的5%。</p>
+        :param _FontSize: <p>字体大小，不指定则以字幕文件中为准。支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：(0,4096]。</li><li>百分比：N%，N范围：(0,100]；例如10%表示字幕字体大小=10%*源视频高度。</li></ul><p>不填且字幕文件无设置时，默认源视频高度的5%。</p>
         :type FontSize: int
         :param _FontSizeUnit: <p>FontSize单位, 0 像素，1百分比，默认为0，像素</p>
         :type FontSizeUnit: int
@@ -65385,11 +65582,11 @@ class MPSSubtitleEmbedConfig(AbstractModel):
         :type FontColor: str
         :param _FontAlpha: <p>文字透明度，取值范围：(0, 1]</p><li>0：完全透明</li><li>1：完全不透明</li>默认值：1。
         :type FontAlpha: float
-        :param _PosX: <p>字幕x轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：[-4096,4096]。</li><li>百分百：N%，N范围：[-100,100]；例如10%表示字幕x坐标=10%*源视频宽度。</li></ul><p>默认值：0px。<br>注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<br><img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
+        :param _PosX: <p>字幕x轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：[-4096,4096]。</li><li>百分比：N%，N范围：[-100,100]；例如10%表示字幕x坐标=10%*源视频宽度。</li></ul><p>默认值：0px。<br>注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<br><img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
         :type PosX: int
         :param _PosXUnit: <p>PosX单位, 0 像素，1百分比，默认为0，像素</p>
         :type PosXUnit: int
-        :param _PosY: <p>字幕y轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：[0,4096]。</li><li>百分百：N%，N范围：[0,100]；例如10%表示字幕y坐标=10%*源视频高度。</li></ul><p>默认值：源视频高度*4%。<br>注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<br><img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
+        :param _PosY: <p>字幕y轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：[0,4096]。</li><li>百分比：N%，N范围：[0,100]；例如10%表示字幕y坐标=10%*源视频高度。</li></ul><p>默认值：源视频高度*4%。<br>注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<br><img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
         :type PosY: int
         :param _PosYUnit: <p>PosY单位, 0 像素，1百分比，默认为0，像素</p>
         :type PosYUnit: int
@@ -65447,7 +65644,7 @@ class MPSSubtitleEmbedConfig(AbstractModel):
 
     @property
     def FontSize(self):
-        r"""<p>字体大小，不指定则以字幕文件中为准。支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：(0,4096]。</li><li>百分百：N%，N范围：(0,100]；例如10%表示字幕字体大小=10%*源视频高度。</li></ul><p>不填且字幕文件无设置时，默认源视频高度的5%。</p>
+        r"""<p>字体大小，不指定则以字幕文件中为准。支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：(0,4096]。</li><li>百分比：N%，N范围：(0,100]；例如10%表示字幕字体大小=10%*源视频高度。</li></ul><p>不填且字幕文件无设置时，默认源视频高度的5%。</p>
         :rtype: int
         """
         return self._FontSize
@@ -65491,7 +65688,7 @@ class MPSSubtitleEmbedConfig(AbstractModel):
 
     @property
     def PosX(self):
-        r"""<p>字幕x轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：[-4096,4096]。</li><li>百分百：N%，N范围：[-100,100]；例如10%表示字幕x坐标=10%*源视频宽度。</li></ul><p>默认值：0px。<br>注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<br><img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
+        r"""<p>字幕x轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：[-4096,4096]。</li><li>百分比：N%，N范围：[-100,100]；例如10%表示字幕x坐标=10%*源视频宽度。</li></ul><p>默认值：0px。<br>注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<br><img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
         :rtype: int
         """
         return self._PosX
@@ -65513,7 +65710,7 @@ class MPSSubtitleEmbedConfig(AbstractModel):
 
     @property
     def PosY(self):
-        r"""<p>字幕y轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：[0,4096]。</li><li>百分百：N%，N范围：[0,100]；例如10%表示字幕y坐标=10%*源视频高度。</li></ul><p>默认值：源视频高度*4%。<br>注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<br><img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
+        r"""<p>字幕y轴坐标位置，指定此参数会忽略字幕文件自带坐标；支持像素和百分比格式：</p><ul><li>像素：Npx，N范围：[0,4096]。</li><li>百分比：N%，N范围：[0,100]；例如10%表示字幕y坐标=10%*源视频高度。</li></ul><p>默认值：源视频高度*4%。<br>注意：坐标轴原点在源视频中轴线底部，字幕基准点在字幕中轴线底部，参考下图：<br><img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
         :rtype: int
         """
         return self._PosY
@@ -74179,9 +74376,9 @@ class ModifyEnhanceMediaTemplateRequest(AbstractModel):
         :type Name: str
         :param _Comment: 模板描述信息，长度限制：256 个字符。
         :type Comment: str
-        :param _RebuildVideoInfo: 音画质重生视频控制控制信息。
+        :param _RebuildVideoInfo: <p>音画质重生视频控制信息。</p>
         :type RebuildVideoInfo: :class:`tencentcloud.vod.v20180717.models.RebuildVideoInfo`
-        :param _RebuildAudioInfo: 音画质重生音频控制控制信息。
+        :param _RebuildAudioInfo: <p>音画质重生音频控制信息。</p>
         :type RebuildAudioInfo: :class:`tencentcloud.vod.v20180717.models.RebuildAudioInfo`
         :param _TargetVideoInfo: 输出目标视频控制信息。
         :type TargetVideoInfo: :class:`tencentcloud.vod.v20180717.models.RebuildMediaTargetVideoStream`
@@ -74258,7 +74455,7 @@ class ModifyEnhanceMediaTemplateRequest(AbstractModel):
 
     @property
     def RebuildVideoInfo(self):
-        r"""音画质重生视频控制控制信息。
+        r"""<p>音画质重生视频控制信息。</p>
         :rtype: :class:`tencentcloud.vod.v20180717.models.RebuildVideoInfo`
         """
         return self._RebuildVideoInfo
@@ -74269,7 +74466,7 @@ class ModifyEnhanceMediaTemplateRequest(AbstractModel):
 
     @property
     def RebuildAudioInfo(self):
-        r"""音画质重生音频控制控制信息。
+        r"""<p>音画质重生音频控制信息。</p>
         :rtype: :class:`tencentcloud.vod.v20180717.models.RebuildAudioInfo`
         """
         return self._RebuildAudioInfo
@@ -80366,7 +80563,7 @@ class PlayerConfig(AbstractModel):
         :type TranscodeDefinition: int
         :param _ImageSpriteDefinition: <p>允许输出的雪碧图模板 ID。</p>
         :type ImageSpriteDefinition: int
-        :param _ResolutionNameSet: <p>播放器对不于不同分辨率的子流展示名字。</p>
+        :param _ResolutionNameSet: <p>播放器对于不同分辨率的子流展示名字。</p>
         :type ResolutionNameSet: list of ResolutionNameInfo
         :param _CreateTime: <p>播放器配置创建时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
         :type CreateTime: str
@@ -80485,7 +80682,7 @@ class PlayerConfig(AbstractModel):
 
     @property
     def ResolutionNameSet(self):
-        r"""<p>播放器对不于不同分辨率的子流展示名字。</p>
+        r"""<p>播放器对于不同分辨率的子流展示名字。</p>
         :rtype: list of ResolutionNameInfo
         """
         return self._ResolutionNameSet
@@ -84517,7 +84714,7 @@ class ProcessMediaRequest(AbstractModel):
         :type ExtInfo: str
         :param _Url: <p>FileID为空时有效，拉取Url生成新媒资产生新FileID，媒体处理产物将作为新媒资的附属产物。</p><p>注意：新媒资会产生存储费用</p>
         :type Url: str
-        :param _OutputAsIndependentMedia: <p>媒体处理转码结果输出为独立媒资, 开启该选项会使产物输出为独立媒资，生成全新FileID，目前仅支持TranscodeTask转码任务输出为独立媒资。</p><p>枚举值：</p><ul><li>ON： 开启</li><li>OFF： 关闭</li></ul><p>默认值：OFF</p><p>注意：新媒资会产生存储费用，转码任务中片头片尾、溯源水印等暂不支持开启该选项。</p>
+        :param _OutputAsIndependentMedia: <p>媒体处理转码结果输出为独立媒资, 开启该选项会使产物输出为独立媒资，生成全新FileID，目前仅TranscodeTask转码任务和AdaptiveDynamicStreamingTask自适应码流任务支持输出为独立媒资。</p><p>枚举值：</p><ul><li>ON： 开启</li><li>OFF： 关闭</li></ul><p>默认值：OFF</p><p>注意：新媒资会产生存储费用，转码任务中片头片尾、溯源水印等暂不支持开启该选项。</p>
         :type OutputAsIndependentMedia: str
         """
         self._FileId = None
@@ -84680,7 +84877,7 @@ class ProcessMediaRequest(AbstractModel):
 
     @property
     def OutputAsIndependentMedia(self):
-        r"""<p>媒体处理转码结果输出为独立媒资, 开启该选项会使产物输出为独立媒资，生成全新FileID，目前仅支持TranscodeTask转码任务输出为独立媒资。</p><p>枚举值：</p><ul><li>ON： 开启</li><li>OFF： 关闭</li></ul><p>默认值：OFF</p><p>注意：新媒资会产生存储费用，转码任务中片头片尾、溯源水印等暂不支持开启该选项。</p>
+        r"""<p>媒体处理转码结果输出为独立媒资, 开启该选项会使产物输出为独立媒资，生成全新FileID，目前仅TranscodeTask转码任务和AdaptiveDynamicStreamingTask自适应码流任务支持输出为独立媒资。</p><p>枚举值：</p><ul><li>ON： 开启</li><li>OFF： 关闭</li></ul><p>默认值：OFF</p><p>注意：新媒资会产生存储费用，转码任务中片头片尾、溯源水印等暂不支持开启该选项。</p>
         :rtype: str
         """
         return self._OutputAsIndependentMedia
@@ -90527,7 +90724,7 @@ class RebuildMediaTemplate(AbstractModel):
 
 
 class RebuildVideoInfo(AbstractModel):
-    r"""音画质重生视频控制控制信息。
+    r"""音画质重生视频控制信息。
 
     """
 
@@ -94401,16 +94598,13 @@ class RoundPlayListItemInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FileId: 媒体文件标识。
+        :param _FileId: <p>媒体文件标识。</p>
         :type FileId: str
-        :param _AudioVideoType: 播放的音视频类型，可选值：
-<li>Transcode：转码输出；转码输出会有多个模版，必须指定 Definition 字段</li>
-<li>Original：原始音视频。</li>
-Type 对应的格式必须为 HLS 格式。
+        :param _AudioVideoType: <p>播放的音视频类型，Type 对应的格式必须为 HLS 格式。</p><p>枚举值：</p><ul><li>Transcode： 转码输出；转码输出会有多个模版，必须指定 Definition。 字段</li><li>Original： 原始音视频。</li><li>JustInTimeTranscode： 即时转码。</li></ul>
         :type AudioVideoType: str
-        :param _ItemId: 播放节目的 ID，由系统分配。
+        :param _ItemId: <p>播放节目的 ID，由系统分配。</p>
         :type ItemId: str
-        :param _Definition: 指定播放的转码模板，当 AudioVideoType 为 Transcode 时必须指定。
+        :param _Definition: <p>指定播放的转码模板，当 AudioVideoType 为 Transcode 时必须指定。</p>
         :type Definition: int
         """
         self._FileId = None
@@ -94420,7 +94614,7 @@ Type 对应的格式必须为 HLS 格式。
 
     @property
     def FileId(self):
-        r"""媒体文件标识。
+        r"""<p>媒体文件标识。</p>
         :rtype: str
         """
         return self._FileId
@@ -94431,10 +94625,7 @@ Type 对应的格式必须为 HLS 格式。
 
     @property
     def AudioVideoType(self):
-        r"""播放的音视频类型，可选值：
-<li>Transcode：转码输出；转码输出会有多个模版，必须指定 Definition 字段</li>
-<li>Original：原始音视频。</li>
-Type 对应的格式必须为 HLS 格式。
+        r"""<p>播放的音视频类型，Type 对应的格式必须为 HLS 格式。</p><p>枚举值：</p><ul><li>Transcode： 转码输出；转码输出会有多个模版，必须指定 Definition。 字段</li><li>Original： 原始音视频。</li><li>JustInTimeTranscode： 即时转码。</li></ul>
         :rtype: str
         """
         return self._AudioVideoType
@@ -94445,7 +94636,7 @@ Type 对应的格式必须为 HLS 格式。
 
     @property
     def ItemId(self):
-        r"""播放节目的 ID，由系统分配。
+        r"""<p>播放节目的 ID，由系统分配。</p>
         :rtype: str
         """
         return self._ItemId
@@ -94456,7 +94647,7 @@ Type 对应的格式必须为 HLS 格式。
 
     @property
     def Definition(self):
-        r"""指定播放的转码模板，当 AudioVideoType 为 Transcode 时必须指定。
+        r"""<p>指定播放的转码模板，当 AudioVideoType 为 Transcode 时必须指定。</p>
         :rtype: int
         """
         return self._Definition
@@ -99552,12 +99743,7 @@ class StickerTrackItem(AbstractModel):
 <li>当 Width 为空0，Height 非空，则 Width 按比例缩放</li>
 <li>当 Width 非空，Height 为空，则 Height 按比例缩放。</li>
         :type Width: str
-        :param _Height: 贴图的高度。支持 %、px 两种格式：
-<li>当字符串以 % 结尾，表示贴图 Height 为画布高度的百分比大小，如 10% 表示 Height 为画布高度的 10%。</li>
-<li>当字符串以 px 结尾，表示贴图 Height 单位为像素，如 100px 表示 Hieght 为 100 像素。</li>
-<li>当 Width、Height 均为空，则 Width 和 Height 取贴图素材本身的 Width、Height。</li>
-<li>当 Width 为空，Height 非空，则 Width 按比例缩放</li>
-<li>当 Width 非空，Height 为空，则 Height 按比例缩放。</li>
+        :param _Height: <p>贴图的高度。支持 %、px 两种格式：</p><li>当字符串以 % 结尾，表示贴图 Height 为画布高度的百分比大小，如 10% 表示 Height 为画布高度的 10%。</li><li>当字符串以 px 结尾，表示贴图 Height 单位为像素，如 100px 表示 Height 为 100 像素。</li><li>当 Width、Height 均为空，则 Width 和 Height 取贴图素材本身的 Width、Height。</li><li>当 Width 为空，Height 非空，则 Width 按比例缩放</li><li>当 Width 非空，Height 为空，则 Height 按比例缩放。</li>
         :type Height: str
         :param _ImageOperations: 对贴图进行的操作，如图像旋转等。
         :type ImageOperations: list of ImageTransform
@@ -99666,12 +99852,7 @@ class StickerTrackItem(AbstractModel):
 
     @property
     def Height(self):
-        r"""贴图的高度。支持 %、px 两种格式：
-<li>当字符串以 % 结尾，表示贴图 Height 为画布高度的百分比大小，如 10% 表示 Height 为画布高度的 10%。</li>
-<li>当字符串以 px 结尾，表示贴图 Height 单位为像素，如 100px 表示 Hieght 为 100 像素。</li>
-<li>当 Width、Height 均为空，则 Width 和 Height 取贴图素材本身的 Width、Height。</li>
-<li>当 Width 为空，Height 非空，则 Width 按比例缩放</li>
-<li>当 Width 非空，Height 为空，则 Height 按比例缩放。</li>
+        r"""<p>贴图的高度。支持 %、px 两种格式：</p><li>当字符串以 % 结尾，表示贴图 Height 为画布高度的百分比大小，如 10% 表示 Height 为画布高度的 10%。</li><li>当字符串以 px 结尾，表示贴图 Height 单位为像素，如 100px 表示 Height 为 100 像素。</li><li>当 Width、Height 均为空，则 Width 和 Height 取贴图素材本身的 Width、Height。</li><li>当 Width 为空，Height 非空，则 Width 按比例缩放</li><li>当 Width 非空，Height 为空，则 Height 按比例缩放。</li>
         :rtype: str
         """
         return self._Height
@@ -99943,30 +100124,23 @@ class SubAppIdInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SubAppId: 子应用 ID。
+        :param _SubAppId: <p>子应用 ID。</p>
         :type SubAppId: int
-        :param _SubAppIdName: 子应用名称。
+        :param _SubAppIdName: <p>子应用名称。</p>
         :type SubAppIdName: str
-        :param _Description: 子应用简介。
+        :param _Description: <p>子应用简介。</p>
         :type Description: str
-        :param _CreateTime: 子应用创建时间，采用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+        :param _CreateTime: <p>子应用创建时间，采用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
         :type CreateTime: str
-        :param _Status: 子应用状态，有效值：
-<li>On：启用；</li>
-<li>Off：停用。</li>
-<li>Destroying：销毁中。</li>
-<li>Destroyed：销毁完成。</li>
+        :param _Status: <p>子应用状态，有效值：</p><li>On：启用；</li><li>Off：停用。</li><li>Destroying：销毁中。</li><li>Destroyed：销毁完成。</li>
         :type Status: str
-        :param _Name: 子应用名称（该字段已不推荐使用，建议使用新的子应用名称字段 SubAppIdName）。
+        :param _Name: <p>子应用名称（该字段已不推荐使用，建议使用新的子应用名称字段 SubAppIdName）。</p>
         :type Name: str
-        :param _Mode: 此应用的模式，可选值为：
-- fileid：仅FileID模式
-- - fileid+path：FileID & Path模式
-留空时默认选择仅FileID模式
+        :param _Mode: <p>此应用的模式，可选值为：</p><ul><li>fileid：仅FileID模式</li><li><ul><li>fileid+path：FileID &amp; Path模式<br>留空时默认选择仅FileID模式</li></ul></li></ul>
         :type Mode: str
-        :param _StorageRegions: 子应用已启用的存储地域。
+        :param _StorageRegions: <p>子应用已启用的存储地域。</p>
         :type StorageRegions: list of str
-        :param _Tags: 子应用绑定的tag。
+        :param _Tags: <p>子应用绑定的tag。</p>
         :type Tags: list of ResourceTag
         """
         self._SubAppId = None
@@ -99981,7 +100155,7 @@ class SubAppIdInfo(AbstractModel):
 
     @property
     def SubAppId(self):
-        r"""子应用 ID。
+        r"""<p>子应用 ID。</p>
         :rtype: int
         """
         return self._SubAppId
@@ -99992,7 +100166,7 @@ class SubAppIdInfo(AbstractModel):
 
     @property
     def SubAppIdName(self):
-        r"""子应用名称。
+        r"""<p>子应用名称。</p>
         :rtype: str
         """
         return self._SubAppIdName
@@ -100003,7 +100177,7 @@ class SubAppIdInfo(AbstractModel):
 
     @property
     def Description(self):
-        r"""子应用简介。
+        r"""<p>子应用简介。</p>
         :rtype: str
         """
         return self._Description
@@ -100014,7 +100188,7 @@ class SubAppIdInfo(AbstractModel):
 
     @property
     def CreateTime(self):
-        r"""子应用创建时间，采用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+        r"""<p>子应用创建时间，采用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
         :rtype: str
         """
         return self._CreateTime
@@ -100025,11 +100199,7 @@ class SubAppIdInfo(AbstractModel):
 
     @property
     def Status(self):
-        r"""子应用状态，有效值：
-<li>On：启用；</li>
-<li>Off：停用。</li>
-<li>Destroying：销毁中。</li>
-<li>Destroyed：销毁完成。</li>
+        r"""<p>子应用状态，有效值：</p><li>On：启用；</li><li>Off：停用。</li><li>Destroying：销毁中。</li><li>Destroyed：销毁完成。</li>
         :rtype: str
         """
         return self._Status
@@ -100040,7 +100210,7 @@ class SubAppIdInfo(AbstractModel):
 
     @property
     def Name(self):
-        r"""子应用名称（该字段已不推荐使用，建议使用新的子应用名称字段 SubAppIdName）。
+        r"""<p>子应用名称（该字段已不推荐使用，建议使用新的子应用名称字段 SubAppIdName）。</p>
         :rtype: str
         """
         return self._Name
@@ -100051,10 +100221,7 @@ class SubAppIdInfo(AbstractModel):
 
     @property
     def Mode(self):
-        r"""此应用的模式，可选值为：
-- fileid：仅FileID模式
-- - fileid+path：FileID & Path模式
-留空时默认选择仅FileID模式
+        r"""<p>此应用的模式，可选值为：</p><ul><li>fileid：仅FileID模式</li><li><ul><li>fileid+path：FileID &amp; Path模式<br>留空时默认选择仅FileID模式</li></ul></li></ul>
         :rtype: str
         """
         return self._Mode
@@ -100065,7 +100232,7 @@ class SubAppIdInfo(AbstractModel):
 
     @property
     def StorageRegions(self):
-        r"""子应用已启用的存储地域。
+        r"""<p>子应用已启用的存储地域。</p>
         :rtype: list of str
         """
         return self._StorageRegions
@@ -100076,7 +100243,7 @@ class SubAppIdInfo(AbstractModel):
 
     @property
     def Tags(self):
-        r"""子应用绑定的tag。
+        r"""<p>子应用绑定的tag。</p>
         :rtype: list of ResourceTag
         """
         return self._Tags
@@ -100118,10 +100285,7 @@ class SubtitleFormatsOperation(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Type: 操作类型，取值范围：
-<li>add：添加 Formats 指定的格式列表；</li>
-<li>delete：删除 Formats 指定的格式列表；<l/i>
-<li>reset：将已配置的格式列表重置为  Formats 指定的格式列表。</li>
+        :param _Type: <p>操作类型，取值范围：</p><li>add：添加 Formats 指定的格式列表；</li><li>delete：删除 Formats 指定的格式列表；</li><li>reset：将已配置的格式列表重置为  Formats 指定的格式列表。</li>
         :type Type: str
         :param _Formats: 字幕格式列表，取值范围：
 <li>vtt：生成 WebVTT 字幕文件；</li>
@@ -100133,10 +100297,7 @@ class SubtitleFormatsOperation(AbstractModel):
 
     @property
     def Type(self):
-        r"""操作类型，取值范围：
-<li>add：添加 Formats 指定的格式列表；</li>
-<li>delete：删除 Formats 指定的格式列表；<l/i>
-<li>reset：将已配置的格式列表重置为  Formats 指定的格式列表。</li>
+        r"""<p>操作类型，取值范围：</p><li>add：添加 Formats 指定的格式列表；</li><li>delete：删除 Formats 指定的格式列表；</li><li>reset：将已配置的格式列表重置为  Formats 指定的格式列表。</li>
         :rtype: str
         """
         return self._Type
@@ -100779,8 +100940,7 @@ class TEHDConfig(AbstractModel):
         r"""
         :param _Type: 极速高清类型，可选值：<li>TEHD-100 表示极速高清-100;</li> <li>OFF 表示关闭极速高清。</li>不填表示 OFF。
         :type Type: str
-        :param _MaxVideoBitrate: 视频码率上限，当 Type 指定了极速高清类型时有效。
-不填或填0表示由云点播自动设置码率上限。
+        :param _MaxVideoBitrate: <p>视频码率上限，单位：kbps。当 Type 指定了极速高清类型时有效。<br>不填或填 0 表示由云点播自动设置码率上限。</p>
         :type MaxVideoBitrate: int
         """
         self._Type = None
@@ -100799,8 +100959,7 @@ class TEHDConfig(AbstractModel):
 
     @property
     def MaxVideoBitrate(self):
-        r"""视频码率上限，当 Type 指定了极速高清类型时有效。
-不填或填0表示由云点播自动设置码率上限。
+        r"""<p>视频码率上限，单位：kbps。当 Type 指定了极速高清类型时有效。<br>不填或填 0 表示由云点播自动设置码率上限。</p>
         :rtype: int
         """
         return self._MaxVideoBitrate
@@ -100832,7 +100991,7 @@ class TEHDConfigForUpdate(AbstractModel):
         r"""
         :param _Type: 极速高清类型，可选值：<li>TEHD-100 表示极速高清-100;</li> <li>OFF 表示关闭极速高清。</li>不填表示不修改。
         :type Type: str
-        :param _MaxVideoBitrate: 视频码率上限，不填代表不修改。
+        :param _MaxVideoBitrate: <p>视频码率上限，单位：kbps。不填代表不修改。</p>
         :type MaxVideoBitrate: int
         """
         self._Type = None
@@ -100851,7 +101010,7 @@ class TEHDConfigForUpdate(AbstractModel):
 
     @property
     def MaxVideoBitrate(self):
-        r"""视频码率上限，不填代表不修改。
+        r"""<p>视频码率上限，单位：kbps。不填代表不修改。</p>
         :rtype: int
         """
         return self._MaxVideoBitrate
@@ -103533,6 +103692,8 @@ class TranscodeTaskInput(AbstractModel):
         :type OverrideParameter: :class:`tencentcloud.vod.v20180717.models.OverrideTranscodeParameter`
         :param _SubtitleInfoSet: <p>字幕压制信息列表。最大可支持 2 个。</p>
         :type SubtitleInfoSet: list of SubtitleInfoInput
+        :param _OutputObjectPath: <p>输出文件的保存路径。</p><p>需要设置OutputAsIndependentMedia=ON<br>需要与 <a href="https://cloud.tencent.com/document/product/266/126825">FileID + Path 模式</a>的应用配合使用</p>
+        :type OutputObjectPath: str
         """
         self._Definition = None
         self._WatermarkSet = None
@@ -103545,6 +103706,7 @@ class TranscodeTaskInput(AbstractModel):
         self._EndTimeOffset = None
         self._OverrideParameter = None
         self._SubtitleInfoSet = None
+        self._OutputObjectPath = None
 
     @property
     def Definition(self):
@@ -103667,6 +103829,17 @@ class TranscodeTaskInput(AbstractModel):
     def SubtitleInfoSet(self, SubtitleInfoSet):
         self._SubtitleInfoSet = SubtitleInfoSet
 
+    @property
+    def OutputObjectPath(self):
+        r"""<p>输出文件的保存路径。</p><p>需要设置OutputAsIndependentMedia=ON<br>需要与 <a href="https://cloud.tencent.com/document/product/266/126825">FileID + Path 模式</a>的应用配合使用</p>
+        :rtype: str
+        """
+        return self._OutputObjectPath
+
+    @OutputObjectPath.setter
+    def OutputObjectPath(self, OutputObjectPath):
+        self._OutputObjectPath = OutputObjectPath
+
 
     def _deserialize(self, params):
         self._Definition = params.get("Definition")
@@ -103708,6 +103881,7 @@ class TranscodeTaskInput(AbstractModel):
                 obj = SubtitleInfoInput()
                 obj._deserialize(item)
                 self._SubtitleInfoSet.append(obj)
+        self._OutputObjectPath = params.get("OutputObjectPath")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -103749,7 +103923,7 @@ class TranscodeTemplate(AbstractModel):
         :param _EnhanceConfig: <p>音视频增强配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type EnhanceConfig: :class:`tencentcloud.vod.v20180717.models.EnhanceConfig`
-        :param _ContainerType: <p>封装格式过滤条件，可选值：</p><li>Video：视频格式，可以同时包含视频流和音频流的封装格式；</li><li>PureAudio：纯音频格式，只能包含音频流的封装格式板。</li>
+        :param _ContainerType: <p>封装格式过滤条件，可选值：</p><li>Video：视频格式，可以同时包含视频流和音频流的封装格式；</li><li>PureAudio：纯音频格式，只能包含音频流的封装格式。</li>
         :type ContainerType: str
         :param _CreateTime: <p>模板创建时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
         :type CreateTime: str
@@ -103902,7 +104076,7 @@ class TranscodeTemplate(AbstractModel):
 
     @property
     def ContainerType(self):
-        r"""<p>封装格式过滤条件，可选值：</p><li>Video：视频格式，可以同时包含视频流和音频流的封装格式；</li><li>PureAudio：纯音频格式，只能包含音频流的封装格式板。</li>
+        r"""<p>封装格式过滤条件，可选值：</p><li>Video：视频格式，可以同时包含视频流和音频流的封装格式；</li><li>PureAudio：纯音频格式，只能包含音频流的封装格式。</li>
         :rtype: str
         """
         return self._ContainerType
@@ -105222,11 +105396,7 @@ class VerifyDomainRecordRequest(AbstractModel):
         :type Domain: str
         :param _SubAppId: <b>点播[应用](/document/product/266/14574) ID。从2024年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</b>	
         :type SubAppId: int
-        :param _VerifyType: 验证方式：
-<li>dns：DNS 解析验证；</li>
-<li>fIle：文件验证。</li>
-
-默认值：dns。
+        :param _VerifyType: <p>验证方式：</p><li>dns：DNS 解析验证；</li><li>file：文件验证。</li><p>默认值：dns。</p>
         :type VerifyType: str
         """
         self._Domain = None
@@ -105257,11 +105427,7 @@ class VerifyDomainRecordRequest(AbstractModel):
 
     @property
     def VerifyType(self):
-        r"""验证方式：
-<li>dns：DNS 解析验证；</li>
-<li>fIle：文件验证。</li>
-
-默认值：dns。
+        r"""<p>验证方式：</p><li>dns：DNS 解析验证；</li><li>file：文件验证。</li><p>默认值：dns。</p>
         :rtype: str
         """
         return self._VerifyType

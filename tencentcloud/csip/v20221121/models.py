@@ -153364,6 +153364,42 @@ class Location(AbstractModel):
         
 
 
+class LogAccessSourceEntry(AbstractModel):
+    r"""日志接入源信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _LogExpireTime: <p>日志过期时间。为空表示未过期</p><p>参数格式：YYYY-DD-MM hh:mm:ss</p>
+        :type LogExpireTime: str
+        """
+        self._LogExpireTime = None
+
+    @property
+    def LogExpireTime(self):
+        r"""<p>日志过期时间。为空表示未过期</p><p>参数格式：YYYY-DD-MM hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._LogExpireTime
+
+    @LogExpireTime.setter
+    def LogExpireTime(self, LogExpireTime):
+        self._LogExpireTime = LogExpireTime
+
+
+    def _deserialize(self, params):
+        self._LogExpireTime = params.get("LogExpireTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class LogAnalysisDeliveryCategory(AbstractModel):
     r"""一个日志分类的投递配置
 
@@ -172110,6 +172146,105 @@ class ModifyImageVulWhitelistResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyLogAnalysisAccessConfigRequest(AbstractModel):
+    r"""ModifyLogAnalysisAccessConfig请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _LogAccessChangeList: <p>日志接入配置信息列表</p>
+        :type LogAccessChangeList: list of LogAccessSourceEntry
+        """
+        self._MemberId = None
+        self._LogAccessChangeList = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def LogAccessChangeList(self):
+        r"""<p>日志接入配置信息列表</p>
+        :rtype: list of LogAccessSourceEntry
+        """
+        return self._LogAccessChangeList
+
+    @LogAccessChangeList.setter
+    def LogAccessChangeList(self, LogAccessChangeList):
+        self._LogAccessChangeList = LogAccessChangeList
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("LogAccessChangeList") is not None:
+            self._LogAccessChangeList = []
+            for item in params.get("LogAccessChangeList"):
+                obj = LogAccessSourceEntry()
+                obj._deserialize(item)
+                self._LogAccessChangeList.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyLogAnalysisAccessConfigResponse(AbstractModel):
+    r"""ModifyLogAnalysisAccessConfig返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ReturnMessage: <p>修改结果信息</p>
+        :type ReturnMessage: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ReturnMessage = None
+        self._RequestId = None
+
+    @property
+    def ReturnMessage(self):
+        r"""<p>修改结果信息</p>
+        :rtype: str
+        """
+        return self._ReturnMessage
+
+    @ReturnMessage.setter
+    def ReturnMessage(self, ReturnMessage):
+        self._ReturnMessage = ReturnMessage
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._ReturnMessage = params.get("ReturnMessage")
         self._RequestId = params.get("RequestId")
 
 

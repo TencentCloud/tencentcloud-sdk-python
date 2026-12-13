@@ -17308,9 +17308,6 @@ class GetQueryRunRsp(AbstractModel):
         :type CostTime: str
         :param _CreateTime: <p>执行开始时间</p>
         :type CreateTime: str
-        :param _DashBoardConf: <p>Dashboard 配置</p>
-注意：此字段可能返回 null，表示取不到有效值。
-        :type DashBoardConf: str
         :param _Data: <p>结果数据</p>
         :type Data: str
         :param _ResultFilePath: <p>结果文件路径</p>
@@ -17326,7 +17323,6 @@ class GetQueryRunRsp(AbstractModel):
         self._Content = None
         self._CostTime = None
         self._CreateTime = None
-        self._DashBoardConf = None
         self._Data = None
         self._ResultFilePath = None
         self._ResultSchema = None
@@ -17365,18 +17361,6 @@ class GetQueryRunRsp(AbstractModel):
     @CreateTime.setter
     def CreateTime(self, CreateTime):
         self._CreateTime = CreateTime
-
-    @property
-    def DashBoardConf(self):
-        r"""<p>Dashboard 配置</p>
-注意：此字段可能返回 null，表示取不到有效值。
-        :rtype: str
-        """
-        return self._DashBoardConf
-
-    @DashBoardConf.setter
-    def DashBoardConf(self, DashBoardConf):
-        self._DashBoardConf = DashBoardConf
 
     @property
     def Data(self):
@@ -17439,7 +17423,6 @@ class GetQueryRunRsp(AbstractModel):
         self._Content = params.get("Content")
         self._CostTime = params.get("CostTime")
         self._CreateTime = params.get("CreateTime")
-        self._DashBoardConf = params.get("DashBoardConf")
         self._Data = params.get("Data")
         self._ResultFilePath = params.get("ResultFilePath")
         if params.get("ResultSchema") is not None:
@@ -36763,7 +36746,7 @@ class RolePermission(AbstractModel):
 
 
 class RunActionBrief(AbstractModel):
-    r"""单个操作项的执行结果。 由 RunWorkflow / RerunWorkflowRun / KillWorkflowRun 共用： RunWorkflow—— WorkflowId / WorkflowName 有值，WorkflowRunId 为空 RerunWorkflowRun —— WorkflowId / WorkflowName / WorkflowRunId 均有值 KillWorkflowRun  —— WorkflowId / WorkflowName / WorkflowRunId 均有值
+    r"""单个操作项的执行结果。 由 RunWorkflow / RerunWorkflowRun / KillWorkflowRun 共用： RunWorkflow—— WorkflowId / WorkflowName 有值，WorkflowRunId 为本次新创建的运行ID RerunWorkflowRun —— WorkflowId / WorkflowName / WorkflowRunId 均有值 KillWorkflowRun  —— WorkflowId / WorkflowName / WorkflowRunId 均有值
 
     """
 
@@ -36784,7 +36767,7 @@ class RunActionBrief(AbstractModel):
         :param _OpStatus: 操作状态，true 表示成功，false 表示失败
 注意：此字段可能返回 null，表示取不到有效值。
         :type OpStatus: bool
-        :param _WorkflowRunId: 工作流运行ID。重跑 / 终止场景返回被操作的运行ID；运行工作流场景为空
+        :param _WorkflowRunId: 工作流运行ID。运行工作流场景为本次新创建的运行ID；重跑 / 终止场景为被操作的运行ID
 注意：此字段可能返回 null，表示取不到有效值。
         :type WorkflowRunId: str
         """
@@ -36857,7 +36840,7 @@ class RunActionBrief(AbstractModel):
 
     @property
     def WorkflowRunId(self):
-        r"""工作流运行ID。重跑 / 终止场景返回被操作的运行ID；运行工作流场景为空
+        r"""工作流运行ID。运行工作流场景为本次新创建的运行ID；重跑 / 终止场景为被操作的运行ID
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """

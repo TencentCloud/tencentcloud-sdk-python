@@ -2371,23 +2371,26 @@ class PullSmsSendStatus(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _UserReceiveTime: 用户实际接收到短信的时间。
+        :param _UserReceiveTime: <p>用户实际接收到短信的时间。</p>
         :type UserReceiveTime: str
-        :param _UserReceiveUnixTime: 用户实际接收到短信的时间，UNIX 时间戳（单位：秒）。
+        :param _UserReceiveUnixTime: <p>用户实际接收到短信的时间，UNIX 时间戳（单位：秒）。</p>
         :type UserReceiveUnixTime: int
-        :param _NationCode: 国家（或地区）码。
+        :param _NationCode: <p>国家（或地区）码。</p>
         :type NationCode: str
-        :param _PurePhoneNumber: 手机号码,e.164标准，+[国家或地区码][手机号] ，示例如：+8618501234444， 其中前面有一个+号 ，86为国家码，18501234444为手机号。
+        :param _PurePhoneNumber: <p>手机号码,e.164标准，+[国家或地区码][手机号] ，示例如：+8618501234444， 其中前面有一个+号 ，86为国家码，18501234444为手机号。</p>
         :type PurePhoneNumber: str
-        :param _PhoneNumber: 手机号码，普通格式，示例如：18501234444。
+        :param _PhoneNumber: <p>手机号码，普通格式，示例如：18501234444。</p>
         :type PhoneNumber: str
-        :param _SerialNo: 本次发送标识 ID。
+        :param _SerialNo: <p>本次发送标识 ID。</p>
         :type SerialNo: str
-        :param _ReportStatus: 实际是否收到的短信接收状态，SUCCESS（下发成功）、FAIL（下发失败）。
-注：仅当运营商有返回短信接收状态时回包中才会有状态数据。
+        :param _ReportStatus: <p>实际是否收到的短信接收状态，SUCCESS（下发成功）、FAIL（下发失败）。<br>注：仅当运营商有返回短信接收状态时回包中才会有状态数据。</p>
         :type ReportStatus: str
-        :param _Description: 用户接收短信状态描述。
+        :param _Description: <p>用户接收短信状态描述。</p>
         :type Description: str
+        :param _SubError: <p>子错误码，描述失败具体原因</p><p>参数格式：515</p>
+        :type SubError: str
+        :param _SubErrorDesc: <p>子错误码对应的失败原因描述</p>
+        :type SubErrorDesc: str
         """
         self._UserReceiveTime = None
         self._UserReceiveUnixTime = None
@@ -2397,10 +2400,12 @@ class PullSmsSendStatus(AbstractModel):
         self._SerialNo = None
         self._ReportStatus = None
         self._Description = None
+        self._SubError = None
+        self._SubErrorDesc = None
 
     @property
     def UserReceiveTime(self):
-        r"""用户实际接收到短信的时间。
+        r"""<p>用户实际接收到短信的时间。</p>
         :rtype: str
         """
         return self._UserReceiveTime
@@ -2411,7 +2416,7 @@ class PullSmsSendStatus(AbstractModel):
 
     @property
     def UserReceiveUnixTime(self):
-        r"""用户实际接收到短信的时间，UNIX 时间戳（单位：秒）。
+        r"""<p>用户实际接收到短信的时间，UNIX 时间戳（单位：秒）。</p>
         :rtype: int
         """
         return self._UserReceiveUnixTime
@@ -2422,7 +2427,7 @@ class PullSmsSendStatus(AbstractModel):
 
     @property
     def NationCode(self):
-        r"""国家（或地区）码。
+        r"""<p>国家（或地区）码。</p>
         :rtype: str
         """
         return self._NationCode
@@ -2433,7 +2438,7 @@ class PullSmsSendStatus(AbstractModel):
 
     @property
     def PurePhoneNumber(self):
-        r"""手机号码,e.164标准，+[国家或地区码][手机号] ，示例如：+8618501234444， 其中前面有一个+号 ，86为国家码，18501234444为手机号。
+        r"""<p>手机号码,e.164标准，+[国家或地区码][手机号] ，示例如：+8618501234444， 其中前面有一个+号 ，86为国家码，18501234444为手机号。</p>
         :rtype: str
         """
         return self._PurePhoneNumber
@@ -2444,7 +2449,7 @@ class PullSmsSendStatus(AbstractModel):
 
     @property
     def PhoneNumber(self):
-        r"""手机号码，普通格式，示例如：18501234444。
+        r"""<p>手机号码，普通格式，示例如：18501234444。</p>
         :rtype: str
         """
         return self._PhoneNumber
@@ -2455,7 +2460,7 @@ class PullSmsSendStatus(AbstractModel):
 
     @property
     def SerialNo(self):
-        r"""本次发送标识 ID。
+        r"""<p>本次发送标识 ID。</p>
         :rtype: str
         """
         return self._SerialNo
@@ -2466,8 +2471,7 @@ class PullSmsSendStatus(AbstractModel):
 
     @property
     def ReportStatus(self):
-        r"""实际是否收到的短信接收状态，SUCCESS（下发成功）、FAIL（下发失败）。
-注：仅当运营商有返回短信接收状态时回包中才会有状态数据。
+        r"""<p>实际是否收到的短信接收状态，SUCCESS（下发成功）、FAIL（下发失败）。<br>注：仅当运营商有返回短信接收状态时回包中才会有状态数据。</p>
         :rtype: str
         """
         return self._ReportStatus
@@ -2478,7 +2482,7 @@ class PullSmsSendStatus(AbstractModel):
 
     @property
     def Description(self):
-        r"""用户接收短信状态描述。
+        r"""<p>用户接收短信状态描述。</p>
         :rtype: str
         """
         return self._Description
@@ -2486,6 +2490,28 @@ class PullSmsSendStatus(AbstractModel):
     @Description.setter
     def Description(self, Description):
         self._Description = Description
+
+    @property
+    def SubError(self):
+        r"""<p>子错误码，描述失败具体原因</p><p>参数格式：515</p>
+        :rtype: str
+        """
+        return self._SubError
+
+    @SubError.setter
+    def SubError(self, SubError):
+        self._SubError = SubError
+
+    @property
+    def SubErrorDesc(self):
+        r"""<p>子错误码对应的失败原因描述</p>
+        :rtype: str
+        """
+        return self._SubErrorDesc
+
+    @SubErrorDesc.setter
+    def SubErrorDesc(self, SubErrorDesc):
+        self._SubErrorDesc = SubErrorDesc
 
 
     def _deserialize(self, params):
@@ -2497,6 +2523,8 @@ class PullSmsSendStatus(AbstractModel):
         self._SerialNo = params.get("SerialNo")
         self._ReportStatus = params.get("ReportStatus")
         self._Description = params.get("Description")
+        self._SubError = params.get("SubError")
+        self._SubErrorDesc = params.get("SubErrorDesc")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

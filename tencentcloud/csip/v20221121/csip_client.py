@@ -16344,6 +16344,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifyLogAnalysisAccessConfig(self, request):
+        r"""修改日志接入概览信息
+
+        :param request: Request instance for ModifyLogAnalysisAccessConfig.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifyLogAnalysisAccessConfigRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifyLogAnalysisAccessConfigResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyLogAnalysisAccessConfig", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyLogAnalysisAccessConfigResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyLogAnalysisCLSDeliveryDetail(self, request):
         r"""保存CLS投递规则
 

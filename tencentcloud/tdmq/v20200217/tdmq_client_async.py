@@ -205,6 +205,24 @@ class TdmqClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CreateRabbitMQPrometheusEndpoint(
+            self,
+            request: models.CreateRabbitMQPrometheusEndpointRequest,
+            opts: Dict = None,
+    ) -> models.CreateRabbitMQPrometheusEndpointResponse:
+        """
+        创建 RabbitMQ Prometheus 接入点，用于为实例开启 VPC 内的 Prometheus 监控数据采集端点。仅支持 VPC 网络类型。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateRabbitMQPrometheusEndpoint"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateRabbitMQPrometheusEndpointResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreateRabbitMQUser(
             self,
             request: models.CreateRabbitMQUserRequest,
@@ -677,6 +695,24 @@ class TdmqClient(AbstractClient):
         kwargs["action"] = "DeleteRabbitMQPermission"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DeleteRabbitMQPermissionResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteRabbitMQPrometheusEndpoint(
+            self,
+            request: models.DeleteRabbitMQPrometheusEndpointRequest,
+            opts: Dict = None,
+    ) -> models.DeleteRabbitMQPrometheusEndpointResponse:
+        """
+        删除 RabbitMQ Prometheus 接入点。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteRabbitMQPrometheusEndpoint"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteRabbitMQPrometheusEndpointResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -1406,6 +1442,24 @@ class TdmqClient(AbstractClient):
         kwargs["action"] = "DescribeRabbitMQPermission"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeRabbitMQPermissionResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeRabbitMQPrometheusEndpoint(
+            self,
+            request: models.DescribeRabbitMQPrometheusEndpointRequest,
+            opts: Dict = None,
+    ) -> models.DescribeRabbitMQPrometheusEndpointResponse:
+        """
+        查询 RabbitMQ Prometheus 接入点状态与详情。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeRabbitMQPrometheusEndpoint"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeRabbitMQPrometheusEndpointResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

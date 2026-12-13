@@ -948,6 +948,8 @@ class CreateDBCustomNodesRequest(AbstractModel):
         :type SecurityGroupIds: list of str
         :param _DisasterRecoverGroupIds: <p>置放群组ID</p><p>入参限制：仅支持指定一个</p>
         :type DisasterRecoverGroupIds: list of str
+        :param _UserData: <p>提供给节点使用的用户数据，使用该参数需要开白名单</p><p>入参限制：需要以 base64 方式编码，支持的最大数据大小为 16KB</p>
+        :type UserData: str
         """
         self._Zone = None
         self._ImageId = None
@@ -971,6 +973,7 @@ class CreateDBCustomNodesRequest(AbstractModel):
         self._DryRun = None
         self._SecurityGroupIds = None
         self._DisasterRecoverGroupIds = None
+        self._UserData = None
 
     @property
     def Zone(self):
@@ -1214,6 +1217,17 @@ class CreateDBCustomNodesRequest(AbstractModel):
     def DisasterRecoverGroupIds(self, DisasterRecoverGroupIds):
         self._DisasterRecoverGroupIds = DisasterRecoverGroupIds
 
+    @property
+    def UserData(self):
+        r"""<p>提供给节点使用的用户数据，使用该参数需要开白名单</p><p>入参限制：需要以 base64 方式编码，支持的最大数据大小为 16KB</p>
+        :rtype: str
+        """
+        return self._UserData
+
+    @UserData.setter
+    def UserData(self, UserData):
+        self._UserData = UserData
+
 
     def _deserialize(self, params):
         self._Zone = params.get("Zone")
@@ -1252,6 +1266,7 @@ class CreateDBCustomNodesRequest(AbstractModel):
         self._DryRun = params.get("DryRun")
         self._SecurityGroupIds = params.get("SecurityGroupIds")
         self._DisasterRecoverGroupIds = params.get("DisasterRecoverGroupIds")
+        self._UserData = params.get("UserData")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

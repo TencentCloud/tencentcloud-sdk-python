@@ -106,11 +106,11 @@ class CaptchaOperDataLoadTimeUnit(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DateKey: 时间
+        :param _DateKey: <p>时间</p>
         :type DateKey: str
-        :param _MarketLoadTime: Market加载时间
+        :param _MarketLoadTime: <p>Market加载时间</p><p>单位：毫秒</p>
         :type MarketLoadTime: float
-        :param _AppIdLoadTime: AppId加载时间
+        :param _AppIdLoadTime: <p>AppId加载时间</p><p>单位：毫秒</p>
         :type AppIdLoadTime: float
         """
         self._DateKey = None
@@ -119,7 +119,7 @@ class CaptchaOperDataLoadTimeUnit(AbstractModel):
 
     @property
     def DateKey(self):
-        r"""时间
+        r"""<p>时间</p>
         :rtype: str
         """
         return self._DateKey
@@ -130,7 +130,7 @@ class CaptchaOperDataLoadTimeUnit(AbstractModel):
 
     @property
     def MarketLoadTime(self):
-        r"""Market加载时间
+        r"""<p>Market加载时间</p><p>单位：毫秒</p>
         :rtype: float
         """
         return self._MarketLoadTime
@@ -141,7 +141,7 @@ class CaptchaOperDataLoadTimeUnit(AbstractModel):
 
     @property
     def AppIdLoadTime(self):
-        r"""AppId加载时间
+        r"""<p>AppId加载时间</p><p>单位：毫秒</p>
         :rtype: float
         """
         return self._AppIdLoadTime
@@ -332,11 +332,11 @@ class CaptchaOperDataTryTimesUnit(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DateKey: 时间
+        :param _DateKey: <p>时间</p>
         :type DateKey: str
-        :param _CntPerPass: 平均尝试次数
+        :param _CntPerPass: <p>平均尝试次数</p>
         :type CntPerPass: list of float
-        :param _MarketCntPerPass: market平均尝试次数
+        :param _MarketCntPerPass: <p>market平均尝试次数</p>
         :type MarketCntPerPass: float
         """
         self._DateKey = None
@@ -345,7 +345,7 @@ class CaptchaOperDataTryTimesUnit(AbstractModel):
 
     @property
     def DateKey(self):
-        r"""时间
+        r"""<p>时间</p>
         :rtype: str
         """
         return self._DateKey
@@ -356,7 +356,7 @@ class CaptchaOperDataTryTimesUnit(AbstractModel):
 
     @property
     def CntPerPass(self):
-        r"""平均尝试次数
+        r"""<p>平均尝试次数</p>
         :rtype: list of float
         """
         return self._CntPerPass
@@ -367,7 +367,7 @@ class CaptchaOperDataTryTimesUnit(AbstractModel):
 
     @property
     def MarketCntPerPass(self):
-        r"""market平均尝试次数
+        r"""<p>market平均尝试次数</p>
         :rtype: float
         """
         return self._MarketCntPerPass
@@ -803,14 +803,14 @@ class DescribeCaptchaAppIdInfoRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CaptchaAppId: 验证码应用注册APPID
+        :param _CaptchaAppId: <p>验证码应用注册APPID</p>
         :type CaptchaAppId: int
         """
         self._CaptchaAppId = None
 
     @property
     def CaptchaAppId(self):
-        r"""验证码应用注册APPID
+        r"""<p>验证码应用注册APPID</p>
         :rtype: int
         """
         return self._CaptchaAppId
@@ -839,36 +839,36 @@ class DescribeCaptchaAppIdInfoResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SchemeColor: 界面风格
+        :param _SchemeColor: <p>界面风格</p>
         :type SchemeColor: str
-        :param _Language: 语言
+        :param _Language: <p>语言</p>
         :type Language: int
-        :param _SceneType: 场景
+        :param _SceneType: <p>场景</p>
         :type SceneType: int
-        :param _EvilInterceptGrade: 防控风险等级
+        :param _EvilInterceptGrade: <p>防控风险等级</p>
         :type EvilInterceptGrade: int
-        :param _SmartVerify: 智能验证
+        :param _SmartVerify: <p>智能验证</p>
         :type SmartVerify: int
-        :param _SmartEngine: 智能引擎
+        :param _SmartEngine: <p>智能引擎</p>
         :type SmartEngine: int
-        :param _CapType: 验证码类型
+        :param _CapType: <p>验证码类型</p>
         :type CapType: int
-        :param _AppName: 应用名称
+        :param _AppName: <p>应用名称</p>
         :type AppName: str
-        :param _DomainLimit: 域名限制
+        :param _DomainLimit: <p>域名限制</p>
         :type DomainLimit: str
-        :param _MailAlarm: 邮件告警
+        :param _MailAlarm: <p>邮件告警</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type MailAlarm: list of str
-        :param _TrafficThreshold: 流量控制
+        :param _TrafficThreshold: <p>流量控制</p>
         :type TrafficThreshold: int
-        :param _EncryptKey: 加密key
+        :param _EncryptKey: <p>加密key</p>
         :type EncryptKey: str
-        :param _TopFullScreen: 是否全屏
+        :param _TopFullScreen: <p>是否全屏</p>
         :type TopFullScreen: int
-        :param _CaptchaCode: 成功返回0 其它失败
+        :param _CaptchaCode: <p>成功返回0 其它失败</p>
         :type CaptchaCode: int
-        :param _CaptchaMsg: 返回操作信息
+        :param _CaptchaMsg: <p>返回操作信息</p>
         :type CaptchaMsg: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -892,7 +892,7 @@ class DescribeCaptchaAppIdInfoResponse(AbstractModel):
 
     @property
     def SchemeColor(self):
-        r"""界面风格
+        r"""<p>界面风格</p>
         :rtype: str
         """
         return self._SchemeColor
@@ -903,7 +903,7 @@ class DescribeCaptchaAppIdInfoResponse(AbstractModel):
 
     @property
     def Language(self):
-        r"""语言
+        r"""<p>语言</p>
         :rtype: int
         """
         return self._Language
@@ -914,7 +914,7 @@ class DescribeCaptchaAppIdInfoResponse(AbstractModel):
 
     @property
     def SceneType(self):
-        r"""场景
+        r"""<p>场景</p>
         :rtype: int
         """
         return self._SceneType
@@ -925,7 +925,7 @@ class DescribeCaptchaAppIdInfoResponse(AbstractModel):
 
     @property
     def EvilInterceptGrade(self):
-        r"""防控风险等级
+        r"""<p>防控风险等级</p>
         :rtype: int
         """
         return self._EvilInterceptGrade
@@ -936,7 +936,7 @@ class DescribeCaptchaAppIdInfoResponse(AbstractModel):
 
     @property
     def SmartVerify(self):
-        r"""智能验证
+        r"""<p>智能验证</p>
         :rtype: int
         """
         return self._SmartVerify
@@ -947,7 +947,7 @@ class DescribeCaptchaAppIdInfoResponse(AbstractModel):
 
     @property
     def SmartEngine(self):
-        r"""智能引擎
+        r"""<p>智能引擎</p>
         :rtype: int
         """
         return self._SmartEngine
@@ -958,7 +958,7 @@ class DescribeCaptchaAppIdInfoResponse(AbstractModel):
 
     @property
     def CapType(self):
-        r"""验证码类型
+        r"""<p>验证码类型</p>
         :rtype: int
         """
         return self._CapType
@@ -969,7 +969,7 @@ class DescribeCaptchaAppIdInfoResponse(AbstractModel):
 
     @property
     def AppName(self):
-        r"""应用名称
+        r"""<p>应用名称</p>
         :rtype: str
         """
         return self._AppName
@@ -980,7 +980,7 @@ class DescribeCaptchaAppIdInfoResponse(AbstractModel):
 
     @property
     def DomainLimit(self):
-        r"""域名限制
+        r"""<p>域名限制</p>
         :rtype: str
         """
         return self._DomainLimit
@@ -991,7 +991,7 @@ class DescribeCaptchaAppIdInfoResponse(AbstractModel):
 
     @property
     def MailAlarm(self):
-        r"""邮件告警
+        r"""<p>邮件告警</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of str
         """
@@ -1003,7 +1003,7 @@ class DescribeCaptchaAppIdInfoResponse(AbstractModel):
 
     @property
     def TrafficThreshold(self):
-        r"""流量控制
+        r"""<p>流量控制</p>
         :rtype: int
         """
         return self._TrafficThreshold
@@ -1014,7 +1014,7 @@ class DescribeCaptchaAppIdInfoResponse(AbstractModel):
 
     @property
     def EncryptKey(self):
-        r"""加密key
+        r"""<p>加密key</p>
         :rtype: str
         """
         return self._EncryptKey
@@ -1025,7 +1025,7 @@ class DescribeCaptchaAppIdInfoResponse(AbstractModel):
 
     @property
     def TopFullScreen(self):
-        r"""是否全屏
+        r"""<p>是否全屏</p>
         :rtype: int
         """
         return self._TopFullScreen
@@ -1036,7 +1036,7 @@ class DescribeCaptchaAppIdInfoResponse(AbstractModel):
 
     @property
     def CaptchaCode(self):
-        r"""成功返回0 其它失败
+        r"""<p>成功返回0 其它失败</p>
         :rtype: int
         """
         return self._CaptchaCode
@@ -1047,7 +1047,7 @@ class DescribeCaptchaAppIdInfoResponse(AbstractModel):
 
     @property
     def CaptchaMsg(self):
-        r"""返回操作信息
+        r"""<p>返回操作信息</p>
         :rtype: str
         """
         return self._CaptchaMsg
@@ -2026,23 +2026,23 @@ class DescribeCaptchaMiniResultRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CaptchaType: 固定填值：9
+        :param _CaptchaType: <p>固定填值：9</p>
         :type CaptchaType: int
-        :param _Ticket: 验证码返回给用户的票据
+        :param _Ticket: <p>验证码返回给用户的票据</p>
         :type Ticket: str
-        :param _UserIp: 业务侧获取到的验证码使用者的外网IP
+        :param _UserIp: <p>业务侧获取到的验证码使用者的外网IP</p>
         :type UserIp: str
-        :param _CaptchaAppId: 验证码应用ID。登录 [验证码控制台](https://console.cloud.tencent.com/captcha/graphical)，在验证列表的【密钥】列，即可查看到CaptchaAppId。
+        :param _CaptchaAppId: <p>验证码应用ID。登录 <a href="https://console.cloud.tencent.com/captcha/graphical">验证码控制台</a>，在验证列表的【密钥】列，即可查看到CaptchaAppId。</p>
         :type CaptchaAppId: int
-        :param _AppSecretKey: 验证码应用密钥。登录 [验证码控制台](https://console.cloud.tencent.com/captcha/graphical)，在验证列表的【密钥】列，即可查看到AppSecretKey。AppSecretKey属于服务器端校验验证码票据的密钥，请妥善保密，请勿泄露给第三方。
+        :param _AppSecretKey: <p>验证码应用密钥。登录 <a href="https://console.cloud.tencent.com/captcha/graphical">验证码控制台</a>，在验证列表的【密钥】列，即可查看到AppSecretKey。AppSecretKey属于服务器端校验验证码票据的密钥，请妥善保密，请勿泄露给第三方。</p>
         :type AppSecretKey: str
-        :param _BusinessId: 业务 ID，网站或应用在多个业务中使用此服务，通过此 ID 区分统计数据
+        :param _BusinessId: <p>业务 ID，网站或应用在多个业务中使用此服务，通过此 ID 区分统计数据</p>
         :type BusinessId: int
-        :param _SceneId: 场景 ID，网站或应用的业务下有多个场景使用此服务，通过此 ID 区分统计数据
+        :param _SceneId: <p>场景 ID，网站或应用的业务下有多个场景使用此服务，通过此 ID 区分统计数据</p>
         :type SceneId: int
-        :param _MacAddress: mac 地址或设备唯一标识
+        :param _MacAddress: <p>mac 地址或设备唯一标识</p>
         :type MacAddress: str
-        :param _Imei: 手机设备号
+        :param _Imei: <p>手机设备号</p>
         :type Imei: str
         """
         self._CaptchaType = None
@@ -2057,7 +2057,7 @@ class DescribeCaptchaMiniResultRequest(AbstractModel):
 
     @property
     def CaptchaType(self):
-        r"""固定填值：9
+        r"""<p>固定填值：9</p>
         :rtype: int
         """
         return self._CaptchaType
@@ -2068,7 +2068,7 @@ class DescribeCaptchaMiniResultRequest(AbstractModel):
 
     @property
     def Ticket(self):
-        r"""验证码返回给用户的票据
+        r"""<p>验证码返回给用户的票据</p>
         :rtype: str
         """
         return self._Ticket
@@ -2079,7 +2079,7 @@ class DescribeCaptchaMiniResultRequest(AbstractModel):
 
     @property
     def UserIp(self):
-        r"""业务侧获取到的验证码使用者的外网IP
+        r"""<p>业务侧获取到的验证码使用者的外网IP</p>
         :rtype: str
         """
         return self._UserIp
@@ -2090,7 +2090,7 @@ class DescribeCaptchaMiniResultRequest(AbstractModel):
 
     @property
     def CaptchaAppId(self):
-        r"""验证码应用ID。登录 [验证码控制台](https://console.cloud.tencent.com/captcha/graphical)，在验证列表的【密钥】列，即可查看到CaptchaAppId。
+        r"""<p>验证码应用ID。登录 <a href="https://console.cloud.tencent.com/captcha/graphical">验证码控制台</a>，在验证列表的【密钥】列，即可查看到CaptchaAppId。</p>
         :rtype: int
         """
         return self._CaptchaAppId
@@ -2101,7 +2101,7 @@ class DescribeCaptchaMiniResultRequest(AbstractModel):
 
     @property
     def AppSecretKey(self):
-        r"""验证码应用密钥。登录 [验证码控制台](https://console.cloud.tencent.com/captcha/graphical)，在验证列表的【密钥】列，即可查看到AppSecretKey。AppSecretKey属于服务器端校验验证码票据的密钥，请妥善保密，请勿泄露给第三方。
+        r"""<p>验证码应用密钥。登录 <a href="https://console.cloud.tencent.com/captcha/graphical">验证码控制台</a>，在验证列表的【密钥】列，即可查看到AppSecretKey。AppSecretKey属于服务器端校验验证码票据的密钥，请妥善保密，请勿泄露给第三方。</p>
         :rtype: str
         """
         return self._AppSecretKey
@@ -2112,7 +2112,7 @@ class DescribeCaptchaMiniResultRequest(AbstractModel):
 
     @property
     def BusinessId(self):
-        r"""业务 ID，网站或应用在多个业务中使用此服务，通过此 ID 区分统计数据
+        r"""<p>业务 ID，网站或应用在多个业务中使用此服务，通过此 ID 区分统计数据</p>
         :rtype: int
         """
         return self._BusinessId
@@ -2123,7 +2123,7 @@ class DescribeCaptchaMiniResultRequest(AbstractModel):
 
     @property
     def SceneId(self):
-        r"""场景 ID，网站或应用的业务下有多个场景使用此服务，通过此 ID 区分统计数据
+        r"""<p>场景 ID，网站或应用的业务下有多个场景使用此服务，通过此 ID 区分统计数据</p>
         :rtype: int
         """
         return self._SceneId
@@ -2134,7 +2134,7 @@ class DescribeCaptchaMiniResultRequest(AbstractModel):
 
     @property
     def MacAddress(self):
-        r"""mac 地址或设备唯一标识
+        r"""<p>mac 地址或设备唯一标识</p>
         :rtype: str
         """
         return self._MacAddress
@@ -2145,7 +2145,7 @@ class DescribeCaptchaMiniResultRequest(AbstractModel):
 
     @property
     def Imei(self):
-        r"""手机设备号
+        r"""<p>手机设备号</p>
         :rtype: str
         """
         return self._Imei
@@ -2182,19 +2182,9 @@ class DescribeCaptchaMiniResultResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CaptchaCode: 1     ticket verification succeeded     票据验证成功
-7     CaptchaAppId does not match     票据与验证码应用APPID不匹配
-8     ticket expired     票据超时
-10    ticket format error     票据格式不正确
-15    ticket decryption failed     票据解密失败
-16    CaptchaAppId wrong format     检查验证码应用APPID错误
-21    (1)ticket error     票据验证错误 (2)diff 一般是由于用户网络较差，导致前端自动容灾，而生成了容灾票据，业务侧可根据需要进行跳过或二次处理
-25    invalid ticket     无效票据
-26    system internal error     系统内部错误
-31    UnauthorizedOperation.Unauthorized   无有效套餐包/账户已欠费
-100   param err     参数校验错误
+        :param _CaptchaCode: <p>1     ticket verification succeeded     票据验证成功<br>7     CaptchaAppId does not match     票据与验证码应用APPID不匹配<br>8     ticket expired     票据超时<br>10    ticket format error     票据格式不正确<br>15    ticket decryption failed     票据解密失败<br>16    CaptchaAppId wrong format     检查验证码应用APPID错误<br>21    (1)ticket error     票据验证错误 (2)diff 一般是由于用户网络较差，导致前端自动容灾，而生成了容灾票据，业务侧可根据需要进行跳过或二次处理<br>25    invalid ticket     无效票据<br>26    system internal error     系统内部错误<br>31    UnauthorizedOperation.Unauthorized   无有效套餐包/账户已欠费<br>100   param err     参数校验错误</p>
         :type CaptchaCode: int
-        :param _CaptchaMsg: 状态描述及验证错误信息
+        :param _CaptchaMsg: <p>状态描述及验证错误信息</p>
         :type CaptchaMsg: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -2205,17 +2195,7 @@ class DescribeCaptchaMiniResultResponse(AbstractModel):
 
     @property
     def CaptchaCode(self):
-        r"""1     ticket verification succeeded     票据验证成功
-7     CaptchaAppId does not match     票据与验证码应用APPID不匹配
-8     ticket expired     票据超时
-10    ticket format error     票据格式不正确
-15    ticket decryption failed     票据解密失败
-16    CaptchaAppId wrong format     检查验证码应用APPID错误
-21    (1)ticket error     票据验证错误 (2)diff 一般是由于用户网络较差，导致前端自动容灾，而生成了容灾票据，业务侧可根据需要进行跳过或二次处理
-25    invalid ticket     无效票据
-26    system internal error     系统内部错误
-31    UnauthorizedOperation.Unauthorized   无有效套餐包/账户已欠费
-100   param err     参数校验错误
+        r"""<p>1     ticket verification succeeded     票据验证成功<br>7     CaptchaAppId does not match     票据与验证码应用APPID不匹配<br>8     ticket expired     票据超时<br>10    ticket format error     票据格式不正确<br>15    ticket decryption failed     票据解密失败<br>16    CaptchaAppId wrong format     检查验证码应用APPID错误<br>21    (1)ticket error     票据验证错误 (2)diff 一般是由于用户网络较差，导致前端自动容灾，而生成了容灾票据，业务侧可根据需要进行跳过或二次处理<br>25    invalid ticket     无效票据<br>26    system internal error     系统内部错误<br>31    UnauthorizedOperation.Unauthorized   无有效套餐包/账户已欠费<br>100   param err     参数校验错误</p>
         :rtype: int
         """
         return self._CaptchaCode
@@ -2226,7 +2206,7 @@ class DescribeCaptchaMiniResultResponse(AbstractModel):
 
     @property
     def CaptchaMsg(self):
-        r"""状态描述及验证错误信息
+        r"""<p>状态描述及验证错误信息</p>
         :rtype: str
         """
         return self._CaptchaMsg
@@ -2260,27 +2240,27 @@ class DescribeCaptchaMiniRiskResultRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CaptchaType: 固定填值：9（滑块验证码）
+        :param _CaptchaType: <p>固定填值：9（滑块验证码）</p>
         :type CaptchaType: int
-        :param _Ticket: 验证码返回给用户的票据
+        :param _Ticket: <p>验证码返回给用户的票据</p>
         :type Ticket: str
-        :param _UserIp: 业务侧获取到的验证码使用者的外网IP
+        :param _UserIp: <p>业务侧获取到的验证码使用者的外网IP</p>
         :type UserIp: str
-        :param _CaptchaAppId: 验证码应用APPID
+        :param _CaptchaAppId: <p>验证码应用APPID</p>
         :type CaptchaAppId: int
-        :param _AppSecretKey: 用于服务器端校验验证码票据的验证密钥，请妥善保密，请勿泄露给第三方
+        :param _AppSecretKey: <p>用于服务器端校验验证码票据的验证密钥，请妥善保密，请勿泄露给第三方</p>
         :type AppSecretKey: str
-        :param _BusinessId: 业务 ID，网站或应用在多个业务中使用此服务，通过此 ID 区分统计数据
+        :param _BusinessId: <p>业务 ID，网站或应用在多个业务中使用此服务，通过此 ID 区分统计数据</p>
         :type BusinessId: int
-        :param _SceneId: 场景 ID，网站或应用的业务下有多个场景使用此服务，通过此 ID 区分统计数据
+        :param _SceneId: <p>场景 ID，网站或应用的业务下有多个场景使用此服务，通过此 ID 区分统计数据</p>
         :type SceneId: int
-        :param _MacAddress: mac 地址或设备唯一标识
+        :param _MacAddress: <p>mac 地址或设备唯一标识</p>
         :type MacAddress: str
-        :param _Imei: 手机设备号
+        :param _Imei: <p>手机设备号</p>
         :type Imei: str
-        :param _SceneCode: 验证场景：1 活动防刷场景，2 登录保护场景，3 注册保护场景。根据需求选择场景参数。
+        :param _SceneCode: <p>验证场景：1 活动防刷场景，2 登录保护场景，3 注册保护场景。根据需求选择场景参数。</p>
         :type SceneCode: int
-        :param _WeChatOpenId: 用户操作来源的微信开放账号
+        :param _WeChatOpenId: <p>用户操作来源的微信开放账号</p>
         :type WeChatOpenId: str
         """
         self._CaptchaType = None
@@ -2297,7 +2277,7 @@ class DescribeCaptchaMiniRiskResultRequest(AbstractModel):
 
     @property
     def CaptchaType(self):
-        r"""固定填值：9（滑块验证码）
+        r"""<p>固定填值：9（滑块验证码）</p>
         :rtype: int
         """
         return self._CaptchaType
@@ -2308,7 +2288,7 @@ class DescribeCaptchaMiniRiskResultRequest(AbstractModel):
 
     @property
     def Ticket(self):
-        r"""验证码返回给用户的票据
+        r"""<p>验证码返回给用户的票据</p>
         :rtype: str
         """
         return self._Ticket
@@ -2319,7 +2299,7 @@ class DescribeCaptchaMiniRiskResultRequest(AbstractModel):
 
     @property
     def UserIp(self):
-        r"""业务侧获取到的验证码使用者的外网IP
+        r"""<p>业务侧获取到的验证码使用者的外网IP</p>
         :rtype: str
         """
         return self._UserIp
@@ -2330,7 +2310,7 @@ class DescribeCaptchaMiniRiskResultRequest(AbstractModel):
 
     @property
     def CaptchaAppId(self):
-        r"""验证码应用APPID
+        r"""<p>验证码应用APPID</p>
         :rtype: int
         """
         return self._CaptchaAppId
@@ -2341,7 +2321,7 @@ class DescribeCaptchaMiniRiskResultRequest(AbstractModel):
 
     @property
     def AppSecretKey(self):
-        r"""用于服务器端校验验证码票据的验证密钥，请妥善保密，请勿泄露给第三方
+        r"""<p>用于服务器端校验验证码票据的验证密钥，请妥善保密，请勿泄露给第三方</p>
         :rtype: str
         """
         return self._AppSecretKey
@@ -2352,7 +2332,7 @@ class DescribeCaptchaMiniRiskResultRequest(AbstractModel):
 
     @property
     def BusinessId(self):
-        r"""业务 ID，网站或应用在多个业务中使用此服务，通过此 ID 区分统计数据
+        r"""<p>业务 ID，网站或应用在多个业务中使用此服务，通过此 ID 区分统计数据</p>
         :rtype: int
         """
         return self._BusinessId
@@ -2363,7 +2343,7 @@ class DescribeCaptchaMiniRiskResultRequest(AbstractModel):
 
     @property
     def SceneId(self):
-        r"""场景 ID，网站或应用的业务下有多个场景使用此服务，通过此 ID 区分统计数据
+        r"""<p>场景 ID，网站或应用的业务下有多个场景使用此服务，通过此 ID 区分统计数据</p>
         :rtype: int
         """
         return self._SceneId
@@ -2374,7 +2354,7 @@ class DescribeCaptchaMiniRiskResultRequest(AbstractModel):
 
     @property
     def MacAddress(self):
-        r"""mac 地址或设备唯一标识
+        r"""<p>mac 地址或设备唯一标识</p>
         :rtype: str
         """
         return self._MacAddress
@@ -2385,7 +2365,7 @@ class DescribeCaptchaMiniRiskResultRequest(AbstractModel):
 
     @property
     def Imei(self):
-        r"""手机设备号
+        r"""<p>手机设备号</p>
         :rtype: str
         """
         return self._Imei
@@ -2396,7 +2376,7 @@ class DescribeCaptchaMiniRiskResultRequest(AbstractModel):
 
     @property
     def SceneCode(self):
-        r"""验证场景：1 活动防刷场景，2 登录保护场景，3 注册保护场景。根据需求选择场景参数。
+        r"""<p>验证场景：1 活动防刷场景，2 登录保护场景，3 注册保护场景。根据需求选择场景参数。</p>
         :rtype: int
         """
         return self._SceneCode
@@ -2407,7 +2387,7 @@ class DescribeCaptchaMiniRiskResultRequest(AbstractModel):
 
     @property
     def WeChatOpenId(self):
-        r"""用户操作来源的微信开放账号
+        r"""<p>用户操作来源的微信开放账号</p>
         :rtype: str
         """
         return self._WeChatOpenId
@@ -2446,22 +2426,11 @@ class DescribeCaptchaMiniRiskResultResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CaptchaCode: 1 ticket verification succeeded 票据验证成功
-7 CaptchaAppId does not match 票据与验证码应用APPID不匹配
-8 ticket expired 票据超时
-10 ticket format error 票据格式不正确
-15 ticket decryption failed 票据解密失败
-16 CaptchaAppId wrong format 检查验证码应用APPID错误
-21 ticket error 票据验证错误
-25 bad visitor 策略拦截
-26 system internal error 系统内部错误
-100 param err 参数校验错误
+        :param _CaptchaCode: <p>1 ticket verification succeeded 票据验证成功<br>7 CaptchaAppId does not match 票据与验证码应用APPID不匹配<br>8 ticket expired 票据超时<br>10 ticket format error 票据格式不正确<br>15 ticket decryption failed 票据解密失败<br>16 CaptchaAppId wrong format 检查验证码应用APPID错误<br>21 ticket error 票据验证错误<br>25 bad visitor 策略拦截<br>26 system internal error 系统内部错误<br>100 param err 参数校验错误</p>
         :type CaptchaCode: int
-        :param _CaptchaMsg: 状态描述及验证错误信息
-注意：此字段可能返回 null，表示取不到有效值。
+        :param _CaptchaMsg: <p>状态描述及验证错误信息<br>注意：此字段可能返回 null，表示取不到有效值。</p>
         :type CaptchaMsg: str
-        :param _ManageMarketingRiskValue: 拦截策略返回信息
-注意：此字段可能返回 null，表示取不到有效值。
+        :param _ManageMarketingRiskValue: <p>拦截策略返回信息<br>注意：此字段可能返回 null，表示取不到有效值。</p>
         :type ManageMarketingRiskValue: :class:`tencentcloud.captcha.v20190722.models.OutputManageMarketingRiskValue`
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -2473,16 +2442,7 @@ class DescribeCaptchaMiniRiskResultResponse(AbstractModel):
 
     @property
     def CaptchaCode(self):
-        r"""1 ticket verification succeeded 票据验证成功
-7 CaptchaAppId does not match 票据与验证码应用APPID不匹配
-8 ticket expired 票据超时
-10 ticket format error 票据格式不正确
-15 ticket decryption failed 票据解密失败
-16 CaptchaAppId wrong format 检查验证码应用APPID错误
-21 ticket error 票据验证错误
-25 bad visitor 策略拦截
-26 system internal error 系统内部错误
-100 param err 参数校验错误
+        r"""<p>1 ticket verification succeeded 票据验证成功<br>7 CaptchaAppId does not match 票据与验证码应用APPID不匹配<br>8 ticket expired 票据超时<br>10 ticket format error 票据格式不正确<br>15 ticket decryption failed 票据解密失败<br>16 CaptchaAppId wrong format 检查验证码应用APPID错误<br>21 ticket error 票据验证错误<br>25 bad visitor 策略拦截<br>26 system internal error 系统内部错误<br>100 param err 参数校验错误</p>
         :rtype: int
         """
         return self._CaptchaCode
@@ -2493,8 +2453,7 @@ class DescribeCaptchaMiniRiskResultResponse(AbstractModel):
 
     @property
     def CaptchaMsg(self):
-        r"""状态描述及验证错误信息
-注意：此字段可能返回 null，表示取不到有效值。
+        r"""<p>状态描述及验证错误信息<br>注意：此字段可能返回 null，表示取不到有效值。</p>
         :rtype: str
         """
         return self._CaptchaMsg
@@ -2505,8 +2464,7 @@ class DescribeCaptchaMiniRiskResultResponse(AbstractModel):
 
     @property
     def ManageMarketingRiskValue(self):
-        r"""拦截策略返回信息
-注意：此字段可能返回 null，表示取不到有效值。
+        r"""<p>拦截策略返回信息<br>注意：此字段可能返回 null，表示取不到有效值。</p>
         :rtype: :class:`tencentcloud.captcha.v20190722.models.OutputManageMarketingRiskValue`
         """
         return self._ManageMarketingRiskValue
@@ -2699,27 +2657,27 @@ class DescribeCaptchaRceResultRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CaptchaType: 固定填值：9。
+        :param _CaptchaType: <p>固定填值：9。</p>
         :type CaptchaType: int
-        :param _Ticket: 前端回调函数返回的用户验证票据
+        :param _Ticket: <p>前端回调函数返回的用户验证票据</p>
         :type Ticket: str
-        :param _UserIp: 业务侧获取到的验证码使用者的外网IP
+        :param _UserIp: <p>业务侧获取到的验证码使用者的外网IP</p>
         :type UserIp: str
-        :param _Randstr: 前端回调函数返回的随机字符串
+        :param _Randstr: <p>前端回调函数返回的随机字符串</p>
         :type Randstr: str
-        :param _CaptchaAppId: 验证码应用ID。登录 [验证码控制台](https://console.cloud.tencent.com/captcha/graphical)，在验证列表的【密钥】列，即可查看到CaptchaAppId。
+        :param _CaptchaAppId: <p>验证码应用ID。登录 <a href="https://console.cloud.tencent.com/captcha/graphical">验证码控制台</a>，在验证列表的【密钥】列，即可查看到CaptchaAppId。</p>
         :type CaptchaAppId: int
-        :param _AppSecretKey: 验证码应用密钥。登录 [验证码控制台](https://console.cloud.tencent.com/captcha/graphical)，在验证列表的【密钥】列，即可查看到AppSecretKey。AppSecretKey属于服务器端校验验证码票据的密钥，请妥善保密，请勿泄露给第三方。
+        :param _AppSecretKey: <p>验证码应用密钥。登录 <a href="https://console.cloud.tencent.com/captcha/graphical">验证码控制台</a>，在验证列表的【密钥】列，即可查看到AppSecretKey。AppSecretKey属于服务器端校验验证码票据的密钥，请妥善保密，请勿泄露给第三方。</p>
         :type AppSecretKey: str
-        :param _BusinessId: 预留字段
+        :param _BusinessId: <p>预留字段</p>
         :type BusinessId: int
-        :param _SceneId: 预留字段
+        :param _SceneId: <p>预留字段</p>
         :type SceneId: int
-        :param _MacAddress: mac 地址或设备唯一标识
+        :param _MacAddress: <p>mac 地址或设备唯一标识</p>
         :type MacAddress: str
-        :param _Imei: 手机设备号
+        :param _Imei: <p>手机设备号</p>
         :type Imei: str
-        :param _NeedGetCaptchaTime: 是否返回前端获取验证码时间，取值1：需要返回
+        :param _NeedGetCaptchaTime: <p>是否返回前端获取验证码时间，取值1：需要返回</p>
         :type NeedGetCaptchaTime: int
         """
         self._CaptchaType = None
@@ -2736,7 +2694,7 @@ class DescribeCaptchaRceResultRequest(AbstractModel):
 
     @property
     def CaptchaType(self):
-        r"""固定填值：9。
+        r"""<p>固定填值：9。</p>
         :rtype: int
         """
         return self._CaptchaType
@@ -2747,7 +2705,7 @@ class DescribeCaptchaRceResultRequest(AbstractModel):
 
     @property
     def Ticket(self):
-        r"""前端回调函数返回的用户验证票据
+        r"""<p>前端回调函数返回的用户验证票据</p>
         :rtype: str
         """
         return self._Ticket
@@ -2758,7 +2716,7 @@ class DescribeCaptchaRceResultRequest(AbstractModel):
 
     @property
     def UserIp(self):
-        r"""业务侧获取到的验证码使用者的外网IP
+        r"""<p>业务侧获取到的验证码使用者的外网IP</p>
         :rtype: str
         """
         return self._UserIp
@@ -2769,7 +2727,7 @@ class DescribeCaptchaRceResultRequest(AbstractModel):
 
     @property
     def Randstr(self):
-        r"""前端回调函数返回的随机字符串
+        r"""<p>前端回调函数返回的随机字符串</p>
         :rtype: str
         """
         return self._Randstr
@@ -2780,7 +2738,7 @@ class DescribeCaptchaRceResultRequest(AbstractModel):
 
     @property
     def CaptchaAppId(self):
-        r"""验证码应用ID。登录 [验证码控制台](https://console.cloud.tencent.com/captcha/graphical)，在验证列表的【密钥】列，即可查看到CaptchaAppId。
+        r"""<p>验证码应用ID。登录 <a href="https://console.cloud.tencent.com/captcha/graphical">验证码控制台</a>，在验证列表的【密钥】列，即可查看到CaptchaAppId。</p>
         :rtype: int
         """
         return self._CaptchaAppId
@@ -2791,7 +2749,7 @@ class DescribeCaptchaRceResultRequest(AbstractModel):
 
     @property
     def AppSecretKey(self):
-        r"""验证码应用密钥。登录 [验证码控制台](https://console.cloud.tencent.com/captcha/graphical)，在验证列表的【密钥】列，即可查看到AppSecretKey。AppSecretKey属于服务器端校验验证码票据的密钥，请妥善保密，请勿泄露给第三方。
+        r"""<p>验证码应用密钥。登录 <a href="https://console.cloud.tencent.com/captcha/graphical">验证码控制台</a>，在验证列表的【密钥】列，即可查看到AppSecretKey。AppSecretKey属于服务器端校验验证码票据的密钥，请妥善保密，请勿泄露给第三方。</p>
         :rtype: str
         """
         return self._AppSecretKey
@@ -2802,7 +2760,7 @@ class DescribeCaptchaRceResultRequest(AbstractModel):
 
     @property
     def BusinessId(self):
-        r"""预留字段
+        r"""<p>预留字段</p>
         :rtype: int
         """
         return self._BusinessId
@@ -2813,7 +2771,7 @@ class DescribeCaptchaRceResultRequest(AbstractModel):
 
     @property
     def SceneId(self):
-        r"""预留字段
+        r"""<p>预留字段</p>
         :rtype: int
         """
         return self._SceneId
@@ -2824,7 +2782,7 @@ class DescribeCaptchaRceResultRequest(AbstractModel):
 
     @property
     def MacAddress(self):
-        r"""mac 地址或设备唯一标识
+        r"""<p>mac 地址或设备唯一标识</p>
         :rtype: str
         """
         return self._MacAddress
@@ -2835,7 +2793,7 @@ class DescribeCaptchaRceResultRequest(AbstractModel):
 
     @property
     def Imei(self):
-        r"""手机设备号
+        r"""<p>手机设备号</p>
         :rtype: str
         """
         return self._Imei
@@ -2846,7 +2804,7 @@ class DescribeCaptchaRceResultRequest(AbstractModel):
 
     @property
     def NeedGetCaptchaTime(self):
-        r"""是否返回前端获取验证码时间，取值1：需要返回
+        r"""<p>是否返回前端获取验证码时间，取值1：需要返回</p>
         :rtype: int
         """
         return self._NeedGetCaptchaTime
@@ -2885,31 +2843,22 @@ class DescribeCaptchaRceResultResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CaptchaCode: 1 OK 验证通过
-7 captcha no match 传入的Randstr不合法，请检查Randstr是否与前端返回的Randstr一致
-8 ticket expired 传入的Ticket已过期（Ticket有效期5分钟），请重新生成Ticket、Randstr进行校验
-9 ticket reused 传入的Ticket被重复使用，请重新生成Ticket、Randstr进行校验
-15 decrypt fail 传入的Ticket不合法，请检查Ticket是否与前端返回的Ticket一致
-16 appid-ticket mismatch 传入的CaptchaAppId错误，请检查CaptchaAppId是否与前端传入的CaptchaAppId一致，并且保障CaptchaAppId是从验证码控制台【验证管理】->【基础配置】中获取
-21 diff 票据校验异常，可能的原因是（1）若Ticket包含trerror前缀，一般是由于用户网络较差，导致前端自动容灾，而生成了容灾票据，业务侧可根据需要进行跳过或二次处理。（2）若Ticket不包含trerror前缀，则是由于验证码风控系统发现请求有安全风险，业务侧可根据需要进行拦截。
-100 appid-secretkey-ticket mismatch 参数校验错误，（1）请检查CaptchaAppId与AppSecretKey是否正确，CaptchaAppId、AppSecretKey需要在验证码控制台【验证管理】>【基础配置】中获取（2）请检查传入的Ticket是否由传入的CaptchaAppId生成
+        :param _CaptchaCode: <p>状态码</p><p>枚举值：</p><ul><li>1： OK 验证通过</li><li>7： captcha no match 传入的Randstr不合法，请检查Randstr是否与前端返回的Randstr一致</li><li>8： ticket expired 传入的Ticket已过期（Ticket有效期5分钟），请重新生成Ticket、Randstr进行校验</li><li>9： ticket reused 传入的Ticket被重复使用，请重新生成Ticket、Randstr进行校验</li><li>15： decrypt fail 传入的Ticket不合法，请检查Ticket是否与前端返回的Ticket一致</li><li>16： appid-ticket mismatch 传入的CaptchaAppId错误，请检查CaptchaAppId是否与前端传入的CaptchaAppId一致，并且保证CaptchaAppId是从验证码控制台【验证管理】-&gt;【基础配置】中获取</li><li>21： diff 票据校验异常，可能的原因是（1）若Ticket包含trerror前缀，一般是由于用户网络较差，导致前端自动容灾，而生成了容灾票据，业务侧可根据需要进行跳过或二次处理。（2）若Ticket不包含trerror前缀，则是由于验证码风控系统发现请求有安全风险，业务侧可根据需要进行拦截。</li><li>100： appid-secretkey-ticket mismatch 参数校验错误，（1）请检查CaptchaAppId与AppSecretKey是否正确，CaptchaAppId、AppSecretKey需要在验证码控制台【验证管理】&gt;【基础配置】中获取（2）请检查传入的Ticket是否由传入的CaptchaAppId生成</li></ul>
         :type CaptchaCode: int
-        :param _CaptchaMsg: 状态描述及验证错误信息
+        :param _CaptchaMsg: <p>状态描述及验证错误信息</p>
         :type CaptchaMsg: str
-        :param _EvilLevel: 无感验证模式下，该参数返回验证结果：
-EvilLevel=0 请求无恶意
-EvilLevel=100 请求有恶意
+        :param _EvilLevel: <p>无感验证模式下，该参数返回验证结果：<br>EvilLevel=0 请求无恶意<br>EvilLevel=100 请求有恶意</p>
         :type EvilLevel: int
-        :param _GetCaptchaTime: 前端获取验证码时间，时间戳格式
+        :param _GetCaptchaTime: <p>前端获取验证码时间，时间戳格式</p>
         :type GetCaptchaTime: int
-        :param _EvilBitmap: 拦截类型
+        :param _EvilBitmap: <p>拦截类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type EvilBitmap: int
-        :param _SubmitCaptchaTime: 提交验证码时间
+        :param _SubmitCaptchaTime: <p>提交验证码时间</p>
         :type SubmitCaptchaTime: int
-        :param _RceResult: rce检测结果
+        :param _RceResult: <p>rce检测结果</p>
         :type RceResult: :class:`tencentcloud.captcha.v20190722.models.RceResult`
-        :param _DeviceRiskCategory: 设备风险大类
+        :param _DeviceRiskCategory: <p>设备风险大类</p>
         :type DeviceRiskCategory: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -2926,14 +2875,7 @@ EvilLevel=100 请求有恶意
 
     @property
     def CaptchaCode(self):
-        r"""1 OK 验证通过
-7 captcha no match 传入的Randstr不合法，请检查Randstr是否与前端返回的Randstr一致
-8 ticket expired 传入的Ticket已过期（Ticket有效期5分钟），请重新生成Ticket、Randstr进行校验
-9 ticket reused 传入的Ticket被重复使用，请重新生成Ticket、Randstr进行校验
-15 decrypt fail 传入的Ticket不合法，请检查Ticket是否与前端返回的Ticket一致
-16 appid-ticket mismatch 传入的CaptchaAppId错误，请检查CaptchaAppId是否与前端传入的CaptchaAppId一致，并且保障CaptchaAppId是从验证码控制台【验证管理】->【基础配置】中获取
-21 diff 票据校验异常，可能的原因是（1）若Ticket包含trerror前缀，一般是由于用户网络较差，导致前端自动容灾，而生成了容灾票据，业务侧可根据需要进行跳过或二次处理。（2）若Ticket不包含trerror前缀，则是由于验证码风控系统发现请求有安全风险，业务侧可根据需要进行拦截。
-100 appid-secretkey-ticket mismatch 参数校验错误，（1）请检查CaptchaAppId与AppSecretKey是否正确，CaptchaAppId、AppSecretKey需要在验证码控制台【验证管理】>【基础配置】中获取（2）请检查传入的Ticket是否由传入的CaptchaAppId生成
+        r"""<p>状态码</p><p>枚举值：</p><ul><li>1： OK 验证通过</li><li>7： captcha no match 传入的Randstr不合法，请检查Randstr是否与前端返回的Randstr一致</li><li>8： ticket expired 传入的Ticket已过期（Ticket有效期5分钟），请重新生成Ticket、Randstr进行校验</li><li>9： ticket reused 传入的Ticket被重复使用，请重新生成Ticket、Randstr进行校验</li><li>15： decrypt fail 传入的Ticket不合法，请检查Ticket是否与前端返回的Ticket一致</li><li>16： appid-ticket mismatch 传入的CaptchaAppId错误，请检查CaptchaAppId是否与前端传入的CaptchaAppId一致，并且保证CaptchaAppId是从验证码控制台【验证管理】-&gt;【基础配置】中获取</li><li>21： diff 票据校验异常，可能的原因是（1）若Ticket包含trerror前缀，一般是由于用户网络较差，导致前端自动容灾，而生成了容灾票据，业务侧可根据需要进行跳过或二次处理。（2）若Ticket不包含trerror前缀，则是由于验证码风控系统发现请求有安全风险，业务侧可根据需要进行拦截。</li><li>100： appid-secretkey-ticket mismatch 参数校验错误，（1）请检查CaptchaAppId与AppSecretKey是否正确，CaptchaAppId、AppSecretKey需要在验证码控制台【验证管理】&gt;【基础配置】中获取（2）请检查传入的Ticket是否由传入的CaptchaAppId生成</li></ul>
         :rtype: int
         """
         return self._CaptchaCode
@@ -2944,7 +2886,7 @@ EvilLevel=100 请求有恶意
 
     @property
     def CaptchaMsg(self):
-        r"""状态描述及验证错误信息
+        r"""<p>状态描述及验证错误信息</p>
         :rtype: str
         """
         return self._CaptchaMsg
@@ -2955,9 +2897,7 @@ EvilLevel=100 请求有恶意
 
     @property
     def EvilLevel(self):
-        r"""无感验证模式下，该参数返回验证结果：
-EvilLevel=0 请求无恶意
-EvilLevel=100 请求有恶意
+        r"""<p>无感验证模式下，该参数返回验证结果：<br>EvilLevel=0 请求无恶意<br>EvilLevel=100 请求有恶意</p>
         :rtype: int
         """
         return self._EvilLevel
@@ -2968,7 +2908,7 @@ EvilLevel=100 请求有恶意
 
     @property
     def GetCaptchaTime(self):
-        r"""前端获取验证码时间，时间戳格式
+        r"""<p>前端获取验证码时间，时间戳格式</p>
         :rtype: int
         """
         return self._GetCaptchaTime
@@ -2979,7 +2919,7 @@ EvilLevel=100 请求有恶意
 
     @property
     def EvilBitmap(self):
-        r"""拦截类型
+        r"""<p>拦截类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -2991,7 +2931,7 @@ EvilLevel=100 请求有恶意
 
     @property
     def SubmitCaptchaTime(self):
-        r"""提交验证码时间
+        r"""<p>提交验证码时间</p>
         :rtype: int
         """
         return self._SubmitCaptchaTime
@@ -3002,7 +2942,7 @@ EvilLevel=100 请求有恶意
 
     @property
     def RceResult(self):
-        r"""rce检测结果
+        r"""<p>rce检测结果</p>
         :rtype: :class:`tencentcloud.captcha.v20190722.models.RceResult`
         """
         return self._RceResult
@@ -3013,7 +2953,7 @@ EvilLevel=100 请求有恶意
 
     @property
     def DeviceRiskCategory(self):
-        r"""设备风险大类
+        r"""<p>设备风险大类</p>
         :rtype: str
         """
         return self._DeviceRiskCategory
@@ -3241,7 +3181,7 @@ class DescribeCaptchaResultResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CaptchaCode: <p>1 OK 验证通过<br>7 captcha no match 传入的Randstr不合法，请检查Randstr是否与前端返回的Randstr一致<br>8 ticket expired 传入的Ticket已过期（Ticket有效期5分钟），请重新生成Ticket、Randstr进行校验<br>9 ticket reused 传入的Ticket被重复使用，请重新生成Ticket、Randstr进行校验<br>15 decrypt fail 传入的Ticket不合法，请检查Ticket是否与前端返回的Ticket一致<br>16 appid-ticket mismatch 传入的CaptchaAppId错误，请检查CaptchaAppId是否与前端传入的CaptchaAppId一致，并且保障CaptchaAppId是从验证码控制台【验证管理】-&gt;【基础配置】中获取<br>21 diff 票据校验异常，可能的原因是（1）若Ticket包含trerror前缀，一般是由于用户网络较差，导致前端自动容灾，而生成了容灾票据，业务侧可根据需要进行跳过或二次处理。（2）若Ticket不包含trerror前缀，则是由于验证码风控系统发现请求有安全风险，业务侧可根据需要进行拦截。<br>100 appid-secretkey-ticket mismatch 参数校验错误，（1）请检查CaptchaAppId与AppSecretKey是否正确，CaptchaAppId、AppSecretKey需要在验证码控制台【验证管理】&gt;【基础配置】中获取（2）请检查传入的Ticket是否由传入的CaptchaAppId生成</p>
+        :param _CaptchaCode: <p>状态码</p><p>枚举值：</p><ul><li>1： OK 验证通过</li><li>7： captcha no match 传入的Randstr不合法，请检查Randstr是否与前端返回的Randstr一致</li><li>8： ticket expired 传入的Ticket已过期（Ticket有效期5分钟），请重新生成Ticket、Randstr进行校验</li><li>9： ticket reused 传入的Ticket被重复使用，请重新生成Ticket、Randstr进行校验</li><li>15： decrypt fail 传入的Ticket不合法，请检查Ticket是否与前端返回的Ticket一致</li><li>16： appid-ticket mismatch 传入的CaptchaAppId错误，请检查CaptchaAppId是否与前端传入的CaptchaAppId一致，并且保证CaptchaAppId是从验证码控制台【验证管理】-&gt;【基础配置】中获取</li><li>21： diff 票据校验异常，可能的原因是（1）若Ticket包含trerror前缀，一般是由于用户网络较差，导致前端自动容灾，而生成了容灾票据，业务侧可根据需要进行跳过或二次处理。（2）若Ticket不包含trerror前缀，则是由于验证码风控系统发现请求有安全风险，业务侧可根据需要进行拦截。</li><li>100： appid-secretkey-ticket mismatch 参数校验错误，（1）请检查CaptchaAppId与AppSecretKey是否正确，CaptchaAppId、AppSecretKey需要在验证码控制台【验证管理】&gt;【基础配置】中获取（2）请检查传入的Ticket是否由传入的CaptchaAppId生成</li></ul>
         :type CaptchaCode: int
         :param _CaptchaMsg: <p>状态描述及验证错误信息</p>
         :type CaptchaMsg: str
@@ -3271,7 +3211,7 @@ class DescribeCaptchaResultResponse(AbstractModel):
 
     @property
     def CaptchaCode(self):
-        r"""<p>1 OK 验证通过<br>7 captcha no match 传入的Randstr不合法，请检查Randstr是否与前端返回的Randstr一致<br>8 ticket expired 传入的Ticket已过期（Ticket有效期5分钟），请重新生成Ticket、Randstr进行校验<br>9 ticket reused 传入的Ticket被重复使用，请重新生成Ticket、Randstr进行校验<br>15 decrypt fail 传入的Ticket不合法，请检查Ticket是否与前端返回的Ticket一致<br>16 appid-ticket mismatch 传入的CaptchaAppId错误，请检查CaptchaAppId是否与前端传入的CaptchaAppId一致，并且保障CaptchaAppId是从验证码控制台【验证管理】-&gt;【基础配置】中获取<br>21 diff 票据校验异常，可能的原因是（1）若Ticket包含trerror前缀，一般是由于用户网络较差，导致前端自动容灾，而生成了容灾票据，业务侧可根据需要进行跳过或二次处理。（2）若Ticket不包含trerror前缀，则是由于验证码风控系统发现请求有安全风险，业务侧可根据需要进行拦截。<br>100 appid-secretkey-ticket mismatch 参数校验错误，（1）请检查CaptchaAppId与AppSecretKey是否正确，CaptchaAppId、AppSecretKey需要在验证码控制台【验证管理】&gt;【基础配置】中获取（2）请检查传入的Ticket是否由传入的CaptchaAppId生成</p>
+        r"""<p>状态码</p><p>枚举值：</p><ul><li>1： OK 验证通过</li><li>7： captcha no match 传入的Randstr不合法，请检查Randstr是否与前端返回的Randstr一致</li><li>8： ticket expired 传入的Ticket已过期（Ticket有效期5分钟），请重新生成Ticket、Randstr进行校验</li><li>9： ticket reused 传入的Ticket被重复使用，请重新生成Ticket、Randstr进行校验</li><li>15： decrypt fail 传入的Ticket不合法，请检查Ticket是否与前端返回的Ticket一致</li><li>16： appid-ticket mismatch 传入的CaptchaAppId错误，请检查CaptchaAppId是否与前端传入的CaptchaAppId一致，并且保证CaptchaAppId是从验证码控制台【验证管理】-&gt;【基础配置】中获取</li><li>21： diff 票据校验异常，可能的原因是（1）若Ticket包含trerror前缀，一般是由于用户网络较差，导致前端自动容灾，而生成了容灾票据，业务侧可根据需要进行跳过或二次处理。（2）若Ticket不包含trerror前缀，则是由于验证码风控系统发现请求有安全风险，业务侧可根据需要进行拦截。</li><li>100： appid-secretkey-ticket mismatch 参数校验错误，（1）请检查CaptchaAppId与AppSecretKey是否正确，CaptchaAppId、AppSecretKey需要在验证码控制台【验证管理】&gt;【基础配置】中获取（2）请检查传入的Ticket是否由传入的CaptchaAppId生成</li></ul>
         :rtype: int
         """
         return self._CaptchaCode
@@ -3525,11 +3465,11 @@ class DescribeCaptchaUserAllAppIdResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Data: 用户注册的所有Appid和应用名称
+        :param _Data: <p>用户注册的所有Appid和应用名称</p>
         :type Data: list of CaptchaUserAllAppId
-        :param _CaptchaCode: 成功返回 0  其它失败
+        :param _CaptchaCode: <p>成功返回 0  其它失败</p>
         :type CaptchaCode: int
-        :param _CaptchaMsg: 返回操作信息
+        :param _CaptchaMsg: <p>返回操作信息</p>
         :type CaptchaMsg: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -3541,7 +3481,7 @@ class DescribeCaptchaUserAllAppIdResponse(AbstractModel):
 
     @property
     def Data(self):
-        r"""用户注册的所有Appid和应用名称
+        r"""<p>用户注册的所有Appid和应用名称</p>
         :rtype: list of CaptchaUserAllAppId
         """
         return self._Data
@@ -3552,7 +3492,7 @@ class DescribeCaptchaUserAllAppIdResponse(AbstractModel):
 
     @property
     def CaptchaCode(self):
-        r"""成功返回 0  其它失败
+        r"""<p>成功返回 0  其它失败</p>
         :rtype: int
         """
         return self._CaptchaCode
@@ -3563,7 +3503,7 @@ class DescribeCaptchaUserAllAppIdResponse(AbstractModel):
 
     @property
     def CaptchaMsg(self):
-        r"""返回操作信息
+        r"""<p>返回操作信息</p>
         :rtype: str
         """
         return self._CaptchaMsg
@@ -4286,47 +4226,17 @@ class OutputManageMarketingRiskValue(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _UserId: 账号 ID。对应输入参数： AccountType 是 1 时，对应 QQ 的 OpenID。
-AccountType 是 2 时，对应微信的 OpenID/UnionID。
-AccountType 是 4 时，对应手机号。
-AccountType 是 8 时，对应 imei、idfa、imeiMD5 或者 idfaMD5。
-AccountType 是 0 时，对应账号信息。
-AccountType 是 10004 时，对应手机号的 MD5。
-注意：此字段可能返回 null，表示取不到有效值。
+        :param _UserId: <p>账号 ID。对应输入参数： AccountType 是 1 时，对应 QQ 的 OpenID。<br>AccountType 是 2 时，对应微信的 OpenID/UnionID。<br>AccountType 是 4 时，对应手机号。<br>AccountType 是 8 时，对应 imei、idfa、imeiMD5 或者 idfaMD5。<br>AccountType 是 0 时，对应账号信息。<br>AccountType 是 10004 时，对应手机号的 MD5。<br>注意：此字段可能返回 null，表示取不到有效值。</p>
         :type UserId: str
-        :param _PostTime: 操作时间戳，单位秒（对应输入参数）。 
-
+        :param _PostTime: <p>操作时间戳，单位秒（对应输入参数）。</p>
         :type PostTime: int
-        :param _AssociateAccount: 对应输入参数，AccountType 是 QQ 或微信开放账号时，用于标识 QQ 或微信用户登录 后关联业务自身的账号 ID。
-注意：此字段可能返回 null，表示取不到有效值。
+        :param _AssociateAccount: <p>对应输入参数，AccountType 是 QQ 或微信开放账号时，用于标识 QQ 或微信用户登录 后关联业务自身的账号 ID。<br>注意：此字段可能返回 null，表示取不到有效值。</p>
         :type AssociateAccount: str
-        :param _UserIp: 业务详情
+        :param _UserIp: <p>业务详情</p>
         :type UserIp: str
-        :param _RiskLevel: 风险值 pass : 无恶意
-review：需要人工审核
-reject：拒绝，高风险恶意
+        :param _RiskLevel: <p>风险值 pass : 无恶意<br>review：需要人工审核<br>reject：拒绝，高风险恶意</p>
         :type RiskLevel: str
-        :param _RiskType: 风险类型，请查看下面详细说明 
-账号风险	
-        账号信用低	1	账号近期存在因恶意被处罚历史，网络低活跃，被举报等因素
-	疑似 低活跃账号	11	账号活跃度与正常用户有差异
-	垃圾账号	2	疑似批量注册小号，近期存在严重违规或大量举报
-	疑似小号	21	账号有疑似线上养号，小号等行为
-	疑似 违规账号	22	账号曾有违规行为、曾被举报过、曾因违规被处罚过等
-	无效账号	3	送检账号参数无法成功解析，请检查微信 openid 是否有
-	黑名单	4	该账号在业务侧有过拉黑记录
-	白名单 	5	业务自行有添加过白名单记录
-行为风险	
-        批量操作	101	存在 ip/设备/环境等因素的聚集性异常
-	疑似 IP 属性聚集 	1011	出现 IP 聚集
-	疑似 设备属性聚集 	1012	出现设备聚集
-	自动机 	103	疑似自动机批量请求
-	微信登录态无效 	104	检查 wxtoken 参数，是否已经失效
-环境风险	
-        环境异常 	201	操作 ip/设备/环境存在异常。当前 ip 为非常用 ip 或恶意 ip 段
-	疑似 非常用IP请求 	2011	当前请求 IP 非该账号常用 IP
-	疑似 IP 异常 	2012	使用 idc 机房 ip 或 使用代理 ip 或 使用恶意 ip 
-	非公网有效 ip 	205	传进来的 IP 地址为内网 ip 地址或者 ip 保留地
+        :param _RiskType: <p>风险类型，请查看下面详细说明<br>账号风险<br>        账号信用低    1    账号近期存在因恶意被处罚历史，网络低活跃，被举报等因素<br>    疑似 低活跃账号    11    账号活跃度与正常用户有差异<br>    垃圾账号    2    疑似批量注册小号，近期存在严重违规或大量举报<br>    疑似小号    21    账号有疑似线上养号，小号等行为<br>    疑似 违规账号    22    账号曾有违规行为、曾被举报过、曾因违规被处罚过等<br>    无效账号    3    送检账号参数无法成功解析，请检查微信 openid 是否有<br>    黑名单    4    该账号在业务侧有过拉黑记录<br>    白名单     5    业务自行有添加过白名单记录<br>行为风险<br>        批量操作    101    存在 ip/设备/环境等因素的聚集性异常<br>    疑似 IP 属性聚集     1011    出现 IP 聚集<br>    疑似 设备属性聚集     1012    出现设备聚集<br>    自动机     103    疑似自动机批量请求<br>    微信登录态无效     104    检查 wxtoken 参数，是否已经失效<br>环境风险<br>        环境异常     201    操作 ip/设备/环境存在异常。当前 ip 为非常用 ip 或恶意 ip 段<br>    疑似 非常用IP请求     2011    当前请求 IP 非该账号常用 IP<br>    疑似 IP 异常     2012    使用 idc 机房 ip 或 使用代理 ip 或 使用恶意 ip<br>    非公网有效 ip     205    传进来的 IP 地址为内网 ip 地址或者 ip 保留地</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type RiskType: list of int
         """
@@ -4339,13 +4249,7 @@ reject：拒绝，高风险恶意
 
     @property
     def UserId(self):
-        r"""账号 ID。对应输入参数： AccountType 是 1 时，对应 QQ 的 OpenID。
-AccountType 是 2 时，对应微信的 OpenID/UnionID。
-AccountType 是 4 时，对应手机号。
-AccountType 是 8 时，对应 imei、idfa、imeiMD5 或者 idfaMD5。
-AccountType 是 0 时，对应账号信息。
-AccountType 是 10004 时，对应手机号的 MD5。
-注意：此字段可能返回 null，表示取不到有效值。
+        r"""<p>账号 ID。对应输入参数： AccountType 是 1 时，对应 QQ 的 OpenID。<br>AccountType 是 2 时，对应微信的 OpenID/UnionID。<br>AccountType 是 4 时，对应手机号。<br>AccountType 是 8 时，对应 imei、idfa、imeiMD5 或者 idfaMD5。<br>AccountType 是 0 时，对应账号信息。<br>AccountType 是 10004 时，对应手机号的 MD5。<br>注意：此字段可能返回 null，表示取不到有效值。</p>
         :rtype: str
         """
         return self._UserId
@@ -4356,8 +4260,7 @@ AccountType 是 10004 时，对应手机号的 MD5。
 
     @property
     def PostTime(self):
-        r"""操作时间戳，单位秒（对应输入参数）。 
-
+        r"""<p>操作时间戳，单位秒（对应输入参数）。</p>
         :rtype: int
         """
         return self._PostTime
@@ -4368,8 +4271,7 @@ AccountType 是 10004 时，对应手机号的 MD5。
 
     @property
     def AssociateAccount(self):
-        r"""对应输入参数，AccountType 是 QQ 或微信开放账号时，用于标识 QQ 或微信用户登录 后关联业务自身的账号 ID。
-注意：此字段可能返回 null，表示取不到有效值。
+        r"""<p>对应输入参数，AccountType 是 QQ 或微信开放账号时，用于标识 QQ 或微信用户登录 后关联业务自身的账号 ID。<br>注意：此字段可能返回 null，表示取不到有效值。</p>
         :rtype: str
         """
         return self._AssociateAccount
@@ -4380,7 +4282,7 @@ AccountType 是 10004 时，对应手机号的 MD5。
 
     @property
     def UserIp(self):
-        r"""业务详情
+        r"""<p>业务详情</p>
         :rtype: str
         """
         return self._UserIp
@@ -4391,9 +4293,7 @@ AccountType 是 10004 时，对应手机号的 MD5。
 
     @property
     def RiskLevel(self):
-        r"""风险值 pass : 无恶意
-review：需要人工审核
-reject：拒绝，高风险恶意
+        r"""<p>风险值 pass : 无恶意<br>review：需要人工审核<br>reject：拒绝，高风险恶意</p>
         :rtype: str
         """
         return self._RiskLevel
@@ -4404,27 +4304,7 @@ reject：拒绝，高风险恶意
 
     @property
     def RiskType(self):
-        r"""风险类型，请查看下面详细说明 
-账号风险	
-        账号信用低	1	账号近期存在因恶意被处罚历史，网络低活跃，被举报等因素
-	疑似 低活跃账号	11	账号活跃度与正常用户有差异
-	垃圾账号	2	疑似批量注册小号，近期存在严重违规或大量举报
-	疑似小号	21	账号有疑似线上养号，小号等行为
-	疑似 违规账号	22	账号曾有违规行为、曾被举报过、曾因违规被处罚过等
-	无效账号	3	送检账号参数无法成功解析，请检查微信 openid 是否有
-	黑名单	4	该账号在业务侧有过拉黑记录
-	白名单 	5	业务自行有添加过白名单记录
-行为风险	
-        批量操作	101	存在 ip/设备/环境等因素的聚集性异常
-	疑似 IP 属性聚集 	1011	出现 IP 聚集
-	疑似 设备属性聚集 	1012	出现设备聚集
-	自动机 	103	疑似自动机批量请求
-	微信登录态无效 	104	检查 wxtoken 参数，是否已经失效
-环境风险	
-        环境异常 	201	操作 ip/设备/环境存在异常。当前 ip 为非常用 ip 或恶意 ip 段
-	疑似 非常用IP请求 	2011	当前请求 IP 非该账号常用 IP
-	疑似 IP 异常 	2012	使用 idc 机房 ip 或 使用代理 ip 或 使用恶意 ip 
-	非公网有效 ip 	205	传进来的 IP 地址为内网 ip 地址或者 ip 保留地
+        r"""<p>风险类型，请查看下面详细说明<br>账号风险<br>        账号信用低    1    账号近期存在因恶意被处罚历史，网络低活跃，被举报等因素<br>    疑似 低活跃账号    11    账号活跃度与正常用户有差异<br>    垃圾账号    2    疑似批量注册小号，近期存在严重违规或大量举报<br>    疑似小号    21    账号有疑似线上养号，小号等行为<br>    疑似 违规账号    22    账号曾有违规行为、曾被举报过、曾因违规被处罚过等<br>    无效账号    3    送检账号参数无法成功解析，请检查微信 openid 是否有<br>    黑名单    4    该账号在业务侧有过拉黑记录<br>    白名单     5    业务自行有添加过白名单记录<br>行为风险<br>        批量操作    101    存在 ip/设备/环境等因素的聚集性异常<br>    疑似 IP 属性聚集     1011    出现 IP 聚集<br>    疑似 设备属性聚集     1012    出现设备聚集<br>    自动机     103    疑似自动机批量请求<br>    微信登录态无效     104    检查 wxtoken 参数，是否已经失效<br>环境风险<br>        环境异常     201    操作 ip/设备/环境存在异常。当前 ip 为非常用 ip 或恶意 ip 段<br>    疑似 非常用IP请求     2011    当前请求 IP 非该账号常用 IP<br>    疑似 IP 异常     2012    使用 idc 机房 ip 或 使用代理 ip 或 使用恶意 ip<br>    非公网有效 ip     205    传进来的 IP 地址为内网 ip 地址或者 ip 保留地</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of int
         """
@@ -4459,21 +4339,21 @@ class RceResult(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _UserId: 用户ID
+        :param _UserId: <p>用户ID</p>
         :type UserId: str
-        :param _PostTime: 操作时间戳
+        :param _PostTime: <p>操作时间戳</p>
         :type PostTime: int
-        :param _AssociateAccount: 业务参数
+        :param _AssociateAccount: <p>业务参数</p>
         :type AssociateAccount: str
-        :param _UserIp: 用户Ip
+        :param _UserIp: <p>用户Ip</p>
         :type UserIp: str
-        :param _RiskLevel: 风险等级
+        :param _RiskLevel: <p>风险等级</p>
         :type RiskLevel: str
-        :param _RiskType: 风险类型
+        :param _RiskType: <p>风险类型</p>
         :type RiskType: list of int
-        :param _ConstId: 设备唯一ID
+        :param _ConstId: <p>设备唯一ID</p>
         :type ConstId: str
-        :param _RiskInformation: 风险扩展参数
+        :param _RiskInformation: <p>风险扩展参数</p>
         :type RiskInformation: str
         """
         self._UserId = None
@@ -4487,7 +4367,7 @@ class RceResult(AbstractModel):
 
     @property
     def UserId(self):
-        r"""用户ID
+        r"""<p>用户ID</p>
         :rtype: str
         """
         return self._UserId
@@ -4498,7 +4378,7 @@ class RceResult(AbstractModel):
 
     @property
     def PostTime(self):
-        r"""操作时间戳
+        r"""<p>操作时间戳</p>
         :rtype: int
         """
         return self._PostTime
@@ -4509,7 +4389,7 @@ class RceResult(AbstractModel):
 
     @property
     def AssociateAccount(self):
-        r"""业务参数
+        r"""<p>业务参数</p>
         :rtype: str
         """
         return self._AssociateAccount
@@ -4520,7 +4400,7 @@ class RceResult(AbstractModel):
 
     @property
     def UserIp(self):
-        r"""用户Ip
+        r"""<p>用户Ip</p>
         :rtype: str
         """
         return self._UserIp
@@ -4531,7 +4411,7 @@ class RceResult(AbstractModel):
 
     @property
     def RiskLevel(self):
-        r"""风险等级
+        r"""<p>风险等级</p>
         :rtype: str
         """
         return self._RiskLevel
@@ -4542,7 +4422,7 @@ class RceResult(AbstractModel):
 
     @property
     def RiskType(self):
-        r"""风险类型
+        r"""<p>风险类型</p>
         :rtype: list of int
         """
         return self._RiskType
@@ -4553,7 +4433,7 @@ class RceResult(AbstractModel):
 
     @property
     def ConstId(self):
-        r"""设备唯一ID
+        r"""<p>设备唯一ID</p>
         :rtype: str
         """
         return self._ConstId
@@ -4564,7 +4444,7 @@ class RceResult(AbstractModel):
 
     @property
     def RiskInformation(self):
-        r"""风险扩展参数
+        r"""<p>风险扩展参数</p>
         :rtype: str
         """
         return self._RiskInformation
@@ -4930,31 +4810,31 @@ class UpdateCaptchaAppIdInfoRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CaptchaAppId: 验证码应用ID
+        :param _CaptchaAppId: <p>验证码应用ID</p>
         :type CaptchaAppId: int
-        :param _AppName: 应用名
+        :param _AppName: <p>应用名</p>
         :type AppName: str
-        :param _DomainLimit: 域名限制
+        :param _DomainLimit: <p>域名限制</p>
         :type DomainLimit: str
-        :param _SceneType: 场景类型
+        :param _SceneType: <p>场景类型</p>
         :type SceneType: int
-        :param _CapType: 验证码类型
+        :param _CapType: <p>验证码类型</p>
         :type CapType: int
-        :param _EvilInterceptGrade: 风险级别
+        :param _EvilInterceptGrade: <p>风险级别</p>
         :type EvilInterceptGrade: int
-        :param _SmartVerify: 智能检测
+        :param _SmartVerify: <p>智能检测</p>
         :type SmartVerify: int
-        :param _SmartEngine: 开启智能引擎
+        :param _SmartEngine: <p>开启智能引擎</p>
         :type SmartEngine: int
-        :param _SchemeColor: web风格
+        :param _SchemeColor: <p>web风格</p>
         :type SchemeColor: str
-        :param _CaptchaLanguage: 语言
+        :param _CaptchaLanguage: <p>语言</p>
         :type CaptchaLanguage: int
-        :param _MailAlarm: 告警邮箱
+        :param _MailAlarm: <p>告警邮箱</p>
         :type MailAlarm: str
-        :param _TopFullScreen: 是否全屏
+        :param _TopFullScreen: <p>是否全屏</p>
         :type TopFullScreen: int
-        :param _TrafficThreshold: 流量限制
+        :param _TrafficThreshold: <p>流量限制</p>
         :type TrafficThreshold: int
         """
         self._CaptchaAppId = None
@@ -4973,7 +4853,7 @@ class UpdateCaptchaAppIdInfoRequest(AbstractModel):
 
     @property
     def CaptchaAppId(self):
-        r"""验证码应用ID
+        r"""<p>验证码应用ID</p>
         :rtype: int
         """
         return self._CaptchaAppId
@@ -4984,7 +4864,7 @@ class UpdateCaptchaAppIdInfoRequest(AbstractModel):
 
     @property
     def AppName(self):
-        r"""应用名
+        r"""<p>应用名</p>
         :rtype: str
         """
         return self._AppName
@@ -4995,7 +4875,7 @@ class UpdateCaptchaAppIdInfoRequest(AbstractModel):
 
     @property
     def DomainLimit(self):
-        r"""域名限制
+        r"""<p>域名限制</p>
         :rtype: str
         """
         return self._DomainLimit
@@ -5006,7 +4886,7 @@ class UpdateCaptchaAppIdInfoRequest(AbstractModel):
 
     @property
     def SceneType(self):
-        r"""场景类型
+        r"""<p>场景类型</p>
         :rtype: int
         """
         return self._SceneType
@@ -5017,7 +4897,7 @@ class UpdateCaptchaAppIdInfoRequest(AbstractModel):
 
     @property
     def CapType(self):
-        r"""验证码类型
+        r"""<p>验证码类型</p>
         :rtype: int
         """
         return self._CapType
@@ -5028,7 +4908,7 @@ class UpdateCaptchaAppIdInfoRequest(AbstractModel):
 
     @property
     def EvilInterceptGrade(self):
-        r"""风险级别
+        r"""<p>风险级别</p>
         :rtype: int
         """
         return self._EvilInterceptGrade
@@ -5039,7 +4919,7 @@ class UpdateCaptchaAppIdInfoRequest(AbstractModel):
 
     @property
     def SmartVerify(self):
-        r"""智能检测
+        r"""<p>智能检测</p>
         :rtype: int
         """
         return self._SmartVerify
@@ -5050,7 +4930,7 @@ class UpdateCaptchaAppIdInfoRequest(AbstractModel):
 
     @property
     def SmartEngine(self):
-        r"""开启智能引擎
+        r"""<p>开启智能引擎</p>
         :rtype: int
         """
         return self._SmartEngine
@@ -5061,7 +4941,7 @@ class UpdateCaptchaAppIdInfoRequest(AbstractModel):
 
     @property
     def SchemeColor(self):
-        r"""web风格
+        r"""<p>web风格</p>
         :rtype: str
         """
         return self._SchemeColor
@@ -5072,7 +4952,7 @@ class UpdateCaptchaAppIdInfoRequest(AbstractModel):
 
     @property
     def CaptchaLanguage(self):
-        r"""语言
+        r"""<p>语言</p>
         :rtype: int
         """
         return self._CaptchaLanguage
@@ -5083,7 +4963,7 @@ class UpdateCaptchaAppIdInfoRequest(AbstractModel):
 
     @property
     def MailAlarm(self):
-        r"""告警邮箱
+        r"""<p>告警邮箱</p>
         :rtype: str
         """
         return self._MailAlarm
@@ -5094,7 +4974,7 @@ class UpdateCaptchaAppIdInfoRequest(AbstractModel):
 
     @property
     def TopFullScreen(self):
-        r"""是否全屏
+        r"""<p>是否全屏</p>
         :rtype: int
         """
         return self._TopFullScreen
@@ -5105,7 +4985,7 @@ class UpdateCaptchaAppIdInfoRequest(AbstractModel):
 
     @property
     def TrafficThreshold(self):
-        r"""流量限制
+        r"""<p>流量限制</p>
         :rtype: int
         """
         return self._TrafficThreshold
@@ -5146,9 +5026,9 @@ class UpdateCaptchaAppIdInfoResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CaptchaCode: 返回码 0 成功，其它失败
+        :param _CaptchaCode: <p>返回码 0 成功，其它失败</p>
         :type CaptchaCode: int
-        :param _CaptchaMsg: 返回操作信息
+        :param _CaptchaMsg: <p>返回操作信息</p>
         :type CaptchaMsg: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -5159,7 +5039,7 @@ class UpdateCaptchaAppIdInfoResponse(AbstractModel):
 
     @property
     def CaptchaCode(self):
-        r"""返回码 0 成功，其它失败
+        r"""<p>返回码 0 成功，其它失败</p>
         :rtype: int
         """
         return self._CaptchaCode
@@ -5170,7 +5050,7 @@ class UpdateCaptchaAppIdInfoResponse(AbstractModel):
 
     @property
     def CaptchaMsg(self):
-        r"""返回操作信息
+        r"""<p>返回操作信息</p>
         :rtype: str
         """
         return self._CaptchaMsg

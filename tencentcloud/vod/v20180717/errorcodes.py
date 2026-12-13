@@ -743,6 +743,9 @@ UNAUTHORIZEDOPERATION = 'UnauthorizedOperation'
 # 域名解析验证失败
 UNAUTHORIZEDOPERATION_DOMAINRECORDNOTVERIFIED = 'UnauthorizedOperation.DomainRecordNotVerified'
 
+# 不在白名单中。
+UNAUTHORIZEDOPERATION_NOTINWHITELIST = 'UnauthorizedOperation.NotInWhiteList'
+
 # 未知参数错误。
 UNKNOWNPARAMETER = 'UnknownParameter'
 

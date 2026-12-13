@@ -136,14 +136,14 @@ class DescribeHSMBySubnetIdRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SubnetId: Subnet标识符
+        :param _SubnetId: <p>SubnetId，查询子网列表接口获取或在子网控制台查看。</p>
         :type SubnetId: str
         """
         self._SubnetId = None
 
     @property
     def SubnetId(self):
-        r"""Subnet标识符
+        r"""<p>SubnetId，查询子网列表接口获取或在子网控制台查看。</p>
         :rtype: str
         """
         return self._SubnetId
@@ -172,9 +172,9 @@ class DescribeHSMBySubnetIdResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: HSM数量
+        :param _TotalCount: <p>HSM数量</p>
         :type TotalCount: int
-        :param _SubnetId: 作为查询条件的SubnetId
+        :param _SubnetId: <p>SubnetId，可通过子网控制台查看。</p>
         :type SubnetId: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -185,7 +185,7 @@ class DescribeHSMBySubnetIdResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""HSM数量
+        r"""<p>HSM数量</p>
         :rtype: int
         """
         return self._TotalCount
@@ -196,7 +196,7 @@ class DescribeHSMBySubnetIdResponse(AbstractModel):
 
     @property
     def SubnetId(self):
-        r"""作为查询条件的SubnetId
+        r"""<p>SubnetId，可通过子网控制台查看。</p>
         :rtype: str
         """
         return self._SubnetId
@@ -324,13 +324,13 @@ class DescribeSubnetRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Limit: 返回数量。Limit需要在[1, 100]之间。
+        :param _Limit: <p>返回数量。Limit需要在[1, 100]之间。</p>
         :type Limit: int
-        :param _Offset: 偏移量。偏移量最小为0。
+        :param _Offset: <p>偏移量。偏移量最小为0。</p>
         :type Offset: int
-        :param _VpcId: 查询指定VpcId下的子网信息。
+        :param _VpcId: <p>VpcId，可通过查询私有网络列表接口 DescribeVpc 获取或在vpc控制台查看。</p>
         :type VpcId: str
-        :param _SearchWord: 过滤条件
+        :param _SearchWord: <p>过滤条件</p>
         :type SearchWord: str
         """
         self._Limit = None
@@ -340,7 +340,7 @@ class DescribeSubnetRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""返回数量。Limit需要在[1, 100]之间。
+        r"""<p>返回数量。Limit需要在[1, 100]之间。</p>
         :rtype: int
         """
         return self._Limit
@@ -351,7 +351,7 @@ class DescribeSubnetRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""偏移量。偏移量最小为0。
+        r"""<p>偏移量。偏移量最小为0。</p>
         :rtype: int
         """
         return self._Offset
@@ -362,7 +362,7 @@ class DescribeSubnetRequest(AbstractModel):
 
     @property
     def VpcId(self):
-        r"""查询指定VpcId下的子网信息。
+        r"""<p>VpcId，可通过查询私有网络列表接口 DescribeVpc 获取或在vpc控制台查看。</p>
         :rtype: str
         """
         return self._VpcId
@@ -373,7 +373,7 @@ class DescribeSubnetRequest(AbstractModel):
 
     @property
     def SearchWord(self):
-        r"""过滤条件
+        r"""<p>过滤条件</p>
         :rtype: str
         """
         return self._SearchWord
@@ -405,9 +405,9 @@ class DescribeSubnetResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: 返回的子网数量。
+        :param _TotalCount: <p>返回的子网数量。</p>
         :type TotalCount: int
-        :param _SubnetList: 返回的子网实例列表。
+        :param _SubnetList: <p>返回的子网实例列表。</p>
         :type SubnetList: list of Subnet
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -418,7 +418,7 @@ class DescribeSubnetResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""返回的子网数量。
+        r"""<p>返回的子网数量。</p>
         :rtype: int
         """
         return self._TotalCount
@@ -429,7 +429,7 @@ class DescribeSubnetResponse(AbstractModel):
 
     @property
     def SubnetList(self):
-        r"""返回的子网实例列表。
+        r"""<p>返回的子网实例列表。</p>
         :rtype: list of Subnet
         """
         return self._SubnetList
@@ -468,14 +468,14 @@ class DescribeSupportedHsmRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _HsmType: Hsm类型，可选值all、virtulization、GHSM、EHSM、SHSM
+        :param _HsmType: <p>Hsm类型，可选值all、virtualization、GHSM、EHSM、SHSM</p>
         :type HsmType: str
         """
         self._HsmType = None
 
     @property
     def HsmType(self):
-        r"""Hsm类型，可选值all、virtulization、GHSM、EHSM、SHSM
+        r"""<p>Hsm类型，可选值all、virtualization、GHSM、EHSM、SHSM</p>
         :rtype: str
         """
         return self._HsmType
@@ -504,7 +504,7 @@ class DescribeSupportedHsmResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DeviceTypes: 当前地域所支持的设备列表
+        :param _DeviceTypes: <p>当前地域所支持的设备列表</p>
         :type DeviceTypes: list of DeviceInfo
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -514,7 +514,7 @@ class DescribeSupportedHsmResponse(AbstractModel):
 
     @property
     def DeviceTypes(self):
-        r"""当前地域所支持的设备列表
+        r"""<p>当前地域所支持的设备列表</p>
         :rtype: list of DeviceInfo
         """
         return self._DeviceTypes
@@ -1892,19 +1892,19 @@ class InquiryPriceBuyVsmRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _GoodsNum: 需购买实例的数量
+        :param _GoodsNum: <p>需购买实例的数量</p>
         :type GoodsNum: int
-        :param _PayMode: 付费模式：0表示按需计费/后付费，1表示预付费
+        :param _PayMode: <p>付费模式：0表示按需计费/后付费，1表示预付费</p>
         :type PayMode: int
-        :param _TimeSpan: 商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格
+        :param _TimeSpan: <p>商品的时间大小，整型参数，举例：当TimeSpan为1，TimeUnit为m时，表示询价购买时长为1个月时的价格</p>
         :type TimeSpan: str
-        :param _TimeUnit: 商品的时间单位，m表示月，y表示年
+        :param _TimeUnit: <p>商品的时间单位，m表示月，y表示年</p>
         :type TimeUnit: str
-        :param _Type: 默认为CREATE，可选RENEW
+        :param _Type: <p>默认为CREATE，可选RENEW</p>
         :type Type: str
-        :param _HsmType: Hsm服务类型，可选值virtualization、physical、GHSM、EHSM、SHSM
+        :param _HsmType: <p>Hsm服务类型，可选值virtualization、physical、GHSM、EHSM、SHSM</p>
         :type HsmType: str
-        :param _Currency: 货币类型，默认为CNY
+        :param _Currency: <p>货币类型，默认为CNY</p>
         :type Currency: str
         """
         self._GoodsNum = None
@@ -1917,7 +1917,7 @@ class InquiryPriceBuyVsmRequest(AbstractModel):
 
     @property
     def GoodsNum(self):
-        r"""需购买实例的数量
+        r"""<p>需购买实例的数量</p>
         :rtype: int
         """
         return self._GoodsNum
@@ -1928,7 +1928,7 @@ class InquiryPriceBuyVsmRequest(AbstractModel):
 
     @property
     def PayMode(self):
-        r"""付费模式：0表示按需计费/后付费，1表示预付费
+        r"""<p>付费模式：0表示按需计费/后付费，1表示预付费</p>
         :rtype: int
         """
         return self._PayMode
@@ -1939,7 +1939,7 @@ class InquiryPriceBuyVsmRequest(AbstractModel):
 
     @property
     def TimeSpan(self):
-        r"""商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格
+        r"""<p>商品的时间大小，整型参数，举例：当TimeSpan为1，TimeUnit为m时，表示询价购买时长为1个月时的价格</p>
         :rtype: str
         """
         return self._TimeSpan
@@ -1950,7 +1950,7 @@ class InquiryPriceBuyVsmRequest(AbstractModel):
 
     @property
     def TimeUnit(self):
-        r"""商品的时间单位，m表示月，y表示年
+        r"""<p>商品的时间单位，m表示月，y表示年</p>
         :rtype: str
         """
         return self._TimeUnit
@@ -1961,7 +1961,7 @@ class InquiryPriceBuyVsmRequest(AbstractModel):
 
     @property
     def Type(self):
-        r"""默认为CREATE，可选RENEW
+        r"""<p>默认为CREATE，可选RENEW</p>
         :rtype: str
         """
         return self._Type
@@ -1972,7 +1972,7 @@ class InquiryPriceBuyVsmRequest(AbstractModel):
 
     @property
     def HsmType(self):
-        r"""Hsm服务类型，可选值virtualization、physical、GHSM、EHSM、SHSM
+        r"""<p>Hsm服务类型，可选值virtualization、physical、GHSM、EHSM、SHSM</p>
         :rtype: str
         """
         return self._HsmType
@@ -1983,7 +1983,7 @@ class InquiryPriceBuyVsmRequest(AbstractModel):
 
     @property
     def Currency(self):
-        r"""货币类型，默认为CNY
+        r"""<p>货币类型，默认为CNY</p>
         :rtype: str
         """
         return self._Currency
@@ -2018,15 +2018,15 @@ class InquiryPriceBuyVsmResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCost: 原始总金额，浮点型参数，精确到小数点后两位，如：2000.99
+        :param _TotalCost: <p>原始总金额，浮点型参数，精确到小数点后两位，如：2000.99</p><p>单位：元</p>
         :type TotalCost: float
-        :param _GoodsNum: 购买的实例数量
+        :param _GoodsNum: <p>购买的实例数量</p>
         :type GoodsNum: int
-        :param _TimeSpan: 商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格
+        :param _TimeSpan: <p>商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格</p>
         :type TimeSpan: str
-        :param _TimeUnit: 商品的时间单位，m表示月，y表示年
+        :param _TimeUnit: <p>商品的时间单位，m表示月，y表示年</p>
         :type TimeUnit: str
-        :param _OriginalCost: 应付总金额，浮点型参数，精确到小数点后两位，如：2000.99
+        :param _OriginalCost: <p>应付总金额，浮点型参数，精确到小数点后两位，如：2000.99</p><p>单位：元</p>
         :type OriginalCost: float
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -2040,7 +2040,7 @@ class InquiryPriceBuyVsmResponse(AbstractModel):
 
     @property
     def TotalCost(self):
-        r"""原始总金额，浮点型参数，精确到小数点后两位，如：2000.99
+        r"""<p>原始总金额，浮点型参数，精确到小数点后两位，如：2000.99</p><p>单位：元</p>
         :rtype: float
         """
         return self._TotalCost
@@ -2051,7 +2051,7 @@ class InquiryPriceBuyVsmResponse(AbstractModel):
 
     @property
     def GoodsNum(self):
-        r"""购买的实例数量
+        r"""<p>购买的实例数量</p>
         :rtype: int
         """
         return self._GoodsNum
@@ -2062,7 +2062,7 @@ class InquiryPriceBuyVsmResponse(AbstractModel):
 
     @property
     def TimeSpan(self):
-        r"""商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格
+        r"""<p>商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格</p>
         :rtype: str
         """
         return self._TimeSpan
@@ -2073,7 +2073,7 @@ class InquiryPriceBuyVsmResponse(AbstractModel):
 
     @property
     def TimeUnit(self):
-        r"""商品的时间单位，m表示月，y表示年
+        r"""<p>商品的时间单位，m表示月，y表示年</p>
         :rtype: str
         """
         return self._TimeUnit
@@ -2084,7 +2084,7 @@ class InquiryPriceBuyVsmResponse(AbstractModel):
 
     @property
     def OriginalCost(self):
-        r"""应付总金额，浮点型参数，精确到小数点后两位，如：2000.99
+        r"""<p>应付总金额，浮点型参数，精确到小数点后两位，如：2000.99</p><p>单位：元</p>
         :rtype: float
         """
         return self._OriginalCost
@@ -2121,15 +2121,15 @@ class ModifyAlarmEventRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Event: 告警事件，支持CPU、MEM、TCP
+        :param _Event: <p>告警事件，支持CPU、MEM、TCP，ClusterSync</p>
         :type Event: str
-        :param _Limit: 告警阈值
+        :param _Limit: <p>告警阈值</p>
         :type Limit: int
-        :param _Status: 告警状态，0表示停用，1表示启动
+        :param _Status: <p>告警状态，0表示停用，1表示启动</p>
         :type Status: int
-        :param _BeginTime: 告警开始时间，只有在这个时间后才会发送告警，当跟EndTime同时为空时表示全天告警
+        :param _BeginTime: <p>告警开始时间，只有在这个时间后才会发送告警，当跟EndTime同时为空时表示全天告警</p>
         :type BeginTime: str
-        :param _EndTime: 告警结束时间，只有在这个时间前才会发送告警，当跟BeginTime同时为空时表示全天告警
+        :param _EndTime: <p>告警结束时间，只有在这个时间前才会发送告警，当跟BeginTime同时为空时表示全天告警</p>
         :type EndTime: str
         """
         self._Event = None
@@ -2140,7 +2140,7 @@ class ModifyAlarmEventRequest(AbstractModel):
 
     @property
     def Event(self):
-        r"""告警事件，支持CPU、MEM、TCP
+        r"""<p>告警事件，支持CPU、MEM、TCP，ClusterSync</p>
         :rtype: str
         """
         return self._Event
@@ -2151,7 +2151,7 @@ class ModifyAlarmEventRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""告警阈值
+        r"""<p>告警阈值</p>
         :rtype: int
         """
         return self._Limit
@@ -2162,7 +2162,7 @@ class ModifyAlarmEventRequest(AbstractModel):
 
     @property
     def Status(self):
-        r"""告警状态，0表示停用，1表示启动
+        r"""<p>告警状态，0表示停用，1表示启动</p>
         :rtype: int
         """
         return self._Status
@@ -2173,7 +2173,7 @@ class ModifyAlarmEventRequest(AbstractModel):
 
     @property
     def BeginTime(self):
-        r"""告警开始时间，只有在这个时间后才会发送告警，当跟EndTime同时为空时表示全天告警
+        r"""<p>告警开始时间，只有在这个时间后才会发送告警，当跟EndTime同时为空时表示全天告警</p>
         :rtype: str
         """
         return self._BeginTime
@@ -2184,7 +2184,7 @@ class ModifyAlarmEventRequest(AbstractModel):
 
     @property
     def EndTime(self):
-        r"""告警结束时间，只有在这个时间前才会发送告警，当跟BeginTime同时为空时表示全天告警
+        r"""<p>告警结束时间，只有在这个时间前才会发送告警，当跟BeginTime同时为空时表示全天告警</p>
         :rtype: str
         """
         return self._EndTime
@@ -2245,22 +2245,19 @@ class ModifyVsmAttributesRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ResourceId: 资源Id
+        :param _ResourceId: <p>资源Id</p>
         :type ResourceId: str
-        :param _Type: UpdateResourceName-修改资源名称,
-UpdateSgIds-修改安全组名称,
-UpdateNetWork-修改网络,
-Default-默认不修改
+        :param _Type: <p>UpdateResourceName-修改资源名称,<br>UpdateSgIds-修改安全组名称,<br>UpdateNetWork-修改网络,<br>Default-默认不修改</p>
         :type Type: list of str
-        :param _ResourceName: 资源名称
+        :param _ResourceName: <p>资源名称</p>
         :type ResourceName: str
-        :param _SgIds: 安全组Id
+        :param _SgIds: <p>安全组Id，可通过查询安全组列表接口或安全组控制台获取。</p>
         :type SgIds: list of str
-        :param _VpcId: 虚拟专网Id
+        :param _VpcId: <p>VpcId，可通过查询私有网络列表接口获取或在VPC控制台查看。</p>
         :type VpcId: str
-        :param _SubnetId: 子网Id
+        :param _SubnetId: <p>子网Id，通过查询子网列表接口获取或在子网控制台查看。</p>
         :type SubnetId: str
-        :param _AlarmStatus: 告警开关，0表示关闭告警，1表示启用告警
+        :param _AlarmStatus: <p>告警开关，0表示关闭告警，1表示启用告警</p>
         :type AlarmStatus: int
         """
         self._ResourceId = None
@@ -2273,7 +2270,7 @@ Default-默认不修改
 
     @property
     def ResourceId(self):
-        r"""资源Id
+        r"""<p>资源Id</p>
         :rtype: str
         """
         return self._ResourceId
@@ -2284,10 +2281,7 @@ Default-默认不修改
 
     @property
     def Type(self):
-        r"""UpdateResourceName-修改资源名称,
-UpdateSgIds-修改安全组名称,
-UpdateNetWork-修改网络,
-Default-默认不修改
+        r"""<p>UpdateResourceName-修改资源名称,<br>UpdateSgIds-修改安全组名称,<br>UpdateNetWork-修改网络,<br>Default-默认不修改</p>
         :rtype: list of str
         """
         return self._Type
@@ -2298,7 +2292,7 @@ Default-默认不修改
 
     @property
     def ResourceName(self):
-        r"""资源名称
+        r"""<p>资源名称</p>
         :rtype: str
         """
         return self._ResourceName
@@ -2309,7 +2303,7 @@ Default-默认不修改
 
     @property
     def SgIds(self):
-        r"""安全组Id
+        r"""<p>安全组Id，可通过查询安全组列表接口或安全组控制台获取。</p>
         :rtype: list of str
         """
         return self._SgIds
@@ -2320,7 +2314,7 @@ Default-默认不修改
 
     @property
     def VpcId(self):
-        r"""虚拟专网Id
+        r"""<p>VpcId，可通过查询私有网络列表接口获取或在VPC控制台查看。</p>
         :rtype: str
         """
         return self._VpcId
@@ -2331,7 +2325,7 @@ Default-默认不修改
 
     @property
     def SubnetId(self):
-        r"""子网Id
+        r"""<p>子网Id，通过查询子网列表接口获取或在子网控制台查看。</p>
         :rtype: str
         """
         return self._SubnetId
@@ -2342,7 +2336,7 @@ Default-默认不修改
 
     @property
     def AlarmStatus(self):
-        r"""告警开关，0表示关闭告警，1表示启用告警
+        r"""<p>告警开关，0表示关闭告警，1表示启用告警</p>
         :rtype: int
         """
         return self._AlarmStatus
@@ -3174,9 +3168,9 @@ class TagFilter(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TagKey: 标签键
+        :param _TagKey: <p>标签键</p>
         :type TagKey: str
-        :param _TagValue: 标签值
+        :param _TagValue: <p>标签值</p>
         :type TagValue: list of str
         """
         self._TagKey = None
@@ -3184,7 +3178,7 @@ class TagFilter(AbstractModel):
 
     @property
     def TagKey(self):
-        r"""标签键
+        r"""<p>标签键</p>
         :rtype: str
         """
         return self._TagKey
@@ -3195,7 +3189,7 @@ class TagFilter(AbstractModel):
 
     @property
     def TagValue(self):
-        r"""标签值
+        r"""<p>标签值</p>
         :rtype: list of str
         """
         return self._TagValue

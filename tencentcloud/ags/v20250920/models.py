@@ -25,26 +25,29 @@ class APIKeyInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Name: API密钥名称
+        :param _Name: <p>API密钥名称</p>
         :type Name: str
-        :param _KeyId: API密钥ID
+        :param _KeyId: <p>API密钥ID</p>
         :type KeyId: str
-        :param _Status: 密钥状态。可以为API_KEY_STATUS_ACTIVE，或API_KEY_STATUS_INACTIVE
+        :param _Status: <p>密钥状态。可以为API_KEY_STATUS_ACTIVE，或API_KEY_STATUS_INACTIVE</p>
         :type Status: str
-        :param _MaskedKey: 隐藏部分字符的API密钥，方便用户辨认
+        :param _MaskedKey: <p>隐藏部分字符的API密钥，方便用户辨认</p>
         :type MaskedKey: str
-        :param _CreatedAt: API密钥创建时间
+        :param _CreatedAt: <p>API密钥创建时间</p>
         :type CreatedAt: str
+        :param _LastUsedAt: <p>API密钥最后使用时间</p><p>参数格式：遵循RFC3339规范的UTC时间格式，例如2025-09-12T09:05:00Z</p><p>密钥从未使用过时不返回该字段；使用时间异步聚合更新，存在分钟级延迟。</p>
+        :type LastUsedAt: str
         """
         self._Name = None
         self._KeyId = None
         self._Status = None
         self._MaskedKey = None
         self._CreatedAt = None
+        self._LastUsedAt = None
 
     @property
     def Name(self):
-        r"""API密钥名称
+        r"""<p>API密钥名称</p>
         :rtype: str
         """
         return self._Name
@@ -55,7 +58,7 @@ class APIKeyInfo(AbstractModel):
 
     @property
     def KeyId(self):
-        r"""API密钥ID
+        r"""<p>API密钥ID</p>
         :rtype: str
         """
         return self._KeyId
@@ -66,7 +69,7 @@ class APIKeyInfo(AbstractModel):
 
     @property
     def Status(self):
-        r"""密钥状态。可以为API_KEY_STATUS_ACTIVE，或API_KEY_STATUS_INACTIVE
+        r"""<p>密钥状态。可以为API_KEY_STATUS_ACTIVE，或API_KEY_STATUS_INACTIVE</p>
         :rtype: str
         """
         return self._Status
@@ -77,7 +80,7 @@ class APIKeyInfo(AbstractModel):
 
     @property
     def MaskedKey(self):
-        r"""隐藏部分字符的API密钥，方便用户辨认
+        r"""<p>隐藏部分字符的API密钥，方便用户辨认</p>
         :rtype: str
         """
         return self._MaskedKey
@@ -88,7 +91,7 @@ class APIKeyInfo(AbstractModel):
 
     @property
     def CreatedAt(self):
-        r"""API密钥创建时间
+        r"""<p>API密钥创建时间</p>
         :rtype: str
         """
         return self._CreatedAt
@@ -97,6 +100,17 @@ class APIKeyInfo(AbstractModel):
     def CreatedAt(self, CreatedAt):
         self._CreatedAt = CreatedAt
 
+    @property
+    def LastUsedAt(self):
+        r"""<p>API密钥最后使用时间</p><p>参数格式：遵循RFC3339规范的UTC时间格式，例如2025-09-12T09:05:00Z</p><p>密钥从未使用过时不返回该字段；使用时间异步聚合更新，存在分钟级延迟。</p>
+        :rtype: str
+        """
+        return self._LastUsedAt
+
+    @LastUsedAt.setter
+    def LastUsedAt(self, LastUsedAt):
+        self._LastUsedAt = LastUsedAt
+
 
     def _deserialize(self, params):
         self._Name = params.get("Name")
@@ -104,6 +118,7 @@ class APIKeyInfo(AbstractModel):
         self._Status = params.get("Status")
         self._MaskedKey = params.get("MaskedKey")
         self._CreatedAt = params.get("CreatedAt")
+        self._LastUsedAt = params.get("LastUsedAt")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -8458,11 +8473,17 @@ class DescribePreCacheImageListRequest(AbstractModel):
         :type NextToken: str
         :param _NeedTotalCount: <p>默认 false；仅控制是否返回精确总数</p>
         :type NeedTotalCount: bool
+        :param _Limit: <p>返回数量</p><p>取值范围：[1, 100]</p><p>默认值：20</p>
+        :type Limit: int
+        :param _Offset: <p>偏移量</p><p>默认值：0</p>
+        :type Offset: int
         """
         self._Filters = None
         self._MaxResults = None
         self._NextToken = None
         self._NeedTotalCount = None
+        self._Limit = None
+        self._Offset = None
 
     @property
     def Filters(self):
@@ -8508,6 +8529,28 @@ class DescribePreCacheImageListRequest(AbstractModel):
     def NeedTotalCount(self, NeedTotalCount):
         self._NeedTotalCount = NeedTotalCount
 
+    @property
+    def Limit(self):
+        r"""<p>返回数量</p><p>取值范围：[1, 100]</p><p>默认值：20</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def Offset(self):
+        r"""<p>偏移量</p><p>默认值：0</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
 
     def _deserialize(self, params):
         if params.get("Filters") is not None:
@@ -8519,6 +8562,8 @@ class DescribePreCacheImageListRequest(AbstractModel):
         self._MaxResults = params.get("MaxResults")
         self._NextToken = params.get("NextToken")
         self._NeedTotalCount = params.get("NeedTotalCount")
+        self._Limit = params.get("Limit")
+        self._Offset = params.get("Offset")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

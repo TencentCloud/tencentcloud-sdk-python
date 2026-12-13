@@ -7675,28 +7675,29 @@ class DescribeJobSavepointRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _JobId: 作业 SerialId
+        :param _JobId: <p>作业 SerialId</p>
         :type JobId: str
-        :param _Limit: 分页参数，单页总数
+        :param _Limit: <p>分页参数，单页总数</p>
         :type Limit: int
-        :param _Offset: 分页参数，偏移量
+        :param _Offset: <p>分页参数，偏移量</p>
         :type Offset: int
-        :param _WorkSpaceId: 工作空间 SerialId
+        :param _WorkSpaceId: <p>工作空间 SerialId</p>
         :type WorkSpaceId: str
-        :param _RecordTypes: 2 是checkpoint
-1 是触发savepoint
-3 停止触发的savepoint
+        :param _RecordTypes: <p>2 是checkpoint<br>1 是触发savepoint<br>3 停止触发的savepoint</p>
         :type RecordTypes: list of int
+        :param _JobInstanceSerialId: <p>实例id</p>
+        :type JobInstanceSerialId: str
         """
         self._JobId = None
         self._Limit = None
         self._Offset = None
         self._WorkSpaceId = None
         self._RecordTypes = None
+        self._JobInstanceSerialId = None
 
     @property
     def JobId(self):
-        r"""作业 SerialId
+        r"""<p>作业 SerialId</p>
         :rtype: str
         """
         return self._JobId
@@ -7707,7 +7708,7 @@ class DescribeJobSavepointRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""分页参数，单页总数
+        r"""<p>分页参数，单页总数</p>
         :rtype: int
         """
         return self._Limit
@@ -7718,7 +7719,7 @@ class DescribeJobSavepointRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""分页参数，偏移量
+        r"""<p>分页参数，偏移量</p>
         :rtype: int
         """
         return self._Offset
@@ -7729,7 +7730,7 @@ class DescribeJobSavepointRequest(AbstractModel):
 
     @property
     def WorkSpaceId(self):
-        r"""工作空间 SerialId
+        r"""<p>工作空间 SerialId</p>
         :rtype: str
         """
         return self._WorkSpaceId
@@ -7740,9 +7741,7 @@ class DescribeJobSavepointRequest(AbstractModel):
 
     @property
     def RecordTypes(self):
-        r"""2 是checkpoint
-1 是触发savepoint
-3 停止触发的savepoint
+        r"""<p>2 是checkpoint<br>1 是触发savepoint<br>3 停止触发的savepoint</p>
         :rtype: list of int
         """
         return self._RecordTypes
@@ -7751,6 +7750,17 @@ class DescribeJobSavepointRequest(AbstractModel):
     def RecordTypes(self, RecordTypes):
         self._RecordTypes = RecordTypes
 
+    @property
+    def JobInstanceSerialId(self):
+        r"""<p>实例id</p>
+        :rtype: str
+        """
+        return self._JobInstanceSerialId
+
+    @JobInstanceSerialId.setter
+    def JobInstanceSerialId(self, JobInstanceSerialId):
+        self._JobInstanceSerialId = JobInstanceSerialId
+
 
     def _deserialize(self, params):
         self._JobId = params.get("JobId")
@@ -7758,6 +7768,7 @@ class DescribeJobSavepointRequest(AbstractModel):
         self._Offset = params.get("Offset")
         self._WorkSpaceId = params.get("WorkSpaceId")
         self._RecordTypes = params.get("RecordTypes")
+        self._JobInstanceSerialId = params.get("JobInstanceSerialId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -7775,16 +7786,16 @@ class DescribeJobSavepointResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalNumber: 快照列表总数
+        :param _TotalNumber: <p>快照列表总数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type TotalNumber: int
-        :param _Savepoint: 快照列表
+        :param _Savepoint: <p>快照列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Savepoint: list of Savepoint
-        :param _RunningSavepoint: 进行中的快照列表
+        :param _RunningSavepoint: <p>进行中的快照列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type RunningSavepoint: list of Savepoint
-        :param _RunningTotalNumber: 进行中的快照列表总数
+        :param _RunningTotalNumber: <p>进行中的快照列表总数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type RunningTotalNumber: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -7798,7 +7809,7 @@ class DescribeJobSavepointResponse(AbstractModel):
 
     @property
     def TotalNumber(self):
-        r"""快照列表总数
+        r"""<p>快照列表总数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -7810,7 +7821,7 @@ class DescribeJobSavepointResponse(AbstractModel):
 
     @property
     def Savepoint(self):
-        r"""快照列表
+        r"""<p>快照列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of Savepoint
         """
@@ -7822,7 +7833,7 @@ class DescribeJobSavepointResponse(AbstractModel):
 
     @property
     def RunningSavepoint(self):
-        r"""进行中的快照列表
+        r"""<p>进行中的快照列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of Savepoint
         """
@@ -7834,7 +7845,7 @@ class DescribeJobSavepointResponse(AbstractModel):
 
     @property
     def RunningTotalNumber(self):
-        r"""进行中的快照列表总数
+        r"""<p>进行中的快照列表总数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """

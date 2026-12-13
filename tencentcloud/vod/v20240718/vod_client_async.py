@@ -147,7 +147,7 @@ class VodClient(AbstractClient):
             opts: Dict = None,
     ) -> models.ModifyIncrementalMigrationStrategyResponse:
         """
-        创建增量迁移策略。
+        修改增量迁移策略。
         """
         
         kwargs = {}

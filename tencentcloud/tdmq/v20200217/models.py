@@ -4827,6 +4827,40 @@ class CreateRabbitMQBindingResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class CreateRabbitMQPrometheusEndpointRequest(AbstractModel):
+    r"""CreateRabbitMQPrometheusEndpoint请求参数结构体
+
+    """
+
+
+class CreateRabbitMQPrometheusEndpointResponse(AbstractModel):
+    r"""CreateRabbitMQPrometheusEndpoint返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class CreateRabbitMQUserRequest(AbstractModel):
     r"""CreateRabbitMQUser请求参数结构体
 
@@ -5938,23 +5972,23 @@ class CreateRocketMQGroupV2Request(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _GroupId: 消费组名称
+        :param _GroupId: <p>消费组名称</p>
         :type GroupId: str
-        :param _Namespace: 消费组所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default
+        :param _Namespace: <p>消费组所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
         :type Namespace: str
-        :param _ReadEnable: 是否开启消费
+        :param _ReadEnable: <p>是否开启消费</p>
         :type ReadEnable: bool
-        :param _BroadcastEnable: 是否开启广播消费
+        :param _BroadcastEnable: <p>是否开启广播消费</p>
         :type BroadcastEnable: bool
-        :param _ClusterId: 集群ID
+        :param _ClusterId: <p>集群ID</p>
         :type ClusterId: str
-        :param _Remark: 备注
+        :param _Remark: <p>备注</p>
         :type Remark: str
-        :param _GroupType: Group类型（TCP/HTTP）
+        :param _GroupType: <p>Group类型（TCP/HTTP）</p>
         :type GroupType: str
-        :param _RetryMaxTimes: Group最大重试次数
+        :param _RetryMaxTimes: <p>Group最大重试次数</p>
         :type RetryMaxTimes: int
-        :param _TagList: 标签列表
+        :param _TagList: <p>标签列表</p>
         :type TagList: list of Tag
         """
         self._GroupId = None
@@ -5969,7 +6003,7 @@ class CreateRocketMQGroupV2Request(AbstractModel):
 
     @property
     def GroupId(self):
-        r"""消费组名称
+        r"""<p>消费组名称</p>
         :rtype: str
         """
         return self._GroupId
@@ -5980,7 +6014,7 @@ class CreateRocketMQGroupV2Request(AbstractModel):
 
     @property
     def Namespace(self):
-        r"""消费组所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default
+        r"""<p>消费组所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
         :rtype: str
         """
         return self._Namespace
@@ -5991,7 +6025,7 @@ class CreateRocketMQGroupV2Request(AbstractModel):
 
     @property
     def ReadEnable(self):
-        r"""是否开启消费
+        r"""<p>是否开启消费</p>
         :rtype: bool
         """
         return self._ReadEnable
@@ -6002,7 +6036,7 @@ class CreateRocketMQGroupV2Request(AbstractModel):
 
     @property
     def BroadcastEnable(self):
-        r"""是否开启广播消费
+        r"""<p>是否开启广播消费</p>
         :rtype: bool
         """
         return self._BroadcastEnable
@@ -6013,7 +6047,7 @@ class CreateRocketMQGroupV2Request(AbstractModel):
 
     @property
     def ClusterId(self):
-        r"""集群ID
+        r"""<p>集群ID</p>
         :rtype: str
         """
         return self._ClusterId
@@ -6024,7 +6058,7 @@ class CreateRocketMQGroupV2Request(AbstractModel):
 
     @property
     def Remark(self):
-        r"""备注
+        r"""<p>备注</p>
         :rtype: str
         """
         return self._Remark
@@ -6035,7 +6069,7 @@ class CreateRocketMQGroupV2Request(AbstractModel):
 
     @property
     def GroupType(self):
-        r"""Group类型（TCP/HTTP）
+        r"""<p>Group类型（TCP/HTTP）</p>
         :rtype: str
         """
         return self._GroupType
@@ -6046,7 +6080,7 @@ class CreateRocketMQGroupV2Request(AbstractModel):
 
     @property
     def RetryMaxTimes(self):
-        r"""Group最大重试次数
+        r"""<p>Group最大重试次数</p>
         :rtype: int
         """
         return self._RetryMaxTimes
@@ -6057,7 +6091,7 @@ class CreateRocketMQGroupV2Request(AbstractModel):
 
     @property
     def TagList(self):
-        r"""标签列表
+        r"""<p>标签列表</p>
         :rtype: list of Tag
         """
         return self._TagList
@@ -6841,19 +6875,19 @@ class CreateRocketMQTopicV2Request(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Topic: 主题名称
+        :param _Topic: <p>主题名称</p>
         :type Topic: str
-        :param _Type: 主题类型，可选值为Normal, GlobalOrder, PartitionedOrder, Transaction, DelayScheduled。Transaction仅在专享版支持。
+        :param _Type: <p>主题类型，可选值为Normal, GlobalOrder, PartitionedOrder, Transaction, DelayScheduled。Transaction仅在专享版支持。</p>
         :type Type: str
-        :param _ClusterId: 集群ID
+        :param _ClusterId: <p>集群ID</p>
         :type ClusterId: str
-        :param _Namespace: 主题所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default
+        :param _Namespace: <p>主题所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
         :type Namespace: str
-        :param _Remark: 备注
+        :param _Remark: <p>备注</p>
         :type Remark: str
-        :param _PartitionNum: 分区数，全局顺序无效
+        :param _PartitionNum: <p>分区数，全局顺序无效</p>
         :type PartitionNum: int
-        :param _TagList: 标签列表
+        :param _TagList: <p>标签列表</p>
         :type TagList: list of Tag
         """
         self._Topic = None
@@ -6866,7 +6900,7 @@ class CreateRocketMQTopicV2Request(AbstractModel):
 
     @property
     def Topic(self):
-        r"""主题名称
+        r"""<p>主题名称</p>
         :rtype: str
         """
         return self._Topic
@@ -6877,7 +6911,7 @@ class CreateRocketMQTopicV2Request(AbstractModel):
 
     @property
     def Type(self):
-        r"""主题类型，可选值为Normal, GlobalOrder, PartitionedOrder, Transaction, DelayScheduled。Transaction仅在专享版支持。
+        r"""<p>主题类型，可选值为Normal, GlobalOrder, PartitionedOrder, Transaction, DelayScheduled。Transaction仅在专享版支持。</p>
         :rtype: str
         """
         return self._Type
@@ -6888,7 +6922,7 @@ class CreateRocketMQTopicV2Request(AbstractModel):
 
     @property
     def ClusterId(self):
-        r"""集群ID
+        r"""<p>集群ID</p>
         :rtype: str
         """
         return self._ClusterId
@@ -6899,7 +6933,7 @@ class CreateRocketMQTopicV2Request(AbstractModel):
 
     @property
     def Namespace(self):
-        r"""主题所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default
+        r"""<p>主题所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
         :rtype: str
         """
         return self._Namespace
@@ -6910,7 +6944,7 @@ class CreateRocketMQTopicV2Request(AbstractModel):
 
     @property
     def Remark(self):
-        r"""备注
+        r"""<p>备注</p>
         :rtype: str
         """
         return self._Remark
@@ -6921,7 +6955,7 @@ class CreateRocketMQTopicV2Request(AbstractModel):
 
     @property
     def PartitionNum(self):
-        r"""分区数，全局顺序无效
+        r"""<p>分区数，全局顺序无效</p>
         :rtype: int
         """
         return self._PartitionNum
@@ -6932,7 +6966,7 @@ class CreateRocketMQTopicV2Request(AbstractModel):
 
     @property
     def TagList(self):
-        r"""标签列表
+        r"""<p>标签列表</p>
         :rtype: list of Tag
         """
         return self._TagList
@@ -7000,50 +7034,62 @@ class CreateRocketMQVipInstanceRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Name: 实例名称
+        :param _Name: <p>实例名称</p>
         :type Name: str
-        :param _Spec: 集群规格，支持规格有 1.通用型:rocket-vip-basic-0; 2.基础型:rocket-vip-basic-1; 3.标准型:rocket-vip-basic-2; 4.高阶Ⅰ型:rocket-vip-basic-3; 5.高阶Ⅱ型:rocket-vip-basic-4
+        :param _VpcInfo: <p>VPC信息</p>
+        :type VpcInfo: :class:`tencentcloud.tdmq.v20200217.models.RocketMQVpcInfo`
+        :param _Spec: <p>集群规格，支持规格有 1.通用型:rocket-vip-basic-0; 2.基础型:rocket-vip-basic-1; 3.标准型:rocket-vip-basic-2; 4.高阶Ⅰ型:rocket-vip-basic-3; 5.高阶Ⅱ型:rocket-vip-basic-4</p>
         :type Spec: str
-        :param _StorageSize: 单节点存储空间，GB为单位，最低200GB
+        :param _StorageSize: <p>单节点存储空间，GB为单位，最低100GB</p>
         :type StorageSize: int
-        :param _ZoneIds: 节点部署的区域ID列表，如广州一区，则是100001，具体可查询腾讯云官网
+        :param _ZoneIds: <p>节点部署的可用区域ID列表，如广州一区，则是100001，具体可查询腾讯云官网</p>
         :type ZoneIds: list of str
-        :param _VpcInfo: VPC信息
-        :type VpcInfo: :class:`tencentcloud.tdmq.v20200217.models.VpcInfo`
-        :param _TimeSpan: 购买时长，月为单位
-        :type TimeSpan: int
-        :param _NodeCount: 节点数量，创建专享集群时必填
-        :type NodeCount: int
-        :param _GeneralSkuCode: 通用集群规格标识，新购通用集群时必填，从 [DescribeRocketMQGeneralSKUs](https://cloud.tencent.com/document/api/1179/127066) 接口返回的 [GeneralSKU](https://cloud.tencent.com/document/api/1179/46089#GeneralSKU) 字段获取。
+        :param _GeneralSkuCode: <p>通用集群规格标识，新购通用集群时必填，从 <a href="https://cloud.tencent.com/document/api/1179/127066">DescribeRocketMQGeneralSKUs</a> 接口返回的 <a href="https://cloud.tencent.com/document/api/1179/46089#GeneralSKU">GeneralSKU</a> 字段获取。</p>
         :type GeneralSkuCode: str
-        :param _SupportsMigrateToCloud: 是否用于迁移上云，默认为false
-        :type SupportsMigrateToCloud: bool
-        :param _EnablePublic: 是否开启公网
+        :param _NodeCount: <p>节点数量，创建专享集群时必填</p>
+        :type NodeCount: int
+        :param _EnablePublic: <p>是否开启公网</p>
         :type EnablePublic: bool
-        :param _Bandwidth: 公网带宽，在开启公网情况下为必传字段
+        :param _Bandwidth: <p>公网带宽，在开启公网情况下为必传字段</p>
         :type Bandwidth: int
-        :param _IpRules: 公网白名单
+        :param _IpRules: <p>公网白名单</p>
         :type IpRules: list of PublicAccessRule
-        :param _Tags: 标签
+        :param _BillingFlow: <p>公网是否按流量计费</p>
+        :type BillingFlow: bool
+        :param _MaxTopicNum: <p>最大topic数量</p>
+        :type MaxTopicNum: int
+        :param _PayMode: <p>计费模式</p><p>枚举值：</p><ul><li>POSTPAID： 后付费</li><li>PREPAID： 预付费</li></ul>
+        :type PayMode: str
+        :param _TimeSpan: <p>购买时长，月为单位</p>
+        :type TimeSpan: int
+        :param _RenewFlag: <p>是否自动续费</p>
+        :type RenewFlag: int
+        :param _Tags: <p>标签</p>
         :type Tags: list of Tag
+        :param _SupportsMigrateToCloud: <p>是否用于迁移上云，默认为false</p>
+        :type SupportsMigrateToCloud: bool
         """
         self._Name = None
+        self._VpcInfo = None
         self._Spec = None
         self._StorageSize = None
         self._ZoneIds = None
-        self._VpcInfo = None
-        self._TimeSpan = None
-        self._NodeCount = None
         self._GeneralSkuCode = None
-        self._SupportsMigrateToCloud = None
+        self._NodeCount = None
         self._EnablePublic = None
         self._Bandwidth = None
         self._IpRules = None
+        self._BillingFlow = None
+        self._MaxTopicNum = None
+        self._PayMode = None
+        self._TimeSpan = None
+        self._RenewFlag = None
         self._Tags = None
+        self._SupportsMigrateToCloud = None
 
     @property
     def Name(self):
-        r"""实例名称
+        r"""<p>实例名称</p>
         :rtype: str
         """
         return self._Name
@@ -7053,8 +7099,19 @@ class CreateRocketMQVipInstanceRequest(AbstractModel):
         self._Name = Name
 
     @property
+    def VpcInfo(self):
+        r"""<p>VPC信息</p>
+        :rtype: :class:`tencentcloud.tdmq.v20200217.models.RocketMQVpcInfo`
+        """
+        return self._VpcInfo
+
+    @VpcInfo.setter
+    def VpcInfo(self, VpcInfo):
+        self._VpcInfo = VpcInfo
+
+    @property
     def Spec(self):
-        r"""集群规格，支持规格有 1.通用型:rocket-vip-basic-0; 2.基础型:rocket-vip-basic-1; 3.标准型:rocket-vip-basic-2; 4.高阶Ⅰ型:rocket-vip-basic-3; 5.高阶Ⅱ型:rocket-vip-basic-4
+        r"""<p>集群规格，支持规格有 1.通用型:rocket-vip-basic-0; 2.基础型:rocket-vip-basic-1; 3.标准型:rocket-vip-basic-2; 4.高阶Ⅰ型:rocket-vip-basic-3; 5.高阶Ⅱ型:rocket-vip-basic-4</p>
         :rtype: str
         """
         return self._Spec
@@ -7065,7 +7122,7 @@ class CreateRocketMQVipInstanceRequest(AbstractModel):
 
     @property
     def StorageSize(self):
-        r"""单节点存储空间，GB为单位，最低200GB
+        r"""<p>单节点存储空间，GB为单位，最低100GB</p>
         :rtype: int
         """
         return self._StorageSize
@@ -7076,7 +7133,7 @@ class CreateRocketMQVipInstanceRequest(AbstractModel):
 
     @property
     def ZoneIds(self):
-        r"""节点部署的区域ID列表，如广州一区，则是100001，具体可查询腾讯云官网
+        r"""<p>节点部署的可用区域ID列表，如广州一区，则是100001，具体可查询腾讯云官网</p>
         :rtype: list of str
         """
         return self._ZoneIds
@@ -7086,41 +7143,8 @@ class CreateRocketMQVipInstanceRequest(AbstractModel):
         self._ZoneIds = ZoneIds
 
     @property
-    def VpcInfo(self):
-        r"""VPC信息
-        :rtype: :class:`tencentcloud.tdmq.v20200217.models.VpcInfo`
-        """
-        return self._VpcInfo
-
-    @VpcInfo.setter
-    def VpcInfo(self, VpcInfo):
-        self._VpcInfo = VpcInfo
-
-    @property
-    def TimeSpan(self):
-        r"""购买时长，月为单位
-        :rtype: int
-        """
-        return self._TimeSpan
-
-    @TimeSpan.setter
-    def TimeSpan(self, TimeSpan):
-        self._TimeSpan = TimeSpan
-
-    @property
-    def NodeCount(self):
-        r"""节点数量，创建专享集群时必填
-        :rtype: int
-        """
-        return self._NodeCount
-
-    @NodeCount.setter
-    def NodeCount(self, NodeCount):
-        self._NodeCount = NodeCount
-
-    @property
     def GeneralSkuCode(self):
-        r"""通用集群规格标识，新购通用集群时必填，从 [DescribeRocketMQGeneralSKUs](https://cloud.tencent.com/document/api/1179/127066) 接口返回的 [GeneralSKU](https://cloud.tencent.com/document/api/1179/46089#GeneralSKU) 字段获取。
+        r"""<p>通用集群规格标识，新购通用集群时必填，从 <a href="https://cloud.tencent.com/document/api/1179/127066">DescribeRocketMQGeneralSKUs</a> 接口返回的 <a href="https://cloud.tencent.com/document/api/1179/46089#GeneralSKU">GeneralSKU</a> 字段获取。</p>
         :rtype: str
         """
         return self._GeneralSkuCode
@@ -7130,19 +7154,19 @@ class CreateRocketMQVipInstanceRequest(AbstractModel):
         self._GeneralSkuCode = GeneralSkuCode
 
     @property
-    def SupportsMigrateToCloud(self):
-        r"""是否用于迁移上云，默认为false
-        :rtype: bool
+    def NodeCount(self):
+        r"""<p>节点数量，创建专享集群时必填</p>
+        :rtype: int
         """
-        return self._SupportsMigrateToCloud
+        return self._NodeCount
 
-    @SupportsMigrateToCloud.setter
-    def SupportsMigrateToCloud(self, SupportsMigrateToCloud):
-        self._SupportsMigrateToCloud = SupportsMigrateToCloud
+    @NodeCount.setter
+    def NodeCount(self, NodeCount):
+        self._NodeCount = NodeCount
 
     @property
     def EnablePublic(self):
-        r"""是否开启公网
+        r"""<p>是否开启公网</p>
         :rtype: bool
         """
         return self._EnablePublic
@@ -7153,7 +7177,7 @@ class CreateRocketMQVipInstanceRequest(AbstractModel):
 
     @property
     def Bandwidth(self):
-        r"""公网带宽，在开启公网情况下为必传字段
+        r"""<p>公网带宽，在开启公网情况下为必传字段</p>
         :rtype: int
         """
         return self._Bandwidth
@@ -7164,7 +7188,7 @@ class CreateRocketMQVipInstanceRequest(AbstractModel):
 
     @property
     def IpRules(self):
-        r"""公网白名单
+        r"""<p>公网白名单</p>
         :rtype: list of PublicAccessRule
         """
         return self._IpRules
@@ -7174,8 +7198,63 @@ class CreateRocketMQVipInstanceRequest(AbstractModel):
         self._IpRules = IpRules
 
     @property
+    def BillingFlow(self):
+        r"""<p>公网是否按流量计费</p>
+        :rtype: bool
+        """
+        return self._BillingFlow
+
+    @BillingFlow.setter
+    def BillingFlow(self, BillingFlow):
+        self._BillingFlow = BillingFlow
+
+    @property
+    def MaxTopicNum(self):
+        r"""<p>最大topic数量</p>
+        :rtype: int
+        """
+        return self._MaxTopicNum
+
+    @MaxTopicNum.setter
+    def MaxTopicNum(self, MaxTopicNum):
+        self._MaxTopicNum = MaxTopicNum
+
+    @property
+    def PayMode(self):
+        r"""<p>计费模式</p><p>枚举值：</p><ul><li>POSTPAID： 后付费</li><li>PREPAID： 预付费</li></ul>
+        :rtype: str
+        """
+        return self._PayMode
+
+    @PayMode.setter
+    def PayMode(self, PayMode):
+        self._PayMode = PayMode
+
+    @property
+    def TimeSpan(self):
+        r"""<p>购买时长，月为单位</p>
+        :rtype: int
+        """
+        return self._TimeSpan
+
+    @TimeSpan.setter
+    def TimeSpan(self, TimeSpan):
+        self._TimeSpan = TimeSpan
+
+    @property
+    def RenewFlag(self):
+        r"""<p>是否自动续费</p>
+        :rtype: int
+        """
+        return self._RenewFlag
+
+    @RenewFlag.setter
+    def RenewFlag(self, RenewFlag):
+        self._RenewFlag = RenewFlag
+
+    @property
     def Tags(self):
-        r"""标签
+        r"""<p>标签</p>
         :rtype: list of Tag
         """
         return self._Tags
@@ -7184,19 +7263,32 @@ class CreateRocketMQVipInstanceRequest(AbstractModel):
     def Tags(self, Tags):
         self._Tags = Tags
 
+    @property
+    def SupportsMigrateToCloud(self):
+        warnings.warn("parameter `SupportsMigrateToCloud` is deprecated", DeprecationWarning) 
+
+        r"""<p>是否用于迁移上云，默认为false</p>
+        :rtype: bool
+        """
+        return self._SupportsMigrateToCloud
+
+    @SupportsMigrateToCloud.setter
+    def SupportsMigrateToCloud(self, SupportsMigrateToCloud):
+        warnings.warn("parameter `SupportsMigrateToCloud` is deprecated", DeprecationWarning) 
+
+        self._SupportsMigrateToCloud = SupportsMigrateToCloud
+
 
     def _deserialize(self, params):
         self._Name = params.get("Name")
+        if params.get("VpcInfo") is not None:
+            self._VpcInfo = RocketMQVpcInfo()
+            self._VpcInfo._deserialize(params.get("VpcInfo"))
         self._Spec = params.get("Spec")
         self._StorageSize = params.get("StorageSize")
         self._ZoneIds = params.get("ZoneIds")
-        if params.get("VpcInfo") is not None:
-            self._VpcInfo = VpcInfo()
-            self._VpcInfo._deserialize(params.get("VpcInfo"))
-        self._TimeSpan = params.get("TimeSpan")
-        self._NodeCount = params.get("NodeCount")
         self._GeneralSkuCode = params.get("GeneralSkuCode")
-        self._SupportsMigrateToCloud = params.get("SupportsMigrateToCloud")
+        self._NodeCount = params.get("NodeCount")
         self._EnablePublic = params.get("EnablePublic")
         self._Bandwidth = params.get("Bandwidth")
         if params.get("IpRules") is not None:
@@ -7205,12 +7297,18 @@ class CreateRocketMQVipInstanceRequest(AbstractModel):
                 obj = PublicAccessRule()
                 obj._deserialize(item)
                 self._IpRules.append(obj)
+        self._BillingFlow = params.get("BillingFlow")
+        self._MaxTopicNum = params.get("MaxTopicNum")
+        self._PayMode = params.get("PayMode")
+        self._TimeSpan = params.get("TimeSpan")
+        self._RenewFlag = params.get("RenewFlag")
         if params.get("Tags") is not None:
             self._Tags = []
             for item in params.get("Tags"):
                 obj = Tag()
                 obj._deserialize(item)
                 self._Tags.append(obj)
+        self._SupportsMigrateToCloud = params.get("SupportsMigrateToCloud")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -7228,7 +7326,7 @@ class CreateRocketMQVipInstanceResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ClusterId: 集群ID
+        :param _ClusterId: <p>集群ID</p>
         :type ClusterId: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -7238,7 +7336,7 @@ class CreateRocketMQVipInstanceResponse(AbstractModel):
 
     @property
     def ClusterId(self):
-        r"""集群ID
+        r"""<p>集群ID</p>
         :rtype: str
         """
         return self._ClusterId
@@ -8675,11 +8773,11 @@ class DeleteRabbitMQPermissionRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 实例 ID，形如 amqp-xxxxxxxx。有效的 InstanceId 可通过登录 [TDMQ RabbitMQ 控制台](https://console.cloud.tencent.com/trabbitmq/cluster?rid=1)查询。
+        :param _InstanceId: <p>实例 ID，形如 amqp-xxxxxxxx。有效的 InstanceId 可通过登录 <a href="https://console.cloud.tencent.com/trabbitmq/cluster?rid=1">TDMQ RabbitMQ 控制台</a>查询。</p>
         :type InstanceId: str
-        :param _User: 用户名，形如 admin。有效的 User 名称可通过登录 [TDMQ RabbitMQ 控制台](https://console.cloud.tencent.com/trabbitmq/cluster?rid=1)查询，点击集群列表中的集群，进入集群详情，并在用户与权限页签中找到用户列表，从而找到用户名称。
+        :param _User: <p>用户名，形如 admin。有效的 User 名称可通过登录 <a href="https://console.cloud.tencent.com/trabbitmq/cluster?rid=1">TDMQ RabbitMQ 控制台</a>查询，点击集群列表中的集群，进入集群详情，并在用户与权限页签中找到用户列表，从而找到用户名称。</p>
         :type User: str
-        :param _VirtualHost: VirtualHost 名称，形如 testvhost。有效的 VirtualHost 名称可通过登录 [TDMQ RabbitMQ 控制台](https://console.cloud.tencent.com/trabbitmq/cluster?rid=1)查询，在左侧导航栏点击 Vhost，并在 Vhost 列表中找到 Vhost 名称。
+        :param _VirtualHost: <p>VirtualHost 名称，形如 testvhost。有效的 VirtualHost 名称可通过登录 <a href="https://console.cloud.tencent.com/trabbitmq/cluster?rid=1">TDMQ RabbitMQ 控制台</a>查询，在左侧导航栏点击 Vhost，并在 Vhost 列表中找到 Vhost 名称。</p>
         :type VirtualHost: str
         """
         self._InstanceId = None
@@ -8688,7 +8786,7 @@ class DeleteRabbitMQPermissionRequest(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""实例 ID，形如 amqp-xxxxxxxx。有效的 InstanceId 可通过登录 [TDMQ RabbitMQ 控制台](https://console.cloud.tencent.com/trabbitmq/cluster?rid=1)查询。
+        r"""<p>实例 ID，形如 amqp-xxxxxxxx。有效的 InstanceId 可通过登录 <a href="https://console.cloud.tencent.com/trabbitmq/cluster?rid=1">TDMQ RabbitMQ 控制台</a>查询。</p>
         :rtype: str
         """
         return self._InstanceId
@@ -8699,7 +8797,7 @@ class DeleteRabbitMQPermissionRequest(AbstractModel):
 
     @property
     def User(self):
-        r"""用户名，形如 admin。有效的 User 名称可通过登录 [TDMQ RabbitMQ 控制台](https://console.cloud.tencent.com/trabbitmq/cluster?rid=1)查询，点击集群列表中的集群，进入集群详情，并在用户与权限页签中找到用户列表，从而找到用户名称。
+        r"""<p>用户名，形如 admin。有效的 User 名称可通过登录 <a href="https://console.cloud.tencent.com/trabbitmq/cluster?rid=1">TDMQ RabbitMQ 控制台</a>查询，点击集群列表中的集群，进入集群详情，并在用户与权限页签中找到用户列表，从而找到用户名称。</p>
         :rtype: str
         """
         return self._User
@@ -8710,7 +8808,7 @@ class DeleteRabbitMQPermissionRequest(AbstractModel):
 
     @property
     def VirtualHost(self):
-        r"""VirtualHost 名称，形如 testvhost。有效的 VirtualHost 名称可通过登录 [TDMQ RabbitMQ 控制台](https://console.cloud.tencent.com/trabbitmq/cluster?rid=1)查询，在左侧导航栏点击 Vhost，并在 Vhost 列表中找到 Vhost 名称。
+        r"""<p>VirtualHost 名称，形如 testvhost。有效的 VirtualHost 名称可通过登录 <a href="https://console.cloud.tencent.com/trabbitmq/cluster?rid=1">TDMQ RabbitMQ 控制台</a>查询，在左侧导航栏点击 Vhost，并在 Vhost 列表中找到 Vhost 名称。</p>
         :rtype: str
         """
         return self._VirtualHost
@@ -8736,6 +8834,40 @@ class DeleteRabbitMQPermissionRequest(AbstractModel):
 
 class DeleteRabbitMQPermissionResponse(AbstractModel):
     r"""DeleteRabbitMQPermission返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteRabbitMQPrometheusEndpointRequest(AbstractModel):
+    r"""DeleteRabbitMQPrometheusEndpoint请求参数结构体
+
+    """
+
+
+class DeleteRabbitMQPrometheusEndpointResponse(AbstractModel):
+    r"""DeleteRabbitMQPrometheusEndpoint返回参数结构体
 
     """
 
@@ -14519,6 +14651,40 @@ class DescribeRabbitMQPermissionResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeRabbitMQPrometheusEndpointRequest(AbstractModel):
+    r"""DescribeRabbitMQPrometheusEndpoint请求参数结构体
+
+    """
+
+
+class DescribeRabbitMQPrometheusEndpointResponse(AbstractModel):
+    r"""DescribeRabbitMQPrometheusEndpoint返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeRabbitMQQueueDetailRequest(AbstractModel):
     r"""DescribeRabbitMQQueueDetail请求参数结构体
 
@@ -15872,23 +16038,19 @@ class DescribeRabbitMQVirtualHostRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 集群实例Id
+        :param _InstanceId: <p>集群实例Id</p>
         :type InstanceId: str
-        :param _VirtualHost: vhost名,不传则查询全部
+        :param _VirtualHost: <p>vhost名,不传则查询全部</p>
         :type VirtualHost: str
-        :param _Offset: 分页Offset
+        :param _Offset: <p>分页Offset</p>
         :type Offset: int
-        :param _Limit: 分页Limit
+        :param _Limit: <p>分页Limit</p>
         :type Limit: int
-        :param _Filters: search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配
+        :param _Filters: <p>search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配</p>
         :type Filters: :class:`tencentcloud.tdmq.v20200217.models.Filter`
-        :param _SortElement: 排序依据的字段：
-MessageHeapCount - 消息堆积数；
-MessageRateInOut - 生产消费速率之和；
-MessageRateIn - 生产速率；
-MessageRateOut - 消费速率；
+        :param _SortElement: <p>排序依据的字段：<br>MessageHeapCount - 消息堆积数；<br>MessageRateInOut - 生产消费速率之和；<br>MessageRateIn - 生产速率；<br>MessageRateOut - 消费速率；</p>
         :type SortElement: str
-        :param _SortOrder: 排序顺序，ascend 或 descend
+        :param _SortOrder: <p>排序顺序，ascend 或 descend</p>
         :type SortOrder: str
         """
         self._InstanceId = None
@@ -15901,7 +16063,7 @@ MessageRateOut - 消费速率；
 
     @property
     def InstanceId(self):
-        r"""集群实例Id
+        r"""<p>集群实例Id</p>
         :rtype: str
         """
         return self._InstanceId
@@ -15912,7 +16074,7 @@ MessageRateOut - 消费速率；
 
     @property
     def VirtualHost(self):
-        r"""vhost名,不传则查询全部
+        r"""<p>vhost名,不传则查询全部</p>
         :rtype: str
         """
         return self._VirtualHost
@@ -15923,7 +16085,7 @@ MessageRateOut - 消费速率；
 
     @property
     def Offset(self):
-        r"""分页Offset
+        r"""<p>分页Offset</p>
         :rtype: int
         """
         return self._Offset
@@ -15934,7 +16096,7 @@ MessageRateOut - 消费速率；
 
     @property
     def Limit(self):
-        r"""分页Limit
+        r"""<p>分页Limit</p>
         :rtype: int
         """
         return self._Limit
@@ -15945,7 +16107,7 @@ MessageRateOut - 消费速率；
 
     @property
     def Filters(self):
-        r"""search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配
+        r"""<p>search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配</p>
         :rtype: :class:`tencentcloud.tdmq.v20200217.models.Filter`
         """
         return self._Filters
@@ -15956,11 +16118,7 @@ MessageRateOut - 消费速率；
 
     @property
     def SortElement(self):
-        r"""排序依据的字段：
-MessageHeapCount - 消息堆积数；
-MessageRateInOut - 生产消费速率之和；
-MessageRateIn - 生产速率；
-MessageRateOut - 消费速率；
+        r"""<p>排序依据的字段：<br>MessageHeapCount - 消息堆积数；<br>MessageRateInOut - 生产消费速率之和；<br>MessageRateIn - 生产速率；<br>MessageRateOut - 消费速率；</p>
         :rtype: str
         """
         return self._SortElement
@@ -15971,7 +16129,7 @@ MessageRateOut - 消费速率；
 
     @property
     def SortOrder(self):
-        r"""排序顺序，ascend 或 descend
+        r"""<p>排序顺序，ascend 或 descend</p>
         :rtype: str
         """
         return self._SortOrder
@@ -16008,9 +16166,9 @@ class DescribeRabbitMQVirtualHostResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: 返回vhost数量
+        :param _TotalCount: <p>返回vhost数量</p>
         :type TotalCount: int
-        :param _VirtualHostList: vhost详情列表
+        :param _VirtualHostList: <p>vhost详情列表</p>
         :type VirtualHostList: list of RabbitMQVirtualHostInfo
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -16021,7 +16179,7 @@ class DescribeRabbitMQVirtualHostResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""返回vhost数量
+        r"""<p>返回vhost数量</p>
         :rtype: int
         """
         return self._TotalCount
@@ -16032,7 +16190,7 @@ class DescribeRabbitMQVirtualHostResponse(AbstractModel):
 
     @property
     def VirtualHostList(self):
-        r"""vhost详情列表
+        r"""<p>vhost详情列表</p>
         :rtype: list of RabbitMQVirtualHostInfo
         """
         return self._VirtualHostList
@@ -17741,6 +17899,12 @@ class DescribeRocketMQMsgResponse(AbstractModel):
         :type ShowTopicName: str
         :param _MessageTracksCount: <p>消费组消费情况列表总数</p>
         :type MessageTracksCount: int
+        :param _DuplicateMessages: <p>同 UniqKey/MsgId 命中的其它消息列表（不含主消息本身）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DuplicateMessages: list of DuplicateMsgItem
+        :param _DuplicateMessagesCount: <p>同 UniqKey/MsgId 命中的其它消息总条数，为 0 时表示没有重复消息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DuplicateMessagesCount: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -17752,6 +17916,8 @@ class DescribeRocketMQMsgResponse(AbstractModel):
         self._MessageTracks = None
         self._ShowTopicName = None
         self._MessageTracksCount = None
+        self._DuplicateMessages = None
+        self._DuplicateMessagesCount = None
         self._RequestId = None
 
     @property
@@ -17845,6 +18011,30 @@ class DescribeRocketMQMsgResponse(AbstractModel):
         self._MessageTracksCount = MessageTracksCount
 
     @property
+    def DuplicateMessages(self):
+        r"""<p>同 UniqKey/MsgId 命中的其它消息列表（不含主消息本身）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of DuplicateMsgItem
+        """
+        return self._DuplicateMessages
+
+    @DuplicateMessages.setter
+    def DuplicateMessages(self, DuplicateMessages):
+        self._DuplicateMessages = DuplicateMessages
+
+    @property
+    def DuplicateMessagesCount(self):
+        r"""<p>同 UniqKey/MsgId 命中的其它消息总条数，为 0 时表示没有重复消息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._DuplicateMessagesCount
+
+    @DuplicateMessagesCount.setter
+    def DuplicateMessagesCount(self, DuplicateMessagesCount):
+        self._DuplicateMessagesCount = DuplicateMessagesCount
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -17870,6 +18060,13 @@ class DescribeRocketMQMsgResponse(AbstractModel):
                 self._MessageTracks.append(obj)
         self._ShowTopicName = params.get("ShowTopicName")
         self._MessageTracksCount = params.get("MessageTracksCount")
+        if params.get("DuplicateMessages") is not None:
+            self._DuplicateMessages = []
+            for item in params.get("DuplicateMessages"):
+                obj = DuplicateMsgItem()
+                obj._deserialize(item)
+                self._DuplicateMessages.append(obj)
+        self._DuplicateMessagesCount = params.get("DuplicateMessagesCount")
         self._RequestId = params.get("RequestId")
 
 
@@ -17880,20 +18077,24 @@ class DescribeRocketMQMsgTraceRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ClusterId: 集群id
+        :param _ClusterId: <p>集群id</p>
         :type ClusterId: str
-        :param _EnvironmentId: 命名空间，4.x 通用集群命名空间固定为: tdmq_default
+        :param _EnvironmentId: <p>命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
         :type EnvironmentId: str
-        :param _TopicName: 主题，rocketmq查询死信时值为groupId
+        :param _TopicName: <p>主题，rocketmq查询死信时值为groupId</p>
         :type TopicName: str
-        :param _MsgId: 消息id
+        :param _MsgId: <p>消息id</p>
         :type MsgId: str
-        :param _GroupName: 消费组、订阅
+        :param _GroupName: <p>消费组、订阅</p>
         :type GroupName: str
-        :param _QueryDLQMsg: 查询死信时该值为true
+        :param _QueryDLQMsg: <p>查询死信时该值为true</p>
         :type QueryDLQMsg: bool
-        :param _QueryDeadLetterMessage: 查询死信时该值为true
+        :param _QueryDeadLetterMessage: <p>查询死信时该值为true</p>
         :type QueryDeadLetterMessage: str
+        :param _QueryDelayMessage: <p>是否在查询延迟消息的轨迹</p><p>枚举值：</p><ul><li>true： 查询延迟消息轨迹</li><li>false： 查询非延迟消息轨迹</li></ul>
+        :type QueryDelayMessage: bool
+        :param _QueryRetryMessage: <p>是否为重试消息</p>
+        :type QueryRetryMessage: bool
         """
         self._ClusterId = None
         self._EnvironmentId = None
@@ -17902,10 +18103,12 @@ class DescribeRocketMQMsgTraceRequest(AbstractModel):
         self._GroupName = None
         self._QueryDLQMsg = None
         self._QueryDeadLetterMessage = None
+        self._QueryDelayMessage = None
+        self._QueryRetryMessage = None
 
     @property
     def ClusterId(self):
-        r"""集群id
+        r"""<p>集群id</p>
         :rtype: str
         """
         return self._ClusterId
@@ -17916,7 +18119,7 @@ class DescribeRocketMQMsgTraceRequest(AbstractModel):
 
     @property
     def EnvironmentId(self):
-        r"""命名空间，4.x 通用集群命名空间固定为: tdmq_default
+        r"""<p>命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
         :rtype: str
         """
         return self._EnvironmentId
@@ -17927,7 +18130,7 @@ class DescribeRocketMQMsgTraceRequest(AbstractModel):
 
     @property
     def TopicName(self):
-        r"""主题，rocketmq查询死信时值为groupId
+        r"""<p>主题，rocketmq查询死信时值为groupId</p>
         :rtype: str
         """
         return self._TopicName
@@ -17938,7 +18141,7 @@ class DescribeRocketMQMsgTraceRequest(AbstractModel):
 
     @property
     def MsgId(self):
-        r"""消息id
+        r"""<p>消息id</p>
         :rtype: str
         """
         return self._MsgId
@@ -17949,7 +18152,7 @@ class DescribeRocketMQMsgTraceRequest(AbstractModel):
 
     @property
     def GroupName(self):
-        r"""消费组、订阅
+        r"""<p>消费组、订阅</p>
         :rtype: str
         """
         return self._GroupName
@@ -17962,7 +18165,7 @@ class DescribeRocketMQMsgTraceRequest(AbstractModel):
     def QueryDLQMsg(self):
         warnings.warn("parameter `QueryDLQMsg` is deprecated", DeprecationWarning) 
 
-        r"""查询死信时该值为true
+        r"""<p>查询死信时该值为true</p>
         :rtype: bool
         """
         return self._QueryDLQMsg
@@ -17975,7 +18178,7 @@ class DescribeRocketMQMsgTraceRequest(AbstractModel):
 
     @property
     def QueryDeadLetterMessage(self):
-        r"""查询死信时该值为true
+        r"""<p>查询死信时该值为true</p>
         :rtype: str
         """
         return self._QueryDeadLetterMessage
@@ -17983,6 +18186,28 @@ class DescribeRocketMQMsgTraceRequest(AbstractModel):
     @QueryDeadLetterMessage.setter
     def QueryDeadLetterMessage(self, QueryDeadLetterMessage):
         self._QueryDeadLetterMessage = QueryDeadLetterMessage
+
+    @property
+    def QueryDelayMessage(self):
+        r"""<p>是否在查询延迟消息的轨迹</p><p>枚举值：</p><ul><li>true： 查询延迟消息轨迹</li><li>false： 查询非延迟消息轨迹</li></ul>
+        :rtype: bool
+        """
+        return self._QueryDelayMessage
+
+    @QueryDelayMessage.setter
+    def QueryDelayMessage(self, QueryDelayMessage):
+        self._QueryDelayMessage = QueryDelayMessage
+
+    @property
+    def QueryRetryMessage(self):
+        r"""<p>是否为重试消息</p>
+        :rtype: bool
+        """
+        return self._QueryRetryMessage
+
+    @QueryRetryMessage.setter
+    def QueryRetryMessage(self, QueryRetryMessage):
+        self._QueryRetryMessage = QueryRetryMessage
 
 
     def _deserialize(self, params):
@@ -17993,6 +18218,8 @@ class DescribeRocketMQMsgTraceRequest(AbstractModel):
         self._GroupName = params.get("GroupName")
         self._QueryDLQMsg = params.get("QueryDLQMsg")
         self._QueryDeadLetterMessage = params.get("QueryDeadLetterMessage")
+        self._QueryDelayMessage = params.get("QueryDelayMessage")
+        self._QueryRetryMessage = params.get("QueryRetryMessage")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -18010,9 +18237,9 @@ class DescribeRocketMQMsgTraceResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Result: 轨迹详情列表
+        :param _Result: <p>轨迹详情列表</p>
         :type Result: list of TraceResult
-        :param _ShowTopicName: 消息轨迹页展示的topic名称
+        :param _ShowTopicName: <p>消息轨迹页展示的topic名称</p>
         :type ShowTopicName: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -18023,7 +18250,7 @@ class DescribeRocketMQMsgTraceResponse(AbstractModel):
 
     @property
     def Result(self):
-        r"""轨迹详情列表
+        r"""<p>轨迹详情列表</p>
         :rtype: list of TraceResult
         """
         return self._Result
@@ -18034,7 +18261,7 @@ class DescribeRocketMQMsgTraceResponse(AbstractModel):
 
     @property
     def ShowTopicName(self):
-        r"""消息轨迹页展示的topic名称
+        r"""<p>消息轨迹页展示的topic名称</p>
         :rtype: str
         """
         return self._ShowTopicName
@@ -21832,6 +22059,112 @@ class DimensionOpt(AbstractModel):
         
 
 
+class DuplicateMsgItem(AbstractModel):
+    r"""同 UniqKey/MsgId 命中的其它消息项
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Body: 消息体
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Body: str
+        :param _Properties: 详情参数
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Properties: str
+        :param _ProduceTime: 生产时间
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProduceTime: str
+        :param _MsgId: 消息ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MsgId: str
+        :param _ProducerAddr: 生产者地址
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProducerAddr: str
+        """
+        self._Body = None
+        self._Properties = None
+        self._ProduceTime = None
+        self._MsgId = None
+        self._ProducerAddr = None
+
+    @property
+    def Body(self):
+        r"""消息体
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Body
+
+    @Body.setter
+    def Body(self, Body):
+        self._Body = Body
+
+    @property
+    def Properties(self):
+        r"""详情参数
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Properties
+
+    @Properties.setter
+    def Properties(self, Properties):
+        self._Properties = Properties
+
+    @property
+    def ProduceTime(self):
+        r"""生产时间
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ProduceTime
+
+    @ProduceTime.setter
+    def ProduceTime(self, ProduceTime):
+        self._ProduceTime = ProduceTime
+
+    @property
+    def MsgId(self):
+        r"""消息ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._MsgId
+
+    @MsgId.setter
+    def MsgId(self, MsgId):
+        self._MsgId = MsgId
+
+    @property
+    def ProducerAddr(self):
+        r"""生产者地址
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ProducerAddr
+
+    @ProducerAddr.setter
+    def ProducerAddr(self, ProducerAddr):
+        self._ProducerAddr = ProducerAddr
+
+
+    def _deserialize(self, params):
+        self._Body = params.get("Body")
+        self._Properties = params.get("Properties")
+        self._ProduceTime = params.get("ProduceTime")
+        self._MsgId = params.get("MsgId")
+        self._ProducerAddr = params.get("ProducerAddr")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class Environment(AbstractModel):
     r"""命名空间信息
 
@@ -22321,19 +22654,22 @@ class ExportRocketMQMessageDetailRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ClusterId: 集群id
+        :param _ClusterId: <p>集群id</p>
         :type ClusterId: str
-        :param _EnvironmentId: 应用命名空间
+        :param _EnvironmentId: <p>应用命名空间</p>
         :type EnvironmentId: str
-        :param _TopicName: Topic名称
-如果是死信消息 isDlqMsg=true
+        :param _TopicName: <p>Topic名称<br>如果是死信消息 isDlqMsg=true</p>
         :type TopicName: str
-        :param _MsgId: 消息id
+        :param _MsgId: <p>消息id</p>
         :type MsgId: str
-        :param _IncludeMsgBody: 是否包含消息体
+        :param _IncludeMsgBody: <p>是否包含消息体</p>
         :type IncludeMsgBody: bool
-        :param _DeadLetterMsg: 是否死信消息
+        :param _DeadLetterMsg: <p>是否死信消息</p>
         :type DeadLetterMsg: bool
+        :param _QueryRetryMessage: <p>是否为重试消息</p>
+        :type QueryRetryMessage: bool
+        :param _GroupId: <p>导出重试消息时，对应的消费组名称</p>
+        :type GroupId: str
         """
         self._ClusterId = None
         self._EnvironmentId = None
@@ -22341,10 +22677,12 @@ class ExportRocketMQMessageDetailRequest(AbstractModel):
         self._MsgId = None
         self._IncludeMsgBody = None
         self._DeadLetterMsg = None
+        self._QueryRetryMessage = None
+        self._GroupId = None
 
     @property
     def ClusterId(self):
-        r"""集群id
+        r"""<p>集群id</p>
         :rtype: str
         """
         return self._ClusterId
@@ -22355,7 +22693,7 @@ class ExportRocketMQMessageDetailRequest(AbstractModel):
 
     @property
     def EnvironmentId(self):
-        r"""应用命名空间
+        r"""<p>应用命名空间</p>
         :rtype: str
         """
         return self._EnvironmentId
@@ -22366,8 +22704,7 @@ class ExportRocketMQMessageDetailRequest(AbstractModel):
 
     @property
     def TopicName(self):
-        r"""Topic名称
-如果是死信消息 isDlqMsg=true
+        r"""<p>Topic名称<br>如果是死信消息 isDlqMsg=true</p>
         :rtype: str
         """
         return self._TopicName
@@ -22378,7 +22715,7 @@ class ExportRocketMQMessageDetailRequest(AbstractModel):
 
     @property
     def MsgId(self):
-        r"""消息id
+        r"""<p>消息id</p>
         :rtype: str
         """
         return self._MsgId
@@ -22389,7 +22726,7 @@ class ExportRocketMQMessageDetailRequest(AbstractModel):
 
     @property
     def IncludeMsgBody(self):
-        r"""是否包含消息体
+        r"""<p>是否包含消息体</p>
         :rtype: bool
         """
         return self._IncludeMsgBody
@@ -22400,7 +22737,7 @@ class ExportRocketMQMessageDetailRequest(AbstractModel):
 
     @property
     def DeadLetterMsg(self):
-        r"""是否死信消息
+        r"""<p>是否死信消息</p>
         :rtype: bool
         """
         return self._DeadLetterMsg
@@ -22408,6 +22745,28 @@ class ExportRocketMQMessageDetailRequest(AbstractModel):
     @DeadLetterMsg.setter
     def DeadLetterMsg(self, DeadLetterMsg):
         self._DeadLetterMsg = DeadLetterMsg
+
+    @property
+    def QueryRetryMessage(self):
+        r"""<p>是否为重试消息</p>
+        :rtype: bool
+        """
+        return self._QueryRetryMessage
+
+    @QueryRetryMessage.setter
+    def QueryRetryMessage(self, QueryRetryMessage):
+        self._QueryRetryMessage = QueryRetryMessage
+
+    @property
+    def GroupId(self):
+        r"""<p>导出重试消息时，对应的消费组名称</p>
+        :rtype: str
+        """
+        return self._GroupId
+
+    @GroupId.setter
+    def GroupId(self, GroupId):
+        self._GroupId = GroupId
 
 
     def _deserialize(self, params):
@@ -22417,6 +22776,8 @@ class ExportRocketMQMessageDetailRequest(AbstractModel):
         self._MsgId = params.get("MsgId")
         self._IncludeMsgBody = params.get("IncludeMsgBody")
         self._DeadLetterMsg = params.get("DeadLetterMsg")
+        self._QueryRetryMessage = params.get("QueryRetryMessage")
+        self._GroupId = params.get("GroupId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -22434,37 +22795,36 @@ class ExportRocketMQMessageDetailResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _MsgId: 消息id
+        :param _MsgId: <p>消息id</p>
         :type MsgId: str
-        :param _BornTimestamp: 消息生成时间戳
+        :param _BornTimestamp: <p>消息生成时间戳</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type BornTimestamp: int
-        :param _StoreTimestamp: 消息存储时间戳
+        :param _StoreTimestamp: <p>消息存储时间戳</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type StoreTimestamp: int
-        :param _BornHost: 消息生产客户端地址
+        :param _BornHost: <p>消息生产客户端地址</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type BornHost: str
-        :param _MsgTag: 消息Tag
+        :param _MsgTag: <p>消息Tag</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type MsgTag: str
-        :param _MsgKey: 消息Key
+        :param _MsgKey: <p>消息Key</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type MsgKey: str
-        :param _Properties: 消息属性
+        :param _Properties: <p>消息属性</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Properties: str
-        :param _ReConsumeTimes: 消息重试次数
+        :param _ReConsumeTimes: <p>消息重试次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ReConsumeTimes: int
-        :param _MsgBody: Base64编码格式字符串
+        :param _MsgBody: <p>Base64编码格式字符串</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type MsgBody: str
-        :param _MsgBodyCRC: 消息内容的CRC32 Code
+        :param _MsgBodyCRC: <p>消息内容的CRC32 Code</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type MsgBodyCRC: int
-        :param _MsgBodySize: 消息体大小（单位K）
-当大于2048时不返回消息
+        :param _MsgBodySize: <p>消息体大小（单位K）<br>当大于2048时不返回消息</p>
         :type MsgBodySize: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -22484,7 +22844,7 @@ class ExportRocketMQMessageDetailResponse(AbstractModel):
 
     @property
     def MsgId(self):
-        r"""消息id
+        r"""<p>消息id</p>
         :rtype: str
         """
         return self._MsgId
@@ -22495,7 +22855,7 @@ class ExportRocketMQMessageDetailResponse(AbstractModel):
 
     @property
     def BornTimestamp(self):
-        r"""消息生成时间戳
+        r"""<p>消息生成时间戳</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -22507,7 +22867,7 @@ class ExportRocketMQMessageDetailResponse(AbstractModel):
 
     @property
     def StoreTimestamp(self):
-        r"""消息存储时间戳
+        r"""<p>消息存储时间戳</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -22519,7 +22879,7 @@ class ExportRocketMQMessageDetailResponse(AbstractModel):
 
     @property
     def BornHost(self):
-        r"""消息生产客户端地址
+        r"""<p>消息生产客户端地址</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -22531,7 +22891,7 @@ class ExportRocketMQMessageDetailResponse(AbstractModel):
 
     @property
     def MsgTag(self):
-        r"""消息Tag
+        r"""<p>消息Tag</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -22543,7 +22903,7 @@ class ExportRocketMQMessageDetailResponse(AbstractModel):
 
     @property
     def MsgKey(self):
-        r"""消息Key
+        r"""<p>消息Key</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -22555,7 +22915,7 @@ class ExportRocketMQMessageDetailResponse(AbstractModel):
 
     @property
     def Properties(self):
-        r"""消息属性
+        r"""<p>消息属性</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -22567,7 +22927,7 @@ class ExportRocketMQMessageDetailResponse(AbstractModel):
 
     @property
     def ReConsumeTimes(self):
-        r"""消息重试次数
+        r"""<p>消息重试次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -22579,7 +22939,7 @@ class ExportRocketMQMessageDetailResponse(AbstractModel):
 
     @property
     def MsgBody(self):
-        r"""Base64编码格式字符串
+        r"""<p>Base64编码格式字符串</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -22591,7 +22951,7 @@ class ExportRocketMQMessageDetailResponse(AbstractModel):
 
     @property
     def MsgBodyCRC(self):
-        r"""消息内容的CRC32 Code
+        r"""<p>消息内容的CRC32 Code</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -22603,8 +22963,7 @@ class ExportRocketMQMessageDetailResponse(AbstractModel):
 
     @property
     def MsgBodySize(self):
-        r"""消息体大小（单位K）
-当大于2048时不返回消息
+        r"""<p>消息体大小（单位K）<br>当大于2048时不返回消息</p>
         :rtype: int
         """
         return self._MsgBodySize
@@ -28486,6 +28845,8 @@ class PulsarProClusterInfo(AbstractModel):
         :type EncryptionStatus: int
         :param _AutoExpansionEnabled: <p>是否开启磁盘自动扩容。枚举值：0-关闭，1-开启</p>
         :type AutoExpansionEnabled: int
+        :param _PayMode: <p>付费类型，0：按量 ，1：包年包月</p><p>枚举值：</p><ul><li>1： 包年包月</li></ul>
+        :type PayMode: int
         """
         self._ClusterId = None
         self._ClusterName = None
@@ -28505,6 +28866,7 @@ class PulsarProClusterInfo(AbstractModel):
         self._ElasticTpsEnabled = None
         self._EncryptionStatus = None
         self._AutoExpansionEnabled = None
+        self._PayMode = None
 
     @property
     def ClusterId(self):
@@ -28710,6 +29072,17 @@ class PulsarProClusterInfo(AbstractModel):
     def AutoExpansionEnabled(self, AutoExpansionEnabled):
         self._AutoExpansionEnabled = AutoExpansionEnabled
 
+    @property
+    def PayMode(self):
+        r"""<p>付费类型，0：按量 ，1：包年包月</p><p>枚举值：</p><ul><li>1： 包年包月</li></ul>
+        :rtype: int
+        """
+        return self._PayMode
+
+    @PayMode.setter
+    def PayMode(self, PayMode):
+        self._PayMode = PayMode
+
 
     def _deserialize(self, params):
         self._ClusterId = params.get("ClusterId")
@@ -28735,6 +29108,7 @@ class PulsarProClusterInfo(AbstractModel):
         self._ElasticTpsEnabled = params.get("ElasticTpsEnabled")
         self._EncryptionStatus = params.get("EncryptionStatus")
         self._AutoExpansionEnabled = params.get("AutoExpansionEnabled")
+        self._PayMode = params.get("PayMode")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -28780,6 +29154,12 @@ class PulsarProClusterSpecInfo(AbstractModel):
         :type MaximumElasticStorage: int
         :param _TotalTps: <p>当前集群可使用的全量TPS，包括弹性TPS</p>
         :type TotalTps: int
+        :param _TopicsPartitionsUsed: <p>集群当前已使用的总分区数</p>
+        :type TopicsPartitionsUsed: int
+        :param _TopicsUsed: <p>主题已使用数</p>
+        :type TopicsUsed: int
+        :param _MaxTopicsUpperBound: <p>主题可调整上限</p>
+        :type MaxTopicsUpperBound: int
         """
         self._SpecName = None
         self._MaxTps = None
@@ -28794,6 +29174,9 @@ class PulsarProClusterSpecInfo(AbstractModel):
         self._BrokerMaxConnectionsPerIp = None
         self._MaximumElasticStorage = None
         self._TotalTps = None
+        self._TopicsPartitionsUsed = None
+        self._TopicsUsed = None
+        self._MaxTopicsUpperBound = None
 
     @property
     def SpecName(self):
@@ -28940,6 +29323,39 @@ class PulsarProClusterSpecInfo(AbstractModel):
     def TotalTps(self, TotalTps):
         self._TotalTps = TotalTps
 
+    @property
+    def TopicsPartitionsUsed(self):
+        r"""<p>集群当前已使用的总分区数</p>
+        :rtype: int
+        """
+        return self._TopicsPartitionsUsed
+
+    @TopicsPartitionsUsed.setter
+    def TopicsPartitionsUsed(self, TopicsPartitionsUsed):
+        self._TopicsPartitionsUsed = TopicsPartitionsUsed
+
+    @property
+    def TopicsUsed(self):
+        r"""<p>主题已使用数</p>
+        :rtype: int
+        """
+        return self._TopicsUsed
+
+    @TopicsUsed.setter
+    def TopicsUsed(self, TopicsUsed):
+        self._TopicsUsed = TopicsUsed
+
+    @property
+    def MaxTopicsUpperBound(self):
+        r"""<p>主题可调整上限</p>
+        :rtype: int
+        """
+        return self._MaxTopicsUpperBound
+
+    @MaxTopicsUpperBound.setter
+    def MaxTopicsUpperBound(self, MaxTopicsUpperBound):
+        self._MaxTopicsUpperBound = MaxTopicsUpperBound
+
 
     def _deserialize(self, params):
         self._SpecName = params.get("SpecName")
@@ -28955,6 +29371,9 @@ class PulsarProClusterSpecInfo(AbstractModel):
         self._BrokerMaxConnectionsPerIp = params.get("BrokerMaxConnectionsPerIp")
         self._MaximumElasticStorage = params.get("MaximumElasticStorage")
         self._TotalTps = params.get("TotalTps")
+        self._TopicsPartitionsUsed = params.get("TopicsPartitionsUsed")
+        self._TopicsUsed = params.get("TopicsUsed")
+        self._MaxTopicsUpperBound = params.get("MaxTopicsUpperBound")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -33855,7 +34274,7 @@ class RocketMQClusterInfo(AbstractModel):
         :type SupportNamespaceEndpoint: bool
         :param _Vpcs: <p>VPC信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
-        :type Vpcs: list of VpcConfig
+        :type Vpcs: list of RocketMQVpcInfo
         :param _IsVip: <p>是否为专享实例</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type IsVip: bool
@@ -33921,6 +34340,8 @@ class RocketMQClusterInfo(AbstractModel):
         :param _AutoCreateConsumeGroupEnabled: <p>是否开启自动创建消费组</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type AutoCreateConsumeGroupEnabled: bool
+        :param _PayMode: <p>付费模式</p><p>枚举值：</p><ul><li>后付费： 0</li><li>预付费： 1</li></ul>
+        :type PayMode: int
         """
         self._ClusterId = None
         self._ClusterName = None
@@ -33954,6 +34375,7 @@ class RocketMQClusterInfo(AbstractModel):
         self._AdminSecretKey = None
         self._EnableDeletionProtection = None
         self._AutoCreateConsumeGroupEnabled = None
+        self._PayMode = None
 
     @property
     def ClusterId(self):
@@ -34049,7 +34471,7 @@ class RocketMQClusterInfo(AbstractModel):
     def Vpcs(self):
         r"""<p>VPC信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
-        :rtype: list of VpcConfig
+        :rtype: list of RocketMQVpcInfo
         """
         return self._Vpcs
 
@@ -34329,6 +34751,17 @@ class RocketMQClusterInfo(AbstractModel):
     def AutoCreateConsumeGroupEnabled(self, AutoCreateConsumeGroupEnabled):
         self._AutoCreateConsumeGroupEnabled = AutoCreateConsumeGroupEnabled
 
+    @property
+    def PayMode(self):
+        r"""<p>付费模式</p><p>枚举值：</p><ul><li>后付费： 0</li><li>预付费： 1</li></ul>
+        :rtype: int
+        """
+        return self._PayMode
+
+    @PayMode.setter
+    def PayMode(self, PayMode):
+        self._PayMode = PayMode
+
 
     def _deserialize(self, params):
         self._ClusterId = params.get("ClusterId")
@@ -34342,7 +34775,7 @@ class RocketMQClusterInfo(AbstractModel):
         if params.get("Vpcs") is not None:
             self._Vpcs = []
             for item in params.get("Vpcs"):
-                obj = VpcConfig()
+                obj = RocketMQVpcInfo()
                 obj._deserialize(item)
                 self._Vpcs.append(obj)
         self._IsVip = params.get("IsVip")
@@ -34368,6 +34801,7 @@ class RocketMQClusterInfo(AbstractModel):
         self._AdminSecretKey = params.get("AdminSecretKey")
         self._EnableDeletionProtection = params.get("EnableDeletionProtection")
         self._AutoCreateConsumeGroupEnabled = params.get("AutoCreateConsumeGroupEnabled")
+        self._PayMode = params.get("PayMode")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -35063,20 +35497,20 @@ class RocketMQGroupConfig(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Namespace: 命名空间
+        :param _Namespace: <p>命名空间</p>
         :type Namespace: str
-        :param _GroupName: 消费组名称
+        :param _GroupName: <p>消费组名称</p>
         :type GroupName: str
-        :param _ConsumeBroadcastEnable: 是否开启广播消费
+        :param _ConsumeBroadcastEnable: <p>是否开启广播消费</p>
         :type ConsumeBroadcastEnable: bool
-        :param _ConsumeEnable: 是否开启消费
+        :param _ConsumeEnable: <p>是否开启消费</p>
         :type ConsumeEnable: bool
-        :param _Remark: 备注信息
+        :param _Remark: <p>备注信息</p>
         :type Remark: str
-        :param _ConsumerGroupType: 协议类型，支持以下枚举值
-TCP;
-HTTP;
+        :param _ConsumerGroupType: <p>协议类型，支持以下枚举值<br>TCP;<br>HTTP;</p>
         :type ConsumerGroupType: str
+        :param _TagList: <p>绑定的标签列表</p>
+        :type TagList: list of Tag
         """
         self._Namespace = None
         self._GroupName = None
@@ -35084,10 +35518,11 @@ HTTP;
         self._ConsumeEnable = None
         self._Remark = None
         self._ConsumerGroupType = None
+        self._TagList = None
 
     @property
     def Namespace(self):
-        r"""命名空间
+        r"""<p>命名空间</p>
         :rtype: str
         """
         return self._Namespace
@@ -35098,7 +35533,7 @@ HTTP;
 
     @property
     def GroupName(self):
-        r"""消费组名称
+        r"""<p>消费组名称</p>
         :rtype: str
         """
         return self._GroupName
@@ -35109,7 +35544,7 @@ HTTP;
 
     @property
     def ConsumeBroadcastEnable(self):
-        r"""是否开启广播消费
+        r"""<p>是否开启广播消费</p>
         :rtype: bool
         """
         return self._ConsumeBroadcastEnable
@@ -35120,7 +35555,7 @@ HTTP;
 
     @property
     def ConsumeEnable(self):
-        r"""是否开启消费
+        r"""<p>是否开启消费</p>
         :rtype: bool
         """
         return self._ConsumeEnable
@@ -35131,7 +35566,7 @@ HTTP;
 
     @property
     def Remark(self):
-        r"""备注信息
+        r"""<p>备注信息</p>
         :rtype: str
         """
         return self._Remark
@@ -35142,9 +35577,7 @@ HTTP;
 
     @property
     def ConsumerGroupType(self):
-        r"""协议类型，支持以下枚举值
-TCP;
-HTTP;
+        r"""<p>协议类型，支持以下枚举值<br>TCP;<br>HTTP;</p>
         :rtype: str
         """
         return self._ConsumerGroupType
@@ -35152,6 +35585,17 @@ HTTP;
     @ConsumerGroupType.setter
     def ConsumerGroupType(self, ConsumerGroupType):
         self._ConsumerGroupType = ConsumerGroupType
+
+    @property
+    def TagList(self):
+        r"""<p>绑定的标签列表</p>
+        :rtype: list of Tag
+        """
+        return self._TagList
+
+    @TagList.setter
+    def TagList(self, TagList):
+        self._TagList = TagList
 
 
     def _deserialize(self, params):
@@ -35161,6 +35605,12 @@ HTTP;
         self._ConsumeEnable = params.get("ConsumeEnable")
         self._Remark = params.get("Remark")
         self._ConsumerGroupType = params.get("ConsumerGroupType")
+        if params.get("TagList") is not None:
+            self._TagList = []
+            for item in params.get("TagList"):
+                obj = Tag()
+                obj._deserialize(item)
+                self._TagList.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -35694,26 +36144,29 @@ class RocketMQMsgLog(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _MsgId: 消息id
+        :param _MsgId: <p>消息id</p>
         :type MsgId: str
-        :param _MsgTag: 消息tag
+        :param _MsgTag: <p>消息tag</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type MsgTag: str
-        :param _MsgKey: 消息key
+        :param _MsgKey: <p>消息key</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type MsgKey: str
-        :param _ProducerAddr: 客户端地址
+        :param _ProducerAddr: <p>客户端地址</p>
         :type ProducerAddr: str
-        :param _ProduceTime: 消息发送时间
+        :param _ProduceTime: <p>消息发送时间</p>
         :type ProduceTime: str
-        :param _PulsarMsgId: pulsar消息id
+        :param _PulsarMsgId: <p>pulsar消息id</p>
         :type PulsarMsgId: str
-        :param _DeadLetterResendTimes: 死信重发次数
+        :param _DeadLetterResendTimes: <p>死信重发次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type DeadLetterResendTimes: int
-        :param _ResendSuccessCount: 死信重发成功次数
+        :param _ResendSuccessCount: <p>死信重发成功次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ResendSuccessCount: int
+        :param _EnterDeadLetterTime: <p>消息进入死信队列的时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EnterDeadLetterTime: str
         """
         self._MsgId = None
         self._MsgTag = None
@@ -35723,10 +36176,11 @@ class RocketMQMsgLog(AbstractModel):
         self._PulsarMsgId = None
         self._DeadLetterResendTimes = None
         self._ResendSuccessCount = None
+        self._EnterDeadLetterTime = None
 
     @property
     def MsgId(self):
-        r"""消息id
+        r"""<p>消息id</p>
         :rtype: str
         """
         return self._MsgId
@@ -35737,7 +36191,7 @@ class RocketMQMsgLog(AbstractModel):
 
     @property
     def MsgTag(self):
-        r"""消息tag
+        r"""<p>消息tag</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -35749,7 +36203,7 @@ class RocketMQMsgLog(AbstractModel):
 
     @property
     def MsgKey(self):
-        r"""消息key
+        r"""<p>消息key</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -35761,7 +36215,7 @@ class RocketMQMsgLog(AbstractModel):
 
     @property
     def ProducerAddr(self):
-        r"""客户端地址
+        r"""<p>客户端地址</p>
         :rtype: str
         """
         return self._ProducerAddr
@@ -35772,7 +36226,7 @@ class RocketMQMsgLog(AbstractModel):
 
     @property
     def ProduceTime(self):
-        r"""消息发送时间
+        r"""<p>消息发送时间</p>
         :rtype: str
         """
         return self._ProduceTime
@@ -35783,7 +36237,7 @@ class RocketMQMsgLog(AbstractModel):
 
     @property
     def PulsarMsgId(self):
-        r"""pulsar消息id
+        r"""<p>pulsar消息id</p>
         :rtype: str
         """
         return self._PulsarMsgId
@@ -35794,7 +36248,7 @@ class RocketMQMsgLog(AbstractModel):
 
     @property
     def DeadLetterResendTimes(self):
-        r"""死信重发次数
+        r"""<p>死信重发次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -35806,7 +36260,7 @@ class RocketMQMsgLog(AbstractModel):
 
     @property
     def ResendSuccessCount(self):
-        r"""死信重发成功次数
+        r"""<p>死信重发成功次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -35815,6 +36269,18 @@ class RocketMQMsgLog(AbstractModel):
     @ResendSuccessCount.setter
     def ResendSuccessCount(self, ResendSuccessCount):
         self._ResendSuccessCount = ResendSuccessCount
+
+    @property
+    def EnterDeadLetterTime(self):
+        r"""<p>消息进入死信队列的时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._EnterDeadLetterTime
+
+    @EnterDeadLetterTime.setter
+    def EnterDeadLetterTime(self, EnterDeadLetterTime):
+        self._EnterDeadLetterTime = EnterDeadLetterTime
 
 
     def _deserialize(self, params):
@@ -35826,6 +36292,7 @@ class RocketMQMsgLog(AbstractModel):
         self._PulsarMsgId = params.get("PulsarMsgId")
         self._DeadLetterResendTimes = params.get("DeadLetterResendTimes")
         self._ResendSuccessCount = params.get("ResendSuccessCount")
+        self._EnterDeadLetterTime = params.get("EnterDeadLetterTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -36132,6 +36599,10 @@ class RocketMQRouterRuleInfo(AbstractModel):
         :type TenMQTTSource: :class:`tencentcloud.tdmq.v20200217.models.RouterTencentMQTTSource`
         :param _TenMQTTTarget: <p>腾讯云 MQTT 目标集群信息</p>
         :type TenMQTTTarget: :class:`tencentcloud.tdmq.v20200217.models.RouterTencentMQTTTarget`
+        :param _SourceNetworkConnectConfig: <p>源的网络连接配置</p>
+        :type SourceNetworkConnectConfig: :class:`tencentcloud.tdmq.v20200217.models.RouterNetworkConnectConfig`
+        :param _TargetNetworkConnectConfig: <p>目标的网络连接配置</p>
+        :type TargetNetworkConnectConfig: :class:`tencentcloud.tdmq.v20200217.models.RouterNetworkConnectConfig`
         """
         self._SourceType = None
         self._TargetType = None
@@ -36145,6 +36616,8 @@ class RocketMQRouterRuleInfo(AbstractModel):
         self._AliasName = None
         self._TenMQTTSource = None
         self._TenMQTTTarget = None
+        self._SourceNetworkConnectConfig = None
+        self._TargetNetworkConnectConfig = None
 
     @property
     def SourceType(self):
@@ -36278,6 +36751,28 @@ class RocketMQRouterRuleInfo(AbstractModel):
     def TenMQTTTarget(self, TenMQTTTarget):
         self._TenMQTTTarget = TenMQTTTarget
 
+    @property
+    def SourceNetworkConnectConfig(self):
+        r"""<p>源的网络连接配置</p>
+        :rtype: :class:`tencentcloud.tdmq.v20200217.models.RouterNetworkConnectConfig`
+        """
+        return self._SourceNetworkConnectConfig
+
+    @SourceNetworkConnectConfig.setter
+    def SourceNetworkConnectConfig(self, SourceNetworkConnectConfig):
+        self._SourceNetworkConnectConfig = SourceNetworkConnectConfig
+
+    @property
+    def TargetNetworkConnectConfig(self):
+        r"""<p>目标的网络连接配置</p>
+        :rtype: :class:`tencentcloud.tdmq.v20200217.models.RouterNetworkConnectConfig`
+        """
+        return self._TargetNetworkConnectConfig
+
+    @TargetNetworkConnectConfig.setter
+    def TargetNetworkConnectConfig(self, TargetNetworkConnectConfig):
+        self._TargetNetworkConnectConfig = TargetNetworkConnectConfig
+
 
     def _deserialize(self, params):
         self._SourceType = params.get("SourceType")
@@ -36308,6 +36803,12 @@ class RocketMQRouterRuleInfo(AbstractModel):
         if params.get("TenMQTTTarget") is not None:
             self._TenMQTTTarget = RouterTencentMQTTTarget()
             self._TenMQTTTarget._deserialize(params.get("TenMQTTTarget"))
+        if params.get("SourceNetworkConnectConfig") is not None:
+            self._SourceNetworkConnectConfig = RouterNetworkConnectConfig()
+            self._SourceNetworkConnectConfig._deserialize(params.get("SourceNetworkConnectConfig"))
+        if params.get("TargetNetworkConnectConfig") is not None:
+            self._TargetNetworkConnectConfig = RouterNetworkConnectConfig()
+            self._TargetNetworkConnectConfig._deserialize(params.get("TargetNetworkConnectConfig"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -36883,30 +37384,29 @@ class RocketMQTopicConfig(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Namespace: 命名空间
+        :param _Namespace: <p>命名空间</p>
         :type Namespace: str
-        :param _TopicName: 主题名称
+        :param _TopicName: <p>主题名称</p>
         :type TopicName: str
-        :param _Type: 主题类型：
-Normal，普通
-PartitionedOrder, 分区顺序
-Transaction，事务消息
-DelayScheduled，延迟/定时消息
+        :param _Type: <p>主题类型：<br>Normal，普通<br>PartitionedOrder, 分区顺序<br>Transaction，事务消息<br>DelayScheduled，延迟/定时消息</p>
         :type Type: str
-        :param _Partitions: 分区个数
+        :param _Partitions: <p>分区个数</p>
         :type Partitions: int
-        :param _Remark: 备注信息
+        :param _Remark: <p>备注信息</p>
         :type Remark: str
+        :param _TagList: <p>绑定的标签列表</p>
+        :type TagList: list of Tag
         """
         self._Namespace = None
         self._TopicName = None
         self._Type = None
         self._Partitions = None
         self._Remark = None
+        self._TagList = None
 
     @property
     def Namespace(self):
-        r"""命名空间
+        r"""<p>命名空间</p>
         :rtype: str
         """
         return self._Namespace
@@ -36917,7 +37417,7 @@ DelayScheduled，延迟/定时消息
 
     @property
     def TopicName(self):
-        r"""主题名称
+        r"""<p>主题名称</p>
         :rtype: str
         """
         return self._TopicName
@@ -36928,11 +37428,7 @@ DelayScheduled，延迟/定时消息
 
     @property
     def Type(self):
-        r"""主题类型：
-Normal，普通
-PartitionedOrder, 分区顺序
-Transaction，事务消息
-DelayScheduled，延迟/定时消息
+        r"""<p>主题类型：<br>Normal，普通<br>PartitionedOrder, 分区顺序<br>Transaction，事务消息<br>DelayScheduled，延迟/定时消息</p>
         :rtype: str
         """
         return self._Type
@@ -36943,7 +37439,7 @@ DelayScheduled，延迟/定时消息
 
     @property
     def Partitions(self):
-        r"""分区个数
+        r"""<p>分区个数</p>
         :rtype: int
         """
         return self._Partitions
@@ -36954,7 +37450,7 @@ DelayScheduled，延迟/定时消息
 
     @property
     def Remark(self):
-        r"""备注信息
+        r"""<p>备注信息</p>
         :rtype: str
         """
         return self._Remark
@@ -36963,6 +37459,17 @@ DelayScheduled，延迟/定时消息
     def Remark(self, Remark):
         self._Remark = Remark
 
+    @property
+    def TagList(self):
+        r"""<p>绑定的标签列表</p>
+        :rtype: list of Tag
+        """
+        return self._TagList
+
+    @TagList.setter
+    def TagList(self, TagList):
+        self._TagList = TagList
+
 
     def _deserialize(self, params):
         self._Namespace = params.get("Namespace")
@@ -36970,6 +37477,12 @@ DelayScheduled，延迟/定时消息
         self._Type = params.get("Type")
         self._Partitions = params.get("Partitions")
         self._Remark = params.get("Remark")
+        if params.get("TagList") is not None:
+            self._TagList = []
+            for item in params.get("TagList"):
+                obj = Tag()
+                obj._deserialize(item)
+                self._TagList.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -37327,6 +37840,72 @@ class RocketMQVipInstance(AbstractModel):
         self._Retention = params.get("Retention")
         self._AclEnabled = params.get("AclEnabled")
         self._DestroyTime = params.get("DestroyTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class RocketMQVpcInfo(AbstractModel):
+    r"""VPC 信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _VpcId: <p>vpc信息</p>
+        :type VpcId: str
+        :param _SubnetId: <p>子网信息</p>
+        :type SubnetId: str
+        :param _VpcName: <p>VPC 名称</p>
+        :type VpcName: str
+        """
+        self._VpcId = None
+        self._SubnetId = None
+        self._VpcName = None
+
+    @property
+    def VpcId(self):
+        r"""<p>vpc信息</p>
+        :rtype: str
+        """
+        return self._VpcId
+
+    @VpcId.setter
+    def VpcId(self, VpcId):
+        self._VpcId = VpcId
+
+    @property
+    def SubnetId(self):
+        r"""<p>子网信息</p>
+        :rtype: str
+        """
+        return self._SubnetId
+
+    @SubnetId.setter
+    def SubnetId(self, SubnetId):
+        self._SubnetId = SubnetId
+
+    @property
+    def VpcName(self):
+        r"""<p>VPC 名称</p>
+        :rtype: str
+        """
+        return self._VpcName
+
+    @VpcName.setter
+    def VpcName(self, VpcName):
+        self._VpcName = VpcName
+
+
+    def _deserialize(self, params):
+        self._VpcId = params.get("VpcId")
+        self._SubnetId = params.get("SubnetId")
+        self._VpcName = params.get("VpcName")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -37771,6 +38350,112 @@ class RouterMessageServiceTarget(AbstractModel):
         
 
 
+class RouterNetworkConnectConfig(AbstractModel):
+    r"""路由任务源/目标的网络连接配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _NetworkConnectType: <p>网络连接方式。<br>VPC：私有网络<br>PUBLIC：公网<br>VGW：专线</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type NetworkConnectType: str
+        :param _VpcId: <p>VPC ID，网络连接方式为 VPC 时必填</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type VpcId: str
+        :param _SubnetId: <p>子网 ID，网络连接方式为 VPC 时必填</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SubnetId: str
+        :param _VgwType: <p>专线类型，网络连接方式为专线时必填。<br>CCN：云联网<br>DCG：专线网关</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type VgwType: str
+        :param _ExtraNetworkId: <p>云联网 ID 或专线网关 ID，网络连接方式为专线时必填</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ExtraNetworkId: str
+        """
+        self._NetworkConnectType = None
+        self._VpcId = None
+        self._SubnetId = None
+        self._VgwType = None
+        self._ExtraNetworkId = None
+
+    @property
+    def NetworkConnectType(self):
+        r"""<p>网络连接方式。<br>VPC：私有网络<br>PUBLIC：公网<br>VGW：专线</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._NetworkConnectType
+
+    @NetworkConnectType.setter
+    def NetworkConnectType(self, NetworkConnectType):
+        self._NetworkConnectType = NetworkConnectType
+
+    @property
+    def VpcId(self):
+        r"""<p>VPC ID，网络连接方式为 VPC 时必填</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._VpcId
+
+    @VpcId.setter
+    def VpcId(self, VpcId):
+        self._VpcId = VpcId
+
+    @property
+    def SubnetId(self):
+        r"""<p>子网 ID，网络连接方式为 VPC 时必填</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SubnetId
+
+    @SubnetId.setter
+    def SubnetId(self, SubnetId):
+        self._SubnetId = SubnetId
+
+    @property
+    def VgwType(self):
+        r"""<p>专线类型，网络连接方式为专线时必填。<br>CCN：云联网<br>DCG：专线网关</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._VgwType
+
+    @VgwType.setter
+    def VgwType(self, VgwType):
+        self._VgwType = VgwType
+
+    @property
+    def ExtraNetworkId(self):
+        r"""<p>云联网 ID 或专线网关 ID，网络连接方式为专线时必填</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ExtraNetworkId
+
+    @ExtraNetworkId.setter
+    def ExtraNetworkId(self, ExtraNetworkId):
+        self._ExtraNetworkId = ExtraNetworkId
+
+
+    def _deserialize(self, params):
+        self._NetworkConnectType = params.get("NetworkConnectType")
+        self._VpcId = params.get("VpcId")
+        self._SubnetId = params.get("SubnetId")
+        self._VgwType = params.get("VgwType")
+        self._ExtraNetworkId = params.get("ExtraNetworkId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class RouterRocketMQSource(AbstractModel):
     r"""rocketmq router的rocketmq源信息
 
@@ -37808,6 +38493,12 @@ class RouterRocketMQSource(AbstractModel):
         :param _SourceConsumeConcurrentThreadCount: <p>消费者并发数，0 ～ 100</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type SourceConsumeConcurrentThreadCount: int
+        :param _AliYunServerlessPublicEndpoint: <p>是否使用阿里云 5.x Serverless 接入</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AliYunServerlessPublicEndpoint: bool
+        :param _PayloadSql: <p>消息体过滤与转换表达式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PayloadSql: str
         """
         self._AccessKey = None
         self._FilterExpression = None
@@ -37819,6 +38510,8 @@ class RouterRocketMQSource(AbstractModel):
         self._Topic = None
         self._Namespace = None
         self._SourceConsumeConcurrentThreadCount = None
+        self._AliYunServerlessPublicEndpoint = None
+        self._PayloadSql = None
 
     @property
     def AccessKey(self):
@@ -37940,6 +38633,30 @@ class RouterRocketMQSource(AbstractModel):
     def SourceConsumeConcurrentThreadCount(self, SourceConsumeConcurrentThreadCount):
         self._SourceConsumeConcurrentThreadCount = SourceConsumeConcurrentThreadCount
 
+    @property
+    def AliYunServerlessPublicEndpoint(self):
+        r"""<p>是否使用阿里云 5.x Serverless 接入</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._AliYunServerlessPublicEndpoint
+
+    @AliYunServerlessPublicEndpoint.setter
+    def AliYunServerlessPublicEndpoint(self, AliYunServerlessPublicEndpoint):
+        self._AliYunServerlessPublicEndpoint = AliYunServerlessPublicEndpoint
+
+    @property
+    def PayloadSql(self):
+        r"""<p>消息体过滤与转换表达式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._PayloadSql
+
+    @PayloadSql.setter
+    def PayloadSql(self, PayloadSql):
+        self._PayloadSql = PayloadSql
+
 
     def _deserialize(self, params):
         self._AccessKey = params.get("AccessKey")
@@ -37952,6 +38669,8 @@ class RouterRocketMQSource(AbstractModel):
         self._Topic = params.get("Topic")
         self._Namespace = params.get("Namespace")
         self._SourceConsumeConcurrentThreadCount = params.get("SourceConsumeConcurrentThreadCount")
+        self._AliYunServerlessPublicEndpoint = params.get("AliYunServerlessPublicEndpoint")
+        self._PayloadSql = params.get("PayloadSql")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -37987,6 +38706,9 @@ class RouterRocketMQTarget(AbstractModel):
         :param _TargetProduceConcurrentThreadCount: <p>生产者并发数，可以不用填，可以在规则创建后修改</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type TargetProduceConcurrentThreadCount: int
+        :param _AliYunServerlessPublicEndpoint: <p>是否使用阿里云 5.x Serverless 接入</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AliYunServerlessPublicEndpoint: bool
         """
         self._AccessKey = None
         self._NameServerAddressList = None
@@ -37994,6 +38716,7 @@ class RouterRocketMQTarget(AbstractModel):
         self._Topic = None
         self._Namespace = None
         self._TargetProduceConcurrentThreadCount = None
+        self._AliYunServerlessPublicEndpoint = None
 
     @property
     def AccessKey(self):
@@ -38067,6 +38790,18 @@ class RouterRocketMQTarget(AbstractModel):
     def TargetProduceConcurrentThreadCount(self, TargetProduceConcurrentThreadCount):
         self._TargetProduceConcurrentThreadCount = TargetProduceConcurrentThreadCount
 
+    @property
+    def AliYunServerlessPublicEndpoint(self):
+        r"""<p>是否使用阿里云 5.x Serverless 接入</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._AliYunServerlessPublicEndpoint
+
+    @AliYunServerlessPublicEndpoint.setter
+    def AliYunServerlessPublicEndpoint(self, AliYunServerlessPublicEndpoint):
+        self._AliYunServerlessPublicEndpoint = AliYunServerlessPublicEndpoint
+
 
     def _deserialize(self, params):
         self._AccessKey = params.get("AccessKey")
@@ -38075,6 +38810,7 @@ class RouterRocketMQTarget(AbstractModel):
         self._Topic = params.get("Topic")
         self._Namespace = params.get("Namespace")
         self._TargetProduceConcurrentThreadCount = params.get("TargetProduceConcurrentThreadCount")
+        self._AliYunServerlessPublicEndpoint = params.get("AliYunServerlessPublicEndpoint")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -38116,6 +38852,9 @@ class RouterTencentMQTTSource(AbstractModel):
         :param _Endpoint: <p>MQTT集群接入点信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Endpoint: str
+        :param _PayloadSql: <p>消息体过滤与转换表达式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PayloadSql: str
         """
         self._ClusterId = None
         self._Topic = None
@@ -38125,6 +38864,7 @@ class RouterTencentMQTTSource(AbstractModel):
         self._SourceConsumeConcurrentThreadCount = None
         self._FilterFromTimestampMs = None
         self._Endpoint = None
+        self._PayloadSql = None
 
     @property
     def ClusterId(self):
@@ -38222,6 +38962,18 @@ class RouterTencentMQTTSource(AbstractModel):
     def Endpoint(self, Endpoint):
         self._Endpoint = Endpoint
 
+    @property
+    def PayloadSql(self):
+        r"""<p>消息体过滤与转换表达式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._PayloadSql
+
+    @PayloadSql.setter
+    def PayloadSql(self, PayloadSql):
+        self._PayloadSql = PayloadSql
+
 
     def _deserialize(self, params):
         self._ClusterId = params.get("ClusterId")
@@ -38232,6 +38984,7 @@ class RouterTencentMQTTSource(AbstractModel):
         self._SourceConsumeConcurrentThreadCount = params.get("SourceConsumeConcurrentThreadCount")
         self._FilterFromTimestampMs = params.get("FilterFromTimestampMs")
         self._Endpoint = params.get("Endpoint")
+        self._PayloadSql = params.get("PayloadSql")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -38439,6 +39192,9 @@ class RouterTencentRocketMQSource(AbstractModel):
         :param _SecretKey: <p>选择腾讯云版RockeMQ类型后，RoleName对应的SecretKey值</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type SecretKey: str
+        :param _PayloadSql: <p>消息体过滤与转换表达式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PayloadSql: str
         """
         self._FilterExpression = None
         self._FilterFromTimestampMs = None
@@ -38451,6 +39207,7 @@ class RouterTencentRocketMQSource(AbstractModel):
         self._RoleName = None
         self._AccessKey = None
         self._SecretKey = None
+        self._PayloadSql = None
 
     @property
     def FilterExpression(self):
@@ -38584,6 +39341,18 @@ class RouterTencentRocketMQSource(AbstractModel):
     def SecretKey(self, SecretKey):
         self._SecretKey = SecretKey
 
+    @property
+    def PayloadSql(self):
+        r"""<p>消息体过滤与转换表达式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._PayloadSql
+
+    @PayloadSql.setter
+    def PayloadSql(self, PayloadSql):
+        self._PayloadSql = PayloadSql
+
 
     def _deserialize(self, params):
         self._FilterExpression = params.get("FilterExpression")
@@ -38597,6 +39366,7 @@ class RouterTencentRocketMQSource(AbstractModel):
         self._RoleName = params.get("RoleName")
         self._AccessKey = params.get("AccessKey")
         self._SecretKey = params.get("SecretKey")
+        self._PayloadSql = params.get("PayloadSql")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -41653,57 +42423,6 @@ class VpcBindRecord(AbstractModel):
         self._Ip = params.get("Ip")
         self._Port = params.get("Port")
         self._Remark = params.get("Remark")
-        memeber_set = set(params.keys())
-        for name, value in vars(self).items():
-            property_name = name[1:]
-            if property_name in memeber_set:
-                memeber_set.remove(property_name)
-        if len(memeber_set) > 0:
-            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
-        
-
-
-class VpcConfig(AbstractModel):
-    r"""VPC配置信息
-
-    """
-
-    def __init__(self):
-        r"""
-        :param _VpcId: vpc的id
-        :type VpcId: str
-        :param _SubnetId: 子网id
-        :type SubnetId: str
-        """
-        self._VpcId = None
-        self._SubnetId = None
-
-    @property
-    def VpcId(self):
-        r"""vpc的id
-        :rtype: str
-        """
-        return self._VpcId
-
-    @VpcId.setter
-    def VpcId(self, VpcId):
-        self._VpcId = VpcId
-
-    @property
-    def SubnetId(self):
-        r"""子网id
-        :rtype: str
-        """
-        return self._SubnetId
-
-    @SubnetId.setter
-    def SubnetId(self, SubnetId):
-        self._SubnetId = SubnetId
-
-
-    def _deserialize(self, params):
-        self._VpcId = params.get("VpcId")
-        self._SubnetId = params.get("SubnetId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

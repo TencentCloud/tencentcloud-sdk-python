@@ -2394,16 +2394,16 @@ class CreateCloneInstanceRequest(AbstractModel):
         :type StorageNodeNum: int
         :param _InstanceId: <p>源实例id</p>
         :type InstanceId: str
+        :param _StorageNodeCpu: <p>存储节点CPU核数</p>
+        :type StorageNodeCpu: int
+        :param _StorageNodeMem: <p>存储节点内存大小</p>
+        :type StorageNodeMem: int
         :param _InstanceName: <p>实例名称，要求长度1-60，允许包含中文、英文大小写、数字、-、_</p>
         :type InstanceName: str
         :param _ResourceTags: <p>标签键值对数组</p>
         :type ResourceTags: list of ResourceTag
         :param _BackupName: <p>备份回档名称</p>
         :type BackupName: str
-        :param _StorageNodeCpu: <p>存储节点CPU核数</p>
-        :type StorageNodeCpu: int
-        :param _StorageNodeMem: <p>存储节点内存大小</p>
-        :type StorageNodeMem: int
         :param _CreateVersion: <p>创建版本</p>
         :type CreateVersion: str
         :param _Vport: <p>创建端口号</p>
@@ -2430,11 +2430,11 @@ class CreateCloneInstanceRequest(AbstractModel):
         self._Disk = None
         self._StorageNodeNum = None
         self._InstanceId = None
+        self._StorageNodeCpu = None
+        self._StorageNodeMem = None
         self._InstanceName = None
         self._ResourceTags = None
         self._BackupName = None
-        self._StorageNodeCpu = None
-        self._StorageNodeMem = None
         self._CreateVersion = None
         self._Vport = None
         self._RecoverTime = None
@@ -2523,6 +2523,28 @@ class CreateCloneInstanceRequest(AbstractModel):
         self._InstanceId = InstanceId
 
     @property
+    def StorageNodeCpu(self):
+        r"""<p>存储节点CPU核数</p>
+        :rtype: int
+        """
+        return self._StorageNodeCpu
+
+    @StorageNodeCpu.setter
+    def StorageNodeCpu(self, StorageNodeCpu):
+        self._StorageNodeCpu = StorageNodeCpu
+
+    @property
+    def StorageNodeMem(self):
+        r"""<p>存储节点内存大小</p>
+        :rtype: int
+        """
+        return self._StorageNodeMem
+
+    @StorageNodeMem.setter
+    def StorageNodeMem(self, StorageNodeMem):
+        self._StorageNodeMem = StorageNodeMem
+
+    @property
     def InstanceName(self):
         r"""<p>实例名称，要求长度1-60，允许包含中文、英文大小写、数字、-、_</p>
         :rtype: str
@@ -2554,28 +2576,6 @@ class CreateCloneInstanceRequest(AbstractModel):
     @BackupName.setter
     def BackupName(self, BackupName):
         self._BackupName = BackupName
-
-    @property
-    def StorageNodeCpu(self):
-        r"""<p>存储节点CPU核数</p>
-        :rtype: int
-        """
-        return self._StorageNodeCpu
-
-    @StorageNodeCpu.setter
-    def StorageNodeCpu(self, StorageNodeCpu):
-        self._StorageNodeCpu = StorageNodeCpu
-
-    @property
-    def StorageNodeMem(self):
-        r"""<p>存储节点内存大小</p>
-        :rtype: int
-        """
-        return self._StorageNodeMem
-
-    @StorageNodeMem.setter
-    def StorageNodeMem(self, StorageNodeMem):
-        self._StorageNodeMem = StorageNodeMem
 
     @property
     def CreateVersion(self):
@@ -2685,6 +2685,8 @@ class CreateCloneInstanceRequest(AbstractModel):
         self._Disk = params.get("Disk")
         self._StorageNodeNum = params.get("StorageNodeNum")
         self._InstanceId = params.get("InstanceId")
+        self._StorageNodeCpu = params.get("StorageNodeCpu")
+        self._StorageNodeMem = params.get("StorageNodeMem")
         self._InstanceName = params.get("InstanceName")
         if params.get("ResourceTags") is not None:
             self._ResourceTags = []
@@ -2693,8 +2695,6 @@ class CreateCloneInstanceRequest(AbstractModel):
                 obj._deserialize(item)
                 self._ResourceTags.append(obj)
         self._BackupName = params.get("BackupName")
-        self._StorageNodeCpu = params.get("StorageNodeCpu")
-        self._StorageNodeMem = params.get("StorageNodeMem")
         self._CreateVersion = params.get("CreateVersion")
         self._Vport = params.get("Vport")
         self._RecoverTime = params.get("RecoverTime")

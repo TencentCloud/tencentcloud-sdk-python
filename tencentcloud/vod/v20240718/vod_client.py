@@ -173,7 +173,7 @@ class VodClient(AbstractClient):
 
 
     def ModifyIncrementalMigrationStrategy(self, request):
-        r"""创建增量迁移策略。
+        r"""修改增量迁移策略。
 
         :param request: Request instance for ModifyIncrementalMigrationStrategy.
         :type request: :class:`tencentcloud.vod.v20240718.models.ModifyIncrementalMigrationStrategyRequest`

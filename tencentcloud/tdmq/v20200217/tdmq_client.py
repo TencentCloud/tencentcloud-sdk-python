@@ -256,6 +256,29 @@ class TdmqClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateRabbitMQPrometheusEndpoint(self, request):
+        r"""创建 RabbitMQ Prometheus 接入点，用于为实例开启 VPC 内的 Prometheus 监控数据采集端点。仅支持 VPC 网络类型。
+
+        :param request: Request instance for CreateRabbitMQPrometheusEndpoint.
+        :type request: :class:`tencentcloud.tdmq.v20200217.models.CreateRabbitMQPrometheusEndpointRequest`
+        :rtype: :class:`tencentcloud.tdmq.v20200217.models.CreateRabbitMQPrometheusEndpointResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateRabbitMQPrometheusEndpoint", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateRabbitMQPrometheusEndpointResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateRabbitMQUser(self, request):
         r"""创建RabbitMQ的用户
 
@@ -854,6 +877,29 @@ class TdmqClient(AbstractClient):
             body = self.call("DeleteRabbitMQPermission", params, headers=headers)
             response = json.loads(body)
             model = models.DeleteRabbitMQPermissionResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteRabbitMQPrometheusEndpoint(self, request):
+        r"""删除 RabbitMQ Prometheus 接入点。
+
+        :param request: Request instance for DeleteRabbitMQPrometheusEndpoint.
+        :type request: :class:`tencentcloud.tdmq.v20200217.models.DeleteRabbitMQPrometheusEndpointRequest`
+        :rtype: :class:`tencentcloud.tdmq.v20200217.models.DeleteRabbitMQPrometheusEndpointResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteRabbitMQPrometheusEndpoint", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteRabbitMQPrometheusEndpointResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -1783,6 +1829,29 @@ class TdmqClient(AbstractClient):
             body = self.call("DescribeRabbitMQPermission", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeRabbitMQPermissionResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeRabbitMQPrometheusEndpoint(self, request):
+        r"""查询 RabbitMQ Prometheus 接入点状态与详情。
+
+        :param request: Request instance for DescribeRabbitMQPrometheusEndpoint.
+        :type request: :class:`tencentcloud.tdmq.v20200217.models.DescribeRabbitMQPrometheusEndpointRequest`
+        :rtype: :class:`tencentcloud.tdmq.v20200217.models.DescribeRabbitMQPrometheusEndpointResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeRabbitMQPrometheusEndpoint", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeRabbitMQPrometheusEndpointResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

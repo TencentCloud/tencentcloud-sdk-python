@@ -398,7 +398,7 @@ class SsmClient(AbstractClient):
 
 
     def GetServiceStatus(self, request):
-        r"""该接口用户获取用户SecretsManager服务开通状态。
+        r"""该接口用于获取用户SecretsManager服务开通状态。
 
         :param request: Request instance for GetServiceStatus.
         :type request: :class:`tencentcloud.ssm.v20190923.models.GetServiceStatusRequest`
