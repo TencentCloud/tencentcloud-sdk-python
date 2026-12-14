@@ -19,13 +19,6 @@ from tencentcloud.common.exception.tencent_cloud_sdk_exception import TencentClo
 logger = logging.getLogger("tencentcloud_sdk_common")
 
 
-def _get_proxy_from_env(host, varname="HTTPS_PROXY"):
-    no_proxy = os.environ.get("NO_PROXY") or os.environ.get("no_proxy")
-    if no_proxy and host in no_proxy:
-        return None
-    return os.environ.get(varname.lower()) or os.environ.get(varname.upper())
-
-
 class ProxyConnection(object):
     def __init__(self, host, timeout=60, proxy=None, certification=None, is_http=False, pre_conn_pool_size=0):
         self.request_host = host
@@ -33,13 +26,7 @@ class ProxyConnection(object):
         if certification is None:
             self.certification = certifi.where()
         self.timeout = timeout
-        self.proxy = None
-        if is_http:
-            proxy = proxy or _get_proxy_from_env(host, varname="HTTP_PROXY")
-        else:
-            proxy = proxy or _get_proxy_from_env(host, varname="HTTPS_PROXY")
-        if proxy:
-            self.proxy = {"http": proxy, "https": proxy}
+        self.proxy = {"http": proxy, "https": proxy} if proxy else None
         self.request_length = 0
         self._session = requests.Session()
         if pre_conn_pool_size > 0:
