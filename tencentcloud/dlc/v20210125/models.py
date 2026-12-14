@@ -26195,186 +26195,190 @@ class DataEngineInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DataEngineName: DataEngine名称
+        :param _DataEngineName: <p>DataEngine名称</p>
         :type DataEngineName: str
-        :param _EngineType: 引擎类型 spark/presto
+        :param _EngineType: <p>引擎类型 spark/presto</p>
         :type EngineType: str
-        :param _ClusterType: 集群资源类型 spark_private/presto_private/presto_cu/spark_cu
+        :param _ClusterType: <p>集群资源类型 spark_private/presto_private/presto_cu/spark_cu</p>
         :type ClusterType: str
-        :param _QuotaId: 引用ID
+        :param _QuotaId: <p>引用ID</p>
         :type QuotaId: str
-        :param _State: 数据引擎状态  -2已删除 -1失败 0初始化中 1挂起 2运行中 3准备删除 4删除中
+        :param _State: <p>数据引擎状态  -2已删除 -1失败 0初始化中 1挂起 2运行中 3准备删除 4删除中</p>
         :type State: int
-        :param _CreateTime: 创建时间
+        :param _CreateTime: <p>创建时间</p>
         :type CreateTime: int
-        :param _UpdateTime: 更新时间
+        :param _UpdateTime: <p>更新时间</p>
         :type UpdateTime: int
-        :param _Size: 集群规格
+        :param _Size: <p>集群规格</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Size: int
-        :param _Mode: 计费模式 0共享模式 1按量计费 2包年包月
+        :param _Mode: <p>计费模式 0共享模式 1按量计费 2包年包月</p>
         :type Mode: int
-        :param _MinClusters: 最小集群数
+        :param _MinClusters: <p>最小集群数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type MinClusters: int
-        :param _MaxClusters: 最大集群数
+        :param _MaxClusters: <p>最大集群数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type MaxClusters: int
-        :param _AutoResume: 是否自动恢复
+        :param _AutoResume: <p>是否自动恢复</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type AutoResume: bool
-        :param _SpendAfter: 自动恢复时间
+        :param _SpendAfter: <p>自动恢复时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type SpendAfter: int
-        :param _CidrBlock: 集群网段
+        :param _CidrBlock: <p>集群网段</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type CidrBlock: str
-        :param _DefaultDataEngine: 是否为默认引擎
+        :param _DefaultDataEngine: <p>是否为默认引擎</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type DefaultDataEngine: bool
-        :param _Message: 返回信息
+        :param _Message: <p>返回信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Message: str
-        :param _DataEngineId: 引擎id
+        :param _DataEngineId: <p>引擎id</p>
         :type DataEngineId: str
-        :param _SubAccountUin: 操作者
+        :param _SubAccountUin: <p>操作者</p>
         :type SubAccountUin: str
-        :param _ExpireTime: 到期时间
+        :param _ExpireTime: <p>到期时间</p>
         :type ExpireTime: str
-        :param _IsolatedTime: 隔离时间
+        :param _IsolatedTime: <p>隔离时间</p>
         :type IsolatedTime: str
-        :param _ReversalTime: 冲正时间
+        :param _ReversalTime: <p>冲正时间</p>
         :type ReversalTime: str
-        :param _UserAlias: 用户名称
+        :param _UserAlias: <p>用户名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type UserAlias: str
-        :param _TagList: 标签对集合
+        :param _TagList: <p>标签对集合</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type TagList: list of TagInfo
-        :param _Permissions: 引擎拥有的权限
+        :param _Permissions: <p>引擎拥有的权限</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Permissions: list of str
-        :param _AutoSuspend: 是否自定挂起集群：false（默认）：不自动挂起、true：自动挂起
+        :param _AutoSuspend: <p>是否自定挂起集群：false（默认）：不自动挂起、true：自动挂起</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type AutoSuspend: bool
-        :param _CrontabResumeSuspend: 定时启停集群策略：0（默认）：关闭定时策略、1：开启定时策略（注：定时启停策略与自动挂起策略互斥）
+        :param _CrontabResumeSuspend: <p>定时启停集群策略：0（默认）：关闭定时策略、1：开启定时策略（注：定时启停策略与自动挂起策略互斥）</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type CrontabResumeSuspend: int
-        :param _CrontabResumeSuspendStrategy: 定时启停策略，复杂类型：包含启停时间、挂起集群策略
+        :param _CrontabResumeSuspendStrategy: <p>定时启停策略，复杂类型：包含启停时间、挂起集群策略</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type CrontabResumeSuspendStrategy: :class:`tencentcloud.dlc.v20210125.models.CrontabResumeSuspendStrategy`
-        :param _EngineExecType: 引擎执行任务类型，有效值：SQL/BATCH
+        :param _EngineExecType: <p>引擎执行任务类型，有效值：SQL/BATCH</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type EngineExecType: str
-        :param _RenewFlag: 自动续费标志，0，初始状态，默认不自动续费，若用户有预付费不停服特权，自动续费。1：自动续费。2：明确不自动续费
+        :param _RenewFlag: <p>自动续费标志，0，初始状态，默认不自动续费，若用户有预付费不停服特权，自动续费。1：自动续费。2：明确不自动续费</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type RenewFlag: int
-        :param _AutoSuspendTime: 集群自动挂起时间
+        :param _AutoSuspendTime: <p>集群自动挂起时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type AutoSuspendTime: int
-        :param _NetworkConnectionSet: 网络连接配置
+        :param _NetworkConnectionSet: <p>网络连接配置</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type NetworkConnectionSet: list of NetworkConnection
-        :param _UiURL: ui的跳转地址
+        :param _UiURL: <p>ui的跳转地址</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type UiURL: str
-        :param _ResourceType: 引擎的资源类型
+        :param _ResourceType: <p>引擎的资源类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ResourceType: str
-        :param _ImageVersionId: 集群镜像版本ID
+        :param _ImageVersionId: <p>集群镜像版本ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ImageVersionId: str
-        :param _ChildImageVersionId: 集群镜像小版本ID
+        :param _ChildImageVersionId: <p>集群镜像小版本ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ChildImageVersionId: str
-        :param _ImageVersionName: 集群镜像版本名字
+        :param _ImageVersionName: <p>集群镜像版本名字</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ImageVersionName: str
-        :param _StartStandbyCluster: 是否开启备集群
+        :param _StartStandbyCluster: <p>是否开启备集群</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type StartStandbyCluster: bool
-        :param _ElasticSwitch: spark jar 包年包月集群是否开启弹性
+        :param _ElasticSwitch: <p>spark jar 包年包月集群是否开启弹性</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ElasticSwitch: bool
-        :param _ElasticLimit: spark jar 包年包月集群弹性上限
+        :param _ElasticLimit: <p>spark jar 包年包月集群弹性上限</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ElasticLimit: int
-        :param _DefaultHouse: 是否为默认引擎
+        :param _DefaultHouse: <p>是否为默认引擎</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type DefaultHouse: bool
-        :param _MaxConcurrency: 单个集群任务最大并发数
+        :param _MaxConcurrency: <p>单个集群任务最大并发数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type MaxConcurrency: int
-        :param _TolerableQueueTime: 任务排队上限时间
+        :param _TolerableQueueTime: <p>任务排队上限时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type TolerableQueueTime: int
-        :param _UserAppId: 用户appid
+        :param _UserAppId: <p>用户appid</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type UserAppId: int
-        :param _UserUin: 用户uin
+        :param _UserUin: <p>用户uin</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type UserUin: str
-        :param _SessionResourceTemplate: SessionResourceTemplate
+        :param _SessionResourceTemplate: <p>SessionResourceTemplate</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type SessionResourceTemplate: :class:`tencentcloud.dlc.v20210125.models.SessionResourceTemplate`
-        :param _AutoAuthorization: 自动授权开关
+        :param _AutoAuthorization: <p>自动授权开关</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type AutoAuthorization: bool
-        :param _EngineGeneration: 引擎版本，支持Native/SuperSQL
+        :param _EngineGeneration: <p>引擎版本，支持Native/SuperSQL</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type EngineGeneration: str
-        :param _EngineTypeDetail: 引擎详细类型，支持：SparkSQL/SparkBatch/PrestoSQL/Kyuubi
+        :param _EngineTypeDetail: <p>引擎详细类型，支持：SparkSQL/SparkBatch/PrestoSQL/Kyuubi</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type EngineTypeDetail: str
-        :param _EngineNetworkId: 引擎网络ID
+        :param _EngineNetworkId: <p>引擎网络ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type EngineNetworkId: str
-        :param _EngineResourceGroupCount: 标准引擎关联的资源组个数
+        :param _EngineResourceGroupCount: <p>标准引擎关联的资源组个数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type EngineResourceGroupCount: int
-        :param _EngineResourceUsedCU: 引擎当前使用量（Cu）
+        :param _EngineResourceUsedCU: <p>引擎当前使用量（Cu）</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type EngineResourceUsedCU: int
-        :param _AccessInfos: 引擎的访问信息
+        :param _AccessInfos: <p>引擎的访问信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type AccessInfos: list of AccessInfo
-        :param _EngineNetworkName: 引擎所在网络名称
+        :param _EngineNetworkName: <p>引擎所在网络名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type EngineNetworkName: str
-        :param _IsPoolMode: 是否使用预留池
+        :param _IsPoolMode: <p>是否使用预留池</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type IsPoolMode: str
-        :param _IsSupportAI: 是否支持AI，false: 不支持；true：支持
+        :param _IsSupportAI: <p>是否支持AI，false: 不支持；true：支持</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type IsSupportAI: bool
-        :param _GatewayId: 网关id
+        :param _GatewayId: <p>网关id</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type GatewayId: str
-        :param _GatewayState: 网关状态
+        :param _GatewayState: <p>网关状态</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type GatewayState: int
-        :param _IsAIGateway: 是否能执行AI任务
+        :param _IsAIGateway: <p>是否能执行AI任务</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type IsAIGateway: bool
-        :param _IsAIEngine: 1:AI引擎，0:非AI引擎
+        :param _IsAIEngine: <p>1:AI引擎，0:非AI引擎</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type IsAIEngine: int
-        :param _ScheduleElasticityConf: 引擎资源弹性伸缩策略
+        :param _ScheduleElasticityConf: <p>引擎资源弹性伸缩策略</p>
         :type ScheduleElasticityConf: :class:`tencentcloud.dlc.v20210125.models.ScheduleElasticityConf`
-        :param _GPUInfo: GPU 信息
+        :param _GPUInfo: <p>GPU 信息</p>
         :type GPUInfo: :class:`tencentcloud.dlc.v20210125.models.GPUInfo`
-        :param _EngineResourceUsedGPU: GPU 使用量
+        :param _EngineResourceUsedGPU: <p>GPU 使用量</p>
         :type EngineResourceUsedGPU: int
-        :param _GPUTotalSize: GPU 总规格
+        :param _GPUTotalSize: <p>GPU 总规格</p>
         :type GPUTotalSize: int
-        :param _InstanceModel: GPU 机型
+        :param _InstanceModel: <p>GPU 机型</p>
         :type InstanceModel: str
-        :param _NodeNum: 节点数量
+        :param _NodeNum: <p>节点数量</p>
         :type NodeNum: int
-        :param _SizeWithElastic: 引擎规格，包含负载弹性或分时弹性
+        :param _SizeWithElastic: <p>引擎规格，包含负载弹性或分时弹性</p>
         :type SizeWithElastic: int
-        :param _MaxElasticSize: 最大弹性值，包含负载弹性或分时弹性
+        :param _MaxElasticSize: <p>最大弹性值，包含负载弹性或分时弹性</p>
         :type MaxElasticSize: int
+        :param _EngineTenantType: <p>当前查询身份及地域的租户类型</p><p>枚举值：</p><ul><li>0： Hybris</li><li>1： TCC单租</li><li>2： TCC多租</li></ul>
+        :type EngineTenantType: int
+        :param _SupportTccMultiTenant: <p>是否支持多租</p>
+        :type SupportTccMultiTenant: bool
         """
         self._DataEngineName = None
         self._EngineType = None
@@ -26443,10 +26447,12 @@ class DataEngineInfo(AbstractModel):
         self._NodeNum = None
         self._SizeWithElastic = None
         self._MaxElasticSize = None
+        self._EngineTenantType = None
+        self._SupportTccMultiTenant = None
 
     @property
     def DataEngineName(self):
-        r"""DataEngine名称
+        r"""<p>DataEngine名称</p>
         :rtype: str
         """
         return self._DataEngineName
@@ -26457,7 +26463,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def EngineType(self):
-        r"""引擎类型 spark/presto
+        r"""<p>引擎类型 spark/presto</p>
         :rtype: str
         """
         return self._EngineType
@@ -26468,7 +26474,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def ClusterType(self):
-        r"""集群资源类型 spark_private/presto_private/presto_cu/spark_cu
+        r"""<p>集群资源类型 spark_private/presto_private/presto_cu/spark_cu</p>
         :rtype: str
         """
         return self._ClusterType
@@ -26479,7 +26485,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def QuotaId(self):
-        r"""引用ID
+        r"""<p>引用ID</p>
         :rtype: str
         """
         return self._QuotaId
@@ -26490,7 +26496,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def State(self):
-        r"""数据引擎状态  -2已删除 -1失败 0初始化中 1挂起 2运行中 3准备删除 4删除中
+        r"""<p>数据引擎状态  -2已删除 -1失败 0初始化中 1挂起 2运行中 3准备删除 4删除中</p>
         :rtype: int
         """
         return self._State
@@ -26501,7 +26507,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def CreateTime(self):
-        r"""创建时间
+        r"""<p>创建时间</p>
         :rtype: int
         """
         return self._CreateTime
@@ -26512,7 +26518,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def UpdateTime(self):
-        r"""更新时间
+        r"""<p>更新时间</p>
         :rtype: int
         """
         return self._UpdateTime
@@ -26523,7 +26529,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def Size(self):
-        r"""集群规格
+        r"""<p>集群规格</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -26535,7 +26541,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def Mode(self):
-        r"""计费模式 0共享模式 1按量计费 2包年包月
+        r"""<p>计费模式 0共享模式 1按量计费 2包年包月</p>
         :rtype: int
         """
         return self._Mode
@@ -26546,7 +26552,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def MinClusters(self):
-        r"""最小集群数
+        r"""<p>最小集群数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -26558,7 +26564,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def MaxClusters(self):
-        r"""最大集群数
+        r"""<p>最大集群数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -26570,7 +26576,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def AutoResume(self):
-        r"""是否自动恢复
+        r"""<p>是否自动恢复</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: bool
         """
@@ -26582,7 +26588,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def SpendAfter(self):
-        r"""自动恢复时间
+        r"""<p>自动恢复时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -26594,7 +26600,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def CidrBlock(self):
-        r"""集群网段
+        r"""<p>集群网段</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -26606,7 +26612,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def DefaultDataEngine(self):
-        r"""是否为默认引擎
+        r"""<p>是否为默认引擎</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: bool
         """
@@ -26618,7 +26624,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def Message(self):
-        r"""返回信息
+        r"""<p>返回信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -26630,7 +26636,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def DataEngineId(self):
-        r"""引擎id
+        r"""<p>引擎id</p>
         :rtype: str
         """
         return self._DataEngineId
@@ -26641,7 +26647,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def SubAccountUin(self):
-        r"""操作者
+        r"""<p>操作者</p>
         :rtype: str
         """
         return self._SubAccountUin
@@ -26652,7 +26658,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def ExpireTime(self):
-        r"""到期时间
+        r"""<p>到期时间</p>
         :rtype: str
         """
         return self._ExpireTime
@@ -26663,7 +26669,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def IsolatedTime(self):
-        r"""隔离时间
+        r"""<p>隔离时间</p>
         :rtype: str
         """
         return self._IsolatedTime
@@ -26674,7 +26680,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def ReversalTime(self):
-        r"""冲正时间
+        r"""<p>冲正时间</p>
         :rtype: str
         """
         return self._ReversalTime
@@ -26685,7 +26691,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def UserAlias(self):
-        r"""用户名称
+        r"""<p>用户名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -26697,7 +26703,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def TagList(self):
-        r"""标签对集合
+        r"""<p>标签对集合</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of TagInfo
         """
@@ -26709,7 +26715,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def Permissions(self):
-        r"""引擎拥有的权限
+        r"""<p>引擎拥有的权限</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of str
         """
@@ -26721,7 +26727,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def AutoSuspend(self):
-        r"""是否自定挂起集群：false（默认）：不自动挂起、true：自动挂起
+        r"""<p>是否自定挂起集群：false（默认）：不自动挂起、true：自动挂起</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: bool
         """
@@ -26733,7 +26739,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def CrontabResumeSuspend(self):
-        r"""定时启停集群策略：0（默认）：关闭定时策略、1：开启定时策略（注：定时启停策略与自动挂起策略互斥）
+        r"""<p>定时启停集群策略：0（默认）：关闭定时策略、1：开启定时策略（注：定时启停策略与自动挂起策略互斥）</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -26745,7 +26751,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def CrontabResumeSuspendStrategy(self):
-        r"""定时启停策略，复杂类型：包含启停时间、挂起集群策略
+        r"""<p>定时启停策略，复杂类型：包含启停时间、挂起集群策略</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.dlc.v20210125.models.CrontabResumeSuspendStrategy`
         """
@@ -26757,7 +26763,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def EngineExecType(self):
-        r"""引擎执行任务类型，有效值：SQL/BATCH
+        r"""<p>引擎执行任务类型，有效值：SQL/BATCH</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -26769,7 +26775,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def RenewFlag(self):
-        r"""自动续费标志，0，初始状态，默认不自动续费，若用户有预付费不停服特权，自动续费。1：自动续费。2：明确不自动续费
+        r"""<p>自动续费标志，0，初始状态，默认不自动续费，若用户有预付费不停服特权，自动续费。1：自动续费。2：明确不自动续费</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -26781,7 +26787,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def AutoSuspendTime(self):
-        r"""集群自动挂起时间
+        r"""<p>集群自动挂起时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -26793,7 +26799,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def NetworkConnectionSet(self):
-        r"""网络连接配置
+        r"""<p>网络连接配置</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of NetworkConnection
         """
@@ -26805,7 +26811,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def UiURL(self):
-        r"""ui的跳转地址
+        r"""<p>ui的跳转地址</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -26817,7 +26823,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def ResourceType(self):
-        r"""引擎的资源类型
+        r"""<p>引擎的资源类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -26829,7 +26835,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def ImageVersionId(self):
-        r"""集群镜像版本ID
+        r"""<p>集群镜像版本ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -26841,7 +26847,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def ChildImageVersionId(self):
-        r"""集群镜像小版本ID
+        r"""<p>集群镜像小版本ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -26853,7 +26859,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def ImageVersionName(self):
-        r"""集群镜像版本名字
+        r"""<p>集群镜像版本名字</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -26865,7 +26871,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def StartStandbyCluster(self):
-        r"""是否开启备集群
+        r"""<p>是否开启备集群</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: bool
         """
@@ -26877,7 +26883,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def ElasticSwitch(self):
-        r"""spark jar 包年包月集群是否开启弹性
+        r"""<p>spark jar 包年包月集群是否开启弹性</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: bool
         """
@@ -26889,7 +26895,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def ElasticLimit(self):
-        r"""spark jar 包年包月集群弹性上限
+        r"""<p>spark jar 包年包月集群弹性上限</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -26901,7 +26907,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def DefaultHouse(self):
-        r"""是否为默认引擎
+        r"""<p>是否为默认引擎</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: bool
         """
@@ -26913,7 +26919,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def MaxConcurrency(self):
-        r"""单个集群任务最大并发数
+        r"""<p>单个集群任务最大并发数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -26925,7 +26931,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def TolerableQueueTime(self):
-        r"""任务排队上限时间
+        r"""<p>任务排队上限时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -26937,7 +26943,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def UserAppId(self):
-        r"""用户appid
+        r"""<p>用户appid</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -26949,7 +26955,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def UserUin(self):
-        r"""用户uin
+        r"""<p>用户uin</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -26961,7 +26967,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def SessionResourceTemplate(self):
-        r"""SessionResourceTemplate
+        r"""<p>SessionResourceTemplate</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.dlc.v20210125.models.SessionResourceTemplate`
         """
@@ -26973,7 +26979,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def AutoAuthorization(self):
-        r"""自动授权开关
+        r"""<p>自动授权开关</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: bool
         """
@@ -26985,7 +26991,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def EngineGeneration(self):
-        r"""引擎版本，支持Native/SuperSQL
+        r"""<p>引擎版本，支持Native/SuperSQL</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -26997,7 +27003,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def EngineTypeDetail(self):
-        r"""引擎详细类型，支持：SparkSQL/SparkBatch/PrestoSQL/Kyuubi
+        r"""<p>引擎详细类型，支持：SparkSQL/SparkBatch/PrestoSQL/Kyuubi</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -27009,7 +27015,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def EngineNetworkId(self):
-        r"""引擎网络ID
+        r"""<p>引擎网络ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -27021,7 +27027,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def EngineResourceGroupCount(self):
-        r"""标准引擎关联的资源组个数
+        r"""<p>标准引擎关联的资源组个数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -27033,7 +27039,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def EngineResourceUsedCU(self):
-        r"""引擎当前使用量（Cu）
+        r"""<p>引擎当前使用量（Cu）</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -27045,7 +27051,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def AccessInfos(self):
-        r"""引擎的访问信息
+        r"""<p>引擎的访问信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of AccessInfo
         """
@@ -27057,7 +27063,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def EngineNetworkName(self):
-        r"""引擎所在网络名称
+        r"""<p>引擎所在网络名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -27069,7 +27075,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def IsPoolMode(self):
-        r"""是否使用预留池
+        r"""<p>是否使用预留池</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -27081,7 +27087,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def IsSupportAI(self):
-        r"""是否支持AI，false: 不支持；true：支持
+        r"""<p>是否支持AI，false: 不支持；true：支持</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: bool
         """
@@ -27093,7 +27099,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def GatewayId(self):
-        r"""网关id
+        r"""<p>网关id</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -27105,7 +27111,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def GatewayState(self):
-        r"""网关状态
+        r"""<p>网关状态</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -27117,7 +27123,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def IsAIGateway(self):
-        r"""是否能执行AI任务
+        r"""<p>是否能执行AI任务</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: bool
         """
@@ -27129,7 +27135,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def IsAIEngine(self):
-        r"""1:AI引擎，0:非AI引擎
+        r"""<p>1:AI引擎，0:非AI引擎</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -27141,7 +27147,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def ScheduleElasticityConf(self):
-        r"""引擎资源弹性伸缩策略
+        r"""<p>引擎资源弹性伸缩策略</p>
         :rtype: :class:`tencentcloud.dlc.v20210125.models.ScheduleElasticityConf`
         """
         return self._ScheduleElasticityConf
@@ -27152,7 +27158,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def GPUInfo(self):
-        r"""GPU 信息
+        r"""<p>GPU 信息</p>
         :rtype: :class:`tencentcloud.dlc.v20210125.models.GPUInfo`
         """
         return self._GPUInfo
@@ -27163,7 +27169,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def EngineResourceUsedGPU(self):
-        r"""GPU 使用量
+        r"""<p>GPU 使用量</p>
         :rtype: int
         """
         return self._EngineResourceUsedGPU
@@ -27174,7 +27180,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def GPUTotalSize(self):
-        r"""GPU 总规格
+        r"""<p>GPU 总规格</p>
         :rtype: int
         """
         return self._GPUTotalSize
@@ -27185,7 +27191,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def InstanceModel(self):
-        r"""GPU 机型
+        r"""<p>GPU 机型</p>
         :rtype: str
         """
         return self._InstanceModel
@@ -27196,7 +27202,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def NodeNum(self):
-        r"""节点数量
+        r"""<p>节点数量</p>
         :rtype: int
         """
         return self._NodeNum
@@ -27207,7 +27213,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def SizeWithElastic(self):
-        r"""引擎规格，包含负载弹性或分时弹性
+        r"""<p>引擎规格，包含负载弹性或分时弹性</p>
         :rtype: int
         """
         return self._SizeWithElastic
@@ -27218,7 +27224,7 @@ class DataEngineInfo(AbstractModel):
 
     @property
     def MaxElasticSize(self):
-        r"""最大弹性值，包含负载弹性或分时弹性
+        r"""<p>最大弹性值，包含负载弹性或分时弹性</p>
         :rtype: int
         """
         return self._MaxElasticSize
@@ -27226,6 +27232,28 @@ class DataEngineInfo(AbstractModel):
     @MaxElasticSize.setter
     def MaxElasticSize(self, MaxElasticSize):
         self._MaxElasticSize = MaxElasticSize
+
+    @property
+    def EngineTenantType(self):
+        r"""<p>当前查询身份及地域的租户类型</p><p>枚举值：</p><ul><li>0： Hybris</li><li>1： TCC单租</li><li>2： TCC多租</li></ul>
+        :rtype: int
+        """
+        return self._EngineTenantType
+
+    @EngineTenantType.setter
+    def EngineTenantType(self, EngineTenantType):
+        self._EngineTenantType = EngineTenantType
+
+    @property
+    def SupportTccMultiTenant(self):
+        r"""<p>是否支持多租</p>
+        :rtype: bool
+        """
+        return self._SupportTccMultiTenant
+
+    @SupportTccMultiTenant.setter
+    def SupportTccMultiTenant(self, SupportTccMultiTenant):
+        self._SupportTccMultiTenant = SupportTccMultiTenant
 
 
     def _deserialize(self, params):
@@ -27319,6 +27347,8 @@ class DataEngineInfo(AbstractModel):
         self._NodeNum = params.get("NodeNum")
         self._SizeWithElastic = params.get("SizeWithElastic")
         self._MaxElasticSize = params.get("MaxElasticSize")
+        self._EngineTenantType = params.get("EngineTenantType")
+        self._SupportTccMultiTenant = params.get("SupportTccMultiTenant")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -28910,47 +28940,51 @@ class DatasourceConnectionInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Id: 数据源数字Id
+        :param _Id: <p>数据源数字Id</p>
         :type Id: int
-        :param _DatasourceConnectionId: 数据源字符串Id
+        :param _DatasourceConnectionId: <p>数据源字符串Id</p>
         :type DatasourceConnectionId: str
-        :param _DatasourceConnectionName: 数据源名称
+        :param _DatasourceConnectionName: <p>数据源名称</p>
         :type DatasourceConnectionName: str
-        :param _DatasourceConnectionDesc: 数据源描述
+        :param _DatasourceConnectionDesc: <p>数据源描述</p>
         :type DatasourceConnectionDesc: str
-        :param _DatasourceConnectionType: 数据源类型，支持DataLakeCatalog、IcebergCatalog、Result、Mysql、HiveCos、HiveHdfs
+        :param _DatasourceConnectionType: <p>数据源类型，支持DataLakeCatalog、IcebergCatalog、Result、Mysql、HiveCos、HiveHdfs</p>
         :type DatasourceConnectionType: str
-        :param _DatasourceConnectionConfig: 数据源属性
+        :param _DatasourceConnectionConfig: <p>数据源属性</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type DatasourceConnectionConfig: :class:`tencentcloud.dlc.v20210125.models.DatasourceConnectionConfig`
-        :param _State: 数据源状态：0（初始化）、1（成功）、-1（已删除）、-2（失败）、-3（删除中）
+        :param _State: <p>数据源状态：0（初始化）、1（成功）、-1（已删除）、-2（失败）、-3（删除中）</p>
         :type State: int
-        :param _Region: 地域
+        :param _Region: <p>地域</p>
         :type Region: str
-        :param _AppId: 用户AppId
+        :param _AppId: <p>用户AppId</p>
         :type AppId: str
-        :param _CreateTime: 数据源创建时间
+        :param _CreateTime: <p>数据源创建时间</p>
         :type CreateTime: str
-        :param _UpdateTime: 数据源最近一次更新时间
+        :param _UpdateTime: <p>数据源最近一次更新时间</p>
         :type UpdateTime: str
-        :param _Message: 数据源同步失败原因
+        :param _Message: <p>数据源同步失败原因</p>
         :type Message: str
-        :param _DataEngines: 数据源绑定的计算引擎信息
+        :param _DataEngines: <p>数据源绑定的计算引擎信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type DataEngines: list of DataEngineInfo
-        :param _UserAlias: 创建人
+        :param _UserAlias: <p>创建人</p>
         :type UserAlias: str
-        :param _NetworkConnectionSet: 网络配置列表
+        :param _NetworkConnectionSet: <p>网络配置列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type NetworkConnectionSet: list of NetworkConnection
-        :param _ConnectivityState: 连通性状态：0（未测试，默认）、1（正常）、2（失败）
+        :param _ConnectivityState: <p>连通性状态：0（未测试，默认）、1（正常）、2（失败）</p>
         :type ConnectivityState: int
-        :param _ConnectivityTips: 连通性测试提示信息
+        :param _ConnectivityTips: <p>连通性测试提示信息</p>
         :type ConnectivityTips: str
-        :param _CustomConfig: 自定义参数
+        :param _CustomConfig: <p>自定义参数</p>
         :type CustomConfig: list of CustomConfig
-        :param _AllowRollback: 是否允许回退
+        :param _AllowRollback: <p>是否允许回退</p>
         :type AllowRollback: bool
+        :param _CatalogTenantType: <p>当前 Catalog 场景的租户类型</p><p>枚举值：</p><ul><li>0： Hybris</li><li>1： TCC单租</li><li>2： TCC多租</li></ul>
+        :type CatalogTenantType: int
+        :param _SupportTccMultiTenant: <p>是否支持多租</p>
+        :type SupportTccMultiTenant: bool
         """
         self._Id = None
         self._DatasourceConnectionId = None
@@ -28971,10 +29005,12 @@ class DatasourceConnectionInfo(AbstractModel):
         self._ConnectivityTips = None
         self._CustomConfig = None
         self._AllowRollback = None
+        self._CatalogTenantType = None
+        self._SupportTccMultiTenant = None
 
     @property
     def Id(self):
-        r"""数据源数字Id
+        r"""<p>数据源数字Id</p>
         :rtype: int
         """
         return self._Id
@@ -28985,7 +29021,7 @@ class DatasourceConnectionInfo(AbstractModel):
 
     @property
     def DatasourceConnectionId(self):
-        r"""数据源字符串Id
+        r"""<p>数据源字符串Id</p>
         :rtype: str
         """
         return self._DatasourceConnectionId
@@ -28996,7 +29032,7 @@ class DatasourceConnectionInfo(AbstractModel):
 
     @property
     def DatasourceConnectionName(self):
-        r"""数据源名称
+        r"""<p>数据源名称</p>
         :rtype: str
         """
         return self._DatasourceConnectionName
@@ -29007,7 +29043,7 @@ class DatasourceConnectionInfo(AbstractModel):
 
     @property
     def DatasourceConnectionDesc(self):
-        r"""数据源描述
+        r"""<p>数据源描述</p>
         :rtype: str
         """
         return self._DatasourceConnectionDesc
@@ -29018,7 +29054,7 @@ class DatasourceConnectionInfo(AbstractModel):
 
     @property
     def DatasourceConnectionType(self):
-        r"""数据源类型，支持DataLakeCatalog、IcebergCatalog、Result、Mysql、HiveCos、HiveHdfs
+        r"""<p>数据源类型，支持DataLakeCatalog、IcebergCatalog、Result、Mysql、HiveCos、HiveHdfs</p>
         :rtype: str
         """
         return self._DatasourceConnectionType
@@ -29029,7 +29065,7 @@ class DatasourceConnectionInfo(AbstractModel):
 
     @property
     def DatasourceConnectionConfig(self):
-        r"""数据源属性
+        r"""<p>数据源属性</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.dlc.v20210125.models.DatasourceConnectionConfig`
         """
@@ -29041,7 +29077,7 @@ class DatasourceConnectionInfo(AbstractModel):
 
     @property
     def State(self):
-        r"""数据源状态：0（初始化）、1（成功）、-1（已删除）、-2（失败）、-3（删除中）
+        r"""<p>数据源状态：0（初始化）、1（成功）、-1（已删除）、-2（失败）、-3（删除中）</p>
         :rtype: int
         """
         return self._State
@@ -29052,7 +29088,7 @@ class DatasourceConnectionInfo(AbstractModel):
 
     @property
     def Region(self):
-        r"""地域
+        r"""<p>地域</p>
         :rtype: str
         """
         return self._Region
@@ -29063,7 +29099,7 @@ class DatasourceConnectionInfo(AbstractModel):
 
     @property
     def AppId(self):
-        r"""用户AppId
+        r"""<p>用户AppId</p>
         :rtype: str
         """
         return self._AppId
@@ -29074,7 +29110,7 @@ class DatasourceConnectionInfo(AbstractModel):
 
     @property
     def CreateTime(self):
-        r"""数据源创建时间
+        r"""<p>数据源创建时间</p>
         :rtype: str
         """
         return self._CreateTime
@@ -29085,7 +29121,7 @@ class DatasourceConnectionInfo(AbstractModel):
 
     @property
     def UpdateTime(self):
-        r"""数据源最近一次更新时间
+        r"""<p>数据源最近一次更新时间</p>
         :rtype: str
         """
         return self._UpdateTime
@@ -29096,7 +29132,7 @@ class DatasourceConnectionInfo(AbstractModel):
 
     @property
     def Message(self):
-        r"""数据源同步失败原因
+        r"""<p>数据源同步失败原因</p>
         :rtype: str
         """
         return self._Message
@@ -29107,7 +29143,7 @@ class DatasourceConnectionInfo(AbstractModel):
 
     @property
     def DataEngines(self):
-        r"""数据源绑定的计算引擎信息
+        r"""<p>数据源绑定的计算引擎信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of DataEngineInfo
         """
@@ -29119,7 +29155,7 @@ class DatasourceConnectionInfo(AbstractModel):
 
     @property
     def UserAlias(self):
-        r"""创建人
+        r"""<p>创建人</p>
         :rtype: str
         """
         return self._UserAlias
@@ -29130,7 +29166,7 @@ class DatasourceConnectionInfo(AbstractModel):
 
     @property
     def NetworkConnectionSet(self):
-        r"""网络配置列表
+        r"""<p>网络配置列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of NetworkConnection
         """
@@ -29142,7 +29178,7 @@ class DatasourceConnectionInfo(AbstractModel):
 
     @property
     def ConnectivityState(self):
-        r"""连通性状态：0（未测试，默认）、1（正常）、2（失败）
+        r"""<p>连通性状态：0（未测试，默认）、1（正常）、2（失败）</p>
         :rtype: int
         """
         return self._ConnectivityState
@@ -29153,7 +29189,7 @@ class DatasourceConnectionInfo(AbstractModel):
 
     @property
     def ConnectivityTips(self):
-        r"""连通性测试提示信息
+        r"""<p>连通性测试提示信息</p>
         :rtype: str
         """
         return self._ConnectivityTips
@@ -29164,7 +29200,7 @@ class DatasourceConnectionInfo(AbstractModel):
 
     @property
     def CustomConfig(self):
-        r"""自定义参数
+        r"""<p>自定义参数</p>
         :rtype: list of CustomConfig
         """
         return self._CustomConfig
@@ -29175,7 +29211,7 @@ class DatasourceConnectionInfo(AbstractModel):
 
     @property
     def AllowRollback(self):
-        r"""是否允许回退
+        r"""<p>是否允许回退</p>
         :rtype: bool
         """
         return self._AllowRollback
@@ -29183,6 +29219,28 @@ class DatasourceConnectionInfo(AbstractModel):
     @AllowRollback.setter
     def AllowRollback(self, AllowRollback):
         self._AllowRollback = AllowRollback
+
+    @property
+    def CatalogTenantType(self):
+        r"""<p>当前 Catalog 场景的租户类型</p><p>枚举值：</p><ul><li>0： Hybris</li><li>1： TCC单租</li><li>2： TCC多租</li></ul>
+        :rtype: int
+        """
+        return self._CatalogTenantType
+
+    @CatalogTenantType.setter
+    def CatalogTenantType(self, CatalogTenantType):
+        self._CatalogTenantType = CatalogTenantType
+
+    @property
+    def SupportTccMultiTenant(self):
+        r"""<p>是否支持多租</p>
+        :rtype: bool
+        """
+        return self._SupportTccMultiTenant
+
+    @SupportTccMultiTenant.setter
+    def SupportTccMultiTenant(self, SupportTccMultiTenant):
+        self._SupportTccMultiTenant = SupportTccMultiTenant
 
 
     def _deserialize(self, params):
@@ -29222,6 +29280,8 @@ class DatasourceConnectionInfo(AbstractModel):
                 obj._deserialize(item)
                 self._CustomConfig.append(obj)
         self._AllowRollback = params.get("AllowRollback")
+        self._CatalogTenantType = params.get("CatalogTenantType")
+        self._SupportTccMultiTenant = params.get("SupportTccMultiTenant")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

@@ -4580,6 +4580,29 @@ class CynosdbClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifySSL(self, request):
+        r"""更换SSL证书
+
+        :param request: Request instance for ModifySSL.
+        :type request: :class:`tencentcloud.cynosdb.v20190107.models.ModifySSLRequest`
+        :rtype: :class:`tencentcloud.cynosdb.v20190107.models.ModifySSLResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifySSL", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifySSLResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyServerlessStrategy(self, request):
         r"""修改serverless策略
 

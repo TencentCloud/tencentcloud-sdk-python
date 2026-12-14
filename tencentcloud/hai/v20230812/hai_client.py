@@ -649,6 +649,29 @@ class HaiClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def UpdateInferServiceRenewFlag(self, request):
+        r"""修改包年包月推理服务自动续费开关。POSTPAID 服务返回 ServiceNotPrepaid。
+
+        :param request: Request instance for UpdateInferServiceRenewFlag.
+        :type request: :class:`tencentcloud.hai.v20230812.models.UpdateInferServiceRenewFlagRequest`
+        :rtype: :class:`tencentcloud.hai.v20230812.models.UpdateInferServiceRenewFlagResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("UpdateInferServiceRenewFlag", params, headers=headers)
+            response = json.loads(body)
+            model = models.UpdateInferServiceRenewFlagResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def UpdateServiceConfigs(self, request):
         r"""本接口(UpdateServiceConfigs)用于更新服务配置。
 

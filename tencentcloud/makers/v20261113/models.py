@@ -2846,6 +2846,370 @@ class CreateDeploymentResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class CreateEnvironmentRequest(AbstractModel):
+    r"""CreateEnvironment请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers 站点 ID</p>
+        :type ZoneId: str
+        :param _ProjectId: <p>项目 ID</p>
+        :type ProjectId: str
+        :param _Name: <p>环境名称，2~32 个字符</p>
+        :type Name: str
+        :param _Slug: <p>环境标识，2~32 个字符，仅支持字母、数字和中划线，且必须以字母或数字开头和结尾；项目内唯一（不区分大小写）。不传时由 Name 自动生成</p>
+        :type Slug: str
+        :param _Branches: <p>关联的 Git 分支规则列表，支持 glob 通配符，单条最长 255 个字符；不能与项目内其他环境的分支规则重叠。不传默认为空</p>
+        :type Branches: list of str
+        :param _AutoDeploy: <p>推送关联分支时是否自动部署，默认 false</p>
+        :type AutoDeploy: bool
+        :param _EnvVars: <p>环境专属环境变量，创建后作用域固定为当前环境</p>
+        :type EnvVars: list of EnvironmentVariableInput
+        """
+        self._ZoneId = None
+        self._ProjectId = None
+        self._Name = None
+        self._Slug = None
+        self._Branches = None
+        self._AutoDeploy = None
+        self._EnvVars = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers 站点 ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def ProjectId(self):
+        r"""<p>项目 ID</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def Name(self):
+        r"""<p>环境名称，2~32 个字符</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Slug(self):
+        r"""<p>环境标识，2~32 个字符，仅支持字母、数字和中划线，且必须以字母或数字开头和结尾；项目内唯一（不区分大小写）。不传时由 Name 自动生成</p>
+        :rtype: str
+        """
+        return self._Slug
+
+    @Slug.setter
+    def Slug(self, Slug):
+        self._Slug = Slug
+
+    @property
+    def Branches(self):
+        r"""<p>关联的 Git 分支规则列表，支持 glob 通配符，单条最长 255 个字符；不能与项目内其他环境的分支规则重叠。不传默认为空</p>
+        :rtype: list of str
+        """
+        return self._Branches
+
+    @Branches.setter
+    def Branches(self, Branches):
+        self._Branches = Branches
+
+    @property
+    def AutoDeploy(self):
+        r"""<p>推送关联分支时是否自动部署，默认 false</p>
+        :rtype: bool
+        """
+        return self._AutoDeploy
+
+    @AutoDeploy.setter
+    def AutoDeploy(self, AutoDeploy):
+        self._AutoDeploy = AutoDeploy
+
+    @property
+    def EnvVars(self):
+        r"""<p>环境专属环境变量，创建后作用域固定为当前环境</p>
+        :rtype: list of EnvironmentVariableInput
+        """
+        return self._EnvVars
+
+    @EnvVars.setter
+    def EnvVars(self, EnvVars):
+        self._EnvVars = EnvVars
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._ProjectId = params.get("ProjectId")
+        self._Name = params.get("Name")
+        self._Slug = params.get("Slug")
+        self._Branches = params.get("Branches")
+        self._AutoDeploy = params.get("AutoDeploy")
+        if params.get("EnvVars") is not None:
+            self._EnvVars = []
+            for item in params.get("EnvVars"):
+                obj = EnvironmentVariableInput()
+                obj._deserialize(item)
+                self._EnvVars.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateEnvironmentResponse(AbstractModel):
+    r"""CreateEnvironment返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Slug: <p>创建成功的环境标识</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Slug: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Slug = None
+        self._RequestId = None
+
+    @property
+    def Slug(self):
+        r"""<p>创建成功的环境标识</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Slug
+
+    @Slug.setter
+    def Slug(self, Slug):
+        self._Slug = Slug
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Slug = params.get("Slug")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateEventSubscriptionsRequest(AbstractModel):
+    r"""CreateEventSubscriptions请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers 站点 ID</p>
+        :type ZoneId: str
+        :param _EventTypes: <p>订阅的事件类型列表，至少 1 个。取值：deployment.created（部署创建）、deployment.building（部署构建中）、deployment.succeeded（部署成功）、deployment.failed（部署失败）、deployment.promoted（部署发布）、project.created（项目创建）、project.deleted（项目删除）、project.updated（项目更新）、domain.added（域名添加）、domain.verified（域名验证通过）、domain.ssl.issued（域名证书签发）</p>
+        :type EventTypes: list of str
+        :param _NotificationType: <p>通知方式。取值：webhook（Webhook 推送）、internal（站内信）</p>
+        :type NotificationType: str
+        :param _ProjectIds: <p>订阅的项目 ID 列表，单个 ID 长度 6~64。不传表示订阅站点下全部项目（含后续新建项目）</p>
+        :type ProjectIds: list of str
+        :param _TargetUrl: <p>Webhook 推送地址，必须以 http:// 或 https:// 开头，最长 500 个字符。NotificationType 为 webhook 时必填</p>
+        :type TargetUrl: str
+        :param _WebhookToken: <p>Webhook 鉴权 Token，长度 8~128，推送时携带供接收方校验来源。不传时自动生成并在出参中返回</p>
+        :type WebhookToken: str
+        :param _IsActive: <p>是否启用订阅，默认 true</p>
+        :type IsActive: bool
+        """
+        self._ZoneId = None
+        self._EventTypes = None
+        self._NotificationType = None
+        self._ProjectIds = None
+        self._TargetUrl = None
+        self._WebhookToken = None
+        self._IsActive = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers 站点 ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def EventTypes(self):
+        r"""<p>订阅的事件类型列表，至少 1 个。取值：deployment.created（部署创建）、deployment.building（部署构建中）、deployment.succeeded（部署成功）、deployment.failed（部署失败）、deployment.promoted（部署发布）、project.created（项目创建）、project.deleted（项目删除）、project.updated（项目更新）、domain.added（域名添加）、domain.verified（域名验证通过）、domain.ssl.issued（域名证书签发）</p>
+        :rtype: list of str
+        """
+        return self._EventTypes
+
+    @EventTypes.setter
+    def EventTypes(self, EventTypes):
+        self._EventTypes = EventTypes
+
+    @property
+    def NotificationType(self):
+        r"""<p>通知方式。取值：webhook（Webhook 推送）、internal（站内信）</p>
+        :rtype: str
+        """
+        return self._NotificationType
+
+    @NotificationType.setter
+    def NotificationType(self, NotificationType):
+        self._NotificationType = NotificationType
+
+    @property
+    def ProjectIds(self):
+        r"""<p>订阅的项目 ID 列表，单个 ID 长度 6~64。不传表示订阅站点下全部项目（含后续新建项目）</p>
+        :rtype: list of str
+        """
+        return self._ProjectIds
+
+    @ProjectIds.setter
+    def ProjectIds(self, ProjectIds):
+        self._ProjectIds = ProjectIds
+
+    @property
+    def TargetUrl(self):
+        r"""<p>Webhook 推送地址，必须以 http:// 或 https:// 开头，最长 500 个字符。NotificationType 为 webhook 时必填</p>
+        :rtype: str
+        """
+        return self._TargetUrl
+
+    @TargetUrl.setter
+    def TargetUrl(self, TargetUrl):
+        self._TargetUrl = TargetUrl
+
+    @property
+    def WebhookToken(self):
+        r"""<p>Webhook 鉴权 Token，长度 8~128，推送时携带供接收方校验来源。不传时自动生成并在出参中返回</p>
+        :rtype: str
+        """
+        return self._WebhookToken
+
+    @WebhookToken.setter
+    def WebhookToken(self, WebhookToken):
+        self._WebhookToken = WebhookToken
+
+    @property
+    def IsActive(self):
+        r"""<p>是否启用订阅，默认 true</p>
+        :rtype: bool
+        """
+        return self._IsActive
+
+    @IsActive.setter
+    def IsActive(self, IsActive):
+        self._IsActive = IsActive
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._EventTypes = params.get("EventTypes")
+        self._NotificationType = params.get("NotificationType")
+        self._ProjectIds = params.get("ProjectIds")
+        self._TargetUrl = params.get("TargetUrl")
+        self._WebhookToken = params.get("WebhookToken")
+        self._IsActive = params.get("IsActive")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateEventSubscriptionsResponse(AbstractModel):
+    r"""CreateEventSubscriptions返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SubscriptionId: <p>订阅 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SubscriptionId: str
+        :param _WebhookToken: <p>Webhook 鉴权 Token。请妥善保存，查询接口不会再返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type WebhookToken: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._SubscriptionId = None
+        self._WebhookToken = None
+        self._RequestId = None
+
+    @property
+    def SubscriptionId(self):
+        r"""<p>订阅 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SubscriptionId
+
+    @SubscriptionId.setter
+    def SubscriptionId(self, SubscriptionId):
+        self._SubscriptionId = SubscriptionId
+
+    @property
+    def WebhookToken(self):
+        r"""<p>Webhook 鉴权 Token。请妥善保存，查询接口不会再返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._WebhookToken
+
+    @WebhookToken.setter
+    def WebhookToken(self, WebhookToken):
+        self._WebhookToken = WebhookToken
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._SubscriptionId = params.get("SubscriptionId")
+        self._WebhookToken = params.get("WebhookToken")
+        self._RequestId = params.get("RequestId")
+
+
 class CreateProjectRequest(AbstractModel):
     r"""CreateProject请求参数结构体
 
@@ -4267,6 +4631,179 @@ class DeleteDatabaseResponse(AbstractModel):
     def _deserialize(self, params):
         self._DatabaseId = params.get("DatabaseId")
         self._Status = params.get("Status")
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteEnvironmentRequest(AbstractModel):
+    r"""DeleteEnvironment请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers 站点 ID</p>
+        :type ZoneId: str
+        :param _ProjectId: <p>项目 ID</p>
+        :type ProjectId: str
+        :param _Slug: <p>要删除的环境标识（不区分大小写）</p>
+        :type Slug: str
+        """
+        self._ZoneId = None
+        self._ProjectId = None
+        self._Slug = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers 站点 ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def ProjectId(self):
+        r"""<p>项目 ID</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def Slug(self):
+        r"""<p>要删除的环境标识（不区分大小写）</p>
+        :rtype: str
+        """
+        return self._Slug
+
+    @Slug.setter
+    def Slug(self, Slug):
+        self._Slug = Slug
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._ProjectId = params.get("ProjectId")
+        self._Slug = params.get("Slug")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteEnvironmentResponse(AbstractModel):
+    r"""DeleteEnvironment返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteEventSubscriptionsRequest(AbstractModel):
+    r"""DeleteEventSubscriptions请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers 站点 ID</p>
+        :type ZoneId: str
+        :param _SubscriptionIds: <p>要删除的订阅 ID 列表，每项为数字字符串，最多 100 个</p>
+        :type SubscriptionIds: list of str
+        """
+        self._ZoneId = None
+        self._SubscriptionIds = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers 站点 ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def SubscriptionIds(self):
+        r"""<p>要删除的订阅 ID 列表，每项为数字字符串，最多 100 个</p>
+        :rtype: list of str
+        """
+        return self._SubscriptionIds
+
+    @SubscriptionIds.setter
+    def SubscriptionIds(self, SubscriptionIds):
+        self._SubscriptionIds = SubscriptionIds
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._SubscriptionIds = params.get("SubscriptionIds")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteEventSubscriptionsResponse(AbstractModel):
+    r"""DeleteEventSubscriptions返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
         self._RequestId = params.get("RequestId")
 
 
@@ -7319,6 +7856,199 @@ class DescribeEnvironmentsResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeEventSubscriptionsRequest(AbstractModel):
+    r"""DescribeEventSubscriptions请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers 站点 ID</p>
+        :type ZoneId: str
+        :param _PageNumber: <p>页码，从 1 开始</p>
+        :type PageNumber: int
+        :param _PageSize: <p>每页条数，取值 1~100</p>
+        :type PageSize: int
+        :param _ProjectId: <p>按项目 ID 筛选，返回订阅了该项目或订阅了全部项目的记录</p>
+        :type ProjectId: str
+        :param _EventType: <p>按事件类型筛选，返回包含该事件类型的订阅。取值同 CreateEventSubscriptions 的 EventTypes</p>
+        :type EventType: str
+        :param _NotificationType: <p>按通知方式筛选。取值：webhook（Webhook 推送）、internal（站内信）</p>
+        :type NotificationType: str
+        :param _IsActive: <p>按启用状态筛选</p>
+        :type IsActive: bool
+        """
+        self._ZoneId = None
+        self._PageNumber = None
+        self._PageSize = None
+        self._ProjectId = None
+        self._EventType = None
+        self._NotificationType = None
+        self._IsActive = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers 站点 ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def PageNumber(self):
+        r"""<p>页码，从 1 开始</p>
+        :rtype: int
+        """
+        return self._PageNumber
+
+    @PageNumber.setter
+    def PageNumber(self, PageNumber):
+        self._PageNumber = PageNumber
+
+    @property
+    def PageSize(self):
+        r"""<p>每页条数，取值 1~100</p>
+        :rtype: int
+        """
+        return self._PageSize
+
+    @PageSize.setter
+    def PageSize(self, PageSize):
+        self._PageSize = PageSize
+
+    @property
+    def ProjectId(self):
+        r"""<p>按项目 ID 筛选，返回订阅了该项目或订阅了全部项目的记录</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def EventType(self):
+        r"""<p>按事件类型筛选，返回包含该事件类型的订阅。取值同 CreateEventSubscriptions 的 EventTypes</p>
+        :rtype: str
+        """
+        return self._EventType
+
+    @EventType.setter
+    def EventType(self, EventType):
+        self._EventType = EventType
+
+    @property
+    def NotificationType(self):
+        r"""<p>按通知方式筛选。取值：webhook（Webhook 推送）、internal（站内信）</p>
+        :rtype: str
+        """
+        return self._NotificationType
+
+    @NotificationType.setter
+    def NotificationType(self, NotificationType):
+        self._NotificationType = NotificationType
+
+    @property
+    def IsActive(self):
+        r"""<p>按启用状态筛选</p>
+        :rtype: bool
+        """
+        return self._IsActive
+
+    @IsActive.setter
+    def IsActive(self, IsActive):
+        self._IsActive = IsActive
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._PageNumber = params.get("PageNumber")
+        self._PageSize = params.get("PageSize")
+        self._ProjectId = params.get("ProjectId")
+        self._EventType = params.get("EventType")
+        self._NotificationType = params.get("NotificationType")
+        self._IsActive = params.get("IsActive")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeEventSubscriptionsResponse(AbstractModel):
+    r"""DescribeEventSubscriptions返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>符合条件的订阅总数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TotalCount: int
+        :param _SubscriptionList: <p>订阅列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SubscriptionList: list of EventSubscription
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._SubscriptionList = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>符合条件的订阅总数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def SubscriptionList(self):
+        r"""<p>订阅列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of EventSubscription
+        """
+        return self._SubscriptionList
+
+    @SubscriptionList.setter
+    def SubscriptionList(self, SubscriptionList):
+        self._SubscriptionList = SubscriptionList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("SubscriptionList") is not None:
+            self._SubscriptionList = []
+            for item in params.get("SubscriptionList"):
+                obj = EventSubscription()
+                obj._deserialize(item)
+                self._SubscriptionList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeProjectDatabasesRequest(AbstractModel):
     r"""DescribeProjectDatabases请求参数结构体
 
@@ -9156,6 +9886,261 @@ class EnvironmentEnvVar(AbstractModel):
         
 
 
+class EnvironmentVariableInput(AbstractModel):
+    r"""环境专属环境变量
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>环境变量 ID。仅 ModifyEnvironment 使用：传入已有变量的 ID 表示按 ID 修改该变量（可改 Key）；CreateEnvironment 忽略此字段</p>
+        :type Id: int
+        :param _Key: <p>变量名，最长 255 个字符，同一请求内不可重复</p>
+        :type Key: str
+        :param _Value: <p>变量值，最长 1000 个字符</p>
+        :type Value: str
+        :param _Comment: <p>备注，最长 255 个字符</p>
+        :type Comment: str
+        """
+        self._Id = None
+        self._Key = None
+        self._Value = None
+        self._Comment = None
+
+    @property
+    def Id(self):
+        r"""<p>环境变量 ID。仅 ModifyEnvironment 使用：传入已有变量的 ID 表示按 ID 修改该变量（可改 Key）；CreateEnvironment 忽略此字段</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Key(self):
+        r"""<p>变量名，最长 255 个字符，同一请求内不可重复</p>
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def Value(self):
+        r"""<p>变量值，最长 1000 个字符</p>
+        :rtype: str
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+    @property
+    def Comment(self):
+        r"""<p>备注，最长 255 个字符</p>
+        :rtype: str
+        """
+        return self._Comment
+
+    @Comment.setter
+    def Comment(self, Comment):
+        self._Comment = Comment
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._Key = params.get("Key")
+        self._Value = params.get("Value")
+        self._Comment = params.get("Comment")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EventSubscription(AbstractModel):
+    r"""事件订阅详情
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SubscriptionId: <p>订阅 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SubscriptionId: str
+        :param _ZoneId: <p>站点 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ZoneId: str
+        :param _ProjectIds: <p>订阅的项目 ID 列表；为 null 表示订阅站点下全部项目</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProjectIds: list of str
+        :param _EventTypes: <p>订阅的事件类型列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EventTypes: list of str
+        :param _NotificationType: <p>通知方式：webhook（Webhook 推送）、internal（站内信）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type NotificationType: str
+        :param _TargetUrl: <p>Webhook 推送地址；非 webhook 方式为 null</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TargetUrl: str
+        :param _IsActive: <p>是否启用</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type IsActive: bool
+        :param _CreatedAt: <p>创建时间，ISO 8601 格式（UTC）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CreatedAt: str
+        :param _UpdatedAt: <p>更新时间，ISO 8601 格式（UTC）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type UpdatedAt: str
+        """
+        self._SubscriptionId = None
+        self._ZoneId = None
+        self._ProjectIds = None
+        self._EventTypes = None
+        self._NotificationType = None
+        self._TargetUrl = None
+        self._IsActive = None
+        self._CreatedAt = None
+        self._UpdatedAt = None
+
+    @property
+    def SubscriptionId(self):
+        r"""<p>订阅 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SubscriptionId
+
+    @SubscriptionId.setter
+    def SubscriptionId(self, SubscriptionId):
+        self._SubscriptionId = SubscriptionId
+
+    @property
+    def ZoneId(self):
+        r"""<p>站点 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def ProjectIds(self):
+        r"""<p>订阅的项目 ID 列表；为 null 表示订阅站点下全部项目</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._ProjectIds
+
+    @ProjectIds.setter
+    def ProjectIds(self, ProjectIds):
+        self._ProjectIds = ProjectIds
+
+    @property
+    def EventTypes(self):
+        r"""<p>订阅的事件类型列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._EventTypes
+
+    @EventTypes.setter
+    def EventTypes(self, EventTypes):
+        self._EventTypes = EventTypes
+
+    @property
+    def NotificationType(self):
+        r"""<p>通知方式：webhook（Webhook 推送）、internal（站内信）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._NotificationType
+
+    @NotificationType.setter
+    def NotificationType(self, NotificationType):
+        self._NotificationType = NotificationType
+
+    @property
+    def TargetUrl(self):
+        r"""<p>Webhook 推送地址；非 webhook 方式为 null</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TargetUrl
+
+    @TargetUrl.setter
+    def TargetUrl(self, TargetUrl):
+        self._TargetUrl = TargetUrl
+
+    @property
+    def IsActive(self):
+        r"""<p>是否启用</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._IsActive
+
+    @IsActive.setter
+    def IsActive(self, IsActive):
+        self._IsActive = IsActive
+
+    @property
+    def CreatedAt(self):
+        r"""<p>创建时间，ISO 8601 格式（UTC）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CreatedAt
+
+    @CreatedAt.setter
+    def CreatedAt(self, CreatedAt):
+        self._CreatedAt = CreatedAt
+
+    @property
+    def UpdatedAt(self):
+        r"""<p>更新时间，ISO 8601 格式（UTC）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._UpdatedAt
+
+    @UpdatedAt.setter
+    def UpdatedAt(self, UpdatedAt):
+        self._UpdatedAt = UpdatedAt
+
+
+    def _deserialize(self, params):
+        self._SubscriptionId = params.get("SubscriptionId")
+        self._ZoneId = params.get("ZoneId")
+        self._ProjectIds = params.get("ProjectIds")
+        self._EventTypes = params.get("EventTypes")
+        self._NotificationType = params.get("NotificationType")
+        self._TargetUrl = params.get("TargetUrl")
+        self._IsActive = params.get("IsActive")
+        self._CreatedAt = params.get("CreatedAt")
+        self._UpdatedAt = params.get("UpdatedAt")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ExecuteDatabaseStatementRequest(AbstractModel):
     r"""ExecuteDatabaseStatement请求参数结构体
 
@@ -9989,6 +10974,336 @@ class ModifyDatabaseBindingResponse(AbstractModel):
         self._DatabaseId = params.get("DatabaseId")
         self._ProjectId = params.get("ProjectId")
         self._Alias = params.get("Alias")
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyEnvironmentRequest(AbstractModel):
+    r"""ModifyEnvironment请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers 站点 ID</p>
+        :type ZoneId: str
+        :param _ProjectId: <p>项目 ID</p>
+        :type ProjectId: str
+        :param _Slug: <p>要修改的环境标识（不区分大小写），内置环境为 Production、Preview</p>
+        :type Slug: str
+        :param _Name: <p>环境名称，2~32 个字符；内置环境不允许修改</p>
+        :type Name: str
+        :param _Branches: <p>关联的 Git 分支规则列表，支持 glob 通配符，单条最长 255 个字符；传入即整体替换，不能与项目内其他环境重叠</p>
+        :type Branches: list of str
+        :param _AutoDeploy: <p>推送关联分支时是否自动部署；对 Production 环境不生效</p>
+        :type AutoDeploy: bool
+        :param _EnvVars: <p>环境专属环境变量。不传则保持不变；传入（包括空数组）则全量替换：未出现在列表中的变量会被删除，新 Key 会新增</p>
+        :type EnvVars: list of EnvironmentVariableInput
+        """
+        self._ZoneId = None
+        self._ProjectId = None
+        self._Slug = None
+        self._Name = None
+        self._Branches = None
+        self._AutoDeploy = None
+        self._EnvVars = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers 站点 ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def ProjectId(self):
+        r"""<p>项目 ID</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def Slug(self):
+        r"""<p>要修改的环境标识（不区分大小写），内置环境为 Production、Preview</p>
+        :rtype: str
+        """
+        return self._Slug
+
+    @Slug.setter
+    def Slug(self, Slug):
+        self._Slug = Slug
+
+    @property
+    def Name(self):
+        r"""<p>环境名称，2~32 个字符；内置环境不允许修改</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Branches(self):
+        r"""<p>关联的 Git 分支规则列表，支持 glob 通配符，单条最长 255 个字符；传入即整体替换，不能与项目内其他环境重叠</p>
+        :rtype: list of str
+        """
+        return self._Branches
+
+    @Branches.setter
+    def Branches(self, Branches):
+        self._Branches = Branches
+
+    @property
+    def AutoDeploy(self):
+        r"""<p>推送关联分支时是否自动部署；对 Production 环境不生效</p>
+        :rtype: bool
+        """
+        return self._AutoDeploy
+
+    @AutoDeploy.setter
+    def AutoDeploy(self, AutoDeploy):
+        self._AutoDeploy = AutoDeploy
+
+    @property
+    def EnvVars(self):
+        r"""<p>环境专属环境变量。不传则保持不变；传入（包括空数组）则全量替换：未出现在列表中的变量会被删除，新 Key 会新增</p>
+        :rtype: list of EnvironmentVariableInput
+        """
+        return self._EnvVars
+
+    @EnvVars.setter
+    def EnvVars(self, EnvVars):
+        self._EnvVars = EnvVars
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._ProjectId = params.get("ProjectId")
+        self._Slug = params.get("Slug")
+        self._Name = params.get("Name")
+        self._Branches = params.get("Branches")
+        self._AutoDeploy = params.get("AutoDeploy")
+        if params.get("EnvVars") is not None:
+            self._EnvVars = []
+            for item in params.get("EnvVars"):
+                obj = EnvironmentVariableInput()
+                obj._deserialize(item)
+                self._EnvVars.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyEnvironmentResponse(AbstractModel):
+    r"""ModifyEnvironment返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyEventSubscriptionsRequest(AbstractModel):
+    r"""ModifyEventSubscriptions请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers 站点 ID</p>
+        :type ZoneId: str
+        :param _SubscriptionId: <p>要修改的订阅 ID，即 CreateEventSubscriptions / DescribeEventSubscriptions 返回的 SubscriptionId</p>
+        :type SubscriptionId: str
+        :param _ProjectIds: <p>订阅的项目 ID 列表，单个 ID 长度 6~64。传入即整体替换，不传则保持不变</p>
+        :type ProjectIds: list of str
+        :param _EventTypes: <p>订阅的事件类型列表，传入时至少 1 个，整体替换；不传则保持不变。取值：deployment.created（部署创建）、deployment.building（部署构建中）、deployment.succeeded（部署成功）、deployment.failed（部署失败）、deployment.promoted（部署发布）、project.created（项目创建）、project.deleted（项目删除）、project.updated（项目更新）、domain.added（域名添加）、domain.verified（域名验证通过）、domain.ssl.issued（域名证书签发）</p>
+        :type EventTypes: list of str
+        :param _TargetUrl: <p>Webhook 推送地址，最长 500 个字符；不传则保持不变</p>
+        :type TargetUrl: str
+        :param _WebhookToken: <p>Webhook 鉴权 Token，长度 8~128；不传则保持不变</p>
+        :type WebhookToken: str
+        :param _IsActive: <p>是否启用订阅；不传则保持不变</p>
+        :type IsActive: bool
+        """
+        self._ZoneId = None
+        self._SubscriptionId = None
+        self._ProjectIds = None
+        self._EventTypes = None
+        self._TargetUrl = None
+        self._WebhookToken = None
+        self._IsActive = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers 站点 ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def SubscriptionId(self):
+        r"""<p>要修改的订阅 ID，即 CreateEventSubscriptions / DescribeEventSubscriptions 返回的 SubscriptionId</p>
+        :rtype: str
+        """
+        return self._SubscriptionId
+
+    @SubscriptionId.setter
+    def SubscriptionId(self, SubscriptionId):
+        self._SubscriptionId = SubscriptionId
+
+    @property
+    def ProjectIds(self):
+        r"""<p>订阅的项目 ID 列表，单个 ID 长度 6~64。传入即整体替换，不传则保持不变</p>
+        :rtype: list of str
+        """
+        return self._ProjectIds
+
+    @ProjectIds.setter
+    def ProjectIds(self, ProjectIds):
+        self._ProjectIds = ProjectIds
+
+    @property
+    def EventTypes(self):
+        r"""<p>订阅的事件类型列表，传入时至少 1 个，整体替换；不传则保持不变。取值：deployment.created（部署创建）、deployment.building（部署构建中）、deployment.succeeded（部署成功）、deployment.failed（部署失败）、deployment.promoted（部署发布）、project.created（项目创建）、project.deleted（项目删除）、project.updated（项目更新）、domain.added（域名添加）、domain.verified（域名验证通过）、domain.ssl.issued（域名证书签发）</p>
+        :rtype: list of str
+        """
+        return self._EventTypes
+
+    @EventTypes.setter
+    def EventTypes(self, EventTypes):
+        self._EventTypes = EventTypes
+
+    @property
+    def TargetUrl(self):
+        r"""<p>Webhook 推送地址，最长 500 个字符；不传则保持不变</p>
+        :rtype: str
+        """
+        return self._TargetUrl
+
+    @TargetUrl.setter
+    def TargetUrl(self, TargetUrl):
+        self._TargetUrl = TargetUrl
+
+    @property
+    def WebhookToken(self):
+        r"""<p>Webhook 鉴权 Token，长度 8~128；不传则保持不变</p>
+        :rtype: str
+        """
+        return self._WebhookToken
+
+    @WebhookToken.setter
+    def WebhookToken(self, WebhookToken):
+        self._WebhookToken = WebhookToken
+
+    @property
+    def IsActive(self):
+        r"""<p>是否启用订阅；不传则保持不变</p>
+        :rtype: bool
+        """
+        return self._IsActive
+
+    @IsActive.setter
+    def IsActive(self, IsActive):
+        self._IsActive = IsActive
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._SubscriptionId = params.get("SubscriptionId")
+        self._ProjectIds = params.get("ProjectIds")
+        self._EventTypes = params.get("EventTypes")
+        self._TargetUrl = params.get("TargetUrl")
+        self._WebhookToken = params.get("WebhookToken")
+        self._IsActive = params.get("IsActive")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyEventSubscriptionsResponse(AbstractModel):
+    r"""ModifyEventSubscriptions返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SubscriptionId: <p>被修改的订阅 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SubscriptionId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._SubscriptionId = None
+        self._RequestId = None
+
+    @property
+    def SubscriptionId(self):
+        r"""<p>被修改的订阅 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SubscriptionId
+
+    @SubscriptionId.setter
+    def SubscriptionId(self, SubscriptionId):
+        self._SubscriptionId = SubscriptionId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._SubscriptionId = params.get("SubscriptionId")
         self._RequestId = params.get("RequestId")
 
 

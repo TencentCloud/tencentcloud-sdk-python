@@ -3632,8 +3632,11 @@ class CloudAppFilter(AbstractModel):
         r"""
         :param _ServiceNameList: <p>云应用过滤列表</p>
         :type ServiceNameList: list of str
+        :param _DeployTypes: <p>同时过滤多种类型资源</p>
+        :type DeployTypes: list of str
         """
         self._ServiceNameList = None
+        self._DeployTypes = None
 
     @property
     def ServiceNameList(self):
@@ -3646,9 +3649,21 @@ class CloudAppFilter(AbstractModel):
     def ServiceNameList(self, ServiceNameList):
         self._ServiceNameList = ServiceNameList
 
+    @property
+    def DeployTypes(self):
+        r"""<p>同时过滤多种类型资源</p>
+        :rtype: list of str
+        """
+        return self._DeployTypes
+
+    @DeployTypes.setter
+    def DeployTypes(self, DeployTypes):
+        self._DeployTypes = DeployTypes
+
 
     def _deserialize(self, params):
         self._ServiceNameList = params.get("ServiceNameList")
+        self._DeployTypes = params.get("DeployTypes")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

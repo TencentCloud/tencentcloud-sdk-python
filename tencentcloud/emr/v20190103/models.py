@@ -776,9 +776,12 @@ class AirflowGitCredentialInput(AbstractModel):
         :type Username: str
         :param _Token: <p>用户凭证</p>
         :type Token: str
+        :param _UserName: <p>用户名</p>
+        :type UserName: str
         """
         self._Username = None
         self._Token = None
+        self._UserName = None
 
     @property
     def Username(self):
@@ -802,10 +805,22 @@ class AirflowGitCredentialInput(AbstractModel):
     def Token(self, Token):
         self._Token = Token
 
+    @property
+    def UserName(self):
+        r"""<p>用户名</p>
+        :rtype: str
+        """
+        return self._UserName
+
+    @UserName.setter
+    def UserName(self, UserName):
+        self._UserName = UserName
+
 
     def _deserialize(self, params):
         self._Username = params.get("Username")
         self._Token = params.get("Token")
+        self._UserName = params.get("UserName")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -2818,6 +2833,87 @@ class CFSVolume(AbstractModel):
         
 
 
+class CFSVolumeInfo(AbstractModel):
+    r"""cfs简要信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Type: <p>cfs类型</p>
+        :type Type: str
+        :param _FileSystemId: <p>cfs的id</p>
+        :type FileSystemId: str
+        :param _SubPath: <p>挂载的子目录</p>
+        :type SubPath: str
+        :param _Disable: <p>是否禁用cfs</p>
+        :type Disable: bool
+        """
+        self._Type = None
+        self._FileSystemId = None
+        self._SubPath = None
+        self._Disable = None
+
+    @property
+    def Type(self):
+        r"""<p>cfs类型</p>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def FileSystemId(self):
+        r"""<p>cfs的id</p>
+        :rtype: str
+        """
+        return self._FileSystemId
+
+    @FileSystemId.setter
+    def FileSystemId(self, FileSystemId):
+        self._FileSystemId = FileSystemId
+
+    @property
+    def SubPath(self):
+        r"""<p>挂载的子目录</p>
+        :rtype: str
+        """
+        return self._SubPath
+
+    @SubPath.setter
+    def SubPath(self, SubPath):
+        self._SubPath = SubPath
+
+    @property
+    def Disable(self):
+        r"""<p>是否禁用cfs</p>
+        :rtype: bool
+        """
+        return self._Disable
+
+    @Disable.setter
+    def Disable(self, Disable):
+        self._Disable = Disable
+
+
+    def _deserialize(self, params):
+        self._Type = params.get("Type")
+        self._FileSystemId = params.get("FileSystemId")
+        self._SubPath = params.get("SubPath")
+        self._Disable = params.get("Disable")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class CLBSetting(AbstractModel):
     r"""容器集群Pod服务CLB设置
 
@@ -3938,6 +4034,16 @@ class ClusterInstancesInfo(AbstractModel):
         :param _MetaDBGroupInfo: <p>元数据信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type MetaDBGroupInfo: list of CustomMetaDBInfo
+        :param _IsTerminateProtection: <p>是否开启实例保护</p>
+        :type IsTerminateProtection: bool
+        :param _CFSVolumeList: <p>CFS挂载信息</p>
+        :type CFSVolumeList: list of CFSVolumeInfo
+        :param _SupportMultiDB: <p>集群是否支持多db场景</p>
+        :type SupportMultiDB: bool
+        :param _MetaDB: <p>元数据库信息</p>
+        :type MetaDB: str
+        :param _KdcSource: <p>KDC来源</p>
+        :type KdcSource: str
         """
         self._Id = None
         self._ClusterId = None
@@ -3988,6 +4094,11 @@ class ClusterInstancesInfo(AbstractModel):
         self._RedisId = None
         self._IsIOHungSelfRecovery = None
         self._MetaDBGroupInfo = None
+        self._IsTerminateProtection = None
+        self._CFSVolumeList = None
+        self._SupportMultiDB = None
+        self._MetaDB = None
+        self._KdcSource = None
 
     @property
     def Id(self):
@@ -4544,6 +4655,61 @@ class ClusterInstancesInfo(AbstractModel):
     def MetaDBGroupInfo(self, MetaDBGroupInfo):
         self._MetaDBGroupInfo = MetaDBGroupInfo
 
+    @property
+    def IsTerminateProtection(self):
+        r"""<p>是否开启实例保护</p>
+        :rtype: bool
+        """
+        return self._IsTerminateProtection
+
+    @IsTerminateProtection.setter
+    def IsTerminateProtection(self, IsTerminateProtection):
+        self._IsTerminateProtection = IsTerminateProtection
+
+    @property
+    def CFSVolumeList(self):
+        r"""<p>CFS挂载信息</p>
+        :rtype: list of CFSVolumeInfo
+        """
+        return self._CFSVolumeList
+
+    @CFSVolumeList.setter
+    def CFSVolumeList(self, CFSVolumeList):
+        self._CFSVolumeList = CFSVolumeList
+
+    @property
+    def SupportMultiDB(self):
+        r"""<p>集群是否支持多db场景</p>
+        :rtype: bool
+        """
+        return self._SupportMultiDB
+
+    @SupportMultiDB.setter
+    def SupportMultiDB(self, SupportMultiDB):
+        self._SupportMultiDB = SupportMultiDB
+
+    @property
+    def MetaDB(self):
+        r"""<p>元数据库信息</p>
+        :rtype: str
+        """
+        return self._MetaDB
+
+    @MetaDB.setter
+    def MetaDB(self, MetaDB):
+        self._MetaDB = MetaDB
+
+    @property
+    def KdcSource(self):
+        r"""<p>KDC来源</p>
+        :rtype: str
+        """
+        return self._KdcSource
+
+    @KdcSource.setter
+    def KdcSource(self, KdcSource):
+        self._KdcSource = KdcSource
+
 
     def _deserialize(self, params):
         self._Id = params.get("Id")
@@ -4624,6 +4790,16 @@ class ClusterInstancesInfo(AbstractModel):
                 obj = CustomMetaDBInfo()
                 obj._deserialize(item)
                 self._MetaDBGroupInfo.append(obj)
+        self._IsTerminateProtection = params.get("IsTerminateProtection")
+        if params.get("CFSVolumeList") is not None:
+            self._CFSVolumeList = []
+            for item in params.get("CFSVolumeList"):
+                obj = CFSVolumeInfo()
+                obj._deserialize(item)
+                self._CFSVolumeList.append(obj)
+        self._SupportMultiDB = params.get("SupportMultiDB")
+        self._MetaDB = params.get("MetaDB")
+        self._KdcSource = params.get("KdcSource")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -6396,6 +6572,12 @@ class CreateClusterRequest(AbstractModel):
         :type EnableCbsSysEncryptFlag: bool
         :param _MetaDBGroupInfo: <p>自定义metadb数据</p>
         :type MetaDBGroupInfo: list of CustomMetaDBInfo
+        :param _CFSVolumes: <p>CFS信息</p>
+        :type CFSVolumes: list of CFSVolume
+        :param _KdcSource: <p>kdc来源</p>
+        :type KdcSource: str
+        :param _ExternalKdcInfo: <p>外部kdc信息</p>
+        :type ExternalKdcInfo: :class:`tencentcloud.emr.v20190103.models.ExternalKdcInfo`
         """
         self._ProductVersion = None
         self._EnableSupportHAFlag = None
@@ -6427,6 +6609,9 @@ class CreateClusterRequest(AbstractModel):
         self._WebUiVersion = None
         self._EnableCbsSysEncryptFlag = None
         self._MetaDBGroupInfo = None
+        self._CFSVolumes = None
+        self._KdcSource = None
+        self._ExternalKdcInfo = None
 
     @property
     def ProductVersion(self):
@@ -6758,6 +6943,39 @@ class CreateClusterRequest(AbstractModel):
     def MetaDBGroupInfo(self, MetaDBGroupInfo):
         self._MetaDBGroupInfo = MetaDBGroupInfo
 
+    @property
+    def CFSVolumes(self):
+        r"""<p>CFS信息</p>
+        :rtype: list of CFSVolume
+        """
+        return self._CFSVolumes
+
+    @CFSVolumes.setter
+    def CFSVolumes(self, CFSVolumes):
+        self._CFSVolumes = CFSVolumes
+
+    @property
+    def KdcSource(self):
+        r"""<p>kdc来源</p>
+        :rtype: str
+        """
+        return self._KdcSource
+
+    @KdcSource.setter
+    def KdcSource(self, KdcSource):
+        self._KdcSource = KdcSource
+
+    @property
+    def ExternalKdcInfo(self):
+        r"""<p>外部kdc信息</p>
+        :rtype: :class:`tencentcloud.emr.v20190103.models.ExternalKdcInfo`
+        """
+        return self._ExternalKdcInfo
+
+    @ExternalKdcInfo.setter
+    def ExternalKdcInfo(self, ExternalKdcInfo):
+        self._ExternalKdcInfo = ExternalKdcInfo
+
 
     def _deserialize(self, params):
         self._ProductVersion = params.get("ProductVersion")
@@ -6828,6 +7046,16 @@ class CreateClusterRequest(AbstractModel):
                 obj = CustomMetaDBInfo()
                 obj._deserialize(item)
                 self._MetaDBGroupInfo.append(obj)
+        if params.get("CFSVolumes") is not None:
+            self._CFSVolumes = []
+            for item in params.get("CFSVolumes"):
+                obj = CFSVolume()
+                obj._deserialize(item)
+                self._CFSVolumes.append(obj)
+        self._KdcSource = params.get("KdcSource")
+        if params.get("ExternalKdcInfo") is not None:
+            self._ExternalKdcInfo = ExternalKdcInfo()
+            self._ExternalKdcInfo._deserialize(params.get("ExternalKdcInfo"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -8225,6 +8453,8 @@ class CustomMetaDBInfo(AbstractModel):
         :type DefaultMetaVersion: str
         :param _LinkInstanceId: <p>CDBId</p>
         :type LinkInstanceId: str
+        :param _Clustertype: 
+        :type Clustertype: str
         """
         self._MetaDataJdbcUrl = None
         self._MetaDataUser = None
@@ -8234,6 +8464,7 @@ class CustomMetaDBInfo(AbstractModel):
         self._Components = None
         self._DefaultMetaVersion = None
         self._LinkInstanceId = None
+        self._Clustertype = None
 
     @property
     def MetaDataJdbcUrl(self):
@@ -8323,6 +8554,21 @@ class CustomMetaDBInfo(AbstractModel):
     def LinkInstanceId(self, LinkInstanceId):
         self._LinkInstanceId = LinkInstanceId
 
+    @property
+    def Clustertype(self):
+        warnings.warn("parameter `Clustertype` is deprecated", DeprecationWarning) 
+
+        r"""
+        :rtype: str
+        """
+        return self._Clustertype
+
+    @Clustertype.setter
+    def Clustertype(self, Clustertype):
+        warnings.warn("parameter `Clustertype` is deprecated", DeprecationWarning) 
+
+        self._Clustertype = Clustertype
+
 
     def _deserialize(self, params):
         self._MetaDataJdbcUrl = params.get("MetaDataJdbcUrl")
@@ -8333,6 +8579,7 @@ class CustomMetaDBInfo(AbstractModel):
         self._Components = params.get("Components")
         self._DefaultMetaVersion = params.get("DefaultMetaVersion")
         self._LinkInstanceId = params.get("LinkInstanceId")
+        self._Clustertype = params.get("Clustertype")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -15092,10 +15339,13 @@ class DescribeMetaDBInfoResponse(AbstractModel):
         r"""
         :param _MetaDBGroupInfo: <p>自定义db数据</p>
         :type MetaDBGroupInfo: list of CustomMetaDBInfo
+        :param _TCQASoftwareList: <p>TCQA元数据信息</p>
+        :type TCQASoftwareList: list of TCQASoftware
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
         self._MetaDBGroupInfo = None
+        self._TCQASoftwareList = None
         self._RequestId = None
 
     @property
@@ -15108,6 +15358,17 @@ class DescribeMetaDBInfoResponse(AbstractModel):
     @MetaDBGroupInfo.setter
     def MetaDBGroupInfo(self, MetaDBGroupInfo):
         self._MetaDBGroupInfo = MetaDBGroupInfo
+
+    @property
+    def TCQASoftwareList(self):
+        r"""<p>TCQA元数据信息</p>
+        :rtype: list of TCQASoftware
+        """
+        return self._TCQASoftwareList
+
+    @TCQASoftwareList.setter
+    def TCQASoftwareList(self, TCQASoftwareList):
+        self._TCQASoftwareList = TCQASoftwareList
 
     @property
     def RequestId(self):
@@ -15128,6 +15389,12 @@ class DescribeMetaDBInfoResponse(AbstractModel):
                 obj = CustomMetaDBInfo()
                 obj._deserialize(item)
                 self._MetaDBGroupInfo.append(obj)
+        if params.get("TCQASoftwareList") is not None:
+            self._TCQASoftwareList = []
+            for item in params.get("TCQASoftwareList"):
+                obj = TCQASoftware()
+                obj._deserialize(item)
+                self._TCQASoftwareList.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -22443,6 +22710,308 @@ class ExternalAccess(AbstractModel):
         
 
 
+class ExternalHdfsInfo(AbstractModel):
+    r"""外部HDFS信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Depend: <p>是否依赖外部</p>
+        :type Depend: bool
+        :param _NameService: <p>namenode服务id</p>
+        :type NameService: str
+        :param _NameNodes: <p>namenode地址</p>
+        :type NameNodes: list of ExternalHdfsNameNode
+        """
+        self._Depend = None
+        self._NameService = None
+        self._NameNodes = None
+
+    @property
+    def Depend(self):
+        r"""<p>是否依赖外部</p>
+        :rtype: bool
+        """
+        return self._Depend
+
+    @Depend.setter
+    def Depend(self, Depend):
+        self._Depend = Depend
+
+    @property
+    def NameService(self):
+        r"""<p>namenode服务id</p>
+        :rtype: str
+        """
+        return self._NameService
+
+    @NameService.setter
+    def NameService(self, NameService):
+        self._NameService = NameService
+
+    @property
+    def NameNodes(self):
+        r"""<p>namenode地址</p>
+        :rtype: list of ExternalHdfsNameNode
+        """
+        return self._NameNodes
+
+    @NameNodes.setter
+    def NameNodes(self, NameNodes):
+        self._NameNodes = NameNodes
+
+
+    def _deserialize(self, params):
+        self._Depend = params.get("Depend")
+        self._NameService = params.get("NameService")
+        if params.get("NameNodes") is not None:
+            self._NameNodes = []
+            for item in params.get("NameNodes"):
+                obj = ExternalHdfsNameNode()
+                obj._deserialize(item)
+                self._NameNodes.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ExternalHdfsNameNode(AbstractModel):
+    r"""外部hdfs信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: <p>namenode名称</p>
+        :type Name: str
+        :param _RpcAddress: <p>rpc地址</p>
+        :type RpcAddress: str
+        :param _HttpAddress: <p>http地址</p>
+        :type HttpAddress: str
+        """
+        self._Name = None
+        self._RpcAddress = None
+        self._HttpAddress = None
+
+    @property
+    def Name(self):
+        r"""<p>namenode名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def RpcAddress(self):
+        r"""<p>rpc地址</p>
+        :rtype: str
+        """
+        return self._RpcAddress
+
+    @RpcAddress.setter
+    def RpcAddress(self, RpcAddress):
+        self._RpcAddress = RpcAddress
+
+    @property
+    def HttpAddress(self):
+        r"""<p>http地址</p>
+        :rtype: str
+        """
+        return self._HttpAddress
+
+    @HttpAddress.setter
+    def HttpAddress(self, HttpAddress):
+        self._HttpAddress = HttpAddress
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._RpcAddress = params.get("RpcAddress")
+        self._HttpAddress = params.get("HttpAddress")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ExternalKdcInfo(AbstractModel):
+    r"""外部KDC信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RealmName: <p>realm域名</p>
+        :type RealmName: str
+        :param _KdcHosts: <p>kdc地址</p>
+        :type KdcHosts: list of str
+        :param _CredentialMode: <p>凭据模式</p>
+        :type CredentialMode: str
+        :param _KAdminHosts: <p>KAdmin地址</p>
+        :type KAdminHosts: list of str
+        :param _KAdminPrincipal: <p>KAdmin的principal</p>
+        :type KAdminPrincipal: str
+        :param _KAdminPassword: <p>KAdmin密码</p>
+        :type KAdminPassword: str
+        :param _ServiceCredentials: <p>凭据</p>
+        :type ServiceCredentials: list of ServiceCredential
+        :param _DependServicesHDFS: <p>依赖HDFS服务</p>
+        :type DependServicesHDFS: :class:`tencentcloud.emr.v20190103.models.ExternalHdfsInfo`
+        :param _DependServicesZooKeeper: <p>依赖zookeeper服务</p>
+        :type DependServicesZooKeeper: :class:`tencentcloud.emr.v20190103.models.ExternalZkInfo`
+        """
+        self._RealmName = None
+        self._KdcHosts = None
+        self._CredentialMode = None
+        self._KAdminHosts = None
+        self._KAdminPrincipal = None
+        self._KAdminPassword = None
+        self._ServiceCredentials = None
+        self._DependServicesHDFS = None
+        self._DependServicesZooKeeper = None
+
+    @property
+    def RealmName(self):
+        r"""<p>realm域名</p>
+        :rtype: str
+        """
+        return self._RealmName
+
+    @RealmName.setter
+    def RealmName(self, RealmName):
+        self._RealmName = RealmName
+
+    @property
+    def KdcHosts(self):
+        r"""<p>kdc地址</p>
+        :rtype: list of str
+        """
+        return self._KdcHosts
+
+    @KdcHosts.setter
+    def KdcHosts(self, KdcHosts):
+        self._KdcHosts = KdcHosts
+
+    @property
+    def CredentialMode(self):
+        r"""<p>凭据模式</p>
+        :rtype: str
+        """
+        return self._CredentialMode
+
+    @CredentialMode.setter
+    def CredentialMode(self, CredentialMode):
+        self._CredentialMode = CredentialMode
+
+    @property
+    def KAdminHosts(self):
+        r"""<p>KAdmin地址</p>
+        :rtype: list of str
+        """
+        return self._KAdminHosts
+
+    @KAdminHosts.setter
+    def KAdminHosts(self, KAdminHosts):
+        self._KAdminHosts = KAdminHosts
+
+    @property
+    def KAdminPrincipal(self):
+        r"""<p>KAdmin的principal</p>
+        :rtype: str
+        """
+        return self._KAdminPrincipal
+
+    @KAdminPrincipal.setter
+    def KAdminPrincipal(self, KAdminPrincipal):
+        self._KAdminPrincipal = KAdminPrincipal
+
+    @property
+    def KAdminPassword(self):
+        r"""<p>KAdmin密码</p>
+        :rtype: str
+        """
+        return self._KAdminPassword
+
+    @KAdminPassword.setter
+    def KAdminPassword(self, KAdminPassword):
+        self._KAdminPassword = KAdminPassword
+
+    @property
+    def ServiceCredentials(self):
+        r"""<p>凭据</p>
+        :rtype: list of ServiceCredential
+        """
+        return self._ServiceCredentials
+
+    @ServiceCredentials.setter
+    def ServiceCredentials(self, ServiceCredentials):
+        self._ServiceCredentials = ServiceCredentials
+
+    @property
+    def DependServicesHDFS(self):
+        r"""<p>依赖HDFS服务</p>
+        :rtype: :class:`tencentcloud.emr.v20190103.models.ExternalHdfsInfo`
+        """
+        return self._DependServicesHDFS
+
+    @DependServicesHDFS.setter
+    def DependServicesHDFS(self, DependServicesHDFS):
+        self._DependServicesHDFS = DependServicesHDFS
+
+    @property
+    def DependServicesZooKeeper(self):
+        r"""<p>依赖zookeeper服务</p>
+        :rtype: :class:`tencentcloud.emr.v20190103.models.ExternalZkInfo`
+        """
+        return self._DependServicesZooKeeper
+
+    @DependServicesZooKeeper.setter
+    def DependServicesZooKeeper(self, DependServicesZooKeeper):
+        self._DependServicesZooKeeper = DependServicesZooKeeper
+
+
+    def _deserialize(self, params):
+        self._RealmName = params.get("RealmName")
+        self._KdcHosts = params.get("KdcHosts")
+        self._CredentialMode = params.get("CredentialMode")
+        self._KAdminHosts = params.get("KAdminHosts")
+        self._KAdminPrincipal = params.get("KAdminPrincipal")
+        self._KAdminPassword = params.get("KAdminPassword")
+        if params.get("ServiceCredentials") is not None:
+            self._ServiceCredentials = []
+            for item in params.get("ServiceCredentials"):
+                obj = ServiceCredential()
+                obj._deserialize(item)
+                self._ServiceCredentials.append(obj)
+        if params.get("DependServicesHDFS") is not None:
+            self._DependServicesHDFS = ExternalHdfsInfo()
+            self._DependServicesHDFS._deserialize(params.get("DependServicesHDFS"))
+        if params.get("DependServicesZooKeeper") is not None:
+            self._DependServicesZooKeeper = ExternalZkInfo()
+            self._DependServicesZooKeeper._deserialize(params.get("DependServicesZooKeeper"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ExternalService(AbstractModel):
     r"""共用组件信息
 
@@ -22519,6 +23088,57 @@ class ExternalService(AbstractModel):
                 obj = CustomServiceDefine()
                 obj._deserialize(item)
                 self._CustomServiceDefineList.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ExternalZkInfo(AbstractModel):
+    r"""外部zk信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Depend: <p>是否依赖外部</p>
+        :type Depend: bool
+        :param _Hosts: <p>主机ip端口</p>
+        :type Hosts: list of str
+        """
+        self._Depend = None
+        self._Hosts = None
+
+    @property
+    def Depend(self):
+        r"""<p>是否依赖外部</p>
+        :rtype: bool
+        """
+        return self._Depend
+
+    @Depend.setter
+    def Depend(self, Depend):
+        self._Depend = Depend
+
+    @property
+    def Hosts(self):
+        r"""<p>主机ip端口</p>
+        :rtype: list of str
+        """
+        return self._Hosts
+
+    @Hosts.setter
+    def Hosts(self, Hosts):
+        self._Hosts = Hosts
+
+
+    def _deserialize(self, params):
+        self._Depend = params.get("Depend")
+        self._Hosts = params.get("Hosts")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -22625,9 +23245,9 @@ class Filters(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Name: 字段名称
+        :param _Name: <p>字段名称</p>
         :type Name: str
-        :param _Values: 过滤字段值
+        :param _Values: <p>过滤字段值</p>
         :type Values: list of str
         """
         self._Name = None
@@ -22635,7 +23255,7 @@ class Filters(AbstractModel):
 
     @property
     def Name(self):
-        r"""字段名称
+        r"""<p>字段名称</p>
         :rtype: str
         """
         return self._Name
@@ -22646,7 +23266,7 @@ class Filters(AbstractModel):
 
     @property
     def Values(self):
-        r"""过滤字段值
+        r"""<p>过滤字段值</p>
         :rtype: list of str
         """
         return self._Values
@@ -22789,17 +23409,20 @@ class FlowParamsDesc(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PKey: 参数key
+        :param _PKey: <p>参数key</p>
         :type PKey: str
-        :param _PValue: 参数value
+        :param _PValue: <p>参数value</p>
         :type PValue: str
+        :param _Tips: <p>提示信息</p>
+        :type Tips: str
         """
         self._PKey = None
         self._PValue = None
+        self._Tips = None
 
     @property
     def PKey(self):
-        r"""参数key
+        r"""<p>参数key</p>
         :rtype: str
         """
         return self._PKey
@@ -22810,7 +23433,7 @@ class FlowParamsDesc(AbstractModel):
 
     @property
     def PValue(self):
-        r"""参数value
+        r"""<p>参数value</p>
         :rtype: str
         """
         return self._PValue
@@ -22819,10 +23442,22 @@ class FlowParamsDesc(AbstractModel):
     def PValue(self, PValue):
         self._PValue = PValue
 
+    @property
+    def Tips(self):
+        r"""<p>提示信息</p>
+        :rtype: str
+        """
+        return self._Tips
+
+    @Tips.setter
+    def Tips(self, Tips):
+        self._Tips = Tips
+
 
     def _deserialize(self, params):
         self._PKey = params.get("PKey")
         self._PValue = params.get("PValue")
+        self._Tips = params.get("Tips")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -23928,6 +24563,8 @@ class ImageInfoV2(AbstractModel):
         :type ImagePullSecret: :class:`tencentcloud.emr.v20190103.models.ImagePullSecret`
         :param _ImagePullPolicy: <p>镜像拉取策略</p>
         :type ImagePullPolicy: str
+        :param _UserName: <p>用户名</p>
+        :type UserName: str
         """
         self._ImageMode = None
         self._Region = None
@@ -23942,6 +24579,7 @@ class ImageInfoV2(AbstractModel):
         self._Password = None
         self._ImagePullSecret = None
         self._ImagePullPolicy = None
+        self._UserName = None
 
     @property
     def ImageMode(self):
@@ -24086,6 +24724,17 @@ class ImageInfoV2(AbstractModel):
     def ImagePullPolicy(self, ImagePullPolicy):
         self._ImagePullPolicy = ImagePullPolicy
 
+    @property
+    def UserName(self):
+        r"""<p>用户名</p>
+        :rtype: str
+        """
+        return self._UserName
+
+    @UserName.setter
+    def UserName(self, UserName):
+        self._UserName = UserName
+
 
     def _deserialize(self, params):
         self._ImageMode = params.get("ImageMode")
@@ -24103,6 +24752,7 @@ class ImageInfoV2(AbstractModel):
             self._ImagePullSecret = ImagePullSecret()
             self._ImagePullSecret._deserialize(params.get("ImagePullSecret"))
         self._ImagePullPolicy = params.get("ImagePullPolicy")
+        self._UserName = params.get("UserName")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -24866,6 +25516,10 @@ class InquiryPriceCreateInstanceRequest(AbstractModel):
         :type NeedCdbAudit: int
         :param _MetaDBGroupInfo: <p>自定义db数据</p>
         :type MetaDBGroupInfo: list of CustomMetaDBInfo
+        :param _KdcSource: <p>kdc来源</p>
+        :type KdcSource: str
+        :param _ExternalKdcInfo: <p>外部kdc信息</p>
+        :type ExternalKdcInfo: :class:`tencentcloud.emr.v20190103.models.ExternalKdcInfo`
         """
         self._TimeUnit = None
         self._TimeSpan = None
@@ -24887,6 +25541,8 @@ class InquiryPriceCreateInstanceRequest(AbstractModel):
         self._DefaultMetaVersion = None
         self._NeedCdbAudit = None
         self._MetaDBGroupInfo = None
+        self._KdcSource = None
+        self._ExternalKdcInfo = None
 
     @property
     def TimeUnit(self):
@@ -25108,6 +25764,28 @@ class InquiryPriceCreateInstanceRequest(AbstractModel):
     def MetaDBGroupInfo(self, MetaDBGroupInfo):
         self._MetaDBGroupInfo = MetaDBGroupInfo
 
+    @property
+    def KdcSource(self):
+        r"""<p>kdc来源</p>
+        :rtype: str
+        """
+        return self._KdcSource
+
+    @KdcSource.setter
+    def KdcSource(self, KdcSource):
+        self._KdcSource = KdcSource
+
+    @property
+    def ExternalKdcInfo(self):
+        r"""<p>外部kdc信息</p>
+        :rtype: :class:`tencentcloud.emr.v20190103.models.ExternalKdcInfo`
+        """
+        return self._ExternalKdcInfo
+
+    @ExternalKdcInfo.setter
+    def ExternalKdcInfo(self, ExternalKdcInfo):
+        self._ExternalKdcInfo = ExternalKdcInfo
+
 
     def _deserialize(self, params):
         self._TimeUnit = params.get("TimeUnit")
@@ -25153,6 +25831,10 @@ class InquiryPriceCreateInstanceRequest(AbstractModel):
                 obj = CustomMetaDBInfo()
                 obj._deserialize(item)
                 self._MetaDBGroupInfo.append(obj)
+        self._KdcSource = params.get("KdcSource")
+        if params.get("ExternalKdcInfo") is not None:
+            self._ExternalKdcInfo = ExternalKdcInfo()
+            self._ExternalKdcInfo._deserialize(params.get("ExternalKdcInfo"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -31050,12 +31732,15 @@ class ModifySLInstanceRequest(AbstractModel):
         :type ClientToken: str
         :param _DiskSize: <p>存储空间大小，需要是100的倍数，且不允许比当前存储空间小（只允许扩容）</p><p>单位：GB</p>
         :type DiskSize: int
+        :param _NodeType: <p>实例节点规格，可填写4C16G、8C32G、16C64G、32C128G，不区分大小写。</p>
+        :type NodeType: str
         """
         self._InstanceId = None
         self._Zone = None
         self._NodeNum = None
         self._ClientToken = None
         self._DiskSize = None
+        self._NodeType = None
 
     @property
     def InstanceId(self):
@@ -31112,6 +31797,17 @@ class ModifySLInstanceRequest(AbstractModel):
     def DiskSize(self, DiskSize):
         self._DiskSize = DiskSize
 
+    @property
+    def NodeType(self):
+        r"""<p>实例节点规格，可填写4C16G、8C32G、16C64G、32C128G，不区分大小写。</p>
+        :rtype: str
+        """
+        return self._NodeType
+
+    @NodeType.setter
+    def NodeType(self, NodeType):
+        self._NodeType = NodeType
+
 
     def _deserialize(self, params):
         self._InstanceId = params.get("InstanceId")
@@ -31119,6 +31815,7 @@ class ModifySLInstanceRequest(AbstractModel):
         self._NodeNum = params.get("NodeNum")
         self._ClientToken = params.get("ClientToken")
         self._DiskSize = params.get("DiskSize")
+        self._NodeType = params.get("NodeType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -32740,6 +33437,8 @@ class NodeHardwareInfo(AbstractModel):
         :type InstanceType: str
         :param _AgentInstalled: <p>是否已安装EMR Agent</p>
         :type AgentInstalled: bool
+        :param _AutoScaleGroupName: <p>弹性伸缩组名称</p>
+        :type AutoScaleGroupName: str
         """
         self._AppId = None
         self._SerialNo = None
@@ -32812,6 +33511,7 @@ class NodeHardwareInfo(AbstractModel):
         self._CUDNNVersion = None
         self._InstanceType = None
         self._AgentInstalled = None
+        self._AutoScaleGroupName = None
 
     @property
     def AppId(self):
@@ -33598,6 +34298,17 @@ class NodeHardwareInfo(AbstractModel):
     def AgentInstalled(self, AgentInstalled):
         self._AgentInstalled = AgentInstalled
 
+    @property
+    def AutoScaleGroupName(self):
+        r"""<p>弹性伸缩组名称</p>
+        :rtype: str
+        """
+        return self._AutoScaleGroupName
+
+    @AutoScaleGroupName.setter
+    def AutoScaleGroupName(self, AutoScaleGroupName):
+        self._AutoScaleGroupName = AutoScaleGroupName
+
 
     def _deserialize(self, params):
         self._AppId = params.get("AppId")
@@ -33690,6 +34401,7 @@ class NodeHardwareInfo(AbstractModel):
         self._CUDNNVersion = params.get("CUDNNVersion")
         self._InstanceType = params.get("InstanceType")
         self._AgentInstalled = params.get("AgentInstalled")
+        self._AutoScaleGroupName = params.get("AutoScaleGroupName")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -37926,32 +38638,36 @@ class PreExecuteFileSetting(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Path: 脚本在COS上路径
+        :param _Path: <p>脚本在COS上路径</p>
         :type Path: str
-        :param _Args: 执行脚本参数
+        :param _Args: <p>执行脚本参数</p>
         :type Args: str
-        :param _Bucket: COS的Bucket名称
+        :param _Bucket: <p>COS的Bucket名称</p>
         :type Bucket: str
-        :param _Region: COS的Region名称
+        :param _Region: <p>COS的Region名称</p>
         :type Region: str
-        :param _Domain: COS的Domain数据
+        :param _Domain: <p>COS的Domain数据</p>
         :type Domain: str
-        :param _RunOrder: 执行顺序
+        :param _RunOrder: <p>执行顺序</p>
         :type RunOrder: int
-        :param _WhenRun: resourceAfter 或 clusterAfter
+        :param _WhenRun: <p>resourceAfter（资源申请完成、主机初始化完成后）、clusterBefore（软件安装完成后、集群启动前）、clusterAfter（集群启动完成后）、serviceBefore（节点销毁（缩容）流程中）</p>
         :type WhenRun: str
-        :param _CosFileName: 脚本文件名
+        :param _CosFileName: <p>脚本文件名</p>
         :type CosFileName: str
-        :param _CosFileURI: 脚本的cos地址
+        :param _CosFileURI: <p>脚本的cos地址</p>
         :type CosFileURI: str
-        :param _CosSecretId: cos的SecretId
+        :param _CosSecretId: <p>cos的SecretId</p>
         :type CosSecretId: str
-        :param _CosSecretKey: Cos的SecretKey
+        :param _CosSecretKey: <p>Cos的SecretKey</p>
         :type CosSecretKey: str
-        :param _AppId: cos的appid
+        :param _AppId: <p>cos的appid</p>
         :type AppId: str
-        :param _Remark: 备注
+        :param _Remark: <p>备注</p>
         :type Remark: str
+        :param _NodeTypes: <p>节点类型</p>
+        :type NodeTypes: list of str
+        :param _FailurePolicy: <p>脚本执行规则</p>
+        :type FailurePolicy: str
         """
         self._Path = None
         self._Args = None
@@ -37966,10 +38682,12 @@ class PreExecuteFileSetting(AbstractModel):
         self._CosSecretKey = None
         self._AppId = None
         self._Remark = None
+        self._NodeTypes = None
+        self._FailurePolicy = None
 
     @property
     def Path(self):
-        r"""脚本在COS上路径
+        r"""<p>脚本在COS上路径</p>
         :rtype: str
         """
         return self._Path
@@ -37980,7 +38698,7 @@ class PreExecuteFileSetting(AbstractModel):
 
     @property
     def Args(self):
-        r"""执行脚本参数
+        r"""<p>执行脚本参数</p>
         :rtype: str
         """
         return self._Args
@@ -37991,7 +38709,7 @@ class PreExecuteFileSetting(AbstractModel):
 
     @property
     def Bucket(self):
-        r"""COS的Bucket名称
+        r"""<p>COS的Bucket名称</p>
         :rtype: str
         """
         return self._Bucket
@@ -38002,7 +38720,7 @@ class PreExecuteFileSetting(AbstractModel):
 
     @property
     def Region(self):
-        r"""COS的Region名称
+        r"""<p>COS的Region名称</p>
         :rtype: str
         """
         return self._Region
@@ -38013,7 +38731,7 @@ class PreExecuteFileSetting(AbstractModel):
 
     @property
     def Domain(self):
-        r"""COS的Domain数据
+        r"""<p>COS的Domain数据</p>
         :rtype: str
         """
         return self._Domain
@@ -38024,7 +38742,7 @@ class PreExecuteFileSetting(AbstractModel):
 
     @property
     def RunOrder(self):
-        r"""执行顺序
+        r"""<p>执行顺序</p>
         :rtype: int
         """
         return self._RunOrder
@@ -38035,7 +38753,7 @@ class PreExecuteFileSetting(AbstractModel):
 
     @property
     def WhenRun(self):
-        r"""resourceAfter 或 clusterAfter
+        r"""<p>resourceAfter（资源申请完成、主机初始化完成后）、clusterBefore（软件安装完成后、集群启动前）、clusterAfter（集群启动完成后）、serviceBefore（节点销毁（缩容）流程中）</p>
         :rtype: str
         """
         return self._WhenRun
@@ -38046,7 +38764,7 @@ class PreExecuteFileSetting(AbstractModel):
 
     @property
     def CosFileName(self):
-        r"""脚本文件名
+        r"""<p>脚本文件名</p>
         :rtype: str
         """
         return self._CosFileName
@@ -38057,7 +38775,7 @@ class PreExecuteFileSetting(AbstractModel):
 
     @property
     def CosFileURI(self):
-        r"""脚本的cos地址
+        r"""<p>脚本的cos地址</p>
         :rtype: str
         """
         return self._CosFileURI
@@ -38068,7 +38786,7 @@ class PreExecuteFileSetting(AbstractModel):
 
     @property
     def CosSecretId(self):
-        r"""cos的SecretId
+        r"""<p>cos的SecretId</p>
         :rtype: str
         """
         return self._CosSecretId
@@ -38079,7 +38797,7 @@ class PreExecuteFileSetting(AbstractModel):
 
     @property
     def CosSecretKey(self):
-        r"""Cos的SecretKey
+        r"""<p>Cos的SecretKey</p>
         :rtype: str
         """
         return self._CosSecretKey
@@ -38090,7 +38808,7 @@ class PreExecuteFileSetting(AbstractModel):
 
     @property
     def AppId(self):
-        r"""cos的appid
+        r"""<p>cos的appid</p>
         :rtype: str
         """
         return self._AppId
@@ -38101,7 +38819,7 @@ class PreExecuteFileSetting(AbstractModel):
 
     @property
     def Remark(self):
-        r"""备注
+        r"""<p>备注</p>
         :rtype: str
         """
         return self._Remark
@@ -38109,6 +38827,28 @@ class PreExecuteFileSetting(AbstractModel):
     @Remark.setter
     def Remark(self, Remark):
         self._Remark = Remark
+
+    @property
+    def NodeTypes(self):
+        r"""<p>节点类型</p>
+        :rtype: list of str
+        """
+        return self._NodeTypes
+
+    @NodeTypes.setter
+    def NodeTypes(self, NodeTypes):
+        self._NodeTypes = NodeTypes
+
+    @property
+    def FailurePolicy(self):
+        r"""<p>脚本执行规则</p>
+        :rtype: str
+        """
+        return self._FailurePolicy
+
+    @FailurePolicy.setter
+    def FailurePolicy(self, FailurePolicy):
+        self._FailurePolicy = FailurePolicy
 
 
     def _deserialize(self, params):
@@ -38125,6 +38865,8 @@ class PreExecuteFileSetting(AbstractModel):
         self._CosSecretKey = params.get("CosSecretKey")
         self._AppId = params.get("AppId")
         self._Remark = params.get("Remark")
+        self._NodeTypes = params.get("NodeTypes")
+        self._FailurePolicy = params.get("FailurePolicy")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -43208,6 +43950,102 @@ class ServiceBasicRestartInfo(AbstractModel):
         
 
 
+class ServiceCredential(AbstractModel):
+    r"""组件在kdc相关配置信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Service: <p>服务</p>
+        :type Service: str
+        :param _Principal: <p>principal名称</p>
+        :type Principal: str
+        :param _KeyTabUrl: <p>keytab的下载地址</p>
+        :type KeyTabUrl: str
+        :param _KeyTabMd5: <p>下载文件的md5</p>
+        :type KeyTabMd5: str
+        :param _HttpPrincipal: <p>服务的principal</p>
+        :type HttpPrincipal: str
+        """
+        self._Service = None
+        self._Principal = None
+        self._KeyTabUrl = None
+        self._KeyTabMd5 = None
+        self._HttpPrincipal = None
+
+    @property
+    def Service(self):
+        r"""<p>服务</p>
+        :rtype: str
+        """
+        return self._Service
+
+    @Service.setter
+    def Service(self, Service):
+        self._Service = Service
+
+    @property
+    def Principal(self):
+        r"""<p>principal名称</p>
+        :rtype: str
+        """
+        return self._Principal
+
+    @Principal.setter
+    def Principal(self, Principal):
+        self._Principal = Principal
+
+    @property
+    def KeyTabUrl(self):
+        r"""<p>keytab的下载地址</p>
+        :rtype: str
+        """
+        return self._KeyTabUrl
+
+    @KeyTabUrl.setter
+    def KeyTabUrl(self, KeyTabUrl):
+        self._KeyTabUrl = KeyTabUrl
+
+    @property
+    def KeyTabMd5(self):
+        r"""<p>下载文件的md5</p>
+        :rtype: str
+        """
+        return self._KeyTabMd5
+
+    @KeyTabMd5.setter
+    def KeyTabMd5(self, KeyTabMd5):
+        self._KeyTabMd5 = KeyTabMd5
+
+    @property
+    def HttpPrincipal(self):
+        r"""<p>服务的principal</p>
+        :rtype: str
+        """
+        return self._HttpPrincipal
+
+    @HttpPrincipal.setter
+    def HttpPrincipal(self, HttpPrincipal):
+        self._HttpPrincipal = HttpPrincipal
+
+
+    def _deserialize(self, params):
+        self._Service = params.get("Service")
+        self._Principal = params.get("Principal")
+        self._KeyTabUrl = params.get("KeyTabUrl")
+        self._KeyTabMd5 = params.get("KeyTabMd5")
+        self._HttpPrincipal = params.get("HttpPrincipal")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ServiceDeploy(AbstractModel):
     r"""节点部署配置信息，给tf侧同学使用
 
@@ -44495,40 +45333,44 @@ class StageInfoDetail(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Stage: 步骤
+        :param _Stage: <p>步骤</p>
         :type Stage: str
-        :param _Name: 步骤名
+        :param _Name: <p>步骤名</p>
         :type Name: str
-        :param _IsShow: 是否展示
+        :param _IsShow: <p>是否展示</p>
         :type IsShow: bool
-        :param _IsSubFlow: 是否子流程
+        :param _IsSubFlow: <p>是否子流程</p>
         :type IsSubFlow: bool
-        :param _SubFlowFlag: 子流程标签
+        :param _SubFlowFlag: <p>子流程标签</p>
         :type SubFlowFlag: str
-        :param _Status: 步骤运行状态：0:未开始 1:进行中 2:已完成 3:部分完成  -1:失败
+        :param _Status: <p>步骤运行状态：0:未开始 1:进行中 2:已完成 3:部分完成  -1:失败</p>
         :type Status: int
-        :param _Desc: 步骤运行状态描述
+        :param _Desc: <p>步骤运行状态描述</p>
         :type Desc: str
-        :param _Progress: 运行进度
+        :param _Progress: <p>运行进度</p>
         :type Progress: float
-        :param _Starttime: 开始时间
+        :param _Starttime: <p>结束时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Starttime: str
-        :param _Endtime: 结束时间
+        :param _Endtime: <p>开始时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Endtime: str
-        :param _HadWoodDetail: 是否有详情信息
+        :param _HadWoodDetail: <p>是否有详情信息</p>
         :type HadWoodDetail: bool
-        :param _WoodJobId: Wood子流程Id
+        :param _WoodJobId: <p>Wood子流程Id</p>
         :type WoodJobId: int
-        :param _LanguageKey: 多语言版本Key
+        :param _LanguageKey: <p>多语言版本Key</p>
         :type LanguageKey: str
-        :param _FailedReason: 如果stage失败，失败原因
+        :param _FailedReason: <p>如果stage失败，失败原因</p>
         :type FailedReason: str
-        :param _TimeConsuming: 步骤耗时
+        :param _TimeConsuming: <p>步骤耗时</p>
         :type TimeConsuming: str
-        :param _Id: id，前端用
+        :param _Id: <p>id，前端用</p>
         :type Id: int
+        :param _EndTime: <p>开始时间</p>
+        :type EndTime: str
+        :param _StartTime: <p>结束时间</p>
+        :type StartTime: str
         """
         self._Stage = None
         self._Name = None
@@ -44546,10 +45388,12 @@ class StageInfoDetail(AbstractModel):
         self._FailedReason = None
         self._TimeConsuming = None
         self._Id = None
+        self._EndTime = None
+        self._StartTime = None
 
     @property
     def Stage(self):
-        r"""步骤
+        r"""<p>步骤</p>
         :rtype: str
         """
         return self._Stage
@@ -44560,7 +45404,7 @@ class StageInfoDetail(AbstractModel):
 
     @property
     def Name(self):
-        r"""步骤名
+        r"""<p>步骤名</p>
         :rtype: str
         """
         return self._Name
@@ -44571,7 +45415,7 @@ class StageInfoDetail(AbstractModel):
 
     @property
     def IsShow(self):
-        r"""是否展示
+        r"""<p>是否展示</p>
         :rtype: bool
         """
         return self._IsShow
@@ -44582,7 +45426,7 @@ class StageInfoDetail(AbstractModel):
 
     @property
     def IsSubFlow(self):
-        r"""是否子流程
+        r"""<p>是否子流程</p>
         :rtype: bool
         """
         return self._IsSubFlow
@@ -44593,7 +45437,7 @@ class StageInfoDetail(AbstractModel):
 
     @property
     def SubFlowFlag(self):
-        r"""子流程标签
+        r"""<p>子流程标签</p>
         :rtype: str
         """
         return self._SubFlowFlag
@@ -44604,7 +45448,7 @@ class StageInfoDetail(AbstractModel):
 
     @property
     def Status(self):
-        r"""步骤运行状态：0:未开始 1:进行中 2:已完成 3:部分完成  -1:失败
+        r"""<p>步骤运行状态：0:未开始 1:进行中 2:已完成 3:部分完成  -1:失败</p>
         :rtype: int
         """
         return self._Status
@@ -44615,7 +45459,7 @@ class StageInfoDetail(AbstractModel):
 
     @property
     def Desc(self):
-        r"""步骤运行状态描述
+        r"""<p>步骤运行状态描述</p>
         :rtype: str
         """
         return self._Desc
@@ -44626,7 +45470,7 @@ class StageInfoDetail(AbstractModel):
 
     @property
     def Progress(self):
-        r"""运行进度
+        r"""<p>运行进度</p>
         :rtype: float
         """
         return self._Progress
@@ -44637,7 +45481,7 @@ class StageInfoDetail(AbstractModel):
 
     @property
     def Starttime(self):
-        r"""开始时间
+        r"""<p>结束时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -44649,7 +45493,7 @@ class StageInfoDetail(AbstractModel):
 
     @property
     def Endtime(self):
-        r"""结束时间
+        r"""<p>开始时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -44661,7 +45505,7 @@ class StageInfoDetail(AbstractModel):
 
     @property
     def HadWoodDetail(self):
-        r"""是否有详情信息
+        r"""<p>是否有详情信息</p>
         :rtype: bool
         """
         return self._HadWoodDetail
@@ -44672,7 +45516,7 @@ class StageInfoDetail(AbstractModel):
 
     @property
     def WoodJobId(self):
-        r"""Wood子流程Id
+        r"""<p>Wood子流程Id</p>
         :rtype: int
         """
         return self._WoodJobId
@@ -44683,7 +45527,7 @@ class StageInfoDetail(AbstractModel):
 
     @property
     def LanguageKey(self):
-        r"""多语言版本Key
+        r"""<p>多语言版本Key</p>
         :rtype: str
         """
         return self._LanguageKey
@@ -44694,7 +45538,7 @@ class StageInfoDetail(AbstractModel):
 
     @property
     def FailedReason(self):
-        r"""如果stage失败，失败原因
+        r"""<p>如果stage失败，失败原因</p>
         :rtype: str
         """
         return self._FailedReason
@@ -44705,7 +45549,7 @@ class StageInfoDetail(AbstractModel):
 
     @property
     def TimeConsuming(self):
-        r"""步骤耗时
+        r"""<p>步骤耗时</p>
         :rtype: str
         """
         return self._TimeConsuming
@@ -44716,7 +45560,7 @@ class StageInfoDetail(AbstractModel):
 
     @property
     def Id(self):
-        r"""id，前端用
+        r"""<p>id，前端用</p>
         :rtype: int
         """
         return self._Id
@@ -44724,6 +45568,28 @@ class StageInfoDetail(AbstractModel):
     @Id.setter
     def Id(self, Id):
         self._Id = Id
+
+    @property
+    def EndTime(self):
+        r"""<p>开始时间</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def StartTime(self):
+        r"""<p>结束时间</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
 
 
     def _deserialize(self, params):
@@ -44743,6 +45609,8 @@ class StageInfoDetail(AbstractModel):
         self._FailedReason = params.get("FailedReason")
         self._TimeConsuming = params.get("TimeConsuming")
         self._Id = params.get("Id")
+        self._EndTime = params.get("EndTime")
+        self._StartTime = params.get("StartTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -45794,6 +46662,87 @@ class SyncPodStateResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._RequestId = params.get("RequestId")
+
+
+class TCQASoftware(AbstractModel):
+    r"""TcqaSoftware
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SoftName: <p>软件名称</p>
+        :type SoftName: str
+        :param _SpaceId: <p>加速空间ID</p>
+        :type SpaceId: str
+        :param _SpaceName: <p>加速空间名称</p>
+        :type SpaceName: str
+        :param _Capacity: <p>容量大小</p>
+        :type Capacity: int
+        """
+        self._SoftName = None
+        self._SpaceId = None
+        self._SpaceName = None
+        self._Capacity = None
+
+    @property
+    def SoftName(self):
+        r"""<p>软件名称</p>
+        :rtype: str
+        """
+        return self._SoftName
+
+    @SoftName.setter
+    def SoftName(self, SoftName):
+        self._SoftName = SoftName
+
+    @property
+    def SpaceId(self):
+        r"""<p>加速空间ID</p>
+        :rtype: str
+        """
+        return self._SpaceId
+
+    @SpaceId.setter
+    def SpaceId(self, SpaceId):
+        self._SpaceId = SpaceId
+
+    @property
+    def SpaceName(self):
+        r"""<p>加速空间名称</p>
+        :rtype: str
+        """
+        return self._SpaceName
+
+    @SpaceName.setter
+    def SpaceName(self, SpaceName):
+        self._SpaceName = SpaceName
+
+    @property
+    def Capacity(self):
+        r"""<p>容量大小</p>
+        :rtype: int
+        """
+        return self._Capacity
+
+    @Capacity.setter
+    def Capacity(self, Capacity):
+        self._Capacity = Capacity
+
+
+    def _deserialize(self, params):
+        self._SoftName = params.get("SoftName")
+        self._SpaceId = params.get("SpaceId")
+        self._SpaceName = params.get("SpaceName")
+        self._Capacity = params.get("Capacity")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
 
 
 class TableSchemaItem(AbstractModel):
@@ -47980,26 +48929,32 @@ class UserInfoForUserManager(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _UserName: 用户名
+        :param _UserName: <p>用户名</p>
         :type UserName: str
-        :param _UserGroup: 用户所属的组
+        :param _UserGroup: <p>用户所属的组</p>
         :type UserGroup: str
-        :param _PassWord: 密码
+        :param _PassWord: <p>密码</p>
         :type PassWord: str
-        :param _ReMark: 备注
+        :param _ReMark: <p>备注</p>
         :type ReMark: str
-        :param _Groups: 用户副组
+        :param _Groups: <p>用户副组</p>
         :type Groups: list of str
+        :param _Password: <p>密码</p>
+        :type Password: str
+        :param _Remark: <p>备注</p>
+        :type Remark: str
         """
         self._UserName = None
         self._UserGroup = None
         self._PassWord = None
         self._ReMark = None
         self._Groups = None
+        self._Password = None
+        self._Remark = None
 
     @property
     def UserName(self):
-        r"""用户名
+        r"""<p>用户名</p>
         :rtype: str
         """
         return self._UserName
@@ -48010,7 +48965,7 @@ class UserInfoForUserManager(AbstractModel):
 
     @property
     def UserGroup(self):
-        r"""用户所属的组
+        r"""<p>用户所属的组</p>
         :rtype: str
         """
         return self._UserGroup
@@ -48021,7 +48976,7 @@ class UserInfoForUserManager(AbstractModel):
 
     @property
     def PassWord(self):
-        r"""密码
+        r"""<p>密码</p>
         :rtype: str
         """
         return self._PassWord
@@ -48032,7 +48987,7 @@ class UserInfoForUserManager(AbstractModel):
 
     @property
     def ReMark(self):
-        r"""备注
+        r"""<p>备注</p>
         :rtype: str
         """
         return self._ReMark
@@ -48043,7 +48998,7 @@ class UserInfoForUserManager(AbstractModel):
 
     @property
     def Groups(self):
-        r"""用户副组
+        r"""<p>用户副组</p>
         :rtype: list of str
         """
         return self._Groups
@@ -48052,6 +49007,28 @@ class UserInfoForUserManager(AbstractModel):
     def Groups(self, Groups):
         self._Groups = Groups
 
+    @property
+    def Password(self):
+        r"""<p>密码</p>
+        :rtype: str
+        """
+        return self._Password
+
+    @Password.setter
+    def Password(self, Password):
+        self._Password = Password
+
+    @property
+    def Remark(self):
+        r"""<p>备注</p>
+        :rtype: str
+        """
+        return self._Remark
+
+    @Remark.setter
+    def Remark(self, Remark):
+        self._Remark = Remark
+
 
     def _deserialize(self, params):
         self._UserName = params.get("UserName")
@@ -48059,6 +49036,8 @@ class UserInfoForUserManager(AbstractModel):
         self._PassWord = params.get("PassWord")
         self._ReMark = params.get("ReMark")
         self._Groups = params.get("Groups")
+        self._Password = params.get("Password")
+        self._Remark = params.get("Remark")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

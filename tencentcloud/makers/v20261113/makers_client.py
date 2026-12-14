@@ -141,6 +141,52 @@ class MakersClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateEnvironment(self, request):
+        r"""为项目创建自定义环境（Custom 类型）。可指定环境标识 Slug、关联 Git 分支、自动部署开关及环境专属环境变量。自定义环境数量受站点套餐限制，免费版不支持；分支规则不能与项目内其他环境重叠。
+
+        :param request: Request instance for CreateEnvironment.
+        :type request: :class:`tencentcloud.makers.v20261113.models.CreateEnvironmentRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.CreateEnvironmentResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateEnvironment", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateEnvironmentResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateEventSubscriptions(self, request):
+        r"""在站点下创建事件订阅，项目部署、项目变更、域名变更等事件发生时按通知方式推送。每个站点每种通知方式只能创建一个订阅。Webhook 方式需提供推送地址，推送时通过 WebhookToken 供接收方校验来源，未指定时自动生成。
+
+        :param request: Request instance for CreateEventSubscriptions.
+        :type request: :class:`tencentcloud.makers.v20261113.models.CreateEventSubscriptionsRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.CreateEventSubscriptionsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateEventSubscriptions", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateEventSubscriptionsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateProject(self, request):
         r"""创建项目。上传制品时 Provider 传 Upload，Channel 传 Custom。
 
@@ -224,6 +270,52 @@ class MakersClient(AbstractClient):
             body = self.call("DeleteDatabase", params, headers=headers)
             response = json.loads(body)
             model = models.DeleteDatabaseResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteEnvironment(self, request):
+        r"""删除项目的自定义环境，内置环境（Production、Preview）不可删除。删除后该环境下的部署记录归入 Preview 环境；仅作用于该环境的环境变量被删除，多环境共享的变量仅移除该环境作用域。
+
+        :param request: Request instance for DeleteEnvironment.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DeleteEnvironmentRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DeleteEnvironmentResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteEnvironment", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteEnvironmentResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteEventSubscriptions(self, request):
+        r"""批量删除站点下的事件订阅，单次最多 100 个，重复 ID 自动去重。任一订阅不存在或不属于该站点时整批不删除并返回错误。
+
+        :param request: Request instance for DeleteEventSubscriptions.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DeleteEventSubscriptionsRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DeleteEventSubscriptionsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteEventSubscriptions", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteEventSubscriptionsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -624,6 +716,29 @@ class MakersClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeEventSubscriptions(self, request):
+        r"""分页查询站点下的事件订阅，支持按项目、事件类型、通知方式和启用状态筛选，按订阅 ID 升序返回。
+
+        :param request: Request instance for DescribeEventSubscriptions.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribeEventSubscriptionsRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribeEventSubscriptionsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeEventSubscriptions", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeEventSubscriptionsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeProjectDatabases(self, request):
         r"""列出某项目已绑定的库，按绑定时间降序。已删除的库不出现。
 
@@ -845,6 +960,52 @@ class MakersClient(AbstractClient):
             body = self.call("ModifyDatabaseBinding", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyDatabaseBindingResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyEnvironment(self, request):
+        r"""修改项目环境的名称、关联分支、自动部署开关或环境专属环境变量，通过 ProjectId + Slug 定位环境，Slug 不可修改。内置环境（Production、Preview）不允许修改名称；Production 始终自动部署，AutoDeploy 对其不生效。传入 EnvVars 时全量替换该环境下可见的环境变量。
+
+        :param request: Request instance for ModifyEnvironment.
+        :type request: :class:`tencentcloud.makers.v20261113.models.ModifyEnvironmentRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.ModifyEnvironmentResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyEnvironment", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyEnvironmentResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyEventSubscriptions(self, request):
+        r"""修改站点下已有事件订阅的项目范围、事件类型、推送地址、鉴权 Token 或启用状态，通过 SubscriptionId 定位订阅，通知方式不可修改。未传入的字段保持不变，ProjectIds、EventTypes 传入即整体替换；至少需要传入一个可修改字段。
+
+        :param request: Request instance for ModifyEventSubscriptions.
+        :type request: :class:`tencentcloud.makers.v20261113.models.ModifyEventSubscriptionsRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.ModifyEventSubscriptionsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyEventSubscriptions", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyEventSubscriptionsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

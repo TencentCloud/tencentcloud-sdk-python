@@ -25,17 +25,34 @@ class AddConsoleUsersRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _UserUins: <p>用户 UIN 列表，单次最多100个</p>
-        :type UserUins: list of str
-        :param _RoleIds: <p>角色 ID 列表</p><p>枚举值：</p><ul><li>2001： 控制台管理员</li><li>2002： 控制台成员</li></ul><p>可通过 ListConsoleRoles 接口获取</p>
+        :param _RoleIds: <p>角色 ID 列表，可通过 ListConsoleRoles 接口获取</p><p>枚举值：</p><ul><li>2001： 控制台管理员</li><li>2002： 控制台成员</li></ul>
         :type RoleIds: list of str
+        :param _UserUins: <p>用户 UIN 列表，单次最多100个，与 UserNames 二选一必传，同时传入或均不传入将返回错误。仅支持添加 CAM 中已存在的账号。</p>
+        :type UserUins: list of str
+        :param _UserNames: <p>要创建的角色SSO账号名列表，与 UserUins 二选一必传，同时传入或均不传入将返回错误</p><p>入参限制：字母、数字以及 +=,.@-_ 字符，最长 64 个字符</p>
+        :type UserNames: list of str
+        :param _CamRoleId: <p>Cam角色ID</p><p>身份提供商类型为SAML，且支持控制台登录的角色ID，您可以调用GetRole接口获取Role id：https://cloud.tencent.com/document/product/598/36221</p>
+        :type CamRoleId: str
         """
-        self._UserUins = None
         self._RoleIds = None
+        self._UserUins = None
+        self._UserNames = None
+        self._CamRoleId = None
+
+    @property
+    def RoleIds(self):
+        r"""<p>角色 ID 列表，可通过 ListConsoleRoles 接口获取</p><p>枚举值：</p><ul><li>2001： 控制台管理员</li><li>2002： 控制台成员</li></ul>
+        :rtype: list of str
+        """
+        return self._RoleIds
+
+    @RoleIds.setter
+    def RoleIds(self, RoleIds):
+        self._RoleIds = RoleIds
 
     @property
     def UserUins(self):
-        r"""<p>用户 UIN 列表，单次最多100个</p>
+        r"""<p>用户 UIN 列表，单次最多100个，与 UserNames 二选一必传，同时传入或均不传入将返回错误。仅支持添加 CAM 中已存在的账号。</p>
         :rtype: list of str
         """
         return self._UserUins
@@ -45,20 +62,33 @@ class AddConsoleUsersRequest(AbstractModel):
         self._UserUins = UserUins
 
     @property
-    def RoleIds(self):
-        r"""<p>角色 ID 列表</p><p>枚举值：</p><ul><li>2001： 控制台管理员</li><li>2002： 控制台成员</li></ul><p>可通过 ListConsoleRoles 接口获取</p>
+    def UserNames(self):
+        r"""<p>要创建的角色SSO账号名列表，与 UserUins 二选一必传，同时传入或均不传入将返回错误</p><p>入参限制：字母、数字以及 +=,.@-_ 字符，最长 64 个字符</p>
         :rtype: list of str
         """
-        return self._RoleIds
+        return self._UserNames
 
-    @RoleIds.setter
-    def RoleIds(self, RoleIds):
-        self._RoleIds = RoleIds
+    @UserNames.setter
+    def UserNames(self, UserNames):
+        self._UserNames = UserNames
+
+    @property
+    def CamRoleId(self):
+        r"""<p>Cam角色ID</p><p>身份提供商类型为SAML，且支持控制台登录的角色ID，您可以调用GetRole接口获取Role id：https://cloud.tencent.com/document/product/598/36221</p>
+        :rtype: str
+        """
+        return self._CamRoleId
+
+    @CamRoleId.setter
+    def CamRoleId(self, CamRoleId):
+        self._CamRoleId = CamRoleId
 
 
     def _deserialize(self, params):
-        self._UserUins = params.get("UserUins")
         self._RoleIds = params.get("RoleIds")
+        self._UserUins = params.get("UserUins")
+        self._UserNames = params.get("UserNames")
+        self._CamRoleId = params.get("CamRoleId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -121,14 +151,14 @@ class AddConsoleUsersRsp(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Status: 操作是否成功
+        :param _Status: <p>操作是否成功</p>
         :type Status: bool
         """
         self._Status = None
 
     @property
     def Status(self):
-        r"""操作是否成功
+        r"""<p>操作是否成功</p>
         :rtype: bool
         """
         return self._Status
@@ -27915,8 +27945,6 @@ class ListTagsRequest(AbstractModel):
         :type Control: int
         :param _Types: <p>标签类型列表（可选，多选，不传默认查询类型1和2）</p><p>枚举值：</p><ul><li>1：GOVERNANCE_LABEL：治理标签</li><li>2：CUSTOM_LABEL：自定义标签</li><li>3：PROPERTY_LABEL：属性标签</li><li>4：DESENSITIZATION_LABEL：脱敏标签</li></ul>
         :type Types: list of int
-        :param _KeyWord: <p>已废弃，请使用Keyword。关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
-        :type KeyWord: str
         :param _OrderBy: <p>排序方式列表（可选），不传默认按 ID 降序；每项格式为 "字段名 方向"</p><p>支持字段：</p><ul><li>CreateTime：创建时间</li><li>Id：标签ID</li></ul><p>支持方向：asc（升序）、desc（降序），不区分大小写</p><p>⚠️ 字段名或方向非法时返回参数错误</p>
         :type OrderBy: list of str
         :param _SourceTypes: <p>来源类型筛选（可选，不传不过滤）</p><p>枚举值：</p><ul><li>1：系统标签（由系统初始化注入）</li><li>2：自定义标签（用户创建）</li></ul>
@@ -27939,7 +27967,6 @@ class ListTagsRequest(AbstractModel):
         self._TagNames = None
         self._Control = None
         self._Types = None
-        self._KeyWord = None
         self._OrderBy = None
         self._SourceTypes = None
         self._SecurityTypes = None
@@ -28003,17 +28030,6 @@ class ListTagsRequest(AbstractModel):
     @Types.setter
     def Types(self, Types):
         self._Types = Types
-
-    @property
-    def KeyWord(self):
-        r"""<p>已废弃，请使用Keyword。关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
-        :rtype: str
-        """
-        return self._KeyWord
-
-    @KeyWord.setter
-    def KeyWord(self, KeyWord):
-        self._KeyWord = KeyWord
 
     @property
     def OrderBy(self):
@@ -28110,7 +28126,6 @@ class ListTagsRequest(AbstractModel):
         self._TagNames = params.get("TagNames")
         self._Control = params.get("Control")
         self._Types = params.get("Types")
-        self._KeyWord = params.get("KeyWord")
         self._OrderBy = params.get("OrderBy")
         self._SourceTypes = params.get("SourceTypes")
         self._SecurityTypes = params.get("SecurityTypes")

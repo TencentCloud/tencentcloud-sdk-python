@@ -18,6 +18,72 @@ import warnings
 from tencentcloud.common.abstract_model import AbstractModel
 
 
+class AIAgentAgentInfo(AbstractModel):
+    r"""主机上的单个 AI Agent 信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AgentName: <p>AI Agent 名称，如 OpenClaw、ClaudeCode、Hermes</p>
+        :type AgentName: str
+        :param _AgentModel: <p>AI Agent 使用的模型列表</p>
+        :type AgentModel: list of str
+        :param _IdentityTimeFirst: <p>该 Agent 的发现时间（首次识别时间）</p>
+        :type IdentityTimeFirst: str
+        """
+        self._AgentName = None
+        self._AgentModel = None
+        self._IdentityTimeFirst = None
+
+    @property
+    def AgentName(self):
+        r"""<p>AI Agent 名称，如 OpenClaw、ClaudeCode、Hermes</p>
+        :rtype: str
+        """
+        return self._AgentName
+
+    @AgentName.setter
+    def AgentName(self, AgentName):
+        self._AgentName = AgentName
+
+    @property
+    def AgentModel(self):
+        r"""<p>AI Agent 使用的模型列表</p>
+        :rtype: list of str
+        """
+        return self._AgentModel
+
+    @AgentModel.setter
+    def AgentModel(self, AgentModel):
+        self._AgentModel = AgentModel
+
+    @property
+    def IdentityTimeFirst(self):
+        r"""<p>该 Agent 的发现时间（首次识别时间）</p>
+        :rtype: str
+        """
+        return self._IdentityTimeFirst
+
+    @IdentityTimeFirst.setter
+    def IdentityTimeFirst(self, IdentityTimeFirst):
+        self._IdentityTimeFirst = IdentityTimeFirst
+
+
+    def _deserialize(self, params):
+        self._AgentName = params.get("AgentName")
+        self._AgentModel = params.get("AgentModel")
+        self._IdentityTimeFirst = params.get("IdentityTimeFirst")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class AIAgentAsset(AbstractModel):
     r"""Ai Agent 资产信息列表项
 
@@ -532,6 +598,480 @@ class AIAgentCredentialLocation(AbstractModel):
         
 
 
+class AIAgentHost(AbstractModel):
+    r"""AI Agent 主机信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _UUID: <p>主机 UUID</p>
+        :type UUID: str
+        :param _InstanceID: <p>实例 ID</p>
+        :type InstanceID: str
+        :param _InstanceName: <p>实例名称</p>
+        :type InstanceName: str
+        :param _AgentList: <p>该主机上的 AI Agent 列表</p>
+        :type AgentList: list of AIAgentAgentInfo
+        :param _MetadataRiskList: <p>主机元数据风险列表，主机上任一 Agent 命中即计入</p><p>枚举值：</p><ul><li>AK_TMP：元数据可获取临时密钥</li><li>USER_DATA：元数据可获取用户数据</li></ul>
+        :type MetadataRiskList: list of str
+        :param _IdentityTimeFirst: <p>首次识别时间</p>
+        :type IdentityTimeFirst: str
+        :param _IdentityTimeLast: <p>最近识别时间</p>
+        :type IdentityTimeLast: str
+        :param _IdentityMethod: <p>资产识别方式</p><p>枚举值：</p><ul><li>ASSET：资产识别</li><li>NETWORK：网络识别</li></ul>
+        :type IdentityMethod: str
+        :param _SandboxStat: <p>该主机的沙箱信息：流量/命令沙箱插件状态与各模块统计</p>
+        :type SandboxStat: :class:`tencentcloud.csip.v20221121.models.AIAgentHostSandbox`
+        :param _SkillStat: <p>该主机的技能扫描统计</p>
+        :type SkillStat: :class:`tencentcloud.csip.v20221121.models.SkillHostStat`
+        :param _PayStatus: <p>主机付费版本</p><p>枚举值：</p><ul><li>空（付费版本不可知：云主机信息缺失）</li><li>BASIC：基础版</li><li>PRO：专业版</li><li>ULTIMATE：旗舰版</li><li>CHEAP_PRO：普惠版</li></ul>
+        :type PayStatus: str
+        :param _MachineInfo: <p>主机基础信息，包括机器类型、IP、标签、主机唯一标识和地域</p>
+        :type MachineInfo: :class:`tencentcloud.csip.v20221121.models.AIAgentMachineInfo`
+        """
+        self._UUID = None
+        self._InstanceID = None
+        self._InstanceName = None
+        self._AgentList = None
+        self._MetadataRiskList = None
+        self._IdentityTimeFirst = None
+        self._IdentityTimeLast = None
+        self._IdentityMethod = None
+        self._SandboxStat = None
+        self._SkillStat = None
+        self._PayStatus = None
+        self._MachineInfo = None
+
+    @property
+    def UUID(self):
+        r"""<p>主机 UUID</p>
+        :rtype: str
+        """
+        return self._UUID
+
+    @UUID.setter
+    def UUID(self, UUID):
+        self._UUID = UUID
+
+    @property
+    def InstanceID(self):
+        r"""<p>实例 ID</p>
+        :rtype: str
+        """
+        return self._InstanceID
+
+    @InstanceID.setter
+    def InstanceID(self, InstanceID):
+        self._InstanceID = InstanceID
+
+    @property
+    def InstanceName(self):
+        r"""<p>实例名称</p>
+        :rtype: str
+        """
+        return self._InstanceName
+
+    @InstanceName.setter
+    def InstanceName(self, InstanceName):
+        self._InstanceName = InstanceName
+
+    @property
+    def AgentList(self):
+        r"""<p>该主机上的 AI Agent 列表</p>
+        :rtype: list of AIAgentAgentInfo
+        """
+        return self._AgentList
+
+    @AgentList.setter
+    def AgentList(self, AgentList):
+        self._AgentList = AgentList
+
+    @property
+    def MetadataRiskList(self):
+        r"""<p>主机元数据风险列表，主机上任一 Agent 命中即计入</p><p>枚举值：</p><ul><li>AK_TMP：元数据可获取临时密钥</li><li>USER_DATA：元数据可获取用户数据</li></ul>
+        :rtype: list of str
+        """
+        return self._MetadataRiskList
+
+    @MetadataRiskList.setter
+    def MetadataRiskList(self, MetadataRiskList):
+        self._MetadataRiskList = MetadataRiskList
+
+    @property
+    def IdentityTimeFirst(self):
+        r"""<p>首次识别时间</p>
+        :rtype: str
+        """
+        return self._IdentityTimeFirst
+
+    @IdentityTimeFirst.setter
+    def IdentityTimeFirst(self, IdentityTimeFirst):
+        self._IdentityTimeFirst = IdentityTimeFirst
+
+    @property
+    def IdentityTimeLast(self):
+        r"""<p>最近识别时间</p>
+        :rtype: str
+        """
+        return self._IdentityTimeLast
+
+    @IdentityTimeLast.setter
+    def IdentityTimeLast(self, IdentityTimeLast):
+        self._IdentityTimeLast = IdentityTimeLast
+
+    @property
+    def IdentityMethod(self):
+        r"""<p>资产识别方式</p><p>枚举值：</p><ul><li>ASSET：资产识别</li><li>NETWORK：网络识别</li></ul>
+        :rtype: str
+        """
+        return self._IdentityMethod
+
+    @IdentityMethod.setter
+    def IdentityMethod(self, IdentityMethod):
+        self._IdentityMethod = IdentityMethod
+
+    @property
+    def SandboxStat(self):
+        r"""<p>该主机的沙箱信息：流量/命令沙箱插件状态与各模块统计</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.AIAgentHostSandbox`
+        """
+        return self._SandboxStat
+
+    @SandboxStat.setter
+    def SandboxStat(self, SandboxStat):
+        self._SandboxStat = SandboxStat
+
+    @property
+    def SkillStat(self):
+        r"""<p>该主机的技能扫描统计</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.SkillHostStat`
+        """
+        return self._SkillStat
+
+    @SkillStat.setter
+    def SkillStat(self, SkillStat):
+        self._SkillStat = SkillStat
+
+    @property
+    def PayStatus(self):
+        r"""<p>主机付费版本</p><p>枚举值：</p><ul><li>空（付费版本不可知：云主机信息缺失）</li><li>BASIC：基础版</li><li>PRO：专业版</li><li>ULTIMATE：旗舰版</li><li>CHEAP_PRO：普惠版</li></ul>
+        :rtype: str
+        """
+        return self._PayStatus
+
+    @PayStatus.setter
+    def PayStatus(self, PayStatus):
+        self._PayStatus = PayStatus
+
+    @property
+    def MachineInfo(self):
+        r"""<p>主机基础信息，包括机器类型、IP、标签、主机唯一标识和地域</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.AIAgentMachineInfo`
+        """
+        return self._MachineInfo
+
+    @MachineInfo.setter
+    def MachineInfo(self, MachineInfo):
+        self._MachineInfo = MachineInfo
+
+
+    def _deserialize(self, params):
+        self._UUID = params.get("UUID")
+        self._InstanceID = params.get("InstanceID")
+        self._InstanceName = params.get("InstanceName")
+        if params.get("AgentList") is not None:
+            self._AgentList = []
+            for item in params.get("AgentList"):
+                obj = AIAgentAgentInfo()
+                obj._deserialize(item)
+                self._AgentList.append(obj)
+        self._MetadataRiskList = params.get("MetadataRiskList")
+        self._IdentityTimeFirst = params.get("IdentityTimeFirst")
+        self._IdentityTimeLast = params.get("IdentityTimeLast")
+        self._IdentityMethod = params.get("IdentityMethod")
+        if params.get("SandboxStat") is not None:
+            self._SandboxStat = AIAgentHostSandbox()
+            self._SandboxStat._deserialize(params.get("SandboxStat"))
+        if params.get("SkillStat") is not None:
+            self._SkillStat = SkillHostStat()
+            self._SkillStat._deserialize(params.get("SkillStat"))
+        self._PayStatus = params.get("PayStatus")
+        if params.get("MachineInfo") is not None:
+            self._MachineInfo = AIAgentMachineInfo()
+            self._MachineInfo._deserialize(params.get("MachineInfo"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AIAgentHostSandbox(AbstractModel):
+    r"""主机沙箱信息：插件状态为主机级，ModuleStat 为各沙箱模块统计
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TrafficPluginInstallStatus: <p>流量沙箱插件安装状态</p><p>枚举值：</p><ul><li>UNINSTALL：未安装</li><li>INSTALLING：安装中</li><li>INSTALLED：已安装</li><li>INSTALL_FAIL：安装失败</li></ul>
+        :type TrafficPluginInstallStatus: str
+        :param _TrafficPluginActivityTime: <p>流量沙箱插件最近活跃时间</p>
+        :type TrafficPluginActivityTime: str
+        :param _TrafficPluginStatus: <p>流量沙箱插件细分状态，安装失败时给出具体原因</p><p>枚举值：</p><ul><li>SUCCESS：成功</li><li>NOT_SUPPORT：cgroup/netns/内核不支持</li><li>CONTAINER_NOT_FOUND：容器未找到</li><li>REQUIRE_RESTART：需重启目标进程</li><li>CA_FAILED：CA 证书安装失败</li><li>EBPF_FAILED：eBPF 挂载失败</li><li>IPTABLE_FAILED：iptables 规则安装失败</li><li>REDIRECT_FAILED：重定向器失效</li></ul>
+        :type TrafficPluginStatus: str
+        :param _TrafficPluginMessage: <p>流量沙箱插件状态文案（由细分状态按请求语言生成）</p>
+        :type TrafficPluginMessage: str
+        :param _CommandPluginInstallStatus: <p>命令沙箱插件安装状态</p><p>枚举值：</p><ul><li>UNINSTALL：未安装</li><li>INSTALLING：安装中</li><li>INSTALLED：已安装</li><li>INSTALL_FAIL：安装失败</li></ul>
+        :type CommandPluginInstallStatus: str
+        :param _AutoHookEnable: <p>流量沙箱自动 hook 开关，true：开启，false：关闭</p>
+        :type AutoHookEnable: bool
+        :param _ModuleStat: <p>各沙箱模块统计（ACL/DLP/LLM_AUDIT）</p>
+        :type ModuleStat: list of SandboxHostStat
+        """
+        self._TrafficPluginInstallStatus = None
+        self._TrafficPluginActivityTime = None
+        self._TrafficPluginStatus = None
+        self._TrafficPluginMessage = None
+        self._CommandPluginInstallStatus = None
+        self._AutoHookEnable = None
+        self._ModuleStat = None
+
+    @property
+    def TrafficPluginInstallStatus(self):
+        r"""<p>流量沙箱插件安装状态</p><p>枚举值：</p><ul><li>UNINSTALL：未安装</li><li>INSTALLING：安装中</li><li>INSTALLED：已安装</li><li>INSTALL_FAIL：安装失败</li></ul>
+        :rtype: str
+        """
+        return self._TrafficPluginInstallStatus
+
+    @TrafficPluginInstallStatus.setter
+    def TrafficPluginInstallStatus(self, TrafficPluginInstallStatus):
+        self._TrafficPluginInstallStatus = TrafficPluginInstallStatus
+
+    @property
+    def TrafficPluginActivityTime(self):
+        r"""<p>流量沙箱插件最近活跃时间</p>
+        :rtype: str
+        """
+        return self._TrafficPluginActivityTime
+
+    @TrafficPluginActivityTime.setter
+    def TrafficPluginActivityTime(self, TrafficPluginActivityTime):
+        self._TrafficPluginActivityTime = TrafficPluginActivityTime
+
+    @property
+    def TrafficPluginStatus(self):
+        r"""<p>流量沙箱插件细分状态，安装失败时给出具体原因</p><p>枚举值：</p><ul><li>SUCCESS：成功</li><li>NOT_SUPPORT：cgroup/netns/内核不支持</li><li>CONTAINER_NOT_FOUND：容器未找到</li><li>REQUIRE_RESTART：需重启目标进程</li><li>CA_FAILED：CA 证书安装失败</li><li>EBPF_FAILED：eBPF 挂载失败</li><li>IPTABLE_FAILED：iptables 规则安装失败</li><li>REDIRECT_FAILED：重定向器失效</li></ul>
+        :rtype: str
+        """
+        return self._TrafficPluginStatus
+
+    @TrafficPluginStatus.setter
+    def TrafficPluginStatus(self, TrafficPluginStatus):
+        self._TrafficPluginStatus = TrafficPluginStatus
+
+    @property
+    def TrafficPluginMessage(self):
+        r"""<p>流量沙箱插件状态文案（由细分状态按请求语言生成）</p>
+        :rtype: str
+        """
+        return self._TrafficPluginMessage
+
+    @TrafficPluginMessage.setter
+    def TrafficPluginMessage(self, TrafficPluginMessage):
+        self._TrafficPluginMessage = TrafficPluginMessage
+
+    @property
+    def CommandPluginInstallStatus(self):
+        r"""<p>命令沙箱插件安装状态</p><p>枚举值：</p><ul><li>UNINSTALL：未安装</li><li>INSTALLING：安装中</li><li>INSTALLED：已安装</li><li>INSTALL_FAIL：安装失败</li></ul>
+        :rtype: str
+        """
+        return self._CommandPluginInstallStatus
+
+    @CommandPluginInstallStatus.setter
+    def CommandPluginInstallStatus(self, CommandPluginInstallStatus):
+        self._CommandPluginInstallStatus = CommandPluginInstallStatus
+
+    @property
+    def AutoHookEnable(self):
+        r"""<p>流量沙箱自动 hook 开关，true：开启，false：关闭</p>
+        :rtype: bool
+        """
+        return self._AutoHookEnable
+
+    @AutoHookEnable.setter
+    def AutoHookEnable(self, AutoHookEnable):
+        self._AutoHookEnable = AutoHookEnable
+
+    @property
+    def ModuleStat(self):
+        r"""<p>各沙箱模块统计（ACL/DLP/LLM_AUDIT）</p>
+        :rtype: list of SandboxHostStat
+        """
+        return self._ModuleStat
+
+    @ModuleStat.setter
+    def ModuleStat(self, ModuleStat):
+        self._ModuleStat = ModuleStat
+
+
+    def _deserialize(self, params):
+        self._TrafficPluginInstallStatus = params.get("TrafficPluginInstallStatus")
+        self._TrafficPluginActivityTime = params.get("TrafficPluginActivityTime")
+        self._TrafficPluginStatus = params.get("TrafficPluginStatus")
+        self._TrafficPluginMessage = params.get("TrafficPluginMessage")
+        self._CommandPluginInstallStatus = params.get("CommandPluginInstallStatus")
+        self._AutoHookEnable = params.get("AutoHookEnable")
+        if params.get("ModuleStat") is not None:
+            self._ModuleStat = []
+            for item in params.get("ModuleStat"):
+                obj = SandboxHostStat()
+                obj._deserialize(item)
+                self._ModuleStat.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AIAgentMachineInfo(AbstractModel):
+    r"""主机基础信息，包括机器类型、IP、标签、主机唯一标识和地域
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MachineType: <p>机器所属专区类型</p><p>枚举值：</p><ul><li>CVM：云服务器</li><li>BM：黑石</li><li>ECM：边缘计算</li><li>LH：轻量应用服务器</li><li>EKS-NATIVE：TKE原生节点</li><li>Other：混合云专区</li></ul>
+        :type MachineType: str
+        :param _AgentStatus: <p>主机 agent 状态</p><p>枚举值：</p><ul><li>在线： ONLINE</li><li>离线： OFFLINE</li><li>未安装： UNINSTALL</li></ul>
+        :type AgentStatus: str
+        :param _WanIP: <p>公网 IP</p>
+        :type WanIP: str
+        :param _PrivateIP: <p>内网 IP</p>
+        :type PrivateIP: str
+        :param _TagItems: <p>资产标签列表，包含标签 ID、键值、中英文名称和颜色</p>
+        :type TagItems: list of MiniTagItem
+        :param _Quuid: <p>云主机唯一标识</p>
+        :type Quuid: str
+        :param _RegionId: <p>地域数字 ID</p>
+        :type RegionId: int
+        """
+        self._MachineType = None
+        self._AgentStatus = None
+        self._WanIP = None
+        self._PrivateIP = None
+        self._TagItems = None
+        self._Quuid = None
+        self._RegionId = None
+
+    @property
+    def MachineType(self):
+        r"""<p>机器所属专区类型</p><p>枚举值：</p><ul><li>CVM：云服务器</li><li>BM：黑石</li><li>ECM：边缘计算</li><li>LH：轻量应用服务器</li><li>EKS-NATIVE：TKE原生节点</li><li>Other：混合云专区</li></ul>
+        :rtype: str
+        """
+        return self._MachineType
+
+    @MachineType.setter
+    def MachineType(self, MachineType):
+        self._MachineType = MachineType
+
+    @property
+    def AgentStatus(self):
+        r"""<p>主机 agent 状态</p><p>枚举值：</p><ul><li>在线： ONLINE</li><li>离线： OFFLINE</li><li>未安装： UNINSTALL</li></ul>
+        :rtype: str
+        """
+        return self._AgentStatus
+
+    @AgentStatus.setter
+    def AgentStatus(self, AgentStatus):
+        self._AgentStatus = AgentStatus
+
+    @property
+    def WanIP(self):
+        r"""<p>公网 IP</p>
+        :rtype: str
+        """
+        return self._WanIP
+
+    @WanIP.setter
+    def WanIP(self, WanIP):
+        self._WanIP = WanIP
+
+    @property
+    def PrivateIP(self):
+        r"""<p>内网 IP</p>
+        :rtype: str
+        """
+        return self._PrivateIP
+
+    @PrivateIP.setter
+    def PrivateIP(self, PrivateIP):
+        self._PrivateIP = PrivateIP
+
+    @property
+    def TagItems(self):
+        r"""<p>资产标签列表，包含标签 ID、键值、中英文名称和颜色</p>
+        :rtype: list of MiniTagItem
+        """
+        return self._TagItems
+
+    @TagItems.setter
+    def TagItems(self, TagItems):
+        self._TagItems = TagItems
+
+    @property
+    def Quuid(self):
+        r"""<p>云主机唯一标识</p>
+        :rtype: str
+        """
+        return self._Quuid
+
+    @Quuid.setter
+    def Quuid(self, Quuid):
+        self._Quuid = Quuid
+
+    @property
+    def RegionId(self):
+        r"""<p>地域数字 ID</p>
+        :rtype: int
+        """
+        return self._RegionId
+
+    @RegionId.setter
+    def RegionId(self, RegionId):
+        self._RegionId = RegionId
+
+
+    def _deserialize(self, params):
+        self._MachineType = params.get("MachineType")
+        self._AgentStatus = params.get("AgentStatus")
+        self._WanIP = params.get("WanIP")
+        self._PrivateIP = params.get("PrivateIP")
+        if params.get("TagItems") is not None:
+            self._TagItems = []
+            for item in params.get("TagItems"):
+                obj = MiniTagItem()
+                obj._deserialize(item)
+                self._TagItems.append(obj)
+        self._Quuid = params.get("Quuid")
+        self._RegionId = params.get("RegionId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class AIAgentSkillInfo(AbstractModel):
     r"""AI Agent 的 skill 详情
 
@@ -603,6 +1143,57 @@ class AIAgentSkillInfo(AbstractModel):
         self._Path = params.get("Path")
         self._Version = params.get("Version")
         self._Description = params.get("Description")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AIAgentStat(AbstractModel):
+    r"""AI Agent 资产统计项（按主机资产 AgentName 分组）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: <p>AI Agent 名称</p>
+        :type Name: str
+        :param _Count: <p>该 AgentName 下的主机资产数</p>
+        :type Count: int
+        """
+        self._Name = None
+        self._Count = None
+
+    @property
+    def Name(self):
+        r"""<p>AI Agent 名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Count(self):
+        r"""<p>该 AgentName 下的主机资产数</p>
+        :rtype: int
+        """
+        return self._Count
+
+    @Count.setter
+    def Count(self, Count):
+        self._Count = Count
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Count = params.get("Count")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -48079,6 +48670,57 @@ class CreatedTaskItem(AbstractModel):
         
 
 
+class CredStat(AbstractModel):
+    r"""资产凭据统计（按凭据指纹去重的凭据组数）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _LocalCount: <p>未托管的凭据组数（按凭据指纹去重）</p>
+        :type LocalCount: int
+        :param _EscrowCount: <p>已托管的凭据组数（按凭据指纹去重）</p>
+        :type EscrowCount: int
+        """
+        self._LocalCount = None
+        self._EscrowCount = None
+
+    @property
+    def LocalCount(self):
+        r"""<p>未托管的凭据组数（按凭据指纹去重）</p>
+        :rtype: int
+        """
+        return self._LocalCount
+
+    @LocalCount.setter
+    def LocalCount(self, LocalCount):
+        self._LocalCount = LocalCount
+
+    @property
+    def EscrowCount(self):
+        r"""<p>已托管的凭据组数（按凭据指纹去重）</p>
+        :rtype: int
+        """
+        return self._EscrowCount
+
+    @EscrowCount.setter
+    def EscrowCount(self, EscrowCount):
+        self._EscrowCount = EscrowCount
+
+
+    def _deserialize(self, params):
+        self._LocalCount = params.get("LocalCount")
+        self._EscrowCount = params.get("EscrowCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class CredentialEffectScope(AbstractModel):
     r"""生效机器范围，用于指定凭证在哪些机器上生效
 
@@ -54632,6 +55274,260 @@ class DescribeAIAgentCredentialLocationListResponse(AbstractModel):
                 obj._deserialize(item)
                 self._Locations.append(obj)
         self._TotalCount = params.get("TotalCount")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeAIAgentHostListRequest(AbstractModel):
+    r"""DescribeAIAgentHostList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选器</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._MemberId = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选器</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAIAgentHostListResponse(AbstractModel):
+    r"""DescribeAIAgentHostList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _HostList: <p>AI Agent 主机列表</p>
+        :type HostList: list of AIAgentHost
+        :param _TotalCount: <p>主机总数</p>
+        :type TotalCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._HostList = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def HostList(self):
+        r"""<p>AI Agent 主机列表</p>
+        :rtype: list of AIAgentHost
+        """
+        return self._HostList
+
+    @HostList.setter
+    def HostList(self, HostList):
+        self._HostList = HostList
+
+    @property
+    def TotalCount(self):
+        r"""<p>主机总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("HostList") is not None:
+            self._HostList = []
+            for item in params.get("HostList"):
+                obj = AIAgentHost()
+                obj._deserialize(item)
+                self._HostList.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeAIAgentOverviewRequest(AbstractModel):
+    r"""DescribeAIAgentOverview请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        """
+        self._MemberId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAIAgentOverviewResponse(AbstractModel):
+    r"""DescribeAIAgentOverview返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AIAgentStat: <p>AI Agent 资产统计列表（按主机资产 AgentName 分组）</p>
+        :type AIAgentStat: list of AIAgentStat
+        :param _SandboxStat: <p>沙箱模块统计列表（ACL/DLP/LLM_AUDIT），含规则开启数、主机生效覆盖、未处理告警与今日新增告警</p>
+        :type SandboxStat: list of SandboxStat
+        :param _SkillScanStat: <p>技能扫描统计</p>
+        :type SkillScanStat: :class:`tencentcloud.csip.v20221121.models.SkillScanStat`
+        :param _CredStat: <p>资产凭据统计（按凭据指纹去重的凭据组数）</p>
+        :type CredStat: :class:`tencentcloud.csip.v20221121.models.CredStat`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._AIAgentStat = None
+        self._SandboxStat = None
+        self._SkillScanStat = None
+        self._CredStat = None
+        self._RequestId = None
+
+    @property
+    def AIAgentStat(self):
+        r"""<p>AI Agent 资产统计列表（按主机资产 AgentName 分组）</p>
+        :rtype: list of AIAgentStat
+        """
+        return self._AIAgentStat
+
+    @AIAgentStat.setter
+    def AIAgentStat(self, AIAgentStat):
+        self._AIAgentStat = AIAgentStat
+
+    @property
+    def SandboxStat(self):
+        r"""<p>沙箱模块统计列表（ACL/DLP/LLM_AUDIT），含规则开启数、主机生效覆盖、未处理告警与今日新增告警</p>
+        :rtype: list of SandboxStat
+        """
+        return self._SandboxStat
+
+    @SandboxStat.setter
+    def SandboxStat(self, SandboxStat):
+        self._SandboxStat = SandboxStat
+
+    @property
+    def SkillScanStat(self):
+        r"""<p>技能扫描统计</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.SkillScanStat`
+        """
+        return self._SkillScanStat
+
+    @SkillScanStat.setter
+    def SkillScanStat(self, SkillScanStat):
+        self._SkillScanStat = SkillScanStat
+
+    @property
+    def CredStat(self):
+        r"""<p>资产凭据统计（按凭据指纹去重的凭据组数）</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.CredStat`
+        """
+        return self._CredStat
+
+    @CredStat.setter
+    def CredStat(self, CredStat):
+        self._CredStat = CredStat
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("AIAgentStat") is not None:
+            self._AIAgentStat = []
+            for item in params.get("AIAgentStat"):
+                obj = AIAgentStat()
+                obj._deserialize(item)
+                self._AIAgentStat.append(obj)
+        if params.get("SandboxStat") is not None:
+            self._SandboxStat = []
+            for item in params.get("SandboxStat"):
+                obj = SandboxStat()
+                obj._deserialize(item)
+                self._SandboxStat.append(obj)
+        if params.get("SkillScanStat") is not None:
+            self._SkillScanStat = SkillScanStat()
+            self._SkillScanStat._deserialize(params.get("SkillScanStat"))
+        if params.get("CredStat") is not None:
+            self._CredStat = CredStat()
+            self._CredStat._deserialize(params.get("CredStat"))
         self._RequestId = params.get("RequestId")
 
 
@@ -188495,6 +189391,213 @@ class STSCredentialOutput(AbstractModel):
         
 
 
+class SandboxHostStat(AbstractModel):
+    r"""主机列表中单台主机的沙箱模块统计
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: <p>沙箱模块名</p><p>枚举值：</p><ul><li>ACL：访问控制</li><li>DLP：数据防泄漏</li><li>LLM_AUDIT：LLM 审计</li></ul>
+        :type Name: str
+        :param _Status: <p>该模块规则在本主机的生效状态</p><p>枚举值：</p><ul><li>ON：有已开启规则覆盖该主机</li><li>OFF：无已开启规则覆盖该主机</li></ul>
+        :type Status: str
+        :param _RuleCount: <p>覆盖该主机的主机规则数（未删除，含已关闭）</p>
+        :type RuleCount: int
+        :param _AlertCount: <p>该主机的未处理告警数</p>
+        :type AlertCount: int
+        """
+        self._Name = None
+        self._Status = None
+        self._RuleCount = None
+        self._AlertCount = None
+
+    @property
+    def Name(self):
+        r"""<p>沙箱模块名</p><p>枚举值：</p><ul><li>ACL：访问控制</li><li>DLP：数据防泄漏</li><li>LLM_AUDIT：LLM 审计</li></ul>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Status(self):
+        r"""<p>该模块规则在本主机的生效状态</p><p>枚举值：</p><ul><li>ON：有已开启规则覆盖该主机</li><li>OFF：无已开启规则覆盖该主机</li></ul>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def RuleCount(self):
+        r"""<p>覆盖该主机的主机规则数（未删除，含已关闭）</p>
+        :rtype: int
+        """
+        return self._RuleCount
+
+    @RuleCount.setter
+    def RuleCount(self, RuleCount):
+        self._RuleCount = RuleCount
+
+    @property
+    def AlertCount(self):
+        r"""<p>该主机的未处理告警数</p>
+        :rtype: int
+        """
+        return self._AlertCount
+
+    @AlertCount.setter
+    def AlertCount(self, AlertCount):
+        self._AlertCount = AlertCount
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Status = params.get("Status")
+        self._RuleCount = params.get("RuleCount")
+        self._AlertCount = params.get("AlertCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SandboxStat(AbstractModel):
+    r"""概览页沙箱模块统计（资产口径仅主机）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: <p>沙箱模块名</p><p>枚举值：</p><ul><li>ACL：访问控制</li><li>DLP：数据防泄漏</li><li>LLM_AUDIT：LLM 审计</li></ul>
+        :type Name: str
+        :param _RuleEnabledCount: <p>已开启规则数</p>
+        :type RuleEnabledCount: int
+        :param _RuleCount: <p>规则总数，即未删除的自定义规则数</p>
+        :type RuleCount: int
+        :param _AssetEnabledCount: <p>已生效资产数，即至少被该模块一条已开启的主机规则覆盖的主机数</p>
+        :type AssetEnabledCount: int
+        :param _AssetCount: <p>资产总数，即 AI Agent 主机数</p>
+        :type AssetCount: int
+        :param _AlertCount: <p>未处理告警数</p>
+        :type AlertCount: int
+        :param _AlertNewCount: <p>今日新增告警数，按告警首次产生时间统计</p>
+        :type AlertNewCount: int
+        """
+        self._Name = None
+        self._RuleEnabledCount = None
+        self._RuleCount = None
+        self._AssetEnabledCount = None
+        self._AssetCount = None
+        self._AlertCount = None
+        self._AlertNewCount = None
+
+    @property
+    def Name(self):
+        r"""<p>沙箱模块名</p><p>枚举值：</p><ul><li>ACL：访问控制</li><li>DLP：数据防泄漏</li><li>LLM_AUDIT：LLM 审计</li></ul>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def RuleEnabledCount(self):
+        r"""<p>已开启规则数</p>
+        :rtype: int
+        """
+        return self._RuleEnabledCount
+
+    @RuleEnabledCount.setter
+    def RuleEnabledCount(self, RuleEnabledCount):
+        self._RuleEnabledCount = RuleEnabledCount
+
+    @property
+    def RuleCount(self):
+        r"""<p>规则总数，即未删除的自定义规则数</p>
+        :rtype: int
+        """
+        return self._RuleCount
+
+    @RuleCount.setter
+    def RuleCount(self, RuleCount):
+        self._RuleCount = RuleCount
+
+    @property
+    def AssetEnabledCount(self):
+        r"""<p>已生效资产数，即至少被该模块一条已开启的主机规则覆盖的主机数</p>
+        :rtype: int
+        """
+        return self._AssetEnabledCount
+
+    @AssetEnabledCount.setter
+    def AssetEnabledCount(self, AssetEnabledCount):
+        self._AssetEnabledCount = AssetEnabledCount
+
+    @property
+    def AssetCount(self):
+        r"""<p>资产总数，即 AI Agent 主机数</p>
+        :rtype: int
+        """
+        return self._AssetCount
+
+    @AssetCount.setter
+    def AssetCount(self, AssetCount):
+        self._AssetCount = AssetCount
+
+    @property
+    def AlertCount(self):
+        r"""<p>未处理告警数</p>
+        :rtype: int
+        """
+        return self._AlertCount
+
+    @AlertCount.setter
+    def AlertCount(self, AlertCount):
+        self._AlertCount = AlertCount
+
+    @property
+    def AlertNewCount(self):
+        r"""<p>今日新增告警数，按告警首次产生时间统计</p>
+        :rtype: int
+        """
+        return self._AlertNewCount
+
+    @AlertNewCount.setter
+    def AlertNewCount(self, AlertNewCount):
+        self._AlertNewCount = AlertNewCount
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._RuleEnabledCount = params.get("RuleEnabledCount")
+        self._RuleCount = params.get("RuleCount")
+        self._AssetEnabledCount = params.get("AssetEnabledCount")
+        self._AssetCount = params.get("AssetCount")
+        self._AlertCount = params.get("AlertCount")
+        self._AlertNewCount = params.get("AlertNewCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ScanBaselineAssetItemListRequest(AbstractModel):
     r"""ScanBaselineAssetItemList请求参数结构体
 
@@ -191733,6 +192836,42 @@ class SkillCapabilityTag(AbstractModel):
         
 
 
+class SkillHostStat(AbstractModel):
+    r"""主机列表中单台主机的技能扫描统计
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AlertCount: <p>该主机的技能扫描未处理告警数</p>
+        :type AlertCount: int
+        """
+        self._AlertCount = None
+
+    @property
+    def AlertCount(self):
+        r"""<p>该主机的技能扫描未处理告警数</p>
+        :rtype: int
+        """
+        return self._AlertCount
+
+    @AlertCount.setter
+    def AlertCount(self, AlertCount):
+        self._AlertCount = AlertCount
+
+
+    def _deserialize(self, params):
+        self._AlertCount = params.get("AlertCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class SkillRuleCatalogItem(AbstractModel):
     r"""融合规则目录项
 
@@ -192533,6 +193672,72 @@ class SkillScanRuleHit(AbstractModel):
     def _deserialize(self, params):
         self._RuleID = params.get("RuleID")
         self._Description = params.get("Description")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SkillScanStat(AbstractModel):
+    r"""技能扫描统计（租户维度）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AlertCount: <p>技能扫描未处理告警数</p>
+        :type AlertCount: int
+        :param _AlertNewCount: <p>今日新增告警数，按告警首次产生时间统计</p>
+        :type AlertNewCount: int
+        :param _AssetCount: <p>AI Agent 主机总数</p>
+        :type AssetCount: int
+        """
+        self._AlertCount = None
+        self._AlertNewCount = None
+        self._AssetCount = None
+
+    @property
+    def AlertCount(self):
+        r"""<p>技能扫描未处理告警数</p>
+        :rtype: int
+        """
+        return self._AlertCount
+
+    @AlertCount.setter
+    def AlertCount(self, AlertCount):
+        self._AlertCount = AlertCount
+
+    @property
+    def AlertNewCount(self):
+        r"""<p>今日新增告警数，按告警首次产生时间统计</p>
+        :rtype: int
+        """
+        return self._AlertNewCount
+
+    @AlertNewCount.setter
+    def AlertNewCount(self, AlertNewCount):
+        self._AlertNewCount = AlertNewCount
+
+    @property
+    def AssetCount(self):
+        r"""<p>AI Agent 主机总数</p>
+        :rtype: int
+        """
+        return self._AssetCount
+
+    @AssetCount.setter
+    def AssetCount(self, AssetCount):
+        self._AssetCount = AssetCount
+
+
+    def _deserialize(self, params):
+        self._AlertCount = params.get("AlertCount")
+        self._AlertNewCount = params.get("AlertNewCount")
+        self._AssetCount = params.get("AssetCount")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

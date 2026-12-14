@@ -513,6 +513,24 @@ class HaiClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def UpdateInferServiceRenewFlag(
+            self,
+            request: models.UpdateInferServiceRenewFlagRequest,
+            opts: Dict = None,
+    ) -> models.UpdateInferServiceRenewFlagResponse:
+        """
+        修改包年包月推理服务自动续费开关。POSTPAID 服务返回 ServiceNotPrepaid。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "UpdateInferServiceRenewFlag"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.UpdateInferServiceRenewFlagResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def UpdateServiceConfigs(
             self,
             request: models.UpdateServiceConfigsRequest,

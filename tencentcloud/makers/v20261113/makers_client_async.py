@@ -115,6 +115,42 @@ class MakersClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CreateEnvironment(
+            self,
+            request: models.CreateEnvironmentRequest,
+            opts: Dict = None,
+    ) -> models.CreateEnvironmentResponse:
+        """
+        为项目创建自定义环境（Custom 类型）。可指定环境标识 Slug、关联 Git 分支、自动部署开关及环境专属环境变量。自定义环境数量受站点套餐限制，免费版不支持；分支规则不能与项目内其他环境重叠。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateEnvironment"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateEnvironmentResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateEventSubscriptions(
+            self,
+            request: models.CreateEventSubscriptionsRequest,
+            opts: Dict = None,
+    ) -> models.CreateEventSubscriptionsResponse:
+        """
+        在站点下创建事件订阅，项目部署、项目变更、域名变更等事件发生时按通知方式推送。每个站点每种通知方式只能创建一个订阅。Webhook 方式需提供推送地址，推送时通过 WebhookToken 供接收方校验来源，未指定时自动生成。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateEventSubscriptions"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateEventSubscriptionsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreateProject(
             self,
             request: models.CreateProjectRequest,
@@ -182,6 +218,42 @@ class MakersClient(AbstractClient):
         kwargs["action"] = "DeleteDatabase"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DeleteDatabaseResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteEnvironment(
+            self,
+            request: models.DeleteEnvironmentRequest,
+            opts: Dict = None,
+    ) -> models.DeleteEnvironmentResponse:
+        """
+        删除项目的自定义环境，内置环境（Production、Preview）不可删除。删除后该环境下的部署记录归入 Preview 环境；仅作用于该环境的环境变量被删除，多环境共享的变量仅移除该环境作用域。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteEnvironment"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteEnvironmentResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteEventSubscriptions(
+            self,
+            request: models.DeleteEventSubscriptionsRequest,
+            opts: Dict = None,
+    ) -> models.DeleteEventSubscriptionsResponse:
+        """
+        批量删除站点下的事件订阅，单次最多 100 个，重复 ID 自动去重。任一订阅不存在或不属于该站点时整批不删除并返回错误。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteEventSubscriptions"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteEventSubscriptionsResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -493,6 +565,24 @@ class MakersClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeEventSubscriptions(
+            self,
+            request: models.DescribeEventSubscriptionsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeEventSubscriptionsResponse:
+        """
+        分页查询站点下的事件订阅，支持按项目、事件类型、通知方式和启用状态筛选，按订阅 ID 升序返回。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeEventSubscriptions"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeEventSubscriptionsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeProjectDatabases(
             self,
             request: models.DescribeProjectDatabasesRequest,
@@ -668,6 +758,42 @@ class MakersClient(AbstractClient):
         kwargs["action"] = "ModifyDatabaseBinding"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyDatabaseBindingResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyEnvironment(
+            self,
+            request: models.ModifyEnvironmentRequest,
+            opts: Dict = None,
+    ) -> models.ModifyEnvironmentResponse:
+        """
+        修改项目环境的名称、关联分支、自动部署开关或环境专属环境变量，通过 ProjectId + Slug 定位环境，Slug 不可修改。内置环境（Production、Preview）不允许修改名称；Production 始终自动部署，AutoDeploy 对其不生效。传入 EnvVars 时全量替换该环境下可见的环境变量。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyEnvironment"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyEnvironmentResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyEventSubscriptions(
+            self,
+            request: models.ModifyEventSubscriptionsRequest,
+            opts: Dict = None,
+    ) -> models.ModifyEventSubscriptionsResponse:
+        """
+        修改站点下已有事件订阅的项目范围、事件类型、推送地址、鉴权 Token 或启用状态，通过 SubscriptionId 定位订阅，通知方式不可修改。未传入的字段保持不变，ProjectIds、EventTypes 传入即整体替换；至少需要传入一个可修改字段。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyEventSubscriptions"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyEventSubscriptionsResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

@@ -4832,6 +4832,66 @@ class CreateRabbitMQPrometheusEndpointRequest(AbstractModel):
 
     """
 
+    def __init__(self):
+        r"""
+        :param _InstanceId: <p>RabbitMQ 实例 ID，形如 amqp-xxxxxxxx</p>
+        :type InstanceId: str
+        :param _VpcId: <p>私有网络 VPC ID</p>
+        :type VpcId: str
+        :param _SubnetId: <p>子网 ID</p>
+        :type SubnetId: str
+        """
+        self._InstanceId = None
+        self._VpcId = None
+        self._SubnetId = None
+
+    @property
+    def InstanceId(self):
+        r"""<p>RabbitMQ 实例 ID，形如 amqp-xxxxxxxx</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def VpcId(self):
+        r"""<p>私有网络 VPC ID</p>
+        :rtype: str
+        """
+        return self._VpcId
+
+    @VpcId.setter
+    def VpcId(self, VpcId):
+        self._VpcId = VpcId
+
+    @property
+    def SubnetId(self):
+        r"""<p>子网 ID</p>
+        :rtype: str
+        """
+        return self._SubnetId
+
+    @SubnetId.setter
+    def SubnetId(self, SubnetId):
+        self._SubnetId = SubnetId
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        self._VpcId = params.get("VpcId")
+        self._SubnetId = params.get("SubnetId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
 
 class CreateRabbitMQPrometheusEndpointResponse(AbstractModel):
     r"""CreateRabbitMQPrometheusEndpoint返回参数结构体
@@ -4840,10 +4900,56 @@ class CreateRabbitMQPrometheusEndpointResponse(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _Status: <p>接入点状态。取值：CREATING（创建中）、ON（已开启）、CREATE_FAILURE（创建失败）</p>
+        :type Status: str
+        :param _ErrorMessage: <p>失败原因（仅 Status 为 CREATE_FAILURE 时存在）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ErrorMessage: str
+        :param _PrometheusEndpointInfo: <p>接入点详情（仅 Status 为 ON 时存在，幂等复用场景）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PrometheusEndpointInfo: :class:`tencentcloud.tdmq.v20200217.models.PrometheusEndpointInfo`
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
+        self._Status = None
+        self._ErrorMessage = None
+        self._PrometheusEndpointInfo = None
         self._RequestId = None
+
+    @property
+    def Status(self):
+        r"""<p>接入点状态。取值：CREATING（创建中）、ON（已开启）、CREATE_FAILURE（创建失败）</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def ErrorMessage(self):
+        r"""<p>失败原因（仅 Status 为 CREATE_FAILURE 时存在）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ErrorMessage
+
+    @ErrorMessage.setter
+    def ErrorMessage(self, ErrorMessage):
+        self._ErrorMessage = ErrorMessage
+
+    @property
+    def PrometheusEndpointInfo(self):
+        r"""<p>接入点详情（仅 Status 为 ON 时存在，幂等复用场景）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.tdmq.v20200217.models.PrometheusEndpointInfo`
+        """
+        return self._PrometheusEndpointInfo
+
+    @PrometheusEndpointInfo.setter
+    def PrometheusEndpointInfo(self, PrometheusEndpointInfo):
+        self._PrometheusEndpointInfo = PrometheusEndpointInfo
 
     @property
     def RequestId(self):
@@ -4858,6 +4964,11 @@ class CreateRabbitMQPrometheusEndpointResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._Status = params.get("Status")
+        self._ErrorMessage = params.get("ErrorMessage")
+        if params.get("PrometheusEndpointInfo") is not None:
+            self._PrometheusEndpointInfo = PrometheusEndpointInfo()
+            self._PrometheusEndpointInfo._deserialize(params.get("PrometheusEndpointInfo"))
         self._RequestId = params.get("RequestId")
 
 
@@ -8865,6 +8976,81 @@ class DeleteRabbitMQPrometheusEndpointRequest(AbstractModel):
 
     """
 
+    def __init__(self):
+        r"""
+        :param _InstanceId: <p>RabbitMQ 实例 ID，形如 amqp-xxxxxxxx</p>
+        :type InstanceId: str
+        :param _VpcId: <p>私有网络 VPC ID</p>
+        :type VpcId: str
+        :param _SubnetId: <p>子网 ID</p>
+        :type SubnetId: str
+        :param _VpcEndpoint: <p>接入点端点地址，格式为 &lt;IP&gt;:&lt;Port&gt;，例如 10.0.0.1:15692</p>
+        :type VpcEndpoint: str
+        """
+        self._InstanceId = None
+        self._VpcId = None
+        self._SubnetId = None
+        self._VpcEndpoint = None
+
+    @property
+    def InstanceId(self):
+        r"""<p>RabbitMQ 实例 ID，形如 amqp-xxxxxxxx</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def VpcId(self):
+        r"""<p>私有网络 VPC ID</p>
+        :rtype: str
+        """
+        return self._VpcId
+
+    @VpcId.setter
+    def VpcId(self, VpcId):
+        self._VpcId = VpcId
+
+    @property
+    def SubnetId(self):
+        r"""<p>子网 ID</p>
+        :rtype: str
+        """
+        return self._SubnetId
+
+    @SubnetId.setter
+    def SubnetId(self, SubnetId):
+        self._SubnetId = SubnetId
+
+    @property
+    def VpcEndpoint(self):
+        r"""<p>接入点端点地址，格式为 &lt;IP&gt;:&lt;Port&gt;，例如 10.0.0.1:15692</p>
+        :rtype: str
+        """
+        return self._VpcEndpoint
+
+    @VpcEndpoint.setter
+    def VpcEndpoint(self, VpcEndpoint):
+        self._VpcEndpoint = VpcEndpoint
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        self._VpcId = params.get("VpcId")
+        self._SubnetId = params.get("SubnetId")
+        self._VpcEndpoint = params.get("VpcEndpoint")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
 
 class DeleteRabbitMQPrometheusEndpointResponse(AbstractModel):
     r"""DeleteRabbitMQPrometheusEndpoint返回参数结构体
@@ -8873,10 +9059,24 @@ class DeleteRabbitMQPrometheusEndpointResponse(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _Message: <p>处理说明信息</p>
+        :type Message: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
+        self._Message = None
         self._RequestId = None
+
+    @property
+    def Message(self):
+        r"""<p>处理说明信息</p>
+        :rtype: str
+        """
+        return self._Message
+
+    @Message.setter
+    def Message(self, Message):
+        self._Message = Message
 
     @property
     def RequestId(self):
@@ -8891,6 +9091,7 @@ class DeleteRabbitMQPrometheusEndpointResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._Message = params.get("Message")
         self._RequestId = params.get("RequestId")
 
 
@@ -14656,6 +14857,36 @@ class DescribeRabbitMQPrometheusEndpointRequest(AbstractModel):
 
     """
 
+    def __init__(self):
+        r"""
+        :param _InstanceId: <p>RabbitMQ 实例 ID，形如 amqp-xxxxxxxx</p>
+        :type InstanceId: str
+        """
+        self._InstanceId = None
+
+    @property
+    def InstanceId(self):
+        r"""<p>RabbitMQ 实例 ID，形如 amqp-xxxxxxxx</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
 
 class DescribeRabbitMQPrometheusEndpointResponse(AbstractModel):
     r"""DescribeRabbitMQPrometheusEndpoint返回参数结构体
@@ -14664,10 +14895,56 @@ class DescribeRabbitMQPrometheusEndpointResponse(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _Status: <p>接入点状态。取值：CREATING（创建中）、ON（已开启）、OFF（已关闭）、CREATE_FAILURE（创建失败）</p>
+        :type Status: str
+        :param _ErrorMessage: <p>失败原因（仅 Status 为 CREATE_FAILURE 时存在）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ErrorMessage: str
+        :param _PrometheusEndpointInfo: <p>接入点详情（仅 Status 为 ON 时存在）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PrometheusEndpointInfo: :class:`tencentcloud.tdmq.v20200217.models.PrometheusEndpointInfo`
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
+        self._Status = None
+        self._ErrorMessage = None
+        self._PrometheusEndpointInfo = None
         self._RequestId = None
+
+    @property
+    def Status(self):
+        r"""<p>接入点状态。取值：CREATING（创建中）、ON（已开启）、OFF（已关闭）、CREATE_FAILURE（创建失败）</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def ErrorMessage(self):
+        r"""<p>失败原因（仅 Status 为 CREATE_FAILURE 时存在）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ErrorMessage
+
+    @ErrorMessage.setter
+    def ErrorMessage(self, ErrorMessage):
+        self._ErrorMessage = ErrorMessage
+
+    @property
+    def PrometheusEndpointInfo(self):
+        r"""<p>接入点详情（仅 Status 为 ON 时存在）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.tdmq.v20200217.models.PrometheusEndpointInfo`
+        """
+        return self._PrometheusEndpointInfo
+
+    @PrometheusEndpointInfo.setter
+    def PrometheusEndpointInfo(self, PrometheusEndpointInfo):
+        self._PrometheusEndpointInfo = PrometheusEndpointInfo
 
     @property
     def RequestId(self):
@@ -14682,6 +14959,11 @@ class DescribeRabbitMQPrometheusEndpointResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._Status = params.get("Status")
+        self._ErrorMessage = params.get("ErrorMessage")
+        if params.get("PrometheusEndpointInfo") is not None:
+            self._PrometheusEndpointInfo = PrometheusEndpointInfo()
+            self._PrometheusEndpointInfo._deserialize(params.get("PrometheusEndpointInfo"))
         self._RequestId = params.get("RequestId")
 
 

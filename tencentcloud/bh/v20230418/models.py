@@ -768,79 +768,77 @@ class Acl(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Id: 访问权限ID
+        :param _Id: <p>访问权限ID</p>
         :type Id: int
-        :param _Name: 访问权限名称
+        :param _Name: <p>访问权限名称</p>
         :type Name: str
-        :param _AllowDiskRedirect: 是否开启磁盘映射
+        :param _AllowDiskRedirect: <p>是否开启磁盘映射</p>
         :type AllowDiskRedirect: bool
-        :param _AllowClipFileUp: 是否开启剪贴板文件上行
+        :param _AllowClipFileUp: <p>是否开启剪贴板文件上行</p>
         :type AllowClipFileUp: bool
-        :param _AllowClipFileDown: 是否开启剪贴板文件下行
+        :param _AllowClipFileDown: <p>是否开启剪贴板文件下行</p>
         :type AllowClipFileDown: bool
-        :param _AllowClipTextUp: 是否开启剪贴板文本（目前含图片）上行
+        :param _AllowClipTextUp: <p>是否开启剪贴板文本（目前含图片）上行</p>
         :type AllowClipTextUp: bool
-        :param _AllowClipTextDown: 是否开启剪贴板文本（目前含图片）下行
+        :param _AllowClipTextDown: <p>是否开启剪贴板文本（目前含图片）下行</p>
         :type AllowClipTextDown: bool
-        :param _AllowFileUp: 是否开启文件传输上传
+        :param _AllowFileUp: <p>是否开启文件传输上传</p>
         :type AllowFileUp: bool
-        :param _MaxFileUpSize: 文件传输上传大小限制（预留参数，暂未启用）
+        :param _MaxFileUpSize: <p>文件传输上传大小限制（预留参数，暂未启用）</p><p>单位：Byte</p>
         :type MaxFileUpSize: int
-        :param _AllowFileDown: 是否开启文件传输下载
+        :param _AllowFileDown: <p>是否开启文件传输下载</p>
         :type AllowFileDown: bool
-        :param _MaxFileDownSize: 文件传输下载大小限制（预留参数，暂未启用）
+        :param _MaxFileDownSize: <p>文件传输下载大小限制（预留参数，暂未启用）</p><p>单位：Byte</p>
         :type MaxFileDownSize: int
-        :param _AllowAnyAccount: 是否允许任意账号登录
+        :param _AllowAnyAccount: <p>是否允许任意账号登录</p>
         :type AllowAnyAccount: bool
-        :param _UserSet: 关联的用户列表
+        :param _UserSet: <p>关联的用户列表</p>
         :type UserSet: list of User
-        :param _UserGroupSet: 关联的用户组列表
+        :param _UserGroupSet: <p>关联的用户组列表</p>
         :type UserGroupSet: list of Group
-        :param _DeviceSet: 关联的资产列表
+        :param _DeviceSet: <p>关联的资产列表</p>
         :type DeviceSet: list of Device
-        :param _DeviceGroupSet: 关联的资产组列表
+        :param _DeviceGroupSet: <p>关联的资产组列表</p>
         :type DeviceGroupSet: list of Group
-        :param _AccountSet: 关联的账号列表
+        :param _AccountSet: <p>关联的账号列表</p>
         :type AccountSet: list of str
-        :param _CmdTemplateSet: 关联的高危命令模板列表
+        :param _CmdTemplateSet: <p>关联的高危命令模板列表</p>
         :type CmdTemplateSet: list of CmdTemplate
-        :param _AllowDiskFileUp: 是否开启 RDP 磁盘映射文件上传
+        :param _AllowDiskFileUp: <p>是否开启 RDP 磁盘映射文件上传</p>
         :type AllowDiskFileUp: bool
-        :param _AllowDiskFileDown: 是否开启 RDP 磁盘映射文件下载
+        :param _AllowDiskFileDown: <p>是否开启 RDP 磁盘映射文件下载</p>
         :type AllowDiskFileDown: bool
-        :param _AllowShellFileUp: 是否开启 rz sz 文件上传
+        :param _AllowShellFileUp: <p>是否开启 rz sz 文件上传</p>
         :type AllowShellFileUp: bool
-        :param _AllowShellFileDown: 是否开启 rz sz 文件下载
+        :param _AllowShellFileDown: <p>是否开启 rz sz 文件下载</p>
         :type AllowShellFileDown: bool
-        :param _AllowFileDel: 是否开启 SFTP 文件删除
+        :param _AllowFileDel: <p>是否开启 SFTP 文件删除</p>
         :type AllowFileDel: bool
-        :param _ValidateFrom: 访问权限生效时间，如:"2021-09-22T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+        :param _ValidateFrom: <p>访问权限生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
         :type ValidateFrom: str
-        :param _ValidateTo: 访问权限失效时间，如:"2021-09-23T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+        :param _ValidateTo: <p>访问权限失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
         :type ValidateTo: str
-        :param _Status: 访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期
+        :param _Status: <p>访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期</p>
         :type Status: int
-        :param _Department: 所属部门的信息
+        :param _Department: <p>所属部门的信息</p>
         :type Department: :class:`tencentcloud.bh.v20230418.models.Department`
-        :param _AllowAccessCredential: 是否允许使用访问串，默认允许
+        :param _AllowAccessCredential: <p>是否允许使用访问串，默认允许</p>
         :type AllowAccessCredential: bool
-        :param _ACTemplateSet: 关联的数据库高危命令列表
+        :param _ACTemplateSet: <p>关联的数据库高危命令列表</p>
         :type ACTemplateSet: list of ACTemplate
-        :param _WhiteCmds: 关联的白命令命令
+        :param _WhiteCmds: <p>关联的白命令命令</p>
         :type WhiteCmds: list of str
-        :param _AllowKeyboardLogger: 是否允许记录键盘
+        :param _AllowKeyboardLogger: <p>是否允许记录键盘</p>
         :type AllowKeyboardLogger: bool
-        :param _AppAssetSet: 关联的应用资产列表
+        :param _AppAssetSet: <p>关联的应用资产列表</p>
         :type AppAssetSet: list of AppAsset
-        :param _AclType: 权限类型 0-默认普通权限 1-工单权限,2-权限工单权限
+        :param _AclType: <p>权限类型 0-默认普通权限 1-工单权限,2-权限工单权限</p>
         :type AclType: int
-        :param _TicketId: 权限所属工单id
+        :param _TicketId: <p>权限所属工单id</p>
         :type TicketId: str
-        :param _TicketName: 权限所属工单名称
+        :param _TicketName: <p>权限所属工单名称</p>
         :type TicketName: str
-        :param _MaxAccessCredentialDuration: 访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍
+        :param _MaxAccessCredentialDuration: <p>访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍</p>
         :type MaxAccessCredentialDuration: int
         """
         self._Id = None
@@ -882,7 +880,7 @@ class Acl(AbstractModel):
 
     @property
     def Id(self):
-        r"""访问权限ID
+        r"""<p>访问权限ID</p>
         :rtype: int
         """
         return self._Id
@@ -893,7 +891,7 @@ class Acl(AbstractModel):
 
     @property
     def Name(self):
-        r"""访问权限名称
+        r"""<p>访问权限名称</p>
         :rtype: str
         """
         return self._Name
@@ -904,7 +902,7 @@ class Acl(AbstractModel):
 
     @property
     def AllowDiskRedirect(self):
-        r"""是否开启磁盘映射
+        r"""<p>是否开启磁盘映射</p>
         :rtype: bool
         """
         return self._AllowDiskRedirect
@@ -915,7 +913,7 @@ class Acl(AbstractModel):
 
     @property
     def AllowClipFileUp(self):
-        r"""是否开启剪贴板文件上行
+        r"""<p>是否开启剪贴板文件上行</p>
         :rtype: bool
         """
         return self._AllowClipFileUp
@@ -926,7 +924,7 @@ class Acl(AbstractModel):
 
     @property
     def AllowClipFileDown(self):
-        r"""是否开启剪贴板文件下行
+        r"""<p>是否开启剪贴板文件下行</p>
         :rtype: bool
         """
         return self._AllowClipFileDown
@@ -937,7 +935,7 @@ class Acl(AbstractModel):
 
     @property
     def AllowClipTextUp(self):
-        r"""是否开启剪贴板文本（目前含图片）上行
+        r"""<p>是否开启剪贴板文本（目前含图片）上行</p>
         :rtype: bool
         """
         return self._AllowClipTextUp
@@ -948,7 +946,7 @@ class Acl(AbstractModel):
 
     @property
     def AllowClipTextDown(self):
-        r"""是否开启剪贴板文本（目前含图片）下行
+        r"""<p>是否开启剪贴板文本（目前含图片）下行</p>
         :rtype: bool
         """
         return self._AllowClipTextDown
@@ -959,7 +957,7 @@ class Acl(AbstractModel):
 
     @property
     def AllowFileUp(self):
-        r"""是否开启文件传输上传
+        r"""<p>是否开启文件传输上传</p>
         :rtype: bool
         """
         return self._AllowFileUp
@@ -970,7 +968,7 @@ class Acl(AbstractModel):
 
     @property
     def MaxFileUpSize(self):
-        r"""文件传输上传大小限制（预留参数，暂未启用）
+        r"""<p>文件传输上传大小限制（预留参数，暂未启用）</p><p>单位：Byte</p>
         :rtype: int
         """
         return self._MaxFileUpSize
@@ -981,7 +979,7 @@ class Acl(AbstractModel):
 
     @property
     def AllowFileDown(self):
-        r"""是否开启文件传输下载
+        r"""<p>是否开启文件传输下载</p>
         :rtype: bool
         """
         return self._AllowFileDown
@@ -992,7 +990,7 @@ class Acl(AbstractModel):
 
     @property
     def MaxFileDownSize(self):
-        r"""文件传输下载大小限制（预留参数，暂未启用）
+        r"""<p>文件传输下载大小限制（预留参数，暂未启用）</p><p>单位：Byte</p>
         :rtype: int
         """
         return self._MaxFileDownSize
@@ -1003,7 +1001,7 @@ class Acl(AbstractModel):
 
     @property
     def AllowAnyAccount(self):
-        r"""是否允许任意账号登录
+        r"""<p>是否允许任意账号登录</p>
         :rtype: bool
         """
         return self._AllowAnyAccount
@@ -1014,7 +1012,7 @@ class Acl(AbstractModel):
 
     @property
     def UserSet(self):
-        r"""关联的用户列表
+        r"""<p>关联的用户列表</p>
         :rtype: list of User
         """
         return self._UserSet
@@ -1025,7 +1023,7 @@ class Acl(AbstractModel):
 
     @property
     def UserGroupSet(self):
-        r"""关联的用户组列表
+        r"""<p>关联的用户组列表</p>
         :rtype: list of Group
         """
         return self._UserGroupSet
@@ -1036,7 +1034,7 @@ class Acl(AbstractModel):
 
     @property
     def DeviceSet(self):
-        r"""关联的资产列表
+        r"""<p>关联的资产列表</p>
         :rtype: list of Device
         """
         return self._DeviceSet
@@ -1047,7 +1045,7 @@ class Acl(AbstractModel):
 
     @property
     def DeviceGroupSet(self):
-        r"""关联的资产组列表
+        r"""<p>关联的资产组列表</p>
         :rtype: list of Group
         """
         return self._DeviceGroupSet
@@ -1058,7 +1056,7 @@ class Acl(AbstractModel):
 
     @property
     def AccountSet(self):
-        r"""关联的账号列表
+        r"""<p>关联的账号列表</p>
         :rtype: list of str
         """
         return self._AccountSet
@@ -1069,7 +1067,7 @@ class Acl(AbstractModel):
 
     @property
     def CmdTemplateSet(self):
-        r"""关联的高危命令模板列表
+        r"""<p>关联的高危命令模板列表</p>
         :rtype: list of CmdTemplate
         """
         return self._CmdTemplateSet
@@ -1080,7 +1078,7 @@ class Acl(AbstractModel):
 
     @property
     def AllowDiskFileUp(self):
-        r"""是否开启 RDP 磁盘映射文件上传
+        r"""<p>是否开启 RDP 磁盘映射文件上传</p>
         :rtype: bool
         """
         return self._AllowDiskFileUp
@@ -1091,7 +1089,7 @@ class Acl(AbstractModel):
 
     @property
     def AllowDiskFileDown(self):
-        r"""是否开启 RDP 磁盘映射文件下载
+        r"""<p>是否开启 RDP 磁盘映射文件下载</p>
         :rtype: bool
         """
         return self._AllowDiskFileDown
@@ -1102,7 +1100,7 @@ class Acl(AbstractModel):
 
     @property
     def AllowShellFileUp(self):
-        r"""是否开启 rz sz 文件上传
+        r"""<p>是否开启 rz sz 文件上传</p>
         :rtype: bool
         """
         return self._AllowShellFileUp
@@ -1113,7 +1111,7 @@ class Acl(AbstractModel):
 
     @property
     def AllowShellFileDown(self):
-        r"""是否开启 rz sz 文件下载
+        r"""<p>是否开启 rz sz 文件下载</p>
         :rtype: bool
         """
         return self._AllowShellFileDown
@@ -1124,7 +1122,7 @@ class Acl(AbstractModel):
 
     @property
     def AllowFileDel(self):
-        r"""是否开启 SFTP 文件删除
+        r"""<p>是否开启 SFTP 文件删除</p>
         :rtype: bool
         """
         return self._AllowFileDel
@@ -1135,8 +1133,7 @@ class Acl(AbstractModel):
 
     @property
     def ValidateFrom(self):
-        r"""访问权限生效时间，如:"2021-09-22T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+        r"""<p>访问权限生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
         :rtype: str
         """
         return self._ValidateFrom
@@ -1147,8 +1144,7 @@ class Acl(AbstractModel):
 
     @property
     def ValidateTo(self):
-        r"""访问权限失效时间，如:"2021-09-23T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+        r"""<p>访问权限失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
         :rtype: str
         """
         return self._ValidateTo
@@ -1159,7 +1155,7 @@ class Acl(AbstractModel):
 
     @property
     def Status(self):
-        r"""访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期
+        r"""<p>访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期</p>
         :rtype: int
         """
         return self._Status
@@ -1170,7 +1166,7 @@ class Acl(AbstractModel):
 
     @property
     def Department(self):
-        r"""所属部门的信息
+        r"""<p>所属部门的信息</p>
         :rtype: :class:`tencentcloud.bh.v20230418.models.Department`
         """
         return self._Department
@@ -1181,7 +1177,7 @@ class Acl(AbstractModel):
 
     @property
     def AllowAccessCredential(self):
-        r"""是否允许使用访问串，默认允许
+        r"""<p>是否允许使用访问串，默认允许</p>
         :rtype: bool
         """
         return self._AllowAccessCredential
@@ -1192,7 +1188,7 @@ class Acl(AbstractModel):
 
     @property
     def ACTemplateSet(self):
-        r"""关联的数据库高危命令列表
+        r"""<p>关联的数据库高危命令列表</p>
         :rtype: list of ACTemplate
         """
         return self._ACTemplateSet
@@ -1203,7 +1199,7 @@ class Acl(AbstractModel):
 
     @property
     def WhiteCmds(self):
-        r"""关联的白命令命令
+        r"""<p>关联的白命令命令</p>
         :rtype: list of str
         """
         return self._WhiteCmds
@@ -1214,7 +1210,7 @@ class Acl(AbstractModel):
 
     @property
     def AllowKeyboardLogger(self):
-        r"""是否允许记录键盘
+        r"""<p>是否允许记录键盘</p>
         :rtype: bool
         """
         return self._AllowKeyboardLogger
@@ -1225,7 +1221,7 @@ class Acl(AbstractModel):
 
     @property
     def AppAssetSet(self):
-        r"""关联的应用资产列表
+        r"""<p>关联的应用资产列表</p>
         :rtype: list of AppAsset
         """
         return self._AppAssetSet
@@ -1236,7 +1232,7 @@ class Acl(AbstractModel):
 
     @property
     def AclType(self):
-        r"""权限类型 0-默认普通权限 1-工单权限,2-权限工单权限
+        r"""<p>权限类型 0-默认普通权限 1-工单权限,2-权限工单权限</p>
         :rtype: int
         """
         return self._AclType
@@ -1247,7 +1243,7 @@ class Acl(AbstractModel):
 
     @property
     def TicketId(self):
-        r"""权限所属工单id
+        r"""<p>权限所属工单id</p>
         :rtype: str
         """
         return self._TicketId
@@ -1258,7 +1254,7 @@ class Acl(AbstractModel):
 
     @property
     def TicketName(self):
-        r"""权限所属工单名称
+        r"""<p>权限所属工单名称</p>
         :rtype: str
         """
         return self._TicketName
@@ -1269,7 +1265,7 @@ class Acl(AbstractModel):
 
     @property
     def MaxAccessCredentialDuration(self):
-        r"""访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍
+        r"""<p>访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍</p>
         :rtype: int
         """
         return self._MaxAccessCredentialDuration
@@ -2585,11 +2581,11 @@ class BindDeviceAccountKubeconfigRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Id: 容器账号Id
+        :param _Id: <p>容器账号Id</p>
         :type Id: int
-        :param _Kubeconfig: 容器账号凭据
+        :param _Kubeconfig: <p>容器账号凭据</p>
         :type Kubeconfig: str
-        :param _ManageDimension: 托管维度。1-集群
+        :param _ManageDimension: <p>托管维度（未使用）</p>
         :type ManageDimension: int
         """
         self._Id = None
@@ -2598,7 +2594,7 @@ class BindDeviceAccountKubeconfigRequest(AbstractModel):
 
     @property
     def Id(self):
-        r"""容器账号Id
+        r"""<p>容器账号Id</p>
         :rtype: int
         """
         return self._Id
@@ -2609,7 +2605,7 @@ class BindDeviceAccountKubeconfigRequest(AbstractModel):
 
     @property
     def Kubeconfig(self):
-        r"""容器账号凭据
+        r"""<p>容器账号凭据</p>
         :rtype: str
         """
         return self._Kubeconfig
@@ -2620,7 +2616,7 @@ class BindDeviceAccountKubeconfigRequest(AbstractModel):
 
     @property
     def ManageDimension(self):
-        r"""托管维度。1-集群
+        r"""<p>托管维度（未使用）</p>
         :rtype: int
         """
         return self._ManageDimension
@@ -4268,67 +4264,65 @@ class CreateAclRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Name: 权限名称，最大32字符，不能包含空白字符
+        :param _Name: <p>权限名称，最大32字符，不能包含空白字符</p>
         :type Name: str
-        :param _AllowDiskRedirect: 是否开启磁盘映射
+        :param _AllowDiskRedirect: <p>是否开启磁盘映射</p>
         :type AllowDiskRedirect: bool
-        :param _AllowAnyAccount: 是否允许任意账号登录
+        :param _AllowAnyAccount: <p>是否允许任意账号登录</p>
         :type AllowAnyAccount: bool
-        :param _AllowClipFileUp: 是否开启剪贴板文件上行
+        :param _AllowClipFileUp: <p>是否开启剪贴板文件上行</p>
         :type AllowClipFileUp: bool
-        :param _AllowClipFileDown: 是否开启剪贴板文件下行
+        :param _AllowClipFileDown: <p>是否开启剪贴板文件下行</p>
         :type AllowClipFileDown: bool
-        :param _AllowClipTextUp: 是否开启剪贴板文本（含图片）上行
+        :param _AllowClipTextUp: <p>是否开启剪贴板文本（含图片）上行</p>
         :type AllowClipTextUp: bool
-        :param _AllowClipTextDown: 是否开启剪贴板文本（含图片）下行
+        :param _AllowClipTextDown: <p>是否开启剪贴板文本（含图片）下行</p>
         :type AllowClipTextDown: bool
-        :param _AllowFileUp: 是否开启 SFTP 文件上传
+        :param _AllowFileUp: <p>是否开启 SFTP 文件上传</p>
         :type AllowFileUp: bool
-        :param _MaxFileUpSize: 文件传输上传大小限制（预留参数，目前暂未使用）
+        :param _MaxFileUpSize: <p>文件传输上传大小限制（预留参数，目前暂未使用）</p><p>单位：Byte</p>
         :type MaxFileUpSize: int
-        :param _AllowFileDown: 是否开启 SFTP 文件下载
+        :param _AllowFileDown: <p>是否开启 SFTP 文件下载</p>
         :type AllowFileDown: bool
-        :param _MaxFileDownSize: 文件传输下载大小限制（预留参数，目前暂未使用）
+        :param _MaxFileDownSize: <p>文件传输下载大小限制（预留参数，目前暂未使用）</p><p>单位：Byte</p>
         :type MaxFileDownSize: int
-        :param _UserIdSet: 关联的用户ID集合
+        :param _UserIdSet: <p>关联的用户ID集合</p>
         :type UserIdSet: list of int non-negative
-        :param _UserGroupIdSet: 关联的用户组ID
+        :param _UserGroupIdSet: <p>关联的用户组ID</p>
         :type UserGroupIdSet: list of int non-negative
-        :param _DeviceIdSet: 关联的资产ID集合
+        :param _DeviceIdSet: <p>关联的资产ID集合</p>
         :type DeviceIdSet: list of int non-negative
-        :param _AppAssetIdSet: 关联的应用资产ID集合
+        :param _AppAssetIdSet: <p>关联的应用资产ID集合</p>
         :type AppAssetIdSet: list of int non-negative
-        :param _DeviceGroupIdSet: 关联的资产组ID
+        :param _DeviceGroupIdSet: <p>关联的资产组ID</p>
         :type DeviceGroupIdSet: list of int non-negative
-        :param _AccountSet: 关联的账号
+        :param _AccountSet: <p>关联的账号</p>
         :type AccountSet: list of str
-        :param _CmdTemplateIdSet: 关联的高危命令模板ID
+        :param _CmdTemplateIdSet: <p>关联的高危命令模板ID</p>
         :type CmdTemplateIdSet: list of int non-negative
-        :param _ACTemplateIdSet: 关联高危DB模板ID
+        :param _ACTemplateIdSet: <p>关联高危DB模板ID</p>
         :type ACTemplateIdSet: list of str
-        :param _AllowDiskFileUp: 是否开启rdp磁盘映射文件上传
+        :param _AllowDiskFileUp: <p>是否开启rdp磁盘映射文件上传</p>
         :type AllowDiskFileUp: bool
-        :param _AllowDiskFileDown: 是否开启rdp磁盘映射文件下载
+        :param _AllowDiskFileDown: <p>是否开启rdp磁盘映射文件下载</p>
         :type AllowDiskFileDown: bool
-        :param _AllowShellFileUp: 是否开启rz sz文件上传
+        :param _AllowShellFileUp: <p>是否开启rz sz文件上传</p>
         :type AllowShellFileUp: bool
-        :param _AllowShellFileDown: 是否开启rz sz文件下载
+        :param _AllowShellFileDown: <p>是否开启rz sz文件下载</p>
         :type AllowShellFileDown: bool
-        :param _AllowFileDel: 是否开启 SFTP 文件删除
+        :param _AllowFileDel: <p>是否开启 SFTP 文件删除</p>
         :type AllowFileDel: bool
-        :param _ValidateFrom: 访问权限生效时间，如:"2021-09-22T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+        :param _ValidateFrom: <p>访问权限生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
         :type ValidateFrom: str
-        :param _ValidateTo: 访问权限失效时间，如:"2021-09-23T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+        :param _ValidateTo: <p>访问权限失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
         :type ValidateTo: str
-        :param _DepartmentId: 访问权限所属部门的ID
+        :param _DepartmentId: <p>访问权限所属部门的ID</p>
         :type DepartmentId: str
-        :param _AllowAccessCredential: 是否允许使用访问串，默认允许
+        :param _AllowAccessCredential: <p>是否允许使用访问串，默认允许</p>
         :type AllowAccessCredential: bool
-        :param _AllowKeyboardLogger: 是否允许键盘记录
+        :param _AllowKeyboardLogger: <p>是否允许键盘记录</p>
         :type AllowKeyboardLogger: bool
-        :param _MaxAccessCredentialDuration: 访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍
+        :param _MaxAccessCredentialDuration: <p>访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍</p>
         :type MaxAccessCredentialDuration: int
         """
         self._Name = None
@@ -4364,7 +4358,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def Name(self):
-        r"""权限名称，最大32字符，不能包含空白字符
+        r"""<p>权限名称，最大32字符，不能包含空白字符</p>
         :rtype: str
         """
         return self._Name
@@ -4375,7 +4369,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def AllowDiskRedirect(self):
-        r"""是否开启磁盘映射
+        r"""<p>是否开启磁盘映射</p>
         :rtype: bool
         """
         return self._AllowDiskRedirect
@@ -4386,7 +4380,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def AllowAnyAccount(self):
-        r"""是否允许任意账号登录
+        r"""<p>是否允许任意账号登录</p>
         :rtype: bool
         """
         return self._AllowAnyAccount
@@ -4397,7 +4391,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def AllowClipFileUp(self):
-        r"""是否开启剪贴板文件上行
+        r"""<p>是否开启剪贴板文件上行</p>
         :rtype: bool
         """
         return self._AllowClipFileUp
@@ -4408,7 +4402,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def AllowClipFileDown(self):
-        r"""是否开启剪贴板文件下行
+        r"""<p>是否开启剪贴板文件下行</p>
         :rtype: bool
         """
         return self._AllowClipFileDown
@@ -4419,7 +4413,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def AllowClipTextUp(self):
-        r"""是否开启剪贴板文本（含图片）上行
+        r"""<p>是否开启剪贴板文本（含图片）上行</p>
         :rtype: bool
         """
         return self._AllowClipTextUp
@@ -4430,7 +4424,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def AllowClipTextDown(self):
-        r"""是否开启剪贴板文本（含图片）下行
+        r"""<p>是否开启剪贴板文本（含图片）下行</p>
         :rtype: bool
         """
         return self._AllowClipTextDown
@@ -4441,7 +4435,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def AllowFileUp(self):
-        r"""是否开启 SFTP 文件上传
+        r"""<p>是否开启 SFTP 文件上传</p>
         :rtype: bool
         """
         return self._AllowFileUp
@@ -4452,7 +4446,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def MaxFileUpSize(self):
-        r"""文件传输上传大小限制（预留参数，目前暂未使用）
+        r"""<p>文件传输上传大小限制（预留参数，目前暂未使用）</p><p>单位：Byte</p>
         :rtype: int
         """
         return self._MaxFileUpSize
@@ -4463,7 +4457,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def AllowFileDown(self):
-        r"""是否开启 SFTP 文件下载
+        r"""<p>是否开启 SFTP 文件下载</p>
         :rtype: bool
         """
         return self._AllowFileDown
@@ -4474,7 +4468,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def MaxFileDownSize(self):
-        r"""文件传输下载大小限制（预留参数，目前暂未使用）
+        r"""<p>文件传输下载大小限制（预留参数，目前暂未使用）</p><p>单位：Byte</p>
         :rtype: int
         """
         return self._MaxFileDownSize
@@ -4485,7 +4479,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def UserIdSet(self):
-        r"""关联的用户ID集合
+        r"""<p>关联的用户ID集合</p>
         :rtype: list of int non-negative
         """
         return self._UserIdSet
@@ -4496,7 +4490,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def UserGroupIdSet(self):
-        r"""关联的用户组ID
+        r"""<p>关联的用户组ID</p>
         :rtype: list of int non-negative
         """
         return self._UserGroupIdSet
@@ -4507,7 +4501,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def DeviceIdSet(self):
-        r"""关联的资产ID集合
+        r"""<p>关联的资产ID集合</p>
         :rtype: list of int non-negative
         """
         return self._DeviceIdSet
@@ -4518,7 +4512,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def AppAssetIdSet(self):
-        r"""关联的应用资产ID集合
+        r"""<p>关联的应用资产ID集合</p>
         :rtype: list of int non-negative
         """
         return self._AppAssetIdSet
@@ -4529,7 +4523,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def DeviceGroupIdSet(self):
-        r"""关联的资产组ID
+        r"""<p>关联的资产组ID</p>
         :rtype: list of int non-negative
         """
         return self._DeviceGroupIdSet
@@ -4540,7 +4534,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def AccountSet(self):
-        r"""关联的账号
+        r"""<p>关联的账号</p>
         :rtype: list of str
         """
         return self._AccountSet
@@ -4551,7 +4545,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def CmdTemplateIdSet(self):
-        r"""关联的高危命令模板ID
+        r"""<p>关联的高危命令模板ID</p>
         :rtype: list of int non-negative
         """
         return self._CmdTemplateIdSet
@@ -4562,7 +4556,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def ACTemplateIdSet(self):
-        r"""关联高危DB模板ID
+        r"""<p>关联高危DB模板ID</p>
         :rtype: list of str
         """
         return self._ACTemplateIdSet
@@ -4573,7 +4567,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def AllowDiskFileUp(self):
-        r"""是否开启rdp磁盘映射文件上传
+        r"""<p>是否开启rdp磁盘映射文件上传</p>
         :rtype: bool
         """
         return self._AllowDiskFileUp
@@ -4584,7 +4578,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def AllowDiskFileDown(self):
-        r"""是否开启rdp磁盘映射文件下载
+        r"""<p>是否开启rdp磁盘映射文件下载</p>
         :rtype: bool
         """
         return self._AllowDiskFileDown
@@ -4595,7 +4589,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def AllowShellFileUp(self):
-        r"""是否开启rz sz文件上传
+        r"""<p>是否开启rz sz文件上传</p>
         :rtype: bool
         """
         return self._AllowShellFileUp
@@ -4606,7 +4600,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def AllowShellFileDown(self):
-        r"""是否开启rz sz文件下载
+        r"""<p>是否开启rz sz文件下载</p>
         :rtype: bool
         """
         return self._AllowShellFileDown
@@ -4617,7 +4611,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def AllowFileDel(self):
-        r"""是否开启 SFTP 文件删除
+        r"""<p>是否开启 SFTP 文件删除</p>
         :rtype: bool
         """
         return self._AllowFileDel
@@ -4628,8 +4622,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def ValidateFrom(self):
-        r"""访问权限生效时间，如:"2021-09-22T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+        r"""<p>访问权限生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
         :rtype: str
         """
         return self._ValidateFrom
@@ -4640,8 +4633,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def ValidateTo(self):
-        r"""访问权限失效时间，如:"2021-09-23T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+        r"""<p>访问权限失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
         :rtype: str
         """
         return self._ValidateTo
@@ -4652,7 +4644,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def DepartmentId(self):
-        r"""访问权限所属部门的ID
+        r"""<p>访问权限所属部门的ID</p>
         :rtype: str
         """
         return self._DepartmentId
@@ -4663,7 +4655,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def AllowAccessCredential(self):
-        r"""是否允许使用访问串，默认允许
+        r"""<p>是否允许使用访问串，默认允许</p>
         :rtype: bool
         """
         return self._AllowAccessCredential
@@ -4674,7 +4666,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def AllowKeyboardLogger(self):
-        r"""是否允许键盘记录
+        r"""<p>是否允许键盘记录</p>
         :rtype: bool
         """
         return self._AllowKeyboardLogger
@@ -4685,7 +4677,7 @@ class CreateAclRequest(AbstractModel):
 
     @property
     def MaxAccessCredentialDuration(self):
-        r"""访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍
+        r"""<p>访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍</p>
         :rtype: int
         """
         return self._MaxAccessCredentialDuration
@@ -4743,7 +4735,7 @@ class CreateAclResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Id: 新建成功的访问权限ID
+        :param _Id: <p>新建成功的访问权限ID</p>
         :type Id: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -4753,7 +4745,7 @@ class CreateAclResponse(AbstractModel):
 
     @property
     def Id(self):
-        r"""新建成功的访问权限ID
+        r"""<p>新建成功的访问权限ID</p>
         :rtype: int
         """
         return self._Id
@@ -5746,7 +5738,7 @@ class CreateResourceRequest(AbstractModel):
         :type VpcId: str
         :param _SubnetId: <p>部署堡垒机的SubnetId</p>
         :type SubnetId: str
-        :param _ResourceEdition: <p>资源类型。取值:standard/pro</p>
+        :param _ResourceEdition: <p>资源类型</p><p>枚举值：</p><ul><li>free： 免费版</li><li>standard： 标准版</li><li>pro： 专业版</li><li>gm： 国密版</li></ul>
         :type ResourceEdition: str
         :param _ResourceNode: <p>资源节点数</p>
         :type ResourceNode: int
@@ -5822,7 +5814,7 @@ class CreateResourceRequest(AbstractModel):
 
     @property
     def ResourceEdition(self):
-        r"""<p>资源类型。取值:standard/pro</p>
+        r"""<p>资源类型</p><p>枚举值：</p><ul><li>free： 免费版</li><li>standard： 标准版</li><li>pro： 专业版</li><li>gm： 国密版</li></ul>
         :rtype: str
         """
         return self._ResourceEdition
@@ -6282,9 +6274,9 @@ class CreateUserGroupRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Name: 用户组名，最大长度32字符
+        :param _Name: <p>用户组名，最大长度32字符</p>
         :type Name: str
-        :param _DepartmentId: 用户组所属部门的ID，如：1.2.3
+        :param _DepartmentId: <p>用户组所属部门的ID，如：1.2.3</p><p>若未开启部门管理，不用设置该字段。来源：API接口 DescribeDepartments 结果返回的部门ID</p>
         :type DepartmentId: str
         """
         self._Name = None
@@ -6292,7 +6284,7 @@ class CreateUserGroupRequest(AbstractModel):
 
     @property
     def Name(self):
-        r"""用户组名，最大长度32字符
+        r"""<p>用户组名，最大长度32字符</p>
         :rtype: str
         """
         return self._Name
@@ -6303,7 +6295,7 @@ class CreateUserGroupRequest(AbstractModel):
 
     @property
     def DepartmentId(self):
-        r"""用户组所属部门的ID，如：1.2.3
+        r"""<p>用户组所属部门的ID，如：1.2.3</p><p>若未开启部门管理，不用设置该字段。来源：API接口 DescribeDepartments 结果返回的部门ID</p>
         :rtype: str
         """
         return self._DepartmentId
@@ -6333,7 +6325,7 @@ class CreateUserGroupResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Id: 新建成功的用户组ID
+        :param _Id: <p>新建成功的用户组ID</p>
         :type Id: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -6343,7 +6335,7 @@ class CreateUserGroupResponse(AbstractModel):
 
     @property
     def Id(self):
-        r"""新建成功的用户组ID
+        r"""<p>新建成功的用户组ID</p>
         :rtype: int
         """
         return self._Id
@@ -6376,27 +6368,25 @@ class CreateUserRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _UserName: 用户名, 3-20个字符, 必须以英文字母开头，且不能包含字母、数字、.、_、-以外的字符
+        :param _UserName: <p>用户名, 3-20个字符, 必须以英文字母开头，且不能包含字母、数字、.、_、-以外的字符</p>
         :type UserName: str
-        :param _RealName: 用户姓名，最大长度20个字符，不能包含空白字符
+        :param _RealName: <p>用户姓名，最大长度20个字符，不能包含空白字符</p>
         :type RealName: str
-        :param _Phone: 按照"国家地区代码|手机号"的格式输入，如: "+86|xxxxxxxx"。手机号和邮箱参数至少传一项
+        :param _Phone: <p>按照&quot;国家地区代码|手机号&quot;的格式输入，如: &quot;+86|xxxxxxxx&quot;。手机号和邮箱参数至少传一项</p>
         :type Phone: str
-        :param _Email: 电子邮件。手机号和邮箱参数至少传一项
+        :param _Email: <p>电子邮件。手机号和邮箱参数至少传一项</p>
         :type Email: str
-        :param _ValidateFrom: 用户生效时间，如:"2021-09-22T00:00:00+00:00"
-生效、失效时间不填则用户长期有效
+        :param _ValidateFrom: <p>用户生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则用户长期有效</p>
         :type ValidateFrom: str
-        :param _ValidateTo: 用户失效时间，如:"2021-09-23T00:00:00+00:00"
-生效、失效时间不填则用户长期有效
+        :param _ValidateTo: <p>用户失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则用户长期有效</p>
         :type ValidateTo: str
-        :param _GroupIdSet: 所属用户组ID集合
+        :param _GroupIdSet: <p>所属用户组ID集合</p>
         :type GroupIdSet: list of int non-negative
-        :param _AuthType: 认证方式，0 - 本地， 1 - LDAP， 2 - OAuth 不传则默认为0
+        :param _AuthType: <p>认证方式，0 - 本地， 1 - LDAP， 2 - OAuth 不传则默认为0</p>
         :type AuthType: int
-        :param _ValidateTime: 访问时间段限制， 由0、1组成的字符串，长度168(7 × 24)，代表该用户在一周中允许访问的时间段。字符串中第N个字符代表在一周中的第N个小时， 0 - 代表不允许访问，1 - 代表允许访问
+        :param _ValidateTime: <p>访问时间段限制， 由0、1组成的字符串，长度168(7 × 24)，代表该用户在一周中允许访问的时间段。字符串中第N个字符代表在一周中的第N个小时， 0 - 代表不允许访问，1 - 代表允许访问</p>
         :type ValidateTime: str
-        :param _DepartmentId: 所属部门ID，如：“1.2.3”
+        :param _DepartmentId: <p>所属部门ID，如：“1.2.3”</p>
         :type DepartmentId: str
         """
         self._UserName = None
@@ -6412,7 +6402,7 @@ class CreateUserRequest(AbstractModel):
 
     @property
     def UserName(self):
-        r"""用户名, 3-20个字符, 必须以英文字母开头，且不能包含字母、数字、.、_、-以外的字符
+        r"""<p>用户名, 3-20个字符, 必须以英文字母开头，且不能包含字母、数字、.、_、-以外的字符</p>
         :rtype: str
         """
         return self._UserName
@@ -6423,7 +6413,7 @@ class CreateUserRequest(AbstractModel):
 
     @property
     def RealName(self):
-        r"""用户姓名，最大长度20个字符，不能包含空白字符
+        r"""<p>用户姓名，最大长度20个字符，不能包含空白字符</p>
         :rtype: str
         """
         return self._RealName
@@ -6434,7 +6424,7 @@ class CreateUserRequest(AbstractModel):
 
     @property
     def Phone(self):
-        r"""按照"国家地区代码|手机号"的格式输入，如: "+86|xxxxxxxx"。手机号和邮箱参数至少传一项
+        r"""<p>按照&quot;国家地区代码|手机号&quot;的格式输入，如: &quot;+86|xxxxxxxx&quot;。手机号和邮箱参数至少传一项</p>
         :rtype: str
         """
         return self._Phone
@@ -6445,7 +6435,7 @@ class CreateUserRequest(AbstractModel):
 
     @property
     def Email(self):
-        r"""电子邮件。手机号和邮箱参数至少传一项
+        r"""<p>电子邮件。手机号和邮箱参数至少传一项</p>
         :rtype: str
         """
         return self._Email
@@ -6456,8 +6446,7 @@ class CreateUserRequest(AbstractModel):
 
     @property
     def ValidateFrom(self):
-        r"""用户生效时间，如:"2021-09-22T00:00:00+00:00"
-生效、失效时间不填则用户长期有效
+        r"""<p>用户生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则用户长期有效</p>
         :rtype: str
         """
         return self._ValidateFrom
@@ -6468,8 +6457,7 @@ class CreateUserRequest(AbstractModel):
 
     @property
     def ValidateTo(self):
-        r"""用户失效时间，如:"2021-09-23T00:00:00+00:00"
-生效、失效时间不填则用户长期有效
+        r"""<p>用户失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则用户长期有效</p>
         :rtype: str
         """
         return self._ValidateTo
@@ -6480,7 +6468,7 @@ class CreateUserRequest(AbstractModel):
 
     @property
     def GroupIdSet(self):
-        r"""所属用户组ID集合
+        r"""<p>所属用户组ID集合</p>
         :rtype: list of int non-negative
         """
         return self._GroupIdSet
@@ -6491,7 +6479,7 @@ class CreateUserRequest(AbstractModel):
 
     @property
     def AuthType(self):
-        r"""认证方式，0 - 本地， 1 - LDAP， 2 - OAuth 不传则默认为0
+        r"""<p>认证方式，0 - 本地， 1 - LDAP， 2 - OAuth 不传则默认为0</p>
         :rtype: int
         """
         return self._AuthType
@@ -6502,7 +6490,7 @@ class CreateUserRequest(AbstractModel):
 
     @property
     def ValidateTime(self):
-        r"""访问时间段限制， 由0、1组成的字符串，长度168(7 × 24)，代表该用户在一周中允许访问的时间段。字符串中第N个字符代表在一周中的第N个小时， 0 - 代表不允许访问，1 - 代表允许访问
+        r"""<p>访问时间段限制， 由0、1组成的字符串，长度168(7 × 24)，代表该用户在一周中允许访问的时间段。字符串中第N个字符代表在一周中的第N个小时， 0 - 代表不允许访问，1 - 代表允许访问</p>
         :rtype: str
         """
         return self._ValidateTime
@@ -6513,7 +6501,7 @@ class CreateUserRequest(AbstractModel):
 
     @property
     def DepartmentId(self):
-        r"""所属部门ID，如：“1.2.3”
+        r"""<p>所属部门ID，如：“1.2.3”</p>
         :rtype: str
         """
         return self._DepartmentId
@@ -6551,7 +6539,7 @@ class CreateUserResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Id: 新建用户的ID
+        :param _Id: <p>新建用户的ID</p>
         :type Id: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -6561,7 +6549,7 @@ class CreateUserResponse(AbstractModel):
 
     @property
     def Id(self):
-        r"""新建用户的ID
+        r"""<p>新建用户的ID</p>
         :rtype: int
         """
         return self._Id
@@ -8356,31 +8344,31 @@ class DescribeAclsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _IdSet: 访问权限ID集合
+        :param _IdSet: <p>访问权限ID集合</p>
         :type IdSet: list of int non-negative
-        :param _Name: 访问权限名称，模糊查询，最长64字符
+        :param _Name: <p>访问权限名称，模糊查询，最长64字符</p>
         :type Name: str
-        :param _Offset: 分页偏移位置，默认值为0
+        :param _Offset: <p>分页偏移位置，默认值为0</p>
         :type Offset: int
-        :param _Limit: 每页条目数量，默认20，最大500
+        :param _Limit: <p>每页条目数量，默认20，最大500</p>
         :type Limit: int
-        :param _Exact: 是否根据Name进行精确查询，默认值false
+        :param _Exact: <p>是否根据Name进行精确查询，默认值false</p>
         :type Exact: bool
-        :param _AuthorizedUserIdSet: 有访问权限的用户ID集合
+        :param _AuthorizedUserIdSet: <p>有访问权限的用户ID集合</p>
         :type AuthorizedUserIdSet: list of int non-negative
-        :param _AuthorizedDeviceIdSet: 有访问权限的资产ID集合
+        :param _AuthorizedDeviceIdSet: <p>有访问权限的资产ID集合</p>
         :type AuthorizedDeviceIdSet: list of int non-negative
-        :param _AuthorizedAppAssetIdSet: 有访问权限的应用资产ID集合
+        :param _AuthorizedAppAssetIdSet: <p>有访问权限的应用资产ID集合</p>
         :type AuthorizedAppAssetIdSet: list of int non-negative
-        :param _Status: 访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期
+        :param _Status: <p>访问权限状态</p><p>枚举值：</p><ul><li>0： 所有状态</li><li>1： 已生效</li><li>2： 未生效</li><li>3： 已过期</li></ul><p>默认值：0</p>
         :type Status: int
-        :param _StatusSet: 访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期
+        :param _StatusSet: <p>访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期</p>
         :type StatusSet: list of int non-negative
-        :param _DepartmentId: 部门ID，用于过滤属于某个部门的访问权限
+        :param _DepartmentId: <p>部门ID，用于过滤属于某个部门的访问权限</p>
         :type DepartmentId: str
-        :param _ExactAccount: 是否根据AuthorizedDeviceIdSet,对资产账号进行精确匹配，默认false, 设置true时，确保AuthorizedDeviceIdSet只有一个元素
+        :param _ExactAccount: <p>是否根据AuthorizedDeviceIdSet,对资产账号进行精确匹配，默认false, 设置true时，确保AuthorizedDeviceIdSet只有一个元素</p>
         :type ExactAccount: bool
-        :param _Filters: 过滤数组
+        :param _Filters: <p>过滤数组</p>
         :type Filters: list of Filter
         """
         self._IdSet = None
@@ -8399,7 +8387,7 @@ class DescribeAclsRequest(AbstractModel):
 
     @property
     def IdSet(self):
-        r"""访问权限ID集合
+        r"""<p>访问权限ID集合</p>
         :rtype: list of int non-negative
         """
         return self._IdSet
@@ -8410,7 +8398,7 @@ class DescribeAclsRequest(AbstractModel):
 
     @property
     def Name(self):
-        r"""访问权限名称，模糊查询，最长64字符
+        r"""<p>访问权限名称，模糊查询，最长64字符</p>
         :rtype: str
         """
         return self._Name
@@ -8421,7 +8409,7 @@ class DescribeAclsRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""分页偏移位置，默认值为0
+        r"""<p>分页偏移位置，默认值为0</p>
         :rtype: int
         """
         return self._Offset
@@ -8432,7 +8420,7 @@ class DescribeAclsRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""每页条目数量，默认20，最大500
+        r"""<p>每页条目数量，默认20，最大500</p>
         :rtype: int
         """
         return self._Limit
@@ -8443,7 +8431,7 @@ class DescribeAclsRequest(AbstractModel):
 
     @property
     def Exact(self):
-        r"""是否根据Name进行精确查询，默认值false
+        r"""<p>是否根据Name进行精确查询，默认值false</p>
         :rtype: bool
         """
         return self._Exact
@@ -8454,7 +8442,7 @@ class DescribeAclsRequest(AbstractModel):
 
     @property
     def AuthorizedUserIdSet(self):
-        r"""有访问权限的用户ID集合
+        r"""<p>有访问权限的用户ID集合</p>
         :rtype: list of int non-negative
         """
         return self._AuthorizedUserIdSet
@@ -8465,7 +8453,7 @@ class DescribeAclsRequest(AbstractModel):
 
     @property
     def AuthorizedDeviceIdSet(self):
-        r"""有访问权限的资产ID集合
+        r"""<p>有访问权限的资产ID集合</p>
         :rtype: list of int non-negative
         """
         return self._AuthorizedDeviceIdSet
@@ -8476,7 +8464,7 @@ class DescribeAclsRequest(AbstractModel):
 
     @property
     def AuthorizedAppAssetIdSet(self):
-        r"""有访问权限的应用资产ID集合
+        r"""<p>有访问权限的应用资产ID集合</p>
         :rtype: list of int non-negative
         """
         return self._AuthorizedAppAssetIdSet
@@ -8487,7 +8475,7 @@ class DescribeAclsRequest(AbstractModel):
 
     @property
     def Status(self):
-        r"""访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期
+        r"""<p>访问权限状态</p><p>枚举值：</p><ul><li>0： 所有状态</li><li>1： 已生效</li><li>2： 未生效</li><li>3： 已过期</li></ul><p>默认值：0</p>
         :rtype: int
         """
         return self._Status
@@ -8498,7 +8486,7 @@ class DescribeAclsRequest(AbstractModel):
 
     @property
     def StatusSet(self):
-        r"""访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期
+        r"""<p>访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期</p>
         :rtype: list of int non-negative
         """
         return self._StatusSet
@@ -8509,7 +8497,7 @@ class DescribeAclsRequest(AbstractModel):
 
     @property
     def DepartmentId(self):
-        r"""部门ID，用于过滤属于某个部门的访问权限
+        r"""<p>部门ID，用于过滤属于某个部门的访问权限</p>
         :rtype: str
         """
         return self._DepartmentId
@@ -8520,7 +8508,7 @@ class DescribeAclsRequest(AbstractModel):
 
     @property
     def ExactAccount(self):
-        r"""是否根据AuthorizedDeviceIdSet,对资产账号进行精确匹配，默认false, 设置true时，确保AuthorizedDeviceIdSet只有一个元素
+        r"""<p>是否根据AuthorizedDeviceIdSet,对资产账号进行精确匹配，默认false, 设置true时，确保AuthorizedDeviceIdSet只有一个元素</p>
         :rtype: bool
         """
         return self._ExactAccount
@@ -8531,7 +8519,7 @@ class DescribeAclsRequest(AbstractModel):
 
     @property
     def Filters(self):
-        r"""过滤数组
+        r"""<p>过滤数组</p>
         :rtype: list of Filter
         """
         return self._Filters
@@ -8577,9 +8565,9 @@ class DescribeAclsResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: 访问权限总数
+        :param _TotalCount: <p>访问权限总数</p>
         :type TotalCount: int
-        :param _AclSet: 访问权限列表
+        :param _AclSet: <p>访问权限列表</p>
         :type AclSet: list of Acl
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -8590,7 +8578,7 @@ class DescribeAclsResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""访问权限总数
+        r"""<p>访问权限总数</p>
         :rtype: int
         """
         return self._TotalCount
@@ -8601,7 +8589,7 @@ class DescribeAclsResponse(AbstractModel):
 
     @property
     def AclSet(self):
-        r"""访问权限列表
+        r"""<p>访问权限列表</p>
         :rtype: list of Acl
         """
         return self._AclSet
@@ -8772,15 +8760,15 @@ class DescribeChangePwdTaskDetailRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _OperationId: 改密任务Id
+        :param _OperationId: <p>改密任务Id</p>
         :type OperationId: str
-        :param _DepartmentId: 所属部门ID，如：“1.2.3”
+        :param _DepartmentId: <p>所属部门ID</p><p>若未开启部门管理，不用设置该字段。来源：API接口 DescribeDepartments 结果返回的部门ID</p>
         :type DepartmentId: str
-        :param _Filters: 过滤数组，支持：InstanceId 资产ID，DeviceName 资产名称，Ip 内外IP，Account 资产账号，LastChangeStatus 上次改密状态。
+        :param _Filters: <p>过滤数组，支持：InstanceId 资产ID，DeviceName 资产名称，Ip 内外IP，Account 资产账号，LastChangeStatus 上次改密状态。</p>
         :type Filters: list of Filter
-        :param _Offset: 分页偏移位置，默认0
+        :param _Offset: <p>分页偏移位置，默认0</p>
         :type Offset: int
-        :param _Limit: 每页条目。默认20
+        :param _Limit: <p>每页条目。默认20</p>
         :type Limit: int
         """
         self._OperationId = None
@@ -8791,7 +8779,7 @@ class DescribeChangePwdTaskDetailRequest(AbstractModel):
 
     @property
     def OperationId(self):
-        r"""改密任务Id
+        r"""<p>改密任务Id</p>
         :rtype: str
         """
         return self._OperationId
@@ -8802,7 +8790,7 @@ class DescribeChangePwdTaskDetailRequest(AbstractModel):
 
     @property
     def DepartmentId(self):
-        r"""所属部门ID，如：“1.2.3”
+        r"""<p>所属部门ID</p><p>若未开启部门管理，不用设置该字段。来源：API接口 DescribeDepartments 结果返回的部门ID</p>
         :rtype: str
         """
         return self._DepartmentId
@@ -8813,7 +8801,7 @@ class DescribeChangePwdTaskDetailRequest(AbstractModel):
 
     @property
     def Filters(self):
-        r"""过滤数组，支持：InstanceId 资产ID，DeviceName 资产名称，Ip 内外IP，Account 资产账号，LastChangeStatus 上次改密状态。
+        r"""<p>过滤数组，支持：InstanceId 资产ID，DeviceName 资产名称，Ip 内外IP，Account 资产账号，LastChangeStatus 上次改密状态。</p>
         :rtype: list of Filter
         """
         return self._Filters
@@ -8824,7 +8812,7 @@ class DescribeChangePwdTaskDetailRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""分页偏移位置，默认0
+        r"""<p>分页偏移位置，默认0</p>
         :rtype: int
         """
         return self._Offset
@@ -8835,7 +8823,7 @@ class DescribeChangePwdTaskDetailRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""每页条目。默认20
+        r"""<p>每页条目。默认20</p>
         :rtype: int
         """
         return self._Limit
@@ -8873,9 +8861,9 @@ class DescribeChangePwdTaskDetailResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: 总数
+        :param _TotalCount: <p>总数</p>
         :type TotalCount: int
-        :param _Details: 任务详情
+        :param _Details: <p>任务详情</p>
         :type Details: list of ChangePwdTaskDetail
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -8886,7 +8874,7 @@ class DescribeChangePwdTaskDetailResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""总数
+        r"""<p>总数</p>
         :rtype: int
         """
         return self._TotalCount
@@ -8897,7 +8885,7 @@ class DescribeChangePwdTaskDetailResponse(AbstractModel):
 
     @property
     def Details(self):
-        r"""任务详情
+        r"""<p>任务详情</p>
         :rtype: list of ChangePwdTaskDetail
         """
         return self._Details
@@ -9325,15 +9313,15 @@ class DescribeDeviceAccountsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _IdSet: 主机账号ID集合，非必需，如果使用IdSet则忽略其他过滤参数
+        :param _IdSet: <p>主机账号ID集合，非必需，如果使用IdSet则忽略其他过滤参数</p>
         :type IdSet: list of int non-negative
-        :param _Account: 主机账号名，模糊查询，不能单独出现，必须于DeviceId一起提交
+        :param _Account: <p>主机账号名</p><p>模糊查询，不能单独出现，必须与入参 DeviceId 一起提交</p>
         :type Account: str
-        :param _DeviceId: 主机ID，未使用IdSet时必须携带
+        :param _DeviceId: <p>主机ID，未使用IdSet时必须携带</p>
         :type DeviceId: int
-        :param _Offset: 分页偏移位置，默认值为0
+        :param _Offset: <p>分页偏移位置，默认值为0</p>
         :type Offset: int
-        :param _Limit: 每页条目数量，默认20
+        :param _Limit: <p>每页条目数量，默认20</p>
         :type Limit: int
         """
         self._IdSet = None
@@ -9344,7 +9332,7 @@ class DescribeDeviceAccountsRequest(AbstractModel):
 
     @property
     def IdSet(self):
-        r"""主机账号ID集合，非必需，如果使用IdSet则忽略其他过滤参数
+        r"""<p>主机账号ID集合，非必需，如果使用IdSet则忽略其他过滤参数</p>
         :rtype: list of int non-negative
         """
         return self._IdSet
@@ -9355,7 +9343,7 @@ class DescribeDeviceAccountsRequest(AbstractModel):
 
     @property
     def Account(self):
-        r"""主机账号名，模糊查询，不能单独出现，必须于DeviceId一起提交
+        r"""<p>主机账号名</p><p>模糊查询，不能单独出现，必须与入参 DeviceId 一起提交</p>
         :rtype: str
         """
         return self._Account
@@ -9366,7 +9354,7 @@ class DescribeDeviceAccountsRequest(AbstractModel):
 
     @property
     def DeviceId(self):
-        r"""主机ID，未使用IdSet时必须携带
+        r"""<p>主机ID，未使用IdSet时必须携带</p>
         :rtype: int
         """
         return self._DeviceId
@@ -9377,7 +9365,7 @@ class DescribeDeviceAccountsRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""分页偏移位置，默认值为0
+        r"""<p>分页偏移位置，默认值为0</p>
         :rtype: int
         """
         return self._Offset
@@ -9388,7 +9376,7 @@ class DescribeDeviceAccountsRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""每页条目数量，默认20
+        r"""<p>每页条目数量，默认20</p>
         :rtype: int
         """
         return self._Limit
@@ -9421,9 +9409,9 @@ class DescribeDeviceAccountsResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: 记录总数
+        :param _TotalCount: <p>记录总数</p>
         :type TotalCount: int
-        :param _DeviceAccountSet: 账号信息列表
+        :param _DeviceAccountSet: <p>账号信息列表</p>
         :type DeviceAccountSet: list of DeviceAccount
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -9434,7 +9422,7 @@ class DescribeDeviceAccountsResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""记录总数
+        r"""<p>记录总数</p>
         :rtype: int
         """
         return self._TotalCount
@@ -9445,7 +9433,7 @@ class DescribeDeviceAccountsResponse(AbstractModel):
 
     @property
     def DeviceAccountSet(self):
-        r"""账号信息列表
+        r"""<p>账号信息列表</p>
         :rtype: list of DeviceAccount
         """
         return self._DeviceAccountSet
@@ -10150,7 +10138,7 @@ class DescribeDevicesRequest(AbstractModel):
         :type ResourceIdSet: list of str
         :param _KindSet: <p>可提供按照多种类型过滤, 1 - Linux, 2 - Windows, 3 - MySQL, 4 - SQLServer</p>
         :type KindSet: list of int non-negative
-        :param _ManagedAccount: <p>资产是否包含托管账号。1，包含；0，不包含</p>
+        :param _ManagedAccount: <p>资产是否包含托管账号。1，包含；0，不包含</p><p>已废弃</p>
         :type ManagedAccount: str
         :param _DepartmentId: <p>过滤条件，可按照部门ID进行过滤</p>
         :type DepartmentId: str
@@ -10298,7 +10286,7 @@ class DescribeDevicesRequest(AbstractModel):
 
     @property
     def ManagedAccount(self):
-        r"""<p>资产是否包含托管账号。1，包含；0，不包含</p>
+        r"""<p>资产是否包含托管账号。1，包含；0，不包含</p><p>已废弃</p>
         :rtype: str
         """
         return self._ManagedAccount
@@ -10494,11 +10482,11 @@ class DescribeDomainsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Limit: 每页条目数量，默认20，最大500
+        :param _Limit: <p>每页条目数量，默认20，最大500</p>
         :type Limit: int
-        :param _Filters: 过滤数组
+        :param _Filters: <p>条件过滤</p>
         :type Filters: list of Filter
-        :param _Offset: 分页偏移位置，默认值为0
+        :param _Offset: <p>分页偏移位置，默认值为0</p>
         :type Offset: int
         """
         self._Limit = None
@@ -10507,7 +10495,7 @@ class DescribeDomainsRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""每页条目数量，默认20，最大500
+        r"""<p>每页条目数量，默认20，最大500</p>
         :rtype: int
         """
         return self._Limit
@@ -10518,7 +10506,7 @@ class DescribeDomainsRequest(AbstractModel):
 
     @property
     def Filters(self):
-        r"""过滤数组
+        r"""<p>条件过滤</p>
         :rtype: list of Filter
         """
         return self._Filters
@@ -10529,7 +10517,7 @@ class DescribeDomainsRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""分页偏移位置，默认值为0
+        r"""<p>分页偏移位置，默认值为0</p>
         :rtype: int
         """
         return self._Offset
@@ -10565,9 +10553,9 @@ class DescribeDomainsResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: 网络域总数
+        :param _TotalCount: <p>网络域总数</p>
         :type TotalCount: int
-        :param _DomainSet: 网络域列表
+        :param _DomainSet: <p>网络域列表</p>
         :type DomainSet: list of Domain
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -10578,7 +10566,7 @@ class DescribeDomainsResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""网络域总数
+        r"""<p>网络域总数</p>
         :rtype: int
         """
         return self._TotalCount
@@ -10589,7 +10577,7 @@ class DescribeDomainsResponse(AbstractModel):
 
     @property
     def DomainSet(self):
-        r"""网络域列表
+        r"""<p>网络域列表</p>
         :rtype: list of Domain
         """
         return self._DomainSet
@@ -11516,7 +11504,7 @@ class DescribeResourcesRequest(AbstractModel):
         r"""
         :param _ApCode: <p>地域码, 如: ap-guangzhou</p>
         :type ApCode: str
-        :param _VpcId: <p>按照堡垒机开通的 VPC 实例ID查询</p>
+        :param _VpcId: <p>堡垒机开通时指定的VPC ID</p>
         :type VpcId: str
         :param _ResourceIds: <p>资源ID集合，当传入ID集合时忽略 ApCode 和 VpcId</p>
         :type ResourceIds: list of str
@@ -11544,7 +11532,7 @@ class DescribeResourcesRequest(AbstractModel):
 
     @property
     def VpcId(self):
-        r"""<p>按照堡垒机开通的 VPC 实例ID查询</p>
+        r"""<p>堡垒机开通时指定的VPC ID</p>
         :rtype: str
         """
         return self._VpcId
@@ -13826,23 +13814,23 @@ class Domain(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Id: 自增id
+        :param _Id: <p>自增id</p>
         :type Id: int
-        :param _DomainId: 网络域id
+        :param _DomainId: <p>网络域id</p>
         :type DomainId: str
-        :param _DomainName: 网络域名称
+        :param _DomainName: <p>网络域名称</p>
         :type DomainName: str
-        :param _ResourceId: 堡垒机id
+        :param _ResourceId: <p>堡垒机id</p>
         :type ResourceId: str
-        :param _WhiteIpSet: ip，网段
+        :param _WhiteIpSet: <p>ip或网段</p><p>参数格式：ip：192.168.0.1；网段 192.168.0.0/24</p>
         :type WhiteIpSet: list of str
-        :param _Enabled: 是否启用  默认 1启用 0禁用
+        :param _Enabled: <p>是否启用  默认 1启用 0禁用</p>
         :type Enabled: int
-        :param _Status: 状态 0-已断开  1-已连接
+        :param _Status: <p>状态 0-已断开  1-已连接</p>
         :type Status: int
-        :param _CreateTime: 网络域创建时间
+        :param _CreateTime: <p>网络域创建时间</p>
         :type CreateTime: str
-        :param _Default: 是否资源默认网络域 1-资源默认网络域 0-用户添加网络域
+        :param _Default: <p>是否资源默认网络域 1-资源默认网络域 0-用户添加网络域</p>
         :type Default: int
         """
         self._Id = None
@@ -13857,7 +13845,7 @@ class Domain(AbstractModel):
 
     @property
     def Id(self):
-        r"""自增id
+        r"""<p>自增id</p>
         :rtype: int
         """
         return self._Id
@@ -13868,7 +13856,7 @@ class Domain(AbstractModel):
 
     @property
     def DomainId(self):
-        r"""网络域id
+        r"""<p>网络域id</p>
         :rtype: str
         """
         return self._DomainId
@@ -13879,7 +13867,7 @@ class Domain(AbstractModel):
 
     @property
     def DomainName(self):
-        r"""网络域名称
+        r"""<p>网络域名称</p>
         :rtype: str
         """
         return self._DomainName
@@ -13890,7 +13878,7 @@ class Domain(AbstractModel):
 
     @property
     def ResourceId(self):
-        r"""堡垒机id
+        r"""<p>堡垒机id</p>
         :rtype: str
         """
         return self._ResourceId
@@ -13901,7 +13889,7 @@ class Domain(AbstractModel):
 
     @property
     def WhiteIpSet(self):
-        r"""ip，网段
+        r"""<p>ip或网段</p><p>参数格式：ip：192.168.0.1；网段 192.168.0.0/24</p>
         :rtype: list of str
         """
         return self._WhiteIpSet
@@ -13912,7 +13900,7 @@ class Domain(AbstractModel):
 
     @property
     def Enabled(self):
-        r"""是否启用  默认 1启用 0禁用
+        r"""<p>是否启用  默认 1启用 0禁用</p>
         :rtype: int
         """
         return self._Enabled
@@ -13923,7 +13911,7 @@ class Domain(AbstractModel):
 
     @property
     def Status(self):
-        r"""状态 0-已断开  1-已连接
+        r"""<p>状态 0-已断开  1-已连接</p>
         :rtype: int
         """
         return self._Status
@@ -13934,7 +13922,7 @@ class Domain(AbstractModel):
 
     @property
     def CreateTime(self):
-        r"""网络域创建时间
+        r"""<p>网络域创建时间</p>
         :rtype: str
         """
         return self._CreateTime
@@ -13945,7 +13933,7 @@ class Domain(AbstractModel):
 
     @property
     def Default(self):
-        r"""是否资源默认网络域 1-资源默认网络域 0-用户添加网络域
+        r"""<p>是否资源默认网络域 1-资源默认网络域 0-用户添加网络域</p>
         :rtype: int
         """
         return self._Default
@@ -14112,7 +14100,7 @@ class EnableIntranetAccessRequest(AbstractModel):
         r"""
         :param _ResourceId: <p>堡垒机实例id</p>
         :type ResourceId: str
-        :param _VpcId: <p>开通内网访问的vpc id</p>
+        :param _VpcId: <p>开通内网访问的vpc id</p><p>vpc id 通过 vpc 接口 DescribeVpcs 查询获取</p>
         :type VpcId: str
         :param _VpcName: <p>vpc名称</p>
         :type VpcName: str
@@ -14149,7 +14137,7 @@ class EnableIntranetAccessRequest(AbstractModel):
 
     @property
     def VpcId(self):
-        r"""<p>开通内网访问的vpc id</p>
+        r"""<p>开通内网访问的vpc id</p><p>vpc id 通过 vpc 接口 DescribeVpcs 查询获取</p>
         :rtype: str
         """
         return self._VpcId
@@ -14997,46 +14985,46 @@ class LDAPSetting(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Enable: 是否开启LDAP认证，false-不开启，true-开启
+        :param _Enable: <p>是否开启LDAP认证，false-不开启，true-开启</p>
         :type Enable: bool
-        :param _Ip: 服务器地址
+        :param _Ip: <p>服务器地址</p>
         :type Ip: str
-        :param _IpBackup: 备用服务器地址
+        :param _IpBackup: <p>备用服务器地址</p>
         :type IpBackup: str
-        :param _Port: 服务端口
+        :param _Port: <p>服务端口</p>
         :type Port: int
-        :param _EnableSSL: 是否开启SSL，false-不开启，true-开启
+        :param _EnableSSL: <p>是否开启SSL，false-不开启，true-开启</p>
         :type EnableSSL: bool
-        :param _BaseDN: Base DN
+        :param _BaseDN: <p>Base DN</p>
         :type BaseDN: str
-        :param _AdminAccount: 管理员账号
+        :param _AdminAccount: <p>管理员账号</p>
         :type AdminAccount: str
-        :param _AttributeUser: 用户属性
+        :param _AttributeUser: <p>用户属性</p>
         :type AttributeUser: str
-        :param _AttributeUserName: 用户名属性
+        :param _AttributeUserName: <p>用户名属性</p>
         :type AttributeUserName: str
-        :param _AutoSync: 自动同步，false-不开启，true-开启
+        :param _AutoSync: <p>自动同步，false-不开启，true-开启</p>
         :type AutoSync: bool
-        :param _Overwrite: 覆盖用户信息，false-不开启，true-开启
+        :param _Overwrite: <p>覆盖用户信息，false-不开启，true-开启</p>
         :type Overwrite: bool
-        :param _SyncPeriod: 同步周期，30～60000之间的整数
+        :param _SyncPeriod: <p>同步周期，30～60000之间的整数</p>
         :type SyncPeriod: int
-        :param _SyncAll: 是否同步全部，false-不开启，true-开启
+        :param _SyncAll: <p>是否同步全部，false-不开启，true-开启</p>
         :type SyncAll: bool
-        :param _SyncUnitSet: 同步OU列表
+        :param _SyncUnitSet: <p>同步OU列表</p>
         :type SyncUnitSet: list of str
-        :param _AttributeUnit: 组织单元属性
+        :param _AttributeUnit: <p>组织单元属性</p>
         :type AttributeUnit: str
-        :param _AttributeRealName: 用户姓名属性
+        :param _AttributeRealName: <p>用户姓名属性</p>
         :type AttributeRealName: str
-        :param _AttributePhone: 手机号属性
+        :param _AttributePhone: <p>手机号属性</p>
         :type AttributePhone: str
-        :param _AttributeEmail: 邮箱属性
+        :param _AttributeEmail: <p>邮箱属性</p>
         :type AttributeEmail: str
-        :param _ResourceId: 请求LDAP服务的堡垒机实例
+        :param _ResourceId: <p>请求LDAP服务的堡垒机实例</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ResourceId: str
-        :param _DomainId: 网络域Id
+        :param _DomainId: <p>网络域Id</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type DomainId: str
         """
@@ -15063,7 +15051,7 @@ class LDAPSetting(AbstractModel):
 
     @property
     def Enable(self):
-        r"""是否开启LDAP认证，false-不开启，true-开启
+        r"""<p>是否开启LDAP认证，false-不开启，true-开启</p>
         :rtype: bool
         """
         return self._Enable
@@ -15074,7 +15062,7 @@ class LDAPSetting(AbstractModel):
 
     @property
     def Ip(self):
-        r"""服务器地址
+        r"""<p>服务器地址</p>
         :rtype: str
         """
         return self._Ip
@@ -15085,7 +15073,7 @@ class LDAPSetting(AbstractModel):
 
     @property
     def IpBackup(self):
-        r"""备用服务器地址
+        r"""<p>备用服务器地址</p>
         :rtype: str
         """
         return self._IpBackup
@@ -15096,7 +15084,7 @@ class LDAPSetting(AbstractModel):
 
     @property
     def Port(self):
-        r"""服务端口
+        r"""<p>服务端口</p>
         :rtype: int
         """
         return self._Port
@@ -15107,7 +15095,7 @@ class LDAPSetting(AbstractModel):
 
     @property
     def EnableSSL(self):
-        r"""是否开启SSL，false-不开启，true-开启
+        r"""<p>是否开启SSL，false-不开启，true-开启</p>
         :rtype: bool
         """
         return self._EnableSSL
@@ -15118,7 +15106,7 @@ class LDAPSetting(AbstractModel):
 
     @property
     def BaseDN(self):
-        r"""Base DN
+        r"""<p>Base DN</p>
         :rtype: str
         """
         return self._BaseDN
@@ -15129,7 +15117,7 @@ class LDAPSetting(AbstractModel):
 
     @property
     def AdminAccount(self):
-        r"""管理员账号
+        r"""<p>管理员账号</p>
         :rtype: str
         """
         return self._AdminAccount
@@ -15140,7 +15128,7 @@ class LDAPSetting(AbstractModel):
 
     @property
     def AttributeUser(self):
-        r"""用户属性
+        r"""<p>用户属性</p>
         :rtype: str
         """
         return self._AttributeUser
@@ -15151,7 +15139,7 @@ class LDAPSetting(AbstractModel):
 
     @property
     def AttributeUserName(self):
-        r"""用户名属性
+        r"""<p>用户名属性</p>
         :rtype: str
         """
         return self._AttributeUserName
@@ -15162,7 +15150,7 @@ class LDAPSetting(AbstractModel):
 
     @property
     def AutoSync(self):
-        r"""自动同步，false-不开启，true-开启
+        r"""<p>自动同步，false-不开启，true-开启</p>
         :rtype: bool
         """
         return self._AutoSync
@@ -15173,7 +15161,7 @@ class LDAPSetting(AbstractModel):
 
     @property
     def Overwrite(self):
-        r"""覆盖用户信息，false-不开启，true-开启
+        r"""<p>覆盖用户信息，false-不开启，true-开启</p>
         :rtype: bool
         """
         return self._Overwrite
@@ -15184,7 +15172,7 @@ class LDAPSetting(AbstractModel):
 
     @property
     def SyncPeriod(self):
-        r"""同步周期，30～60000之间的整数
+        r"""<p>同步周期，30～60000之间的整数</p>
         :rtype: int
         """
         return self._SyncPeriod
@@ -15195,7 +15183,7 @@ class LDAPSetting(AbstractModel):
 
     @property
     def SyncAll(self):
-        r"""是否同步全部，false-不开启，true-开启
+        r"""<p>是否同步全部，false-不开启，true-开启</p>
         :rtype: bool
         """
         return self._SyncAll
@@ -15206,7 +15194,7 @@ class LDAPSetting(AbstractModel):
 
     @property
     def SyncUnitSet(self):
-        r"""同步OU列表
+        r"""<p>同步OU列表</p>
         :rtype: list of str
         """
         return self._SyncUnitSet
@@ -15217,7 +15205,7 @@ class LDAPSetting(AbstractModel):
 
     @property
     def AttributeUnit(self):
-        r"""组织单元属性
+        r"""<p>组织单元属性</p>
         :rtype: str
         """
         return self._AttributeUnit
@@ -15228,7 +15216,7 @@ class LDAPSetting(AbstractModel):
 
     @property
     def AttributeRealName(self):
-        r"""用户姓名属性
+        r"""<p>用户姓名属性</p>
         :rtype: str
         """
         return self._AttributeRealName
@@ -15239,7 +15227,7 @@ class LDAPSetting(AbstractModel):
 
     @property
     def AttributePhone(self):
-        r"""手机号属性
+        r"""<p>手机号属性</p>
         :rtype: str
         """
         return self._AttributePhone
@@ -15250,7 +15238,7 @@ class LDAPSetting(AbstractModel):
 
     @property
     def AttributeEmail(self):
-        r"""邮箱属性
+        r"""<p>邮箱属性</p>
         :rtype: str
         """
         return self._AttributeEmail
@@ -15261,7 +15249,7 @@ class LDAPSetting(AbstractModel):
 
     @property
     def ResourceId(self):
-        r"""请求LDAP服务的堡垒机实例
+        r"""<p>请求LDAP服务的堡垒机实例</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -15273,7 +15261,7 @@ class LDAPSetting(AbstractModel):
 
     @property
     def DomainId(self):
-        r"""网络域Id
+        r"""<p>网络域Id</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -15322,17 +15310,17 @@ class LoginEvent(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _UserName: 用户名
+        :param _UserName: <p>用户名</p>
         :type UserName: str
-        :param _RealName: 姓名
+        :param _RealName: <p>姓名</p>
         :type RealName: str
-        :param _Time: 操作时间
+        :param _Time: <p>操作时间</p>
         :type Time: str
-        :param _SourceIp: 来源IP
+        :param _SourceIp: <p>来源IP</p>
         :type SourceIp: str
-        :param _Entry: 登录入口：1-字符界面,2-图形界面，3-web页面, 4-API
+        :param _Entry: <p>登录入口：1-字符界面,2-图形界面，3-web页面, 4-API</p>
         :type Entry: int
-        :param _Result: 操作结果，1-成功，2-失败
+        :param _Result: <p>操作结果</p><p>枚举值：</p><ul><li>1： 成功</li><li>2： 失败</li><li>3： 失败（账号已锁定）</li></ul>
         :type Result: int
         """
         self._UserName = None
@@ -15344,7 +15332,7 @@ class LoginEvent(AbstractModel):
 
     @property
     def UserName(self):
-        r"""用户名
+        r"""<p>用户名</p>
         :rtype: str
         """
         return self._UserName
@@ -15355,7 +15343,7 @@ class LoginEvent(AbstractModel):
 
     @property
     def RealName(self):
-        r"""姓名
+        r"""<p>姓名</p>
         :rtype: str
         """
         return self._RealName
@@ -15366,7 +15354,7 @@ class LoginEvent(AbstractModel):
 
     @property
     def Time(self):
-        r"""操作时间
+        r"""<p>操作时间</p>
         :rtype: str
         """
         return self._Time
@@ -15377,7 +15365,7 @@ class LoginEvent(AbstractModel):
 
     @property
     def SourceIp(self):
-        r"""来源IP
+        r"""<p>来源IP</p>
         :rtype: str
         """
         return self._SourceIp
@@ -15388,7 +15376,7 @@ class LoginEvent(AbstractModel):
 
     @property
     def Entry(self):
-        r"""登录入口：1-字符界面,2-图形界面，3-web页面, 4-API
+        r"""<p>登录入口：1-字符界面,2-图形界面，3-web页面, 4-API</p>
         :rtype: int
         """
         return self._Entry
@@ -15399,7 +15387,7 @@ class LoginEvent(AbstractModel):
 
     @property
     def Result(self):
-        r"""操作结果，1-成功，2-失败
+        r"""<p>操作结果</p><p>枚举值：</p><ul><li>1： 成功</li><li>2： 失败</li><li>3： 失败（账号已锁定）</li></ul>
         :rtype: int
         """
         return self._Result
@@ -15544,14 +15532,14 @@ class ModifyAccessWhiteListAutoStatusRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _AllowAuto: true：放开自动添加IP；false：不放开自动添加IP
+        :param _AllowAuto: <p>是否放开自动添加IP</p><p>枚举值：</p><ul><li>true： 放开</li><li>false： 不放开</li></ul>
         :type AllowAuto: bool
         """
         self._AllowAuto = None
 
     @property
     def AllowAuto(self):
-        r"""true：放开自动添加IP；false：不放开自动添加IP
+        r"""<p>是否放开自动添加IP</p><p>枚举值：</p><ul><li>true： 放开</li><li>false： 不放开</li></ul>
         :rtype: bool
         """
         return self._AllowAuto
@@ -15766,69 +15754,67 @@ class ModifyAclRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Name: 访问权限名称，最大32字符，不能包含空白字符
+        :param _Name: <p>访问权限名称，最大32字符，不能包含空白字符</p>
         :type Name: str
-        :param _AllowDiskRedirect: 是否开启磁盘映射
+        :param _AllowDiskRedirect: <p>是否开启磁盘映射</p>
         :type AllowDiskRedirect: bool
-        :param _AllowAnyAccount: 是否允许任意账号登录
+        :param _AllowAnyAccount: <p>是否允许任意账号登录</p>
         :type AllowAnyAccount: bool
-        :param _Id: 访问权限ID
+        :param _Id: <p>访问权限ID</p>
         :type Id: int
-        :param _AllowClipFileUp: 是否开启剪贴板文件上行，不传时默认为false
+        :param _AllowClipFileUp: <p>是否开启剪贴板文件上行，不传时默认为false</p>
         :type AllowClipFileUp: bool
-        :param _AllowClipFileDown: 是否开启剪贴板文件下行，不传时默认为false
+        :param _AllowClipFileDown: <p>是否开启剪贴板文件下行，不传时默认为false</p>
         :type AllowClipFileDown: bool
-        :param _AllowClipTextUp: 是否开启剪贴板文本（含图片）上行，不传时默认为false
+        :param _AllowClipTextUp: <p>是否开启剪贴板文本（含图片）上行，不传时默认为false</p>
         :type AllowClipTextUp: bool
-        :param _AllowClipTextDown: 是否开启剪贴板文本（含图片）下行，不传时默认为false
+        :param _AllowClipTextDown: <p>是否开启剪贴板文本（含图片）下行，不传时默认为false</p>
         :type AllowClipTextDown: bool
-        :param _AllowFileUp: 是否开启文件传输上传，不传时默认为false
+        :param _AllowFileUp: <p>是否开启文件传输上传，不传时默认为false</p>
         :type AllowFileUp: bool
-        :param _MaxFileUpSize: 文件传输上传大小限制（预留参数，目前暂未使用），不传时默认为0
+        :param _MaxFileUpSize: <p>文件传输上传大小限制（预留参数，目前暂未使用），不传时默认为0</p><p>单位：Byte</p>
         :type MaxFileUpSize: int
-        :param _AllowFileDown: 是否开启文件传输下载，不传时默认为false
+        :param _AllowFileDown: <p>是否开启文件传输下载，不传时默认为false</p>
         :type AllowFileDown: bool
-        :param _MaxFileDownSize: 文件传输下载大小限制（预留参数，目前暂未使用），不传时默认为0
+        :param _MaxFileDownSize: <p>文件传输下载大小限制（预留参数，目前暂未使用），不传时默认为0</p><p>单位：Byte</p>
         :type MaxFileDownSize: int
-        :param _UserIdSet: 关联的用户ID
+        :param _UserIdSet: <p>关联的用户ID</p>
         :type UserIdSet: list of int non-negative
-        :param _UserGroupIdSet: 关联的用户组ID
+        :param _UserGroupIdSet: <p>关联的用户组ID</p>
         :type UserGroupIdSet: list of int non-negative
-        :param _DeviceIdSet: 关联的资产ID
+        :param _DeviceIdSet: <p>关联的资产ID</p>
         :type DeviceIdSet: list of int non-negative
-        :param _AppAssetIdSet: 关联的应用资产ID集合，不传时表示不选择任何应用资产
+        :param _AppAssetIdSet: <p>关联的应用资产ID集合，不传时表示不选择任何应用资产</p>
         :type AppAssetIdSet: list of int non-negative
-        :param _DeviceGroupIdSet: 关联的资产组ID，不传时表示不选择任何资产组
+        :param _DeviceGroupIdSet: <p>关联的资产组ID，不传时表示不选择任何资产组</p>
         :type DeviceGroupIdSet: list of int non-negative
-        :param _AccountSet: 关联的资产账号，不传时表示不选择任何资产账号
+        :param _AccountSet: <p>关联的资产账号，不传时表示不选择任何资产账号</p>
         :type AccountSet: list of str
-        :param _CmdTemplateIdSet: 关联的高危命令模板ID，不传时表示不选择任何模板
+        :param _CmdTemplateIdSet: <p>关联的高危命令模板ID，不传时表示不选择任何模板</p>
         :type CmdTemplateIdSet: list of int non-negative
-        :param _ACTemplateIdSet: 关联高危DB模板ID，不传时表示不选择任何模板
+        :param _ACTemplateIdSet: <p>关联高危DB模板ID，不传时表示不选择任何模板</p>
         :type ACTemplateIdSet: list of str
-        :param _AllowDiskFileUp: 是否开启 RDP 磁盘映射文件上传，不传时默认为false
+        :param _AllowDiskFileUp: <p>是否开启 RDP 磁盘映射文件上传，不传时默认为false</p>
         :type AllowDiskFileUp: bool
-        :param _AllowDiskFileDown: 是否开启 RDP 磁盘映射文件下载，不传时默认为false
+        :param _AllowDiskFileDown: <p>是否开启 RDP 磁盘映射文件下载，不传时默认为false</p>
         :type AllowDiskFileDown: bool
-        :param _AllowShellFileUp: 是否开启rz sz文件上传，不传时默认为false
+        :param _AllowShellFileUp: <p>是否开启rz sz文件上传，不传时默认为false</p>
         :type AllowShellFileUp: bool
-        :param _AllowShellFileDown: 是否开启rz sz文件下载，不传时默认为false
+        :param _AllowShellFileDown: <p>是否开启rz sz文件下载，不传时默认为false</p>
         :type AllowShellFileDown: bool
-        :param _AllowFileDel: 是否开启 SFTP 文件删除，不传时默认为false
+        :param _AllowFileDel: <p>是否开启 SFTP 文件删除，不传时默认为false</p>
         :type AllowFileDel: bool
-        :param _ValidateFrom: 访问权限生效时间，如:"2021-09-22T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+        :param _ValidateFrom: <p>访问权限生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
         :type ValidateFrom: str
-        :param _ValidateTo: 访问权限失效时间，如:"2021-09-23T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+        :param _ValidateTo: <p>访问权限失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
         :type ValidateTo: str
-        :param _DepartmentId: 权限所属部门的ID，如：1.2.3
+        :param _DepartmentId: <p>权限所属部门的ID，如：1.2.3</p>
         :type DepartmentId: str
-        :param _AllowAccessCredential: 是否允许使用访问串，不传时默认为true
+        :param _AllowAccessCredential: <p>是否允许使用访问串，不传时默认为true</p>
         :type AllowAccessCredential: bool
-        :param _AllowKeyboardLogger: 是否允许键盘记录，不传时默认为false
+        :param _AllowKeyboardLogger: <p>是否允许键盘记录，不传时默认为false</p>
         :type AllowKeyboardLogger: bool
-        :param _MaxAccessCredentialDuration: 访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍，不传时默认为9999天对应的秒数
+        :param _MaxAccessCredentialDuration: <p>访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍，不传时默认为9999天对应的秒数</p>
         :type MaxAccessCredentialDuration: int
         """
         self._Name = None
@@ -15865,7 +15851,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def Name(self):
-        r"""访问权限名称，最大32字符，不能包含空白字符
+        r"""<p>访问权限名称，最大32字符，不能包含空白字符</p>
         :rtype: str
         """
         return self._Name
@@ -15876,7 +15862,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def AllowDiskRedirect(self):
-        r"""是否开启磁盘映射
+        r"""<p>是否开启磁盘映射</p>
         :rtype: bool
         """
         return self._AllowDiskRedirect
@@ -15887,7 +15873,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def AllowAnyAccount(self):
-        r"""是否允许任意账号登录
+        r"""<p>是否允许任意账号登录</p>
         :rtype: bool
         """
         return self._AllowAnyAccount
@@ -15898,7 +15884,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def Id(self):
-        r"""访问权限ID
+        r"""<p>访问权限ID</p>
         :rtype: int
         """
         return self._Id
@@ -15909,7 +15895,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def AllowClipFileUp(self):
-        r"""是否开启剪贴板文件上行，不传时默认为false
+        r"""<p>是否开启剪贴板文件上行，不传时默认为false</p>
         :rtype: bool
         """
         return self._AllowClipFileUp
@@ -15920,7 +15906,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def AllowClipFileDown(self):
-        r"""是否开启剪贴板文件下行，不传时默认为false
+        r"""<p>是否开启剪贴板文件下行，不传时默认为false</p>
         :rtype: bool
         """
         return self._AllowClipFileDown
@@ -15931,7 +15917,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def AllowClipTextUp(self):
-        r"""是否开启剪贴板文本（含图片）上行，不传时默认为false
+        r"""<p>是否开启剪贴板文本（含图片）上行，不传时默认为false</p>
         :rtype: bool
         """
         return self._AllowClipTextUp
@@ -15942,7 +15928,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def AllowClipTextDown(self):
-        r"""是否开启剪贴板文本（含图片）下行，不传时默认为false
+        r"""<p>是否开启剪贴板文本（含图片）下行，不传时默认为false</p>
         :rtype: bool
         """
         return self._AllowClipTextDown
@@ -15953,7 +15939,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def AllowFileUp(self):
-        r"""是否开启文件传输上传，不传时默认为false
+        r"""<p>是否开启文件传输上传，不传时默认为false</p>
         :rtype: bool
         """
         return self._AllowFileUp
@@ -15964,7 +15950,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def MaxFileUpSize(self):
-        r"""文件传输上传大小限制（预留参数，目前暂未使用），不传时默认为0
+        r"""<p>文件传输上传大小限制（预留参数，目前暂未使用），不传时默认为0</p><p>单位：Byte</p>
         :rtype: int
         """
         return self._MaxFileUpSize
@@ -15975,7 +15961,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def AllowFileDown(self):
-        r"""是否开启文件传输下载，不传时默认为false
+        r"""<p>是否开启文件传输下载，不传时默认为false</p>
         :rtype: bool
         """
         return self._AllowFileDown
@@ -15986,7 +15972,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def MaxFileDownSize(self):
-        r"""文件传输下载大小限制（预留参数，目前暂未使用），不传时默认为0
+        r"""<p>文件传输下载大小限制（预留参数，目前暂未使用），不传时默认为0</p><p>单位：Byte</p>
         :rtype: int
         """
         return self._MaxFileDownSize
@@ -15997,7 +15983,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def UserIdSet(self):
-        r"""关联的用户ID
+        r"""<p>关联的用户ID</p>
         :rtype: list of int non-negative
         """
         return self._UserIdSet
@@ -16008,7 +15994,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def UserGroupIdSet(self):
-        r"""关联的用户组ID
+        r"""<p>关联的用户组ID</p>
         :rtype: list of int non-negative
         """
         return self._UserGroupIdSet
@@ -16019,7 +16005,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def DeviceIdSet(self):
-        r"""关联的资产ID
+        r"""<p>关联的资产ID</p>
         :rtype: list of int non-negative
         """
         return self._DeviceIdSet
@@ -16030,7 +16016,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def AppAssetIdSet(self):
-        r"""关联的应用资产ID集合，不传时表示不选择任何应用资产
+        r"""<p>关联的应用资产ID集合，不传时表示不选择任何应用资产</p>
         :rtype: list of int non-negative
         """
         return self._AppAssetIdSet
@@ -16041,7 +16027,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def DeviceGroupIdSet(self):
-        r"""关联的资产组ID，不传时表示不选择任何资产组
+        r"""<p>关联的资产组ID，不传时表示不选择任何资产组</p>
         :rtype: list of int non-negative
         """
         return self._DeviceGroupIdSet
@@ -16052,7 +16038,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def AccountSet(self):
-        r"""关联的资产账号，不传时表示不选择任何资产账号
+        r"""<p>关联的资产账号，不传时表示不选择任何资产账号</p>
         :rtype: list of str
         """
         return self._AccountSet
@@ -16063,7 +16049,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def CmdTemplateIdSet(self):
-        r"""关联的高危命令模板ID，不传时表示不选择任何模板
+        r"""<p>关联的高危命令模板ID，不传时表示不选择任何模板</p>
         :rtype: list of int non-negative
         """
         return self._CmdTemplateIdSet
@@ -16074,7 +16060,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def ACTemplateIdSet(self):
-        r"""关联高危DB模板ID，不传时表示不选择任何模板
+        r"""<p>关联高危DB模板ID，不传时表示不选择任何模板</p>
         :rtype: list of str
         """
         return self._ACTemplateIdSet
@@ -16085,7 +16071,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def AllowDiskFileUp(self):
-        r"""是否开启 RDP 磁盘映射文件上传，不传时默认为false
+        r"""<p>是否开启 RDP 磁盘映射文件上传，不传时默认为false</p>
         :rtype: bool
         """
         return self._AllowDiskFileUp
@@ -16096,7 +16082,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def AllowDiskFileDown(self):
-        r"""是否开启 RDP 磁盘映射文件下载，不传时默认为false
+        r"""<p>是否开启 RDP 磁盘映射文件下载，不传时默认为false</p>
         :rtype: bool
         """
         return self._AllowDiskFileDown
@@ -16107,7 +16093,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def AllowShellFileUp(self):
-        r"""是否开启rz sz文件上传，不传时默认为false
+        r"""<p>是否开启rz sz文件上传，不传时默认为false</p>
         :rtype: bool
         """
         return self._AllowShellFileUp
@@ -16118,7 +16104,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def AllowShellFileDown(self):
-        r"""是否开启rz sz文件下载，不传时默认为false
+        r"""<p>是否开启rz sz文件下载，不传时默认为false</p>
         :rtype: bool
         """
         return self._AllowShellFileDown
@@ -16129,7 +16115,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def AllowFileDel(self):
-        r"""是否开启 SFTP 文件删除，不传时默认为false
+        r"""<p>是否开启 SFTP 文件删除，不传时默认为false</p>
         :rtype: bool
         """
         return self._AllowFileDel
@@ -16140,8 +16126,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def ValidateFrom(self):
-        r"""访问权限生效时间，如:"2021-09-22T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+        r"""<p>访问权限生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
         :rtype: str
         """
         return self._ValidateFrom
@@ -16152,8 +16137,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def ValidateTo(self):
-        r"""访问权限失效时间，如:"2021-09-23T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+        r"""<p>访问权限失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
         :rtype: str
         """
         return self._ValidateTo
@@ -16164,7 +16148,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def DepartmentId(self):
-        r"""权限所属部门的ID，如：1.2.3
+        r"""<p>权限所属部门的ID，如：1.2.3</p>
         :rtype: str
         """
         return self._DepartmentId
@@ -16175,7 +16159,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def AllowAccessCredential(self):
-        r"""是否允许使用访问串，不传时默认为true
+        r"""<p>是否允许使用访问串，不传时默认为true</p>
         :rtype: bool
         """
         return self._AllowAccessCredential
@@ -16186,7 +16170,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def AllowKeyboardLogger(self):
-        r"""是否允许键盘记录，不传时默认为false
+        r"""<p>是否允许键盘记录，不传时默认为false</p>
         :rtype: bool
         """
         return self._AllowKeyboardLogger
@@ -16197,7 +16181,7 @@ class ModifyAclRequest(AbstractModel):
 
     @property
     def MaxAccessCredentialDuration(self):
-        r"""访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍，不传时默认为9999天对应的秒数
+        r"""<p>访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍，不传时默认为9999天对应的秒数</p>
         :rtype: int
         """
         return self._MaxAccessCredentialDuration
@@ -17225,7 +17209,7 @@ class ModifyLDAPSettingRequest(AbstractModel):
         :type AutoSync: bool
         :param _Overwrite: <p>覆盖用户信息，false-不开启，true-开启</p>
         :type Overwrite: bool
-        :param _SyncPeriod: <p>同步周期，30～60000之间的整数</p>
+        :param _SyncPeriod: <p>同步周期</p><p>取值范围：[30, 60000]</p><p>单位：分</p>
         :type SyncPeriod: int
         :param _SyncAll: <p>是否同步全部，false-不开启，true-开启</p>
         :type SyncAll: bool
@@ -17400,7 +17384,7 @@ class ModifyLDAPSettingRequest(AbstractModel):
 
     @property
     def SyncPeriod(self):
-        r"""<p>同步周期，30～60000之间的整数</p>
+        r"""<p>同步周期</p><p>取值范围：[30, 60000]</p><p>单位：分</p>
         :rtype: int
         """
         return self._SyncPeriod
@@ -18904,23 +18888,23 @@ class OperationTask(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Id: 运维任务主键ID
+        :param _Id: <p>运维任务主键ID</p>
         :type Id: int
-        :param _OperationId: 运维任务ID
+        :param _OperationId: <p>运维任务ID</p>
         :type OperationId: str
-        :param _Name: 运维任务名称
+        :param _Name: <p>运维任务名称</p>
         :type Name: str
-        :param _UserName: 创建用户
+        :param _UserName: <p>创建用户</p>
         :type UserName: str
-        :param _RealName: 运维人员姓名
+        :param _RealName: <p>运维人员姓名</p>
         :type RealName: str
-        :param _Type: 任务类型，1 - 手工执行任务， 2 - 周期性任务
+        :param _Type: <p>任务类型，1 - 手工执行任务， 2 - 周期性任务</p>
         :type Type: int
-        :param _Period: 周期性任务执行间隔，单位天
+        :param _Period: <p>周期性任务执行间隔时间</p><p>单位：天</p>
         :type Period: int
-        :param _NextTime: 执行账户
+        :param _NextTime: <p>下次执行时间</p>
         :type NextTime: str
-        :param _FirstTime: 下一次执行时间
+        :param _FirstTime: <p>首次执行时间</p>
         :type FirstTime: str
         """
         self._Id = None
@@ -18935,7 +18919,7 @@ class OperationTask(AbstractModel):
 
     @property
     def Id(self):
-        r"""运维任务主键ID
+        r"""<p>运维任务主键ID</p>
         :rtype: int
         """
         return self._Id
@@ -18946,7 +18930,7 @@ class OperationTask(AbstractModel):
 
     @property
     def OperationId(self):
-        r"""运维任务ID
+        r"""<p>运维任务ID</p>
         :rtype: str
         """
         return self._OperationId
@@ -18957,7 +18941,7 @@ class OperationTask(AbstractModel):
 
     @property
     def Name(self):
-        r"""运维任务名称
+        r"""<p>运维任务名称</p>
         :rtype: str
         """
         return self._Name
@@ -18968,7 +18952,7 @@ class OperationTask(AbstractModel):
 
     @property
     def UserName(self):
-        r"""创建用户
+        r"""<p>创建用户</p>
         :rtype: str
         """
         return self._UserName
@@ -18979,7 +18963,7 @@ class OperationTask(AbstractModel):
 
     @property
     def RealName(self):
-        r"""运维人员姓名
+        r"""<p>运维人员姓名</p>
         :rtype: str
         """
         return self._RealName
@@ -18990,7 +18974,7 @@ class OperationTask(AbstractModel):
 
     @property
     def Type(self):
-        r"""任务类型，1 - 手工执行任务， 2 - 周期性任务
+        r"""<p>任务类型，1 - 手工执行任务， 2 - 周期性任务</p>
         :rtype: int
         """
         return self._Type
@@ -19001,7 +18985,7 @@ class OperationTask(AbstractModel):
 
     @property
     def Period(self):
-        r"""周期性任务执行间隔，单位天
+        r"""<p>周期性任务执行间隔时间</p><p>单位：天</p>
         :rtype: int
         """
         return self._Period
@@ -19012,7 +18996,7 @@ class OperationTask(AbstractModel):
 
     @property
     def NextTime(self):
-        r"""执行账户
+        r"""<p>下次执行时间</p>
         :rtype: str
         """
         return self._NextTime
@@ -19023,7 +19007,7 @@ class OperationTask(AbstractModel):
 
     @property
     def FirstTime(self):
-        r"""下一次执行时间
+        r"""<p>首次执行时间</p>
         :rtype: str
         """
         return self._FirstTime
@@ -20808,9 +20792,9 @@ class RunChangePwdTaskDetail(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DeviceId: 资产id
+        :param _DeviceId: <p>资产id</p>
         :type DeviceId: int
-        :param _Account: 资产账号
+        :param _Account: <p>资产账号</p>
         :type Account: str
         """
         self._DeviceId = None
@@ -20818,7 +20802,7 @@ class RunChangePwdTaskDetail(AbstractModel):
 
     @property
     def DeviceId(self):
-        r"""资产id
+        r"""<p>资产id</p>
         :rtype: int
         """
         return self._DeviceId
@@ -20829,7 +20813,7 @@ class RunChangePwdTaskDetail(AbstractModel):
 
     @property
     def Account(self):
-        r"""资产账号
+        r"""<p>资产账号</p>
         :rtype: str
         """
         return self._Account
@@ -21684,7 +21668,7 @@ class SearchCommandResult(AbstractModel):
         :type DeviceDepartmentId: str
         :param _DeviceDepartmentName: <p>设备部门名称</p>
         :type DeviceDepartmentName: str
-        :param _Size: <p>会话大小</p>
+        :param _Size: <p>会话大小</p><p>单位：Byte</p>
         :type Size: int
         :param _SignValue: <p>签名值</p>
         :type SignValue: str
@@ -21937,7 +21921,7 @@ class SearchCommandResult(AbstractModel):
 
     @property
     def Size(self):
-        r"""<p>会话大小</p>
+        r"""<p>会话大小</p><p>单位：Byte</p>
         :rtype: int
         """
         return self._Size
@@ -22010,7 +21994,7 @@ class SearchFileBySidRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Sid: <p>若入参为Id，则其他入参字段不作为搜索依据，仅按照Id来搜索会话</p>
+        :param _Sid: <p>会话Id</p><p>若该字段设置值，则其他入参字段不作为搜索依据，仅按照Id值作为唯一过滤条件搜索会话信息</p>
         :type Sid: str
         :param _AuditLog: <p>是否创建审计日志,通过查看按钮调用时为true,其他为false</p>
         :type AuditLog: bool
@@ -22038,7 +22022,7 @@ class SearchFileBySidRequest(AbstractModel):
 
     @property
     def Sid(self):
-        r"""<p>若入参为Id，则其他入参字段不作为搜索依据，仅按照Id来搜索会话</p>
+        r"""<p>会话Id</p><p>若该字段设置值，则其他入参字段不作为搜索依据，仅按照Id值作为唯一过滤条件搜索会话信息</p>
         :rtype: str
         """
         return self._Sid
@@ -22239,7 +22223,7 @@ class SearchFileBySidResult(AbstractModel):
         :type FileCurr: str
         :param _FileNew: <p>method为重命名、移动文件时代表移动后的新位置.其他情况为null</p>
         :type FileNew: str
-        :param _Size: <p>method为上传文件、下载文件、删除文件时显示文件大小。其他情况为null</p>
+        :param _Size: <p>文件大小</p><p>单位：Byte</p><p>仅method为上传文件、下载文件、删除文件时显示文件大小。其他情况为0</p>
         :type Size: int
         :param _Action: <p>堡垒机拦截情况, 1-已放行，  2-已阻断</p>
         :type Action: int
@@ -22387,7 +22371,7 @@ class SearchFileBySidResult(AbstractModel):
 
     @property
     def Size(self):
-        r"""<p>method为上传文件、下载文件、删除文件时显示文件大小。其他情况为null</p>
+        r"""<p>文件大小</p><p>单位：Byte</p><p>仅method为上传文件、下载文件、删除文件时显示文件大小。其他情况为0</p>
         :rtype: int
         """
         return self._Size
@@ -22819,7 +22803,7 @@ class SearchFileResult(AbstractModel):
         :type FromIp: str
         :param _Protocol: <p>协议</p>
         :type Protocol: str
-        :param _Size: <p>文件大小</p>
+        :param _Size: <p>文件大小</p><p>单位：Byte</p>
         :type Size: int
         :param _ConfirmTime: <p>复核时间</p>
         :type ConfirmTime: str
@@ -23024,7 +23008,7 @@ class SearchFileResult(AbstractModel):
 
     @property
     def Size(self):
-        r"""<p>文件大小</p>
+        r"""<p>文件大小</p><p>单位：Byte</p>
         :rtype: int
         """
         return self._Size
@@ -23347,43 +23331,43 @@ class SearchSessionRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PrivateIp: 内部Ip
+        :param _PrivateIp: <p>内部Ip</p>
         :type PrivateIp: str
-        :param _PublicIp: 外部Ip
+        :param _PublicIp: <p>外部Ip</p>
         :type PublicIp: str
-        :param _UserName: 用户名，长度不超过20
+        :param _UserName: <p>用户名，长度不超过20</p>
         :type UserName: str
-        :param _Account: 账号，长度不超过64
+        :param _Account: <p>账号，长度不超过64</p>
         :type Account: str
-        :param _FromIp: 来源Ip
+        :param _FromIp: <p>来源Ip</p>
         :type FromIp: str
-        :param _StartTime: 搜索区间的开始时间。若入参是Id，则非必传，否则为必传。
+        :param _StartTime: <p>搜索区间的开始时间。若入参是Id，则非必传，否则为必传。</p>
         :type StartTime: str
-        :param _EndTime: 搜索区间的结束时间
+        :param _EndTime: <p>搜索区间的结束时间</p>
         :type EndTime: str
-        :param _Kind: 会话协议类型，只能是1、2、3或4 对应关系为1-tui 2-gui 3-file 4-数据库。若入参是Id，则非必传，否则为必传。
+        :param _Kind: <p>会话协议类型，只能是1、2、3或4 对应关系为1-tui 2-gui 3-file 4-数据库。若入参是Id，则非必传，否则为必传。</p>
         :type Kind: int
-        :param _Offset: 偏移量
+        :param _Offset: <p>偏移量</p>
         :type Offset: int
-        :param _Limit: 分页的页内记录数，默认为20，最大200
+        :param _Limit: <p>分页的页内记录数，默认为20，最大200</p>
         :type Limit: int
-        :param _RealName: 姓名，长度不超过20
+        :param _RealName: <p>姓名，长度不超过20</p>
         :type RealName: str
-        :param _DeviceName: 主机名，长度不超过64
+        :param _DeviceName: <p>主机名，长度不超过64</p>
         :type DeviceName: str
-        :param _Status: 状态，1为活跃，2为结束，3为强制离线，4为其他错误，5暂停会话
+        :param _Status: <p>状态，1为活跃，2为结束，3为强制离线，4为其他错误，5暂停会话</p>
         :type Status: int
-        :param _StatusSet: 状态，1为活跃，2为结束，3为强制离线
+        :param _StatusSet: <p>状态，1为活跃，2为结束，3为强制离线</p>
         :type StatusSet: list of int non-negative
-        :param _Id: 若入参为Id，则其他入参字段不作为搜索依据，仅按照Id来搜索会话
+        :param _Id: <p>会话Id</p><p>若该字段有设置值，则其他入参字段不作为搜索依据，仅按照入参Id作为过滤条件搜索会话</p>
         :type Id: str
-        :param _AppAssetKindSet: 应用资产类型, 1-web
+        :param _AppAssetKindSet: <p>应用资产类型, 1-web</p>
         :type AppAssetKindSet: list of int non-negative
-        :param _AppAssetUrl: 应用资产Url
+        :param _AppAssetUrl: <p>应用资产Url</p>
         :type AppAssetUrl: str
-        :param _DeviceKind: 资产类型
+        :param _DeviceKind: <p>资产类型</p>
         :type DeviceKind: str
-        :param _DeviceKindSet: 资产类型 Linux, EKS,TKE
+        :param _DeviceKindSet: <p>资产类型 Linux, EKS,TKE</p>
         :type DeviceKindSet: list of str
         """
         self._PrivateIp = None
@@ -23408,7 +23392,7 @@ class SearchSessionRequest(AbstractModel):
 
     @property
     def PrivateIp(self):
-        r"""内部Ip
+        r"""<p>内部Ip</p>
         :rtype: str
         """
         return self._PrivateIp
@@ -23419,7 +23403,7 @@ class SearchSessionRequest(AbstractModel):
 
     @property
     def PublicIp(self):
-        r"""外部Ip
+        r"""<p>外部Ip</p>
         :rtype: str
         """
         return self._PublicIp
@@ -23430,7 +23414,7 @@ class SearchSessionRequest(AbstractModel):
 
     @property
     def UserName(self):
-        r"""用户名，长度不超过20
+        r"""<p>用户名，长度不超过20</p>
         :rtype: str
         """
         return self._UserName
@@ -23441,7 +23425,7 @@ class SearchSessionRequest(AbstractModel):
 
     @property
     def Account(self):
-        r"""账号，长度不超过64
+        r"""<p>账号，长度不超过64</p>
         :rtype: str
         """
         return self._Account
@@ -23452,7 +23436,7 @@ class SearchSessionRequest(AbstractModel):
 
     @property
     def FromIp(self):
-        r"""来源Ip
+        r"""<p>来源Ip</p>
         :rtype: str
         """
         return self._FromIp
@@ -23463,7 +23447,7 @@ class SearchSessionRequest(AbstractModel):
 
     @property
     def StartTime(self):
-        r"""搜索区间的开始时间。若入参是Id，则非必传，否则为必传。
+        r"""<p>搜索区间的开始时间。若入参是Id，则非必传，否则为必传。</p>
         :rtype: str
         """
         return self._StartTime
@@ -23474,7 +23458,7 @@ class SearchSessionRequest(AbstractModel):
 
     @property
     def EndTime(self):
-        r"""搜索区间的结束时间
+        r"""<p>搜索区间的结束时间</p>
         :rtype: str
         """
         return self._EndTime
@@ -23485,7 +23469,7 @@ class SearchSessionRequest(AbstractModel):
 
     @property
     def Kind(self):
-        r"""会话协议类型，只能是1、2、3或4 对应关系为1-tui 2-gui 3-file 4-数据库。若入参是Id，则非必传，否则为必传。
+        r"""<p>会话协议类型，只能是1、2、3或4 对应关系为1-tui 2-gui 3-file 4-数据库。若入参是Id，则非必传，否则为必传。</p>
         :rtype: int
         """
         return self._Kind
@@ -23496,7 +23480,7 @@ class SearchSessionRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""偏移量
+        r"""<p>偏移量</p>
         :rtype: int
         """
         return self._Offset
@@ -23507,7 +23491,7 @@ class SearchSessionRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""分页的页内记录数，默认为20，最大200
+        r"""<p>分页的页内记录数，默认为20，最大200</p>
         :rtype: int
         """
         return self._Limit
@@ -23518,7 +23502,7 @@ class SearchSessionRequest(AbstractModel):
 
     @property
     def RealName(self):
-        r"""姓名，长度不超过20
+        r"""<p>姓名，长度不超过20</p>
         :rtype: str
         """
         return self._RealName
@@ -23529,7 +23513,7 @@ class SearchSessionRequest(AbstractModel):
 
     @property
     def DeviceName(self):
-        r"""主机名，长度不超过64
+        r"""<p>主机名，长度不超过64</p>
         :rtype: str
         """
         return self._DeviceName
@@ -23540,7 +23524,7 @@ class SearchSessionRequest(AbstractModel):
 
     @property
     def Status(self):
-        r"""状态，1为活跃，2为结束，3为强制离线，4为其他错误，5暂停会话
+        r"""<p>状态，1为活跃，2为结束，3为强制离线，4为其他错误，5暂停会话</p>
         :rtype: int
         """
         return self._Status
@@ -23551,7 +23535,7 @@ class SearchSessionRequest(AbstractModel):
 
     @property
     def StatusSet(self):
-        r"""状态，1为活跃，2为结束，3为强制离线
+        r"""<p>状态，1为活跃，2为结束，3为强制离线</p>
         :rtype: list of int non-negative
         """
         return self._StatusSet
@@ -23562,7 +23546,7 @@ class SearchSessionRequest(AbstractModel):
 
     @property
     def Id(self):
-        r"""若入参为Id，则其他入参字段不作为搜索依据，仅按照Id来搜索会话
+        r"""<p>会话Id</p><p>若该字段有设置值，则其他入参字段不作为搜索依据，仅按照入参Id作为过滤条件搜索会话</p>
         :rtype: str
         """
         return self._Id
@@ -23573,7 +23557,7 @@ class SearchSessionRequest(AbstractModel):
 
     @property
     def AppAssetKindSet(self):
-        r"""应用资产类型, 1-web
+        r"""<p>应用资产类型, 1-web</p>
         :rtype: list of int non-negative
         """
         return self._AppAssetKindSet
@@ -23584,7 +23568,7 @@ class SearchSessionRequest(AbstractModel):
 
     @property
     def AppAssetUrl(self):
-        r"""应用资产Url
+        r"""<p>应用资产Url</p>
         :rtype: str
         """
         return self._AppAssetUrl
@@ -23595,7 +23579,7 @@ class SearchSessionRequest(AbstractModel):
 
     @property
     def DeviceKind(self):
-        r"""资产类型
+        r"""<p>资产类型</p>
         :rtype: str
         """
         return self._DeviceKind
@@ -23606,7 +23590,7 @@ class SearchSessionRequest(AbstractModel):
 
     @property
     def DeviceKindSet(self):
-        r"""资产类型 Linux, EKS,TKE
+        r"""<p>资产类型 Linux, EKS,TKE</p>
         :rtype: list of str
         """
         return self._DeviceKindSet
@@ -23653,9 +23637,9 @@ class SearchSessionResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: 记录数
+        :param _TotalCount: <p>记录数</p>
         :type TotalCount: int
-        :param _SessionSet: 会话信息列表
+        :param _SessionSet: <p>会话信息列表</p>
         :type SessionSet: list of SessionResult
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -23666,7 +23650,7 @@ class SearchSessionResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""记录数
+        r"""<p>记录数</p>
         :rtype: int
         """
         return self._TotalCount
@@ -23677,7 +23661,7 @@ class SearchSessionResponse(AbstractModel):
 
     @property
     def SessionSet(self):
-        r"""会话信息列表
+        r"""<p>会话信息列表</p>
         :rtype: list of SessionResult
         """
         return self._SessionSet
@@ -24281,63 +24265,63 @@ class SessionResult(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _UserName: 用户名
+        :param _UserName: <p>用户名</p>
         :type UserName: str
-        :param _RealName: 姓名
+        :param _RealName: <p>姓名</p>
         :type RealName: str
-        :param _Account: 主机账号
+        :param _Account: <p>主机账号</p>
         :type Account: str
-        :param _StartTime: 开始时间
+        :param _StartTime: <p>开始时间</p>
         :type StartTime: str
-        :param _EndTime: 结束时间
+        :param _EndTime: <p>结束时间</p>
         :type EndTime: str
-        :param _Size: 会话大小
+        :param _Size: <p>会话大小</p><p>单位：Byte</p>
         :type Size: int
-        :param _InstanceId: 设备ID
+        :param _InstanceId: <p>设备ID</p>
         :type InstanceId: str
-        :param _DeviceName: 设备名
+        :param _DeviceName: <p>设备名</p>
         :type DeviceName: str
-        :param _PrivateIp: 内部Ip
+        :param _PrivateIp: <p>内部Ip</p>
         :type PrivateIp: str
-        :param _PublicIp: 外部Ip
+        :param _PublicIp: <p>外部Ip</p>
         :type PublicIp: str
-        :param _FromIp: 来源Ip
+        :param _FromIp: <p>来源Ip</p>
         :type FromIp: str
-        :param _Duration: 会话持续时长
+        :param _Duration: <p>会话持续时长</p><p>单位：秒</p>
         :type Duration: float
-        :param _Count: 该会话内命令数量 ，搜索图形会话时该字段无意义
+        :param _Count: <p>该会话内命令数量 ，搜索图形会话时该字段无意义</p>
         :type Count: int
-        :param _DangerCount: 该会话内高危命令数，搜索图形时该字段无意义
+        :param _DangerCount: <p>该会话内高危命令数，搜索图形时该字段无意义</p>
         :type DangerCount: int
-        :param _Status: 会话状态，如1会话活跃  2会话结束  3强制离线  4其他错误
+        :param _Status: <p>会话状态，如1会话活跃  2会话结束  3强制离线  4其他错误</p>
         :type Status: int
-        :param _Id: 会话Id
+        :param _Id: <p>会话Id</p>
         :type Id: str
-        :param _ApCode: 设备所属的地域
+        :param _ApCode: <p>设备所属的地域</p>
         :type ApCode: str
-        :param _Protocol: 会话协议
+        :param _Protocol: <p>会话协议</p>
         :type Protocol: str
-        :param _AppAssetKind: 应用资产类型：1-web
+        :param _AppAssetKind: <p>应用资产类型：1-web</p>
         :type AppAssetKind: int
-        :param _AppAssetUrl: 应用资产url
+        :param _AppAssetUrl: <p>应用资产url</p>
         :type AppAssetUrl: str
-        :param _ReplayType: 回放类型 默认0, 1-rfb 2-mp4 3-ssh
+        :param _ReplayType: <p>回放类型 默认0, 1-rfb 2-mp4 3-ssh</p>
         :type ReplayType: int
-        :param _DeviceKind: 会话资产类型
+        :param _DeviceKind: <p>会话资产类型</p>
         :type DeviceKind: str
-        :param _Namespace: K8S集群命名空间
+        :param _Namespace: <p>K8S集群命名空间</p>
         :type Namespace: str
-        :param _Workload: K8S集群工作负载
+        :param _Workload: <p>K8S集群工作负载</p>
         :type Workload: str
-        :param _PodName: K8S集群容器名称
+        :param _PodName: <p>K8S集群容器名称</p>
         :type PodName: str
-        :param _Mode: 访问方式 1-直链 2-客户端 3-web 大部分情况下是2
+        :param _Mode: <p>访问方式 1-直链 2-客户端 3-web 大部分情况下是2</p>
         :type Mode: int
-        :param _DisableMonitor: 是否禁用会话监控。0-不禁用；1-禁用会话，仅展示中断；2-禁用会话，不展示中断
+        :param _DisableMonitor: <p>是否禁用会话监控。0-不禁用；1-禁用会话，仅展示中断；2-禁用会话，不展示中断</p>
         :type DisableMonitor: int
-        :param _RealTimeBandwidthIn: 实时入带宽，单位Mbps
+        :param _RealTimeBandwidthIn: <p>实时入带宽，单位Mbps</p>
         :type RealTimeBandwidthIn: float
-        :param _RealTimeBandwidthOut: 实时出带宽，单位Mbps
+        :param _RealTimeBandwidthOut: <p>实时出带宽，单位Mbps</p>
         :type RealTimeBandwidthOut: float
         """
         self._UserName = None
@@ -24372,7 +24356,7 @@ class SessionResult(AbstractModel):
 
     @property
     def UserName(self):
-        r"""用户名
+        r"""<p>用户名</p>
         :rtype: str
         """
         return self._UserName
@@ -24383,7 +24367,7 @@ class SessionResult(AbstractModel):
 
     @property
     def RealName(self):
-        r"""姓名
+        r"""<p>姓名</p>
         :rtype: str
         """
         return self._RealName
@@ -24394,7 +24378,7 @@ class SessionResult(AbstractModel):
 
     @property
     def Account(self):
-        r"""主机账号
+        r"""<p>主机账号</p>
         :rtype: str
         """
         return self._Account
@@ -24405,7 +24389,7 @@ class SessionResult(AbstractModel):
 
     @property
     def StartTime(self):
-        r"""开始时间
+        r"""<p>开始时间</p>
         :rtype: str
         """
         return self._StartTime
@@ -24416,7 +24400,7 @@ class SessionResult(AbstractModel):
 
     @property
     def EndTime(self):
-        r"""结束时间
+        r"""<p>结束时间</p>
         :rtype: str
         """
         return self._EndTime
@@ -24427,7 +24411,7 @@ class SessionResult(AbstractModel):
 
     @property
     def Size(self):
-        r"""会话大小
+        r"""<p>会话大小</p><p>单位：Byte</p>
         :rtype: int
         """
         return self._Size
@@ -24438,7 +24422,7 @@ class SessionResult(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""设备ID
+        r"""<p>设备ID</p>
         :rtype: str
         """
         return self._InstanceId
@@ -24449,7 +24433,7 @@ class SessionResult(AbstractModel):
 
     @property
     def DeviceName(self):
-        r"""设备名
+        r"""<p>设备名</p>
         :rtype: str
         """
         return self._DeviceName
@@ -24460,7 +24444,7 @@ class SessionResult(AbstractModel):
 
     @property
     def PrivateIp(self):
-        r"""内部Ip
+        r"""<p>内部Ip</p>
         :rtype: str
         """
         return self._PrivateIp
@@ -24471,7 +24455,7 @@ class SessionResult(AbstractModel):
 
     @property
     def PublicIp(self):
-        r"""外部Ip
+        r"""<p>外部Ip</p>
         :rtype: str
         """
         return self._PublicIp
@@ -24482,7 +24466,7 @@ class SessionResult(AbstractModel):
 
     @property
     def FromIp(self):
-        r"""来源Ip
+        r"""<p>来源Ip</p>
         :rtype: str
         """
         return self._FromIp
@@ -24493,7 +24477,7 @@ class SessionResult(AbstractModel):
 
     @property
     def Duration(self):
-        r"""会话持续时长
+        r"""<p>会话持续时长</p><p>单位：秒</p>
         :rtype: float
         """
         return self._Duration
@@ -24504,7 +24488,7 @@ class SessionResult(AbstractModel):
 
     @property
     def Count(self):
-        r"""该会话内命令数量 ，搜索图形会话时该字段无意义
+        r"""<p>该会话内命令数量 ，搜索图形会话时该字段无意义</p>
         :rtype: int
         """
         return self._Count
@@ -24515,7 +24499,7 @@ class SessionResult(AbstractModel):
 
     @property
     def DangerCount(self):
-        r"""该会话内高危命令数，搜索图形时该字段无意义
+        r"""<p>该会话内高危命令数，搜索图形时该字段无意义</p>
         :rtype: int
         """
         return self._DangerCount
@@ -24526,7 +24510,7 @@ class SessionResult(AbstractModel):
 
     @property
     def Status(self):
-        r"""会话状态，如1会话活跃  2会话结束  3强制离线  4其他错误
+        r"""<p>会话状态，如1会话活跃  2会话结束  3强制离线  4其他错误</p>
         :rtype: int
         """
         return self._Status
@@ -24537,7 +24521,7 @@ class SessionResult(AbstractModel):
 
     @property
     def Id(self):
-        r"""会话Id
+        r"""<p>会话Id</p>
         :rtype: str
         """
         return self._Id
@@ -24548,7 +24532,7 @@ class SessionResult(AbstractModel):
 
     @property
     def ApCode(self):
-        r"""设备所属的地域
+        r"""<p>设备所属的地域</p>
         :rtype: str
         """
         return self._ApCode
@@ -24559,7 +24543,7 @@ class SessionResult(AbstractModel):
 
     @property
     def Protocol(self):
-        r"""会话协议
+        r"""<p>会话协议</p>
         :rtype: str
         """
         return self._Protocol
@@ -24570,7 +24554,7 @@ class SessionResult(AbstractModel):
 
     @property
     def AppAssetKind(self):
-        r"""应用资产类型：1-web
+        r"""<p>应用资产类型：1-web</p>
         :rtype: int
         """
         return self._AppAssetKind
@@ -24581,7 +24565,7 @@ class SessionResult(AbstractModel):
 
     @property
     def AppAssetUrl(self):
-        r"""应用资产url
+        r"""<p>应用资产url</p>
         :rtype: str
         """
         return self._AppAssetUrl
@@ -24592,7 +24576,7 @@ class SessionResult(AbstractModel):
 
     @property
     def ReplayType(self):
-        r"""回放类型 默认0, 1-rfb 2-mp4 3-ssh
+        r"""<p>回放类型 默认0, 1-rfb 2-mp4 3-ssh</p>
         :rtype: int
         """
         return self._ReplayType
@@ -24603,7 +24587,7 @@ class SessionResult(AbstractModel):
 
     @property
     def DeviceKind(self):
-        r"""会话资产类型
+        r"""<p>会话资产类型</p>
         :rtype: str
         """
         return self._DeviceKind
@@ -24614,7 +24598,7 @@ class SessionResult(AbstractModel):
 
     @property
     def Namespace(self):
-        r"""K8S集群命名空间
+        r"""<p>K8S集群命名空间</p>
         :rtype: str
         """
         return self._Namespace
@@ -24625,7 +24609,7 @@ class SessionResult(AbstractModel):
 
     @property
     def Workload(self):
-        r"""K8S集群工作负载
+        r"""<p>K8S集群工作负载</p>
         :rtype: str
         """
         return self._Workload
@@ -24636,7 +24620,7 @@ class SessionResult(AbstractModel):
 
     @property
     def PodName(self):
-        r"""K8S集群容器名称
+        r"""<p>K8S集群容器名称</p>
         :rtype: str
         """
         return self._PodName
@@ -24647,7 +24631,7 @@ class SessionResult(AbstractModel):
 
     @property
     def Mode(self):
-        r"""访问方式 1-直链 2-客户端 3-web 大部分情况下是2
+        r"""<p>访问方式 1-直链 2-客户端 3-web 大部分情况下是2</p>
         :rtype: int
         """
         return self._Mode
@@ -24658,7 +24642,7 @@ class SessionResult(AbstractModel):
 
     @property
     def DisableMonitor(self):
-        r"""是否禁用会话监控。0-不禁用；1-禁用会话，仅展示中断；2-禁用会话，不展示中断
+        r"""<p>是否禁用会话监控。0-不禁用；1-禁用会话，仅展示中断；2-禁用会话，不展示中断</p>
         :rtype: int
         """
         return self._DisableMonitor
@@ -24669,7 +24653,7 @@ class SessionResult(AbstractModel):
 
     @property
     def RealTimeBandwidthIn(self):
-        r"""实时入带宽，单位Mbps
+        r"""<p>实时入带宽，单位Mbps</p>
         :rtype: float
         """
         return self._RealTimeBandwidthIn
@@ -24680,7 +24664,7 @@ class SessionResult(AbstractModel):
 
     @property
     def RealTimeBandwidthOut(self):
-        r"""实时出带宽，单位Mbps
+        r"""<p>实时出带宽，单位Mbps</p>
         :rtype: float
         """
         return self._RealTimeBandwidthOut

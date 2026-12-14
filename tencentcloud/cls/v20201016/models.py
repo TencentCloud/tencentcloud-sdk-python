@@ -3066,6 +3066,62 @@ class ApiKeyListItem(AbstractModel):
         
 
 
+class AppendFieldConfigInfo(AbstractModel):
+    r"""日志附加信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SourceFields: <p>系统来源字段，系统自动获取对应值。可选值：uin、region、topic_id、logset_id</p>
+        :type SourceFields: list of str
+        :param _CustomFields: <p>自定义字段键值对。</p><p>入参限制：最多可以创建5个自定义字段键值对；自定义字段名非空、同一任务内不重复、不得与已选来源字段 Key 重复。</p>
+        :type CustomFields: list of CustomField
+        """
+        self._SourceFields = None
+        self._CustomFields = None
+
+    @property
+    def SourceFields(self):
+        r"""<p>系统来源字段，系统自动获取对应值。可选值：uin、region、topic_id、logset_id</p>
+        :rtype: list of str
+        """
+        return self._SourceFields
+
+    @SourceFields.setter
+    def SourceFields(self, SourceFields):
+        self._SourceFields = SourceFields
+
+    @property
+    def CustomFields(self):
+        r"""<p>自定义字段键值对。</p><p>入参限制：最多可以创建5个自定义字段键值对；自定义字段名非空、同一任务内不重复、不得与已选来源字段 Key 重复。</p>
+        :rtype: list of CustomField
+        """
+        return self._CustomFields
+
+    @CustomFields.setter
+    def CustomFields(self, CustomFields):
+        self._CustomFields = CustomFields
+
+
+    def _deserialize(self, params):
+        self._SourceFields = params.get("SourceFields")
+        if params.get("CustomFields") is not None:
+            self._CustomFields = []
+            for item in params.get("CustomFields"):
+                obj = CustomField()
+                obj._deserialize(item)
+                self._CustomFields.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ApplyConfigToMachineGroupRequest(AbstractModel):
     r"""ApplyConfigToMachineGroup请求参数结构体
 
@@ -3394,6 +3450,8 @@ class CLSDeliverTaskInfo(AbstractModel):
         :type CreateTime: int
         :param _UpdateTime: <p>更新时间</p><p>单位：秒级时间戳</p>
         :type UpdateTime: int
+        :param _AppendFieldConfig: <p>日志附加信息配置</p>
+        :type AppendFieldConfig: :class:`tencentcloud.cls.v20201016.models.AppendFieldConfigInfo`
         """
         self._TaskId = None
         self._TaskName = None
@@ -3408,6 +3466,7 @@ class CLSDeliverTaskInfo(AbstractModel):
         self._HasServicesLog = None
         self._CreateTime = None
         self._UpdateTime = None
+        self._AppendFieldConfig = None
 
     @property
     def TaskId(self):
@@ -3552,6 +3611,17 @@ class CLSDeliverTaskInfo(AbstractModel):
     def UpdateTime(self, UpdateTime):
         self._UpdateTime = UpdateTime
 
+    @property
+    def AppendFieldConfig(self):
+        r"""<p>日志附加信息配置</p>
+        :rtype: :class:`tencentcloud.cls.v20201016.models.AppendFieldConfigInfo`
+        """
+        return self._AppendFieldConfig
+
+    @AppendFieldConfig.setter
+    def AppendFieldConfig(self, AppendFieldConfig):
+        self._AppendFieldConfig = AppendFieldConfig
+
 
     def _deserialize(self, params):
         self._TaskId = params.get("TaskId")
@@ -3573,6 +3643,9 @@ class CLSDeliverTaskInfo(AbstractModel):
         self._HasServicesLog = params.get("HasServicesLog")
         self._CreateTime = params.get("CreateTime")
         self._UpdateTime = params.get("UpdateTime")
+        if params.get("AppendFieldConfig") is not None:
+            self._AppendFieldConfig = AppendFieldConfigInfo()
+            self._AppendFieldConfig._deserialize(params.get("AppendFieldConfig"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -9383,6 +9456,8 @@ class CreateCLSDeliverTaskRequest(AbstractModel):
         :type Compliance: int
         :param _HasServicesLog: <p>是否开启投递服务日志。</p><p>枚举值：</p><ul><li>1： 关闭</li><li>2： 开启</li></ul><p>默认值：2</p>
         :type HasServicesLog: int
+        :param _AppendFieldConfig: <p>日志附加信息配置</p>
+        :type AppendFieldConfig: :class:`tencentcloud.cls.v20201016.models.AppendFieldConfigInfo`
         """
         self._TaskName = None
         self._SourceTopicConfig = None
@@ -9390,6 +9465,7 @@ class CreateCLSDeliverTaskRequest(AbstractModel):
         self._DeliverRule = None
         self._Compliance = None
         self._HasServicesLog = None
+        self._AppendFieldConfig = None
 
     @property
     def TaskName(self):
@@ -9457,6 +9533,17 @@ class CreateCLSDeliverTaskRequest(AbstractModel):
     def HasServicesLog(self, HasServicesLog):
         self._HasServicesLog = HasServicesLog
 
+    @property
+    def AppendFieldConfig(self):
+        r"""<p>日志附加信息配置</p>
+        :rtype: :class:`tencentcloud.cls.v20201016.models.AppendFieldConfigInfo`
+        """
+        return self._AppendFieldConfig
+
+    @AppendFieldConfig.setter
+    def AppendFieldConfig(self, AppendFieldConfig):
+        self._AppendFieldConfig = AppendFieldConfig
+
 
     def _deserialize(self, params):
         self._TaskName = params.get("TaskName")
@@ -9471,6 +9558,9 @@ class CreateCLSDeliverTaskRequest(AbstractModel):
             self._DeliverRule._deserialize(params.get("DeliverRule"))
         self._Compliance = params.get("Compliance")
         self._HasServicesLog = params.get("HasServicesLog")
+        if params.get("AppendFieldConfig") is not None:
+            self._AppendFieldConfig = AppendFieldConfigInfo()
+            self._AppendFieldConfig._deserialize(params.get("AppendFieldConfig"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -17526,6 +17616,57 @@ class CsvInfo(AbstractModel):
         
 
 
+class CustomField(AbstractModel):
+    r"""自定义字段键值对
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Key: <p>自定义字段键</p><p>入参限制：不能以“source_”开头；不能为空字符串；长度最多为64</p>
+        :type Key: str
+        :param _Value: <p>自定义字段值</p><p>入参限制：长度最多为128；不能为空字符串</p>
+        :type Value: str
+        """
+        self._Key = None
+        self._Value = None
+
+    @property
+    def Key(self):
+        r"""<p>自定义字段键</p><p>入参限制：不能以“source_”开头；不能为空字符串；长度最多为64</p>
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def Value(self):
+        r"""<p>自定义字段值</p><p>入参限制：长度最多为128；不能为空字符串</p>
+        :rtype: str
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+
+    def _deserialize(self, params):
+        self._Key = params.get("Key")
+        self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class CustomKmsInfo(AbstractModel):
     r"""自定义 KMS 密钥
 
@@ -22612,14 +22753,20 @@ class DeliverRule(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DataScope: <p>数据投递范围。</p><p>枚举值：</p><ul><li>1： 历史+新增数据</li><li>2： 自定义时间范围</li><li>3： 仅新增</li></ul><p>本次仅支持3新增数据。后续支持： 2自定义时间范围和1历史+新增数据</p>
+        :param _DataScope: <p>数据投递范围。</p><p>枚举值：</p><ul><li>1： 历史+新增数据</li><li>2： 自定义时间范围</li><li>3： 仅新增</li></ul>
         :type DataScope: int
+        :param _StartTime: <p>开始时间</p><p>单位：秒级时间戳</p><p>DataScope为1、2时必填；DataScope为3时不填写</p>
+        :type StartTime: int
+        :param _EndTime: <p>结束时间，不填则持续投递</p><p>单位：秒级时间戳</p><p>DataScope为2时必填；DataScope为1、3时不填写</p>
+        :type EndTime: int
         """
         self._DataScope = None
+        self._StartTime = None
+        self._EndTime = None
 
     @property
     def DataScope(self):
-        r"""<p>数据投递范围。</p><p>枚举值：</p><ul><li>1： 历史+新增数据</li><li>2： 自定义时间范围</li><li>3： 仅新增</li></ul><p>本次仅支持3新增数据。后续支持： 2自定义时间范围和1历史+新增数据</p>
+        r"""<p>数据投递范围。</p><p>枚举值：</p><ul><li>1： 历史+新增数据</li><li>2： 自定义时间范围</li><li>3： 仅新增</li></ul>
         :rtype: int
         """
         return self._DataScope
@@ -22628,9 +22775,33 @@ class DeliverRule(AbstractModel):
     def DataScope(self, DataScope):
         self._DataScope = DataScope
 
+    @property
+    def StartTime(self):
+        r"""<p>开始时间</p><p>单位：秒级时间戳</p><p>DataScope为1、2时必填；DataScope为3时不填写</p>
+        :rtype: int
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>结束时间，不填则持续投递</p><p>单位：秒级时间戳</p><p>DataScope为2时必填；DataScope为1、3时不填写</p>
+        :rtype: int
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
 
     def _deserialize(self, params):
         self._DataScope = params.get("DataScope")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -43945,6 +44116,8 @@ class ModifyCLSDeliverTaskRequest(AbstractModel):
         :type Enable: int
         :param _HasServicesLog: <p>是否开启投递服务日志。</p><p>枚举值：</p><ul><li>1： 关闭</li><li>2： 开启</li></ul>
         :type HasServicesLog: int
+        :param _AppendFieldConfig: <p>日志附加信息配置</p>
+        :type AppendFieldConfig: :class:`tencentcloud.cls.v20201016.models.AppendFieldConfigInfo`
         """
         self._TaskId = None
         self._TaskName = None
@@ -43953,6 +44126,7 @@ class ModifyCLSDeliverTaskRequest(AbstractModel):
         self._DeliverRule = None
         self._Enable = None
         self._HasServicesLog = None
+        self._AppendFieldConfig = None
 
     @property
     def TaskId(self):
@@ -44031,6 +44205,17 @@ class ModifyCLSDeliverTaskRequest(AbstractModel):
     def HasServicesLog(self, HasServicesLog):
         self._HasServicesLog = HasServicesLog
 
+    @property
+    def AppendFieldConfig(self):
+        r"""<p>日志附加信息配置</p>
+        :rtype: :class:`tencentcloud.cls.v20201016.models.AppendFieldConfigInfo`
+        """
+        return self._AppendFieldConfig
+
+    @AppendFieldConfig.setter
+    def AppendFieldConfig(self, AppendFieldConfig):
+        self._AppendFieldConfig = AppendFieldConfig
+
 
     def _deserialize(self, params):
         self._TaskId = params.get("TaskId")
@@ -44046,6 +44231,9 @@ class ModifyCLSDeliverTaskRequest(AbstractModel):
             self._DeliverRule._deserialize(params.get("DeliverRule"))
         self._Enable = params.get("Enable")
         self._HasServicesLog = params.get("HasServicesLog")
+        if params.get("AppendFieldConfig") is not None:
+            self._AppendFieldConfig = AppendFieldConfigInfo()
+            self._AppendFieldConfig._deserialize(params.get("AppendFieldConfig"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

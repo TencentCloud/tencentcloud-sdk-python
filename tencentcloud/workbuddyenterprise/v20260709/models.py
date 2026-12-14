@@ -1311,6 +1311,158 @@ class BuiltinModel(AbstractModel):
         
 
 
+class CapabilityBlock(AbstractModel):
+    r"""能力介绍的内容块，按 Type 取用对应字段：text 用 Text；image 用 URL/Alt；video 用 URL/Poster/Alt/DurationSeconds
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Type: <p>块类型：text / image / video，其他取值拒绝</p>
+        :type Type: str
+        :param _Text: <p>文字块正文；Type=text 时必填，最多 2000 字符，不得携带 URL/Poster</p>
+        :type Text: str
+        :param _Url: <p>Url</p>
+        :type Url: str
+        :param _Alt: <p>图片替代文本 / 视频标题，最多 120 字符</p>
+        :type Alt: str
+        :param _Poster: <p>视频封面；Type=video 时 URL 与 Poster 至少一个，只有 Poster 表示仅封面预览</p>
+        :type Poster: str
+        :param _DurationSeconds: <p>视频时长（秒），仅展示用，0 表示未知，不能为负</p>
+        :type DurationSeconds: int
+        """
+        self._Type = None
+        self._Text = None
+        self._Url = None
+        self._Alt = None
+        self._Poster = None
+        self._DurationSeconds = None
+
+    @property
+    def Type(self):
+        r"""<p>块类型：text / image / video，其他取值拒绝</p>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def Text(self):
+        r"""<p>文字块正文；Type=text 时必填，最多 2000 字符，不得携带 URL/Poster</p>
+        :rtype: str
+        """
+        return self._Text
+
+    @Text.setter
+    def Text(self, Text):
+        self._Text = Text
+
+    @property
+    def Url(self):
+        r"""<p>Url</p>
+        :rtype: str
+        """
+        return self._Url
+
+    @Url.setter
+    def Url(self, Url):
+        self._Url = Url
+
+    @property
+    def Alt(self):
+        r"""<p>图片替代文本 / 视频标题，最多 120 字符</p>
+        :rtype: str
+        """
+        return self._Alt
+
+    @Alt.setter
+    def Alt(self, Alt):
+        self._Alt = Alt
+
+    @property
+    def Poster(self):
+        r"""<p>视频封面；Type=video 时 URL 与 Poster 至少一个，只有 Poster 表示仅封面预览</p>
+        :rtype: str
+        """
+        return self._Poster
+
+    @Poster.setter
+    def Poster(self, Poster):
+        self._Poster = Poster
+
+    @property
+    def DurationSeconds(self):
+        r"""<p>视频时长（秒），仅展示用，0 表示未知，不能为负</p>
+        :rtype: int
+        """
+        return self._DurationSeconds
+
+    @DurationSeconds.setter
+    def DurationSeconds(self, DurationSeconds):
+        self._DurationSeconds = DurationSeconds
+
+
+    def _deserialize(self, params):
+        self._Type = params.get("Type")
+        self._Text = params.get("Text")
+        self._Url = params.get("Url")
+        self._Alt = params.get("Alt")
+        self._Poster = params.get("Poster")
+        self._DurationSeconds = params.get("DurationSeconds")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CapabilityIntro(AbstractModel):
+    r"""Agent 的能力介绍，有序块数组；未配置时不返回该字段，客户端回退 Agent 的 Description
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Blocks: <p>有序内容块，顺序即展示顺序；最多 8 块，图片块 ≤6，视频块 ≤1，序列化后不超过 32 KB</p>
+        :type Blocks: list of CapabilityBlock
+        """
+        self._Blocks = None
+
+    @property
+    def Blocks(self):
+        r"""<p>有序内容块，顺序即展示顺序；最多 8 块，图片块 ≤6，视频块 ≤1，序列化后不超过 32 KB</p>
+        :rtype: list of CapabilityBlock
+        """
+        return self._Blocks
+
+    @Blocks.setter
+    def Blocks(self, Blocks):
+        self._Blocks = Blocks
+
+
+    def _deserialize(self, params):
+        if params.get("Blocks") is not None:
+            self._Blocks = []
+            for item in params.get("Blocks"):
+                obj = CapabilityBlock()
+                obj._deserialize(item)
+                self._Blocks.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ChatEndpoint(AbstractModel):
     r"""聊天接入点。EndpointType 现在就引入枚举：当前仅返回一个 PUBLIC 元素，将来新增私网端点与 VPC 属性为纯增量。
 
@@ -2362,6 +2514,8 @@ class CreateAgentRequest(AbstractModel):
         :type AccountId: str
         :param _MemoryEnabled: <p>记忆开关</p>
         :type MemoryEnabled: bool
+        :param _CapabilityIntro: <p>能力介绍（Agent 级属性，不跟版本）。结构为有序块数组 {Blocks:[...]}；缺省 / null / Blocks 为空数组 = 未配置，读侧回退 Description。最多 8 块、图片块 ≤6、视频块 ≤1、序列化后 ≤32 KB；图片/视频地址必须是 DescribeUploadCredential（Kind=PUBLIC）返回的 PublicUrl 前缀下的 http(s) 地址，否则返回 InvalidParameter.CapabilityIntro</p>
+        :type CapabilityIntro: :class:`tencentcloud.workbuddyenterprise.v20260709.models.CapabilityIntro`
         """
         self._AgentName = None
         self._Description = None
@@ -2371,6 +2525,7 @@ class CreateAgentRequest(AbstractModel):
         self._ConnectorSet = None
         self._AccountId = None
         self._MemoryEnabled = None
+        self._CapabilityIntro = None
 
     @property
     def AgentName(self):
@@ -2460,6 +2615,17 @@ class CreateAgentRequest(AbstractModel):
     def MemoryEnabled(self, MemoryEnabled):
         self._MemoryEnabled = MemoryEnabled
 
+    @property
+    def CapabilityIntro(self):
+        r"""<p>能力介绍（Agent 级属性，不跟版本）。结构为有序块数组 {Blocks:[...]}；缺省 / null / Blocks 为空数组 = 未配置，读侧回退 Description。最多 8 块、图片块 ≤6、视频块 ≤1、序列化后 ≤32 KB；图片/视频地址必须是 DescribeUploadCredential（Kind=PUBLIC）返回的 PublicUrl 前缀下的 http(s) 地址，否则返回 InvalidParameter.CapabilityIntro</p>
+        :rtype: :class:`tencentcloud.workbuddyenterprise.v20260709.models.CapabilityIntro`
+        """
+        return self._CapabilityIntro
+
+    @CapabilityIntro.setter
+    def CapabilityIntro(self, CapabilityIntro):
+        self._CapabilityIntro = CapabilityIntro
+
 
     def _deserialize(self, params):
         self._AgentName = params.get("AgentName")
@@ -2475,6 +2641,9 @@ class CreateAgentRequest(AbstractModel):
                 self._ConnectorSet.append(obj)
         self._AccountId = params.get("AccountId")
         self._MemoryEnabled = params.get("MemoryEnabled")
+        if params.get("CapabilityIntro") is not None:
+            self._CapabilityIntro = CapabilityIntro()
+            self._CapabilityIntro._deserialize(params.get("CapabilityIntro"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -13980,7 +14149,7 @@ class SkillItem(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Source: 技能来源：BUILTIN（内置）/ CUSTOM（自建）/ AUTHORIZED（企业授权）
+        :param _Source: <p>技能来源：builtin、custom</p>
         :type Source: str
         :param _Name: <p>slug（仅 custom 返回）</p>
         :type Name: str
@@ -13999,10 +14168,14 @@ class SkillItem(AbstractModel):
         :param _SkillVersion: <p>当前生效版本号</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type SkillVersion: str
-        :param _CreateTime: 创建时间，RFC3339 UTC 格式（如 2026-08-11T09:23:10Z）
+        :param _CreateTime: <p>创建时间</p><p>参数格式：YYYY-mm-dd HH:mm:ss</p>
         :type CreateTime: str
-        :param _UpdateTime: 更新时间，RFC3339 UTC 格式（如 2026-09-15T06:51:26Z）
+        :param _UpdateTime: <p>更新时间</p><p>参数格式：YYYY-mm-dd HH:mm:ss</p>
         :type UpdateTime: str
+        :param _Status: <p>启停状态：enabled、disabled</p>
+        :type Status: str
+        :param _ScanStatus: <p>扫描状态</p><p>枚举值：</p><ul><li>CHECKING： 检查中</li><li>INVALID： 失效</li><li>READY： 已准备</li></ul>
+        :type ScanStatus: str
         """
         self._Source = None
         self._Name = None
@@ -14015,10 +14188,12 @@ class SkillItem(AbstractModel):
         self._SkillVersion = None
         self._CreateTime = None
         self._UpdateTime = None
+        self._Status = None
+        self._ScanStatus = None
 
     @property
     def Source(self):
-        r"""技能来源：BUILTIN（内置）/ CUSTOM（自建）/ AUTHORIZED（企业授权）
+        r"""<p>技能来源：builtin、custom</p>
         :rtype: str
         """
         return self._Source
@@ -14118,7 +14293,7 @@ class SkillItem(AbstractModel):
 
     @property
     def CreateTime(self):
-        r"""创建时间，RFC3339 UTC 格式（如 2026-08-11T09:23:10Z）
+        r"""<p>创建时间</p><p>参数格式：YYYY-mm-dd HH:mm:ss</p>
         :rtype: str
         """
         return self._CreateTime
@@ -14129,7 +14304,7 @@ class SkillItem(AbstractModel):
 
     @property
     def UpdateTime(self):
-        r"""更新时间，RFC3339 UTC 格式（如 2026-09-15T06:51:26Z）
+        r"""<p>更新时间</p><p>参数格式：YYYY-mm-dd HH:mm:ss</p>
         :rtype: str
         """
         return self._UpdateTime
@@ -14137,6 +14312,28 @@ class SkillItem(AbstractModel):
     @UpdateTime.setter
     def UpdateTime(self, UpdateTime):
         self._UpdateTime = UpdateTime
+
+    @property
+    def Status(self):
+        r"""<p>启停状态：enabled、disabled</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def ScanStatus(self):
+        r"""<p>扫描状态</p><p>枚举值：</p><ul><li>CHECKING： 检查中</li><li>INVALID： 失效</li><li>READY： 已准备</li></ul>
+        :rtype: str
+        """
+        return self._ScanStatus
+
+    @ScanStatus.setter
+    def ScanStatus(self, ScanStatus):
+        self._ScanStatus = ScanStatus
 
 
     def _deserialize(self, params):
@@ -14151,6 +14348,8 @@ class SkillItem(AbstractModel):
         self._SkillVersion = params.get("SkillVersion")
         self._CreateTime = params.get("CreateTime")
         self._UpdateTime = params.get("UpdateTime")
+        self._Status = params.get("Status")
+        self._ScanStatus = params.get("ScanStatus")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

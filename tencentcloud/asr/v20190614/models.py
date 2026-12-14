@@ -4507,6 +4507,10 @@ class TaskStatus(AbstractModel):
         :type LlmResults: list of LlmResult
         :param _SpeakerContextId: <p>说话人上下文 ID</p>
         :type SpeakerContextId: str
+        :param _LangType: <p>本音频的语种（仅用于 16k_auto_lang）</p>
+        :type LangType: str
+        :param _EngineModelType: <p>本音频识别使用的引擎名（仅用于 16k_auto_lang）</p>
+        :type EngineModelType: str
         """
         self._TaskId = None
         self._Status = None
@@ -4517,6 +4521,8 @@ class TaskStatus(AbstractModel):
         self._AudioDuration = None
         self._LlmResults = None
         self._SpeakerContextId = None
+        self._LangType = None
+        self._EngineModelType = None
 
     @property
     def TaskId(self):
@@ -4619,6 +4625,28 @@ class TaskStatus(AbstractModel):
     def SpeakerContextId(self, SpeakerContextId):
         self._SpeakerContextId = SpeakerContextId
 
+    @property
+    def LangType(self):
+        r"""<p>本音频的语种（仅用于 16k_auto_lang）</p>
+        :rtype: str
+        """
+        return self._LangType
+
+    @LangType.setter
+    def LangType(self, LangType):
+        self._LangType = LangType
+
+    @property
+    def EngineModelType(self):
+        r"""<p>本音频识别使用的引擎名（仅用于 16k_auto_lang）</p>
+        :rtype: str
+        """
+        return self._EngineModelType
+
+    @EngineModelType.setter
+    def EngineModelType(self, EngineModelType):
+        self._EngineModelType = EngineModelType
+
 
     def _deserialize(self, params):
         self._TaskId = params.get("TaskId")
@@ -4640,6 +4668,8 @@ class TaskStatus(AbstractModel):
                 obj._deserialize(item)
                 self._LlmResults.append(obj)
         self._SpeakerContextId = params.get("SpeakerContextId")
+        self._LangType = params.get("LangType")
+        self._EngineModelType = params.get("EngineModelType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

@@ -3940,6 +3940,52 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeAIAgentHostList(self, request):
+        r"""获取 AI Agent 主机列表，含主机标识、主机基础信息（机器类型、公网/内网 IP、标签、云主机唯一标识和地域）、主机上的 Agent 列表（名称/模型）、元数据风险、识别时间与识别方式、沙箱信息（插件状态、各模块规则生效状态/规则数/未处理告警数）、技能扫描未处理告警数与付费版本。筛选支持：InstanceID/InstanceId（精确）、InstanceName（模糊，按资产名搜索）、AgentName（精确，多值 OR）、Quuid（云主机唯一标识，多值 OR）、MachineType（机器类型，多值 OR）、Region（地域，精确）、TagList（资产标签名，多值 OR；出参为 TagItems 结构化标签列表）、PayStatus（付费版本，多值 OR，可选值与出参枚举一致：BASIC/PRO/ULTIMATE/CHEAP_PRO）；多维筛选之间为 AND
+
+        :param request: Request instance for DescribeAIAgentHostList.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeAIAgentHostListRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeAIAgentHostListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeAIAgentHostList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeAIAgentHostListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeAIAgentOverview(self, request):
+        r"""获取 AI Agent 概览统计数据，含 AI Agent 资产统计、沙箱模块规则开启/生效覆盖与告警统计、技能扫描告警统计、资产凭据统计
+
+        :param request: Request instance for DescribeAIAgentOverview.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeAIAgentOverviewRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeAIAgentOverviewResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeAIAgentOverview", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeAIAgentOverviewResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeAIAgentSkillList(self, request):
         r"""获取 AI Agent skill 列表
 

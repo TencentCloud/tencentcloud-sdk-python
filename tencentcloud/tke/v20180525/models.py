@@ -9856,38 +9856,38 @@ class CreateImageCacheRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Images: 用于制作镜像缓存的容器镜像列表
+        :param _Images: <p>用于制作镜像缓存的容器镜像列表</p>
         :type Images: list of str
-        :param _SubnetId: 实例所属子网 ID
+        :param _SubnetId: <p>实例所属子网 ID</p>
         :type SubnetId: str
-        :param _VpcId: 实例所属 VPC ID
+        :param _VpcId: <p>实例所属 VPC ID</p>
         :type VpcId: str
-        :param _ImageCacheName: 镜像缓存名称
+        :param _ImageCacheName: <p>镜像缓存名称</p>
         :type ImageCacheName: str
-        :param _SecurityGroupIds: 安全组 ID
+        :param _SecurityGroupIds: <p>安全组 ID</p>
         :type SecurityGroupIds: list of str
-        :param _ImageRegistryCredentials: 镜像仓库凭证数组
+        :param _ImageRegistryCredentials: <p>镜像仓库凭证数组</p>
         :type ImageRegistryCredentials: list of ImageRegistryCredential
-        :param _ExistedEipId: 用来绑定容器实例的已有EIP
+        :param _ExistedEipId: <p>用来绑定容器实例的已有EIP</p>
         :type ExistedEipId: str
-        :param _AutoCreateEip: 是否为容器实例自动创建EIP，默认为false。若传true，则此参数和ExistedEipIds互斥
+        :param _AutoCreateEip: <p>是否为容器实例自动创建EIP，默认为false。若传true，则此参数和ExistedEipIds互斥</p>
         :type AutoCreateEip: bool
-        :param _AutoCreateEipAttribute: 自动创建EIP的可选参数。若传此参数，则会自动创建EIP。
-另外此参数和ExistedEipIds互斥
+        :param _AutoCreateEipAttribute: <p>自动创建EIP的可选参数。若传此参数，则会自动创建EIP。<br>另外此参数和ExistedEipIds互斥</p>
         :type AutoCreateEipAttribute: :class:`tencentcloud.tke.v20180525.models.EipAttribute`
-        :param _ImageCacheSize: 镜像缓存的大小。默认为20 GiB。取值范围参考[云硬盘类型](https://cloud.tencent.com/document/product/362/2353)中的高性能云盘类型的大小限制。
+        :param _ImageCacheSize: <p>镜像缓存的大小。默认为20 GiB。取值范围参考<a href="https://cloud.tencent.com/document/product/362/2353">云硬盘类型</a>中的高性能云盘类型的大小限制。</p>
         :type ImageCacheSize: int
-        :param _RetentionDays: 镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。
+        :param _RetentionDays: <p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p>
         :type RetentionDays: int
-        :param _RegistrySkipVerifyList: 指定拉取镜像仓库的镜像时不校验证书。如["harbor.example.com"]。
+        :param _RegistrySkipVerifyList: <p>指定拉取镜像仓库的镜像时不校验证书。如[&quot;harbor.example.com&quot;]。</p>
         :type RegistrySkipVerifyList: list of str
-        :param _RegistryHttpEndPointList: 指定拉取镜像仓库的镜像时使用 HTTP 协议。如["harbor.example.com"]。
+        :param _RegistryHttpEndPointList: <p>指定拉取镜像仓库的镜像时使用 HTTP 协议。如[&quot;harbor.example.com&quot;]。</p>
         :type RegistryHttpEndPointList: list of str
-        :param _ResolveConfig: 自定义制作镜像缓存过程中容器实例的宿主机上的 DNS。如：
-"nameserver 4.4.4.4\nnameserver 8.8.8.8"
+        :param _ResolveConfig: <p>自定义制作镜像缓存过程中容器实例的宿主机上的 DNS。如：<br>&quot;nameserver 4.4.4.4\nnameserver 8.8.8.8&quot;</p>
         :type ResolveConfig: str
-        :param _Tags: 腾讯云标签
+        :param _Tags: <p>腾讯云标签</p>
         :type Tags: list of Tag
+        :param _ImageCacheSizeRange: <p>镜像缓存盘的动态容量区间</p>
+        :type ImageCacheSizeRange: :class:`tencentcloud.tke.v20180525.models.ImageCacheSizeRange`
         """
         self._Images = None
         self._SubnetId = None
@@ -9904,10 +9904,11 @@ class CreateImageCacheRequest(AbstractModel):
         self._RegistryHttpEndPointList = None
         self._ResolveConfig = None
         self._Tags = None
+        self._ImageCacheSizeRange = None
 
     @property
     def Images(self):
-        r"""用于制作镜像缓存的容器镜像列表
+        r"""<p>用于制作镜像缓存的容器镜像列表</p>
         :rtype: list of str
         """
         return self._Images
@@ -9918,7 +9919,7 @@ class CreateImageCacheRequest(AbstractModel):
 
     @property
     def SubnetId(self):
-        r"""实例所属子网 ID
+        r"""<p>实例所属子网 ID</p>
         :rtype: str
         """
         return self._SubnetId
@@ -9929,7 +9930,7 @@ class CreateImageCacheRequest(AbstractModel):
 
     @property
     def VpcId(self):
-        r"""实例所属 VPC ID
+        r"""<p>实例所属 VPC ID</p>
         :rtype: str
         """
         return self._VpcId
@@ -9940,7 +9941,7 @@ class CreateImageCacheRequest(AbstractModel):
 
     @property
     def ImageCacheName(self):
-        r"""镜像缓存名称
+        r"""<p>镜像缓存名称</p>
         :rtype: str
         """
         return self._ImageCacheName
@@ -9951,7 +9952,7 @@ class CreateImageCacheRequest(AbstractModel):
 
     @property
     def SecurityGroupIds(self):
-        r"""安全组 ID
+        r"""<p>安全组 ID</p>
         :rtype: list of str
         """
         return self._SecurityGroupIds
@@ -9962,7 +9963,7 @@ class CreateImageCacheRequest(AbstractModel):
 
     @property
     def ImageRegistryCredentials(self):
-        r"""镜像仓库凭证数组
+        r"""<p>镜像仓库凭证数组</p>
         :rtype: list of ImageRegistryCredential
         """
         return self._ImageRegistryCredentials
@@ -9973,7 +9974,7 @@ class CreateImageCacheRequest(AbstractModel):
 
     @property
     def ExistedEipId(self):
-        r"""用来绑定容器实例的已有EIP
+        r"""<p>用来绑定容器实例的已有EIP</p>
         :rtype: str
         """
         return self._ExistedEipId
@@ -9984,7 +9985,7 @@ class CreateImageCacheRequest(AbstractModel):
 
     @property
     def AutoCreateEip(self):
-        r"""是否为容器实例自动创建EIP，默认为false。若传true，则此参数和ExistedEipIds互斥
+        r"""<p>是否为容器实例自动创建EIP，默认为false。若传true，则此参数和ExistedEipIds互斥</p>
         :rtype: bool
         """
         return self._AutoCreateEip
@@ -9995,8 +9996,7 @@ class CreateImageCacheRequest(AbstractModel):
 
     @property
     def AutoCreateEipAttribute(self):
-        r"""自动创建EIP的可选参数。若传此参数，则会自动创建EIP。
-另外此参数和ExistedEipIds互斥
+        r"""<p>自动创建EIP的可选参数。若传此参数，则会自动创建EIP。<br>另外此参数和ExistedEipIds互斥</p>
         :rtype: :class:`tencentcloud.tke.v20180525.models.EipAttribute`
         """
         return self._AutoCreateEipAttribute
@@ -10007,7 +10007,7 @@ class CreateImageCacheRequest(AbstractModel):
 
     @property
     def ImageCacheSize(self):
-        r"""镜像缓存的大小。默认为20 GiB。取值范围参考[云硬盘类型](https://cloud.tencent.com/document/product/362/2353)中的高性能云盘类型的大小限制。
+        r"""<p>镜像缓存的大小。默认为20 GiB。取值范围参考<a href="https://cloud.tencent.com/document/product/362/2353">云硬盘类型</a>中的高性能云盘类型的大小限制。</p>
         :rtype: int
         """
         return self._ImageCacheSize
@@ -10018,7 +10018,7 @@ class CreateImageCacheRequest(AbstractModel):
 
     @property
     def RetentionDays(self):
-        r"""镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。
+        r"""<p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p>
         :rtype: int
         """
         return self._RetentionDays
@@ -10029,7 +10029,7 @@ class CreateImageCacheRequest(AbstractModel):
 
     @property
     def RegistrySkipVerifyList(self):
-        r"""指定拉取镜像仓库的镜像时不校验证书。如["harbor.example.com"]。
+        r"""<p>指定拉取镜像仓库的镜像时不校验证书。如[&quot;harbor.example.com&quot;]。</p>
         :rtype: list of str
         """
         return self._RegistrySkipVerifyList
@@ -10040,7 +10040,7 @@ class CreateImageCacheRequest(AbstractModel):
 
     @property
     def RegistryHttpEndPointList(self):
-        r"""指定拉取镜像仓库的镜像时使用 HTTP 协议。如["harbor.example.com"]。
+        r"""<p>指定拉取镜像仓库的镜像时使用 HTTP 协议。如[&quot;harbor.example.com&quot;]。</p>
         :rtype: list of str
         """
         return self._RegistryHttpEndPointList
@@ -10051,8 +10051,7 @@ class CreateImageCacheRequest(AbstractModel):
 
     @property
     def ResolveConfig(self):
-        r"""自定义制作镜像缓存过程中容器实例的宿主机上的 DNS。如：
-"nameserver 4.4.4.4\nnameserver 8.8.8.8"
+        r"""<p>自定义制作镜像缓存过程中容器实例的宿主机上的 DNS。如：<br>&quot;nameserver 4.4.4.4\nnameserver 8.8.8.8&quot;</p>
         :rtype: str
         """
         return self._ResolveConfig
@@ -10063,7 +10062,7 @@ class CreateImageCacheRequest(AbstractModel):
 
     @property
     def Tags(self):
-        r"""腾讯云标签
+        r"""<p>腾讯云标签</p>
         :rtype: list of Tag
         """
         return self._Tags
@@ -10071,6 +10070,17 @@ class CreateImageCacheRequest(AbstractModel):
     @Tags.setter
     def Tags(self, Tags):
         self._Tags = Tags
+
+    @property
+    def ImageCacheSizeRange(self):
+        r"""<p>镜像缓存盘的动态容量区间</p>
+        :rtype: :class:`tencentcloud.tke.v20180525.models.ImageCacheSizeRange`
+        """
+        return self._ImageCacheSizeRange
+
+    @ImageCacheSizeRange.setter
+    def ImageCacheSizeRange(self, ImageCacheSizeRange):
+        self._ImageCacheSizeRange = ImageCacheSizeRange
 
 
     def _deserialize(self, params):
@@ -10101,6 +10111,9 @@ class CreateImageCacheRequest(AbstractModel):
                 obj = Tag()
                 obj._deserialize(item)
                 self._Tags.append(obj)
+        if params.get("ImageCacheSizeRange") is not None:
+            self._ImageCacheSizeRange = ImageCacheSizeRange()
+            self._ImageCacheSizeRange._deserialize(params.get("ImageCacheSizeRange"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -10118,7 +10131,7 @@ class CreateImageCacheResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ImageCacheId: 镜像缓存Id
+        :param _ImageCacheId: <p>镜像缓存Id</p>
         :type ImageCacheId: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -10128,7 +10141,7 @@ class CreateImageCacheResponse(AbstractModel):
 
     @property
     def ImageCacheId(self):
-        r"""镜像缓存Id
+        r"""<p>镜像缓存Id</p>
         :rtype: str
         """
         return self._ImageCacheId
@@ -35435,42 +35448,42 @@ class ImageCache(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ImageCacheId: 镜像缓存Id
+        :param _ImageCacheId: <p>镜像缓存Id</p>
         :type ImageCacheId: str
-        :param _ImageCacheName: 镜像缓存名称
+        :param _ImageCacheName: <p>镜像缓存名称</p>
         :type ImageCacheName: str
-        :param _ImageCacheSize: 镜像缓存大小。单位：GiB
+        :param _ImageCacheSize: <p>镜像缓存大小。单位：GiB</p>
         :type ImageCacheSize: int
-        :param _Images: 镜像缓存包含的镜像列表
+        :param _Images: <p>镜像缓存包含的镜像列表</p>
         :type Images: list of str
-        :param _CreationTime: 创建时间
+        :param _CreationTime: <p>创建时间</p>
         :type CreationTime: str
-        :param _ExpireDateTime: 到期时间
+        :param _ExpireDateTime: <p>到期时间</p>
         :type ExpireDateTime: str
-        :param _Events: 镜像缓存事件信息
+        :param _Events: <p>镜像缓存事件信息</p>
         :type Events: list of ImageCacheEvent
-        :param _LastMatchedTime: 最新一次匹配到镜像缓存的时间
+        :param _LastMatchedTime: <p>最新一次匹配到镜像缓存的时间</p>
         :type LastMatchedTime: str
-        :param _SnapshotId: 镜像缓存对应的快照Id
+        :param _SnapshotId: <p>镜像缓存对应的快照Id</p>
         :type SnapshotId: str
-        :param _Status: 镜像缓存状态，可能取值：
-Pending：创建中
-Ready：创建完成
-Failed：创建失败
-Updating：更新中
-UpdateFailed：更新失败
-只有状态为Ready时，才能正常使用镜像缓存
+        :param _Status: <p>镜像缓存状态，可能取值：<br>Pending：创建中<br>Ready：创建完成<br>Failed：创建失败<br>Updating：更新中<br>UpdateFailed：更新失败<br>只有状态为Ready时，才能正常使用镜像缓存</p>
         :type Status: str
-        :param _RetentionDays: 镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。
+        :param _RetentionDays: <p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p>
         :type RetentionDays: int
-        :param _ImageRegistryCredentials: 镜像拉取凭证
+        :param _ImageRegistryCredentials: <p>镜像拉取凭证</p>
         :type ImageRegistryCredentials: list of ImageRegistryCredential
-        :param _Tags: 腾讯云标签
+        :param _Tags: <p>腾讯云标签</p>
         :type Tags: list of Tag
-        :param _ImageCacheType: 镜像缓存类型
+        :param _ImageCacheType: <p>镜像缓存类型</p>
         :type ImageCacheType: str
-        :param _Snapshotter: 镜像缓存所属snapshotter类型
+        :param _Snapshotter: <p>镜像缓存所属snapshotter类型</p>
         :type Snapshotter: str
+        :param _ImageCacheSizeRange: <p>镜像缓存盘的动态容量区间</p>
+        :type ImageCacheSizeRange: :class:`tencentcloud.tke.v20180525.models.ImageCacheSizeRange`
+        :param _SnapshotDiskSize: <p>SnapshotId 对应的源盘容量</p><p>单位：GiB</p>
+        :type SnapshotDiskSize: int
+        :param _SnapshotUsedSizeMiB: <p>SnapshotId 对应的快照实际占用量</p><p>单位：MiB</p>
+        :type SnapshotUsedSizeMiB: int
         """
         self._ImageCacheId = None
         self._ImageCacheName = None
@@ -35487,10 +35500,13 @@ UpdateFailed：更新失败
         self._Tags = None
         self._ImageCacheType = None
         self._Snapshotter = None
+        self._ImageCacheSizeRange = None
+        self._SnapshotDiskSize = None
+        self._SnapshotUsedSizeMiB = None
 
     @property
     def ImageCacheId(self):
-        r"""镜像缓存Id
+        r"""<p>镜像缓存Id</p>
         :rtype: str
         """
         return self._ImageCacheId
@@ -35501,7 +35517,7 @@ UpdateFailed：更新失败
 
     @property
     def ImageCacheName(self):
-        r"""镜像缓存名称
+        r"""<p>镜像缓存名称</p>
         :rtype: str
         """
         return self._ImageCacheName
@@ -35512,7 +35528,7 @@ UpdateFailed：更新失败
 
     @property
     def ImageCacheSize(self):
-        r"""镜像缓存大小。单位：GiB
+        r"""<p>镜像缓存大小。单位：GiB</p>
         :rtype: int
         """
         return self._ImageCacheSize
@@ -35523,7 +35539,7 @@ UpdateFailed：更新失败
 
     @property
     def Images(self):
-        r"""镜像缓存包含的镜像列表
+        r"""<p>镜像缓存包含的镜像列表</p>
         :rtype: list of str
         """
         return self._Images
@@ -35534,7 +35550,7 @@ UpdateFailed：更新失败
 
     @property
     def CreationTime(self):
-        r"""创建时间
+        r"""<p>创建时间</p>
         :rtype: str
         """
         return self._CreationTime
@@ -35545,7 +35561,7 @@ UpdateFailed：更新失败
 
     @property
     def ExpireDateTime(self):
-        r"""到期时间
+        r"""<p>到期时间</p>
         :rtype: str
         """
         return self._ExpireDateTime
@@ -35556,7 +35572,7 @@ UpdateFailed：更新失败
 
     @property
     def Events(self):
-        r"""镜像缓存事件信息
+        r"""<p>镜像缓存事件信息</p>
         :rtype: list of ImageCacheEvent
         """
         return self._Events
@@ -35567,7 +35583,7 @@ UpdateFailed：更新失败
 
     @property
     def LastMatchedTime(self):
-        r"""最新一次匹配到镜像缓存的时间
+        r"""<p>最新一次匹配到镜像缓存的时间</p>
         :rtype: str
         """
         return self._LastMatchedTime
@@ -35578,7 +35594,7 @@ UpdateFailed：更新失败
 
     @property
     def SnapshotId(self):
-        r"""镜像缓存对应的快照Id
+        r"""<p>镜像缓存对应的快照Id</p>
         :rtype: str
         """
         return self._SnapshotId
@@ -35589,13 +35605,7 @@ UpdateFailed：更新失败
 
     @property
     def Status(self):
-        r"""镜像缓存状态，可能取值：
-Pending：创建中
-Ready：创建完成
-Failed：创建失败
-Updating：更新中
-UpdateFailed：更新失败
-只有状态为Ready时，才能正常使用镜像缓存
+        r"""<p>镜像缓存状态，可能取值：<br>Pending：创建中<br>Ready：创建完成<br>Failed：创建失败<br>Updating：更新中<br>UpdateFailed：更新失败<br>只有状态为Ready时，才能正常使用镜像缓存</p>
         :rtype: str
         """
         return self._Status
@@ -35606,7 +35616,7 @@ UpdateFailed：更新失败
 
     @property
     def RetentionDays(self):
-        r"""镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。
+        r"""<p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p>
         :rtype: int
         """
         return self._RetentionDays
@@ -35617,7 +35627,7 @@ UpdateFailed：更新失败
 
     @property
     def ImageRegistryCredentials(self):
-        r"""镜像拉取凭证
+        r"""<p>镜像拉取凭证</p>
         :rtype: list of ImageRegistryCredential
         """
         return self._ImageRegistryCredentials
@@ -35628,7 +35638,7 @@ UpdateFailed：更新失败
 
     @property
     def Tags(self):
-        r"""腾讯云标签
+        r"""<p>腾讯云标签</p>
         :rtype: list of Tag
         """
         return self._Tags
@@ -35639,7 +35649,7 @@ UpdateFailed：更新失败
 
     @property
     def ImageCacheType(self):
-        r"""镜像缓存类型
+        r"""<p>镜像缓存类型</p>
         :rtype: str
         """
         return self._ImageCacheType
@@ -35650,7 +35660,7 @@ UpdateFailed：更新失败
 
     @property
     def Snapshotter(self):
-        r"""镜像缓存所属snapshotter类型
+        r"""<p>镜像缓存所属snapshotter类型</p>
         :rtype: str
         """
         return self._Snapshotter
@@ -35658,6 +35668,39 @@ UpdateFailed：更新失败
     @Snapshotter.setter
     def Snapshotter(self, Snapshotter):
         self._Snapshotter = Snapshotter
+
+    @property
+    def ImageCacheSizeRange(self):
+        r"""<p>镜像缓存盘的动态容量区间</p>
+        :rtype: :class:`tencentcloud.tke.v20180525.models.ImageCacheSizeRange`
+        """
+        return self._ImageCacheSizeRange
+
+    @ImageCacheSizeRange.setter
+    def ImageCacheSizeRange(self, ImageCacheSizeRange):
+        self._ImageCacheSizeRange = ImageCacheSizeRange
+
+    @property
+    def SnapshotDiskSize(self):
+        r"""<p>SnapshotId 对应的源盘容量</p><p>单位：GiB</p>
+        :rtype: int
+        """
+        return self._SnapshotDiskSize
+
+    @SnapshotDiskSize.setter
+    def SnapshotDiskSize(self, SnapshotDiskSize):
+        self._SnapshotDiskSize = SnapshotDiskSize
+
+    @property
+    def SnapshotUsedSizeMiB(self):
+        r"""<p>SnapshotId 对应的快照实际占用量</p><p>单位：MiB</p>
+        :rtype: int
+        """
+        return self._SnapshotUsedSizeMiB
+
+    @SnapshotUsedSizeMiB.setter
+    def SnapshotUsedSizeMiB(self, SnapshotUsedSizeMiB):
+        self._SnapshotUsedSizeMiB = SnapshotUsedSizeMiB
 
 
     def _deserialize(self, params):
@@ -35691,6 +35734,11 @@ UpdateFailed：更新失败
                 self._Tags.append(obj)
         self._ImageCacheType = params.get("ImageCacheType")
         self._Snapshotter = params.get("Snapshotter")
+        if params.get("ImageCacheSizeRange") is not None:
+            self._ImageCacheSizeRange = ImageCacheSizeRange()
+            self._ImageCacheSizeRange._deserialize(params.get("ImageCacheSizeRange"))
+        self._SnapshotDiskSize = params.get("SnapshotDiskSize")
+        self._SnapshotUsedSizeMiB = params.get("SnapshotUsedSizeMiB")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -35802,6 +35850,72 @@ class ImageCacheEvent(AbstractModel):
         self._Message = params.get("Message")
         self._FirstTimestamp = params.get("FirstTimestamp")
         self._LastTimestamp = params.get("LastTimestamp")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ImageCacheSizeRange(AbstractModel):
+    r"""手动镜像缓存盘的动态容量区间，单位为 GiB。满足 `10 ≤ Min ≤ Max ≤ 32000`。`Step` 为每次扩容的增量，取值 `1–32000`，省略时默认 `20`。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Min: <p>动态扩容镜像缓存盘下限</p>
+        :type Min: int
+        :param _Max: <p>动态扩容镜像缓存盘最大值</p>
+        :type Max: int
+        :param _Step: <p>动态扩容镜像缓存盘每次扩容大小</p>
+        :type Step: int
+        """
+        self._Min = None
+        self._Max = None
+        self._Step = None
+
+    @property
+    def Min(self):
+        r"""<p>动态扩容镜像缓存盘下限</p>
+        :rtype: int
+        """
+        return self._Min
+
+    @Min.setter
+    def Min(self, Min):
+        self._Min = Min
+
+    @property
+    def Max(self):
+        r"""<p>动态扩容镜像缓存盘最大值</p>
+        :rtype: int
+        """
+        return self._Max
+
+    @Max.setter
+    def Max(self, Max):
+        self._Max = Max
+
+    @property
+    def Step(self):
+        r"""<p>动态扩容镜像缓存盘每次扩容大小</p>
+        :rtype: int
+        """
+        return self._Step
+
+    @Step.setter
+    def Step(self, Step):
+        self._Step = Step
+
+
+    def _deserialize(self, params):
+        self._Min = params.get("Min")
+        self._Max = params.get("Max")
+        self._Step = params.get("Step")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -55532,22 +55646,24 @@ class UpdateImageCacheRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ImageCacheId: 镜像缓存ID
+        :param _ImageCacheId: <p>镜像缓存ID</p>
         :type ImageCacheId: str
-        :param _ImageCacheName: 镜像缓存名称
+        :param _ImageCacheName: <p>镜像缓存名称</p>
         :type ImageCacheName: str
-        :param _ImageRegistryCredentials: 镜像仓库凭证数组
+        :param _ImageRegistryCredentials: <p>镜像仓库凭证数组</p>
         :type ImageRegistryCredentials: list of ImageRegistryCredential
-        :param _Images: 用于制作镜像缓存的容器镜像列表
+        :param _Images: <p>用于制作镜像缓存的容器镜像列表</p>
         :type Images: list of str
-        :param _ImageCacheSize: 镜像缓存的大小。默认为20 GiB。取值范围参考[云硬盘类型](https://cloud.tencent.com/document/product/362/2353)中的高性能云盘类型的大小限制。
+        :param _ImageCacheSize: <p>镜像缓存的大小。默认为20 GiB。取值范围参考<a href="https://cloud.tencent.com/document/product/362/2353">云硬盘类型</a>中的高性能云盘类型的大小限制。</p>
         :type ImageCacheSize: int
-        :param _RetentionDays: 镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。
+        :param _RetentionDays: <p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p>
         :type RetentionDays: int
-        :param _SecurityGroupIds: 安全组Id
+        :param _SecurityGroupIds: <p>安全组Id</p>
         :type SecurityGroupIds: list of str
-        :param _Tags: 腾讯云标签
+        :param _Tags: <p>腾讯云标签</p>
         :type Tags: list of Tag
+        :param _ImageCacheSizeRange: <p>镜像缓存盘的动态容量区间</p>
+        :type ImageCacheSizeRange: :class:`tencentcloud.tke.v20180525.models.ImageCacheSizeRange`
         """
         self._ImageCacheId = None
         self._ImageCacheName = None
@@ -55557,10 +55673,11 @@ class UpdateImageCacheRequest(AbstractModel):
         self._RetentionDays = None
         self._SecurityGroupIds = None
         self._Tags = None
+        self._ImageCacheSizeRange = None
 
     @property
     def ImageCacheId(self):
-        r"""镜像缓存ID
+        r"""<p>镜像缓存ID</p>
         :rtype: str
         """
         return self._ImageCacheId
@@ -55571,7 +55688,7 @@ class UpdateImageCacheRequest(AbstractModel):
 
     @property
     def ImageCacheName(self):
-        r"""镜像缓存名称
+        r"""<p>镜像缓存名称</p>
         :rtype: str
         """
         return self._ImageCacheName
@@ -55582,7 +55699,7 @@ class UpdateImageCacheRequest(AbstractModel):
 
     @property
     def ImageRegistryCredentials(self):
-        r"""镜像仓库凭证数组
+        r"""<p>镜像仓库凭证数组</p>
         :rtype: list of ImageRegistryCredential
         """
         return self._ImageRegistryCredentials
@@ -55593,7 +55710,7 @@ class UpdateImageCacheRequest(AbstractModel):
 
     @property
     def Images(self):
-        r"""用于制作镜像缓存的容器镜像列表
+        r"""<p>用于制作镜像缓存的容器镜像列表</p>
         :rtype: list of str
         """
         return self._Images
@@ -55604,7 +55721,7 @@ class UpdateImageCacheRequest(AbstractModel):
 
     @property
     def ImageCacheSize(self):
-        r"""镜像缓存的大小。默认为20 GiB。取值范围参考[云硬盘类型](https://cloud.tencent.com/document/product/362/2353)中的高性能云盘类型的大小限制。
+        r"""<p>镜像缓存的大小。默认为20 GiB。取值范围参考<a href="https://cloud.tencent.com/document/product/362/2353">云硬盘类型</a>中的高性能云盘类型的大小限制。</p>
         :rtype: int
         """
         return self._ImageCacheSize
@@ -55615,7 +55732,7 @@ class UpdateImageCacheRequest(AbstractModel):
 
     @property
     def RetentionDays(self):
-        r"""镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。
+        r"""<p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p>
         :rtype: int
         """
         return self._RetentionDays
@@ -55626,7 +55743,7 @@ class UpdateImageCacheRequest(AbstractModel):
 
     @property
     def SecurityGroupIds(self):
-        r"""安全组Id
+        r"""<p>安全组Id</p>
         :rtype: list of str
         """
         return self._SecurityGroupIds
@@ -55637,7 +55754,7 @@ class UpdateImageCacheRequest(AbstractModel):
 
     @property
     def Tags(self):
-        r"""腾讯云标签
+        r"""<p>腾讯云标签</p>
         :rtype: list of Tag
         """
         return self._Tags
@@ -55645,6 +55762,17 @@ class UpdateImageCacheRequest(AbstractModel):
     @Tags.setter
     def Tags(self, Tags):
         self._Tags = Tags
+
+    @property
+    def ImageCacheSizeRange(self):
+        r"""<p>镜像缓存盘的动态容量区间</p>
+        :rtype: :class:`tencentcloud.tke.v20180525.models.ImageCacheSizeRange`
+        """
+        return self._ImageCacheSizeRange
+
+    @ImageCacheSizeRange.setter
+    def ImageCacheSizeRange(self, ImageCacheSizeRange):
+        self._ImageCacheSizeRange = ImageCacheSizeRange
 
 
     def _deserialize(self, params):
@@ -55666,6 +55794,9 @@ class UpdateImageCacheRequest(AbstractModel):
                 obj = Tag()
                 obj._deserialize(item)
                 self._Tags.append(obj)
+        if params.get("ImageCacheSizeRange") is not None:
+            self._ImageCacheSizeRange = ImageCacheSizeRange()
+            self._ImageCacheSizeRange._deserialize(params.get("ImageCacheSizeRange"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

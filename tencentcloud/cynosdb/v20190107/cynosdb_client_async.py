@@ -3589,6 +3589,24 @@ class CynosdbClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifySSL(
+            self,
+            request: models.ModifySSLRequest,
+            opts: Dict = None,
+    ) -> models.ModifySSLResponse:
+        """
+        更换SSL证书
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifySSL"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifySSLResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyServerlessStrategy(
             self,
             request: models.ModifyServerlessStrategyRequest,
