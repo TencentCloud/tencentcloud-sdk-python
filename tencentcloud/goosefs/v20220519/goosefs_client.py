@@ -602,7 +602,7 @@ class GoosefsClient(AbstractClient):
 
 
     def DescribeDataRepositoryTasks(self, request):
-        r"""列出所有的数据流通任务
+        r"""列出所有的数据流动任务
 
         :param request: Request instance for DescribeDataRepositoryTasks.
         :type request: :class:`tencentcloud.goosefs.v20220519.models.DescribeDataRepositoryTasksRequest`

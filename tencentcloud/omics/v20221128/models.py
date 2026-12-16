@@ -4959,6 +4959,8 @@ class HPCCluster(AbstractModel):
         :type IsolateTime: str
         :param _Message: <p>消息</p>
         :type Message: str
+        :param _DeleteProtected: <p>是否开启删除保护</p>
+        :type DeleteProtected: bool
         """
         self._ClusterId = None
         self._Name = None
@@ -4977,6 +4979,7 @@ class HPCCluster(AbstractModel):
         self._StatusReason = None
         self._IsolateTime = None
         self._Message = None
+        self._DeleteProtected = None
 
     @property
     def ClusterId(self):
@@ -5165,6 +5168,17 @@ class HPCCluster(AbstractModel):
     def Message(self, Message):
         self._Message = Message
 
+    @property
+    def DeleteProtected(self):
+        r"""<p>是否开启删除保护</p>
+        :rtype: bool
+        """
+        return self._DeleteProtected
+
+    @DeleteProtected.setter
+    def DeleteProtected(self, DeleteProtected):
+        self._DeleteProtected = DeleteProtected
+
 
     def _deserialize(self, params):
         self._ClusterId = params.get("ClusterId")
@@ -5189,6 +5203,7 @@ class HPCCluster(AbstractModel):
         self._StatusReason = params.get("StatusReason")
         self._IsolateTime = params.get("IsolateTime")
         self._Message = params.get("Message")
+        self._DeleteProtected = params.get("DeleteProtected")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

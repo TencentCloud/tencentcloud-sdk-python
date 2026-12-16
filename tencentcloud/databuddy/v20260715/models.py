@@ -2412,15 +2412,15 @@ class Audit(AbstractModel):
 
 
 class AutoMlConf(AbstractModel):
-    r"""AutoML配置
+    r"""AutoML配置（仅 Type 为 CLASSIFICATION/REGRESSION/FORECASTING 时需要）。未传时默认值：MaxRuntimeMinutes=60、MaxRunCount=100、MaxConcurrency=1；EvaluationMetric 与 SearchSpace 的默认值见字段说明
 
     """
 
     def __init__(self):
         r"""
-        :param _EvaluationMetric: 评估指标：acc/auc/f1/mse/mae/rmse
+        :param _EvaluationMetric: 评估指标（必填）。取值范围随实验类型不同：CLASSIFICATION：auto/f1/log_loss/precision/accuracy/roc_auc/rmse/mae（默认 auto，等价 log_loss）；REGRESSION：auto/deviance/rmse/mae/r2/mse（默认 auto，等价 deviance）；FORECASTING：smape/mse/rmse/mae/mdape（默认 smape）
         :type EvaluationMetric: str
-        :param _SearchSpace: 搜索空间列表
+        :param _SearchSpace: 搜索空间算法框架列表（必填）。取值范围随实验类型不同：CLASSIFICATION、REGRESSION：sklearn/xgboost/lightgbm；FORECASTING：Prophet/ARIMA/Deep-AR。未传或为空时默认使用该实验类型支持的全部算法
         :type SearchSpace: list of str
         :param _MaxRuntimeMinutes: 最大运行时间（分钟），默认60
         :type MaxRuntimeMinutes: int
@@ -2437,7 +2437,7 @@ class AutoMlConf(AbstractModel):
 
     @property
     def EvaluationMetric(self):
-        r"""评估指标：acc/auc/f1/mse/mae/rmse
+        r"""评估指标（必填）。取值范围随实验类型不同：CLASSIFICATION：auto/f1/log_loss/precision/accuracy/roc_auc/rmse/mae（默认 auto，等价 log_loss）；REGRESSION：auto/deviance/rmse/mae/r2/mse（默认 auto，等价 deviance）；FORECASTING：smape/mse/rmse/mae/mdape（默认 smape）
         :rtype: str
         """
         return self._EvaluationMetric
@@ -2448,7 +2448,7 @@ class AutoMlConf(AbstractModel):
 
     @property
     def SearchSpace(self):
-        r"""搜索空间列表
+        r"""搜索空间算法框架列表（必填）。取值范围随实验类型不同：CLASSIFICATION、REGRESSION：sklearn/xgboost/lightgbm；FORECASTING：Prophet/ARIMA/Deep-AR。未传或为空时默认使用该实验类型支持的全部算法
         :rtype: list of str
         """
         return self._SearchSpace
@@ -5076,7 +5076,7 @@ class CreateExperimentRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _WorkspaceId: <p>工作空间ID（必填），可通过 ListWorkspaces 接口获取</p>
+        :param _WorkspaceId: <p>工作空间ID（必填），可通过 ListWorkspaces 接口获取（返回 Items[].WorkspaceId）</p>
         :type WorkspaceId: str
         :param _Name: <p>实验名称（必填），同一工作空间内唯一</p>
         :type Name: str
@@ -5084,15 +5084,15 @@ class CreateExperimentRequest(AbstractModel):
         :type Type: str
         :param _Description: <p>实验描述（可选），建议长度不超过 1024 字符</p>
         :type Description: str
-        :param _StudioId: <p>Studio目录树文件夹节点ID，即实验所在的目录节点，可通过 ListFiles 接口获取</p>
+        :param _StudioId: <p>Studio目录树文件夹节点ID（可选），即实验所在的目录节点，可通过 ListFiles 接口获取（返回 Items[].Node.FileId）</p>
         :type StudioId: str
-        :param _Tags: <p>实验标签列表（可选），key/value 均为字符串</p>
+        :param _Tags: <p>实验标签列表（可选），由调用方自定义的 key/value 键值对（key、value 均为字符串），无需从其他接口获取；系统保留标签 key 会被忽略</p>
         :type Tags: list of ExperimentTag
-        :param _AutoMlConf: <p>AutoML配置（可选，仅 Type 为 CLASSIFICATION/REGRESSION/FORECASTING 时需要），包含评估指标、搜索空间、最大运行时间/次数/并发等</p>
+        :param _AutoMlConf: <p>AutoML配置（可选，仅 Type 为 CLASSIFICATION/REGRESSION/FORECASTING 时需要），包含评估指标、搜索空间、最大运行时间/次数/并发等。未传时默认值：MaxRuntimeMinutes=60、MaxRunCount=100、MaxConcurrency=1；EvaluationMetric 与 SearchSpace 默认值见字段说明</p>
         :type AutoMlConf: :class:`tencentcloud.databuddy.v20260715.models.AutoMlConf`
-        :param _TrainingData: <p>训练数据配置（可选，仅 AutoML 类型实验需要），指定训练数据表（Catalog.Schema.Table 三段式）与目标标签列</p>
+        :param _TrainingData: <p>训练数据配置（可选，仅 AutoML 类型实验需要），指定训练数据表（Catalog.Schema.Table 三段式，可通过 ListCatalogs/ListSchemas/ListTables 接口获取）与目标标签列</p>
         :type TrainingData: :class:`tencentcloud.databuddy.v20260715.models.TrainingData`
-        :param _ResourceGroupId: <p>计算资源组ID（可选），指定实验运行所使用的计算资源，可通过 ListComputeResourceOptions 接口获取</p>
+        :param _ResourceGroupId: <p>计算资源组ID（Type 为 CLASSIFICATION/REGRESSION/FORECASTING 时必填，其他类型可选），指定实验运行所使用的计算资源，可通过 ListComputeResourceOptions 接口获取（返回 Resources[].BasicInfo.ResourceId）</p>
         :type ResourceGroupId: str
         """
         self._WorkspaceId = None
@@ -5107,7 +5107,7 @@ class CreateExperimentRequest(AbstractModel):
 
     @property
     def WorkspaceId(self):
-        r"""<p>工作空间ID（必填），可通过 ListWorkspaces 接口获取</p>
+        r"""<p>工作空间ID（必填），可通过 ListWorkspaces 接口获取（返回 Items[].WorkspaceId）</p>
         :rtype: str
         """
         return self._WorkspaceId
@@ -5151,7 +5151,7 @@ class CreateExperimentRequest(AbstractModel):
 
     @property
     def StudioId(self):
-        r"""<p>Studio目录树文件夹节点ID，即实验所在的目录节点，可通过 ListFiles 接口获取</p>
+        r"""<p>Studio目录树文件夹节点ID（可选），即实验所在的目录节点，可通过 ListFiles 接口获取（返回 Items[].Node.FileId）</p>
         :rtype: str
         """
         return self._StudioId
@@ -5162,7 +5162,7 @@ class CreateExperimentRequest(AbstractModel):
 
     @property
     def Tags(self):
-        r"""<p>实验标签列表（可选），key/value 均为字符串</p>
+        r"""<p>实验标签列表（可选），由调用方自定义的 key/value 键值对（key、value 均为字符串），无需从其他接口获取；系统保留标签 key 会被忽略</p>
         :rtype: list of ExperimentTag
         """
         return self._Tags
@@ -5173,7 +5173,7 @@ class CreateExperimentRequest(AbstractModel):
 
     @property
     def AutoMlConf(self):
-        r"""<p>AutoML配置（可选，仅 Type 为 CLASSIFICATION/REGRESSION/FORECASTING 时需要），包含评估指标、搜索空间、最大运行时间/次数/并发等</p>
+        r"""<p>AutoML配置（可选，仅 Type 为 CLASSIFICATION/REGRESSION/FORECASTING 时需要），包含评估指标、搜索空间、最大运行时间/次数/并发等。未传时默认值：MaxRuntimeMinutes=60、MaxRunCount=100、MaxConcurrency=1；EvaluationMetric 与 SearchSpace 默认值见字段说明</p>
         :rtype: :class:`tencentcloud.databuddy.v20260715.models.AutoMlConf`
         """
         return self._AutoMlConf
@@ -5184,7 +5184,7 @@ class CreateExperimentRequest(AbstractModel):
 
     @property
     def TrainingData(self):
-        r"""<p>训练数据配置（可选，仅 AutoML 类型实验需要），指定训练数据表（Catalog.Schema.Table 三段式）与目标标签列</p>
+        r"""<p>训练数据配置（可选，仅 AutoML 类型实验需要），指定训练数据表（Catalog.Schema.Table 三段式，可通过 ListCatalogs/ListSchemas/ListTables 接口获取）与目标标签列</p>
         :rtype: :class:`tencentcloud.databuddy.v20260715.models.TrainingData`
         """
         return self._TrainingData
@@ -5195,7 +5195,7 @@ class CreateExperimentRequest(AbstractModel):
 
     @property
     def ResourceGroupId(self):
-        r"""<p>计算资源组ID（可选），指定实验运行所使用的计算资源，可通过 ListComputeResourceOptions 接口获取</p>
+        r"""<p>计算资源组ID（Type 为 CLASSIFICATION/REGRESSION/FORECASTING 时必填，其他类型可选），指定实验运行所使用的计算资源，可通过 ListComputeResourceOptions 接口获取（返回 Resources[].BasicInfo.ResourceId）</p>
         :rtype: str
         """
         return self._ResourceGroupId
@@ -12509,15 +12509,15 @@ class EntityTypeMeta(AbstractModel):
 
 
 class ExperimentTag(AbstractModel):
-    r"""实验标签
+    r"""实验标签（调用方自定义的 key/value 键值对，非数据资产标签）
 
     """
 
     def __init__(self):
         r"""
-        :param _Key: 标签键
+        :param _Key: 标签键（调用方自定义，系统保留 key 会被忽略）
         :type Key: str
-        :param _Value: 标签值
+        :param _Value: 标签值（调用方自定义）
         :type Value: str
         """
         self._Key = None
@@ -12525,7 +12525,7 @@ class ExperimentTag(AbstractModel):
 
     @property
     def Key(self):
-        r"""标签键
+        r"""标签键（调用方自定义，系统保留 key 会被忽略）
         :rtype: str
         """
         return self._Key
@@ -12536,7 +12536,7 @@ class ExperimentTag(AbstractModel):
 
     @property
     def Value(self):
-        r"""标签值
+        r"""标签值（调用方自定义）
         :rtype: str
         """
         return self._Value
@@ -12905,13 +12905,13 @@ class FeatureLookup(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TableName: 特征表全名
+        :param _TableName: 特征表全名（必填，三段式：catalog.schema.table_name），可通过 ListCatalogs、ListSchemas、ListTables 接口获取
         :type TableName: str
-        :param _LookupKey: 关联键
+        :param _LookupKey: 关联键（必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；事实表中用于 join 特征表 primary key 的列名；事实表与特征表 PK 列名一致时填一个，不一致时数量需与特征表 PK 一致
         :type LookupKey: list of str
-        :param _TimestampLookupKey: 时间戳关联键
+        :param _TimestampLookupKey: 时间戳关联键（可选，TimeSeries 特征表 / point-in-time join 时必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；时序预测场景下若不指定，运行时默认使用事实表的 TimestampColumn
         :type TimestampLookupKey: str
-        :param _FeatureNames: 特征列名列表
+        :param _FeatureNames: 特征列名列表，列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
         :type FeatureNames: list of str
         """
         self._TableName = None
@@ -12921,7 +12921,7 @@ class FeatureLookup(AbstractModel):
 
     @property
     def TableName(self):
-        r"""特征表全名
+        r"""特征表全名（必填，三段式：catalog.schema.table_name），可通过 ListCatalogs、ListSchemas、ListTables 接口获取
         :rtype: str
         """
         return self._TableName
@@ -12932,7 +12932,7 @@ class FeatureLookup(AbstractModel):
 
     @property
     def LookupKey(self):
-        r"""关联键
+        r"""关联键（必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；事实表中用于 join 特征表 primary key 的列名；事实表与特征表 PK 列名一致时填一个，不一致时数量需与特征表 PK 一致
         :rtype: list of str
         """
         return self._LookupKey
@@ -12943,7 +12943,7 @@ class FeatureLookup(AbstractModel):
 
     @property
     def TimestampLookupKey(self):
-        r"""时间戳关联键
+        r"""时间戳关联键（可选，TimeSeries 特征表 / point-in-time join 时必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；时序预测场景下若不指定，运行时默认使用事实表的 TimestampColumn
         :rtype: str
         """
         return self._TimestampLookupKey
@@ -12954,7 +12954,7 @@ class FeatureLookup(AbstractModel):
 
     @property
     def FeatureNames(self):
-        r"""特征列名列表
+        r"""特征列名列表，列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
         :rtype: list of str
         """
         return self._FeatureNames
@@ -15434,6 +15434,14 @@ class GetAnalysisSpaceRsp(AbstractModel):
         :param _Avatar: <p>用户头像</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Avatar: str
+        :param _Health: 健康度汇总（2026-11）；HealthStatus=UNCHECKED 表示从未成功检查过或结果已过期。
+        :type Health: :class:`tencentcloud.databuddy.v20260715.models.AnalysisAgentHealth`
+        :param _PrepareStatus: <p>数据资产准备状态：READY（就绪）/ PREPARING（准备中，不能对话、不能再次编辑资源）/ FAILED（准备失败，资源已回滚到提交前）</p>
+        :type PrepareStatus: str
+        :param _PrepareError: <p>最近一次准备失败的原因，仅 FAILED 时有值</p>
+        :type PrepareError: str
+        :param _ReportStyle: <p>分析报告偏好：TRACEABLE=分析溯源，PRESENTATION=汇报与分享。</p>
+        :type ReportStyle: str
         """
         self._AnalysisSpaceId = None
         self._Name = None
@@ -15453,6 +15461,10 @@ class GetAnalysisSpaceRsp(AbstractModel):
         self._ShowSql = None
         self._OwnerName = None
         self._Avatar = None
+        self._Health = None
+        self._PrepareStatus = None
+        self._PrepareError = None
+        self._ReportStyle = None
 
     @property
     def AnalysisSpaceId(self):
@@ -15657,6 +15669,50 @@ class GetAnalysisSpaceRsp(AbstractModel):
     def Avatar(self, Avatar):
         self._Avatar = Avatar
 
+    @property
+    def Health(self):
+        r"""健康度汇总（2026-11）；HealthStatus=UNCHECKED 表示从未成功检查过或结果已过期。
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.AnalysisAgentHealth`
+        """
+        return self._Health
+
+    @Health.setter
+    def Health(self, Health):
+        self._Health = Health
+
+    @property
+    def PrepareStatus(self):
+        r"""<p>数据资产准备状态：READY（就绪）/ PREPARING（准备中，不能对话、不能再次编辑资源）/ FAILED（准备失败，资源已回滚到提交前）</p>
+        :rtype: str
+        """
+        return self._PrepareStatus
+
+    @PrepareStatus.setter
+    def PrepareStatus(self, PrepareStatus):
+        self._PrepareStatus = PrepareStatus
+
+    @property
+    def PrepareError(self):
+        r"""<p>最近一次准备失败的原因，仅 FAILED 时有值</p>
+        :rtype: str
+        """
+        return self._PrepareError
+
+    @PrepareError.setter
+    def PrepareError(self, PrepareError):
+        self._PrepareError = PrepareError
+
+    @property
+    def ReportStyle(self):
+        r"""<p>分析报告偏好：TRACEABLE=分析溯源，PRESENTATION=汇报与分享。</p>
+        :rtype: str
+        """
+        return self._ReportStyle
+
+    @ReportStyle.setter
+    def ReportStyle(self, ReportStyle):
+        self._ReportStyle = ReportStyle
+
 
     def _deserialize(self, params):
         self._AnalysisSpaceId = params.get("AnalysisSpaceId")
@@ -15679,6 +15735,12 @@ class GetAnalysisSpaceRsp(AbstractModel):
         self._ShowSql = params.get("ShowSql")
         self._OwnerName = params.get("OwnerName")
         self._Avatar = params.get("Avatar")
+        if params.get("Health") is not None:
+            self._Health = AnalysisAgentHealth()
+            self._Health._deserialize(params.get("Health"))
+        self._PrepareStatus = params.get("PrepareStatus")
+        self._PrepareError = params.get("PrepareError")
+        self._ReportStyle = params.get("ReportStyle")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -21915,7 +21977,7 @@ class Label(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ColumnName: 列名
+        :param _ColumnName: 列名，可通过 GetTable 接口获取（返回 Table.Columns[].Name）
         :type ColumnName: str
         :param _MissingValueImputation: 缺失值填充
         :type MissingValueImputation: str
@@ -21928,7 +21990,7 @@ class Label(AbstractModel):
 
     @property
     def ColumnName(self):
-        r"""列名
+        r"""列名，可通过 GetTable 接口获取（返回 Table.Columns[].Name）
         :rtype: str
         """
         return self._ColumnName
@@ -41534,6 +41596,12 @@ class TagItem(AbstractModel):
         :type SecurityTypes: list of str
         :param _MaskPolicy: 关联的脱敏策略简要信息（仅Type=4时回填）
         :type MaskPolicy: :class:`tencentcloud.databuddy.v20260715.models.TagMaskPolicyBrief`
+        :param _IsDeleted: 是否已软删进回收站（v3.5 新增）；ListTags 恒返回 false（回收站不通过 OpenAPI 暴露）
+        :type IsDeleted: bool
+        :param _DeletedBy: 删除人 UIN（仅 IsDeleted=true 时有值）
+        :type DeletedBy: str
+        :param _DeletedTime: 删除时间（13 位毫秒时间戳，仅 IsDeleted=true 时有值；0 表示未知）
+        :type DeletedTime: str
         """
         self._TagId = None
         self._TagName = None
@@ -41549,6 +41617,9 @@ class TagItem(AbstractModel):
         self._SourceType = None
         self._SecurityTypes = None
         self._MaskPolicy = None
+        self._IsDeleted = None
+        self._DeletedBy = None
+        self._DeletedTime = None
 
     @property
     def TagId(self):
@@ -41704,6 +41775,39 @@ class TagItem(AbstractModel):
     def MaskPolicy(self, MaskPolicy):
         self._MaskPolicy = MaskPolicy
 
+    @property
+    def IsDeleted(self):
+        r"""是否已软删进回收站（v3.5 新增）；ListTags 恒返回 false（回收站不通过 OpenAPI 暴露）
+        :rtype: bool
+        """
+        return self._IsDeleted
+
+    @IsDeleted.setter
+    def IsDeleted(self, IsDeleted):
+        self._IsDeleted = IsDeleted
+
+    @property
+    def DeletedBy(self):
+        r"""删除人 UIN（仅 IsDeleted=true 时有值）
+        :rtype: str
+        """
+        return self._DeletedBy
+
+    @DeletedBy.setter
+    def DeletedBy(self, DeletedBy):
+        self._DeletedBy = DeletedBy
+
+    @property
+    def DeletedTime(self):
+        r"""删除时间（13 位毫秒时间戳，仅 IsDeleted=true 时有值；0 表示未知）
+        :rtype: str
+        """
+        return self._DeletedTime
+
+    @DeletedTime.setter
+    def DeletedTime(self, DeletedTime):
+        self._DeletedTime = DeletedTime
+
 
     def _deserialize(self, params):
         self._TagId = params.get("TagId")
@@ -41727,6 +41831,9 @@ class TagItem(AbstractModel):
         if params.get("MaskPolicy") is not None:
             self._MaskPolicy = TagMaskPolicyBrief()
             self._MaskPolicy._deserialize(params.get("MaskPolicy"))
+        self._IsDeleted = params.get("IsDeleted")
+        self._DeletedBy = params.get("DeletedBy")
+        self._DeletedTime = params.get("DeletedTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -42924,29 +43031,29 @@ class TrainingData(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Catalog: Catalog名称
+        :param _Catalog: Catalog名称（必填，三段式第一部分），可通过 ListCatalogs 接口获取（返回 Items[].Name）
         :type Catalog: str
-        :param _Schema: Schema名称
+        :param _Schema: Schema名称（必填，三段式第二部分），可通过 ListSchemas 接口获取（返回 Items[].Name）
         :type Schema: str
-        :param _Table: Table名称
+        :param _Table: Table名称（必填，三段式第三部分），可通过 ListTables 接口获取（返回 Items[].Name）
         :type Table: str
-        :param _TargetLabel: 目标标签列
+        :param _TargetLabel: 目标标签列（必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；分类为结果列、回归为标签列、时序预测为预测目标列
         :type TargetLabel: :class:`tencentcloud.databuddy.v20260715.models.Label`
-        :param _DiscardedLabels: 忽略的列
+        :param _DiscardedLabels: 忽略的列（可选），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
         :type DiscardedLabels: list of Label
-        :param _PredictionLabel: 预测列
+        :param _PredictionLabel: 时序预测 时间列（可选，仅预测类型需要），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
         :type PredictionLabel: :class:`tencentcloud.databuddy.v20260715.models.Label`
         :param _EvaluationInterval: 时间间隔单位
         :type EvaluationInterval: str
         :param _ForecastHorizon: 时序步长
         :type ForecastHorizon: int
-        :param _StorageCatalog: 结果集Catalog名称
+        :param _StorageCatalog: 结果集Catalog名称（可选，三段式第一部分），可通过 ListCatalogs 接口获取（返回 Items[].Name）
         :type StorageCatalog: str
-        :param _StorageSchema: 结果集Schema名称
+        :param _StorageSchema: 结果集Schema名称（可选，三段式第二部分），可通过 ListSchemas 接口获取（返回 Items[].Name）
         :type StorageSchema: str
-        :param _StorageTable: 结果集Table名称
+        :param _StorageTable: 结果集Table名称（可选，三段式第三部分），可通过 ListTables 接口获取（返回 Items[].Name）
         :type StorageTable: str
-        :param _SelectedLabels: 选中的列
+        :param _SelectedLabels: 选中的列（可选），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
         :type SelectedLabels: list of Label
         :param _FeatureLookup: 特征查找配置
         :type FeatureLookup: list of FeatureLookup
@@ -42967,7 +43074,7 @@ class TrainingData(AbstractModel):
 
     @property
     def Catalog(self):
-        r"""Catalog名称
+        r"""Catalog名称（必填，三段式第一部分），可通过 ListCatalogs 接口获取（返回 Items[].Name）
         :rtype: str
         """
         return self._Catalog
@@ -42978,7 +43085,7 @@ class TrainingData(AbstractModel):
 
     @property
     def Schema(self):
-        r"""Schema名称
+        r"""Schema名称（必填，三段式第二部分），可通过 ListSchemas 接口获取（返回 Items[].Name）
         :rtype: str
         """
         return self._Schema
@@ -42989,7 +43096,7 @@ class TrainingData(AbstractModel):
 
     @property
     def Table(self):
-        r"""Table名称
+        r"""Table名称（必填，三段式第三部分），可通过 ListTables 接口获取（返回 Items[].Name）
         :rtype: str
         """
         return self._Table
@@ -43000,7 +43107,7 @@ class TrainingData(AbstractModel):
 
     @property
     def TargetLabel(self):
-        r"""目标标签列
+        r"""目标标签列（必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；分类为结果列、回归为标签列、时序预测为预测目标列
         :rtype: :class:`tencentcloud.databuddy.v20260715.models.Label`
         """
         return self._TargetLabel
@@ -43011,7 +43118,7 @@ class TrainingData(AbstractModel):
 
     @property
     def DiscardedLabels(self):
-        r"""忽略的列
+        r"""忽略的列（可选），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
         :rtype: list of Label
         """
         return self._DiscardedLabels
@@ -43022,7 +43129,7 @@ class TrainingData(AbstractModel):
 
     @property
     def PredictionLabel(self):
-        r"""预测列
+        r"""时序预测 时间列（可选，仅预测类型需要），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
         :rtype: :class:`tencentcloud.databuddy.v20260715.models.Label`
         """
         return self._PredictionLabel
@@ -43055,7 +43162,7 @@ class TrainingData(AbstractModel):
 
     @property
     def StorageCatalog(self):
-        r"""结果集Catalog名称
+        r"""结果集Catalog名称（可选，三段式第一部分），可通过 ListCatalogs 接口获取（返回 Items[].Name）
         :rtype: str
         """
         return self._StorageCatalog
@@ -43066,7 +43173,7 @@ class TrainingData(AbstractModel):
 
     @property
     def StorageSchema(self):
-        r"""结果集Schema名称
+        r"""结果集Schema名称（可选，三段式第二部分），可通过 ListSchemas 接口获取（返回 Items[].Name）
         :rtype: str
         """
         return self._StorageSchema
@@ -43077,7 +43184,7 @@ class TrainingData(AbstractModel):
 
     @property
     def StorageTable(self):
-        r"""结果集Table名称
+        r"""结果集Table名称（可选，三段式第三部分），可通过 ListTables 接口获取（返回 Items[].Name）
         :rtype: str
         """
         return self._StorageTable
@@ -43088,7 +43195,7 @@ class TrainingData(AbstractModel):
 
     @property
     def SelectedLabels(self):
-        r"""选中的列
+        r"""选中的列（可选），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
         :rtype: list of Label
         """
         return self._SelectedLabels

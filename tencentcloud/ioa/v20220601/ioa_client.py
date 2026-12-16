@@ -27,7 +27,7 @@ class IoaClient(AbstractClient):
 
 
     def BindBusinessResourceConnectorGroup(self, request):
-        r"""saas版本，创建/修改业务资源后，调用绑定连接器接口,私有化调用path为：capi/GatewayResource/BindBusinessResourceConnectorGroup
+        r"""saas版本，创建/修改业务资源后，调用绑定连接器接口，私有化调用path为：capi/GatewayResource/BindBusinessResourceConnectorGroup
 
         :param request: Request instance for BindBusinessResourceConnectorGroup.
         :type request: :class:`tencentcloud.ioa.v20220601.models.BindBusinessResourceConnectorGroupRequest`

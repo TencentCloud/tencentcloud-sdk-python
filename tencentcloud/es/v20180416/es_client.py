@@ -2040,6 +2040,29 @@ class EsClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def UpdateServerlessDi(self, request):
+        r"""更新serverless数据接入
+
+        :param request: Request instance for UpdateServerlessDi.
+        :type request: :class:`tencentcloud.es.v20180416.models.UpdateServerlessDiRequest`
+        :rtype: :class:`tencentcloud.es.v20180416.models.UpdateServerlessDiResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("UpdateServerlessDi", params, headers=headers)
+            response = json.loads(body)
+            model = models.UpdateServerlessDiResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def UpdateServerlessInstance(self, request):
         r"""更新Serverless索引
 

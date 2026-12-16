@@ -79607,19 +79607,19 @@ class ModifyPartitionQueueRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Id: <p>资源队列ID</p>
+        :param _Id: 资源队列ID
         :type Id: int
-        :param _PartitionCode: <p>分区编码</p>
+        :param _PartitionCode: 分区编码
         :type PartitionCode: str
-        :param _QueueName: <p>队列编码（不可变 code）：可选。传入时作为与 Id 定位记录的一致性校验键，传入值必须与队列当前 QueueName 一致，不参与更新；携带混合弹性参数（HybridElasticEnabled 或 MaxElasticCu）时必传，否则返回 InvalidParameterValue.QueueNameRequiredForHybridElastic</p>
+        :param _QueueName: 队列编码（不可变 code）：可选。传入时作为与 Id 定位记录的一致性校验键，传入值必须与队列当前 QueueName 一致，不参与更新；携带混合弹性参数（HybridElasticEnabled 或 MaxElasticCu）时必传，否则返回 InvalidParameterValue.QueueNameRequiredForHybridElastic
         :type QueueName: str
-        :param _Alias: <p>队列别名（显示名）：透传时更新，未透传时保持不变。可与其它队列重复</p>
+        :param _Alias: 队列别名（显示名）：透传时更新，未透传时保持不变。可与其它队列重复
         :type Alias: str
-        :param _Description: <p>队列描述</p>
+        :param _Description: 队列描述
         :type Description: str
-        :param _ResourceUsages: <p>资源规格列表，定义队列的资源类型及大小范围。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略</p>
+        :param _ResourceUsages: 资源规格列表，定义队列的资源类型及大小范围。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略
         :type ResourceUsages: list of ResourceUsage
-        :param _QueueType: <p>队列类型：1-独占型，2-共享型。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略</p>
+        :param _QueueType: 队列类型：1-独占型，2-共享型。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略
         :type QueueType: int
         :param _MaxElasticCu: <p>队列混合弹性上限（CU，可选）：HybridElasticEnabled=true（开通）时必传；只传本字段（不传开关）时仅已开通混合弹性的队列允许修改。须大于 0、为采购对齐单元的整数倍且不超过全局护栏 hybrid_elastic_max_cu。仅传 MaxElasticCu（不传 QueueType / ResourceUsages / HybridElasticEnabled）时只更新上限，不触发队列配额刷新；已有弹性量高于新上限时不会被立即缩减，由后续缩容决策自然回落</p>
         :type MaxElasticCu: int
@@ -79638,7 +79638,7 @@ class ModifyPartitionQueueRequest(AbstractModel):
 
     @property
     def Id(self):
-        r"""<p>资源队列ID</p>
+        r"""资源队列ID
         :rtype: int
         """
         return self._Id
@@ -79649,7 +79649,7 @@ class ModifyPartitionQueueRequest(AbstractModel):
 
     @property
     def PartitionCode(self):
-        r"""<p>分区编码</p>
+        r"""分区编码
         :rtype: str
         """
         return self._PartitionCode
@@ -79660,7 +79660,7 @@ class ModifyPartitionQueueRequest(AbstractModel):
 
     @property
     def QueueName(self):
-        r"""<p>队列编码（不可变 code）：可选。传入时作为与 Id 定位记录的一致性校验键，传入值必须与队列当前 QueueName 一致，不参与更新；携带混合弹性参数（HybridElasticEnabled 或 MaxElasticCu）时必传，否则返回 InvalidParameterValue.QueueNameRequiredForHybridElastic</p>
+        r"""队列编码（不可变 code）：可选。传入时作为与 Id 定位记录的一致性校验键，传入值必须与队列当前 QueueName 一致，不参与更新；携带混合弹性参数（HybridElasticEnabled 或 MaxElasticCu）时必传，否则返回 InvalidParameterValue.QueueNameRequiredForHybridElastic
         :rtype: str
         """
         return self._QueueName
@@ -79671,7 +79671,7 @@ class ModifyPartitionQueueRequest(AbstractModel):
 
     @property
     def Alias(self):
-        r"""<p>队列别名（显示名）：透传时更新，未透传时保持不变。可与其它队列重复</p>
+        r"""队列别名（显示名）：透传时更新，未透传时保持不变。可与其它队列重复
         :rtype: str
         """
         return self._Alias
@@ -79682,7 +79682,7 @@ class ModifyPartitionQueueRequest(AbstractModel):
 
     @property
     def Description(self):
-        r"""<p>队列描述</p>
+        r"""队列描述
         :rtype: str
         """
         return self._Description
@@ -79693,7 +79693,7 @@ class ModifyPartitionQueueRequest(AbstractModel):
 
     @property
     def ResourceUsages(self):
-        r"""<p>资源规格列表，定义队列的资源类型及大小范围。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略</p>
+        r"""资源规格列表，定义队列的资源类型及大小范围。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略
         :rtype: list of ResourceUsage
         """
         return self._ResourceUsages
@@ -79704,7 +79704,7 @@ class ModifyPartitionQueueRequest(AbstractModel):
 
     @property
     def QueueType(self):
-        r"""<p>队列类型：1-独占型，2-共享型。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略</p>
+        r"""队列类型：1-独占型，2-共享型。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略
         :rtype: int
         """
         return self._QueueType

@@ -5970,6 +5970,29 @@ class VodClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def VideoCharacterSwap(self, request):
+        r"""该接口用于视频重制，接口调用会产生实际费用。
+
+        :param request: Request instance for VideoCharacterSwap.
+        :type request: :class:`tencentcloud.vod.v20180717.models.VideoCharacterSwapRequest`
+        :rtype: :class:`tencentcloud.vod.v20180717.models.VideoCharacterSwapResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("VideoCharacterSwap", params, headers=headers)
+            response = json.loads(body)
+            model = models.VideoCharacterSwapResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def VideoDepthEstimation(self, request):
         r"""视频深度估计接口。输入视频，输出灰度深度视频，白色为近、黑色为远。深度值为单视频内归一化的相对深度。输出存储由 OutputConfig 控制，默认临时存储 7 天后过期。任务提交成功后返回任务 ID，可通过 DescribeTaskDetail 查询结果
 
@@ -5984,6 +6007,29 @@ class VodClient(AbstractClient):
             body = self.call("VideoDepthEstimation", params, headers=headers)
             response = json.loads(body)
             model = models.VideoDepthEstimationResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def VideoFaceSwap(self, request):
+        r"""该接口用于视频形象重制，接口调用会产生实际费用。
+
+        :param request: Request instance for VideoFaceSwap.
+        :type request: :class:`tencentcloud.vod.v20180717.models.VideoFaceSwapRequest`
+        :rtype: :class:`tencentcloud.vod.v20180717.models.VideoFaceSwapResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("VideoFaceSwap", params, headers=headers)
+            response = json.loads(body)
+            model = models.VideoFaceSwapResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

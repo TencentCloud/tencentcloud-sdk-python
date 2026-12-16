@@ -1968,18 +1968,18 @@ class CreateMessageReceiverRequest(AbstractModel):
         r"""
         :param _Name: <p>消息接收人的用户名</p>
         :type Name: str
-        :param _CountryCode: <p>手机号国际区号，国内为86</p>
-        :type CountryCode: str
         :param _Email: <p>邮箱，例如：57<strong>*</strong>@qq.com</p>
         :type Email: str
+        :param _CountryCode: <p>手机号国际区号，国内为86</p>
+        :type CountryCode: str
         :param _PhoneNumber: <p>手机号码, 例如：132****2492</p>
         :type PhoneNumber: str
         :param _Remark: <p>消息接收人的备注，选填</p>
         :type Remark: str
         """
         self._Name = None
-        self._CountryCode = None
         self._Email = None
+        self._CountryCode = None
         self._PhoneNumber = None
         self._Remark = None
 
@@ -1995,17 +1995,6 @@ class CreateMessageReceiverRequest(AbstractModel):
         self._Name = Name
 
     @property
-    def CountryCode(self):
-        r"""<p>手机号国际区号，国内为86</p>
-        :rtype: str
-        """
-        return self._CountryCode
-
-    @CountryCode.setter
-    def CountryCode(self, CountryCode):
-        self._CountryCode = CountryCode
-
-    @property
     def Email(self):
         r"""<p>邮箱，例如：57<strong>*</strong>@qq.com</p>
         :rtype: str
@@ -2015,6 +2004,17 @@ class CreateMessageReceiverRequest(AbstractModel):
     @Email.setter
     def Email(self, Email):
         self._Email = Email
+
+    @property
+    def CountryCode(self):
+        r"""<p>手机号国际区号，国内为86</p>
+        :rtype: str
+        """
+        return self._CountryCode
+
+    @CountryCode.setter
+    def CountryCode(self, CountryCode):
+        self._CountryCode = CountryCode
 
     @property
     def PhoneNumber(self):
@@ -2041,8 +2041,8 @@ class CreateMessageReceiverRequest(AbstractModel):
 
     def _deserialize(self, params):
         self._Name = params.get("Name")
-        self._CountryCode = params.get("CountryCode")
         self._Email = params.get("Email")
+        self._CountryCode = params.get("CountryCode")
         self._PhoneNumber = params.get("PhoneNumber")
         self._Remark = params.get("Remark")
         memeber_set = set(params.keys())

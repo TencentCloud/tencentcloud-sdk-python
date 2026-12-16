@@ -915,6 +915,57 @@ class CompareDetailInfo(AbstractModel):
         
 
 
+class CompareKeyValuePairOpt(AbstractModel):
+    r"""一致性校验任务额外参数
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Key: 选项key
+        :type Key: str
+        :param _Value: 选项value
+        :type Value: str
+        """
+        self._Key = None
+        self._Value = None
+
+    @property
+    def Key(self):
+        r"""选项key
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def Value(self):
+        r"""选项value
+        :rtype: str
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+
+    def _deserialize(self, params):
+        self._Key = params.get("Key")
+        self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class CompareObject(AbstractModel):
     r"""一致性对比对象配置
 
@@ -922,21 +973,24 @@ class CompareObject(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ObjectMode: 对象模式 整实例-all,部分对象-partial
+        :param _ObjectMode: <p>对象模式 整实例-all,部分对象-partial</p>
         :type ObjectMode: str
-        :param _ObjectItems: 对象列表
+        :param _ObjectItems: <p>对象列表</p>
         :type ObjectItems: list of CompareObjectItem
-        :param _AdvancedObjects: 高级对象类型，目前只支持mongodb链路。如index(索引),shardkey(片键),schema(库表)
+        :param _AdvancedObjects: <p>高级对象类型，目前只支持mongodb链路。如index(索引),shardkey(片键),schema(库表)</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type AdvancedObjects: list of str
+        :param _ExtraAttr: <p>透传额外参数，支持redis链路在一致性校验时可设置迁移过滤规则的子集。透传示例：<br>{<br>    &quot;Key&quot;: &quot;ComparePrefixCollect&quot;,    //需要校验的key前缀，集合元素必须小于等于配置迁移任务中PrefixCollect元素，若不传默认为PrefixCollect<br>    &quot;Value&quot;: &quot;["prefix-1","prefix-2"]&quot;    //key前缀值，值为array字符串<br>},<br>{<br>    &quot;Key&quot;: &quot;ComparePrefixFilter&quot;,    //校验时需要过滤的key前缀，集合元素必须大于等于配置迁移任务中PrefixFilter元素，若不传默认为PrefixFilter<br>    &quot;Value&quot;: &quot;["prefix-1","prefix-2","prefix-3","prefix-4"]&quot;    //key前缀值，值为array字符串<br>}</p>
+        :type ExtraAttr: list of CompareKeyValuePairOpt
         """
         self._ObjectMode = None
         self._ObjectItems = None
         self._AdvancedObjects = None
+        self._ExtraAttr = None
 
     @property
     def ObjectMode(self):
-        r"""对象模式 整实例-all,部分对象-partial
+        r"""<p>对象模式 整实例-all,部分对象-partial</p>
         :rtype: str
         """
         return self._ObjectMode
@@ -947,7 +1001,7 @@ class CompareObject(AbstractModel):
 
     @property
     def ObjectItems(self):
-        r"""对象列表
+        r"""<p>对象列表</p>
         :rtype: list of CompareObjectItem
         """
         return self._ObjectItems
@@ -958,7 +1012,7 @@ class CompareObject(AbstractModel):
 
     @property
     def AdvancedObjects(self):
-        r"""高级对象类型，目前只支持mongodb链路。如index(索引),shardkey(片键),schema(库表)
+        r"""<p>高级对象类型，目前只支持mongodb链路。如index(索引),shardkey(片键),schema(库表)</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of str
         """
@@ -967,6 +1021,17 @@ class CompareObject(AbstractModel):
     @AdvancedObjects.setter
     def AdvancedObjects(self, AdvancedObjects):
         self._AdvancedObjects = AdvancedObjects
+
+    @property
+    def ExtraAttr(self):
+        r"""<p>透传额外参数，支持redis链路在一致性校验时可设置迁移过滤规则的子集。透传示例：<br>{<br>    &quot;Key&quot;: &quot;ComparePrefixCollect&quot;,    //需要校验的key前缀，集合元素必须小于等于配置迁移任务中PrefixCollect元素，若不传默认为PrefixCollect<br>    &quot;Value&quot;: &quot;["prefix-1","prefix-2"]&quot;    //key前缀值，值为array字符串<br>},<br>{<br>    &quot;Key&quot;: &quot;ComparePrefixFilter&quot;,    //校验时需要过滤的key前缀，集合元素必须大于等于配置迁移任务中PrefixFilter元素，若不传默认为PrefixFilter<br>    &quot;Value&quot;: &quot;["prefix-1","prefix-2","prefix-3","prefix-4"]&quot;    //key前缀值，值为array字符串<br>}</p>
+        :rtype: list of CompareKeyValuePairOpt
+        """
+        return self._ExtraAttr
+
+    @ExtraAttr.setter
+    def ExtraAttr(self, ExtraAttr):
+        self._ExtraAttr = ExtraAttr
 
 
     def _deserialize(self, params):
@@ -978,6 +1043,12 @@ class CompareObject(AbstractModel):
                 obj._deserialize(item)
                 self._ObjectItems.append(obj)
         self._AdvancedObjects = params.get("AdvancedObjects")
+        if params.get("ExtraAttr") is not None:
+            self._ExtraAttr = []
+            for item in params.get("ExtraAttr"):
+                obj = CompareKeyValuePairOpt()
+                obj._deserialize(item)
+                self._ExtraAttr.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

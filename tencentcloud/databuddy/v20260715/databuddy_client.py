@@ -188,7 +188,7 @@ class DatabuddyClient(AbstractClient):
 
 
     def CreateExperiment(self, request):
-        r"""创建实验。实验是 MLflow 训练跟踪的容器，用于承载训练运行记录与已记录模型。支持 MACHINE_LEARNING/CLASSIFICATION/REGRESSION/FORECASTING/AGENT 五种类型；AutoML 类型（分类/回归/时序预测）需同时传入 AutoMlConf 与 TrainingData。
+        r"""创建实验。实验是 MLflow 训练跟踪的容器，用于承载训练运行记录与已记录模型。支持 MACHINE_LEARNING/CLASSIFICATION/REGRESSION/FORECASTING/AGENT 五种类型；AutoML 类型（分类/回归/时序预测）需同时传入 AutoMlConf、TrainingData 与 ResourceGroupId。
 
         :param request: Request instance for CreateExperiment.
         :type request: :class:`tencentcloud.databuddy.v20260715.models.CreateExperimentRequest`

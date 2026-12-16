@@ -32036,29 +32036,32 @@ class DescribeNatGatewayFlowMonitorDetailRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TimePoint: 时间点。表示要查询的时刻。聚合粒度为60、300时，会查询最近一个整分钟开始的聚合周期；聚合粒度为3600时，会查询最近一个整点开始的聚合周期；聚合粒度为86400时，会查询最近一个整天开始的聚合周期。形如：`2019-03-24T10:51:23+08:00`。
+        :param _TimePoint: <p>时间点。表示要查询的时刻。聚合粒度为60、300时，会查询最近一个整分钟开始的聚合周期；聚合粒度为3600时，会查询最近一个整点开始的聚合周期；聚合粒度为86400时，会查询最近一个整天开始的聚合周期。形如：<code>2019-03-24T10:51:23+08:00</code>。</p>
         :type TimePoint: str
-        :param _NatGatewayId: NAT网关的ID，形如：`nat-ig8xpno8`。
+        :param _NatGatewayId: <p>NAT网关的ID，形如：<code>nat-ig8xpno8</code>。</p>
         :type NatGatewayId: str
-        :param _TopN: 展示排序靠前的数据。默认值：10，表示默认展示排序前 10 的数据。最大值：100。
+        :param _TopN: <p>展示排序靠前的数据。默认值：10，表示默认展示排序前 10 的数据。最大值：100。</p>
         :type TopN: int
-        :param _OrderField: 排序字段。支持：入包量`InPkg`、出包量`OutPkg`、入流量`InTraffic`、出流量`OutTraffic`，标准型nat额外支持 并发连接数`ConcurrentConnectionCount` 、新建连接速率`NewConnectionRate`。默认值`OutTraffic`。
+        :param _PrivateIpAddress: <p>VPC内部IPv4地址，精确匹配</p>
+        :type PrivateIpAddress: str
+        :param _OrderField: <p>排序字段。支持：入包量<code>InPkg</code>、出包量<code>OutPkg</code>、入流量<code>InTraffic</code>、出流量<code>OutTraffic</code>，标准型nat额外支持 并发连接数<code>ConcurrentConnectionCount</code> 、新建连接速率<code>NewConnectionRate</code>。默认值<code>OutTraffic</code>。</p>
         :type OrderField: str
-        :param _AggregationTimeRange: 聚合时间粒度。支持：60、300、3600、86400，即按照1分钟、5分钟、1小时、1天进行聚合查询。
+        :param _AggregationTimeRange: <p>聚合时间粒度。支持：60、300、3600、86400，即按照1分钟、5分钟、1小时、1天进行聚合查询。</p>
         :type AggregationTimeRange: int
-        :param _AllMetricMode: 是否查询全部指标。默认值：True，表示查询全部指标。
+        :param _AllMetricMode: <p>是否查询全部指标。默认值：True，表示查询全部指标。</p>
         :type AllMetricMode: bool
         """
         self._TimePoint = None
         self._NatGatewayId = None
         self._TopN = None
+        self._PrivateIpAddress = None
         self._OrderField = None
         self._AggregationTimeRange = None
         self._AllMetricMode = None
 
     @property
     def TimePoint(self):
-        r"""时间点。表示要查询的时刻。聚合粒度为60、300时，会查询最近一个整分钟开始的聚合周期；聚合粒度为3600时，会查询最近一个整点开始的聚合周期；聚合粒度为86400时，会查询最近一个整天开始的聚合周期。形如：`2019-03-24T10:51:23+08:00`。
+        r"""<p>时间点。表示要查询的时刻。聚合粒度为60、300时，会查询最近一个整分钟开始的聚合周期；聚合粒度为3600时，会查询最近一个整点开始的聚合周期；聚合粒度为86400时，会查询最近一个整天开始的聚合周期。形如：<code>2019-03-24T10:51:23+08:00</code>。</p>
         :rtype: str
         """
         return self._TimePoint
@@ -32069,7 +32072,7 @@ class DescribeNatGatewayFlowMonitorDetailRequest(AbstractModel):
 
     @property
     def NatGatewayId(self):
-        r"""NAT网关的ID，形如：`nat-ig8xpno8`。
+        r"""<p>NAT网关的ID，形如：<code>nat-ig8xpno8</code>。</p>
         :rtype: str
         """
         return self._NatGatewayId
@@ -32080,7 +32083,7 @@ class DescribeNatGatewayFlowMonitorDetailRequest(AbstractModel):
 
     @property
     def TopN(self):
-        r"""展示排序靠前的数据。默认值：10，表示默认展示排序前 10 的数据。最大值：100。
+        r"""<p>展示排序靠前的数据。默认值：10，表示默认展示排序前 10 的数据。最大值：100。</p>
         :rtype: int
         """
         return self._TopN
@@ -32090,8 +32093,19 @@ class DescribeNatGatewayFlowMonitorDetailRequest(AbstractModel):
         self._TopN = TopN
 
     @property
+    def PrivateIpAddress(self):
+        r"""<p>VPC内部IPv4地址，精确匹配</p>
+        :rtype: str
+        """
+        return self._PrivateIpAddress
+
+    @PrivateIpAddress.setter
+    def PrivateIpAddress(self, PrivateIpAddress):
+        self._PrivateIpAddress = PrivateIpAddress
+
+    @property
     def OrderField(self):
-        r"""排序字段。支持：入包量`InPkg`、出包量`OutPkg`、入流量`InTraffic`、出流量`OutTraffic`，标准型nat额外支持 并发连接数`ConcurrentConnectionCount` 、新建连接速率`NewConnectionRate`。默认值`OutTraffic`。
+        r"""<p>排序字段。支持：入包量<code>InPkg</code>、出包量<code>OutPkg</code>、入流量<code>InTraffic</code>、出流量<code>OutTraffic</code>，标准型nat额外支持 并发连接数<code>ConcurrentConnectionCount</code> 、新建连接速率<code>NewConnectionRate</code>。默认值<code>OutTraffic</code>。</p>
         :rtype: str
         """
         return self._OrderField
@@ -32102,7 +32116,7 @@ class DescribeNatGatewayFlowMonitorDetailRequest(AbstractModel):
 
     @property
     def AggregationTimeRange(self):
-        r"""聚合时间粒度。支持：60、300、3600、86400，即按照1分钟、5分钟、1小时、1天进行聚合查询。
+        r"""<p>聚合时间粒度。支持：60、300、3600、86400，即按照1分钟、5分钟、1小时、1天进行聚合查询。</p>
         :rtype: int
         """
         return self._AggregationTimeRange
@@ -32113,7 +32127,7 @@ class DescribeNatGatewayFlowMonitorDetailRequest(AbstractModel):
 
     @property
     def AllMetricMode(self):
-        r"""是否查询全部指标。默认值：True，表示查询全部指标。
+        r"""<p>是否查询全部指标。默认值：True，表示查询全部指标。</p>
         :rtype: bool
         """
         return self._AllMetricMode
@@ -32127,6 +32141,7 @@ class DescribeNatGatewayFlowMonitorDetailRequest(AbstractModel):
         self._TimePoint = params.get("TimePoint")
         self._NatGatewayId = params.get("NatGatewayId")
         self._TopN = params.get("TopN")
+        self._PrivateIpAddress = params.get("PrivateIpAddress")
         self._OrderField = params.get("OrderField")
         self._AggregationTimeRange = params.get("AggregationTimeRange")
         self._AllMetricMode = params.get("AllMetricMode")
@@ -32147,9 +32162,9 @@ class DescribeNatGatewayFlowMonitorDetailResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: 符合条件的对象数。
+        :param _TotalCount: <p>符合条件的对象数。</p>
         :type TotalCount: int
-        :param _NatGatewayFlowMonitorDetailSet: 网关流量监控明细。
+        :param _NatGatewayFlowMonitorDetailSet: <p>网关流量监控明细。</p>
         :type NatGatewayFlowMonitorDetailSet: list of NatGatewayFlowMonitorDetail
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -32160,7 +32175,7 @@ class DescribeNatGatewayFlowMonitorDetailResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""符合条件的对象数。
+        r"""<p>符合条件的对象数。</p>
         :rtype: int
         """
         return self._TotalCount
@@ -32171,7 +32186,7 @@ class DescribeNatGatewayFlowMonitorDetailResponse(AbstractModel):
 
     @property
     def NatGatewayFlowMonitorDetailSet(self):
-        r"""网关流量监控明细。
+        r"""<p>网关流量监控明细。</p>
         :rtype: list of NatGatewayFlowMonitorDetail
         """
         return self._NatGatewayFlowMonitorDetailSet
@@ -60486,20 +60501,24 @@ class NatGatewayFlowMonitorDetail(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PrivateIpAddress: 来源`IP`。
+        :param _PrivateIpAddress: <p>来源<code>IP</code>。</p>
         :type PrivateIpAddress: str
-        :param _InPkg: 入包量。
+        :param _InPkg: <p>入包量。</p>
         :type InPkg: int
-        :param _OutPkg: 出包量。
+        :param _OutPkg: <p>出包量。</p>
         :type OutPkg: int
-        :param _InTraffic: 入流量，单位：`Byte`。
+        :param _InTraffic: <p>入流量，单位：<code>Byte</code>。</p>
         :type InTraffic: int
-        :param _OutTraffic: 出流量，单位：`Byte`。
+        :param _OutTraffic: <p>出流量，单位：<code>Byte</code>。</p>
         :type OutTraffic: int
-        :param _ConcurrentConnectionCount: 并发连接数。仅标准型nat支持此参数。
+        :param _ConcurrentConnectionCount: <p>并发连接数。仅标准型nat支持此参数。</p>
         :type ConcurrentConnectionCount: int
-        :param _NewConnectionRate: 新建连接速率。仅标准型nat支持此参数。
+        :param _NewConnectionRate: <p>新建连接速率。仅标准型nat支持此参数。</p>
         :type NewConnectionRate: int
+        :param _InBandwidthLimit: <p>入方向带宽限速值。当值为 -1 时，表示未限速；当值大于等于 0 时，表示入方向带宽限速上限。</p><p>单位：Mbps</p><p>默认值：-1</p>
+        :type InBandwidthLimit: float
+        :param _OutBandwidthLimit: <p>出方向带宽限速值。当值为 -1 时，表示未限速；当值大于等于 0 时，表示出方向带宽限速上限。</p><p>单位：Mbps</p><p>默认值：-1</p>
+        :type OutBandwidthLimit: float
         """
         self._PrivateIpAddress = None
         self._InPkg = None
@@ -60508,10 +60527,12 @@ class NatGatewayFlowMonitorDetail(AbstractModel):
         self._OutTraffic = None
         self._ConcurrentConnectionCount = None
         self._NewConnectionRate = None
+        self._InBandwidthLimit = None
+        self._OutBandwidthLimit = None
 
     @property
     def PrivateIpAddress(self):
-        r"""来源`IP`。
+        r"""<p>来源<code>IP</code>。</p>
         :rtype: str
         """
         return self._PrivateIpAddress
@@ -60522,7 +60543,7 @@ class NatGatewayFlowMonitorDetail(AbstractModel):
 
     @property
     def InPkg(self):
-        r"""入包量。
+        r"""<p>入包量。</p>
         :rtype: int
         """
         return self._InPkg
@@ -60533,7 +60554,7 @@ class NatGatewayFlowMonitorDetail(AbstractModel):
 
     @property
     def OutPkg(self):
-        r"""出包量。
+        r"""<p>出包量。</p>
         :rtype: int
         """
         return self._OutPkg
@@ -60544,7 +60565,7 @@ class NatGatewayFlowMonitorDetail(AbstractModel):
 
     @property
     def InTraffic(self):
-        r"""入流量，单位：`Byte`。
+        r"""<p>入流量，单位：<code>Byte</code>。</p>
         :rtype: int
         """
         return self._InTraffic
@@ -60555,7 +60576,7 @@ class NatGatewayFlowMonitorDetail(AbstractModel):
 
     @property
     def OutTraffic(self):
-        r"""出流量，单位：`Byte`。
+        r"""<p>出流量，单位：<code>Byte</code>。</p>
         :rtype: int
         """
         return self._OutTraffic
@@ -60566,7 +60587,7 @@ class NatGatewayFlowMonitorDetail(AbstractModel):
 
     @property
     def ConcurrentConnectionCount(self):
-        r"""并发连接数。仅标准型nat支持此参数。
+        r"""<p>并发连接数。仅标准型nat支持此参数。</p>
         :rtype: int
         """
         return self._ConcurrentConnectionCount
@@ -60577,7 +60598,7 @@ class NatGatewayFlowMonitorDetail(AbstractModel):
 
     @property
     def NewConnectionRate(self):
-        r"""新建连接速率。仅标准型nat支持此参数。
+        r"""<p>新建连接速率。仅标准型nat支持此参数。</p>
         :rtype: int
         """
         return self._NewConnectionRate
@@ -60585,6 +60606,28 @@ class NatGatewayFlowMonitorDetail(AbstractModel):
     @NewConnectionRate.setter
     def NewConnectionRate(self, NewConnectionRate):
         self._NewConnectionRate = NewConnectionRate
+
+    @property
+    def InBandwidthLimit(self):
+        r"""<p>入方向带宽限速值。当值为 -1 时，表示未限速；当值大于等于 0 时，表示入方向带宽限速上限。</p><p>单位：Mbps</p><p>默认值：-1</p>
+        :rtype: float
+        """
+        return self._InBandwidthLimit
+
+    @InBandwidthLimit.setter
+    def InBandwidthLimit(self, InBandwidthLimit):
+        self._InBandwidthLimit = InBandwidthLimit
+
+    @property
+    def OutBandwidthLimit(self):
+        r"""<p>出方向带宽限速值。当值为 -1 时，表示未限速；当值大于等于 0 时，表示出方向带宽限速上限。</p><p>单位：Mbps</p><p>默认值：-1</p>
+        :rtype: float
+        """
+        return self._OutBandwidthLimit
+
+    @OutBandwidthLimit.setter
+    def OutBandwidthLimit(self, OutBandwidthLimit):
+        self._OutBandwidthLimit = OutBandwidthLimit
 
 
     def _deserialize(self, params):
@@ -60595,6 +60638,8 @@ class NatGatewayFlowMonitorDetail(AbstractModel):
         self._OutTraffic = params.get("OutTraffic")
         self._ConcurrentConnectionCount = params.get("ConcurrentConnectionCount")
         self._NewConnectionRate = params.get("NewConnectionRate")
+        self._InBandwidthLimit = params.get("InBandwidthLimit")
+        self._OutBandwidthLimit = params.get("OutBandwidthLimit")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

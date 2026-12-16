@@ -15419,6 +15419,915 @@ class DescribeNoPrimaryKeyTablesResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeProcessListMongodbParams(AbstractModel):
+    r"""MongoDB 产品会话查询特有参数。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>线程的ID，用于筛选线程列表。</p>
+        :type Id: int
+        :param _Host: <p>线程的操作主机地址，用于筛选线程列表。</p>
+        :type Host: str
+        :param _Db: <p>线程的操作数据库，用于筛选线程列表，如果是多个使用 &#39;,&#39; 分割。</p>
+        :type Db: str
+        :param _Command: <p>命令过滤条件（本地扩展参数，非 v1 官方入参）。</p>
+        :type Command: str
+        :param _Time: <p>线程的操作时长最小值，单位秒，用于筛选操作时长大于该值的线程列表。</p>
+        :type Time: int
+        :param _Type: <p>命令类型，如果是多个使用 &#39;,&#39; 分割。</p>
+        :type Type: str
+        """
+        self._Id = None
+        self._Host = None
+        self._Db = None
+        self._Command = None
+        self._Time = None
+        self._Type = None
+
+    @property
+    def Id(self):
+        r"""<p>线程的ID，用于筛选线程列表。</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Host(self):
+        r"""<p>线程的操作主机地址，用于筛选线程列表。</p>
+        :rtype: str
+        """
+        return self._Host
+
+    @Host.setter
+    def Host(self, Host):
+        self._Host = Host
+
+    @property
+    def Db(self):
+        r"""<p>线程的操作数据库，用于筛选线程列表，如果是多个使用 &#39;,&#39; 分割。</p>
+        :rtype: str
+        """
+        return self._Db
+
+    @Db.setter
+    def Db(self, Db):
+        self._Db = Db
+
+    @property
+    def Command(self):
+        r"""<p>命令过滤条件（本地扩展参数，非 v1 官方入参）。</p>
+        :rtype: str
+        """
+        return self._Command
+
+    @Command.setter
+    def Command(self, Command):
+        self._Command = Command
+
+    @property
+    def Time(self):
+        r"""<p>线程的操作时长最小值，单位秒，用于筛选操作时长大于该值的线程列表。</p>
+        :rtype: int
+        """
+        return self._Time
+
+    @Time.setter
+    def Time(self, Time):
+        self._Time = Time
+
+    @property
+    def Type(self):
+        r"""<p>命令类型，如果是多个使用 &#39;,&#39; 分割。</p>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._Host = params.get("Host")
+        self._Db = params.get("Db")
+        self._Command = params.get("Command")
+        self._Time = params.get("Time")
+        self._Type = params.get("Type")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeProcessListMysqlParams(AbstractModel):
+    r"""MySQL 系列产品（mysql/cynosdb/tdstore/dcdb/mariadb）会话查询特有参数。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _User: <p>用户名过滤条件。</p>
+        :type User: str
+        :param _Host: <p>主机地址过滤条件。</p>
+        :type Host: str
+        :param _Db: <p>数据库名过滤条件。</p>
+        :type Db: str
+        :param _Command: <p>命令过滤条件，支持 &quot;Not Sleep&quot; 表示非睡眠连接。</p>
+        :type Command: str
+        :param _Time: <p>执行时间阈值（秒）过滤条件。</p>
+        :type Time: int
+        :param _Id: <p>会话ID过滤条件。</p>
+        :type Id: int
+        :param _State: <p>会话状态过滤条件。</p>
+        :type State: str
+        :param _Info: <p>SQL信息过滤条件。</p>
+        :type Info: str
+        :param _StatDimensions: <p>会话统计维度，目前仅支持 SqlTag。示例：[{&quot;Dimension&quot;:&quot;SqlTag&quot;,&quot;Data&quot;:[&quot;p=position&quot;,&quot;c=idCard&quot;]}]。</p>
+        :type StatDimensions: list of StatDimension
+        """
+        self._User = None
+        self._Host = None
+        self._Db = None
+        self._Command = None
+        self._Time = None
+        self._Id = None
+        self._State = None
+        self._Info = None
+        self._StatDimensions = None
+
+    @property
+    def User(self):
+        r"""<p>用户名过滤条件。</p>
+        :rtype: str
+        """
+        return self._User
+
+    @User.setter
+    def User(self, User):
+        self._User = User
+
+    @property
+    def Host(self):
+        r"""<p>主机地址过滤条件。</p>
+        :rtype: str
+        """
+        return self._Host
+
+    @Host.setter
+    def Host(self, Host):
+        self._Host = Host
+
+    @property
+    def Db(self):
+        r"""<p>数据库名过滤条件。</p>
+        :rtype: str
+        """
+        return self._Db
+
+    @Db.setter
+    def Db(self, Db):
+        self._Db = Db
+
+    @property
+    def Command(self):
+        r"""<p>命令过滤条件，支持 &quot;Not Sleep&quot; 表示非睡眠连接。</p>
+        :rtype: str
+        """
+        return self._Command
+
+    @Command.setter
+    def Command(self, Command):
+        self._Command = Command
+
+    @property
+    def Time(self):
+        r"""<p>执行时间阈值（秒）过滤条件。</p>
+        :rtype: int
+        """
+        return self._Time
+
+    @Time.setter
+    def Time(self, Time):
+        self._Time = Time
+
+    @property
+    def Id(self):
+        r"""<p>会话ID过滤条件。</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def State(self):
+        r"""<p>会话状态过滤条件。</p>
+        :rtype: str
+        """
+        return self._State
+
+    @State.setter
+    def State(self, State):
+        self._State = State
+
+    @property
+    def Info(self):
+        r"""<p>SQL信息过滤条件。</p>
+        :rtype: str
+        """
+        return self._Info
+
+    @Info.setter
+    def Info(self, Info):
+        self._Info = Info
+
+    @property
+    def StatDimensions(self):
+        r"""<p>会话统计维度，目前仅支持 SqlTag。示例：[{&quot;Dimension&quot;:&quot;SqlTag&quot;,&quot;Data&quot;:[&quot;p=position&quot;,&quot;c=idCard&quot;]}]。</p>
+        :rtype: list of StatDimension
+        """
+        return self._StatDimensions
+
+    @StatDimensions.setter
+    def StatDimensions(self, StatDimensions):
+        self._StatDimensions = StatDimensions
+
+
+    def _deserialize(self, params):
+        self._User = params.get("User")
+        self._Host = params.get("Host")
+        self._Db = params.get("Db")
+        self._Command = params.get("Command")
+        self._Time = params.get("Time")
+        self._Id = params.get("Id")
+        self._State = params.get("State")
+        self._Info = params.get("Info")
+        if params.get("StatDimensions") is not None:
+            self._StatDimensions = []
+            for item in params.get("StatDimensions"):
+                obj = StatDimension()
+                obj._deserialize(item)
+                self._StatDimensions.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeProcessListPostgresParams(AbstractModel):
+    r"""PostgreSQL 产品会话查询特有参数。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _State: <p>会话状态过滤条件。</p>
+        :type State: str
+        :param _Pid: <p>进程ID过滤条件。</p>
+        :type Pid: int
+        :param _Host: <p>主机地址过滤条件。</p>
+        :type Host: str
+        :param _DbName: <p>数据库名过滤条件。</p>
+        :type DbName: str
+        :param _UserName: <p>用户名过滤条件。</p>
+        :type UserName: str
+        :param _Info: <p>SQL信息过滤条件。</p>
+        :type Info: str
+        :param _AppName: <p>应用名过滤条件。</p>
+        :type AppName: str
+        :param _StatementStart: <p>语句开始时间过滤条件。</p>
+        :type StatementStart: str
+        """
+        self._State = None
+        self._Pid = None
+        self._Host = None
+        self._DbName = None
+        self._UserName = None
+        self._Info = None
+        self._AppName = None
+        self._StatementStart = None
+
+    @property
+    def State(self):
+        r"""<p>会话状态过滤条件。</p>
+        :rtype: str
+        """
+        return self._State
+
+    @State.setter
+    def State(self, State):
+        self._State = State
+
+    @property
+    def Pid(self):
+        r"""<p>进程ID过滤条件。</p>
+        :rtype: int
+        """
+        return self._Pid
+
+    @Pid.setter
+    def Pid(self, Pid):
+        self._Pid = Pid
+
+    @property
+    def Host(self):
+        r"""<p>主机地址过滤条件。</p>
+        :rtype: str
+        """
+        return self._Host
+
+    @Host.setter
+    def Host(self, Host):
+        self._Host = Host
+
+    @property
+    def DbName(self):
+        r"""<p>数据库名过滤条件。</p>
+        :rtype: str
+        """
+        return self._DbName
+
+    @DbName.setter
+    def DbName(self, DbName):
+        self._DbName = DbName
+
+    @property
+    def UserName(self):
+        r"""<p>用户名过滤条件。</p>
+        :rtype: str
+        """
+        return self._UserName
+
+    @UserName.setter
+    def UserName(self, UserName):
+        self._UserName = UserName
+
+    @property
+    def Info(self):
+        r"""<p>SQL信息过滤条件。</p>
+        :rtype: str
+        """
+        return self._Info
+
+    @Info.setter
+    def Info(self, Info):
+        self._Info = Info
+
+    @property
+    def AppName(self):
+        r"""<p>应用名过滤条件。</p>
+        :rtype: str
+        """
+        return self._AppName
+
+    @AppName.setter
+    def AppName(self, AppName):
+        self._AppName = AppName
+
+    @property
+    def StatementStart(self):
+        r"""<p>语句开始时间过滤条件。</p>
+        :rtype: str
+        """
+        return self._StatementStart
+
+    @StatementStart.setter
+    def StatementStart(self, StatementStart):
+        self._StatementStart = StatementStart
+
+
+    def _deserialize(self, params):
+        self._State = params.get("State")
+        self._Pid = params.get("Pid")
+        self._Host = params.get("Host")
+        self._DbName = params.get("DbName")
+        self._UserName = params.get("UserName")
+        self._Info = params.get("Info")
+        self._AppName = params.get("AppName")
+        self._StatementStart = params.get("StatementStart")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeProcessListRedisParams(AbstractModel):
+    r"""Redis 产品会话查询特有参数。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Offset: <p>偏移量，默认为0。</p>
+        :type Offset: int
+        """
+        self._Offset = None
+
+    @property
+    def Offset(self):
+        r"""<p>偏移量，默认为0。</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+
+    def _deserialize(self, params):
+        self._Offset = params.get("Offset")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeProcessListSqlServerParams(AbstractModel):
+    r"""SQL Server 产品会话查询特有参数。列名与 PAAS ExecuteDBBrainQuery SqlNo=2 模板 Filter 白名单对齐（id/user/host/db/command/state/time/info）。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SessionId: <p>会话ID过滤条件。</p>
+        :type SessionId: int
+        :param _HostName: <p>主机名过滤条件，模糊匹配。</p>
+        :type HostName: str
+        :param _LoginName: <p>登录名过滤条件。</p>
+        :type LoginName: str
+        :param _DbName: <p>数据库名过滤条件。</p>
+        :type DbName: str
+        :param _Status: <p>会话状态过滤条件，如 running / sleeping / suspended。</p>
+        :type Status: str
+        :param _Command: <p>命令类型过滤条件，支持 &quot;Not Sleep&quot; 表示非睡眠连接。</p>
+        :type Command: str
+        :param _SqlText: <p>SQL 文本模糊过滤条件。</p>
+        :type SqlText: str
+        :param _Time: <p>执行时长阈值（秒）过滤条件，仅返回执行时长不小于该值的会话。</p>
+        :type Time: int
+        """
+        self._SessionId = None
+        self._HostName = None
+        self._LoginName = None
+        self._DbName = None
+        self._Status = None
+        self._Command = None
+        self._SqlText = None
+        self._Time = None
+
+    @property
+    def SessionId(self):
+        r"""<p>会话ID过滤条件。</p>
+        :rtype: int
+        """
+        return self._SessionId
+
+    @SessionId.setter
+    def SessionId(self, SessionId):
+        self._SessionId = SessionId
+
+    @property
+    def HostName(self):
+        r"""<p>主机名过滤条件，模糊匹配。</p>
+        :rtype: str
+        """
+        return self._HostName
+
+    @HostName.setter
+    def HostName(self, HostName):
+        self._HostName = HostName
+
+    @property
+    def LoginName(self):
+        r"""<p>登录名过滤条件。</p>
+        :rtype: str
+        """
+        return self._LoginName
+
+    @LoginName.setter
+    def LoginName(self, LoginName):
+        self._LoginName = LoginName
+
+    @property
+    def DbName(self):
+        r"""<p>数据库名过滤条件。</p>
+        :rtype: str
+        """
+        return self._DbName
+
+    @DbName.setter
+    def DbName(self, DbName):
+        self._DbName = DbName
+
+    @property
+    def Status(self):
+        r"""<p>会话状态过滤条件，如 running / sleeping / suspended。</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Command(self):
+        r"""<p>命令类型过滤条件，支持 &quot;Not Sleep&quot; 表示非睡眠连接。</p>
+        :rtype: str
+        """
+        return self._Command
+
+    @Command.setter
+    def Command(self, Command):
+        self._Command = Command
+
+    @property
+    def SqlText(self):
+        r"""<p>SQL 文本模糊过滤条件。</p>
+        :rtype: str
+        """
+        return self._SqlText
+
+    @SqlText.setter
+    def SqlText(self, SqlText):
+        self._SqlText = SqlText
+
+    @property
+    def Time(self):
+        r"""<p>执行时长阈值（秒）过滤条件，仅返回执行时长不小于该值的会话。</p>
+        :rtype: int
+        """
+        return self._Time
+
+    @Time.setter
+    def Time(self, Time):
+        self._Time = Time
+
+
+    def _deserialize(self, params):
+        self._SessionId = params.get("SessionId")
+        self._HostName = params.get("HostName")
+        self._LoginName = params.get("LoginName")
+        self._DbName = params.get("DbName")
+        self._Status = params.get("Status")
+        self._Command = params.get("Command")
+        self._SqlText = params.get("SqlText")
+        self._Time = params.get("Time")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeProcessListV2Request(AbstractModel):
+    r"""DescribeProcessListV2请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Product: <p>服务产品类型，支持值包括：mysql（云数据库 MySQL）、cynosdb（云原生数据库 CynosDB）、tdstore（TDSQL TDStore）、postgres（云数据库 PostgreSQL）、mongodb（云数据库 MongoDB）、redis（云数据库 Redis）。</p>
+        :type Product: str
+        :param _InstanceId: <p>实例ID。</p>
+        :type InstanceId: str
+        :param _InstanceNodeId: <p>实例节点ID。</p>
+        :type InstanceNodeId: str
+        :param _NodeIds: <p>节点ID列表。</p>
+        :type NodeIds: list of str
+        :param _Limit: <p>查询数目，默认为20。</p>
+        :type Limit: int
+        :param _Statistics: <p>是否返回统计信息。</p>
+        :type Statistics: bool
+        :param _Mysql: <p>MySQL系列产品(mysql, cynosdb, dcdb, mariadb, tdstore, dbbrain-mysql)特有参数。</p>
+        :type Mysql: :class:`tencentcloud.dbbrain.v20210527.models.DescribeProcessListMysqlParams`
+        :param _Mongodb: <p>MongoDB特有参数。</p>
+        :type Mongodb: :class:`tencentcloud.dbbrain.v20210527.models.DescribeProcessListMongodbParams`
+        :param _Postgres: <p>PostgreSQL特有参数。</p>
+        :type Postgres: :class:`tencentcloud.dbbrain.v20210527.models.DescribeProcessListPostgresParams`
+        :param _Redis: <p>Redis特有参数。</p>
+        :type Redis: :class:`tencentcloud.dbbrain.v20210527.models.DescribeProcessListRedisParams`
+        :param _Sqlserver: <p>SQL Server特有参数。</p>
+        :type Sqlserver: :class:`tencentcloud.dbbrain.v20210527.models.DescribeProcessListSqlServerParams`
+        """
+        self._Product = None
+        self._InstanceId = None
+        self._InstanceNodeId = None
+        self._NodeIds = None
+        self._Limit = None
+        self._Statistics = None
+        self._Mysql = None
+        self._Mongodb = None
+        self._Postgres = None
+        self._Redis = None
+        self._Sqlserver = None
+
+    @property
+    def Product(self):
+        r"""<p>服务产品类型，支持值包括：mysql（云数据库 MySQL）、cynosdb（云原生数据库 CynosDB）、tdstore（TDSQL TDStore）、postgres（云数据库 PostgreSQL）、mongodb（云数据库 MongoDB）、redis（云数据库 Redis）。</p>
+        :rtype: str
+        """
+        return self._Product
+
+    @Product.setter
+    def Product(self, Product):
+        self._Product = Product
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例ID。</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def InstanceNodeId(self):
+        r"""<p>实例节点ID。</p>
+        :rtype: str
+        """
+        return self._InstanceNodeId
+
+    @InstanceNodeId.setter
+    def InstanceNodeId(self, InstanceNodeId):
+        self._InstanceNodeId = InstanceNodeId
+
+    @property
+    def NodeIds(self):
+        r"""<p>节点ID列表。</p>
+        :rtype: list of str
+        """
+        return self._NodeIds
+
+    @NodeIds.setter
+    def NodeIds(self, NodeIds):
+        self._NodeIds = NodeIds
+
+    @property
+    def Limit(self):
+        r"""<p>查询数目，默认为20。</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def Statistics(self):
+        r"""<p>是否返回统计信息。</p>
+        :rtype: bool
+        """
+        return self._Statistics
+
+    @Statistics.setter
+    def Statistics(self, Statistics):
+        self._Statistics = Statistics
+
+    @property
+    def Mysql(self):
+        r"""<p>MySQL系列产品(mysql, cynosdb, dcdb, mariadb, tdstore, dbbrain-mysql)特有参数。</p>
+        :rtype: :class:`tencentcloud.dbbrain.v20210527.models.DescribeProcessListMysqlParams`
+        """
+        return self._Mysql
+
+    @Mysql.setter
+    def Mysql(self, Mysql):
+        self._Mysql = Mysql
+
+    @property
+    def Mongodb(self):
+        r"""<p>MongoDB特有参数。</p>
+        :rtype: :class:`tencentcloud.dbbrain.v20210527.models.DescribeProcessListMongodbParams`
+        """
+        return self._Mongodb
+
+    @Mongodb.setter
+    def Mongodb(self, Mongodb):
+        self._Mongodb = Mongodb
+
+    @property
+    def Postgres(self):
+        r"""<p>PostgreSQL特有参数。</p>
+        :rtype: :class:`tencentcloud.dbbrain.v20210527.models.DescribeProcessListPostgresParams`
+        """
+        return self._Postgres
+
+    @Postgres.setter
+    def Postgres(self, Postgres):
+        self._Postgres = Postgres
+
+    @property
+    def Redis(self):
+        r"""<p>Redis特有参数。</p>
+        :rtype: :class:`tencentcloud.dbbrain.v20210527.models.DescribeProcessListRedisParams`
+        """
+        return self._Redis
+
+    @Redis.setter
+    def Redis(self, Redis):
+        self._Redis = Redis
+
+    @property
+    def Sqlserver(self):
+        r"""<p>SQL Server特有参数。</p>
+        :rtype: :class:`tencentcloud.dbbrain.v20210527.models.DescribeProcessListSqlServerParams`
+        """
+        return self._Sqlserver
+
+    @Sqlserver.setter
+    def Sqlserver(self, Sqlserver):
+        self._Sqlserver = Sqlserver
+
+
+    def _deserialize(self, params):
+        self._Product = params.get("Product")
+        self._InstanceId = params.get("InstanceId")
+        self._InstanceNodeId = params.get("InstanceNodeId")
+        self._NodeIds = params.get("NodeIds")
+        self._Limit = params.get("Limit")
+        self._Statistics = params.get("Statistics")
+        if params.get("Mysql") is not None:
+            self._Mysql = DescribeProcessListMysqlParams()
+            self._Mysql._deserialize(params.get("Mysql"))
+        if params.get("Mongodb") is not None:
+            self._Mongodb = DescribeProcessListMongodbParams()
+            self._Mongodb._deserialize(params.get("Mongodb"))
+        if params.get("Postgres") is not None:
+            self._Postgres = DescribeProcessListPostgresParams()
+            self._Postgres._deserialize(params.get("Postgres"))
+        if params.get("Redis") is not None:
+            self._Redis = DescribeProcessListRedisParams()
+            self._Redis._deserialize(params.get("Redis"))
+        if params.get("Sqlserver") is not None:
+            self._Sqlserver = DescribeProcessListSqlServerParams()
+            self._Sqlserver._deserialize(params.get("Sqlserver"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeProcessListV2Response(AbstractModel):
+    r"""DescribeProcessListV2返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MysqlResult: <p>MySQL系列产品（mysql/cynosdb/tdstore/dcdb/mariadb）的会话列表结果。当产品为 mysql/cynosdb/tdstore/dcdb/mariadb 时返回。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MysqlResult: :class:`tencentcloud.dbbrain.v20210527.models.MysqlProcessResult`
+        :param _MongodbResult: <p>MongoDB产品的会话列表结果。当产品为 mongodb 时返回。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MongodbResult: :class:`tencentcloud.dbbrain.v20210527.models.MongodbProcessResult`
+        :param _PostgresResult: <p>PostgreSQL产品的会话列表结果。当产品为 postgres 时返回。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PostgresResult: :class:`tencentcloud.dbbrain.v20210527.models.PostgresProcessResult`
+        :param _RedisResult: <p>Redis产品的会话列表结果。当产品为 redis 时返回。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type RedisResult: :class:`tencentcloud.dbbrain.v20210527.models.RedisProcessResult`
+        :param _SqlserverResult: <p>SQL Server产品的会话列表结果。当产品为 sqlserver 时返回。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SqlserverResult: :class:`tencentcloud.dbbrain.v20210527.models.SqlServerProcessResult`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._MysqlResult = None
+        self._MongodbResult = None
+        self._PostgresResult = None
+        self._RedisResult = None
+        self._SqlserverResult = None
+        self._RequestId = None
+
+    @property
+    def MysqlResult(self):
+        r"""<p>MySQL系列产品（mysql/cynosdb/tdstore/dcdb/mariadb）的会话列表结果。当产品为 mysql/cynosdb/tdstore/dcdb/mariadb 时返回。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.dbbrain.v20210527.models.MysqlProcessResult`
+        """
+        return self._MysqlResult
+
+    @MysqlResult.setter
+    def MysqlResult(self, MysqlResult):
+        self._MysqlResult = MysqlResult
+
+    @property
+    def MongodbResult(self):
+        r"""<p>MongoDB产品的会话列表结果。当产品为 mongodb 时返回。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.dbbrain.v20210527.models.MongodbProcessResult`
+        """
+        return self._MongodbResult
+
+    @MongodbResult.setter
+    def MongodbResult(self, MongodbResult):
+        self._MongodbResult = MongodbResult
+
+    @property
+    def PostgresResult(self):
+        r"""<p>PostgreSQL产品的会话列表结果。当产品为 postgres 时返回。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.dbbrain.v20210527.models.PostgresProcessResult`
+        """
+        return self._PostgresResult
+
+    @PostgresResult.setter
+    def PostgresResult(self, PostgresResult):
+        self._PostgresResult = PostgresResult
+
+    @property
+    def RedisResult(self):
+        r"""<p>Redis产品的会话列表结果。当产品为 redis 时返回。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.dbbrain.v20210527.models.RedisProcessResult`
+        """
+        return self._RedisResult
+
+    @RedisResult.setter
+    def RedisResult(self, RedisResult):
+        self._RedisResult = RedisResult
+
+    @property
+    def SqlserverResult(self):
+        r"""<p>SQL Server产品的会话列表结果。当产品为 sqlserver 时返回。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.dbbrain.v20210527.models.SqlServerProcessResult`
+        """
+        return self._SqlserverResult
+
+    @SqlserverResult.setter
+    def SqlserverResult(self, SqlserverResult):
+        self._SqlserverResult = SqlserverResult
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("MysqlResult") is not None:
+            self._MysqlResult = MysqlProcessResult()
+            self._MysqlResult._deserialize(params.get("MysqlResult"))
+        if params.get("MongodbResult") is not None:
+            self._MongodbResult = MongodbProcessResult()
+            self._MongodbResult._deserialize(params.get("MongodbResult"))
+        if params.get("PostgresResult") is not None:
+            self._PostgresResult = PostgresProcessResult()
+            self._PostgresResult._deserialize(params.get("PostgresResult"))
+        if params.get("RedisResult") is not None:
+            self._RedisResult = RedisProcessResult()
+            self._RedisResult._deserialize(params.get("RedisResult"))
+        if params.get("SqlserverResult") is not None:
+            self._SqlserverResult = SqlServerProcessResult()
+            self._SqlserverResult._deserialize(params.get("SqlserverResult"))
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeProxyProcessStatisticsRequest(AbstractModel):
     r"""DescribeProxyProcessStatistics请求参数结构体
 
@@ -20461,6 +21370,9 @@ class DescribeTopSpaceSchemasV2Response(AbstractModel):
         :param _MongodbObjects: <p>MongoDB 产品库级空间对象列表。当产品为 mongodb 时返回。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type MongodbObjects: list of MongoDBSchemaSpaceItem
+        :param _SqlServerObjects: <p>SQL Server 产品库级空间对象列表。当产品为 sqlserver 时返回。字段结构与 MysqlSpaceObjectItem 同构，库级查询额外返回 LogLength（日志空间，MB）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SqlServerObjects: list of SqlServerSpaceObjectItem
         :param _Timestamp: <p>数据采集时间戳（秒）。</p>
         :type Timestamp: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -20469,6 +21381,7 @@ class DescribeTopSpaceSchemasV2Response(AbstractModel):
         self._MysqlObjects = None
         self._PostgresObjects = None
         self._MongodbObjects = None
+        self._SqlServerObjects = None
         self._Timestamp = None
         self._RequestId = None
 
@@ -20507,6 +21420,18 @@ class DescribeTopSpaceSchemasV2Response(AbstractModel):
     @MongodbObjects.setter
     def MongodbObjects(self, MongodbObjects):
         self._MongodbObjects = MongodbObjects
+
+    @property
+    def SqlServerObjects(self):
+        r"""<p>SQL Server 产品库级空间对象列表。当产品为 sqlserver 时返回。字段结构与 MysqlSpaceObjectItem 同构，库级查询额外返回 LogLength（日志空间，MB）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of SqlServerSpaceObjectItem
+        """
+        return self._SqlServerObjects
+
+    @SqlServerObjects.setter
+    def SqlServerObjects(self, SqlServerObjects):
+        self._SqlServerObjects = SqlServerObjects
 
     @property
     def Timestamp(self):
@@ -20550,6 +21475,12 @@ class DescribeTopSpaceSchemasV2Response(AbstractModel):
                 obj = MongoDBSchemaSpaceItem()
                 obj._deserialize(item)
                 self._MongodbObjects.append(obj)
+        if params.get("SqlServerObjects") is not None:
+            self._SqlServerObjects = []
+            for item in params.get("SqlServerObjects"):
+                obj = SqlServerSpaceObjectItem()
+                obj._deserialize(item)
+                self._SqlServerObjects.append(obj)
         self._Timestamp = params.get("Timestamp")
         self._RequestId = params.get("RequestId")
 
@@ -20985,6 +21916,9 @@ class DescribeTopSpaceTablesV2Response(AbstractModel):
         :param _MongodbObjects: <p>MongoDB 产品表级（集合级）空间对象列表。当产品为 mongodb 时返回。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type MongodbObjects: list of MongoDBTableSpaceItem
+        :param _SqlServerObjects: <p>SQL Server 产品表级空间对象列表。当产品为 sqlserver 时返回。字段结构与 MysqlSpaceObjectItem 同构（TableName 为库内限定名 schema.table）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SqlServerObjects: list of SqlServerSpaceObjectItem
         :param _Timestamp: <p>数据采集时间戳（秒）。</p>
         :type Timestamp: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -20993,6 +21927,7 @@ class DescribeTopSpaceTablesV2Response(AbstractModel):
         self._MysqlObjects = None
         self._PostgresObjects = None
         self._MongodbObjects = None
+        self._SqlServerObjects = None
         self._Timestamp = None
         self._RequestId = None
 
@@ -21031,6 +21966,18 @@ class DescribeTopSpaceTablesV2Response(AbstractModel):
     @MongodbObjects.setter
     def MongodbObjects(self, MongodbObjects):
         self._MongodbObjects = MongodbObjects
+
+    @property
+    def SqlServerObjects(self):
+        r"""<p>SQL Server 产品表级空间对象列表。当产品为 sqlserver 时返回。字段结构与 MysqlSpaceObjectItem 同构（TableName 为库内限定名 schema.table）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of SqlServerSpaceObjectItem
+        """
+        return self._SqlServerObjects
+
+    @SqlServerObjects.setter
+    def SqlServerObjects(self, SqlServerObjects):
+        self._SqlServerObjects = SqlServerObjects
 
     @property
     def Timestamp(self):
@@ -21074,6 +22021,12 @@ class DescribeTopSpaceTablesV2Response(AbstractModel):
                 obj = MongoDBTableSpaceItem()
                 obj._deserialize(item)
                 self._MongodbObjects.append(obj)
+        if params.get("SqlServerObjects") is not None:
+            self._SqlServerObjects = []
+            for item in params.get("SqlServerObjects"):
+                obj = SqlServerSpaceObjectItem()
+                obj._deserialize(item)
+                self._SqlServerObjects.append(obj)
         self._Timestamp = params.get("Timestamp")
         self._RequestId = params.get("RequestId")
 
@@ -25774,7 +26727,7 @@ class MongoDBSchemaSpaceItem(AbstractModel):
 
 
 class MongoDBTableSpaceItem(AbstractModel):
-    r"""MongoDB 产品集合级空间对象项，包含顶层标识字段与嵌套 Collection 明细。
+    r"""MongoDB 产品表级（集合级）空间对象项，描述单个集合的空间使用统计信息。
 
     """
 
@@ -25888,6 +26841,46 @@ class MongoDBTableSpaceItem(AbstractModel):
         if params.get("Collection") is not None:
             self._Collection = MongoCollectionDetail()
             self._Collection._deserialize(params.get("Collection"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MongodbProcessResult(AbstractModel):
+    r"""MongoDB 产品的会话列表结果。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ProcessList: <p>会话列表数据。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProcessList: :class:`tencentcloud.dbbrain.v20210527.models.MongoDBProcessList`
+        """
+        self._ProcessList = None
+
+    @property
+    def ProcessList(self):
+        r"""<p>会话列表数据。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.dbbrain.v20210527.models.MongoDBProcessList`
+        """
+        return self._ProcessList
+
+    @ProcessList.setter
+    def ProcessList(self, ProcessList):
+        self._ProcessList = ProcessList
+
+
+    def _deserialize(self, params):
+        if params.get("ProcessList") is not None:
+            self._ProcessList = MongoDBProcessList()
+            self._ProcessList._deserialize(params.get("ProcessList"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -26360,6 +27353,281 @@ class MySqlProcess(AbstractModel):
         
 
 
+class MySqlProcessItem(AbstractModel):
+    r"""MySQL 系列产品单个会话项。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ID: <p>线程ID。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ID: str
+        :param _User: <p>线程的操作账号名。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type User: str
+        :param _Host: <p>线程的操作主机地址。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Host: str
+        :param _DB: <p>线程的操作数据库。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DB: str
+        :param _State: <p>线程的操作状态。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type State: str
+        :param _Command: <p>线程的执行类型。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Command: str
+        :param _Time: <p>线程的操作时长，单位秒。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Time: str
+        :param _Info: <p>线程的操作语句。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Info: str
+        :param _SqlType: <p>SQL 类型。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SqlType: str
+        :param _NodeId: <p>节点ID（仅 TDStore 产品返回）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type NodeId: str
+        """
+        self._ID = None
+        self._User = None
+        self._Host = None
+        self._DB = None
+        self._State = None
+        self._Command = None
+        self._Time = None
+        self._Info = None
+        self._SqlType = None
+        self._NodeId = None
+
+    @property
+    def ID(self):
+        r"""<p>线程ID。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ID
+
+    @ID.setter
+    def ID(self, ID):
+        self._ID = ID
+
+    @property
+    def User(self):
+        r"""<p>线程的操作账号名。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._User
+
+    @User.setter
+    def User(self, User):
+        self._User = User
+
+    @property
+    def Host(self):
+        r"""<p>线程的操作主机地址。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Host
+
+    @Host.setter
+    def Host(self, Host):
+        self._Host = Host
+
+    @property
+    def DB(self):
+        r"""<p>线程的操作数据库。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DB
+
+    @DB.setter
+    def DB(self, DB):
+        self._DB = DB
+
+    @property
+    def State(self):
+        r"""<p>线程的操作状态。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._State
+
+    @State.setter
+    def State(self, State):
+        self._State = State
+
+    @property
+    def Command(self):
+        r"""<p>线程的执行类型。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Command
+
+    @Command.setter
+    def Command(self, Command):
+        self._Command = Command
+
+    @property
+    def Time(self):
+        r"""<p>线程的操作时长，单位秒。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Time
+
+    @Time.setter
+    def Time(self, Time):
+        self._Time = Time
+
+    @property
+    def Info(self):
+        r"""<p>线程的操作语句。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Info
+
+    @Info.setter
+    def Info(self, Info):
+        self._Info = Info
+
+    @property
+    def SqlType(self):
+        r"""<p>SQL 类型。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SqlType
+
+    @SqlType.setter
+    def SqlType(self, SqlType):
+        self._SqlType = SqlType
+
+    @property
+    def NodeId(self):
+        r"""<p>节点ID（仅 TDStore 产品返回）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._NodeId
+
+    @NodeId.setter
+    def NodeId(self, NodeId):
+        self._NodeId = NodeId
+
+
+    def _deserialize(self, params):
+        self._ID = params.get("ID")
+        self._User = params.get("User")
+        self._Host = params.get("Host")
+        self._DB = params.get("DB")
+        self._State = params.get("State")
+        self._Command = params.get("Command")
+        self._Time = params.get("Time")
+        self._Info = params.get("Info")
+        self._SqlType = params.get("SqlType")
+        self._NodeId = params.get("NodeId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MysqlProcessResult(AbstractModel):
+    r"""MySQL 系列产品（mysql/cynosdb/tdstore/dcdb/mariadb）的会话列表结果。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ProcessList: <p>实时线程列表。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProcessList: list of MySqlProcessItem
+        :param _Statistics: <p>SQL 会话统计信息。仅当请求参数中包含 StatDimensions 时可能返回。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Statistics: list of ProcessStatisticInfo
+        :param _ProcessStatistics: <p>会话统计信息（仅在请求中 Statistics=true 时返回）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProcessStatistics: :class:`tencentcloud.dbbrain.v20210527.models.ProcessStatistics`
+        """
+        self._ProcessList = None
+        self._Statistics = None
+        self._ProcessStatistics = None
+
+    @property
+    def ProcessList(self):
+        r"""<p>实时线程列表。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of MySqlProcessItem
+        """
+        return self._ProcessList
+
+    @ProcessList.setter
+    def ProcessList(self, ProcessList):
+        self._ProcessList = ProcessList
+
+    @property
+    def Statistics(self):
+        r"""<p>SQL 会话统计信息。仅当请求参数中包含 StatDimensions 时可能返回。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ProcessStatisticInfo
+        """
+        return self._Statistics
+
+    @Statistics.setter
+    def Statistics(self, Statistics):
+        self._Statistics = Statistics
+
+    @property
+    def ProcessStatistics(self):
+        r"""<p>会话统计信息（仅在请求中 Statistics=true 时返回）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.dbbrain.v20210527.models.ProcessStatistics`
+        """
+        return self._ProcessStatistics
+
+    @ProcessStatistics.setter
+    def ProcessStatistics(self, ProcessStatistics):
+        self._ProcessStatistics = ProcessStatistics
+
+
+    def _deserialize(self, params):
+        if params.get("ProcessList") is not None:
+            self._ProcessList = []
+            for item in params.get("ProcessList"):
+                obj = MySqlProcessItem()
+                obj._deserialize(item)
+                self._ProcessList.append(obj)
+        if params.get("Statistics") is not None:
+            self._Statistics = []
+            for item in params.get("Statistics"):
+                obj = ProcessStatisticInfo()
+                obj._deserialize(item)
+                self._Statistics.append(obj)
+        if params.get("ProcessStatistics") is not None:
+            self._ProcessStatistics = ProcessStatistics()
+            self._ProcessStatistics._deserialize(params.get("ProcessStatistics"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class MysqlSpaceObjectItem(AbstractModel):
     r"""MySQL 系列产品空间对象项（单表明细）。
 
@@ -26558,6 +27826,78 @@ class MysqlSpaceObjectItem(AbstractModel):
         self._DataFree = params.get("DataFree")
         self._FragRatio = params.get("FragRatio")
         self._PhysicalFileSize = params.get("PhysicalFileSize")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class NodeStatItem(AbstractModel):
+    r"""节点维度的会话统计项（仅 TDStore 产品返回）。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _NodeId: <p>节点ID。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type NodeId: str
+        :param _Count: <p>总数。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Count: int
+        :param _Running: <p>活跃数。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Running: int
+        """
+        self._NodeId = None
+        self._Count = None
+        self._Running = None
+
+    @property
+    def NodeId(self):
+        r"""<p>节点ID。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._NodeId
+
+    @NodeId.setter
+    def NodeId(self, NodeId):
+        self._NodeId = NodeId
+
+    @property
+    def Count(self):
+        r"""<p>总数。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Count
+
+    @Count.setter
+    def Count(self, Count):
+        self._Count = Count
+
+    @property
+    def Running(self):
+        r"""<p>活跃数。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Running
+
+    @Running.setter
+    def Running(self, Running):
+        self._Running = Running
+
+
+    def _deserialize(self, params):
+        self._NodeId = params.get("NodeId")
+        self._Count = params.get("Count")
+        self._Running = params.get("Running")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -26778,6 +28118,333 @@ class OwnerItem(AbstractModel):
         self._ExecutionContextId = params.get("ExecutionContextId")
         self._ProcessId = params.get("ProcessId")
         self._SessionId = params.get("SessionId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PostgresProcessItem(AbstractModel):
+    r"""PostgreSQL 单个会话详情，列名全大写（对齐 v1 handler upperNames）。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _PID: <p>进程ID（后端进程 pid）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PID: str
+        :param _Host: <p>客户端 IP。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Host: str
+        :param _ClientPort: <p>客户端端口。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ClientPort: str
+        :param _DB: <p>数据库名。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DB: str
+        :param _User: <p>用户名。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type User: str
+        :param _Info: <p>SQL 语句。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Info: str
+        :param _AppName: <p>应用名。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AppName: str
+        :param _StatementStart: <p>语句开始时间。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type StatementStart: str
+        :param _State: <p>会话状态。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type State: str
+        :param _SqlId: <p>SQL ID（模板 ID）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SqlId: str
+        :param _TimeSec: <p>运行时间，单位秒。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TimeSec: str
+        """
+        self._PID = None
+        self._Host = None
+        self._ClientPort = None
+        self._DB = None
+        self._User = None
+        self._Info = None
+        self._AppName = None
+        self._StatementStart = None
+        self._State = None
+        self._SqlId = None
+        self._TimeSec = None
+
+    @property
+    def PID(self):
+        r"""<p>进程ID（后端进程 pid）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._PID
+
+    @PID.setter
+    def PID(self, PID):
+        self._PID = PID
+
+    @property
+    def Host(self):
+        r"""<p>客户端 IP。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Host
+
+    @Host.setter
+    def Host(self, Host):
+        self._Host = Host
+
+    @property
+    def ClientPort(self):
+        r"""<p>客户端端口。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ClientPort
+
+    @ClientPort.setter
+    def ClientPort(self, ClientPort):
+        self._ClientPort = ClientPort
+
+    @property
+    def DB(self):
+        r"""<p>数据库名。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DB
+
+    @DB.setter
+    def DB(self, DB):
+        self._DB = DB
+
+    @property
+    def User(self):
+        r"""<p>用户名。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._User
+
+    @User.setter
+    def User(self, User):
+        self._User = User
+
+    @property
+    def Info(self):
+        r"""<p>SQL 语句。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Info
+
+    @Info.setter
+    def Info(self, Info):
+        self._Info = Info
+
+    @property
+    def AppName(self):
+        r"""<p>应用名。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._AppName
+
+    @AppName.setter
+    def AppName(self, AppName):
+        self._AppName = AppName
+
+    @property
+    def StatementStart(self):
+        r"""<p>语句开始时间。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._StatementStart
+
+    @StatementStart.setter
+    def StatementStart(self, StatementStart):
+        self._StatementStart = StatementStart
+
+    @property
+    def State(self):
+        r"""<p>会话状态。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._State
+
+    @State.setter
+    def State(self, State):
+        self._State = State
+
+    @property
+    def SqlId(self):
+        r"""<p>SQL ID（模板 ID）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SqlId
+
+    @SqlId.setter
+    def SqlId(self, SqlId):
+        self._SqlId = SqlId
+
+    @property
+    def TimeSec(self):
+        r"""<p>运行时间，单位秒。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TimeSec
+
+    @TimeSec.setter
+    def TimeSec(self, TimeSec):
+        self._TimeSec = TimeSec
+
+
+    def _deserialize(self, params):
+        self._PID = params.get("PID")
+        self._Host = params.get("Host")
+        self._ClientPort = params.get("ClientPort")
+        self._DB = params.get("DB")
+        self._User = params.get("User")
+        self._Info = params.get("Info")
+        self._AppName = params.get("AppName")
+        self._StatementStart = params.get("StatementStart")
+        self._State = params.get("State")
+        self._SqlId = params.get("SqlId")
+        self._TimeSec = params.get("TimeSec")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PostgresProcessList(AbstractModel):
+    r"""PostgreSQL 会话列表数据结构：{"Names":[...], "Data":[{...}, ...]}。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Names: <p>列名字段。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Names: list of str
+        :param _Data: <p>接口返回数据详情。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Data: list of PostgresProcessItem
+        """
+        self._Names = None
+        self._Data = None
+
+    @property
+    def Names(self):
+        r"""<p>列名字段。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._Names
+
+    @Names.setter
+    def Names(self, Names):
+        self._Names = Names
+
+    @property
+    def Data(self):
+        r"""<p>接口返回数据详情。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of PostgresProcessItem
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+
+    def _deserialize(self, params):
+        self._Names = params.get("Names")
+        if params.get("Data") is not None:
+            self._Data = []
+            for item in params.get("Data"):
+                obj = PostgresProcessItem()
+                obj._deserialize(item)
+                self._Data.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PostgresProcessResult(AbstractModel):
+    r"""PostgreSQL 产品的会话列表结果。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ProcessList: <p>会话列表数据。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProcessList: :class:`tencentcloud.dbbrain.v20210527.models.PostgresProcessList`
+        :param _ProcessStatistics: <p>会话统计信息（仅在请求中 Statistics=true 时返回）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProcessStatistics: :class:`tencentcloud.dbbrain.v20210527.models.ProcessStatistics`
+        """
+        self._ProcessList = None
+        self._ProcessStatistics = None
+
+    @property
+    def ProcessList(self):
+        r"""<p>会话列表数据。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.dbbrain.v20210527.models.PostgresProcessList`
+        """
+        return self._ProcessList
+
+    @ProcessList.setter
+    def ProcessList(self, ProcessList):
+        self._ProcessList = ProcessList
+
+    @property
+    def ProcessStatistics(self):
+        r"""<p>会话统计信息（仅在请求中 Statistics=true 时返回）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.dbbrain.v20210527.models.ProcessStatistics`
+        """
+        return self._ProcessStatistics
+
+    @ProcessStatistics.setter
+    def ProcessStatistics(self, ProcessStatistics):
+        self._ProcessStatistics = ProcessStatistics
+
+
+    def _deserialize(self, params):
+        if params.get("ProcessList") is not None:
+            self._ProcessList = PostgresProcessList()
+            self._ProcessList._deserialize(params.get("ProcessList"))
+        if params.get("ProcessStatistics") is not None:
+            self._ProcessStatistics = ProcessStatistics()
+            self._ProcessStatistics._deserialize(params.get("ProcessStatistics"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -27183,6 +28850,197 @@ class ProcessStatistic(AbstractModel):
                 self._Items.append(obj)
         self._AllConnSum = params.get("AllConnSum")
         self._ActiveConnSum = params.get("ActiveConnSum")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ProcessStatisticInfo(AbstractModel):
+    r"""会话统计信息（按指定维度聚合，维度值由 Dimension 字段标识，如 SqlTag）。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Dimension: <p>统计分析的维度，如 SqlTag。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Dimension: str
+        :param _Data: <p>统计分析的维度下的统计数据详情。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Data: list of StatisticDataInfo
+        """
+        self._Dimension = None
+        self._Data = None
+
+    @property
+    def Dimension(self):
+        r"""<p>统计分析的维度，如 SqlTag。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Dimension
+
+    @Dimension.setter
+    def Dimension(self, Dimension):
+        self._Dimension = Dimension
+
+    @property
+    def Data(self):
+        r"""<p>统计分析的维度下的统计数据详情。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of StatisticDataInfo
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+
+    def _deserialize(self, params):
+        self._Dimension = params.get("Dimension")
+        if params.get("Data") is not None:
+            self._Data = []
+            for item in params.get("Data"):
+                obj = StatisticDataInfo()
+                obj._deserialize(item)
+                self._Data.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ProcessStatistics(AbstractModel):
+    r"""会话统计信息（仅在请求 Statistics=true 时返回）。按 User/Host/DB/SqlTpl/Node 维度返回。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _UserStatistics: <p>按用户维度的统计列表。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type UserStatistics: list of StatItem
+        :param _HostStatistics: <p>按主机维度的统计列表。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type HostStatistics: list of StatItem
+        :param _DBStatistics: <p>按数据库维度的统计列表。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DBStatistics: list of StatItem
+        :param _SqlTplStatistics: <p>按SQL模板维度的统计列表。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SqlTplStatistics: list of SqlTplStatItem
+        :param _NodeStatistics: <p>按节点维度的统计列表（仅TDStore产品返回）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type NodeStatistics: list of NodeStatItem
+        """
+        self._UserStatistics = None
+        self._HostStatistics = None
+        self._DBStatistics = None
+        self._SqlTplStatistics = None
+        self._NodeStatistics = None
+
+    @property
+    def UserStatistics(self):
+        r"""<p>按用户维度的统计列表。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of StatItem
+        """
+        return self._UserStatistics
+
+    @UserStatistics.setter
+    def UserStatistics(self, UserStatistics):
+        self._UserStatistics = UserStatistics
+
+    @property
+    def HostStatistics(self):
+        r"""<p>按主机维度的统计列表。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of StatItem
+        """
+        return self._HostStatistics
+
+    @HostStatistics.setter
+    def HostStatistics(self, HostStatistics):
+        self._HostStatistics = HostStatistics
+
+    @property
+    def DBStatistics(self):
+        r"""<p>按数据库维度的统计列表。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of StatItem
+        """
+        return self._DBStatistics
+
+    @DBStatistics.setter
+    def DBStatistics(self, DBStatistics):
+        self._DBStatistics = DBStatistics
+
+    @property
+    def SqlTplStatistics(self):
+        r"""<p>按SQL模板维度的统计列表。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of SqlTplStatItem
+        """
+        return self._SqlTplStatistics
+
+    @SqlTplStatistics.setter
+    def SqlTplStatistics(self, SqlTplStatistics):
+        self._SqlTplStatistics = SqlTplStatistics
+
+    @property
+    def NodeStatistics(self):
+        r"""<p>按节点维度的统计列表（仅TDStore产品返回）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of NodeStatItem
+        """
+        return self._NodeStatistics
+
+    @NodeStatistics.setter
+    def NodeStatistics(self, NodeStatistics):
+        self._NodeStatistics = NodeStatistics
+
+
+    def _deserialize(self, params):
+        if params.get("UserStatistics") is not None:
+            self._UserStatistics = []
+            for item in params.get("UserStatistics"):
+                obj = StatItem()
+                obj._deserialize(item)
+                self._UserStatistics.append(obj)
+        if params.get("HostStatistics") is not None:
+            self._HostStatistics = []
+            for item in params.get("HostStatistics"):
+                obj = StatItem()
+                obj._deserialize(item)
+                self._HostStatistics.append(obj)
+        if params.get("DBStatistics") is not None:
+            self._DBStatistics = []
+            for item in params.get("DBStatistics"):
+                obj = StatItem()
+                obj._deserialize(item)
+                self._DBStatistics.append(obj)
+        if params.get("SqlTplStatistics") is not None:
+            self._SqlTplStatistics = []
+            for item in params.get("SqlTplStatistics"):
+                obj = SqlTplStatItem()
+                obj._deserialize(item)
+                self._SqlTplStatistics.append(obj)
+        if params.get("NodeStatistics") is not None:
+            self._NodeStatistics = []
+            for item in params.get("NodeStatistics"):
+                obj = NodeStatItem()
+                obj._deserialize(item)
+                self._NodeStatistics.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -28192,6 +30050,257 @@ class RedisPreKeySpaceData(AbstractModel):
         self._ItemCount = params.get("ItemCount")
         self._Count = params.get("Count")
         self._MaxElementSize = params.get("MaxElementSize")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class RedisProcessItem(AbstractModel):
+    r"""Redis 单个会话详情。ProxyId 与 NodeId 二选一：proxy 模式下返回 ProxyId，直连模式下返回 NodeId。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>会话 ID。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Id: int
+        :param _Address: <p>访问来源，IP 地址和端口号。格式：IP:Port。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Address: str
+        :param _FileDescriptor: <p>文件描述符。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type FileDescriptor: int
+        :param _Name: <p>会话名称，使用 CLIENT SETNAME 命令设置。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Name: str
+        :param _LastCommand: <p>最后一次执行的命令。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LastCommand: str
+        :param _Age: <p>会话存活时间，单位：秒。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Age: int
+        :param _Idle: <p>最后一次执行命令后空闲的时间，单位：秒。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Idle: int
+        :param _ProxyId: <p>会话所属的 Proxy 节点 ID（仅在 proxy 模式下返回）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProxyId: str
+        :param _NodeId: <p>会话所属的 Node 节点 ID（仅在直连模式下返回）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type NodeId: str
+        """
+        self._Id = None
+        self._Address = None
+        self._FileDescriptor = None
+        self._Name = None
+        self._LastCommand = None
+        self._Age = None
+        self._Idle = None
+        self._ProxyId = None
+        self._NodeId = None
+
+    @property
+    def Id(self):
+        r"""<p>会话 ID。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Address(self):
+        r"""<p>访问来源，IP 地址和端口号。格式：IP:Port。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Address
+
+    @Address.setter
+    def Address(self, Address):
+        self._Address = Address
+
+    @property
+    def FileDescriptor(self):
+        r"""<p>文件描述符。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._FileDescriptor
+
+    @FileDescriptor.setter
+    def FileDescriptor(self, FileDescriptor):
+        self._FileDescriptor = FileDescriptor
+
+    @property
+    def Name(self):
+        r"""<p>会话名称，使用 CLIENT SETNAME 命令设置。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def LastCommand(self):
+        r"""<p>最后一次执行的命令。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._LastCommand
+
+    @LastCommand.setter
+    def LastCommand(self, LastCommand):
+        self._LastCommand = LastCommand
+
+    @property
+    def Age(self):
+        r"""<p>会话存活时间，单位：秒。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Age
+
+    @Age.setter
+    def Age(self, Age):
+        self._Age = Age
+
+    @property
+    def Idle(self):
+        r"""<p>最后一次执行命令后空闲的时间，单位：秒。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Idle
+
+    @Idle.setter
+    def Idle(self, Idle):
+        self._Idle = Idle
+
+    @property
+    def ProxyId(self):
+        r"""<p>会话所属的 Proxy 节点 ID（仅在 proxy 模式下返回）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ProxyId
+
+    @ProxyId.setter
+    def ProxyId(self, ProxyId):
+        self._ProxyId = ProxyId
+
+    @property
+    def NodeId(self):
+        r"""<p>会话所属的 Node 节点 ID（仅在直连模式下返回）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._NodeId
+
+    @NodeId.setter
+    def NodeId(self, NodeId):
+        self._NodeId = NodeId
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._Address = params.get("Address")
+        self._FileDescriptor = params.get("FileDescriptor")
+        self._Name = params.get("Name")
+        self._LastCommand = params.get("LastCommand")
+        self._Age = params.get("Age")
+        self._Idle = params.get("Idle")
+        self._ProxyId = params.get("ProxyId")
+        self._NodeId = params.get("NodeId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class RedisProcessResult(AbstractModel):
+    r"""Redis 产品的会话列表结果。Proxy 模式返回 Processes + ProxyCount；直连模式返回 Processes + NodeCount。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Processes: <p>实时会话详情列表。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Processes: list of RedisProcessItem
+        :param _ProxyCount: <p>该实例的 Proxy 节点数量，可用于分页查询（仅在 proxy 模式下返回）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProxyCount: int
+        :param _NodeCount: <p>该实例的 Node 节点数量，可用于分页查询（仅在直连模式下返回）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type NodeCount: int
+        """
+        self._Processes = None
+        self._ProxyCount = None
+        self._NodeCount = None
+
+    @property
+    def Processes(self):
+        r"""<p>实时会话详情列表。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of RedisProcessItem
+        """
+        return self._Processes
+
+    @Processes.setter
+    def Processes(self, Processes):
+        self._Processes = Processes
+
+    @property
+    def ProxyCount(self):
+        r"""<p>该实例的 Proxy 节点数量，可用于分页查询（仅在 proxy 模式下返回）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._ProxyCount
+
+    @ProxyCount.setter
+    def ProxyCount(self, ProxyCount):
+        self._ProxyCount = ProxyCount
+
+    @property
+    def NodeCount(self):
+        r"""<p>该实例的 Node 节点数量，可用于分页查询（仅在直连模式下返回）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._NodeCount
+
+    @NodeCount.setter
+    def NodeCount(self, NodeCount):
+        self._NodeCount = NodeCount
+
+
+    def _deserialize(self, params):
+        if params.get("Processes") is not None:
+            self._Processes = []
+            for item in params.get("Processes"):
+                obj = RedisProcessItem()
+                obj._deserialize(item)
+                self._Processes.append(obj)
+        self._ProxyCount = params.get("ProxyCount")
+        self._NodeCount = params.get("NodeCount")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -30197,38 +32306,317 @@ class SqlExplainTableRefV2(AbstractModel):
         
 
 
-class SqlServerSpaceObjectItem(AbstractModel):
-    r"""SQL Server 产品空间对象项（单表明细）。字段命名与 MySQL 同构（TableSchema/TableName/Engine/TableRows/TotalLength/DataLength/IndexLength/DataFree，单位 MB），无 FragRatio / PhysicalFileSize。
+class SqlServerProcessItem(AbstractModel):
+    r"""SQL Server 单个会话详情，字段与前端会话列表页面保持精简 8 列结构，来源于 sys.dm_exec_sessions + sys.dm_exec_requests + sys.dm_exec_sql_text。
 
     """
 
     def __init__(self):
         r"""
-        :param _TableSchema: <p>数据库名。</p>
+        :param _ID: <p>会话ID。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ID: str
+        :param _User: <p>登录用户名。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type User: str
+        :param _Host: <p>客户端主机名或 IP。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Host: str
+        :param _DB: <p>所在数据库。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DB: str
+        :param _Command: <p>命令类型。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Command: str
+        :param _State: <p>会话状态，如 running / sleeping / suspended。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type State: str
+        :param _TimeSec: <p>运行时间，单位秒。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TimeSec: str
+        :param _Info: <p>当前执行的 SQL 文本。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Info: str
+        """
+        self._ID = None
+        self._User = None
+        self._Host = None
+        self._DB = None
+        self._Command = None
+        self._State = None
+        self._TimeSec = None
+        self._Info = None
+
+    @property
+    def ID(self):
+        r"""<p>会话ID。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ID
+
+    @ID.setter
+    def ID(self, ID):
+        self._ID = ID
+
+    @property
+    def User(self):
+        r"""<p>登录用户名。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._User
+
+    @User.setter
+    def User(self, User):
+        self._User = User
+
+    @property
+    def Host(self):
+        r"""<p>客户端主机名或 IP。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Host
+
+    @Host.setter
+    def Host(self, Host):
+        self._Host = Host
+
+    @property
+    def DB(self):
+        r"""<p>所在数据库。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DB
+
+    @DB.setter
+    def DB(self, DB):
+        self._DB = DB
+
+    @property
+    def Command(self):
+        r"""<p>命令类型。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Command
+
+    @Command.setter
+    def Command(self, Command):
+        self._Command = Command
+
+    @property
+    def State(self):
+        r"""<p>会话状态，如 running / sleeping / suspended。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._State
+
+    @State.setter
+    def State(self, State):
+        self._State = State
+
+    @property
+    def TimeSec(self):
+        r"""<p>运行时间，单位秒。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TimeSec
+
+    @TimeSec.setter
+    def TimeSec(self, TimeSec):
+        self._TimeSec = TimeSec
+
+    @property
+    def Info(self):
+        r"""<p>当前执行的 SQL 文本。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Info
+
+    @Info.setter
+    def Info(self, Info):
+        self._Info = Info
+
+
+    def _deserialize(self, params):
+        self._ID = params.get("ID")
+        self._User = params.get("User")
+        self._Host = params.get("Host")
+        self._DB = params.get("DB")
+        self._Command = params.get("Command")
+        self._State = params.get("State")
+        self._TimeSec = params.get("TimeSec")
+        self._Info = params.get("Info")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SqlServerProcessList(AbstractModel):
+    r"""SQL Server 会话列表数据结构：{"Names":[...], "Data":[{...}, ...]}。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Names: <p>列名字段。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Names: list of str
+        :param _Data: <p>接口返回数据详情。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Data: list of SqlServerProcessItem
+        """
+        self._Names = None
+        self._Data = None
+
+    @property
+    def Names(self):
+        r"""<p>列名字段。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._Names
+
+    @Names.setter
+    def Names(self, Names):
+        self._Names = Names
+
+    @property
+    def Data(self):
+        r"""<p>接口返回数据详情。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of SqlServerProcessItem
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+
+    def _deserialize(self, params):
+        self._Names = params.get("Names")
+        if params.get("Data") is not None:
+            self._Data = []
+            for item in params.get("Data"):
+                obj = SqlServerProcessItem()
+                obj._deserialize(item)
+                self._Data.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SqlServerProcessResult(AbstractModel):
+    r"""SQL Server 产品的会话列表结果。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ProcessList: <p>会话列表数据。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProcessList: :class:`tencentcloud.dbbrain.v20210527.models.SqlServerProcessList`
+        :param _ProcessStatistics: <p>会话统计信息（仅在请求中 Statistics=true 时返回）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProcessStatistics: :class:`tencentcloud.dbbrain.v20210527.models.ProcessStatistics`
+        """
+        self._ProcessList = None
+        self._ProcessStatistics = None
+
+    @property
+    def ProcessList(self):
+        r"""<p>会话列表数据。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.dbbrain.v20210527.models.SqlServerProcessList`
+        """
+        return self._ProcessList
+
+    @ProcessList.setter
+    def ProcessList(self, ProcessList):
+        self._ProcessList = ProcessList
+
+    @property
+    def ProcessStatistics(self):
+        r"""<p>会话统计信息（仅在请求中 Statistics=true 时返回）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.dbbrain.v20210527.models.ProcessStatistics`
+        """
+        return self._ProcessStatistics
+
+    @ProcessStatistics.setter
+    def ProcessStatistics(self, ProcessStatistics):
+        self._ProcessStatistics = ProcessStatistics
+
+
+    def _deserialize(self, params):
+        if params.get("ProcessList") is not None:
+            self._ProcessList = SqlServerProcessList()
+            self._ProcessList._deserialize(params.get("ProcessList"))
+        if params.get("ProcessStatistics") is not None:
+            self._ProcessStatistics = ProcessStatistics()
+            self._ProcessStatistics._deserialize(params.get("ProcessStatistics"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SqlServerSpaceObjectItem(AbstractModel):
+    r"""SQL Server 产品空间对象项。字段结构与 MysqlSpaceObjectItem 同构，无 FragRatio / PhysicalFileSize。库级查询额外返回 LogLength（日志空间，MB），恒等式：DataLength + LogLength = TotalLength。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TableSchema: 数据库名。
 注意：此字段可能返回 null，表示取不到有效值。
         :type TableSchema: str
-        :param _TableName: <p>表名（库内限定名 schema.table，如 dbo.users）。</p>
+        :param _TableName: 表名（Level=TABLE 时返回），库内限定名 schema.table。
 注意：此字段可能返回 null，表示取不到有效值。
         :type TableName: str
-        :param _Engine: <p>存储引擎标识，固定为 SqlServer。</p>
+        :param _Engine: 存储引擎标识（Level=TABLE 时返回），固定为 SqlServer。
 注意：此字段可能返回 null，表示取不到有效值。
         :type Engine: str
-        :param _TableStatus: <p>表状态（仅单表查询 DescribeTableSpaceDataV2 返回；取值：-1 表示库表最新一次采集不到或实例超限不拉取，0 正在拉取，1 拉取完成；该字段仅针对实例级别）。</p>
+        :param _TableStatus: 表状态（仅单表查询返回；取值：-1 库表最新一次采集不到或实例超限不拉取，0 正在拉取，1 拉取完成；该字段仅针对实例级别）。
 注意：此字段可能返回 null，表示取不到有效值。
         :type TableStatus: int
-        :param _TableRows: <p>行数。</p>
+        :param _TableRows: 行数。
 注意：此字段可能返回 null，表示取不到有效值。
         :type TableRows: int
-        :param _TotalLength: <p>总使用空间（MB）。</p>
+        :param _TotalLength: 总使用空间（MB）。
 注意：此字段可能返回 null，表示取不到有效值。
         :type TotalLength: float
-        :param _DataLength: <p>数据空间（MB）。</p>
+        :param _DataLength: 数据空间（MB）。
 注意：此字段可能返回 null，表示取不到有效值。
         :type DataLength: float
-        :param _IndexLength: <p>索引空间（MB）。</p>
+        :param _IndexLength: 索引空间（MB）。
 注意：此字段可能返回 null，表示取不到有效值。
         :type IndexLength: float
-        :param _DataFree: <p>碎片空间（MB），对应保留空洞 reserved-used。</p>
+        :param _LogLength: 日志空间（MB），SQL Server 库级查询独有指标；恒等式：DataLength + LogLength = TotalLength。
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LogLength: float
+        :param _DataFree: 碎片空间（MB），对应保留空洞 reserved-used。
 注意：此字段可能返回 null，表示取不到有效值。
         :type DataFree: float
         """
@@ -30240,11 +32628,12 @@ class SqlServerSpaceObjectItem(AbstractModel):
         self._TotalLength = None
         self._DataLength = None
         self._IndexLength = None
+        self._LogLength = None
         self._DataFree = None
 
     @property
     def TableSchema(self):
-        r"""<p>数据库名。</p>
+        r"""数据库名。
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -30256,7 +32645,7 @@ class SqlServerSpaceObjectItem(AbstractModel):
 
     @property
     def TableName(self):
-        r"""<p>表名（库内限定名 schema.table，如 dbo.users）。</p>
+        r"""表名（Level=TABLE 时返回），库内限定名 schema.table。
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -30268,7 +32657,7 @@ class SqlServerSpaceObjectItem(AbstractModel):
 
     @property
     def Engine(self):
-        r"""<p>存储引擎标识，固定为 SqlServer。</p>
+        r"""存储引擎标识（Level=TABLE 时返回），固定为 SqlServer。
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -30280,7 +32669,7 @@ class SqlServerSpaceObjectItem(AbstractModel):
 
     @property
     def TableStatus(self):
-        r"""<p>表状态（仅单表查询 DescribeTableSpaceDataV2 返回；取值：-1 表示库表最新一次采集不到或实例超限不拉取，0 正在拉取，1 拉取完成；该字段仅针对实例级别）。</p>
+        r"""表状态（仅单表查询返回；取值：-1 库表最新一次采集不到或实例超限不拉取，0 正在拉取，1 拉取完成；该字段仅针对实例级别）。
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -30292,7 +32681,7 @@ class SqlServerSpaceObjectItem(AbstractModel):
 
     @property
     def TableRows(self):
-        r"""<p>行数。</p>
+        r"""行数。
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -30304,7 +32693,7 @@ class SqlServerSpaceObjectItem(AbstractModel):
 
     @property
     def TotalLength(self):
-        r"""<p>总使用空间（MB）。</p>
+        r"""总使用空间（MB）。
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: float
         """
@@ -30316,7 +32705,7 @@ class SqlServerSpaceObjectItem(AbstractModel):
 
     @property
     def DataLength(self):
-        r"""<p>数据空间（MB）。</p>
+        r"""数据空间（MB）。
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: float
         """
@@ -30328,7 +32717,7 @@ class SqlServerSpaceObjectItem(AbstractModel):
 
     @property
     def IndexLength(self):
-        r"""<p>索引空间（MB）。</p>
+        r"""索引空间（MB）。
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: float
         """
@@ -30339,8 +32728,20 @@ class SqlServerSpaceObjectItem(AbstractModel):
         self._IndexLength = IndexLength
 
     @property
+    def LogLength(self):
+        r"""日志空间（MB），SQL Server 库级查询独有指标；恒等式：DataLength + LogLength = TotalLength。
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: float
+        """
+        return self._LogLength
+
+    @LogLength.setter
+    def LogLength(self, LogLength):
+        self._LogLength = LogLength
+
+    @property
     def DataFree(self):
-        r"""<p>碎片空间（MB），对应保留空洞 reserved-used。</p>
+        r"""碎片空间（MB），对应保留空洞 reserved-used。
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: float
         """
@@ -30360,6 +32761,7 @@ class SqlServerSpaceObjectItem(AbstractModel):
         self._TotalLength = params.get("TotalLength")
         self._DataLength = params.get("DataLength")
         self._IndexLength = params.get("IndexLength")
+        self._LogLength = params.get("LogLength")
         self._DataFree = params.get("DataFree")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
@@ -30371,21 +32773,190 @@ class SqlServerSpaceObjectItem(AbstractModel):
         
 
 
-class StatDimension(AbstractModel):
-    r"""会话统计的维度信息,可以多个维度
+class SqlTplStatItem(AbstractModel):
+    r"""SQL 模板维度的会话统计项。
 
     """
 
     def __init__(self):
         r"""
-        :param _Dimension: 维度名称，目前仅支持：SqlTag。
-        :type Dimension: str
-        :param _Data: SQL 标签过滤与统计信息
-示例：
+        :param _SqlTpl: <p>SQL模板。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SqlTpl: str
+        :param _SqlType: <p>SQL类型。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SqlType: str
+        :param _SqlExample: <p>SQL示例。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SqlExample: str
+        :param _SchemaExample: <p>Schema示例。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SchemaExample: str
+        :param _Count: <p>总数。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Count: int
+        :param _Running: <p>活跃数。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Running: int
+        :param _TimeSum: <p>总执行时间。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TimeSum: int
+        :param _TimeMax: <p>最大执行时间。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TimeMax: int
+        :param _TimeAvg: <p>平均执行时间。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TimeAvg: int
+        """
+        self._SqlTpl = None
+        self._SqlType = None
+        self._SqlExample = None
+        self._SchemaExample = None
+        self._Count = None
+        self._Running = None
+        self._TimeSum = None
+        self._TimeMax = None
+        self._TimeAvg = None
 
-示例 1：[p=position] 统计包含 p=position 标签的 SQL 会话。
-示例 2：[p] 统计包含 p 标签的 SQL 会话。
-示例 3：[p=position, c=idCard] 统计同时包含 p=position 标签和 c=idCard 标签的 SQL 会话。
+    @property
+    def SqlTpl(self):
+        r"""<p>SQL模板。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SqlTpl
+
+    @SqlTpl.setter
+    def SqlTpl(self, SqlTpl):
+        self._SqlTpl = SqlTpl
+
+    @property
+    def SqlType(self):
+        r"""<p>SQL类型。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SqlType
+
+    @SqlType.setter
+    def SqlType(self, SqlType):
+        self._SqlType = SqlType
+
+    @property
+    def SqlExample(self):
+        r"""<p>SQL示例。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SqlExample
+
+    @SqlExample.setter
+    def SqlExample(self, SqlExample):
+        self._SqlExample = SqlExample
+
+    @property
+    def SchemaExample(self):
+        r"""<p>Schema示例。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SchemaExample
+
+    @SchemaExample.setter
+    def SchemaExample(self, SchemaExample):
+        self._SchemaExample = SchemaExample
+
+    @property
+    def Count(self):
+        r"""<p>总数。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Count
+
+    @Count.setter
+    def Count(self, Count):
+        self._Count = Count
+
+    @property
+    def Running(self):
+        r"""<p>活跃数。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Running
+
+    @Running.setter
+    def Running(self, Running):
+        self._Running = Running
+
+    @property
+    def TimeSum(self):
+        r"""<p>总执行时间。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._TimeSum
+
+    @TimeSum.setter
+    def TimeSum(self, TimeSum):
+        self._TimeSum = TimeSum
+
+    @property
+    def TimeMax(self):
+        r"""<p>最大执行时间。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._TimeMax
+
+    @TimeMax.setter
+    def TimeMax(self, TimeMax):
+        self._TimeMax = TimeMax
+
+    @property
+    def TimeAvg(self):
+        r"""<p>平均执行时间。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._TimeAvg
+
+    @TimeAvg.setter
+    def TimeAvg(self, TimeAvg):
+        self._TimeAvg = TimeAvg
+
+
+    def _deserialize(self, params):
+        self._SqlTpl = params.get("SqlTpl")
+        self._SqlType = params.get("SqlType")
+        self._SqlExample = params.get("SqlExample")
+        self._SchemaExample = params.get("SchemaExample")
+        self._Count = params.get("Count")
+        self._Running = params.get("Running")
+        self._TimeSum = params.get("TimeSum")
+        self._TimeMax = params.get("TimeMax")
+        self._TimeAvg = params.get("TimeAvg")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class StatDimension(AbstractModel):
+    r"""会话统计维度定义。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Dimension: <p>维度名称，目前仅支持：SqlTag。</p>
+        :type Dimension: str
+        :param _Data: <p>SQL 标签过滤与统计信息。示例：[&quot;p=position&quot;,&quot;c=idCard&quot;]。</p>
         :type Data: list of str
         """
         self._Dimension = None
@@ -30393,7 +32964,7 @@ class StatDimension(AbstractModel):
 
     @property
     def Dimension(self):
-        r"""维度名称，目前仅支持：SqlTag。
+        r"""<p>维度名称，目前仅支持：SqlTag。</p>
         :rtype: str
         """
         return self._Dimension
@@ -30404,12 +32975,7 @@ class StatDimension(AbstractModel):
 
     @property
     def Data(self):
-        r"""SQL 标签过滤与统计信息
-示例：
-
-示例 1：[p=position] 统计包含 p=position 标签的 SQL 会话。
-示例 2：[p] 统计包含 p 标签的 SQL 会话。
-示例 3：[p=position, c=idCard] 统计同时包含 p=position 标签和 c=idCard 标签的 SQL 会话。
+        r"""<p>SQL 标签过滤与统计信息。示例：[&quot;p=position&quot;,&quot;c=idCard&quot;]。</p>
         :rtype: list of str
         """
         return self._Data
@@ -30422,6 +32988,146 @@ class StatDimension(AbstractModel):
     def _deserialize(self, params):
         self._Dimension = params.get("Dimension")
         self._Data = params.get("Data")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class StatItem(AbstractModel):
+    r"""会话统计基础项，按 User/Host/DB 维度使用。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _User: <p>用户名（按用户维度统计时返回）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type User: str
+        :param _Host: <p>主机地址（按主机维度统计时返回）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Host: str
+        :param _DB: <p>数据库名（按数据库维度统计时返回）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DB: str
+        :param _Count: <p>总数。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Count: int
+        :param _Running: <p>活跃数。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Running: int
+        :param _TimeSum: <p>总执行时间。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TimeSum: int
+        :param _TimeAvg: <p>平均执行时间。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TimeAvg: int
+        """
+        self._User = None
+        self._Host = None
+        self._DB = None
+        self._Count = None
+        self._Running = None
+        self._TimeSum = None
+        self._TimeAvg = None
+
+    @property
+    def User(self):
+        r"""<p>用户名（按用户维度统计时返回）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._User
+
+    @User.setter
+    def User(self, User):
+        self._User = User
+
+    @property
+    def Host(self):
+        r"""<p>主机地址（按主机维度统计时返回）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Host
+
+    @Host.setter
+    def Host(self, Host):
+        self._Host = Host
+
+    @property
+    def DB(self):
+        r"""<p>数据库名（按数据库维度统计时返回）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DB
+
+    @DB.setter
+    def DB(self, DB):
+        self._DB = DB
+
+    @property
+    def Count(self):
+        r"""<p>总数。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Count
+
+    @Count.setter
+    def Count(self, Count):
+        self._Count = Count
+
+    @property
+    def Running(self):
+        r"""<p>活跃数。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Running
+
+    @Running.setter
+    def Running(self, Running):
+        self._Running = Running
+
+    @property
+    def TimeSum(self):
+        r"""<p>总执行时间。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._TimeSum
+
+    @TimeSum.setter
+    def TimeSum(self, TimeSum):
+        self._TimeSum = TimeSum
+
+    @property
+    def TimeAvg(self):
+        r"""<p>平均执行时间。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._TimeAvg
+
+    @TimeAvg.setter
+    def TimeAvg(self, TimeAvg):
+        self._TimeAvg = TimeAvg
+
+
+    def _deserialize(self, params):
+        self._User = params.get("User")
+        self._Host = params.get("Host")
+        self._DB = params.get("DB")
+        self._Count = params.get("Count")
+        self._Running = params.get("Running")
+        self._TimeSum = params.get("TimeSum")
+        self._TimeAvg = params.get("TimeAvg")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

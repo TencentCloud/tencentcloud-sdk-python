@@ -38515,6 +38515,8 @@ class EventView(AbstractModel):
         :param _Tags: <p>标签</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Tags: list of StringKeyValue
+        :param _RawResourceUrl: <p>原始URL</p>
+        :type RawResourceUrl: str
         """
         self._AppId = None
         self._EventId = None
@@ -38556,6 +38558,7 @@ class EventView(AbstractModel):
         self._Environment = None
         self._Measurements = None
         self._Tags = None
+        self._RawResourceUrl = None
 
     @property
     def AppId(self):
@@ -39002,6 +39005,17 @@ class EventView(AbstractModel):
     def Tags(self, Tags):
         self._Tags = Tags
 
+    @property
+    def RawResourceUrl(self):
+        r"""<p>原始URL</p>
+        :rtype: str
+        """
+        return self._RawResourceUrl
+
+    @RawResourceUrl.setter
+    def RawResourceUrl(self, RawResourceUrl):
+        self._RawResourceUrl = RawResourceUrl
+
 
     def _deserialize(self, params):
         self._AppId = params.get("AppId")
@@ -39069,6 +39083,7 @@ class EventView(AbstractModel):
                 obj = StringKeyValue()
                 obj._deserialize(item)
                 self._Tags.append(obj)
+        self._RawResourceUrl = params.get("RawResourceUrl")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -39368,6 +39383,8 @@ class ExplorationEventItem(AbstractModel):
         :type ExceptionStacks: list of ExplorationExceptionStack
         :param _Tags: <p>事件标签列表。APM 全链路时包含 Key=trace_id，Value 为 32 位 hex TraceId（不是整段 traceparent）。无标签时省略或空数组。</p>
         :type Tags: list of StringKeyValue
+        :param _RawResourceUrl: <p>原始URL</p>
+        :type RawResourceUrl: str
         """
         self._EventId = None
         self._EventType = None
@@ -39404,6 +39421,7 @@ class ExplorationEventItem(AbstractModel):
         self._EventProperties = None
         self._ExceptionStacks = None
         self._Tags = None
+        self._RawResourceUrl = None
 
     @property
     def EventId(self):
@@ -39794,6 +39812,17 @@ class ExplorationEventItem(AbstractModel):
     def Tags(self, Tags):
         self._Tags = Tags
 
+    @property
+    def RawResourceUrl(self):
+        r"""<p>原始URL</p>
+        :rtype: str
+        """
+        return self._RawResourceUrl
+
+    @RawResourceUrl.setter
+    def RawResourceUrl(self, RawResourceUrl):
+        self._RawResourceUrl = RawResourceUrl
+
 
     def _deserialize(self, params):
         self._EventId = params.get("EventId")
@@ -39851,6 +39880,7 @@ class ExplorationEventItem(AbstractModel):
                 obj = StringKeyValue()
                 obj._deserialize(item)
                 self._Tags.append(obj)
+        self._RawResourceUrl = params.get("RawResourceUrl")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

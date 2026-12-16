@@ -1017,6 +1017,24 @@ class IotexplorerClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeleteCloudStorageVideo(
+            self,
+            request: models.DeleteCloudStorageVideoRequest,
+            opts: Dict = None,
+    ) -> models.DeleteCloudStorageVideoResponse:
+        """
+        删除云存视频
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteCloudStorageVideo"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteCloudStorageVideoResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DeleteDevice(
             self,
             request: models.DeleteDeviceRequest,

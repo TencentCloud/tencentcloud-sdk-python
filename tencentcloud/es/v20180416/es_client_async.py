@@ -1604,6 +1604,24 @@ class EsClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def UpdateServerlessDi(
+            self,
+            request: models.UpdateServerlessDiRequest,
+            opts: Dict = None,
+    ) -> models.UpdateServerlessDiResponse:
+        """
+        更新serverless数据接入
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "UpdateServerlessDi"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.UpdateServerlessDiResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def UpdateServerlessInstance(
             self,
             request: models.UpdateServerlessInstanceRequest,

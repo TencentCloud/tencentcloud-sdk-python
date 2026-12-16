@@ -8892,6 +8892,138 @@ class CreateUserResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class CurveDataItem(AbstractModel):
+    r"""资源监控曲线返回数据
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ResourceID: <p>资源id</p>
+        :type ResourceID: str
+        :param _SubresourceID: <p>子资源id</p>
+        :type SubresourceID: str
+        :param _Values: <p>监控曲线数值列表</p>
+        :type Values: list of float
+        :param _Time: <p>监控曲线对应的时间戳列表</p>
+        :type Time: list of int
+        """
+        self._ResourceID = None
+        self._SubresourceID = None
+        self._Values = None
+        self._Time = None
+
+    @property
+    def ResourceID(self):
+        r"""<p>资源id</p>
+        :rtype: str
+        """
+        return self._ResourceID
+
+    @ResourceID.setter
+    def ResourceID(self, ResourceID):
+        self._ResourceID = ResourceID
+
+    @property
+    def SubresourceID(self):
+        r"""<p>子资源id</p>
+        :rtype: str
+        """
+        return self._SubresourceID
+
+    @SubresourceID.setter
+    def SubresourceID(self, SubresourceID):
+        self._SubresourceID = SubresourceID
+
+    @property
+    def Values(self):
+        r"""<p>监控曲线数值列表</p>
+        :rtype: list of float
+        """
+        return self._Values
+
+    @Values.setter
+    def Values(self, Values):
+        self._Values = Values
+
+    @property
+    def Time(self):
+        r"""<p>监控曲线对应的时间戳列表</p>
+        :rtype: list of int
+        """
+        return self._Time
+
+    @Time.setter
+    def Time(self, Time):
+        self._Time = Time
+
+
+    def _deserialize(self, params):
+        self._ResourceID = params.get("ResourceID")
+        self._SubresourceID = params.get("SubresourceID")
+        self._Values = params.get("Values")
+        self._Time = params.get("Time")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CurveResource(AbstractModel):
+    r"""查询指定资源监控曲线的参数
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ResourceID: <p>资源id</p>
+        :type ResourceID: str
+        :param _SubresourceID: <p>子资源id</p>
+        :type SubresourceID: str
+        """
+        self._ResourceID = None
+        self._SubresourceID = None
+
+    @property
+    def ResourceID(self):
+        r"""<p>资源id</p>
+        :rtype: str
+        """
+        return self._ResourceID
+
+    @ResourceID.setter
+    def ResourceID(self, ResourceID):
+        self._ResourceID = ResourceID
+
+    @property
+    def SubresourceID(self):
+        r"""<p>子资源id</p>
+        :rtype: str
+        """
+        return self._SubresourceID
+
+    @SubresourceID.setter
+    def SubresourceID(self, SubresourceID):
+        self._SubresourceID = SubresourceID
+
+
+    def _deserialize(self, params):
+        self._ResourceID = params.get("ResourceID")
+        self._SubresourceID = params.get("SubresourceID")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class CustomAuthProvider(AbstractModel):
     r"""自定义OAuth Provider
 
@@ -14861,6 +14993,8 @@ class DescribeCurveDataRequest(AbstractModel):
         :type ThirdResource: str
         :param _Period: <p>统计周期(单位秒)，非必传，传入时仅支持传入300，3600，86400。不传采用默认以下默认规则：当时间区间为1天内, 统计周期为300；当时间区间选择为1天以上, 15天以下, 统计周期为3600； 当时间区间选择为15天以上, 180天以下, 统计周期为86400。<br>如果传入period，需遵循以下规则。EndTime-StartTime的时间范围不超过1 天，Period可以取300或3600；EndTime-StartTime的时间范围满足超过1天且不超过3 天，Period可以取300或3600或86400；EndTime-StartTime的时间范围超过3天时，Period可以取3600或86400。</p>
         :type Period: int
+        :param _Resources: <p>批量查询监控数据的资源id列表，支持的指标如下：</p><h4>云函数相关指标</h4><li> FunctionCU: 资源用量</li><li> FunctionInvocation: 调用次数 </li><li> FunctionFlux: 外网出流量, 单位千字节(KB) </li><li> FunctionThrottle: 受限次数 </li><li> FunctionConcurrentExecutions: 并发执行个数</li><li> FunctionTimeout: 函数执行超时次数</li><li> FunctionGBs: 资源用量, 单位Mb*Ms </li><li> FunctionError: 云错误次数 </li><li> FunctionDuration: 运行时间, 单位毫秒 </li><li> FunctionConcurrencyMemoryMB: 并发执行内存量 </li><li>FunctionMemOverFlow：内存超限次数</li><li> FunctionIdleProvisioned: 预置并发闲置量 </li><li> FunctionProvisionedConcurrency: 预置并发个数 </li><h4>文档型数据库相关指标</h4><li> DbRead: 数据库读请求数 </li><li> DbWrite: 数据库写请求数 </li><li> DbCostTime10ms: 数据库耗时在10ms-50ms请求数 </li><li> DbCostTime50ms: 数据库耗时在50ms-100ms请求数 </li><li> DbCostTime100ms: 数据库耗时在100ms以上请求数 </li><li> DbSizepkg: 数据库容量，单位MB </li><h4>数据库连接器相关指标</h4><li> MongoConnectorRead: 数据库连接器读请求数 </li><li> MongoConnectorWrite: 数据库连接器写请求数 </li><li> MongoConnectorCostTime10ms: 数据库连接器耗时在10ms-50ms请求数 </li><li> MongoConnectorCostTime50ms: 数据库连接器耗时在50ms-100ms请求数 </li><li> MongoConnectorCostTime100ms: 数据库连接器耗时在100ms以上请求数 </li><li> MongoConnectorInvokeNum: 数据库连接器调用次数</li><h4>大模型相关指标</h4><li>AIPromptTokenNumPkg：输入Token</li><li>AICompletionTokenNumPkg：输出Token</li><li>AITotalTokenNumPkg：总Token</li><h4>知识库相关指标</h4><li>KnowledgeBaseCapacity：容量，单位bytes</li><h4>HTTP 网关展示相关指标</h4>  <li>GatewayShowHttpInvokeNum: HTTP 请求次数</li>  <li>GatewayShowHttpCostTotal: HTTP 请求累计耗时</li>  <li>GatewayShowHttpHTTP2XX: HTTP 2xx 响应次数</li>  <li>GatewayShowHttpHTTP4XX: HTTP 4xx 响应次数</li>  <li>GatewayShowHttpHTTP5XX: HTTP 5xx 响应次数</li>  <li>GatewayShowHttpHTTPError: HTTP 错误响应次数</li>  <li>GatewayShowHttpHTTP401: HTTP 401 响应次数</li>  <li>GatewayShowHttpHTTP403: HTTP 403 响应次数</li>  <li>GatewayShowHttpHTTP502: HTTP 502 响应次数</li><h4>网关资源 QPS 相关指标</h4>  <li>GatewayTraceResourceQPS: 资源在统计周期内的峰值每秒请求数</li>
+        :type Resources: list of CurveResource
         """
         self._EnvId = None
         self._MetricName = None
@@ -14871,6 +15005,7 @@ class DescribeCurveDataRequest(AbstractModel):
         self._SubresourceID = None
         self._ThirdResource = None
         self._Period = None
+        self._Resources = None
 
     @property
     def EnvId(self):
@@ -14971,6 +15106,17 @@ class DescribeCurveDataRequest(AbstractModel):
     def Period(self, Period):
         self._Period = Period
 
+    @property
+    def Resources(self):
+        r"""<p>批量查询监控数据的资源id列表，支持的指标如下：</p><h4>云函数相关指标</h4><li> FunctionCU: 资源用量</li><li> FunctionInvocation: 调用次数 </li><li> FunctionFlux: 外网出流量, 单位千字节(KB) </li><li> FunctionThrottle: 受限次数 </li><li> FunctionConcurrentExecutions: 并发执行个数</li><li> FunctionTimeout: 函数执行超时次数</li><li> FunctionGBs: 资源用量, 单位Mb*Ms </li><li> FunctionError: 云错误次数 </li><li> FunctionDuration: 运行时间, 单位毫秒 </li><li> FunctionConcurrencyMemoryMB: 并发执行内存量 </li><li>FunctionMemOverFlow：内存超限次数</li><li> FunctionIdleProvisioned: 预置并发闲置量 </li><li> FunctionProvisionedConcurrency: 预置并发个数 </li><h4>文档型数据库相关指标</h4><li> DbRead: 数据库读请求数 </li><li> DbWrite: 数据库写请求数 </li><li> DbCostTime10ms: 数据库耗时在10ms-50ms请求数 </li><li> DbCostTime50ms: 数据库耗时在50ms-100ms请求数 </li><li> DbCostTime100ms: 数据库耗时在100ms以上请求数 </li><li> DbSizepkg: 数据库容量，单位MB </li><h4>数据库连接器相关指标</h4><li> MongoConnectorRead: 数据库连接器读请求数 </li><li> MongoConnectorWrite: 数据库连接器写请求数 </li><li> MongoConnectorCostTime10ms: 数据库连接器耗时在10ms-50ms请求数 </li><li> MongoConnectorCostTime50ms: 数据库连接器耗时在50ms-100ms请求数 </li><li> MongoConnectorCostTime100ms: 数据库连接器耗时在100ms以上请求数 </li><li> MongoConnectorInvokeNum: 数据库连接器调用次数</li><h4>大模型相关指标</h4><li>AIPromptTokenNumPkg：输入Token</li><li>AICompletionTokenNumPkg：输出Token</li><li>AITotalTokenNumPkg：总Token</li><h4>知识库相关指标</h4><li>KnowledgeBaseCapacity：容量，单位bytes</li><h4>HTTP 网关展示相关指标</h4>  <li>GatewayShowHttpInvokeNum: HTTP 请求次数</li>  <li>GatewayShowHttpCostTotal: HTTP 请求累计耗时</li>  <li>GatewayShowHttpHTTP2XX: HTTP 2xx 响应次数</li>  <li>GatewayShowHttpHTTP4XX: HTTP 4xx 响应次数</li>  <li>GatewayShowHttpHTTP5XX: HTTP 5xx 响应次数</li>  <li>GatewayShowHttpHTTPError: HTTP 错误响应次数</li>  <li>GatewayShowHttpHTTP401: HTTP 401 响应次数</li>  <li>GatewayShowHttpHTTP403: HTTP 403 响应次数</li>  <li>GatewayShowHttpHTTP502: HTTP 502 响应次数</li><h4>网关资源 QPS 相关指标</h4>  <li>GatewayTraceResourceQPS: 资源在统计周期内的峰值每秒请求数</li>
+        :rtype: list of CurveResource
+        """
+        return self._Resources
+
+    @Resources.setter
+    def Resources(self, Resources):
+        self._Resources = Resources
+
 
     def _deserialize(self, params):
         self._EnvId = params.get("EnvId")
@@ -14982,6 +15128,12 @@ class DescribeCurveDataRequest(AbstractModel):
         self._SubresourceID = params.get("SubresourceID")
         self._ThirdResource = params.get("ThirdResource")
         self._Period = params.get("Period")
+        if params.get("Resources") is not None:
+            self._Resources = []
+            for item in params.get("Resources"):
+                obj = CurveResource()
+                obj._deserialize(item)
+                self._Resources.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -15015,6 +15167,8 @@ class DescribeCurveDataResponse(AbstractModel):
         :type NewValues: list of float
         :param _Statistics: <p>聚合方式， &quot;last&quot;  表示取时间段内最后一个值，“max”表示取时间段内最大值，“avg”表示取时间段内的平均值</p>
         :type Statistics: str
+        :param _CurveDataList: <p>批量返回的资源的监控曲线列表</p>
+        :type CurveDataList: list of CurveDataItem
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -15026,6 +15180,7 @@ class DescribeCurveDataResponse(AbstractModel):
         self._Time = None
         self._NewValues = None
         self._Statistics = None
+        self._CurveDataList = None
         self._RequestId = None
 
     @property
@@ -15117,6 +15272,17 @@ class DescribeCurveDataResponse(AbstractModel):
         self._Statistics = Statistics
 
     @property
+    def CurveDataList(self):
+        r"""<p>批量返回的资源的监控曲线列表</p>
+        :rtype: list of CurveDataItem
+        """
+        return self._CurveDataList
+
+    @CurveDataList.setter
+    def CurveDataList(self, CurveDataList):
+        self._CurveDataList = CurveDataList
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -15137,6 +15303,12 @@ class DescribeCurveDataResponse(AbstractModel):
         self._Time = params.get("Time")
         self._NewValues = params.get("NewValues")
         self._Statistics = params.get("Statistics")
+        if params.get("CurveDataList") is not None:
+            self._CurveDataList = []
+            for item in params.get("CurveDataList"):
+                obj = CurveDataItem()
+                obj._deserialize(item)
+                self._CurveDataList.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -32484,7 +32656,7 @@ class PGConfig(AbstractModel):
         r"""
         :param _PGSpec: <p>规格</p><ul><li>pg.it.micro1：0.5核 1 GiB，磁盘 20～16000 GB </li><li>pg.it.small2：1 核 2 GiB，磁盘 20～32000 GB </li><li>pg.it.medium4：2 核 4 GiB，磁盘 20～32000 GB </li><li>pg.it.medium6：2 核 6 GiB，磁盘 20～32000 GB </li><li>pg.it.large8：4 核 8 GiB，磁盘 20～32000 GB </li><li>pg.it.2xlarge16：8 核 16 GiB，磁盘 20～32000 GB </li><li>pg.it.4xlarge32：16 核 32 GiB，磁盘 20～32000 GB </li><li>pg.it.8xlarge64：32 核 64 GiB，磁盘 20～32000 GB</li></ul>
         :type PGSpec: str
-        :param _PGStorage: <p>磁盘大小</p><p>单位：GB</p>
+        :param _PGStorage: <p>磁盘大小；取值必须大于或等于20且为10的倍数。</p><p>单位：GB</p>
         :type PGStorage: int
         :param _TenantType: <p>实例类型（微型/标准）</p><ul><li>SHARED：微型</li><li>DEDICATED：标准</li><li>仅满足要求的套餐支持标准pg；仅有标准pg支持指定pg参数（如规格、磁盘）</li></ul>
         :type TenantType: str
@@ -32506,7 +32678,7 @@ class PGConfig(AbstractModel):
 
     @property
     def PGStorage(self):
-        r"""<p>磁盘大小</p><p>单位：GB</p>
+        r"""<p>磁盘大小；取值必须大于或等于20且为10的倍数。</p><p>单位：GB</p>
         :rtype: int
         """
         return self._PGStorage

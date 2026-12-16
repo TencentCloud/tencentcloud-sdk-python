@@ -61437,6 +61437,8 @@ class TopicInfo(AbstractModel):
         :type BillingMode: int
         :param _NewBillingMode: <p>如果有异步任务，任务成功后的新计费模式</p><p>枚举值：</p><ul><li>0： 按使用功能计费</li><li>1： 按原始日志量计费（目前仅面向少部分客户支持）</li></ul>
         :type NewBillingMode: int
+        :param _EnableClsAuditLog: <p>是否开启查询记录日志</p>
+        :type EnableClsAuditLog: bool
         """
         self._LogsetId = None
         self._TopicId = None
@@ -61467,6 +61469,7 @@ class TopicInfo(AbstractModel):
         self._IsSourceFrom = None
         self._BillingMode = None
         self._NewBillingMode = None
+        self._EnableClsAuditLog = None
 
     @property
     def LogsetId(self):
@@ -61787,6 +61790,17 @@ class TopicInfo(AbstractModel):
     def NewBillingMode(self, NewBillingMode):
         self._NewBillingMode = NewBillingMode
 
+    @property
+    def EnableClsAuditLog(self):
+        r"""<p>是否开启查询记录日志</p>
+        :rtype: bool
+        """
+        return self._EnableClsAuditLog
+
+    @EnableClsAuditLog.setter
+    def EnableClsAuditLog(self, EnableClsAuditLog):
+        self._EnableClsAuditLog = EnableClsAuditLog
+
 
     def _deserialize(self, params):
         self._LogsetId = params.get("LogsetId")
@@ -61827,6 +61841,7 @@ class TopicInfo(AbstractModel):
         self._IsSourceFrom = params.get("IsSourceFrom")
         self._BillingMode = params.get("BillingMode")
         self._NewBillingMode = params.get("NewBillingMode")
+        self._EnableClsAuditLog = params.get("EnableClsAuditLog")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

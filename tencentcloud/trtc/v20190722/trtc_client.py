@@ -258,6 +258,29 @@ class TrtcClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateImageModerationSync(self, request):
+        r"""图片同步内容理解接口
+
+        :param request: Request instance for CreateImageModerationSync.
+        :type request: :class:`tencentcloud.trtc.v20190722.models.CreateImageModerationSyncRequest`
+        :rtype: :class:`tencentcloud.trtc.v20190722.models.CreateImageModerationSyncResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateImageModerationSync", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateImageModerationSyncResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateLiveStreamModeration(self, request):
         r"""启动一路直播流审核。服务端异步拉流、定频截帧、音频切片、送审，通过回调返回结果。一次一个任务（一路流）。您可以通过此接口实现如下目标：
         ●指定内容参数（LiveModerationParams）来指定内容理解需要的详细参数。

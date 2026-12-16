@@ -92,6 +92,8 @@ class AccountInfo(AbstractModel):
         :type MaxUserConnections: int
         :param _OpenCam: <p>用户账号是否开启了密码轮转</p>
         :type OpenCam: bool
+        :param _AccountLockStatus: <p>账号锁定状态</p><p>枚举值：</p><ul><li>locked： 账号已锁定</li><li>normal： 账号正常</li><li>not_supported： 此实例的账号不支持锁定</li></ul><p>MySQL5.7版本及以上支持此功能</p>
+        :type AccountLockStatus: str
         """
         self._Notes = None
         self._Host = None
@@ -101,6 +103,7 @@ class AccountInfo(AbstractModel):
         self._CreateTime = None
         self._MaxUserConnections = None
         self._OpenCam = None
+        self._AccountLockStatus = None
 
     @property
     def Notes(self):
@@ -194,6 +197,17 @@ class AccountInfo(AbstractModel):
     def OpenCam(self, OpenCam):
         self._OpenCam = OpenCam
 
+    @property
+    def AccountLockStatus(self):
+        r"""<p>账号锁定状态</p><p>枚举值：</p><ul><li>locked： 账号已锁定</li><li>normal： 账号正常</li><li>not_supported： 此实例的账号不支持锁定</li></ul><p>MySQL5.7版本及以上支持此功能</p>
+        :rtype: str
+        """
+        return self._AccountLockStatus
+
+    @AccountLockStatus.setter
+    def AccountLockStatus(self, AccountLockStatus):
+        self._AccountLockStatus = AccountLockStatus
+
 
     def _deserialize(self, params):
         self._Notes = params.get("Notes")
@@ -204,6 +218,7 @@ class AccountInfo(AbstractModel):
         self._CreateTime = params.get("CreateTime")
         self._MaxUserConnections = params.get("MaxUserConnections")
         self._OpenCam = params.get("OpenCam")
+        self._AccountLockStatus = params.get("AccountLockStatus")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -27335,6 +27350,40 @@ class LocalBinlogConfigDefault(AbstractModel):
         
 
 
+class LockAccountRequest(AbstractModel):
+    r"""LockAccount请求参数结构体
+
+    """
+
+
+class LockAccountResponse(AbstractModel):
+    r"""LockAccount返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class LogRuleTemplateInfo(AbstractModel):
     r"""审计日志命中规则模板的基本信息
 
@@ -40438,6 +40487,40 @@ class TimeIntervalStrategy(AbstractModel):
         if len(memeber_set) > 0:
             warnings.warn("%s fileds are useless." % ",".join(memeber_set))
         
+
+
+class UnlockAccountRequest(AbstractModel):
+    r"""UnlockAccount请求参数结构体
+
+    """
+
+
+class UnlockAccountResponse(AbstractModel):
+    r"""UnlockAccount返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
 
 
 class UpgradeAnalysisInstanceVersionInfo(AbstractModel):

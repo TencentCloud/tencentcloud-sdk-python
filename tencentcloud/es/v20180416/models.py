@@ -11740,6 +11740,42 @@ class DiDataSourceTke(AbstractModel):
         
 
 
+class DiSinkServerless(AbstractModel):
+    r"""数据接入serverless目的端
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ServerlessId: serverless实例ID
+        :type ServerlessId: str
+        """
+        self._ServerlessId = None
+
+    @property
+    def ServerlessId(self):
+        r"""serverless实例ID
+        :rtype: str
+        """
+        return self._ServerlessId
+
+    @ServerlessId.setter
+    def ServerlessId(self, ServerlessId):
+        self._ServerlessId = ServerlessId
+
+
+    def _deserialize(self, params):
+        self._ServerlessId = params.get("ServerlessId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class DiSourceCvm(AbstractModel):
     r"""数据接入cvm数据源
 
@@ -11747,11 +11783,11 @@ class DiSourceCvm(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _VpcId: 数据源所属vpc id，创建后不允许修改
+        :param _VpcId: <p>数据源所属vpc id，创建后不允许修改</p>
         :type VpcId: str
-        :param _CvmIds: cvm列表
+        :param _CvmIds: <p>cvm列表</p>
         :type CvmIds: list of str
-        :param _LogPaths: 采集路径列表，支持通配符
+        :param _LogPaths: <p>采集路径列表，支持通配符</p>
         :type LogPaths: list of str
         """
         self._VpcId = None
@@ -11760,7 +11796,7 @@ class DiSourceCvm(AbstractModel):
 
     @property
     def VpcId(self):
-        r"""数据源所属vpc id，创建后不允许修改
+        r"""<p>数据源所属vpc id，创建后不允许修改</p>
         :rtype: str
         """
         return self._VpcId
@@ -11771,7 +11807,7 @@ class DiSourceCvm(AbstractModel):
 
     @property
     def CvmIds(self):
-        r"""cvm列表
+        r"""<p>cvm列表</p>
         :rtype: list of str
         """
         return self._CvmIds
@@ -11782,7 +11818,7 @@ class DiSourceCvm(AbstractModel):
 
     @property
     def LogPaths(self):
-        r"""采集路径列表，支持通配符
+        r"""<p>采集路径列表，支持通配符</p>
         :rtype: list of str
         """
         return self._LogPaths
@@ -11813,25 +11849,25 @@ class DiSourceTke(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _VpcId: 数据源所属vpc id，创建后不允许修改
+        :param _VpcId: <p>数据源所属vpc id，创建后不允许修改</p>
         :type VpcId: str
-        :param _TkeId: tke实例id，创建后不允许修改
+        :param _TkeId: <p>tke实例id，创建后不允许修改</p>
         :type TkeId: str
-        :param _IncludeNamespaces: tke包含的命名空间
+        :param _IncludeNamespaces: <p>tke包含的命名空间</p>
         :type IncludeNamespaces: list of str
-        :param _ExcludeNamespaces: tke不包含的命名空间
+        :param _ExcludeNamespaces: <p>tke不包含的命名空间</p>
         :type ExcludeNamespaces: list of str
-        :param _ContainerName: tke容器名称
+        :param _ContainerName: <p>tke容器名称</p>
         :type ContainerName: str
-        :param _LogFilters: tke日志内容过滤
+        :param _LogFilters: <p>tke日志内容过滤</p>
         :type LogFilters: str
-        :param _ConfigContent: tke beats配置项
+        :param _ConfigContent: <p>tke beats配置项</p>
         :type ConfigContent: str
-        :param _PodLabel: tke pod标签
+        :param _PodLabel: <p>tke pod标签</p>
         :type PodLabel: list of DiSourceTkePodLabel
-        :param _InputType: /
+        :param _InputType: <p>/</p>
         :type InputType: str
-        :param _InputPath: tke 日志采集路径
+        :param _InputPath: <p>tke 日志采集路径</p>
         :type InputPath: str
         """
         self._VpcId = None
@@ -11847,7 +11883,7 @@ class DiSourceTke(AbstractModel):
 
     @property
     def VpcId(self):
-        r"""数据源所属vpc id，创建后不允许修改
+        r"""<p>数据源所属vpc id，创建后不允许修改</p>
         :rtype: str
         """
         return self._VpcId
@@ -11858,7 +11894,7 @@ class DiSourceTke(AbstractModel):
 
     @property
     def TkeId(self):
-        r"""tke实例id，创建后不允许修改
+        r"""<p>tke实例id，创建后不允许修改</p>
         :rtype: str
         """
         return self._TkeId
@@ -11869,7 +11905,7 @@ class DiSourceTke(AbstractModel):
 
     @property
     def IncludeNamespaces(self):
-        r"""tke包含的命名空间
+        r"""<p>tke包含的命名空间</p>
         :rtype: list of str
         """
         return self._IncludeNamespaces
@@ -11880,7 +11916,7 @@ class DiSourceTke(AbstractModel):
 
     @property
     def ExcludeNamespaces(self):
-        r"""tke不包含的命名空间
+        r"""<p>tke不包含的命名空间</p>
         :rtype: list of str
         """
         return self._ExcludeNamespaces
@@ -11891,7 +11927,7 @@ class DiSourceTke(AbstractModel):
 
     @property
     def ContainerName(self):
-        r"""tke容器名称
+        r"""<p>tke容器名称</p>
         :rtype: str
         """
         return self._ContainerName
@@ -11902,7 +11938,7 @@ class DiSourceTke(AbstractModel):
 
     @property
     def LogFilters(self):
-        r"""tke日志内容过滤
+        r"""<p>tke日志内容过滤</p>
         :rtype: str
         """
         return self._LogFilters
@@ -11913,7 +11949,7 @@ class DiSourceTke(AbstractModel):
 
     @property
     def ConfigContent(self):
-        r"""tke beats配置项
+        r"""<p>tke beats配置项</p>
         :rtype: str
         """
         return self._ConfigContent
@@ -11924,7 +11960,7 @@ class DiSourceTke(AbstractModel):
 
     @property
     def PodLabel(self):
-        r"""tke pod标签
+        r"""<p>tke pod标签</p>
         :rtype: list of DiSourceTkePodLabel
         """
         return self._PodLabel
@@ -11935,7 +11971,7 @@ class DiSourceTke(AbstractModel):
 
     @property
     def InputType(self):
-        r"""/
+        r"""<p>/</p>
         :rtype: str
         """
         return self._InputType
@@ -11946,7 +11982,7 @@ class DiSourceTke(AbstractModel):
 
     @property
     def InputPath(self):
-        r"""tke 日志采集路径
+        r"""<p>tke 日志采集路径</p>
         :rtype: str
         """
         return self._InputPath
@@ -30780,6 +30816,136 @@ class UpdateRequestTargetNodeTypesRequest(AbstractModel):
 
 class UpdateRequestTargetNodeTypesResponse(AbstractModel):
     r"""UpdateRequestTargetNodeTypes返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class UpdateServerlessDiRequest(AbstractModel):
+    r"""UpdateServerlessDi请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DiId: 数据接入id
+        :type DiId: str
+        :param _DiSourceCvm: 变更cvm数据源配置
+        :type DiSourceCvm: :class:`tencentcloud.es.v20180416.models.DiSourceCvm`
+        :param _DiSourceTke: 变更tke数据源配置
+        :type DiSourceTke: :class:`tencentcloud.es.v20180416.models.DiSourceTke`
+        :param _DiSinkServerless: 目的端serverless
+        :type DiSinkServerless: :class:`tencentcloud.es.v20180416.models.DiSinkServerless`
+        :param _ServerlessId: 目的端serverless索引id
+        :type ServerlessId: str
+        """
+        self._DiId = None
+        self._DiSourceCvm = None
+        self._DiSourceTke = None
+        self._DiSinkServerless = None
+        self._ServerlessId = None
+
+    @property
+    def DiId(self):
+        r"""数据接入id
+        :rtype: str
+        """
+        return self._DiId
+
+    @DiId.setter
+    def DiId(self, DiId):
+        self._DiId = DiId
+
+    @property
+    def DiSourceCvm(self):
+        r"""变更cvm数据源配置
+        :rtype: :class:`tencentcloud.es.v20180416.models.DiSourceCvm`
+        """
+        return self._DiSourceCvm
+
+    @DiSourceCvm.setter
+    def DiSourceCvm(self, DiSourceCvm):
+        self._DiSourceCvm = DiSourceCvm
+
+    @property
+    def DiSourceTke(self):
+        r"""变更tke数据源配置
+        :rtype: :class:`tencentcloud.es.v20180416.models.DiSourceTke`
+        """
+        return self._DiSourceTke
+
+    @DiSourceTke.setter
+    def DiSourceTke(self, DiSourceTke):
+        self._DiSourceTke = DiSourceTke
+
+    @property
+    def DiSinkServerless(self):
+        r"""目的端serverless
+        :rtype: :class:`tencentcloud.es.v20180416.models.DiSinkServerless`
+        """
+        return self._DiSinkServerless
+
+    @DiSinkServerless.setter
+    def DiSinkServerless(self, DiSinkServerless):
+        self._DiSinkServerless = DiSinkServerless
+
+    @property
+    def ServerlessId(self):
+        r"""目的端serverless索引id
+        :rtype: str
+        """
+        return self._ServerlessId
+
+    @ServerlessId.setter
+    def ServerlessId(self, ServerlessId):
+        self._ServerlessId = ServerlessId
+
+
+    def _deserialize(self, params):
+        self._DiId = params.get("DiId")
+        if params.get("DiSourceCvm") is not None:
+            self._DiSourceCvm = DiSourceCvm()
+            self._DiSourceCvm._deserialize(params.get("DiSourceCvm"))
+        if params.get("DiSourceTke") is not None:
+            self._DiSourceTke = DiSourceTke()
+            self._DiSourceTke._deserialize(params.get("DiSourceTke"))
+        if params.get("DiSinkServerless") is not None:
+            self._DiSinkServerless = DiSinkServerless()
+            self._DiSinkServerless._deserialize(params.get("DiSinkServerless"))
+        self._ServerlessId = params.get("ServerlessId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class UpdateServerlessDiResponse(AbstractModel):
+    r"""UpdateServerlessDi返回参数结构体
 
     """
 

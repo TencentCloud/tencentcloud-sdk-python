@@ -10975,6 +10975,145 @@ class DeleteCloudStorageEventResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DeleteCloudStorageVideoRequest(AbstractModel):
+    r"""DeleteCloudStorageVideo请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ProductId: <p>产品id</p>
+        :type ProductId: str
+        :param _DeviceName: <p>设备名</p>
+        :type DeviceName: str
+        :param _StartTime: <p>指定删除视频的开始时间</p><p>参数格式：秒级时间戳</p>
+        :type StartTime: str
+        :param _EndTime: <p>指定删除视频的结束时间</p><p>参数格式：秒级时间戳</p>
+        :type EndTime: str
+        :param _ChannelId: <p>通道id</p>
+        :type ChannelId: str
+        :param _FileId: <p>视频fileId,与时间范围(StartTIme/EndTime)二选一</p>
+        :type FileId: str
+        """
+        self._ProductId = None
+        self._DeviceName = None
+        self._StartTime = None
+        self._EndTime = None
+        self._ChannelId = None
+        self._FileId = None
+
+    @property
+    def ProductId(self):
+        r"""<p>产品id</p>
+        :rtype: str
+        """
+        return self._ProductId
+
+    @ProductId.setter
+    def ProductId(self, ProductId):
+        self._ProductId = ProductId
+
+    @property
+    def DeviceName(self):
+        r"""<p>设备名</p>
+        :rtype: str
+        """
+        return self._DeviceName
+
+    @DeviceName.setter
+    def DeviceName(self, DeviceName):
+        self._DeviceName = DeviceName
+
+    @property
+    def StartTime(self):
+        r"""<p>指定删除视频的开始时间</p><p>参数格式：秒级时间戳</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>指定删除视频的结束时间</p><p>参数格式：秒级时间戳</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def ChannelId(self):
+        r"""<p>通道id</p>
+        :rtype: str
+        """
+        return self._ChannelId
+
+    @ChannelId.setter
+    def ChannelId(self, ChannelId):
+        self._ChannelId = ChannelId
+
+    @property
+    def FileId(self):
+        r"""<p>视频fileId,与时间范围(StartTIme/EndTime)二选一</p>
+        :rtype: str
+        """
+        return self._FileId
+
+    @FileId.setter
+    def FileId(self, FileId):
+        self._FileId = FileId
+
+
+    def _deserialize(self, params):
+        self._ProductId = params.get("ProductId")
+        self._DeviceName = params.get("DeviceName")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._ChannelId = params.get("ChannelId")
+        self._FileId = params.get("FileId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteCloudStorageVideoResponse(AbstractModel):
+    r"""DeleteCloudStorageVideo返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class DeleteDeviceRequest(AbstractModel):
     r"""DeleteDevice请求参数结构体
 

@@ -26837,7 +26837,7 @@ class RecognizeGeneralCardWarnResponse(AbstractModel):
         :type Overlap: :class:`tencentcloud.ocr.v20181119.models.GeneralCardWarnInfo`
         :param _Watermark: <p>是否水印</p>
         :type Watermark: :class:`tencentcloud.ocr.v20181119.models.GeneralCardWarnInfo`
-        :param _Electron: <p>是否电子证照（目前仅支持电子身份证、电子营业执照识别</p>
+        :param _Electron: <p>是否电子证照（目前仅支持电子身份证、电子营业执照识别、电子行驶证、电子驾驶证）</p>
         :type Electron: :class:`tencentcloud.ocr.v20181119.models.GeneralCardWarnInfo`
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -26979,7 +26979,7 @@ class RecognizeGeneralCardWarnResponse(AbstractModel):
 
     @property
     def Electron(self):
-        r"""<p>是否电子证照（目前仅支持电子身份证、电子营业执照识别</p>
+        r"""<p>是否电子证照（目前仅支持电子身份证、电子营业执照识别、电子行驶证、电子驾驶证）</p>
         :rtype: :class:`tencentcloud.ocr.v20181119.models.GeneralCardWarnInfo`
         """
         return self._Electron

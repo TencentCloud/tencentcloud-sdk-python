@@ -481,7 +481,7 @@ class GoosefsClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeDataRepositoryTasksResponse:
         """
-        列出所有的数据流通任务
+        列出所有的数据流动任务
         """
         
         kwargs = {}

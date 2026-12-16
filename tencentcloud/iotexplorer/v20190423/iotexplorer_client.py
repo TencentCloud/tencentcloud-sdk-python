@@ -1283,6 +1283,29 @@ class IotexplorerClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DeleteCloudStorageVideo(self, request):
+        r"""删除云存视频
+
+        :param request: Request instance for DeleteCloudStorageVideo.
+        :type request: :class:`tencentcloud.iotexplorer.v20190423.models.DeleteCloudStorageVideoRequest`
+        :rtype: :class:`tencentcloud.iotexplorer.v20190423.models.DeleteCloudStorageVideoResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteCloudStorageVideo", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteCloudStorageVideoResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DeleteDevice(self, request):
         r"""删除设备
 

@@ -4723,9 +4723,9 @@ class AnonymousInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Operations: 操作列表，支持trackLog(JS/HTTP上传日志  )和realtimeProducer(kafka协议上传日志)
+        :param _Operations: <p>操作列表，支持trackLog(JS/HTTP上传日志  )和realtimeProducer(kafka协议上传日志)</p>
         :type Operations: list of str
-        :param _Conditions: 条件列表
+        :param _Conditions: <p>条件列表</p>
         :type Conditions: list of ConditionInfo
         """
         self._Operations = None
@@ -4733,7 +4733,7 @@ class AnonymousInfo(AbstractModel):
 
     @property
     def Operations(self):
-        r"""操作列表，支持trackLog(JS/HTTP上传日志  )和realtimeProducer(kafka协议上传日志)
+        r"""<p>操作列表，支持trackLog(JS/HTTP上传日志  )和realtimeProducer(kafka协议上传日志)</p>
         :rtype: list of str
         """
         return self._Operations
@@ -4744,7 +4744,7 @@ class AnonymousInfo(AbstractModel):
 
     @property
     def Conditions(self):
-        r"""条件列表
+        r"""<p>条件列表</p>
         :rtype: list of ConditionInfo
         """
         return self._Conditions
@@ -7712,13 +7712,13 @@ class AttackLogInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Content: 攻击日志的详情内容
+        :param _Content: <p>攻击日志的详情内容</p>
         :type Content: str
-        :param _FileName: CLS返回内容
+        :param _FileName: <p>日志文件名称</p>
         :type FileName: str
-        :param _Source: CLS返回内容
+        :param _Source: <p>日志来源</p>
         :type Source: str
-        :param _TimeStamp: CLS返回内容
+        :param _TimeStamp: <p>日志时间</p>
         :type TimeStamp: str
         """
         self._Content = None
@@ -7728,7 +7728,7 @@ class AttackLogInfo(AbstractModel):
 
     @property
     def Content(self):
-        r"""攻击日志的详情内容
+        r"""<p>攻击日志的详情内容</p>
         :rtype: str
         """
         return self._Content
@@ -7739,7 +7739,7 @@ class AttackLogInfo(AbstractModel):
 
     @property
     def FileName(self):
-        r"""CLS返回内容
+        r"""<p>日志文件名称</p>
         :rtype: str
         """
         return self._FileName
@@ -7750,7 +7750,7 @@ class AttackLogInfo(AbstractModel):
 
     @property
     def Source(self):
-        r"""CLS返回内容
+        r"""<p>日志来源</p>
         :rtype: str
         """
         return self._Source
@@ -7761,7 +7761,7 @@ class AttackLogInfo(AbstractModel):
 
     @property
     def TimeStamp(self):
-        r"""CLS返回内容
+        r"""<p>日志时间</p>
         :rtype: str
         """
         return self._TimeStamp
@@ -18209,14 +18209,14 @@ class DeleteBatchIpAccessControlRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Ids: 规则ID列表，支持批量删除
+        :param _Ids: 规则ID列表，支持批量删除，可通过查询批量IP黑白名单接口（DescribeBatchIpAccessControl）获取或在控制台查看
         :type Ids: list of int non-negative
         """
         self._Ids = None
 
     @property
     def Ids(self):
-        r"""规则ID列表，支持批量删除
+        r"""规则ID列表，支持批量删除，可通过查询批量IP黑白名单接口（DescribeBatchIpAccessControl）获取或在控制台查看
         :rtype: list of int non-negative
         """
         return self._Ids
@@ -18463,7 +18463,7 @@ class DeleteCCRuleResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Data: 一般为null
+        :param _Data: 删除结果信息，正常情况下为null
         :type Data: str
         :param _RuleId: 操作的规则Id
         :type RuleId: int
@@ -18476,7 +18476,7 @@ class DeleteCCRuleResponse(AbstractModel):
 
     @property
     def Data(self):
-        r"""一般为null
+        r"""删除结果信息，正常情况下为null
         :rtype: str
         """
         return self._Data
@@ -18523,7 +18523,7 @@ class DeleteCustomRuleRequest(AbstractModel):
         r"""
         :param _Domain: 删除的域名
         :type Domain: str
-        :param _RuleId: 删除的规则ID
+        :param _RuleId: 删除的规则ID，可通过查询自定义规则列表接口（DescribeCustomRuleList）获取或在控制台查看
 说明：支持批量删除，多个规则ID用英文逗号分隔
 与DomainRuleIdList二选一，优先使用DomainRuleIdList
         :type RuleId: str
@@ -18551,7 +18551,7 @@ class DeleteCustomRuleRequest(AbstractModel):
 
     @property
     def RuleId(self):
-        r"""删除的规则ID
+        r"""删除的规则ID，可通过查询自定义规则列表接口（DescribeCustomRuleList）获取或在控制台查看
 说明：支持批量删除，多个规则ID用英文逗号分隔
 与DomainRuleIdList二选一，优先使用DomainRuleIdList
         :rtype: str
@@ -18805,7 +18805,7 @@ class DeleteDomainWhiteRulesResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Data: 出参
+        :param _Data: 删除结果信息，正常情况下为null
         :type Data: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -18815,7 +18815,7 @@ class DeleteDomainWhiteRulesResponse(AbstractModel):
 
     @property
     def Data(self):
-        r"""出参
+        r"""删除结果信息，正常情况下为null
         :rtype: str
         """
         return self._Data
@@ -19173,7 +19173,7 @@ class DeleteIpAccessControlV2Request(AbstractModel):
         :type RuleIds: list of int non-negative
         :param _DeleteAll: 是否删除对应的域名下的所有黑/白IP名单，true表示全部删除，false表示只删除指定IP名单，批量防护不支持
         :type DeleteAll: bool
-        :param _SourceType: 数据来源，'batch'表示批量黑白名单规则，空/不传表示单域名黑白名单规则
+        :param _SourceType: 数据来源，'batch'表示批量黑白名单规则，'custom'或空/不传表示单域名黑白名单规则
         :type SourceType: str
         :param _ActionType: IP黑白名单类型，40为IP白名单，42为IP黑名单，在DeleteAll为true的时候必传此参数
         :type ActionType: int
@@ -19219,7 +19219,7 @@ class DeleteIpAccessControlV2Request(AbstractModel):
 
     @property
     def SourceType(self):
-        r"""数据来源，'batch'表示批量黑白名单规则，空/不传表示单域名黑白名单规则
+        r"""数据来源，'batch'表示批量黑白名单规则，'custom'或空/不传表示单域名黑白名单规则
         :rtype: str
         """
         return self._SourceType
@@ -19912,7 +19912,7 @@ class DeleteSessionRequest(AbstractModel):
         r"""
         :param _Domain: 域名
         :type Domain: str
-        :param _Edition: clb-waf 或者 sprta-waf
+        :param _Edition: clb-waf 或者 sparta-waf
         :type Edition: str
         :param _SessionID: 要删除的SessionID
         :type SessionID: int
@@ -19934,7 +19934,7 @@ class DeleteSessionRequest(AbstractModel):
 
     @property
     def Edition(self):
-        r"""clb-waf 或者 sprta-waf
+        r"""clb-waf 或者 sparta-waf
         :rtype: str
         """
         return self._Edition
@@ -24200,7 +24200,7 @@ class DescribeBatchCustomRuleListResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Data: 操作成功
+        :param _Data: 批量自定义规则列表数据
         :type Data: :class:`tencentcloud.waf.v20180125.models.BatchCustomRuleListData`
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -24210,7 +24210,7 @@ class DescribeBatchCustomRuleListResponse(AbstractModel):
 
     @property
     def Data(self):
-        r"""操作成功
+        r"""批量自定义规则列表数据
         :rtype: :class:`tencentcloud.waf.v20180125.models.BatchCustomRuleListData`
         """
         return self._Data
@@ -39604,7 +39604,7 @@ class FreshAntiFakeUrlRequest(AbstractModel):
         r"""
         :param _Domain: 域名
         :type Domain: str
-        :param _Id: Id
+        :param _Id: 防篡改配置记录 ID，可通过查询防篡改规则列表接口（DescribeAntiFakeRules）获取或在控制台查看
         :type Id: int
         """
         self._Domain = None
@@ -39623,7 +39623,7 @@ class FreshAntiFakeUrlRequest(AbstractModel):
 
     @property
     def Id(self):
-        r"""Id
+        r"""防篡改配置记录 ID，可通过查询防篡改规则列表接口（DescribeAntiFakeRules）获取或在控制台查看
         :rtype: int
         """
         return self._Id
@@ -44123,7 +44123,7 @@ class IpAccessControlItem(AbstractModel):
         :type ValidTs: int
         :param _ValidStatus: 生效状态
         :type ValidStatus: int
-        :param _RuleId: 55000001
+        :param _RuleId: 黑白名单规则ID
         :type RuleId: int
         :param _IpList: IP列表
         :type IpList: list of str
@@ -44241,7 +44241,7 @@ class IpAccessControlItem(AbstractModel):
 
     @property
     def RuleId(self):
-        r"""55000001
+        r"""黑白名单规则ID
         :rtype: int
         """
         return self._RuleId
@@ -49191,7 +49191,7 @@ class ModifyAntiFakeUrlStatusRequest(AbstractModel):
         r"""
         :param _Domain: 域名
         :type Domain: str
-        :param _Status: 防篡改规则状态，0表示关闭，1表示开启
+        :param _Status: 防篡改规则状态，0或2表示关闭，1或3表示开启
         :type Status: int
         :param _Ids: Id列表
         :type Ids: list of int non-negative
@@ -49213,7 +49213,7 @@ class ModifyAntiFakeUrlStatusRequest(AbstractModel):
 
     @property
     def Status(self):
-        r"""防篡改规则状态，0表示关闭，1表示开启
+        r"""防篡改规则状态，0或2表示关闭，1或3表示开启
         :rtype: int
         """
         return self._Status
@@ -50624,7 +50624,7 @@ class ModifyAttackWhiteRuleResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _RuleId: 规则总数
+        :param _RuleId: 被修改的规则ID
         :type RuleId: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -50634,7 +50634,7 @@ class ModifyAttackWhiteRuleResponse(AbstractModel):
 
     @property
     def RuleId(self):
-        r"""规则总数
+        r"""被修改的规则ID
         :rtype: int
         """
         return self._RuleId
@@ -54550,7 +54550,7 @@ class ModifyIpAccessControlRequest(AbstractModel):
         :type InstanceId: str
         :param _Edition: WAF实例类型，sparta-waf表示SAAS型WAF，clb-waf表示负载均衡型WAF
         :type Edition: str
-        :param _SourceType: 是否为批量防护IP黑白名单，当为批量防护IP黑白名单时，取值为batch，否则为空
+        :param _SourceType: 数据来源，batch表示批量防护IP黑白名单，custom或空表示单域名自定义IP黑白名单
         :type SourceType: str
         :param _Note: 备注
         :type Note: str
@@ -54655,7 +54655,7 @@ class ModifyIpAccessControlRequest(AbstractModel):
 
     @property
     def SourceType(self):
-        r"""是否为批量防护IP黑白名单，当为批量防护IP黑白名单时，取值为batch，否则为空
+        r"""数据来源，batch表示批量防护IP黑白名单，custom或空表示单域名自定义IP黑白名单
         :rtype: str
         """
         return self._SourceType
@@ -66913,70 +66913,63 @@ class TopicInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _LogsetId: 日志集ID
+        :param _LogsetId: <p>日志集ID</p>
         :type LogsetId: str
-        :param _TopicId: 主题ID
+        :param _TopicId: <p>主题ID</p>
         :type TopicId: str
-        :param _TopicName: 主题名称
+        :param _TopicName: <p>主题名称</p>
         :type TopicName: str
-        :param _PartitionCount: 主题分区个数
+        :param _PartitionCount: <p>主题分区个数</p>
         :type PartitionCount: int
-        :param _Index: 主题是否开启索引（主题类型需为日志主题）
+        :param _Index: <p>主题是否开启索引（主题类型需为日志主题）</p>
         :type Index: bool
-        :param _AssumerName: 云产品标识，主题由其它云产品创建时，该字段会显示云产品名称，例如CDN、TKE
+        :param _AssumerName: <p>云产品标识，主题由其它云产品创建时，该字段会显示云产品名称，例如CDN、TKE</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type AssumerName: str
-        :param _CreateTime: 创建时间
+        :param _CreateTime: <p>创建时间</p>
         :type CreateTime: str
-        :param _Status: 主题是否开启采集，true：开启采集；false：关闭采集。
-创建日志主题时默认开启，可通过SDK调用ModifyTopic修改此字段。
-控制台目前不支持修改此参数。
+        :param _Status: <p>主题是否开启采集，true：开启采集；false：关闭采集。<br>创建日志主题时默认开启，可通过SDK调用ModifyTopic修改此字段。<br>控制台目前不支持修改此参数。</p>
         :type Status: bool
-        :param _Tags: 主题绑定的标签信息
+        :param _Tags: <p>主题绑定的标签信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Tags: list of Tag
-        :param _AutoSplit: 该主题是否开启自动分裂
+        :param _AutoSplit: <p>该主题是否开启自动分裂</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type AutoSplit: bool
-        :param _MaxSplitPartitions: 若开启自动分裂的话，该主题能够允许的最大分区数
+        :param _MaxSplitPartitions: <p>若开启自动分裂的话，该主题能够允许的最大分区数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type MaxSplitPartitions: int
-        :param _StorageType: 主题的存储类型
+        :param _StorageType: <p>主题的存储类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type StorageType: str
-        :param _Period: 生命周期，单位天，可取值范围1~3600。取值为3640时代表永久保存
+        :param _Period: <p>生命周期，单位天，可取值范围1~3600。取值为3640时代表永久保存</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Period: int
-        :param _SubAssumerName: 云产品二级标识，日志主题由其它云产品创建时，该字段会显示云产品名称及其日志类型的二级分类，例如TKE-Audit、TKE-Event。部分云产品仅有云产品标识(AssumerName)，无该字段。
+        :param _SubAssumerName: <p>云产品二级标识，日志主题由其它云产品创建时，该字段会显示云产品名称及其日志类型的二级分类，例如TKE-Audit、TKE-Event。部分云产品仅有云产品标识(AssumerName)，无该字段。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type SubAssumerName: str
-        :param _Describes: 主题描述
+        :param _Describes: <p>主题描述</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Describes: str
-        :param _HotPeriod: 开启日志沉降，标准存储的生命周期， hotPeriod < Period。
-标准存储为 hotPeriod, 低频存储则为 Period-hotPeriod。（主题类型需为日志主题）
-HotPeriod=0为没有开启日志沉降。
+        :param _HotPeriod: <p>开启日志沉降，标准存储的生命周期， hotPeriod &lt; Period。<br>标准存储为 hotPeriod, 低频存储则为 Period-hotPeriod。（主题类型需为日志主题）<br>HotPeriod=0为没有开启日志沉降。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type HotPeriod: int
-        :param _BizType: 主题类型。
-- 0: 日志主题 
-- 1: 指标主题
+        :param _BizType: <p>主题类型。</p><ul><li>0: 日志主题 </li><li>1: 指标主题</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
         :type BizType: int
-        :param _IsWebTracking: 免鉴权开关。 false：关闭； true：开启。
-开启后将支持指定操作匿名访问该日志主题。详情请参见[日志主题](https://cloud.tencent.com/document/product/614/41035)。
+        :param _IsWebTracking: <p>免鉴权开关。 false：关闭； true：开启。<br>开启后将支持指定操作匿名访问该日志主题。详情请参见<a href="https://cloud.tencent.com/document/product/614/41035">日志主题</a>。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type IsWebTracking: bool
-        :param _Extends: 日志主题扩展信息
+        :param _Extends: <p>日志主题扩展信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Extends: :class:`tencentcloud.waf.v20180125.models.TopicExtendInfo`
-        :param _TopicAsyncTaskID: 异步迁移任务ID
+        :param _TopicAsyncTaskID: <p>异步迁移任务ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type TopicAsyncTaskID: str
-        :param _MigrationStatus: 异步迁移状态
+        :param _MigrationStatus: <p>异步迁移状态</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type MigrationStatus: int
-        :param _EffectiveDate: 异步迁移完成后，预计生效日期
+        :param _EffectiveDate: <p>异步迁移完成后，预计生效日期</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type EffectiveDate: str
         """
@@ -67005,7 +66998,7 @@ HotPeriod=0为没有开启日志沉降。
 
     @property
     def LogsetId(self):
-        r"""日志集ID
+        r"""<p>日志集ID</p>
         :rtype: str
         """
         return self._LogsetId
@@ -67016,7 +67009,7 @@ HotPeriod=0为没有开启日志沉降。
 
     @property
     def TopicId(self):
-        r"""主题ID
+        r"""<p>主题ID</p>
         :rtype: str
         """
         return self._TopicId
@@ -67027,7 +67020,7 @@ HotPeriod=0为没有开启日志沉降。
 
     @property
     def TopicName(self):
-        r"""主题名称
+        r"""<p>主题名称</p>
         :rtype: str
         """
         return self._TopicName
@@ -67038,7 +67031,7 @@ HotPeriod=0为没有开启日志沉降。
 
     @property
     def PartitionCount(self):
-        r"""主题分区个数
+        r"""<p>主题分区个数</p>
         :rtype: int
         """
         return self._PartitionCount
@@ -67049,7 +67042,7 @@ HotPeriod=0为没有开启日志沉降。
 
     @property
     def Index(self):
-        r"""主题是否开启索引（主题类型需为日志主题）
+        r"""<p>主题是否开启索引（主题类型需为日志主题）</p>
         :rtype: bool
         """
         return self._Index
@@ -67060,7 +67053,7 @@ HotPeriod=0为没有开启日志沉降。
 
     @property
     def AssumerName(self):
-        r"""云产品标识，主题由其它云产品创建时，该字段会显示云产品名称，例如CDN、TKE
+        r"""<p>云产品标识，主题由其它云产品创建时，该字段会显示云产品名称，例如CDN、TKE</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -67072,7 +67065,7 @@ HotPeriod=0为没有开启日志沉降。
 
     @property
     def CreateTime(self):
-        r"""创建时间
+        r"""<p>创建时间</p>
         :rtype: str
         """
         return self._CreateTime
@@ -67083,9 +67076,7 @@ HotPeriod=0为没有开启日志沉降。
 
     @property
     def Status(self):
-        r"""主题是否开启采集，true：开启采集；false：关闭采集。
-创建日志主题时默认开启，可通过SDK调用ModifyTopic修改此字段。
-控制台目前不支持修改此参数。
+        r"""<p>主题是否开启采集，true：开启采集；false：关闭采集。<br>创建日志主题时默认开启，可通过SDK调用ModifyTopic修改此字段。<br>控制台目前不支持修改此参数。</p>
         :rtype: bool
         """
         return self._Status
@@ -67096,7 +67087,7 @@ HotPeriod=0为没有开启日志沉降。
 
     @property
     def Tags(self):
-        r"""主题绑定的标签信息
+        r"""<p>主题绑定的标签信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of Tag
         """
@@ -67108,7 +67099,7 @@ HotPeriod=0为没有开启日志沉降。
 
     @property
     def AutoSplit(self):
-        r"""该主题是否开启自动分裂
+        r"""<p>该主题是否开启自动分裂</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: bool
         """
@@ -67120,7 +67111,7 @@ HotPeriod=0为没有开启日志沉降。
 
     @property
     def MaxSplitPartitions(self):
-        r"""若开启自动分裂的话，该主题能够允许的最大分区数
+        r"""<p>若开启自动分裂的话，该主题能够允许的最大分区数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -67132,7 +67123,7 @@ HotPeriod=0为没有开启日志沉降。
 
     @property
     def StorageType(self):
-        r"""主题的存储类型
+        r"""<p>主题的存储类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -67144,7 +67135,7 @@ HotPeriod=0为没有开启日志沉降。
 
     @property
     def Period(self):
-        r"""生命周期，单位天，可取值范围1~3600。取值为3640时代表永久保存
+        r"""<p>生命周期，单位天，可取值范围1~3600。取值为3640时代表永久保存</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -67156,7 +67147,7 @@ HotPeriod=0为没有开启日志沉降。
 
     @property
     def SubAssumerName(self):
-        r"""云产品二级标识，日志主题由其它云产品创建时，该字段会显示云产品名称及其日志类型的二级分类，例如TKE-Audit、TKE-Event。部分云产品仅有云产品标识(AssumerName)，无该字段。
+        r"""<p>云产品二级标识，日志主题由其它云产品创建时，该字段会显示云产品名称及其日志类型的二级分类，例如TKE-Audit、TKE-Event。部分云产品仅有云产品标识(AssumerName)，无该字段。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -67168,7 +67159,7 @@ HotPeriod=0为没有开启日志沉降。
 
     @property
     def Describes(self):
-        r"""主题描述
+        r"""<p>主题描述</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -67180,9 +67171,7 @@ HotPeriod=0为没有开启日志沉降。
 
     @property
     def HotPeriod(self):
-        r"""开启日志沉降，标准存储的生命周期， hotPeriod < Period。
-标准存储为 hotPeriod, 低频存储则为 Period-hotPeriod。（主题类型需为日志主题）
-HotPeriod=0为没有开启日志沉降。
+        r"""<p>开启日志沉降，标准存储的生命周期， hotPeriod &lt; Period。<br>标准存储为 hotPeriod, 低频存储则为 Period-hotPeriod。（主题类型需为日志主题）<br>HotPeriod=0为没有开启日志沉降。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -67194,9 +67183,7 @@ HotPeriod=0为没有开启日志沉降。
 
     @property
     def BizType(self):
-        r"""主题类型。
-- 0: 日志主题 
-- 1: 指标主题
+        r"""<p>主题类型。</p><ul><li>0: 日志主题 </li><li>1: 指标主题</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -67208,8 +67195,7 @@ HotPeriod=0为没有开启日志沉降。
 
     @property
     def IsWebTracking(self):
-        r"""免鉴权开关。 false：关闭； true：开启。
-开启后将支持指定操作匿名访问该日志主题。详情请参见[日志主题](https://cloud.tencent.com/document/product/614/41035)。
+        r"""<p>免鉴权开关。 false：关闭； true：开启。<br>开启后将支持指定操作匿名访问该日志主题。详情请参见<a href="https://cloud.tencent.com/document/product/614/41035">日志主题</a>。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: bool
         """
@@ -67221,7 +67207,7 @@ HotPeriod=0为没有开启日志沉降。
 
     @property
     def Extends(self):
-        r"""日志主题扩展信息
+        r"""<p>日志主题扩展信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.waf.v20180125.models.TopicExtendInfo`
         """
@@ -67233,7 +67219,7 @@ HotPeriod=0为没有开启日志沉降。
 
     @property
     def TopicAsyncTaskID(self):
-        r"""异步迁移任务ID
+        r"""<p>异步迁移任务ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -67245,7 +67231,7 @@ HotPeriod=0为没有开启日志沉降。
 
     @property
     def MigrationStatus(self):
-        r"""异步迁移状态
+        r"""<p>异步迁移状态</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -67257,7 +67243,7 @@ HotPeriod=0为没有开启日志沉降。
 
     @property
     def EffectiveDate(self):
-        r"""异步迁移完成后，预计生效日期
+        r"""<p>异步迁移完成后，预计生效日期</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -68209,7 +68195,7 @@ class UpsertCCAutoStatusRequest(AbstractModel):
         :type Domain: str
         :param _Value: 状态值
         :type Value: int
-        :param _Edition: 版本：clb-waf, spart-waf
+        :param _Edition: 版本：clb-waf, sparta-waf
         :type Edition: str
         """
         self._Domain = None
@@ -68240,7 +68226,7 @@ class UpsertCCAutoStatusRequest(AbstractModel):
 
     @property
     def Edition(self):
-        r"""版本：clb-waf, spart-waf
+        r"""版本：clb-waf, sparta-waf
         :rtype: str
         """
         return self._Edition
@@ -68364,11 +68350,11 @@ class UpsertCCRuleRequest(AbstractModel):
         :type ActionRatio: int
         :param _Source: 规则来源
         :type Source: str
-        :param _JobType: forever
+        :param _JobType: 定时任务类型：forever（永久生效）、TimedJob（定时执行）、CronJob（周期执行）
         :type JobType: str
-        :param _JobDateTime: 无
+        :param _JobDateTime: 定时或周期任务时间配置
         :type JobDateTime: :class:`tencentcloud.waf.v20180125.models.JobDateTime`
-        :param _ExpireTime: 0
+        :param _ExpireTime: 规则过期时间（秒级Unix时间戳），0表示永不过期
         :type ExpireTime: int
         :param _ValidStatus: 有效性
         :type ValidStatus: int
@@ -68680,7 +68666,7 @@ class UpsertCCRuleRequest(AbstractModel):
 
     @property
     def JobType(self):
-        r"""forever
+        r"""定时任务类型：forever（永久生效）、TimedJob（定时执行）、CronJob（周期执行）
         :rtype: str
         """
         return self._JobType
@@ -68691,7 +68677,7 @@ class UpsertCCRuleRequest(AbstractModel):
 
     @property
     def JobDateTime(self):
-        r"""无
+        r"""定时或周期任务时间配置
         :rtype: :class:`tencentcloud.waf.v20180125.models.JobDateTime`
         """
         return self._JobDateTime
@@ -68702,7 +68688,7 @@ class UpsertCCRuleRequest(AbstractModel):
 
     @property
     def ExpireTime(self):
-        r"""0
+        r"""规则过期时间（秒级Unix时间戳），0表示永不过期
         :rtype: int
         """
         return self._ExpireTime

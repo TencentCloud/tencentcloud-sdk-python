@@ -212,6 +212,24 @@ class TrtcClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CreateImageModerationSync(
+            self,
+            request: models.CreateImageModerationSyncRequest,
+            opts: Dict = None,
+    ) -> models.CreateImageModerationSyncResponse:
+        """
+        图片同步内容理解接口
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateImageModerationSync"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateImageModerationSyncResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreateLiveStreamModeration(
             self,
             request: models.CreateLiveStreamModerationRequest,

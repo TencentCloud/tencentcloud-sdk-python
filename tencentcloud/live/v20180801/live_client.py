@@ -2996,6 +2996,29 @@ class LiveClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeDomainBlackWhiteIpList(self, request):
+        r"""获取播放域名，ip 访问控制，黑白名单信息。
+
+        :param request: Request instance for DescribeDomainBlackWhiteIpList.
+        :type request: :class:`tencentcloud.live.v20180801.models.DescribeDomainBlackWhiteIpListRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.DescribeDomainBlackWhiteIpListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeDomainBlackWhiteIpList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeDomainBlackWhiteIpListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeGroupProIspPlayInfoList(self, request):
         r"""该接口为监控数据接口，数据采集及统计方式与计费数据不同，仅供运营分析使用，不能用于计费对账参考。
         查询按省份和运营商分组的下行播放数据。

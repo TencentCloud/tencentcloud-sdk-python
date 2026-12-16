@@ -677,6 +677,9 @@ RESOURCENOTFOUND_CRTDATENOTFOUND = 'ResourceNotFound.CrtDateNotFound'
 # 未找到证书信息。
 RESOURCENOTFOUND_CRTDOMAINNOTFOUND = 'ResourceNotFound.CrtDomainNotFound'
 
+# 域名已禁用。
+RESOURCENOTFOUND_DOMAINDISABLED = 'ResourceNotFound.DomainDisabled'
+
 # 域名没有备案。
 RESOURCENOTFOUND_DOMAINNORECORD = 'ResourceNotFound.DomainNoRecord'
 

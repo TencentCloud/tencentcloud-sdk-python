@@ -8531,26 +8531,29 @@ class DescribeRecordPlaybackUrlRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ChannelId: 设备通道ID
+        :param _ChannelId: <p>设备通道ID</p>
         :type ChannelId: str
-        :param _StartTime: 回放开始时间，UTC秒数，例如：1662114146，开始和结束时间段最长为一天，且不能跨天
+        :param _StartTime: <p>回放开始时间，UTC秒数，例如：1662114146，开始和结束时间段最长为一天，且不能跨天</p>
         :type StartTime: int
-        :param _EndTime: 回放结束时间，UTC秒数，例如：1662114246，开始和结束时间段最长为一天，且不能跨天
+        :param _EndTime: <p>回放结束时间，UTC秒数，例如：1662114246，开始和结束时间段最长为一天，且不能跨天</p>
         :type EndTime: int
-        :param _IsInternal: 是否获取内网地址
+        :param _IsInternal: <p>是否获取内网地址</p>
         :type IsInternal: bool
-        :param _CorrectTimestamp: 云录像回放时，是否需要开启时间戳矫正，主要解决时间戳反转、回退等问题导致无法播放
+        :param _CorrectTimestamp: <p>云录像回放时，是否需要开启时间戳矫正，主要解决时间戳反转、回退等问题导致无法播放</p>
         :type CorrectTimestamp: bool
+        :param _Scale: <p>播放倍速，仅对 flv 地址生效。可选值：0.25、0.5、1、2、4、8。不带默认是 1 倍速</p><p>默认值：1</p>
+        :type Scale: float
         """
         self._ChannelId = None
         self._StartTime = None
         self._EndTime = None
         self._IsInternal = None
         self._CorrectTimestamp = None
+        self._Scale = None
 
     @property
     def ChannelId(self):
-        r"""设备通道ID
+        r"""<p>设备通道ID</p>
         :rtype: str
         """
         return self._ChannelId
@@ -8561,7 +8564,7 @@ class DescribeRecordPlaybackUrlRequest(AbstractModel):
 
     @property
     def StartTime(self):
-        r"""回放开始时间，UTC秒数，例如：1662114146，开始和结束时间段最长为一天，且不能跨天
+        r"""<p>回放开始时间，UTC秒数，例如：1662114146，开始和结束时间段最长为一天，且不能跨天</p>
         :rtype: int
         """
         return self._StartTime
@@ -8572,7 +8575,7 @@ class DescribeRecordPlaybackUrlRequest(AbstractModel):
 
     @property
     def EndTime(self):
-        r"""回放结束时间，UTC秒数，例如：1662114246，开始和结束时间段最长为一天，且不能跨天
+        r"""<p>回放结束时间，UTC秒数，例如：1662114246，开始和结束时间段最长为一天，且不能跨天</p>
         :rtype: int
         """
         return self._EndTime
@@ -8583,7 +8586,7 @@ class DescribeRecordPlaybackUrlRequest(AbstractModel):
 
     @property
     def IsInternal(self):
-        r"""是否获取内网地址
+        r"""<p>是否获取内网地址</p>
         :rtype: bool
         """
         return self._IsInternal
@@ -8594,7 +8597,7 @@ class DescribeRecordPlaybackUrlRequest(AbstractModel):
 
     @property
     def CorrectTimestamp(self):
-        r"""云录像回放时，是否需要开启时间戳矫正，主要解决时间戳反转、回退等问题导致无法播放
+        r"""<p>云录像回放时，是否需要开启时间戳矫正，主要解决时间戳反转、回退等问题导致无法播放</p>
         :rtype: bool
         """
         return self._CorrectTimestamp
@@ -8603,6 +8606,17 @@ class DescribeRecordPlaybackUrlRequest(AbstractModel):
     def CorrectTimestamp(self, CorrectTimestamp):
         self._CorrectTimestamp = CorrectTimestamp
 
+    @property
+    def Scale(self):
+        r"""<p>播放倍速，仅对 flv 地址生效。可选值：0.25、0.5、1、2、4、8。不带默认是 1 倍速</p><p>默认值：1</p>
+        :rtype: float
+        """
+        return self._Scale
+
+    @Scale.setter
+    def Scale(self, Scale):
+        self._Scale = Scale
+
 
     def _deserialize(self, params):
         self._ChannelId = params.get("ChannelId")
@@ -8610,6 +8624,7 @@ class DescribeRecordPlaybackUrlRequest(AbstractModel):
         self._EndTime = params.get("EndTime")
         self._IsInternal = params.get("IsInternal")
         self._CorrectTimestamp = params.get("CorrectTimestamp")
+        self._Scale = params.get("Scale")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -8627,7 +8642,7 @@ class DescribeRecordPlaybackUrlResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Data: 返回结果
+        :param _Data: <p>返回结果</p>
         :type Data: :class:`tencentcloud.iss.v20230517.models.RecordPlaybackUrl`
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -8637,7 +8652,7 @@ class DescribeRecordPlaybackUrlResponse(AbstractModel):
 
     @property
     def Data(self):
-        r"""返回结果
+        r"""<p>返回结果</p>
         :rtype: :class:`tencentcloud.iss.v20230517.models.RecordPlaybackUrl`
         """
         return self._Data

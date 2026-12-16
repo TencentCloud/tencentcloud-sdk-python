@@ -680,9 +680,9 @@ class BindBusinessResourceConnectorGroupRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ServiceId: 要绑定连接器的业务资源id，创建时候响应会返回，修改调用端自己获取传递
+        :param _ServiceId: <p>要绑定连接器的业务资源id，创建时候响应会返回，修改调用端自己获取传递</p>
         :type ServiceId: int
-        :param _ConnectorGroupId: 业务资源要绑定的连接器id
+        :param _ConnectorGroupId: <p>业务资源要绑定的连接器 ID，可通过查询连接器分组列表接口获取，或在控制台查看</p>
         :type ConnectorGroupId: str
         """
         self._ServiceId = None
@@ -690,7 +690,7 @@ class BindBusinessResourceConnectorGroupRequest(AbstractModel):
 
     @property
     def ServiceId(self):
-        r"""要绑定连接器的业务资源id，创建时候响应会返回，修改调用端自己获取传递
+        r"""<p>要绑定连接器的业务资源id，创建时候响应会返回，修改调用端自己获取传递</p>
         :rtype: int
         """
         return self._ServiceId
@@ -701,7 +701,7 @@ class BindBusinessResourceConnectorGroupRequest(AbstractModel):
 
     @property
     def ConnectorGroupId(self):
-        r"""业务资源要绑定的连接器id
+        r"""<p>业务资源要绑定的连接器 ID，可通过查询连接器分组列表接口获取，或在控制台查看</p>
         :rtype: str
         """
         return self._ConnectorGroupId
@@ -4135,7 +4135,7 @@ class DescribeAccountGroupsPageResp(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Items: 账户分响应对象集合
+        :param _Items: <p>账户分组响应对象集合</p>
         :type Items: list of DescribeAccountGroupsData
         :param _Page: 分页公共对象
         :type Page: :class:`tencentcloud.ioa.v20220601.models.Paging`
@@ -4145,7 +4145,7 @@ class DescribeAccountGroupsPageResp(AbstractModel):
 
     @property
     def Items(self):
-        r"""账户分响应对象集合
+        r"""<p>账户分组响应对象集合</p>
         :rtype: list of DescribeAccountGroupsData
         """
         return self._Items
@@ -4422,7 +4422,7 @@ class DescribeAccountResourcesItems(AbstractModel):
         :param _Id: 关系id(只支持32位)
 注意：此字段可能返回 null，表示取不到有效值。
         :type Id: int
-        :param _AreaName: 资源名称
+        :param _AreaName: <p>所属资源组名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type AreaName: str
         """
@@ -4586,7 +4586,7 @@ class DescribeAccountResourcesItems(AbstractModel):
 
     @property
     def AreaName(self):
-        r"""资源名称
+        r"""<p>所属资源组名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -7868,32 +7868,7 @@ class DescribeDLPFileDetectTaskResult(AbstractModel):
         :type FileName: str
         :param _Status: 检测执行状态：0未执行 1等待执行 2执行中 3执行失败 4执行完成 
         :type Status: int
-        :param _DetectResult:     FileAbstract:文件摘要
-    FileAttr:文件属性
-    FileCategory:命中分级分类 array
-    FileContent:命中信息json(array)
-	            RuleId:规则Id
-				RuleName:规则名称
-				RuleLevel:规则等级
-				Hits：命中词库内容
-				    LibraryId：词库Id
-					LibraryType:词库类型
-					LibraryName:词库名称
-					Attribute: 命中属性 doc.Content文件内容|doc.FileSize文件大小|doc.Name文件名|doc.Type文件类型
-					String  待匹配内容
-					Content 命中内容
-                HitsTotal 规则命中次数
-    FileMd5 文件ND5
-    FileName 文件名
-    FileSize 文件大小
-    FileType 文件后缀
-    FileTypeName 文件类型名称
-    FinalDataLevel 命中最高等级
-    NodeId 节点唯一Id
-    NodeIp 节点IP
-    NodeName 节点名称
-    OperateTime 文件操作时间
-    Url 文件下载Url
+        :param _DetectResult: <p>FileAbstract:文件摘要<br>    FileAttr:文件属性<br>    FileCategory:命中分级分类 array<br>    FileContent:命中信息json(array)<br>                RuleId:规则Id<br>                RuleName:规则名称<br>                RuleLevel:规则等级<br>                Hits：命中词库内容<br>                    LibraryId：词库Id<br>                    LibraryType:词库类型<br>                    LibraryName:词库名称<br>                    Attribute: 命中属性 doc.Content文件内容|doc.FileSize文件大小|doc.Name文件名|doc.Type文件类型<br>                    String  待匹配内容<br>                    Content 命中内容<br>                HitsTotal 规则命中次数<br>    FileMd5 文件MD5<br>    FileName 文件名<br>    FileSize 文件大小<br>    FileType 文件后缀<br>    FileTypeName 文件类型名称<br>    FinalDataLevel 命中最高等级<br>    NodeId 节点唯一Id<br>    NodeIp 节点IP<br>    NodeName 节点名称<br>    OperateTime 文件操作时间<br>    Url 文件下载Url</p>
         :type DetectResult: str
         :param _Message: 检测执行状态描述
         :type Message: str
@@ -7939,32 +7914,7 @@ class DescribeDLPFileDetectTaskResult(AbstractModel):
 
     @property
     def DetectResult(self):
-        r"""    FileAbstract:文件摘要
-    FileAttr:文件属性
-    FileCategory:命中分级分类 array
-    FileContent:命中信息json(array)
-	            RuleId:规则Id
-				RuleName:规则名称
-				RuleLevel:规则等级
-				Hits：命中词库内容
-				    LibraryId：词库Id
-					LibraryType:词库类型
-					LibraryName:词库名称
-					Attribute: 命中属性 doc.Content文件内容|doc.FileSize文件大小|doc.Name文件名|doc.Type文件类型
-					String  待匹配内容
-					Content 命中内容
-                HitsTotal 规则命中次数
-    FileMd5 文件ND5
-    FileName 文件名
-    FileSize 文件大小
-    FileType 文件后缀
-    FileTypeName 文件类型名称
-    FinalDataLevel 命中最高等级
-    NodeId 节点唯一Id
-    NodeIp 节点IP
-    NodeName 节点名称
-    OperateTime 文件操作时间
-    Url 文件下载Url
+        r"""<p>FileAbstract:文件摘要<br>    FileAttr:文件属性<br>    FileCategory:命中分级分类 array<br>    FileContent:命中信息json(array)<br>                RuleId:规则Id<br>                RuleName:规则名称<br>                RuleLevel:规则等级<br>                Hits：命中词库内容<br>                    LibraryId：词库Id<br>                    LibraryType:词库类型<br>                    LibraryName:词库名称<br>                    Attribute: 命中属性 doc.Content文件内容|doc.FileSize文件大小|doc.Name文件名|doc.Type文件类型<br>                    String  待匹配内容<br>                    Content 命中内容<br>                HitsTotal 规则命中次数<br>    FileMd5 文件MD5<br>    FileName 文件名<br>    FileSize 文件大小<br>    FileType 文件后缀<br>    FileTypeName 文件类型名称<br>    FinalDataLevel 命中最高等级<br>    NodeId 节点唯一Id<br>    NodeIp 节点IP<br>    NodeName 节点名称<br>    OperateTime 文件操作时间<br>    Url 文件下载Url</p>
         :rtype: str
         """
         return self._DetectResult
@@ -8008,7 +7958,7 @@ class DescribeDLPFileDetectTaskResultRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DomainInstanceId: 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+        :param _DomainInstanceId: <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
         :type DomainInstanceId: str
         :param _TaskRequestId: 任务请求Id
         :type TaskRequestId: str
@@ -8018,7 +7968,7 @@ class DescribeDLPFileDetectTaskResultRequest(AbstractModel):
 
     @property
     def DomainInstanceId(self):
-        r"""管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+        r"""<p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
         :rtype: str
         """
         return self._DomainInstanceId
@@ -12381,7 +12331,7 @@ class DescribeVirtualAccountsData(AbstractModel):
         :param _GroupName: <p>账户组名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type GroupName: str
-        :param _AccountId: <p>关联服务器名称(只支持32位)</p>
+        :param _AccountId: <p>账户 ID（只支持 32 位）</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type AccountId: int
         :param _Source: <p>账户源(只支持32位)</p>
@@ -12490,7 +12440,7 @@ class DescribeVirtualAccountsData(AbstractModel):
 
     @property
     def AccountId(self):
-        r"""<p>关联服务器名称(只支持32位)</p>
+        r"""<p>账户 ID（只支持 32 位）</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -18140,7 +18090,7 @@ class ModifyVirtualDeviceGroupsRequest(AbstractModel):
         r"""
         :param _DeviceList: 必填，操作的设备列表数据
         :type DeviceList: list of ModifyVirtualDeviceGroupsReqItem
-        :param _DomainInstanceId: 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+        :param _DomainInstanceId: <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
         :type DomainInstanceId: str
         :param _DeviceVirtualGroupId: 添加到的终端自定义分组id。和DeviceVirtualGroupIds互斥，必填其一，优先使用本参数
         :type DeviceVirtualGroupId: int
@@ -18168,7 +18118,7 @@ class ModifyVirtualDeviceGroupsRequest(AbstractModel):
 
     @property
     def DomainInstanceId(self):
-        r"""管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+        r"""<p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
         :rtype: str
         """
         return self._DomainInstanceId
@@ -18928,23 +18878,17 @@ class RulePayloadItem(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FieldKey: 字段Key
-注意：此字段可能返回 null，表示取不到有效值。
+        :param _FieldKey: <p>条件字段名，须为该接口条件字段声明中已注册的 Key；与 Option、Value 组成叶子条件，Groups 为空时生效，未注册会返回字段未注册错误</p>
         :type FieldKey: str
-        :param _Option: 选项（eq:等于,neq:不等于,like,nlike,gt:大于,lt:小于,egt:大于等于,elt:小于等于）
-注意：此字段可能返回 null，表示取不到有效值。
+        :param _Option: <p>条件操作符。通用取值：eq、neq、like、nlike、ilike（包含文本，不区分大小写）、nilike、gt、lt、egt、elt、any（数组列）；like/ilike 按字面子串匹配，% 与 _ 会转义。具体字段可用操作符以该接口条件字段声明的子集为准，未声明的操作符会被拒绝</p>
         :type Option: str
-        :param _Value: 值
-注意：此字段可能返回 null，表示取不到有效值。
+        :param _Value: <p>条件值列表，同一条件多个值之间按 OR 连接（等价 IN 语义）；为空时该条件被跳过；模糊匹配时自动包裹 % 并转义通配符</p>
         :type Value: list of str
-        :param _Groups: 嵌套条件组
-注意：此字段可能返回 null，表示取不到有效值。
+        :param _Groups: <p>嵌套条件组，递归引用本结构；非空时本节点为分组节点，组内条件由本节点的 RelateOption 连接，叶子节点传空数组</p>
         :type Groups: list of RulePayloadItem
-        :param _RelateOption: RelateOption 关系操作符（and/or），用于根级别条件关系
-注意：此字段可能返回 null，表示取不到有效值。
+        :param _RelateOption: <p>组内条件关系操作符，取值 and 或 or，用于当前节点下多个子条件（含嵌套组）的连接；子条件多于 1 个时必须显式指定</p>
         :type RelateOption: str
-        :param _ValueType: 值类型
-注意：此字段可能返回 null，表示取不到有效值。
+        :param _ValueType: <p>条件值类型，取值 string、int、float、bool、json；用于条件值的校验与转换</p>
         :type ValueType: str
         """
         self._FieldKey = None
@@ -18956,8 +18900,7 @@ class RulePayloadItem(AbstractModel):
 
     @property
     def FieldKey(self):
-        r"""字段Key
-注意：此字段可能返回 null，表示取不到有效值。
+        r"""<p>条件字段名，须为该接口条件字段声明中已注册的 Key；与 Option、Value 组成叶子条件，Groups 为空时生效，未注册会返回字段未注册错误</p>
         :rtype: str
         """
         return self._FieldKey
@@ -18968,8 +18911,7 @@ class RulePayloadItem(AbstractModel):
 
     @property
     def Option(self):
-        r"""选项（eq:等于,neq:不等于,like,nlike,gt:大于,lt:小于,egt:大于等于,elt:小于等于）
-注意：此字段可能返回 null，表示取不到有效值。
+        r"""<p>条件操作符。通用取值：eq、neq、like、nlike、ilike（包含文本，不区分大小写）、nilike、gt、lt、egt、elt、any（数组列）；like/ilike 按字面子串匹配，% 与 _ 会转义。具体字段可用操作符以该接口条件字段声明的子集为准，未声明的操作符会被拒绝</p>
         :rtype: str
         """
         return self._Option
@@ -18980,8 +18922,7 @@ class RulePayloadItem(AbstractModel):
 
     @property
     def Value(self):
-        r"""值
-注意：此字段可能返回 null，表示取不到有效值。
+        r"""<p>条件值列表，同一条件多个值之间按 OR 连接（等价 IN 语义）；为空时该条件被跳过；模糊匹配时自动包裹 % 并转义通配符</p>
         :rtype: list of str
         """
         return self._Value
@@ -18992,8 +18933,7 @@ class RulePayloadItem(AbstractModel):
 
     @property
     def Groups(self):
-        r"""嵌套条件组
-注意：此字段可能返回 null，表示取不到有效值。
+        r"""<p>嵌套条件组，递归引用本结构；非空时本节点为分组节点，组内条件由本节点的 RelateOption 连接，叶子节点传空数组</p>
         :rtype: list of RulePayloadItem
         """
         return self._Groups
@@ -19004,8 +18944,7 @@ class RulePayloadItem(AbstractModel):
 
     @property
     def RelateOption(self):
-        r"""RelateOption 关系操作符（and/or），用于根级别条件关系
-注意：此字段可能返回 null，表示取不到有效值。
+        r"""<p>组内条件关系操作符，取值 and 或 or，用于当前节点下多个子条件（含嵌套组）的连接；子条件多于 1 个时必须显式指定</p>
         :rtype: str
         """
         return self._RelateOption
@@ -19016,8 +18955,7 @@ class RulePayloadItem(AbstractModel):
 
     @property
     def ValueType(self):
-        r"""值类型
-注意：此字段可能返回 null，表示取不到有效值。
+        r"""<p>条件值类型，取值 string、int、float、bool、json；用于条件值的校验与转换</p>
         :rtype: str
         """
         return self._ValueType

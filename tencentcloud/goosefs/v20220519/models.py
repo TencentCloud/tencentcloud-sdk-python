@@ -2891,7 +2891,7 @@ class CustomerClusterAttr(AbstractModel):
 
 
 class DataRepositoryTaskAttribute(AbstractModel):
-    r"""数据流通任务属性
+    r"""数据流动任务属性
 
     """
 
@@ -2952,6 +2952,10 @@ class DataRepositoryTaskAttribute(AbstractModel):
         :param _CustomSrcPath: <p>自定义数据源路径(暂时仅支持清单过滤使用)</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type CustomSrcPath: str
+        :param _FilePerSec: <p>每秒完成文件数（非实时速率）</p><p>单位：Count</p>
+        :type FilePerSec: int
+        :param _BytesPerSec: <p>每秒完成字节数（非实时速率）</p><p>单位：B/s</p>
+        :type BytesPerSec: int
         """
         self._TaskType = None
         self._Bucket = None
@@ -2978,6 +2982,8 @@ class DataRepositoryTaskAttribute(AbstractModel):
         self._OutputPrefix = None
         self._EnableCustomSrcPath = None
         self._CustomSrcPath = None
+        self._FilePerSec = None
+        self._BytesPerSec = None
 
     @property
     def TaskType(self):
@@ -3267,6 +3273,28 @@ class DataRepositoryTaskAttribute(AbstractModel):
     def CustomSrcPath(self, CustomSrcPath):
         self._CustomSrcPath = CustomSrcPath
 
+    @property
+    def FilePerSec(self):
+        r"""<p>每秒完成文件数（非实时速率）</p><p>单位：Count</p>
+        :rtype: int
+        """
+        return self._FilePerSec
+
+    @FilePerSec.setter
+    def FilePerSec(self, FilePerSec):
+        self._FilePerSec = FilePerSec
+
+    @property
+    def BytesPerSec(self):
+        r"""<p>每秒完成字节数（非实时速率）</p><p>单位：B/s</p>
+        :rtype: int
+        """
+        return self._BytesPerSec
+
+    @BytesPerSec.setter
+    def BytesPerSec(self, BytesPerSec):
+        self._BytesPerSec = BytesPerSec
+
 
     def _deserialize(self, params):
         self._TaskType = params.get("TaskType")
@@ -3294,6 +3322,8 @@ class DataRepositoryTaskAttribute(AbstractModel):
         self._OutputPrefix = params.get("OutputPrefix")
         self._EnableCustomSrcPath = params.get("EnableCustomSrcPath")
         self._CustomSrcPath = params.get("CustomSrcPath")
+        self._FilePerSec = params.get("FilePerSec")
+        self._BytesPerSec = params.get("BytesPerSec")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -4262,11 +4292,11 @@ class DescribeDataRepositoryTasksRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FileSystemId: 文件系统ID
+        :param _FileSystemId: <p>文件系统ID</p>
         :type FileSystemId: str
-        :param _Offset: 偏移量
+        :param _Offset: <p>偏移量</p>
         :type Offset: int
-        :param _Limit: 最大返回数量
+        :param _Limit: <p>最大返回数量</p>
         :type Limit: int
         """
         self._FileSystemId = None
@@ -4275,7 +4305,7 @@ class DescribeDataRepositoryTasksRequest(AbstractModel):
 
     @property
     def FileSystemId(self):
-        r"""文件系统ID
+        r"""<p>文件系统ID</p>
         :rtype: str
         """
         return self._FileSystemId
@@ -4286,7 +4316,7 @@ class DescribeDataRepositoryTasksRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""偏移量
+        r"""<p>偏移量</p>
         :rtype: int
         """
         return self._Offset
@@ -4297,7 +4327,7 @@ class DescribeDataRepositoryTasksRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""最大返回数量
+        r"""<p>最大返回数量</p>
         :rtype: int
         """
         return self._Limit
@@ -4328,9 +4358,9 @@ class DescribeDataRepositoryTasksResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DataRepositoryTaskList: 数据流通任务列表
+        :param _DataRepositoryTaskList: <p>数据流动任务列表</p>
         :type DataRepositoryTaskList: list of DataRepositoryTaskAttribute
-        :param _TotalCount: 任务总数
+        :param _TotalCount: <p>任务总数</p>
         :type TotalCount: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -4341,7 +4371,7 @@ class DescribeDataRepositoryTasksResponse(AbstractModel):
 
     @property
     def DataRepositoryTaskList(self):
-        r"""数据流通任务列表
+        r"""<p>数据流动任务列表</p>
         :rtype: list of DataRepositoryTaskAttribute
         """
         return self._DataRepositoryTaskList
@@ -4352,7 +4382,7 @@ class DescribeDataRepositoryTasksResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""任务总数
+        r"""<p>任务总数</p>
         :rtype: int
         """
         return self._TotalCount

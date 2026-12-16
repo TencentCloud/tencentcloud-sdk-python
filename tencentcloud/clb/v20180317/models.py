@@ -6079,12 +6079,15 @@ class CreateIntentRouterRequest(AbstractModel):
         :type RouterDescribe: str
         :param _DecisionModelConfig: <p>意图路由使用决策模型配置</p>
         :type DecisionModelConfig: :class:`tencentcloud.clb.v20180317.models.IntentRouterDecisionModelConfig`
+        :param _DecisionThreshold: <p>兜底置信度阈值，范围 [0, 1]。</p><p>取值范围：[0, 1]</p>
+        :type DecisionThreshold: float
         """
         self._ModelRouterId = None
         self._RouteName = None
         self._Tiers = None
         self._RouterDescribe = None
         self._DecisionModelConfig = None
+        self._DecisionThreshold = None
 
     @property
     def ModelRouterId(self):
@@ -6141,6 +6144,17 @@ class CreateIntentRouterRequest(AbstractModel):
     def DecisionModelConfig(self, DecisionModelConfig):
         self._DecisionModelConfig = DecisionModelConfig
 
+    @property
+    def DecisionThreshold(self):
+        r"""<p>兜底置信度阈值，范围 [0, 1]。</p><p>取值范围：[0, 1]</p>
+        :rtype: float
+        """
+        return self._DecisionThreshold
+
+    @DecisionThreshold.setter
+    def DecisionThreshold(self, DecisionThreshold):
+        self._DecisionThreshold = DecisionThreshold
+
 
     def _deserialize(self, params):
         self._ModelRouterId = params.get("ModelRouterId")
@@ -6155,6 +6169,7 @@ class CreateIntentRouterRequest(AbstractModel):
         if params.get("DecisionModelConfig") is not None:
             self._DecisionModelConfig = IntentRouterDecisionModelConfig()
             self._DecisionModelConfig._deserialize(params.get("DecisionModelConfig"))
+        self._DecisionThreshold = params.get("DecisionThreshold")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -21389,6 +21404,8 @@ class IntentRouterItem(AbstractModel):
         :type DecisionModelConfig: :class:`tencentcloud.clb.v20180317.models.IntentRouterDecisionModelConfig`
         :param _UpdatedTime: <p>更新时间（ISO 8601格式）。</p>
         :type UpdatedTime: str
+        :param _DecisionThreshold: <p>兜底置信度阈值，范围 [0, 1]。</p><p>取值范围：[0, 1]</p>
+        :type DecisionThreshold: float
         """
         self._CreatedTime = None
         self._IntentRouterId = None
@@ -21398,6 +21415,7 @@ class IntentRouterItem(AbstractModel):
         self._Tiers = None
         self._DecisionModelConfig = None
         self._UpdatedTime = None
+        self._DecisionThreshold = None
 
     @property
     def CreatedTime(self):
@@ -21487,6 +21505,17 @@ class IntentRouterItem(AbstractModel):
     def UpdatedTime(self, UpdatedTime):
         self._UpdatedTime = UpdatedTime
 
+    @property
+    def DecisionThreshold(self):
+        r"""<p>兜底置信度阈值，范围 [0, 1]。</p><p>取值范围：[0, 1]</p>
+        :rtype: float
+        """
+        return self._DecisionThreshold
+
+    @DecisionThreshold.setter
+    def DecisionThreshold(self, DecisionThreshold):
+        self._DecisionThreshold = DecisionThreshold
+
 
     def _deserialize(self, params):
         self._CreatedTime = params.get("CreatedTime")
@@ -21504,6 +21533,7 @@ class IntentRouterItem(AbstractModel):
             self._DecisionModelConfig = IntentRouterDecisionModelConfig()
             self._DecisionModelConfig._deserialize(params.get("DecisionModelConfig"))
         self._UpdatedTime = params.get("UpdatedTime")
+        self._DecisionThreshold = params.get("DecisionThreshold")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -21589,11 +21619,14 @@ class IntentRouterTierItem(AbstractModel):
         r"""
         :param _Models: <p>该分层下的模型显示名称列表。</p>
         :type Models: list of str
-        :param _TierName: <p>Tier 标识。<br>枚举值：</p><ul><li>复杂度分层（4 个固定值，需全部包含）：SIMPLE、MEDIUM、COMPLEX、REASONING</li><li>default： 默认</li><li>general_chat： 通用对话</li><li>transformation_rewrite： 转换与改写</li><li>knowledge_qa： 知识问答</li><li>summarization： 摘要</li><li>extraction_structuring： 抽取与结构化输出</li><li>content_generation： 内容生成</li><li>coding_technical： 编码与技术</li><li>data_math_analysis： 数据、数学与分析</li><li>reasoning_planning： 推理与规划</li><li>tool_agentic_workflow： 工具与智能体工作流</li></ul>
+        :param _TierName: <p>Tier 标识。</p>
         :type TierName: str
+        :param _TierDescription: <p>该 tier 的语义描述，作为 Jev 分类的依据。语义路由的非 default tier 必填；default tier 禁止传；</p>
+        :type TierDescription: str
         """
         self._Models = None
         self._TierName = None
+        self._TierDescription = None
 
     @property
     def Models(self):
@@ -21608,7 +21641,7 @@ class IntentRouterTierItem(AbstractModel):
 
     @property
     def TierName(self):
-        r"""<p>Tier 标识。<br>枚举值：</p><ul><li>复杂度分层（4 个固定值，需全部包含）：SIMPLE、MEDIUM、COMPLEX、REASONING</li><li>default： 默认</li><li>general_chat： 通用对话</li><li>transformation_rewrite： 转换与改写</li><li>knowledge_qa： 知识问答</li><li>summarization： 摘要</li><li>extraction_structuring： 抽取与结构化输出</li><li>content_generation： 内容生成</li><li>coding_technical： 编码与技术</li><li>data_math_analysis： 数据、数学与分析</li><li>reasoning_planning： 推理与规划</li><li>tool_agentic_workflow： 工具与智能体工作流</li></ul>
+        r"""<p>Tier 标识。</p>
         :rtype: str
         """
         return self._TierName
@@ -21617,10 +21650,22 @@ class IntentRouterTierItem(AbstractModel):
     def TierName(self, TierName):
         self._TierName = TierName
 
+    @property
+    def TierDescription(self):
+        r"""<p>该 tier 的语义描述，作为 Jev 分类的依据。语义路由的非 default tier 必填；default tier 禁止传；</p>
+        :rtype: str
+        """
+        return self._TierDescription
+
+    @TierDescription.setter
+    def TierDescription(self, TierDescription):
+        self._TierDescription = TierDescription
+
 
     def _deserialize(self, params):
         self._Models = params.get("Models")
         self._TierName = params.get("TierName")
+        self._TierDescription = params.get("TierDescription")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -29662,6 +29707,8 @@ class ModifyIntentRouterAttributeRequest(AbstractModel):
         :type Tiers: list of TierItem
         :param _DecisionModelConfig: <p>意图路由使用决策模型配置</p>
         :type DecisionModelConfig: :class:`tencentcloud.clb.v20180317.models.IntentRouterDecisionModelConfig`
+        :param _DecisionThreshold: <p>兜底置信度阈值，范围 [0, 1]。</p><p>取值范围：[0, 1]</p>
+        :type DecisionThreshold: float
         """
         self._IntentRouterId = None
         self._ModelRouterId = None
@@ -29669,6 +29716,7 @@ class ModifyIntentRouterAttributeRequest(AbstractModel):
         self._RouterDescribe = None
         self._Tiers = None
         self._DecisionModelConfig = None
+        self._DecisionThreshold = None
 
     @property
     def IntentRouterId(self):
@@ -29736,6 +29784,17 @@ class ModifyIntentRouterAttributeRequest(AbstractModel):
     def DecisionModelConfig(self, DecisionModelConfig):
         self._DecisionModelConfig = DecisionModelConfig
 
+    @property
+    def DecisionThreshold(self):
+        r"""<p>兜底置信度阈值，范围 [0, 1]。</p><p>取值范围：[0, 1]</p>
+        :rtype: float
+        """
+        return self._DecisionThreshold
+
+    @DecisionThreshold.setter
+    def DecisionThreshold(self, DecisionThreshold):
+        self._DecisionThreshold = DecisionThreshold
+
 
     def _deserialize(self, params):
         self._IntentRouterId = params.get("IntentRouterId")
@@ -29751,6 +29810,7 @@ class ModifyIntentRouterAttributeRequest(AbstractModel):
         if params.get("DecisionModelConfig") is not None:
             self._DecisionModelConfig = IntentRouterDecisionModelConfig()
             self._DecisionModelConfig._deserialize(params.get("DecisionModelConfig"))
+        self._DecisionThreshold = params.get("DecisionThreshold")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -41194,7 +41254,7 @@ class TestServiceProviderConnectionResponse(AbstractModel):
 
 
 class TierItem(AbstractModel):
-    r"""意图路由分层配置对象。支持两种分层协议（二选一，不可混用）：① 复杂度分层——必须包含全部 4 个固定分层：SIMPLE/MEDIUM/COMPLEX/REASONING；② 语义分层——包含 default 及各语义 Tier。TierName 取值见下。
+    r"""意图路由分层配置对象。
 
     """
 
@@ -41202,11 +41262,14 @@ class TierItem(AbstractModel):
         r"""
         :param _Models: <p>该分层下的模型显示名称列表。</p><p>至少包含一个模型，模型名称必须是已关联到该模型路由实例的模型。同一分层内不允许重复模型名称。</p>
         :type Models: list of str
-        :param _TierName: <p>Tier 标识。<br>枚举值：</p><ul><li>复杂度分层（4 个固定值，需全部包含）：SIMPLE、MEDIUM、COMPLEX、REASONING</li><li>default：默认</li><li>general_chat：通用对话</li><li>transformation_rewrite：转换与改写</li><li>knowledge_qa：知识问答</li><li>summarization：摘要</li><li>extraction_structuring：抽取与结构化输出</li><li>content_generation：内容生成</li><li>coding_technical：编码与技术</li><li>data_math_analysis：数据、数学与分析</li><li>reasoning_planning：推理与规划</li><li>tool_agentic_workflow：工具与智能体工作流</li></ul>
+        :param _TierName: <p>Tier 标识。</p>
         :type TierName: str
+        :param _TierDescription: <p>该 tier 的语义描述，作为 Jev 分类的依据。语义路由的非 default tier 必填；default tier 禁止传；</p>
+        :type TierDescription: str
         """
         self._Models = None
         self._TierName = None
+        self._TierDescription = None
 
     @property
     def Models(self):
@@ -41221,7 +41284,7 @@ class TierItem(AbstractModel):
 
     @property
     def TierName(self):
-        r"""<p>Tier 标识。<br>枚举值：</p><ul><li>复杂度分层（4 个固定值，需全部包含）：SIMPLE、MEDIUM、COMPLEX、REASONING</li><li>default：默认</li><li>general_chat：通用对话</li><li>transformation_rewrite：转换与改写</li><li>knowledge_qa：知识问答</li><li>summarization：摘要</li><li>extraction_structuring：抽取与结构化输出</li><li>content_generation：内容生成</li><li>coding_technical：编码与技术</li><li>data_math_analysis：数据、数学与分析</li><li>reasoning_planning：推理与规划</li><li>tool_agentic_workflow：工具与智能体工作流</li></ul>
+        r"""<p>Tier 标识。</p>
         :rtype: str
         """
         return self._TierName
@@ -41230,10 +41293,22 @@ class TierItem(AbstractModel):
     def TierName(self, TierName):
         self._TierName = TierName
 
+    @property
+    def TierDescription(self):
+        r"""<p>该 tier 的语义描述，作为 Jev 分类的依据。语义路由的非 default tier 必填；default tier 禁止传；</p>
+        :rtype: str
+        """
+        return self._TierDescription
+
+    @TierDescription.setter
+    def TierDescription(self, TierDescription):
+        self._TierDescription = TierDescription
+
 
     def _deserialize(self, params):
         self._Models = params.get("Models")
         self._TierName = params.get("TierName")
+        self._TierDescription = params.get("TierDescription")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

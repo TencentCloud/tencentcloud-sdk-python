@@ -5466,6 +5466,12 @@ class CustomConfiguration(AbstractModel):
         :type DNSConfig: :class:`tencentcloud.ags.v20250920.models.DNSConfig`
         :param _SecurityContext: <p>沙箱安全上下文</p>
         :type SecurityContext: :class:`tencentcloud.ags.v20250920.models.SecurityContext`
+        :param _LivenessProbe: <p>业务容器运行期间的存活探针</p><p>入参限制：仅支持 HTTP GET，必须指定 HttpGet 的路径和端口。</p><p>启动实例时，省略此项会继承工具配置，指定此项会整体替换工具的存活探针。更新工具仅影响后续新启动的实例。重启策略为 Never 时仅保存配置。</p>
+        :type LivenessProbe: :class:`tencentcloud.ags.v20250920.models.LivenessProbeConfiguration`
+        :param _RestartPolicy: <p>业务容器重启策略</p><p>枚举值：</p><ul><li>Always： 存活探测连续失败达到阈值时，按重启配置自动重启业务容器。</li><li>Never： 不自动重启业务容器。当前仅保存存活探针配置，不执行业务存活探测。</li></ul><p>启动实例时，实例指定的策略优先，未指定时沿用工具策略。合并后若已指定 LivenessProbe 或 RestartConfig 且未指定策略，按 Always 处理。三项均未设置时沿用原有规则。</p>
+        :type RestartPolicy: str
+        :param _RestartConfig: <p>业务容器自动重启的次数限制和退避配置</p><p>启动实例时，未指定的字段沿用工具配置。自动重启需要有效的存活探针。重启策略为 Never 时仅保存配置。</p>
+        :type RestartConfig: :class:`tencentcloud.ags.v20250920.models.RestartConfiguration`
         """
         self._Image = None
         self._ImageRegistryType = None
@@ -5477,6 +5483,9 @@ class CustomConfiguration(AbstractModel):
         self._Probe = None
         self._DNSConfig = None
         self._SecurityContext = None
+        self._LivenessProbe = None
+        self._RestartPolicy = None
+        self._RestartConfig = None
 
     @property
     def Image(self):
@@ -5588,6 +5597,39 @@ class CustomConfiguration(AbstractModel):
     def SecurityContext(self, SecurityContext):
         self._SecurityContext = SecurityContext
 
+    @property
+    def LivenessProbe(self):
+        r"""<p>业务容器运行期间的存活探针</p><p>入参限制：仅支持 HTTP GET，必须指定 HttpGet 的路径和端口。</p><p>启动实例时，省略此项会继承工具配置，指定此项会整体替换工具的存活探针。更新工具仅影响后续新启动的实例。重启策略为 Never 时仅保存配置。</p>
+        :rtype: :class:`tencentcloud.ags.v20250920.models.LivenessProbeConfiguration`
+        """
+        return self._LivenessProbe
+
+    @LivenessProbe.setter
+    def LivenessProbe(self, LivenessProbe):
+        self._LivenessProbe = LivenessProbe
+
+    @property
+    def RestartPolicy(self):
+        r"""<p>业务容器重启策略</p><p>枚举值：</p><ul><li>Always： 存活探测连续失败达到阈值时，按重启配置自动重启业务容器。</li><li>Never： 不自动重启业务容器。当前仅保存存活探针配置，不执行业务存活探测。</li></ul><p>启动实例时，实例指定的策略优先，未指定时沿用工具策略。合并后若已指定 LivenessProbe 或 RestartConfig 且未指定策略，按 Always 处理。三项均未设置时沿用原有规则。</p>
+        :rtype: str
+        """
+        return self._RestartPolicy
+
+    @RestartPolicy.setter
+    def RestartPolicy(self, RestartPolicy):
+        self._RestartPolicy = RestartPolicy
+
+    @property
+    def RestartConfig(self):
+        r"""<p>业务容器自动重启的次数限制和退避配置</p><p>启动实例时，未指定的字段沿用工具配置。自动重启需要有效的存活探针。重启策略为 Never 时仅保存配置。</p>
+        :rtype: :class:`tencentcloud.ags.v20250920.models.RestartConfiguration`
+        """
+        return self._RestartConfig
+
+    @RestartConfig.setter
+    def RestartConfig(self, RestartConfig):
+        self._RestartConfig = RestartConfig
+
 
     def _deserialize(self, params):
         self._Image = params.get("Image")
@@ -5618,6 +5660,13 @@ class CustomConfiguration(AbstractModel):
         if params.get("SecurityContext") is not None:
             self._SecurityContext = SecurityContext()
             self._SecurityContext._deserialize(params.get("SecurityContext"))
+        if params.get("LivenessProbe") is not None:
+            self._LivenessProbe = LivenessProbeConfiguration()
+            self._LivenessProbe._deserialize(params.get("LivenessProbe"))
+        self._RestartPolicy = params.get("RestartPolicy")
+        if params.get("RestartConfig") is not None:
+            self._RestartConfig = RestartConfiguration()
+            self._RestartConfig._deserialize(params.get("RestartConfig"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -5657,6 +5706,12 @@ class CustomConfigurationDetail(AbstractModel):
         :type DNSConfig: :class:`tencentcloud.ags.v20250920.models.DNSConfig`
         :param _SecurityContext: <p>沙箱安全上下文</p>
         :type SecurityContext: :class:`tencentcloud.ags.v20250920.models.SecurityContext`
+        :param _LivenessProbe: <p>已保存的业务容器 HTTP 存活探针配置</p><p>未声明时省略此字段。重启策略为 Never 时，返回配置不代表正在执行存活探测。</p>
+        :type LivenessProbe: :class:`tencentcloud.ags.v20250920.models.LivenessProbeConfiguration`
+        :param _RestartPolicy: <p>已保存的业务容器重启策略</p><p>枚举值：</p><ul><li>Always： 存活探测连续失败达到阈值时，按重启配置自动重启业务容器。</li><li>Never： 不自动重启业务容器。当前仅保存存活探针配置，不执行业务存活探测。</li></ul><p>未声明策略时可省略此字段。</p>
+        :type RestartPolicy: str
+        :param _RestartConfig: <p>已保存的业务容器自动重启配置</p><p>未指定的子字段不返回。MaxRestarts 为 0 表示重启次数不限。</p>
+        :type RestartConfig: :class:`tencentcloud.ags.v20250920.models.RestartConfiguration`
         """
         self._Image = None
         self._ImageRegistryType = None
@@ -5669,6 +5724,9 @@ class CustomConfigurationDetail(AbstractModel):
         self._Probe = None
         self._DNSConfig = None
         self._SecurityContext = None
+        self._LivenessProbe = None
+        self._RestartPolicy = None
+        self._RestartConfig = None
 
     @property
     def Image(self):
@@ -5791,6 +5849,39 @@ class CustomConfigurationDetail(AbstractModel):
     def SecurityContext(self, SecurityContext):
         self._SecurityContext = SecurityContext
 
+    @property
+    def LivenessProbe(self):
+        r"""<p>已保存的业务容器 HTTP 存活探针配置</p><p>未声明时省略此字段。重启策略为 Never 时，返回配置不代表正在执行存活探测。</p>
+        :rtype: :class:`tencentcloud.ags.v20250920.models.LivenessProbeConfiguration`
+        """
+        return self._LivenessProbe
+
+    @LivenessProbe.setter
+    def LivenessProbe(self, LivenessProbe):
+        self._LivenessProbe = LivenessProbe
+
+    @property
+    def RestartPolicy(self):
+        r"""<p>已保存的业务容器重启策略</p><p>枚举值：</p><ul><li>Always： 存活探测连续失败达到阈值时，按重启配置自动重启业务容器。</li><li>Never： 不自动重启业务容器。当前仅保存存活探针配置，不执行业务存活探测。</li></ul><p>未声明策略时可省略此字段。</p>
+        :rtype: str
+        """
+        return self._RestartPolicy
+
+    @RestartPolicy.setter
+    def RestartPolicy(self, RestartPolicy):
+        self._RestartPolicy = RestartPolicy
+
+    @property
+    def RestartConfig(self):
+        r"""<p>已保存的业务容器自动重启配置</p><p>未指定的子字段不返回。MaxRestarts 为 0 表示重启次数不限。</p>
+        :rtype: :class:`tencentcloud.ags.v20250920.models.RestartConfiguration`
+        """
+        return self._RestartConfig
+
+    @RestartConfig.setter
+    def RestartConfig(self, RestartConfig):
+        self._RestartConfig = RestartConfig
+
 
     def _deserialize(self, params):
         self._Image = params.get("Image")
@@ -5822,6 +5913,13 @@ class CustomConfigurationDetail(AbstractModel):
         if params.get("SecurityContext") is not None:
             self._SecurityContext = SecurityContext()
             self._SecurityContext._deserialize(params.get("SecurityContext"))
+        if params.get("LivenessProbe") is not None:
+            self._LivenessProbe = LivenessProbeConfiguration()
+            self._LivenessProbe._deserialize(params.get("LivenessProbe"))
+        self._RestartPolicy = params.get("RestartPolicy")
+        if params.get("RestartConfig") is not None:
+            self._RestartConfig = RestartConfiguration()
+            self._RestartConfig._deserialize(params.get("RestartConfig"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -13671,6 +13769,119 @@ class LifecycleConfiguration(AbstractModel):
         
 
 
+class LivenessProbeConfiguration(AbstractModel):
+    r"""业务主容器存活探针。仅支持 HTTP GET，配置时必须指定 HttpGet 的路径和端口。配置 LivenessProbe、RestartPolicy 或 RestartConfig 中任一项时，若工具与实例配置合并后的重启策略为 Always（含默认值），必须提供有效的 LivenessProbe。Never 时仅保存探针配置，不执行存活探测。初始延迟、超时、周期以秒计，默认分别为 30、3、10。成功阈值固定为 1，失败阈值默认 3。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _HttpGet: <p>HTTP GET 探测配置</p>
+        :type HttpGet: :class:`tencentcloud.ags.v20250920.models.HttpGetAction`
+        :param _InitialDelaySeconds: <p>业务容器开始运行后，首次存活探测前的等待时间</p><p>取值范围：[1, 2147483647]</p><p>单位：秒</p><p>默认值：30</p>
+        :type InitialDelaySeconds: int
+        :param _TimeoutSeconds: <p>单次 HTTP 存活探测的超时时间</p><p>取值范围：[1, 2147483647]</p><p>单位：秒</p><p>默认值：3</p><p>填写超过 5 秒的值时，实际按 5 秒执行。</p>
+        :type TimeoutSeconds: int
+        :param _PeriodSeconds: <p>相邻两次存活探测的时间间隔</p><p>取值范围：[1, 2147483647]</p><p>单位：秒</p><p>默认值：10</p><p>填写小于 10 秒的值时，实际按 10 秒执行。</p>
+        :type PeriodSeconds: int
+        :param _SuccessThreshold: <p>判定存活探测成功所需的连续成功次数，仅支持 1</p><p>默认值：1</p>
+        :type SuccessThreshold: int
+        :param _FailureThreshold: <p>判定业务容器存活探测失败所需的连续失败次数</p><p>取值范围：[1, 2147483647]</p><p>默认值：3</p><p>填写 1 或 2 时按 3 次生效。达到阈值后，系统根据重启策略和重启次数上限决定是否重启业务容器。</p>
+        :type FailureThreshold: int
+        """
+        self._HttpGet = None
+        self._InitialDelaySeconds = None
+        self._TimeoutSeconds = None
+        self._PeriodSeconds = None
+        self._SuccessThreshold = None
+        self._FailureThreshold = None
+
+    @property
+    def HttpGet(self):
+        r"""<p>HTTP GET 探测配置</p>
+        :rtype: :class:`tencentcloud.ags.v20250920.models.HttpGetAction`
+        """
+        return self._HttpGet
+
+    @HttpGet.setter
+    def HttpGet(self, HttpGet):
+        self._HttpGet = HttpGet
+
+    @property
+    def InitialDelaySeconds(self):
+        r"""<p>业务容器开始运行后，首次存活探测前的等待时间</p><p>取值范围：[1, 2147483647]</p><p>单位：秒</p><p>默认值：30</p>
+        :rtype: int
+        """
+        return self._InitialDelaySeconds
+
+    @InitialDelaySeconds.setter
+    def InitialDelaySeconds(self, InitialDelaySeconds):
+        self._InitialDelaySeconds = InitialDelaySeconds
+
+    @property
+    def TimeoutSeconds(self):
+        r"""<p>单次 HTTP 存活探测的超时时间</p><p>取值范围：[1, 2147483647]</p><p>单位：秒</p><p>默认值：3</p><p>填写超过 5 秒的值时，实际按 5 秒执行。</p>
+        :rtype: int
+        """
+        return self._TimeoutSeconds
+
+    @TimeoutSeconds.setter
+    def TimeoutSeconds(self, TimeoutSeconds):
+        self._TimeoutSeconds = TimeoutSeconds
+
+    @property
+    def PeriodSeconds(self):
+        r"""<p>相邻两次存活探测的时间间隔</p><p>取值范围：[1, 2147483647]</p><p>单位：秒</p><p>默认值：10</p><p>填写小于 10 秒的值时，实际按 10 秒执行。</p>
+        :rtype: int
+        """
+        return self._PeriodSeconds
+
+    @PeriodSeconds.setter
+    def PeriodSeconds(self, PeriodSeconds):
+        self._PeriodSeconds = PeriodSeconds
+
+    @property
+    def SuccessThreshold(self):
+        r"""<p>判定存活探测成功所需的连续成功次数，仅支持 1</p><p>默认值：1</p>
+        :rtype: int
+        """
+        return self._SuccessThreshold
+
+    @SuccessThreshold.setter
+    def SuccessThreshold(self, SuccessThreshold):
+        self._SuccessThreshold = SuccessThreshold
+
+    @property
+    def FailureThreshold(self):
+        r"""<p>判定业务容器存活探测失败所需的连续失败次数</p><p>取值范围：[1, 2147483647]</p><p>默认值：3</p><p>填写 1 或 2 时按 3 次生效。达到阈值后，系统根据重启策略和重启次数上限决定是否重启业务容器。</p>
+        :rtype: int
+        """
+        return self._FailureThreshold
+
+    @FailureThreshold.setter
+    def FailureThreshold(self, FailureThreshold):
+        self._FailureThreshold = FailureThreshold
+
+
+    def _deserialize(self, params):
+        if params.get("HttpGet") is not None:
+            self._HttpGet = HttpGetAction()
+            self._HttpGet._deserialize(params.get("HttpGet"))
+        self._InitialDelaySeconds = params.get("InitialDelaySeconds")
+        self._TimeoutSeconds = params.get("TimeoutSeconds")
+        self._PeriodSeconds = params.get("PeriodSeconds")
+        self._SuccessThreshold = params.get("SuccessThreshold")
+        self._FailureThreshold = params.get("FailureThreshold")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class LogConfiguration(AbstractModel):
     r"""沙箱工具日志采集相关配置
 
@@ -15754,6 +15965,72 @@ class ResourceConfiguration(AbstractModel):
         self._Memory = params.get("Memory")
         self._Storage = params.get("Storage")
         self._GPUResourceGroupId = params.get("GPUResourceGroupId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class RestartConfiguration(AbstractModel):
+    r"""沙箱自动重启配置，用于设置最大重启次数、重启计数重置间隔和最大基础退避间隔。各字段均为可选，启动实例时按字段覆盖工具配置；未指定的字段继承工具配置或使用服务默认策略。仅在重启策略允许自动重启时生效。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MaxRestarts: <p>业务容器连续异常时允许的最大自动重启次数</p><p>取值范围：[0, 2147483647]</p><p>默认值：5</p><p>0 表示不限次数。启动实例时优先继承工具配置。显式启用自动重启且实例和工具均未设置此项时，默认最多重启 5 次。每次判断是否重启前，若距上次记录的重启时间已达到 StableDurationSeconds，则先将重启计数清零。</p>
+        :type MaxRestarts: int
+        :param _StableDurationSeconds: <p>自动重启计数的重置间隔</p><p>取值范围：[1, 2147483647]</p><p>单位：秒</p><p>判断是否重启时，若距上次记录的重启时间已达到该间隔，则先将重启计数清零。此间隔按经过的时间计算，不要求期间每次探测都成功。实例和工具均未设置时，使用运行节点的配置。</p>
+        :type StableDurationSeconds: int
+        :param _MaxIntervalSeconds: <p>连续自动重启时基础退避间隔的上限</p><p>取值范围：[1, 2147483647]</p><p>单位：秒</p><p>该上限在加入随机抖动前生效，实际等待时间可能超过该值。初始退避间隔由运行节点配置决定，不受该上限限制。首次重启前若没有历史重启记录，无需等待退避间隔。实例和工具均未设置时，使用运行节点的配置。</p>
+        :type MaxIntervalSeconds: int
+        """
+        self._MaxRestarts = None
+        self._StableDurationSeconds = None
+        self._MaxIntervalSeconds = None
+
+    @property
+    def MaxRestarts(self):
+        r"""<p>业务容器连续异常时允许的最大自动重启次数</p><p>取值范围：[0, 2147483647]</p><p>默认值：5</p><p>0 表示不限次数。启动实例时优先继承工具配置。显式启用自动重启且实例和工具均未设置此项时，默认最多重启 5 次。每次判断是否重启前，若距上次记录的重启时间已达到 StableDurationSeconds，则先将重启计数清零。</p>
+        :rtype: int
+        """
+        return self._MaxRestarts
+
+    @MaxRestarts.setter
+    def MaxRestarts(self, MaxRestarts):
+        self._MaxRestarts = MaxRestarts
+
+    @property
+    def StableDurationSeconds(self):
+        r"""<p>自动重启计数的重置间隔</p><p>取值范围：[1, 2147483647]</p><p>单位：秒</p><p>判断是否重启时，若距上次记录的重启时间已达到该间隔，则先将重启计数清零。此间隔按经过的时间计算，不要求期间每次探测都成功。实例和工具均未设置时，使用运行节点的配置。</p>
+        :rtype: int
+        """
+        return self._StableDurationSeconds
+
+    @StableDurationSeconds.setter
+    def StableDurationSeconds(self, StableDurationSeconds):
+        self._StableDurationSeconds = StableDurationSeconds
+
+    @property
+    def MaxIntervalSeconds(self):
+        r"""<p>连续自动重启时基础退避间隔的上限</p><p>取值范围：[1, 2147483647]</p><p>单位：秒</p><p>该上限在加入随机抖动前生效，实际等待时间可能超过该值。初始退避间隔由运行节点配置决定，不受该上限限制。首次重启前若没有历史重启记录，无需等待退避间隔。实例和工具均未设置时，使用运行节点的配置。</p>
+        :rtype: int
+        """
+        return self._MaxIntervalSeconds
+
+    @MaxIntervalSeconds.setter
+    def MaxIntervalSeconds(self, MaxIntervalSeconds):
+        self._MaxIntervalSeconds = MaxIntervalSeconds
+
+
+    def _deserialize(self, params):
+        self._MaxRestarts = params.get("MaxRestarts")
+        self._StableDurationSeconds = params.get("StableDurationSeconds")
+        self._MaxIntervalSeconds = params.get("MaxIntervalSeconds")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

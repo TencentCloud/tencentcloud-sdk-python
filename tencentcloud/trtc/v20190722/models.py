@@ -831,6 +831,8 @@ class AsrParam(AbstractModel):
         r"""
         :param _Lang: <p>转录服务使用的模型类型。示例值&quot;bigmodel-zh&quot;。语音转文本不同套餐版本支持的语言如下：</p><ol><li>V2版本(优先推荐)</li></ol><p>&quot;bigmodel-xxx&quot; ：大模型引擎，推荐使用。&quot;xxx&quot;填写具体语言，例如&quot;bigmodel-zh&quot;。&quot;xxx&quot;可以填写中文 (&quot;zh&quot;)，英语 (&quot;en&quot;)，粤语 (&quot;yue&quot;)，阿拉伯语 (&quot;ar&quot;)，德语 (&quot;de&quot;)，法语 (&quot;fr&quot;)，西班牙语 (&quot;es&quot;)，葡萄牙语 (&quot;pt&quot;)，印度尼西亚语 (&quot;id&quot;)，意大利语 (&quot;it&quot;)，韩语 (&quot;ko&quot;)，俄语 (&quot;ru&quot;)，泰语 (&quot;th&quot;)，越南语 (&quot;vi&quot;)，日语 (&quot;ja&quot;)，土耳其语 (&quot;tr&quot;)，印地语 (&quot;hi&quot;)，马来语 (&quot;ms&quot;)，荷兰语 (&quot;nl&quot;)，瑞典语 (&quot;sv&quot;)，丹麦语 (&quot;da&quot;)，芬兰语 (&quot;fi&quot;)，波兰语 (&quot;pl&quot;)，捷克语 (&quot;cs&quot;)，菲律宾语 (&quot;fil&quot;)，波斯语 (&quot;fa&quot;)，希腊语 (&quot;el&quot;)，匈牙利语 (&quot;hu&quot;)，马其顿语 (&quot;mk&quot;)，罗马尼亚语 (&quot;ro&quot;)。</p><ol start="2"><li>V1版本(旧版)</li></ol><p>标准语言引擎：</p><ul><li>&quot;16k_zh_large&quot;: 16k 大模型引擎，同时支持中文、英文、多种中文方言口音等语言的识别。</li><li>&quot;16k_zh_en&quot;: 最新 16k 中英大模型引擎，同时支持中文、英语、多种中文方言口音的识别，对中英混说场景识别更优。</li></ul><p>高级语言引擎：</p><ul><li>&quot;zh-yue&quot;: 中文粤语</li><li>&quot;vi&quot;: 越南语</li><li>&quot;ja&quot;: 日语</li><li>&quot;ko&quot;: 韩语</li><li>&quot;id&quot;: 印度尼西亚语</li><li>&quot;th&quot;: 泰语</li><li>&quot;pt&quot;: 葡萄牙语</li><li>&quot;tr&quot;: 土耳其语</li><li>&quot;ar&quot;: 阿拉伯语</li><li>&quot;es&quot;: 西班牙语</li><li>&quot;hi&quot;: 印地语</li><li>&quot;fr&quot;: 法语</li><li>&quot;ms&quot;: 马来语</li><li>&quot;fil&quot;: 菲律宾语</li><li>&quot;de&quot;: 德语</li><li>&quot;it&quot;: 意大利语</li><li>&quot;ru&quot;: 俄语</li><li>&quot;sv&quot;: 瑞典语</li><li>&quot;da&quot;: 丹麦语</li><li>&quot;no&quot;: 挪威语</li></ul><p>注意：<br>如果缺少满足您需求的语言，请联系我们技术人员。</p>
         :type Lang: str
+        :param _ModelType: <p>ASR模型类型。ASR模型高级参数，使用请联系我们技术人员。</p>
+        :type ModelType: str
         :param _VadSilenceTime: <p>语音识别vad的时间，范围为240-2000，默认为1000，单位为ms。更小的值会让语音识别分句更快。<br>示例值：1000</p>
         :type VadSilenceTime: int
         :param _HotWordList: <p>临时热词表：该参数用于提升识别准确率。</p><ul><li>单个热词限制：&quot;热词|权重&quot;，单个热词不超过30个字符（最多10个汉字），权重[1-11]或者100，如：&quot;腾讯云|5&quot; 或 &quot;ASR|11&quot;。</li><li>临时热词表限制：多个热词用英文逗号分割，最多支持128个热词，如：&quot;腾讯云|10,语音识别|5,ASR|11&quot;。<br>注意：<br>热词权重设置为11时，当前热词将升级为超级热词，建议仅将重要且必须生效的热词设置到11，设置过多权重为11的热词将影响整体字准率。<br>热词权重设置为100时，当前热词开启热词增强同音同调替换功能，举例：热词配置&quot;蜜制|100&quot;时，与&quot;蜜制&quot;同拼音（mizhi）的&quot;秘制&quot;的识别结果会被强制替换成&quot;蜜制&quot;。因此建议客户根据自己的实际情况开启该功能。建议仅将重要且必须生效的热词设置到100，设置过多权重为100的热词将影响整体字准率。<br>热词不能包含空格，如：ASR 腾讯云<br>示例值：语音助理|10</li></ul>
@@ -845,8 +847,11 @@ class AsrParam(AbstractModel):
         :type FilterModal: int
         :param _FilterPunc: <p>是否过滤句末的句号（目前仅支持填写基础语言引擎和标准语言引擎），范围为[0, 1]，默认值为 0。<br>0：不过滤句末的句号；1：过滤句末的句号。</p>
         :type FilterPunc: int
+        :param _AsrExtendParams: <p>ASR模型扩展参数。</p>
+        :type AsrExtendParams: str
         """
         self._Lang = None
+        self._ModelType = None
         self._VadSilenceTime = None
         self._HotWordList = None
         self._AlternativeLanguage = None
@@ -854,6 +859,7 @@ class AsrParam(AbstractModel):
         self._FilterDirty = None
         self._FilterModal = None
         self._FilterPunc = None
+        self._AsrExtendParams = None
 
     @property
     def Lang(self):
@@ -865,6 +871,17 @@ class AsrParam(AbstractModel):
     @Lang.setter
     def Lang(self, Lang):
         self._Lang = Lang
+
+    @property
+    def ModelType(self):
+        r"""<p>ASR模型类型。ASR模型高级参数，使用请联系我们技术人员。</p>
+        :rtype: str
+        """
+        return self._ModelType
+
+    @ModelType.setter
+    def ModelType(self, ModelType):
+        self._ModelType = ModelType
 
     @property
     def VadSilenceTime(self):
@@ -943,9 +960,21 @@ class AsrParam(AbstractModel):
     def FilterPunc(self, FilterPunc):
         self._FilterPunc = FilterPunc
 
+    @property
+    def AsrExtendParams(self):
+        r"""<p>ASR模型扩展参数。</p>
+        :rtype: str
+        """
+        return self._AsrExtendParams
+
+    @AsrExtendParams.setter
+    def AsrExtendParams(self, AsrExtendParams):
+        self._AsrExtendParams = AsrExtendParams
+
 
     def _deserialize(self, params):
         self._Lang = params.get("Lang")
+        self._ModelType = params.get("ModelType")
         self._VadSilenceTime = params.get("VadSilenceTime")
         self._HotWordList = params.get("HotWordList")
         self._AlternativeLanguage = params.get("AlternativeLanguage")
@@ -953,6 +982,7 @@ class AsrParam(AbstractModel):
         self._FilterDirty = params.get("FilterDirty")
         self._FilterModal = params.get("FilterModal")
         self._FilterPunc = params.get("FilterPunc")
+        self._AsrExtendParams = params.get("AsrExtendParams")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -3660,6 +3690,330 @@ class CreateCloudTranscriptionResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._TaskId = params.get("TaskId")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateImageModerationSyncRequest(AbstractModel):
+    r"""CreateImageModerationSync请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Sdkappid: <p>sdkappid app账号</p>
+        :type Sdkappid: int
+        :param _BizType: <p>BizType为策略的具体的编号, GME业务 2_2_3_sdkappid</p>
+        :type BizType: str
+        :param _DataId: <p>数据标识，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
+        :type DataId: str
+        :param _FileFormat: <p>图片格式： jpg/jpeg/png/bmp/webp/gif/tiff/heic</p>
+        :type FileFormat: str
+        :param _FileName: <p>文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符 示例值：file_name</p>
+        :type FileName: str
+        :param _FileContent: <p>数据Base64编码，图片内容； 支持范围：文件大小不能超过5M</p>
+        :type FileContent: str
+        :param _FileUrl: <p>图片资源访问链接，与FileContent参数必须二选一输入； 支持范围及格式：同FileContent；</p>
+        :type FileUrl: str
+        """
+        self._Sdkappid = None
+        self._BizType = None
+        self._DataId = None
+        self._FileFormat = None
+        self._FileName = None
+        self._FileContent = None
+        self._FileUrl = None
+
+    @property
+    def Sdkappid(self):
+        r"""<p>sdkappid app账号</p>
+        :rtype: int
+        """
+        return self._Sdkappid
+
+    @Sdkappid.setter
+    def Sdkappid(self, Sdkappid):
+        self._Sdkappid = Sdkappid
+
+    @property
+    def BizType(self):
+        r"""<p>BizType为策略的具体的编号, GME业务 2_2_3_sdkappid</p>
+        :rtype: str
+        """
+        return self._BizType
+
+    @BizType.setter
+    def BizType(self, BizType):
+        self._BizType = BizType
+
+    @property
+    def DataId(self):
+        r"""<p>数据标识，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
+        :rtype: str
+        """
+        return self._DataId
+
+    @DataId.setter
+    def DataId(self, DataId):
+        self._DataId = DataId
+
+    @property
+    def FileFormat(self):
+        r"""<p>图片格式： jpg/jpeg/png/bmp/webp/gif/tiff/heic</p>
+        :rtype: str
+        """
+        return self._FileFormat
+
+    @FileFormat.setter
+    def FileFormat(self, FileFormat):
+        self._FileFormat = FileFormat
+
+    @property
+    def FileName(self):
+        r"""<p>文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符 示例值：file_name</p>
+        :rtype: str
+        """
+        return self._FileName
+
+    @FileName.setter
+    def FileName(self, FileName):
+        self._FileName = FileName
+
+    @property
+    def FileContent(self):
+        r"""<p>数据Base64编码，图片内容； 支持范围：文件大小不能超过5M</p>
+        :rtype: str
+        """
+        return self._FileContent
+
+    @FileContent.setter
+    def FileContent(self, FileContent):
+        self._FileContent = FileContent
+
+    @property
+    def FileUrl(self):
+        r"""<p>图片资源访问链接，与FileContent参数必须二选一输入； 支持范围及格式：同FileContent；</p>
+        :rtype: str
+        """
+        return self._FileUrl
+
+    @FileUrl.setter
+    def FileUrl(self, FileUrl):
+        self._FileUrl = FileUrl
+
+
+    def _deserialize(self, params):
+        self._Sdkappid = params.get("Sdkappid")
+        self._BizType = params.get("BizType")
+        self._DataId = params.get("DataId")
+        self._FileFormat = params.get("FileFormat")
+        self._FileName = params.get("FileName")
+        self._FileContent = params.get("FileContent")
+        self._FileUrl = params.get("FileUrl")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateImageModerationSyncResponse(AbstractModel):
+    r"""CreateImageModerationSync返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DataId: <p>返回传入的DataId</p>
+        :type DataId: str
+        :param _TaskId: <p>审核返回的任务id</p>
+        :type TaskId: str
+        :param _FileName: <p>文件名</p>
+        :type FileName: str
+        :param _MediaType: <p>1：语音。 2：图片。</p>
+        :type MediaType: int
+        :param _Suggest: <p>0：建议通过。 1 ：建议人工重新内容识别。 2：建议屏蔽。</p>
+        :type Suggest: int
+        :param _Rate: <p>置信度分数，取值范围：0（置信度最低）-100（置信度最高 ），越高代表越有可能属于当前返回的标签。 实例值：100</p>
+        :type Rate: int
+        :param _Label: <p>Normal：正常文本  Ad:广告 Porn：色情 Abuse：谩骂 Illegal: 违禁 Polity: 涉政 Terror: 暴恐 Sexy: 性感 Moan: 呻吟/娇喘 QRCode: 二维码 Custom: 自定义</p>
+        :type Label: str
+        :param _SubLabel: <p>子标签</p>
+        :type SubLabel: str
+        :param _Image: <p>图片链接地址</p>
+        :type Image: str
+        :param _ImageOcr: <p>图片ocr识别文字</p>
+        :type ImageOcr: str
+        :param _CheckDetail: <p>审核明细</p>
+        :type CheckDetail: list of ModerationCheckDetail
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._DataId = None
+        self._TaskId = None
+        self._FileName = None
+        self._MediaType = None
+        self._Suggest = None
+        self._Rate = None
+        self._Label = None
+        self._SubLabel = None
+        self._Image = None
+        self._ImageOcr = None
+        self._CheckDetail = None
+        self._RequestId = None
+
+    @property
+    def DataId(self):
+        r"""<p>返回传入的DataId</p>
+        :rtype: str
+        """
+        return self._DataId
+
+    @DataId.setter
+    def DataId(self, DataId):
+        self._DataId = DataId
+
+    @property
+    def TaskId(self):
+        r"""<p>审核返回的任务id</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def FileName(self):
+        r"""<p>文件名</p>
+        :rtype: str
+        """
+        return self._FileName
+
+    @FileName.setter
+    def FileName(self, FileName):
+        self._FileName = FileName
+
+    @property
+    def MediaType(self):
+        r"""<p>1：语音。 2：图片。</p>
+        :rtype: int
+        """
+        return self._MediaType
+
+    @MediaType.setter
+    def MediaType(self, MediaType):
+        self._MediaType = MediaType
+
+    @property
+    def Suggest(self):
+        r"""<p>0：建议通过。 1 ：建议人工重新内容识别。 2：建议屏蔽。</p>
+        :rtype: int
+        """
+        return self._Suggest
+
+    @Suggest.setter
+    def Suggest(self, Suggest):
+        self._Suggest = Suggest
+
+    @property
+    def Rate(self):
+        r"""<p>置信度分数，取值范围：0（置信度最低）-100（置信度最高 ），越高代表越有可能属于当前返回的标签。 实例值：100</p>
+        :rtype: int
+        """
+        return self._Rate
+
+    @Rate.setter
+    def Rate(self, Rate):
+        self._Rate = Rate
+
+    @property
+    def Label(self):
+        r"""<p>Normal：正常文本  Ad:广告 Porn：色情 Abuse：谩骂 Illegal: 违禁 Polity: 涉政 Terror: 暴恐 Sexy: 性感 Moan: 呻吟/娇喘 QRCode: 二维码 Custom: 自定义</p>
+        :rtype: str
+        """
+        return self._Label
+
+    @Label.setter
+    def Label(self, Label):
+        self._Label = Label
+
+    @property
+    def SubLabel(self):
+        r"""<p>子标签</p>
+        :rtype: str
+        """
+        return self._SubLabel
+
+    @SubLabel.setter
+    def SubLabel(self, SubLabel):
+        self._SubLabel = SubLabel
+
+    @property
+    def Image(self):
+        r"""<p>图片链接地址</p>
+        :rtype: str
+        """
+        return self._Image
+
+    @Image.setter
+    def Image(self, Image):
+        self._Image = Image
+
+    @property
+    def ImageOcr(self):
+        r"""<p>图片ocr识别文字</p>
+        :rtype: str
+        """
+        return self._ImageOcr
+
+    @ImageOcr.setter
+    def ImageOcr(self, ImageOcr):
+        self._ImageOcr = ImageOcr
+
+    @property
+    def CheckDetail(self):
+        r"""<p>审核明细</p>
+        :rtype: list of ModerationCheckDetail
+        """
+        return self._CheckDetail
+
+    @CheckDetail.setter
+    def CheckDetail(self, CheckDetail):
+        self._CheckDetail = CheckDetail
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._DataId = params.get("DataId")
+        self._TaskId = params.get("TaskId")
+        self._FileName = params.get("FileName")
+        self._MediaType = params.get("MediaType")
+        self._Suggest = params.get("Suggest")
+        self._Rate = params.get("Rate")
+        self._Label = params.get("Label")
+        self._SubLabel = params.get("SubLabel")
+        self._Image = params.get("Image")
+        self._ImageOcr = params.get("ImageOcr")
+        if params.get("CheckDetail") is not None:
+            self._CheckDetail = []
+            for item in params.get("CheckDetail"):
+                obj = ModerationCheckDetail()
+                obj._deserialize(item)
+                self._CheckDetail.append(obj)
         self._RequestId = params.get("RequestId")
 
 

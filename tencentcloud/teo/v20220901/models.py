@@ -7829,6 +7829,55 @@ class CheckRegionHealthStatus(AbstractModel):
         
 
 
+class CheckResourceRequest(AbstractModel):
+    r"""CheckResource请求参数结构体
+
+    """
+
+
+class CheckResourceResponse(AbstractModel):
+    r"""CheckResource返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _IsExistsResource: <p>资源是否存在</p>
+        :type IsExistsResource: bool
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._IsExistsResource = None
+        self._RequestId = None
+
+    @property
+    def IsExistsResource(self):
+        r"""<p>资源是否存在</p>
+        :rtype: bool
+        """
+        return self._IsExistsResource
+
+    @IsExistsResource.setter
+    def IsExistsResource(self, IsExistsResource):
+        self._IsExistsResource = IsExistsResource
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._IsExistsResource = params.get("IsExistsResource")
+        self._RequestId = params.get("RequestId")
+
+
 class ClientAttestationRule(AbstractModel):
     r"""客户端认证规则
 
@@ -13501,6 +13550,130 @@ class CreateLogAnalysisDownloadTaskResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class CreateLogStoreRequest(AbstractModel):
+    r"""CreateLogStore请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>日志库所属站点 ID 。</p>
+        :type ZoneId: str
+        :param _LogType: <p>日志类型。取值有：</p><ul><li>l7-access-logs ：七层访问日志；</li><li>web-attack ：托管规则日志。</li></ul><p></p>
+        :type LogType: str
+        :param _Area: <p>数据区域。取值有：</p><ul><li>mainland ：中国大陆；</li><li>overseas ：全球（不含中国大陆）。</li></ul><p></p>
+        :type Area: str
+        :param _RetentionDays: <p>日志库内日志留存时长，单位：天。可选值：</p><ul><li>31 ；</li><li>183 ；</li><li>365 。</li></ul><p></p>
+        :type RetentionDays: int
+        """
+        self._ZoneId = None
+        self._LogType = None
+        self._Area = None
+        self._RetentionDays = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>日志库所属站点 ID 。</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def LogType(self):
+        r"""<p>日志类型。取值有：</p><ul><li>l7-access-logs ：七层访问日志；</li><li>web-attack ：托管规则日志。</li></ul><p></p>
+        :rtype: str
+        """
+        return self._LogType
+
+    @LogType.setter
+    def LogType(self, LogType):
+        self._LogType = LogType
+
+    @property
+    def Area(self):
+        r"""<p>数据区域。取值有：</p><ul><li>mainland ：中国大陆；</li><li>overseas ：全球（不含中国大陆）。</li></ul><p></p>
+        :rtype: str
+        """
+        return self._Area
+
+    @Area.setter
+    def Area(self, Area):
+        self._Area = Area
+
+    @property
+    def RetentionDays(self):
+        r"""<p>日志库内日志留存时长，单位：天。可选值：</p><ul><li>31 ；</li><li>183 ；</li><li>365 。</li></ul><p></p>
+        :rtype: int
+        """
+        return self._RetentionDays
+
+    @RetentionDays.setter
+    def RetentionDays(self, RetentionDays):
+        self._RetentionDays = RetentionDays
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._LogType = params.get("LogType")
+        self._Area = params.get("Area")
+        self._RetentionDays = params.get("RetentionDays")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateLogStoreResponse(AbstractModel):
+    r"""CreateLogStore返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _LogStoreId: <p>本次创建出的日志库 ID 。</p>
+        :type LogStoreId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._LogStoreId = None
+        self._RequestId = None
+
+    @property
+    def LogStoreId(self):
+        r"""<p>本次创建出的日志库 ID 。</p>
+        :rtype: str
+        """
+        return self._LogStoreId
+
+    @LogStoreId.setter
+    def LogStoreId(self, LogStoreId):
+        self._LogStoreId = LogStoreId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._LogStoreId = params.get("LogStoreId")
+        self._RequestId = params.get("RequestId")
+
+
 class CreateMultiPathGatewayLineRequest(AbstractModel):
     r"""CreateMultiPathGatewayLine请求参数结构体
 
@@ -14747,7 +14920,7 @@ class CreateRealtimeLogDeliveryTaskRequest(AbstractModel):
         :type LogType: str
         :param _TaskName: <p>实时日志投递任务的名称，格式为数字、英文、-和_组合，最多 200 个字符。</p>
         :type TaskName: str
-        :param _TaskType: <p>实时日志投递任务类型，取值有：<ul><li>cls: 推送到腾讯云 CLS；</li><li>custom_endpoint：推送到自定义 HTTP(S) 地址；</li><li>s3：推送到 S3 兼容（兼容 SigV4 鉴权算法）的对象存储的地址，当 <code>LogType = web-attack</code> 时不支持该任务类型；</li><li>aws_s3：推送到 AWS S3 存储桶地址，使用 IAM 角色授权，免长期密钥，仅适用于 AWS 原生 S3；</li><li>edgeone_logstore：推送到 EdgeOne 日志库，作为<a href="https://cloud.tencent.com/document/product/1552/124661"> EdgeOne 日志分析</a> 的数据来源。仅当 <code>LogType = l7-access-logs</code> 或 <code>web-attack</code> 时支持。</li><li><s>log_analysis：推送到 EdgeOne 日志分析。</s><strong>注意</strong>：此类型已废弃不再支持新增，如需继续推送日志到 EdgeOne 日志分析功能使用，请使用 edgeone_logstore 作为替代。</li></ul></p>
+        :param _TaskType: <p>实时日志投递任务类型，取值有：</p><ul><li>cls: 推送到腾讯云 CLS；</li><li>custom_endpoint：推送到自定义 HTTP(S) 地址；</li><li>s3：推送到 S3 兼容（兼容 SigV4 鉴权算法）的对象存储的地址，当 <code>LogType = web-attack</code> 时不支持该任务类型；</li><li>aws_s3：推送到 AWS S3 存储桶地址，使用 IAM 角色授权，免长期密钥，仅适用于 AWS 原生 S3；</li><li>edgeone_logstore：推送到 EdgeOne 日志库，作为<a href="https://cloud.tencent.com/document/product/1552/124661"> EdgeOne 日志分析</a> 的数据来源。仅当 <code>LogType = l7-access-logs</code> 或 <code>web-attack</code> 时支持。</li><li><s>log_analysis：推送到 EdgeOne 日志分析。</s><strong>注意</strong>：此类型已废弃不再支持新增，如需继续推送日志到 EdgeOne 日志分析功能使用，请使用 edgeone_logstore 作为替代。</li></ul><p></p>
         :type TaskType: str
         :param _EntityList: <p>实时日志投递任务对应的实体列表。取值示例如下：<ul><li>七层域名：domain.example.com</li><li>四层代理实例：sid-2s69eb5wcms7</li><li>边缘函数实例：test-zone-2mxigizoh9l9-1257626257</li></ul></p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1552/103413">DescribeL4Proxy</a></p>
         :type EntityList: list of str
@@ -14838,7 +15011,7 @@ class CreateRealtimeLogDeliveryTaskRequest(AbstractModel):
 
     @property
     def TaskType(self):
-        r"""<p>实时日志投递任务类型，取值有：<ul><li>cls: 推送到腾讯云 CLS；</li><li>custom_endpoint：推送到自定义 HTTP(S) 地址；</li><li>s3：推送到 S3 兼容（兼容 SigV4 鉴权算法）的对象存储的地址，当 <code>LogType = web-attack</code> 时不支持该任务类型；</li><li>aws_s3：推送到 AWS S3 存储桶地址，使用 IAM 角色授权，免长期密钥，仅适用于 AWS 原生 S3；</li><li>edgeone_logstore：推送到 EdgeOne 日志库，作为<a href="https://cloud.tencent.com/document/product/1552/124661"> EdgeOne 日志分析</a> 的数据来源。仅当 <code>LogType = l7-access-logs</code> 或 <code>web-attack</code> 时支持。</li><li><s>log_analysis：推送到 EdgeOne 日志分析。</s><strong>注意</strong>：此类型已废弃不再支持新增，如需继续推送日志到 EdgeOne 日志分析功能使用，请使用 edgeone_logstore 作为替代。</li></ul></p>
+        r"""<p>实时日志投递任务类型，取值有：</p><ul><li>cls: 推送到腾讯云 CLS；</li><li>custom_endpoint：推送到自定义 HTTP(S) 地址；</li><li>s3：推送到 S3 兼容（兼容 SigV4 鉴权算法）的对象存储的地址，当 <code>LogType = web-attack</code> 时不支持该任务类型；</li><li>aws_s3：推送到 AWS S3 存储桶地址，使用 IAM 角色授权，免长期密钥，仅适用于 AWS 原生 S3；</li><li>edgeone_logstore：推送到 EdgeOne 日志库，作为<a href="https://cloud.tencent.com/document/product/1552/124661"> EdgeOne 日志分析</a> 的数据来源。仅当 <code>LogType = l7-access-logs</code> 或 <code>web-attack</code> 时支持。</li><li><s>log_analysis：推送到 EdgeOne 日志分析。</s><strong>注意</strong>：此类型已废弃不再支持新增，如需继续推送日志到 EdgeOne 日志分析功能使用，请使用 edgeone_logstore 作为替代。</li></ul><p></p>
         :rtype: str
         """
         return self._TaskType
@@ -20064,6 +20237,85 @@ class DeleteLoadBalancerRequest(AbstractModel):
 
 class DeleteLoadBalancerResponse(AbstractModel):
     r"""DeleteLoadBalancer返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteLogStoreRequest(AbstractModel):
+    r"""DeleteLogStore请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>待删除的日志库所属站点 ID 。</p>
+        :type ZoneId: str
+        :param _LogStoreId: <p>待删除的日志库 ID 。</p>
+        :type LogStoreId: str
+        """
+        self._ZoneId = None
+        self._LogStoreId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>待删除的日志库所属站点 ID 。</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def LogStoreId(self):
+        r"""<p>待删除的日志库 ID 。</p>
+        :rtype: str
+        """
+        return self._LogStoreId
+
+    @LogStoreId.setter
+    def LogStoreId(self, LogStoreId):
+        self._LogStoreId = LogStoreId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._LogStoreId = params.get("LogStoreId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteLogStoreResponse(AbstractModel):
+    r"""DeleteLogStore返回参数结构体
 
     """
 
@@ -29232,6 +29484,155 @@ class DescribeLogAnalysisStatisticsResponse(AbstractModel):
                 obj = StatisticsRecord()
                 obj._deserialize(item)
                 self._Records.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLogStoresRequest(AbstractModel):
+    r"""DescribeLogStores请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneIds: <p>站点 ID 集合。最多传入 100 个站点 ID，若需查询腾讯云主账号下所有站点数据，请用 <code>["*"]</code> 代替，查询账号级别数据需具备本接口全部站点资源权限。</p>
+        :type ZoneIds: list of str
+        :param _Filters: <p>过滤条件，Filters.Values 的上限为 20。详细的过滤条件如下：</p><ul><li>log-store-id：按日志库 ID 过滤；</li><li>area：按数据区域过滤，取值有： <ol>mainland：中国大陆;</ol><ol>overseas：全球（不含中国大陆）；</ol></li><li>log-type：按日志类型过滤，取值有： <ol>l7-access-logs：七层访问日志；</ol><ol>web-attack：托管规则日志。</ol></li></ul><p></p>
+        :type Filters: list of AdvancedFilter
+        :param _Limit: <p>分页查询限制数目，默认值：20，最大值 100。</p>
+        :type Limit: int
+        :param _Offset: <p>分页查询偏移量，默认为 0。</p>
+        :type Offset: int
+        """
+        self._ZoneIds = None
+        self._Filters = None
+        self._Limit = None
+        self._Offset = None
+
+    @property
+    def ZoneIds(self):
+        r"""<p>站点 ID 集合。最多传入 100 个站点 ID，若需查询腾讯云主账号下所有站点数据，请用 <code>["*"]</code> 代替，查询账号级别数据需具备本接口全部站点资源权限。</p>
+        :rtype: list of str
+        """
+        return self._ZoneIds
+
+    @ZoneIds.setter
+    def ZoneIds(self, ZoneIds):
+        self._ZoneIds = ZoneIds
+
+    @property
+    def Filters(self):
+        r"""<p>过滤条件，Filters.Values 的上限为 20。详细的过滤条件如下：</p><ul><li>log-store-id：按日志库 ID 过滤；</li><li>area：按数据区域过滤，取值有： <ol>mainland：中国大陆;</ol><ol>overseas：全球（不含中国大陆）；</ol></li><li>log-type：按日志类型过滤，取值有： <ol>l7-access-logs：七层访问日志；</ol><ol>web-attack：托管规则日志。</ol></li></ul><p></p>
+        :rtype: list of AdvancedFilter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Limit(self):
+        r"""<p>分页查询限制数目，默认值：20，最大值 100。</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def Offset(self):
+        r"""<p>分页查询偏移量，默认为 0。</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+
+    def _deserialize(self, params):
+        self._ZoneIds = params.get("ZoneIds")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = AdvancedFilter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Limit = params.get("Limit")
+        self._Offset = params.get("Offset")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLogStoresResponse(AbstractModel):
+    r"""DescribeLogStores返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _LogStores: <p>符合条件的日志库列表。</p>
+        :type LogStores: list of LogStore
+        :param _TotalCount: <p>符合条件的日志库总数。</p>
+        :type TotalCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._LogStores = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def LogStores(self):
+        r"""<p>符合条件的日志库列表。</p>
+        :rtype: list of LogStore
+        """
+        return self._LogStores
+
+    @LogStores.setter
+    def LogStores(self, LogStores):
+        self._LogStores = LogStores
+
+    @property
+    def TotalCount(self):
+        r"""<p>符合条件的日志库总数。</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("LogStores") is not None:
+            self._LogStores = []
+            for item in params.get("LogStores"):
+                obj = LogStore()
+                obj._deserialize(item)
+                self._LogStores.append(obj)
+        self._TotalCount = params.get("TotalCount")
         self._RequestId = params.get("RequestId")
 
 
@@ -48629,6 +49030,219 @@ class LogItem(AbstractModel):
         
 
 
+class LogStore(AbstractModel):
+    r"""日志分析日志库。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>日志库所属站点 ID 。</p>
+        :type ZoneId: str
+        :param _LogStoreId: <p>日志库 ID 。</p>
+        :type LogStoreId: str
+        :param _LogType: <p>日志类型。取值有：</p><ul><li>l7-access-logs ：七层访问日志；</li><li>web-attack ：托管规则日志。</li></ul><p></p>
+        :type LogType: str
+        :param _Area: <p>数据区域。取值有：</p><ul><li>mainland ：中国大陆；</li><li>overseas ：全球（不含中国大陆）。</li></ul><p></p>
+        :type Area: str
+        :param _UsedStorageSize: <p>日志库当前存储量，单位：<code>Byte</code> 。</p>
+        :type UsedStorageSize: int
+        :param _RetentionDays: <p>日志库内日志留存时长，单位：天。取值有：</p><ul><li>31；</li><li>183；</li><li>365。</li></ul><p></p>
+        :type RetentionDays: int
+        :param _DataSources: <p>日志库内日志来源明细列表。</p>
+        :type DataSources: list of LogStoreDataSource
+        :param _CreateTime: <p>创建时间。</p>
+        :type CreateTime: str
+        :param _UpdateTime: <p>更新时间。</p>
+        :type UpdateTime: str
+        """
+        self._ZoneId = None
+        self._LogStoreId = None
+        self._LogType = None
+        self._Area = None
+        self._UsedStorageSize = None
+        self._RetentionDays = None
+        self._DataSources = None
+        self._CreateTime = None
+        self._UpdateTime = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>日志库所属站点 ID 。</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def LogStoreId(self):
+        r"""<p>日志库 ID 。</p>
+        :rtype: str
+        """
+        return self._LogStoreId
+
+    @LogStoreId.setter
+    def LogStoreId(self, LogStoreId):
+        self._LogStoreId = LogStoreId
+
+    @property
+    def LogType(self):
+        r"""<p>日志类型。取值有：</p><ul><li>l7-access-logs ：七层访问日志；</li><li>web-attack ：托管规则日志。</li></ul><p></p>
+        :rtype: str
+        """
+        return self._LogType
+
+    @LogType.setter
+    def LogType(self, LogType):
+        self._LogType = LogType
+
+    @property
+    def Area(self):
+        r"""<p>数据区域。取值有：</p><ul><li>mainland ：中国大陆；</li><li>overseas ：全球（不含中国大陆）。</li></ul><p></p>
+        :rtype: str
+        """
+        return self._Area
+
+    @Area.setter
+    def Area(self, Area):
+        self._Area = Area
+
+    @property
+    def UsedStorageSize(self):
+        r"""<p>日志库当前存储量，单位：<code>Byte</code> 。</p>
+        :rtype: int
+        """
+        return self._UsedStorageSize
+
+    @UsedStorageSize.setter
+    def UsedStorageSize(self, UsedStorageSize):
+        self._UsedStorageSize = UsedStorageSize
+
+    @property
+    def RetentionDays(self):
+        r"""<p>日志库内日志留存时长，单位：天。取值有：</p><ul><li>31；</li><li>183；</li><li>365。</li></ul><p></p>
+        :rtype: int
+        """
+        return self._RetentionDays
+
+    @RetentionDays.setter
+    def RetentionDays(self, RetentionDays):
+        self._RetentionDays = RetentionDays
+
+    @property
+    def DataSources(self):
+        r"""<p>日志库内日志来源明细列表。</p>
+        :rtype: list of LogStoreDataSource
+        """
+        return self._DataSources
+
+    @DataSources.setter
+    def DataSources(self, DataSources):
+        self._DataSources = DataSources
+
+    @property
+    def CreateTime(self):
+        r"""<p>创建时间。</p>
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def UpdateTime(self):
+        r"""<p>更新时间。</p>
+        :rtype: str
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._LogStoreId = params.get("LogStoreId")
+        self._LogType = params.get("LogType")
+        self._Area = params.get("Area")
+        self._UsedStorageSize = params.get("UsedStorageSize")
+        self._RetentionDays = params.get("RetentionDays")
+        if params.get("DataSources") is not None:
+            self._DataSources = []
+            for item in params.get("DataSources"):
+                obj = LogStoreDataSource()
+                obj._deserialize(item)
+                self._DataSources.append(obj)
+        self._CreateTime = params.get("CreateTime")
+        self._UpdateTime = params.get("UpdateTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LogStoreDataSource(AbstractModel):
+    r"""日志库内日志来源，当前支持的日志来源为实时日志投递任务。
+    可通过 [DescribeRealtimeLogDeliveryTasks](https://cloud.tencent.com/document/product/1552/104110) 接口查询对应实时日志投递任务详情。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>实时日志投递任务归属站点 ID 。</p>
+        :type ZoneId: str
+        :param _RealtimeLogDeliveryTaskId: <p>写入本日志库的实时日志投递任务 ID 。</p>
+        :type RealtimeLogDeliveryTaskId: str
+        """
+        self._ZoneId = None
+        self._RealtimeLogDeliveryTaskId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>实时日志投递任务归属站点 ID 。</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def RealtimeLogDeliveryTaskId(self):
+        r"""<p>写入本日志库的实时日志投递任务 ID 。</p>
+        :rtype: str
+        """
+        return self._RealtimeLogDeliveryTaskId
+
+    @RealtimeLogDeliveryTaskId.setter
+    def RealtimeLogDeliveryTaskId(self, RealtimeLogDeliveryTaskId):
+        self._RealtimeLogDeliveryTaskId = RealtimeLogDeliveryTaskId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._RealtimeLogDeliveryTaskId = params.get("RealtimeLogDeliveryTaskId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class LogStoreDeliveryInfo(AbstractModel):
     r"""投递到 EdgeOne 日志库的配置信息，可通过 DescribeLogStores 接口查询可配置的日志库。
 
@@ -53083,6 +53697,100 @@ class ModifyLoadBalancerRequest(AbstractModel):
 
 class ModifyLoadBalancerResponse(AbstractModel):
     r"""ModifyLoadBalancer返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyLogStoreRequest(AbstractModel):
+    r"""ModifyLogStore请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>待修改的日志库所属站点 ID。</p>
+        :type ZoneId: str
+        :param _LogStoreId: <p>待修改的日志库 ID 。</p>
+        :type LogStoreId: str
+        :param _RetentionDays: <p>日志库内日志留存时长，单位：天。可选值：<ul><li>31 ；</li><li>183 ；</li><li>365 。</li></ul><strong>注意</strong>：修改日志存储时长后，已有日志与新增日志将统一按照修改后存储时长淘汰，预计 24 小时左右生效。<strong>上一次修改生效前不可再次修改，请谨慎修改</strong>。</p>
+        :type RetentionDays: int
+        """
+        self._ZoneId = None
+        self._LogStoreId = None
+        self._RetentionDays = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>待修改的日志库所属站点 ID。</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def LogStoreId(self):
+        r"""<p>待修改的日志库 ID 。</p>
+        :rtype: str
+        """
+        return self._LogStoreId
+
+    @LogStoreId.setter
+    def LogStoreId(self, LogStoreId):
+        self._LogStoreId = LogStoreId
+
+    @property
+    def RetentionDays(self):
+        r"""<p>日志库内日志留存时长，单位：天。可选值：<ul><li>31 ；</li><li>183 ；</li><li>365 。</li></ul><strong>注意</strong>：修改日志存储时长后，已有日志与新增日志将统一按照修改后存储时长淘汰，预计 24 小时左右生效。<strong>上一次修改生效前不可再次修改，请谨慎修改</strong>。</p>
+        :rtype: int
+        """
+        return self._RetentionDays
+
+    @RetentionDays.setter
+    def RetentionDays(self, RetentionDays):
+        self._RetentionDays = RetentionDays
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._LogStoreId = params.get("LogStoreId")
+        self._RetentionDays = params.get("RetentionDays")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyLogStoreResponse(AbstractModel):
+    r"""ModifyLogStore返回参数结构体
 
     """
 
@@ -59282,48 +59990,27 @@ class OriginInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _OriginType: 源站类型，取值有：
-<li>IP_DOMAIN：IPV4、IPV6 或域名类型源站；</li>
-<li>COS：腾讯云 COS 对象存储源站；</li>
-<li>AWS_S3：AWS S3 对象存储源站；</li>
-<li>ORIGIN_GROUP：源站组类型源站；</li>
-<li>VOD：云点播；</li>
-<li>SPACE：源站卸载，当前仅白名单开放；</li>
-<li>LB：负载均衡，当前仅白名单开放。</li>
+        :param _OriginType: <p>源站类型，取值有：</p><li>IP_DOMAIN：IPV4、IPV6 或域名类型源站；</li><li>COS：腾讯云 COS 对象存储源站；</li><li>AWS_S3：AWS S3 对象存储源站；</li><li>ORIGIN_GROUP：源站组类型源站；</li><li>VOD：云点播；</li><li>SPACE：源站卸载，当前仅白名单开放；</li><li>LB：负载均衡，当前仅白名单开放。</li>
         :type OriginType: str
-        :param _Origin: 源站地址，根据 OriginType 的取值分为以下情况：
-<li>当 OriginType = IP_DOMAIN 时，该参数为 IPv4、IPv6 地址或域名；</li>
-<li>当 OriginType = COS 时，该参数为 COS 桶的访问域名；</li>
-<li>当 OriginType = AWS_S3，该参数为 S3 桶的访问域名；</li>
-<li>当 OriginType = ORIGIN_GROUP 时，该参数为源站组 ID；如果引用了其它站点的源站组，格式为{源站组 ID}@{ZoneID}。例如：og-testorigin@zone-38moq1z10wwwy；</li>
-<li>当 OriginType = VOD 时，该参数为云点播应用 ID；</li>
-<li>当 OriginType = LB 时，该参数为负载均衡实例 ID，该功能当前仅白名单开放；如果引用了其它站点的负载均衡，格式为{负载均衡 ID}@{ZoneID}。例如：lb-2rxpamcyqfzg@zone-38moq1z10wwwy；</li>
-<li>当 OriginType = SPACE 时，该参数为源站卸载空间 ID，该功能当前仅白名单开放。</li>
+        :param _Origin: <p>源站地址，根据 OriginType 的取值分为以下情况：</p><li>当 OriginType = IP_DOMAIN 时，该参数为 IPv4、IPv6 地址或域名；</li><li>当 OriginType = COS 时，该参数为 COS 桶的访问域名；</li><li>当 OriginType = AWS_S3，该参数为 S3 桶的访问域名；</li><li>当 OriginType = ORIGIN_GROUP 时，该参数为源站组 ID；支持跨站点引用其他站点的源站组 ID</li><li>当 OriginType = VOD 时，该参数为云点播应用 ID；</li><li>当 OriginType = LB 时，该参数为负载均衡实例 ID，该功能当前仅白名单开放；支持跨站点引用其他站点的负载均衡实例 ID；</li><li>当 OriginType = SPACE 时，该参数为源站卸载空间 ID，该功能当前仅白名单开放。</li>
         :type Origin: str
-        :param _BackupOrigin: 备用源站组 ID，该参数仅在 OriginType = ORIGIN_GROUP 时生效，该字段为旧版能力，调用后控制台无法进行配置修改，如需使用请提交工单咨询。
+        :param _BackupOrigin: <p>备用源站组 ID，该参数仅在 OriginType = ORIGIN_GROUP 时生效，该字段为旧版能力，调用后控制台无法进行配置修改，如需使用请提交工单咨询。</p>
         :type BackupOrigin: str
-        :param _PrivateAccess: 指定是否允许访问私有对象存储源站，该参数仅当源站类型 OriginType = COS 或 AWS_S3 时会生效，取值有：
-<li>on：使用私有鉴权；</li>
-<li>off：不使用私有鉴权。</li>不填写时，默认值为off。
+        :param _PrivateAccess: <p>指定是否允许访问私有对象存储源站，该参数仅当源站类型 OriginType = COS 或 AWS_S3 时会生效，取值有：</p><li>on：使用私有鉴权；</li><li>off：不使用私有鉴权。</li>不填写时，默认值为off。
         :type PrivateAccess: str
-        :param _PrivateParameters: 私有鉴权使用参数，该参数仅当源站类型 PrivateAccess = on 时会生效。
+        :param _PrivateParameters: <p>私有鉴权使用参数，该参数仅当源站类型 PrivateAccess = on 时会生效。</p>
         :type PrivateParameters: list of PrivateParameter
-        :param _HostHeader: 自定义回源 HOST 头，该参数仅当 OriginType = IP_DOMAIN 时生效。当 OriginType 是其它类型源站时，不需要传入该参数，否则会报错。
-当 OriginType = COS 或 AWS_S3 时，回源 HOST 头将与源站域名保持一致。
-当 OriginType = ORIGIN_GROUP 时，回源 HOST 头遵循源站组内配置，如果没有配置则默认为加速域名。
-当 OriginType = VOD 或 SPACE 时，无需配置该头部，按对应的回源域名生效。
+        :param _HostHeader: <p>自定义回源 HOST 头，该参数仅当 OriginType = IP_DOMAIN 时生效。当 OriginType 是其它类型源站时，不需要传入该参数，否则会报错。<br>当 OriginType = COS 或 AWS_S3 时，回源 HOST 头将与源站域名保持一致。<br>当 OriginType = ORIGIN_GROUP 时，回源 HOST 头遵循源站组内配置，如果没有配置则默认为加速域名。<br>当 OriginType = VOD 或 SPACE 时，无需配置该头部，按对应的回源域名生效。</p>
         :type HostHeader: str
-        :param _VodeoSubAppId: VODEO 子应用 ID。该参数当 OriginType = VODEO 时必填。
+        :param _VodeoSubAppId: <p>VODEO 子应用 ID。该参数当 OriginType = VODEO 时必填。</p>
         :type VodeoSubAppId: int
-        :param _VodeoDistributionRange: VODEO 分发范围，该参数当 OriginType = VODEO 时必填。取值有： 
-<li>All：当前应用下所有存储桶；</li> 
-<li>Bucket：指定的某一个存储桶。</li>
+        :param _VodeoDistributionRange: <p>VODEO 分发范围，该参数当 OriginType = VODEO 时必填。取值有： </p><li>All：当前应用下所有存储桶；</li> <li>Bucket：指定的某一个存储桶。</li>
         :type VodeoDistributionRange: str
-        :param _VodeoBucketId: VODEO 存储桶 ID，该参数当 OriginType = VODEO 且 VodeoDistributionRange = Bucket 时必填。
+        :param _VodeoBucketId: <p>VODEO 存储桶 ID，该参数当 OriginType = VODEO 且 VodeoDistributionRange = Bucket 时必填。</p>
         :type VodeoBucketId: str
-        :param _VodOriginScope: 云点播回源范围，该参数当 OriginType = VOD 时生效。取值有：<li>all：当前源站对应的云点播应用内所有文件；</li><li>bucket：当前源站对应的云点播应用下指定某一个存储桶内的文件，通过参数 VodBucketId 来指定存储桶。</li>不填写时，默认值为 all。
+        :param _VodOriginScope: <p>云点播回源范围，该参数当 OriginType = VOD 时生效。取值有：<li>all：当前源站对应的云点播应用内所有文件；</li><li>bucket：当前源站对应的云点播应用下指定某一个存储桶内的文件，通过参数 VodBucketId 来指定存储桶。</li>不填写时，默认值为 all。</p>
         :type VodOriginScope: str
-        :param _VodBucketId: VOD 存储桶 ID，该参数当 OriginType = VOD 且 VodOriginScope = bucket 时必填。数据来源：云点播专业版应用下存储桶的存储 ID 。
+        :param _VodBucketId: <p>VOD 存储桶 ID，该参数当 OriginType = VOD 且 VodOriginScope = bucket 时必填。数据来源：云点播专业版应用下存储桶的存储 ID 。</p>
         :type VodBucketId: str
         """
         self._OriginType = None
@@ -59340,14 +60027,7 @@ class OriginInfo(AbstractModel):
 
     @property
     def OriginType(self):
-        r"""源站类型，取值有：
-<li>IP_DOMAIN：IPV4、IPV6 或域名类型源站；</li>
-<li>COS：腾讯云 COS 对象存储源站；</li>
-<li>AWS_S3：AWS S3 对象存储源站；</li>
-<li>ORIGIN_GROUP：源站组类型源站；</li>
-<li>VOD：云点播；</li>
-<li>SPACE：源站卸载，当前仅白名单开放；</li>
-<li>LB：负载均衡，当前仅白名单开放。</li>
+        r"""<p>源站类型，取值有：</p><li>IP_DOMAIN：IPV4、IPV6 或域名类型源站；</li><li>COS：腾讯云 COS 对象存储源站；</li><li>AWS_S3：AWS S3 对象存储源站；</li><li>ORIGIN_GROUP：源站组类型源站；</li><li>VOD：云点播；</li><li>SPACE：源站卸载，当前仅白名单开放；</li><li>LB：负载均衡，当前仅白名单开放。</li>
         :rtype: str
         """
         return self._OriginType
@@ -59358,14 +60038,7 @@ class OriginInfo(AbstractModel):
 
     @property
     def Origin(self):
-        r"""源站地址，根据 OriginType 的取值分为以下情况：
-<li>当 OriginType = IP_DOMAIN 时，该参数为 IPv4、IPv6 地址或域名；</li>
-<li>当 OriginType = COS 时，该参数为 COS 桶的访问域名；</li>
-<li>当 OriginType = AWS_S3，该参数为 S3 桶的访问域名；</li>
-<li>当 OriginType = ORIGIN_GROUP 时，该参数为源站组 ID；如果引用了其它站点的源站组，格式为{源站组 ID}@{ZoneID}。例如：og-testorigin@zone-38moq1z10wwwy；</li>
-<li>当 OriginType = VOD 时，该参数为云点播应用 ID；</li>
-<li>当 OriginType = LB 时，该参数为负载均衡实例 ID，该功能当前仅白名单开放；如果引用了其它站点的负载均衡，格式为{负载均衡 ID}@{ZoneID}。例如：lb-2rxpamcyqfzg@zone-38moq1z10wwwy；</li>
-<li>当 OriginType = SPACE 时，该参数为源站卸载空间 ID，该功能当前仅白名单开放。</li>
+        r"""<p>源站地址，根据 OriginType 的取值分为以下情况：</p><li>当 OriginType = IP_DOMAIN 时，该参数为 IPv4、IPv6 地址或域名；</li><li>当 OriginType = COS 时，该参数为 COS 桶的访问域名；</li><li>当 OriginType = AWS_S3，该参数为 S3 桶的访问域名；</li><li>当 OriginType = ORIGIN_GROUP 时，该参数为源站组 ID；支持跨站点引用其他站点的源站组 ID</li><li>当 OriginType = VOD 时，该参数为云点播应用 ID；</li><li>当 OriginType = LB 时，该参数为负载均衡实例 ID，该功能当前仅白名单开放；支持跨站点引用其他站点的负载均衡实例 ID；</li><li>当 OriginType = SPACE 时，该参数为源站卸载空间 ID，该功能当前仅白名单开放。</li>
         :rtype: str
         """
         return self._Origin
@@ -59376,7 +60049,7 @@ class OriginInfo(AbstractModel):
 
     @property
     def BackupOrigin(self):
-        r"""备用源站组 ID，该参数仅在 OriginType = ORIGIN_GROUP 时生效，该字段为旧版能力，调用后控制台无法进行配置修改，如需使用请提交工单咨询。
+        r"""<p>备用源站组 ID，该参数仅在 OriginType = ORIGIN_GROUP 时生效，该字段为旧版能力，调用后控制台无法进行配置修改，如需使用请提交工单咨询。</p>
         :rtype: str
         """
         return self._BackupOrigin
@@ -59387,9 +60060,7 @@ class OriginInfo(AbstractModel):
 
     @property
     def PrivateAccess(self):
-        r"""指定是否允许访问私有对象存储源站，该参数仅当源站类型 OriginType = COS 或 AWS_S3 时会生效，取值有：
-<li>on：使用私有鉴权；</li>
-<li>off：不使用私有鉴权。</li>不填写时，默认值为off。
+        r"""<p>指定是否允许访问私有对象存储源站，该参数仅当源站类型 OriginType = COS 或 AWS_S3 时会生效，取值有：</p><li>on：使用私有鉴权；</li><li>off：不使用私有鉴权。</li>不填写时，默认值为off。
         :rtype: str
         """
         return self._PrivateAccess
@@ -59400,7 +60071,7 @@ class OriginInfo(AbstractModel):
 
     @property
     def PrivateParameters(self):
-        r"""私有鉴权使用参数，该参数仅当源站类型 PrivateAccess = on 时会生效。
+        r"""<p>私有鉴权使用参数，该参数仅当源站类型 PrivateAccess = on 时会生效。</p>
         :rtype: list of PrivateParameter
         """
         return self._PrivateParameters
@@ -59411,10 +60082,7 @@ class OriginInfo(AbstractModel):
 
     @property
     def HostHeader(self):
-        r"""自定义回源 HOST 头，该参数仅当 OriginType = IP_DOMAIN 时生效。当 OriginType 是其它类型源站时，不需要传入该参数，否则会报错。
-当 OriginType = COS 或 AWS_S3 时，回源 HOST 头将与源站域名保持一致。
-当 OriginType = ORIGIN_GROUP 时，回源 HOST 头遵循源站组内配置，如果没有配置则默认为加速域名。
-当 OriginType = VOD 或 SPACE 时，无需配置该头部，按对应的回源域名生效。
+        r"""<p>自定义回源 HOST 头，该参数仅当 OriginType = IP_DOMAIN 时生效。当 OriginType 是其它类型源站时，不需要传入该参数，否则会报错。<br>当 OriginType = COS 或 AWS_S3 时，回源 HOST 头将与源站域名保持一致。<br>当 OriginType = ORIGIN_GROUP 时，回源 HOST 头遵循源站组内配置，如果没有配置则默认为加速域名。<br>当 OriginType = VOD 或 SPACE 时，无需配置该头部，按对应的回源域名生效。</p>
         :rtype: str
         """
         return self._HostHeader
@@ -59427,7 +60095,7 @@ class OriginInfo(AbstractModel):
     def VodeoSubAppId(self):
         warnings.warn("parameter `VodeoSubAppId` is deprecated", DeprecationWarning) 
 
-        r"""VODEO 子应用 ID。该参数当 OriginType = VODEO 时必填。
+        r"""<p>VODEO 子应用 ID。该参数当 OriginType = VODEO 时必填。</p>
         :rtype: int
         """
         return self._VodeoSubAppId
@@ -59442,9 +60110,7 @@ class OriginInfo(AbstractModel):
     def VodeoDistributionRange(self):
         warnings.warn("parameter `VodeoDistributionRange` is deprecated", DeprecationWarning) 
 
-        r"""VODEO 分发范围，该参数当 OriginType = VODEO 时必填。取值有： 
-<li>All：当前应用下所有存储桶；</li> 
-<li>Bucket：指定的某一个存储桶。</li>
+        r"""<p>VODEO 分发范围，该参数当 OriginType = VODEO 时必填。取值有： </p><li>All：当前应用下所有存储桶；</li> <li>Bucket：指定的某一个存储桶。</li>
         :rtype: str
         """
         return self._VodeoDistributionRange
@@ -59459,7 +60125,7 @@ class OriginInfo(AbstractModel):
     def VodeoBucketId(self):
         warnings.warn("parameter `VodeoBucketId` is deprecated", DeprecationWarning) 
 
-        r"""VODEO 存储桶 ID，该参数当 OriginType = VODEO 且 VodeoDistributionRange = Bucket 时必填。
+        r"""<p>VODEO 存储桶 ID，该参数当 OriginType = VODEO 且 VodeoDistributionRange = Bucket 时必填。</p>
         :rtype: str
         """
         return self._VodeoBucketId
@@ -59472,7 +60138,7 @@ class OriginInfo(AbstractModel):
 
     @property
     def VodOriginScope(self):
-        r"""云点播回源范围，该参数当 OriginType = VOD 时生效。取值有：<li>all：当前源站对应的云点播应用内所有文件；</li><li>bucket：当前源站对应的云点播应用下指定某一个存储桶内的文件，通过参数 VodBucketId 来指定存储桶。</li>不填写时，默认值为 all。
+        r"""<p>云点播回源范围，该参数当 OriginType = VOD 时生效。取值有：<li>all：当前源站对应的云点播应用内所有文件；</li><li>bucket：当前源站对应的云点播应用下指定某一个存储桶内的文件，通过参数 VodBucketId 来指定存储桶。</li>不填写时，默认值为 all。</p>
         :rtype: str
         """
         return self._VodOriginScope
@@ -59483,7 +60149,7 @@ class OriginInfo(AbstractModel):
 
     @property
     def VodBucketId(self):
-        r"""VOD 存储桶 ID，该参数当 OriginType = VOD 且 VodOriginScope = bucket 时必填。数据来源：云点播专业版应用下存储桶的存储 ID 。
+        r"""<p>VOD 存储桶 ID，该参数当 OriginType = VOD 且 VodOriginScope = bucket 时必填。数据来源：云点播专业版应用下存储桶的存储 ID 。</p>
         :rtype: str
         """
         return self._VodBucketId

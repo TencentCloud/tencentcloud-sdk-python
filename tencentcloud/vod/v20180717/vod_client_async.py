@@ -4764,6 +4764,24 @@ class VodClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def VideoCharacterSwap(
+            self,
+            request: models.VideoCharacterSwapRequest,
+            opts: Dict = None,
+    ) -> models.VideoCharacterSwapResponse:
+        """
+        该接口用于视频重制，接口调用会产生实际费用。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "VideoCharacterSwap"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.VideoCharacterSwapResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def VideoDepthEstimation(
             self,
             request: models.VideoDepthEstimationRequest,
@@ -4777,6 +4795,24 @@ class VodClient(AbstractClient):
         kwargs["action"] = "VideoDepthEstimation"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.VideoDepthEstimationResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def VideoFaceSwap(
+            self,
+            request: models.VideoFaceSwapRequest,
+            opts: Dict = None,
+    ) -> models.VideoFaceSwapResponse:
+        """
+        该接口用于视频形象重制，接口调用会产生实际费用。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "VideoFaceSwap"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.VideoFaceSwapResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

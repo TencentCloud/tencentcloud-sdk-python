@@ -34476,15 +34476,15 @@ class GPUArgs(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CUDA: CUDA版本信息
+        :param _CUDA: <p>CUDA版本信息</p>
         :type CUDA: :class:`tencentcloud.tke.v20180525.models.DriverVersion`
-        :param _CUDNN: cuDNN版本信息
+        :param _CUDNN: <p>cuDNN版本信息</p>
         :type CUDNN: :class:`tencentcloud.tke.v20180525.models.CUDNN`
-        :param _CustomDriver: 自定义GPU驱动信息
+        :param _CustomDriver: <p>自定义GPU驱动信息</p>
         :type CustomDriver: :class:`tencentcloud.tke.v20180525.models.CustomDriver`
-        :param _Driver: GPU驱动版本信息
+        :param _Driver: <p>GPU驱动版本信息</p>
         :type Driver: :class:`tencentcloud.tke.v20180525.models.DriverVersion`
-        :param _MIGEnable: 是否启用MIG特性
+        :param _MIGEnable: <p>是否启用MIG特性</p>
         :type MIGEnable: bool
         """
         self._CUDA = None
@@ -34495,7 +34495,7 @@ class GPUArgs(AbstractModel):
 
     @property
     def CUDA(self):
-        r"""CUDA版本信息
+        r"""<p>CUDA版本信息</p>
         :rtype: :class:`tencentcloud.tke.v20180525.models.DriverVersion`
         """
         return self._CUDA
@@ -34506,7 +34506,7 @@ class GPUArgs(AbstractModel):
 
     @property
     def CUDNN(self):
-        r"""cuDNN版本信息
+        r"""<p>cuDNN版本信息</p>
         :rtype: :class:`tencentcloud.tke.v20180525.models.CUDNN`
         """
         return self._CUDNN
@@ -34517,7 +34517,7 @@ class GPUArgs(AbstractModel):
 
     @property
     def CustomDriver(self):
-        r"""自定义GPU驱动信息
+        r"""<p>自定义GPU驱动信息</p>
         :rtype: :class:`tencentcloud.tke.v20180525.models.CustomDriver`
         """
         return self._CustomDriver
@@ -34528,7 +34528,7 @@ class GPUArgs(AbstractModel):
 
     @property
     def Driver(self):
-        r"""GPU驱动版本信息
+        r"""<p>GPU驱动版本信息</p>
         :rtype: :class:`tencentcloud.tke.v20180525.models.DriverVersion`
         """
         return self._Driver
@@ -34539,7 +34539,7 @@ class GPUArgs(AbstractModel):
 
     @property
     def MIGEnable(self):
-        r"""是否启用MIG特性
+        r"""<p>是否启用MIG特性</p>
         :rtype: bool
         """
         return self._MIGEnable

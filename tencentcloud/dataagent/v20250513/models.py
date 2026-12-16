@@ -411,6 +411,14 @@ class ChatAIRequest(AbstractModel):
         :type KnowledgeBaseIds: list of str
         :param _ArchVersion: <p>版本信息</p>
         :type ArchVersion: str
+        :param _ClientRequestId: <p>新增。提交幂等键：前端生成并持久化，断线重试必须保持原值；不填时后台自动生成，但重试将无法命中幂等（可能重复提交）。冲突时后台返回 409</p>
+        :type ClientRequestId: str
+        :param _Operation: <p>队列操作</p><p>枚举值：</p><ul><li>submit： 默认，发消息/运行中自动入队</li><li>run_now： 立即执行排队消息</li></ul>
+        :type Operation: str
+        :param _QueueId: <p>目标排队消息 ID，run_now 必填</p>
+        :type QueueId: str
+        :param _CommandId: <p>立即执行幂等键，重试保持不变，run_now 必填</p>
+        :type CommandId: str
         """
         self._SessionId = None
         self._InstanceId = None
@@ -423,6 +431,10 @@ class ChatAIRequest(AbstractModel):
         self._OldRecordId = None
         self._KnowledgeBaseIds = None
         self._ArchVersion = None
+        self._ClientRequestId = None
+        self._Operation = None
+        self._QueueId = None
+        self._CommandId = None
 
     @property
     def SessionId(self):
@@ -545,6 +557,50 @@ class ChatAIRequest(AbstractModel):
     def ArchVersion(self, ArchVersion):
         self._ArchVersion = ArchVersion
 
+    @property
+    def ClientRequestId(self):
+        r"""<p>新增。提交幂等键：前端生成并持久化，断线重试必须保持原值；不填时后台自动生成，但重试将无法命中幂等（可能重复提交）。冲突时后台返回 409</p>
+        :rtype: str
+        """
+        return self._ClientRequestId
+
+    @ClientRequestId.setter
+    def ClientRequestId(self, ClientRequestId):
+        self._ClientRequestId = ClientRequestId
+
+    @property
+    def Operation(self):
+        r"""<p>队列操作</p><p>枚举值：</p><ul><li>submit： 默认，发消息/运行中自动入队</li><li>run_now： 立即执行排队消息</li></ul>
+        :rtype: str
+        """
+        return self._Operation
+
+    @Operation.setter
+    def Operation(self, Operation):
+        self._Operation = Operation
+
+    @property
+    def QueueId(self):
+        r"""<p>目标排队消息 ID，run_now 必填</p>
+        :rtype: str
+        """
+        return self._QueueId
+
+    @QueueId.setter
+    def QueueId(self, QueueId):
+        self._QueueId = QueueId
+
+    @property
+    def CommandId(self):
+        r"""<p>立即执行幂等键，重试保持不变，run_now 必填</p>
+        :rtype: str
+        """
+        return self._CommandId
+
+    @CommandId.setter
+    def CommandId(self, CommandId):
+        self._CommandId = CommandId
+
 
     def _deserialize(self, params):
         self._SessionId = params.get("SessionId")
@@ -558,6 +614,10 @@ class ChatAIRequest(AbstractModel):
         self._OldRecordId = params.get("OldRecordId")
         self._KnowledgeBaseIds = params.get("KnowledgeBaseIds")
         self._ArchVersion = params.get("ArchVersion")
+        self._ClientRequestId = params.get("ClientRequestId")
+        self._Operation = params.get("Operation")
+        self._QueueId = params.get("QueueId")
+        self._CommandId = params.get("CommandId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -4388,17 +4448,23 @@ class StopChatAIRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SessionId: 会话ID
+        :param _SessionId: <p>会话ID</p>
         :type SessionId: str
-        :param _InstanceId: 实例ID
+        :param _InstanceId: <p>实例ID</p>
         :type InstanceId: str
+        :param _ProjectId: <p>项目id</p>
+        :type ProjectId: str
+        :param _RunId: <p>指定停止某个 Run；省略时停止当前活动 Run</p>
+        :type RunId: str
         """
         self._SessionId = None
         self._InstanceId = None
+        self._ProjectId = None
+        self._RunId = None
 
     @property
     def SessionId(self):
-        r"""会话ID
+        r"""<p>会话ID</p>
         :rtype: str
         """
         return self._SessionId
@@ -4409,7 +4475,7 @@ class StopChatAIRequest(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""实例ID
+        r"""<p>实例ID</p>
         :rtype: str
         """
         return self._InstanceId
@@ -4418,10 +4484,34 @@ class StopChatAIRequest(AbstractModel):
     def InstanceId(self, InstanceId):
         self._InstanceId = InstanceId
 
+    @property
+    def ProjectId(self):
+        r"""<p>项目id</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def RunId(self):
+        r"""<p>指定停止某个 Run；省略时停止当前活动 Run</p>
+        :rtype: str
+        """
+        return self._RunId
+
+    @RunId.setter
+    def RunId(self, RunId):
+        self._RunId = RunId
+
 
     def _deserialize(self, params):
         self._SessionId = params.get("SessionId")
         self._InstanceId = params.get("InstanceId")
+        self._ProjectId = params.get("ProjectId")
+        self._RunId = params.get("RunId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -4439,7 +4529,7 @@ class StopChatAIResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SessionId: 会话
+        :param _SessionId: <p>会话</p>
         :type SessionId: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -4449,7 +4539,7 @@ class StopChatAIResponse(AbstractModel):
 
     @property
     def SessionId(self):
-        r"""会话
+        r"""<p>会话</p>
         :rtype: str
         """
         return self._SessionId

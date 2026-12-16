@@ -2852,10 +2852,13 @@ class CreateAgentSessionRequest(AbstractModel):
         :type VersionId: str
         :param _MetricEntry: <p>会话创建来源，仅用于监控统计，不参与鉴权。</p><p>page 表示页面端，adk 表示 ADK/API；不传或无法识别时统计为 unknown。</p>
         :type MetricEntry: str
+        :param _SessionConfig: 会话级临时配置（可选），六类：Skills / Experts / Mcp / SystemPrompt / Model / Envs；只叠加到当前会话，不改 Agent 发布版本、不影响其他会话。
+        :type SessionConfig: :class:`tencentcloud.workbuddyenterprise.v20260709.models.SessionConfig`
         """
         self._AgentId = None
         self._VersionId = None
         self._MetricEntry = None
+        self._SessionConfig = None
 
     @property
     def AgentId(self):
@@ -2890,11 +2893,25 @@ class CreateAgentSessionRequest(AbstractModel):
     def MetricEntry(self, MetricEntry):
         self._MetricEntry = MetricEntry
 
+    @property
+    def SessionConfig(self):
+        r"""会话级临时配置（可选），六类：Skills / Experts / Mcp / SystemPrompt / Model / Envs；只叠加到当前会话，不改 Agent 发布版本、不影响其他会话。
+        :rtype: :class:`tencentcloud.workbuddyenterprise.v20260709.models.SessionConfig`
+        """
+        return self._SessionConfig
+
+    @SessionConfig.setter
+    def SessionConfig(self, SessionConfig):
+        self._SessionConfig = SessionConfig
+
 
     def _deserialize(self, params):
         self._AgentId = params.get("AgentId")
         self._VersionId = params.get("VersionId")
         self._MetricEntry = params.get("MetricEntry")
+        if params.get("SessionConfig") is not None:
+            self._SessionConfig = SessionConfig()
+            self._SessionConfig._deserialize(params.get("SessionConfig"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -13852,6 +13869,745 @@ class SessionArtifactDetail(AbstractModel):
         self._CreatedTime = params.get("CreatedTime")
         self._UploadedTime = params.get("UploadedTime")
         self._ExpiredTime = params.get("ExpiredTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SessionConfig(AbstractModel):
+    r"""会话级临时配置（可选），六类：Skills / Experts / Mcp / SystemPrompt / Model / Envs；只叠加到当前会话，不改 Agent 发布版本、不影响其他会话。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Skills: 会话级 Skill 声明集合；不传=不动
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Skills: :class:`tencentcloud.workbuddyenterprise.v20260709.models.SessionConfigSkillSet`
+        :param _Experts: 会话级专家声明集合；不传=不动
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Experts: :class:`tencentcloud.workbuddyenterprise.v20260709.models.SessionConfigExpertSet`
+        :param _Mcp: 会话级 MCP 声明集合（connectorId 简写或自定义 mcpJson）；不传=不动
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Mcp: :class:`tencentcloud.workbuddyenterprise.v20260709.models.SessionConfigMCPSet`
+        :param _SystemPrompt: 会话级系统提示词调整；不传=不动
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SystemPrompt: :class:`tencentcloud.workbuddyenterprise.v20260709.models.SessionConfigSystemPrompt`
+        :param _Model: 会话级临时模型覆盖（单值，只有覆盖语义）；空串=不动
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Model: str
+        :param _Envs: 会话级环境变量集合；不传=不动
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Envs: :class:`tencentcloud.workbuddyenterprise.v20260709.models.SessionConfigEnvSet`
+        """
+        self._Skills = None
+        self._Experts = None
+        self._Mcp = None
+        self._SystemPrompt = None
+        self._Model = None
+        self._Envs = None
+
+    @property
+    def Skills(self):
+        r"""会话级 Skill 声明集合；不传=不动
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.workbuddyenterprise.v20260709.models.SessionConfigSkillSet`
+        """
+        return self._Skills
+
+    @Skills.setter
+    def Skills(self, Skills):
+        self._Skills = Skills
+
+    @property
+    def Experts(self):
+        r"""会话级专家声明集合；不传=不动
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.workbuddyenterprise.v20260709.models.SessionConfigExpertSet`
+        """
+        return self._Experts
+
+    @Experts.setter
+    def Experts(self, Experts):
+        self._Experts = Experts
+
+    @property
+    def Mcp(self):
+        r"""会话级 MCP 声明集合（connectorId 简写或自定义 mcpJson）；不传=不动
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.workbuddyenterprise.v20260709.models.SessionConfigMCPSet`
+        """
+        return self._Mcp
+
+    @Mcp.setter
+    def Mcp(self, Mcp):
+        self._Mcp = Mcp
+
+    @property
+    def SystemPrompt(self):
+        r"""会话级系统提示词调整；不传=不动
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.workbuddyenterprise.v20260709.models.SessionConfigSystemPrompt`
+        """
+        return self._SystemPrompt
+
+    @SystemPrompt.setter
+    def SystemPrompt(self, SystemPrompt):
+        self._SystemPrompt = SystemPrompt
+
+    @property
+    def Model(self):
+        r"""会话级临时模型覆盖（单值，只有覆盖语义）；空串=不动
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Model
+
+    @Model.setter
+    def Model(self, Model):
+        self._Model = Model
+
+    @property
+    def Envs(self):
+        r"""会话级环境变量集合；不传=不动
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.workbuddyenterprise.v20260709.models.SessionConfigEnvSet`
+        """
+        return self._Envs
+
+    @Envs.setter
+    def Envs(self, Envs):
+        self._Envs = Envs
+
+
+    def _deserialize(self, params):
+        if params.get("Skills") is not None:
+            self._Skills = SessionConfigSkillSet()
+            self._Skills._deserialize(params.get("Skills"))
+        if params.get("Experts") is not None:
+            self._Experts = SessionConfigExpertSet()
+            self._Experts._deserialize(params.get("Experts"))
+        if params.get("Mcp") is not None:
+            self._Mcp = SessionConfigMCPSet()
+            self._Mcp._deserialize(params.get("Mcp"))
+        if params.get("SystemPrompt") is not None:
+            self._SystemPrompt = SessionConfigSystemPrompt()
+            self._SystemPrompt._deserialize(params.get("SystemPrompt"))
+        self._Model = params.get("Model")
+        if params.get("Envs") is not None:
+            self._Envs = SessionConfigEnvSet()
+            self._Envs._deserialize(params.get("Envs"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SessionConfigEnv(AbstractModel):
+    r"""一条会话级环境变量
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Key: 环境变量名
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Key: str
+        :param _Value: 环境变量值
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Value: str
+        """
+        self._Key = None
+        self._Value = None
+
+    @property
+    def Key(self):
+        r"""环境变量名
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def Value(self):
+        r"""环境变量值
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+
+    def _deserialize(self, params):
+        self._Key = params.get("Key")
+        self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SessionConfigEnvSet(AbstractModel):
+    r"""会话级环境变量集合
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Mode: append（默认）| override；env 仅同 key 覆盖
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Mode: str
+        :param _Items: 环境变量条目列表；缺省=不动，[]=按 mode 执行
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Items: list of SessionConfigEnv
+        """
+        self._Mode = None
+        self._Items = None
+
+    @property
+    def Mode(self):
+        r"""append（默认）| override；env 仅同 key 覆盖
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Mode
+
+    @Mode.setter
+    def Mode(self, Mode):
+        self._Mode = Mode
+
+    @property
+    def Items(self):
+        r"""环境变量条目列表；缺省=不动，[]=按 mode 执行
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of SessionConfigEnv
+        """
+        return self._Items
+
+    @Items.setter
+    def Items(self, Items):
+        self._Items = Items
+
+
+    def _deserialize(self, params):
+        self._Mode = params.get("Mode")
+        if params.get("Items") is not None:
+            self._Items = []
+            for item in params.get("Items"):
+                obj = SessionConfigEnv()
+                obj._deserialize(item)
+                self._Items.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SessionConfigExpert(AbstractModel):
+    r"""一条会话级专家声明
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: 专家标识（必填）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Id: str
+        :param _Source: 专家来源：market（市场/内置）| custom（本企业自建），空=market
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Source: str
+        """
+        self._Id = None
+        self._Source = None
+
+    @property
+    def Id(self):
+        r"""专家标识（必填）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Source(self):
+        r"""专家来源：market（市场/内置）| custom（本企业自建），空=market
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Source
+
+    @Source.setter
+    def Source(self, Source):
+        self._Source = Source
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._Source = params.get("Source")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SessionConfigExpertSet(AbstractModel):
+    r"""会话级专家声明集合
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Mode: append（默认）追加 | override 覆盖
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Mode: str
+        :param _Items: 专家条目列表；缺省=不动，[]=按 mode 执行
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Items: list of SessionConfigExpert
+        """
+        self._Mode = None
+        self._Items = None
+
+    @property
+    def Mode(self):
+        r"""append（默认）追加 | override 覆盖
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Mode
+
+    @Mode.setter
+    def Mode(self, Mode):
+        self._Mode = Mode
+
+    @property
+    def Items(self):
+        r"""专家条目列表；缺省=不动，[]=按 mode 执行
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of SessionConfigExpert
+        """
+        return self._Items
+
+    @Items.setter
+    def Items(self, Items):
+        self._Items = Items
+
+
+    def _deserialize(self, params):
+        self._Mode = params.get("Mode")
+        if params.get("Items") is not None:
+            self._Items = []
+            for item in params.get("Items"):
+                obj = SessionConfigExpert()
+                obj._deserialize(item)
+                self._Items.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SessionConfigMCP(AbstractModel):
+    r"""一条会话级 MCP 声明，connectorId 与 name+mcpJson 二选一
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ConnectorId: 连接器 id（简写形态必填，与 mcpJson 互斥）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ConnectorId: str
+        :param _Name: 条目名（自定义形态必填）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Name: str
+        :param _McpJson: 自定义 MCP 配置原文（对象形态，≤64KB，{"mcpServers":{...}}）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type McpJson: :class:`tencentcloud.workbuddyenterprise.v20260709.models.SessionConfigMCPJson`
+        """
+        self._ConnectorId = None
+        self._Name = None
+        self._McpJson = None
+
+    @property
+    def ConnectorId(self):
+        r"""连接器 id（简写形态必填，与 mcpJson 互斥）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ConnectorId
+
+    @ConnectorId.setter
+    def ConnectorId(self, ConnectorId):
+        self._ConnectorId = ConnectorId
+
+    @property
+    def Name(self):
+        r"""条目名（自定义形态必填）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def McpJson(self):
+        r"""自定义 MCP 配置原文（对象形态，≤64KB，{"mcpServers":{...}}）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.workbuddyenterprise.v20260709.models.SessionConfigMCPJson`
+        """
+        return self._McpJson
+
+    @McpJson.setter
+    def McpJson(self, McpJson):
+        self._McpJson = McpJson
+
+
+    def _deserialize(self, params):
+        self._ConnectorId = params.get("ConnectorId")
+        self._Name = params.get("Name")
+        if params.get("McpJson") is not None:
+            self._McpJson = SessionConfigMCPJson()
+            self._McpJson._deserialize(params.get("McpJson"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SessionConfigMCPJson(AbstractModel):
+    r"""自定义 MCP 配置原文（JSON 对象，仅允许 mcpServers，形如 {"mcpServers":{...}}）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _McpServers: mcpServers 映射（JSON Map：key 为 server 名，value 为 {type,url,headers} 对象）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type McpServers: str
+        """
+        self._McpServers = None
+
+    @property
+    def McpServers(self):
+        r"""mcpServers 映射（JSON Map：key 为 server 名，value 为 {type,url,headers} 对象）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._McpServers
+
+    @McpServers.setter
+    def McpServers(self, McpServers):
+        self._McpServers = McpServers
+
+
+    def _deserialize(self, params):
+        self._McpServers = params.get("McpServers")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SessionConfigMCPSet(AbstractModel):
+    r"""会话级 MCP 声明集合
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Mode: append（默认）追加 | override 覆盖
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Mode: str
+        :param _Items: MCP 条目列表；缺省=不动，[]=按 mode 执行
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Items: list of SessionConfigMCP
+        """
+        self._Mode = None
+        self._Items = None
+
+    @property
+    def Mode(self):
+        r"""append（默认）追加 | override 覆盖
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Mode
+
+    @Mode.setter
+    def Mode(self, Mode):
+        self._Mode = Mode
+
+    @property
+    def Items(self):
+        r"""MCP 条目列表；缺省=不动，[]=按 mode 执行
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of SessionConfigMCP
+        """
+        return self._Items
+
+    @Items.setter
+    def Items(self, Items):
+        self._Items = Items
+
+
+    def _deserialize(self, params):
+        self._Mode = params.get("Mode")
+        if params.get("Items") is not None:
+            self._Items = []
+            for item in params.get("Items"):
+                obj = SessionConfigMCP()
+                obj._deserialize(item)
+                self._Items.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SessionConfigSkill(AbstractModel):
+    r"""一条会话级 Skill 声明
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Type: 资源来源：builtin（平台内置/市场）| custom（本企业自建）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Type: str
+        :param _Id: 资源标识（必填）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Id: str
+        :param _Version: 期望版本（可选，空=最新可用）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Version: str
+        :param _AuthEnterpriseId: 授权方企业 ID（仅 authorized 使用，本期保留字段）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AuthEnterpriseId: str
+        """
+        self._Type = None
+        self._Id = None
+        self._Version = None
+        self._AuthEnterpriseId = None
+
+    @property
+    def Type(self):
+        r"""资源来源：builtin（平台内置/市场）| custom（本企业自建）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def Id(self):
+        r"""资源标识（必填）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Version(self):
+        r"""期望版本（可选，空=最新可用）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Version
+
+    @Version.setter
+    def Version(self, Version):
+        self._Version = Version
+
+    @property
+    def AuthEnterpriseId(self):
+        r"""授权方企业 ID（仅 authorized 使用，本期保留字段）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._AuthEnterpriseId
+
+    @AuthEnterpriseId.setter
+    def AuthEnterpriseId(self, AuthEnterpriseId):
+        self._AuthEnterpriseId = AuthEnterpriseId
+
+
+    def _deserialize(self, params):
+        self._Type = params.get("Type")
+        self._Id = params.get("Id")
+        self._Version = params.get("Version")
+        self._AuthEnterpriseId = params.get("AuthEnterpriseId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SessionConfigSkillSet(AbstractModel):
+    r"""会话级 Skill 声明集合
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Mode: append（默认）追加 | override 覆盖
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Mode: str
+        :param _Items: Skill 条目列表；缺省=不动，[]=按 mode 执行
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Items: list of SessionConfigSkill
+        """
+        self._Mode = None
+        self._Items = None
+
+    @property
+    def Mode(self):
+        r"""append（默认）追加 | override 覆盖
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Mode
+
+    @Mode.setter
+    def Mode(self, Mode):
+        self._Mode = Mode
+
+    @property
+    def Items(self):
+        r"""Skill 条目列表；缺省=不动，[]=按 mode 执行
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of SessionConfigSkill
+        """
+        return self._Items
+
+    @Items.setter
+    def Items(self, Items):
+        self._Items = Items
+
+
+    def _deserialize(self, params):
+        self._Mode = params.get("Mode")
+        if params.get("Items") is not None:
+            self._Items = []
+            for item in params.get("Items"):
+                obj = SessionConfigSkill()
+                obj._deserialize(item)
+                self._Items.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SessionConfigSystemPrompt(AbstractModel):
+    r"""会话级系统提示词调整
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Mode: append（默认，拼在基础 SP 之后）| replace（整体替换基础 SP）
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Mode: str
+        :param _Content: 追加或替换的内容
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Content: str
+        """
+        self._Mode = None
+        self._Content = None
+
+    @property
+    def Mode(self):
+        r"""append（默认，拼在基础 SP 之后）| replace（整体替换基础 SP）
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Mode
+
+    @Mode.setter
+    def Mode(self, Mode):
+        self._Mode = Mode
+
+    @property
+    def Content(self):
+        r"""追加或替换的内容
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Content
+
+    @Content.setter
+    def Content(self, Content):
+        self._Content = Content
+
+
+    def _deserialize(self, params):
+        self._Mode = params.get("Mode")
+        self._Content = params.get("Content")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

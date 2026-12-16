@@ -740,6 +740,9 @@ OPERATIONDENIED_PARTITIONNOTREADY = 'OperationDenied.PartitionNotReady'
 # 按量计费 partition 仅允许 default 队列，禁止创建额外队列
 OPERATIONDENIED_POSTPAYQUEUECREATEFORBIDDEN = 'OperationDenied.PostpayQueueCreateForbidden'
 
+# OperationDenied.PostpayQueueModifyForbidden
+OPERATIONDENIED_POSTPAYQUEUEMODIFYFORBIDDEN = 'OperationDenied.PostpayQueueModifyForbidden'
+
 # OperationDenied.QueueHasRunningJobs
 OPERATIONDENIED_QUEUEHASRUNNINGJOBS = 'OperationDenied.QueueHasRunningJobs'
 

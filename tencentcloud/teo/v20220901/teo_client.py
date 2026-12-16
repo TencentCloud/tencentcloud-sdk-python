@@ -176,6 +176,29 @@ class TeoClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CheckResource(self, request):
+        r"""检查资源是否存在
+
+        :param request: Request instance for CheckResource.
+        :type request: :class:`tencentcloud.teo.v20220901.models.CheckResourceRequest`
+        :rtype: :class:`tencentcloud.teo.v20220901.models.CheckResourceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CheckResource", params, headers=headers)
+            response = json.loads(body)
+            model = models.CheckResourceResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ConfirmMultiPathGatewayOriginACL(self, request):
         r"""本接口用于多通道安全加速网关回源 IP 网段发生变更时，确认已将最新回源 IP 网段更新至源站防火墙。
 
@@ -765,6 +788,30 @@ class TeoClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateLogStore(self, request):
+        r"""通过本接口创建 EdgeOne 日志库，创建时需要指定站点（`ZoneId`）、数据地区（`Area`）、日志类型（`LogType`）和日志留存时长（`RetentionDays`），创建成功会返回日志集 ID（`LogStoreId`）。
+        同一 `ZoneId` 在同一 `LogType` + `Area` 组合下，只允许创建一个日志库。
+
+        :param request: Request instance for CreateLogStore.
+        :type request: :class:`tencentcloud.teo.v20220901.models.CreateLogStoreRequest`
+        :rtype: :class:`tencentcloud.teo.v20220901.models.CreateLogStoreResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateLogStore", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateLogStoreResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateMultiPathGateway(self, request):
         r"""通过本接口创建多通道安全加速网关，包括云上网关（腾讯云创建和管理的网关）和自有网关（用户部署的私有网关），需要通过接口 DescribeMultiPathGateway，查询状态为 online 即创建成功。
 
@@ -963,10 +1010,10 @@ class TeoClient(AbstractClient):
         | --- | --- |
         | 四层代理日志、边缘函数运行日志 | `custom_endpoint`、`s3`、`aws_s3` 三选一 |
 
-        当 `TaskType` 为 `log_analysis` 时：
+        当 `TaskType` 为 `log_analysis` 或 `edgeone_logstore` 时：
 
         - 仅支持 `LogType` 为 `l7-access-logs` 或 `web-attack`。
-        - 同一 `ZoneId` + `Area` 下，每种 `LogType` 仅允许创建一个任务。
+        - 同一 `ZoneId` + `Area` 下，每种 `LogType` 仅允许创建一个任务，`log_analysis`  与 `edgeone_logstore` 两种类型互斥。
 
         **建议**：创建前先通过 [DescribeRealtimeLogDeliveryTasks](https://cloud.tencent.com/document/product/1552/104110) 接口查询已有任务，避免重复添加。
 
@@ -1607,6 +1654,31 @@ class TeoClient(AbstractClient):
             body = self.call("DeleteLoadBalancer", params, headers=headers)
             response = json.loads(body)
             model = models.DeleteLoadBalancerResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteLogStore(self, request):
+        r"""通过本接口删除 EdgeOne 日志库。通过传入  `ZoneId + LogStoreId` 删除指定日志库。
+        删除时会检查待删除的日志库  `LogStore.DataSources` 中是否还存在数据来源，若存在会拒绝删除并返回 `ResourceInUse.LogStoreInUse` 。
+        若需要删除存在数据来源的日志库，需要先进行数据来源清理，可根据 `LogStore.DataSources` 中的信息，通过 `DescribeRealtimeLogDeliveryTasks` 接口找到对应的实时日志推送任务，删除推送任务或者修改推送任务目的地。
+
+        :param request: Request instance for DeleteLogStore.
+        :type request: :class:`tencentcloud.teo.v20220901.models.DeleteLogStoreRequest`
+        :rtype: :class:`tencentcloud.teo.v20220901.models.DeleteLogStoreResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteLogStore", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteLogStoreResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -3075,6 +3147,29 @@ class TeoClient(AbstractClient):
             body = self.call("DescribeLogAnalysisStatistics", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeLogAnalysisStatisticsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeLogStores(self, request):
+        r"""通过本接口查询 EdgeOne 日志库列表，支持通过日志库 ID（log-store-id）, 日志类型（log-type）， 数据区域（area）等多个查询条件进行数据过滤，查询支持分页。
+
+        :param request: Request instance for DescribeLogStores.
+        :type request: :class:`tencentcloud.teo.v20220901.models.DescribeLogStoresRequest`
+        :rtype: :class:`tencentcloud.teo.v20220901.models.DescribeLogStoresResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeLogStores", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeLogStoresResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -5119,6 +5214,31 @@ class TeoClient(AbstractClient):
             body = self.call("ModifyLoadBalancer", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyLoadBalancerResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyLogStore(self, request):
+        r"""通过本接口修改日志库。
+        根据站点ID （ZoneId）和日志库 ID（LogStoreId）可指定修改对应日志库的配置，待修改的日志库 ID 可通过 `DescribeLogStores` 接口进行查询。
+        当前可支持修改日志库内日志留存时长（RetentionDays）。
+
+        :param request: Request instance for ModifyLogStore.
+        :type request: :class:`tencentcloud.teo.v20220901.models.ModifyLogStoreRequest`
+        :rtype: :class:`tencentcloud.teo.v20220901.models.ModifyLogStoreResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyLogStore", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyLogStoreResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

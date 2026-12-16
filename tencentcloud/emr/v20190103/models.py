@@ -369,12 +369,24 @@ class AddShellScriptTaskRequest(AbstractModel):
         :type ShellFileList: list of PreExecuteFileSettings
         :param _TimeOut: <p>单节点的任务超时时间</p>
         :type TimeOut: int
+        :param _Cycle: <p>周期任务设置</p>
+        :type Cycle: :class:`tencentcloud.emr.v20190103.models.Cycle`
+        :param _StartDate: <p>周期开始时间</p>
+        :type StartDate: str
+        :param _EndDate: <p>周期结束时间</p>
+        :type EndDate: str
+        :param _ExecuteType: <p>周期任务/单次任务</p><p>枚举值：</p><ul><li>0： 单次任务</li><li>1： 周期任务</li></ul>
+        :type ExecuteType: int
         """
         self._InstanceId = None
         self._HostUUIDList = None
         self._CustomTaskName = None
         self._ShellFileList = None
         self._TimeOut = None
+        self._Cycle = None
+        self._StartDate = None
+        self._EndDate = None
+        self._ExecuteType = None
 
     @property
     def InstanceId(self):
@@ -431,6 +443,50 @@ class AddShellScriptTaskRequest(AbstractModel):
     def TimeOut(self, TimeOut):
         self._TimeOut = TimeOut
 
+    @property
+    def Cycle(self):
+        r"""<p>周期任务设置</p>
+        :rtype: :class:`tencentcloud.emr.v20190103.models.Cycle`
+        """
+        return self._Cycle
+
+    @Cycle.setter
+    def Cycle(self, Cycle):
+        self._Cycle = Cycle
+
+    @property
+    def StartDate(self):
+        r"""<p>周期开始时间</p>
+        :rtype: str
+        """
+        return self._StartDate
+
+    @StartDate.setter
+    def StartDate(self, StartDate):
+        self._StartDate = StartDate
+
+    @property
+    def EndDate(self):
+        r"""<p>周期结束时间</p>
+        :rtype: str
+        """
+        return self._EndDate
+
+    @EndDate.setter
+    def EndDate(self, EndDate):
+        self._EndDate = EndDate
+
+    @property
+    def ExecuteType(self):
+        r"""<p>周期任务/单次任务</p><p>枚举值：</p><ul><li>0： 单次任务</li><li>1： 周期任务</li></ul>
+        :rtype: int
+        """
+        return self._ExecuteType
+
+    @ExecuteType.setter
+    def ExecuteType(self, ExecuteType):
+        self._ExecuteType = ExecuteType
+
 
     def _deserialize(self, params):
         self._InstanceId = params.get("InstanceId")
@@ -443,6 +499,12 @@ class AddShellScriptTaskRequest(AbstractModel):
                 obj._deserialize(item)
                 self._ShellFileList.append(obj)
         self._TimeOut = params.get("TimeOut")
+        if params.get("Cycle") is not None:
+            self._Cycle = Cycle()
+            self._Cycle._deserialize(params.get("Cycle"))
+        self._StartDate = params.get("StartDate")
+        self._EndDate = params.get("EndDate")
+        self._ExecuteType = params.get("ExecuteType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -462,10 +524,13 @@ class AddShellScriptTaskResponse(AbstractModel):
         r"""
         :param _FlowId: <p>流程ID</p>
         :type FlowId: int
+        :param _ScheduleId: <p>周期任务id</p>
+        :type ScheduleId: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
         self._FlowId = None
+        self._ScheduleId = None
         self._RequestId = None
 
     @property
@@ -478,6 +543,17 @@ class AddShellScriptTaskResponse(AbstractModel):
     @FlowId.setter
     def FlowId(self, FlowId):
         self._FlowId = FlowId
+
+    @property
+    def ScheduleId(self):
+        r"""<p>周期任务id</p>
+        :rtype: str
+        """
+        return self._ScheduleId
+
+    @ScheduleId.setter
+    def ScheduleId(self, ScheduleId):
+        self._ScheduleId = ScheduleId
 
     @property
     def RequestId(self):
@@ -493,6 +569,7 @@ class AddShellScriptTaskResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._FlowId = params.get("FlowId")
+        self._ScheduleId = params.get("ScheduleId")
         self._RequestId = params.get("RequestId")
 
 
@@ -8697,6 +8774,78 @@ class CustomServiceDefine(AbstractModel):
     def _deserialize(self, params):
         self._Name = params.get("Name")
         self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class Cycle(AbstractModel):
+    r"""周期任务
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Unit: <p>周期类型</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Unit: int
+        :param _Days: <p>执行天数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Days: list of int
+        :param _Time: <p>执行时间</p><p>参数格式：hh-mm-ss</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Time: str
+        """
+        self._Unit = None
+        self._Days = None
+        self._Time = None
+
+    @property
+    def Unit(self):
+        r"""<p>周期类型</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Unit
+
+    @Unit.setter
+    def Unit(self, Unit):
+        self._Unit = Unit
+
+    @property
+    def Days(self):
+        r"""<p>执行天数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of int
+        """
+        return self._Days
+
+    @Days.setter
+    def Days(self, Days):
+        self._Days = Days
+
+    @property
+    def Time(self):
+        r"""<p>执行时间</p><p>参数格式：hh-mm-ss</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Time
+
+    @Time.setter
+    def Time(self, Time):
+        self._Time = Time
+
+
+    def _deserialize(self, params):
+        self._Unit = params.get("Unit")
+        self._Days = params.get("Days")
+        self._Time = params.get("Time")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

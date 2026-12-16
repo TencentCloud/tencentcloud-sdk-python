@@ -2365,6 +2365,24 @@ class LiveClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeDomainBlackWhiteIpList(
+            self,
+            request: models.DescribeDomainBlackWhiteIpListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeDomainBlackWhiteIpListResponse:
+        """
+        获取播放域名，ip 访问控制，黑白名单信息。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeDomainBlackWhiteIpList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeDomainBlackWhiteIpListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeGroupProIspPlayInfoList(
             self,
             request: models.DescribeGroupProIspPlayInfoListRequest,
