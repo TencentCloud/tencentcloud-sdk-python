@@ -19210,56 +19210,58 @@ class CrossBorderCompliance(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ServiceProvider: 服务商，可选值：`UNICOM`。
+        :param _ServiceProvider: <p>服务商，可选值：<code>UNICOM</code>。</p>
         :type ServiceProvider: str
-        :param _ComplianceId: 合规化审批单`ID`。
+        :param _ComplianceId: <p>合规化审批单<code>ID</code>。</p>
         :type ComplianceId: int
-        :param _Company: 公司全称。
+        :param _Company: <p>公司全称。</p>
         :type Company: str
-        :param _UniformSocialCreditCode: 统一社会信用代码。
+        :param _UniformSocialCreditCode: <p>统一社会信用代码。</p>
         :type UniformSocialCreditCode: str
-        :param _LegalPerson: 法定代表人。
+        :param _LegalPerson: <p>法定代表人。</p>
         :type LegalPerson: str
-        :param _IssuingAuthority: 发证机关。
+        :param _IssuingAuthority: <p>发证机关。</p>
         :type IssuingAuthority: str
-        :param _BusinessLicense: 营业执照。
+        :param _BusinessLicense: <p>营业执照。</p>
         :type BusinessLicense: str
-        :param _BusinessAddress: 营业执照住所。
+        :param _BusinessAddress: <p>营业执照住所。</p>
         :type BusinessAddress: str
-        :param _PostCode: 邮编。
+        :param _PostCode: <p>邮编。</p>
         :type PostCode: int
-        :param _Manager: 经办人。
+        :param _Manager: <p>经办人。</p>
         :type Manager: str
-        :param _ManagerId: 经办人身份证号。
+        :param _ManagerId: <p>经办人身份证号。</p>
         :type ManagerId: str
-        :param _ManagerIdCard: 经办人身份证。
+        :param _ManagerIdCard: <p>经办人身份证。</p>
         :type ManagerIdCard: str
-        :param _ManagerAddress: 经办人身份证地址。
+        :param _ManagerAddress: <p>经办人身份证地址。</p>
         :type ManagerAddress: str
-        :param _ManagerTelephone: 经办人联系电话。
+        :param _ManagerTelephone: <p>经办人联系电话。</p>
         :type ManagerTelephone: str
-        :param _Email: 电子邮箱。
+        :param _Email: <p>电子邮箱。</p>
         :type Email: str
-        :param _ServiceHandlingForm: 服务受理单。
+        :param _ServiceHandlingForm: <p>服务受理单。</p>
         :type ServiceHandlingForm: str
-        :param _AuthorizationLetter: 授权函。
+        :param _AuthorizationLetter: <p>授权函。</p>
         :type AuthorizationLetter: str
-        :param _SafetyCommitment: 信息安全承诺书。
+        :param _SafetyCommitment: <p>信息安全承诺书。</p>
         :type SafetyCommitment: str
-        :param _ServiceStartDate: 服务开始时间。
+        :param _ServiceStartDate: <p>服务开始时间。</p>
         :type ServiceStartDate: str
-        :param _ServiceEndDate: 服务截止时间。
+        :param _ServiceEndDate: <p>服务截止时间。</p>
         :type ServiceEndDate: str
-        :param _State: 状态。待审批：`PENDING`，已通过：`APPROVED`，已拒绝：`DENY`。
+        :param _State: <p>状态。待审批：<code>PENDING</code>，已通过：<code>APPROVED</code>，已拒绝：<code>DENY</code>。</p>
         :type State: str
-        :param _CreatedTime: 审批单创建时间。
+        :param _CreatedTime: <p>审批单创建时间。</p>
         :type CreatedTime: str
-        :param _LegalPersonId: 法定代表人身份证号。
+        :param _LegalPersonId: <p>法定代表人身份证号。</p>
         :type LegalPersonId: str
-        :param _LegalPersonIdCard: 法定代表人身份证。
+        :param _LegalPersonIdCard: <p>法定代表人身份证。</p>
         :type LegalPersonIdCard: str
-        :param _WhiteListFlag: 白名单开关是否开启
+        :param _WhiteListFlag: <p>白名单开关是否开启</p>
         :type WhiteListFlag: bool
+        :param _AccountType: <p>账户类型</p><p>枚举值：</p><ul><li>DOMESTIC： 国内站</li><li>INTERNATIONAL： 国际站</li></ul>
+        :type AccountType: str
         """
         self._ServiceProvider = None
         self._ComplianceId = None
@@ -19286,10 +19288,11 @@ class CrossBorderCompliance(AbstractModel):
         self._LegalPersonId = None
         self._LegalPersonIdCard = None
         self._WhiteListFlag = None
+        self._AccountType = None
 
     @property
     def ServiceProvider(self):
-        r"""服务商，可选值：`UNICOM`。
+        r"""<p>服务商，可选值：<code>UNICOM</code>。</p>
         :rtype: str
         """
         return self._ServiceProvider
@@ -19300,7 +19303,7 @@ class CrossBorderCompliance(AbstractModel):
 
     @property
     def ComplianceId(self):
-        r"""合规化审批单`ID`。
+        r"""<p>合规化审批单<code>ID</code>。</p>
         :rtype: int
         """
         return self._ComplianceId
@@ -19311,7 +19314,7 @@ class CrossBorderCompliance(AbstractModel):
 
     @property
     def Company(self):
-        r"""公司全称。
+        r"""<p>公司全称。</p>
         :rtype: str
         """
         return self._Company
@@ -19322,7 +19325,7 @@ class CrossBorderCompliance(AbstractModel):
 
     @property
     def UniformSocialCreditCode(self):
-        r"""统一社会信用代码。
+        r"""<p>统一社会信用代码。</p>
         :rtype: str
         """
         return self._UniformSocialCreditCode
@@ -19333,7 +19336,7 @@ class CrossBorderCompliance(AbstractModel):
 
     @property
     def LegalPerson(self):
-        r"""法定代表人。
+        r"""<p>法定代表人。</p>
         :rtype: str
         """
         return self._LegalPerson
@@ -19344,7 +19347,7 @@ class CrossBorderCompliance(AbstractModel):
 
     @property
     def IssuingAuthority(self):
-        r"""发证机关。
+        r"""<p>发证机关。</p>
         :rtype: str
         """
         return self._IssuingAuthority
@@ -19355,7 +19358,7 @@ class CrossBorderCompliance(AbstractModel):
 
     @property
     def BusinessLicense(self):
-        r"""营业执照。
+        r"""<p>营业执照。</p>
         :rtype: str
         """
         return self._BusinessLicense
@@ -19366,7 +19369,7 @@ class CrossBorderCompliance(AbstractModel):
 
     @property
     def BusinessAddress(self):
-        r"""营业执照住所。
+        r"""<p>营业执照住所。</p>
         :rtype: str
         """
         return self._BusinessAddress
@@ -19377,7 +19380,7 @@ class CrossBorderCompliance(AbstractModel):
 
     @property
     def PostCode(self):
-        r"""邮编。
+        r"""<p>邮编。</p>
         :rtype: int
         """
         return self._PostCode
@@ -19388,7 +19391,7 @@ class CrossBorderCompliance(AbstractModel):
 
     @property
     def Manager(self):
-        r"""经办人。
+        r"""<p>经办人。</p>
         :rtype: str
         """
         return self._Manager
@@ -19399,7 +19402,7 @@ class CrossBorderCompliance(AbstractModel):
 
     @property
     def ManagerId(self):
-        r"""经办人身份证号。
+        r"""<p>经办人身份证号。</p>
         :rtype: str
         """
         return self._ManagerId
@@ -19410,7 +19413,7 @@ class CrossBorderCompliance(AbstractModel):
 
     @property
     def ManagerIdCard(self):
-        r"""经办人身份证。
+        r"""<p>经办人身份证。</p>
         :rtype: str
         """
         return self._ManagerIdCard
@@ -19421,7 +19424,7 @@ class CrossBorderCompliance(AbstractModel):
 
     @property
     def ManagerAddress(self):
-        r"""经办人身份证地址。
+        r"""<p>经办人身份证地址。</p>
         :rtype: str
         """
         return self._ManagerAddress
@@ -19432,7 +19435,7 @@ class CrossBorderCompliance(AbstractModel):
 
     @property
     def ManagerTelephone(self):
-        r"""经办人联系电话。
+        r"""<p>经办人联系电话。</p>
         :rtype: str
         """
         return self._ManagerTelephone
@@ -19443,7 +19446,7 @@ class CrossBorderCompliance(AbstractModel):
 
     @property
     def Email(self):
-        r"""电子邮箱。
+        r"""<p>电子邮箱。</p>
         :rtype: str
         """
         return self._Email
@@ -19454,7 +19457,7 @@ class CrossBorderCompliance(AbstractModel):
 
     @property
     def ServiceHandlingForm(self):
-        r"""服务受理单。
+        r"""<p>服务受理单。</p>
         :rtype: str
         """
         return self._ServiceHandlingForm
@@ -19465,7 +19468,7 @@ class CrossBorderCompliance(AbstractModel):
 
     @property
     def AuthorizationLetter(self):
-        r"""授权函。
+        r"""<p>授权函。</p>
         :rtype: str
         """
         return self._AuthorizationLetter
@@ -19476,7 +19479,7 @@ class CrossBorderCompliance(AbstractModel):
 
     @property
     def SafetyCommitment(self):
-        r"""信息安全承诺书。
+        r"""<p>信息安全承诺书。</p>
         :rtype: str
         """
         return self._SafetyCommitment
@@ -19487,7 +19490,7 @@ class CrossBorderCompliance(AbstractModel):
 
     @property
     def ServiceStartDate(self):
-        r"""服务开始时间。
+        r"""<p>服务开始时间。</p>
         :rtype: str
         """
         return self._ServiceStartDate
@@ -19498,7 +19501,7 @@ class CrossBorderCompliance(AbstractModel):
 
     @property
     def ServiceEndDate(self):
-        r"""服务截止时间。
+        r"""<p>服务截止时间。</p>
         :rtype: str
         """
         return self._ServiceEndDate
@@ -19509,7 +19512,7 @@ class CrossBorderCompliance(AbstractModel):
 
     @property
     def State(self):
-        r"""状态。待审批：`PENDING`，已通过：`APPROVED`，已拒绝：`DENY`。
+        r"""<p>状态。待审批：<code>PENDING</code>，已通过：<code>APPROVED</code>，已拒绝：<code>DENY</code>。</p>
         :rtype: str
         """
         return self._State
@@ -19520,7 +19523,7 @@ class CrossBorderCompliance(AbstractModel):
 
     @property
     def CreatedTime(self):
-        r"""审批单创建时间。
+        r"""<p>审批单创建时间。</p>
         :rtype: str
         """
         return self._CreatedTime
@@ -19531,7 +19534,7 @@ class CrossBorderCompliance(AbstractModel):
 
     @property
     def LegalPersonId(self):
-        r"""法定代表人身份证号。
+        r"""<p>法定代表人身份证号。</p>
         :rtype: str
         """
         return self._LegalPersonId
@@ -19542,7 +19545,7 @@ class CrossBorderCompliance(AbstractModel):
 
     @property
     def LegalPersonIdCard(self):
-        r"""法定代表人身份证。
+        r"""<p>法定代表人身份证。</p>
         :rtype: str
         """
         return self._LegalPersonIdCard
@@ -19553,7 +19556,7 @@ class CrossBorderCompliance(AbstractModel):
 
     @property
     def WhiteListFlag(self):
-        r"""白名单开关是否开启
+        r"""<p>白名单开关是否开启</p>
         :rtype: bool
         """
         return self._WhiteListFlag
@@ -19561,6 +19564,17 @@ class CrossBorderCompliance(AbstractModel):
     @WhiteListFlag.setter
     def WhiteListFlag(self, WhiteListFlag):
         self._WhiteListFlag = WhiteListFlag
+
+    @property
+    def AccountType(self):
+        r"""<p>账户类型</p><p>枚举值：</p><ul><li>DOMESTIC： 国内站</li><li>INTERNATIONAL： 国际站</li></ul>
+        :rtype: str
+        """
+        return self._AccountType
+
+    @AccountType.setter
+    def AccountType(self, AccountType):
+        self._AccountType = AccountType
 
 
     def _deserialize(self, params):
@@ -19589,6 +19603,7 @@ class CrossBorderCompliance(AbstractModel):
         self._LegalPersonId = params.get("LegalPersonId")
         self._LegalPersonIdCard = params.get("LegalPersonIdCard")
         self._WhiteListFlag = params.get("WhiteListFlag")
+        self._AccountType = params.get("AccountType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -26571,20 +26586,23 @@ class DescribeCcnPolicyBasedRoutingRuleRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CcnId: 云联网 ID
+        :param _CcnId: <p>云联网 ID</p>
         :type CcnId: str
-        :param _Offset: 偏移量
+        :param _Filters: <p>过滤条件</p>
+        :type Filters: list of Filter
+        :param _Offset: <p>偏移量</p>
         :type Offset: int
-        :param _Limit: 返回数量
+        :param _Limit: <p>返回数量</p>
         :type Limit: int
         """
         self._CcnId = None
+        self._Filters = None
         self._Offset = None
         self._Limit = None
 
     @property
     def CcnId(self):
-        r"""云联网 ID
+        r"""<p>云联网 ID</p>
         :rtype: str
         """
         return self._CcnId
@@ -26594,8 +26612,19 @@ class DescribeCcnPolicyBasedRoutingRuleRequest(AbstractModel):
         self._CcnId = CcnId
 
     @property
+    def Filters(self):
+        r"""<p>过滤条件</p>
+        :rtype: list of Filter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
     def Offset(self):
-        r"""偏移量
+        r"""<p>偏移量</p>
         :rtype: int
         """
         return self._Offset
@@ -26606,7 +26635,7 @@ class DescribeCcnPolicyBasedRoutingRuleRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""返回数量
+        r"""<p>返回数量</p>
         :rtype: int
         """
         return self._Limit
@@ -26618,6 +26647,12 @@ class DescribeCcnPolicyBasedRoutingRuleRequest(AbstractModel):
 
     def _deserialize(self, params):
         self._CcnId = params.get("CcnId")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = Filter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
         self._Offset = params.get("Offset")
         self._Limit = params.get("Limit")
         memeber_set = set(params.keys())
@@ -26637,9 +26672,9 @@ class DescribeCcnPolicyBasedRoutingRuleResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CcnPolicyBasedRoutingRuleSet: 云联网策略路由下一跳信息
+        :param _CcnPolicyBasedRoutingRuleSet: <p>云联网策略路由下一跳信息</p>
         :type CcnPolicyBasedRoutingRuleSet: list of CcnPolicyBasedRoutingRule
-        :param _TotalCount: 符合条件的对象数
+        :param _TotalCount: <p>符合条件的对象数</p>
         :type TotalCount: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -26650,7 +26685,7 @@ class DescribeCcnPolicyBasedRoutingRuleResponse(AbstractModel):
 
     @property
     def CcnPolicyBasedRoutingRuleSet(self):
-        r"""云联网策略路由下一跳信息
+        r"""<p>云联网策略路由下一跳信息</p>
         :rtype: list of CcnPolicyBasedRoutingRule
         """
         return self._CcnPolicyBasedRoutingRuleSet
@@ -26661,7 +26696,7 @@ class DescribeCcnPolicyBasedRoutingRuleResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""符合条件的对象数
+        r"""<p>符合条件的对象数</p>
         :rtype: int
         """
         return self._TotalCount

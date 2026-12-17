@@ -164,6 +164,29 @@ class WafClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def AddBlockPage(self, request):
+        r"""添加自定义拦截页面，每个用户最多允许添加5个自定义拦截页面，添加完后需要审核通过才可以应用到域名。
+
+        :param request: Request instance for AddBlockPage.
+        :type request: :class:`tencentcloud.waf.v20180125.models.AddBlockPageRequest`
+        :rtype: :class:`tencentcloud.waf.v20180125.models.AddBlockPageResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("AddBlockPage", params, headers=headers)
+            response = json.loads(body)
+            model = models.AddBlockPageResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def AddBypassAllRule(self, request):
         r"""添加一键bypass能力支持,直接添加APPID
 
@@ -270,6 +293,29 @@ class WafClient(AbstractClient):
             body = self.call("AddLLMSdkAccess", params, headers=headers)
             response = json.loads(body)
             model = models.AddLLMSdkAccessResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def AddResponsePage(self, request):
+        r"""添加自定义响应页面，每个用户最多允许添加5个自定义响应页面，添加完后需要审核通过才可以应用到域名。
+
+        :param request: Request instance for AddResponsePage.
+        :type request: :class:`tencentcloud.waf.v20180125.models.AddResponsePageRequest`
+        :rtype: :class:`tencentcloud.waf.v20180125.models.AddResponsePageResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("AddResponsePage", params, headers=headers)
+            response = json.loads(body)
+            model = models.AddResponsePageResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -808,6 +854,29 @@ class WafClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DeleteBlockPage(self, request):
+        r"""删除自定义拦截页面，所有应用了该拦截页面的域名都会自动删除该拦截页面。
+
+        :param request: Request instance for DeleteBlockPage.
+        :type request: :class:`tencentcloud.waf.v20180125.models.DeleteBlockPageRequest`
+        :rtype: :class:`tencentcloud.waf.v20180125.models.DeleteBlockPageResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteBlockPage", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteBlockPageResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DeleteBotSceneUCBRule(self, request):
         r"""场景化后删除Bot的UCB自定义规则
 
@@ -1190,6 +1259,29 @@ class WafClient(AbstractClient):
             body = self.call("DeleteRateLimitsV2", params, headers=headers)
             response = json.loads(body)
             model = models.DeleteRateLimitsV2Response()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteResponsePage(self, request):
+        r"""删除自定义响应页面，所有应用了该响应页面的域名都会自动删除该响应页面。
+
+        :param request: Request instance for DeleteResponsePage.
+        :type request: :class:`tencentcloud.waf.v20180125.models.DeleteResponsePageRequest`
+        :rtype: :class:`tencentcloud.waf.v20180125.models.DeleteResponsePageResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteResponsePage", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteResponsePageResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -1982,6 +2074,52 @@ class WafClient(AbstractClient):
             body = self.call("DescribeCiphersDetail", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeCiphersDetailResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCustomPage(self, request):
+        r"""展示自定义页面
+
+        :param request: Request instance for DescribeCustomPage.
+        :type request: :class:`tencentcloud.waf.v20180125.models.DescribeCustomPageRequest`
+        :rtype: :class:`tencentcloud.waf.v20180125.models.DescribeCustomPageResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCustomPage", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCustomPageResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCustomPageRule(self, request):
+        r"""展示自定义页面的引用规则
+
+        :param request: Request instance for DescribeCustomPageRule.
+        :type request: :class:`tencentcloud.waf.v20180125.models.DescribeCustomPageRuleRequest`
+        :rtype: :class:`tencentcloud.waf.v20180125.models.DescribeCustomPageRuleResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCustomPageRule", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCustomPageRuleResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

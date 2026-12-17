@@ -3562,6 +3562,1064 @@ class AIGWLLMIPRestrictionResult(AbstractModel):
         
 
 
+class AIGWLLMModelBillingCatalog(AbstractModel):
+    r"""已启用且当前网关版本支持的多模态模型计费目录。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CatalogId: 目录稳定ID，新ID为32位无连字符UUID，客户端使用返回值。
+        :type CatalogId: str
+        :param _CatalogVersion: 目录版本，保存单价时原样提交。
+        :type CatalogVersion: int
+        :param _Provider: 供应商type标识。
+        :type Provider: str
+        :param _ModelName: 模型ID。
+        :type ModelName: str
+        :param _DisplayName: 目录模型展示名。
+        :type DisplayName: str
+        :param _SceneType: 非Chat场景：Embedding / Rerank / Video / ASR / TTS / Image。
+        :type SceneType: str
+        :param _PriceUnits: 可选计价单位数组，非空且不重复，仅包含同量纲已适配单位；创建单价选择一个PriceUnit提交。
+        :type PriceUnits: list of str
+        :param _SupportedOperations: 操作展示信息，不参与计费选择。
+        :type SupportedOperations: list of str
+        :param _PriceItemDefinitions: 固定计费项定义，不返回Unit、Metric或Conditions。
+        :type PriceItemDefinitions: list of AIGWLLMModelBillingItemDefinition
+        :param _MinGatewayVersion: 最低网关版本，本期多模态计价至少为3.9.9。
+        :type MinGatewayVersion: str
+        :param _Available: 目录是否可用，当前只返回可用项。
+        :type Available: bool
+        :param _UnavailableReason: 不可用原因；当前会过滤不可用目录，此字段通常省略。
+        :type UnavailableReason: str
+        """
+        self._CatalogId = None
+        self._CatalogVersion = None
+        self._Provider = None
+        self._ModelName = None
+        self._DisplayName = None
+        self._SceneType = None
+        self._PriceUnits = None
+        self._SupportedOperations = None
+        self._PriceItemDefinitions = None
+        self._MinGatewayVersion = None
+        self._Available = None
+        self._UnavailableReason = None
+
+    @property
+    def CatalogId(self):
+        r"""目录稳定ID，新ID为32位无连字符UUID，客户端使用返回值。
+        :rtype: str
+        """
+        return self._CatalogId
+
+    @CatalogId.setter
+    def CatalogId(self, CatalogId):
+        self._CatalogId = CatalogId
+
+    @property
+    def CatalogVersion(self):
+        r"""目录版本，保存单价时原样提交。
+        :rtype: int
+        """
+        return self._CatalogVersion
+
+    @CatalogVersion.setter
+    def CatalogVersion(self, CatalogVersion):
+        self._CatalogVersion = CatalogVersion
+
+    @property
+    def Provider(self):
+        r"""供应商type标识。
+        :rtype: str
+        """
+        return self._Provider
+
+    @Provider.setter
+    def Provider(self, Provider):
+        self._Provider = Provider
+
+    @property
+    def ModelName(self):
+        r"""模型ID。
+        :rtype: str
+        """
+        return self._ModelName
+
+    @ModelName.setter
+    def ModelName(self, ModelName):
+        self._ModelName = ModelName
+
+    @property
+    def DisplayName(self):
+        r"""目录模型展示名。
+        :rtype: str
+        """
+        return self._DisplayName
+
+    @DisplayName.setter
+    def DisplayName(self, DisplayName):
+        self._DisplayName = DisplayName
+
+    @property
+    def SceneType(self):
+        r"""非Chat场景：Embedding / Rerank / Video / ASR / TTS / Image。
+        :rtype: str
+        """
+        return self._SceneType
+
+    @SceneType.setter
+    def SceneType(self, SceneType):
+        self._SceneType = SceneType
+
+    @property
+    def PriceUnits(self):
+        r"""可选计价单位数组，非空且不重复，仅包含同量纲已适配单位；创建单价选择一个PriceUnit提交。
+        :rtype: list of str
+        """
+        return self._PriceUnits
+
+    @PriceUnits.setter
+    def PriceUnits(self, PriceUnits):
+        self._PriceUnits = PriceUnits
+
+    @property
+    def SupportedOperations(self):
+        r"""操作展示信息，不参与计费选择。
+        :rtype: list of str
+        """
+        return self._SupportedOperations
+
+    @SupportedOperations.setter
+    def SupportedOperations(self, SupportedOperations):
+        self._SupportedOperations = SupportedOperations
+
+    @property
+    def PriceItemDefinitions(self):
+        r"""固定计费项定义，不返回Unit、Metric或Conditions。
+        :rtype: list of AIGWLLMModelBillingItemDefinition
+        """
+        return self._PriceItemDefinitions
+
+    @PriceItemDefinitions.setter
+    def PriceItemDefinitions(self, PriceItemDefinitions):
+        self._PriceItemDefinitions = PriceItemDefinitions
+
+    @property
+    def MinGatewayVersion(self):
+        r"""最低网关版本，本期多模态计价至少为3.9.9。
+        :rtype: str
+        """
+        return self._MinGatewayVersion
+
+    @MinGatewayVersion.setter
+    def MinGatewayVersion(self, MinGatewayVersion):
+        self._MinGatewayVersion = MinGatewayVersion
+
+    @property
+    def Available(self):
+        r"""目录是否可用，当前只返回可用项。
+        :rtype: bool
+        """
+        return self._Available
+
+    @Available.setter
+    def Available(self, Available):
+        self._Available = Available
+
+    @property
+    def UnavailableReason(self):
+        r"""不可用原因；当前会过滤不可用目录，此字段通常省略。
+        :rtype: str
+        """
+        return self._UnavailableReason
+
+    @UnavailableReason.setter
+    def UnavailableReason(self, UnavailableReason):
+        self._UnavailableReason = UnavailableReason
+
+
+    def _deserialize(self, params):
+        self._CatalogId = params.get("CatalogId")
+        self._CatalogVersion = params.get("CatalogVersion")
+        self._Provider = params.get("Provider")
+        self._ModelName = params.get("ModelName")
+        self._DisplayName = params.get("DisplayName")
+        self._SceneType = params.get("SceneType")
+        self._PriceUnits = params.get("PriceUnits")
+        self._SupportedOperations = params.get("SupportedOperations")
+        if params.get("PriceItemDefinitions") is not None:
+            self._PriceItemDefinitions = []
+            for item in params.get("PriceItemDefinitions"):
+                obj = AIGWLLMModelBillingItemDefinition()
+                obj._deserialize(item)
+                self._PriceItemDefinitions.append(obj)
+        self._MinGatewayVersion = params.get("MinGatewayVersion")
+        self._Available = params.get("Available")
+        self._UnavailableReason = params.get("UnavailableReason")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AIGWLLMModelBillingCatalogsResult(AbstractModel):
+    r"""多模态模型计费目录查询结果。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Items: 分页后的可用目录列表。
+        :type Items: list of AIGWLLMModelBillingCatalog
+        :param _TotalCount: 分页前目录总数。
+        :type TotalCount: int
+        """
+        self._Items = None
+        self._TotalCount = None
+
+    @property
+    def Items(self):
+        r"""分页后的可用目录列表。
+        :rtype: list of AIGWLLMModelBillingCatalog
+        """
+        return self._Items
+
+    @Items.setter
+    def Items(self, Items):
+        self._Items = Items
+
+    @property
+    def TotalCount(self):
+        r"""分页前目录总数。
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+
+    def _deserialize(self, params):
+        if params.get("Items") is not None:
+            self._Items = []
+            for item in params.get("Items"):
+                obj = AIGWLLMModelBillingCatalog()
+                obj._deserialize(item)
+                self._Items.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AIGWLLMModelBillingItemDefinition(AbstractModel):
+    r"""模型支持的固定计费项定义。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ItemCode: 固定计费项编码。
+        :type ItemCode: str
+        :param _DisplayName: 计费项或固定档位的展示说明。
+        :type DisplayName: str
+        """
+        self._ItemCode = None
+        self._DisplayName = None
+
+    @property
+    def ItemCode(self):
+        r"""固定计费项编码。
+        :rtype: str
+        """
+        return self._ItemCode
+
+    @ItemCode.setter
+    def ItemCode(self, ItemCode):
+        self._ItemCode = ItemCode
+
+    @property
+    def DisplayName(self):
+        r"""计费项或固定档位的展示说明。
+        :rtype: str
+        """
+        return self._DisplayName
+
+    @DisplayName.setter
+    def DisplayName(self, DisplayName):
+        self._DisplayName = DisplayName
+
+
+    def _deserialize(self, params):
+        self._ItemCode = params.get("ItemCode")
+        self._DisplayName = params.get("DisplayName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AIGWLLMModelPrice(AbstractModel):
+    r"""AI网关模型单价
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ModelPriceId: <p>模型单价UUID</p>
+        :type ModelPriceId: str
+        :param _ProviderName: <p>模型供应商名称</p>
+        :type ProviderName: str
+        :param _CustomProviderName: <p>自定义模型供应商名称</p>
+        :type CustomProviderName: str
+        :param _CustomProviderId: <p>绑定的自定义供应商 ID。未绑定时不返回。</p>
+        :type CustomProviderId: str
+        :param _ModelName: <p>模型名称</p>
+        :type ModelName: str
+        :param _Currency: <p>模型单价货币单位</p><p>枚举值：</p><ul><li>CNY： 人民币</li></ul><p>当前仅支持CNY</p>
+        :type Currency: str
+        :param _InputPrice: <p>模型输入单价</p>
+        :type InputPrice: str
+        :param _OutputPrice: <p>模型输出单价</p>
+        :type OutputPrice: str
+        :param _PriceUnit: <p>计价单位支持 Per1KTokens、Per1MTokens、PerSecond、PerMinute、Per1KCharacters、Per10KCharacters、PerImage、PerRequest、PerCredit（按积分），新格式的所有计费项共用目录 PriceUnits 中的一个单位。</p>
+        :type PriceUnit: str
+        :param _PriceType: <p>单价类型支持 Fixed、Tiered、TimeBased，多模态计价为 Fixed。</p>
+        :type PriceType: str
+        :param _CachedInputPrice: <p>模型命中缓存输入单价</p>
+        :type CachedInputPrice: str
+        :param _CreateTime: <p>模型单价配置创建时间</p>
+        :type CreateTime: str
+        :param _UpdateTime: <p>模型单价配置更新时间</p>
+        :type UpdateTime: str
+        :param _Tiers: <p>模型阶梯价配置</p>
+        :type Tiers: list of AIGWLLMModelPriceTier
+        :param _OfficialPriceStatus: <p>官方当前价格状态</p>
+        :type OfficialPriceStatus: :class:`tencentcloud.cngw.v20230418.models.AIGWOfficialModelPriceItem`
+        :param _ExtParams: <p>额外参数</p>
+        :type ExtParams: list of KeyValue
+        :param _Provider: <p>模型供应商</p>
+        :type Provider: str
+        :param _TimePeriods: <p>分时段计费单价配置</p>
+        :type TimePeriods: list of AIGWModelPriceTimePeriodItem
+        :param _DefaultPrice: <p>分时段计价未命中任何时段时使用的默认价格</p>
+        :type DefaultPrice: :class:`tencentcloud.cngw.v20230418.models.AIGWModelPriceDefaultPrice`
+        :param _SceneType: <p>模型计价场景为 Chat、Embedding、Rerank、Video、ASR、TTS 或 Image。</p>
+        :type SceneType: str
+        :param _CatalogId: <p>模型单价绑定的计费目录 ID。</p>
+        :type CatalogId: str
+        :param _CatalogVersion: <p>模型单价绑定的计费目录版本。</p>
+        :type CatalogVersion: int
+        :param _PriceItems: <p>已配置的计费项及单价，所有计费项共用 PriceUnit。</p>
+        :type PriceItems: list of AIGWLLMModelPriceBillingItem
+        :param _ProviderId: <p>供应商 ID，优先返回绑定的自定义供应商 ID，否则返回目录 ID（查不到时省略）。</p>
+        :type ProviderId: str
+        """
+        self._ModelPriceId = None
+        self._ProviderName = None
+        self._CustomProviderName = None
+        self._CustomProviderId = None
+        self._ModelName = None
+        self._Currency = None
+        self._InputPrice = None
+        self._OutputPrice = None
+        self._PriceUnit = None
+        self._PriceType = None
+        self._CachedInputPrice = None
+        self._CreateTime = None
+        self._UpdateTime = None
+        self._Tiers = None
+        self._OfficialPriceStatus = None
+        self._ExtParams = None
+        self._Provider = None
+        self._TimePeriods = None
+        self._DefaultPrice = None
+        self._SceneType = None
+        self._CatalogId = None
+        self._CatalogVersion = None
+        self._PriceItems = None
+        self._ProviderId = None
+
+    @property
+    def ModelPriceId(self):
+        r"""<p>模型单价UUID</p>
+        :rtype: str
+        """
+        return self._ModelPriceId
+
+    @ModelPriceId.setter
+    def ModelPriceId(self, ModelPriceId):
+        self._ModelPriceId = ModelPriceId
+
+    @property
+    def ProviderName(self):
+        r"""<p>模型供应商名称</p>
+        :rtype: str
+        """
+        return self._ProviderName
+
+    @ProviderName.setter
+    def ProviderName(self, ProviderName):
+        self._ProviderName = ProviderName
+
+    @property
+    def CustomProviderName(self):
+        r"""<p>自定义模型供应商名称</p>
+        :rtype: str
+        """
+        return self._CustomProviderName
+
+    @CustomProviderName.setter
+    def CustomProviderName(self, CustomProviderName):
+        self._CustomProviderName = CustomProviderName
+
+    @property
+    def CustomProviderId(self):
+        r"""<p>绑定的自定义供应商 ID。未绑定时不返回。</p>
+        :rtype: str
+        """
+        return self._CustomProviderId
+
+    @CustomProviderId.setter
+    def CustomProviderId(self, CustomProviderId):
+        self._CustomProviderId = CustomProviderId
+
+    @property
+    def ModelName(self):
+        r"""<p>模型名称</p>
+        :rtype: str
+        """
+        return self._ModelName
+
+    @ModelName.setter
+    def ModelName(self, ModelName):
+        self._ModelName = ModelName
+
+    @property
+    def Currency(self):
+        r"""<p>模型单价货币单位</p><p>枚举值：</p><ul><li>CNY： 人民币</li></ul><p>当前仅支持CNY</p>
+        :rtype: str
+        """
+        return self._Currency
+
+    @Currency.setter
+    def Currency(self, Currency):
+        self._Currency = Currency
+
+    @property
+    def InputPrice(self):
+        r"""<p>模型输入单价</p>
+        :rtype: str
+        """
+        return self._InputPrice
+
+    @InputPrice.setter
+    def InputPrice(self, InputPrice):
+        self._InputPrice = InputPrice
+
+    @property
+    def OutputPrice(self):
+        r"""<p>模型输出单价</p>
+        :rtype: str
+        """
+        return self._OutputPrice
+
+    @OutputPrice.setter
+    def OutputPrice(self, OutputPrice):
+        self._OutputPrice = OutputPrice
+
+    @property
+    def PriceUnit(self):
+        r"""<p>计价单位支持 Per1KTokens、Per1MTokens、PerSecond、PerMinute、Per1KCharacters、Per10KCharacters、PerImage、PerRequest、PerCredit（按积分），新格式的所有计费项共用目录 PriceUnits 中的一个单位。</p>
+        :rtype: str
+        """
+        return self._PriceUnit
+
+    @PriceUnit.setter
+    def PriceUnit(self, PriceUnit):
+        self._PriceUnit = PriceUnit
+
+    @property
+    def PriceType(self):
+        r"""<p>单价类型支持 Fixed、Tiered、TimeBased，多模态计价为 Fixed。</p>
+        :rtype: str
+        """
+        return self._PriceType
+
+    @PriceType.setter
+    def PriceType(self, PriceType):
+        self._PriceType = PriceType
+
+    @property
+    def CachedInputPrice(self):
+        r"""<p>模型命中缓存输入单价</p>
+        :rtype: str
+        """
+        return self._CachedInputPrice
+
+    @CachedInputPrice.setter
+    def CachedInputPrice(self, CachedInputPrice):
+        self._CachedInputPrice = CachedInputPrice
+
+    @property
+    def CreateTime(self):
+        r"""<p>模型单价配置创建时间</p>
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def UpdateTime(self):
+        r"""<p>模型单价配置更新时间</p>
+        :rtype: str
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def Tiers(self):
+        r"""<p>模型阶梯价配置</p>
+        :rtype: list of AIGWLLMModelPriceTier
+        """
+        return self._Tiers
+
+    @Tiers.setter
+    def Tiers(self, Tiers):
+        self._Tiers = Tiers
+
+    @property
+    def OfficialPriceStatus(self):
+        r"""<p>官方当前价格状态</p>
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.AIGWOfficialModelPriceItem`
+        """
+        return self._OfficialPriceStatus
+
+    @OfficialPriceStatus.setter
+    def OfficialPriceStatus(self, OfficialPriceStatus):
+        self._OfficialPriceStatus = OfficialPriceStatus
+
+    @property
+    def ExtParams(self):
+        r"""<p>额外参数</p>
+        :rtype: list of KeyValue
+        """
+        return self._ExtParams
+
+    @ExtParams.setter
+    def ExtParams(self, ExtParams):
+        self._ExtParams = ExtParams
+
+    @property
+    def Provider(self):
+        r"""<p>模型供应商</p>
+        :rtype: str
+        """
+        return self._Provider
+
+    @Provider.setter
+    def Provider(self, Provider):
+        self._Provider = Provider
+
+    @property
+    def TimePeriods(self):
+        r"""<p>分时段计费单价配置</p>
+        :rtype: list of AIGWModelPriceTimePeriodItem
+        """
+        return self._TimePeriods
+
+    @TimePeriods.setter
+    def TimePeriods(self, TimePeriods):
+        self._TimePeriods = TimePeriods
+
+    @property
+    def DefaultPrice(self):
+        r"""<p>分时段计价未命中任何时段时使用的默认价格</p>
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.AIGWModelPriceDefaultPrice`
+        """
+        return self._DefaultPrice
+
+    @DefaultPrice.setter
+    def DefaultPrice(self, DefaultPrice):
+        self._DefaultPrice = DefaultPrice
+
+    @property
+    def SceneType(self):
+        r"""<p>模型计价场景为 Chat、Embedding、Rerank、Video、ASR、TTS 或 Image。</p>
+        :rtype: str
+        """
+        return self._SceneType
+
+    @SceneType.setter
+    def SceneType(self, SceneType):
+        self._SceneType = SceneType
+
+    @property
+    def CatalogId(self):
+        r"""<p>模型单价绑定的计费目录 ID。</p>
+        :rtype: str
+        """
+        return self._CatalogId
+
+    @CatalogId.setter
+    def CatalogId(self, CatalogId):
+        self._CatalogId = CatalogId
+
+    @property
+    def CatalogVersion(self):
+        r"""<p>模型单价绑定的计费目录版本。</p>
+        :rtype: int
+        """
+        return self._CatalogVersion
+
+    @CatalogVersion.setter
+    def CatalogVersion(self, CatalogVersion):
+        self._CatalogVersion = CatalogVersion
+
+    @property
+    def PriceItems(self):
+        r"""<p>已配置的计费项及单价，所有计费项共用 PriceUnit。</p>
+        :rtype: list of AIGWLLMModelPriceBillingItem
+        """
+        return self._PriceItems
+
+    @PriceItems.setter
+    def PriceItems(self, PriceItems):
+        self._PriceItems = PriceItems
+
+    @property
+    def ProviderId(self):
+        r"""<p>供应商 ID，优先返回绑定的自定义供应商 ID，否则返回目录 ID（查不到时省略）。</p>
+        :rtype: str
+        """
+        return self._ProviderId
+
+    @ProviderId.setter
+    def ProviderId(self, ProviderId):
+        self._ProviderId = ProviderId
+
+
+    def _deserialize(self, params):
+        self._ModelPriceId = params.get("ModelPriceId")
+        self._ProviderName = params.get("ProviderName")
+        self._CustomProviderName = params.get("CustomProviderName")
+        self._CustomProviderId = params.get("CustomProviderId")
+        self._ModelName = params.get("ModelName")
+        self._Currency = params.get("Currency")
+        self._InputPrice = params.get("InputPrice")
+        self._OutputPrice = params.get("OutputPrice")
+        self._PriceUnit = params.get("PriceUnit")
+        self._PriceType = params.get("PriceType")
+        self._CachedInputPrice = params.get("CachedInputPrice")
+        self._CreateTime = params.get("CreateTime")
+        self._UpdateTime = params.get("UpdateTime")
+        if params.get("Tiers") is not None:
+            self._Tiers = []
+            for item in params.get("Tiers"):
+                obj = AIGWLLMModelPriceTier()
+                obj._deserialize(item)
+                self._Tiers.append(obj)
+        if params.get("OfficialPriceStatus") is not None:
+            self._OfficialPriceStatus = AIGWOfficialModelPriceItem()
+            self._OfficialPriceStatus._deserialize(params.get("OfficialPriceStatus"))
+        if params.get("ExtParams") is not None:
+            self._ExtParams = []
+            for item in params.get("ExtParams"):
+                obj = KeyValue()
+                obj._deserialize(item)
+                self._ExtParams.append(obj)
+        self._Provider = params.get("Provider")
+        if params.get("TimePeriods") is not None:
+            self._TimePeriods = []
+            for item in params.get("TimePeriods"):
+                obj = AIGWModelPriceTimePeriodItem()
+                obj._deserialize(item)
+                self._TimePeriods.append(obj)
+        if params.get("DefaultPrice") is not None:
+            self._DefaultPrice = AIGWModelPriceDefaultPrice()
+            self._DefaultPrice._deserialize(params.get("DefaultPrice"))
+        self._SceneType = params.get("SceneType")
+        self._CatalogId = params.get("CatalogId")
+        self._CatalogVersion = params.get("CatalogVersion")
+        if params.get("PriceItems") is not None:
+            self._PriceItems = []
+            for item in params.get("PriceItems"):
+                obj = AIGWLLMModelPriceBillingItem()
+                obj._deserialize(item)
+                self._PriceItems.append(obj)
+        self._ProviderId = params.get("ProviderId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AIGWLLMModelPriceBillingItem(AbstractModel):
+    r"""模型单价固定计费项，共用顶层PriceUnit。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ItemCode: 目录返回的固定计费项编码，不支持自定义条件表达式。
+        :type ItemCode: str
+        :param _Price: 非负十进制人民币单价字符串，最多8位整数和8位小数，允许零价，不支持科学计数法。
+        :type Price: str
+        """
+        self._ItemCode = None
+        self._Price = None
+
+    @property
+    def ItemCode(self):
+        r"""目录返回的固定计费项编码，不支持自定义条件表达式。
+        :rtype: str
+        """
+        return self._ItemCode
+
+    @ItemCode.setter
+    def ItemCode(self, ItemCode):
+        self._ItemCode = ItemCode
+
+    @property
+    def Price(self):
+        r"""非负十进制人民币单价字符串，最多8位整数和8位小数，允许零价，不支持科学计数法。
+        :rtype: str
+        """
+        return self._Price
+
+    @Price.setter
+    def Price(self, Price):
+        self._Price = Price
+
+
+    def _deserialize(self, params):
+        self._ItemCode = params.get("ItemCode")
+        self._Price = params.get("Price")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AIGWLLMModelPriceCreationResult(AbstractModel):
+    r"""AI网关创建模型服务单价响应结果
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Success: <p>创建模型单价配置是否成功</p><p>枚举值：</p><ul><li>true： 创建成功</li><li>false： 创建失败</li></ul>
+        :type Success: bool
+        :param _ModelPriceId: <p>模型单价Id</p>
+        :type ModelPriceId: str
+        """
+        self._Success = None
+        self._ModelPriceId = None
+
+    @property
+    def Success(self):
+        r"""<p>创建模型单价配置是否成功</p><p>枚举值：</p><ul><li>true： 创建成功</li><li>false： 创建失败</li></ul>
+        :rtype: bool
+        """
+        return self._Success
+
+    @Success.setter
+    def Success(self, Success):
+        self._Success = Success
+
+    @property
+    def ModelPriceId(self):
+        r"""<p>模型单价Id</p>
+        :rtype: str
+        """
+        return self._ModelPriceId
+
+    @ModelPriceId.setter
+    def ModelPriceId(self, ModelPriceId):
+        self._ModelPriceId = ModelPriceId
+
+
+    def _deserialize(self, params):
+        self._Success = params.get("Success")
+        self._ModelPriceId = params.get("ModelPriceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AIGWLLMModelPriceListResult(AbstractModel):
+    r"""AI网关查询模型单价列表响应结果
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DataList: <p>模型单价配置列表</p>
+        :type DataList: list of AIGWLLMModelPrice
+        :param _ProviderList: <p>当前筛选条件下分页前的供应商列表，按供应商类型升序。</p>
+        :type ProviderList: list of AIGWLLMModelPriceProvider
+        :param _TotalCount: <p>记录总数</p>
+        :type TotalCount: int
+        """
+        self._DataList = None
+        self._ProviderList = None
+        self._TotalCount = None
+
+    @property
+    def DataList(self):
+        r"""<p>模型单价配置列表</p>
+        :rtype: list of AIGWLLMModelPrice
+        """
+        return self._DataList
+
+    @DataList.setter
+    def DataList(self, DataList):
+        self._DataList = DataList
+
+    @property
+    def ProviderList(self):
+        r"""<p>当前筛选条件下分页前的供应商列表，按供应商类型升序。</p>
+        :rtype: list of AIGWLLMModelPriceProvider
+        """
+        return self._ProviderList
+
+    @ProviderList.setter
+    def ProviderList(self, ProviderList):
+        self._ProviderList = ProviderList
+
+    @property
+    def TotalCount(self):
+        r"""<p>记录总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+
+    def _deserialize(self, params):
+        if params.get("DataList") is not None:
+            self._DataList = []
+            for item in params.get("DataList"):
+                obj = AIGWLLMModelPrice()
+                obj._deserialize(item)
+                self._DataList.append(obj)
+        if params.get("ProviderList") is not None:
+            self._ProviderList = []
+            for item in params.get("ProviderList"):
+                obj = AIGWLLMModelPriceProvider()
+                obj._deserialize(item)
+                self._ProviderList.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AIGWLLMModelPriceProvider(AbstractModel):
+    r"""模型单价供应商出参
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Provider: <p>供应商类型标识，如 openai。</p>
+        :type Provider: str
+        :param _ProviderName: <p>供应商名称</p>
+        :type ProviderName: str
+        """
+        self._Provider = None
+        self._ProviderName = None
+
+    @property
+    def Provider(self):
+        r"""<p>供应商类型标识，如 openai。</p>
+        :rtype: str
+        """
+        return self._Provider
+
+    @Provider.setter
+    def Provider(self, Provider):
+        self._Provider = Provider
+
+    @property
+    def ProviderName(self):
+        r"""<p>供应商名称</p>
+        :rtype: str
+        """
+        return self._ProviderName
+
+    @ProviderName.setter
+    def ProviderName(self, ProviderName):
+        self._ProviderName = ProviderName
+
+
+    def _deserialize(self, params):
+        self._Provider = params.get("Provider")
+        self._ProviderName = params.get("ProviderName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AIGWLLMModelPriceTier(AbstractModel):
+    r"""AI网关模型阶梯价
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TierIndex: <p>阶梯价阶梯索引</p><p>取值范围：[1, 5]</p>
+        :type TierIndex: int
+        :param _MinPromptTokens: <p>最小输入Token数</p>
+        :type MinPromptTokens: int
+        :param _InputPrice: <p>模型输入单价</p>
+        :type InputPrice: str
+        :param _OutputPrice: <p>模型输出单价</p>
+        :type OutputPrice: str
+        :param _MaxPromptTokens: <p>最大输入Token数</p>
+        :type MaxPromptTokens: int
+        :param _CachedInputPrice: <p>缓存命中模型输入单价</p>
+        :type CachedInputPrice: str
+        """
+        self._TierIndex = None
+        self._MinPromptTokens = None
+        self._InputPrice = None
+        self._OutputPrice = None
+        self._MaxPromptTokens = None
+        self._CachedInputPrice = None
+
+    @property
+    def TierIndex(self):
+        r"""<p>阶梯价阶梯索引</p><p>取值范围：[1, 5]</p>
+        :rtype: int
+        """
+        return self._TierIndex
+
+    @TierIndex.setter
+    def TierIndex(self, TierIndex):
+        self._TierIndex = TierIndex
+
+    @property
+    def MinPromptTokens(self):
+        r"""<p>最小输入Token数</p>
+        :rtype: int
+        """
+        return self._MinPromptTokens
+
+    @MinPromptTokens.setter
+    def MinPromptTokens(self, MinPromptTokens):
+        self._MinPromptTokens = MinPromptTokens
+
+    @property
+    def InputPrice(self):
+        r"""<p>模型输入单价</p>
+        :rtype: str
+        """
+        return self._InputPrice
+
+    @InputPrice.setter
+    def InputPrice(self, InputPrice):
+        self._InputPrice = InputPrice
+
+    @property
+    def OutputPrice(self):
+        r"""<p>模型输出单价</p>
+        :rtype: str
+        """
+        return self._OutputPrice
+
+    @OutputPrice.setter
+    def OutputPrice(self, OutputPrice):
+        self._OutputPrice = OutputPrice
+
+    @property
+    def MaxPromptTokens(self):
+        r"""<p>最大输入Token数</p>
+        :rtype: int
+        """
+        return self._MaxPromptTokens
+
+    @MaxPromptTokens.setter
+    def MaxPromptTokens(self, MaxPromptTokens):
+        self._MaxPromptTokens = MaxPromptTokens
+
+    @property
+    def CachedInputPrice(self):
+        r"""<p>缓存命中模型输入单价</p>
+        :rtype: str
+        """
+        return self._CachedInputPrice
+
+    @CachedInputPrice.setter
+    def CachedInputPrice(self, CachedInputPrice):
+        self._CachedInputPrice = CachedInputPrice
+
+
+    def _deserialize(self, params):
+        self._TierIndex = params.get("TierIndex")
+        self._MinPromptTokens = params.get("MinPromptTokens")
+        self._InputPrice = params.get("InputPrice")
+        self._OutputPrice = params.get("OutputPrice")
+        self._MaxPromptTokens = params.get("MaxPromptTokens")
+        self._CachedInputPrice = params.get("CachedInputPrice")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class AIGWLLMModelServiceSubRoute(AbstractModel):
     r"""模型服务二级路由配置
 
@@ -4710,6 +5768,276 @@ class AIGWLogDesensitizeConfig(AbstractModel):
                 obj._deserialize(item)
                 self._CustomRules.append(obj)
         self._Scope = params.get("Scope")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AIGWMAGDetail(AbstractModel):
+    r"""模型访问组详情
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MagInfo: <p>MAG 基础信息</p>
+        :type MagInfo: :class:`tencentcloud.cngw.v20230418.models.AIGWMAGInfo`
+        :param _ReferencedByConsumerGroups: <p>引用该 MAG 的消费者组 ID 列表</p>
+        :type ReferencedByConsumerGroups: list of str
+        """
+        self._MagInfo = None
+        self._ReferencedByConsumerGroups = None
+
+    @property
+    def MagInfo(self):
+        r"""<p>MAG 基础信息</p>
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.AIGWMAGInfo`
+        """
+        return self._MagInfo
+
+    @MagInfo.setter
+    def MagInfo(self, MagInfo):
+        self._MagInfo = MagInfo
+
+    @property
+    def ReferencedByConsumerGroups(self):
+        r"""<p>引用该 MAG 的消费者组 ID 列表</p>
+        :rtype: list of str
+        """
+        return self._ReferencedByConsumerGroups
+
+    @ReferencedByConsumerGroups.setter
+    def ReferencedByConsumerGroups(self, ReferencedByConsumerGroups):
+        self._ReferencedByConsumerGroups = ReferencedByConsumerGroups
+
+
+    def _deserialize(self, params):
+        if params.get("MagInfo") is not None:
+            self._MagInfo = AIGWMAGInfo()
+            self._MagInfo._deserialize(params.get("MagInfo"))
+        self._ReferencedByConsumerGroups = params.get("ReferencedByConsumerGroups")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AIGWMAGInfo(AbstractModel):
+    r"""模型访问组信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MagId: <p>MAG ID</p>
+        :type MagId: str
+        :param _Name: <p>MAG名字</p>
+        :type Name: str
+        :param _Description: <p>MAG描述</p>
+        :type Description: str
+        :param _ModelNames: <p>模型列表</p>
+        :type ModelNames: list of str
+        :param _ModelCount: <p>包含的模型数量</p>
+        :type ModelCount: int
+        :param _ReferencedByCount: <p>被引用的授权记录数</p>
+        :type ReferencedByCount: int
+        :param _CreatedAt: <p>创建时间</p>
+        :type CreatedAt: str
+        :param _UpdatedAt: <p>修改时间</p>
+        :type UpdatedAt: str
+        :param _AllowedModels: <p>模型 + 供应商明细</p>
+        :type AllowedModels: list of AIGWAllowedModel
+        """
+        self._MagId = None
+        self._Name = None
+        self._Description = None
+        self._ModelNames = None
+        self._ModelCount = None
+        self._ReferencedByCount = None
+        self._CreatedAt = None
+        self._UpdatedAt = None
+        self._AllowedModels = None
+
+    @property
+    def MagId(self):
+        r"""<p>MAG ID</p>
+        :rtype: str
+        """
+        return self._MagId
+
+    @MagId.setter
+    def MagId(self, MagId):
+        self._MagId = MagId
+
+    @property
+    def Name(self):
+        r"""<p>MAG名字</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Description(self):
+        r"""<p>MAG描述</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def ModelNames(self):
+        r"""<p>模型列表</p>
+        :rtype: list of str
+        """
+        return self._ModelNames
+
+    @ModelNames.setter
+    def ModelNames(self, ModelNames):
+        self._ModelNames = ModelNames
+
+    @property
+    def ModelCount(self):
+        r"""<p>包含的模型数量</p>
+        :rtype: int
+        """
+        return self._ModelCount
+
+    @ModelCount.setter
+    def ModelCount(self, ModelCount):
+        self._ModelCount = ModelCount
+
+    @property
+    def ReferencedByCount(self):
+        r"""<p>被引用的授权记录数</p>
+        :rtype: int
+        """
+        return self._ReferencedByCount
+
+    @ReferencedByCount.setter
+    def ReferencedByCount(self, ReferencedByCount):
+        self._ReferencedByCount = ReferencedByCount
+
+    @property
+    def CreatedAt(self):
+        r"""<p>创建时间</p>
+        :rtype: str
+        """
+        return self._CreatedAt
+
+    @CreatedAt.setter
+    def CreatedAt(self, CreatedAt):
+        self._CreatedAt = CreatedAt
+
+    @property
+    def UpdatedAt(self):
+        r"""<p>修改时间</p>
+        :rtype: str
+        """
+        return self._UpdatedAt
+
+    @UpdatedAt.setter
+    def UpdatedAt(self, UpdatedAt):
+        self._UpdatedAt = UpdatedAt
+
+    @property
+    def AllowedModels(self):
+        r"""<p>模型 + 供应商明细</p>
+        :rtype: list of AIGWAllowedModel
+        """
+        return self._AllowedModels
+
+    @AllowedModels.setter
+    def AllowedModels(self, AllowedModels):
+        self._AllowedModels = AllowedModels
+
+
+    def _deserialize(self, params):
+        self._MagId = params.get("MagId")
+        self._Name = params.get("Name")
+        self._Description = params.get("Description")
+        self._ModelNames = params.get("ModelNames")
+        self._ModelCount = params.get("ModelCount")
+        self._ReferencedByCount = params.get("ReferencedByCount")
+        self._CreatedAt = params.get("CreatedAt")
+        self._UpdatedAt = params.get("UpdatedAt")
+        if params.get("AllowedModels") is not None:
+            self._AllowedModels = []
+            for item in params.get("AllowedModels"):
+                obj = AIGWAllowedModel()
+                obj._deserialize(item)
+                self._AllowedModels.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AIGWMAGList(AbstractModel):
+    r"""模型访问组列表
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _MagList: <p>MAG列表</p>
+        :type MagList: list of AIGWMAGInfo
+        """
+        self._TotalCount = None
+        self._MagList = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def MagList(self):
+        r"""<p>MAG列表</p>
+        :rtype: list of AIGWMAGInfo
+        """
+        return self._MagList
+
+    @MagList.setter
+    def MagList(self, MagList):
+        self._MagList = MagList
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("MagList") is not None:
+            self._MagList = []
+            for item in params.get("MagList"):
+                obj = AIGWMAGInfo()
+                obj._deserialize(item)
+                self._MagList.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -6896,6 +8224,213 @@ class AIGWModelNameRoute(AbstractModel):
         
 
 
+class AIGWModelPriceDefaultPrice(AbstractModel):
+    r"""分时段计价未命中任何时段时使用的默认价格。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InputPrice: <p>模型输入单价</p>
+        :type InputPrice: str
+        :param _CachedInputPrice: <p>模型缓存命中输入单价</p>
+        :type CachedInputPrice: str
+        :param _OutputPrice: <p>模型输出单价</p>
+        :type OutputPrice: str
+        """
+        self._InputPrice = None
+        self._CachedInputPrice = None
+        self._OutputPrice = None
+
+    @property
+    def InputPrice(self):
+        r"""<p>模型输入单价</p>
+        :rtype: str
+        """
+        return self._InputPrice
+
+    @InputPrice.setter
+    def InputPrice(self, InputPrice):
+        self._InputPrice = InputPrice
+
+    @property
+    def CachedInputPrice(self):
+        r"""<p>模型缓存命中输入单价</p>
+        :rtype: str
+        """
+        return self._CachedInputPrice
+
+    @CachedInputPrice.setter
+    def CachedInputPrice(self, CachedInputPrice):
+        self._CachedInputPrice = CachedInputPrice
+
+    @property
+    def OutputPrice(self):
+        r"""<p>模型输出单价</p>
+        :rtype: str
+        """
+        return self._OutputPrice
+
+    @OutputPrice.setter
+    def OutputPrice(self, OutputPrice):
+        self._OutputPrice = OutputPrice
+
+
+    def _deserialize(self, params):
+        self._InputPrice = params.get("InputPrice")
+        self._CachedInputPrice = params.get("CachedInputPrice")
+        self._OutputPrice = params.get("OutputPrice")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AIGWModelPriceTimePeriodItem(AbstractModel):
+    r"""AI 网关模型分时计价时段
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _PeriodIndex: <p>时段序号，取值范围 1～10；在同一 <code>TimePeriods</code> 数组内必须从 1 连续编号。</p><p>取值范围：[1, 10]</p>
+        :type PeriodIndex: int
+        :param _PeriodName: <p>计费时段展示名称，允许不同时段使用相同名称。</p>
+        :type PeriodName: str
+        :param _ApplicableDay: <p>适用日：<code>Everyday</code>（每天）、<code>Weekday</code>（周一至周五）或 <code>Weekend</code>（周六、周日）。按请求时间戳和实例时区判定。</p><p>枚举值：</p><ul><li>Everyday： 每天</li><li>Weekday： 工作日</li><li>Weekend： 周末</li></ul>
+        :type ApplicableDay: str
+        :param _StartTime: <p>网关实例所在时区的开始时间，严格使用 <code>HH:MM</code> 格式，取值范围 <code>00:00</code>～<code>23:59</code>，包含该边界。</p><p>参数格式：HH:MM</p>
+        :type StartTime: str
+        :param _EndTime: <p>网关实例所在时区的结束时间，严格使用 <code>HH:MM</code> 格式，取值范围 <code>00:00</code>～<code>23:59</code>，不包含该边界；<code>00:00</code>～<code>00:00</code> 表示全天，其他相同起止时间非法，早于开始时间表示跨零点。</p><p>参数格式：HH:MM</p>
+        :type EndTime: str
+        :param _InputPrice: <p>模型输入单价</p>
+        :type InputPrice: str
+        :param _OutputPrice: <p>模型输出单价</p>
+        :type OutputPrice: str
+        :param _CachedInputPrice: <p>缓存命中模型输入单价</p>
+        :type CachedInputPrice: str
+        """
+        self._PeriodIndex = None
+        self._PeriodName = None
+        self._ApplicableDay = None
+        self._StartTime = None
+        self._EndTime = None
+        self._InputPrice = None
+        self._OutputPrice = None
+        self._CachedInputPrice = None
+
+    @property
+    def PeriodIndex(self):
+        r"""<p>时段序号，取值范围 1～10；在同一 <code>TimePeriods</code> 数组内必须从 1 连续编号。</p><p>取值范围：[1, 10]</p>
+        :rtype: int
+        """
+        return self._PeriodIndex
+
+    @PeriodIndex.setter
+    def PeriodIndex(self, PeriodIndex):
+        self._PeriodIndex = PeriodIndex
+
+    @property
+    def PeriodName(self):
+        r"""<p>计费时段展示名称，允许不同时段使用相同名称。</p>
+        :rtype: str
+        """
+        return self._PeriodName
+
+    @PeriodName.setter
+    def PeriodName(self, PeriodName):
+        self._PeriodName = PeriodName
+
+    @property
+    def ApplicableDay(self):
+        r"""<p>适用日：<code>Everyday</code>（每天）、<code>Weekday</code>（周一至周五）或 <code>Weekend</code>（周六、周日）。按请求时间戳和实例时区判定。</p><p>枚举值：</p><ul><li>Everyday： 每天</li><li>Weekday： 工作日</li><li>Weekend： 周末</li></ul>
+        :rtype: str
+        """
+        return self._ApplicableDay
+
+    @ApplicableDay.setter
+    def ApplicableDay(self, ApplicableDay):
+        self._ApplicableDay = ApplicableDay
+
+    @property
+    def StartTime(self):
+        r"""<p>网关实例所在时区的开始时间，严格使用 <code>HH:MM</code> 格式，取值范围 <code>00:00</code>～<code>23:59</code>，包含该边界。</p><p>参数格式：HH:MM</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>网关实例所在时区的结束时间，严格使用 <code>HH:MM</code> 格式，取值范围 <code>00:00</code>～<code>23:59</code>，不包含该边界；<code>00:00</code>～<code>00:00</code> 表示全天，其他相同起止时间非法，早于开始时间表示跨零点。</p><p>参数格式：HH:MM</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def InputPrice(self):
+        r"""<p>模型输入单价</p>
+        :rtype: str
+        """
+        return self._InputPrice
+
+    @InputPrice.setter
+    def InputPrice(self, InputPrice):
+        self._InputPrice = InputPrice
+
+    @property
+    def OutputPrice(self):
+        r"""<p>模型输出单价</p>
+        :rtype: str
+        """
+        return self._OutputPrice
+
+    @OutputPrice.setter
+    def OutputPrice(self, OutputPrice):
+        self._OutputPrice = OutputPrice
+
+    @property
+    def CachedInputPrice(self):
+        r"""<p>缓存命中模型输入单价</p>
+        :rtype: str
+        """
+        return self._CachedInputPrice
+
+    @CachedInputPrice.setter
+    def CachedInputPrice(self, CachedInputPrice):
+        self._CachedInputPrice = CachedInputPrice
+
+
+    def _deserialize(self, params):
+        self._PeriodIndex = params.get("PeriodIndex")
+        self._PeriodName = params.get("PeriodName")
+        self._ApplicableDay = params.get("ApplicableDay")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._InputPrice = params.get("InputPrice")
+        self._OutputPrice = params.get("OutputPrice")
+        self._CachedInputPrice = params.get("CachedInputPrice")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class AIGWModelRewriteRule(AbstractModel):
     r"""模型名字重写规则
 
@@ -7664,6 +9199,174 @@ class AIGWOIDCCredentialConfig(AbstractModel):
         self._ClientSecret = params.get("ClientSecret")
         self._IssuerURL = params.get("IssuerURL")
         self._ConsumerClaimValue = params.get("ConsumerClaimValue")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AIGWOfficialModelPriceItem(AbstractModel):
+    r"""AI网关模型官方价格结构
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _PriceType: <p>单价类型</p><p>枚举值：</p><ul><li>Fixed： 固定价</li><li>Tiered： 阶梯价</li></ul>
+        :type PriceType: str
+        :param _PriceUnit: <p>单价计量单位</p><p>枚举值：</p><ul><li>Per1KTokens： 每1千Tokens</li><li>Per1MTokens： 每1百万Tokens</li></ul>
+        :type PriceUnit: str
+        :param _Currency: <p>货币单位</p><p>枚举值：</p><ul><li>CNY： 人民币元</li></ul><p>当前仅支持CNY</p>
+        :type Currency: str
+        :param _InputPrice: <p>模型输入单价</p>
+        :type InputPrice: str
+        :param _CachedInputPrice: <p>缓存命中模型输入单价</p>
+        :type CachedInputPrice: str
+        :param _OutputPrice: <p>模型输出单价</p>
+        :type OutputPrice: str
+        :param _Tiers: <p>阶梯价配置</p>
+        :type Tiers: list of AIGWLLMModelPriceTier
+        :param _TimePeriods: <p>分时段计费单价配置</p>
+        :type TimePeriods: list of AIGWModelPriceTimePeriodItem
+        :param _DefaultPrice: <p>分时段计价未命中任何时段时使用的默认价格</p>
+        :type DefaultPrice: :class:`tencentcloud.cngw.v20230418.models.AIGWModelPriceDefaultPrice`
+        """
+        self._PriceType = None
+        self._PriceUnit = None
+        self._Currency = None
+        self._InputPrice = None
+        self._CachedInputPrice = None
+        self._OutputPrice = None
+        self._Tiers = None
+        self._TimePeriods = None
+        self._DefaultPrice = None
+
+    @property
+    def PriceType(self):
+        r"""<p>单价类型</p><p>枚举值：</p><ul><li>Fixed： 固定价</li><li>Tiered： 阶梯价</li></ul>
+        :rtype: str
+        """
+        return self._PriceType
+
+    @PriceType.setter
+    def PriceType(self, PriceType):
+        self._PriceType = PriceType
+
+    @property
+    def PriceUnit(self):
+        r"""<p>单价计量单位</p><p>枚举值：</p><ul><li>Per1KTokens： 每1千Tokens</li><li>Per1MTokens： 每1百万Tokens</li></ul>
+        :rtype: str
+        """
+        return self._PriceUnit
+
+    @PriceUnit.setter
+    def PriceUnit(self, PriceUnit):
+        self._PriceUnit = PriceUnit
+
+    @property
+    def Currency(self):
+        r"""<p>货币单位</p><p>枚举值：</p><ul><li>CNY： 人民币元</li></ul><p>当前仅支持CNY</p>
+        :rtype: str
+        """
+        return self._Currency
+
+    @Currency.setter
+    def Currency(self, Currency):
+        self._Currency = Currency
+
+    @property
+    def InputPrice(self):
+        r"""<p>模型输入单价</p>
+        :rtype: str
+        """
+        return self._InputPrice
+
+    @InputPrice.setter
+    def InputPrice(self, InputPrice):
+        self._InputPrice = InputPrice
+
+    @property
+    def CachedInputPrice(self):
+        r"""<p>缓存命中模型输入单价</p>
+        :rtype: str
+        """
+        return self._CachedInputPrice
+
+    @CachedInputPrice.setter
+    def CachedInputPrice(self, CachedInputPrice):
+        self._CachedInputPrice = CachedInputPrice
+
+    @property
+    def OutputPrice(self):
+        r"""<p>模型输出单价</p>
+        :rtype: str
+        """
+        return self._OutputPrice
+
+    @OutputPrice.setter
+    def OutputPrice(self, OutputPrice):
+        self._OutputPrice = OutputPrice
+
+    @property
+    def Tiers(self):
+        r"""<p>阶梯价配置</p>
+        :rtype: list of AIGWLLMModelPriceTier
+        """
+        return self._Tiers
+
+    @Tiers.setter
+    def Tiers(self, Tiers):
+        self._Tiers = Tiers
+
+    @property
+    def TimePeriods(self):
+        r"""<p>分时段计费单价配置</p>
+        :rtype: list of AIGWModelPriceTimePeriodItem
+        """
+        return self._TimePeriods
+
+    @TimePeriods.setter
+    def TimePeriods(self, TimePeriods):
+        self._TimePeriods = TimePeriods
+
+    @property
+    def DefaultPrice(self):
+        r"""<p>分时段计价未命中任何时段时使用的默认价格</p>
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.AIGWModelPriceDefaultPrice`
+        """
+        return self._DefaultPrice
+
+    @DefaultPrice.setter
+    def DefaultPrice(self, DefaultPrice):
+        self._DefaultPrice = DefaultPrice
+
+
+    def _deserialize(self, params):
+        self._PriceType = params.get("PriceType")
+        self._PriceUnit = params.get("PriceUnit")
+        self._Currency = params.get("Currency")
+        self._InputPrice = params.get("InputPrice")
+        self._CachedInputPrice = params.get("CachedInputPrice")
+        self._OutputPrice = params.get("OutputPrice")
+        if params.get("Tiers") is not None:
+            self._Tiers = []
+            for item in params.get("Tiers"):
+                obj = AIGWLLMModelPriceTier()
+                obj._deserialize(item)
+                self._Tiers.append(obj)
+        if params.get("TimePeriods") is not None:
+            self._TimePeriods = []
+            for item in params.get("TimePeriods"):
+                obj = AIGWModelPriceTimePeriodItem()
+                obj._deserialize(item)
+                self._TimePeriods.append(obj)
+        if params.get("DefaultPrice") is not None:
+            self._DefaultPrice = AIGWModelPriceDefaultPrice()
+            self._DefaultPrice._deserialize(params.get("DefaultPrice"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -16901,6 +18604,152 @@ class CreateAIGWCustomGuardrailPolicyResult(AbstractModel):
         
 
 
+class CreateAIGWMAGRequest(AbstractModel):
+    r"""CreateAIGWMAG请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: <p>网关实例id</p>
+        :type GatewayId: str
+        :param _Name: <p>MAG 名称</p>
+        :type Name: str
+        :param _ModelNames: <p>模型名称列表</p>
+        :type ModelNames: list of str
+        :param _Description: <p>描述</p>
+        :type Description: str
+        :param _AllowedModels: <p>模型和供应商明细</p>
+        :type AllowedModels: list of AIGWAllowedModel
+        """
+        self._GatewayId = None
+        self._Name = None
+        self._ModelNames = None
+        self._Description = None
+        self._AllowedModels = None
+
+    @property
+    def GatewayId(self):
+        r"""<p>网关实例id</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def Name(self):
+        r"""<p>MAG 名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def ModelNames(self):
+        r"""<p>模型名称列表</p>
+        :rtype: list of str
+        """
+        return self._ModelNames
+
+    @ModelNames.setter
+    def ModelNames(self, ModelNames):
+        self._ModelNames = ModelNames
+
+    @property
+    def Description(self):
+        r"""<p>描述</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def AllowedModels(self):
+        r"""<p>模型和供应商明细</p>
+        :rtype: list of AIGWAllowedModel
+        """
+        return self._AllowedModels
+
+    @AllowedModels.setter
+    def AllowedModels(self, AllowedModels):
+        self._AllowedModels = AllowedModels
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._Name = params.get("Name")
+        self._ModelNames = params.get("ModelNames")
+        self._Description = params.get("Description")
+        if params.get("AllowedModels") is not None:
+            self._AllowedModels = []
+            for item in params.get("AllowedModels"):
+                obj = AIGWAllowedModel()
+                obj._deserialize(item)
+                self._AllowedModels.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateAIGWMAGResponse(AbstractModel):
+    r"""CreateAIGWMAG返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: <p>创建结果。包含成功标识与新建资源 ID。</p>
+        :type Result: :class:`tencentcloud.cngw.v20230418.models.CNAPIGwCreateCommonResult`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Result = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""<p>创建结果。包含成功标识与新建资源 ID。</p>
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.CNAPIGwCreateCommonResult`
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Result") is not None:
+            self._Result = CNAPIGwCreateCommonResult()
+            self._Result._deserialize(params.get("Result"))
+        self._RequestId = params.get("RequestId")
+
+
 class CreateCloudNativeAPIGatewayAIQuotaRequest(AbstractModel):
     r"""CreateCloudNativeAPIGatewayAIQuota请求参数结构体
 
@@ -18131,6 +19980,379 @@ class CreateCloudNativeAPIGatewayLLMModelAPIResponse(AbstractModel):
     def _deserialize(self, params):
         self._Result = params.get("Result")
         self._ModelAPIId = params.get("ModelAPIId")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateCloudNativeAPIGatewayLLMModelPriceRequest(AbstractModel):
+    r"""CreateCloudNativeAPIGatewayLLMModelPrice请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: <p>网关实例Id</p>
+        :type GatewayId: str
+        :param _Provider: <p>模型提供商的Type类型</p>
+        :type Provider: str
+        :param _ModelName: <p>模型名称</p>
+        :type ModelName: str
+        :param _PriceType: <p>单价类型支持 Fixed、Tiered、TimeBased，多模态计价仅支持 Fixed。</p>
+        :type PriceType: str
+        :param _PriceUnit: <p>计价单位支持 Per1KTokens、Per1MTokens、PerSecond、PerMinute、Per1KCharacters、Per10KCharacters、PerImage、PerRequest、PerCredit（按积分），新格式的所有计费项共用目录 PriceUnits 中的一个单位。</p>
+        :type PriceUnit: str
+        :param _Currency: <p>模型单价货币类型</p><p>枚举值：</p><ul><li>CNY： 人民币</li></ul><p>当前仅支持CNY</p>
+        :type Currency: str
+        :param _CustomProviderName: <p>自定义供应商名称</p>
+        :type CustomProviderName: str
+        :param _CustomProviderId: <p>自定义供应商 ID。只有 provider- 前缀才绑定；不传或空串表示不绑定。其他取值忽略，不落库、不下发。</p>
+        :type CustomProviderId: str
+        :param _InputPrice: <p>模型输入单价</p>
+        :type InputPrice: str
+        :param _OutputPrice: <p>模型输出单价</p>
+        :type OutputPrice: str
+        :param _CachedInputPrice: <p>缓存命中模型输入单价</p>
+        :type CachedInputPrice: str
+        :param _Tiers: <p>模型阶梯价</p>
+        :type Tiers: list of AIGWLLMModelPriceTier
+        :param _TimePeriods: <p>分时段计价配置</p>
+        :type TimePeriods: list of AIGWModelPriceTimePeriodItem
+        :param _DefaultPrice: <p>分时段计价未命中任意时间段时的默认单价</p>
+        :type DefaultPrice: :class:`tencentcloud.cngw.v20230418.models.AIGWModelPriceDefaultPrice`
+        :param _ExtParams: <p>额外参数</p>
+        :type ExtParams: list of KeyValue
+        :param _SceneType: <p>模型场景支持 Chat、Embedding、Rerank、Video、ASR、TTS、Image，多模态创建时使用目录返回的场景。</p>
+        :type SceneType: str
+        :param _CatalogId: <p>目录接口返回的稳定ID；新ID为32位无连字符UUID，兼容历史ID，上限64字符。多模态创建必填。</p>
+        :type CatalogId: str
+        :param _CatalogVersion: <p>启用中的目录版本，多模态创建时必填。</p>
+        :type CatalogVersion: int
+        :param _PriceItems: <p>多模态创建时填写 1 至 256 个目录计费项及单价，序列化后最多 65535 字节。</p>
+        :type PriceItems: list of AIGWLLMModelPriceBillingItem
+        """
+        self._GatewayId = None
+        self._Provider = None
+        self._ModelName = None
+        self._PriceType = None
+        self._PriceUnit = None
+        self._Currency = None
+        self._CustomProviderName = None
+        self._CustomProviderId = None
+        self._InputPrice = None
+        self._OutputPrice = None
+        self._CachedInputPrice = None
+        self._Tiers = None
+        self._TimePeriods = None
+        self._DefaultPrice = None
+        self._ExtParams = None
+        self._SceneType = None
+        self._CatalogId = None
+        self._CatalogVersion = None
+        self._PriceItems = None
+
+    @property
+    def GatewayId(self):
+        r"""<p>网关实例Id</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def Provider(self):
+        r"""<p>模型提供商的Type类型</p>
+        :rtype: str
+        """
+        return self._Provider
+
+    @Provider.setter
+    def Provider(self, Provider):
+        self._Provider = Provider
+
+    @property
+    def ModelName(self):
+        r"""<p>模型名称</p>
+        :rtype: str
+        """
+        return self._ModelName
+
+    @ModelName.setter
+    def ModelName(self, ModelName):
+        self._ModelName = ModelName
+
+    @property
+    def PriceType(self):
+        r"""<p>单价类型支持 Fixed、Tiered、TimeBased，多模态计价仅支持 Fixed。</p>
+        :rtype: str
+        """
+        return self._PriceType
+
+    @PriceType.setter
+    def PriceType(self, PriceType):
+        self._PriceType = PriceType
+
+    @property
+    def PriceUnit(self):
+        r"""<p>计价单位支持 Per1KTokens、Per1MTokens、PerSecond、PerMinute、Per1KCharacters、Per10KCharacters、PerImage、PerRequest、PerCredit（按积分），新格式的所有计费项共用目录 PriceUnits 中的一个单位。</p>
+        :rtype: str
+        """
+        return self._PriceUnit
+
+    @PriceUnit.setter
+    def PriceUnit(self, PriceUnit):
+        self._PriceUnit = PriceUnit
+
+    @property
+    def Currency(self):
+        r"""<p>模型单价货币类型</p><p>枚举值：</p><ul><li>CNY： 人民币</li></ul><p>当前仅支持CNY</p>
+        :rtype: str
+        """
+        return self._Currency
+
+    @Currency.setter
+    def Currency(self, Currency):
+        self._Currency = Currency
+
+    @property
+    def CustomProviderName(self):
+        r"""<p>自定义供应商名称</p>
+        :rtype: str
+        """
+        return self._CustomProviderName
+
+    @CustomProviderName.setter
+    def CustomProviderName(self, CustomProviderName):
+        self._CustomProviderName = CustomProviderName
+
+    @property
+    def CustomProviderId(self):
+        r"""<p>自定义供应商 ID。只有 provider- 前缀才绑定；不传或空串表示不绑定。其他取值忽略，不落库、不下发。</p>
+        :rtype: str
+        """
+        return self._CustomProviderId
+
+    @CustomProviderId.setter
+    def CustomProviderId(self, CustomProviderId):
+        self._CustomProviderId = CustomProviderId
+
+    @property
+    def InputPrice(self):
+        r"""<p>模型输入单价</p>
+        :rtype: str
+        """
+        return self._InputPrice
+
+    @InputPrice.setter
+    def InputPrice(self, InputPrice):
+        self._InputPrice = InputPrice
+
+    @property
+    def OutputPrice(self):
+        r"""<p>模型输出单价</p>
+        :rtype: str
+        """
+        return self._OutputPrice
+
+    @OutputPrice.setter
+    def OutputPrice(self, OutputPrice):
+        self._OutputPrice = OutputPrice
+
+    @property
+    def CachedInputPrice(self):
+        r"""<p>缓存命中模型输入单价</p>
+        :rtype: str
+        """
+        return self._CachedInputPrice
+
+    @CachedInputPrice.setter
+    def CachedInputPrice(self, CachedInputPrice):
+        self._CachedInputPrice = CachedInputPrice
+
+    @property
+    def Tiers(self):
+        r"""<p>模型阶梯价</p>
+        :rtype: list of AIGWLLMModelPriceTier
+        """
+        return self._Tiers
+
+    @Tiers.setter
+    def Tiers(self, Tiers):
+        self._Tiers = Tiers
+
+    @property
+    def TimePeriods(self):
+        r"""<p>分时段计价配置</p>
+        :rtype: list of AIGWModelPriceTimePeriodItem
+        """
+        return self._TimePeriods
+
+    @TimePeriods.setter
+    def TimePeriods(self, TimePeriods):
+        self._TimePeriods = TimePeriods
+
+    @property
+    def DefaultPrice(self):
+        r"""<p>分时段计价未命中任意时间段时的默认单价</p>
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.AIGWModelPriceDefaultPrice`
+        """
+        return self._DefaultPrice
+
+    @DefaultPrice.setter
+    def DefaultPrice(self, DefaultPrice):
+        self._DefaultPrice = DefaultPrice
+
+    @property
+    def ExtParams(self):
+        r"""<p>额外参数</p>
+        :rtype: list of KeyValue
+        """
+        return self._ExtParams
+
+    @ExtParams.setter
+    def ExtParams(self, ExtParams):
+        self._ExtParams = ExtParams
+
+    @property
+    def SceneType(self):
+        r"""<p>模型场景支持 Chat、Embedding、Rerank、Video、ASR、TTS、Image，多模态创建时使用目录返回的场景。</p>
+        :rtype: str
+        """
+        return self._SceneType
+
+    @SceneType.setter
+    def SceneType(self, SceneType):
+        self._SceneType = SceneType
+
+    @property
+    def CatalogId(self):
+        r"""<p>目录接口返回的稳定ID；新ID为32位无连字符UUID，兼容历史ID，上限64字符。多模态创建必填。</p>
+        :rtype: str
+        """
+        return self._CatalogId
+
+    @CatalogId.setter
+    def CatalogId(self, CatalogId):
+        self._CatalogId = CatalogId
+
+    @property
+    def CatalogVersion(self):
+        r"""<p>启用中的目录版本，多模态创建时必填。</p>
+        :rtype: int
+        """
+        return self._CatalogVersion
+
+    @CatalogVersion.setter
+    def CatalogVersion(self, CatalogVersion):
+        self._CatalogVersion = CatalogVersion
+
+    @property
+    def PriceItems(self):
+        r"""<p>多模态创建时填写 1 至 256 个目录计费项及单价，序列化后最多 65535 字节。</p>
+        :rtype: list of AIGWLLMModelPriceBillingItem
+        """
+        return self._PriceItems
+
+    @PriceItems.setter
+    def PriceItems(self, PriceItems):
+        self._PriceItems = PriceItems
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._Provider = params.get("Provider")
+        self._ModelName = params.get("ModelName")
+        self._PriceType = params.get("PriceType")
+        self._PriceUnit = params.get("PriceUnit")
+        self._Currency = params.get("Currency")
+        self._CustomProviderName = params.get("CustomProviderName")
+        self._CustomProviderId = params.get("CustomProviderId")
+        self._InputPrice = params.get("InputPrice")
+        self._OutputPrice = params.get("OutputPrice")
+        self._CachedInputPrice = params.get("CachedInputPrice")
+        if params.get("Tiers") is not None:
+            self._Tiers = []
+            for item in params.get("Tiers"):
+                obj = AIGWLLMModelPriceTier()
+                obj._deserialize(item)
+                self._Tiers.append(obj)
+        if params.get("TimePeriods") is not None:
+            self._TimePeriods = []
+            for item in params.get("TimePeriods"):
+                obj = AIGWModelPriceTimePeriodItem()
+                obj._deserialize(item)
+                self._TimePeriods.append(obj)
+        if params.get("DefaultPrice") is not None:
+            self._DefaultPrice = AIGWModelPriceDefaultPrice()
+            self._DefaultPrice._deserialize(params.get("DefaultPrice"))
+        if params.get("ExtParams") is not None:
+            self._ExtParams = []
+            for item in params.get("ExtParams"):
+                obj = KeyValue()
+                obj._deserialize(item)
+                self._ExtParams.append(obj)
+        self._SceneType = params.get("SceneType")
+        self._CatalogId = params.get("CatalogId")
+        self._CatalogVersion = params.get("CatalogVersion")
+        if params.get("PriceItems") is not None:
+            self._PriceItems = []
+            for item in params.get("PriceItems"):
+                obj = AIGWLLMModelPriceBillingItem()
+                obj._deserialize(item)
+                self._PriceItems.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateCloudNativeAPIGatewayLLMModelPriceResponse(AbstractModel):
+    r"""CreateCloudNativeAPIGatewayLLMModelPrice返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: <p>创建模型单价配置结果</p>
+        :type Result: :class:`tencentcloud.cngw.v20230418.models.AIGWLLMModelPriceCreationResult`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Result = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""<p>创建模型单价配置结果</p>
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.AIGWLLMModelPriceCreationResult`
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Result") is not None:
+            self._Result = AIGWLLMModelPriceCreationResult()
+            self._Result._deserialize(params.get("Result"))
         self._RequestId = params.get("RequestId")
 
 
@@ -23735,6 +25957,85 @@ class DeleteAIGWCustomGuardrailPolicyResult(AbstractModel):
         
 
 
+class DeleteAIGWMAGRequest(AbstractModel):
+    r"""DeleteAIGWMAG请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: <p>网关实例id</p>
+        :type GatewayId: str
+        :param _MagId: <p>MAG ID</p>
+        :type MagId: str
+        """
+        self._GatewayId = None
+        self._MagId = None
+
+    @property
+    def GatewayId(self):
+        r"""<p>网关实例id</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def MagId(self):
+        r"""<p>MAG ID</p>
+        :rtype: str
+        """
+        return self._MagId
+
+    @MagId.setter
+    def MagId(self, MagId):
+        self._MagId = MagId
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._MagId = params.get("MagId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteAIGWMAGResponse(AbstractModel):
+    r"""DeleteAIGWMAG返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class DeleteCloudNativeAPIGatewayAIQuotaRequest(AbstractModel):
     r"""DeleteCloudNativeAPIGatewayAIQuota请求参数结构体
 
@@ -24375,6 +26676,104 @@ class DeleteCloudNativeAPIGatewayLLMModelAPIResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._Result = params.get("Result")
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteCloudNativeAPIGatewayLLMModelPriceRequest(AbstractModel):
+    r"""DeleteCloudNativeAPIGatewayLLMModelPrice请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: <p>网关实例ID</p>
+        :type GatewayId: str
+        :param _Id: <p>模型价格ID</p>
+        :type Id: int
+        :param _ModelPriceId: <p>模型单价配置UUID</p>
+        :type ModelPriceId: str
+        """
+        self._GatewayId = None
+        self._Id = None
+        self._ModelPriceId = None
+
+    @property
+    def GatewayId(self):
+        r"""<p>网关实例ID</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def Id(self):
+        warnings.warn("parameter `Id` is deprecated", DeprecationWarning) 
+
+        r"""<p>模型价格ID</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        warnings.warn("parameter `Id` is deprecated", DeprecationWarning) 
+
+        self._Id = Id
+
+    @property
+    def ModelPriceId(self):
+        r"""<p>模型单价配置UUID</p>
+        :rtype: str
+        """
+        return self._ModelPriceId
+
+    @ModelPriceId.setter
+    def ModelPriceId(self, ModelPriceId):
+        self._ModelPriceId = ModelPriceId
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._Id = params.get("Id")
+        self._ModelPriceId = params.get("ModelPriceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteCloudNativeAPIGatewayLLMModelPriceResponse(AbstractModel):
+    r"""DeleteCloudNativeAPIGatewayLLMModelPrice返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
         self._RequestId = params.get("RequestId")
 
 
@@ -26609,6 +29008,404 @@ class DescribeAIGWLLMModelAPIIPRestrictionResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeAIGWLLMModelBillingCatalogsRequest(AbstractModel):
+    r"""DescribeAIGWLLMModelBillingCatalogs请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: <p>网关实例ID。</p>
+        :type GatewayId: str
+        :param _Provider: <p>供应商type，最多64字符。</p>
+        :type Provider: str
+        :param _SceneTypes: <p>最多6项：Embedding / Rerank / Video / ASR / TTS / Image。</p>
+        :type SceneTypes: list of str
+        :param _CatalogId: <p>按目录ID精确筛选，上限64字符，新ID为32位无连字符UUID。</p>
+        :type CatalogId: str
+        :param _Keyword: <p>匹配模型ID及目录模型展示名，最多128字符。</p>
+        :type Keyword: str
+        :param _Limit: <p>每页条数，默认20，最大200。</p>
+        :type Limit: int
+        :param _Offset: <p>分页偏移量，默认0。</p>
+        :type Offset: int
+        """
+        self._GatewayId = None
+        self._Provider = None
+        self._SceneTypes = None
+        self._CatalogId = None
+        self._Keyword = None
+        self._Limit = None
+        self._Offset = None
+
+    @property
+    def GatewayId(self):
+        r"""<p>网关实例ID。</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def Provider(self):
+        r"""<p>供应商type，最多64字符。</p>
+        :rtype: str
+        """
+        return self._Provider
+
+    @Provider.setter
+    def Provider(self, Provider):
+        self._Provider = Provider
+
+    @property
+    def SceneTypes(self):
+        r"""<p>最多6项：Embedding / Rerank / Video / ASR / TTS / Image。</p>
+        :rtype: list of str
+        """
+        return self._SceneTypes
+
+    @SceneTypes.setter
+    def SceneTypes(self, SceneTypes):
+        self._SceneTypes = SceneTypes
+
+    @property
+    def CatalogId(self):
+        r"""<p>按目录ID精确筛选，上限64字符，新ID为32位无连字符UUID。</p>
+        :rtype: str
+        """
+        return self._CatalogId
+
+    @CatalogId.setter
+    def CatalogId(self, CatalogId):
+        self._CatalogId = CatalogId
+
+    @property
+    def Keyword(self):
+        r"""<p>匹配模型ID及目录模型展示名，最多128字符。</p>
+        :rtype: str
+        """
+        return self._Keyword
+
+    @Keyword.setter
+    def Keyword(self, Keyword):
+        self._Keyword = Keyword
+
+    @property
+    def Limit(self):
+        r"""<p>每页条数，默认20，最大200。</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def Offset(self):
+        r"""<p>分页偏移量，默认0。</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._Provider = params.get("Provider")
+        self._SceneTypes = params.get("SceneTypes")
+        self._CatalogId = params.get("CatalogId")
+        self._Keyword = params.get("Keyword")
+        self._Limit = params.get("Limit")
+        self._Offset = params.get("Offset")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAIGWLLMModelBillingCatalogsResponse(AbstractModel):
+    r"""DescribeAIGWLLMModelBillingCatalogs返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: <p>模型计费目录查询结果。</p>
+        :type Result: :class:`tencentcloud.cngw.v20230418.models.AIGWLLMModelBillingCatalogsResult`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Result = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""<p>模型计费目录查询结果。</p>
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.AIGWLLMModelBillingCatalogsResult`
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Result") is not None:
+            self._Result = AIGWLLMModelBillingCatalogsResult()
+            self._Result._deserialize(params.get("Result"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeAIGWMAGListRequest(AbstractModel):
+    r"""DescribeAIGWMAGList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: <p>网关实例id</p>
+        :type GatewayId: str
+        :param _Limit: <p>每页条数</p>
+        :type Limit: int
+        :param _Offset: <p>起始位置</p>
+        :type Offset: int
+        :param _Filters: <p>过滤条件：支持 Name（MAG 名称）/ ModelName（模型名称，如 gpt-4o）/ Provider（供应商）</p>
+        :type Filters: list of Filter
+        """
+        self._GatewayId = None
+        self._Limit = None
+        self._Offset = None
+        self._Filters = None
+
+    @property
+    def GatewayId(self):
+        r"""<p>网关实例id</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def Limit(self):
+        r"""<p>每页条数</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def Offset(self):
+        r"""<p>起始位置</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Filters(self):
+        r"""<p>过滤条件：支持 Name（MAG 名称）/ ModelName（模型名称，如 gpt-4o）/ Provider（供应商）</p>
+        :rtype: list of Filter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._Limit = params.get("Limit")
+        self._Offset = params.get("Offset")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = Filter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAIGWMAGListResponse(AbstractModel):
+    r"""DescribeAIGWMAGList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: <p>分组列表</p>
+        :type Result: :class:`tencentcloud.cngw.v20230418.models.AIGWMAGList`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Result = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""<p>分组列表</p>
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.AIGWMAGList`
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Result") is not None:
+            self._Result = AIGWMAGList()
+            self._Result._deserialize(params.get("Result"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeAIGWMAGRequest(AbstractModel):
+    r"""DescribeAIGWMAG请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: <p>网关实例id</p>
+        :type GatewayId: str
+        :param _MagId: <p>MAG ID</p>
+        :type MagId: str
+        """
+        self._GatewayId = None
+        self._MagId = None
+
+    @property
+    def GatewayId(self):
+        r"""<p>网关实例id</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def MagId(self):
+        r"""<p>MAG ID</p>
+        :rtype: str
+        """
+        return self._MagId
+
+    @MagId.setter
+    def MagId(self, MagId):
+        self._MagId = MagId
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._MagId = params.get("MagId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAIGWMAGResponse(AbstractModel):
+    r"""DescribeAIGWMAG返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: <p>MAG详情</p>
+        :type Result: :class:`tencentcloud.cngw.v20230418.models.AIGWMAGDetail`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Result = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""<p>MAG详情</p>
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.AIGWMAGDetail`
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Result") is not None:
+            self._Result = AIGWMAGDetail()
+            self._Result._deserialize(params.get("Result"))
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeCNGWServicesWithRoutesRequest(AbstractModel):
     r"""DescribeCNGWServicesWithRoutes请求参数结构体
 
@@ -28049,6 +30846,167 @@ class DescribeCloudNativeAPIGatewayLLMModelAPIsResponse(AbstractModel):
     def _deserialize(self, params):
         if params.get("Result") is not None:
             self._Result = ListCloudNativeAPIGatewayLLMModelAPI()
+            self._Result._deserialize(params.get("Result"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCloudNativeAPIGatewayLLMModelPriceListRequest(AbstractModel):
+    r"""DescribeCloudNativeAPIGatewayLLMModelPriceList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: <p>网关实例Id</p>
+        :type GatewayId: str
+        :param _Filters: 过滤条件，Name支持Provider、PriceType、PriceUnit、CustomProviderName、CustomProviderId、SceneType；SceneType仅作分类，不改变价格唯一身份。
+        :type Filters: list of Filter
+        :param _Keyword: <p>模型服务/模型供应商 关键字模糊查询</p>
+        :type Keyword: str
+        :param _Limit: <p>分页查询限制</p>
+        :type Limit: int
+        :param _Offset: <p>分页查询偏移量</p>
+        :type Offset: int
+        :param _OnlyApplicableOfficialPrice: 是否仅返回可应用官方价的单价。可选且不设置默认值；显式传入优先于旧拼写OnlyAppliableOfficialPrice，包括false。
+        :type OnlyApplicableOfficialPrice: bool
+        """
+        self._GatewayId = None
+        self._Filters = None
+        self._Keyword = None
+        self._Limit = None
+        self._Offset = None
+        self._OnlyApplicableOfficialPrice = None
+
+    @property
+    def GatewayId(self):
+        r"""<p>网关实例Id</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def Filters(self):
+        r"""过滤条件，Name支持Provider、PriceType、PriceUnit、CustomProviderName、CustomProviderId、SceneType；SceneType仅作分类，不改变价格唯一身份。
+        :rtype: list of Filter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Keyword(self):
+        r"""<p>模型服务/模型供应商 关键字模糊查询</p>
+        :rtype: str
+        """
+        return self._Keyword
+
+    @Keyword.setter
+    def Keyword(self, Keyword):
+        self._Keyword = Keyword
+
+    @property
+    def Limit(self):
+        r"""<p>分页查询限制</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def Offset(self):
+        r"""<p>分页查询偏移量</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def OnlyApplicableOfficialPrice(self):
+        r"""是否仅返回可应用官方价的单价。可选且不设置默认值；显式传入优先于旧拼写OnlyAppliableOfficialPrice，包括false。
+        :rtype: bool
+        """
+        return self._OnlyApplicableOfficialPrice
+
+    @OnlyApplicableOfficialPrice.setter
+    def OnlyApplicableOfficialPrice(self, OnlyApplicableOfficialPrice):
+        self._OnlyApplicableOfficialPrice = OnlyApplicableOfficialPrice
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = Filter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Keyword = params.get("Keyword")
+        self._Limit = params.get("Limit")
+        self._Offset = params.get("Offset")
+        self._OnlyApplicableOfficialPrice = params.get("OnlyApplicableOfficialPrice")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCloudNativeAPIGatewayLLMModelPriceListResponse(AbstractModel):
+    r"""DescribeCloudNativeAPIGatewayLLMModelPriceList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: <p>模型单价配置列表查询结果</p>
+        :type Result: :class:`tencentcloud.cngw.v20230418.models.AIGWLLMModelPriceListResult`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Result = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""<p>模型单价配置列表查询结果</p>
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.AIGWLLMModelPriceListResult`
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Result") is not None:
+            self._Result = AIGWLLMModelPriceListResult()
             self._Result._deserialize(params.get("Result"))
         self._RequestId = params.get("RequestId")
 
@@ -32926,6 +35884,150 @@ class ModifyAIGWLLMModelAPIIPRestrictionResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class ModifyAIGWMAGRequest(AbstractModel):
+    r"""ModifyAIGWMAG请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: <p>网关实例id</p>
+        :type GatewayId: str
+        :param _MagId: <p>MAG ID</p>
+        :type MagId: str
+        :param _Name: <p>MAG名称</p>
+        :type Name: str
+        :param _ModelNames: <p>模型名称列表</p>
+        :type ModelNames: list of str
+        :param _Description: <p>MAG描述</p>
+        :type Description: str
+        :param _AllowedModels: <p>模型和供应商明细</p>
+        :type AllowedModels: list of AIGWAllowedModel
+        """
+        self._GatewayId = None
+        self._MagId = None
+        self._Name = None
+        self._ModelNames = None
+        self._Description = None
+        self._AllowedModels = None
+
+    @property
+    def GatewayId(self):
+        r"""<p>网关实例id</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def MagId(self):
+        r"""<p>MAG ID</p>
+        :rtype: str
+        """
+        return self._MagId
+
+    @MagId.setter
+    def MagId(self, MagId):
+        self._MagId = MagId
+
+    @property
+    def Name(self):
+        r"""<p>MAG名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def ModelNames(self):
+        r"""<p>模型名称列表</p>
+        :rtype: list of str
+        """
+        return self._ModelNames
+
+    @ModelNames.setter
+    def ModelNames(self, ModelNames):
+        self._ModelNames = ModelNames
+
+    @property
+    def Description(self):
+        r"""<p>MAG描述</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def AllowedModels(self):
+        r"""<p>模型和供应商明细</p>
+        :rtype: list of AIGWAllowedModel
+        """
+        return self._AllowedModels
+
+    @AllowedModels.setter
+    def AllowedModels(self, AllowedModels):
+        self._AllowedModels = AllowedModels
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._MagId = params.get("MagId")
+        self._Name = params.get("Name")
+        self._ModelNames = params.get("ModelNames")
+        self._Description = params.get("Description")
+        if params.get("AllowedModels") is not None:
+            self._AllowedModels = []
+            for item in params.get("AllowedModels"):
+                obj = AIGWAllowedModel()
+                obj._deserialize(item)
+                self._AllowedModels.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyAIGWMAGResponse(AbstractModel):
+    r"""ModifyAIGWMAG返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class ModifyCloudNativeAPIGatewayAIQuotaRequest(AbstractModel):
     r"""ModifyCloudNativeAPIGatewayAIQuota请求参数结构体
 
@@ -33965,6 +37067,396 @@ class ModifyCloudNativeAPIGatewayLLMModelAPIResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._Result = params.get("Result")
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyCloudNativeAPIGatewayLLMModelPriceRequest(AbstractModel):
+    r"""ModifyCloudNativeAPIGatewayLLMModelPrice请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: <p>网关实例Id</p>
+        :type GatewayId: str
+        :param _Id: <p>模型单价配置Id</p>
+        :type Id: int
+        :param _ModelPriceId: <p>模型单价配置UUID</p>
+        :type ModelPriceId: str
+        :param _InputPrice: <p>模型输入单价</p>
+        :type InputPrice: str
+        :param _OutputPrice: <p>模型输出单价</p>
+        :type OutputPrice: str
+        :param _PriceType: <p>单价类型支持 Fixed、Tiered、TimeBased，多模态计价仅支持 Fixed。</p>
+        :type PriceType: str
+        :param _PriceUnit: <p>计价单位支持 Per1KTokens、Per1MTokens、PerSecond、PerMinute、Per1KCharacters、Per10KCharacters、PerImage、PerRequest、PerCredit（按积分），新格式的所有计费项共用目录 PriceUnits 中的一个单位。</p>
+        :type PriceUnit: str
+        :param _Currency: <p>货币单位，当前只支持CNY</p><p>枚举值：</p><ul><li>CNY： 人民币</li></ul>
+        :type Currency: str
+        :param _CachedInputPrice: <p>模型命中缓存输入单价</p>
+        :type CachedInputPrice: str
+        :param _Tiers: <p>模型阶梯价配置</p>
+        :type Tiers: list of AIGWLLMModelPriceTier
+        :param _Provider: <p>模型供应商type</p>
+        :type Provider: str
+        :param _ModelName: <p>模型名称</p>
+        :type ModelName: str
+        :param _CustomProviderName: <p>自定义模型供应商名称</p>
+        :type CustomProviderName: str
+        :param _CustomProviderId: <p>自定义供应商 ID。只有 provider- 前缀才绑定；不传或空串表示不绑定。其他取值忽略，不落库、不下发。</p>
+        :type CustomProviderId: str
+        :param _ExtParams: <p>额外信息列表</p>
+        :type ExtParams: list of KeyValue
+        :param _TimePeriods: <p>分时段计费单价配置</p>
+        :type TimePeriods: list of AIGWModelPriceTimePeriodItem
+        :param _DefaultPrice: <p>分时段计费为命中任一时段时的默认单价</p>
+        :type DefaultPrice: :class:`tencentcloud.cngw.v20230418.models.AIGWModelPriceDefaultPrice`
+        :param _SceneType: <p>已有多模态单价的模型场景，传入时须与原值一致。</p>
+        :type SceneType: str
+        :param _CatalogId: <p>已有多模态单价绑定的目录 ID，传入时须与原值一致。</p>
+        :type CatalogId: str
+        :param _CatalogVersion: <p>已有多模态单价绑定的目录版本，传入时须与原值一致。</p>
+        :type CatalogVersion: int
+        :param _PriceItems: <p>传入时用 1 至 256 个目录计费项完整替换原列表，序列化后最多 65535 字节。</p>
+        :type PriceItems: list of AIGWLLMModelPriceBillingItem
+        """
+        self._GatewayId = None
+        self._Id = None
+        self._ModelPriceId = None
+        self._InputPrice = None
+        self._OutputPrice = None
+        self._PriceType = None
+        self._PriceUnit = None
+        self._Currency = None
+        self._CachedInputPrice = None
+        self._Tiers = None
+        self._Provider = None
+        self._ModelName = None
+        self._CustomProviderName = None
+        self._CustomProviderId = None
+        self._ExtParams = None
+        self._TimePeriods = None
+        self._DefaultPrice = None
+        self._SceneType = None
+        self._CatalogId = None
+        self._CatalogVersion = None
+        self._PriceItems = None
+
+    @property
+    def GatewayId(self):
+        r"""<p>网关实例Id</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def Id(self):
+        warnings.warn("parameter `Id` is deprecated", DeprecationWarning) 
+
+        r"""<p>模型单价配置Id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        warnings.warn("parameter `Id` is deprecated", DeprecationWarning) 
+
+        self._Id = Id
+
+    @property
+    def ModelPriceId(self):
+        r"""<p>模型单价配置UUID</p>
+        :rtype: str
+        """
+        return self._ModelPriceId
+
+    @ModelPriceId.setter
+    def ModelPriceId(self, ModelPriceId):
+        self._ModelPriceId = ModelPriceId
+
+    @property
+    def InputPrice(self):
+        r"""<p>模型输入单价</p>
+        :rtype: str
+        """
+        return self._InputPrice
+
+    @InputPrice.setter
+    def InputPrice(self, InputPrice):
+        self._InputPrice = InputPrice
+
+    @property
+    def OutputPrice(self):
+        r"""<p>模型输出单价</p>
+        :rtype: str
+        """
+        return self._OutputPrice
+
+    @OutputPrice.setter
+    def OutputPrice(self, OutputPrice):
+        self._OutputPrice = OutputPrice
+
+    @property
+    def PriceType(self):
+        r"""<p>单价类型支持 Fixed、Tiered、TimeBased，多模态计价仅支持 Fixed。</p>
+        :rtype: str
+        """
+        return self._PriceType
+
+    @PriceType.setter
+    def PriceType(self, PriceType):
+        self._PriceType = PriceType
+
+    @property
+    def PriceUnit(self):
+        r"""<p>计价单位支持 Per1KTokens、Per1MTokens、PerSecond、PerMinute、Per1KCharacters、Per10KCharacters、PerImage、PerRequest、PerCredit（按积分），新格式的所有计费项共用目录 PriceUnits 中的一个单位。</p>
+        :rtype: str
+        """
+        return self._PriceUnit
+
+    @PriceUnit.setter
+    def PriceUnit(self, PriceUnit):
+        self._PriceUnit = PriceUnit
+
+    @property
+    def Currency(self):
+        r"""<p>货币单位，当前只支持CNY</p><p>枚举值：</p><ul><li>CNY： 人民币</li></ul>
+        :rtype: str
+        """
+        return self._Currency
+
+    @Currency.setter
+    def Currency(self, Currency):
+        self._Currency = Currency
+
+    @property
+    def CachedInputPrice(self):
+        r"""<p>模型命中缓存输入单价</p>
+        :rtype: str
+        """
+        return self._CachedInputPrice
+
+    @CachedInputPrice.setter
+    def CachedInputPrice(self, CachedInputPrice):
+        self._CachedInputPrice = CachedInputPrice
+
+    @property
+    def Tiers(self):
+        r"""<p>模型阶梯价配置</p>
+        :rtype: list of AIGWLLMModelPriceTier
+        """
+        return self._Tiers
+
+    @Tiers.setter
+    def Tiers(self, Tiers):
+        self._Tiers = Tiers
+
+    @property
+    def Provider(self):
+        r"""<p>模型供应商type</p>
+        :rtype: str
+        """
+        return self._Provider
+
+    @Provider.setter
+    def Provider(self, Provider):
+        self._Provider = Provider
+
+    @property
+    def ModelName(self):
+        r"""<p>模型名称</p>
+        :rtype: str
+        """
+        return self._ModelName
+
+    @ModelName.setter
+    def ModelName(self, ModelName):
+        self._ModelName = ModelName
+
+    @property
+    def CustomProviderName(self):
+        r"""<p>自定义模型供应商名称</p>
+        :rtype: str
+        """
+        return self._CustomProviderName
+
+    @CustomProviderName.setter
+    def CustomProviderName(self, CustomProviderName):
+        self._CustomProviderName = CustomProviderName
+
+    @property
+    def CustomProviderId(self):
+        r"""<p>自定义供应商 ID。只有 provider- 前缀才绑定；不传或空串表示不绑定。其他取值忽略，不落库、不下发。</p>
+        :rtype: str
+        """
+        return self._CustomProviderId
+
+    @CustomProviderId.setter
+    def CustomProviderId(self, CustomProviderId):
+        self._CustomProviderId = CustomProviderId
+
+    @property
+    def ExtParams(self):
+        r"""<p>额外信息列表</p>
+        :rtype: list of KeyValue
+        """
+        return self._ExtParams
+
+    @ExtParams.setter
+    def ExtParams(self, ExtParams):
+        self._ExtParams = ExtParams
+
+    @property
+    def TimePeriods(self):
+        r"""<p>分时段计费单价配置</p>
+        :rtype: list of AIGWModelPriceTimePeriodItem
+        """
+        return self._TimePeriods
+
+    @TimePeriods.setter
+    def TimePeriods(self, TimePeriods):
+        self._TimePeriods = TimePeriods
+
+    @property
+    def DefaultPrice(self):
+        r"""<p>分时段计费为命中任一时段时的默认单价</p>
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.AIGWModelPriceDefaultPrice`
+        """
+        return self._DefaultPrice
+
+    @DefaultPrice.setter
+    def DefaultPrice(self, DefaultPrice):
+        self._DefaultPrice = DefaultPrice
+
+    @property
+    def SceneType(self):
+        r"""<p>已有多模态单价的模型场景，传入时须与原值一致。</p>
+        :rtype: str
+        """
+        return self._SceneType
+
+    @SceneType.setter
+    def SceneType(self, SceneType):
+        self._SceneType = SceneType
+
+    @property
+    def CatalogId(self):
+        r"""<p>已有多模态单价绑定的目录 ID，传入时须与原值一致。</p>
+        :rtype: str
+        """
+        return self._CatalogId
+
+    @CatalogId.setter
+    def CatalogId(self, CatalogId):
+        self._CatalogId = CatalogId
+
+    @property
+    def CatalogVersion(self):
+        r"""<p>已有多模态单价绑定的目录版本，传入时须与原值一致。</p>
+        :rtype: int
+        """
+        return self._CatalogVersion
+
+    @CatalogVersion.setter
+    def CatalogVersion(self, CatalogVersion):
+        self._CatalogVersion = CatalogVersion
+
+    @property
+    def PriceItems(self):
+        r"""<p>传入时用 1 至 256 个目录计费项完整替换原列表，序列化后最多 65535 字节。</p>
+        :rtype: list of AIGWLLMModelPriceBillingItem
+        """
+        return self._PriceItems
+
+    @PriceItems.setter
+    def PriceItems(self, PriceItems):
+        self._PriceItems = PriceItems
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._Id = params.get("Id")
+        self._ModelPriceId = params.get("ModelPriceId")
+        self._InputPrice = params.get("InputPrice")
+        self._OutputPrice = params.get("OutputPrice")
+        self._PriceType = params.get("PriceType")
+        self._PriceUnit = params.get("PriceUnit")
+        self._Currency = params.get("Currency")
+        self._CachedInputPrice = params.get("CachedInputPrice")
+        if params.get("Tiers") is not None:
+            self._Tiers = []
+            for item in params.get("Tiers"):
+                obj = AIGWLLMModelPriceTier()
+                obj._deserialize(item)
+                self._Tiers.append(obj)
+        self._Provider = params.get("Provider")
+        self._ModelName = params.get("ModelName")
+        self._CustomProviderName = params.get("CustomProviderName")
+        self._CustomProviderId = params.get("CustomProviderId")
+        if params.get("ExtParams") is not None:
+            self._ExtParams = []
+            for item in params.get("ExtParams"):
+                obj = KeyValue()
+                obj._deserialize(item)
+                self._ExtParams.append(obj)
+        if params.get("TimePeriods") is not None:
+            self._TimePeriods = []
+            for item in params.get("TimePeriods"):
+                obj = AIGWModelPriceTimePeriodItem()
+                obj._deserialize(item)
+                self._TimePeriods.append(obj)
+        if params.get("DefaultPrice") is not None:
+            self._DefaultPrice = AIGWModelPriceDefaultPrice()
+            self._DefaultPrice._deserialize(params.get("DefaultPrice"))
+        self._SceneType = params.get("SceneType")
+        self._CatalogId = params.get("CatalogId")
+        self._CatalogVersion = params.get("CatalogVersion")
+        if params.get("PriceItems") is not None:
+            self._PriceItems = []
+            for item in params.get("PriceItems"):
+                obj = AIGWLLMModelPriceBillingItem()
+                obj._deserialize(item)
+                self._PriceItems.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyCloudNativeAPIGatewayLLMModelPriceResponse(AbstractModel):
+    r"""ModifyCloudNativeAPIGatewayLLMModelPrice返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
         self._RequestId = params.get("RequestId")
 
 

@@ -164,6 +164,29 @@ class DatabuddyClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateCompute(self, request):
+        r"""创建计算资源
+
+        :param request: Request instance for CreateCompute.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.CreateComputeRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.CreateComputeResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateCompute", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateComputeResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateConsoleGroup(self, request):
         r"""创建控制台用户组，该接口为控制台级接口，仅支持在中心地域调用：国内站请传入 ap-guangzhou，国际站请传入 ap-singapore；其他地域调用将返回 UnsupportedRegion。
 
@@ -1103,6 +1126,29 @@ class DatabuddyClient(AbstractClient):
             body = self.call("GetCatalog", params, headers=headers)
             response = json.loads(body)
             model = models.GetCatalogResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def GetCompute(self, request):
+        r"""查询计算资源详情
+
+        :param request: Request instance for GetCompute.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.GetComputeRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.GetComputeResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("GetCompute", params, headers=headers)
+            response = json.loads(body)
+            model = models.GetComputeResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -2783,6 +2829,29 @@ class DatabuddyClient(AbstractClient):
             body = self.call("UpdateCatalog", params, headers=headers)
             response = json.loads(body)
             model = models.UpdateCatalogResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def UpdateCompute(self, request):
+        r"""更新计算资源
+
+        :param request: Request instance for UpdateCompute.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.UpdateComputeRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.UpdateComputeResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("UpdateCompute", params, headers=headers)
+            response = json.loads(body)
+            model = models.UpdateComputeResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

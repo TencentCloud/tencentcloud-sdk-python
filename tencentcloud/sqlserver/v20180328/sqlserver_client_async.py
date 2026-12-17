@@ -2493,6 +2493,24 @@ class SqlserverClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def PauseDBInstance(
+            self,
+            request: models.PauseDBInstanceRequest,
+            opts: Dict = None,
+    ) -> models.PauseDBInstanceResponse:
+        """
+        暂停实例（单/批量合一，暂停计费 + 断流 + CVM关机 + HA排除）
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "PauseDBInstance"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.PauseDBInstanceResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def QueryMigrationCheckProcess(
             self,
             request: models.QueryMigrationCheckProcessRequest,
@@ -2705,6 +2723,24 @@ class SqlserverClient(AbstractClient):
         kwargs["action"] = "StartBackupMigration"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.StartBackupMigrationResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def StartDBInstance(
+            self,
+            request: models.StartDBInstanceRequest,
+            opts: Dict = None,
+    ) -> models.StartDBInstanceResponse:
+        """
+        启动实例（单实例，恢复计费 + 恢复断流 + CVM开机 + 恢复HA拨测）
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "StartDBInstance"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.StartDBInstanceResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

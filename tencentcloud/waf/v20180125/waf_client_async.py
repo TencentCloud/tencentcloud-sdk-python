@@ -133,6 +133,24 @@ class WafClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def AddBlockPage(
+            self,
+            request: models.AddBlockPageRequest,
+            opts: Dict = None,
+    ) -> models.AddBlockPageResponse:
+        """
+        添加自定义拦截页面，每个用户最多允许添加5个自定义拦截页面，添加完后需要审核通过才可以应用到域名。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "AddBlockPage"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.AddBlockPageResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def AddBypassAllRule(
             self,
             request: models.AddBypassAllRuleRequest,
@@ -218,6 +236,24 @@ class WafClient(AbstractClient):
         kwargs["action"] = "AddLLMSdkAccess"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.AddLLMSdkAccessResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def AddResponsePage(
+            self,
+            request: models.AddResponsePageRequest,
+            opts: Dict = None,
+    ) -> models.AddResponsePageResponse:
+        """
+        添加自定义响应页面，每个用户最多允许添加5个自定义响应页面，添加完后需要审核通过才可以应用到域名。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "AddResponsePage"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.AddResponsePageResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -637,6 +673,24 @@ class WafClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeleteBlockPage(
+            self,
+            request: models.DeleteBlockPageRequest,
+            opts: Dict = None,
+    ) -> models.DeleteBlockPageResponse:
+        """
+        删除自定义拦截页面，所有应用了该拦截页面的域名都会自动删除该拦截页面。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteBlockPage"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteBlockPageResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DeleteBotSceneUCBRule(
             self,
             request: models.DeleteBotSceneUCBRuleRequest,
@@ -938,6 +992,24 @@ class WafClient(AbstractClient):
         kwargs["action"] = "DeleteRateLimitsV2"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DeleteRateLimitsV2Response
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteResponsePage(
+            self,
+            request: models.DeleteResponsePageRequest,
+            opts: Dict = None,
+    ) -> models.DeleteResponsePageResponse:
+        """
+        删除自定义响应页面，所有应用了该响应页面的域名都会自动删除该响应页面。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteResponsePage"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteResponsePageResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -1560,6 +1632,42 @@ class WafClient(AbstractClient):
         kwargs["action"] = "DescribeCiphersDetail"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeCiphersDetailResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCustomPage(
+            self,
+            request: models.DescribeCustomPageRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCustomPageResponse:
+        """
+        展示自定义页面
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCustomPage"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCustomPageResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCustomPageRule(
+            self,
+            request: models.DescribeCustomPageRuleRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCustomPageRuleResponse:
+        """
+        展示自定义页面的引用规则
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCustomPageRule"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCustomPageRuleResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

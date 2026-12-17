@@ -237,6 +237,29 @@ class CngwClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateAIGWMAG(self, request):
+        r"""创建AI网关模型访问组。
+
+        :param request: Request instance for CreateAIGWMAG.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.CreateAIGWMAGRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.CreateAIGWMAGResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateAIGWMAG", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateAIGWMAGResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateCloudNativeAPIGatewayAIQuota(self, request):
         r"""创建AI网关配额
 
@@ -346,6 +369,29 @@ class CngwClient(AbstractClient):
             body = self.call("CreateCloudNativeAPIGatewayLLMModelAPI", params, headers=headers)
             response = json.loads(body)
             model = models.CreateCloudNativeAPIGatewayLLMModelAPIResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateCloudNativeAPIGatewayLLMModelPrice(self, request):
+        r"""创建AI网关模型单价配置
+
+        :param request: Request instance for CreateCloudNativeAPIGatewayLLMModelPrice.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.CreateCloudNativeAPIGatewayLLMModelPriceRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.CreateCloudNativeAPIGatewayLLMModelPriceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateCloudNativeAPIGatewayLLMModelPrice", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateCloudNativeAPIGatewayLLMModelPriceResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -520,6 +566,29 @@ class CngwClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DeleteAIGWMAG(self, request):
+        r"""删除AI网关模型访问组。
+
+        :param request: Request instance for DeleteAIGWMAG.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.DeleteAIGWMAGRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.DeleteAIGWMAGResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteAIGWMAG", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteAIGWMAGResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DeleteCloudNativeAPIGatewayAIQuota(self, request):
         r"""删除AI网关配额
 
@@ -676,6 +745,29 @@ class CngwClient(AbstractClient):
             body = self.call("DeleteCloudNativeAPIGatewayLLMModelAPI", params, headers=headers)
             response = json.loads(body)
             model = models.DeleteCloudNativeAPIGatewayLLMModelAPIResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteCloudNativeAPIGatewayLLMModelPrice(self, request):
+        r"""删除AI网关LLM模型单价配置
+
+        :param request: Request instance for DeleteCloudNativeAPIGatewayLLMModelPrice.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.DeleteCloudNativeAPIGatewayLLMModelPriceRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.DeleteCloudNativeAPIGatewayLLMModelPriceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteCloudNativeAPIGatewayLLMModelPrice", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteCloudNativeAPIGatewayLLMModelPriceResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -1021,6 +1113,75 @@ class CngwClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeAIGWLLMModelBillingCatalogs(self, request):
+        r"""查询已启用且当前引擎兼容的多模态模型计费目录，用于选择模型、计价单位及固定计费项。
+
+        :param request: Request instance for DescribeAIGWLLMModelBillingCatalogs.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.DescribeAIGWLLMModelBillingCatalogsRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.DescribeAIGWLLMModelBillingCatalogsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeAIGWLLMModelBillingCatalogs", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeAIGWLLMModelBillingCatalogsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeAIGWMAG(self, request):
+        r"""查询模型访问组详情。
+
+        :param request: Request instance for DescribeAIGWMAG.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.DescribeAIGWMAGRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.DescribeAIGWMAGResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeAIGWMAG", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeAIGWMAGResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeAIGWMAGList(self, request):
+        r"""查询模型访问组列表。
+
+        :param request: Request instance for DescribeAIGWMAGList.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.DescribeAIGWMAGListRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.DescribeAIGWMAGListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeAIGWMAGList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeAIGWMAGListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeCNGWServicesWithRoutes(self, request):
         r"""查询云原生网关服务和路由列表
 
@@ -1296,6 +1457,29 @@ class CngwClient(AbstractClient):
             body = self.call("DescribeCloudNativeAPIGatewayLLMModelAPIs", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeCloudNativeAPIGatewayLLMModelAPIsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCloudNativeAPIGatewayLLMModelPriceList(self, request):
+        r"""查询 AI 网关LLM模型单价列表
+
+        :param request: Request instance for DescribeCloudNativeAPIGatewayLLMModelPriceList.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.DescribeCloudNativeAPIGatewayLLMModelPriceListRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.DescribeCloudNativeAPIGatewayLLMModelPriceListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCloudNativeAPIGatewayLLMModelPriceList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCloudNativeAPIGatewayLLMModelPriceListResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -1820,6 +2004,29 @@ class CngwClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifyAIGWMAG(self, request):
+        r"""修改AI网关模型访问组。
+
+        :param request: Request instance for ModifyAIGWMAG.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.ModifyAIGWMAGRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.ModifyAIGWMAGResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyAIGWMAG", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyAIGWMAGResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyCloudNativeAPIGatewayAIQuota(self, request):
         r"""修改AI网关配额
 
@@ -1928,6 +2135,29 @@ class CngwClient(AbstractClient):
             body = self.call("ModifyCloudNativeAPIGatewayLLMModelAPI", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyCloudNativeAPIGatewayLLMModelAPIResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyCloudNativeAPIGatewayLLMModelPrice(self, request):
+        r"""修改 LLM 模型单价配置
+
+        :param request: Request instance for ModifyCloudNativeAPIGatewayLLMModelPrice.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.ModifyCloudNativeAPIGatewayLLMModelPriceRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.ModifyCloudNativeAPIGatewayLLMModelPriceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyCloudNativeAPIGatewayLLMModelPrice", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyCloudNativeAPIGatewayLLMModelPriceResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

@@ -1266,8 +1266,18 @@ class AuthConfig(AbstractModel):
         :type ExternalEmailEnabled: bool
         :param _ExternalEmailMagicLinkEnabled: <p>启用邮箱MagicLink</p>
         :type ExternalEmailMagicLinkEnabled: bool
+        :param _ExternalGithubClientId: <p>github OAuth client id</p>
+        :type ExternalGithubClientId: str
+        :param _ExternalGithubEnabled: <p>github 启用开关</p>
+        :type ExternalGithubEnabled: bool
+        :param _ExternalGithubSecret: <p>github OAuth client secret(敏感)</p>
+        :type ExternalGithubSecret: str
         :param _ExternalPhoneEnabled: <p>启用手机号登录</p>
         :type ExternalPhoneEnabled: bool
+        :param _ExternalRedirectUrl: <p>OAuth默认回调URL</p>
+        :type ExternalRedirectUrl: str
+        :param _JwtExp: <p>JWT过期时间(秒)</p>
+        :type JwtExp: int
         :param _MailerAllowUnverifiedEmailSignIns: <p>允许未验证邮箱登录</p>
         :type MailerAllowUnverifiedEmailSignIns: bool
         :param _MailerAUTOCONFIRM: <p>免邮箱验证</p>
@@ -1278,6 +1288,84 @@ class AuthConfig(AbstractModel):
         :type MailerOtpLength: int
         :param _MailerSecureEmailChangeEnabled: <p>安全邮箱变更</p>
         :type MailerSecureEmailChangeEnabled: bool
+        :param _MailerSubjectsConfirmation: <p>确认邮件主题</p>
+        :type MailerSubjectsConfirmation: str
+        :param _MailerSubjectsEmailChange: <p>邮箱变更邮件主题</p>
+        :type MailerSubjectsEmailChange: str
+        :param _MailerSubjectsInvite: <p>邀请邮件主题</p>
+        :type MailerSubjectsInvite: str
+        :param _MailerSubjectsMagicLink: <p>魔法链接邮件主题</p>
+        :type MailerSubjectsMagicLink: str
+        :param _MailerSubjectsREAUTHENTICATION: <p>重认证邮件主题</p>
+        :type MailerSubjectsREAUTHENTICATION: str
+        :param _MailerSubjectsRecovery: <p>密码恢复邮件主题</p>
+        :type MailerSubjectsRecovery: str
+        :param _MailerSubjectsPasswordChangedNotification: <p>密码已变更通知邮件主题</p>
+        :type MailerSubjectsPasswordChangedNotification: str
+        :param _MailerSubjectsEmailChangedNotification: <p>邮箱已变更通知邮件主题</p>
+        :type MailerSubjectsEmailChangedNotification: str
+        :param _MailerSubjectsPhoneChangedNotification: <p>手机号已变更通知邮件主题</p>
+        :type MailerSubjectsPhoneChangedNotification: str
+        :param _MailerSubjectsIdentityLinkedNotification: <p>身份已绑定通知邮件主题</p>
+        :type MailerSubjectsIdentityLinkedNotification: str
+        :param _MailerSubjectsIdentityUnLinkedNotification: <p>身份已解绑通知邮件主题</p>
+        :type MailerSubjectsIdentityUnLinkedNotification: str
+        :param _MailerSubjectsMfaFactorEnrolledNotification: <p>MFA因子已绑定通知邮件主题</p>
+        :type MailerSubjectsMfaFactorEnrolledNotification: str
+        :param _MailerSubjectsMfaFactorUnEnrolledNotification: <p>MFA因子已解绑通知邮件主题</p>
+        :type MailerSubjectsMfaFactorUnEnrolledNotification: str
+        :param _MailerTemplatesConfirmationContent: <p>确认邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_CONFIRMATION_CONTENT;非空时直接作邮件正文)</p>
+        :type MailerTemplatesConfirmationContent: str
+        :param _MailerTemplatesEmailChangeContent: <p>邮箱变更邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_EMAIL_CHANGE_CONTENT;非空时直接作邮件正文)</p>
+        :type MailerTemplatesEmailChangeContent: str
+        :param _MailerTemplatesInviteContent: <p>邀请邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_INVITE_CONTENT;非空时直接作邮件正文)</p>
+        :type MailerTemplatesInviteContent: str
+        :param _MailerTemplatesMagicLinkContent: <p>魔法链接邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MAGIC_LINK_CONTENT;非空时直接作邮件正文)</p>
+        :type MailerTemplatesMagicLinkContent: str
+        :param _MailerTemplatesREAUTHENTICATIONContent: <p>重认证邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_REAUTHENTICATION_CONTENT;非空时直接作邮件正文)</p>
+        :type MailerTemplatesREAUTHENTICATIONContent: str
+        :param _MailerTemplatesRecoveryContent: <p>密码恢复邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_RECOVERY_CONTENT;非空时直接作邮件正文)</p>
+        :type MailerTemplatesRecoveryContent: str
+        :param _MailerTemplatesPasswordChangedNotificationContent: <p>密码已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_PASSWORD_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+        :type MailerTemplatesPasswordChangedNotificationContent: str
+        :param _MailerTemplatesEmailChangedNotificationContent: <p>邮箱已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_EMAIL_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+        :type MailerTemplatesEmailChangedNotificationContent: str
+        :param _MailerTemplatesPhoneChangedNotificationContent: <p>手机号已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_PHONE_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+        :type MailerTemplatesPhoneChangedNotificationContent: str
+        :param _MailerTemplatesIdentityLinkedNotificationContent: <p>身份已绑定通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_IDENTITY_LINKED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+        :type MailerTemplatesIdentityLinkedNotificationContent: str
+        :param _MailerTemplatesIdentityUnLinkedNotificationContent: <p>身份已解绑通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_IDENTITY_UNLINKED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+        :type MailerTemplatesIdentityUnLinkedNotificationContent: str
+        :param _MailerTemplatesMfaFactorEnrolledNotificationContent: <p>MFA因子已绑定通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MFA_FACTOR_ENROLLED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+        :type MailerTemplatesMfaFactorEnrolledNotificationContent: str
+        :param _MailerTemplatesMfaFactorUnEnrolledNotificationContent: <p>MFA因子已解绑通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MFA_FACTOR_UNENROLLED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+        :type MailerTemplatesMfaFactorUnEnrolledNotificationContent: str
+        :param _MailerNotificationsPasswordChangedEnabled: <p>启用密码已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_PASSWORD_CHANGED_ENABLED)</p>
+        :type MailerNotificationsPasswordChangedEnabled: bool
+        :param _MailerNotificationsEmailChangedEnabled: <p>启用邮箱已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_EMAIL_CHANGED_ENABLED)</p>
+        :type MailerNotificationsEmailChangedEnabled: bool
+        :param _MailerNotificationsPhoneChangedEnabled: <p>启用手机号已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_PHONE_CHANGED_ENABLED)</p>
+        :type MailerNotificationsPhoneChangedEnabled: bool
+        :param _MailerNotificationsIdentityLinkedEnabled: <p>启用身份已绑定通知邮件(对齐Supabase MAILER_NOTIFICATIONS_IDENTITY_LINKED_ENABLED)</p>
+        :type MailerNotificationsIdentityLinkedEnabled: bool
+        :param _MailerNotificationsIdentityUnLinkedEnabled: <p>启用身份已解绑通知邮件(对齐Supabase MAILER_NOTIFICATIONS_IDENTITY_UNLINKED_ENABLED)</p>
+        :type MailerNotificationsIdentityUnLinkedEnabled: bool
+        :param _MailerNotificationsMfaFactorEnrolledEnabled: <p>启用MFA因子已绑定通知邮件(对齐Supabase MAILER_NOTIFICATIONS_MFA_FACTOR_ENROLLED_ENABLED)</p>
+        :type MailerNotificationsMfaFactorEnrolledEnabled: bool
+        :param _MailerNotificationsMfaFactorUnEnrolledEnabled: <p>启用MFA因子已解绑通知邮件(对齐Supabase MAILER_NOTIFICATIONS_MFA_FACTOR_UNENROLLED_ENABLED)</p>
+        :type MailerNotificationsMfaFactorUnEnrolledEnabled: bool
+        :param _MailerUrlPathsConfirmation: <p>确认邮件回跳URL相对路径</p>
+        :type MailerUrlPathsConfirmation: str
+        :param _MailerUrlPathsEmailChange: <p>邮箱变更邮件回跳URL相对路径</p>
+        :type MailerUrlPathsEmailChange: str
+        :param _MailerUrlPathsInvite: <p>邀请邮件回跳URL相对路径</p>
+        :type MailerUrlPathsInvite: str
+        :param _MailerUrlPathsRecovery: <p>密码恢复邮件回跳URL相对路径</p>
+        :type MailerUrlPathsRecovery: str
+        :param _PasswordMinLength: <p>密码最短长度</p>
+        :type PasswordMinLength: int
+        :param _PasswordRequiredCharacters: <p>密码必需字符类别</p>
+        :type PasswordRequiredCharacters: str
         :param _RateLimitAnonymousUsers: <p>匿名用户请求上限</p>
         :type RateLimitAnonymousUsers: int
         :param _RateLimitEmailSent: <p>每小时发信上限</p>
@@ -1290,8 +1378,30 @@ class AuthConfig(AbstractModel):
         :type RateLimitTokenRefresh: int
         :param _RateLimitVerify: <p>5分钟verify上限</p>
         :type RateLimitVerify: int
+        :param _SamlAllowEncryptedAssertions: <p>允许加密断言</p>
+        :type SamlAllowEncryptedAssertions: bool
+        :param _SamlEnabled: <p>启用SAML</p>
+        :type SamlEnabled: bool
+        :param _SamlExternalUrl: <p>SAML对外URL</p>
+        :type SamlExternalUrl: str
+        :param _SecurityCaptchaEnabled: <p>启用CAPTCHA</p>
+        :type SecurityCaptchaEnabled: bool
+        :param _SecurityCaptchaProvider: <p>CAPTCHA提供商(hcaptcha/turnstile)</p>
+        :type SecurityCaptchaProvider: str
+        :param _SecurityCaptchaSecret: <p>CAPTCHA密钥(敏感)</p>
+        :type SecurityCaptchaSecret: str
+        :param _SecurityManualLinkingEnabled: <p>允许手动绑定identity</p>
+        :type SecurityManualLinkingEnabled: bool
+        :param _SecurityRefreshTokenReuseInterval: <p>refresh token复用窗口(秒)</p>
+        :type SecurityRefreshTokenReuseInterval: int
+        :param _SecurityUpdatePwdReAuth: <p>SecurityUpdatePwdReAuth</p>
+        :type SecurityUpdatePwdReAuth: bool
+        :param _SiteUrl: <p>主站URL</p>
+        :type SiteUrl: str
         :param _SmsAUTOCONFIRM: <p>是否免短信验证直接确认手机号</p>
         :type SmsAUTOCONFIRM: bool
+        :param _SmsMaxFrequency: <p>同一手机号最短发信间隔(秒)</p>
+        :type SmsMaxFrequency: int
         :param _SmsOtpExp: <p>短信OTP过期时间(秒)</p>
         :type SmsOtpExp: int
         :param _SmsOtpLength: <p>短信OTP长度</p>
@@ -1368,19 +1478,74 @@ class AuthConfig(AbstractModel):
         self._ExternalAppleSecret = None
         self._ExternalEmailEnabled = None
         self._ExternalEmailMagicLinkEnabled = None
+        self._ExternalGithubClientId = None
+        self._ExternalGithubEnabled = None
+        self._ExternalGithubSecret = None
         self._ExternalPhoneEnabled = None
+        self._ExternalRedirectUrl = None
+        self._JwtExp = None
         self._MailerAllowUnverifiedEmailSignIns = None
         self._MailerAUTOCONFIRM = None
         self._MailerOtpExp = None
         self._MailerOtpLength = None
         self._MailerSecureEmailChangeEnabled = None
+        self._MailerSubjectsConfirmation = None
+        self._MailerSubjectsEmailChange = None
+        self._MailerSubjectsInvite = None
+        self._MailerSubjectsMagicLink = None
+        self._MailerSubjectsREAUTHENTICATION = None
+        self._MailerSubjectsRecovery = None
+        self._MailerSubjectsPasswordChangedNotification = None
+        self._MailerSubjectsEmailChangedNotification = None
+        self._MailerSubjectsPhoneChangedNotification = None
+        self._MailerSubjectsIdentityLinkedNotification = None
+        self._MailerSubjectsIdentityUnLinkedNotification = None
+        self._MailerSubjectsMfaFactorEnrolledNotification = None
+        self._MailerSubjectsMfaFactorUnEnrolledNotification = None
+        self._MailerTemplatesConfirmationContent = None
+        self._MailerTemplatesEmailChangeContent = None
+        self._MailerTemplatesInviteContent = None
+        self._MailerTemplatesMagicLinkContent = None
+        self._MailerTemplatesREAUTHENTICATIONContent = None
+        self._MailerTemplatesRecoveryContent = None
+        self._MailerTemplatesPasswordChangedNotificationContent = None
+        self._MailerTemplatesEmailChangedNotificationContent = None
+        self._MailerTemplatesPhoneChangedNotificationContent = None
+        self._MailerTemplatesIdentityLinkedNotificationContent = None
+        self._MailerTemplatesIdentityUnLinkedNotificationContent = None
+        self._MailerTemplatesMfaFactorEnrolledNotificationContent = None
+        self._MailerTemplatesMfaFactorUnEnrolledNotificationContent = None
+        self._MailerNotificationsPasswordChangedEnabled = None
+        self._MailerNotificationsEmailChangedEnabled = None
+        self._MailerNotificationsPhoneChangedEnabled = None
+        self._MailerNotificationsIdentityLinkedEnabled = None
+        self._MailerNotificationsIdentityUnLinkedEnabled = None
+        self._MailerNotificationsMfaFactorEnrolledEnabled = None
+        self._MailerNotificationsMfaFactorUnEnrolledEnabled = None
+        self._MailerUrlPathsConfirmation = None
+        self._MailerUrlPathsEmailChange = None
+        self._MailerUrlPathsInvite = None
+        self._MailerUrlPathsRecovery = None
+        self._PasswordMinLength = None
+        self._PasswordRequiredCharacters = None
         self._RateLimitAnonymousUsers = None
         self._RateLimitEmailSent = None
         self._RateLimitOtp = None
         self._RateLimitSmsSent = None
         self._RateLimitTokenRefresh = None
         self._RateLimitVerify = None
+        self._SamlAllowEncryptedAssertions = None
+        self._SamlEnabled = None
+        self._SamlExternalUrl = None
+        self._SecurityCaptchaEnabled = None
+        self._SecurityCaptchaProvider = None
+        self._SecurityCaptchaSecret = None
+        self._SecurityManualLinkingEnabled = None
+        self._SecurityRefreshTokenReuseInterval = None
+        self._SecurityUpdatePwdReAuth = None
+        self._SiteUrl = None
         self._SmsAUTOCONFIRM = None
+        self._SmsMaxFrequency = None
         self._SmsOtpExp = None
         self._SmsOtpLength = None
         self._SmsProvider = None
@@ -1515,6 +1680,39 @@ class AuthConfig(AbstractModel):
         self._ExternalEmailMagicLinkEnabled = ExternalEmailMagicLinkEnabled
 
     @property
+    def ExternalGithubClientId(self):
+        r"""<p>github OAuth client id</p>
+        :rtype: str
+        """
+        return self._ExternalGithubClientId
+
+    @ExternalGithubClientId.setter
+    def ExternalGithubClientId(self, ExternalGithubClientId):
+        self._ExternalGithubClientId = ExternalGithubClientId
+
+    @property
+    def ExternalGithubEnabled(self):
+        r"""<p>github 启用开关</p>
+        :rtype: bool
+        """
+        return self._ExternalGithubEnabled
+
+    @ExternalGithubEnabled.setter
+    def ExternalGithubEnabled(self, ExternalGithubEnabled):
+        self._ExternalGithubEnabled = ExternalGithubEnabled
+
+    @property
+    def ExternalGithubSecret(self):
+        r"""<p>github OAuth client secret(敏感)</p>
+        :rtype: str
+        """
+        return self._ExternalGithubSecret
+
+    @ExternalGithubSecret.setter
+    def ExternalGithubSecret(self, ExternalGithubSecret):
+        self._ExternalGithubSecret = ExternalGithubSecret
+
+    @property
     def ExternalPhoneEnabled(self):
         r"""<p>启用手机号登录</p>
         :rtype: bool
@@ -1524,6 +1722,28 @@ class AuthConfig(AbstractModel):
     @ExternalPhoneEnabled.setter
     def ExternalPhoneEnabled(self, ExternalPhoneEnabled):
         self._ExternalPhoneEnabled = ExternalPhoneEnabled
+
+    @property
+    def ExternalRedirectUrl(self):
+        r"""<p>OAuth默认回调URL</p>
+        :rtype: str
+        """
+        return self._ExternalRedirectUrl
+
+    @ExternalRedirectUrl.setter
+    def ExternalRedirectUrl(self, ExternalRedirectUrl):
+        self._ExternalRedirectUrl = ExternalRedirectUrl
+
+    @property
+    def JwtExp(self):
+        r"""<p>JWT过期时间(秒)</p>
+        :rtype: int
+        """
+        return self._JwtExp
+
+    @JwtExp.setter
+    def JwtExp(self, JwtExp):
+        self._JwtExp = JwtExp
 
     @property
     def MailerAllowUnverifiedEmailSignIns(self):
@@ -1579,6 +1799,435 @@ class AuthConfig(AbstractModel):
     @MailerSecureEmailChangeEnabled.setter
     def MailerSecureEmailChangeEnabled(self, MailerSecureEmailChangeEnabled):
         self._MailerSecureEmailChangeEnabled = MailerSecureEmailChangeEnabled
+
+    @property
+    def MailerSubjectsConfirmation(self):
+        r"""<p>确认邮件主题</p>
+        :rtype: str
+        """
+        return self._MailerSubjectsConfirmation
+
+    @MailerSubjectsConfirmation.setter
+    def MailerSubjectsConfirmation(self, MailerSubjectsConfirmation):
+        self._MailerSubjectsConfirmation = MailerSubjectsConfirmation
+
+    @property
+    def MailerSubjectsEmailChange(self):
+        r"""<p>邮箱变更邮件主题</p>
+        :rtype: str
+        """
+        return self._MailerSubjectsEmailChange
+
+    @MailerSubjectsEmailChange.setter
+    def MailerSubjectsEmailChange(self, MailerSubjectsEmailChange):
+        self._MailerSubjectsEmailChange = MailerSubjectsEmailChange
+
+    @property
+    def MailerSubjectsInvite(self):
+        r"""<p>邀请邮件主题</p>
+        :rtype: str
+        """
+        return self._MailerSubjectsInvite
+
+    @MailerSubjectsInvite.setter
+    def MailerSubjectsInvite(self, MailerSubjectsInvite):
+        self._MailerSubjectsInvite = MailerSubjectsInvite
+
+    @property
+    def MailerSubjectsMagicLink(self):
+        r"""<p>魔法链接邮件主题</p>
+        :rtype: str
+        """
+        return self._MailerSubjectsMagicLink
+
+    @MailerSubjectsMagicLink.setter
+    def MailerSubjectsMagicLink(self, MailerSubjectsMagicLink):
+        self._MailerSubjectsMagicLink = MailerSubjectsMagicLink
+
+    @property
+    def MailerSubjectsREAUTHENTICATION(self):
+        r"""<p>重认证邮件主题</p>
+        :rtype: str
+        """
+        return self._MailerSubjectsREAUTHENTICATION
+
+    @MailerSubjectsREAUTHENTICATION.setter
+    def MailerSubjectsREAUTHENTICATION(self, MailerSubjectsREAUTHENTICATION):
+        self._MailerSubjectsREAUTHENTICATION = MailerSubjectsREAUTHENTICATION
+
+    @property
+    def MailerSubjectsRecovery(self):
+        r"""<p>密码恢复邮件主题</p>
+        :rtype: str
+        """
+        return self._MailerSubjectsRecovery
+
+    @MailerSubjectsRecovery.setter
+    def MailerSubjectsRecovery(self, MailerSubjectsRecovery):
+        self._MailerSubjectsRecovery = MailerSubjectsRecovery
+
+    @property
+    def MailerSubjectsPasswordChangedNotification(self):
+        r"""<p>密码已变更通知邮件主题</p>
+        :rtype: str
+        """
+        return self._MailerSubjectsPasswordChangedNotification
+
+    @MailerSubjectsPasswordChangedNotification.setter
+    def MailerSubjectsPasswordChangedNotification(self, MailerSubjectsPasswordChangedNotification):
+        self._MailerSubjectsPasswordChangedNotification = MailerSubjectsPasswordChangedNotification
+
+    @property
+    def MailerSubjectsEmailChangedNotification(self):
+        r"""<p>邮箱已变更通知邮件主题</p>
+        :rtype: str
+        """
+        return self._MailerSubjectsEmailChangedNotification
+
+    @MailerSubjectsEmailChangedNotification.setter
+    def MailerSubjectsEmailChangedNotification(self, MailerSubjectsEmailChangedNotification):
+        self._MailerSubjectsEmailChangedNotification = MailerSubjectsEmailChangedNotification
+
+    @property
+    def MailerSubjectsPhoneChangedNotification(self):
+        r"""<p>手机号已变更通知邮件主题</p>
+        :rtype: str
+        """
+        return self._MailerSubjectsPhoneChangedNotification
+
+    @MailerSubjectsPhoneChangedNotification.setter
+    def MailerSubjectsPhoneChangedNotification(self, MailerSubjectsPhoneChangedNotification):
+        self._MailerSubjectsPhoneChangedNotification = MailerSubjectsPhoneChangedNotification
+
+    @property
+    def MailerSubjectsIdentityLinkedNotification(self):
+        r"""<p>身份已绑定通知邮件主题</p>
+        :rtype: str
+        """
+        return self._MailerSubjectsIdentityLinkedNotification
+
+    @MailerSubjectsIdentityLinkedNotification.setter
+    def MailerSubjectsIdentityLinkedNotification(self, MailerSubjectsIdentityLinkedNotification):
+        self._MailerSubjectsIdentityLinkedNotification = MailerSubjectsIdentityLinkedNotification
+
+    @property
+    def MailerSubjectsIdentityUnLinkedNotification(self):
+        r"""<p>身份已解绑通知邮件主题</p>
+        :rtype: str
+        """
+        return self._MailerSubjectsIdentityUnLinkedNotification
+
+    @MailerSubjectsIdentityUnLinkedNotification.setter
+    def MailerSubjectsIdentityUnLinkedNotification(self, MailerSubjectsIdentityUnLinkedNotification):
+        self._MailerSubjectsIdentityUnLinkedNotification = MailerSubjectsIdentityUnLinkedNotification
+
+    @property
+    def MailerSubjectsMfaFactorEnrolledNotification(self):
+        r"""<p>MFA因子已绑定通知邮件主题</p>
+        :rtype: str
+        """
+        return self._MailerSubjectsMfaFactorEnrolledNotification
+
+    @MailerSubjectsMfaFactorEnrolledNotification.setter
+    def MailerSubjectsMfaFactorEnrolledNotification(self, MailerSubjectsMfaFactorEnrolledNotification):
+        self._MailerSubjectsMfaFactorEnrolledNotification = MailerSubjectsMfaFactorEnrolledNotification
+
+    @property
+    def MailerSubjectsMfaFactorUnEnrolledNotification(self):
+        r"""<p>MFA因子已解绑通知邮件主题</p>
+        :rtype: str
+        """
+        return self._MailerSubjectsMfaFactorUnEnrolledNotification
+
+    @MailerSubjectsMfaFactorUnEnrolledNotification.setter
+    def MailerSubjectsMfaFactorUnEnrolledNotification(self, MailerSubjectsMfaFactorUnEnrolledNotification):
+        self._MailerSubjectsMfaFactorUnEnrolledNotification = MailerSubjectsMfaFactorUnEnrolledNotification
+
+    @property
+    def MailerTemplatesConfirmationContent(self):
+        r"""<p>确认邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_CONFIRMATION_CONTENT;非空时直接作邮件正文)</p>
+        :rtype: str
+        """
+        return self._MailerTemplatesConfirmationContent
+
+    @MailerTemplatesConfirmationContent.setter
+    def MailerTemplatesConfirmationContent(self, MailerTemplatesConfirmationContent):
+        self._MailerTemplatesConfirmationContent = MailerTemplatesConfirmationContent
+
+    @property
+    def MailerTemplatesEmailChangeContent(self):
+        r"""<p>邮箱变更邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_EMAIL_CHANGE_CONTENT;非空时直接作邮件正文)</p>
+        :rtype: str
+        """
+        return self._MailerTemplatesEmailChangeContent
+
+    @MailerTemplatesEmailChangeContent.setter
+    def MailerTemplatesEmailChangeContent(self, MailerTemplatesEmailChangeContent):
+        self._MailerTemplatesEmailChangeContent = MailerTemplatesEmailChangeContent
+
+    @property
+    def MailerTemplatesInviteContent(self):
+        r"""<p>邀请邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_INVITE_CONTENT;非空时直接作邮件正文)</p>
+        :rtype: str
+        """
+        return self._MailerTemplatesInviteContent
+
+    @MailerTemplatesInviteContent.setter
+    def MailerTemplatesInviteContent(self, MailerTemplatesInviteContent):
+        self._MailerTemplatesInviteContent = MailerTemplatesInviteContent
+
+    @property
+    def MailerTemplatesMagicLinkContent(self):
+        r"""<p>魔法链接邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MAGIC_LINK_CONTENT;非空时直接作邮件正文)</p>
+        :rtype: str
+        """
+        return self._MailerTemplatesMagicLinkContent
+
+    @MailerTemplatesMagicLinkContent.setter
+    def MailerTemplatesMagicLinkContent(self, MailerTemplatesMagicLinkContent):
+        self._MailerTemplatesMagicLinkContent = MailerTemplatesMagicLinkContent
+
+    @property
+    def MailerTemplatesREAUTHENTICATIONContent(self):
+        r"""<p>重认证邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_REAUTHENTICATION_CONTENT;非空时直接作邮件正文)</p>
+        :rtype: str
+        """
+        return self._MailerTemplatesREAUTHENTICATIONContent
+
+    @MailerTemplatesREAUTHENTICATIONContent.setter
+    def MailerTemplatesREAUTHENTICATIONContent(self, MailerTemplatesREAUTHENTICATIONContent):
+        self._MailerTemplatesREAUTHENTICATIONContent = MailerTemplatesREAUTHENTICATIONContent
+
+    @property
+    def MailerTemplatesRecoveryContent(self):
+        r"""<p>密码恢复邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_RECOVERY_CONTENT;非空时直接作邮件正文)</p>
+        :rtype: str
+        """
+        return self._MailerTemplatesRecoveryContent
+
+    @MailerTemplatesRecoveryContent.setter
+    def MailerTemplatesRecoveryContent(self, MailerTemplatesRecoveryContent):
+        self._MailerTemplatesRecoveryContent = MailerTemplatesRecoveryContent
+
+    @property
+    def MailerTemplatesPasswordChangedNotificationContent(self):
+        r"""<p>密码已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_PASSWORD_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+        :rtype: str
+        """
+        return self._MailerTemplatesPasswordChangedNotificationContent
+
+    @MailerTemplatesPasswordChangedNotificationContent.setter
+    def MailerTemplatesPasswordChangedNotificationContent(self, MailerTemplatesPasswordChangedNotificationContent):
+        self._MailerTemplatesPasswordChangedNotificationContent = MailerTemplatesPasswordChangedNotificationContent
+
+    @property
+    def MailerTemplatesEmailChangedNotificationContent(self):
+        r"""<p>邮箱已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_EMAIL_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+        :rtype: str
+        """
+        return self._MailerTemplatesEmailChangedNotificationContent
+
+    @MailerTemplatesEmailChangedNotificationContent.setter
+    def MailerTemplatesEmailChangedNotificationContent(self, MailerTemplatesEmailChangedNotificationContent):
+        self._MailerTemplatesEmailChangedNotificationContent = MailerTemplatesEmailChangedNotificationContent
+
+    @property
+    def MailerTemplatesPhoneChangedNotificationContent(self):
+        r"""<p>手机号已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_PHONE_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+        :rtype: str
+        """
+        return self._MailerTemplatesPhoneChangedNotificationContent
+
+    @MailerTemplatesPhoneChangedNotificationContent.setter
+    def MailerTemplatesPhoneChangedNotificationContent(self, MailerTemplatesPhoneChangedNotificationContent):
+        self._MailerTemplatesPhoneChangedNotificationContent = MailerTemplatesPhoneChangedNotificationContent
+
+    @property
+    def MailerTemplatesIdentityLinkedNotificationContent(self):
+        r"""<p>身份已绑定通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_IDENTITY_LINKED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+        :rtype: str
+        """
+        return self._MailerTemplatesIdentityLinkedNotificationContent
+
+    @MailerTemplatesIdentityLinkedNotificationContent.setter
+    def MailerTemplatesIdentityLinkedNotificationContent(self, MailerTemplatesIdentityLinkedNotificationContent):
+        self._MailerTemplatesIdentityLinkedNotificationContent = MailerTemplatesIdentityLinkedNotificationContent
+
+    @property
+    def MailerTemplatesIdentityUnLinkedNotificationContent(self):
+        r"""<p>身份已解绑通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_IDENTITY_UNLINKED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+        :rtype: str
+        """
+        return self._MailerTemplatesIdentityUnLinkedNotificationContent
+
+    @MailerTemplatesIdentityUnLinkedNotificationContent.setter
+    def MailerTemplatesIdentityUnLinkedNotificationContent(self, MailerTemplatesIdentityUnLinkedNotificationContent):
+        self._MailerTemplatesIdentityUnLinkedNotificationContent = MailerTemplatesIdentityUnLinkedNotificationContent
+
+    @property
+    def MailerTemplatesMfaFactorEnrolledNotificationContent(self):
+        r"""<p>MFA因子已绑定通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MFA_FACTOR_ENROLLED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+        :rtype: str
+        """
+        return self._MailerTemplatesMfaFactorEnrolledNotificationContent
+
+    @MailerTemplatesMfaFactorEnrolledNotificationContent.setter
+    def MailerTemplatesMfaFactorEnrolledNotificationContent(self, MailerTemplatesMfaFactorEnrolledNotificationContent):
+        self._MailerTemplatesMfaFactorEnrolledNotificationContent = MailerTemplatesMfaFactorEnrolledNotificationContent
+
+    @property
+    def MailerTemplatesMfaFactorUnEnrolledNotificationContent(self):
+        r"""<p>MFA因子已解绑通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MFA_FACTOR_UNENROLLED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+        :rtype: str
+        """
+        return self._MailerTemplatesMfaFactorUnEnrolledNotificationContent
+
+    @MailerTemplatesMfaFactorUnEnrolledNotificationContent.setter
+    def MailerTemplatesMfaFactorUnEnrolledNotificationContent(self, MailerTemplatesMfaFactorUnEnrolledNotificationContent):
+        self._MailerTemplatesMfaFactorUnEnrolledNotificationContent = MailerTemplatesMfaFactorUnEnrolledNotificationContent
+
+    @property
+    def MailerNotificationsPasswordChangedEnabled(self):
+        r"""<p>启用密码已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_PASSWORD_CHANGED_ENABLED)</p>
+        :rtype: bool
+        """
+        return self._MailerNotificationsPasswordChangedEnabled
+
+    @MailerNotificationsPasswordChangedEnabled.setter
+    def MailerNotificationsPasswordChangedEnabled(self, MailerNotificationsPasswordChangedEnabled):
+        self._MailerNotificationsPasswordChangedEnabled = MailerNotificationsPasswordChangedEnabled
+
+    @property
+    def MailerNotificationsEmailChangedEnabled(self):
+        r"""<p>启用邮箱已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_EMAIL_CHANGED_ENABLED)</p>
+        :rtype: bool
+        """
+        return self._MailerNotificationsEmailChangedEnabled
+
+    @MailerNotificationsEmailChangedEnabled.setter
+    def MailerNotificationsEmailChangedEnabled(self, MailerNotificationsEmailChangedEnabled):
+        self._MailerNotificationsEmailChangedEnabled = MailerNotificationsEmailChangedEnabled
+
+    @property
+    def MailerNotificationsPhoneChangedEnabled(self):
+        r"""<p>启用手机号已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_PHONE_CHANGED_ENABLED)</p>
+        :rtype: bool
+        """
+        return self._MailerNotificationsPhoneChangedEnabled
+
+    @MailerNotificationsPhoneChangedEnabled.setter
+    def MailerNotificationsPhoneChangedEnabled(self, MailerNotificationsPhoneChangedEnabled):
+        self._MailerNotificationsPhoneChangedEnabled = MailerNotificationsPhoneChangedEnabled
+
+    @property
+    def MailerNotificationsIdentityLinkedEnabled(self):
+        r"""<p>启用身份已绑定通知邮件(对齐Supabase MAILER_NOTIFICATIONS_IDENTITY_LINKED_ENABLED)</p>
+        :rtype: bool
+        """
+        return self._MailerNotificationsIdentityLinkedEnabled
+
+    @MailerNotificationsIdentityLinkedEnabled.setter
+    def MailerNotificationsIdentityLinkedEnabled(self, MailerNotificationsIdentityLinkedEnabled):
+        self._MailerNotificationsIdentityLinkedEnabled = MailerNotificationsIdentityLinkedEnabled
+
+    @property
+    def MailerNotificationsIdentityUnLinkedEnabled(self):
+        r"""<p>启用身份已解绑通知邮件(对齐Supabase MAILER_NOTIFICATIONS_IDENTITY_UNLINKED_ENABLED)</p>
+        :rtype: bool
+        """
+        return self._MailerNotificationsIdentityUnLinkedEnabled
+
+    @MailerNotificationsIdentityUnLinkedEnabled.setter
+    def MailerNotificationsIdentityUnLinkedEnabled(self, MailerNotificationsIdentityUnLinkedEnabled):
+        self._MailerNotificationsIdentityUnLinkedEnabled = MailerNotificationsIdentityUnLinkedEnabled
+
+    @property
+    def MailerNotificationsMfaFactorEnrolledEnabled(self):
+        r"""<p>启用MFA因子已绑定通知邮件(对齐Supabase MAILER_NOTIFICATIONS_MFA_FACTOR_ENROLLED_ENABLED)</p>
+        :rtype: bool
+        """
+        return self._MailerNotificationsMfaFactorEnrolledEnabled
+
+    @MailerNotificationsMfaFactorEnrolledEnabled.setter
+    def MailerNotificationsMfaFactorEnrolledEnabled(self, MailerNotificationsMfaFactorEnrolledEnabled):
+        self._MailerNotificationsMfaFactorEnrolledEnabled = MailerNotificationsMfaFactorEnrolledEnabled
+
+    @property
+    def MailerNotificationsMfaFactorUnEnrolledEnabled(self):
+        r"""<p>启用MFA因子已解绑通知邮件(对齐Supabase MAILER_NOTIFICATIONS_MFA_FACTOR_UNENROLLED_ENABLED)</p>
+        :rtype: bool
+        """
+        return self._MailerNotificationsMfaFactorUnEnrolledEnabled
+
+    @MailerNotificationsMfaFactorUnEnrolledEnabled.setter
+    def MailerNotificationsMfaFactorUnEnrolledEnabled(self, MailerNotificationsMfaFactorUnEnrolledEnabled):
+        self._MailerNotificationsMfaFactorUnEnrolledEnabled = MailerNotificationsMfaFactorUnEnrolledEnabled
+
+    @property
+    def MailerUrlPathsConfirmation(self):
+        r"""<p>确认邮件回跳URL相对路径</p>
+        :rtype: str
+        """
+        return self._MailerUrlPathsConfirmation
+
+    @MailerUrlPathsConfirmation.setter
+    def MailerUrlPathsConfirmation(self, MailerUrlPathsConfirmation):
+        self._MailerUrlPathsConfirmation = MailerUrlPathsConfirmation
+
+    @property
+    def MailerUrlPathsEmailChange(self):
+        r"""<p>邮箱变更邮件回跳URL相对路径</p>
+        :rtype: str
+        """
+        return self._MailerUrlPathsEmailChange
+
+    @MailerUrlPathsEmailChange.setter
+    def MailerUrlPathsEmailChange(self, MailerUrlPathsEmailChange):
+        self._MailerUrlPathsEmailChange = MailerUrlPathsEmailChange
+
+    @property
+    def MailerUrlPathsInvite(self):
+        r"""<p>邀请邮件回跳URL相对路径</p>
+        :rtype: str
+        """
+        return self._MailerUrlPathsInvite
+
+    @MailerUrlPathsInvite.setter
+    def MailerUrlPathsInvite(self, MailerUrlPathsInvite):
+        self._MailerUrlPathsInvite = MailerUrlPathsInvite
+
+    @property
+    def MailerUrlPathsRecovery(self):
+        r"""<p>密码恢复邮件回跳URL相对路径</p>
+        :rtype: str
+        """
+        return self._MailerUrlPathsRecovery
+
+    @MailerUrlPathsRecovery.setter
+    def MailerUrlPathsRecovery(self, MailerUrlPathsRecovery):
+        self._MailerUrlPathsRecovery = MailerUrlPathsRecovery
+
+    @property
+    def PasswordMinLength(self):
+        r"""<p>密码最短长度</p>
+        :rtype: int
+        """
+        return self._PasswordMinLength
+
+    @PasswordMinLength.setter
+    def PasswordMinLength(self, PasswordMinLength):
+        self._PasswordMinLength = PasswordMinLength
+
+    @property
+    def PasswordRequiredCharacters(self):
+        r"""<p>密码必需字符类别</p>
+        :rtype: str
+        """
+        return self._PasswordRequiredCharacters
+
+    @PasswordRequiredCharacters.setter
+    def PasswordRequiredCharacters(self, PasswordRequiredCharacters):
+        self._PasswordRequiredCharacters = PasswordRequiredCharacters
 
     @property
     def RateLimitAnonymousUsers(self):
@@ -1647,6 +2296,116 @@ class AuthConfig(AbstractModel):
         self._RateLimitVerify = RateLimitVerify
 
     @property
+    def SamlAllowEncryptedAssertions(self):
+        r"""<p>允许加密断言</p>
+        :rtype: bool
+        """
+        return self._SamlAllowEncryptedAssertions
+
+    @SamlAllowEncryptedAssertions.setter
+    def SamlAllowEncryptedAssertions(self, SamlAllowEncryptedAssertions):
+        self._SamlAllowEncryptedAssertions = SamlAllowEncryptedAssertions
+
+    @property
+    def SamlEnabled(self):
+        r"""<p>启用SAML</p>
+        :rtype: bool
+        """
+        return self._SamlEnabled
+
+    @SamlEnabled.setter
+    def SamlEnabled(self, SamlEnabled):
+        self._SamlEnabled = SamlEnabled
+
+    @property
+    def SamlExternalUrl(self):
+        r"""<p>SAML对外URL</p>
+        :rtype: str
+        """
+        return self._SamlExternalUrl
+
+    @SamlExternalUrl.setter
+    def SamlExternalUrl(self, SamlExternalUrl):
+        self._SamlExternalUrl = SamlExternalUrl
+
+    @property
+    def SecurityCaptchaEnabled(self):
+        r"""<p>启用CAPTCHA</p>
+        :rtype: bool
+        """
+        return self._SecurityCaptchaEnabled
+
+    @SecurityCaptchaEnabled.setter
+    def SecurityCaptchaEnabled(self, SecurityCaptchaEnabled):
+        self._SecurityCaptchaEnabled = SecurityCaptchaEnabled
+
+    @property
+    def SecurityCaptchaProvider(self):
+        r"""<p>CAPTCHA提供商(hcaptcha/turnstile)</p>
+        :rtype: str
+        """
+        return self._SecurityCaptchaProvider
+
+    @SecurityCaptchaProvider.setter
+    def SecurityCaptchaProvider(self, SecurityCaptchaProvider):
+        self._SecurityCaptchaProvider = SecurityCaptchaProvider
+
+    @property
+    def SecurityCaptchaSecret(self):
+        r"""<p>CAPTCHA密钥(敏感)</p>
+        :rtype: str
+        """
+        return self._SecurityCaptchaSecret
+
+    @SecurityCaptchaSecret.setter
+    def SecurityCaptchaSecret(self, SecurityCaptchaSecret):
+        self._SecurityCaptchaSecret = SecurityCaptchaSecret
+
+    @property
+    def SecurityManualLinkingEnabled(self):
+        r"""<p>允许手动绑定identity</p>
+        :rtype: bool
+        """
+        return self._SecurityManualLinkingEnabled
+
+    @SecurityManualLinkingEnabled.setter
+    def SecurityManualLinkingEnabled(self, SecurityManualLinkingEnabled):
+        self._SecurityManualLinkingEnabled = SecurityManualLinkingEnabled
+
+    @property
+    def SecurityRefreshTokenReuseInterval(self):
+        r"""<p>refresh token复用窗口(秒)</p>
+        :rtype: int
+        """
+        return self._SecurityRefreshTokenReuseInterval
+
+    @SecurityRefreshTokenReuseInterval.setter
+    def SecurityRefreshTokenReuseInterval(self, SecurityRefreshTokenReuseInterval):
+        self._SecurityRefreshTokenReuseInterval = SecurityRefreshTokenReuseInterval
+
+    @property
+    def SecurityUpdatePwdReAuth(self):
+        r"""<p>SecurityUpdatePwdReAuth</p>
+        :rtype: bool
+        """
+        return self._SecurityUpdatePwdReAuth
+
+    @SecurityUpdatePwdReAuth.setter
+    def SecurityUpdatePwdReAuth(self, SecurityUpdatePwdReAuth):
+        self._SecurityUpdatePwdReAuth = SecurityUpdatePwdReAuth
+
+    @property
+    def SiteUrl(self):
+        r"""<p>主站URL</p>
+        :rtype: str
+        """
+        return self._SiteUrl
+
+    @SiteUrl.setter
+    def SiteUrl(self, SiteUrl):
+        self._SiteUrl = SiteUrl
+
+    @property
     def SmsAUTOCONFIRM(self):
         r"""<p>是否免短信验证直接确认手机号</p>
         :rtype: bool
@@ -1656,6 +2415,17 @@ class AuthConfig(AbstractModel):
     @SmsAUTOCONFIRM.setter
     def SmsAUTOCONFIRM(self, SmsAUTOCONFIRM):
         self._SmsAUTOCONFIRM = SmsAUTOCONFIRM
+
+    @property
+    def SmsMaxFrequency(self):
+        r"""<p>同一手机号最短发信间隔(秒)</p>
+        :rtype: int
+        """
+        return self._SmsMaxFrequency
+
+    @SmsMaxFrequency.setter
+    def SmsMaxFrequency(self, SmsMaxFrequency):
+        self._SmsMaxFrequency = SmsMaxFrequency
 
     @property
     def SmsOtpExp(self):
@@ -2031,19 +2801,74 @@ class AuthConfig(AbstractModel):
         self._ExternalAppleSecret = params.get("ExternalAppleSecret")
         self._ExternalEmailEnabled = params.get("ExternalEmailEnabled")
         self._ExternalEmailMagicLinkEnabled = params.get("ExternalEmailMagicLinkEnabled")
+        self._ExternalGithubClientId = params.get("ExternalGithubClientId")
+        self._ExternalGithubEnabled = params.get("ExternalGithubEnabled")
+        self._ExternalGithubSecret = params.get("ExternalGithubSecret")
         self._ExternalPhoneEnabled = params.get("ExternalPhoneEnabled")
+        self._ExternalRedirectUrl = params.get("ExternalRedirectUrl")
+        self._JwtExp = params.get("JwtExp")
         self._MailerAllowUnverifiedEmailSignIns = params.get("MailerAllowUnverifiedEmailSignIns")
         self._MailerAUTOCONFIRM = params.get("MailerAUTOCONFIRM")
         self._MailerOtpExp = params.get("MailerOtpExp")
         self._MailerOtpLength = params.get("MailerOtpLength")
         self._MailerSecureEmailChangeEnabled = params.get("MailerSecureEmailChangeEnabled")
+        self._MailerSubjectsConfirmation = params.get("MailerSubjectsConfirmation")
+        self._MailerSubjectsEmailChange = params.get("MailerSubjectsEmailChange")
+        self._MailerSubjectsInvite = params.get("MailerSubjectsInvite")
+        self._MailerSubjectsMagicLink = params.get("MailerSubjectsMagicLink")
+        self._MailerSubjectsREAUTHENTICATION = params.get("MailerSubjectsREAUTHENTICATION")
+        self._MailerSubjectsRecovery = params.get("MailerSubjectsRecovery")
+        self._MailerSubjectsPasswordChangedNotification = params.get("MailerSubjectsPasswordChangedNotification")
+        self._MailerSubjectsEmailChangedNotification = params.get("MailerSubjectsEmailChangedNotification")
+        self._MailerSubjectsPhoneChangedNotification = params.get("MailerSubjectsPhoneChangedNotification")
+        self._MailerSubjectsIdentityLinkedNotification = params.get("MailerSubjectsIdentityLinkedNotification")
+        self._MailerSubjectsIdentityUnLinkedNotification = params.get("MailerSubjectsIdentityUnLinkedNotification")
+        self._MailerSubjectsMfaFactorEnrolledNotification = params.get("MailerSubjectsMfaFactorEnrolledNotification")
+        self._MailerSubjectsMfaFactorUnEnrolledNotification = params.get("MailerSubjectsMfaFactorUnEnrolledNotification")
+        self._MailerTemplatesConfirmationContent = params.get("MailerTemplatesConfirmationContent")
+        self._MailerTemplatesEmailChangeContent = params.get("MailerTemplatesEmailChangeContent")
+        self._MailerTemplatesInviteContent = params.get("MailerTemplatesInviteContent")
+        self._MailerTemplatesMagicLinkContent = params.get("MailerTemplatesMagicLinkContent")
+        self._MailerTemplatesREAUTHENTICATIONContent = params.get("MailerTemplatesREAUTHENTICATIONContent")
+        self._MailerTemplatesRecoveryContent = params.get("MailerTemplatesRecoveryContent")
+        self._MailerTemplatesPasswordChangedNotificationContent = params.get("MailerTemplatesPasswordChangedNotificationContent")
+        self._MailerTemplatesEmailChangedNotificationContent = params.get("MailerTemplatesEmailChangedNotificationContent")
+        self._MailerTemplatesPhoneChangedNotificationContent = params.get("MailerTemplatesPhoneChangedNotificationContent")
+        self._MailerTemplatesIdentityLinkedNotificationContent = params.get("MailerTemplatesIdentityLinkedNotificationContent")
+        self._MailerTemplatesIdentityUnLinkedNotificationContent = params.get("MailerTemplatesIdentityUnLinkedNotificationContent")
+        self._MailerTemplatesMfaFactorEnrolledNotificationContent = params.get("MailerTemplatesMfaFactorEnrolledNotificationContent")
+        self._MailerTemplatesMfaFactorUnEnrolledNotificationContent = params.get("MailerTemplatesMfaFactorUnEnrolledNotificationContent")
+        self._MailerNotificationsPasswordChangedEnabled = params.get("MailerNotificationsPasswordChangedEnabled")
+        self._MailerNotificationsEmailChangedEnabled = params.get("MailerNotificationsEmailChangedEnabled")
+        self._MailerNotificationsPhoneChangedEnabled = params.get("MailerNotificationsPhoneChangedEnabled")
+        self._MailerNotificationsIdentityLinkedEnabled = params.get("MailerNotificationsIdentityLinkedEnabled")
+        self._MailerNotificationsIdentityUnLinkedEnabled = params.get("MailerNotificationsIdentityUnLinkedEnabled")
+        self._MailerNotificationsMfaFactorEnrolledEnabled = params.get("MailerNotificationsMfaFactorEnrolledEnabled")
+        self._MailerNotificationsMfaFactorUnEnrolledEnabled = params.get("MailerNotificationsMfaFactorUnEnrolledEnabled")
+        self._MailerUrlPathsConfirmation = params.get("MailerUrlPathsConfirmation")
+        self._MailerUrlPathsEmailChange = params.get("MailerUrlPathsEmailChange")
+        self._MailerUrlPathsInvite = params.get("MailerUrlPathsInvite")
+        self._MailerUrlPathsRecovery = params.get("MailerUrlPathsRecovery")
+        self._PasswordMinLength = params.get("PasswordMinLength")
+        self._PasswordRequiredCharacters = params.get("PasswordRequiredCharacters")
         self._RateLimitAnonymousUsers = params.get("RateLimitAnonymousUsers")
         self._RateLimitEmailSent = params.get("RateLimitEmailSent")
         self._RateLimitOtp = params.get("RateLimitOtp")
         self._RateLimitSmsSent = params.get("RateLimitSmsSent")
         self._RateLimitTokenRefresh = params.get("RateLimitTokenRefresh")
         self._RateLimitVerify = params.get("RateLimitVerify")
+        self._SamlAllowEncryptedAssertions = params.get("SamlAllowEncryptedAssertions")
+        self._SamlEnabled = params.get("SamlEnabled")
+        self._SamlExternalUrl = params.get("SamlExternalUrl")
+        self._SecurityCaptchaEnabled = params.get("SecurityCaptchaEnabled")
+        self._SecurityCaptchaProvider = params.get("SecurityCaptchaProvider")
+        self._SecurityCaptchaSecret = params.get("SecurityCaptchaSecret")
+        self._SecurityManualLinkingEnabled = params.get("SecurityManualLinkingEnabled")
+        self._SecurityRefreshTokenReuseInterval = params.get("SecurityRefreshTokenReuseInterval")
+        self._SecurityUpdatePwdReAuth = params.get("SecurityUpdatePwdReAuth")
+        self._SiteUrl = params.get("SiteUrl")
         self._SmsAUTOCONFIRM = params.get("SmsAUTOCONFIRM")
+        self._SmsMaxFrequency = params.get("SmsMaxFrequency")
         self._SmsOtpExp = params.get("SmsOtpExp")
         self._SmsOtpLength = params.get("SmsOtpLength")
         self._SmsProvider = params.get("SmsProvider")
@@ -2385,14 +3210,30 @@ class AuthUser(AbstractModel):
         :type PhoneConfirmedAt: str
         :param _ConfirmedAt: <p>用户首次确认时间</p>
         :type ConfirmedAt: str
+        :param _ConfirmationSentAt: <p>上次确认邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :type ConfirmationSentAt: str
+        :param _RecoverySentAt: <p>上次恢复邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :type RecoverySentAt: str
+        :param _EmailChangeSentAt: <p>上次邮箱变更邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :type EmailChangeSentAt: str
         :param _AppMetadata: <p>管理员维度metadata(用户不可改)。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;role&quot;:&quot;admin&quot;}</p>
         :type AppMetadata: str
         :param _UserMetadata: <p>用户自定义资料。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;username&quot;:&quot;alice&quot;}</p>
         :type UserMetadata: str
+        :param _BannedUntil: <p>封禁截止时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :type BannedUntil: str
+        :param _IsAnonymous: <p>是否匿名用户</p>
+        :type IsAnonymous: bool
+        :param _IsSsoUser: <p>是否SSO用户</p>
+        :type IsSsoUser: bool
         :param _CreatedAt: <p>创建时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
         :type CreatedAt: str
         :param _UpdatedAt: <p>更新时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
         :type UpdatedAt: str
+        :param _LastSignInAt: <p>最近登录时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :type LastSignInAt: str
+        :param _DeletedAt: <p>软删除时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :type DeletedAt: str
         :param _Identities: <p>用户的身份（登录方式）列表，一个用户可绑定多个 identity。</p>
         :type Identities: list of AuthIdentity
         """
@@ -2404,10 +3245,18 @@ class AuthUser(AbstractModel):
         self._Phone = None
         self._PhoneConfirmedAt = None
         self._ConfirmedAt = None
+        self._ConfirmationSentAt = None
+        self._RecoverySentAt = None
+        self._EmailChangeSentAt = None
         self._AppMetadata = None
         self._UserMetadata = None
+        self._BannedUntil = None
+        self._IsAnonymous = None
+        self._IsSsoUser = None
         self._CreatedAt = None
         self._UpdatedAt = None
+        self._LastSignInAt = None
+        self._DeletedAt = None
         self._Identities = None
 
     @property
@@ -2499,6 +3348,39 @@ class AuthUser(AbstractModel):
         self._ConfirmedAt = ConfirmedAt
 
     @property
+    def ConfirmationSentAt(self):
+        r"""<p>上次确认邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :rtype: str
+        """
+        return self._ConfirmationSentAt
+
+    @ConfirmationSentAt.setter
+    def ConfirmationSentAt(self, ConfirmationSentAt):
+        self._ConfirmationSentAt = ConfirmationSentAt
+
+    @property
+    def RecoverySentAt(self):
+        r"""<p>上次恢复邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :rtype: str
+        """
+        return self._RecoverySentAt
+
+    @RecoverySentAt.setter
+    def RecoverySentAt(self, RecoverySentAt):
+        self._RecoverySentAt = RecoverySentAt
+
+    @property
+    def EmailChangeSentAt(self):
+        r"""<p>上次邮箱变更邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :rtype: str
+        """
+        return self._EmailChangeSentAt
+
+    @EmailChangeSentAt.setter
+    def EmailChangeSentAt(self, EmailChangeSentAt):
+        self._EmailChangeSentAt = EmailChangeSentAt
+
+    @property
     def AppMetadata(self):
         r"""<p>管理员维度metadata(用户不可改)。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;role&quot;:&quot;admin&quot;}</p>
         :rtype: str
@@ -2519,6 +3401,39 @@ class AuthUser(AbstractModel):
     @UserMetadata.setter
     def UserMetadata(self, UserMetadata):
         self._UserMetadata = UserMetadata
+
+    @property
+    def BannedUntil(self):
+        r"""<p>封禁截止时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :rtype: str
+        """
+        return self._BannedUntil
+
+    @BannedUntil.setter
+    def BannedUntil(self, BannedUntil):
+        self._BannedUntil = BannedUntil
+
+    @property
+    def IsAnonymous(self):
+        r"""<p>是否匿名用户</p>
+        :rtype: bool
+        """
+        return self._IsAnonymous
+
+    @IsAnonymous.setter
+    def IsAnonymous(self, IsAnonymous):
+        self._IsAnonymous = IsAnonymous
+
+    @property
+    def IsSsoUser(self):
+        r"""<p>是否SSO用户</p>
+        :rtype: bool
+        """
+        return self._IsSsoUser
+
+    @IsSsoUser.setter
+    def IsSsoUser(self, IsSsoUser):
+        self._IsSsoUser = IsSsoUser
 
     @property
     def CreatedAt(self):
@@ -2543,6 +3458,28 @@ class AuthUser(AbstractModel):
         self._UpdatedAt = UpdatedAt
 
     @property
+    def LastSignInAt(self):
+        r"""<p>最近登录时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :rtype: str
+        """
+        return self._LastSignInAt
+
+    @LastSignInAt.setter
+    def LastSignInAt(self, LastSignInAt):
+        self._LastSignInAt = LastSignInAt
+
+    @property
+    def DeletedAt(self):
+        r"""<p>软删除时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+        :rtype: str
+        """
+        return self._DeletedAt
+
+    @DeletedAt.setter
+    def DeletedAt(self, DeletedAt):
+        self._DeletedAt = DeletedAt
+
+    @property
     def Identities(self):
         r"""<p>用户的身份（登录方式）列表，一个用户可绑定多个 identity。</p>
         :rtype: list of AuthIdentity
@@ -2563,10 +3500,18 @@ class AuthUser(AbstractModel):
         self._Phone = params.get("Phone")
         self._PhoneConfirmedAt = params.get("PhoneConfirmedAt")
         self._ConfirmedAt = params.get("ConfirmedAt")
+        self._ConfirmationSentAt = params.get("ConfirmationSentAt")
+        self._RecoverySentAt = params.get("RecoverySentAt")
+        self._EmailChangeSentAt = params.get("EmailChangeSentAt")
         self._AppMetadata = params.get("AppMetadata")
         self._UserMetadata = params.get("UserMetadata")
+        self._BannedUntil = params.get("BannedUntil")
+        self._IsAnonymous = params.get("IsAnonymous")
+        self._IsSsoUser = params.get("IsSsoUser")
         self._CreatedAt = params.get("CreatedAt")
         self._UpdatedAt = params.get("UpdatedAt")
+        self._LastSignInAt = params.get("LastSignInAt")
+        self._DeletedAt = params.get("DeletedAt")
         if params.get("Identities") is not None:
             self._Identities = []
             for item in params.get("Identities"):

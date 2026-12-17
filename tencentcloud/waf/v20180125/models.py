@@ -1923,6 +1923,200 @@ class AddBatchCustomWhiteRuleResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class AddBlockPageRequest(AbstractModel):
+    r"""AddBlockPage请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: <p>展示的名称，长度不能超过30个字符</p>
+        :type Name: str
+        :param _Status: <p>HTTP状态码，可选的为2XX、4XX、624（CLB-WAF类型的域名只允许应用状态码为624的自定义拦截页面）</p>
+        :type Status: int
+        :param _ContentType: <p>HTTP返回的Content-Type，可选的为application/json、application/html、text/html</p>
+        :type ContentType: str
+        :param _Html: <p>自定义页面的HTML代码，长度不能超过10240个字符</p>
+        :type Html: str
+        :param _CustomHeaders: <p>自定义头部信息</p>
+        :type CustomHeaders: list of CustomHeader
+        :param _Id: <p>记录ID，新增传空；编辑则传对应ID接口</p>
+        :type Id: str
+        :param _Desc: <p>页面描述</p>
+        :type Desc: str
+        :param _Tags: <p>标签信息</p>
+        :type Tags: list of TagInfo
+        """
+        self._Name = None
+        self._Status = None
+        self._ContentType = None
+        self._Html = None
+        self._CustomHeaders = None
+        self._Id = None
+        self._Desc = None
+        self._Tags = None
+
+    @property
+    def Name(self):
+        r"""<p>展示的名称，长度不能超过30个字符</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Status(self):
+        r"""<p>HTTP状态码，可选的为2XX、4XX、624（CLB-WAF类型的域名只允许应用状态码为624的自定义拦截页面）</p>
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def ContentType(self):
+        r"""<p>HTTP返回的Content-Type，可选的为application/json、application/html、text/html</p>
+        :rtype: str
+        """
+        return self._ContentType
+
+    @ContentType.setter
+    def ContentType(self, ContentType):
+        self._ContentType = ContentType
+
+    @property
+    def Html(self):
+        r"""<p>自定义页面的HTML代码，长度不能超过10240个字符</p>
+        :rtype: str
+        """
+        return self._Html
+
+    @Html.setter
+    def Html(self, Html):
+        self._Html = Html
+
+    @property
+    def CustomHeaders(self):
+        r"""<p>自定义头部信息</p>
+        :rtype: list of CustomHeader
+        """
+        return self._CustomHeaders
+
+    @CustomHeaders.setter
+    def CustomHeaders(self, CustomHeaders):
+        self._CustomHeaders = CustomHeaders
+
+    @property
+    def Id(self):
+        r"""<p>记录ID，新增传空；编辑则传对应ID接口</p>
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Desc(self):
+        r"""<p>页面描述</p>
+        :rtype: str
+        """
+        return self._Desc
+
+    @Desc.setter
+    def Desc(self, Desc):
+        self._Desc = Desc
+
+    @property
+    def Tags(self):
+        r"""<p>标签信息</p>
+        :rtype: list of TagInfo
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Status = params.get("Status")
+        self._ContentType = params.get("ContentType")
+        self._Html = params.get("Html")
+        if params.get("CustomHeaders") is not None:
+            self._CustomHeaders = []
+            for item in params.get("CustomHeaders"):
+                obj = CustomHeader()
+                obj._deserialize(item)
+                self._CustomHeaders.append(obj)
+        self._Id = params.get("Id")
+        self._Desc = params.get("Desc")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = TagInfo()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AddBlockPageResponse(AbstractModel):
+    r"""AddBlockPage返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>页面id</p>
+        :type Id: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Id = None
+        self._RequestId = None
+
+    @property
+    def Id(self):
+        r"""<p>页面id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._RequestId = params.get("RequestId")
+
+
 class AddBypassAllRuleRequest(AbstractModel):
     r"""AddBypassAllRule请求参数结构体
 
@@ -2834,6 +3028,200 @@ class AddLLMSdkAccessResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._Domain = params.get("Domain")
+        self._RequestId = params.get("RequestId")
+
+
+class AddResponsePageRequest(AbstractModel):
+    r"""AddResponsePage请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: <p>展示的名称，长度不能超过30个字符</p>
+        :type Name: str
+        :param _Status: <p>HTTP状态码，可选的为5XX</p>
+        :type Status: int
+        :param _ContentType: <p>HTTP返回的Content-Type，可选的为application/json、application/html、text/html</p>
+        :type ContentType: str
+        :param _Html: <p>自定义页面的HTML代码，长度不能超过10240个字符</p>
+        :type Html: str
+        :param _CustomHeaders: <p>自定义头部信息</p>
+        :type CustomHeaders: list of CustomHeader
+        :param _Id: <p>记录ID，新增传空；编辑则传对应ID接口</p>
+        :type Id: str
+        :param _Desc: <p>页面描述</p>
+        :type Desc: str
+        :param _Tags: <p>标签信息</p>
+        :type Tags: list of TagInfo
+        """
+        self._Name = None
+        self._Status = None
+        self._ContentType = None
+        self._Html = None
+        self._CustomHeaders = None
+        self._Id = None
+        self._Desc = None
+        self._Tags = None
+
+    @property
+    def Name(self):
+        r"""<p>展示的名称，长度不能超过30个字符</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Status(self):
+        r"""<p>HTTP状态码，可选的为5XX</p>
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def ContentType(self):
+        r"""<p>HTTP返回的Content-Type，可选的为application/json、application/html、text/html</p>
+        :rtype: str
+        """
+        return self._ContentType
+
+    @ContentType.setter
+    def ContentType(self, ContentType):
+        self._ContentType = ContentType
+
+    @property
+    def Html(self):
+        r"""<p>自定义页面的HTML代码，长度不能超过10240个字符</p>
+        :rtype: str
+        """
+        return self._Html
+
+    @Html.setter
+    def Html(self, Html):
+        self._Html = Html
+
+    @property
+    def CustomHeaders(self):
+        r"""<p>自定义头部信息</p>
+        :rtype: list of CustomHeader
+        """
+        return self._CustomHeaders
+
+    @CustomHeaders.setter
+    def CustomHeaders(self, CustomHeaders):
+        self._CustomHeaders = CustomHeaders
+
+    @property
+    def Id(self):
+        r"""<p>记录ID，新增传空；编辑则传对应ID接口</p>
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Desc(self):
+        r"""<p>页面描述</p>
+        :rtype: str
+        """
+        return self._Desc
+
+    @Desc.setter
+    def Desc(self, Desc):
+        self._Desc = Desc
+
+    @property
+    def Tags(self):
+        r"""<p>标签信息</p>
+        :rtype: list of TagInfo
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Status = params.get("Status")
+        self._ContentType = params.get("ContentType")
+        self._Html = params.get("Html")
+        if params.get("CustomHeaders") is not None:
+            self._CustomHeaders = []
+            for item in params.get("CustomHeaders"):
+                obj = CustomHeader()
+                obj._deserialize(item)
+                self._CustomHeaders.append(obj)
+        self._Id = params.get("Id")
+        self._Desc = params.get("Desc")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = TagInfo()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AddResponsePageResponse(AbstractModel):
+    r"""AddResponsePage返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>页面id</p>
+        :type Id: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Id = None
+        self._RequestId = None
+
+    @property
+    def Id(self):
+        r"""<p>页面id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
         self._RequestId = params.get("RequestId")
 
 
@@ -17401,6 +17789,379 @@ class CronJob(AbstractModel):
         
 
 
+class CustomHeader(AbstractModel):
+    r"""自定义拦截页面的自定义头部信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Key: 自定义头部Key信息
+        :type Key: str
+        :param _Value: 自定义头部Value信息
+        :type Value: str
+        :param _Type: 自定义头部类型：default: 内置; custom: 自定义
+        :type Type: str
+        """
+        self._Key = None
+        self._Value = None
+        self._Type = None
+
+    @property
+    def Key(self):
+        r"""自定义头部Key信息
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def Value(self):
+        r"""自定义头部Value信息
+        :rtype: str
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+    @property
+    def Type(self):
+        r"""自定义头部类型：default: 内置; custom: 自定义
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+
+    def _deserialize(self, params):
+        self._Key = params.get("Key")
+        self._Value = params.get("Value")
+        self._Type = params.get("Type")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CustomPageItem(AbstractModel):
+    r"""自定义页面信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ID: <p>自定义页面ID</p>
+        :type ID: str
+        :param _Name: <p>页面名</p>
+        :type Name: str
+        :param _Type: <p>拦截或响应</p>
+        :type Type: str
+        :param _Source: <p>系统默认或自定义</p>
+        :type Source: str
+        :param _Status: <p>响应码</p>
+        :type Status: int
+        :param _ContentType: <p>HTTP返回的Content-Type，可选的为application/json、application/html、text/html</p>
+        :type ContentType: str
+        :param _Html: <p>自定义页面的HTML代码，长度不能超过10240个字符</p>
+        :type Html: str
+        :param _CustomHeaders: <p>自定义头部信息</p>
+        :type CustomHeaders: list of CustomHeader
+        :param _Mode: <p>0待审核，1审核通过，2审核拒绝</p>
+        :type Mode: int
+        :param _Description: <p>页面描述</p>
+        :type Description: str
+        :param _PageRuleCount: <p>页面的引用次数</p>
+        :type PageRuleCount: int
+        :param _CreateTime: <p>插入时间</p>
+        :type CreateTime: str
+        :param _TagInfos: <p>标签信息</p>
+        :type TagInfos: list of TagInfo
+        """
+        self._ID = None
+        self._Name = None
+        self._Type = None
+        self._Source = None
+        self._Status = None
+        self._ContentType = None
+        self._Html = None
+        self._CustomHeaders = None
+        self._Mode = None
+        self._Description = None
+        self._PageRuleCount = None
+        self._CreateTime = None
+        self._TagInfos = None
+
+    @property
+    def ID(self):
+        r"""<p>自定义页面ID</p>
+        :rtype: str
+        """
+        return self._ID
+
+    @ID.setter
+    def ID(self, ID):
+        self._ID = ID
+
+    @property
+    def Name(self):
+        r"""<p>页面名</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Type(self):
+        r"""<p>拦截或响应</p>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def Source(self):
+        r"""<p>系统默认或自定义</p>
+        :rtype: str
+        """
+        return self._Source
+
+    @Source.setter
+    def Source(self, Source):
+        self._Source = Source
+
+    @property
+    def Status(self):
+        r"""<p>响应码</p>
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def ContentType(self):
+        r"""<p>HTTP返回的Content-Type，可选的为application/json、application/html、text/html</p>
+        :rtype: str
+        """
+        return self._ContentType
+
+    @ContentType.setter
+    def ContentType(self, ContentType):
+        self._ContentType = ContentType
+
+    @property
+    def Html(self):
+        r"""<p>自定义页面的HTML代码，长度不能超过10240个字符</p>
+        :rtype: str
+        """
+        return self._Html
+
+    @Html.setter
+    def Html(self, Html):
+        self._Html = Html
+
+    @property
+    def CustomHeaders(self):
+        r"""<p>自定义头部信息</p>
+        :rtype: list of CustomHeader
+        """
+        return self._CustomHeaders
+
+    @CustomHeaders.setter
+    def CustomHeaders(self, CustomHeaders):
+        self._CustomHeaders = CustomHeaders
+
+    @property
+    def Mode(self):
+        r"""<p>0待审核，1审核通过，2审核拒绝</p>
+        :rtype: int
+        """
+        return self._Mode
+
+    @Mode.setter
+    def Mode(self, Mode):
+        self._Mode = Mode
+
+    @property
+    def Description(self):
+        r"""<p>页面描述</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def PageRuleCount(self):
+        r"""<p>页面的引用次数</p>
+        :rtype: int
+        """
+        return self._PageRuleCount
+
+    @PageRuleCount.setter
+    def PageRuleCount(self, PageRuleCount):
+        self._PageRuleCount = PageRuleCount
+
+    @property
+    def CreateTime(self):
+        r"""<p>插入时间</p>
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def TagInfos(self):
+        r"""<p>标签信息</p>
+        :rtype: list of TagInfo
+        """
+        return self._TagInfos
+
+    @TagInfos.setter
+    def TagInfos(self, TagInfos):
+        self._TagInfos = TagInfos
+
+
+    def _deserialize(self, params):
+        self._ID = params.get("ID")
+        self._Name = params.get("Name")
+        self._Type = params.get("Type")
+        self._Source = params.get("Source")
+        self._Status = params.get("Status")
+        self._ContentType = params.get("ContentType")
+        self._Html = params.get("Html")
+        if params.get("CustomHeaders") is not None:
+            self._CustomHeaders = []
+            for item in params.get("CustomHeaders"):
+                obj = CustomHeader()
+                obj._deserialize(item)
+                self._CustomHeaders.append(obj)
+        self._Mode = params.get("Mode")
+        self._Description = params.get("Description")
+        self._PageRuleCount = params.get("PageRuleCount")
+        self._CreateTime = params.get("CreateTime")
+        if params.get("TagInfos") is not None:
+            self._TagInfos = []
+            for item in params.get("TagInfos"):
+                obj = TagInfo()
+                obj._deserialize(item)
+                self._TagInfos.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CustomPageRuleItem(AbstractModel):
+    r"""拦截页面或响应页面的引用规则
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Domain: 域名
+        :type Domain: str
+        :param _Type: 规则属于哪个模块，可选值为：domain、bot、api_limit、applet、acl、cc
+        :type Type: str
+        :param _RuleID: 规则ID，为空表示应用在整个域名
+        :type RuleID: str
+        :param _SceneID: 场景ID，如果是bot自定义规则，则返回场景ID用于跳转查询
+        :type SceneID: str
+        """
+        self._Domain = None
+        self._Type = None
+        self._RuleID = None
+        self._SceneID = None
+
+    @property
+    def Domain(self):
+        r"""域名
+        :rtype: str
+        """
+        return self._Domain
+
+    @Domain.setter
+    def Domain(self, Domain):
+        self._Domain = Domain
+
+    @property
+    def Type(self):
+        r"""规则属于哪个模块，可选值为：domain、bot、api_limit、applet、acl、cc
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def RuleID(self):
+        r"""规则ID，为空表示应用在整个域名
+        :rtype: str
+        """
+        return self._RuleID
+
+    @RuleID.setter
+    def RuleID(self, RuleID):
+        self._RuleID = RuleID
+
+    @property
+    def SceneID(self):
+        r"""场景ID，如果是bot自定义规则，则返回场景ID用于跳转查询
+        :rtype: str
+        """
+        return self._SceneID
+
+    @SceneID.setter
+    def SceneID(self, SceneID):
+        self._SceneID = SceneID
+
+
+    def _deserialize(self, params):
+        self._Domain = params.get("Domain")
+        self._Type = params.get("Type")
+        self._RuleID = params.get("RuleID")
+        self._SceneID = params.get("SceneID")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class DealData(AbstractModel):
     r"""计费下单响应实体
 
@@ -18240,6 +19001,70 @@ class DeleteBatchIpAccessControlRequest(AbstractModel):
 
 class DeleteBatchIpAccessControlResponse(AbstractModel):
     r"""DeleteBatchIpAccessControl返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteBlockPageRequest(AbstractModel):
+    r"""DeleteBlockPage请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>拦截页面的Id</p>
+        :type Id: int
+        """
+        self._Id = None
+
+    @property
+    def Id(self):
+        r"""<p>拦截页面的Id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteBlockPageResponse(AbstractModel):
+    r"""DeleteBlockPage返回参数结构体
 
     """
 
@@ -19900,6 +20725,70 @@ class DeleteRateLimitsV2Response(AbstractModel):
         if params.get("BaseInfo") is not None:
             self._BaseInfo = RateLimitCommonRsp()
             self._BaseInfo._deserialize(params.get("BaseInfo"))
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteResponsePageRequest(AbstractModel):
+    r"""DeleteResponsePage请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: 响应页面的Id
+        :type Id: int
+        """
+        self._Id = None
+
+    @property
+    def Id(self):
+        r"""响应页面的Id
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteResponsePageResponse(AbstractModel):
+    r"""DeleteResponsePage返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
         self._RequestId = params.get("RequestId")
 
 
@@ -26166,6 +27055,289 @@ class DescribeCiphersDetailResponse(AbstractModel):
                 obj = TLSCiphers()
                 obj._deserialize(item)
                 self._Ciphers.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCustomPageRequest(AbstractModel):
+    r"""DescribeCustomPage请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Filters: <p>过滤条件，支持Type、Source、ContentType、Mode进行过滤</p>
+        :type Filters: list of FiltersItemNew
+        :param _Offset: <p>偏移</p>
+        :type Offset: int
+        :param _Limit: <p>容量</p>
+        :type Limit: int
+        """
+        self._Filters = None
+        self._Offset = None
+        self._Limit = None
+
+    @property
+    def Filters(self):
+        r"""<p>过滤条件，支持Type、Source、ContentType、Mode进行过滤</p>
+        :rtype: list of FiltersItemNew
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Offset(self):
+        r"""<p>偏移</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""<p>容量</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+
+    def _deserialize(self, params):
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = FiltersItemNew()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCustomPageResponse(AbstractModel):
+    r"""DescribeCustomPage返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Pages: <p>用户自定义页面</p>
+        :type Pages: list of CustomPageItem
+        :param _TotalCount: <p>此appid支持的自定义拦截页面数量上限</p>
+        :type TotalCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Pages = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def Pages(self):
+        r"""<p>用户自定义页面</p>
+        :rtype: list of CustomPageItem
+        """
+        return self._Pages
+
+    @Pages.setter
+    def Pages(self, Pages):
+        self._Pages = Pages
+
+    @property
+    def TotalCount(self):
+        r"""<p>此appid支持的自定义拦截页面数量上限</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Pages") is not None:
+            self._Pages = []
+            for item in params.get("Pages"):
+                obj = CustomPageItem()
+                obj._deserialize(item)
+                self._Pages.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCustomPageRuleRequest(AbstractModel):
+    r"""DescribeCustomPageRule请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _PageId: 自定义页面ID
+        :type PageId: str
+        :param _Filters: 支持Domain、RuleID进行过滤
+        :type Filters: list of FiltersItemNew
+        :param _Offset: 偏移
+        :type Offset: int
+        :param _Limit: 容量
+        :type Limit: int
+        """
+        self._PageId = None
+        self._Filters = None
+        self._Offset = None
+        self._Limit = None
+
+    @property
+    def PageId(self):
+        r"""自定义页面ID
+        :rtype: str
+        """
+        return self._PageId
+
+    @PageId.setter
+    def PageId(self, PageId):
+        self._PageId = PageId
+
+    @property
+    def Filters(self):
+        r"""支持Domain、RuleID进行过滤
+        :rtype: list of FiltersItemNew
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Offset(self):
+        r"""偏移
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""容量
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+
+    def _deserialize(self, params):
+        self._PageId = params.get("PageId")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = FiltersItemNew()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCustomPageRuleResponse(AbstractModel):
+    r"""DescribeCustomPageRule返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RuleList: 页面引用的规则列表
+        :type RuleList: list of CustomPageRuleItem
+        :param _TotalCount: 规则条数
+        :type TotalCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RuleList = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def RuleList(self):
+        r"""页面引用的规则列表
+        :rtype: list of CustomPageRuleItem
+        """
+        return self._RuleList
+
+    @RuleList.setter
+    def RuleList(self, RuleList):
+        self._RuleList = RuleList
+
+    @property
+    def TotalCount(self):
+        r"""规则条数
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("RuleList") is not None:
+            self._RuleList = []
+            for item in params.get("RuleList"):
+                obj = CustomPageRuleItem()
+                obj._deserialize(item)
+                self._RuleList.append(obj)
+        self._TotalCount = params.get("TotalCount")
         self._RequestId = params.get("RequestId")
 
 

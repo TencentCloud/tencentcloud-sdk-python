@@ -3179,6 +3179,29 @@ class SqlserverClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def PauseDBInstance(self, request):
+        r"""暂停实例（单/批量合一，暂停计费 + 断流 + CVM关机 + HA排除）
+
+        :param request: Request instance for PauseDBInstance.
+        :type request: :class:`tencentcloud.sqlserver.v20180328.models.PauseDBInstanceRequest`
+        :rtype: :class:`tencentcloud.sqlserver.v20180328.models.PauseDBInstanceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("PauseDBInstance", params, headers=headers)
+            response = json.loads(body)
+            model = models.PauseDBInstanceResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def QueryMigrationCheckProcess(self, request):
         r"""本接口（QueryMigrationCheckProcess）的作用是查询迁移检查任务的进度，适用于迁移源的类型为TencentDB for SQLServer 的迁移方式
 
@@ -3447,6 +3470,29 @@ class SqlserverClient(AbstractClient):
             body = self.call("StartBackupMigration", params, headers=headers)
             response = json.loads(body)
             model = models.StartBackupMigrationResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def StartDBInstance(self, request):
+        r"""启动实例（单实例，恢复计费 + 恢复断流 + CVM开机 + 恢复HA拨测）
+
+        :param request: Request instance for StartDBInstance.
+        :type request: :class:`tencentcloud.sqlserver.v20180328.models.StartDBInstanceRequest`
+        :rtype: :class:`tencentcloud.sqlserver.v20180328.models.StartDBInstanceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("StartDBInstance", params, headers=headers)
+            response = json.loads(body)
+            model = models.StartDBInstanceResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

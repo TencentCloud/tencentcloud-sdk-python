@@ -720,7 +720,7 @@ class CreateForwardingPolicyRequest(AbstractModel):
         :type GlobalAcceleratorId: str
         :param _ListenerId: <p>监听器ID。</p>
         :type ListenerId: str
-        :param _Host: <p>域名。</p><p>参数格式：格式，必须满足正则表达式：^(<a href="?:[a-z0-9-]{0,61}[a-z0-9]">a-z0-9</a>?.)+[a-z]{2,}$</p><p>入参限制：长度范围是1-80。</p>
+        :param _Host: <p>域名。</p><p>参数格式：必须满足正则表达式：^(?:*.)?(<a href="?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9]">a-zA-Z0-9</a>?.)+[a-zA-Z]{2,}$</p><p>入参限制：长度范围是1-128</p>
         :type Host: str
         """
         self._GlobalAcceleratorId = None
@@ -751,7 +751,7 @@ class CreateForwardingPolicyRequest(AbstractModel):
 
     @property
     def Host(self):
-        r"""<p>域名。</p><p>参数格式：格式，必须满足正则表达式：^(<a href="?:[a-z0-9-]{0,61}[a-z0-9]">a-z0-9</a>?.)+[a-z]{2,}$</p><p>入参限制：长度范围是1-80。</p>
+        r"""<p>域名。</p><p>参数格式：必须满足正则表达式：^(?:*.)?(<a href="?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9]">a-zA-Z0-9</a>?.)+[a-zA-Z]{2,}$</p><p>入参限制：长度范围是1-128</p>
         :rtype: str
         """
         return self._Host
@@ -852,9 +852,9 @@ class CreateForwardingRuleRequest(AbstractModel):
         :type RuleActions: list of RuleAction
         :param _OriginHeaders: <p>回源Header信息。</p><p>数组长度最大不能超过5。当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>
         :type OriginHeaders: list of OriginHeader
-        :param _EnableOriginSni: <p>是否开启回源sni。</p><p>默认值：False</p><p>当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>
+        :param _EnableOriginSni: <p>是否开启回源sni。</p><p>默认值：True</p>
         :type EnableOriginSni: bool
-        :param _OriginSni: <p>回源sni。</p><p>入参限制：长度不能超过80。</p><p>当EnableOriginSni为True时，此字段必传。当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>
+        :param _OriginSni: <p>回源sni。长度不能超过80。</p><p>默认值：$host</p>
         :type OriginSni: str
         :param _OriginHost: <p>回源host。</p><p>入参限制：长度不超过80。</p><p>当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>
         :type OriginHost: str
@@ -943,7 +943,7 @@ class CreateForwardingRuleRequest(AbstractModel):
 
     @property
     def EnableOriginSni(self):
-        r"""<p>是否开启回源sni。</p><p>默认值：False</p><p>当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>
+        r"""<p>是否开启回源sni。</p><p>默认值：True</p>
         :rtype: bool
         """
         return self._EnableOriginSni
@@ -954,7 +954,7 @@ class CreateForwardingRuleRequest(AbstractModel):
 
     @property
     def OriginSni(self):
-        r"""<p>回源sni。</p><p>入参限制：长度不能超过80。</p><p>当EnableOriginSni为True时，此字段必传。当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>
+        r"""<p>回源sni。长度不能超过80。</p><p>默认值：$host</p>
         :rtype: str
         """
         return self._OriginSni
@@ -1533,7 +1533,7 @@ class CreateGlobalAcceleratorRequest(AbstractModel):
         r"""
         :param _Name: <p>名称。</p><p>参数格式：以字母或中文开头，长度 2–128 个字符，支持字母、数字、中文、. - _</p>
         :type Name: str
-        :param _InstanceChargeType: <p>计费模式，PREPAID：表示预付费，即包年包月，POSTPAID：表示后付费，即按量计费。默认：POSTPAID。当前仅支持后付费。</p>
+        :param _InstanceChargeType: <p>计费模式。</p><p>枚举值：</p><ul><li>POSTPAID： 按量计费。</li></ul><p>默认值：POSTPAID</p>
         :type InstanceChargeType: str
         :param _Description: <p>描述信息。</p><p>参数格式：最大长度不超过100 个字符。</p>
         :type Description: str
@@ -1564,7 +1564,7 @@ class CreateGlobalAcceleratorRequest(AbstractModel):
 
     @property
     def InstanceChargeType(self):
-        r"""<p>计费模式，PREPAID：表示预付费，即包年包月，POSTPAID：表示后付费，即按量计费。默认：POSTPAID。当前仅支持后付费。</p>
+        r"""<p>计费模式。</p><p>枚举值：</p><ul><li>POSTPAID： 按量计费。</li></ul><p>默认值：POSTPAID</p>
         :rtype: str
         """
         return self._InstanceChargeType
@@ -1822,15 +1822,15 @@ class CreateListenerRequest(AbstractModel):
         :type PortRanges: :class:`tencentcloud.ga2.v20250115.models.PortRanges`
         :param _Description: <p>描述信息，最大长度不能超过100个字符。</p>
         :type Description: str
-        :param _ListenerType: <p>监听类型，默认为智能路由。</p><p>枚举值：</p><ul><li>Standard： 智能路由。</li></ul>
+        :param _ListenerType: <p>监听类型，默认为智能路由。</p><p>枚举值：</p><ul><li>Standard： 智能路由。</li></ul><p>默认值：Standard</p>
         :type ListenerType: str
-        :param _Protocol: <p>协议，默认为TCP。支持配置&#39;TCP&#39;, &#39;UDP&#39;, &#39;HTTP&#39;, &#39;HTTPS&#39;。</p>
+        :param _Protocol: <p>协议。</p><p>枚举值：</p><ul><li>TCP： TCP</li><li>UDP： UDP</li><li>HTTP： HTTP</li><li>HTTPS： HTTPS</li></ul><p>默认值：TCP</p>
         :type Protocol: str
         :param _IdleTimeout: <p>连接空闲等待时间。</p><p>1、HTTP/HTTPS监听器，默认值为15，支持范围为1-60；<br>2、TCP监听器，默认值为900，支持范围为10-900；<br>3、UDP监听器，默认值为20，支持范围为10-20；</p>
         :type IdleTimeout: int
         :param _GetRealIpType: <p>四层获取源IP方式。</p><p>枚举值：</p><ul><li>TOA： TOA</li><li>ProxyProtocol： ProxyProtocol</li><li>ProxyProtocolV2： ProxyProtocolV2</li></ul><p>需要开启四层获取源IP方式，才填写此参数。</p>
         :type GetRealIpType: str
-        :param _ClientAffinity: <p>是否开启会话保持。支持配置&#39;Open&#39;, &#39;Close&#39;。</p><p>枚举值：</p><ul><li>Open： 开启。</li><li>Close： 关闭。</li></ul><p>仅支持4层监听器 ，7层不支持修改</p>
+        :param _ClientAffinity: <p>是否开启会话保持。</p><p>枚举值：</p><ul><li>Open： 开启。</li><li>Close： 关闭。</li></ul><p>默认值：Close</p>
         :type ClientAffinity: str
         :param _RequestTimeout: <p>请求超时时间。</p><p>取值范围：[1, 180]</p><p>默认值：60</p><p>当HTTPS监听器时才可配置此参数。</p>
         :type RequestTimeout: int
@@ -1910,7 +1910,7 @@ class CreateListenerRequest(AbstractModel):
 
     @property
     def ListenerType(self):
-        r"""<p>监听类型，默认为智能路由。</p><p>枚举值：</p><ul><li>Standard： 智能路由。</li></ul>
+        r"""<p>监听类型，默认为智能路由。</p><p>枚举值：</p><ul><li>Standard： 智能路由。</li></ul><p>默认值：Standard</p>
         :rtype: str
         """
         return self._ListenerType
@@ -1921,7 +1921,7 @@ class CreateListenerRequest(AbstractModel):
 
     @property
     def Protocol(self):
-        r"""<p>协议，默认为TCP。支持配置&#39;TCP&#39;, &#39;UDP&#39;, &#39;HTTP&#39;, &#39;HTTPS&#39;。</p>
+        r"""<p>协议。</p><p>枚举值：</p><ul><li>TCP： TCP</li><li>UDP： UDP</li><li>HTTP： HTTP</li><li>HTTPS： HTTPS</li></ul><p>默认值：TCP</p>
         :rtype: str
         """
         return self._Protocol
@@ -1954,7 +1954,7 @@ class CreateListenerRequest(AbstractModel):
 
     @property
     def ClientAffinity(self):
-        r"""<p>是否开启会话保持。支持配置&#39;Open&#39;, &#39;Close&#39;。</p><p>枚举值：</p><ul><li>Open： 开启。</li><li>Close： 关闭。</li></ul><p>仅支持4层监听器 ，7层不支持修改</p>
+        r"""<p>是否开启会话保持。</p><p>枚举值：</p><ul><li>Open： 开启。</li><li>Close： 关闭。</li></ul><p>默认值：Close</p>
         :rtype: str
         """
         return self._ClientAffinity
@@ -3558,9 +3558,9 @@ class DescribeEndpointGroupsRequest(AbstractModel):
         r"""
         :param _GlobalAcceleratorId: <p>全球加速实例ID。</p>
         :type GlobalAcceleratorId: str
-        :param _Offset: <p>偏移量，默认为0。</p>
+        :param _Offset: <p>偏移量</p><p>默认值：0</p>
         :type Offset: int
-        :param _Limit: <p>返回数量，默认为10，最大值为10。</p>
+        :param _Limit: <p>返回数量</p><p>取值范围：[1, 10]</p><p>默认值：10</p>
         :type Limit: int
         :param _Filters: <p>过滤条件。  endpoint-group-id- String -（过滤条件）终端节点组实例ID。endpoint-group-type- String -（过滤条件）终端节点组实例类型。listener-id- String -（过滤条件）监听器实例ID。endpoint-group-name- String -（过滤条件）终端节点组名称。</p>
         :type Filters: list of Filter
@@ -3583,7 +3583,7 @@ class DescribeEndpointGroupsRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""<p>偏移量，默认为0。</p>
+        r"""<p>偏移量</p><p>默认值：0</p>
         :rtype: int
         """
         return self._Offset
@@ -3594,7 +3594,7 @@ class DescribeEndpointGroupsRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""<p>返回数量，默认为10，最大值为10。</p>
+        r"""<p>返回数量</p><p>取值范围：[1, 10]</p><p>默认值：10</p>
         :rtype: int
         """
         return self._Limit
@@ -3709,9 +3709,9 @@ class DescribeForwardingPolicyRequest(AbstractModel):
         :type GlobalAcceleratorId: str
         :param _ListenerId: <p>监听器ID。</p>
         :type ListenerId: str
-        :param _Offset: <p>偏移量，默认为0。</p>
+        :param _Offset: <p>偏移量</p><p>默认值：0</p>
         :type Offset: int
-        :param _Limit: <p>返回数量，默认为20，最大值为200。</p>
+        :param _Limit: <p>返回数量</p><p>取值范围：[0, 200]</p><p>默认值：20</p>
         :type Limit: int
         :param _Filters: <p>过滤条件。<li>forwarding-policy-id - String -（过滤条件）策略ID。</li></p>
         :type Filters: list of Filter
@@ -3746,7 +3746,7 @@ class DescribeForwardingPolicyRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""<p>偏移量，默认为0。</p>
+        r"""<p>偏移量</p><p>默认值：0</p>
         :rtype: int
         """
         return self._Offset
@@ -3757,7 +3757,7 @@ class DescribeForwardingPolicyRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""<p>返回数量，默认为20，最大值为200。</p>
+        r"""<p>返回数量</p><p>取值范围：[0, 200]</p><p>默认值：20</p>
         :rtype: int
         """
         return self._Limit
@@ -3875,9 +3875,9 @@ class DescribeForwardingRuleRequest(AbstractModel):
         :type ListenerId: str
         :param _ForwardingPolicyId: <p>七层转发规则ID。</p>
         :type ForwardingPolicyId: str
-        :param _Offset: <p>偏移量，默认为0。</p>
+        :param _Offset: <p>偏移量</p><p>默认值：0</p>
         :type Offset: int
-        :param _Limit: <p>返回数量，默认为20，最大值为200。</p>
+        :param _Limit: <p>返回数量</p><p>取值范围：[0, 200]</p><p>默认值：20</p>
         :type Limit: int
         :param _Filters: <p>过滤条件。<li>forwarding-rule-id - String -（过滤条件）规则ID。</li></p>
         :type Filters: list of Filter
@@ -3924,7 +3924,7 @@ class DescribeForwardingRuleRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""<p>偏移量，默认为0。</p>
+        r"""<p>偏移量</p><p>默认值：0</p>
         :rtype: int
         """
         return self._Offset
@@ -3935,7 +3935,7 @@ class DescribeForwardingRuleRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""<p>返回数量，默认为20，最大值为200。</p>
+        r"""<p>返回数量</p><p>取值范围：[0, 200]</p><p>默认值：20</p>
         :rtype: int
         """
         return self._Limit
@@ -4199,9 +4199,9 @@ class DescribeGlobalAcceleratorAclPoliciesRequest(AbstractModel):
         r"""
         :param _GlobalAcceleratorId: <p>全球加速实例ID。</p>
         :type GlobalAcceleratorId: str
-        :param _Offset: <p>偏移量。默认值为0。</p>
+        :param _Offset: <p>偏移量</p><p>默认值：0</p>
         :type Offset: int
-        :param _Limit: <p>返回数量，默认值为20，最大值为200。</p>
+        :param _Limit: <p>返回数量</p><p>入参限制：取值范围：[1, 200]</p><p>默认值：20</p>
         :type Limit: str
         """
         self._GlobalAcceleratorId = None
@@ -4221,7 +4221,7 @@ class DescribeGlobalAcceleratorAclPoliciesRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""<p>偏移量。默认值为0。</p>
+        r"""<p>偏移量</p><p>默认值：0</p>
         :rtype: int
         """
         return self._Offset
@@ -4232,7 +4232,7 @@ class DescribeGlobalAcceleratorAclPoliciesRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""<p>返回数量，默认值为20，最大值为200。</p>
+        r"""<p>返回数量</p><p>入参限制：取值范围：[1, 200]</p><p>默认值：20</p>
         :rtype: str
         """
         return self._Limit
@@ -4328,9 +4328,9 @@ class DescribeGlobalAcceleratorAclRulesRequest(AbstractModel):
         r"""
         :param _GlobalAcceleratorAclPolicyId: <p>访问控制策略ID。</p>
         :type GlobalAcceleratorAclPolicyId: str
-        :param _Offset: <p>偏移量，默认为0。</p>
+        :param _Offset: <p>偏移量</p><p>默认值：0</p>
         :type Offset: int
-        :param _Limit: <p>返回数量。</p><p>取值范围：[1, 200]</p><p>默认值：20</p>
+        :param _Limit: <p>返回数量</p><p>取值范围：[1, 200]</p><p>默认值：20</p>
         :type Limit: int
         :param _Filters: <p>过滤条件。<li>global-accelerator-acl-rule-id - String -（过滤条件）ACL规则ID。</li></p>
         :type Filters: list of Filter
@@ -4353,7 +4353,7 @@ class DescribeGlobalAcceleratorAclRulesRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""<p>偏移量，默认为0。</p>
+        r"""<p>偏移量</p><p>默认值：0</p>
         :rtype: int
         """
         return self._Offset
@@ -4364,7 +4364,7 @@ class DescribeGlobalAcceleratorAclRulesRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""<p>返回数量。</p><p>取值范围：[1, 200]</p><p>默认值：20</p>
+        r"""<p>返回数量</p><p>取值范围：[1, 200]</p><p>默认值：20</p>
         :rtype: int
         """
         return self._Limit
@@ -4475,7 +4475,7 @@ class DescribeGlobalAcceleratorsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Offset: <p>偏移量，默认为0。</p>
+        :param _Offset: <p>偏移量。</p><p>默认值：0</p>
         :type Offset: int
         :param _Limit: <p>返回数量。</p><p>取值范围：[1, 200]</p><p>默认值：20</p>
         :type Limit: int
@@ -4488,7 +4488,7 @@ class DescribeGlobalAcceleratorsRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""<p>偏移量，默认为0。</p>
+        r"""<p>偏移量。</p><p>默认值：0</p>
         :rtype: int
         """
         return self._Offset
@@ -4611,7 +4611,7 @@ class DescribeListenersRequest(AbstractModel):
         r"""
         :param _GlobalAcceleratorId: <p>全球加速实例ID。</p>
         :type GlobalAcceleratorId: str
-        :param _Offset: <p>偏移量，默认为0。</p>
+        :param _Offset: <p>偏移量</p><p>默认值：0</p>
         :type Offset: int
         :param _Limit: <p>返回数量。</p><p>取值范围：[1, 200]</p><p>默认值：20</p>
         :type Limit: int
@@ -4636,7 +4636,7 @@ class DescribeListenersRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""<p>偏移量，默认为0。</p>
+        r"""<p>偏移量</p><p>默认值：0</p>
         :rtype: int
         """
         return self._Offset
@@ -4830,6 +4830,117 @@ class DescribeTaskResultResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class EndpointConfigurationInfo(AbstractModel):
+    r"""终端节点配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EndpointType: <p>终端节点服务类型。</p><p>枚举值：</p><ul><li>CustomDomain： 自定义域名。</li><li>CustomPublicIp： 自定义公网IP。</li><li>VpcPrivateIp： 自定义私网IP。</li><li>CVM： 云服务器。</li><li>ENI： 弹性网卡。</li><li>CLB： 负载均衡。</li><li>COS： 对象存储。</li></ul>
+        :type EndpointType: str
+        :param _EndpointService: <p>域名。</p>
+        :type EndpointService: str
+        :param _Weight: <p>权重。</p>
+        :type Weight: int
+        :param _EndpointPrivateAddress: <p>内网IP地址/域名</p>
+        :type EndpointPrivateAddress: str
+        :param _VpcId: <p>VPC实例ID</p>
+        :type VpcId: str
+        :param _SubnetId: <p>VPC子网ID</p>
+        :type SubnetId: str
+        """
+        self._EndpointType = None
+        self._EndpointService = None
+        self._Weight = None
+        self._EndpointPrivateAddress = None
+        self._VpcId = None
+        self._SubnetId = None
+
+    @property
+    def EndpointType(self):
+        r"""<p>终端节点服务类型。</p><p>枚举值：</p><ul><li>CustomDomain： 自定义域名。</li><li>CustomPublicIp： 自定义公网IP。</li><li>VpcPrivateIp： 自定义私网IP。</li><li>CVM： 云服务器。</li><li>ENI： 弹性网卡。</li><li>CLB： 负载均衡。</li><li>COS： 对象存储。</li></ul>
+        :rtype: str
+        """
+        return self._EndpointType
+
+    @EndpointType.setter
+    def EndpointType(self, EndpointType):
+        self._EndpointType = EndpointType
+
+    @property
+    def EndpointService(self):
+        r"""<p>域名。</p>
+        :rtype: str
+        """
+        return self._EndpointService
+
+    @EndpointService.setter
+    def EndpointService(self, EndpointService):
+        self._EndpointService = EndpointService
+
+    @property
+    def Weight(self):
+        r"""<p>权重。</p>
+        :rtype: int
+        """
+        return self._Weight
+
+    @Weight.setter
+    def Weight(self, Weight):
+        self._Weight = Weight
+
+    @property
+    def EndpointPrivateAddress(self):
+        r"""<p>内网IP地址/域名</p>
+        :rtype: str
+        """
+        return self._EndpointPrivateAddress
+
+    @EndpointPrivateAddress.setter
+    def EndpointPrivateAddress(self, EndpointPrivateAddress):
+        self._EndpointPrivateAddress = EndpointPrivateAddress
+
+    @property
+    def VpcId(self):
+        r"""<p>VPC实例ID</p>
+        :rtype: str
+        """
+        return self._VpcId
+
+    @VpcId.setter
+    def VpcId(self, VpcId):
+        self._VpcId = VpcId
+
+    @property
+    def SubnetId(self):
+        r"""<p>VPC子网ID</p>
+        :rtype: str
+        """
+        return self._SubnetId
+
+    @SubnetId.setter
+    def SubnetId(self, SubnetId):
+        self._SubnetId = SubnetId
+
+
+    def _deserialize(self, params):
+        self._EndpointType = params.get("EndpointType")
+        self._EndpointService = params.get("EndpointService")
+        self._Weight = params.get("Weight")
+        self._EndpointPrivateAddress = params.get("EndpointPrivateAddress")
+        self._VpcId = params.get("VpcId")
+        self._SubnetId = params.get("SubnetId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class EndpointConfigurations(AbstractModel):
     r"""终端节点配置
 
@@ -4837,7 +4948,7 @@ class EndpointConfigurations(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _EndpointType: <p>域名类型。可选值&#39;Domain&#39;, &#39;PublicIp&#39;。</p>
+        :param _EndpointType: <p>终端节点服务类型</p><p>枚举值：</p><ul><li>CustomDomain： 自定义域名</li><li>CustomPublicIp： 自定义公网IP</li><li>VpcPrivateIp： 自定义私网IP</li><li>CVM： CVM实例。</li><li>ENI： 弹性网卡</li><li>CLB： 负载均衡</li><li>COS： 对象存储</li></ul>
         :type EndpointType: str
         :param _EndpointService: <p>域名。</p>
         :type EndpointService: str
@@ -4853,7 +4964,7 @@ class EndpointConfigurations(AbstractModel):
 
     @property
     def EndpointType(self):
-        r"""<p>域名类型。可选值&#39;Domain&#39;, &#39;PublicIp&#39;。</p>
+        r"""<p>终端节点服务类型</p><p>枚举值：</p><ul><li>CustomDomain： 自定义域名</li><li>CustomPublicIp： 自定义公网IP</li><li>VpcPrivateIp： 自定义私网IP</li><li>CVM： CVM实例。</li><li>ENI： 弹性网卡</li><li>CLB： 负载均衡</li><li>COS： 对象存储</li></ul>
         :rtype: str
         """
         return self._EndpointType
@@ -4923,7 +5034,7 @@ class EndpointGroupConfiguration(AbstractModel):
         :param _EndpointGroupRegion: <p>终端节点组所在地域。</p>
         :type EndpointGroupRegion: str
         :param _EndpointConfigurations: <p>终端节点配置。</p>
-        :type EndpointConfigurations: list of EndpointConfigurations
+        :type EndpointConfigurations: list of EndpointConfigurationInfo
         :param _CheckType: <p>检查协议。支持配置&#39;TCP&#39;, &#39;HTTP&#39;, &#39;PING&#39;, &#39;CUSTOM&#39;。</p><p>枚举值：</p><ul><li>TCP： 当终端节点组所在监听器协议是TCP时，可以选择检查协议为TCP。</li><li>HTTP： 当终端节点组所在监听器协议是HTTP或HTTPS时，可以选择检查协议为HTTP。</li><li>PING： 当终端节点组所在监听器协议是UDP时，可以选择检查协议为PING。</li><li>CUSTOM： 当终端节点组所在监听器协议是UDP或TCP时，可以选择检查协议为CUSTOM。</li><li>HTTPS： 当终端节点组所在监听器协议是HTTPS时，可以选择检查协议为HTTPS。</li></ul><p>当开启健康检查时此字段必传。</p>
         :type CheckType: str
         :param _Description: <p>描述信息。</p><p>默认值：默认值为空，代表不配置描述信息。</p><p>最大长度不能超过100个字节。</p>
@@ -5014,7 +5125,7 @@ class EndpointGroupConfiguration(AbstractModel):
     @property
     def EndpointConfigurations(self):
         r"""<p>终端节点配置。</p>
-        :rtype: list of EndpointConfigurations
+        :rtype: list of EndpointConfigurationInfo
         """
         return self._EndpointConfigurations
 
@@ -5249,7 +5360,7 @@ class EndpointGroupConfiguration(AbstractModel):
         if params.get("EndpointConfigurations") is not None:
             self._EndpointConfigurations = []
             for item in params.get("EndpointConfigurations"):
-                obj = EndpointConfigurations()
+                obj = EndpointConfigurationInfo()
                 obj._deserialize(item)
                 self._EndpointConfigurations.append(obj)
         self._CheckType = params.get("CheckType")
@@ -5945,7 +6056,7 @@ class ForwardingRuleSet(AbstractModel):
         :type EnableOriginSni: bool
         :param _OriginSni: <p>回源Sni。</p>
         :type OriginSni: str
-        :param _OriginHeaders: <p>回源Herder信息。</p>
+        :param _OriginHeaders: <p>回源Header信息。</p>
         :type OriginHeaders: list of OriginHeader
         :param _OriginHost: <p>回源Host。</p>
         :type OriginHost: str
@@ -5957,9 +6068,9 @@ class ForwardingRuleSet(AbstractModel):
         :type ForwardingPolicyId: str
         :param _ForwardingRuleId: <p>七层转发规则ID。</p>
         :type ForwardingRuleId: str
-        :param _HideResponseHeaders: <p>源站响应头</p>
+        :param _HideResponseHeaders: <p>删除源站响应头</p>
         :type HideResponseHeaders: list of HideResponseHeaders
-        :param _ResponseHeaders: <p>删除源站响应头</p>
+        :param _ResponseHeaders: <p>源站响应头</p>
         :type ResponseHeaders: list of ResponseHeaders
         """
         self._RuleCondition = None
@@ -6021,7 +6132,7 @@ class ForwardingRuleSet(AbstractModel):
 
     @property
     def OriginHeaders(self):
-        r"""<p>回源Herder信息。</p>
+        r"""<p>回源Header信息。</p>
         :rtype: list of OriginHeader
         """
         return self._OriginHeaders
@@ -6087,7 +6198,7 @@ class ForwardingRuleSet(AbstractModel):
 
     @property
     def HideResponseHeaders(self):
-        r"""<p>源站响应头</p>
+        r"""<p>删除源站响应头</p>
         :rtype: list of HideResponseHeaders
         """
         return self._HideResponseHeaders
@@ -6098,7 +6209,7 @@ class ForwardingRuleSet(AbstractModel):
 
     @property
     def ResponseHeaders(self):
-        r"""<p>删除源站响应头</p>
+        r"""<p>源站响应头</p>
         :rtype: list of ResponseHeaders
         """
         return self._ResponseHeaders
@@ -6553,6 +6664,8 @@ class GlobalAcceleratorSet(AbstractModel):
         :type CrossBorderType: str
         :param _TagSet: <p>标签信息。</p>
         :type TagSet: list of Tag
+        :param _WafProtectRegionType: <p>WAF防护地域类型</p><p>枚举值：</p><ul><li>0： 未关联</li><li>1： 中国大陆</li><li>2： 海外</li></ul>
+        :type WafProtectRegionType: list of int non-negative
         """
         self._GlobalAcceleratorId = None
         self._Name = None
@@ -6567,6 +6680,7 @@ class GlobalAcceleratorSet(AbstractModel):
         self._Cname = None
         self._CrossBorderType = None
         self._TagSet = None
+        self._WafProtectRegionType = None
 
     @property
     def GlobalAcceleratorId(self):
@@ -6712,6 +6826,17 @@ class GlobalAcceleratorSet(AbstractModel):
     def TagSet(self, TagSet):
         self._TagSet = TagSet
 
+    @property
+    def WafProtectRegionType(self):
+        r"""<p>WAF防护地域类型</p><p>枚举值：</p><ul><li>0： 未关联</li><li>1： 中国大陆</li><li>2： 海外</li></ul>
+        :rtype: list of int non-negative
+        """
+        return self._WafProtectRegionType
+
+    @WafProtectRegionType.setter
+    def WafProtectRegionType(self, WafProtectRegionType):
+        self._WafProtectRegionType = WafProtectRegionType
+
 
     def _deserialize(self, params):
         self._GlobalAcceleratorId = params.get("GlobalAcceleratorId")
@@ -6732,6 +6857,7 @@ class GlobalAcceleratorSet(AbstractModel):
                 obj = Tag()
                 obj._deserialize(item)
                 self._TagSet.append(obj)
+        self._WafProtectRegionType = params.get("WafProtectRegionType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -7918,7 +8044,7 @@ class ModifyForwardingPolicyRequest(AbstractModel):
         :type ListenerId: str
         :param _ForwardingPolicyId: <p>策略ID。</p>
         :type ForwardingPolicyId: str
-        :param _Host: <p>域名。</p><p>入参限制：长度范围在1-80。</p><p>格式必须满足正则表达式：^(<a href="?:[a-z0-9-]{0,61}[a-z0-9]">a-z0-9</a>?.)+[a-z]{2,}$</p>
+        :param _Host: <p>域名。</p><p>参数格式：必须满足正则表达式：^(?:*.)?(<a href="?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9]">a-zA-Z0-9</a>?.)+[a-zA-Z]{2,}$</p><p>入参限制：长度范围在1-128</p>
         :type Host: str
         """
         self._GlobalAcceleratorId = None
@@ -7961,7 +8087,7 @@ class ModifyForwardingPolicyRequest(AbstractModel):
 
     @property
     def Host(self):
-        r"""<p>域名。</p><p>入参限制：长度范围在1-80。</p><p>格式必须满足正则表达式：^(<a href="?:[a-z0-9-]{0,61}[a-z0-9]">a-z0-9</a>?.)+[a-z]{2,}$</p>
+        r"""<p>域名。</p><p>参数格式：必须满足正则表达式：^(?:*.)?(<a href="?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9]">a-zA-Z0-9</a>?.)+[a-zA-Z]{2,}$</p><p>入参限制：长度范围在1-128</p>
         :rtype: str
         """
         return self._Host
@@ -8886,7 +9012,7 @@ class ModifyListenerRequest(AbstractModel):
         :type Description: str
         :param _IdleTimeout: <p>连接空闲等待时间。</p><p>1、HTTP/HTTPS监听器，支持范围为1-60；2、TCP监听器，支持范围为10-900；3、UDP监听器，支持范围为10-20；</p>
         :type IdleTimeout: int
-        :param _ClientAffinity: <p>是否开启会话保持。</p><p>枚举值：</p><ul><li>Open： 打开。</li><li>Close： 关闭。</li></ul><p>TCP/UDP监听器支持修改此参数。</p>
+        :param _ClientAffinity: <p>是否开启会话保持。</p><p>枚举值：</p><ul><li>Open： 打开。</li><li>Close： 关闭。</li></ul>
         :type ClientAffinity: str
         :param _ClientAffinityTime: <p>会话保持时间。</p><p>取值范围：[60, 3600]</p>
         :type ClientAffinityTime: int
@@ -8980,7 +9106,7 @@ class ModifyListenerRequest(AbstractModel):
 
     @property
     def ClientAffinity(self):
-        r"""<p>是否开启会话保持。</p><p>枚举值：</p><ul><li>Open： 打开。</li><li>Close： 关闭。</li></ul><p>TCP/UDP监听器支持修改此参数。</p>
+        r"""<p>是否开启会话保持。</p><p>枚举值：</p><ul><li>Open： 打开。</li><li>Close： 关闭。</li></ul>
         :rtype: str
         """
         return self._ClientAffinity
@@ -9561,19 +9687,19 @@ class RuleCondition(AbstractModel):
     def __init__(self):
         r"""
         :param _RuleConditionType: <p>七层转发规则条件类型</p><p>枚举值：</p><ul><li>Path： Path</li></ul>
-注意：此字段可能返回 null，表示取不到有效值。
         :type RuleConditionType: str
-        :param _RuleConditionValue: <p>七层转发规则条件值</p><p>参数格式：格式必须满足正则表达：^[a-zA-Z0-9_.-/]{1,80}$</p><p>数组长度不能超过1。</p>
-注意：此字段可能返回 null，表示取不到有效值。
+        :param _RuleConditionValue: <p>七层转发规则条件值</p><p>参数格式：当 PathMatchType 为 LEGACY 时，只允许大小写字母、数字及 $ - _ . + / &amp; ~ @ : 单引号；当 PathMatchType 为 REGEX 或 REGEX_IGNORE_CASE 时，为 PCRE 兼容的正则表达式（不带 ~ 前缀），只允许大小写字母、数字及 . - _ / = ? ~ ^ * $ : ( ) [ ] + | ! &amp; 单引号 @ 反斜杠；</p><p>入参限制：数组长度不能超过1</p>
         :type RuleConditionValue: list of str
+        :param _PathMatchType: <p>七层转发规则路径匹配类型</p><p>枚举值：</p><ul><li>LEGACY： 精确匹配</li><li>REGEX： 正则匹配（区分大小写）</li><li>REGEX_IGNORE_CASE： 正则匹配（不区分大小写）</li></ul><p>默认值：LEGACY</p>
+        :type PathMatchType: str
         """
         self._RuleConditionType = None
         self._RuleConditionValue = None
+        self._PathMatchType = None
 
     @property
     def RuleConditionType(self):
         r"""<p>七层转发规则条件类型</p><p>枚举值：</p><ul><li>Path： Path</li></ul>
-注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
         return self._RuleConditionType
@@ -9584,8 +9710,7 @@ class RuleCondition(AbstractModel):
 
     @property
     def RuleConditionValue(self):
-        r"""<p>七层转发规则条件值</p><p>参数格式：格式必须满足正则表达：^[a-zA-Z0-9_.-/]{1,80}$</p><p>数组长度不能超过1。</p>
-注意：此字段可能返回 null，表示取不到有效值。
+        r"""<p>七层转发规则条件值</p><p>参数格式：当 PathMatchType 为 LEGACY 时，只允许大小写字母、数字及 $ - _ . + / &amp; ~ @ : 单引号；当 PathMatchType 为 REGEX 或 REGEX_IGNORE_CASE 时，为 PCRE 兼容的正则表达式（不带 ~ 前缀），只允许大小写字母、数字及 . - _ / = ? ~ ^ * $ : ( ) [ ] + | ! &amp; 单引号 @ 反斜杠；</p><p>入参限制：数组长度不能超过1</p>
         :rtype: list of str
         """
         return self._RuleConditionValue
@@ -9594,10 +9719,22 @@ class RuleCondition(AbstractModel):
     def RuleConditionValue(self, RuleConditionValue):
         self._RuleConditionValue = RuleConditionValue
 
+    @property
+    def PathMatchType(self):
+        r"""<p>七层转发规则路径匹配类型</p><p>枚举值：</p><ul><li>LEGACY： 精确匹配</li><li>REGEX： 正则匹配（区分大小写）</li><li>REGEX_IGNORE_CASE： 正则匹配（不区分大小写）</li></ul><p>默认值：LEGACY</p>
+        :rtype: str
+        """
+        return self._PathMatchType
+
+    @PathMatchType.setter
+    def PathMatchType(self, PathMatchType):
+        self._PathMatchType = PathMatchType
+
 
     def _deserialize(self, params):
         self._RuleConditionType = params.get("RuleConditionType")
         self._RuleConditionValue = params.get("RuleConditionValue")
+        self._PathMatchType = params.get("PathMatchType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

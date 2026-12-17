@@ -117035,28 +117035,32 @@ class UserInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _UserId: 用户Id，和子用户uin相同
+        :param _UserId: <p>用户Id，和子用户uin相同</p>
         :type UserId: str
-        :param _UserDescription: 用户描述信息，方便区分不同用户
+        :param _UserDescription: <p>用户描述信息，方便区分不同用户</p>
         :type UserDescription: str
-        :param _PolicySet: 单独给用户绑定的权限集合
+        :param _PolicySet: <p>单独给用户绑定的权限集合</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type PolicySet: list of Policy
-        :param _Creator: 当前用户的创建者
+        :param _Creator: <p>当前用户的创建者</p>
         :type Creator: str
-        :param _CreateTime: 创建时间，格式如2021-07-28 16:19:32
+        :param _CreateTime: <p>创建时间，格式如2021-07-28 16:19:32</p>
         :type CreateTime: str
-        :param _WorkGroupSet: 关联的工作组集合
+        :param _WorkGroupSet: <p>关联的工作组集合</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type WorkGroupSet: list of WorkGroupMessage
-        :param _IsOwner: 是否是主账号
+        :param _IsOwner: <p>是否是主账号</p>
         :type IsOwner: bool
-        :param _UserType: 用户类型。ADMIN：管理员 COMMON：普通用户。
+        :param _UserType: <p>用户类型。ADMIN：管理员 COMMON：普通用户。</p>
         :type UserType: str
-        :param _UserAlias: 用户别名
+        :param _UserAlias: <p>用户别名</p>
         :type UserAlias: str
-        :param _AccountType: 账号类型
+        :param _AccountType: <p>账号类型</p>
         :type AccountType: str
+        :param _PolicySetLength: <p>policy集合长度</p><p>单位：个</p><p>默认值：1</p>
+        :type PolicySetLength: int
+        :param _WorkGroupSetLength: <p>workgroup集合长度</p><p>单位：个</p><p>默认值：1</p>
+        :type WorkGroupSetLength: int
         """
         self._UserId = None
         self._UserDescription = None
@@ -117068,10 +117072,12 @@ class UserInfo(AbstractModel):
         self._UserType = None
         self._UserAlias = None
         self._AccountType = None
+        self._PolicySetLength = None
+        self._WorkGroupSetLength = None
 
     @property
     def UserId(self):
-        r"""用户Id，和子用户uin相同
+        r"""<p>用户Id，和子用户uin相同</p>
         :rtype: str
         """
         return self._UserId
@@ -117082,7 +117088,7 @@ class UserInfo(AbstractModel):
 
     @property
     def UserDescription(self):
-        r"""用户描述信息，方便区分不同用户
+        r"""<p>用户描述信息，方便区分不同用户</p>
         :rtype: str
         """
         return self._UserDescription
@@ -117093,7 +117099,7 @@ class UserInfo(AbstractModel):
 
     @property
     def PolicySet(self):
-        r"""单独给用户绑定的权限集合
+        r"""<p>单独给用户绑定的权限集合</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of Policy
         """
@@ -117105,7 +117111,7 @@ class UserInfo(AbstractModel):
 
     @property
     def Creator(self):
-        r"""当前用户的创建者
+        r"""<p>当前用户的创建者</p>
         :rtype: str
         """
         return self._Creator
@@ -117116,7 +117122,7 @@ class UserInfo(AbstractModel):
 
     @property
     def CreateTime(self):
-        r"""创建时间，格式如2021-07-28 16:19:32
+        r"""<p>创建时间，格式如2021-07-28 16:19:32</p>
         :rtype: str
         """
         return self._CreateTime
@@ -117127,7 +117133,7 @@ class UserInfo(AbstractModel):
 
     @property
     def WorkGroupSet(self):
-        r"""关联的工作组集合
+        r"""<p>关联的工作组集合</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of WorkGroupMessage
         """
@@ -117139,7 +117145,7 @@ class UserInfo(AbstractModel):
 
     @property
     def IsOwner(self):
-        r"""是否是主账号
+        r"""<p>是否是主账号</p>
         :rtype: bool
         """
         return self._IsOwner
@@ -117150,7 +117156,7 @@ class UserInfo(AbstractModel):
 
     @property
     def UserType(self):
-        r"""用户类型。ADMIN：管理员 COMMON：普通用户。
+        r"""<p>用户类型。ADMIN：管理员 COMMON：普通用户。</p>
         :rtype: str
         """
         return self._UserType
@@ -117161,7 +117167,7 @@ class UserInfo(AbstractModel):
 
     @property
     def UserAlias(self):
-        r"""用户别名
+        r"""<p>用户别名</p>
         :rtype: str
         """
         return self._UserAlias
@@ -117172,7 +117178,7 @@ class UserInfo(AbstractModel):
 
     @property
     def AccountType(self):
-        r"""账号类型
+        r"""<p>账号类型</p>
         :rtype: str
         """
         return self._AccountType
@@ -117180,6 +117186,28 @@ class UserInfo(AbstractModel):
     @AccountType.setter
     def AccountType(self, AccountType):
         self._AccountType = AccountType
+
+    @property
+    def PolicySetLength(self):
+        r"""<p>policy集合长度</p><p>单位：个</p><p>默认值：1</p>
+        :rtype: int
+        """
+        return self._PolicySetLength
+
+    @PolicySetLength.setter
+    def PolicySetLength(self, PolicySetLength):
+        self._PolicySetLength = PolicySetLength
+
+    @property
+    def WorkGroupSetLength(self):
+        r"""<p>workgroup集合长度</p><p>单位：个</p><p>默认值：1</p>
+        :rtype: int
+        """
+        return self._WorkGroupSetLength
+
+    @WorkGroupSetLength.setter
+    def WorkGroupSetLength(self, WorkGroupSetLength):
+        self._WorkGroupSetLength = WorkGroupSetLength
 
 
     def _deserialize(self, params):
@@ -117203,6 +117231,8 @@ class UserInfo(AbstractModel):
         self._UserType = params.get("UserType")
         self._UserAlias = params.get("UserAlias")
         self._AccountType = params.get("AccountType")
+        self._PolicySetLength = params.get("PolicySetLength")
+        self._WorkGroupSetLength = params.get("WorkGroupSetLength")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

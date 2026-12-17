@@ -3793,6 +3793,564 @@ class CommonTagInfo(AbstractModel):
         
 
 
+class ComputeAccessInfo(AbstractModel):
+    r"""计算资源接入方式信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AccessConnectionDetail: 接入连接详情
+        :type AccessConnectionDetail: str
+        :param _AccessType: 接入方式类型。枚举值：0（未指定）、1（引擎 JDBC 连接）、2（引擎 ODBC 连接）
+        :type AccessType: int
+        """
+        self._AccessConnectionDetail = None
+        self._AccessType = None
+
+    @property
+    def AccessConnectionDetail(self):
+        r"""接入连接详情
+        :rtype: str
+        """
+        return self._AccessConnectionDetail
+
+    @AccessConnectionDetail.setter
+    def AccessConnectionDetail(self, AccessConnectionDetail):
+        self._AccessConnectionDetail = AccessConnectionDetail
+
+    @property
+    def AccessType(self):
+        r"""接入方式类型。枚举值：0（未指定）、1（引擎 JDBC 连接）、2（引擎 ODBC 连接）
+        :rtype: int
+        """
+        return self._AccessType
+
+    @AccessType.setter
+    def AccessType(self, AccessType):
+        self._AccessType = AccessType
+
+
+    def _deserialize(self, params):
+        self._AccessConnectionDetail = params.get("AccessConnectionDetail")
+        self._AccessType = params.get("AccessType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ComputeBasicInfo(AbstractModel):
+    r"""计算资源基本信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ClusterType: 集群类型（引擎内核类型）。枚举值：SPARK（Spark 集群）、RAY（Ray 集群）、Flink（实时集群）、DORIS（TCHouse-D 集群）
+        :type ClusterType: str
+        :param _EngineId: <p>引擎 ID</p>
+        :type EngineId: str
+        :param _ExecAvailableStatus: 根据计算资源状态映射的执行可用状态。枚举值：0 不可用、1 可用
+        :type ExecAvailableStatus: int
+        :param _ResourceId: <p>[已废弃，请使用 ComputeResourceId]（原描述：资源 ID）</p>
+        :type ResourceId: str
+        :param _ResourceName: <p>资源名称</p>
+        :type ResourceName: str
+        :param _ResourceStatus: 资源状态。枚举值：1 待创建、2 创建中、3 运行中、4 已停止、5 停止中、6 启动中、7 更新中、8 删除中、9 已删除、10 隔离中、11 已隔离、13 失败、14 续费中、15 待支付（12 未使用）
+        :type ResourceStatus: int
+        :param _ResourceType: 资源类型。枚举值：1（平台集群，仅 CPU，用于数据接入，不支持集群类型）、2（作业集群，批量作业运行）、3（交互式集群，即席分析，支持 Spark/Doris 等引擎内核，内核由 Config.ClusterType 指定）、4（实时集群，Flink 实时任务）
+        :type ResourceType: int
+        :param _FlinkSQLStatus: <p>Flink SQL 任务开关状态（仅实时集群 ClusterType=Flink 有意义；值域与 Oceanus ClusterSession.Status 对齐）。0-未指定；1-未开启；2-开启中；3-已开启（可承接 Flink SQL 查询）；4-开启失败；5-关闭中。上游筛选口径：ResourceType=4 且 ClusterType=Flink 且 FlinkSQLStatus=3</p>
+        :type FlinkSQLStatus: int
+        :param _ComputeResourceId: 计算资源 ID（规范命名，替代已废弃的 ResourceId）；与 ResourceId 双写同值
+        :type ComputeResourceId: str
+        :param _BillType: 计费模式。枚举值：postpaid（按量计费）、prepaid（包年包月）
+        :type BillType: str
+        """
+        self._ClusterType = None
+        self._EngineId = None
+        self._ExecAvailableStatus = None
+        self._ResourceId = None
+        self._ResourceName = None
+        self._ResourceStatus = None
+        self._ResourceType = None
+        self._FlinkSQLStatus = None
+        self._ComputeResourceId = None
+        self._BillType = None
+
+    @property
+    def ClusterType(self):
+        r"""集群类型（引擎内核类型）。枚举值：SPARK（Spark 集群）、RAY（Ray 集群）、Flink（实时集群）、DORIS（TCHouse-D 集群）
+        :rtype: str
+        """
+        return self._ClusterType
+
+    @ClusterType.setter
+    def ClusterType(self, ClusterType):
+        self._ClusterType = ClusterType
+
+    @property
+    def EngineId(self):
+        r"""<p>引擎 ID</p>
+        :rtype: str
+        """
+        return self._EngineId
+
+    @EngineId.setter
+    def EngineId(self, EngineId):
+        self._EngineId = EngineId
+
+    @property
+    def ExecAvailableStatus(self):
+        r"""根据计算资源状态映射的执行可用状态。枚举值：0 不可用、1 可用
+        :rtype: int
+        """
+        return self._ExecAvailableStatus
+
+    @ExecAvailableStatus.setter
+    def ExecAvailableStatus(self, ExecAvailableStatus):
+        self._ExecAvailableStatus = ExecAvailableStatus
+
+    @property
+    def ResourceId(self):
+        r"""<p>[已废弃，请使用 ComputeResourceId]（原描述：资源 ID）</p>
+        :rtype: str
+        """
+        return self._ResourceId
+
+    @ResourceId.setter
+    def ResourceId(self, ResourceId):
+        self._ResourceId = ResourceId
+
+    @property
+    def ResourceName(self):
+        r"""<p>资源名称</p>
+        :rtype: str
+        """
+        return self._ResourceName
+
+    @ResourceName.setter
+    def ResourceName(self, ResourceName):
+        self._ResourceName = ResourceName
+
+    @property
+    def ResourceStatus(self):
+        r"""资源状态。枚举值：1 待创建、2 创建中、3 运行中、4 已停止、5 停止中、6 启动中、7 更新中、8 删除中、9 已删除、10 隔离中、11 已隔离、13 失败、14 续费中、15 待支付（12 未使用）
+        :rtype: int
+        """
+        return self._ResourceStatus
+
+    @ResourceStatus.setter
+    def ResourceStatus(self, ResourceStatus):
+        self._ResourceStatus = ResourceStatus
+
+    @property
+    def ResourceType(self):
+        r"""资源类型。枚举值：1（平台集群，仅 CPU，用于数据接入，不支持集群类型）、2（作业集群，批量作业运行）、3（交互式集群，即席分析，支持 Spark/Doris 等引擎内核，内核由 Config.ClusterType 指定）、4（实时集群，Flink 实时任务）
+        :rtype: int
+        """
+        return self._ResourceType
+
+    @ResourceType.setter
+    def ResourceType(self, ResourceType):
+        self._ResourceType = ResourceType
+
+    @property
+    def FlinkSQLStatus(self):
+        r"""<p>Flink SQL 任务开关状态（仅实时集群 ClusterType=Flink 有意义；值域与 Oceanus ClusterSession.Status 对齐）。0-未指定；1-未开启；2-开启中；3-已开启（可承接 Flink SQL 查询）；4-开启失败；5-关闭中。上游筛选口径：ResourceType=4 且 ClusterType=Flink 且 FlinkSQLStatus=3</p>
+        :rtype: int
+        """
+        return self._FlinkSQLStatus
+
+    @FlinkSQLStatus.setter
+    def FlinkSQLStatus(self, FlinkSQLStatus):
+        self._FlinkSQLStatus = FlinkSQLStatus
+
+    @property
+    def ComputeResourceId(self):
+        r"""计算资源 ID（规范命名，替代已废弃的 ResourceId）；与 ResourceId 双写同值
+        :rtype: str
+        """
+        return self._ComputeResourceId
+
+    @ComputeResourceId.setter
+    def ComputeResourceId(self, ComputeResourceId):
+        self._ComputeResourceId = ComputeResourceId
+
+    @property
+    def BillType(self):
+        r"""计费模式。枚举值：postpaid（按量计费）、prepaid（包年包月）
+        :rtype: str
+        """
+        return self._BillType
+
+    @BillType.setter
+    def BillType(self, BillType):
+        self._BillType = BillType
+
+
+    def _deserialize(self, params):
+        self._ClusterType = params.get("ClusterType")
+        self._EngineId = params.get("EngineId")
+        self._ExecAvailableStatus = params.get("ExecAvailableStatus")
+        self._ResourceId = params.get("ResourceId")
+        self._ResourceName = params.get("ResourceName")
+        self._ResourceStatus = params.get("ResourceStatus")
+        self._ResourceType = params.get("ResourceType")
+        self._FlinkSQLStatus = params.get("FlinkSQLStatus")
+        self._ComputeResourceId = params.get("ComputeResourceId")
+        self._BillType = params.get("BillType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ComputeConfig(AbstractModel):
+    r"""计算资源配置信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AutoStartStop: <p>是否开启自动启停（默认 true）</p>
+        :type AutoStartStop: bool
+        :param _AutoStopSeconds: <p>自动停止时间（秒），开启 AutoStartStop 后生效，集群空闲超过该时长自动挂起，传引擎时按分钟换算</p>
+        :type AutoStopSeconds: int
+        :param _ClusterType: <p>集群类型（引擎内核类型），仅 ResourceType=3（交互式集群）等支持集群类型的场景生效。枚举值：SPARK（Spark 集群，默认）、RAY（Ray 集群，DLC Serverless Ray）、Flink（Flink 实时集群）、DORIS（Doris 集群，TCHouse-D）。不传默认 SPARK；平台集群（ResourceType=1）不支持此参数，列表集群类型显示为空</p>
+        :type ClusterType: str
+        :param _ComputeType: <p>计算类型：枚举值 1-CPU（默认）、2-GPU；取值 2 时需同时传 InstanceType 和 InstanceCount</p>
+        :type ComputeType: int
+        :param _Ext: <p>扩展信息（JSON 字符串）</p>
+        :type Ext: str
+        :param _InstanceCount: <p>GPU 机器数量，范围 [1, 50]</p>
+        :type InstanceCount: int
+        :param _InstanceType: <p>GPU 机器规格，如 GN10X.2XLARGE40</p>
+        :type InstanceType: str
+        :param _MLEnabled: <p>是否支持机器学习：true-支持，false-不支持（默认 false）</p>
+        :type MLEnabled: bool
+        :param _MaxCU: <p>最大 CU 数（仅数据接入/数据计算型可选，最小 1，最大 256，步长 1，且 max_cu &gt;= min_cu）</p>
+        :type MaxCU: int
+        :param _MaxConcurrency: <p>数据分析型：单实例最大并发数（可选，最小 1，最大 512，步长 1，默认 32）</p>
+        :type MaxConcurrency: int
+        :param _MaxInstances: <p>数据分析型: 实例个数，可选，最小 1，最大 200，步长 1</p>
+        :type MaxInstances: int
+        :param _MinCU: <p>最小 CU 数（仅数据接入/数据计算型可选，最小 1，最大 256，步长 1）</p>
+        :type MinCU: int
+        :param _MinInstances: <p>交互式集群：最小实例数</p>
+        :type MinInstances: int
+        :param _SingleInstanceQuota: <p>数据分析型：单实例配额（CU，可选，最小 1，最大 256，步长 1）</p>
+        :type SingleInstanceQuota: int
+        :param _Spec: <p>规格标识</p>
+        :type Spec: str
+        :param _SpecSnapshot: <p>规格快照（JSON 字符串）</p>
+        :type SpecSnapshot: str
+        :param _SubnetId: <p>子网 ID</p>
+        :type SubnetId: str
+        :param _VpcId: <p>VPC ID</p>
+        :type VpcId: str
+        :param _BoundResourceId: <p>计算资源id</p>
+        :type BoundResourceId: str
+        :param _BoundComputeResourceId: <p>已绑定的计算资源 ID（规范命名，替代已废弃的 BoundResourceId）；空表示未绑定；与 BoundResourceId 双写同值</p>
+        :type BoundComputeResourceId: str
+        :param _Zone: <p>可用区</p>
+        :type Zone: str
+        """
+        self._AutoStartStop = None
+        self._AutoStopSeconds = None
+        self._ClusterType = None
+        self._ComputeType = None
+        self._Ext = None
+        self._InstanceCount = None
+        self._InstanceType = None
+        self._MLEnabled = None
+        self._MaxCU = None
+        self._MaxConcurrency = None
+        self._MaxInstances = None
+        self._MinCU = None
+        self._MinInstances = None
+        self._SingleInstanceQuota = None
+        self._Spec = None
+        self._SpecSnapshot = None
+        self._SubnetId = None
+        self._VpcId = None
+        self._BoundResourceId = None
+        self._BoundComputeResourceId = None
+        self._Zone = None
+
+    @property
+    def AutoStartStop(self):
+        r"""<p>是否开启自动启停（默认 true）</p>
+        :rtype: bool
+        """
+        return self._AutoStartStop
+
+    @AutoStartStop.setter
+    def AutoStartStop(self, AutoStartStop):
+        self._AutoStartStop = AutoStartStop
+
+    @property
+    def AutoStopSeconds(self):
+        r"""<p>自动停止时间（秒），开启 AutoStartStop 后生效，集群空闲超过该时长自动挂起，传引擎时按分钟换算</p>
+        :rtype: int
+        """
+        return self._AutoStopSeconds
+
+    @AutoStopSeconds.setter
+    def AutoStopSeconds(self, AutoStopSeconds):
+        self._AutoStopSeconds = AutoStopSeconds
+
+    @property
+    def ClusterType(self):
+        r"""<p>集群类型（引擎内核类型），仅 ResourceType=3（交互式集群）等支持集群类型的场景生效。枚举值：SPARK（Spark 集群，默认）、RAY（Ray 集群，DLC Serverless Ray）、Flink（Flink 实时集群）、DORIS（Doris 集群，TCHouse-D）。不传默认 SPARK；平台集群（ResourceType=1）不支持此参数，列表集群类型显示为空</p>
+        :rtype: str
+        """
+        return self._ClusterType
+
+    @ClusterType.setter
+    def ClusterType(self, ClusterType):
+        self._ClusterType = ClusterType
+
+    @property
+    def ComputeType(self):
+        r"""<p>计算类型：枚举值 1-CPU（默认）、2-GPU；取值 2 时需同时传 InstanceType 和 InstanceCount</p>
+        :rtype: int
+        """
+        return self._ComputeType
+
+    @ComputeType.setter
+    def ComputeType(self, ComputeType):
+        self._ComputeType = ComputeType
+
+    @property
+    def Ext(self):
+        r"""<p>扩展信息（JSON 字符串）</p>
+        :rtype: str
+        """
+        return self._Ext
+
+    @Ext.setter
+    def Ext(self, Ext):
+        self._Ext = Ext
+
+    @property
+    def InstanceCount(self):
+        r"""<p>GPU 机器数量，范围 [1, 50]</p>
+        :rtype: int
+        """
+        return self._InstanceCount
+
+    @InstanceCount.setter
+    def InstanceCount(self, InstanceCount):
+        self._InstanceCount = InstanceCount
+
+    @property
+    def InstanceType(self):
+        r"""<p>GPU 机器规格，如 GN10X.2XLARGE40</p>
+        :rtype: str
+        """
+        return self._InstanceType
+
+    @InstanceType.setter
+    def InstanceType(self, InstanceType):
+        self._InstanceType = InstanceType
+
+    @property
+    def MLEnabled(self):
+        r"""<p>是否支持机器学习：true-支持，false-不支持（默认 false）</p>
+        :rtype: bool
+        """
+        return self._MLEnabled
+
+    @MLEnabled.setter
+    def MLEnabled(self, MLEnabled):
+        self._MLEnabled = MLEnabled
+
+    @property
+    def MaxCU(self):
+        r"""<p>最大 CU 数（仅数据接入/数据计算型可选，最小 1，最大 256，步长 1，且 max_cu &gt;= min_cu）</p>
+        :rtype: int
+        """
+        return self._MaxCU
+
+    @MaxCU.setter
+    def MaxCU(self, MaxCU):
+        self._MaxCU = MaxCU
+
+    @property
+    def MaxConcurrency(self):
+        r"""<p>数据分析型：单实例最大并发数（可选，最小 1，最大 512，步长 1，默认 32）</p>
+        :rtype: int
+        """
+        return self._MaxConcurrency
+
+    @MaxConcurrency.setter
+    def MaxConcurrency(self, MaxConcurrency):
+        self._MaxConcurrency = MaxConcurrency
+
+    @property
+    def MaxInstances(self):
+        r"""<p>数据分析型: 实例个数，可选，最小 1，最大 200，步长 1</p>
+        :rtype: int
+        """
+        return self._MaxInstances
+
+    @MaxInstances.setter
+    def MaxInstances(self, MaxInstances):
+        self._MaxInstances = MaxInstances
+
+    @property
+    def MinCU(self):
+        r"""<p>最小 CU 数（仅数据接入/数据计算型可选，最小 1，最大 256，步长 1）</p>
+        :rtype: int
+        """
+        return self._MinCU
+
+    @MinCU.setter
+    def MinCU(self, MinCU):
+        self._MinCU = MinCU
+
+    @property
+    def MinInstances(self):
+        r"""<p>交互式集群：最小实例数</p>
+        :rtype: int
+        """
+        return self._MinInstances
+
+    @MinInstances.setter
+    def MinInstances(self, MinInstances):
+        self._MinInstances = MinInstances
+
+    @property
+    def SingleInstanceQuota(self):
+        r"""<p>数据分析型：单实例配额（CU，可选，最小 1，最大 256，步长 1）</p>
+        :rtype: int
+        """
+        return self._SingleInstanceQuota
+
+    @SingleInstanceQuota.setter
+    def SingleInstanceQuota(self, SingleInstanceQuota):
+        self._SingleInstanceQuota = SingleInstanceQuota
+
+    @property
+    def Spec(self):
+        r"""<p>规格标识</p>
+        :rtype: str
+        """
+        return self._Spec
+
+    @Spec.setter
+    def Spec(self, Spec):
+        self._Spec = Spec
+
+    @property
+    def SpecSnapshot(self):
+        r"""<p>规格快照（JSON 字符串）</p>
+        :rtype: str
+        """
+        return self._SpecSnapshot
+
+    @SpecSnapshot.setter
+    def SpecSnapshot(self, SpecSnapshot):
+        self._SpecSnapshot = SpecSnapshot
+
+    @property
+    def SubnetId(self):
+        r"""<p>子网 ID</p>
+        :rtype: str
+        """
+        return self._SubnetId
+
+    @SubnetId.setter
+    def SubnetId(self, SubnetId):
+        self._SubnetId = SubnetId
+
+    @property
+    def VpcId(self):
+        r"""<p>VPC ID</p>
+        :rtype: str
+        """
+        return self._VpcId
+
+    @VpcId.setter
+    def VpcId(self, VpcId):
+        self._VpcId = VpcId
+
+    @property
+    def BoundResourceId(self):
+        r"""<p>计算资源id</p>
+        :rtype: str
+        """
+        return self._BoundResourceId
+
+    @BoundResourceId.setter
+    def BoundResourceId(self, BoundResourceId):
+        self._BoundResourceId = BoundResourceId
+
+    @property
+    def BoundComputeResourceId(self):
+        r"""<p>已绑定的计算资源 ID（规范命名，替代已废弃的 BoundResourceId）；空表示未绑定；与 BoundResourceId 双写同值</p>
+        :rtype: str
+        """
+        return self._BoundComputeResourceId
+
+    @BoundComputeResourceId.setter
+    def BoundComputeResourceId(self, BoundComputeResourceId):
+        self._BoundComputeResourceId = BoundComputeResourceId
+
+    @property
+    def Zone(self):
+        r"""<p>可用区</p>
+        :rtype: str
+        """
+        return self._Zone
+
+    @Zone.setter
+    def Zone(self, Zone):
+        self._Zone = Zone
+
+
+    def _deserialize(self, params):
+        self._AutoStartStop = params.get("AutoStartStop")
+        self._AutoStopSeconds = params.get("AutoStopSeconds")
+        self._ClusterType = params.get("ClusterType")
+        self._ComputeType = params.get("ComputeType")
+        self._Ext = params.get("Ext")
+        self._InstanceCount = params.get("InstanceCount")
+        self._InstanceType = params.get("InstanceType")
+        self._MLEnabled = params.get("MLEnabled")
+        self._MaxCU = params.get("MaxCU")
+        self._MaxConcurrency = params.get("MaxConcurrency")
+        self._MaxInstances = params.get("MaxInstances")
+        self._MinCU = params.get("MinCU")
+        self._MinInstances = params.get("MinInstances")
+        self._SingleInstanceQuota = params.get("SingleInstanceQuota")
+        self._Spec = params.get("Spec")
+        self._SpecSnapshot = params.get("SpecSnapshot")
+        self._SubnetId = params.get("SubnetId")
+        self._VpcId = params.get("VpcId")
+        self._BoundResourceId = params.get("BoundResourceId")
+        self._BoundComputeResourceId = params.get("BoundComputeResourceId")
+        self._Zone = params.get("Zone")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ConsoleGroupInfo(AbstractModel):
     r"""控制台用户组信息（对外标准版，与内部 UserGroupRoleInfo 解耦）
 
@@ -4912,6 +5470,277 @@ class CreateCatalogRsp(AbstractModel):
     def _deserialize(self, params):
         self._CatalogId = params.get("CatalogId")
         self._MetaCollectTaskConfigured = params.get("MetaCollectTaskConfigured")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateComputeRequest(AbstractModel):
+    r"""CreateCompute请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WorkspaceId: <p>工作空间 ID</p>
+        :type WorkspaceId: str
+        :param _ResourceName: <p>计算资源名称，字母、数字、下划线，最大 128 字符</p>
+        :type ResourceName: str
+        :param _ResourceType: 计算资源类型，必填，无默认值，需显式指定下列取值之一。枚举值：1（平台集群，仅 CPU，用于数据接入，不支持集群类型）、2（作业集群，批量作业运行）、3（交互式集群，即席分析，支持 Spark/Doris 等引擎内核，内核由 Config.ClusterType 指定）、4（实时集群，Flink 实时任务）。需创建带引擎内核的集群（如 Spark）请传 3，并配合 Config.ClusterType 字段
+        :type ResourceType: int
+        :param _BillType: 计费模式。枚举值：postpaid（按量计费，默认值）、prepaid（包年包月）。规则：取值 prepaid 时必须同时传 PayInfo（TimeSpan 取 1~120）；取值 postpaid 时不应传 PayInfo；不传默认 postpaid
+        :type BillType: str
+        :param _Config: <p>资源配置信息</p>
+        :type Config: :class:`tencentcloud.databuddy.v20260715.models.ComputeConfig`
+        :param _CreateType: 资源创建方式，可选，不传默认为 0。枚举值：0（未指定）、1（仅创建，集群创建后不自动启动）、2（创建并启动，集群创建后自动拉起）。0 与 1 行为一致，均为仅创建；ResourceType=2（作业集群）时后端强制按 2 处理，此参数不生效
+        :type CreateType: int
+        :param _Description: <p>描述信息，最大 300 字符，可选</p>
+        :type Description: str
+        :param _EngineId: 引擎 ID，仅包年包月（BillType=prepaid）场景需要传入：Ray 集群传在 DLC 购买页预创建的引擎 ID，TCHouse-D（ClusterType=DORIS）集群传在 TCHouse-D 购买页预生成的集群 ID；按量计费（postpaid）场景无需传入，由平台自动创建引擎
+        :type EngineId: str
+        :param _EngineVersion: 引擎镜像版本，可选。对应引擎镜像 ID，如 "Standard-S 1.1"、"Ai-Universal"。不传默认使用最新版本；传入时需在配置的镜像列表中存在，否则报错
+        :type EngineVersion: str
+        :param _PayInfo: 付费信息，仅 BillType=prepaid（包年包月）时必填，postpaid 时不应传。TimeSpan：购买时长，必填，1~120；TimeUnit：时长单位，m-月（默认）、y-年；AutoRenew：续费方式，0-手动续费（默认）、1-自动续费、2-明确不续费
+        :type PayInfo: :class:`tencentcloud.databuddy.v20260715.models.PayInfoOpenAPI`
+        """
+        self._WorkspaceId = None
+        self._ResourceName = None
+        self._ResourceType = None
+        self._BillType = None
+        self._Config = None
+        self._CreateType = None
+        self._Description = None
+        self._EngineId = None
+        self._EngineVersion = None
+        self._PayInfo = None
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间 ID</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def ResourceName(self):
+        r"""<p>计算资源名称，字母、数字、下划线，最大 128 字符</p>
+        :rtype: str
+        """
+        return self._ResourceName
+
+    @ResourceName.setter
+    def ResourceName(self, ResourceName):
+        self._ResourceName = ResourceName
+
+    @property
+    def ResourceType(self):
+        r"""计算资源类型，必填，无默认值，需显式指定下列取值之一。枚举值：1（平台集群，仅 CPU，用于数据接入，不支持集群类型）、2（作业集群，批量作业运行）、3（交互式集群，即席分析，支持 Spark/Doris 等引擎内核，内核由 Config.ClusterType 指定）、4（实时集群，Flink 实时任务）。需创建带引擎内核的集群（如 Spark）请传 3，并配合 Config.ClusterType 字段
+        :rtype: int
+        """
+        return self._ResourceType
+
+    @ResourceType.setter
+    def ResourceType(self, ResourceType):
+        self._ResourceType = ResourceType
+
+    @property
+    def BillType(self):
+        r"""计费模式。枚举值：postpaid（按量计费，默认值）、prepaid（包年包月）。规则：取值 prepaid 时必须同时传 PayInfo（TimeSpan 取 1~120）；取值 postpaid 时不应传 PayInfo；不传默认 postpaid
+        :rtype: str
+        """
+        return self._BillType
+
+    @BillType.setter
+    def BillType(self, BillType):
+        self._BillType = BillType
+
+    @property
+    def Config(self):
+        r"""<p>资源配置信息</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.ComputeConfig`
+        """
+        return self._Config
+
+    @Config.setter
+    def Config(self, Config):
+        self._Config = Config
+
+    @property
+    def CreateType(self):
+        r"""资源创建方式，可选，不传默认为 0。枚举值：0（未指定）、1（仅创建，集群创建后不自动启动）、2（创建并启动，集群创建后自动拉起）。0 与 1 行为一致，均为仅创建；ResourceType=2（作业集群）时后端强制按 2 处理，此参数不生效
+        :rtype: int
+        """
+        return self._CreateType
+
+    @CreateType.setter
+    def CreateType(self, CreateType):
+        self._CreateType = CreateType
+
+    @property
+    def Description(self):
+        r"""<p>描述信息，最大 300 字符，可选</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def EngineId(self):
+        r"""引擎 ID，仅包年包月（BillType=prepaid）场景需要传入：Ray 集群传在 DLC 购买页预创建的引擎 ID，TCHouse-D（ClusterType=DORIS）集群传在 TCHouse-D 购买页预生成的集群 ID；按量计费（postpaid）场景无需传入，由平台自动创建引擎
+        :rtype: str
+        """
+        return self._EngineId
+
+    @EngineId.setter
+    def EngineId(self, EngineId):
+        self._EngineId = EngineId
+
+    @property
+    def EngineVersion(self):
+        r"""引擎镜像版本，可选。对应引擎镜像 ID，如 "Standard-S 1.1"、"Ai-Universal"。不传默认使用最新版本；传入时需在配置的镜像列表中存在，否则报错
+        :rtype: str
+        """
+        return self._EngineVersion
+
+    @EngineVersion.setter
+    def EngineVersion(self, EngineVersion):
+        self._EngineVersion = EngineVersion
+
+    @property
+    def PayInfo(self):
+        r"""付费信息，仅 BillType=prepaid（包年包月）时必填，postpaid 时不应传。TimeSpan：购买时长，必填，1~120；TimeUnit：时长单位，m-月（默认）、y-年；AutoRenew：续费方式，0-手动续费（默认）、1-自动续费、2-明确不续费
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.PayInfoOpenAPI`
+        """
+        return self._PayInfo
+
+    @PayInfo.setter
+    def PayInfo(self, PayInfo):
+        self._PayInfo = PayInfo
+
+
+    def _deserialize(self, params):
+        self._WorkspaceId = params.get("WorkspaceId")
+        self._ResourceName = params.get("ResourceName")
+        self._ResourceType = params.get("ResourceType")
+        self._BillType = params.get("BillType")
+        if params.get("Config") is not None:
+            self._Config = ComputeConfig()
+            self._Config._deserialize(params.get("Config"))
+        self._CreateType = params.get("CreateType")
+        self._Description = params.get("Description")
+        self._EngineId = params.get("EngineId")
+        self._EngineVersion = params.get("EngineVersion")
+        if params.get("PayInfo") is not None:
+            self._PayInfo = PayInfoOpenAPI()
+            self._PayInfo._deserialize(params.get("PayInfo"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateComputeResponse(AbstractModel):
+    r"""CreateCompute返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>创建计算资源返回结果</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.CreateComputeRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>创建计算资源返回结果</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.CreateComputeRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = CreateComputeRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class CreateComputeRsp(AbstractModel):
+    r"""创建计算资源返回结果
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ResourceId: [已废弃，请使用 ComputeResourceId] 创建成功返回的计算资源 ID；与 ComputeResourceId 双写同值
+        :type ResourceId: str
+        :param _ComputeResourceId: 创建成功返回的计算资源 ID（规范命名，替代已废弃的 ResourceId）；与 ResourceId 双写同值
+        :type ComputeResourceId: str
+        """
+        self._ResourceId = None
+        self._ComputeResourceId = None
+
+    @property
+    def ResourceId(self):
+        r"""[已废弃，请使用 ComputeResourceId] 创建成功返回的计算资源 ID；与 ComputeResourceId 双写同值
+        :rtype: str
+        """
+        return self._ResourceId
+
+    @ResourceId.setter
+    def ResourceId(self, ResourceId):
+        self._ResourceId = ResourceId
+
+    @property
+    def ComputeResourceId(self):
+        r"""创建成功返回的计算资源 ID（规范命名，替代已废弃的 ResourceId）；与 ResourceId 双写同值
+        :rtype: str
+        """
+        return self._ComputeResourceId
+
+    @ComputeResourceId.setter
+    def ComputeResourceId(self, ComputeResourceId):
+        self._ComputeResourceId = ComputeResourceId
+
+
+    def _deserialize(self, params):
+        self._ResourceId = params.get("ResourceId")
+        self._ComputeResourceId = params.get("ComputeResourceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -16098,6 +16927,335 @@ class GetCatalogRsp(AbstractModel):
         if params.get("Catalog") is not None:
             self._Catalog = Catalog()
             self._Catalog._deserialize(params.get("Catalog"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class GetComputeRequest(AbstractModel):
+    r"""GetCompute请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WorkspaceId: 工作空间 ID
+        :type WorkspaceId: str
+        :param _ComputeResourceId: 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
+        :type ComputeResourceId: str
+        """
+        self._WorkspaceId = None
+        self._ComputeResourceId = None
+
+    @property
+    def WorkspaceId(self):
+        r"""工作空间 ID
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def ComputeResourceId(self):
+        r"""计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
+        :rtype: str
+        """
+        return self._ComputeResourceId
+
+    @ComputeResourceId.setter
+    def ComputeResourceId(self, ComputeResourceId):
+        self._ComputeResourceId = ComputeResourceId
+
+
+    def _deserialize(self, params):
+        self._WorkspaceId = params.get("WorkspaceId")
+        self._ComputeResourceId = params.get("ComputeResourceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class GetComputeResponse(AbstractModel):
+    r"""GetCompute返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: 查询计算资源详情返回结果
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.GetComputeRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""查询计算资源详情返回结果
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.GetComputeRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = GetComputeRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class GetComputeRsp(AbstractModel):
+    r"""查询计算资源详情返回结果
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AccessInfos: 接入信息列表
+        :type AccessInfos: list of ComputeAccessInfo
+        :param _BasicInfo: 基本信息
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BasicInfo: :class:`tencentcloud.databuddy.v20260715.models.ComputeBasicInfo`
+        :param _BillType: 计费模式。枚举值：postpaid（按量计费）、prepaid（包年包月）
+        :type BillType: str
+        :param _Capabilities: 资源能力列表：当前调用者对该计算资源拥有的操作能力，由平台 ACL 权限按最高档位收敛后返回。取值：read（查看资源）、read1（备用查看标识，历史兼容字段，始终与 read 成对返回、语义相同且无独立业务含义，调用方按 read 判断即可）、edit（编辑资源配置）、delete（删除资源）、manage（管理资源，含授权、变配与绑定）、run（启动资源）、stop（停止资源）、use（使用资源提交任务）。返回规则：MANAGE 档返回 read/read1/delete/edit/manage/run/stop/use 共 8 项；EDIT 档返回 read/read1/edit/run/stop/use；USE 档返回 read/read1/use；VIEW 档返回 read/read1；无查看权限时 GetCompute 直接返回权限错误，不返回空列表
+        :type Capabilities: list of str
+        :param _CreateTime: 创建时间，Unix 时间戳（毫秒）
+        :type CreateTime: str
+        :param _Creator: 创建者
+        :type Creator: str
+        :param _Description: 描述信息
+        :type Description: str
+        :param _EngineId: 引擎 ID
+        :type EngineId: str
+        :param _EngineRegion: 引擎地域
+        :type EngineRegion: str
+        :param _ExpirationTime: 到期时间，Unix 时间戳（毫秒）
+        :type ExpirationTime: str
+        :param _PayInfo: 付费信息
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PayInfo: :class:`tencentcloud.databuddy.v20260715.models.PayInfoOpenAPI`
+        :param _ResourceConfig: 资源配置信息
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ResourceConfig: :class:`tencentcloud.databuddy.v20260715.models.ComputeConfig`
+        :param _UpdateTime: 更新时间，Unix 时间戳（毫秒）
+        :type UpdateTime: str
+        """
+        self._AccessInfos = None
+        self._BasicInfo = None
+        self._BillType = None
+        self._Capabilities = None
+        self._CreateTime = None
+        self._Creator = None
+        self._Description = None
+        self._EngineId = None
+        self._EngineRegion = None
+        self._ExpirationTime = None
+        self._PayInfo = None
+        self._ResourceConfig = None
+        self._UpdateTime = None
+
+    @property
+    def AccessInfos(self):
+        r"""接入信息列表
+        :rtype: list of ComputeAccessInfo
+        """
+        return self._AccessInfos
+
+    @AccessInfos.setter
+    def AccessInfos(self, AccessInfos):
+        self._AccessInfos = AccessInfos
+
+    @property
+    def BasicInfo(self):
+        r"""基本信息
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.ComputeBasicInfo`
+        """
+        return self._BasicInfo
+
+    @BasicInfo.setter
+    def BasicInfo(self, BasicInfo):
+        self._BasicInfo = BasicInfo
+
+    @property
+    def BillType(self):
+        r"""计费模式。枚举值：postpaid（按量计费）、prepaid（包年包月）
+        :rtype: str
+        """
+        return self._BillType
+
+    @BillType.setter
+    def BillType(self, BillType):
+        self._BillType = BillType
+
+    @property
+    def Capabilities(self):
+        r"""资源能力列表：当前调用者对该计算资源拥有的操作能力，由平台 ACL 权限按最高档位收敛后返回。取值：read（查看资源）、read1（备用查看标识，历史兼容字段，始终与 read 成对返回、语义相同且无独立业务含义，调用方按 read 判断即可）、edit（编辑资源配置）、delete（删除资源）、manage（管理资源，含授权、变配与绑定）、run（启动资源）、stop（停止资源）、use（使用资源提交任务）。返回规则：MANAGE 档返回 read/read1/delete/edit/manage/run/stop/use 共 8 项；EDIT 档返回 read/read1/edit/run/stop/use；USE 档返回 read/read1/use；VIEW 档返回 read/read1；无查看权限时 GetCompute 直接返回权限错误，不返回空列表
+        :rtype: list of str
+        """
+        return self._Capabilities
+
+    @Capabilities.setter
+    def Capabilities(self, Capabilities):
+        self._Capabilities = Capabilities
+
+    @property
+    def CreateTime(self):
+        r"""创建时间，Unix 时间戳（毫秒）
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def Creator(self):
+        r"""创建者
+        :rtype: str
+        """
+        return self._Creator
+
+    @Creator.setter
+    def Creator(self, Creator):
+        self._Creator = Creator
+
+    @property
+    def Description(self):
+        r"""描述信息
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def EngineId(self):
+        r"""引擎 ID
+        :rtype: str
+        """
+        return self._EngineId
+
+    @EngineId.setter
+    def EngineId(self, EngineId):
+        self._EngineId = EngineId
+
+    @property
+    def EngineRegion(self):
+        r"""引擎地域
+        :rtype: str
+        """
+        return self._EngineRegion
+
+    @EngineRegion.setter
+    def EngineRegion(self, EngineRegion):
+        self._EngineRegion = EngineRegion
+
+    @property
+    def ExpirationTime(self):
+        r"""到期时间，Unix 时间戳（毫秒）
+        :rtype: str
+        """
+        return self._ExpirationTime
+
+    @ExpirationTime.setter
+    def ExpirationTime(self, ExpirationTime):
+        self._ExpirationTime = ExpirationTime
+
+    @property
+    def PayInfo(self):
+        r"""付费信息
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.PayInfoOpenAPI`
+        """
+        return self._PayInfo
+
+    @PayInfo.setter
+    def PayInfo(self, PayInfo):
+        self._PayInfo = PayInfo
+
+    @property
+    def ResourceConfig(self):
+        r"""资源配置信息
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.ComputeConfig`
+        """
+        return self._ResourceConfig
+
+    @ResourceConfig.setter
+    def ResourceConfig(self, ResourceConfig):
+        self._ResourceConfig = ResourceConfig
+
+    @property
+    def UpdateTime(self):
+        r"""更新时间，Unix 时间戳（毫秒）
+        :rtype: str
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+
+    def _deserialize(self, params):
+        if params.get("AccessInfos") is not None:
+            self._AccessInfos = []
+            for item in params.get("AccessInfos"):
+                obj = ComputeAccessInfo()
+                obj._deserialize(item)
+                self._AccessInfos.append(obj)
+        if params.get("BasicInfo") is not None:
+            self._BasicInfo = ComputeBasicInfo()
+            self._BasicInfo._deserialize(params.get("BasicInfo"))
+        self._BillType = params.get("BillType")
+        self._Capabilities = params.get("Capabilities")
+        self._CreateTime = params.get("CreateTime")
+        self._Creator = params.get("Creator")
+        self._Description = params.get("Description")
+        self._EngineId = params.get("EngineId")
+        self._EngineRegion = params.get("EngineRegion")
+        self._ExpirationTime = params.get("ExpirationTime")
+        if params.get("PayInfo") is not None:
+            self._PayInfo = PayInfoOpenAPI()
+            self._PayInfo._deserialize(params.get("PayInfo"))
+        if params.get("ResourceConfig") is not None:
+            self._ResourceConfig = ComputeConfig()
+            self._ResourceConfig._deserialize(params.get("ResourceConfig"))
+        self._UpdateTime = params.get("UpdateTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -32670,12 +33828,14 @@ class NameIdentifier(AbstractModel):
         :type CatalogSource: str
         :param _Status: <p>TCLAKE Catalog取值：（注册中0，待测试1，连接成功2，连接失败3，删除中4，已删除5）<br>SETATS Catalog取值：（Creating=30, Available=31, Deleted=32, Scaling=33, Isolated=34, Failed=35，未知=0）</p>
         :type Status: str
-        :param _ConnectionId: 数据源连接ID（仅 CONNECTION 来源时返回）
+        :param _ConnectionId: <p>数据源连接ID（仅 CONNECTION 来源时返回）</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ConnectionId: str
-        :param _ConnectionName: 数据源连接名称（仅CatalogSource=CONNECTION）
+        :param _ConnectionName: <p>数据源连接名称（仅CatalogSource=CONNECTION）</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ConnectionName: str
+        :param _ConnectionType: <p>数据源类型（仅 CONNECTION 来源时返回）</p>
+        :type ConnectionType: str
         """
         self._Name = None
         self._Namespace = None
@@ -32683,6 +33843,7 @@ class NameIdentifier(AbstractModel):
         self._Status = None
         self._ConnectionId = None
         self._ConnectionName = None
+        self._ConnectionType = None
 
     @property
     def Name(self):
@@ -32733,7 +33894,7 @@ class NameIdentifier(AbstractModel):
 
     @property
     def ConnectionId(self):
-        r"""数据源连接ID（仅 CONNECTION 来源时返回）
+        r"""<p>数据源连接ID（仅 CONNECTION 来源时返回）</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -32745,7 +33906,7 @@ class NameIdentifier(AbstractModel):
 
     @property
     def ConnectionName(self):
-        r"""数据源连接名称（仅CatalogSource=CONNECTION）
+        r"""<p>数据源连接名称（仅CatalogSource=CONNECTION）</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -32755,6 +33916,17 @@ class NameIdentifier(AbstractModel):
     def ConnectionName(self, ConnectionName):
         self._ConnectionName = ConnectionName
 
+    @property
+    def ConnectionType(self):
+        r"""<p>数据源类型（仅 CONNECTION 来源时返回）</p>
+        :rtype: str
+        """
+        return self._ConnectionType
+
+    @ConnectionType.setter
+    def ConnectionType(self, ConnectionType):
+        self._ConnectionType = ConnectionType
+
 
     def _deserialize(self, params):
         self._Name = params.get("Name")
@@ -32763,6 +33935,7 @@ class NameIdentifier(AbstractModel):
         self._Status = params.get("Status")
         self._ConnectionId = params.get("ConnectionId")
         self._ConnectionName = params.get("ConnectionName")
+        self._ConnectionType = params.get("ConnectionType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -33719,6 +34892,72 @@ class Partitioning(AbstractModel):
         if params.get("TruncatePartitioning") is not None:
             self._TruncatePartitioning = TruncatePartitioning()
             self._TruncatePartitioning._deserialize(params.get("TruncatePartitioning"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PayInfoOpenAPI(AbstractModel):
+    r"""付费信息（OpenAPI）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AutoRenew: 自动续费。枚举值：0-手动续费（默认）、1-自动续费、2-明确不续费；后付费无需续费，固定 0
+        :type AutoRenew: int
+        :param _TimeSpan: 购买/续费时长，包年包月必填，最少 1，最长 120
+        :type TimeSpan: int
+        :param _TimeUnit: 时长单位。枚举值：m（月，默认）、y（年）；实时集群包年包月仅接受 m 或 y
+        :type TimeUnit: str
+        """
+        self._AutoRenew = None
+        self._TimeSpan = None
+        self._TimeUnit = None
+
+    @property
+    def AutoRenew(self):
+        r"""自动续费。枚举值：0-手动续费（默认）、1-自动续费、2-明确不续费；后付费无需续费，固定 0
+        :rtype: int
+        """
+        return self._AutoRenew
+
+    @AutoRenew.setter
+    def AutoRenew(self, AutoRenew):
+        self._AutoRenew = AutoRenew
+
+    @property
+    def TimeSpan(self):
+        r"""购买/续费时长，包年包月必填，最少 1，最长 120
+        :rtype: int
+        """
+        return self._TimeSpan
+
+    @TimeSpan.setter
+    def TimeSpan(self, TimeSpan):
+        self._TimeSpan = TimeSpan
+
+    @property
+    def TimeUnit(self):
+        r"""时长单位。枚举值：m（月，默认）、y（年）；实时集群包年包月仅接受 m 或 y
+        :rtype: str
+        """
+        return self._TimeUnit
+
+    @TimeUnit.setter
+    def TimeUnit(self, TimeUnit):
+        self._TimeUnit = TimeUnit
+
+
+    def _deserialize(self, params):
+        self._AutoRenew = params.get("AutoRenew")
+        self._TimeSpan = params.get("TimeSpan")
+        self._TimeUnit = params.get("TimeUnit")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -43895,6 +45134,200 @@ class UpdateCatalogRsp(AbstractModel):
 
     def _deserialize(self, params):
         self._Result = params.get("Result")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class UpdateComputeRequest(AbstractModel):
+    r"""UpdateCompute请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WorkspaceId: <p>工作空间 ID</p>
+        :type WorkspaceId: str
+        :param _ComputeResourceId: 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
+        :type ComputeResourceId: str
+        :param _Config: <p>资源配置信息</p>
+        :type Config: :class:`tencentcloud.databuddy.v20260715.models.ComputeConfig`
+        :param _Description: <p>描述信息</p>
+        :type Description: str
+        :param _ResourceName: <p>计算资源名称</p>
+        :type ResourceName: str
+        :param _UpdateFields: <p>更新字段掩码，空列表表示全量更新，包含 &quot;Config&quot; 触发引擎变配</p>
+        :type UpdateFields: list of str
+        """
+        self._WorkspaceId = None
+        self._ComputeResourceId = None
+        self._Config = None
+        self._Description = None
+        self._ResourceName = None
+        self._UpdateFields = None
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间 ID</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def ComputeResourceId(self):
+        r"""计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）。替代已废弃的 ResourceId；过渡期 ComputeResourceId 与 ResourceId 至少传一个，同时传时必须一致
+        :rtype: str
+        """
+        return self._ComputeResourceId
+
+    @ComputeResourceId.setter
+    def ComputeResourceId(self, ComputeResourceId):
+        self._ComputeResourceId = ComputeResourceId
+
+    @property
+    def Config(self):
+        r"""<p>资源配置信息</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.ComputeConfig`
+        """
+        return self._Config
+
+    @Config.setter
+    def Config(self, Config):
+        self._Config = Config
+
+    @property
+    def Description(self):
+        r"""<p>描述信息</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def ResourceName(self):
+        r"""<p>计算资源名称</p>
+        :rtype: str
+        """
+        return self._ResourceName
+
+    @ResourceName.setter
+    def ResourceName(self, ResourceName):
+        self._ResourceName = ResourceName
+
+    @property
+    def UpdateFields(self):
+        r"""<p>更新字段掩码，空列表表示全量更新，包含 &quot;Config&quot; 触发引擎变配</p>
+        :rtype: list of str
+        """
+        return self._UpdateFields
+
+    @UpdateFields.setter
+    def UpdateFields(self, UpdateFields):
+        self._UpdateFields = UpdateFields
+
+
+    def _deserialize(self, params):
+        self._WorkspaceId = params.get("WorkspaceId")
+        self._ComputeResourceId = params.get("ComputeResourceId")
+        if params.get("Config") is not None:
+            self._Config = ComputeConfig()
+            self._Config._deserialize(params.get("Config"))
+        self._Description = params.get("Description")
+        self._ResourceName = params.get("ResourceName")
+        self._UpdateFields = params.get("UpdateFields")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class UpdateComputeResponse(AbstractModel):
+    r"""UpdateCompute返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>更新计算资源返回结果</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.UpdateComputeRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>更新计算资源返回结果</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.UpdateComputeRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = UpdateComputeRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
+class UpdateComputeRsp(AbstractModel):
+    r"""更新计算资源返回结果
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Status: 操作是否成功
+        :type Status: bool
+        """
+        self._Status = None
+
+    @property
+    def Status(self):
+        r"""操作是否成功
+        :rtype: bool
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+
+    def _deserialize(self, params):
+        self._Status = params.get("Status")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

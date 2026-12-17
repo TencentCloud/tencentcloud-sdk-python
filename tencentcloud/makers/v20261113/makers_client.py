@@ -49,6 +49,29 @@ class MakersClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def BindKVNamespaceToProject(self, request):
+        r"""将当前账号和站点下的新 KV 命名空间按变量名绑定到同站点的存活项目；不接受旧 KV 命名空间。成功时无业务返回字段。
+
+        :param request: Request instance for BindKVNamespaceToProject.
+        :type request: :class:`tencentcloud.makers.v20261113.models.BindKVNamespaceToProjectRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.BindKVNamespaceToProjectResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("BindKVNamespaceToProject", params, headers=headers)
+            response = json.loads(body)
+            model = models.BindKVNamespaceToProjectResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def BlockProject(self, request):
         r"""封禁或解封当前账号指定站点下的项目及域名。Status 支持 Ban或Normal。
 
@@ -187,6 +210,29 @@ class MakersClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateKVNamespace(self, request):
+        r"""在显式指定的站点创建新 KV 命名空间，返回其 NamespaceId；创建时不可传入 NamespaceId。
+
+        :param request: Request instance for CreateKVNamespace.
+        :type request: :class:`tencentcloud.makers.v20261113.models.CreateKVNamespaceRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.CreateKVNamespaceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateKVNamespace", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateKVNamespaceResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateProject(self, request):
         r"""创建项目。上传制品时 Provider 传 Upload，Channel 传 Custom。
 
@@ -316,6 +362,52 @@ class MakersClient(AbstractClient):
             body = self.call("DeleteEventSubscriptions", params, headers=headers)
             response = json.loads(body)
             model = models.DeleteEventSubscriptionsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteKVNamespace(self, request):
+        r"""删除指定站点内已无项目绑定的新 KV 命名空间。仍被任何项目绑定时返回 ResourceInUse.KVNamespaceBound，须先解除全部绑定；不支持 Force 参数，不级联解绑。命名空间不存在时返回错误，不按删除成功处理。成功时无业务返回字段。
+
+        :param request: Request instance for DeleteKVNamespace.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DeleteKVNamespaceRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DeleteKVNamespaceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteKVNamespace", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteKVNamespaceResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteKVRecord(self, request):
+        r"""按完整键名删除单条记录，成功时无业务返回字段。已确认键不存在也视为成功；命名空间不存在、无权限或服务出错不视为成功。
+
+        :param request: Request instance for DeleteKVRecord.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DeleteKVRecordRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DeleteKVRecordResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteKVRecord", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteKVRecordResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -739,6 +831,98 @@ class MakersClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeKVBindings(self, request):
+        r"""查询当前账号在指定站点的新 KV 项目绑定。省略所有过滤条件时列出本站新 KV 的绑定；同时传入 NamespaceId 和 ProjectId 时取交集。按 ProjectId 查询时，项目校验可能返回 ResourceNotFound。
+
+        :param request: Request instance for DescribeKVBindings.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribeKVBindingsRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribeKVBindingsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeKVBindings", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeKVBindingsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeKVKeys(self, request):
+        r"""在指定命名空间内分页列出键名，可按前缀过滤；不返回值。NextCursor 为空字符串时停止翻页。
+
+        :param request: Request instance for DescribeKVKeys.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribeKVKeysRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribeKVKeysResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeKVKeys", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeKVKeysResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeKVNamespaces(self, request):
+        r"""查询当前账号在指定站点的新 KV 命名空间。省略所有过滤条件时列出本站新 KV；同时传入 NamespaceId 和 Name 时取交集，Name 精确相等，不支持 LIKE 模糊匹配。
+
+        :param request: Request instance for DescribeKVNamespaces.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribeKVNamespacesRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribeKVNamespacesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeKVNamespaces", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeKVNamespacesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeKVRecord(self, request):
+        r"""按完整键名读取单条记录。仅确认键不存在时返回 Found=false、Value=null；无权限、命名空间不存在或服务出错均不算缺键。
+
+        :param request: Request instance for DescribeKVRecord.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribeKVRecordRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribeKVRecordResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeKVRecord", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeKVRecordResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeProjectDatabases(self, request):
         r"""列出某项目已绑定的库，按绑定时间降序。已删除的库不出现。
 
@@ -1084,6 +1268,29 @@ class MakersClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def PutKVRecord(self, request):
+        r"""写入单条文本记录；键已存在时覆盖其值。不支持设置过期时间。存储容量限制只阻止写入；同时达到写操作配额时优先返回 LimitExceeded.CreateKvStorageQuotaExceeded。成功时无业务返回字段。
+
+        :param request: Request instance for PutKVRecord.
+        :type request: :class:`tencentcloud.makers.v20261113.models.PutKVRecordRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.PutKVRecordResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("PutKVRecord", params, headers=headers)
+            response = json.loads(body)
+            model = models.PutKVRecordResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def RevealDatabaseCredential(self, request):
         r"""下发 Data API 的 pk_、sk_ 和地址。库必须 READY。Scope 只接受 authenticator。不返回数据库密码。
 
@@ -1167,6 +1374,29 @@ class MakersClient(AbstractClient):
             body = self.call("UnbindDatabase", params, headers=headers)
             response = json.loads(body)
             model = models.UnbindDatabaseResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def UnbindKVNamespaceFromProject(self, request):
+        r"""解除指定站点内新 KV 命名空间与项目的绑定。两者均仍有效时，即使绑定已不存在，重复解绑也成功；项目校验可能返回 ResourceNotFound。解绑只修改管理面配置，不会实时撤销已部署版本的访问权；原部署需重新部署或刷新相关配置后才生效。成功时无业务返回字段。
+
+        :param request: Request instance for UnbindKVNamespaceFromProject.
+        :type request: :class:`tencentcloud.makers.v20261113.models.UnbindKVNamespaceFromProjectRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.UnbindKVNamespaceFromProjectResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("UnbindKVNamespaceFromProject", params, headers=headers)
+            response = json.loads(body)
+            model = models.UnbindKVNamespaceFromProjectResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

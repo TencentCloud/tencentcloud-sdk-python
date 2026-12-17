@@ -140,6 +140,9 @@ FAILEDOPERATION_MONITORDISABLED = 'FailedOperation.MonitorDisabled'
 # 查询失败
 FAILEDOPERATION_MONITORPROMETHEUSQUERYFAILED = 'FailedOperation.MonitorPrometheusQueryFailed'
 
+# 查询 Prometheus 被限流，请稍后重试
+FAILEDOPERATION_MONITORPROMETHEUSRATELIMITED = 'FailedOperation.MonitorPrometheusRateLimited'
+
 # The  datasource vpc has been bound to the engine
 FAILEDOPERATION_NETWORKCONNECTIONEXIST = 'FailedOperation.NetworkConnectionExist'
 

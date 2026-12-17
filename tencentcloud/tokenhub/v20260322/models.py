@@ -4647,14 +4647,14 @@ class DescribeTokenPlanRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TeamId: 套餐 ID。可通过 DescribeTokenPlanList 接口获取。
+        :param _TeamId: <p>套餐 ID。可通过 DescribeTokenPlanList 接口获取。</p>
         :type TeamId: str
         """
         self._TeamId = None
 
     @property
     def TeamId(self):
-        r"""套餐 ID。可通过 DescribeTokenPlanList 接口获取。
+        r"""<p>套餐 ID。可通过 DescribeTokenPlanList 接口获取。</p>
         :rtype: str
         """
         return self._TeamId
@@ -4683,38 +4683,46 @@ class DescribeTokenPlanResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TeamId: 套餐 ID。
+        :param _TeamId: <p>套餐 ID。</p>
         :type TeamId: str
-        :param _Name: 套餐名称。
+        :param _Name: <p>套餐名称。</p>
         :type Name: str
-        :param _AppId: 主账号 APP ID。
+        :param _AppId: <p>主账号 APP ID。</p>
         :type AppId: str
-        :param _Uin: 主账号 UIN。
+        :param _Uin: <p>主账号 UIN。</p>
         :type Uin: str
-        :param _Status: 状态。取值：enable（启用）、disable（停用）。
+        :param _Status: <p>状态。取值：enable（启用）、disable（停用）。</p>
         :type Status: str
-        :param _StopReason: 关停原因。取值：取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。
+        :param _StopReason: <p>关停原因。取值：取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。</p>
         :type StopReason: str
-        :param _ApiKeyMax: 可创建APIKey 上限。
+        :param _ApiKeyMax: <p>可创建APIKey 上限。</p>
         :type ApiKeyMax: int
-        :param _PrepayResourceID: 云计费预付费资源包 ID。
+        :param _PrepayResourceID: <p>云计费预付费资源包 ID。</p>
         :type PrepayResourceID: str
-        :param _Creator: 创建人，子账号创建的套餐将展示子账号UIN。
+        :param _Creator: <p>创建人，子账号创建的套餐将展示子账号UIN。</p>
         :type Creator: str
-        :param _CreatedAt: 创建时间。
+        :param _CreatedAt: <p>创建时间。</p>
         :type CreatedAt: str
-        :param _UpdatedAt: 更新时间。
+        :param _UpdatedAt: <p>更新时间。</p>
         :type UpdatedAt: str
-        :param _PackageInfo: 套餐包基本信息
+        :param _PackageInfo: <p>套餐包基本信息</p>
         :type PackageInfo: :class:`tencentcloud.tokenhub.v20260322.models.TokenPlanPackageInfo`
-        :param _AutoRenewFlag: 自动续费标识。取值：0（手动续费）、1（自动续费）、2（明确不自动续费）。未绑定预付费资源时不返回。
+        :param _AutoRenewFlag: <p>自动续费标识。取值：0（手动续费）、1（自动续费）、2（明确不自动续费）。未绑定预付费资源时不返回。</p>
         :type AutoRenewFlag: int
-        :param _ApiKeyCount: 当前已创建的 API Key 数量
+        :param _DowngradeSpec: <p>降配预检信息</p>
+        :type DowngradeSpec: :class:`tencentcloud.tokenhub.v20260322.models.TokenPlanDowngradeSpec`
+        :param _ApiKeyCount: <p>当前已创建的 API Key 数量</p>
         :type ApiKeyCount: int
-        :param _TokenSummary: 当前周期 Token 用量明细
+        :param _TokenSummary: <p>当前周期 Token 用量明细</p>
         :type TokenSummary: :class:`tencentcloud.tokenhub.v20260322.models.TokenSummary`
-        :param _ProductType: 套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）
+        :param _ProductType: <p>套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）</p>
         :type ProductType: str
+        :param _SpecRuleStatus: <p>套餐规格规则状态。取值：locked（已锁定，用 SpecChargeMin／SpecChargeStep 选档）、legacy（未记录规则，沿用账号配置）、error（读取失败，不得回退账号配置）。</p><p>枚举值：</p><ul><li>locked： 已锁定，用 SpecChargeMin／SpecChargeStep 选档</li><li>legacy： 未记录规则，沿用账号配置</li><li>error： 读取失败，不得回退账号配置</li></ul>
+        :type SpecRuleStatus: str
+        :param _SpecChargeMin: <p>套餐购买时可锁定的最低规格，即该套餐可购买的最低积分额度。后续运营调整客户配置不影响本套餐。仅当 SpecRuleStatus 为 locked 时返回。</p><p>单位：积分</p>
+        :type SpecChargeMin: int
+        :param _SpecChargeStep: <p>套餐购买时刻锁定的递增步长，即相邻两个合法档位之间的积分差值。后续运营调整客户配置不影响本套餐。仅当 SpecRuleStatus 为 locked 时返回。</p><p>单位：积分</p>
+        :type SpecChargeStep: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -4731,14 +4739,18 @@ class DescribeTokenPlanResponse(AbstractModel):
         self._UpdatedAt = None
         self._PackageInfo = None
         self._AutoRenewFlag = None
+        self._DowngradeSpec = None
         self._ApiKeyCount = None
         self._TokenSummary = None
         self._ProductType = None
+        self._SpecRuleStatus = None
+        self._SpecChargeMin = None
+        self._SpecChargeStep = None
         self._RequestId = None
 
     @property
     def TeamId(self):
-        r"""套餐 ID。
+        r"""<p>套餐 ID。</p>
         :rtype: str
         """
         return self._TeamId
@@ -4749,7 +4761,7 @@ class DescribeTokenPlanResponse(AbstractModel):
 
     @property
     def Name(self):
-        r"""套餐名称。
+        r"""<p>套餐名称。</p>
         :rtype: str
         """
         return self._Name
@@ -4760,7 +4772,7 @@ class DescribeTokenPlanResponse(AbstractModel):
 
     @property
     def AppId(self):
-        r"""主账号 APP ID。
+        r"""<p>主账号 APP ID。</p>
         :rtype: str
         """
         return self._AppId
@@ -4771,7 +4783,7 @@ class DescribeTokenPlanResponse(AbstractModel):
 
     @property
     def Uin(self):
-        r"""主账号 UIN。
+        r"""<p>主账号 UIN。</p>
         :rtype: str
         """
         return self._Uin
@@ -4782,7 +4794,7 @@ class DescribeTokenPlanResponse(AbstractModel):
 
     @property
     def Status(self):
-        r"""状态。取值：enable（启用）、disable（停用）。
+        r"""<p>状态。取值：enable（启用）、disable（停用）。</p>
         :rtype: str
         """
         return self._Status
@@ -4793,7 +4805,7 @@ class DescribeTokenPlanResponse(AbstractModel):
 
     @property
     def StopReason(self):
-        r"""关停原因。取值：取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。
+        r"""<p>关停原因。取值：取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。</p>
         :rtype: str
         """
         return self._StopReason
@@ -4804,7 +4816,7 @@ class DescribeTokenPlanResponse(AbstractModel):
 
     @property
     def ApiKeyMax(self):
-        r"""可创建APIKey 上限。
+        r"""<p>可创建APIKey 上限。</p>
         :rtype: int
         """
         return self._ApiKeyMax
@@ -4815,7 +4827,7 @@ class DescribeTokenPlanResponse(AbstractModel):
 
     @property
     def PrepayResourceID(self):
-        r"""云计费预付费资源包 ID。
+        r"""<p>云计费预付费资源包 ID。</p>
         :rtype: str
         """
         return self._PrepayResourceID
@@ -4826,7 +4838,7 @@ class DescribeTokenPlanResponse(AbstractModel):
 
     @property
     def Creator(self):
-        r"""创建人，子账号创建的套餐将展示子账号UIN。
+        r"""<p>创建人，子账号创建的套餐将展示子账号UIN。</p>
         :rtype: str
         """
         return self._Creator
@@ -4837,7 +4849,7 @@ class DescribeTokenPlanResponse(AbstractModel):
 
     @property
     def CreatedAt(self):
-        r"""创建时间。
+        r"""<p>创建时间。</p>
         :rtype: str
         """
         return self._CreatedAt
@@ -4848,7 +4860,7 @@ class DescribeTokenPlanResponse(AbstractModel):
 
     @property
     def UpdatedAt(self):
-        r"""更新时间。
+        r"""<p>更新时间。</p>
         :rtype: str
         """
         return self._UpdatedAt
@@ -4859,7 +4871,7 @@ class DescribeTokenPlanResponse(AbstractModel):
 
     @property
     def PackageInfo(self):
-        r"""套餐包基本信息
+        r"""<p>套餐包基本信息</p>
         :rtype: :class:`tencentcloud.tokenhub.v20260322.models.TokenPlanPackageInfo`
         """
         return self._PackageInfo
@@ -4870,7 +4882,7 @@ class DescribeTokenPlanResponse(AbstractModel):
 
     @property
     def AutoRenewFlag(self):
-        r"""自动续费标识。取值：0（手动续费）、1（自动续费）、2（明确不自动续费）。未绑定预付费资源时不返回。
+        r"""<p>自动续费标识。取值：0（手动续费）、1（自动续费）、2（明确不自动续费）。未绑定预付费资源时不返回。</p>
         :rtype: int
         """
         return self._AutoRenewFlag
@@ -4880,8 +4892,19 @@ class DescribeTokenPlanResponse(AbstractModel):
         self._AutoRenewFlag = AutoRenewFlag
 
     @property
+    def DowngradeSpec(self):
+        r"""<p>降配预检信息</p>
+        :rtype: :class:`tencentcloud.tokenhub.v20260322.models.TokenPlanDowngradeSpec`
+        """
+        return self._DowngradeSpec
+
+    @DowngradeSpec.setter
+    def DowngradeSpec(self, DowngradeSpec):
+        self._DowngradeSpec = DowngradeSpec
+
+    @property
     def ApiKeyCount(self):
-        r"""当前已创建的 API Key 数量
+        r"""<p>当前已创建的 API Key 数量</p>
         :rtype: int
         """
         return self._ApiKeyCount
@@ -4892,7 +4915,7 @@ class DescribeTokenPlanResponse(AbstractModel):
 
     @property
     def TokenSummary(self):
-        r"""当前周期 Token 用量明细
+        r"""<p>当前周期 Token 用量明细</p>
         :rtype: :class:`tencentcloud.tokenhub.v20260322.models.TokenSummary`
         """
         return self._TokenSummary
@@ -4903,7 +4926,7 @@ class DescribeTokenPlanResponse(AbstractModel):
 
     @property
     def ProductType(self):
-        r"""套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）
+        r"""<p>套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）</p>
         :rtype: str
         """
         return self._ProductType
@@ -4911,6 +4934,39 @@ class DescribeTokenPlanResponse(AbstractModel):
     @ProductType.setter
     def ProductType(self, ProductType):
         self._ProductType = ProductType
+
+    @property
+    def SpecRuleStatus(self):
+        r"""<p>套餐规格规则状态。取值：locked（已锁定，用 SpecChargeMin／SpecChargeStep 选档）、legacy（未记录规则，沿用账号配置）、error（读取失败，不得回退账号配置）。</p><p>枚举值：</p><ul><li>locked： 已锁定，用 SpecChargeMin／SpecChargeStep 选档</li><li>legacy： 未记录规则，沿用账号配置</li><li>error： 读取失败，不得回退账号配置</li></ul>
+        :rtype: str
+        """
+        return self._SpecRuleStatus
+
+    @SpecRuleStatus.setter
+    def SpecRuleStatus(self, SpecRuleStatus):
+        self._SpecRuleStatus = SpecRuleStatus
+
+    @property
+    def SpecChargeMin(self):
+        r"""<p>套餐购买时可锁定的最低规格，即该套餐可购买的最低积分额度。后续运营调整客户配置不影响本套餐。仅当 SpecRuleStatus 为 locked 时返回。</p><p>单位：积分</p>
+        :rtype: int
+        """
+        return self._SpecChargeMin
+
+    @SpecChargeMin.setter
+    def SpecChargeMin(self, SpecChargeMin):
+        self._SpecChargeMin = SpecChargeMin
+
+    @property
+    def SpecChargeStep(self):
+        r"""<p>套餐购买时刻锁定的递增步长，即相邻两个合法档位之间的积分差值。后续运营调整客户配置不影响本套餐。仅当 SpecRuleStatus 为 locked 时返回。</p><p>单位：积分</p>
+        :rtype: int
+        """
+        return self._SpecChargeStep
+
+    @SpecChargeStep.setter
+    def SpecChargeStep(self, SpecChargeStep):
+        self._SpecChargeStep = SpecChargeStep
 
     @property
     def RequestId(self):
@@ -4940,11 +4996,17 @@ class DescribeTokenPlanResponse(AbstractModel):
             self._PackageInfo = TokenPlanPackageInfo()
             self._PackageInfo._deserialize(params.get("PackageInfo"))
         self._AutoRenewFlag = params.get("AutoRenewFlag")
+        if params.get("DowngradeSpec") is not None:
+            self._DowngradeSpec = TokenPlanDowngradeSpec()
+            self._DowngradeSpec._deserialize(params.get("DowngradeSpec"))
         self._ApiKeyCount = params.get("ApiKeyCount")
         if params.get("TokenSummary") is not None:
             self._TokenSummary = TokenSummary()
             self._TokenSummary._deserialize(params.get("TokenSummary"))
         self._ProductType = params.get("ProductType")
+        self._SpecRuleStatus = params.get("SpecRuleStatus")
+        self._SpecChargeMin = params.get("SpecChargeMin")
+        self._SpecChargeStep = params.get("SpecChargeStep")
         self._RequestId = params.get("RequestId")
 
 
@@ -8468,17 +8530,17 @@ class RenewTokenPlanTeamOrderResponse(AbstractModel):
 
 
 class RequestFilter(AbstractModel):
-    r"""过滤条件
+    r"""<p>过滤条件</p>
 
     """
 
     def __init__(self):
         r"""
-        :param _Name: 过滤字段名称。
+        :param _Name: <p>过滤字段名称。</p>
         :type Name: str
-        :param _Op: 过滤操作符。取值：EXACT（精确匹配）、FUZZY（模糊匹配）、NOT（排除匹配）。
+        :param _Op: <p>过滤操作符。取值：EXACT（精确匹配）、FUZZY（模糊匹配）、NOT（排除匹配）。</p>
         :type Op: str
-        :param _Values: 过滤值列表。最多支持 10 个。
+        :param _Values: <p>过滤值列表。最多支持 10 个。</p>
         :type Values: list of str
         """
         self._Name = None
@@ -8487,7 +8549,7 @@ class RequestFilter(AbstractModel):
 
     @property
     def Name(self):
-        r"""过滤字段名称。
+        r"""<p>过滤字段名称。</p>
         :rtype: str
         """
         return self._Name
@@ -8498,7 +8560,7 @@ class RequestFilter(AbstractModel):
 
     @property
     def Op(self):
-        r"""过滤操作符。取值：EXACT（精确匹配）、FUZZY（模糊匹配）、NOT（排除匹配）。
+        r"""<p>过滤操作符。取值：EXACT（精确匹配）、FUZZY（模糊匹配）、NOT（排除匹配）。</p>
         :rtype: str
         """
         return self._Op
@@ -8509,7 +8571,7 @@ class RequestFilter(AbstractModel):
 
     @property
     def Values(self):
-        r"""过滤值列表。最多支持 10 个。
+        r"""<p>过滤值列表。最多支持 10 个。</p>
         :rtype: list of str
         """
         return self._Values
@@ -8534,15 +8596,15 @@ class RequestFilter(AbstractModel):
 
 
 class RequestSort(AbstractModel):
-    r"""排序条件
+    r"""<p>排序条件</p>
 
     """
 
     def __init__(self):
         r"""
-        :param _Name: 排序字段名称。
+        :param _Name: <p>排序字段名称。</p>
         :type Name: str
-        :param _Order: 排序方向。取值：ASC（升序）、DESC（降序）。
+        :param _Order: <p>排序方向。取值：ASC（升序）、DESC（降序）。</p>
         :type Order: str
         """
         self._Name = None
@@ -8550,7 +8612,7 @@ class RequestSort(AbstractModel):
 
     @property
     def Name(self):
-        r"""排序字段名称。
+        r"""<p>排序字段名称。</p>
         :rtype: str
         """
         return self._Name
@@ -8561,7 +8623,7 @@ class RequestSort(AbstractModel):
 
     @property
     def Order(self):
-        r"""排序方向。取值：ASC（升序）、DESC（降序）。
+        r"""<p>排序方向。取值：ASC（升序）、DESC（降序）。</p>
         :rtype: str
         """
         return self._Order
@@ -9299,6 +9361,87 @@ class TokenPlanApiKeyListItem(AbstractModel):
         self._ProductType = params.get("ProductType")
         self._IpWhitelist = params.get("IpWhitelist")
         self._OverageEnabled = params.get("OverageEnabled")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class TokenPlanDowngradeSpec(AbstractModel):
+    r"""Token Plan企业版降配预检信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Enabled: <p>是否可降配</p>
+        :type Enabled: bool
+        :param _MinDowngradeSpec: <p>最低可降配（步长归整后）的套餐规格，不可降配时为 0。套餐类型为专业套餐（enterprise），单位取值为积分；轻享套餐（enterprise-auto），单位取值为 tokens。</p>
+        :type MinDowngradeSpec: int
+        :param _Message: <p>降配预检结果原因说明</p>
+        :type Message: str
+        :param _ReasonCodes: <p>不可降配原因码列表</p>
+        :type ReasonCodes: list of int
+        """
+        self._Enabled = None
+        self._MinDowngradeSpec = None
+        self._Message = None
+        self._ReasonCodes = None
+
+    @property
+    def Enabled(self):
+        r"""<p>是否可降配</p>
+        :rtype: bool
+        """
+        return self._Enabled
+
+    @Enabled.setter
+    def Enabled(self, Enabled):
+        self._Enabled = Enabled
+
+    @property
+    def MinDowngradeSpec(self):
+        r"""<p>最低可降配（步长归整后）的套餐规格，不可降配时为 0。套餐类型为专业套餐（enterprise），单位取值为积分；轻享套餐（enterprise-auto），单位取值为 tokens。</p>
+        :rtype: int
+        """
+        return self._MinDowngradeSpec
+
+    @MinDowngradeSpec.setter
+    def MinDowngradeSpec(self, MinDowngradeSpec):
+        self._MinDowngradeSpec = MinDowngradeSpec
+
+    @property
+    def Message(self):
+        r"""<p>降配预检结果原因说明</p>
+        :rtype: str
+        """
+        return self._Message
+
+    @Message.setter
+    def Message(self, Message):
+        self._Message = Message
+
+    @property
+    def ReasonCodes(self):
+        r"""<p>不可降配原因码列表</p>
+        :rtype: list of int
+        """
+        return self._ReasonCodes
+
+    @ReasonCodes.setter
+    def ReasonCodes(self, ReasonCodes):
+        self._ReasonCodes = ReasonCodes
+
+
+    def _deserialize(self, params):
+        self._Enabled = params.get("Enabled")
+        self._MinDowngradeSpec = params.get("MinDowngradeSpec")
+        self._Message = params.get("Message")
+        self._ReasonCodes = params.get("ReasonCodes")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

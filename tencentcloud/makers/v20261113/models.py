@@ -673,6 +673,115 @@ class BindDatabaseResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class BindKVNamespaceToProjectRequest(AbstractModel):
+    r"""BindKVNamespaceToProject请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        :type ZoneId: str
+        :param _NamespaceId: <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+        :type NamespaceId: str
+        :param _ProjectId: <p>同一站点下的项目 ID，至少包含一个非空白字符</p>
+        :type ProjectId: str
+        :param _VarName: <p>绑定变量名，1–63 位字母、数字或下划线，不能以数字开头；精确名称 MAKERS_KV_CACHE 为缓存保留名（区分大小写）</p>
+        :type VarName: str
+        """
+        self._ZoneId = None
+        self._NamespaceId = None
+        self._ProjectId = None
+        self._VarName = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def NamespaceId(self):
+        r"""<p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+        :rtype: str
+        """
+        return self._NamespaceId
+
+    @NamespaceId.setter
+    def NamespaceId(self, NamespaceId):
+        self._NamespaceId = NamespaceId
+
+    @property
+    def ProjectId(self):
+        r"""<p>同一站点下的项目 ID，至少包含一个非空白字符</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def VarName(self):
+        r"""<p>绑定变量名，1–63 位字母、数字或下划线，不能以数字开头；精确名称 MAKERS_KV_CACHE 为缓存保留名（区分大小写）</p>
+        :rtype: str
+        """
+        return self._VarName
+
+    @VarName.setter
+    def VarName(self, VarName):
+        self._VarName = VarName
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._NamespaceId = params.get("NamespaceId")
+        self._ProjectId = params.get("ProjectId")
+        self._VarName = params.get("VarName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class BindKVNamespaceToProjectResponse(AbstractModel):
+    r"""BindKVNamespaceToProject返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class BlobStoragePoint(AbstractModel):
     r"""Blob 存储容量快照点
 
@@ -3210,6 +3319,102 @@ class CreateEventSubscriptionsResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class CreateKVNamespaceRequest(AbstractModel):
+    r"""CreateKVNamespace请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        :type ZoneId: str
+        :param _Name: <p>命名空间名称，1–50 位 ASCII 字母、数字、下划线或短横线；短横线不能位于首尾，也不能连续</p>
+        :type Name: str
+        """
+        self._ZoneId = None
+        self._Name = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def Name(self):
+        r"""<p>命名空间名称，1–50 位 ASCII 字母、数字、下划线或短横线；短横线不能位于首尾，也不能连续</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._Name = params.get("Name")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateKVNamespaceResponse(AbstractModel):
+    r"""CreateKVNamespace返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _NamespaceId: <p>新创建命名空间的 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type NamespaceId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._NamespaceId = None
+        self._RequestId = None
+
+    @property
+    def NamespaceId(self):
+        r"""<p>新创建命名空间的 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._NamespaceId
+
+    @NamespaceId.setter
+    def NamespaceId(self, NamespaceId):
+        self._NamespaceId = NamespaceId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._NamespaceId = params.get("NamespaceId")
+        self._RequestId = params.get("RequestId")
+
+
 class CreateProjectRequest(AbstractModel):
     r"""CreateProject请求参数结构体
 
@@ -4781,6 +4986,179 @@ class DeleteEventSubscriptionsRequest(AbstractModel):
 
 class DeleteEventSubscriptionsResponse(AbstractModel):
     r"""DeleteEventSubscriptions返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteKVNamespaceRequest(AbstractModel):
+    r"""DeleteKVNamespace请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        :type ZoneId: str
+        :param _NamespaceId: <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+        :type NamespaceId: str
+        """
+        self._ZoneId = None
+        self._NamespaceId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def NamespaceId(self):
+        r"""<p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+        :rtype: str
+        """
+        return self._NamespaceId
+
+    @NamespaceId.setter
+    def NamespaceId(self, NamespaceId):
+        self._NamespaceId = NamespaceId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._NamespaceId = params.get("NamespaceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteKVNamespaceResponse(AbstractModel):
+    r"""DeleteKVNamespace返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteKVRecordRequest(AbstractModel):
+    r"""DeleteKVRecord请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        :type ZoneId: str
+        :param _NamespaceId: <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+        :type NamespaceId: str
+        :param _Key: <p>UTF-8 文本，1–512 字节；保留空格，不允许 C0/C1 控制字符（含 DEL）或未配对的 UTF-16 代理项</p>
+        :type Key: str
+        """
+        self._ZoneId = None
+        self._NamespaceId = None
+        self._Key = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def NamespaceId(self):
+        r"""<p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+        :rtype: str
+        """
+        return self._NamespaceId
+
+    @NamespaceId.setter
+    def NamespaceId(self, NamespaceId):
+        self._NamespaceId = NamespaceId
+
+    @property
+    def Key(self):
+        r"""<p>UTF-8 文本，1–512 字节；保留空格，不允许 C0/C1 控制字符（含 DEL）或未配对的 UTF-16 代理项</p>
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._NamespaceId = params.get("NamespaceId")
+        self._Key = params.get("Key")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteKVRecordResponse(AbstractModel):
+    r"""DeleteKVRecord返回参数结构体
 
     """
 
@@ -8049,6 +8427,618 @@ class DescribeEventSubscriptionsResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeKVBindingsRequest(AbstractModel):
+    r"""DescribeKVBindings请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        :type ZoneId: str
+        :param _NamespaceId: <p>精确筛选命名空间 ID，至少包含一个非空白字符</p>
+        :type NamespaceId: str
+        :param _ProjectId: <p>精确筛选本站项目 ID，至少包含一个非空白字符</p>
+        :type ProjectId: str
+        :param _Offset: <p>从第几行开始返回（从 0 计，不是页码）。仅接受非负安全整数，默认 0</p>
+        :type Offset: int
+        :param _Limit: <p>每页最多返回的行数，取值为 1–100 的整数，默认 20</p>
+        :type Limit: int
+        """
+        self._ZoneId = None
+        self._NamespaceId = None
+        self._ProjectId = None
+        self._Offset = None
+        self._Limit = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def NamespaceId(self):
+        r"""<p>精确筛选命名空间 ID，至少包含一个非空白字符</p>
+        :rtype: str
+        """
+        return self._NamespaceId
+
+    @NamespaceId.setter
+    def NamespaceId(self, NamespaceId):
+        self._NamespaceId = NamespaceId
+
+    @property
+    def ProjectId(self):
+        r"""<p>精确筛选本站项目 ID，至少包含一个非空白字符</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def Offset(self):
+        r"""<p>从第几行开始返回（从 0 计，不是页码）。仅接受非负安全整数，默认 0</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""<p>每页最多返回的行数，取值为 1–100 的整数，默认 20</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._NamespaceId = params.get("NamespaceId")
+        self._ProjectId = params.get("ProjectId")
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeKVBindingsResponse(AbstractModel):
+    r"""DescribeKVBindings返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>同时满足所有过滤条件的总行数，不受 Offset 和 Limit 影响</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TotalCount: int
+        :param _Bindings: <p>本页的绑定列表；本页无结果时为空数组</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Bindings: list of KVBindingItem
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._Bindings = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>同时满足所有过滤条件的总行数，不受 Offset 和 Limit 影响</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def Bindings(self):
+        r"""<p>本页的绑定列表；本页无结果时为空数组</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of KVBindingItem
+        """
+        return self._Bindings
+
+    @Bindings.setter
+    def Bindings(self, Bindings):
+        self._Bindings = Bindings
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("Bindings") is not None:
+            self._Bindings = []
+            for item in params.get("Bindings"):
+                obj = KVBindingItem()
+                obj._deserialize(item)
+                self._Bindings.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeKVKeysRequest(AbstractModel):
+    r"""DescribeKVKeys请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        :type ZoneId: str
+        :param _NamespaceId: <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+        :type NamespaceId: str
+        :param _Prefix: <p>按键前缀过滤，不过滤时省略。提供时为 1–512 字节 UTF-8 文本，保留空格，不允许 C0/C1 控制字符（含 DEL）或未配对的 UTF-16 代理项</p>
+        :type Prefix: str
+        :param _Cursor: <p>不透明分页游标，1–4096 字节 UTF-8 文本，不允许未配对的 UTF-16 代理项。首页省略；后续页原样传入上页非空的 NextCursor，不要传空字符串</p>
+        :type Cursor: str
+        :param _Limit: <p>每页最多返回的键数；省略时为 20；范围 1–1000</p>
+        :type Limit: int
+        """
+        self._ZoneId = None
+        self._NamespaceId = None
+        self._Prefix = None
+        self._Cursor = None
+        self._Limit = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def NamespaceId(self):
+        r"""<p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+        :rtype: str
+        """
+        return self._NamespaceId
+
+    @NamespaceId.setter
+    def NamespaceId(self, NamespaceId):
+        self._NamespaceId = NamespaceId
+
+    @property
+    def Prefix(self):
+        r"""<p>按键前缀过滤，不过滤时省略。提供时为 1–512 字节 UTF-8 文本，保留空格，不允许 C0/C1 控制字符（含 DEL）或未配对的 UTF-16 代理项</p>
+        :rtype: str
+        """
+        return self._Prefix
+
+    @Prefix.setter
+    def Prefix(self, Prefix):
+        self._Prefix = Prefix
+
+    @property
+    def Cursor(self):
+        r"""<p>不透明分页游标，1–4096 字节 UTF-8 文本，不允许未配对的 UTF-16 代理项。首页省略；后续页原样传入上页非空的 NextCursor，不要传空字符串</p>
+        :rtype: str
+        """
+        return self._Cursor
+
+    @Cursor.setter
+    def Cursor(self, Cursor):
+        self._Cursor = Cursor
+
+    @property
+    def Limit(self):
+        r"""<p>每页最多返回的键数；省略时为 20；范围 1–1000</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._NamespaceId = params.get("NamespaceId")
+        self._Prefix = params.get("Prefix")
+        self._Cursor = params.get("Cursor")
+        self._Limit = params.get("Limit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeKVKeysResponse(AbstractModel):
+    r"""DescribeKVKeys返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Keys: <p>匹配的键名列表，不含值；没有匹配项时为空数组</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Keys: list of str
+        :param _NextCursor: <p>还有下一页时，作为下次请求的 Cursor 原样传入；末页为空字符串</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type NextCursor: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Keys = None
+        self._NextCursor = None
+        self._RequestId = None
+
+    @property
+    def Keys(self):
+        r"""<p>匹配的键名列表，不含值；没有匹配项时为空数组</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._Keys
+
+    @Keys.setter
+    def Keys(self, Keys):
+        self._Keys = Keys
+
+    @property
+    def NextCursor(self):
+        r"""<p>还有下一页时，作为下次请求的 Cursor 原样传入；末页为空字符串</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._NextCursor
+
+    @NextCursor.setter
+    def NextCursor(self, NextCursor):
+        self._NextCursor = NextCursor
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Keys = params.get("Keys")
+        self._NextCursor = params.get("NextCursor")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeKVNamespacesRequest(AbstractModel):
+    r"""DescribeKVNamespaces请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        :type ZoneId: str
+        :param _NamespaceId: <p>精确筛选命名空间 ID，至少包含一个非空白字符</p>
+        :type NamespaceId: str
+        :param _Name: <p>按名称精确相等过滤，不支持 LIKE 模糊匹配。限 1–63 个 ASCII 字母、数字、下划线或短横线</p>
+        :type Name: str
+        :param _Offset: <p>从第几行开始返回（从 0 计，不是页码）。仅接受非负安全整数，默认 0</p>
+        :type Offset: int
+        :param _Limit: <p>每页最多返回的行数，取值为 1–100 的整数，默认 20</p>
+        :type Limit: int
+        """
+        self._ZoneId = None
+        self._NamespaceId = None
+        self._Name = None
+        self._Offset = None
+        self._Limit = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def NamespaceId(self):
+        r"""<p>精确筛选命名空间 ID，至少包含一个非空白字符</p>
+        :rtype: str
+        """
+        return self._NamespaceId
+
+    @NamespaceId.setter
+    def NamespaceId(self, NamespaceId):
+        self._NamespaceId = NamespaceId
+
+    @property
+    def Name(self):
+        r"""<p>按名称精确相等过滤，不支持 LIKE 模糊匹配。限 1–63 个 ASCII 字母、数字、下划线或短横线</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Offset(self):
+        r"""<p>从第几行开始返回（从 0 计，不是页码）。仅接受非负安全整数，默认 0</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""<p>每页最多返回的行数，取值为 1–100 的整数，默认 20</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._NamespaceId = params.get("NamespaceId")
+        self._Name = params.get("Name")
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeKVNamespacesResponse(AbstractModel):
+    r"""DescribeKVNamespaces返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>同时满足所有过滤条件的总行数，不受 Offset 和 Limit 影响</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TotalCount: int
+        :param _Namespaces: <p>本页的命名空间列表；本页无结果时为空数组</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Namespaces: list of KVNamespaceItem
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._Namespaces = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>同时满足所有过滤条件的总行数，不受 Offset 和 Limit 影响</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def Namespaces(self):
+        r"""<p>本页的命名空间列表；本页无结果时为空数组</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of KVNamespaceItem
+        """
+        return self._Namespaces
+
+    @Namespaces.setter
+    def Namespaces(self, Namespaces):
+        self._Namespaces = Namespaces
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("Namespaces") is not None:
+            self._Namespaces = []
+            for item in params.get("Namespaces"):
+                obj = KVNamespaceItem()
+                obj._deserialize(item)
+                self._Namespaces.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeKVRecordRequest(AbstractModel):
+    r"""DescribeKVRecord请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        :type ZoneId: str
+        :param _NamespaceId: <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+        :type NamespaceId: str
+        :param _Key: <p>UTF-8 文本，1–512 字节；保留空格，不允许 C0/C1 控制字符（含 DEL）或未配对的 UTF-16 代理项</p>
+        :type Key: str
+        """
+        self._ZoneId = None
+        self._NamespaceId = None
+        self._Key = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def NamespaceId(self):
+        r"""<p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+        :rtype: str
+        """
+        return self._NamespaceId
+
+    @NamespaceId.setter
+    def NamespaceId(self, NamespaceId):
+        self._NamespaceId = NamespaceId
+
+    @property
+    def Key(self):
+        r"""<p>UTF-8 文本，1–512 字节；保留空格，不允许 C0/C1 控制字符（含 DEL）或未配对的 UTF-16 代理项</p>
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._NamespaceId = params.get("NamespaceId")
+        self._Key = params.get("Key")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeKVRecordResponse(AbstractModel):
+    r"""DescribeKVRecord返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Found: <p>键存在时为 true；仅在已确认该键不存在时为 false</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Found: bool
+        :param _Value: <p>键存在时为文本，空文本也算命中；仅在已确认缺键时为 null</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Value: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Found = None
+        self._Value = None
+        self._RequestId = None
+
+    @property
+    def Found(self):
+        r"""<p>键存在时为 true；仅在已确认该键不存在时为 false</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._Found
+
+    @Found.setter
+    def Found(self, Found):
+        self._Found = Found
+
+    @property
+    def Value(self):
+        r"""<p>键存在时为文本，空文本也算命中；仅在已确认缺键时为 null</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Found = params.get("Found")
+        self._Value = params.get("Value")
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeProjectDatabasesRequest(AbstractModel):
     r"""DescribeProjectDatabases请求参数结构体
 
@@ -10646,6 +11636,133 @@ class HstsConfig(AbstractModel):
         
 
 
+class KVBindingItem(AbstractModel):
+    r"""KV 命名空间与项目的绑定关系
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _NamespaceId: <p>命名空间 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type NamespaceId: str
+        :param _ProjectId: <p>项目 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProjectId: str
+        :param _VarName: <p>项目中绑定此命名空间的变量名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type VarName: str
+        """
+        self._NamespaceId = None
+        self._ProjectId = None
+        self._VarName = None
+
+    @property
+    def NamespaceId(self):
+        r"""<p>命名空间 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._NamespaceId
+
+    @NamespaceId.setter
+    def NamespaceId(self, NamespaceId):
+        self._NamespaceId = NamespaceId
+
+    @property
+    def ProjectId(self):
+        r"""<p>项目 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def VarName(self):
+        r"""<p>项目中绑定此命名空间的变量名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._VarName
+
+    @VarName.setter
+    def VarName(self, VarName):
+        self._VarName = VarName
+
+
+    def _deserialize(self, params):
+        self._NamespaceId = params.get("NamespaceId")
+        self._ProjectId = params.get("ProjectId")
+        self._VarName = params.get("VarName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class KVNamespaceItem(AbstractModel):
+    r"""KV 命名空间元数据
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _NamespaceId: <p>命名空间 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type NamespaceId: str
+        :param _Name: <p>命名空间名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Name: str
+        """
+        self._NamespaceId = None
+        self._Name = None
+
+    @property
+    def NamespaceId(self):
+        r"""<p>命名空间 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._NamespaceId
+
+    @NamespaceId.setter
+    def NamespaceId(self, NamespaceId):
+        self._NamespaceId = NamespaceId
+
+    @property
+    def Name(self):
+        r"""<p>命名空间名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+
+    def _deserialize(self, params):
+        self._NamespaceId = params.get("NamespaceId")
+        self._Name = params.get("Name")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class L7AnalysisDataItem(AbstractModel):
     r"""L7 或边缘函数时序数据块
 
@@ -12944,6 +14061,115 @@ class ProjectFilter(AbstractModel):
         
 
 
+class PutKVRecordRequest(AbstractModel):
+    r"""PutKVRecord请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        :type ZoneId: str
+        :param _NamespaceId: <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+        :type NamespaceId: str
+        :param _Key: <p>UTF-8 文本，1–512 字节；保留空格，不允许 C0/C1 控制字符（含 DEL）或未配对的 UTF-16 代理项</p>
+        :type Key: str
+        :param _Value: <p>非空 UTF-8 文本，1–1048576 字节（1 MiB）；不允许未配对的 UTF-16 代理项。直接提交文本，不做 Base64 编码</p>
+        :type Value: str
+        """
+        self._ZoneId = None
+        self._NamespaceId = None
+        self._Key = None
+        self._Value = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def NamespaceId(self):
+        r"""<p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+        :rtype: str
+        """
+        return self._NamespaceId
+
+    @NamespaceId.setter
+    def NamespaceId(self, NamespaceId):
+        self._NamespaceId = NamespaceId
+
+    @property
+    def Key(self):
+        r"""<p>UTF-8 文本，1–512 字节；保留空格，不允许 C0/C1 控制字符（含 DEL）或未配对的 UTF-16 代理项</p>
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def Value(self):
+        r"""<p>非空 UTF-8 文本，1–1048576 字节（1 MiB）；不允许未配对的 UTF-16 代理项。直接提交文本，不做 Base64 编码</p>
+        :rtype: str
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._NamespaceId = params.get("NamespaceId")
+        self._Key = params.get("Key")
+        self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PutKVRecordResponse(AbstractModel):
+    r"""PutKVRecord返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class Regions(AbstractModel):
     r"""项目部署地域
 
@@ -13805,6 +15031,100 @@ class UnbindDatabaseResponse(AbstractModel):
         self._BindingId = params.get("BindingId")
         self._DatabaseId = params.get("DatabaseId")
         self._ProjectId = params.get("ProjectId")
+        self._RequestId = params.get("RequestId")
+
+
+class UnbindKVNamespaceFromProjectRequest(AbstractModel):
+    r"""UnbindKVNamespaceFromProject请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        :type ZoneId: str
+        :param _NamespaceId: <p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+        :type NamespaceId: str
+        :param _ProjectId: <p>同一站点下的项目 ID，至少包含一个非空白字符</p>
+        :type ProjectId: str
+        """
+        self._ZoneId = None
+        self._NamespaceId = None
+        self._ProjectId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>站点 ID，须显式指定，至少包含一个非空白字符</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def NamespaceId(self):
+        r"""<p>该站点下的 KV 命名空间 ID，至少包含一个非空白字符</p>
+        :rtype: str
+        """
+        return self._NamespaceId
+
+    @NamespaceId.setter
+    def NamespaceId(self, NamespaceId):
+        self._NamespaceId = NamespaceId
+
+    @property
+    def ProjectId(self):
+        r"""<p>同一站点下的项目 ID，至少包含一个非空白字符</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._NamespaceId = params.get("NamespaceId")
+        self._ProjectId = params.get("ProjectId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class UnbindKVNamespaceFromProjectResponse(AbstractModel):
+    r"""UnbindKVNamespaceFromProject返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
         self._RequestId = params.get("RequestId")
 
 

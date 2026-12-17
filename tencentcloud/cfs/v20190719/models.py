@@ -2610,31 +2610,29 @@ class CreateCfsRuleRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PGroupId: 权限组 ID，可通过[DescribeCfsPGroups接口](https://cloud.tencent.com/document/api/582/38157)获取
+        :param _PGroupId: <p>权限组 ID，可通过<a href="https://cloud.tencent.com/document/api/582/38157">DescribeCfsPGroups接口</a>获取</p>
         :type PGroupId: str
-        :param _AuthClientIp: 可以填写单个 IP 或者单个网段，例如 10.1.10.11 或者 10.10.1.0/24。默认来访地址为*表示允许所有。同时需要注意，此处需填写 CVM 的内网 IP。
+        :param _AuthClientIp: <p>可以填写单个 IP 或者单个网段，例如 10.1.10.11 或者 10.10.1.0/24。默认来访地址为*表示允许所有。同时需要注意，此处需填写 CVM 的内网 IP。</p>
         :type AuthClientIp: str
-        :param _Priority: 规则优先级，参数范围1-100。 其中 1 为最高，100为最低
+        :param _Priority: <p>规则优先级，参数范围1-100。 其中 1 为最高，100为最低</p>
         :type Priority: int
-        :param _RWPermission: 读写权限, 值为 RO、RW；其中 RO 为只读，RW 为读写，不填默认为只读
+        :param _RWPermission: <p>读写权限, 值为 RO、RW；其中 RO 为只读，RW 为读写，不填默认为只读</p>
         :type RWPermission: str
-        :param _UserPermission: 用户权限，值为 all_squash、no_all_squash、root_squash、no_root_squash。默认值为root_squash
-all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。
-no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。
-root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。
-no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息
-
+        :param _UserPermission: <p>用户权限，值为 all_squash、no_all_squash、root_squash、no_root_squash。默认值为root_squash<br>all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。<br>no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。<br>root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。<br>no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息</p>
         :type UserPermission: str
+        :param _RuleDescription: <p>权限组规则备注说明。</p><p>入参限制：1-255个字符</p>
+        :type RuleDescription: str
         """
         self._PGroupId = None
         self._AuthClientIp = None
         self._Priority = None
         self._RWPermission = None
         self._UserPermission = None
+        self._RuleDescription = None
 
     @property
     def PGroupId(self):
-        r"""权限组 ID，可通过[DescribeCfsPGroups接口](https://cloud.tencent.com/document/api/582/38157)获取
+        r"""<p>权限组 ID，可通过<a href="https://cloud.tencent.com/document/api/582/38157">DescribeCfsPGroups接口</a>获取</p>
         :rtype: str
         """
         return self._PGroupId
@@ -2645,7 +2643,7 @@ no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 
 
     @property
     def AuthClientIp(self):
-        r"""可以填写单个 IP 或者单个网段，例如 10.1.10.11 或者 10.10.1.0/24。默认来访地址为*表示允许所有。同时需要注意，此处需填写 CVM 的内网 IP。
+        r"""<p>可以填写单个 IP 或者单个网段，例如 10.1.10.11 或者 10.10.1.0/24。默认来访地址为*表示允许所有。同时需要注意，此处需填写 CVM 的内网 IP。</p>
         :rtype: str
         """
         return self._AuthClientIp
@@ -2656,7 +2654,7 @@ no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 
 
     @property
     def Priority(self):
-        r"""规则优先级，参数范围1-100。 其中 1 为最高，100为最低
+        r"""<p>规则优先级，参数范围1-100。 其中 1 为最高，100为最低</p>
         :rtype: int
         """
         return self._Priority
@@ -2667,7 +2665,7 @@ no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 
 
     @property
     def RWPermission(self):
-        r"""读写权限, 值为 RO、RW；其中 RO 为只读，RW 为读写，不填默认为只读
+        r"""<p>读写权限, 值为 RO、RW；其中 RO 为只读，RW 为读写，不填默认为只读</p>
         :rtype: str
         """
         return self._RWPermission
@@ -2678,12 +2676,7 @@ no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 
 
     @property
     def UserPermission(self):
-        r"""用户权限，值为 all_squash、no_all_squash、root_squash、no_root_squash。默认值为root_squash
-all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。
-no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。
-root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。
-no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息
-
+        r"""<p>用户权限，值为 all_squash、no_all_squash、root_squash、no_root_squash。默认值为root_squash<br>all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。<br>no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。<br>root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。<br>no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息</p>
         :rtype: str
         """
         return self._UserPermission
@@ -2692,6 +2685,17 @@ no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 
     def UserPermission(self, UserPermission):
         self._UserPermission = UserPermission
 
+    @property
+    def RuleDescription(self):
+        r"""<p>权限组规则备注说明。</p><p>入参限制：1-255个字符</p>
+        :rtype: str
+        """
+        return self._RuleDescription
+
+    @RuleDescription.setter
+    def RuleDescription(self, RuleDescription):
+        self._RuleDescription = RuleDescription
+
 
     def _deserialize(self, params):
         self._PGroupId = params.get("PGroupId")
@@ -2699,6 +2703,7 @@ no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 
         self._Priority = params.get("Priority")
         self._RWPermission = params.get("RWPermission")
         self._UserPermission = params.get("UserPermission")
+        self._RuleDescription = params.get("RuleDescription")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -2716,18 +2721,20 @@ class CreateCfsRuleResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _RuleId: 规则 ID
+        :param _RuleId: <p>规则 ID</p>
         :type RuleId: str
-        :param _PGroupId: 权限组 ID
+        :param _PGroupId: <p>权限组 ID</p>
         :type PGroupId: str
-        :param _AuthClientIp: 客户端 IP
+        :param _AuthClientIp: <p>客户端 IP</p>
         :type AuthClientIp: str
-        :param _RWPermission: 读写权限
+        :param _RWPermission: <p>读写权限</p>
         :type RWPermission: str
-        :param _UserPermission: 用户权限
+        :param _UserPermission: <p>用户权限</p>
         :type UserPermission: str
-        :param _Priority: 优先级
+        :param _Priority: <p>优先级</p>
         :type Priority: int
+        :param _RuleDescription: <p>权限组规则备注描述</p>
+        :type RuleDescription: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -2737,11 +2744,12 @@ class CreateCfsRuleResponse(AbstractModel):
         self._RWPermission = None
         self._UserPermission = None
         self._Priority = None
+        self._RuleDescription = None
         self._RequestId = None
 
     @property
     def RuleId(self):
-        r"""规则 ID
+        r"""<p>规则 ID</p>
         :rtype: str
         """
         return self._RuleId
@@ -2752,7 +2760,7 @@ class CreateCfsRuleResponse(AbstractModel):
 
     @property
     def PGroupId(self):
-        r"""权限组 ID
+        r"""<p>权限组 ID</p>
         :rtype: str
         """
         return self._PGroupId
@@ -2763,7 +2771,7 @@ class CreateCfsRuleResponse(AbstractModel):
 
     @property
     def AuthClientIp(self):
-        r"""客户端 IP
+        r"""<p>客户端 IP</p>
         :rtype: str
         """
         return self._AuthClientIp
@@ -2774,7 +2782,7 @@ class CreateCfsRuleResponse(AbstractModel):
 
     @property
     def RWPermission(self):
-        r"""读写权限
+        r"""<p>读写权限</p>
         :rtype: str
         """
         return self._RWPermission
@@ -2785,7 +2793,7 @@ class CreateCfsRuleResponse(AbstractModel):
 
     @property
     def UserPermission(self):
-        r"""用户权限
+        r"""<p>用户权限</p>
         :rtype: str
         """
         return self._UserPermission
@@ -2796,7 +2804,7 @@ class CreateCfsRuleResponse(AbstractModel):
 
     @property
     def Priority(self):
-        r"""优先级
+        r"""<p>优先级</p>
         :rtype: int
         """
         return self._Priority
@@ -2804,6 +2812,17 @@ class CreateCfsRuleResponse(AbstractModel):
     @Priority.setter
     def Priority(self, Priority):
         self._Priority = Priority
+
+    @property
+    def RuleDescription(self):
+        r"""<p>权限组规则备注描述</p>
+        :rtype: str
+        """
+        return self._RuleDescription
+
+    @RuleDescription.setter
+    def RuleDescription(self, RuleDescription):
+        self._RuleDescription = RuleDescription
 
     @property
     def RequestId(self):
@@ -2824,6 +2843,7 @@ class CreateCfsRuleResponse(AbstractModel):
         self._RWPermission = params.get("RWPermission")
         self._UserPermission = params.get("UserPermission")
         self._Priority = params.get("Priority")
+        self._RuleDescription = params.get("RuleDescription")
         self._RequestId = params.get("RequestId")
 
 
@@ -9558,23 +9578,26 @@ class InputPermissionGroupRules(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _AuthClientIp: 允许访问的客户端IP
+        :param _AuthClientIp: <p>允许访问的客户端IP</p>
         :type AuthClientIp: str
-        :param _RWPermission: 读写权限, ro为只读，rw为读写
+        :param _RWPermission: <p>读写权限, ro为只读，rw为读写</p>
         :type RWPermission: str
-        :param _UserPermission: 用户权限。其中all_squash为所有访问用户都会被映射为匿名用户或用户组；no_all_squash为访问用户会先与本机用户匹配，匹配失败后再映射为匿名用户或用户组；root_squash为将来访的root用户映射为匿名用户或用户组；no_root_squash为来访的root用户保持root帐号权限。
+        :param _UserPermission: <p>用户权限。其中all_squash为所有访问用户都会被映射为匿名用户或用户组；no_all_squash为访问用户会先与本机用户匹配，匹配失败后再映射为匿名用户或用户组；root_squash为将来访的root用户映射为匿名用户或用户组；no_root_squash为来访的root用户保持root帐号权限。</p>
         :type UserPermission: str
-        :param _Priority: 规则优先级，1-100。 其中 1 为最高，100为最低
+        :param _Priority: <p>规则优先级，1-100。 其中 1 为最高，100为最低</p>
         :type Priority: int
+        :param _RuleDescription: <p>权限组规则备注</p><p>入参限制：1-255个字符</p>
+        :type RuleDescription: str
         """
         self._AuthClientIp = None
         self._RWPermission = None
         self._UserPermission = None
         self._Priority = None
+        self._RuleDescription = None
 
     @property
     def AuthClientIp(self):
-        r"""允许访问的客户端IP
+        r"""<p>允许访问的客户端IP</p>
         :rtype: str
         """
         return self._AuthClientIp
@@ -9585,7 +9608,7 @@ class InputPermissionGroupRules(AbstractModel):
 
     @property
     def RWPermission(self):
-        r"""读写权限, ro为只读，rw为读写
+        r"""<p>读写权限, ro为只读，rw为读写</p>
         :rtype: str
         """
         return self._RWPermission
@@ -9596,7 +9619,7 @@ class InputPermissionGroupRules(AbstractModel):
 
     @property
     def UserPermission(self):
-        r"""用户权限。其中all_squash为所有访问用户都会被映射为匿名用户或用户组；no_all_squash为访问用户会先与本机用户匹配，匹配失败后再映射为匿名用户或用户组；root_squash为将来访的root用户映射为匿名用户或用户组；no_root_squash为来访的root用户保持root帐号权限。
+        r"""<p>用户权限。其中all_squash为所有访问用户都会被映射为匿名用户或用户组；no_all_squash为访问用户会先与本机用户匹配，匹配失败后再映射为匿名用户或用户组；root_squash为将来访的root用户映射为匿名用户或用户组；no_root_squash为来访的root用户保持root帐号权限。</p>
         :rtype: str
         """
         return self._UserPermission
@@ -9607,7 +9630,7 @@ class InputPermissionGroupRules(AbstractModel):
 
     @property
     def Priority(self):
-        r"""规则优先级，1-100。 其中 1 为最高，100为最低
+        r"""<p>规则优先级，1-100。 其中 1 为最高，100为最低</p>
         :rtype: int
         """
         return self._Priority
@@ -9616,12 +9639,24 @@ class InputPermissionGroupRules(AbstractModel):
     def Priority(self, Priority):
         self._Priority = Priority
 
+    @property
+    def RuleDescription(self):
+        r"""<p>权限组规则备注</p><p>入参限制：1-255个字符</p>
+        :rtype: str
+        """
+        return self._RuleDescription
+
+    @RuleDescription.setter
+    def RuleDescription(self, RuleDescription):
+        self._RuleDescription = RuleDescription
+
 
     def _deserialize(self, params):
         self._AuthClientIp = params.get("AuthClientIp")
         self._RWPermission = params.get("RWPermission")
         self._UserPermission = params.get("UserPermission")
         self._Priority = params.get("Priority")
+        self._RuleDescription = params.get("RuleDescription")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -11977,30 +12012,29 @@ class PGroupRuleInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _RuleId: 规则ID
+        :param _RuleId: <p>规则ID</p>
         :type RuleId: str
-        :param _AuthClientIp: 允许访问的客户端IP
+        :param _AuthClientIp: <p>允许访问的客户端IP</p>
         :type AuthClientIp: str
-        :param _RWPermission: 读写权限, ro为只读，rw为读写
+        :param _RWPermission: <p>读写权限, ro为只读，rw为读写</p>
         :type RWPermission: str
-        :param _UserPermission: all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。
-no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。
-root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。
-no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息
-
+        :param _UserPermission: <p>all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。<br>no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。<br>root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。<br>no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息</p>
         :type UserPermission: str
-        :param _Priority: 规则优先级，1-100。 其中 1 为最高，100为最低
+        :param _Priority: <p>规则优先级，1-100。 其中 1 为最高，100为最低</p>
         :type Priority: int
+        :param _RuleDescription: <p>权限组规则备注描述</p><p>参数格式：1-255个字符</p>
+        :type RuleDescription: str
         """
         self._RuleId = None
         self._AuthClientIp = None
         self._RWPermission = None
         self._UserPermission = None
         self._Priority = None
+        self._RuleDescription = None
 
     @property
     def RuleId(self):
-        r"""规则ID
+        r"""<p>规则ID</p>
         :rtype: str
         """
         return self._RuleId
@@ -12011,7 +12045,7 @@ no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 
 
     @property
     def AuthClientIp(self):
-        r"""允许访问的客户端IP
+        r"""<p>允许访问的客户端IP</p>
         :rtype: str
         """
         return self._AuthClientIp
@@ -12022,7 +12056,7 @@ no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 
 
     @property
     def RWPermission(self):
-        r"""读写权限, ro为只读，rw为读写
+        r"""<p>读写权限, ro为只读，rw为读写</p>
         :rtype: str
         """
         return self._RWPermission
@@ -12033,11 +12067,7 @@ no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 
 
     @property
     def UserPermission(self):
-        r"""all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。
-no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。
-root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。
-no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息
-
+        r"""<p>all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。<br>no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。<br>root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。<br>no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息</p>
         :rtype: str
         """
         return self._UserPermission
@@ -12048,7 +12078,7 @@ no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 
 
     @property
     def Priority(self):
-        r"""规则优先级，1-100。 其中 1 为最高，100为最低
+        r"""<p>规则优先级，1-100。 其中 1 为最高，100为最低</p>
         :rtype: int
         """
         return self._Priority
@@ -12057,6 +12087,17 @@ no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 
     def Priority(self, Priority):
         self._Priority = Priority
 
+    @property
+    def RuleDescription(self):
+        r"""<p>权限组规则备注描述</p><p>参数格式：1-255个字符</p>
+        :rtype: str
+        """
+        return self._RuleDescription
+
+    @RuleDescription.setter
+    def RuleDescription(self, RuleDescription):
+        self._RuleDescription = RuleDescription
+
 
     def _deserialize(self, params):
         self._RuleId = params.get("RuleId")
@@ -12064,6 +12105,7 @@ no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 
         self._RWPermission = params.get("RWPermission")
         self._UserPermission = params.get("UserPermission")
         self._Priority = params.get("Priority")
+        self._RuleDescription = params.get("RuleDescription")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -14133,23 +14175,20 @@ class UpdateCfsRuleRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PGroupId: 权限组 ID，可通过[DescribeCfsPGroups接口](https://cloud.tencent.com/document/api/582/38157)获取
+        :param _PGroupId: <p>权限组 ID，可通过<a href="https://cloud.tencent.com/document/api/582/38157">DescribeCfsPGroups接口</a>获取</p>
         :type PGroupId: str
-        :param _RuleId: 规则 ID，可通过[DescribeCfsRules](https://cloud.tencent.com/document/api/582/38156)接口获取
+        :param _RuleId: <p>规则 ID，可通过<a href="https://cloud.tencent.com/document/api/582/38156">DescribeCfsRules</a>接口获取</p>
         :type RuleId: str
-        :param _AuthClientIp: 可以填写单个 IP 或者单个网段，例如 10.1.10.11 或者 10.10.1.0/24。默认来访地址为*表示允许所有。同时需要注意，此处需填写 CVM 的内网 IP。
+        :param _AuthClientIp: <p>可以填写单个 IP 或者单个网段，例如 10.1.10.11 或者 10.10.1.0/24。默认来访地址为*表示允许所有。同时需要注意，此处需填写 CVM 的内网 IP。</p>
         :type AuthClientIp: str
-        :param _RWPermission: 读写权限, 值为RO、RW；其中 RO 为只读，RW 为读写，不填默认为只读
+        :param _RWPermission: <p>读写权限, 值为RO、RW；其中 RO 为只读，RW 为读写，不填默认为只读</p>
         :type RWPermission: str
-        :param _UserPermission: 用户权限，值为all_squash、no_all_squash、root_squash、no_root_squash，默认值为root_squash
-all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。
-no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。
-root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。
-no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息
-
+        :param _UserPermission: <p>用户权限，值为all_squash、no_all_squash、root_squash、no_root_squash，默认值为root_squash<br>all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。<br>no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。<br>root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。<br>no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息</p>
         :type UserPermission: str
-        :param _Priority: 规则优先级，参数范围1-100。 其中 1 为最高，100为最低，默认值为100
+        :param _Priority: <p>规则优先级，参数范围1-100。 其中 1 为最高，100为最低，默认值为100</p>
         :type Priority: int
+        :param _RuleDescription: <p>权限组规则备注说明</p><p>入参限制：1-255个字符</p>
+        :type RuleDescription: str
         """
         self._PGroupId = None
         self._RuleId = None
@@ -14157,10 +14196,11 @@ no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 
         self._RWPermission = None
         self._UserPermission = None
         self._Priority = None
+        self._RuleDescription = None
 
     @property
     def PGroupId(self):
-        r"""权限组 ID，可通过[DescribeCfsPGroups接口](https://cloud.tencent.com/document/api/582/38157)获取
+        r"""<p>权限组 ID，可通过<a href="https://cloud.tencent.com/document/api/582/38157">DescribeCfsPGroups接口</a>获取</p>
         :rtype: str
         """
         return self._PGroupId
@@ -14171,7 +14211,7 @@ no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 
 
     @property
     def RuleId(self):
-        r"""规则 ID，可通过[DescribeCfsRules](https://cloud.tencent.com/document/api/582/38156)接口获取
+        r"""<p>规则 ID，可通过<a href="https://cloud.tencent.com/document/api/582/38156">DescribeCfsRules</a>接口获取</p>
         :rtype: str
         """
         return self._RuleId
@@ -14182,7 +14222,7 @@ no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 
 
     @property
     def AuthClientIp(self):
-        r"""可以填写单个 IP 或者单个网段，例如 10.1.10.11 或者 10.10.1.0/24。默认来访地址为*表示允许所有。同时需要注意，此处需填写 CVM 的内网 IP。
+        r"""<p>可以填写单个 IP 或者单个网段，例如 10.1.10.11 或者 10.10.1.0/24。默认来访地址为*表示允许所有。同时需要注意，此处需填写 CVM 的内网 IP。</p>
         :rtype: str
         """
         return self._AuthClientIp
@@ -14193,7 +14233,7 @@ no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 
 
     @property
     def RWPermission(self):
-        r"""读写权限, 值为RO、RW；其中 RO 为只读，RW 为读写，不填默认为只读
+        r"""<p>读写权限, 值为RO、RW；其中 RO 为只读，RW 为读写，不填默认为只读</p>
         :rtype: str
         """
         return self._RWPermission
@@ -14204,12 +14244,7 @@ no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 
 
     @property
     def UserPermission(self):
-        r"""用户权限，值为all_squash、no_all_squash、root_squash、no_root_squash，默认值为root_squash
-all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。
-no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。
-root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。
-no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息
-
+        r"""<p>用户权限，值为all_squash、no_all_squash、root_squash、no_root_squash，默认值为root_squash<br>all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。<br>no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。<br>root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。<br>no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息</p>
         :rtype: str
         """
         return self._UserPermission
@@ -14220,7 +14255,7 @@ no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 
 
     @property
     def Priority(self):
-        r"""规则优先级，参数范围1-100。 其中 1 为最高，100为最低，默认值为100
+        r"""<p>规则优先级，参数范围1-100。 其中 1 为最高，100为最低，默认值为100</p>
         :rtype: int
         """
         return self._Priority
@@ -14228,6 +14263,17 @@ no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 
     @Priority.setter
     def Priority(self, Priority):
         self._Priority = Priority
+
+    @property
+    def RuleDescription(self):
+        r"""<p>权限组规则备注说明</p><p>入参限制：1-255个字符</p>
+        :rtype: str
+        """
+        return self._RuleDescription
+
+    @RuleDescription.setter
+    def RuleDescription(self, RuleDescription):
+        self._RuleDescription = RuleDescription
 
 
     def _deserialize(self, params):
@@ -14237,6 +14283,7 @@ no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 
         self._RWPermission = params.get("RWPermission")
         self._UserPermission = params.get("UserPermission")
         self._Priority = params.get("Priority")
+        self._RuleDescription = params.get("RuleDescription")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -14254,18 +14301,20 @@ class UpdateCfsRuleResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PGroupId: 权限组 ID
+        :param _PGroupId: <p>权限组 ID</p>
         :type PGroupId: str
-        :param _RuleId: 规则 ID
+        :param _RuleId: <p>规则 ID</p>
         :type RuleId: str
-        :param _AuthClientIp: 允许访问的客户端 IP 或者 IP 段
+        :param _AuthClientIp: <p>允许访问的客户端 IP 或者 IP 段</p>
         :type AuthClientIp: str
-        :param _RWPermission: 读写权限
+        :param _RWPermission: <p>读写权限</p>
         :type RWPermission: str
-        :param _UserPermission: 用户权限
+        :param _UserPermission: <p>用户权限</p>
         :type UserPermission: str
-        :param _Priority: 优先级
+        :param _Priority: <p>优先级</p>
         :type Priority: int
+        :param _RuleDescription: <p>权限组规则备注描述</p>
+        :type RuleDescription: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -14275,11 +14324,12 @@ class UpdateCfsRuleResponse(AbstractModel):
         self._RWPermission = None
         self._UserPermission = None
         self._Priority = None
+        self._RuleDescription = None
         self._RequestId = None
 
     @property
     def PGroupId(self):
-        r"""权限组 ID
+        r"""<p>权限组 ID</p>
         :rtype: str
         """
         return self._PGroupId
@@ -14290,7 +14340,7 @@ class UpdateCfsRuleResponse(AbstractModel):
 
     @property
     def RuleId(self):
-        r"""规则 ID
+        r"""<p>规则 ID</p>
         :rtype: str
         """
         return self._RuleId
@@ -14301,7 +14351,7 @@ class UpdateCfsRuleResponse(AbstractModel):
 
     @property
     def AuthClientIp(self):
-        r"""允许访问的客户端 IP 或者 IP 段
+        r"""<p>允许访问的客户端 IP 或者 IP 段</p>
         :rtype: str
         """
         return self._AuthClientIp
@@ -14312,7 +14362,7 @@ class UpdateCfsRuleResponse(AbstractModel):
 
     @property
     def RWPermission(self):
-        r"""读写权限
+        r"""<p>读写权限</p>
         :rtype: str
         """
         return self._RWPermission
@@ -14323,7 +14373,7 @@ class UpdateCfsRuleResponse(AbstractModel):
 
     @property
     def UserPermission(self):
-        r"""用户权限
+        r"""<p>用户权限</p>
         :rtype: str
         """
         return self._UserPermission
@@ -14334,7 +14384,7 @@ class UpdateCfsRuleResponse(AbstractModel):
 
     @property
     def Priority(self):
-        r"""优先级
+        r"""<p>优先级</p>
         :rtype: int
         """
         return self._Priority
@@ -14342,6 +14392,17 @@ class UpdateCfsRuleResponse(AbstractModel):
     @Priority.setter
     def Priority(self, Priority):
         self._Priority = Priority
+
+    @property
+    def RuleDescription(self):
+        r"""<p>权限组规则备注描述</p>
+        :rtype: str
+        """
+        return self._RuleDescription
+
+    @RuleDescription.setter
+    def RuleDescription(self, RuleDescription):
+        self._RuleDescription = RuleDescription
 
     @property
     def RequestId(self):
@@ -14362,6 +14423,7 @@ class UpdateCfsRuleResponse(AbstractModel):
         self._RWPermission = params.get("RWPermission")
         self._UserPermission = params.get("UserPermission")
         self._Priority = params.get("Priority")
+        self._RuleDescription = params.get("RuleDescription")
         self._RequestId = params.get("RequestId")
 
 

@@ -33041,6 +33041,8 @@ class SubmitMultimodalDocParseJobRequest(AbstractModel):
         :type TaskType: int
         :param _EnableTableCellCoord: <p>是否输出单元格坐标。开启后，耗时会稍有增加。<br>默认值：false</p>
         :type EnableTableCellCoord: bool
+        :param _MarkdownImageResponseType: <p>Markdown文件中图片返回的形式。仅当ResultType=2或9时生效。</p><ul><li>0:markdown中图片以链接+文本内容返回。</li><li>1:markdown中图片以链接形式返回。</li><li>2:markdown中图片以图片中提取的文本内容返回。</li></ul><p>默认值：0</p>
+        :type MarkdownImageResponseType: int
         """
         self._FileType = None
         self._FileUrl = None
@@ -33051,6 +33053,7 @@ class SubmitMultimodalDocParseJobRequest(AbstractModel):
         self._FileEndPageNumber = None
         self._TaskType = None
         self._EnableTableCellCoord = None
+        self._MarkdownImageResponseType = None
 
     @property
     def FileType(self):
@@ -33151,6 +33154,17 @@ class SubmitMultimodalDocParseJobRequest(AbstractModel):
     def EnableTableCellCoord(self, EnableTableCellCoord):
         self._EnableTableCellCoord = EnableTableCellCoord
 
+    @property
+    def MarkdownImageResponseType(self):
+        r"""<p>Markdown文件中图片返回的形式。仅当ResultType=2或9时生效。</p><ul><li>0:markdown中图片以链接+文本内容返回。</li><li>1:markdown中图片以链接形式返回。</li><li>2:markdown中图片以图片中提取的文本内容返回。</li></ul><p>默认值：0</p>
+        :rtype: int
+        """
+        return self._MarkdownImageResponseType
+
+    @MarkdownImageResponseType.setter
+    def MarkdownImageResponseType(self, MarkdownImageResponseType):
+        self._MarkdownImageResponseType = MarkdownImageResponseType
+
 
     def _deserialize(self, params):
         self._FileType = params.get("FileType")
@@ -33162,6 +33176,7 @@ class SubmitMultimodalDocParseJobRequest(AbstractModel):
         self._FileEndPageNumber = params.get("FileEndPageNumber")
         self._TaskType = params.get("TaskType")
         self._EnableTableCellCoord = params.get("EnableTableCellCoord")
+        self._MarkdownImageResponseType = params.get("MarkdownImageResponseType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

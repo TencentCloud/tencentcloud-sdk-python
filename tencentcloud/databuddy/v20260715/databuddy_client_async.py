@@ -133,6 +133,24 @@ class DatabuddyClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CreateCompute(
+            self,
+            request: models.CreateComputeRequest,
+            opts: Dict = None,
+    ) -> models.CreateComputeResponse:
+        """
+        创建计算资源
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateCompute"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateComputeResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreateConsoleGroup(
             self,
             request: models.CreateConsoleGroupRequest,
@@ -876,6 +894,24 @@ class DatabuddyClient(AbstractClient):
         kwargs["action"] = "GetCatalog"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.GetCatalogResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def GetCompute(
+            self,
+            request: models.GetComputeRequest,
+            opts: Dict = None,
+    ) -> models.GetComputeResponse:
+        """
+        查询计算资源详情
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "GetCompute"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.GetComputeResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -2196,6 +2232,24 @@ class DatabuddyClient(AbstractClient):
         kwargs["action"] = "UpdateCatalog"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.UpdateCatalogResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def UpdateCompute(
+            self,
+            request: models.UpdateComputeRequest,
+            opts: Dict = None,
+    ) -> models.UpdateComputeResponse:
+        """
+        更新计算资源
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "UpdateCompute"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.UpdateComputeResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

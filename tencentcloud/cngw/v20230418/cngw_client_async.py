@@ -191,6 +191,24 @@ class CngwClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CreateAIGWMAG(
+            self,
+            request: models.CreateAIGWMAGRequest,
+            opts: Dict = None,
+    ) -> models.CreateAIGWMAGResponse:
+        """
+        创建AI网关模型访问组。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateAIGWMAG"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateAIGWMAGResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreateCloudNativeAPIGatewayAIQuota(
             self,
             request: models.CreateCloudNativeAPIGatewayAIQuotaRequest,
@@ -279,6 +297,24 @@ class CngwClient(AbstractClient):
         kwargs["action"] = "CreateCloudNativeAPIGatewayLLMModelAPI"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.CreateCloudNativeAPIGatewayLLMModelAPIResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateCloudNativeAPIGatewayLLMModelPrice(
+            self,
+            request: models.CreateCloudNativeAPIGatewayLLMModelPriceRequest,
+            opts: Dict = None,
+    ) -> models.CreateCloudNativeAPIGatewayLLMModelPriceResponse:
+        """
+        创建AI网关模型单价配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateCloudNativeAPIGatewayLLMModelPrice"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateCloudNativeAPIGatewayLLMModelPriceResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -414,6 +450,24 @@ class CngwClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeleteAIGWMAG(
+            self,
+            request: models.DeleteAIGWMAGRequest,
+            opts: Dict = None,
+    ) -> models.DeleteAIGWMAGResponse:
+        """
+        删除AI网关模型访问组。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteAIGWMAG"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteAIGWMAGResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DeleteCloudNativeAPIGatewayAIQuota(
             self,
             request: models.DeleteCloudNativeAPIGatewayAIQuotaRequest,
@@ -539,6 +593,24 @@ class CngwClient(AbstractClient):
         kwargs["action"] = "DeleteCloudNativeAPIGatewayLLMModelAPI"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DeleteCloudNativeAPIGatewayLLMModelAPIResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteCloudNativeAPIGatewayLLMModelPrice(
+            self,
+            request: models.DeleteCloudNativeAPIGatewayLLMModelPriceRequest,
+            opts: Dict = None,
+    ) -> models.DeleteCloudNativeAPIGatewayLLMModelPriceResponse:
+        """
+        删除AI网关LLM模型单价配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteCloudNativeAPIGatewayLLMModelPrice"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteCloudNativeAPIGatewayLLMModelPriceResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -810,6 +882,60 @@ class CngwClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeAIGWLLMModelBillingCatalogs(
+            self,
+            request: models.DescribeAIGWLLMModelBillingCatalogsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAIGWLLMModelBillingCatalogsResponse:
+        """
+        查询已启用且当前引擎兼容的多模态模型计费目录，用于选择模型、计价单位及固定计费项。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAIGWLLMModelBillingCatalogs"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAIGWLLMModelBillingCatalogsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeAIGWMAG(
+            self,
+            request: models.DescribeAIGWMAGRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAIGWMAGResponse:
+        """
+        查询模型访问组详情。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAIGWMAG"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAIGWMAGResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeAIGWMAGList(
+            self,
+            request: models.DescribeAIGWMAGListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAIGWMAGListResponse:
+        """
+        查询模型访问组列表。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAIGWMAGList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAIGWMAGListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeCNGWServicesWithRoutes(
             self,
             request: models.DescribeCNGWServicesWithRoutesRequest,
@@ -1029,6 +1155,24 @@ class CngwClient(AbstractClient):
         kwargs["action"] = "DescribeCloudNativeAPIGatewayLLMModelAPIs"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeCloudNativeAPIGatewayLLMModelAPIsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCloudNativeAPIGatewayLLMModelPriceList(
+            self,
+            request: models.DescribeCloudNativeAPIGatewayLLMModelPriceListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCloudNativeAPIGatewayLLMModelPriceListResponse:
+        """
+        查询 AI 网关LLM模型单价列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCloudNativeAPIGatewayLLMModelPriceList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCloudNativeAPIGatewayLLMModelPriceListResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -1439,6 +1583,24 @@ class CngwClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyAIGWMAG(
+            self,
+            request: models.ModifyAIGWMAGRequest,
+            opts: Dict = None,
+    ) -> models.ModifyAIGWMAGResponse:
+        """
+        修改AI网关模型访问组。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyAIGWMAG"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyAIGWMAGResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyCloudNativeAPIGatewayAIQuota(
             self,
             request: models.ModifyCloudNativeAPIGatewayAIQuotaRequest,
@@ -1526,6 +1688,24 @@ class CngwClient(AbstractClient):
         kwargs["action"] = "ModifyCloudNativeAPIGatewayLLMModelAPI"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyCloudNativeAPIGatewayLLMModelAPIResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyCloudNativeAPIGatewayLLMModelPrice(
+            self,
+            request: models.ModifyCloudNativeAPIGatewayLLMModelPriceRequest,
+            opts: Dict = None,
+    ) -> models.ModifyCloudNativeAPIGatewayLLMModelPriceResponse:
+        """
+        修改 LLM 模型单价配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyCloudNativeAPIGatewayLLMModelPrice"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyCloudNativeAPIGatewayLLMModelPriceResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

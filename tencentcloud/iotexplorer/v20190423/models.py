@@ -31196,48 +31196,48 @@ class InvokeAISearchServiceRequest(AbstractModel):
         :type ProductId: str
         :param _DeviceName: <p>设备名称</p>
         :type DeviceName: str
-        :param _Query: <p>自然语言查询</p>
+        :param _Query: <p>用户输入的自然语言检索文本</p>
         :type Query: str
-        :param _SummaryLang: <p>搜索结果总结的语言类型，支持的类型有：en-US、zh-CN、id-ID、th-TH</p>
-        :type SummaryLang: str
-        :param _ChannelId: <p>通道ID</p>
-        :type ChannelId: int
-        :param _EnableSummary: <p>是否需要返回总结，默认为True；  开启后会加大接口响应时长</p>
+        :param _EnableSummary: <p>是否需要返回搜索结果的总结文本</p><p>枚举值：</p><ul><li>true： 返回搜索结果总结（默认）</li><li>false： 不返回搜索结果总结</li></ul><p>默认值：true</p><p>开启该功能会略微增大响应时延</p>
         :type EnableSummary: bool
-        :param _StartTimeMs: <p>开始时间。</p><p>注：</p><ol><li>单位为毫秒（ms）</li><li>如果同时指定了StartTimeMs与EndTimeMs，时间区间不能大于7天；如果只指定其中一个（例如只指定StartTimeMs，则查询自StartTimeMs后1天内的数据， 反之EndTimeMs也一样）</li><li>只要指定了其中一个参数，接口则会忽略Query参数中关于时间的描述；（例如Query为&quot;过去三天关于猫咪的视频&quot;， 则会将&quot;过去三天忽略&quot;）</li></ol>
-        :type StartTimeMs: int
-        :param _EndTimeMs: <p>结束时间。</p><p>注：</p><ol><li>单位为毫秒（ms）</li><li>如果同时指定了StartTimeMs与EndTimeMs，时间区间不能大于7天；如果只指定其中一个（例如只指定StartTimeMs，则查询自StartTimeMs后1天内的数据， 反之EndTimeMs也一样）</li><li>只要指定了其中一个参数，接口则会忽略Query参数中关于时间的描述；（例如Query为&quot;过去三天关于猫咪的视频&quot;， 则会将&quot;过去三天忽略&quot;）</li></ol>
-        :type EndTimeMs: int
-        :param _TimeZone: <p>时区。默认值：Asia/Shanghai</p><p>注：<br>符合iana标准 https://www.iana.org/time-zones，例如Asia/Shanghai、Asia/Bangkok</p>
-        :type TimeZone: str
-        :param _SearchMode: <p>取值为1表示高级搜索，取值为2表示简单搜索，默认为1</p>
+        :param _SummaryLang: <p>搜索结果总结的语言类型</p><p>枚举值：</p><ul><li>zh-CN： 简体中文</li><li>en-US： 英语</li><li>id-ID： 印度尼西亚语</li><li>th-TH： 泰语</li></ul>
+        :type SummaryLang: str
+        :param _SearchMode: <p>搜索模式</p><p>枚举值：</p><ul><li>1： 高级搜索（默认）</li><li>2： 快速搜索（响应速度更快，但精度低于高级搜索）</li></ul><p>默认值：1</p>
         :type SearchMode: int
-        :param _Limit: <p>最终输出的条数；仅当SearchMode为2时支持自定义设置，默认为50</p>
-        :type Limit: int
-        :param _VectorSearchRadius: <p>向量搜索的相似度搜索半径，取值范围[-1, 1]；仅当SearchMode为2时支持自定义设置，默认为0.5</p>
-        :type VectorSearchRadius: float
-        :param _VectorSearchTopK: <p>指定向量搜索最相似的 Top K；仅当SearchMode为2时支持自定义设置，默认为100</p>
-        :type VectorSearchTopK: int
-        :param _Order: <p>搜索结果的排序方式，可选值：</p><ul><li><code>CORRELATION</code>：按相关性（默认）</li><li><code>TIME_ASC</code>：按时间升序</li><li><code>TIME_DESC</code>：按时间降序</li></ul>
+        :param _TimeZone: <p>时区</p><p>参数格式：填写符合 IANA 标准的时区，例如：Asia/Shanghai、Asia/Bangkok</p><p>默认值：Asia/Shanghai</p>
+        :type TimeZone: str
+        :param _StartTimeMs: <p>搜索范围的开始时间 UNIX 时间戳</p><p>单位：毫秒</p>
+        :type StartTimeMs: int
+        :param _EndTimeMs: <p>搜索范围的结束时间 UNIX 时间戳</p><p>单位：毫秒</p>
+        :type EndTimeMs: int
+        :param _Order: <p>搜索结果的排序方式</p><p>枚举值：</p><ul><li>CORRELATION： 按相关性（默认）</li><li>TIME_ASC： 按时间升序</li><li>TIME_DESC： 按时间降序</li></ul><p>默认值：CORRELATION</p>
         :type Order: str
+        :param _Limit: <p>最终输出的结果条数</p><p>非语义类型的检索意图（例如仅时间条件的 Query “昨天的视频”），最多返回 1000 条；语义类型的检索意图，最多返回 100 条。设置 Limit 不影响搜索结果总结中体现的实际检索到的结果数。</p>
+        :type Limit: int
         :param _WithTaskInfo: <p>是否输出原始任务信息</p>
         :type WithTaskInfo: bool
+        :param _ChannelId: <p>通道ID</p>
+        :type ChannelId: int
+        :param _VectorSearchRadius: <p>向量搜索的相似度搜索半径</p><p>此参数已废弃</p>
+        :type VectorSearchRadius: float
+        :param _VectorSearchTopK: <p>指定向量搜索最相似的 Top K</p><p>此参数已废弃</p>
+        :type VectorSearchTopK: int
         """
         self._ProductId = None
         self._DeviceName = None
         self._Query = None
-        self._SummaryLang = None
-        self._ChannelId = None
         self._EnableSummary = None
+        self._SummaryLang = None
+        self._SearchMode = None
+        self._TimeZone = None
         self._StartTimeMs = None
         self._EndTimeMs = None
-        self._TimeZone = None
-        self._SearchMode = None
+        self._Order = None
         self._Limit = None
+        self._WithTaskInfo = None
+        self._ChannelId = None
         self._VectorSearchRadius = None
         self._VectorSearchTopK = None
-        self._Order = None
-        self._WithTaskInfo = None
 
     @property
     def ProductId(self):
@@ -31263,7 +31263,7 @@ class InvokeAISearchServiceRequest(AbstractModel):
 
     @property
     def Query(self):
-        r"""<p>自然语言查询</p>
+        r"""<p>用户输入的自然语言检索文本</p>
         :rtype: str
         """
         return self._Query
@@ -31273,8 +31273,19 @@ class InvokeAISearchServiceRequest(AbstractModel):
         self._Query = Query
 
     @property
+    def EnableSummary(self):
+        r"""<p>是否需要返回搜索结果的总结文本</p><p>枚举值：</p><ul><li>true： 返回搜索结果总结（默认）</li><li>false： 不返回搜索结果总结</li></ul><p>默认值：true</p><p>开启该功能会略微增大响应时延</p>
+        :rtype: bool
+        """
+        return self._EnableSummary
+
+    @EnableSummary.setter
+    def EnableSummary(self, EnableSummary):
+        self._EnableSummary = EnableSummary
+
+    @property
     def SummaryLang(self):
-        r"""<p>搜索结果总结的语言类型，支持的类型有：en-US、zh-CN、id-ID、th-TH</p>
+        r"""<p>搜索结果总结的语言类型</p><p>枚举值：</p><ul><li>zh-CN： 简体中文</li><li>en-US： 英语</li><li>id-ID： 印度尼西亚语</li><li>th-TH： 泰语</li></ul>
         :rtype: str
         """
         return self._SummaryLang
@@ -31282,6 +31293,83 @@ class InvokeAISearchServiceRequest(AbstractModel):
     @SummaryLang.setter
     def SummaryLang(self, SummaryLang):
         self._SummaryLang = SummaryLang
+
+    @property
+    def SearchMode(self):
+        r"""<p>搜索模式</p><p>枚举值：</p><ul><li>1： 高级搜索（默认）</li><li>2： 快速搜索（响应速度更快，但精度低于高级搜索）</li></ul><p>默认值：1</p>
+        :rtype: int
+        """
+        return self._SearchMode
+
+    @SearchMode.setter
+    def SearchMode(self, SearchMode):
+        self._SearchMode = SearchMode
+
+    @property
+    def TimeZone(self):
+        r"""<p>时区</p><p>参数格式：填写符合 IANA 标准的时区，例如：Asia/Shanghai、Asia/Bangkok</p><p>默认值：Asia/Shanghai</p>
+        :rtype: str
+        """
+        return self._TimeZone
+
+    @TimeZone.setter
+    def TimeZone(self, TimeZone):
+        self._TimeZone = TimeZone
+
+    @property
+    def StartTimeMs(self):
+        r"""<p>搜索范围的开始时间 UNIX 时间戳</p><p>单位：毫秒</p>
+        :rtype: int
+        """
+        return self._StartTimeMs
+
+    @StartTimeMs.setter
+    def StartTimeMs(self, StartTimeMs):
+        self._StartTimeMs = StartTimeMs
+
+    @property
+    def EndTimeMs(self):
+        r"""<p>搜索范围的结束时间 UNIX 时间戳</p><p>单位：毫秒</p>
+        :rtype: int
+        """
+        return self._EndTimeMs
+
+    @EndTimeMs.setter
+    def EndTimeMs(self, EndTimeMs):
+        self._EndTimeMs = EndTimeMs
+
+    @property
+    def Order(self):
+        r"""<p>搜索结果的排序方式</p><p>枚举值：</p><ul><li>CORRELATION： 按相关性（默认）</li><li>TIME_ASC： 按时间升序</li><li>TIME_DESC： 按时间降序</li></ul><p>默认值：CORRELATION</p>
+        :rtype: str
+        """
+        return self._Order
+
+    @Order.setter
+    def Order(self, Order):
+        self._Order = Order
+
+    @property
+    def Limit(self):
+        r"""<p>最终输出的结果条数</p><p>非语义类型的检索意图（例如仅时间条件的 Query “昨天的视频”），最多返回 1000 条；语义类型的检索意图，最多返回 100 条。设置 Limit 不影响搜索结果总结中体现的实际检索到的结果数。</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def WithTaskInfo(self):
+        r"""<p>是否输出原始任务信息</p>
+        :rtype: bool
+        """
+        return self._WithTaskInfo
+
+    @WithTaskInfo.setter
+    def WithTaskInfo(self, WithTaskInfo):
+        self._WithTaskInfo = WithTaskInfo
 
     @property
     def ChannelId(self):
@@ -31295,74 +31383,8 @@ class InvokeAISearchServiceRequest(AbstractModel):
         self._ChannelId = ChannelId
 
     @property
-    def EnableSummary(self):
-        r"""<p>是否需要返回总结，默认为True；  开启后会加大接口响应时长</p>
-        :rtype: bool
-        """
-        return self._EnableSummary
-
-    @EnableSummary.setter
-    def EnableSummary(self, EnableSummary):
-        self._EnableSummary = EnableSummary
-
-    @property
-    def StartTimeMs(self):
-        r"""<p>开始时间。</p><p>注：</p><ol><li>单位为毫秒（ms）</li><li>如果同时指定了StartTimeMs与EndTimeMs，时间区间不能大于7天；如果只指定其中一个（例如只指定StartTimeMs，则查询自StartTimeMs后1天内的数据， 反之EndTimeMs也一样）</li><li>只要指定了其中一个参数，接口则会忽略Query参数中关于时间的描述；（例如Query为&quot;过去三天关于猫咪的视频&quot;， 则会将&quot;过去三天忽略&quot;）</li></ol>
-        :rtype: int
-        """
-        return self._StartTimeMs
-
-    @StartTimeMs.setter
-    def StartTimeMs(self, StartTimeMs):
-        self._StartTimeMs = StartTimeMs
-
-    @property
-    def EndTimeMs(self):
-        r"""<p>结束时间。</p><p>注：</p><ol><li>单位为毫秒（ms）</li><li>如果同时指定了StartTimeMs与EndTimeMs，时间区间不能大于7天；如果只指定其中一个（例如只指定StartTimeMs，则查询自StartTimeMs后1天内的数据， 反之EndTimeMs也一样）</li><li>只要指定了其中一个参数，接口则会忽略Query参数中关于时间的描述；（例如Query为&quot;过去三天关于猫咪的视频&quot;， 则会将&quot;过去三天忽略&quot;）</li></ol>
-        :rtype: int
-        """
-        return self._EndTimeMs
-
-    @EndTimeMs.setter
-    def EndTimeMs(self, EndTimeMs):
-        self._EndTimeMs = EndTimeMs
-
-    @property
-    def TimeZone(self):
-        r"""<p>时区。默认值：Asia/Shanghai</p><p>注：<br>符合iana标准 https://www.iana.org/time-zones，例如Asia/Shanghai、Asia/Bangkok</p>
-        :rtype: str
-        """
-        return self._TimeZone
-
-    @TimeZone.setter
-    def TimeZone(self, TimeZone):
-        self._TimeZone = TimeZone
-
-    @property
-    def SearchMode(self):
-        r"""<p>取值为1表示高级搜索，取值为2表示简单搜索，默认为1</p>
-        :rtype: int
-        """
-        return self._SearchMode
-
-    @SearchMode.setter
-    def SearchMode(self, SearchMode):
-        self._SearchMode = SearchMode
-
-    @property
-    def Limit(self):
-        r"""<p>最终输出的条数；仅当SearchMode为2时支持自定义设置，默认为50</p>
-        :rtype: int
-        """
-        return self._Limit
-
-    @Limit.setter
-    def Limit(self, Limit):
-        self._Limit = Limit
-
-    @property
     def VectorSearchRadius(self):
-        r"""<p>向量搜索的相似度搜索半径，取值范围[-1, 1]；仅当SearchMode为2时支持自定义设置，默认为0.5</p>
+        r"""<p>向量搜索的相似度搜索半径</p><p>此参数已废弃</p>
         :rtype: float
         """
         return self._VectorSearchRadius
@@ -31373,7 +31395,7 @@ class InvokeAISearchServiceRequest(AbstractModel):
 
     @property
     def VectorSearchTopK(self):
-        r"""<p>指定向量搜索最相似的 Top K；仅当SearchMode为2时支持自定义设置，默认为100</p>
+        r"""<p>指定向量搜索最相似的 Top K</p><p>此参数已废弃</p>
         :rtype: int
         """
         return self._VectorSearchTopK
@@ -31382,45 +31404,23 @@ class InvokeAISearchServiceRequest(AbstractModel):
     def VectorSearchTopK(self, VectorSearchTopK):
         self._VectorSearchTopK = VectorSearchTopK
 
-    @property
-    def Order(self):
-        r"""<p>搜索结果的排序方式，可选值：</p><ul><li><code>CORRELATION</code>：按相关性（默认）</li><li><code>TIME_ASC</code>：按时间升序</li><li><code>TIME_DESC</code>：按时间降序</li></ul>
-        :rtype: str
-        """
-        return self._Order
-
-    @Order.setter
-    def Order(self, Order):
-        self._Order = Order
-
-    @property
-    def WithTaskInfo(self):
-        r"""<p>是否输出原始任务信息</p>
-        :rtype: bool
-        """
-        return self._WithTaskInfo
-
-    @WithTaskInfo.setter
-    def WithTaskInfo(self, WithTaskInfo):
-        self._WithTaskInfo = WithTaskInfo
-
 
     def _deserialize(self, params):
         self._ProductId = params.get("ProductId")
         self._DeviceName = params.get("DeviceName")
         self._Query = params.get("Query")
-        self._SummaryLang = params.get("SummaryLang")
-        self._ChannelId = params.get("ChannelId")
         self._EnableSummary = params.get("EnableSummary")
+        self._SummaryLang = params.get("SummaryLang")
+        self._SearchMode = params.get("SearchMode")
+        self._TimeZone = params.get("TimeZone")
         self._StartTimeMs = params.get("StartTimeMs")
         self._EndTimeMs = params.get("EndTimeMs")
-        self._TimeZone = params.get("TimeZone")
-        self._SearchMode = params.get("SearchMode")
+        self._Order = params.get("Order")
         self._Limit = params.get("Limit")
+        self._WithTaskInfo = params.get("WithTaskInfo")
+        self._ChannelId = params.get("ChannelId")
         self._VectorSearchRadius = params.get("VectorSearchRadius")
         self._VectorSearchTopK = params.get("VectorSearchTopK")
-        self._Order = params.get("Order")
-        self._WithTaskInfo = params.get("WithTaskInfo")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

@@ -56321,6 +56321,8 @@ class SSHConfig(AbstractModel):
         :param _PodSSHInfo: <p>POD访问信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type PodSSHInfo: :class:`tencentcloud.tione.v20211111.models.PodSSHInfo`
+        :param _DisableSharedPublicAccess: <p>是否关闭 SSH 共享公网访问。仅在 SSHConfig.Enable=true 时生效。false 或未传表示使用共享公网入口；true 表示只开启任务 SSH，不申请共享公网入口。</p><p>默认值：false</p>
+        :type DisableSharedPublicAccess: bool
         """
         self._Enable = None
         self._PublicKey = None
@@ -56328,6 +56330,7 @@ class SSHConfig(AbstractModel):
         self._LoginCommand = None
         self._IsAddressChanged = None
         self._PodSSHInfo = None
+        self._DisableSharedPublicAccess = None
 
     @property
     def Enable(self):
@@ -56401,6 +56404,17 @@ class SSHConfig(AbstractModel):
     def PodSSHInfo(self, PodSSHInfo):
         self._PodSSHInfo = PodSSHInfo
 
+    @property
+    def DisableSharedPublicAccess(self):
+        r"""<p>是否关闭 SSH 共享公网访问。仅在 SSHConfig.Enable=true 时生效。false 或未传表示使用共享公网入口；true 表示只开启任务 SSH，不申请共享公网入口。</p><p>默认值：false</p>
+        :rtype: bool
+        """
+        return self._DisableSharedPublicAccess
+
+    @DisableSharedPublicAccess.setter
+    def DisableSharedPublicAccess(self, DisableSharedPublicAccess):
+        self._DisableSharedPublicAccess = DisableSharedPublicAccess
+
 
     def _deserialize(self, params):
         self._Enable = params.get("Enable")
@@ -56411,6 +56425,7 @@ class SSHConfig(AbstractModel):
         if params.get("PodSSHInfo") is not None:
             self._PodSSHInfo = PodSSHInfo()
             self._PodSSHInfo._deserialize(params.get("PodSSHInfo"))
+        self._DisableSharedPublicAccess = params.get("DisableSharedPublicAccess")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

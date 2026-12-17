@@ -43,6 +43,24 @@ class MakersClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def BindKVNamespaceToProject(
+            self,
+            request: models.BindKVNamespaceToProjectRequest,
+            opts: Dict = None,
+    ) -> models.BindKVNamespaceToProjectResponse:
+        """
+        将当前账号和站点下的新 KV 命名空间按变量名绑定到同站点的存活项目；不接受旧 KV 命名空间。成功时无业务返回字段。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "BindKVNamespaceToProject"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.BindKVNamespaceToProjectResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def BlockProject(
             self,
             request: models.BlockProjectRequest,
@@ -151,6 +169,24 @@ class MakersClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CreateKVNamespace(
+            self,
+            request: models.CreateKVNamespaceRequest,
+            opts: Dict = None,
+    ) -> models.CreateKVNamespaceResponse:
+        """
+        在显式指定的站点创建新 KV 命名空间，返回其 NamespaceId；创建时不可传入 NamespaceId。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateKVNamespace"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateKVNamespaceResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreateProject(
             self,
             request: models.CreateProjectRequest,
@@ -254,6 +290,42 @@ class MakersClient(AbstractClient):
         kwargs["action"] = "DeleteEventSubscriptions"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DeleteEventSubscriptionsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteKVNamespace(
+            self,
+            request: models.DeleteKVNamespaceRequest,
+            opts: Dict = None,
+    ) -> models.DeleteKVNamespaceResponse:
+        """
+        删除指定站点内已无项目绑定的新 KV 命名空间。仍被任何项目绑定时返回 ResourceInUse.KVNamespaceBound，须先解除全部绑定；不支持 Force 参数，不级联解绑。命名空间不存在时返回错误，不按删除成功处理。成功时无业务返回字段。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteKVNamespace"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteKVNamespaceResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteKVRecord(
+            self,
+            request: models.DeleteKVRecordRequest,
+            opts: Dict = None,
+    ) -> models.DeleteKVRecordResponse:
+        """
+        按完整键名删除单条记录，成功时无业务返回字段。已确认键不存在也视为成功；命名空间不存在、无权限或服务出错不视为成功。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteKVRecord"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteKVRecordResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -583,6 +655,78 @@ class MakersClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeKVBindings(
+            self,
+            request: models.DescribeKVBindingsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeKVBindingsResponse:
+        """
+        查询当前账号在指定站点的新 KV 项目绑定。省略所有过滤条件时列出本站新 KV 的绑定；同时传入 NamespaceId 和 ProjectId 时取交集。按 ProjectId 查询时，项目校验可能返回 ResourceNotFound。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeKVBindings"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeKVBindingsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeKVKeys(
+            self,
+            request: models.DescribeKVKeysRequest,
+            opts: Dict = None,
+    ) -> models.DescribeKVKeysResponse:
+        """
+        在指定命名空间内分页列出键名，可按前缀过滤；不返回值。NextCursor 为空字符串时停止翻页。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeKVKeys"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeKVKeysResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeKVNamespaces(
+            self,
+            request: models.DescribeKVNamespacesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeKVNamespacesResponse:
+        """
+        查询当前账号在指定站点的新 KV 命名空间。省略所有过滤条件时列出本站新 KV；同时传入 NamespaceId 和 Name 时取交集，Name 精确相等，不支持 LIKE 模糊匹配。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeKVNamespaces"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeKVNamespacesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeKVRecord(
+            self,
+            request: models.DescribeKVRecordRequest,
+            opts: Dict = None,
+    ) -> models.DescribeKVRecordResponse:
+        """
+        按完整键名读取单条记录。仅确认键不存在时返回 Found=false、Value=null；无权限、命名空间不存在或服务出错均不算缺键。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeKVRecord"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeKVRecordResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeProjectDatabases(
             self,
             request: models.DescribeProjectDatabasesRequest,
@@ -853,6 +997,24 @@ class MakersClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def PutKVRecord(
+            self,
+            request: models.PutKVRecordRequest,
+            opts: Dict = None,
+    ) -> models.PutKVRecordResponse:
+        """
+        写入单条文本记录；键已存在时覆盖其值。不支持设置过期时间。存储容量限制只阻止写入；同时达到写操作配额时优先返回 LimitExceeded.CreateKvStorageQuotaExceeded。成功时无业务返回字段。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "PutKVRecord"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.PutKVRecordResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def RevealDatabaseCredential(
             self,
             request: models.RevealDatabaseCredentialRequest,
@@ -920,6 +1082,24 @@ class MakersClient(AbstractClient):
         kwargs["action"] = "UnbindDatabase"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.UnbindDatabaseResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def UnbindKVNamespaceFromProject(
+            self,
+            request: models.UnbindKVNamespaceFromProjectRequest,
+            opts: Dict = None,
+    ) -> models.UnbindKVNamespaceFromProjectResponse:
+        """
+        解除指定站点内新 KV 命名空间与项目的绑定。两者均仍有效时，即使绑定已不存在，重复解绑也成功；项目校验可能返回 ResourceNotFound。解绑只修改管理面配置，不会实时撤销已部署版本的访问权；原部署需重新部署或刷新相关配置后才生效。成功时无业务返回字段。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "UnbindKVNamespaceFromProject"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.UnbindKVNamespaceFromProjectResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

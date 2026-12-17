@@ -183,23 +183,26 @@ class AddOrganizationMemberEmailRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _MemberUin: 成员Uin。
+        :param _MemberUin: <p>成员Uin。</p>
         :type MemberUin: int
-        :param _Email: 邮箱地址。
+        :param _Email: <p>邮箱地址。</p>
         :type Email: str
-        :param _CountryCode: 国际区号。
+        :param _CountryCode: <p>国际区号。</p>
         :type CountryCode: str
-        :param _Phone: 手机号。
+        :param _Phone: <p>手机号。</p>
         :type Phone: str
+        :param _IsSyncReceiver: <p>是否同步联系手机</p><p>枚举值：</p><ul><li>true： 同步</li><li>false： 不同步</li></ul>
+        :type IsSyncReceiver: bool
         """
         self._MemberUin = None
         self._Email = None
         self._CountryCode = None
         self._Phone = None
+        self._IsSyncReceiver = None
 
     @property
     def MemberUin(self):
-        r"""成员Uin。
+        r"""<p>成员Uin。</p>
         :rtype: int
         """
         return self._MemberUin
@@ -210,7 +213,7 @@ class AddOrganizationMemberEmailRequest(AbstractModel):
 
     @property
     def Email(self):
-        r"""邮箱地址。
+        r"""<p>邮箱地址。</p>
         :rtype: str
         """
         return self._Email
@@ -221,7 +224,7 @@ class AddOrganizationMemberEmailRequest(AbstractModel):
 
     @property
     def CountryCode(self):
-        r"""国际区号。
+        r"""<p>国际区号。</p>
         :rtype: str
         """
         return self._CountryCode
@@ -232,7 +235,7 @@ class AddOrganizationMemberEmailRequest(AbstractModel):
 
     @property
     def Phone(self):
-        r"""手机号。
+        r"""<p>手机号。</p>
         :rtype: str
         """
         return self._Phone
@@ -241,12 +244,24 @@ class AddOrganizationMemberEmailRequest(AbstractModel):
     def Phone(self, Phone):
         self._Phone = Phone
 
+    @property
+    def IsSyncReceiver(self):
+        r"""<p>是否同步联系手机</p><p>枚举值：</p><ul><li>true： 同步</li><li>false： 不同步</li></ul>
+        :rtype: bool
+        """
+        return self._IsSyncReceiver
+
+    @IsSyncReceiver.setter
+    def IsSyncReceiver(self, IsSyncReceiver):
+        self._IsSyncReceiver = IsSyncReceiver
+
 
     def _deserialize(self, params):
         self._MemberUin = params.get("MemberUin")
         self._Email = params.get("Email")
         self._CountryCode = params.get("CountryCode")
         self._Phone = params.get("Phone")
+        self._IsSyncReceiver = params.get("IsSyncReceiver")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -264,7 +279,7 @@ class AddOrganizationMemberEmailResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _BindId: 绑定Id
+        :param _BindId: <p>绑定Id</p>
         :type BindId: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -274,7 +289,7 @@ class AddOrganizationMemberEmailResponse(AbstractModel):
 
     @property
     def BindId(self):
-        r"""绑定Id
+        r"""<p>绑定Id</p>
         :rtype: int
         """
         return self._BindId
@@ -22426,26 +22441,29 @@ class UpdateOrganizationMemberEmailBindRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _MemberUin: 成员Uin。
+        :param _MemberUin: <p>成员Uin。</p>
         :type MemberUin: int
-        :param _BindId: 绑定ID。可以通过[DescribeOrganizationMemberEmailBind](https://cloud.tencent.com/document/product/850/93332)获取
+        :param _BindId: <p>绑定ID。可以通过<a href="https://cloud.tencent.com/document/product/850/93332">DescribeOrganizationMemberEmailBind</a>获取</p>
         :type BindId: int
-        :param _Email: 邮箱地址。
+        :param _Email: <p>邮箱地址。</p>
         :type Email: str
-        :param _CountryCode: 国际区号。
+        :param _CountryCode: <p>国际区号。</p>
         :type CountryCode: str
-        :param _Phone: 手机号。
+        :param _Phone: <p>手机号。</p>
         :type Phone: str
+        :param _IsSyncReceiver: <p>是否同步联系手机</p><p>枚举值：</p><ul><li>true： 同步</li><li>false： 不同步</li></ul>
+        :type IsSyncReceiver: bool
         """
         self._MemberUin = None
         self._BindId = None
         self._Email = None
         self._CountryCode = None
         self._Phone = None
+        self._IsSyncReceiver = None
 
     @property
     def MemberUin(self):
-        r"""成员Uin。
+        r"""<p>成员Uin。</p>
         :rtype: int
         """
         return self._MemberUin
@@ -22456,7 +22474,7 @@ class UpdateOrganizationMemberEmailBindRequest(AbstractModel):
 
     @property
     def BindId(self):
-        r"""绑定ID。可以通过[DescribeOrganizationMemberEmailBind](https://cloud.tencent.com/document/product/850/93332)获取
+        r"""<p>绑定ID。可以通过<a href="https://cloud.tencent.com/document/product/850/93332">DescribeOrganizationMemberEmailBind</a>获取</p>
         :rtype: int
         """
         return self._BindId
@@ -22467,7 +22485,7 @@ class UpdateOrganizationMemberEmailBindRequest(AbstractModel):
 
     @property
     def Email(self):
-        r"""邮箱地址。
+        r"""<p>邮箱地址。</p>
         :rtype: str
         """
         return self._Email
@@ -22478,7 +22496,7 @@ class UpdateOrganizationMemberEmailBindRequest(AbstractModel):
 
     @property
     def CountryCode(self):
-        r"""国际区号。
+        r"""<p>国际区号。</p>
         :rtype: str
         """
         return self._CountryCode
@@ -22489,7 +22507,7 @@ class UpdateOrganizationMemberEmailBindRequest(AbstractModel):
 
     @property
     def Phone(self):
-        r"""手机号。
+        r"""<p>手机号。</p>
         :rtype: str
         """
         return self._Phone
@@ -22498,6 +22516,17 @@ class UpdateOrganizationMemberEmailBindRequest(AbstractModel):
     def Phone(self, Phone):
         self._Phone = Phone
 
+    @property
+    def IsSyncReceiver(self):
+        r"""<p>是否同步联系手机</p><p>枚举值：</p><ul><li>true： 同步</li><li>false： 不同步</li></ul>
+        :rtype: bool
+        """
+        return self._IsSyncReceiver
+
+    @IsSyncReceiver.setter
+    def IsSyncReceiver(self, IsSyncReceiver):
+        self._IsSyncReceiver = IsSyncReceiver
+
 
     def _deserialize(self, params):
         self._MemberUin = params.get("MemberUin")
@@ -22505,6 +22534,7 @@ class UpdateOrganizationMemberEmailBindRequest(AbstractModel):
         self._Email = params.get("Email")
         self._CountryCode = params.get("CountryCode")
         self._Phone = params.get("Phone")
+        self._IsSyncReceiver = params.get("IsSyncReceiver")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

@@ -29622,6 +29622,100 @@ class ParameterDetail(AbstractModel):
         
 
 
+class PauseDBInstanceRequest(AbstractModel):
+    r"""PauseDBInstance请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InstanceId: <p>实例ID</p>
+        :type InstanceId: str
+        :param _WaitSwitch: <p>暂停设置，默认0</p><p>枚举值：</p><ul><li>立刻暂停： 0</li><li>维护时间窗口内暂停： 1</li></ul>
+        :type WaitSwitch: int
+        """
+        self._InstanceId = None
+        self._WaitSwitch = None
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例ID</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def WaitSwitch(self):
+        r"""<p>暂停设置，默认0</p><p>枚举值：</p><ul><li>立刻暂停： 0</li><li>维护时间窗口内暂停： 1</li></ul>
+        :rtype: int
+        """
+        return self._WaitSwitch
+
+    @WaitSwitch.setter
+    def WaitSwitch(self, WaitSwitch):
+        self._WaitSwitch = WaitSwitch
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        self._WaitSwitch = params.get("WaitSwitch")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PauseDBInstanceResponse(AbstractModel):
+    r"""PauseDBInstance返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _FlowId: <p>任务id</p>
+        :type FlowId: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._FlowId = None
+        self._RequestId = None
+
+    @property
+    def FlowId(self):
+        r"""<p>任务id</p>
+        :rtype: int
+        """
+        return self._FlowId
+
+    @FlowId.setter
+    def FlowId(self, FlowId):
+        self._FlowId = FlowId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._FlowId = params.get("FlowId")
+        self._RequestId = params.get("RequestId")
+
+
 class Price(AbstractModel):
     r"""参考价格，该价格为CPU、内存规格价格，不包括磁盘用量，实际价格以询价接口为准。
 
@@ -33779,6 +33873,100 @@ class StartBackupMigrationResponse(AbstractModel):
     @property
     def FlowId(self):
         r"""流程ID
+        :rtype: int
+        """
+        return self._FlowId
+
+    @FlowId.setter
+    def FlowId(self, FlowId):
+        self._FlowId = FlowId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._FlowId = params.get("FlowId")
+        self._RequestId = params.get("RequestId")
+
+
+class StartDBInstanceRequest(AbstractModel):
+    r"""StartDBInstance请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InstanceId: <p>实例ID</p>
+        :type InstanceId: str
+        :param _WaitSwitch: <p>暂停设置，0-立刻暂停，1-维护时间窗口内暂停，默认0</p><p>枚举值：</p><ul><li>立刻暂停： 0</li><li>维护时间窗口内暂停： 1</li></ul>
+        :type WaitSwitch: int
+        """
+        self._InstanceId = None
+        self._WaitSwitch = None
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例ID</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def WaitSwitch(self):
+        r"""<p>暂停设置，0-立刻暂停，1-维护时间窗口内暂停，默认0</p><p>枚举值：</p><ul><li>立刻暂停： 0</li><li>维护时间窗口内暂停： 1</li></ul>
+        :rtype: int
+        """
+        return self._WaitSwitch
+
+    @WaitSwitch.setter
+    def WaitSwitch(self, WaitSwitch):
+        self._WaitSwitch = WaitSwitch
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        self._WaitSwitch = params.get("WaitSwitch")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class StartDBInstanceResponse(AbstractModel):
+    r"""StartDBInstance返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _FlowId: <p>任务id</p>
+        :type FlowId: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._FlowId = None
+        self._RequestId = None
+
+    @property
+    def FlowId(self):
+        r"""<p>任务id</p>
         :rtype: int
         """
         return self._FlowId
