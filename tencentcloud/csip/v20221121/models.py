@@ -146891,7 +146891,7 @@ class ImageAssociatedAssetCount(AbstractModel):
 
 
 class ImageAssociatedContainer(AbstractModel):
-    r"""镜像关联主机资产
+    r"""镜像关联容器资产
 
     """
 
@@ -146923,6 +146923,8 @@ class ImageAssociatedContainer(AbstractModel):
         :type PodId: str
         :param _ClusterCaMd5: <p>集群唯一Id</p>
         :type ClusterCaMd5: str
+        :param _ContainerStatus: <p>容器资产状态</p><p>枚举值：</p><ul><li>Running： 运行中</li><li>Unknown： 未知</li></ul>
+        :type ContainerStatus: str
         """
         self._ContainerId = None
         self._ContainerName = None
@@ -146937,6 +146939,7 @@ class ImageAssociatedContainer(AbstractModel):
         self._Cmd = None
         self._PodId = None
         self._ClusterCaMd5 = None
+        self._ContainerStatus = None
 
     @property
     def ContainerId(self):
@@ -147081,6 +147084,17 @@ class ImageAssociatedContainer(AbstractModel):
     def ClusterCaMd5(self, ClusterCaMd5):
         self._ClusterCaMd5 = ClusterCaMd5
 
+    @property
+    def ContainerStatus(self):
+        r"""<p>容器资产状态</p><p>枚举值：</p><ul><li>Running： 运行中</li><li>Unknown： 未知</li></ul>
+        :rtype: str
+        """
+        return self._ContainerStatus
+
+    @ContainerStatus.setter
+    def ContainerStatus(self, ContainerStatus):
+        self._ContainerStatus = ContainerStatus
+
 
     def _deserialize(self, params):
         self._ContainerId = params.get("ContainerId")
@@ -147096,6 +147110,7 @@ class ImageAssociatedContainer(AbstractModel):
         self._Cmd = params.get("Cmd")
         self._PodId = params.get("PodId")
         self._ClusterCaMd5 = params.get("ClusterCaMd5")
+        self._ContainerStatus = params.get("ContainerStatus")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

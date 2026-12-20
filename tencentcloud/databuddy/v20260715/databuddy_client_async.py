@@ -339,6 +339,24 @@ class DatabuddyClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CreateSemanticModel(
+            self,
+            request: models.CreateSemanticModelRequest,
+            opts: Dict = None,
+    ) -> models.CreateSemanticModelResponse:
+        """
+        创建语义实体（YAML格式）
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateSemanticModel"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateSemanticModelResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreateTags(
             self,
             request: models.CreateTagsRequest,
@@ -2496,6 +2514,24 @@ class DatabuddyClient(AbstractClient):
         kwargs["action"] = "UpdateSchema"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.UpdateSchemaResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def UpdateSemanticModel(
+            self,
+            request: models.UpdateSemanticModelRequest,
+            opts: Dict = None,
+    ) -> models.UpdateSemanticModelResponse:
+        """
+        更新语义实体（YAML格式）
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "UpdateSemanticModel"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.UpdateSemanticModelResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

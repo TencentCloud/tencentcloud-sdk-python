@@ -7637,6 +7637,117 @@ class CreateSchemaRsp(AbstractModel):
         
 
 
+class CreateSemanticModelRequest(AbstractModel):
+    r"""CreateSemanticModel请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _YamlContent: <p>YAML</p>
+        :type YamlContent: str
+        :param _WorkspaceId: <p>工作空间ID</p>
+        :type WorkspaceId: str
+        :param _Async: <p>异步开关,缺省false保持同步;true时始终返回TaskId+TaskStatus=RUNNING</p>
+        :type Async: bool
+        """
+        self._YamlContent = None
+        self._WorkspaceId = None
+        self._Async = None
+
+    @property
+    def YamlContent(self):
+        r"""<p>YAML</p>
+        :rtype: str
+        """
+        return self._YamlContent
+
+    @YamlContent.setter
+    def YamlContent(self, YamlContent):
+        self._YamlContent = YamlContent
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def Async(self):
+        r"""<p>异步开关,缺省false保持同步;true时始终返回TaskId+TaskStatus=RUNNING</p>
+        :rtype: bool
+        """
+        return self._Async
+
+    @Async.setter
+    def Async(self, Async):
+        self._Async = Async
+
+
+    def _deserialize(self, params):
+        self._YamlContent = params.get("YamlContent")
+        self._WorkspaceId = params.get("WorkspaceId")
+        self._Async = params.get("Async")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateSemanticModelResponse(AbstractModel):
+    r"""CreateSemanticModel返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>返回结果</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.YamlOpRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>返回结果</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.YamlOpRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = YamlOpRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
 class CreateTagInfo(AbstractModel):
     r"""创建标签入参（CreateTags 接口 Tags 列表的元素）
 
@@ -47589,6 +47700,132 @@ class UpdateSecurityTypes(AbstractModel):
         if len(memeber_set) > 0:
             warnings.warn("%s fileds are useless." % ",".join(memeber_set))
         
+
+
+class UpdateSemanticModelRequest(AbstractModel):
+    r"""UpdateSemanticModel请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _YamlContent: <p>YAML</p>
+        :type YamlContent: str
+        :param _WorkspaceId: <p>工作空间ID</p>
+        :type WorkspaceId: str
+        :param _Async: <p>异步开关,缺省false保持同步</p>
+        :type Async: bool
+        :param _Force: <p>强制下线开关,缺省false保持存量校验;Async+Force可组合</p>
+        :type Force: bool
+        """
+        self._YamlContent = None
+        self._WorkspaceId = None
+        self._Async = None
+        self._Force = None
+
+    @property
+    def YamlContent(self):
+        r"""<p>YAML</p>
+        :rtype: str
+        """
+        return self._YamlContent
+
+    @YamlContent.setter
+    def YamlContent(self, YamlContent):
+        self._YamlContent = YamlContent
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>工作空间ID</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
+
+    @property
+    def Async(self):
+        r"""<p>异步开关,缺省false保持同步</p>
+        :rtype: bool
+        """
+        return self._Async
+
+    @Async.setter
+    def Async(self, Async):
+        self._Async = Async
+
+    @property
+    def Force(self):
+        r"""<p>强制下线开关,缺省false保持存量校验;Async+Force可组合</p>
+        :rtype: bool
+        """
+        return self._Force
+
+    @Force.setter
+    def Force(self, Force):
+        self._Force = Force
+
+
+    def _deserialize(self, params):
+        self._YamlContent = params.get("YamlContent")
+        self._WorkspaceId = params.get("WorkspaceId")
+        self._Async = params.get("Async")
+        self._Force = params.get("Force")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class UpdateSemanticModelResponse(AbstractModel):
+    r"""UpdateSemanticModel返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>返回结果</p>
+        :type Data: :class:`tencentcloud.databuddy.v20260715.models.YamlOpRsp`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>返回结果</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.YamlOpRsp`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = YamlOpRsp()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
 
 
 class UpdateTableColumnRequest(AbstractModel):

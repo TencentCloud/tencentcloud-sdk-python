@@ -7803,10 +7803,13 @@ class CreatePrivateCARequest(AbstractModel):
         :type CertText: str
         :param _VerifyCertText: <p>验证证书内容，PEM 格式文本。须由所上传的 CA 签发，且 CN 为 sha256(&quot;iothub_主账号Uin&quot;) 的小写十六进制值，用于验证您持有 CA 私钥。</p>
         :type VerifyCertText: str
+        :param _InstanceId: <p>实例 ID，选填。长度不超过 64 个字符。</p>
+        :type InstanceId: str
         """
         self._CertName = None
         self._CertText = None
         self._VerifyCertText = None
+        self._InstanceId = None
 
     @property
     def CertName(self):
@@ -7841,11 +7844,23 @@ class CreatePrivateCARequest(AbstractModel):
     def VerifyCertText(self, VerifyCertText):
         self._VerifyCertText = VerifyCertText
 
+    @property
+    def InstanceId(self):
+        r"""<p>实例 ID，选填。长度不超过 64 个字符。</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
 
     def _deserialize(self, params):
         self._CertName = params.get("CertName")
         self._CertText = params.get("CertText")
         self._VerifyCertText = params.get("VerifyCertText")
+        self._InstanceId = params.get("InstanceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -11859,8 +11874,11 @@ class DeletePrivateCARequest(AbstractModel):
         r"""
         :param _CertName: <p>证书名称。</p>
         :type CertName: str
+        :param _InstanceId: <p>实例 ID，选填。长度不超过 64 个字符。</p>
+        :type InstanceId: str
         """
         self._CertName = None
+        self._InstanceId = None
 
     @property
     def CertName(self):
@@ -11873,9 +11891,21 @@ class DeletePrivateCARequest(AbstractModel):
     def CertName(self, CertName):
         self._CertName = CertName
 
+    @property
+    def InstanceId(self):
+        r"""<p>实例 ID，选填。长度不超过 64 个字符。</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
 
     def _deserialize(self, params):
         self._CertName = params.get("CertName")
+        self._InstanceId = params.get("InstanceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -11923,8 +11953,11 @@ class DeleteProductPrivateCARequest(AbstractModel):
         r"""
         :param _ProductId: <p>产品ID</p>
         :type ProductId: str
+        :param _InstanceId: <p>实例 ID，选填。长度不超过 64 个字符。</p>
+        :type InstanceId: str
         """
         self._ProductId = None
+        self._InstanceId = None
 
     @property
     def ProductId(self):
@@ -11937,9 +11970,21 @@ class DeleteProductPrivateCARequest(AbstractModel):
     def ProductId(self, ProductId):
         self._ProductId = ProductId
 
+    @property
+    def InstanceId(self):
+        r"""<p>实例 ID，选填。长度不超过 64 个字符。</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
 
     def _deserialize(self, params):
         self._ProductId = params.get("ProductId")
+        self._InstanceId = params.get("InstanceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -20538,10 +20583,13 @@ class DescribePrivateCABindedProductsRequest(AbstractModel):
         :type Offset: int
         :param _Limit: <p>单次返回的数量。</p><p>取值范围：[1, 200]</p>
         :type Limit: int
+        :param _InstanceId: <p>实例 ID，选填。长度不超过 64 个字符。</p>
+        :type InstanceId: str
         """
         self._CertName = None
         self._Offset = None
         self._Limit = None
+        self._InstanceId = None
 
     @property
     def CertName(self):
@@ -20576,11 +20624,23 @@ class DescribePrivateCABindedProductsRequest(AbstractModel):
     def Limit(self, Limit):
         self._Limit = Limit
 
+    @property
+    def InstanceId(self):
+        r"""<p>实例 ID，选填。长度不超过 64 个字符。</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
 
     def _deserialize(self, params):
         self._CertName = params.get("CertName")
         self._Offset = params.get("Offset")
         self._Limit = params.get("Limit")
+        self._InstanceId = params.get("InstanceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -20648,8 +20708,11 @@ class DescribePrivateCARequest(AbstractModel):
         r"""
         :param _CertName: <p>证书名称。</p>
         :type CertName: str
+        :param _InstanceId: <p>实例 ID，选填。长度不超过 64 个字符。</p>
+        :type InstanceId: str
         """
         self._CertName = None
+        self._InstanceId = None
 
     @property
     def CertName(self):
@@ -20662,9 +20725,21 @@ class DescribePrivateCARequest(AbstractModel):
     def CertName(self, CertName):
         self._CertName = CertName
 
+    @property
+    def InstanceId(self):
+        r"""<p>实例 ID，选填。长度不超过 64 个字符。</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
 
     def _deserialize(self, params):
         self._CertName = params.get("CertName")
+        self._InstanceId = params.get("InstanceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -20725,6 +20800,36 @@ class DescribePrivateCAsRequest(AbstractModel):
 
     """
 
+    def __init__(self):
+        r"""
+        :param _InstanceId: <p>实例 ID，选填。长度不超过 64 个字符。</p>
+        :type InstanceId: str
+        """
+        self._InstanceId = None
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例 ID，选填。长度不超过 64 个字符。</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
 
 class DescribePrivateCAsResponse(AbstractModel):
     r"""DescribePrivateCAs返回参数结构体
@@ -20783,8 +20888,11 @@ class DescribeProductCARequest(AbstractModel):
         r"""
         :param _ProductId: <p>产品ID。</p>
         :type ProductId: str
+        :param _InstanceId: <p>实例 ID，选填。长度不超过 64 个字符。</p>
+        :type InstanceId: str
         """
         self._ProductId = None
+        self._InstanceId = None
 
     @property
     def ProductId(self):
@@ -20797,9 +20905,21 @@ class DescribeProductCARequest(AbstractModel):
     def ProductId(self, ProductId):
         self._ProductId = ProductId
 
+    @property
+    def InstanceId(self):
+        r"""<p>实例 ID，选填。长度不超过 64 个字符。</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
 
     def _deserialize(self, params):
         self._ProductId = params.get("ProductId")
+        self._InstanceId = params.get("InstanceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -51199,10 +51319,13 @@ class UpdatePrivateCARequest(AbstractModel):
         :type CertText: str
         :param _VerifyCertText: <p>验证证书内容，PEM 格式文本。须由所上传的 CA 签发，且 CN 为 sha256(&quot;iothub_主账号Uin&quot;) 的小写十六进制值，用于验证您持有 CA 私钥。</p>
         :type VerifyCertText: str
+        :param _InstanceId: <p>实例 ID，选填。长度不超过 64 个字符。</p>
+        :type InstanceId: str
         """
         self._CertName = None
         self._CertText = None
         self._VerifyCertText = None
+        self._InstanceId = None
 
     @property
     def CertName(self):
@@ -51237,11 +51360,23 @@ class UpdatePrivateCARequest(AbstractModel):
     def VerifyCertText(self, VerifyCertText):
         self._VerifyCertText = VerifyCertText
 
+    @property
+    def InstanceId(self):
+        r"""<p>实例 ID，选填。长度不超过 64 个字符。</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
 
     def _deserialize(self, params):
         self._CertName = params.get("CertName")
         self._CertText = params.get("CertText")
         self._VerifyCertText = params.get("VerifyCertText")
+        self._InstanceId = params.get("InstanceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -51291,9 +51426,12 @@ class UpdateProductPrivateCARequest(AbstractModel):
         :type ProductId: str
         :param _CertName: <p>证书名称，长度 1~32 个字符。</p>
         :type CertName: str
+        :param _InstanceId: <p>实例 ID，选填。长度不超过 64 个字符。</p>
+        :type InstanceId: str
         """
         self._ProductId = None
         self._CertName = None
+        self._InstanceId = None
 
     @property
     def ProductId(self):
@@ -51317,10 +51455,22 @@ class UpdateProductPrivateCARequest(AbstractModel):
     def CertName(self, CertName):
         self._CertName = CertName
 
+    @property
+    def InstanceId(self):
+        r"""<p>实例 ID，选填。长度不超过 64 个字符。</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
 
     def _deserialize(self, params):
         self._ProductId = params.get("ProductId")
         self._CertName = params.get("CertName")
+        self._InstanceId = params.get("InstanceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

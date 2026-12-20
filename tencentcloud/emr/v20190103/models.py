@@ -42398,6 +42398,8 @@ class ScaleOutClusterRequest(AbstractModel):
         :type SubnetId: str
         :param _ScaleOutServiceConfGroupsInfo: <p>扩容指定配置组</p>
         :type ScaleOutServiceConfGroupsInfo: list of ScaleOutServiceConfGroupsInfo
+        :param _FromSharedResourceId: <p>从指定共享资源池扩容</p>
+        :type FromSharedResourceId: str
         :param _NodeMarks: <p>节点标记信息，当前只提供给tf平台使用</p>
         :type NodeMarks: :class:`tencentcloud.emr.v20190103.models.NodeMark`
         :param _WarehouseName: <p>扩容指定计算组名称</p>
@@ -42425,6 +42427,7 @@ class ScaleOutClusterRequest(AbstractModel):
         self._Zone = None
         self._SubnetId = None
         self._ScaleOutServiceConfGroupsInfo = None
+        self._FromSharedResourceId = None
         self._NodeMarks = None
         self._WarehouseName = None
         self._PartitionNumber = None
@@ -42650,6 +42653,17 @@ class ScaleOutClusterRequest(AbstractModel):
         self._ScaleOutServiceConfGroupsInfo = ScaleOutServiceConfGroupsInfo
 
     @property
+    def FromSharedResourceId(self):
+        r"""<p>从指定共享资源池扩容</p>
+        :rtype: str
+        """
+        return self._FromSharedResourceId
+
+    @FromSharedResourceId.setter
+    def FromSharedResourceId(self, FromSharedResourceId):
+        self._FromSharedResourceId = FromSharedResourceId
+
+    @property
     def NodeMarks(self):
         r"""<p>节点标记信息，当前只提供给tf平台使用</p>
         :rtype: :class:`tencentcloud.emr.v20190103.models.NodeMark`
@@ -42727,6 +42741,7 @@ class ScaleOutClusterRequest(AbstractModel):
                 obj = ScaleOutServiceConfGroupsInfo()
                 obj._deserialize(item)
                 self._ScaleOutServiceConfGroupsInfo.append(obj)
+        self._FromSharedResourceId = params.get("FromSharedResourceId")
         if params.get("NodeMarks") is not None:
             self._NodeMarks = NodeMark()
             self._NodeMarks._deserialize(params.get("NodeMarks"))

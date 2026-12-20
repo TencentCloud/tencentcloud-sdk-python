@@ -5091,6 +5091,24 @@ class WedataClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def RestoreRecycleBinFiles(
+            self,
+            request: models.RestoreRecycleBinFilesRequest,
+            opts: Dict = None,
+    ) -> models.RestoreRecycleBinFilesResponse:
+        """
+        批量恢复回收站中文件
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "RestoreRecycleBinFiles"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.RestoreRecycleBinFilesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ResumeIntegrationTask(
             self,
             request: models.ResumeIntegrationTaskRequest,

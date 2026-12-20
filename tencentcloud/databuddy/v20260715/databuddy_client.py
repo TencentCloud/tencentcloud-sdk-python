@@ -425,6 +425,29 @@ class DatabuddyClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateSemanticModel(self, request):
+        r"""创建语义实体（YAML格式）
+
+        :param request: Request instance for CreateSemanticModel.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.CreateSemanticModelRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.CreateSemanticModelResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateSemanticModel", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateSemanticModelResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateTags(self, request):
         r"""创建标签，支持批量创建标签及其标签值。
 
@@ -3158,6 +3181,29 @@ class DatabuddyClient(AbstractClient):
             body = self.call("UpdateSchema", params, headers=headers)
             response = json.loads(body)
             model = models.UpdateSchemaResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def UpdateSemanticModel(self, request):
+        r"""更新语义实体（YAML格式）
+
+        :param request: Request instance for UpdateSemanticModel.
+        :type request: :class:`tencentcloud.databuddy.v20260715.models.UpdateSemanticModelRequest`
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.UpdateSemanticModelResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("UpdateSemanticModel", params, headers=headers)
+            response = json.loads(body)
+            model = models.UpdateSemanticModelResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

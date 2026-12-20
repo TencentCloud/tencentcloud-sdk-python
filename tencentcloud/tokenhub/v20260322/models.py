@@ -1155,6 +1155,325 @@ class CreateGlossaryResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class CreateLogUsageDetailExportRequest(AbstractModel):
+    r"""CreateLogUsageDetailExport请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _From: <p>起始时间，RFC3339 格式（例如：2026-10-01T00:00:00+08:00）。最大 32 字符。必填。</p>
+        :type From: str
+        :param _To: <p>结束时间，RFC3339 格式（例如：2026-10-02T00:00:00+08:00）。最大 32 字符。必填，且必须晚于 From。</p>
+        :type To: str
+        :param _ServiceType: <p>服务类型。必填。取值：</p><ul><li>tokenhub：TokenHub 按量付费</li><li>token_plan_personal_common：TokenPlan 个人版</li><li>token_plan_personal_hy：TokenPlan 个人版（混元）</li><li>token_plan_enterprise：TokenPlan 企业版</li></ul>
+        :type ServiceType: str
+        :param _Sort: <p>排序方向。取值：</p><ul><li>asc：按时间升序</li><li>desc：按时间降序（默认）</li></ul>
+        :type Sort: str
+        :param _ServiceId: <p>在线推理服务 ID（endpoint id）。选填，仅 tokenhub 场景生效。可通过 DescribeEndpointList 接口获取。</p>
+        :type ServiceId: str
+        :param _TeamId: <p>套餐 ID。选填，仅 token_plan_enterprise 场景生效。可通过 DescribeTokenPlanList 接口获取。</p>
+        :type TeamId: str
+        :param _ApiKeyId: <p>APIKey ID 精确过滤。选填。可通过 DescribeApiKeyList 或 DescribeTokenPlanApiKeyList 接口获取。</p>
+        :type ApiKeyId: str
+        :param _Status: <p>HTTP 状态码过滤（如 200、429）。选填，仅 tokenhub 场景生效。取值为三位数字字符串。</p>
+        :type Status: str
+        :param _Keyword: <p>模糊搜索关键字（匹配 request_id / api_key_id 等）。选填。支持字母、数字、点、下划线和中划线，最大 128 字符。</p>
+        :type Keyword: str
+        :param _ModelType: <p>模型分类过滤。选填。取值：llm / embedding / multimodal / vision / speech。</p>
+        :type ModelType: str
+        :param _ModelId: <p>模型 ID 精确过滤（如 glm-4.5-turbo）。选填。可通过 DescribeModelList 接口获取。</p>
+        :type ModelId: str
+        """
+        self._From = None
+        self._To = None
+        self._ServiceType = None
+        self._Sort = None
+        self._ServiceId = None
+        self._TeamId = None
+        self._ApiKeyId = None
+        self._Status = None
+        self._Keyword = None
+        self._ModelType = None
+        self._ModelId = None
+
+    @property
+    def From(self):
+        r"""<p>起始时间，RFC3339 格式（例如：2026-10-01T00:00:00+08:00）。最大 32 字符。必填。</p>
+        :rtype: str
+        """
+        return self._From
+
+    @From.setter
+    def From(self, From):
+        self._From = From
+
+    @property
+    def To(self):
+        r"""<p>结束时间，RFC3339 格式（例如：2026-10-02T00:00:00+08:00）。最大 32 字符。必填，且必须晚于 From。</p>
+        :rtype: str
+        """
+        return self._To
+
+    @To.setter
+    def To(self, To):
+        self._To = To
+
+    @property
+    def ServiceType(self):
+        r"""<p>服务类型。必填。取值：</p><ul><li>tokenhub：TokenHub 按量付费</li><li>token_plan_personal_common：TokenPlan 个人版</li><li>token_plan_personal_hy：TokenPlan 个人版（混元）</li><li>token_plan_enterprise：TokenPlan 企业版</li></ul>
+        :rtype: str
+        """
+        return self._ServiceType
+
+    @ServiceType.setter
+    def ServiceType(self, ServiceType):
+        self._ServiceType = ServiceType
+
+    @property
+    def Sort(self):
+        r"""<p>排序方向。取值：</p><ul><li>asc：按时间升序</li><li>desc：按时间降序（默认）</li></ul>
+        :rtype: str
+        """
+        return self._Sort
+
+    @Sort.setter
+    def Sort(self, Sort):
+        self._Sort = Sort
+
+    @property
+    def ServiceId(self):
+        r"""<p>在线推理服务 ID（endpoint id）。选填，仅 tokenhub 场景生效。可通过 DescribeEndpointList 接口获取。</p>
+        :rtype: str
+        """
+        return self._ServiceId
+
+    @ServiceId.setter
+    def ServiceId(self, ServiceId):
+        self._ServiceId = ServiceId
+
+    @property
+    def TeamId(self):
+        r"""<p>套餐 ID。选填，仅 token_plan_enterprise 场景生效。可通过 DescribeTokenPlanList 接口获取。</p>
+        :rtype: str
+        """
+        return self._TeamId
+
+    @TeamId.setter
+    def TeamId(self, TeamId):
+        self._TeamId = TeamId
+
+    @property
+    def ApiKeyId(self):
+        r"""<p>APIKey ID 精确过滤。选填。可通过 DescribeApiKeyList 或 DescribeTokenPlanApiKeyList 接口获取。</p>
+        :rtype: str
+        """
+        return self._ApiKeyId
+
+    @ApiKeyId.setter
+    def ApiKeyId(self, ApiKeyId):
+        self._ApiKeyId = ApiKeyId
+
+    @property
+    def Status(self):
+        r"""<p>HTTP 状态码过滤（如 200、429）。选填，仅 tokenhub 场景生效。取值为三位数字字符串。</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Keyword(self):
+        r"""<p>模糊搜索关键字（匹配 request_id / api_key_id 等）。选填。支持字母、数字、点、下划线和中划线，最大 128 字符。</p>
+        :rtype: str
+        """
+        return self._Keyword
+
+    @Keyword.setter
+    def Keyword(self, Keyword):
+        self._Keyword = Keyword
+
+    @property
+    def ModelType(self):
+        r"""<p>模型分类过滤。选填。取值：llm / embedding / multimodal / vision / speech。</p>
+        :rtype: str
+        """
+        return self._ModelType
+
+    @ModelType.setter
+    def ModelType(self, ModelType):
+        self._ModelType = ModelType
+
+    @property
+    def ModelId(self):
+        r"""<p>模型 ID 精确过滤（如 glm-4.5-turbo）。选填。可通过 DescribeModelList 接口获取。</p>
+        :rtype: str
+        """
+        return self._ModelId
+
+    @ModelId.setter
+    def ModelId(self, ModelId):
+        self._ModelId = ModelId
+
+
+    def _deserialize(self, params):
+        self._From = params.get("From")
+        self._To = params.get("To")
+        self._ServiceType = params.get("ServiceType")
+        self._Sort = params.get("Sort")
+        self._ServiceId = params.get("ServiceId")
+        self._TeamId = params.get("TeamId")
+        self._ApiKeyId = params.get("ApiKeyId")
+        self._Status = params.get("Status")
+        self._Keyword = params.get("Keyword")
+        self._ModelType = params.get("ModelType")
+        self._ModelId = params.get("ModelId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateLogUsageDetailExportResponse(AbstractModel):
+    r"""CreateLogUsageDetailExport返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ExportId: <p>导出任务 ID。</p>
+        :type ExportId: str
+        :param _Status: <p>任务状态。取值：</p><ul><li>pending：排队中，等待后台推进</li><li>exporting：CLS 导出中</li><li>merging：CLS 已完成，正在回填结算状态并生成文件</li><li>completed：已完成，DownloadUrl 可用</li><li>failed：失败</li><li>expired：已过期</li></ul>
+        :type Status: str
+        :param _EffectiveFrom: <p>实际生效的起始时间，RFC3339 格式。若请求的 From 早于日志保留期，会被裁剪到此值，此时 Truncated 为 true。</p>
+        :type EffectiveFrom: str
+        :param _RetentionDays: <p>日志主题当前保留天数。由 CLS 主题配置动态读取，非固定值。</p>
+        :type RetentionDays: int
+        :param _Truncated: <p>是否因超出日志保留期被裁剪。为 true 表示请求的起始时间早于保留期，仅导出了保留期内的数据。</p>
+        :type Truncated: bool
+        :param _EstimatedRows: <p>预估导出条数。预检为强制步骤，创建前必定执行；本字段为预检得到的精确行数。</p>
+        :type EstimatedRows: int
+        :param _ShardCount: <p>实际创建的分片数。CLS 单任务有 5000 万条上限，数据量较大时会自动分片。</p>
+        :type ShardCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ExportId = None
+        self._Status = None
+        self._EffectiveFrom = None
+        self._RetentionDays = None
+        self._Truncated = None
+        self._EstimatedRows = None
+        self._ShardCount = None
+        self._RequestId = None
+
+    @property
+    def ExportId(self):
+        r"""<p>导出任务 ID。</p>
+        :rtype: str
+        """
+        return self._ExportId
+
+    @ExportId.setter
+    def ExportId(self, ExportId):
+        self._ExportId = ExportId
+
+    @property
+    def Status(self):
+        r"""<p>任务状态。取值：</p><ul><li>pending：排队中，等待后台推进</li><li>exporting：CLS 导出中</li><li>merging：CLS 已完成，正在回填结算状态并生成文件</li><li>completed：已完成，DownloadUrl 可用</li><li>failed：失败</li><li>expired：已过期</li></ul>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def EffectiveFrom(self):
+        r"""<p>实际生效的起始时间，RFC3339 格式。若请求的 From 早于日志保留期，会被裁剪到此值，此时 Truncated 为 true。</p>
+        :rtype: str
+        """
+        return self._EffectiveFrom
+
+    @EffectiveFrom.setter
+    def EffectiveFrom(self, EffectiveFrom):
+        self._EffectiveFrom = EffectiveFrom
+
+    @property
+    def RetentionDays(self):
+        r"""<p>日志主题当前保留天数。由 CLS 主题配置动态读取，非固定值。</p>
+        :rtype: int
+        """
+        return self._RetentionDays
+
+    @RetentionDays.setter
+    def RetentionDays(self, RetentionDays):
+        self._RetentionDays = RetentionDays
+
+    @property
+    def Truncated(self):
+        r"""<p>是否因超出日志保留期被裁剪。为 true 表示请求的起始时间早于保留期，仅导出了保留期内的数据。</p>
+        :rtype: bool
+        """
+        return self._Truncated
+
+    @Truncated.setter
+    def Truncated(self, Truncated):
+        self._Truncated = Truncated
+
+    @property
+    def EstimatedRows(self):
+        r"""<p>预估导出条数。预检为强制步骤，创建前必定执行；本字段为预检得到的精确行数。</p>
+        :rtype: int
+        """
+        return self._EstimatedRows
+
+    @EstimatedRows.setter
+    def EstimatedRows(self, EstimatedRows):
+        self._EstimatedRows = EstimatedRows
+
+    @property
+    def ShardCount(self):
+        r"""<p>实际创建的分片数。CLS 单任务有 5000 万条上限，数据量较大时会自动分片。</p>
+        :rtype: int
+        """
+        return self._ShardCount
+
+    @ShardCount.setter
+    def ShardCount(self, ShardCount):
+        self._ShardCount = ShardCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._ExportId = params.get("ExportId")
+        self._Status = params.get("Status")
+        self._EffectiveFrom = params.get("EffectiveFrom")
+        self._RetentionDays = params.get("RetentionDays")
+        self._Truncated = params.get("Truncated")
+        self._EstimatedRows = params.get("EstimatedRows")
+        self._ShardCount = params.get("ShardCount")
+        self._RequestId = params.get("RequestId")
+
+
 class CreateTokenPlanApiKeysRequest(AbstractModel):
     r"""CreateTokenPlanApiKeys请求参数结构体
 

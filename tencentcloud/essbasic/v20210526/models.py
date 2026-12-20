@@ -2042,59 +2042,27 @@ class ChannelBillUsageDetail(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FlowId: 合同流程ID，为32位字符串。
+        :param _FlowId: <p>合同流程ID，为32位字符串。</p>
         :type FlowId: str
-        :param _OperatorName: 合同经办人名称
-如果有多个经办人用分号隔开。
+        :param _OperatorName: <p>合同经办人名称<br>如果有多个经办人用分号隔开。</p>
         :type OperatorName: str
-        :param _CreateOrganizationName: 发起方组织机构名称
+        :param _CreateOrganizationName: <p>发起方组织机构名称</p>
         :type CreateOrganizationName: str
-        :param _FlowName: 合同流程的名称。
+        :param _FlowName: <p>合同流程的名称。</p>
         :type FlowName: str
-        :param _FlowStatus: 合同流程当前的签署状态, 会存在下列的状态值
-<ul>
-<li>**INIT**: 合同创建</li>
-<li>**PART**: 合同签署中(至少有一个签署方已经签署)</li>
-<li>**REJECT**: 合同拒签</li>
-<li>**ALL**: 合同签署完成</li>
-<li>**DEADLINE**: 合同流签(合同过期)</li>
-<li>**CANCEL**: 合同撤回</li>
-<li>**RELIEVED**: 解除协议（已解除）</li>
-<li>**WILLEXPIRE**: 合同即将过期</li>
-<li>**EXCEPTION**: 合同异常</li>
-</ul>
+        :param _FlowStatus: <p>合同流程当前的签署状态, 会存在下列的状态值</p><ul><li>**INIT**: 合同创建</li><li>**PART**: 合同签署中(至少有一个签署方已经签署)</li><li>**REJECT**: 合同拒签</li><li>**ALL**: 合同签署完成</li><li>**DEADLINE**: 合同流签(合同过期)</li><li>**CANCEL**: 合同撤回</li><li>**RELIEVED**: 解除协议（已解除）</li><li>**WILLEXPIRE**: 合同即将过期</li><li>**EXCEPTION**: 合同异常</li></ul>
         :type FlowStatus: str
-        :param _QuotaType: 查询的套餐类型
-对应关系如下:
-<ul>
-<li>**CloudEnterprise**: 企业版合同</li>
-<li>**SingleSignature**: 单方签章</li>
-<li>**CloudProve**: 签署报告</li>
-<li>**CloudOnlineSign**: 腾讯会议在线签约</li>
-<li>**ChannelWeCard**: 微工卡</li>
-<li>**SignFlow**: 合同套餐</li>
-<li>**SignFace**: 签署意愿（人脸识别）</li>
-<li>**SignPassword**: 签署意愿（密码）</li>
-<li>**SignSMS**: 签署意愿（短信）</li>
-<li>**PersonalEssAuth**: 签署人实名（腾讯电子签认证）</li>
-<li>**PersonalThirdAuth**: 签署人实名（信任第三方认证）</li>
-<li>**OrgEssAuth**: 签署企业实名</li>
-<li>**FlowNotify**: 短信通知</li>
-<li>**AuthService**: 企业工商信息查询</li>
-</ul>
+        :param _QuotaType: <p>查询的套餐类型<br>对应关系如下:</p><ul><li>**CloudEnterprise**: 企业版合同</li><li>**SingleSignature**: 单方签章</li><li>**NoAuthSign**: 形式签</li><li>**AutoSign**: 单据处方自动签</li><li>**CloudProve**: 签署报告</li><li>**VerificationReport**: 公证处核验报告</li><li>**CloudOnlineSign**: 腾讯会议在线签约</li><li>**ChannelWeCard**: 微工卡</li><li>**ZhiXinChain**: 区块链存证服务</li><li>**SignFlow**: 合同套餐</li><li>**SignFace**: 签署意愿（人脸识别）</li><li>**SignSMS**: 签署意愿（短信）</li><li>**FlowNotify**: 短信通知</li><li>**VideoSign**: 视频签署</li><li>**AuthShuangLu**: 人脸视频双录</li><li>**AuthShuangLuHyV1**: 视频双录V1</li><li>**AuthShuangLuHyV2**: 视频双录V2</li><li>**SignPassword**: 签署意愿（密码）</li><li>**PersonalEssAuth**: 签署人实名（腾讯电子签认证）</li><li>**PersonalEssAuthFace**: 个人认证（人脸识别）</li><li>**PersonalEssAuthFaceHyV1**: 人脸核验V1</li><li>**PersonalEssAuthFaceHyV2**: 人脸核验V2</li><li>**PersonalEssAuthOperator**: 个人认证（运营商三要素）</li><li>**PersonalThirdAuth**: 签署人实名（信任第三方认证）</li><li>**OrgEssAuth**: 签署企业实名</li><li>**AuthService**: 企业工商信息查询</li><li>**AIComparison**: 智能合同对比</li><li>**AIExtraction**: 智能合同提取</li><li>**AIReview**: 智能风险审查</li><li>**FlowPreview**: 合同预览</li><li>**FlowCancel**: 合同撤销</li><li>**ChannelAccount**: 子客企业账号</li></ul>
         :type QuotaType: str
-        :param _UseCount: 合同使用量
-注: `如果消耗类型是撤销返还，此值为负值代表返还的合同数量`
+        :param _UseCount: <p>合同使用量<br>注: <code>如果消耗类型是撤销返还，此值为负值代表返还的合同数量</code></p>
         :type UseCount: int
-        :param _CostTime: 消耗的时间戳，格式为Unix标准时间戳（秒）。
+        :param _CostTime: <p>消耗的时间戳，格式为Unix标准时间戳（秒）。</p>
         :type CostTime: int
-        :param _QuotaName: 消耗的套餐名称
+        :param _QuotaName: <p>消耗的套餐名称</p>
         :type QuotaName: str
-        :param _CostType: 消耗类型
-**1**.扣费 
-**2**.撤销返还
+        :param _CostType: <p>消耗类型<br><strong>1</strong>.扣费<br><strong>2</strong>.撤销返还</p>
         :type CostType: int
-        :param _Remark: 备注
+        :param _Remark: <p>备注</p>
         :type Remark: str
         """
         self._FlowId = None
@@ -2111,7 +2079,7 @@ class ChannelBillUsageDetail(AbstractModel):
 
     @property
     def FlowId(self):
-        r"""合同流程ID，为32位字符串。
+        r"""<p>合同流程ID，为32位字符串。</p>
         :rtype: str
         """
         return self._FlowId
@@ -2122,8 +2090,7 @@ class ChannelBillUsageDetail(AbstractModel):
 
     @property
     def OperatorName(self):
-        r"""合同经办人名称
-如果有多个经办人用分号隔开。
+        r"""<p>合同经办人名称<br>如果有多个经办人用分号隔开。</p>
         :rtype: str
         """
         return self._OperatorName
@@ -2134,7 +2101,7 @@ class ChannelBillUsageDetail(AbstractModel):
 
     @property
     def CreateOrganizationName(self):
-        r"""发起方组织机构名称
+        r"""<p>发起方组织机构名称</p>
         :rtype: str
         """
         return self._CreateOrganizationName
@@ -2145,7 +2112,7 @@ class ChannelBillUsageDetail(AbstractModel):
 
     @property
     def FlowName(self):
-        r"""合同流程的名称。
+        r"""<p>合同流程的名称。</p>
         :rtype: str
         """
         return self._FlowName
@@ -2156,18 +2123,7 @@ class ChannelBillUsageDetail(AbstractModel):
 
     @property
     def FlowStatus(self):
-        r"""合同流程当前的签署状态, 会存在下列的状态值
-<ul>
-<li>**INIT**: 合同创建</li>
-<li>**PART**: 合同签署中(至少有一个签署方已经签署)</li>
-<li>**REJECT**: 合同拒签</li>
-<li>**ALL**: 合同签署完成</li>
-<li>**DEADLINE**: 合同流签(合同过期)</li>
-<li>**CANCEL**: 合同撤回</li>
-<li>**RELIEVED**: 解除协议（已解除）</li>
-<li>**WILLEXPIRE**: 合同即将过期</li>
-<li>**EXCEPTION**: 合同异常</li>
-</ul>
+        r"""<p>合同流程当前的签署状态, 会存在下列的状态值</p><ul><li>**INIT**: 合同创建</li><li>**PART**: 合同签署中(至少有一个签署方已经签署)</li><li>**REJECT**: 合同拒签</li><li>**ALL**: 合同签署完成</li><li>**DEADLINE**: 合同流签(合同过期)</li><li>**CANCEL**: 合同撤回</li><li>**RELIEVED**: 解除协议（已解除）</li><li>**WILLEXPIRE**: 合同即将过期</li><li>**EXCEPTION**: 合同异常</li></ul>
         :rtype: str
         """
         return self._FlowStatus
@@ -2178,24 +2134,7 @@ class ChannelBillUsageDetail(AbstractModel):
 
     @property
     def QuotaType(self):
-        r"""查询的套餐类型
-对应关系如下:
-<ul>
-<li>**CloudEnterprise**: 企业版合同</li>
-<li>**SingleSignature**: 单方签章</li>
-<li>**CloudProve**: 签署报告</li>
-<li>**CloudOnlineSign**: 腾讯会议在线签约</li>
-<li>**ChannelWeCard**: 微工卡</li>
-<li>**SignFlow**: 合同套餐</li>
-<li>**SignFace**: 签署意愿（人脸识别）</li>
-<li>**SignPassword**: 签署意愿（密码）</li>
-<li>**SignSMS**: 签署意愿（短信）</li>
-<li>**PersonalEssAuth**: 签署人实名（腾讯电子签认证）</li>
-<li>**PersonalThirdAuth**: 签署人实名（信任第三方认证）</li>
-<li>**OrgEssAuth**: 签署企业实名</li>
-<li>**FlowNotify**: 短信通知</li>
-<li>**AuthService**: 企业工商信息查询</li>
-</ul>
+        r"""<p>查询的套餐类型<br>对应关系如下:</p><ul><li>**CloudEnterprise**: 企业版合同</li><li>**SingleSignature**: 单方签章</li><li>**NoAuthSign**: 形式签</li><li>**AutoSign**: 单据处方自动签</li><li>**CloudProve**: 签署报告</li><li>**VerificationReport**: 公证处核验报告</li><li>**CloudOnlineSign**: 腾讯会议在线签约</li><li>**ChannelWeCard**: 微工卡</li><li>**ZhiXinChain**: 区块链存证服务</li><li>**SignFlow**: 合同套餐</li><li>**SignFace**: 签署意愿（人脸识别）</li><li>**SignSMS**: 签署意愿（短信）</li><li>**FlowNotify**: 短信通知</li><li>**VideoSign**: 视频签署</li><li>**AuthShuangLu**: 人脸视频双录</li><li>**AuthShuangLuHyV1**: 视频双录V1</li><li>**AuthShuangLuHyV2**: 视频双录V2</li><li>**SignPassword**: 签署意愿（密码）</li><li>**PersonalEssAuth**: 签署人实名（腾讯电子签认证）</li><li>**PersonalEssAuthFace**: 个人认证（人脸识别）</li><li>**PersonalEssAuthFaceHyV1**: 人脸核验V1</li><li>**PersonalEssAuthFaceHyV2**: 人脸核验V2</li><li>**PersonalEssAuthOperator**: 个人认证（运营商三要素）</li><li>**PersonalThirdAuth**: 签署人实名（信任第三方认证）</li><li>**OrgEssAuth**: 签署企业实名</li><li>**AuthService**: 企业工商信息查询</li><li>**AIComparison**: 智能合同对比</li><li>**AIExtraction**: 智能合同提取</li><li>**AIReview**: 智能风险审查</li><li>**FlowPreview**: 合同预览</li><li>**FlowCancel**: 合同撤销</li><li>**ChannelAccount**: 子客企业账号</li></ul>
         :rtype: str
         """
         return self._QuotaType
@@ -2206,8 +2145,7 @@ class ChannelBillUsageDetail(AbstractModel):
 
     @property
     def UseCount(self):
-        r"""合同使用量
-注: `如果消耗类型是撤销返还，此值为负值代表返还的合同数量`
+        r"""<p>合同使用量<br>注: <code>如果消耗类型是撤销返还，此值为负值代表返还的合同数量</code></p>
         :rtype: int
         """
         return self._UseCount
@@ -2218,7 +2156,7 @@ class ChannelBillUsageDetail(AbstractModel):
 
     @property
     def CostTime(self):
-        r"""消耗的时间戳，格式为Unix标准时间戳（秒）。
+        r"""<p>消耗的时间戳，格式为Unix标准时间戳（秒）。</p>
         :rtype: int
         """
         return self._CostTime
@@ -2229,7 +2167,7 @@ class ChannelBillUsageDetail(AbstractModel):
 
     @property
     def QuotaName(self):
-        r"""消耗的套餐名称
+        r"""<p>消耗的套餐名称</p>
         :rtype: str
         """
         return self._QuotaName
@@ -2240,9 +2178,7 @@ class ChannelBillUsageDetail(AbstractModel):
 
     @property
     def CostType(self):
-        r"""消耗类型
-**1**.扣费 
-**2**.撤销返还
+        r"""<p>消耗类型<br><strong>1</strong>.扣费<br><strong>2</strong>.撤销返还</p>
         :rtype: int
         """
         return self._CostType
@@ -2253,7 +2189,7 @@ class ChannelBillUsageDetail(AbstractModel):
 
     @property
     def Remark(self):
-        r"""备注
+        r"""<p>备注</p>
         :rtype: str
         """
         return self._Remark
@@ -3942,7 +3878,7 @@ class ChannelCreateEmbedWebUrlResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _WebUrl: <p>嵌入的web链接，5分钟有效</p>
+        :param _WebUrl: <p>嵌入的web链接，24小时有效</p>
         :type WebUrl: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -3952,7 +3888,7 @@ class ChannelCreateEmbedWebUrlResponse(AbstractModel):
 
     @property
     def WebUrl(self):
-        r"""<p>嵌入的web链接，5分钟有效</p>
+        r"""<p>嵌入的web链接，24小时有效</p>
         :rtype: str
         """
         return self._WebUrl
@@ -9055,7 +8991,7 @@ class ChannelDescribeBillUsageDetailRequest(AbstractModel):
         :type StartTime: str
         :param _EndTime: <p>查询结束时间字符串，格式为yyyyMMdd，时间跨度不能大于31天。<font color="red">注意：从 2026年10月10日起，开始日期和结束日期必须在同一个自然月内，不支持跨月查询。</font></p><ul><li><p>正确示例：StartTime=20260901，EndTime=20260930。开始和结束日期都在 2026年9月，可以查询。</p></li><li><p>错误示例：StartTime=20260815，EndTime=20260915。开始日期在8月，结束日期在9月，属于跨月查询，不支持。</p></li></ul><p>注意：数据存在延迟，最晚只能查询到截止到昨天的数据！</p><p>参数格式：yyyyMMdd</p>
         :type EndTime: str
-        :param _QuotaType: <p>查询的套餐类型 （选填 ）不传则查询所有套餐；<br>目前支持:</p><ul><li>**CloudEnterprise**: 企业版合同</li><li>**SingleSignature**: 单方签章</li><li>**CloudProve**: 签署报告</li><li>**CloudOnlineSign**: 腾讯会议在线签约</li><li>**ChannelWeCard**: 微工卡</li><li>**SignFlow**: 合同套餐</li><li>**SignFace**: 签署意愿（人脸识别）</li><li>**SignPassword**: 签署意愿（密码）</li><li>**SignSMS**: 签署意愿（短信）</li><li>**PersonalEssAuth**: 签署人实名（腾讯电子签认证）</li><li>**PersonalThirdAuth**: 签署人实名（信任第三方认证）</li><li>**OrgEssAuth**: 签署企业实名</li><li>**FlowNotify**: 短信通知</li><li>**AuthService**: 企业工商信息查询</li></ul>
+        :param _QuotaType: <p>查询的套餐类型 （选填 ）不传则查询所有套餐；<br>目前支持:</p><ul><li>**CloudEnterprise**: 企业版合同</li><li>**SingleSignature**: 单方签章</li><li>**NoAuthSign**: 形式签</li><li>**AutoSign**: 单据处方自动签</li><li>**CloudProve**: 签署报告</li><li>**VerificationReport**: 公证处核验报告</li><li>**CloudOnlineSign**: 腾讯会议在线签约</li><li>**ChannelWeCard**: 微工卡</li><li>**ZhiXinChain**: 区块链存证服务</li><li>**SignFlow**: 合同套餐</li><li>**SignFace**: 签署意愿（人脸识别）</li><li>**SignSMS**: 签署意愿（短信）</li><li>**FlowNotify**: 短信通知</li><li>**VideoSign**: 视频签署</li><li>**AuthShuangLu**: 人脸视频双录</li><li>**AuthShuangLuHyV1**: 视频双录V1</li><li>**AuthShuangLuHyV2**: 视频双录V2</li><li>**SignPassword**: 签署意愿（密码）</li><li>**PersonalEssAuth**: 签署人实名（腾讯电子签认证）</li><li>**PersonalEssAuthFace**: 个人认证（人脸识别）</li><li>**PersonalEssAuthFaceHyV1**: 人脸核验V1</li><li>**PersonalEssAuthFaceHyV2**: 人脸核验V2</li><li>**PersonalEssAuthOperator**: 个人认证（运营商三要素）</li><li>**PersonalThirdAuth**: 签署人实名（信任第三方认证）</li><li>**OrgEssAuth**: 签署企业实名</li><li>**AuthService**: 企业工商信息查询</li><li>**AIComparison**: 智能合同对比</li><li>**AIExtraction**: 智能合同提取</li><li>**AIReview**: 智能风险审查</li><li>**FlowPreview**: 合同预览</li><li>**FlowCancel**: 合同撤销</li><li>**ChannelAccount**: 子客企业账号</li></ul>
         :type QuotaType: str
         :param _Offset: <p>OFFSET 用于指定查询结果的偏移量，如果不传默认偏移为0。<br>分页参数, 需要limit, offset 配合使用<br>例如:<br>您希望得到第三页的数据, 且每页限制最多10条<br>你可以使用 LIMIT 10 OFFSET 20</p>
         :type Offset: int
@@ -9104,7 +9040,7 @@ class ChannelDescribeBillUsageDetailRequest(AbstractModel):
 
     @property
     def QuotaType(self):
-        r"""<p>查询的套餐类型 （选填 ）不传则查询所有套餐；<br>目前支持:</p><ul><li>**CloudEnterprise**: 企业版合同</li><li>**SingleSignature**: 单方签章</li><li>**CloudProve**: 签署报告</li><li>**CloudOnlineSign**: 腾讯会议在线签约</li><li>**ChannelWeCard**: 微工卡</li><li>**SignFlow**: 合同套餐</li><li>**SignFace**: 签署意愿（人脸识别）</li><li>**SignPassword**: 签署意愿（密码）</li><li>**SignSMS**: 签署意愿（短信）</li><li>**PersonalEssAuth**: 签署人实名（腾讯电子签认证）</li><li>**PersonalThirdAuth**: 签署人实名（信任第三方认证）</li><li>**OrgEssAuth**: 签署企业实名</li><li>**FlowNotify**: 短信通知</li><li>**AuthService**: 企业工商信息查询</li></ul>
+        r"""<p>查询的套餐类型 （选填 ）不传则查询所有套餐；<br>目前支持:</p><ul><li>**CloudEnterprise**: 企业版合同</li><li>**SingleSignature**: 单方签章</li><li>**NoAuthSign**: 形式签</li><li>**AutoSign**: 单据处方自动签</li><li>**CloudProve**: 签署报告</li><li>**VerificationReport**: 公证处核验报告</li><li>**CloudOnlineSign**: 腾讯会议在线签约</li><li>**ChannelWeCard**: 微工卡</li><li>**ZhiXinChain**: 区块链存证服务</li><li>**SignFlow**: 合同套餐</li><li>**SignFace**: 签署意愿（人脸识别）</li><li>**SignSMS**: 签署意愿（短信）</li><li>**FlowNotify**: 短信通知</li><li>**VideoSign**: 视频签署</li><li>**AuthShuangLu**: 人脸视频双录</li><li>**AuthShuangLuHyV1**: 视频双录V1</li><li>**AuthShuangLuHyV2**: 视频双录V2</li><li>**SignPassword**: 签署意愿（密码）</li><li>**PersonalEssAuth**: 签署人实名（腾讯电子签认证）</li><li>**PersonalEssAuthFace**: 个人认证（人脸识别）</li><li>**PersonalEssAuthFaceHyV1**: 人脸核验V1</li><li>**PersonalEssAuthFaceHyV2**: 人脸核验V2</li><li>**PersonalEssAuthOperator**: 个人认证（运营商三要素）</li><li>**PersonalThirdAuth**: 签署人实名（信任第三方认证）</li><li>**OrgEssAuth**: 签署企业实名</li><li>**AuthService**: 企业工商信息查询</li><li>**AIComparison**: 智能合同对比</li><li>**AIExtraction**: 智能合同提取</li><li>**AIReview**: 智能风险审查</li><li>**FlowPreview**: 合同预览</li><li>**FlowCancel**: 合同撤销</li><li>**ChannelAccount**: 子客企业账号</li></ul>
         :rtype: str
         """
         return self._QuotaType
@@ -13878,6 +13814,8 @@ class CreateConsoleLoginUrlRequest(AbstractModel):
         :type ProxyOrganizationIdCardType: str
         :param _BusinessLicenseId: <p>营业执照正面照（支持PNG或JPG格式）的FileId（通过UploadFiles获取），且文件大小不得超过8MB。<br>和BusinessLicense二选一即可</p>
         :type BusinessLicenseId: str
+        :param _AdminVerifyTypes: <p>指定企业认证时超管（经办人）的实名认证方式，支持多选: 注： 数组的第一位表示默认认证方式，如果失败会让用户选择设置的认证方式  <img src="https://qcloudimg.tencent-cloud.cn/raw/afd9aae15cbb94f9e6096f2080d4c403.png" alt="image"></p><p>枚举值：</p><ul><li>1： 人脸认证</li><li>11：  微信授权认证（仅微信小程序端支持）</li><li>3： 运营商三要素，需到运营商处比对手机号实名信息（名字、手机号、证件号）校验一致才能成功进行实名认证。（如果是港澳台客户，不支持该参数）</li></ul>
+        :type AdminVerifyTypes: list of int non-negative
         """
         self._Agent = None
         self._ProxyOrganizationName = None
@@ -13904,6 +13842,7 @@ class CreateConsoleLoginUrlRequest(AbstractModel):
         self._JumpEvents = None
         self._ProxyOrganizationIdCardType = None
         self._BusinessLicenseId = None
+        self._AdminVerifyTypes = None
 
     @property
     def Agent(self):
@@ -14184,6 +14123,17 @@ class CreateConsoleLoginUrlRequest(AbstractModel):
     def BusinessLicenseId(self, BusinessLicenseId):
         self._BusinessLicenseId = BusinessLicenseId
 
+    @property
+    def AdminVerifyTypes(self):
+        r"""<p>指定企业认证时超管（经办人）的实名认证方式，支持多选: 注： 数组的第一位表示默认认证方式，如果失败会让用户选择设置的认证方式  <img src="https://qcloudimg.tencent-cloud.cn/raw/afd9aae15cbb94f9e6096f2080d4c403.png" alt="image"></p><p>枚举值：</p><ul><li>1： 人脸认证</li><li>11：  微信授权认证（仅微信小程序端支持）</li><li>3： 运营商三要素，需到运营商处比对手机号实名信息（名字、手机号、证件号）校验一致才能成功进行实名认证。（如果是港澳台客户，不支持该参数）</li></ul>
+        :rtype: list of int non-negative
+        """
+        return self._AdminVerifyTypes
+
+    @AdminVerifyTypes.setter
+    def AdminVerifyTypes(self, AdminVerifyTypes):
+        self._AdminVerifyTypes = AdminVerifyTypes
+
 
     def _deserialize(self, params):
         if params.get("Agent") is not None:
@@ -14222,6 +14172,7 @@ class CreateConsoleLoginUrlRequest(AbstractModel):
                 self._JumpEvents.append(obj)
         self._ProxyOrganizationIdCardType = params.get("ProxyOrganizationIdCardType")
         self._BusinessLicenseId = params.get("BusinessLicenseId")
+        self._AdminVerifyTypes = params.get("AdminVerifyTypes")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

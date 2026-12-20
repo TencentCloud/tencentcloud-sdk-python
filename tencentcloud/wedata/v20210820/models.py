@@ -88860,6 +88860,162 @@ class RecordsSpeed(AbstractModel):
         
 
 
+class RecycleFileReq(AbstractModel):
+    r"""回收站文件通用请求
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ItemId: 文件id
+        :type ItemId: str
+        :param _ItemName: 文件名
+        :type ItemName: str
+        :param _ItemType: 文件类型
+        :type ItemType: str
+        :param _SourceType: 业务来源类型
+        :type SourceType: str
+        :param _CodeStudioWorkspaceId: 工作空间id
+        :type CodeStudioWorkspaceId: str
+        :param _AccessScope: 权限范围
+        :type AccessScope: str
+        :param _ParentFolderId: 父目录ID
+        :type ParentFolderId: str
+        :param _TrashPath: 回收站中的路径
+        :type TrashPath: str
+        :param _TargetSourceType: 恢复：目标文件夹来源类型
+        :type TargetSourceType: str
+        """
+        self._ItemId = None
+        self._ItemName = None
+        self._ItemType = None
+        self._SourceType = None
+        self._CodeStudioWorkspaceId = None
+        self._AccessScope = None
+        self._ParentFolderId = None
+        self._TrashPath = None
+        self._TargetSourceType = None
+
+    @property
+    def ItemId(self):
+        r"""文件id
+        :rtype: str
+        """
+        return self._ItemId
+
+    @ItemId.setter
+    def ItemId(self, ItemId):
+        self._ItemId = ItemId
+
+    @property
+    def ItemName(self):
+        r"""文件名
+        :rtype: str
+        """
+        return self._ItemName
+
+    @ItemName.setter
+    def ItemName(self, ItemName):
+        self._ItemName = ItemName
+
+    @property
+    def ItemType(self):
+        r"""文件类型
+        :rtype: str
+        """
+        return self._ItemType
+
+    @ItemType.setter
+    def ItemType(self, ItemType):
+        self._ItemType = ItemType
+
+    @property
+    def SourceType(self):
+        r"""业务来源类型
+        :rtype: str
+        """
+        return self._SourceType
+
+    @SourceType.setter
+    def SourceType(self, SourceType):
+        self._SourceType = SourceType
+
+    @property
+    def CodeStudioWorkspaceId(self):
+        r"""工作空间id
+        :rtype: str
+        """
+        return self._CodeStudioWorkspaceId
+
+    @CodeStudioWorkspaceId.setter
+    def CodeStudioWorkspaceId(self, CodeStudioWorkspaceId):
+        self._CodeStudioWorkspaceId = CodeStudioWorkspaceId
+
+    @property
+    def AccessScope(self):
+        r"""权限范围
+        :rtype: str
+        """
+        return self._AccessScope
+
+    @AccessScope.setter
+    def AccessScope(self, AccessScope):
+        self._AccessScope = AccessScope
+
+    @property
+    def ParentFolderId(self):
+        r"""父目录ID
+        :rtype: str
+        """
+        return self._ParentFolderId
+
+    @ParentFolderId.setter
+    def ParentFolderId(self, ParentFolderId):
+        self._ParentFolderId = ParentFolderId
+
+    @property
+    def TrashPath(self):
+        r"""回收站中的路径
+        :rtype: str
+        """
+        return self._TrashPath
+
+    @TrashPath.setter
+    def TrashPath(self, TrashPath):
+        self._TrashPath = TrashPath
+
+    @property
+    def TargetSourceType(self):
+        r"""恢复：目标文件夹来源类型
+        :rtype: str
+        """
+        return self._TargetSourceType
+
+    @TargetSourceType.setter
+    def TargetSourceType(self, TargetSourceType):
+        self._TargetSourceType = TargetSourceType
+
+
+    def _deserialize(self, params):
+        self._ItemId = params.get("ItemId")
+        self._ItemName = params.get("ItemName")
+        self._ItemType = params.get("ItemType")
+        self._SourceType = params.get("SourceType")
+        self._CodeStudioWorkspaceId = params.get("CodeStudioWorkspaceId")
+        self._AccessScope = params.get("AccessScope")
+        self._ParentFolderId = params.get("ParentFolderId")
+        self._TrashPath = params.get("TrashPath")
+        self._TargetSourceType = params.get("TargetSourceType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class RegisterDsEventListenerRequest(AbstractModel):
     r"""RegisterDsEventListener请求参数结构体
 
@@ -92491,6 +92647,212 @@ class ResourcePoolInfo(AbstractModel):
         if len(memeber_set) > 0:
             warnings.warn("%s fileds are useless." % ",".join(memeber_set))
         
+
+
+class RestoreFileDto(AbstractModel):
+    r"""恢复文件结果
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ItemId: 文件/文件夹ID
+        :type ItemId: str
+        :param _Success: 是否恢复成功
+        :type Success: bool
+        :param _ParentExist: 父文件夹是否存在
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ParentExist: bool
+        :param _HasPermission: 是否有权限修改父目录
+注意：此字段可能返回 null，表示取不到有效值。
+        :type HasPermission: bool
+        :param _NameUnique: 文件名是否唯一
+注意：此字段可能返回 null，表示取不到有效值。
+        :type NameUnique: bool
+        """
+        self._ItemId = None
+        self._Success = None
+        self._ParentExist = None
+        self._HasPermission = None
+        self._NameUnique = None
+
+    @property
+    def ItemId(self):
+        r"""文件/文件夹ID
+        :rtype: str
+        """
+        return self._ItemId
+
+    @ItemId.setter
+    def ItemId(self, ItemId):
+        self._ItemId = ItemId
+
+    @property
+    def Success(self):
+        r"""是否恢复成功
+        :rtype: bool
+        """
+        return self._Success
+
+    @Success.setter
+    def Success(self, Success):
+        self._Success = Success
+
+    @property
+    def ParentExist(self):
+        r"""父文件夹是否存在
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._ParentExist
+
+    @ParentExist.setter
+    def ParentExist(self, ParentExist):
+        self._ParentExist = ParentExist
+
+    @property
+    def HasPermission(self):
+        r"""是否有权限修改父目录
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._HasPermission
+
+    @HasPermission.setter
+    def HasPermission(self, HasPermission):
+        self._HasPermission = HasPermission
+
+    @property
+    def NameUnique(self):
+        r"""文件名是否唯一
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._NameUnique
+
+    @NameUnique.setter
+    def NameUnique(self, NameUnique):
+        self._NameUnique = NameUnique
+
+
+    def _deserialize(self, params):
+        self._ItemId = params.get("ItemId")
+        self._Success = params.get("Success")
+        self._ParentExist = params.get("ParentExist")
+        self._HasPermission = params.get("HasPermission")
+        self._NameUnique = params.get("NameUnique")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class RestoreRecycleBinFilesRequest(AbstractModel):
+    r"""RestoreRecycleBinFiles请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ProjectId: 项目id
+        :type ProjectId: str
+        :param _RecycleFiles: 文件列表
+        :type RecycleFiles: list of RecycleFileReq
+        """
+        self._ProjectId = None
+        self._RecycleFiles = None
+
+    @property
+    def ProjectId(self):
+        r"""项目id
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+    @property
+    def RecycleFiles(self):
+        r"""文件列表
+        :rtype: list of RecycleFileReq
+        """
+        return self._RecycleFiles
+
+    @RecycleFiles.setter
+    def RecycleFiles(self, RecycleFiles):
+        self._RecycleFiles = RecycleFiles
+
+
+    def _deserialize(self, params):
+        self._ProjectId = params.get("ProjectId")
+        if params.get("RecycleFiles") is not None:
+            self._RecycleFiles = []
+            for item in params.get("RecycleFiles"):
+                obj = RecycleFileReq()
+                obj._deserialize(item)
+                self._RecycleFiles.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class RestoreRecycleBinFilesResponse(AbstractModel):
+    r"""RestoreRecycleBinFiles返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: 恢复状态
+        :type Data: list of RestoreFileDto
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""恢复状态
+        :rtype: list of RestoreFileDto
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = []
+            for item in params.get("Data"):
+                obj = RestoreFileDto()
+                obj._deserialize(item)
+                self._Data.append(obj)
+        self._RequestId = params.get("RequestId")
 
 
 class ResumeIntegrationTaskRequest(AbstractModel):

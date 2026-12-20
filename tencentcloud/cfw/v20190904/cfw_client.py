@@ -1547,7 +1547,7 @@ class CfwClient(AbstractClient):
 
 
     def DescribeFwEdgeIps(self, request):
-        r"""串行防火墙IP开关列表
+        r"""串行防火墙开关列表
 
         :param request: Request instance for DescribeFwEdgeIps.
         :type request: :class:`tencentcloud.cfw.v20190904.models.DescribeFwEdgeIpsRequest`
@@ -2815,7 +2815,7 @@ class CfwClient(AbstractClient):
         r"""支持对封禁列表、放通列表如下操作：
         批量增加封禁IP、放通IP/域名
         批量删除封禁IP、放通IP/域名
-        批量修改封禁IP、放通IP/域名生效事件
+        批量修改封禁IP、放通IP/域名生效时间
 
         :param request: Request instance for ModifyBlockIgnoreList.
         :type request: :class:`tencentcloud.cfw.v20190904.models.ModifyBlockIgnoreListRequest`

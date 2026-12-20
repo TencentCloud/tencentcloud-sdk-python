@@ -125,6 +125,39 @@ class TokenhubClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateLogUsageDetailExport(self, request):
+        r"""创建 TokenHub / TokenPlan 调用明细的异步导出任务。
+
+        用于将调用明细导出为 CSV 文件，导出内容与 DescribeLogUsageDetail 列表一致（相同的筛选条件），并额外包含 is_postpaid（是否后付费）与 settlement_status（结算状态）两列。
+
+        任务创建成功后返回 ExportId，前端通过 DescribeLogUsageDetailExport 轮询任务状态，状态为 Completed 时返回下载链接（COS 签名地址，1 小时有效）。
+
+        约束说明：
+        - 可导出时间跨度上限为主题实际保留期（通过 DescribeLogUsageDetailExport 的 RetentionDays 获知），超出保留期的部分会被自动裁剪，并在响应中通过 Truncated 标记
+        - 若请求的时间范围完全早于保留期，返回 InvalidParameter
+        - 导出为异步任务，单次数据量较大时耗时为分钟级，请轮询获取结果
+        - 结算状态需调用 billing-api 查询，若其不可用则该列留空，不影响导出本身
+
+        :param request: Request instance for CreateLogUsageDetailExport.
+        :type request: :class:`tencentcloud.tokenhub.v20260322.models.CreateLogUsageDetailExportRequest`
+        :rtype: :class:`tencentcloud.tokenhub.v20260322.models.CreateLogUsageDetailExportResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateLogUsageDetailExport", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateLogUsageDetailExportResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateTokenPlanApiKeys(self, request):
         r"""批量创建 TokenPlan APIKey。
 

@@ -410,55 +410,33 @@ class AccessInstanceInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 实例ID
-        :type InstanceId: str
-        :param _InstanceType: 实例类型VPC or DIRECTCONNECT等类型
-        :type InstanceType: str
-        :param _InstanceRegion: 实例所在地域
-        :type InstanceRegion: str
-        :param _AccessCidrMode: 接入防火墙的网段模式：0-不接入，1-接入实例关联的所有网段，2-接入用户自定义的网段
-        :type AccessCidrMode: int
         :param _AccessCidrList: 接入防火墙的网段列表
         :type AccessCidrList: list of str
+        :param _AccessCidrMode: 接入防火墙的网段模式：0-不接入，1-接入实例关联的所有网段，2-接入用户自定义的网段
+        :type AccessCidrMode: int
+        :param _InstanceId: 实例ID
+        :type InstanceId: str
+        :param _InstanceRegion: 实例所在地域
+        :type InstanceRegion: str
+        :param _InstanceType: 实例类型VPC or DIRECTCONNECT等类型
+        :type InstanceType: str
         """
-        self._InstanceId = None
-        self._InstanceType = None
-        self._InstanceRegion = None
-        self._AccessCidrMode = None
         self._AccessCidrList = None
+        self._AccessCidrMode = None
+        self._InstanceId = None
+        self._InstanceRegion = None
+        self._InstanceType = None
 
     @property
-    def InstanceId(self):
-        r"""实例ID
-        :rtype: str
+    def AccessCidrList(self):
+        r"""接入防火墙的网段列表
+        :rtype: list of str
         """
-        return self._InstanceId
+        return self._AccessCidrList
 
-    @InstanceId.setter
-    def InstanceId(self, InstanceId):
-        self._InstanceId = InstanceId
-
-    @property
-    def InstanceType(self):
-        r"""实例类型VPC or DIRECTCONNECT等类型
-        :rtype: str
-        """
-        return self._InstanceType
-
-    @InstanceType.setter
-    def InstanceType(self, InstanceType):
-        self._InstanceType = InstanceType
-
-    @property
-    def InstanceRegion(self):
-        r"""实例所在地域
-        :rtype: str
-        """
-        return self._InstanceRegion
-
-    @InstanceRegion.setter
-    def InstanceRegion(self, InstanceRegion):
-        self._InstanceRegion = InstanceRegion
+    @AccessCidrList.setter
+    def AccessCidrList(self, AccessCidrList):
+        self._AccessCidrList = AccessCidrList
 
     @property
     def AccessCidrMode(self):
@@ -472,23 +450,45 @@ class AccessInstanceInfo(AbstractModel):
         self._AccessCidrMode = AccessCidrMode
 
     @property
-    def AccessCidrList(self):
-        r"""接入防火墙的网段列表
-        :rtype: list of str
+    def InstanceId(self):
+        r"""实例ID
+        :rtype: str
         """
-        return self._AccessCidrList
+        return self._InstanceId
 
-    @AccessCidrList.setter
-    def AccessCidrList(self, AccessCidrList):
-        self._AccessCidrList = AccessCidrList
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def InstanceRegion(self):
+        r"""实例所在地域
+        :rtype: str
+        """
+        return self._InstanceRegion
+
+    @InstanceRegion.setter
+    def InstanceRegion(self, InstanceRegion):
+        self._InstanceRegion = InstanceRegion
+
+    @property
+    def InstanceType(self):
+        r"""实例类型VPC or DIRECTCONNECT等类型
+        :rtype: str
+        """
+        return self._InstanceType
+
+    @InstanceType.setter
+    def InstanceType(self, InstanceType):
+        self._InstanceType = InstanceType
 
 
     def _deserialize(self, params):
-        self._InstanceId = params.get("InstanceId")
-        self._InstanceType = params.get("InstanceType")
-        self._InstanceRegion = params.get("InstanceRegion")
-        self._AccessCidrMode = params.get("AccessCidrMode")
         self._AccessCidrList = params.get("AccessCidrList")
+        self._AccessCidrMode = params.get("AccessCidrMode")
+        self._InstanceId = params.get("InstanceId")
+        self._InstanceRegion = params.get("InstanceRegion")
+        self._InstanceType = params.get("InstanceType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -506,84 +506,51 @@ class AclRegInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _RegionCode: 地域KEY
-        :type RegionCode: str
-        :param _RegionName: 地域名称
-        :type RegionName: str
-        :param _Parent: 上级地域信息
-        :type Parent: str
-        :param _ZhKey: 中文拼音首字母
-        :type ZhKey: str
-        :param _EnKey: 英文首字母
-        :type EnKey: str
         :param _Area: 是否为地区
         :type Area: int
+        :param _EnKey: 英文首字母
+        :type EnKey: str
+        :param _ForBypass: 是否支持旁路
+        :type ForBypass: int
+        :param _ForNat: 是否支持NAT
+        :type ForNat: int
+        :param _ForSerial: 是否支持串行
+        :type ForSerial: int
         :param _IsCity: 是否为省份、城市
         :type IsCity: int
         :param _Num: 序号
         :type Num: int
-        :param _ForBypass: 是否支持旁路
-        :type ForBypass: int
-        :param _ForSerial: 是否支持串行
-        :type ForSerial: int
-        :param _ForNat: 是否支持NAT
-        :type ForNat: int
+        :param _Parent: 上级地域信息
+        :type Parent: str
+        :param _RegionCode: 地域KEY
+        :type RegionCode: str
+        :param _RegionName: 地域名称
+        :type RegionName: str
+        :param _ZhKey: 中文拼音首字母
+        :type ZhKey: str
         """
-        self._RegionCode = None
-        self._RegionName = None
-        self._Parent = None
-        self._ZhKey = None
-        self._EnKey = None
         self._Area = None
+        self._EnKey = None
+        self._ForBypass = None
+        self._ForNat = None
+        self._ForSerial = None
         self._IsCity = None
         self._Num = None
-        self._ForBypass = None
-        self._ForSerial = None
-        self._ForNat = None
+        self._Parent = None
+        self._RegionCode = None
+        self._RegionName = None
+        self._ZhKey = None
 
     @property
-    def RegionCode(self):
-        r"""地域KEY
-        :rtype: str
+    def Area(self):
+        r"""是否为地区
+        :rtype: int
         """
-        return self._RegionCode
+        return self._Area
 
-    @RegionCode.setter
-    def RegionCode(self, RegionCode):
-        self._RegionCode = RegionCode
-
-    @property
-    def RegionName(self):
-        r"""地域名称
-        :rtype: str
-        """
-        return self._RegionName
-
-    @RegionName.setter
-    def RegionName(self, RegionName):
-        self._RegionName = RegionName
-
-    @property
-    def Parent(self):
-        r"""上级地域信息
-        :rtype: str
-        """
-        return self._Parent
-
-    @Parent.setter
-    def Parent(self, Parent):
-        self._Parent = Parent
-
-    @property
-    def ZhKey(self):
-        r"""中文拼音首字母
-        :rtype: str
-        """
-        return self._ZhKey
-
-    @ZhKey.setter
-    def ZhKey(self, ZhKey):
-        self._ZhKey = ZhKey
+    @Area.setter
+    def Area(self, Area):
+        self._Area = Area
 
     @property
     def EnKey(self):
@@ -597,15 +564,37 @@ class AclRegInfo(AbstractModel):
         self._EnKey = EnKey
 
     @property
-    def Area(self):
-        r"""是否为地区
+    def ForBypass(self):
+        r"""是否支持旁路
         :rtype: int
         """
-        return self._Area
+        return self._ForBypass
 
-    @Area.setter
-    def Area(self, Area):
-        self._Area = Area
+    @ForBypass.setter
+    def ForBypass(self, ForBypass):
+        self._ForBypass = ForBypass
+
+    @property
+    def ForNat(self):
+        r"""是否支持NAT
+        :rtype: int
+        """
+        return self._ForNat
+
+    @ForNat.setter
+    def ForNat(self, ForNat):
+        self._ForNat = ForNat
+
+    @property
+    def ForSerial(self):
+        r"""是否支持串行
+        :rtype: int
+        """
+        return self._ForSerial
+
+    @ForSerial.setter
+    def ForSerial(self, ForSerial):
+        self._ForSerial = ForSerial
 
     @property
     def IsCity(self):
@@ -630,51 +619,62 @@ class AclRegInfo(AbstractModel):
         self._Num = Num
 
     @property
-    def ForBypass(self):
-        r"""是否支持旁路
-        :rtype: int
+    def Parent(self):
+        r"""上级地域信息
+        :rtype: str
         """
-        return self._ForBypass
+        return self._Parent
 
-    @ForBypass.setter
-    def ForBypass(self, ForBypass):
-        self._ForBypass = ForBypass
+    @Parent.setter
+    def Parent(self, Parent):
+        self._Parent = Parent
 
     @property
-    def ForSerial(self):
-        r"""是否支持串行
-        :rtype: int
+    def RegionCode(self):
+        r"""地域KEY
+        :rtype: str
         """
-        return self._ForSerial
+        return self._RegionCode
 
-    @ForSerial.setter
-    def ForSerial(self, ForSerial):
-        self._ForSerial = ForSerial
+    @RegionCode.setter
+    def RegionCode(self, RegionCode):
+        self._RegionCode = RegionCode
 
     @property
-    def ForNat(self):
-        r"""是否支持NAT
-        :rtype: int
+    def RegionName(self):
+        r"""地域名称
+        :rtype: str
         """
-        return self._ForNat
+        return self._RegionName
 
-    @ForNat.setter
-    def ForNat(self, ForNat):
-        self._ForNat = ForNat
+    @RegionName.setter
+    def RegionName(self, RegionName):
+        self._RegionName = RegionName
+
+    @property
+    def ZhKey(self):
+        r"""中文拼音首字母
+        :rtype: str
+        """
+        return self._ZhKey
+
+    @ZhKey.setter
+    def ZhKey(self, ZhKey):
+        self._ZhKey = ZhKey
 
 
     def _deserialize(self, params):
-        self._RegionCode = params.get("RegionCode")
-        self._RegionName = params.get("RegionName")
-        self._Parent = params.get("Parent")
-        self._ZhKey = params.get("ZhKey")
-        self._EnKey = params.get("EnKey")
         self._Area = params.get("Area")
+        self._EnKey = params.get("EnKey")
+        self._ForBypass = params.get("ForBypass")
+        self._ForNat = params.get("ForNat")
+        self._ForSerial = params.get("ForSerial")
         self._IsCity = params.get("IsCity")
         self._Num = params.get("Num")
-        self._ForBypass = params.get("ForBypass")
-        self._ForSerial = params.get("ForSerial")
-        self._ForNat = params.get("ForNat")
+        self._Parent = params.get("Parent")
+        self._RegionCode = params.get("RegionCode")
+        self._RegionName = params.get("RegionName")
+        self._ZhKey = params.get("ZhKey")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -1776,167 +1776,134 @@ class BlockIgnoreRule(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _RuleType: 规则类型，取值：1 封禁，2外部IP，3域名，4情报，5assets，6自定义策略，7入侵防御规则id （2-7属于白名单类型）
-        :type RuleType: int
-        :param _Ioc: 规则ip或白名单内容
-        :type Ioc: str
-        :param _IocName: 资产实例名称、自定义策略名称等
-        :type IocName: str
-        :param _IocInfo: 白名单信息
-        :type IocInfo: str
-        :param _Domain: 域名
-        :type Domain: str
-        :param _IP: IP
-        :type IP: str
-        :param _Level: 危险等级
-        :type Level: str
-        :param _EventName: 来源事件名称
-        :type EventName: str
+        :param _Action: 规则类型：1封禁，2放通
+        :type Action: int
+        :param _Address: 地理位置
+        :type Address: str
+        :param _Comment: 备注
+        :type Comment: str
+        :param _Country: 国家
+        :type Country: str
+        :param _CustomRule: 自定义规则细节
+        :type CustomRule: :class:`tencentcloud.cfw.v20190904.models.CustomWhiteRule`
         :param _Direction: 方向：1入站，0出站
         :type Direction: int
         :param _DirectionList: 所有方向聚合成字符串
         :type DirectionList: str
-        :param _Protocol: 协议
-        :type Protocol: str
-        :param _Address: 地理位置
-        :type Address: str
-        :param _Action: 规则类型：1封禁，2放通
-        :type Action: int
-        :param _StartTime: 规则生效开始时间
-        :type StartTime: str
+        :param _Domain: 域名
+        :type Domain: str
         :param _EndTime: 规则生效结束时间
         :type EndTime: str
-        :param _IgnoreReason: 忽略原因
-        :type IgnoreReason: str
-        :param _Source: 安全事件来源
-        :type Source: str
-        :param _UniqueId: 规则id
-        :type UniqueId: str
-        :param _MatchTimes: 规则命中次数
-        :type MatchTimes: int
-        :param _Country: 国家
-        :type Country: str
-        :param _Comment: 备注
-        :type Comment: str
-        :param _LastHitTime: 上次命中时间
-        :type LastHitTime: str
-        :param _CustomRule: 自定义规则细节
-        :type CustomRule: :class:`tencentcloud.cfw.v20190904.models.CustomWhiteRule`
+        :param _EventName: 来源事件名称
+        :type EventName: str
         :param _FwType: 1 border 2 nat 4 vpc 8 border-serial
         :type FwType: int
+        :param _IP: IP
+        :type IP: str
+        :param _IgnoreReason: 忽略原因
+        :type IgnoreReason: str
+        :param _Ioc: 规则ip或白名单内容
+        :type Ioc: str
+        :param _IocInfo: 白名单信息
+        :type IocInfo: str
+        :param _IocName: 资产实例名称、自定义策略名称等
+        :type IocName: str
+        :param _LastHitTime: 上次命中时间
+        :type LastHitTime: str
+        :param _Level: 危险等级
+        :type Level: str
+        :param _MatchTimes: 规则命中次数
+        :type MatchTimes: int
+        :param _Protocol: 协议
+        :type Protocol: str
+        :param _RuleType: 规则类型，取值：1 封禁，2外部IP，3域名，4情报，5assets，6自定义策略，7入侵防御规则id （2-7属于白名单类型）
+        :type RuleType: int
+        :param _Source: 安全事件来源
+        :type Source: str
+        :param _StartTime: 规则生效开始时间
+        :type StartTime: str
+        :param _UniqueId: 规则id
+        :type UniqueId: str
         """
-        self._RuleType = None
-        self._Ioc = None
-        self._IocName = None
-        self._IocInfo = None
-        self._Domain = None
-        self._IP = None
-        self._Level = None
-        self._EventName = None
+        self._Action = None
+        self._Address = None
+        self._Comment = None
+        self._Country = None
+        self._CustomRule = None
         self._Direction = None
         self._DirectionList = None
-        self._Protocol = None
-        self._Address = None
-        self._Action = None
-        self._StartTime = None
+        self._Domain = None
         self._EndTime = None
-        self._IgnoreReason = None
-        self._Source = None
-        self._UniqueId = None
-        self._MatchTimes = None
-        self._Country = None
-        self._Comment = None
-        self._LastHitTime = None
-        self._CustomRule = None
+        self._EventName = None
         self._FwType = None
+        self._IP = None
+        self._IgnoreReason = None
+        self._Ioc = None
+        self._IocInfo = None
+        self._IocName = None
+        self._LastHitTime = None
+        self._Level = None
+        self._MatchTimes = None
+        self._Protocol = None
+        self._RuleType = None
+        self._Source = None
+        self._StartTime = None
+        self._UniqueId = None
 
     @property
-    def RuleType(self):
-        r"""规则类型，取值：1 封禁，2外部IP，3域名，4情报，5assets，6自定义策略，7入侵防御规则id （2-7属于白名单类型）
+    def Action(self):
+        r"""规则类型：1封禁，2放通
         :rtype: int
         """
-        return self._RuleType
+        return self._Action
 
-    @RuleType.setter
-    def RuleType(self, RuleType):
-        self._RuleType = RuleType
-
-    @property
-    def Ioc(self):
-        r"""规则ip或白名单内容
-        :rtype: str
-        """
-        return self._Ioc
-
-    @Ioc.setter
-    def Ioc(self, Ioc):
-        self._Ioc = Ioc
+    @Action.setter
+    def Action(self, Action):
+        self._Action = Action
 
     @property
-    def IocName(self):
-        r"""资产实例名称、自定义策略名称等
+    def Address(self):
+        r"""地理位置
         :rtype: str
         """
-        return self._IocName
+        return self._Address
 
-    @IocName.setter
-    def IocName(self, IocName):
-        self._IocName = IocName
+    @Address.setter
+    def Address(self, Address):
+        self._Address = Address
 
     @property
-    def IocInfo(self):
-        r"""白名单信息
+    def Comment(self):
+        r"""备注
         :rtype: str
         """
-        return self._IocInfo
+        return self._Comment
 
-    @IocInfo.setter
-    def IocInfo(self, IocInfo):
-        self._IocInfo = IocInfo
+    @Comment.setter
+    def Comment(self, Comment):
+        self._Comment = Comment
 
     @property
-    def Domain(self):
-        r"""域名
+    def Country(self):
+        r"""国家
         :rtype: str
         """
-        return self._Domain
+        return self._Country
 
-    @Domain.setter
-    def Domain(self, Domain):
-        self._Domain = Domain
+    @Country.setter
+    def Country(self, Country):
+        self._Country = Country
 
     @property
-    def IP(self):
-        r"""IP
-        :rtype: str
+    def CustomRule(self):
+        r"""自定义规则细节
+        :rtype: :class:`tencentcloud.cfw.v20190904.models.CustomWhiteRule`
         """
-        return self._IP
+        return self._CustomRule
 
-    @IP.setter
-    def IP(self, IP):
-        self._IP = IP
-
-    @property
-    def Level(self):
-        r"""危险等级
-        :rtype: str
-        """
-        return self._Level
-
-    @Level.setter
-    def Level(self, Level):
-        self._Level = Level
-
-    @property
-    def EventName(self):
-        r"""来源事件名称
-        :rtype: str
-        """
-        return self._EventName
-
-    @EventName.setter
-    def EventName(self, EventName):
-        self._EventName = EventName
+    @CustomRule.setter
+    def CustomRule(self, CustomRule):
+        self._CustomRule = CustomRule
 
     @property
     def Direction(self):
@@ -1961,48 +1928,15 @@ class BlockIgnoreRule(AbstractModel):
         self._DirectionList = DirectionList
 
     @property
-    def Protocol(self):
-        r"""协议
+    def Domain(self):
+        r"""域名
         :rtype: str
         """
-        return self._Protocol
+        return self._Domain
 
-    @Protocol.setter
-    def Protocol(self, Protocol):
-        self._Protocol = Protocol
-
-    @property
-    def Address(self):
-        r"""地理位置
-        :rtype: str
-        """
-        return self._Address
-
-    @Address.setter
-    def Address(self, Address):
-        self._Address = Address
-
-    @property
-    def Action(self):
-        r"""规则类型：1封禁，2放通
-        :rtype: int
-        """
-        return self._Action
-
-    @Action.setter
-    def Action(self, Action):
-        self._Action = Action
-
-    @property
-    def StartTime(self):
-        r"""规则生效开始时间
-        :rtype: str
-        """
-        return self._StartTime
-
-    @StartTime.setter
-    def StartTime(self, StartTime):
-        self._StartTime = StartTime
+    @Domain.setter
+    def Domain(self, Domain):
+        self._Domain = Domain
 
     @property
     def EndTime(self):
@@ -2016,6 +1950,39 @@ class BlockIgnoreRule(AbstractModel):
         self._EndTime = EndTime
 
     @property
+    def EventName(self):
+        r"""来源事件名称
+        :rtype: str
+        """
+        return self._EventName
+
+    @EventName.setter
+    def EventName(self, EventName):
+        self._EventName = EventName
+
+    @property
+    def FwType(self):
+        r"""1 border 2 nat 4 vpc 8 border-serial
+        :rtype: int
+        """
+        return self._FwType
+
+    @FwType.setter
+    def FwType(self, FwType):
+        self._FwType = FwType
+
+    @property
+    def IP(self):
+        r"""IP
+        :rtype: str
+        """
+        return self._IP
+
+    @IP.setter
+    def IP(self, IP):
+        self._IP = IP
+
+    @property
     def IgnoreReason(self):
         r"""忽略原因
         :rtype: str
@@ -2027,59 +1994,37 @@ class BlockIgnoreRule(AbstractModel):
         self._IgnoreReason = IgnoreReason
 
     @property
-    def Source(self):
-        r"""安全事件来源
+    def Ioc(self):
+        r"""规则ip或白名单内容
         :rtype: str
         """
-        return self._Source
+        return self._Ioc
 
-    @Source.setter
-    def Source(self, Source):
-        self._Source = Source
+    @Ioc.setter
+    def Ioc(self, Ioc):
+        self._Ioc = Ioc
 
     @property
-    def UniqueId(self):
-        r"""规则id
+    def IocInfo(self):
+        r"""白名单信息
         :rtype: str
         """
-        return self._UniqueId
+        return self._IocInfo
 
-    @UniqueId.setter
-    def UniqueId(self, UniqueId):
-        self._UniqueId = UniqueId
-
-    @property
-    def MatchTimes(self):
-        r"""规则命中次数
-        :rtype: int
-        """
-        return self._MatchTimes
-
-    @MatchTimes.setter
-    def MatchTimes(self, MatchTimes):
-        self._MatchTimes = MatchTimes
+    @IocInfo.setter
+    def IocInfo(self, IocInfo):
+        self._IocInfo = IocInfo
 
     @property
-    def Country(self):
-        r"""国家
+    def IocName(self):
+        r"""资产实例名称、自定义策略名称等
         :rtype: str
         """
-        return self._Country
+        return self._IocName
 
-    @Country.setter
-    def Country(self, Country):
-        self._Country = Country
-
-    @property
-    def Comment(self):
-        r"""备注
-        :rtype: str
-        """
-        return self._Comment
-
-    @Comment.setter
-    def Comment(self, Comment):
-        self._Comment = Comment
+    @IocName.setter
+    def IocName(self, IocName):
+        self._IocName = IocName
 
     @property
     def LastHitTime(self):
@@ -2093,55 +2038,110 @@ class BlockIgnoreRule(AbstractModel):
         self._LastHitTime = LastHitTime
 
     @property
-    def CustomRule(self):
-        r"""自定义规则细节
-        :rtype: :class:`tencentcloud.cfw.v20190904.models.CustomWhiteRule`
+    def Level(self):
+        r"""危险等级
+        :rtype: str
         """
-        return self._CustomRule
+        return self._Level
 
-    @CustomRule.setter
-    def CustomRule(self, CustomRule):
-        self._CustomRule = CustomRule
+    @Level.setter
+    def Level(self, Level):
+        self._Level = Level
 
     @property
-    def FwType(self):
-        r"""1 border 2 nat 4 vpc 8 border-serial
+    def MatchTimes(self):
+        r"""规则命中次数
         :rtype: int
         """
-        return self._FwType
+        return self._MatchTimes
 
-    @FwType.setter
-    def FwType(self, FwType):
-        self._FwType = FwType
+    @MatchTimes.setter
+    def MatchTimes(self, MatchTimes):
+        self._MatchTimes = MatchTimes
+
+    @property
+    def Protocol(self):
+        r"""协议
+        :rtype: str
+        """
+        return self._Protocol
+
+    @Protocol.setter
+    def Protocol(self, Protocol):
+        self._Protocol = Protocol
+
+    @property
+    def RuleType(self):
+        r"""规则类型，取值：1 封禁，2外部IP，3域名，4情报，5assets，6自定义策略，7入侵防御规则id （2-7属于白名单类型）
+        :rtype: int
+        """
+        return self._RuleType
+
+    @RuleType.setter
+    def RuleType(self, RuleType):
+        self._RuleType = RuleType
+
+    @property
+    def Source(self):
+        r"""安全事件来源
+        :rtype: str
+        """
+        return self._Source
+
+    @Source.setter
+    def Source(self, Source):
+        self._Source = Source
+
+    @property
+    def StartTime(self):
+        r"""规则生效开始时间
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def UniqueId(self):
+        r"""规则id
+        :rtype: str
+        """
+        return self._UniqueId
+
+    @UniqueId.setter
+    def UniqueId(self, UniqueId):
+        self._UniqueId = UniqueId
 
 
     def _deserialize(self, params):
-        self._RuleType = params.get("RuleType")
-        self._Ioc = params.get("Ioc")
-        self._IocName = params.get("IocName")
-        self._IocInfo = params.get("IocInfo")
-        self._Domain = params.get("Domain")
-        self._IP = params.get("IP")
-        self._Level = params.get("Level")
-        self._EventName = params.get("EventName")
-        self._Direction = params.get("Direction")
-        self._DirectionList = params.get("DirectionList")
-        self._Protocol = params.get("Protocol")
-        self._Address = params.get("Address")
         self._Action = params.get("Action")
-        self._StartTime = params.get("StartTime")
-        self._EndTime = params.get("EndTime")
-        self._IgnoreReason = params.get("IgnoreReason")
-        self._Source = params.get("Source")
-        self._UniqueId = params.get("UniqueId")
-        self._MatchTimes = params.get("MatchTimes")
-        self._Country = params.get("Country")
+        self._Address = params.get("Address")
         self._Comment = params.get("Comment")
-        self._LastHitTime = params.get("LastHitTime")
+        self._Country = params.get("Country")
         if params.get("CustomRule") is not None:
             self._CustomRule = CustomWhiteRule()
             self._CustomRule._deserialize(params.get("CustomRule"))
+        self._Direction = params.get("Direction")
+        self._DirectionList = params.get("DirectionList")
+        self._Domain = params.get("Domain")
+        self._EndTime = params.get("EndTime")
+        self._EventName = params.get("EventName")
         self._FwType = params.get("FwType")
+        self._IP = params.get("IP")
+        self._IgnoreReason = params.get("IgnoreReason")
+        self._Ioc = params.get("Ioc")
+        self._IocInfo = params.get("IocInfo")
+        self._IocName = params.get("IocName")
+        self._LastHitTime = params.get("LastHitTime")
+        self._Level = params.get("Level")
+        self._MatchTimes = params.get("MatchTimes")
+        self._Protocol = params.get("Protocol")
+        self._RuleType = params.get("RuleType")
+        self._Source = params.get("Source")
+        self._StartTime = params.get("StartTime")
+        self._UniqueId = params.get("UniqueId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -2159,58 +2159,39 @@ class BlockInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SrcIP: 源IP
-        :type SrcIP: str
-        :param _DstIP: 目的ip
-        :type DstIP: str
-        :param _DstPort: 端口
-        :type DstPort: str
         :param _AppID: appid信息
         :type AppID: str
         :param _AssetId: 资产id
         :type AssetId: str
         :param _AssetName: 资产名称
         :type AssetName: str
-        :param _Zone: 地域
-        :type Zone: str
-        :param _MaxDate: 最晚时间
-        :type MaxDate: str
-        :param _MinDate: 最近时间
-        :type MinDate: str
-        :param _Direction: 方向  1入站 0出战
-        :type Direction: int
-        :param _BlockSource: 来源  1拦截列表，2虚拟补丁，3威胁情报，4基础防御
-        :type BlockSource: int
-        :param _Country: 国加
-        :type Country: str
-        :param _Count: 次数
-        :type Count: int
         :param _AvgCount: 拦截频率
         :type AvgCount: float
-        :param _IsTop: 置顶位
-        :type IsTop: int
-        :param _UniqueId: 记录唯一标识
-        :type UniqueId: str
-        :param _ByPass: 1是 0不是
-        :type ByPass: int
         :param _Block: 1是 0不是
         :type Block: int
-        :param _Ignore: 1是 0不是
-        :type Ignore: int
-        :param _WhiteTag: WhiteTag信息
-        :type WhiteTag: str
+        :param _BlockSource: 来源  1拦截列表，2虚拟补丁，3威胁情报，4基础防御
+        :type BlockSource: int
+        :param _ByPass: 1是 0不是
+        :type ByPass: int
+        :param _Count: 次数
+        :type Count: int
+        :param _Country: 国家
+        :type Country: str
+        :param _Direction: 方向 1入站 0出站
+        :type Direction: int
+        :param _Domain: 域名
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Domain: str
         :param _DstAssetId: vpc间防火墙日志，目的资产id
 注意：此字段可能返回 null，表示取不到有效值。
         :type DstAssetId: str
         :param _DstAssetName: vpc间防火墙日志，目的资产名称
 注意：此字段可能返回 null，表示取不到有效值。
         :type DstAssetName: str
-        :param _SrcVpc: vpc间防火墙日志，源VPC id
-注意：此字段可能返回 null，表示取不到有效值。
-        :type SrcVpc: str
-        :param _SrcVpcName: vpc间防火墙日志，源VPC名称
-注意：此字段可能返回 null，表示取不到有效值。
-        :type SrcVpcName: str
+        :param _DstIP: 目的ip
+        :type DstIP: str
+        :param _DstPort: 端口
+        :type DstPort: str
         :param _DstVpc: vpc间防火墙日志，目的VPC id
 注意：此字段可能返回 null，表示取不到有效值。
         :type DstVpc: str
@@ -2223,83 +2204,69 @@ class BlockInfo(AbstractModel):
         :param _EdgeName: vpc间防火墙开关边名称
 注意：此字段可能返回 null，表示取不到有效值。
         :type EdgeName: str
-        :param _LogSource: 日志来源 move：vpc间防火墙
-注意：此字段可能返回 null，表示取不到有效值。
-        :type LogSource: str
+        :param _Hide: 是否加入隔离列表，1是 0不是
+        :type Hide: int
+        :param _Ignore: 1是 0不是
+        :type Ignore: int
+        :param _IsTop: 置顶位
+        :type IsTop: int
         :param _Isolate: 是否加入隔离列表，1是 0不是
 注意：此字段可能返回 null，表示取不到有效值。
         :type Isolate: int
-        :param _Hide: 是否加入隔离列表，1是 0不是
-        :type Hide: int
-        :param _Domain: 域名
+        :param _LogSource: 日志来源 move：vpc间防火墙
 注意：此字段可能返回 null，表示取不到有效值。
-        :type Domain: str
+        :type LogSource: str
+        :param _MaxDate: 最晚时间
+        :type MaxDate: str
+        :param _MinDate: 最近时间
+        :type MinDate: str
+        :param _SrcIP: 源IP
+        :type SrcIP: str
+        :param _SrcVpc: vpc间防火墙日志，源VPC id
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SrcVpc: str
+        :param _SrcVpcName: vpc间防火墙日志，源VPC名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SrcVpcName: str
+        :param _UniqueId: 记录唯一标识
+        :type UniqueId: str
+        :param _WhiteTag: WhiteTag信息
+        :type WhiteTag: str
+        :param _Zone: 地域
+        :type Zone: str
         """
-        self._SrcIP = None
-        self._DstIP = None
-        self._DstPort = None
         self._AppID = None
         self._AssetId = None
         self._AssetName = None
-        self._Zone = None
-        self._MaxDate = None
-        self._MinDate = None
-        self._Direction = None
-        self._BlockSource = None
-        self._Country = None
-        self._Count = None
         self._AvgCount = None
-        self._IsTop = None
-        self._UniqueId = None
-        self._ByPass = None
         self._Block = None
-        self._Ignore = None
-        self._WhiteTag = None
+        self._BlockSource = None
+        self._ByPass = None
+        self._Count = None
+        self._Country = None
+        self._Direction = None
+        self._Domain = None
         self._DstAssetId = None
         self._DstAssetName = None
-        self._SrcVpc = None
-        self._SrcVpcName = None
+        self._DstIP = None
+        self._DstPort = None
         self._DstVpc = None
         self._DstVpcName = None
         self._EdgeId = None
         self._EdgeName = None
-        self._LogSource = None
-        self._Isolate = None
         self._Hide = None
-        self._Domain = None
-
-    @property
-    def SrcIP(self):
-        r"""源IP
-        :rtype: str
-        """
-        return self._SrcIP
-
-    @SrcIP.setter
-    def SrcIP(self, SrcIP):
-        self._SrcIP = SrcIP
-
-    @property
-    def DstIP(self):
-        r"""目的ip
-        :rtype: str
-        """
-        return self._DstIP
-
-    @DstIP.setter
-    def DstIP(self, DstIP):
-        self._DstIP = DstIP
-
-    @property
-    def DstPort(self):
-        r"""端口
-        :rtype: str
-        """
-        return self._DstPort
-
-    @DstPort.setter
-    def DstPort(self, DstPort):
-        self._DstPort = DstPort
+        self._Ignore = None
+        self._IsTop = None
+        self._Isolate = None
+        self._LogSource = None
+        self._MaxDate = None
+        self._MinDate = None
+        self._SrcIP = None
+        self._SrcVpc = None
+        self._SrcVpcName = None
+        self._UniqueId = None
+        self._WhiteTag = None
+        self._Zone = None
 
     @property
     def AppID(self):
@@ -2335,83 +2302,6 @@ class BlockInfo(AbstractModel):
         self._AssetName = AssetName
 
     @property
-    def Zone(self):
-        r"""地域
-        :rtype: str
-        """
-        return self._Zone
-
-    @Zone.setter
-    def Zone(self, Zone):
-        self._Zone = Zone
-
-    @property
-    def MaxDate(self):
-        r"""最晚时间
-        :rtype: str
-        """
-        return self._MaxDate
-
-    @MaxDate.setter
-    def MaxDate(self, MaxDate):
-        self._MaxDate = MaxDate
-
-    @property
-    def MinDate(self):
-        r"""最近时间
-        :rtype: str
-        """
-        return self._MinDate
-
-    @MinDate.setter
-    def MinDate(self, MinDate):
-        self._MinDate = MinDate
-
-    @property
-    def Direction(self):
-        r"""方向  1入站 0出战
-        :rtype: int
-        """
-        return self._Direction
-
-    @Direction.setter
-    def Direction(self, Direction):
-        self._Direction = Direction
-
-    @property
-    def BlockSource(self):
-        r"""来源  1拦截列表，2虚拟补丁，3威胁情报，4基础防御
-        :rtype: int
-        """
-        return self._BlockSource
-
-    @BlockSource.setter
-    def BlockSource(self, BlockSource):
-        self._BlockSource = BlockSource
-
-    @property
-    def Country(self):
-        r"""国加
-        :rtype: str
-        """
-        return self._Country
-
-    @Country.setter
-    def Country(self, Country):
-        self._Country = Country
-
-    @property
-    def Count(self):
-        r"""次数
-        :rtype: int
-        """
-        return self._Count
-
-    @Count.setter
-    def Count(self, Count):
-        self._Count = Count
-
-    @property
     def AvgCount(self):
         r"""拦截频率
         :rtype: float
@@ -2421,39 +2311,6 @@ class BlockInfo(AbstractModel):
     @AvgCount.setter
     def AvgCount(self, AvgCount):
         self._AvgCount = AvgCount
-
-    @property
-    def IsTop(self):
-        r"""置顶位
-        :rtype: int
-        """
-        return self._IsTop
-
-    @IsTop.setter
-    def IsTop(self, IsTop):
-        self._IsTop = IsTop
-
-    @property
-    def UniqueId(self):
-        r"""记录唯一标识
-        :rtype: str
-        """
-        return self._UniqueId
-
-    @UniqueId.setter
-    def UniqueId(self, UniqueId):
-        self._UniqueId = UniqueId
-
-    @property
-    def ByPass(self):
-        r"""1是 0不是
-        :rtype: int
-        """
-        return self._ByPass
-
-    @ByPass.setter
-    def ByPass(self, ByPass):
-        self._ByPass = ByPass
 
     @property
     def Block(self):
@@ -2467,26 +2324,71 @@ class BlockInfo(AbstractModel):
         self._Block = Block
 
     @property
-    def Ignore(self):
+    def BlockSource(self):
+        r"""来源  1拦截列表，2虚拟补丁，3威胁情报，4基础防御
+        :rtype: int
+        """
+        return self._BlockSource
+
+    @BlockSource.setter
+    def BlockSource(self, BlockSource):
+        self._BlockSource = BlockSource
+
+    @property
+    def ByPass(self):
         r"""1是 0不是
         :rtype: int
         """
-        return self._Ignore
+        return self._ByPass
 
-    @Ignore.setter
-    def Ignore(self, Ignore):
-        self._Ignore = Ignore
+    @ByPass.setter
+    def ByPass(self, ByPass):
+        self._ByPass = ByPass
 
     @property
-    def WhiteTag(self):
-        r"""WhiteTag信息
+    def Count(self):
+        r"""次数
+        :rtype: int
+        """
+        return self._Count
+
+    @Count.setter
+    def Count(self, Count):
+        self._Count = Count
+
+    @property
+    def Country(self):
+        r"""国家
         :rtype: str
         """
-        return self._WhiteTag
+        return self._Country
 
-    @WhiteTag.setter
-    def WhiteTag(self, WhiteTag):
-        self._WhiteTag = WhiteTag
+    @Country.setter
+    def Country(self, Country):
+        self._Country = Country
+
+    @property
+    def Direction(self):
+        r"""方向 1入站 0出站
+        :rtype: int
+        """
+        return self._Direction
+
+    @Direction.setter
+    def Direction(self, Direction):
+        self._Direction = Direction
+
+    @property
+    def Domain(self):
+        r"""域名
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Domain
+
+    @Domain.setter
+    def Domain(self, Domain):
+        self._Domain = Domain
 
     @property
     def DstAssetId(self):
@@ -2513,28 +2415,26 @@ class BlockInfo(AbstractModel):
         self._DstAssetName = DstAssetName
 
     @property
-    def SrcVpc(self):
-        r"""vpc间防火墙日志，源VPC id
-注意：此字段可能返回 null，表示取不到有效值。
+    def DstIP(self):
+        r"""目的ip
         :rtype: str
         """
-        return self._SrcVpc
+        return self._DstIP
 
-    @SrcVpc.setter
-    def SrcVpc(self, SrcVpc):
-        self._SrcVpc = SrcVpc
+    @DstIP.setter
+    def DstIP(self, DstIP):
+        self._DstIP = DstIP
 
     @property
-    def SrcVpcName(self):
-        r"""vpc间防火墙日志，源VPC名称
-注意：此字段可能返回 null，表示取不到有效值。
+    def DstPort(self):
+        r"""端口
         :rtype: str
         """
-        return self._SrcVpcName
+        return self._DstPort
 
-    @SrcVpcName.setter
-    def SrcVpcName(self, SrcVpcName):
-        self._SrcVpcName = SrcVpcName
+    @DstPort.setter
+    def DstPort(self, DstPort):
+        self._DstPort = DstPort
 
     @property
     def DstVpc(self):
@@ -2585,16 +2485,37 @@ class BlockInfo(AbstractModel):
         self._EdgeName = EdgeName
 
     @property
-    def LogSource(self):
-        r"""日志来源 move：vpc间防火墙
-注意：此字段可能返回 null，表示取不到有效值。
-        :rtype: str
+    def Hide(self):
+        r"""是否加入隔离列表，1是 0不是
+        :rtype: int
         """
-        return self._LogSource
+        return self._Hide
 
-    @LogSource.setter
-    def LogSource(self, LogSource):
-        self._LogSource = LogSource
+    @Hide.setter
+    def Hide(self, Hide):
+        self._Hide = Hide
+
+    @property
+    def Ignore(self):
+        r"""1是 0不是
+        :rtype: int
+        """
+        return self._Ignore
+
+    @Ignore.setter
+    def Ignore(self, Ignore):
+        self._Ignore = Ignore
+
+    @property
+    def IsTop(self):
+        r"""置顶位
+        :rtype: int
+        """
+        return self._IsTop
+
+    @IsTop.setter
+    def IsTop(self, IsTop):
+        self._IsTop = IsTop
 
     @property
     def Isolate(self):
@@ -2609,62 +2530,141 @@ class BlockInfo(AbstractModel):
         self._Isolate = Isolate
 
     @property
-    def Hide(self):
-        r"""是否加入隔离列表，1是 0不是
-        :rtype: int
-        """
-        return self._Hide
-
-    @Hide.setter
-    def Hide(self, Hide):
-        self._Hide = Hide
-
-    @property
-    def Domain(self):
-        r"""域名
+    def LogSource(self):
+        r"""日志来源 move：vpc间防火墙
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
-        return self._Domain
+        return self._LogSource
 
-    @Domain.setter
-    def Domain(self, Domain):
-        self._Domain = Domain
+    @LogSource.setter
+    def LogSource(self, LogSource):
+        self._LogSource = LogSource
+
+    @property
+    def MaxDate(self):
+        r"""最晚时间
+        :rtype: str
+        """
+        return self._MaxDate
+
+    @MaxDate.setter
+    def MaxDate(self, MaxDate):
+        self._MaxDate = MaxDate
+
+    @property
+    def MinDate(self):
+        r"""最近时间
+        :rtype: str
+        """
+        return self._MinDate
+
+    @MinDate.setter
+    def MinDate(self, MinDate):
+        self._MinDate = MinDate
+
+    @property
+    def SrcIP(self):
+        r"""源IP
+        :rtype: str
+        """
+        return self._SrcIP
+
+    @SrcIP.setter
+    def SrcIP(self, SrcIP):
+        self._SrcIP = SrcIP
+
+    @property
+    def SrcVpc(self):
+        r"""vpc间防火墙日志，源VPC id
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SrcVpc
+
+    @SrcVpc.setter
+    def SrcVpc(self, SrcVpc):
+        self._SrcVpc = SrcVpc
+
+    @property
+    def SrcVpcName(self):
+        r"""vpc间防火墙日志，源VPC名称
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SrcVpcName
+
+    @SrcVpcName.setter
+    def SrcVpcName(self, SrcVpcName):
+        self._SrcVpcName = SrcVpcName
+
+    @property
+    def UniqueId(self):
+        r"""记录唯一标识
+        :rtype: str
+        """
+        return self._UniqueId
+
+    @UniqueId.setter
+    def UniqueId(self, UniqueId):
+        self._UniqueId = UniqueId
+
+    @property
+    def WhiteTag(self):
+        r"""WhiteTag信息
+        :rtype: str
+        """
+        return self._WhiteTag
+
+    @WhiteTag.setter
+    def WhiteTag(self, WhiteTag):
+        self._WhiteTag = WhiteTag
+
+    @property
+    def Zone(self):
+        r"""地域
+        :rtype: str
+        """
+        return self._Zone
+
+    @Zone.setter
+    def Zone(self, Zone):
+        self._Zone = Zone
 
 
     def _deserialize(self, params):
-        self._SrcIP = params.get("SrcIP")
-        self._DstIP = params.get("DstIP")
-        self._DstPort = params.get("DstPort")
         self._AppID = params.get("AppID")
         self._AssetId = params.get("AssetId")
         self._AssetName = params.get("AssetName")
-        self._Zone = params.get("Zone")
-        self._MaxDate = params.get("MaxDate")
-        self._MinDate = params.get("MinDate")
-        self._Direction = params.get("Direction")
-        self._BlockSource = params.get("BlockSource")
-        self._Country = params.get("Country")
-        self._Count = params.get("Count")
         self._AvgCount = params.get("AvgCount")
-        self._IsTop = params.get("IsTop")
-        self._UniqueId = params.get("UniqueId")
-        self._ByPass = params.get("ByPass")
         self._Block = params.get("Block")
-        self._Ignore = params.get("Ignore")
-        self._WhiteTag = params.get("WhiteTag")
+        self._BlockSource = params.get("BlockSource")
+        self._ByPass = params.get("ByPass")
+        self._Count = params.get("Count")
+        self._Country = params.get("Country")
+        self._Direction = params.get("Direction")
+        self._Domain = params.get("Domain")
         self._DstAssetId = params.get("DstAssetId")
         self._DstAssetName = params.get("DstAssetName")
-        self._SrcVpc = params.get("SrcVpc")
-        self._SrcVpcName = params.get("SrcVpcName")
+        self._DstIP = params.get("DstIP")
+        self._DstPort = params.get("DstPort")
         self._DstVpc = params.get("DstVpc")
         self._DstVpcName = params.get("DstVpcName")
         self._EdgeId = params.get("EdgeId")
         self._EdgeName = params.get("EdgeName")
-        self._LogSource = params.get("LogSource")
-        self._Isolate = params.get("Isolate")
         self._Hide = params.get("Hide")
-        self._Domain = params.get("Domain")
+        self._Ignore = params.get("Ignore")
+        self._IsTop = params.get("IsTop")
+        self._Isolate = params.get("Isolate")
+        self._LogSource = params.get("LogSource")
+        self._MaxDate = params.get("MaxDate")
+        self._MinDate = params.get("MinDate")
+        self._SrcIP = params.get("SrcIP")
+        self._SrcVpc = params.get("SrcVpc")
+        self._SrcVpcName = params.get("SrcVpcName")
+        self._UniqueId = params.get("UniqueId")
+        self._WhiteTag = params.get("WhiteTag")
+        self._Zone = params.get("Zone")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -2924,28 +2924,28 @@ class CfwInsStatus(AbstractModel):
         r"""
         :param _CfwInsId: <p>防火墙实例id</p>
         :type CfwInsId: str
+        :param _CfwInsName: <p>实例名称</p>
+        :type CfwInsName: str
+        :param _EventTime: <p>事件时间</p>
+        :type EventTime: str
         :param _FwType: <p>防火墙类型，nat：nat防火墙；ew：vpc间防火墙</p>
         :type FwType: str
+        :param _RecoverTime: <p>恢复时间</p>
+        :type RecoverTime: str
         :param _Region: <p>实例所属地域</p>
         :type Region: str
         :param _Status: <p>实例运行状态，Running：正常运行；BypassAutoFix：bypass修复；Updating：升级中；Expand：扩容中；BypassManual：手动触发bypass中；BypassAuto：自动触发bypass中；BypassTcDrop：丢包触发bypass中</p><p>枚举值：</p><ul><li>Running： 正常运行</li><li>BypassAutoFix： 自动bypass已修复</li><li>Updating： 实例升级中</li><li>Expand： 实例扩容中</li><li>BypassManual： 手动触发bypass中</li><li>BypassAuto： 自动触发bypass中</li><li>BypassTcDrop： 丢包触发bypass中</li></ul>
         :type Status: str
-        :param _EventTime: <p>事件时间</p>
-        :type EventTime: str
-        :param _RecoverTime: <p>恢复时间</p>
-        :type RecoverTime: str
-        :param _CfwInsName: <p>实例名称</p>
-        :type CfwInsName: str
         :param _TrafficMode: <p>Normal: 正常模式<br>OnlyRoute: 透明模式</p>
         :type TrafficMode: str
         """
         self._CfwInsId = None
+        self._CfwInsName = None
+        self._EventTime = None
         self._FwType = None
+        self._RecoverTime = None
         self._Region = None
         self._Status = None
-        self._EventTime = None
-        self._RecoverTime = None
-        self._CfwInsName = None
         self._TrafficMode = None
 
     @property
@@ -2960,6 +2960,28 @@ class CfwInsStatus(AbstractModel):
         self._CfwInsId = CfwInsId
 
     @property
+    def CfwInsName(self):
+        r"""<p>实例名称</p>
+        :rtype: str
+        """
+        return self._CfwInsName
+
+    @CfwInsName.setter
+    def CfwInsName(self, CfwInsName):
+        self._CfwInsName = CfwInsName
+
+    @property
+    def EventTime(self):
+        r"""<p>事件时间</p>
+        :rtype: str
+        """
+        return self._EventTime
+
+    @EventTime.setter
+    def EventTime(self, EventTime):
+        self._EventTime = EventTime
+
+    @property
     def FwType(self):
         r"""<p>防火墙类型，nat：nat防火墙；ew：vpc间防火墙</p>
         :rtype: str
@@ -2969,6 +2991,17 @@ class CfwInsStatus(AbstractModel):
     @FwType.setter
     def FwType(self, FwType):
         self._FwType = FwType
+
+    @property
+    def RecoverTime(self):
+        r"""<p>恢复时间</p>
+        :rtype: str
+        """
+        return self._RecoverTime
+
+    @RecoverTime.setter
+    def RecoverTime(self, RecoverTime):
+        self._RecoverTime = RecoverTime
 
     @property
     def Region(self):
@@ -2993,39 +3026,6 @@ class CfwInsStatus(AbstractModel):
         self._Status = Status
 
     @property
-    def EventTime(self):
-        r"""<p>事件时间</p>
-        :rtype: str
-        """
-        return self._EventTime
-
-    @EventTime.setter
-    def EventTime(self, EventTime):
-        self._EventTime = EventTime
-
-    @property
-    def RecoverTime(self):
-        r"""<p>恢复时间</p>
-        :rtype: str
-        """
-        return self._RecoverTime
-
-    @RecoverTime.setter
-    def RecoverTime(self, RecoverTime):
-        self._RecoverTime = RecoverTime
-
-    @property
-    def CfwInsName(self):
-        r"""<p>实例名称</p>
-        :rtype: str
-        """
-        return self._CfwInsName
-
-    @CfwInsName.setter
-    def CfwInsName(self, CfwInsName):
-        self._CfwInsName = CfwInsName
-
-    @property
     def TrafficMode(self):
         r"""<p>Normal: 正常模式<br>OnlyRoute: 透明模式</p>
         :rtype: str
@@ -3039,12 +3039,12 @@ class CfwInsStatus(AbstractModel):
 
     def _deserialize(self, params):
         self._CfwInsId = params.get("CfwInsId")
+        self._CfwInsName = params.get("CfwInsName")
+        self._EventTime = params.get("EventTime")
         self._FwType = params.get("FwType")
+        self._RecoverTime = params.get("RecoverTime")
         self._Region = params.get("Region")
         self._Status = params.get("Status")
-        self._EventTime = params.get("EventTime")
-        self._RecoverTime = params.get("RecoverTime")
-        self._CfwInsName = params.get("CfwInsName")
         self._TrafficMode = params.get("TrafficMode")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
@@ -3451,13 +3451,24 @@ class CloseClusterNatFwSwitchRequest(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _CcnId: <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
+        :type CcnId: str
         :param _NatInsId: <p>NAT防火墙实例ID</p>
         :type NatInsId: str
-        :param _CcnId: <p>云联网实例ID</p>
-        :type CcnId: str
         """
-        self._NatInsId = None
         self._CcnId = None
+        self._NatInsId = None
+
+    @property
+    def CcnId(self):
+        r"""<p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
+        :rtype: str
+        """
+        return self._CcnId
+
+    @CcnId.setter
+    def CcnId(self, CcnId):
+        self._CcnId = CcnId
 
     @property
     def NatInsId(self):
@@ -3470,21 +3481,10 @@ class CloseClusterNatFwSwitchRequest(AbstractModel):
     def NatInsId(self, NatInsId):
         self._NatInsId = NatInsId
 
-    @property
-    def CcnId(self):
-        r"""<p>云联网实例ID</p>
-        :rtype: str
-        """
-        return self._CcnId
-
-    @CcnId.setter
-    def CcnId(self, CcnId):
-        self._CcnId = CcnId
-
 
     def _deserialize(self, params):
-        self._NatInsId = params.get("NatInsId")
         self._CcnId = params.get("CcnId")
+        self._NatInsId = params.get("NatInsId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -6220,34 +6220,45 @@ class CreateNatFwInstanceRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Name: <p>防火墙实例名称</p>
-        :type Name: str
-        :param _Width: <p>带宽</p>
-        :type Width: int
         :param _Mode: <p>模式 1：接入模式；0：新增模式</p>
         :type Mode: int
-        :param _NewModeItems: <p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p>
-        :type NewModeItems: :class:`tencentcloud.cfw.v20190904.models.NewModeItems`
-        :param _NatGwList: <p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p>
-        :type NatGwList: list of str
-        :param _Zone: <p>主可用区，为空则选择默认可用区</p>
-        :type Zone: str
-        :param _ZoneBak: <p>备可用区，为空则选择默认可用区</p>
-        :type ZoneBak: str
+        :param _Name: <p>防火墙实例名称</p>
+        :type Name: str
+        :param _Width: <p>带宽，单位：Mbps</p>
+        :type Width: int
         :param _CrossAZone: <p>异地灾备 1：使用异地灾备；0：不使用异地灾备；为空则默认不使用异地灾备</p>
         :type CrossAZone: int
         :param _FwCidrInfo: <p>指定防火墙使用网段信息</p>
         :type FwCidrInfo: :class:`tencentcloud.cfw.v20190904.models.FwCidrInfo`
+        :param _NatGwList: <p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p>
+        :type NatGwList: list of str
+        :param _NewModeItems: <p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p>
+        :type NewModeItems: :class:`tencentcloud.cfw.v20190904.models.NewModeItems`
+        :param _Zone: <p>主可用区，为空则选择默认可用区</p>
+        :type Zone: str
+        :param _ZoneBak: <p>备可用区，为空则选择默认可用区</p>
+        :type ZoneBak: str
         """
+        self._Mode = None
         self._Name = None
         self._Width = None
-        self._Mode = None
-        self._NewModeItems = None
-        self._NatGwList = None
-        self._Zone = None
-        self._ZoneBak = None
         self._CrossAZone = None
         self._FwCidrInfo = None
+        self._NatGwList = None
+        self._NewModeItems = None
+        self._Zone = None
+        self._ZoneBak = None
+
+    @property
+    def Mode(self):
+        r"""<p>模式 1：接入模式；0：新增模式</p>
+        :rtype: int
+        """
+        return self._Mode
+
+    @Mode.setter
+    def Mode(self, Mode):
+        self._Mode = Mode
 
     @property
     def Name(self):
@@ -6262,7 +6273,7 @@ class CreateNatFwInstanceRequest(AbstractModel):
 
     @property
     def Width(self):
-        r"""<p>带宽</p>
+        r"""<p>带宽，单位：Mbps</p>
         :rtype: int
         """
         return self._Width
@@ -6270,61 +6281,6 @@ class CreateNatFwInstanceRequest(AbstractModel):
     @Width.setter
     def Width(self, Width):
         self._Width = Width
-
-    @property
-    def Mode(self):
-        r"""<p>模式 1：接入模式；0：新增模式</p>
-        :rtype: int
-        """
-        return self._Mode
-
-    @Mode.setter
-    def Mode(self, Mode):
-        self._Mode = Mode
-
-    @property
-    def NewModeItems(self):
-        r"""<p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p>
-        :rtype: :class:`tencentcloud.cfw.v20190904.models.NewModeItems`
-        """
-        return self._NewModeItems
-
-    @NewModeItems.setter
-    def NewModeItems(self, NewModeItems):
-        self._NewModeItems = NewModeItems
-
-    @property
-    def NatGwList(self):
-        r"""<p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p>
-        :rtype: list of str
-        """
-        return self._NatGwList
-
-    @NatGwList.setter
-    def NatGwList(self, NatGwList):
-        self._NatGwList = NatGwList
-
-    @property
-    def Zone(self):
-        r"""<p>主可用区，为空则选择默认可用区</p>
-        :rtype: str
-        """
-        return self._Zone
-
-    @Zone.setter
-    def Zone(self, Zone):
-        self._Zone = Zone
-
-    @property
-    def ZoneBak(self):
-        r"""<p>备可用区，为空则选择默认可用区</p>
-        :rtype: str
-        """
-        return self._ZoneBak
-
-    @ZoneBak.setter
-    def ZoneBak(self, ZoneBak):
-        self._ZoneBak = ZoneBak
 
     @property
     def CrossAZone(self):
@@ -6348,21 +6304,65 @@ class CreateNatFwInstanceRequest(AbstractModel):
     def FwCidrInfo(self, FwCidrInfo):
         self._FwCidrInfo = FwCidrInfo
 
+    @property
+    def NatGwList(self):
+        r"""<p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p>
+        :rtype: list of str
+        """
+        return self._NatGwList
+
+    @NatGwList.setter
+    def NatGwList(self, NatGwList):
+        self._NatGwList = NatGwList
+
+    @property
+    def NewModeItems(self):
+        r"""<p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p>
+        :rtype: :class:`tencentcloud.cfw.v20190904.models.NewModeItems`
+        """
+        return self._NewModeItems
+
+    @NewModeItems.setter
+    def NewModeItems(self, NewModeItems):
+        self._NewModeItems = NewModeItems
+
+    @property
+    def Zone(self):
+        r"""<p>主可用区，为空则选择默认可用区</p>
+        :rtype: str
+        """
+        return self._Zone
+
+    @Zone.setter
+    def Zone(self, Zone):
+        self._Zone = Zone
+
+    @property
+    def ZoneBak(self):
+        r"""<p>备可用区，为空则选择默认可用区</p>
+        :rtype: str
+        """
+        return self._ZoneBak
+
+    @ZoneBak.setter
+    def ZoneBak(self, ZoneBak):
+        self._ZoneBak = ZoneBak
+
 
     def _deserialize(self, params):
+        self._Mode = params.get("Mode")
         self._Name = params.get("Name")
         self._Width = params.get("Width")
-        self._Mode = params.get("Mode")
-        if params.get("NewModeItems") is not None:
-            self._NewModeItems = NewModeItems()
-            self._NewModeItems._deserialize(params.get("NewModeItems"))
-        self._NatGwList = params.get("NatGwList")
-        self._Zone = params.get("Zone")
-        self._ZoneBak = params.get("ZoneBak")
         self._CrossAZone = params.get("CrossAZone")
         if params.get("FwCidrInfo") is not None:
             self._FwCidrInfo = FwCidrInfo()
             self._FwCidrInfo._deserialize(params.get("FwCidrInfo"))
+        self._NatGwList = params.get("NatGwList")
+        if params.get("NewModeItems") is not None:
+            self._NewModeItems = NewModeItems()
+            self._NewModeItems._deserialize(params.get("NewModeItems"))
+        self._Zone = params.get("Zone")
+        self._ZoneBak = params.get("ZoneBak")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -6423,40 +6423,51 @@ class CreateNatFwInstanceWithDomainRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Name: <p>防火墙实例名称</p>
-        :type Name: str
-        :param _Width: <p>带宽</p>
-        :type Width: int
         :param _Mode: <p>模式 1：接入模式；0：新增模式</p>
         :type Mode: int
-        :param _NewModeItems: <p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p>
-        :type NewModeItems: :class:`tencentcloud.cfw.v20190904.models.NewModeItems`
-        :param _NatGwList: <p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p>
-        :type NatGwList: list of str
-        :param _Zone: <p>主可用区，为空则选择默认可用区</p>
-        :type Zone: str
-        :param _ZoneBak: <p>备可用区，为空则选择默认可用区</p>
-        :type ZoneBak: str
+        :param _Name: <p>防火墙实例名称</p>
+        :type Name: str
+        :param _Width: <p>带宽，单位：Mbps</p>
+        :type Width: int
         :param _CrossAZone: <p>异地灾备 1：使用异地灾备；0：不使用异地灾备；为空则默认不使用异地灾备</p>
         :type CrossAZone: int
-        :param _IsCreateDomain: <p>0不创建域名,1创建域名</p>
-        :type IsCreateDomain: int
         :param _Domain: <p>如果要创建域名则必填</p>
         :type Domain: str
         :param _FwCidrInfo: <p>指定防火墙使用网段信息</p>
         :type FwCidrInfo: :class:`tencentcloud.cfw.v20190904.models.FwCidrInfo`
+        :param _IsCreateDomain: <p>0不创建域名,1创建域名</p>
+        :type IsCreateDomain: int
+        :param _NatGwList: <p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p>
+        :type NatGwList: list of str
+        :param _NewModeItems: <p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p>
+        :type NewModeItems: :class:`tencentcloud.cfw.v20190904.models.NewModeItems`
+        :param _Zone: <p>主可用区，为空则选择默认可用区</p>
+        :type Zone: str
+        :param _ZoneBak: <p>备可用区，为空则选择默认可用区</p>
+        :type ZoneBak: str
         """
+        self._Mode = None
         self._Name = None
         self._Width = None
-        self._Mode = None
-        self._NewModeItems = None
-        self._NatGwList = None
-        self._Zone = None
-        self._ZoneBak = None
         self._CrossAZone = None
-        self._IsCreateDomain = None
         self._Domain = None
         self._FwCidrInfo = None
+        self._IsCreateDomain = None
+        self._NatGwList = None
+        self._NewModeItems = None
+        self._Zone = None
+        self._ZoneBak = None
+
+    @property
+    def Mode(self):
+        r"""<p>模式 1：接入模式；0：新增模式</p>
+        :rtype: int
+        """
+        return self._Mode
+
+    @Mode.setter
+    def Mode(self, Mode):
+        self._Mode = Mode
 
     @property
     def Name(self):
@@ -6471,7 +6482,7 @@ class CreateNatFwInstanceWithDomainRequest(AbstractModel):
 
     @property
     def Width(self):
-        r"""<p>带宽</p>
+        r"""<p>带宽，单位：Mbps</p>
         :rtype: int
         """
         return self._Width
@@ -6479,61 +6490,6 @@ class CreateNatFwInstanceWithDomainRequest(AbstractModel):
     @Width.setter
     def Width(self, Width):
         self._Width = Width
-
-    @property
-    def Mode(self):
-        r"""<p>模式 1：接入模式；0：新增模式</p>
-        :rtype: int
-        """
-        return self._Mode
-
-    @Mode.setter
-    def Mode(self, Mode):
-        self._Mode = Mode
-
-    @property
-    def NewModeItems(self):
-        r"""<p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p>
-        :rtype: :class:`tencentcloud.cfw.v20190904.models.NewModeItems`
-        """
-        return self._NewModeItems
-
-    @NewModeItems.setter
-    def NewModeItems(self, NewModeItems):
-        self._NewModeItems = NewModeItems
-
-    @property
-    def NatGwList(self):
-        r"""<p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p>
-        :rtype: list of str
-        """
-        return self._NatGwList
-
-    @NatGwList.setter
-    def NatGwList(self, NatGwList):
-        self._NatGwList = NatGwList
-
-    @property
-    def Zone(self):
-        r"""<p>主可用区，为空则选择默认可用区</p>
-        :rtype: str
-        """
-        return self._Zone
-
-    @Zone.setter
-    def Zone(self, Zone):
-        self._Zone = Zone
-
-    @property
-    def ZoneBak(self):
-        r"""<p>备可用区，为空则选择默认可用区</p>
-        :rtype: str
-        """
-        return self._ZoneBak
-
-    @ZoneBak.setter
-    def ZoneBak(self, ZoneBak):
-        self._ZoneBak = ZoneBak
 
     @property
     def CrossAZone(self):
@@ -6545,17 +6501,6 @@ class CreateNatFwInstanceWithDomainRequest(AbstractModel):
     @CrossAZone.setter
     def CrossAZone(self, CrossAZone):
         self._CrossAZone = CrossAZone
-
-    @property
-    def IsCreateDomain(self):
-        r"""<p>0不创建域名,1创建域名</p>
-        :rtype: int
-        """
-        return self._IsCreateDomain
-
-    @IsCreateDomain.setter
-    def IsCreateDomain(self, IsCreateDomain):
-        self._IsCreateDomain = IsCreateDomain
 
     @property
     def Domain(self):
@@ -6579,23 +6524,78 @@ class CreateNatFwInstanceWithDomainRequest(AbstractModel):
     def FwCidrInfo(self, FwCidrInfo):
         self._FwCidrInfo = FwCidrInfo
 
+    @property
+    def IsCreateDomain(self):
+        r"""<p>0不创建域名,1创建域名</p>
+        :rtype: int
+        """
+        return self._IsCreateDomain
+
+    @IsCreateDomain.setter
+    def IsCreateDomain(self, IsCreateDomain):
+        self._IsCreateDomain = IsCreateDomain
+
+    @property
+    def NatGwList(self):
+        r"""<p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p>
+        :rtype: list of str
+        """
+        return self._NatGwList
+
+    @NatGwList.setter
+    def NatGwList(self, NatGwList):
+        self._NatGwList = NatGwList
+
+    @property
+    def NewModeItems(self):
+        r"""<p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p>
+        :rtype: :class:`tencentcloud.cfw.v20190904.models.NewModeItems`
+        """
+        return self._NewModeItems
+
+    @NewModeItems.setter
+    def NewModeItems(self, NewModeItems):
+        self._NewModeItems = NewModeItems
+
+    @property
+    def Zone(self):
+        r"""<p>主可用区，为空则选择默认可用区</p>
+        :rtype: str
+        """
+        return self._Zone
+
+    @Zone.setter
+    def Zone(self, Zone):
+        self._Zone = Zone
+
+    @property
+    def ZoneBak(self):
+        r"""<p>备可用区，为空则选择默认可用区</p>
+        :rtype: str
+        """
+        return self._ZoneBak
+
+    @ZoneBak.setter
+    def ZoneBak(self, ZoneBak):
+        self._ZoneBak = ZoneBak
+
 
     def _deserialize(self, params):
+        self._Mode = params.get("Mode")
         self._Name = params.get("Name")
         self._Width = params.get("Width")
-        self._Mode = params.get("Mode")
-        if params.get("NewModeItems") is not None:
-            self._NewModeItems = NewModeItems()
-            self._NewModeItems._deserialize(params.get("NewModeItems"))
-        self._NatGwList = params.get("NatGwList")
-        self._Zone = params.get("Zone")
-        self._ZoneBak = params.get("ZoneBak")
         self._CrossAZone = params.get("CrossAZone")
-        self._IsCreateDomain = params.get("IsCreateDomain")
         self._Domain = params.get("Domain")
         if params.get("FwCidrInfo") is not None:
             self._FwCidrInfo = FwCidrInfo()
             self._FwCidrInfo._deserialize(params.get("FwCidrInfo"))
+        self._IsCreateDomain = params.get("IsCreateDomain")
+        self._NatGwList = params.get("NatGwList")
+        if params.get("NewModeItems") is not None:
+            self._NewModeItems = NewModeItems()
+            self._NewModeItems._deserialize(params.get("NewModeItems"))
+        self._Zone = params.get("Zone")
+        self._ZoneBak = params.get("ZoneBak")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -6680,7 +6680,7 @@ class CreateNatRuleItem(AbstractModel):
         :type Enable: str
         :param _InternalUuid: <p>覆盖导入规则标识。仅 From=batch_import_cover 接受正整数值；其它新增方式和修改请求忽略该字段。</p>
         :type InternalUuid: int
-        :param _ParamTemplateId: <p>端口协议模板 ID。省略或传空字符串时使用 Protocol 和 Port；非空时必须指向当前账号已有的模板，模板条目须满足协议与目的类型的联动限制。使用模板时，Protocol 仍须有效；Protocol 不是 ICMP 时，Port 也须有效，但二者不要求固定为 ANY 和 -1/-1。</p>
+        :param _ParamTemplateId: <p>端口协议模板 ID，可通过 DescribeAddressTemplateList 接口（TemplateType 传 6）查询返回的 Data[].TemplateId 获取，或在云防火墙控制台参数模板页查看。省略或传空字符串时使用 Protocol 和 Port；非空时必须指向当前账号已有的模板，模板条目须满足协议与目的类型的联动限制。使用模板时，Protocol 仍须有效；Protocol 不是 ICMP 时，Port 也须有效，但二者不要求固定为 ANY 和 -1/-1。</p>
         :type ParamTemplateId: str
         :param _Scope: <p>规则生效范围，值中不能含空白字符。ALL 表示全部 NAT 实例；地域 ID（如 ap-guangzhou）表示地域范围；cfwnat- 或 nat- 开头的实例 ID 表示实例范围。非空值必须是已知地域或当前账号已有的 NAT 实例。省略或传空字符串时，有请求 Region 则使用 Region，否则归一化为 ALL。</p>
         :type Scope: str
@@ -6837,7 +6837,7 @@ class CreateNatRuleItem(AbstractModel):
 
     @property
     def ParamTemplateId(self):
-        r"""<p>端口协议模板 ID。省略或传空字符串时使用 Protocol 和 Port；非空时必须指向当前账号已有的模板，模板条目须满足协议与目的类型的联动限制。使用模板时，Protocol 仍须有效；Protocol 不是 ICMP 时，Port 也须有效，但二者不要求固定为 ANY 和 -1/-1。</p>
+        r"""<p>端口协议模板 ID，可通过 DescribeAddressTemplateList 接口（TemplateType 传 6）查询返回的 Data[].TemplateId 获取，或在云防火墙控制台参数模板页查看。省略或传空字符串时使用 Protocol 和 Port；非空时必须指向当前账号已有的模板，模板条目须满足协议与目的类型的联动限制。使用模板时，Protocol 仍须有效；Protocol 不是 ICMP 时，Port 也须有效，但二者不要求固定为 ANY 和 -1/-1。</p>
         :rtype: str
         """
         return self._ParamTemplateId
@@ -8073,6 +8073,14 @@ class DatabaseWhiteListRuleData(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _Detail: 规则描述
+        :type Detail: str
+        :param _Enable: 是否启用，0 不启用，1启用
+        :type Enable: int
+        :param _IsCloudRule: 是否云厂商规则，0不是 1是
+        :type IsCloudRule: int
+        :param _IsRegionRule: 是否地域规则，0不是 1是
+        :type IsRegionRule: int
         :param _SourceIp: 访问源
         :type SourceIp: str
         :param _SourceType: 访问源类型，1 ip；6 实例；100 资源分组
@@ -8081,38 +8089,74 @@ class DatabaseWhiteListRuleData(AbstractModel):
         :type TargetIp: str
         :param _TargetType: 访问目的类型，1 ip；6 实例；100 资源分组
         :type TargetType: int
-        :param _Detail: 规则描述
-        :type Detail: str
-        :param _IsRegionRule: 是否地域规则，0不是 1是
-        :type IsRegionRule: int
-        :param _IsCloudRule: 是否云厂商规则，0不是 1 时
-        :type IsCloudRule: int
-        :param _Enable: 是否启用，0 不启用，1启用
-        :type Enable: int
-        :param _FirstLevelRegionCode: 地域码1
-        :type FirstLevelRegionCode: int
-        :param _SecondLevelRegionCode: 地域码2
-        :type SecondLevelRegionCode: int
-        :param _FirstLevelRegionName: 地域名称1
-        :type FirstLevelRegionName: str
-        :param _SecondLevelRegionName: 地域名称2
-        :type SecondLevelRegionName: str
         :param _CloudCode: 云厂商码
         :type CloudCode: str
+        :param _FirstLevelRegionCode: 地域码1
+        :type FirstLevelRegionCode: int
+        :param _FirstLevelRegionName: 地域名称1
+        :type FirstLevelRegionName: str
+        :param _SecondLevelRegionCode: 地域码2
+        :type SecondLevelRegionCode: int
+        :param _SecondLevelRegionName: 地域名称2
+        :type SecondLevelRegionName: str
         """
+        self._Detail = None
+        self._Enable = None
+        self._IsCloudRule = None
+        self._IsRegionRule = None
         self._SourceIp = None
         self._SourceType = None
         self._TargetIp = None
         self._TargetType = None
-        self._Detail = None
-        self._IsRegionRule = None
-        self._IsCloudRule = None
-        self._Enable = None
-        self._FirstLevelRegionCode = None
-        self._SecondLevelRegionCode = None
-        self._FirstLevelRegionName = None
-        self._SecondLevelRegionName = None
         self._CloudCode = None
+        self._FirstLevelRegionCode = None
+        self._FirstLevelRegionName = None
+        self._SecondLevelRegionCode = None
+        self._SecondLevelRegionName = None
+
+    @property
+    def Detail(self):
+        r"""规则描述
+        :rtype: str
+        """
+        return self._Detail
+
+    @Detail.setter
+    def Detail(self, Detail):
+        self._Detail = Detail
+
+    @property
+    def Enable(self):
+        r"""是否启用，0 不启用，1启用
+        :rtype: int
+        """
+        return self._Enable
+
+    @Enable.setter
+    def Enable(self, Enable):
+        self._Enable = Enable
+
+    @property
+    def IsCloudRule(self):
+        r"""是否云厂商规则，0不是 1是
+        :rtype: int
+        """
+        return self._IsCloudRule
+
+    @IsCloudRule.setter
+    def IsCloudRule(self, IsCloudRule):
+        self._IsCloudRule = IsCloudRule
+
+    @property
+    def IsRegionRule(self):
+        r"""是否地域规则，0不是 1是
+        :rtype: int
+        """
+        return self._IsRegionRule
+
+    @IsRegionRule.setter
+    def IsRegionRule(self, IsRegionRule):
+        self._IsRegionRule = IsRegionRule
 
     @property
     def SourceIp(self):
@@ -8159,48 +8203,15 @@ class DatabaseWhiteListRuleData(AbstractModel):
         self._TargetType = TargetType
 
     @property
-    def Detail(self):
-        r"""规则描述
+    def CloudCode(self):
+        r"""云厂商码
         :rtype: str
         """
-        return self._Detail
+        return self._CloudCode
 
-    @Detail.setter
-    def Detail(self, Detail):
-        self._Detail = Detail
-
-    @property
-    def IsRegionRule(self):
-        r"""是否地域规则，0不是 1是
-        :rtype: int
-        """
-        return self._IsRegionRule
-
-    @IsRegionRule.setter
-    def IsRegionRule(self, IsRegionRule):
-        self._IsRegionRule = IsRegionRule
-
-    @property
-    def IsCloudRule(self):
-        r"""是否云厂商规则，0不是 1 时
-        :rtype: int
-        """
-        return self._IsCloudRule
-
-    @IsCloudRule.setter
-    def IsCloudRule(self, IsCloudRule):
-        self._IsCloudRule = IsCloudRule
-
-    @property
-    def Enable(self):
-        r"""是否启用，0 不启用，1启用
-        :rtype: int
-        """
-        return self._Enable
-
-    @Enable.setter
-    def Enable(self, Enable):
-        self._Enable = Enable
+    @CloudCode.setter
+    def CloudCode(self, CloudCode):
+        self._CloudCode = CloudCode
 
     @property
     def FirstLevelRegionCode(self):
@@ -8214,17 +8225,6 @@ class DatabaseWhiteListRuleData(AbstractModel):
         self._FirstLevelRegionCode = FirstLevelRegionCode
 
     @property
-    def SecondLevelRegionCode(self):
-        r"""地域码2
-        :rtype: int
-        """
-        return self._SecondLevelRegionCode
-
-    @SecondLevelRegionCode.setter
-    def SecondLevelRegionCode(self, SecondLevelRegionCode):
-        self._SecondLevelRegionCode = SecondLevelRegionCode
-
-    @property
     def FirstLevelRegionName(self):
         r"""地域名称1
         :rtype: str
@@ -8234,6 +8234,17 @@ class DatabaseWhiteListRuleData(AbstractModel):
     @FirstLevelRegionName.setter
     def FirstLevelRegionName(self, FirstLevelRegionName):
         self._FirstLevelRegionName = FirstLevelRegionName
+
+    @property
+    def SecondLevelRegionCode(self):
+        r"""地域码2
+        :rtype: int
+        """
+        return self._SecondLevelRegionCode
+
+    @SecondLevelRegionCode.setter
+    def SecondLevelRegionCode(self, SecondLevelRegionCode):
+        self._SecondLevelRegionCode = SecondLevelRegionCode
 
     @property
     def SecondLevelRegionName(self):
@@ -8246,32 +8257,21 @@ class DatabaseWhiteListRuleData(AbstractModel):
     def SecondLevelRegionName(self, SecondLevelRegionName):
         self._SecondLevelRegionName = SecondLevelRegionName
 
-    @property
-    def CloudCode(self):
-        r"""云厂商码
-        :rtype: str
-        """
-        return self._CloudCode
-
-    @CloudCode.setter
-    def CloudCode(self, CloudCode):
-        self._CloudCode = CloudCode
-
 
     def _deserialize(self, params):
+        self._Detail = params.get("Detail")
+        self._Enable = params.get("Enable")
+        self._IsCloudRule = params.get("IsCloudRule")
+        self._IsRegionRule = params.get("IsRegionRule")
         self._SourceIp = params.get("SourceIp")
         self._SourceType = params.get("SourceType")
         self._TargetIp = params.get("TargetIp")
         self._TargetType = params.get("TargetType")
-        self._Detail = params.get("Detail")
-        self._IsRegionRule = params.get("IsRegionRule")
-        self._IsCloudRule = params.get("IsCloudRule")
-        self._Enable = params.get("Enable")
-        self._FirstLevelRegionCode = params.get("FirstLevelRegionCode")
-        self._SecondLevelRegionCode = params.get("SecondLevelRegionCode")
-        self._FirstLevelRegionName = params.get("FirstLevelRegionName")
-        self._SecondLevelRegionName = params.get("SecondLevelRegionName")
         self._CloudCode = params.get("CloudCode")
+        self._FirstLevelRegionCode = params.get("FirstLevelRegionCode")
+        self._FirstLevelRegionName = params.get("FirstLevelRegionName")
+        self._SecondLevelRegionCode = params.get("SecondLevelRegionCode")
+        self._SecondLevelRegionName = params.get("SecondLevelRegionName")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -8507,24 +8507,13 @@ class DeleteBlockIgnoreRuleListRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Rules: 规则列表
-        :type Rules: list of IocListData
         :param _RuleType: 规则类型，1封禁，2放通，不支持域名封禁
         :type RuleType: int
+        :param _Rules: 规则列表
+        :type Rules: list of IocListData
         """
-        self._Rules = None
         self._RuleType = None
-
-    @property
-    def Rules(self):
-        r"""规则列表
-        :rtype: list of IocListData
-        """
-        return self._Rules
-
-    @Rules.setter
-    def Rules(self, Rules):
-        self._Rules = Rules
+        self._Rules = None
 
     @property
     def RuleType(self):
@@ -8537,15 +8526,26 @@ class DeleteBlockIgnoreRuleListRequest(AbstractModel):
     def RuleType(self, RuleType):
         self._RuleType = RuleType
 
+    @property
+    def Rules(self):
+        r"""规则列表
+        :rtype: list of IocListData
+        """
+        return self._Rules
+
+    @Rules.setter
+    def Rules(self, Rules):
+        self._Rules = Rules
+
 
     def _deserialize(self, params):
+        self._RuleType = params.get("RuleType")
         if params.get("Rules") is not None:
             self._Rules = []
             for item in params.get("Rules"):
                 obj = IocListData()
                 obj._deserialize(item)
                 self._Rules.append(obj)
-        self._RuleType = params.get("RuleType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -9165,27 +9165,16 @@ class DeleteVpcFwGroupRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FwGroupId: <p>防火墙(组)Id</p>
-        :type FwGroupId: str
         :param _DeleteFwGroup: <p>是否删除整个防火墙(组)<br>0：不删除防火墙(组)，只删除单独实例<br>1：删除整个防火墙(组)</p>
         :type DeleteFwGroup: int
+        :param _FwGroupId: <p>防火墙(组)Id</p>
+        :type FwGroupId: str
         :param _VpcFwInsList: <p>待删除的防火墙实例数组</p>
         :type VpcFwInsList: list of str
         """
-        self._FwGroupId = None
         self._DeleteFwGroup = None
+        self._FwGroupId = None
         self._VpcFwInsList = None
-
-    @property
-    def FwGroupId(self):
-        r"""<p>防火墙(组)Id</p>
-        :rtype: str
-        """
-        return self._FwGroupId
-
-    @FwGroupId.setter
-    def FwGroupId(self, FwGroupId):
-        self._FwGroupId = FwGroupId
 
     @property
     def DeleteFwGroup(self):
@@ -9197,6 +9186,17 @@ class DeleteVpcFwGroupRequest(AbstractModel):
     @DeleteFwGroup.setter
     def DeleteFwGroup(self, DeleteFwGroup):
         self._DeleteFwGroup = DeleteFwGroup
+
+    @property
+    def FwGroupId(self):
+        r"""<p>防火墙(组)Id</p>
+        :rtype: str
+        """
+        return self._FwGroupId
+
+    @FwGroupId.setter
+    def FwGroupId(self, FwGroupId):
+        self._FwGroupId = FwGroupId
 
     @property
     def VpcFwInsList(self):
@@ -9211,8 +9211,8 @@ class DeleteVpcFwGroupRequest(AbstractModel):
 
 
     def _deserialize(self, params):
-        self._FwGroupId = params.get("FwGroupId")
         self._DeleteFwGroup = params.get("DeleteFwGroup")
+        self._FwGroupId = params.get("FwGroupId")
         self._VpcFwInsList = params.get("VpcFwInsList")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
@@ -9353,279 +9353,136 @@ class DescAcItem(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SourceContent: 访问源
-        :type SourceContent: str
-        :param _TargetContent: 访问目的
-        :type TargetContent: str
-        :param _Protocol: 协议
-        :type Protocol: str
-        :param _Port: 端口
-        :type Port: str
-        :param _RuleAction: 访问控制策略中设置的流量通过云防火墙的方式。取值： accept：放行 drop：拒绝 log：观察
-        :type RuleAction: str
-        :param _Description: 描述
-        :type Description: str
-        :param _Count: 命中次数
-        :type Count: int
-        :param _OrderIndex: 执行顺序
-        :type OrderIndex: int
-        :param _SourceType: 访问源类型：入向规则时类型可以为 ip,net,template,location；出向规则时可以为 ip,net,template,instance,group,tag
-        :type SourceType: str
-        :param _TargetType: 访问目的类型：入向规则时类型可以为ip,net,template,instance,group,tag；出向规则时可以为 ip,net,domain,template,location,dnsparse
-        :type TargetType: str
-        :param _Uuid: 规则对应的唯一id
-        :type Uuid: int
-        :param _Invalid: 规则有效性
-        :type Invalid: int
-        :param _IsRegion: 0为正常规则,1为地域规则
-        :type IsRegion: int
-        :param _CountryCode: 国家id
-        :type CountryCode: int
+        :param _BetaList: 关联任务详情
+        :type BetaList: list of BetaInfoByACL
         :param _CityCode: 城市id
         :type CityCode: int
-        :param _CountryName: 国家名称
-        :type CountryName: str
+        :param _CityKey: 省份、城市简称
+        :type CityKey: str
         :param _CityName: 省名称
         :type CityName: str
         :param _CloudCode: 云厂商code
         :type CloudCode: str
-        :param _IsCloud: 0为正常规则,1为云厂商规则
-        :type IsCloud: int
-        :param _Enable: 规则状态，true表示启用，false表示禁用
-        :type Enable: str
+        :param _Count: 命中次数
+        :type Count: int
+        :param _CountryCode: 国家id
+        :type CountryCode: int
+        :param _CountryKey: 地区简称
+        :type CountryKey: str
+        :param _CountryName: 国家名称
+        :type CountryName: str
+        :param _CreateTime: 规则创建时间
+        :type CreateTime: str
+        :param _Description: 描述
+        :type Description: str
+        :param _DestValueType: 目的值的类型，与TargetType或DestType所代表的目的类型含义有所不同，如目的类型是template,但template分ip模板和域名模板，故需通过DestValueType进一步区分
+        :type DestValueType: str
         :param _Direction: 规则方向：1，入向；0，出向
         :type Direction: int
+        :param _Enable: 规则状态，true表示启用，false表示禁用
+        :type Enable: str
         :param _InstanceName: 实例名称
         :type InstanceName: str
         :param _InternalUuid: 内部使用的uuid，一般情况下不会使用到该字段
         :type InternalUuid: int
-        :param _Status: 规则状态，查询规则命中详情时该字段有效，0：新增，1: 已删除, 2: 编辑删除
-        :type Status: int
-        :param _BetaList: 关联任务详情
-        :type BetaList: list of BetaInfoByACL
+        :param _InternetBorderUuid: 互联网边界防火墙使用的内部规则id
+        :type InternetBorderUuid: str
+        :param _Invalid: 规则有效性
+        :type Invalid: int
+        :param _IsCloud: 0为正常规则,1为云厂商规则
+        :type IsCloud: int
+        :param _IsRegion: 0为正常规则,1为地域规则
+        :type IsRegion: int
+        :param _LastHitTime: 规则最近命中时间
+        :type LastHitTime: str
+        :param _OrderIndex: 执行顺序
+        :type OrderIndex: int
+        :param _ParamTemplateId: 协议端口组ID
+        :type ParamTemplateId: str
+        :param _ParamTemplateName: 协议端口组名称
+        :type ParamTemplateName: str
+        :param _Port: 端口
+        :type Port: str
+        :param _Protocol: 协议
+        :type Protocol: str
+        :param _RuleAction: 访问控制策略中设置的流量通过云防火墙的方式。取值： accept：放行 drop：拒绝 log：观察
+        :type RuleAction: str
+        :param _RulePartition: 规则分区，1最前分区，2中间分区，3最后分区
+        :type RulePartition: int
         :param _Scope: （1）互联网边界防火墙，生效范围：serial，串行；side，旁路；all，全局；
 （2）NAT边界防火墙：ALL，全局生效；ap-guangzhou，生效的地域；cfwnat-xxx，生效基于实例维度
         :type Scope: str
         :param _ScopeDesc: 生效范围描述
         :type ScopeDesc: str
-        :param _InternetBorderUuid: 互联网边界防火墙使用的内部规则id
-        :type InternetBorderUuid: str
-        :param _ParamTemplateName: 协议端口组名称
-        :type ParamTemplateName: str
-        :param _ParamTemplateId: 协议端口组ID
-        :type ParamTemplateId: str
+        :param _SourceContent: 访问源
+        :type SourceContent: str
         :param _SourceName: 访问源名称
         :type SourceName: str
+        :param _SourceType: 访问源类型：入向规则时类型可以为 ip,net,template,location；出向规则时可以为 ip,net,template,instance,group,tag
+        :type SourceType: str
+        :param _Status: 规则状态，查询规则命中详情时该字段有效，0：新增，1: 已删除, 2: 编辑删除
+        :type Status: int
+        :param _TargetContent: 访问目的
+        :type TargetContent: str
         :param _TargetName: 访问目的名称
         :type TargetName: str
-        :param _LastHitTime: 规则最近命中时间
-        :type LastHitTime: str
-        :param _CountryKey: 地区简称
-        :type CountryKey: str
-        :param _CityKey: 省份、城市简称
-        :type CityKey: str
-        :param _CreateTime: 规则创建时间
-        :type CreateTime: str
+        :param _TargetType: 访问目的类型：入向规则时类型可以为ip,net,template,instance,group,tag；出向规则时可以为 ip,net,domain,template,location,dnsparse
+        :type TargetType: str
         :param _UpdateTime: 规则最近更新时间
         :type UpdateTime: str
-        :param _DestValueType: 目的值的类型，与TargetType或DestType所代表的目的类型含义有所不同，如目的类型是template,但template分ip模板和域名模板，故需通过DestValueType进一步区分
-        :type DestValueType: str
-        :param _RulePartition: 规则分区，1最前分区，2中间分区，3最后分区
-        :type RulePartition: int
+        :param _Uuid: 规则对应的唯一id
+        :type Uuid: int
         """
-        self._SourceContent = None
-        self._TargetContent = None
-        self._Protocol = None
-        self._Port = None
-        self._RuleAction = None
-        self._Description = None
-        self._Count = None
-        self._OrderIndex = None
-        self._SourceType = None
-        self._TargetType = None
-        self._Uuid = None
-        self._Invalid = None
-        self._IsRegion = None
-        self._CountryCode = None
+        self._BetaList = None
         self._CityCode = None
-        self._CountryName = None
+        self._CityKey = None
         self._CityName = None
         self._CloudCode = None
-        self._IsCloud = None
-        self._Enable = None
+        self._Count = None
+        self._CountryCode = None
+        self._CountryKey = None
+        self._CountryName = None
+        self._CreateTime = None
+        self._Description = None
+        self._DestValueType = None
         self._Direction = None
+        self._Enable = None
         self._InstanceName = None
         self._InternalUuid = None
-        self._Status = None
-        self._BetaList = None
+        self._InternetBorderUuid = None
+        self._Invalid = None
+        self._IsCloud = None
+        self._IsRegion = None
+        self._LastHitTime = None
+        self._OrderIndex = None
+        self._ParamTemplateId = None
+        self._ParamTemplateName = None
+        self._Port = None
+        self._Protocol = None
+        self._RuleAction = None
+        self._RulePartition = None
         self._Scope = None
         self._ScopeDesc = None
-        self._InternetBorderUuid = None
-        self._ParamTemplateName = None
-        self._ParamTemplateId = None
+        self._SourceContent = None
         self._SourceName = None
+        self._SourceType = None
+        self._Status = None
+        self._TargetContent = None
         self._TargetName = None
-        self._LastHitTime = None
-        self._CountryKey = None
-        self._CityKey = None
-        self._CreateTime = None
+        self._TargetType = None
         self._UpdateTime = None
-        self._DestValueType = None
-        self._RulePartition = None
+        self._Uuid = None
 
     @property
-    def SourceContent(self):
-        r"""访问源
-        :rtype: str
+    def BetaList(self):
+        r"""关联任务详情
+        :rtype: list of BetaInfoByACL
         """
-        return self._SourceContent
+        return self._BetaList
 
-    @SourceContent.setter
-    def SourceContent(self, SourceContent):
-        self._SourceContent = SourceContent
-
-    @property
-    def TargetContent(self):
-        r"""访问目的
-        :rtype: str
-        """
-        return self._TargetContent
-
-    @TargetContent.setter
-    def TargetContent(self, TargetContent):
-        self._TargetContent = TargetContent
-
-    @property
-    def Protocol(self):
-        r"""协议
-        :rtype: str
-        """
-        return self._Protocol
-
-    @Protocol.setter
-    def Protocol(self, Protocol):
-        self._Protocol = Protocol
-
-    @property
-    def Port(self):
-        r"""端口
-        :rtype: str
-        """
-        return self._Port
-
-    @Port.setter
-    def Port(self, Port):
-        self._Port = Port
-
-    @property
-    def RuleAction(self):
-        r"""访问控制策略中设置的流量通过云防火墙的方式。取值： accept：放行 drop：拒绝 log：观察
-        :rtype: str
-        """
-        return self._RuleAction
-
-    @RuleAction.setter
-    def RuleAction(self, RuleAction):
-        self._RuleAction = RuleAction
-
-    @property
-    def Description(self):
-        r"""描述
-        :rtype: str
-        """
-        return self._Description
-
-    @Description.setter
-    def Description(self, Description):
-        self._Description = Description
-
-    @property
-    def Count(self):
-        r"""命中次数
-        :rtype: int
-        """
-        return self._Count
-
-    @Count.setter
-    def Count(self, Count):
-        self._Count = Count
-
-    @property
-    def OrderIndex(self):
-        r"""执行顺序
-        :rtype: int
-        """
-        return self._OrderIndex
-
-    @OrderIndex.setter
-    def OrderIndex(self, OrderIndex):
-        self._OrderIndex = OrderIndex
-
-    @property
-    def SourceType(self):
-        r"""访问源类型：入向规则时类型可以为 ip,net,template,location；出向规则时可以为 ip,net,template,instance,group,tag
-        :rtype: str
-        """
-        return self._SourceType
-
-    @SourceType.setter
-    def SourceType(self, SourceType):
-        self._SourceType = SourceType
-
-    @property
-    def TargetType(self):
-        r"""访问目的类型：入向规则时类型可以为ip,net,template,instance,group,tag；出向规则时可以为 ip,net,domain,template,location,dnsparse
-        :rtype: str
-        """
-        return self._TargetType
-
-    @TargetType.setter
-    def TargetType(self, TargetType):
-        self._TargetType = TargetType
-
-    @property
-    def Uuid(self):
-        r"""规则对应的唯一id
-        :rtype: int
-        """
-        return self._Uuid
-
-    @Uuid.setter
-    def Uuid(self, Uuid):
-        self._Uuid = Uuid
-
-    @property
-    def Invalid(self):
-        r"""规则有效性
-        :rtype: int
-        """
-        return self._Invalid
-
-    @Invalid.setter
-    def Invalid(self, Invalid):
-        self._Invalid = Invalid
-
-    @property
-    def IsRegion(self):
-        r"""0为正常规则,1为地域规则
-        :rtype: int
-        """
-        return self._IsRegion
-
-    @IsRegion.setter
-    def IsRegion(self, IsRegion):
-        self._IsRegion = IsRegion
-
-    @property
-    def CountryCode(self):
-        r"""国家id
-        :rtype: int
-        """
-        return self._CountryCode
-
-    @CountryCode.setter
-    def CountryCode(self, CountryCode):
-        self._CountryCode = CountryCode
+    @BetaList.setter
+    def BetaList(self, BetaList):
+        self._BetaList = BetaList
 
     @property
     def CityCode(self):
@@ -9639,15 +9496,15 @@ class DescAcItem(AbstractModel):
         self._CityCode = CityCode
 
     @property
-    def CountryName(self):
-        r"""国家名称
+    def CityKey(self):
+        r"""省份、城市简称
         :rtype: str
         """
-        return self._CountryName
+        return self._CityKey
 
-    @CountryName.setter
-    def CountryName(self, CountryName):
-        self._CountryName = CountryName
+    @CityKey.setter
+    def CityKey(self, CityKey):
+        self._CityKey = CityKey
 
     @property
     def CityName(self):
@@ -9672,26 +9529,81 @@ class DescAcItem(AbstractModel):
         self._CloudCode = CloudCode
 
     @property
-    def IsCloud(self):
-        r"""0为正常规则,1为云厂商规则
+    def Count(self):
+        r"""命中次数
         :rtype: int
         """
-        return self._IsCloud
+        return self._Count
 
-    @IsCloud.setter
-    def IsCloud(self, IsCloud):
-        self._IsCloud = IsCloud
+    @Count.setter
+    def Count(self, Count):
+        self._Count = Count
 
     @property
-    def Enable(self):
-        r"""规则状态，true表示启用，false表示禁用
+    def CountryCode(self):
+        r"""国家id
+        :rtype: int
+        """
+        return self._CountryCode
+
+    @CountryCode.setter
+    def CountryCode(self, CountryCode):
+        self._CountryCode = CountryCode
+
+    @property
+    def CountryKey(self):
+        r"""地区简称
         :rtype: str
         """
-        return self._Enable
+        return self._CountryKey
 
-    @Enable.setter
-    def Enable(self, Enable):
-        self._Enable = Enable
+    @CountryKey.setter
+    def CountryKey(self, CountryKey):
+        self._CountryKey = CountryKey
+
+    @property
+    def CountryName(self):
+        r"""国家名称
+        :rtype: str
+        """
+        return self._CountryName
+
+    @CountryName.setter
+    def CountryName(self, CountryName):
+        self._CountryName = CountryName
+
+    @property
+    def CreateTime(self):
+        r"""规则创建时间
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def Description(self):
+        r"""描述
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def DestValueType(self):
+        r"""目的值的类型，与TargetType或DestType所代表的目的类型含义有所不同，如目的类型是template,但template分ip模板和域名模板，故需通过DestValueType进一步区分
+        :rtype: str
+        """
+        return self._DestValueType
+
+    @DestValueType.setter
+    def DestValueType(self, DestValueType):
+        self._DestValueType = DestValueType
 
     @property
     def Direction(self):
@@ -9703,6 +9615,17 @@ class DescAcItem(AbstractModel):
     @Direction.setter
     def Direction(self, Direction):
         self._Direction = Direction
+
+    @property
+    def Enable(self):
+        r"""规则状态，true表示启用，false表示禁用
+        :rtype: str
+        """
+        return self._Enable
+
+    @Enable.setter
+    def Enable(self, Enable):
+        self._Enable = Enable
 
     @property
     def InstanceName(self):
@@ -9727,26 +9650,136 @@ class DescAcItem(AbstractModel):
         self._InternalUuid = InternalUuid
 
     @property
-    def Status(self):
-        r"""规则状态，查询规则命中详情时该字段有效，0：新增，1: 已删除, 2: 编辑删除
-        :rtype: int
+    def InternetBorderUuid(self):
+        r"""互联网边界防火墙使用的内部规则id
+        :rtype: str
         """
-        return self._Status
+        return self._InternetBorderUuid
 
-    @Status.setter
-    def Status(self, Status):
-        self._Status = Status
+    @InternetBorderUuid.setter
+    def InternetBorderUuid(self, InternetBorderUuid):
+        self._InternetBorderUuid = InternetBorderUuid
 
     @property
-    def BetaList(self):
-        r"""关联任务详情
-        :rtype: list of BetaInfoByACL
+    def Invalid(self):
+        r"""规则有效性
+        :rtype: int
         """
-        return self._BetaList
+        return self._Invalid
 
-    @BetaList.setter
-    def BetaList(self, BetaList):
-        self._BetaList = BetaList
+    @Invalid.setter
+    def Invalid(self, Invalid):
+        self._Invalid = Invalid
+
+    @property
+    def IsCloud(self):
+        r"""0为正常规则,1为云厂商规则
+        :rtype: int
+        """
+        return self._IsCloud
+
+    @IsCloud.setter
+    def IsCloud(self, IsCloud):
+        self._IsCloud = IsCloud
+
+    @property
+    def IsRegion(self):
+        r"""0为正常规则,1为地域规则
+        :rtype: int
+        """
+        return self._IsRegion
+
+    @IsRegion.setter
+    def IsRegion(self, IsRegion):
+        self._IsRegion = IsRegion
+
+    @property
+    def LastHitTime(self):
+        r"""规则最近命中时间
+        :rtype: str
+        """
+        return self._LastHitTime
+
+    @LastHitTime.setter
+    def LastHitTime(self, LastHitTime):
+        self._LastHitTime = LastHitTime
+
+    @property
+    def OrderIndex(self):
+        r"""执行顺序
+        :rtype: int
+        """
+        return self._OrderIndex
+
+    @OrderIndex.setter
+    def OrderIndex(self, OrderIndex):
+        self._OrderIndex = OrderIndex
+
+    @property
+    def ParamTemplateId(self):
+        r"""协议端口组ID
+        :rtype: str
+        """
+        return self._ParamTemplateId
+
+    @ParamTemplateId.setter
+    def ParamTemplateId(self, ParamTemplateId):
+        self._ParamTemplateId = ParamTemplateId
+
+    @property
+    def ParamTemplateName(self):
+        r"""协议端口组名称
+        :rtype: str
+        """
+        return self._ParamTemplateName
+
+    @ParamTemplateName.setter
+    def ParamTemplateName(self, ParamTemplateName):
+        self._ParamTemplateName = ParamTemplateName
+
+    @property
+    def Port(self):
+        r"""端口
+        :rtype: str
+        """
+        return self._Port
+
+    @Port.setter
+    def Port(self, Port):
+        self._Port = Port
+
+    @property
+    def Protocol(self):
+        r"""协议
+        :rtype: str
+        """
+        return self._Protocol
+
+    @Protocol.setter
+    def Protocol(self, Protocol):
+        self._Protocol = Protocol
+
+    @property
+    def RuleAction(self):
+        r"""访问控制策略中设置的流量通过云防火墙的方式。取值： accept：放行 drop：拒绝 log：观察
+        :rtype: str
+        """
+        return self._RuleAction
+
+    @RuleAction.setter
+    def RuleAction(self, RuleAction):
+        self._RuleAction = RuleAction
+
+    @property
+    def RulePartition(self):
+        r"""规则分区，1最前分区，2中间分区，3最后分区
+        :rtype: int
+        """
+        return self._RulePartition
+
+    @RulePartition.setter
+    def RulePartition(self, RulePartition):
+        self._RulePartition = RulePartition
 
     @property
     def Scope(self):
@@ -9772,37 +9805,15 @@ class DescAcItem(AbstractModel):
         self._ScopeDesc = ScopeDesc
 
     @property
-    def InternetBorderUuid(self):
-        r"""互联网边界防火墙使用的内部规则id
+    def SourceContent(self):
+        r"""访问源
         :rtype: str
         """
-        return self._InternetBorderUuid
+        return self._SourceContent
 
-    @InternetBorderUuid.setter
-    def InternetBorderUuid(self, InternetBorderUuid):
-        self._InternetBorderUuid = InternetBorderUuid
-
-    @property
-    def ParamTemplateName(self):
-        r"""协议端口组名称
-        :rtype: str
-        """
-        return self._ParamTemplateName
-
-    @ParamTemplateName.setter
-    def ParamTemplateName(self, ParamTemplateName):
-        self._ParamTemplateName = ParamTemplateName
-
-    @property
-    def ParamTemplateId(self):
-        r"""协议端口组ID
-        :rtype: str
-        """
-        return self._ParamTemplateId
-
-    @ParamTemplateId.setter
-    def ParamTemplateId(self, ParamTemplateId):
-        self._ParamTemplateId = ParamTemplateId
+    @SourceContent.setter
+    def SourceContent(self, SourceContent):
+        self._SourceContent = SourceContent
 
     @property
     def SourceName(self):
@@ -9816,6 +9827,39 @@ class DescAcItem(AbstractModel):
         self._SourceName = SourceName
 
     @property
+    def SourceType(self):
+        r"""访问源类型：入向规则时类型可以为 ip,net,template,location；出向规则时可以为 ip,net,template,instance,group,tag
+        :rtype: str
+        """
+        return self._SourceType
+
+    @SourceType.setter
+    def SourceType(self, SourceType):
+        self._SourceType = SourceType
+
+    @property
+    def Status(self):
+        r"""规则状态，查询规则命中详情时该字段有效，0：新增，1: 已删除, 2: 编辑删除
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def TargetContent(self):
+        r"""访问目的
+        :rtype: str
+        """
+        return self._TargetContent
+
+    @TargetContent.setter
+    def TargetContent(self, TargetContent):
+        self._TargetContent = TargetContent
+
+    @property
     def TargetName(self):
         r"""访问目的名称
         :rtype: str
@@ -9827,48 +9871,15 @@ class DescAcItem(AbstractModel):
         self._TargetName = TargetName
 
     @property
-    def LastHitTime(self):
-        r"""规则最近命中时间
+    def TargetType(self):
+        r"""访问目的类型：入向规则时类型可以为ip,net,template,instance,group,tag；出向规则时可以为 ip,net,domain,template,location,dnsparse
         :rtype: str
         """
-        return self._LastHitTime
+        return self._TargetType
 
-    @LastHitTime.setter
-    def LastHitTime(self, LastHitTime):
-        self._LastHitTime = LastHitTime
-
-    @property
-    def CountryKey(self):
-        r"""地区简称
-        :rtype: str
-        """
-        return self._CountryKey
-
-    @CountryKey.setter
-    def CountryKey(self, CountryKey):
-        self._CountryKey = CountryKey
-
-    @property
-    def CityKey(self):
-        r"""省份、城市简称
-        :rtype: str
-        """
-        return self._CityKey
-
-    @CityKey.setter
-    def CityKey(self, CityKey):
-        self._CityKey = CityKey
-
-    @property
-    def CreateTime(self):
-        r"""规则创建时间
-        :rtype: str
-        """
-        return self._CreateTime
-
-    @CreateTime.setter
-    def CreateTime(self, CreateTime):
-        self._CreateTime = CreateTime
+    @TargetType.setter
+    def TargetType(self, TargetType):
+        self._TargetType = TargetType
 
     @property
     def UpdateTime(self):
@@ -9882,73 +9893,62 @@ class DescAcItem(AbstractModel):
         self._UpdateTime = UpdateTime
 
     @property
-    def DestValueType(self):
-        r"""目的值的类型，与TargetType或DestType所代表的目的类型含义有所不同，如目的类型是template,但template分ip模板和域名模板，故需通过DestValueType进一步区分
-        :rtype: str
-        """
-        return self._DestValueType
-
-    @DestValueType.setter
-    def DestValueType(self, DestValueType):
-        self._DestValueType = DestValueType
-
-    @property
-    def RulePartition(self):
-        r"""规则分区，1最前分区，2中间分区，3最后分区
+    def Uuid(self):
+        r"""规则对应的唯一id
         :rtype: int
         """
-        return self._RulePartition
+        return self._Uuid
 
-    @RulePartition.setter
-    def RulePartition(self, RulePartition):
-        self._RulePartition = RulePartition
+    @Uuid.setter
+    def Uuid(self, Uuid):
+        self._Uuid = Uuid
 
 
     def _deserialize(self, params):
-        self._SourceContent = params.get("SourceContent")
-        self._TargetContent = params.get("TargetContent")
-        self._Protocol = params.get("Protocol")
-        self._Port = params.get("Port")
-        self._RuleAction = params.get("RuleAction")
-        self._Description = params.get("Description")
-        self._Count = params.get("Count")
-        self._OrderIndex = params.get("OrderIndex")
-        self._SourceType = params.get("SourceType")
-        self._TargetType = params.get("TargetType")
-        self._Uuid = params.get("Uuid")
-        self._Invalid = params.get("Invalid")
-        self._IsRegion = params.get("IsRegion")
-        self._CountryCode = params.get("CountryCode")
-        self._CityCode = params.get("CityCode")
-        self._CountryName = params.get("CountryName")
-        self._CityName = params.get("CityName")
-        self._CloudCode = params.get("CloudCode")
-        self._IsCloud = params.get("IsCloud")
-        self._Enable = params.get("Enable")
-        self._Direction = params.get("Direction")
-        self._InstanceName = params.get("InstanceName")
-        self._InternalUuid = params.get("InternalUuid")
-        self._Status = params.get("Status")
         if params.get("BetaList") is not None:
             self._BetaList = []
             for item in params.get("BetaList"):
                 obj = BetaInfoByACL()
                 obj._deserialize(item)
                 self._BetaList.append(obj)
+        self._CityCode = params.get("CityCode")
+        self._CityKey = params.get("CityKey")
+        self._CityName = params.get("CityName")
+        self._CloudCode = params.get("CloudCode")
+        self._Count = params.get("Count")
+        self._CountryCode = params.get("CountryCode")
+        self._CountryKey = params.get("CountryKey")
+        self._CountryName = params.get("CountryName")
+        self._CreateTime = params.get("CreateTime")
+        self._Description = params.get("Description")
+        self._DestValueType = params.get("DestValueType")
+        self._Direction = params.get("Direction")
+        self._Enable = params.get("Enable")
+        self._InstanceName = params.get("InstanceName")
+        self._InternalUuid = params.get("InternalUuid")
+        self._InternetBorderUuid = params.get("InternetBorderUuid")
+        self._Invalid = params.get("Invalid")
+        self._IsCloud = params.get("IsCloud")
+        self._IsRegion = params.get("IsRegion")
+        self._LastHitTime = params.get("LastHitTime")
+        self._OrderIndex = params.get("OrderIndex")
+        self._ParamTemplateId = params.get("ParamTemplateId")
+        self._ParamTemplateName = params.get("ParamTemplateName")
+        self._Port = params.get("Port")
+        self._Protocol = params.get("Protocol")
+        self._RuleAction = params.get("RuleAction")
+        self._RulePartition = params.get("RulePartition")
         self._Scope = params.get("Scope")
         self._ScopeDesc = params.get("ScopeDesc")
-        self._InternetBorderUuid = params.get("InternetBorderUuid")
-        self._ParamTemplateName = params.get("ParamTemplateName")
-        self._ParamTemplateId = params.get("ParamTemplateId")
+        self._SourceContent = params.get("SourceContent")
         self._SourceName = params.get("SourceName")
+        self._SourceType = params.get("SourceType")
+        self._Status = params.get("Status")
+        self._TargetContent = params.get("TargetContent")
         self._TargetName = params.get("TargetName")
-        self._LastHitTime = params.get("LastHitTime")
-        self._CountryKey = params.get("CountryKey")
-        self._CityKey = params.get("CityKey")
-        self._CreateTime = params.get("CreateTime")
+        self._TargetType = params.get("TargetType")
         self._UpdateTime = params.get("UpdateTime")
-        self._DestValueType = params.get("DestValueType")
-        self._RulePartition = params.get("RulePartition")
+        self._Uuid = params.get("Uuid")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -9966,41 +9966,63 @@ class DescNatDnatRule(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Id: id
+        :param _Description: NAT防火墙转发规则描述。
+        :type Description: str
+        :param _FwInsId: 所属防火墙实例id
+        :type FwInsId: str
+        :param _Id: DNAT 规则 ID
         :type Id: int
         :param _IpProtocol: 网络协议，可选值：TCP、UDP。
         :type IpProtocol: str
-        :param _PublicIpAddress: 弹性IP。
-        :type PublicIpAddress: str
-        :param _PublicPort: 公网端口。
-        :type PublicPort: int
+        :param _IsReferenced: 是否被关联引用，如被远程运维使用
+        :type IsReferenced: int
+        :param _NatGwId: 关联的nat网关Id
+        :type NatGwId: str
         :param _PrivateIpAddress: 内网地址。
         :type PrivateIpAddress: str
         :param _PrivatePort: 内网端口。
         :type PrivatePort: int
-        :param _Description: NAT防火墙转发规则描述。
-        :type Description: str
-        :param _IsReferenced: 是否被关联引用，如被远程运维使用
-        :type IsReferenced: int
-        :param _FwInsId: 所属防火墙实例id
-        :type FwInsId: str
-        :param _NatGwId: 关联的nat网关Id
-        :type NatGwId: str
+        :param _PublicIpAddress: 弹性IP。
+        :type PublicIpAddress: str
+        :param _PublicPort: 公网端口。
+        :type PublicPort: int
         """
+        self._Description = None
+        self._FwInsId = None
         self._Id = None
         self._IpProtocol = None
-        self._PublicIpAddress = None
-        self._PublicPort = None
+        self._IsReferenced = None
+        self._NatGwId = None
         self._PrivateIpAddress = None
         self._PrivatePort = None
-        self._Description = None
-        self._IsReferenced = None
-        self._FwInsId = None
-        self._NatGwId = None
+        self._PublicIpAddress = None
+        self._PublicPort = None
+
+    @property
+    def Description(self):
+        r"""NAT防火墙转发规则描述。
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def FwInsId(self):
+        r"""所属防火墙实例id
+        :rtype: str
+        """
+        return self._FwInsId
+
+    @FwInsId.setter
+    def FwInsId(self, FwInsId):
+        self._FwInsId = FwInsId
 
     @property
     def Id(self):
-        r"""id
+        r"""DNAT 规则 ID
         :rtype: int
         """
         return self._Id
@@ -10021,26 +10043,26 @@ class DescNatDnatRule(AbstractModel):
         self._IpProtocol = IpProtocol
 
     @property
-    def PublicIpAddress(self):
-        r"""弹性IP。
-        :rtype: str
-        """
-        return self._PublicIpAddress
-
-    @PublicIpAddress.setter
-    def PublicIpAddress(self, PublicIpAddress):
-        self._PublicIpAddress = PublicIpAddress
-
-    @property
-    def PublicPort(self):
-        r"""公网端口。
+    def IsReferenced(self):
+        r"""是否被关联引用，如被远程运维使用
         :rtype: int
         """
-        return self._PublicPort
+        return self._IsReferenced
 
-    @PublicPort.setter
-    def PublicPort(self, PublicPort):
-        self._PublicPort = PublicPort
+    @IsReferenced.setter
+    def IsReferenced(self, IsReferenced):
+        self._IsReferenced = IsReferenced
+
+    @property
+    def NatGwId(self):
+        r"""关联的nat网关Id
+        :rtype: str
+        """
+        return self._NatGwId
+
+    @NatGwId.setter
+    def NatGwId(self, NatGwId):
+        self._NatGwId = NatGwId
 
     @property
     def PrivateIpAddress(self):
@@ -10065,61 +10087,39 @@ class DescNatDnatRule(AbstractModel):
         self._PrivatePort = PrivatePort
 
     @property
-    def Description(self):
-        r"""NAT防火墙转发规则描述。
+    def PublicIpAddress(self):
+        r"""弹性IP。
         :rtype: str
         """
-        return self._Description
+        return self._PublicIpAddress
 
-    @Description.setter
-    def Description(self, Description):
-        self._Description = Description
+    @PublicIpAddress.setter
+    def PublicIpAddress(self, PublicIpAddress):
+        self._PublicIpAddress = PublicIpAddress
 
     @property
-    def IsReferenced(self):
-        r"""是否被关联引用，如被远程运维使用
+    def PublicPort(self):
+        r"""公网端口。
         :rtype: int
         """
-        return self._IsReferenced
+        return self._PublicPort
 
-    @IsReferenced.setter
-    def IsReferenced(self, IsReferenced):
-        self._IsReferenced = IsReferenced
-
-    @property
-    def FwInsId(self):
-        r"""所属防火墙实例id
-        :rtype: str
-        """
-        return self._FwInsId
-
-    @FwInsId.setter
-    def FwInsId(self, FwInsId):
-        self._FwInsId = FwInsId
-
-    @property
-    def NatGwId(self):
-        r"""关联的nat网关Id
-        :rtype: str
-        """
-        return self._NatGwId
-
-    @NatGwId.setter
-    def NatGwId(self, NatGwId):
-        self._NatGwId = NatGwId
+    @PublicPort.setter
+    def PublicPort(self, PublicPort):
+        self._PublicPort = PublicPort
 
 
     def _deserialize(self, params):
+        self._Description = params.get("Description")
+        self._FwInsId = params.get("FwInsId")
         self._Id = params.get("Id")
         self._IpProtocol = params.get("IpProtocol")
-        self._PublicIpAddress = params.get("PublicIpAddress")
-        self._PublicPort = params.get("PublicPort")
+        self._IsReferenced = params.get("IsReferenced")
+        self._NatGwId = params.get("NatGwId")
         self._PrivateIpAddress = params.get("PrivateIpAddress")
         self._PrivatePort = params.get("PrivatePort")
-        self._Description = params.get("Description")
-        self._IsReferenced = params.get("IsReferenced")
-        self._FwInsId = params.get("FwInsId")
-        self._NatGwId = params.get("NatGwId")
+        self._PublicIpAddress = params.get("PublicIpAddress")
+        self._PublicPort = params.get("PublicPort")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -11520,32 +11520,54 @@ class DescribeBlockIgnoreListRequest(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _By: 排序列：EndTime结束时间，StartTime开始时间，MatchTimes命中次数
+        :type By: str
+        :param _Direction: 方向：1互联网入站，0互联网出站，3内网，空 全部方向
+        :type Direction: str
         :param _Limit: 单页数量
         :type Limit: int
         :param _Offset: 页偏移量
         :type Offset: int
-        :param _Direction: 方向：1互联网入站，0互联网出站，3内网，空 全部方向
-        :type Direction: str
         :param _Order: 排序类型：desc降序，asc正序
         :type Order: str
-        :param _By: 排序列：EndTime结束时间，StartTime开始时间，MatchTimes命中次数
-        :type By: str
+        :param _RuleType: 规则类型：1封禁，2放通
+        :type RuleType: int
+        :param _SearchValue: 搜索参数，json格式字符串，空则传"{}"，域名：domain，危险等级：level，放通原因：ignore_reason，安全事件来源：rule_source，地理位置：address，模糊搜索：common
+        :type SearchValue: str
         :param _ShowType: blocklist 封禁列表
 whitelist 白名单列表
         :type ShowType: str
-        :param _SearchValue: 搜索参数，json格式字符串，空则传"{}"，域名：domain，危险等级：level，放通原因：ignore_reason，安全事件来源：rule_source，地理位置：address，模糊搜索：common
-        :type SearchValue: str
-        :param _RuleType: 规则类型：1封禁，2放通
-        :type RuleType: int
         """
+        self._By = None
+        self._Direction = None
         self._Limit = None
         self._Offset = None
-        self._Direction = None
         self._Order = None
-        self._By = None
-        self._ShowType = None
-        self._SearchValue = None
         self._RuleType = None
+        self._SearchValue = None
+        self._ShowType = None
+
+    @property
+    def By(self):
+        r"""排序列：EndTime结束时间，StartTime开始时间，MatchTimes命中次数
+        :rtype: str
+        """
+        return self._By
+
+    @By.setter
+    def By(self, By):
+        self._By = By
+
+    @property
+    def Direction(self):
+        r"""方向：1互联网入站，0互联网出站，3内网，空 全部方向
+        :rtype: str
+        """
+        return self._Direction
+
+    @Direction.setter
+    def Direction(self, Direction):
+        self._Direction = Direction
 
     @property
     def Limit(self):
@@ -11570,17 +11592,6 @@ whitelist 白名单列表
         self._Offset = Offset
 
     @property
-    def Direction(self):
-        r"""方向：1互联网入站，0互联网出站，3内网，空 全部方向
-        :rtype: str
-        """
-        return self._Direction
-
-    @Direction.setter
-    def Direction(self, Direction):
-        self._Direction = Direction
-
-    @property
     def Order(self):
         r"""排序类型：desc降序，asc正序
         :rtype: str
@@ -11592,27 +11603,15 @@ whitelist 白名单列表
         self._Order = Order
 
     @property
-    def By(self):
-        r"""排序列：EndTime结束时间，StartTime开始时间，MatchTimes命中次数
-        :rtype: str
+    def RuleType(self):
+        r"""规则类型：1封禁，2放通
+        :rtype: int
         """
-        return self._By
+        return self._RuleType
 
-    @By.setter
-    def By(self, By):
-        self._By = By
-
-    @property
-    def ShowType(self):
-        r"""blocklist 封禁列表
-whitelist 白名单列表
-        :rtype: str
-        """
-        return self._ShowType
-
-    @ShowType.setter
-    def ShowType(self, ShowType):
-        self._ShowType = ShowType
+    @RuleType.setter
+    def RuleType(self, RuleType):
+        self._RuleType = RuleType
 
     @property
     def SearchValue(self):
@@ -11626,26 +11625,27 @@ whitelist 白名单列表
         self._SearchValue = SearchValue
 
     @property
-    def RuleType(self):
-        r"""规则类型：1封禁，2放通
-        :rtype: int
+    def ShowType(self):
+        r"""blocklist 封禁列表
+whitelist 白名单列表
+        :rtype: str
         """
-        return self._RuleType
+        return self._ShowType
 
-    @RuleType.setter
-    def RuleType(self, RuleType):
-        self._RuleType = RuleType
+    @ShowType.setter
+    def ShowType(self, ShowType):
+        self._ShowType = ShowType
 
 
     def _deserialize(self, params):
+        self._By = params.get("By")
+        self._Direction = params.get("Direction")
         self._Limit = params.get("Limit")
         self._Offset = params.get("Offset")
-        self._Direction = params.get("Direction")
         self._Order = params.get("Order")
-        self._By = params.get("By")
-        self._ShowType = params.get("ShowType")
-        self._SearchValue = params.get("SearchValue")
         self._RuleType = params.get("RuleType")
+        self._SearchValue = params.get("SearchValue")
+        self._ShowType = params.get("ShowType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -11665,25 +11665,25 @@ class DescribeBlockIgnoreListResponse(AbstractModel):
         r"""
         :param _Data: 列表数据
         :type Data: list of BlockIgnoreRule
-        :param _Total: 查询结果总数，用于分页
-        :type Total: int
         :param _ReturnCode: 状态值，0：查询成功，非0：查询失败
         :type ReturnCode: int
         :param _ReturnMsg: 状态信息，success：查询成功，fail：查询失败
         :type ReturnMsg: str
-        :param _SourceList: 安全事件来源下拉框
-        :type SourceList: list of str
         :param _RuleTypeDataList: 对应规则类型的数量，示例：[0,122,30,55,12,232,0]，封禁0个，IP地址122个，域名30个，威胁情报55个，资产实例12个，自定义策略232个，入侵防御规则0个
         :type RuleTypeDataList: list of int
+        :param _SourceList: 安全事件来源下拉框
+        :type SourceList: list of str
+        :param _Total: 查询结果总数，用于分页
+        :type Total: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
         self._Data = None
-        self._Total = None
         self._ReturnCode = None
         self._ReturnMsg = None
-        self._SourceList = None
         self._RuleTypeDataList = None
+        self._SourceList = None
+        self._Total = None
         self._RequestId = None
 
     @property
@@ -11696,17 +11696,6 @@ class DescribeBlockIgnoreListResponse(AbstractModel):
     @Data.setter
     def Data(self, Data):
         self._Data = Data
-
-    @property
-    def Total(self):
-        r"""查询结果总数，用于分页
-        :rtype: int
-        """
-        return self._Total
-
-    @Total.setter
-    def Total(self, Total):
-        self._Total = Total
 
     @property
     def ReturnCode(self):
@@ -11731,6 +11720,17 @@ class DescribeBlockIgnoreListResponse(AbstractModel):
         self._ReturnMsg = ReturnMsg
 
     @property
+    def RuleTypeDataList(self):
+        r"""对应规则类型的数量，示例：[0,122,30,55,12,232,0]，封禁0个，IP地址122个，域名30个，威胁情报55个，资产实例12个，自定义策略232个，入侵防御规则0个
+        :rtype: list of int
+        """
+        return self._RuleTypeDataList
+
+    @RuleTypeDataList.setter
+    def RuleTypeDataList(self, RuleTypeDataList):
+        self._RuleTypeDataList = RuleTypeDataList
+
+    @property
     def SourceList(self):
         r"""安全事件来源下拉框
         :rtype: list of str
@@ -11742,15 +11742,15 @@ class DescribeBlockIgnoreListResponse(AbstractModel):
         self._SourceList = SourceList
 
     @property
-    def RuleTypeDataList(self):
-        r"""对应规则类型的数量，示例：[0,122,30,55,12,232,0]，封禁0个，IP地址122个，域名30个，威胁情报55个，资产实例12个，自定义策略232个，入侵防御规则0个
-        :rtype: list of int
+    def Total(self):
+        r"""查询结果总数，用于分页
+        :rtype: int
         """
-        return self._RuleTypeDataList
+        return self._Total
 
-    @RuleTypeDataList.setter
-    def RuleTypeDataList(self, RuleTypeDataList):
-        self._RuleTypeDataList = RuleTypeDataList
+    @Total.setter
+    def Total(self, Total):
+        self._Total = Total
 
     @property
     def RequestId(self):
@@ -11771,11 +11771,11 @@ class DescribeBlockIgnoreListResponse(AbstractModel):
                 obj = BlockIgnoreRule()
                 obj._deserialize(item)
                 self._Data.append(obj)
-        self._Total = params.get("Total")
         self._ReturnCode = params.get("ReturnCode")
         self._ReturnMsg = params.get("ReturnMsg")
-        self._SourceList = params.get("SourceList")
         self._RuleTypeDataList = params.get("RuleTypeDataList")
+        self._SourceList = params.get("SourceList")
+        self._Total = params.get("Total")
         self._RequestId = params.get("RequestId")
 
 
@@ -13157,29 +13157,29 @@ class DescribeCfwAssetsRequest(AbstractModel):
         r"""
         :param _AssetType: <p>资产类型。可选，默认 host；枚举 host 主机资产、vpc VPC 网络、subnet 子网。</p>
         :type AssetType: str
-        :param _Ip: <p>IP 地址过滤。可选，支持部分匹配；适用于 host。</p>
-        :type Ip: str
-        :param _InstanceId: <p>实例 ID 过滤。可选，适用于 host。</p>
+        :param _InstanceId: <p>实例 ID 过滤。可选，适用于 host；可通过不传此过滤条件调用本接口 DescribeCfwAssets 查询纳管资产列表获取，或通过对应云产品列表接口（如 CVM 的 DescribeInstances）及控制台查看。</p>
         :type InstanceId: str
-        :param _VpcId: <p>VPC ID 过滤。可选，适用于 host、vpc、subnet。</p>
-        :type VpcId: str
-        :param _SubnetId: <p>子网 ID 过滤。可选，适用于 host、subnet。</p>
-        :type SubnetId: str
         :param _InstanceType: <p>实例类型过滤。可选，适用于 host；常见值包括 CVM、CLB、ENI、POD、MYSQL、REDIS、MARIADB、NAT、VPN、HAVIP、NATFW、GAAP、DC。</p>
         :type InstanceType: str
+        :param _Ip: <p>IP 地址过滤。可选，支持部分匹配；适用于 host。</p>
+        :type Ip: str
         :param _Limit: <p>最大返回资产数。可选，默认 100，最大 1000。</p>
         :type Limit: int
         :param _NextToken: <p>上一页 Response.Data 返回的不透明资产或指纹续查 token。首次查询不传；续查时只传 NextToken，不能同时传 AssetType、过滤条件或 Limit。调用方无需区分 token 类型；无效、篡改或租户不匹配会被拒绝。</p>
         :type NextToken: str
+        :param _SubnetId: <p>子网 ID 过滤。可选，适用于 host、subnet；可通过私有网络 DescribeSubnets 接口查询获取，或在私有网络控制台子网页查看。</p>
+        :type SubnetId: str
+        :param _VpcId: <p>VPC ID 过滤。可选，适用于 host、vpc、subnet；可通过私有网络 DescribeVpcs 接口查询获取，或在私有网络控制台查看。</p>
+        :type VpcId: str
         """
         self._AssetType = None
-        self._Ip = None
         self._InstanceId = None
-        self._VpcId = None
-        self._SubnetId = None
         self._InstanceType = None
+        self._Ip = None
         self._Limit = None
         self._NextToken = None
+        self._SubnetId = None
+        self._VpcId = None
 
     @property
     def AssetType(self):
@@ -13193,19 +13193,8 @@ class DescribeCfwAssetsRequest(AbstractModel):
         self._AssetType = AssetType
 
     @property
-    def Ip(self):
-        r"""<p>IP 地址过滤。可选，支持部分匹配；适用于 host。</p>
-        :rtype: str
-        """
-        return self._Ip
-
-    @Ip.setter
-    def Ip(self, Ip):
-        self._Ip = Ip
-
-    @property
     def InstanceId(self):
-        r"""<p>实例 ID 过滤。可选，适用于 host。</p>
+        r"""<p>实例 ID 过滤。可选，适用于 host；可通过不传此过滤条件调用本接口 DescribeCfwAssets 查询纳管资产列表获取，或通过对应云产品列表接口（如 CVM 的 DescribeInstances）及控制台查看。</p>
         :rtype: str
         """
         return self._InstanceId
@@ -13213,28 +13202,6 @@ class DescribeCfwAssetsRequest(AbstractModel):
     @InstanceId.setter
     def InstanceId(self, InstanceId):
         self._InstanceId = InstanceId
-
-    @property
-    def VpcId(self):
-        r"""<p>VPC ID 过滤。可选，适用于 host、vpc、subnet。</p>
-        :rtype: str
-        """
-        return self._VpcId
-
-    @VpcId.setter
-    def VpcId(self, VpcId):
-        self._VpcId = VpcId
-
-    @property
-    def SubnetId(self):
-        r"""<p>子网 ID 过滤。可选，适用于 host、subnet。</p>
-        :rtype: str
-        """
-        return self._SubnetId
-
-    @SubnetId.setter
-    def SubnetId(self, SubnetId):
-        self._SubnetId = SubnetId
 
     @property
     def InstanceType(self):
@@ -13246,6 +13213,17 @@ class DescribeCfwAssetsRequest(AbstractModel):
     @InstanceType.setter
     def InstanceType(self, InstanceType):
         self._InstanceType = InstanceType
+
+    @property
+    def Ip(self):
+        r"""<p>IP 地址过滤。可选，支持部分匹配；适用于 host。</p>
+        :rtype: str
+        """
+        return self._Ip
+
+    @Ip.setter
+    def Ip(self, Ip):
+        self._Ip = Ip
 
     @property
     def Limit(self):
@@ -13269,16 +13247,38 @@ class DescribeCfwAssetsRequest(AbstractModel):
     def NextToken(self, NextToken):
         self._NextToken = NextToken
 
+    @property
+    def SubnetId(self):
+        r"""<p>子网 ID 过滤。可选，适用于 host、subnet；可通过私有网络 DescribeSubnets 接口查询获取，或在私有网络控制台子网页查看。</p>
+        :rtype: str
+        """
+        return self._SubnetId
+
+    @SubnetId.setter
+    def SubnetId(self, SubnetId):
+        self._SubnetId = SubnetId
+
+    @property
+    def VpcId(self):
+        r"""<p>VPC ID 过滤。可选，适用于 host、vpc、subnet；可通过私有网络 DescribeVpcs 接口查询获取，或在私有网络控制台查看。</p>
+        :rtype: str
+        """
+        return self._VpcId
+
+    @VpcId.setter
+    def VpcId(self, VpcId):
+        self._VpcId = VpcId
+
 
     def _deserialize(self, params):
         self._AssetType = params.get("AssetType")
-        self._Ip = params.get("Ip")
         self._InstanceId = params.get("InstanceId")
-        self._VpcId = params.get("VpcId")
-        self._SubnetId = params.get("SubnetId")
         self._InstanceType = params.get("InstanceType")
+        self._Ip = params.get("Ip")
         self._Limit = params.get("Limit")
         self._NextToken = params.get("NextToken")
+        self._SubnetId = params.get("SubnetId")
+        self._VpcId = params.get("VpcId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -13341,7 +13341,7 @@ class DescribeCfwEipsRequest(AbstractModel):
         r"""
         :param _Mode: <p>1：cfw接入模式，目前仅支持接入模式实例</p>
         :type Mode: int
-        :param _NatGatewayId: <p>ALL：查询所有弹性公网ip; nat-xxxxx：接入模式场景指定网关的弹性公网ip</p>
+        :param _NatGatewayId: <p>ALL：查询所有弹性公网ip；nat-xxxxx：接入模式场景指定 NAT 网关的弹性公网ip，NAT 网关 ID 可通过私有网络 DescribeNatGateways 接口查询获取，或在私有网络控制台 NAT 网关页查看</p>
         :type NatGatewayId: str
         :param _CfwInstance: <p>防火墙实例id，当前仅支持接入模式的实例，该字段必填</p>
         :type CfwInstance: str
@@ -13363,7 +13363,7 @@ class DescribeCfwEipsRequest(AbstractModel):
 
     @property
     def NatGatewayId(self):
-        r"""<p>ALL：查询所有弹性公网ip; nat-xxxxx：接入模式场景指定网关的弹性公网ip</p>
+        r"""<p>ALL：查询所有弹性公网ip；nat-xxxxx：接入模式场景指定 NAT 网关的弹性公网ip，NAT 网关 ID 可通过私有网络 DescribeNatGateways 接口查询获取，或在私有网络控制台 NAT 网关页查看</p>
         :rtype: str
         """
         return self._NatGatewayId
@@ -13462,7 +13462,7 @@ class DescribeCfwInsStatusResponse(AbstractModel):
         :param _CfwInsStatus: <p>防火墙实例运行状态</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type CfwInsStatus: list of CfwInsStatus
-        :param _TotalCount: <p>0</p>
+        :param _TotalCount: <p>符合条件的防火墙实例运行状态总条数</p>
         :type TotalCount: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -13485,7 +13485,7 @@ class DescribeCfwInsStatusResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""<p>0</p>
+        r"""<p>符合条件的防火墙实例运行状态总条数</p>
         :rtype: int
         """
         return self._TotalCount
@@ -15625,15 +15625,8 @@ class DescribeEnterpriseSecurityGroupRuleRequest(AbstractModel):
 
 可设置值最大为50。
         :type PageSize: str
-        :param _SourceContent: 访问源示例：
-net：IP/CIDR(192.168.0.2)
-template：参数模板(ipm-dyodhpby)
-instance：资产实例(ins-123456)
-resourcegroup：资产分组(/全部分组/分组1/子分组1)
-tag：资源标签({"Key":"标签key值","Value":"标签Value值"})
-region：地域(ap-gaungzhou)
-支持通配
-        :type SourceContent: str
+        :param _Description: 规则描述，支持通配
+        :type Description: str
         :param _DestContent: 访问目的示例：
 net：IP/CIDR(192.168.0.2)
 template：参数模板(ipm-dyodhpby)
@@ -15643,12 +15636,6 @@ tag：资源标签({"Key":"标签key值","Value":"标签Value值"})
 region：地域(ap-gaungzhou)
 支持通配
         :type DestContent: str
-        :param _Description: 规则描述，支持通配
-        :type Description: str
-        :param _RuleAction: 访问控制策略中设置的流量通过云防火墙的方式。取值：
-accept：放行
-drop：拒绝
-        :type RuleAction: str
         :param _Enable: 是否启用规则，默认为启用，取值：
 true为启用，false为不启用
         :type Enable: str
@@ -15658,22 +15645,35 @@ true为启用，false为不启用
         :type Port: str
         :param _Protocol: 协议；TCP/UDP/ICMP/ANY
         :type Protocol: str
-        :param _ServiceTemplateId: 端口协议类型参数模板id；协议端口模板id
-        :type ServiceTemplateId: str
+        :param _RuleAction: 访问控制策略中设置的流量通过云防火墙的方式。取值：
+accept：放行
+drop：拒绝
+        :type RuleAction: str
         :param _RuleUuid: 规则的uuid
         :type RuleUuid: int
+        :param _ServiceTemplateId: 端口协议类型参数模板id；协议端口模板id
+        :type ServiceTemplateId: str
+        :param _SourceContent: 访问源示例：
+net：IP/CIDR(192.168.0.2)
+template：参数模板(ipm-dyodhpby)
+instance：资产实例(ins-123456)
+resourcegroup：资产分组(/全部分组/分组1/子分组1)
+tag：资源标签({"Key":"标签key值","Value":"标签Value值"})
+region：地域(ap-guangzhou)
+支持通配
+        :type SourceContent: str
         """
         self._PageNo = None
         self._PageSize = None
-        self._SourceContent = None
-        self._DestContent = None
         self._Description = None
-        self._RuleAction = None
+        self._DestContent = None
         self._Enable = None
         self._Port = None
         self._Protocol = None
-        self._ServiceTemplateId = None
+        self._RuleAction = None
         self._RuleUuid = None
+        self._ServiceTemplateId = None
+        self._SourceContent = None
 
     @property
     def PageNo(self):
@@ -15702,22 +15702,15 @@ true为启用，false为不启用
         self._PageSize = PageSize
 
     @property
-    def SourceContent(self):
-        r"""访问源示例：
-net：IP/CIDR(192.168.0.2)
-template：参数模板(ipm-dyodhpby)
-instance：资产实例(ins-123456)
-resourcegroup：资产分组(/全部分组/分组1/子分组1)
-tag：资源标签({"Key":"标签key值","Value":"标签Value值"})
-region：地域(ap-gaungzhou)
-支持通配
+    def Description(self):
+        r"""规则描述，支持通配
         :rtype: str
         """
-        return self._SourceContent
+        return self._Description
 
-    @SourceContent.setter
-    def SourceContent(self, SourceContent):
-        self._SourceContent = SourceContent
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
 
     @property
     def DestContent(self):
@@ -15736,30 +15729,6 @@ region：地域(ap-gaungzhou)
     @DestContent.setter
     def DestContent(self, DestContent):
         self._DestContent = DestContent
-
-    @property
-    def Description(self):
-        r"""规则描述，支持通配
-        :rtype: str
-        """
-        return self._Description
-
-    @Description.setter
-    def Description(self, Description):
-        self._Description = Description
-
-    @property
-    def RuleAction(self):
-        r"""访问控制策略中设置的流量通过云防火墙的方式。取值：
-accept：放行
-drop：拒绝
-        :rtype: str
-        """
-        return self._RuleAction
-
-    @RuleAction.setter
-    def RuleAction(self, RuleAction):
-        self._RuleAction = RuleAction
 
     @property
     def Enable(self):
@@ -15798,15 +15767,17 @@ true为启用，false为不启用
         self._Protocol = Protocol
 
     @property
-    def ServiceTemplateId(self):
-        r"""端口协议类型参数模板id；协议端口模板id
+    def RuleAction(self):
+        r"""访问控制策略中设置的流量通过云防火墙的方式。取值：
+accept：放行
+drop：拒绝
         :rtype: str
         """
-        return self._ServiceTemplateId
+        return self._RuleAction
 
-    @ServiceTemplateId.setter
-    def ServiceTemplateId(self, ServiceTemplateId):
-        self._ServiceTemplateId = ServiceTemplateId
+    @RuleAction.setter
+    def RuleAction(self, RuleAction):
+        self._RuleAction = RuleAction
 
     @property
     def RuleUuid(self):
@@ -15819,19 +15790,48 @@ true为启用，false为不启用
     def RuleUuid(self, RuleUuid):
         self._RuleUuid = RuleUuid
 
+    @property
+    def ServiceTemplateId(self):
+        r"""端口协议类型参数模板id；协议端口模板id
+        :rtype: str
+        """
+        return self._ServiceTemplateId
+
+    @ServiceTemplateId.setter
+    def ServiceTemplateId(self, ServiceTemplateId):
+        self._ServiceTemplateId = ServiceTemplateId
+
+    @property
+    def SourceContent(self):
+        r"""访问源示例：
+net：IP/CIDR(192.168.0.2)
+template：参数模板(ipm-dyodhpby)
+instance：资产实例(ins-123456)
+resourcegroup：资产分组(/全部分组/分组1/子分组1)
+tag：资源标签({"Key":"标签key值","Value":"标签Value值"})
+region：地域(ap-guangzhou)
+支持通配
+        :rtype: str
+        """
+        return self._SourceContent
+
+    @SourceContent.setter
+    def SourceContent(self, SourceContent):
+        self._SourceContent = SourceContent
+
 
     def _deserialize(self, params):
         self._PageNo = params.get("PageNo")
         self._PageSize = params.get("PageSize")
-        self._SourceContent = params.get("SourceContent")
-        self._DestContent = params.get("DestContent")
         self._Description = params.get("Description")
-        self._RuleAction = params.get("RuleAction")
+        self._DestContent = params.get("DestContent")
         self._Enable = params.get("Enable")
         self._Port = params.get("Port")
         self._Protocol = params.get("Protocol")
-        self._ServiceTemplateId = params.get("ServiceTemplateId")
+        self._RuleAction = params.get("RuleAction")
         self._RuleUuid = params.get("RuleUuid")
+        self._ServiceTemplateId = params.get("ServiceTemplateId")
+        self._SourceContent = params.get("SourceContent")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -15942,28 +15942,50 @@ class DescribeFwEdgeIpsRequest(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _By: <p>排序所用到的字段</p>
+        :type By: str
+        :param _EndTime: <p>检索的截止时间，可不传</p>
+        :type EndTime: str
         :param _Filters: <p>过滤条件组合</p>
         :type Filters: list of CommonFilter
         :param _Limit: <p>每页条数</p>
         :type Limit: int
         :param _Offset: <p>偏移值</p>
         :type Offset: int
-        :param _StartTime: <p>检索的起始时间，可不传</p>
-        :type StartTime: str
-        :param _EndTime: <p>检索的截止时间，可不传</p>
-        :type EndTime: str
         :param _Order: <p>desc：降序；asc：升序。根据By字段的值进行排序，这里传参的话则By也必须有值</p>
         :type Order: str
-        :param _By: <p>排序所用到的字段</p>
-        :type By: str
+        :param _StartTime: <p>检索的起始时间，可不传</p>
+        :type StartTime: str
         """
+        self._By = None
+        self._EndTime = None
         self._Filters = None
         self._Limit = None
         self._Offset = None
-        self._StartTime = None
-        self._EndTime = None
         self._Order = None
-        self._By = None
+        self._StartTime = None
+
+    @property
+    def By(self):
+        r"""<p>排序所用到的字段</p>
+        :rtype: str
+        """
+        return self._By
+
+    @By.setter
+    def By(self, By):
+        self._By = By
+
+    @property
+    def EndTime(self):
+        r"""<p>检索的截止时间，可不传</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
 
     @property
     def Filters(self):
@@ -15999,28 +16021,6 @@ class DescribeFwEdgeIpsRequest(AbstractModel):
         self._Offset = Offset
 
     @property
-    def StartTime(self):
-        r"""<p>检索的起始时间，可不传</p>
-        :rtype: str
-        """
-        return self._StartTime
-
-    @StartTime.setter
-    def StartTime(self, StartTime):
-        self._StartTime = StartTime
-
-    @property
-    def EndTime(self):
-        r"""<p>检索的截止时间，可不传</p>
-        :rtype: str
-        """
-        return self._EndTime
-
-    @EndTime.setter
-    def EndTime(self, EndTime):
-        self._EndTime = EndTime
-
-    @property
     def Order(self):
         r"""<p>desc：降序；asc：升序。根据By字段的值进行排序，这里传参的话则By也必须有值</p>
         :rtype: str
@@ -16032,18 +16032,20 @@ class DescribeFwEdgeIpsRequest(AbstractModel):
         self._Order = Order
 
     @property
-    def By(self):
-        r"""<p>排序所用到的字段</p>
+    def StartTime(self):
+        r"""<p>检索的起始时间，可不传</p>
         :rtype: str
         """
-        return self._By
+        return self._StartTime
 
-    @By.setter
-    def By(self, By):
-        self._By = By
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
 
 
     def _deserialize(self, params):
+        self._By = params.get("By")
+        self._EndTime = params.get("EndTime")
         if params.get("Filters") is not None:
             self._Filters = []
             for item in params.get("Filters"):
@@ -16052,10 +16054,8 @@ class DescribeFwEdgeIpsRequest(AbstractModel):
                 self._Filters.append(obj)
         self._Limit = params.get("Limit")
         self._Offset = params.get("Offset")
-        self._StartTime = params.get("StartTime")
-        self._EndTime = params.get("EndTime")
         self._Order = params.get("Order")
-        self._By = params.get("By")
+        self._StartTime = params.get("StartTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -16075,22 +16075,22 @@ class DescribeFwEdgeIpsResponse(AbstractModel):
         r"""
         :param _Data: <p>ip 开关列表</p>
         :type Data: list of EdgeIpInfo
-        :param _Total: <p>ip 开关列表个数</p>
-        :type Total: int
-        :param _RegionLst: <p>地域列表</p>
-        :type RegionLst: list of str
         :param _InstanceTypeLst: <p>实例类型列表</p>
         :type InstanceTypeLst: list of str
+        :param _RegionLst: <p>地域列表</p>
+        :type RegionLst: list of str
         :param _SerilCount: <p>串行模式开关个数</p>
         :type SerilCount: int
+        :param _Total: <p>ip 开关列表个数</p>
+        :type Total: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
         self._Data = None
-        self._Total = None
-        self._RegionLst = None
         self._InstanceTypeLst = None
+        self._RegionLst = None
         self._SerilCount = None
+        self._Total = None
         self._RequestId = None
 
     @property
@@ -16105,15 +16105,15 @@ class DescribeFwEdgeIpsResponse(AbstractModel):
         self._Data = Data
 
     @property
-    def Total(self):
-        r"""<p>ip 开关列表个数</p>
-        :rtype: int
+    def InstanceTypeLst(self):
+        r"""<p>实例类型列表</p>
+        :rtype: list of str
         """
-        return self._Total
+        return self._InstanceTypeLst
 
-    @Total.setter
-    def Total(self, Total):
-        self._Total = Total
+    @InstanceTypeLst.setter
+    def InstanceTypeLst(self, InstanceTypeLst):
+        self._InstanceTypeLst = InstanceTypeLst
 
     @property
     def RegionLst(self):
@@ -16127,17 +16127,6 @@ class DescribeFwEdgeIpsResponse(AbstractModel):
         self._RegionLst = RegionLst
 
     @property
-    def InstanceTypeLst(self):
-        r"""<p>实例类型列表</p>
-        :rtype: list of str
-        """
-        return self._InstanceTypeLst
-
-    @InstanceTypeLst.setter
-    def InstanceTypeLst(self, InstanceTypeLst):
-        self._InstanceTypeLst = InstanceTypeLst
-
-    @property
     def SerilCount(self):
         r"""<p>串行模式开关个数</p>
         :rtype: int
@@ -16147,6 +16136,17 @@ class DescribeFwEdgeIpsResponse(AbstractModel):
     @SerilCount.setter
     def SerilCount(self, SerilCount):
         self._SerilCount = SerilCount
+
+    @property
+    def Total(self):
+        r"""<p>ip 开关列表个数</p>
+        :rtype: int
+        """
+        return self._Total
+
+    @Total.setter
+    def Total(self, Total):
+        self._Total = Total
 
     @property
     def RequestId(self):
@@ -16167,10 +16167,10 @@ class DescribeFwEdgeIpsResponse(AbstractModel):
                 obj = EdgeIpInfo()
                 obj._deserialize(item)
                 self._Data.append(obj)
-        self._Total = params.get("Total")
-        self._RegionLst = params.get("RegionLst")
         self._InstanceTypeLst = params.get("InstanceTypeLst")
+        self._RegionLst = params.get("RegionLst")
         self._SerilCount = params.get("SerilCount")
+        self._Total = params.get("Total")
         self._RequestId = params.get("RequestId")
 
 
@@ -16591,14 +16591,14 @@ class DescribeIPStatusListRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _IPList: 资产Id
+        :param _IPList: 待查询防护状态的公网 IP 地址列表
         :type IPList: list of str
         """
         self._IPList = None
 
     @property
     def IPList(self):
-        r"""资产Id
+        r"""待查询防护状态的公网 IP 地址列表
         :rtype: list of str
         """
         return self._IPList
@@ -16627,30 +16627,19 @@ class DescribeIPStatusListResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _StatusList: IP状态信息
-        :type StatusList: list of IPDefendStatus
         :param _ReturnCode: 状态码
         :type ReturnCode: int
         :param _ReturnMsg: 状态信息
         :type ReturnMsg: str
+        :param _StatusList: IP状态信息
+        :type StatusList: list of IPDefendStatus
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
-        self._StatusList = None
         self._ReturnCode = None
         self._ReturnMsg = None
+        self._StatusList = None
         self._RequestId = None
-
-    @property
-    def StatusList(self):
-        r"""IP状态信息
-        :rtype: list of IPDefendStatus
-        """
-        return self._StatusList
-
-    @StatusList.setter
-    def StatusList(self, StatusList):
-        self._StatusList = StatusList
 
     @property
     def ReturnCode(self):
@@ -16675,6 +16664,17 @@ class DescribeIPStatusListResponse(AbstractModel):
         self._ReturnMsg = ReturnMsg
 
     @property
+    def StatusList(self):
+        r"""IP状态信息
+        :rtype: list of IPDefendStatus
+        """
+        return self._StatusList
+
+    @StatusList.setter
+    def StatusList(self, StatusList):
+        self._StatusList = StatusList
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -16687,14 +16687,14 @@ class DescribeIPStatusListResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._ReturnCode = params.get("ReturnCode")
+        self._ReturnMsg = params.get("ReturnMsg")
         if params.get("StatusList") is not None:
             self._StatusList = []
             for item in params.get("StatusList"):
                 obj = IPDefendStatus()
                 obj._deserialize(item)
                 self._StatusList.append(obj)
-        self._ReturnCode = params.get("ReturnCode")
-        self._ReturnMsg = params.get("ReturnMsg")
         self._RequestId = params.get("RequestId")
 
 
@@ -16711,7 +16711,7 @@ class DescribeIpsModeSwitchResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Data: // Mode 取值校验：0-观察模式, 1-拦截模式, 2-严格模式
+        :param _Data: 入侵防御防护模式信息
         :type Data: :class:`tencentcloud.cfw.v20190904.models.ModeInfo`
         :param _ReturnCode: 0 成功 非0失败
         :type ReturnCode: int
@@ -16727,7 +16727,7 @@ class DescribeIpsModeSwitchResponse(AbstractModel):
 
     @property
     def Data(self):
-        r"""// Mode 取值校验：0-观察模式, 1-拦截模式, 2-严格模式
+        r"""入侵防御防护模式信息
         :rtype: :class:`tencentcloud.cfw.v20190904.models.ModeInfo`
         """
         return self._Data
@@ -17353,6 +17353,8 @@ class DescribeLogsRequest(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _EndTime: 筛选结束时间
+        :type EndTime: str
         :param _Index: 日志类型标识
 流量日志：互联网边界防火墙netflow_border，NAT边界防火墙netflow_nat，VPC间防火墙vpcnetflow，内网流量日志netflow_fl，流量分析日志netflow_nta
 入侵防御日志rule_threatinfo
@@ -17365,17 +17367,26 @@ class DescribeLogsRequest(AbstractModel):
         :type Offset: int
         :param _StartTime: 筛选开始时间
         :type StartTime: str
-        :param _EndTime: 筛选结束时间
-        :type EndTime: str
         :param _Filters: 过滤条件组合，各数组元素间为AND关系，查询字段名Name参考文档https://cloud.tencent.com/document/product/1132/87894，数值类型字段不支持模糊匹配
         :type Filters: list of CommonFilter
         """
+        self._EndTime = None
         self._Index = None
         self._Limit = None
         self._Offset = None
         self._StartTime = None
-        self._EndTime = None
         self._Filters = None
+
+    @property
+    def EndTime(self):
+        r"""筛选结束时间
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
 
     @property
     def Index(self):
@@ -17426,17 +17437,6 @@ class DescribeLogsRequest(AbstractModel):
         self._StartTime = StartTime
 
     @property
-    def EndTime(self):
-        r"""筛选结束时间
-        :rtype: str
-        """
-        return self._EndTime
-
-    @EndTime.setter
-    def EndTime(self, EndTime):
-        self._EndTime = EndTime
-
-    @property
     def Filters(self):
         r"""过滤条件组合，各数组元素间为AND关系，查询字段名Name参考文档https://cloud.tencent.com/document/product/1132/87894，数值类型字段不支持模糊匹配
         :rtype: list of CommonFilter
@@ -17449,11 +17449,11 @@ class DescribeLogsRequest(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._EndTime = params.get("EndTime")
         self._Index = params.get("Index")
         self._Limit = params.get("Limit")
         self._Offset = params.get("Offset")
         self._StartTime = params.get("StartTime")
-        self._EndTime = params.get("EndTime")
         if params.get("Filters") is not None:
             self._Filters = []
             for item in params.get("Filters"):
@@ -17477,25 +17477,36 @@ class DescribeLogsResponse(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _AppProtocolList: 七层协议，NTA日志有效
+        :type AppProtocolList: list of str
         :param _Data: 日志列表
         :type Data: str
-        :param _Total: 总条数
-        :type Total: int
         :param _ReturnCode: 返回状态码 0 成功 非0不成功
         :type ReturnCode: int
         :param _ReturnMsg: 返回信息  success 成功 其他 不成功
         :type ReturnMsg: str
-        :param _AppProtocolList: 七层协议，NTA日志有效
-        :type AppProtocolList: list of str
+        :param _Total: 总条数
+        :type Total: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
+        self._AppProtocolList = None
         self._Data = None
-        self._Total = None
         self._ReturnCode = None
         self._ReturnMsg = None
-        self._AppProtocolList = None
+        self._Total = None
         self._RequestId = None
+
+    @property
+    def AppProtocolList(self):
+        r"""七层协议，NTA日志有效
+        :rtype: list of str
+        """
+        return self._AppProtocolList
+
+    @AppProtocolList.setter
+    def AppProtocolList(self, AppProtocolList):
+        self._AppProtocolList = AppProtocolList
 
     @property
     def Data(self):
@@ -17507,17 +17518,6 @@ class DescribeLogsResponse(AbstractModel):
     @Data.setter
     def Data(self, Data):
         self._Data = Data
-
-    @property
-    def Total(self):
-        r"""总条数
-        :rtype: int
-        """
-        return self._Total
-
-    @Total.setter
-    def Total(self, Total):
-        self._Total = Total
 
     @property
     def ReturnCode(self):
@@ -17542,15 +17542,15 @@ class DescribeLogsResponse(AbstractModel):
         self._ReturnMsg = ReturnMsg
 
     @property
-    def AppProtocolList(self):
-        r"""七层协议，NTA日志有效
-        :rtype: list of str
+    def Total(self):
+        r"""总条数
+        :rtype: int
         """
-        return self._AppProtocolList
+        return self._Total
 
-    @AppProtocolList.setter
-    def AppProtocolList(self, AppProtocolList):
-        self._AppProtocolList = AppProtocolList
+    @Total.setter
+    def Total(self, Total):
+        self._Total = Total
 
     @property
     def RequestId(self):
@@ -17565,11 +17565,11 @@ class DescribeLogsResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._AppProtocolList = params.get("AppProtocolList")
         self._Data = params.get("Data")
-        self._Total = params.get("Total")
         self._ReturnCode = params.get("ReturnCode")
         self._ReturnMsg = params.get("ReturnMsg")
-        self._AppProtocolList = params.get("AppProtocolList")
+        self._Total = params.get("Total")
         self._RequestId = params.get("RequestId")
 
 
@@ -18990,27 +18990,27 @@ class DescribeNatAcRuleRequest(AbstractModel):
         :type Limit: int
         :param _Offset: <p>偏移值</p>
         :type Offset: int
-        :param _Index: <p>需要查询的索引，特定场景使用，可不填</p>
-        :type Index: str
-        :param _Filters: <p>过滤条件组合，Direction 为0时表述查询出向规则，为1时表示查询入向规则</p>
-        :type Filters: list of CommonFilter
-        :param _StartTime: <p>检索的起始时间，规则创建时间，可不传</p><p>参数格式：2022-07-27 16:00:00</p>
-        :type StartTime: str
-        :param _EndTime: <p>检索的截止时间，规则创建时间，可不传</p><p>参数格式：2022-07-27 16:00:00</p>
-        :type EndTime: str
-        :param _Order: <p>desc：降序；asc：升序。根据By字段的值进行排序，这里传参的话则By也必须有值，默认为asc</p>
-        :type Order: str
         :param _By: <p>排序所用到的字段，默认为sequence</p>
         :type By: str
+        :param _EndTime: <p>检索的截止时间，规则创建时间，可不传</p><p>参数格式：2022-07-27 16:00:00</p>
+        :type EndTime: str
+        :param _Filters: <p>过滤条件组合，Direction 为0时表示查询出向规则，为1时表示查询入向规则</p>
+        :type Filters: list of CommonFilter
+        :param _Index: <p>需要查询的索引，特定场景使用，可不填</p>
+        :type Index: str
+        :param _Order: <p>desc：降序；asc：升序。根据By字段的值进行排序，这里传参的话则By也必须有值，默认为asc</p>
+        :type Order: str
+        :param _StartTime: <p>检索的起始时间，规则创建时间，可不传</p><p>参数格式：2022-07-27 16:00:00</p>
+        :type StartTime: str
         """
         self._Limit = None
         self._Offset = None
-        self._Index = None
-        self._Filters = None
-        self._StartTime = None
-        self._EndTime = None
-        self._Order = None
         self._By = None
+        self._EndTime = None
+        self._Filters = None
+        self._Index = None
+        self._Order = None
+        self._StartTime = None
 
     @property
     def Limit(self):
@@ -19035,37 +19035,15 @@ class DescribeNatAcRuleRequest(AbstractModel):
         self._Offset = Offset
 
     @property
-    def Index(self):
-        r"""<p>需要查询的索引，特定场景使用，可不填</p>
+    def By(self):
+        r"""<p>排序所用到的字段，默认为sequence</p>
         :rtype: str
         """
-        return self._Index
+        return self._By
 
-    @Index.setter
-    def Index(self, Index):
-        self._Index = Index
-
-    @property
-    def Filters(self):
-        r"""<p>过滤条件组合，Direction 为0时表述查询出向规则，为1时表示查询入向规则</p>
-        :rtype: list of CommonFilter
-        """
-        return self._Filters
-
-    @Filters.setter
-    def Filters(self, Filters):
-        self._Filters = Filters
-
-    @property
-    def StartTime(self):
-        r"""<p>检索的起始时间，规则创建时间，可不传</p><p>参数格式：2022-07-27 16:00:00</p>
-        :rtype: str
-        """
-        return self._StartTime
-
-    @StartTime.setter
-    def StartTime(self, StartTime):
-        self._StartTime = StartTime
+    @By.setter
+    def By(self, By):
+        self._By = By
 
     @property
     def EndTime(self):
@@ -19079,6 +19057,28 @@ class DescribeNatAcRuleRequest(AbstractModel):
         self._EndTime = EndTime
 
     @property
+    def Filters(self):
+        r"""<p>过滤条件组合，Direction 为0时表示查询出向规则，为1时表示查询入向规则</p>
+        :rtype: list of CommonFilter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Index(self):
+        r"""<p>需要查询的索引，特定场景使用，可不填</p>
+        :rtype: str
+        """
+        return self._Index
+
+    @Index.setter
+    def Index(self, Index):
+        self._Index = Index
+
+    @property
     def Order(self):
         r"""<p>desc：降序；asc：升序。根据By字段的值进行排序，这里传参的话则By也必须有值，默认为asc</p>
         :rtype: str
@@ -19090,31 +19090,31 @@ class DescribeNatAcRuleRequest(AbstractModel):
         self._Order = Order
 
     @property
-    def By(self):
-        r"""<p>排序所用到的字段，默认为sequence</p>
+    def StartTime(self):
+        r"""<p>检索的起始时间，规则创建时间，可不传</p><p>参数格式：2022-07-27 16:00:00</p>
         :rtype: str
         """
-        return self._By
+        return self._StartTime
 
-    @By.setter
-    def By(self, By):
-        self._By = By
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
 
 
     def _deserialize(self, params):
         self._Limit = params.get("Limit")
         self._Offset = params.get("Offset")
-        self._Index = params.get("Index")
+        self._By = params.get("By")
+        self._EndTime = params.get("EndTime")
         if params.get("Filters") is not None:
             self._Filters = []
             for item in params.get("Filters"):
                 obj = CommonFilter()
                 obj._deserialize(item)
                 self._Filters.append(obj)
-        self._StartTime = params.get("StartTime")
-        self._EndTime = params.get("EndTime")
+        self._Index = params.get("Index")
         self._Order = params.get("Order")
-        self._By = params.get("By")
+        self._StartTime = params.get("StartTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -19132,30 +19132,30 @@ class DescribeNatAcRuleResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Total: <p>总条数</p>
-        :type Total: int
-        :param _Data: <p>nat访问控制列表数据</p>
-        :type Data: list of DescAcItem
         :param _AllTotal: <p>未过滤的总条数</p>
         :type AllTotal: int
+        :param _Data: <p>nat访问控制列表数据</p>
+        :type Data: list of DescAcItem
+        :param _Total: <p>总条数</p>
+        :type Total: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
-        self._Total = None
-        self._Data = None
         self._AllTotal = None
+        self._Data = None
+        self._Total = None
         self._RequestId = None
 
     @property
-    def Total(self):
-        r"""<p>总条数</p>
+    def AllTotal(self):
+        r"""<p>未过滤的总条数</p>
         :rtype: int
         """
-        return self._Total
+        return self._AllTotal
 
-    @Total.setter
-    def Total(self, Total):
-        self._Total = Total
+    @AllTotal.setter
+    def AllTotal(self, AllTotal):
+        self._AllTotal = AllTotal
 
     @property
     def Data(self):
@@ -19169,15 +19169,15 @@ class DescribeNatAcRuleResponse(AbstractModel):
         self._Data = Data
 
     @property
-    def AllTotal(self):
-        r"""<p>未过滤的总条数</p>
+    def Total(self):
+        r"""<p>总条数</p>
         :rtype: int
         """
-        return self._AllTotal
+        return self._Total
 
-    @AllTotal.setter
-    def AllTotal(self, AllTotal):
-        self._AllTotal = AllTotal
+    @Total.setter
+    def Total(self, Total):
+        self._Total = Total
 
     @property
     def RequestId(self):
@@ -19192,14 +19192,14 @@ class DescribeNatAcRuleResponse(AbstractModel):
 
 
     def _deserialize(self, params):
-        self._Total = params.get("Total")
+        self._AllTotal = params.get("AllTotal")
         if params.get("Data") is not None:
             self._Data = []
             for item in params.get("Data"):
                 obj = DescAcItem()
                 obj._deserialize(item)
                 self._Data.append(obj)
-        self._AllTotal = params.get("AllTotal")
+        self._Total = params.get("Total")
         self._RequestId = params.get("RequestId")
 
 
@@ -19210,13 +19210,24 @@ class DescribeNatCcnFwSwitchRequest(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _CcnId: <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
+        :type CcnId: str
         :param _NatInsId: <p>NAT防火墙实例ID</p>
         :type NatInsId: str
-        :param _CcnId: <p>云联网实例ID</p>
-        :type CcnId: str
         """
-        self._NatInsId = None
         self._CcnId = None
+        self._NatInsId = None
+
+    @property
+    def CcnId(self):
+        r"""<p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
+        :rtype: str
+        """
+        return self._CcnId
+
+    @CcnId.setter
+    def CcnId(self, CcnId):
+        self._CcnId = CcnId
 
     @property
     def NatInsId(self):
@@ -19229,21 +19240,10 @@ class DescribeNatCcnFwSwitchRequest(AbstractModel):
     def NatInsId(self, NatInsId):
         self._NatInsId = NatInsId
 
-    @property
-    def CcnId(self):
-        r"""<p>云联网实例ID</p>
-        :rtype: str
-        """
-        return self._CcnId
-
-    @CcnId.setter
-    def CcnId(self, CcnId):
-        self._CcnId = CcnId
-
 
     def _deserialize(self, params):
-        self._NatInsId = params.get("NatInsId")
         self._CcnId = params.get("CcnId")
+        self._NatInsId = params.get("NatInsId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -19261,47 +19261,36 @@ class DescribeNatCcnFwSwitchResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SwitchMode: <p>开关接入模式，1-自动接入，2-手动接入</p><p>枚举值：</p><ul><li>1： 自动接入</li><li>2： 手动接入</li></ul>
-        :type SwitchMode: int
-        :param _RoutingMode: <p>引流路由方法，0-多路由表，1-策略路由</p><p>枚举值：</p><ul><li>0： 多路由表</li><li>1： 策略路由</li></ul>
-        :type RoutingMode: int
+        :param _AccessInstanceList: <p>接入的实例列表</p>
+        :type AccessInstanceList: list of AccessInstanceInfo
         :param _Bypass: <p>Bypass状态，0-关闭，1-开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
         :type Bypass: int
         :param _CcnId: <p>云联网实例ID</p>
         :type CcnId: str
-        :param _AccessInstanceList: <p>接入的实例列表</p>
-        :type AccessInstanceList: list of AccessInstanceInfo
+        :param _RoutingMode: <p>引流路由方法，0-多路由表，1-策略路由</p><p>枚举值：</p><ul><li>0： 多路由表</li><li>1： 策略路由</li></ul>
+        :type RoutingMode: int
+        :param _SwitchMode: <p>开关接入模式，1-自动接入，2-手动接入</p><p>枚举值：</p><ul><li>1： 自动接入</li><li>2： 手动接入</li></ul>
+        :type SwitchMode: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
-        self._SwitchMode = None
-        self._RoutingMode = None
+        self._AccessInstanceList = None
         self._Bypass = None
         self._CcnId = None
-        self._AccessInstanceList = None
+        self._RoutingMode = None
+        self._SwitchMode = None
         self._RequestId = None
 
     @property
-    def SwitchMode(self):
-        r"""<p>开关接入模式，1-自动接入，2-手动接入</p><p>枚举值：</p><ul><li>1： 自动接入</li><li>2： 手动接入</li></ul>
-        :rtype: int
+    def AccessInstanceList(self):
+        r"""<p>接入的实例列表</p>
+        :rtype: list of AccessInstanceInfo
         """
-        return self._SwitchMode
+        return self._AccessInstanceList
 
-    @SwitchMode.setter
-    def SwitchMode(self, SwitchMode):
-        self._SwitchMode = SwitchMode
-
-    @property
-    def RoutingMode(self):
-        r"""<p>引流路由方法，0-多路由表，1-策略路由</p><p>枚举值：</p><ul><li>0： 多路由表</li><li>1： 策略路由</li></ul>
-        :rtype: int
-        """
-        return self._RoutingMode
-
-    @RoutingMode.setter
-    def RoutingMode(self, RoutingMode):
-        self._RoutingMode = RoutingMode
+    @AccessInstanceList.setter
+    def AccessInstanceList(self, AccessInstanceList):
+        self._AccessInstanceList = AccessInstanceList
 
     @property
     def Bypass(self):
@@ -19326,15 +19315,26 @@ class DescribeNatCcnFwSwitchResponse(AbstractModel):
         self._CcnId = CcnId
 
     @property
-    def AccessInstanceList(self):
-        r"""<p>接入的实例列表</p>
-        :rtype: list of AccessInstanceInfo
+    def RoutingMode(self):
+        r"""<p>引流路由方法，0-多路由表，1-策略路由</p><p>枚举值：</p><ul><li>0： 多路由表</li><li>1： 策略路由</li></ul>
+        :rtype: int
         """
-        return self._AccessInstanceList
+        return self._RoutingMode
 
-    @AccessInstanceList.setter
-    def AccessInstanceList(self, AccessInstanceList):
-        self._AccessInstanceList = AccessInstanceList
+    @RoutingMode.setter
+    def RoutingMode(self, RoutingMode):
+        self._RoutingMode = RoutingMode
+
+    @property
+    def SwitchMode(self):
+        r"""<p>开关接入模式，1-自动接入，2-手动接入</p><p>枚举值：</p><ul><li>1： 自动接入</li><li>2： 手动接入</li></ul>
+        :rtype: int
+        """
+        return self._SwitchMode
+
+    @SwitchMode.setter
+    def SwitchMode(self, SwitchMode):
+        self._SwitchMode = SwitchMode
 
     @property
     def RequestId(self):
@@ -19349,16 +19349,16 @@ class DescribeNatCcnFwSwitchResponse(AbstractModel):
 
 
     def _deserialize(self, params):
-        self._SwitchMode = params.get("SwitchMode")
-        self._RoutingMode = params.get("RoutingMode")
-        self._Bypass = params.get("Bypass")
-        self._CcnId = params.get("CcnId")
         if params.get("AccessInstanceList") is not None:
             self._AccessInstanceList = []
             for item in params.get("AccessInstanceList"):
                 obj = AccessInstanceInfo()
                 obj._deserialize(item)
                 self._AccessInstanceList.append(obj)
+        self._Bypass = params.get("Bypass")
+        self._CcnId = params.get("CcnId")
+        self._RoutingMode = params.get("RoutingMode")
+        self._SwitchMode = params.get("SwitchMode")
         self._RequestId = params.get("RequestId")
 
 
@@ -20626,31 +20626,75 @@ class DescribeOfflineExportTaskResponse(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _Data: <p>离线导出任务列表</p>
+        :type Data: list of OfflineExportTask
+        :param _ExportLimit: <p>单次离线导出日志条数上限，单位：条（-1 表示不限制）</p>
+        :type ExportLimit: int
+        :param _ExportQuota: <p>导出文件配额，单位B</p>
+        :type ExportQuota: int
+        :param _ExportRemainQuota: <p>剩余导出文件配额，单位B</p>
+        :type ExportRemainQuota: int
         :param _ReturnCode: <p>返回状态码 0 成功 非0不成功</p>
         :type ReturnCode: int
         :param _ReturnMsg: <p>返回信息  success 成功 其他 不成功</p>
         :type ReturnMsg: str
-        :param _Data: <p>离线导出任务列表</p>
-        :type Data: list of OfflineExportTask
         :param _Total: <p>任务数量</p>
         :type Total: int
-        :param _ExportRemainQuota: <p>剩余导出文件配额，单位B</p>
-        :type ExportRemainQuota: int
-        :param _ExportQuota: <p>导出文件配额，单位B</p>
-        :type ExportQuota: int
-        :param _ExportLimit: <p>导出数据限制</p>
-        :type ExportLimit: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
+        self._Data = None
+        self._ExportLimit = None
+        self._ExportQuota = None
+        self._ExportRemainQuota = None
         self._ReturnCode = None
         self._ReturnMsg = None
-        self._Data = None
         self._Total = None
-        self._ExportRemainQuota = None
-        self._ExportQuota = None
-        self._ExportLimit = None
         self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>离线导出任务列表</p>
+        :rtype: list of OfflineExportTask
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def ExportLimit(self):
+        r"""<p>单次离线导出日志条数上限，单位：条（-1 表示不限制）</p>
+        :rtype: int
+        """
+        return self._ExportLimit
+
+    @ExportLimit.setter
+    def ExportLimit(self, ExportLimit):
+        self._ExportLimit = ExportLimit
+
+    @property
+    def ExportQuota(self):
+        r"""<p>导出文件配额，单位B</p>
+        :rtype: int
+        """
+        return self._ExportQuota
+
+    @ExportQuota.setter
+    def ExportQuota(self, ExportQuota):
+        self._ExportQuota = ExportQuota
+
+    @property
+    def ExportRemainQuota(self):
+        r"""<p>剩余导出文件配额，单位B</p>
+        :rtype: int
+        """
+        return self._ExportRemainQuota
+
+    @ExportRemainQuota.setter
+    def ExportRemainQuota(self, ExportRemainQuota):
+        self._ExportRemainQuota = ExportRemainQuota
 
     @property
     def ReturnCode(self):
@@ -20675,17 +20719,6 @@ class DescribeOfflineExportTaskResponse(AbstractModel):
         self._ReturnMsg = ReturnMsg
 
     @property
-    def Data(self):
-        r"""<p>离线导出任务列表</p>
-        :rtype: list of OfflineExportTask
-        """
-        return self._Data
-
-    @Data.setter
-    def Data(self, Data):
-        self._Data = Data
-
-    @property
     def Total(self):
         r"""<p>任务数量</p>
         :rtype: int
@@ -20695,39 +20728,6 @@ class DescribeOfflineExportTaskResponse(AbstractModel):
     @Total.setter
     def Total(self, Total):
         self._Total = Total
-
-    @property
-    def ExportRemainQuota(self):
-        r"""<p>剩余导出文件配额，单位B</p>
-        :rtype: int
-        """
-        return self._ExportRemainQuota
-
-    @ExportRemainQuota.setter
-    def ExportRemainQuota(self, ExportRemainQuota):
-        self._ExportRemainQuota = ExportRemainQuota
-
-    @property
-    def ExportQuota(self):
-        r"""<p>导出文件配额，单位B</p>
-        :rtype: int
-        """
-        return self._ExportQuota
-
-    @ExportQuota.setter
-    def ExportQuota(self, ExportQuota):
-        self._ExportQuota = ExportQuota
-
-    @property
-    def ExportLimit(self):
-        r"""<p>导出数据限制</p>
-        :rtype: int
-        """
-        return self._ExportLimit
-
-    @ExportLimit.setter
-    def ExportLimit(self, ExportLimit):
-        self._ExportLimit = ExportLimit
 
     @property
     def RequestId(self):
@@ -20742,18 +20742,18 @@ class DescribeOfflineExportTaskResponse(AbstractModel):
 
 
     def _deserialize(self, params):
-        self._ReturnCode = params.get("ReturnCode")
-        self._ReturnMsg = params.get("ReturnMsg")
         if params.get("Data") is not None:
             self._Data = []
             for item in params.get("Data"):
                 obj = OfflineExportTask()
                 obj._deserialize(item)
                 self._Data.append(obj)
-        self._Total = params.get("Total")
-        self._ExportRemainQuota = params.get("ExportRemainQuota")
-        self._ExportQuota = params.get("ExportQuota")
         self._ExportLimit = params.get("ExportLimit")
+        self._ExportQuota = params.get("ExportQuota")
+        self._ExportRemainQuota = params.get("ExportRemainQuota")
+        self._ReturnCode = params.get("ReturnCode")
+        self._ReturnMsg = params.get("ReturnMsg")
+        self._Total = params.get("Total")
         self._RequestId = params.get("RequestId")
 
 
@@ -21680,45 +21680,124 @@ class DescribeSerialRegionResponse(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _BypassWidth: <p>旁路带宽数据，单位：Mbps</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BypassWidth: int
+        :param _EdgeElasticBandwidth: <p>互联网边界弹性带宽值，单位：Mbps</p>
+        :type EdgeElasticBandwidth: int
+        :param _EdgeElasticBandwidthLimit: <p>互联网边界弹性带宽上限，单位：Mbps</p>
+        :type EdgeElasticBandwidthLimit: int
+        :param _EdgeElasticSwitch: <p>互联网边界弹性开关</p>
+        :type EdgeElasticSwitch: int
+        :param _EdgeElasticTrafficSwitch: <p>互联网边界防火墙计量开关</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 打开</li></ul>
+        :type EdgeElasticTrafficSwitch: int
+        :param _EdgeWidth: <p>互联网边界防火墙总带宽，单位：Mbps</p>
+        :type EdgeWidth: int
+        :param _SendBypassWidth: <p>赠送的旁路带宽数据，单位：Mbps</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SendBypassWidth: int
         :param _SerialRegionLst: <p>串行地域带宽分配</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type SerialRegionLst: list of SerialRegionInfo
-        :param _UnUsedWidth: <p>剩余可分配通用带宽 单位M</p>
-注意：此字段可能返回 null，表示取不到有效值。
-        :type UnUsedWidth: int
         :param _UnUsedQuota: <p>可配置实例个数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type UnUsedQuota: int
-        :param _BypassWidth: <p>旁路带宽数据</p>
+        :param _UnUsedWidth: <p>剩余可分配通用带宽 单位M</p>
 注意：此字段可能返回 null，表示取不到有效值。
-        :type BypassWidth: int
-        :param _SendBypassWidth: <p>赠送的旁路带宽数据</p>
-注意：此字段可能返回 null，表示取不到有效值。
-        :type SendBypassWidth: int
-        :param _EdgeWidth: <p>互联网边界防火墙总带宽</p>
-        :type EdgeWidth: int
-        :param _EdgeElasticSwitch: <p>互联网边界弹性开关</p>
-        :type EdgeElasticSwitch: int
-        :param _EdgeElasticBandwidth: <p>互联网边界弹性带宽值</p>
-        :type EdgeElasticBandwidth: int
-        :param _EdgeElasticBandwidthLimit: <p>互联网边界弹性带宽上限</p>
-        :type EdgeElasticBandwidthLimit: int
-        :param _EdgeElasticTrafficSwitch: <p>互联网边界防火墙计量开关</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 打开</li></ul>
-        :type EdgeElasticTrafficSwitch: int
+        :type UnUsedWidth: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
-        self._SerialRegionLst = None
-        self._UnUsedWidth = None
-        self._UnUsedQuota = None
         self._BypassWidth = None
-        self._SendBypassWidth = None
-        self._EdgeWidth = None
-        self._EdgeElasticSwitch = None
         self._EdgeElasticBandwidth = None
         self._EdgeElasticBandwidthLimit = None
+        self._EdgeElasticSwitch = None
         self._EdgeElasticTrafficSwitch = None
+        self._EdgeWidth = None
+        self._SendBypassWidth = None
+        self._SerialRegionLst = None
+        self._UnUsedQuota = None
+        self._UnUsedWidth = None
         self._RequestId = None
+
+    @property
+    def BypassWidth(self):
+        r"""<p>旁路带宽数据，单位：Mbps</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._BypassWidth
+
+    @BypassWidth.setter
+    def BypassWidth(self, BypassWidth):
+        self._BypassWidth = BypassWidth
+
+    @property
+    def EdgeElasticBandwidth(self):
+        r"""<p>互联网边界弹性带宽值，单位：Mbps</p>
+        :rtype: int
+        """
+        return self._EdgeElasticBandwidth
+
+    @EdgeElasticBandwidth.setter
+    def EdgeElasticBandwidth(self, EdgeElasticBandwidth):
+        self._EdgeElasticBandwidth = EdgeElasticBandwidth
+
+    @property
+    def EdgeElasticBandwidthLimit(self):
+        r"""<p>互联网边界弹性带宽上限，单位：Mbps</p>
+        :rtype: int
+        """
+        return self._EdgeElasticBandwidthLimit
+
+    @EdgeElasticBandwidthLimit.setter
+    def EdgeElasticBandwidthLimit(self, EdgeElasticBandwidthLimit):
+        self._EdgeElasticBandwidthLimit = EdgeElasticBandwidthLimit
+
+    @property
+    def EdgeElasticSwitch(self):
+        r"""<p>互联网边界弹性开关</p>
+        :rtype: int
+        """
+        return self._EdgeElasticSwitch
+
+    @EdgeElasticSwitch.setter
+    def EdgeElasticSwitch(self, EdgeElasticSwitch):
+        self._EdgeElasticSwitch = EdgeElasticSwitch
+
+    @property
+    def EdgeElasticTrafficSwitch(self):
+        r"""<p>互联网边界防火墙计量开关</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 打开</li></ul>
+        :rtype: int
+        """
+        return self._EdgeElasticTrafficSwitch
+
+    @EdgeElasticTrafficSwitch.setter
+    def EdgeElasticTrafficSwitch(self, EdgeElasticTrafficSwitch):
+        self._EdgeElasticTrafficSwitch = EdgeElasticTrafficSwitch
+
+    @property
+    def EdgeWidth(self):
+        r"""<p>互联网边界防火墙总带宽，单位：Mbps</p>
+        :rtype: int
+        """
+        return self._EdgeWidth
+
+    @EdgeWidth.setter
+    def EdgeWidth(self, EdgeWidth):
+        self._EdgeWidth = EdgeWidth
+
+    @property
+    def SendBypassWidth(self):
+        r"""<p>赠送的旁路带宽数据，单位：Mbps</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._SendBypassWidth
+
+    @SendBypassWidth.setter
+    def SendBypassWidth(self, SendBypassWidth):
+        self._SendBypassWidth = SendBypassWidth
 
     @property
     def SerialRegionLst(self):
@@ -21733,18 +21812,6 @@ class DescribeSerialRegionResponse(AbstractModel):
         self._SerialRegionLst = SerialRegionLst
 
     @property
-    def UnUsedWidth(self):
-        r"""<p>剩余可分配通用带宽 单位M</p>
-注意：此字段可能返回 null，表示取不到有效值。
-        :rtype: int
-        """
-        return self._UnUsedWidth
-
-    @UnUsedWidth.setter
-    def UnUsedWidth(self, UnUsedWidth):
-        self._UnUsedWidth = UnUsedWidth
-
-    @property
     def UnUsedQuota(self):
         r"""<p>可配置实例个数</p>
 注意：此字段可能返回 null，表示取不到有效值。
@@ -21757,83 +21824,16 @@ class DescribeSerialRegionResponse(AbstractModel):
         self._UnUsedQuota = UnUsedQuota
 
     @property
-    def BypassWidth(self):
-        r"""<p>旁路带宽数据</p>
+    def UnUsedWidth(self):
+        r"""<p>剩余可分配通用带宽 单位M</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
-        return self._BypassWidth
+        return self._UnUsedWidth
 
-    @BypassWidth.setter
-    def BypassWidth(self, BypassWidth):
-        self._BypassWidth = BypassWidth
-
-    @property
-    def SendBypassWidth(self):
-        r"""<p>赠送的旁路带宽数据</p>
-注意：此字段可能返回 null，表示取不到有效值。
-        :rtype: int
-        """
-        return self._SendBypassWidth
-
-    @SendBypassWidth.setter
-    def SendBypassWidth(self, SendBypassWidth):
-        self._SendBypassWidth = SendBypassWidth
-
-    @property
-    def EdgeWidth(self):
-        r"""<p>互联网边界防火墙总带宽</p>
-        :rtype: int
-        """
-        return self._EdgeWidth
-
-    @EdgeWidth.setter
-    def EdgeWidth(self, EdgeWidth):
-        self._EdgeWidth = EdgeWidth
-
-    @property
-    def EdgeElasticSwitch(self):
-        r"""<p>互联网边界弹性开关</p>
-        :rtype: int
-        """
-        return self._EdgeElasticSwitch
-
-    @EdgeElasticSwitch.setter
-    def EdgeElasticSwitch(self, EdgeElasticSwitch):
-        self._EdgeElasticSwitch = EdgeElasticSwitch
-
-    @property
-    def EdgeElasticBandwidth(self):
-        r"""<p>互联网边界弹性带宽值</p>
-        :rtype: int
-        """
-        return self._EdgeElasticBandwidth
-
-    @EdgeElasticBandwidth.setter
-    def EdgeElasticBandwidth(self, EdgeElasticBandwidth):
-        self._EdgeElasticBandwidth = EdgeElasticBandwidth
-
-    @property
-    def EdgeElasticBandwidthLimit(self):
-        r"""<p>互联网边界弹性带宽上限</p>
-        :rtype: int
-        """
-        return self._EdgeElasticBandwidthLimit
-
-    @EdgeElasticBandwidthLimit.setter
-    def EdgeElasticBandwidthLimit(self, EdgeElasticBandwidthLimit):
-        self._EdgeElasticBandwidthLimit = EdgeElasticBandwidthLimit
-
-    @property
-    def EdgeElasticTrafficSwitch(self):
-        r"""<p>互联网边界防火墙计量开关</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 打开</li></ul>
-        :rtype: int
-        """
-        return self._EdgeElasticTrafficSwitch
-
-    @EdgeElasticTrafficSwitch.setter
-    def EdgeElasticTrafficSwitch(self, EdgeElasticTrafficSwitch):
-        self._EdgeElasticTrafficSwitch = EdgeElasticTrafficSwitch
+    @UnUsedWidth.setter
+    def UnUsedWidth(self, UnUsedWidth):
+        self._UnUsedWidth = UnUsedWidth
 
     @property
     def RequestId(self):
@@ -21848,21 +21848,21 @@ class DescribeSerialRegionResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._BypassWidth = params.get("BypassWidth")
+        self._EdgeElasticBandwidth = params.get("EdgeElasticBandwidth")
+        self._EdgeElasticBandwidthLimit = params.get("EdgeElasticBandwidthLimit")
+        self._EdgeElasticSwitch = params.get("EdgeElasticSwitch")
+        self._EdgeElasticTrafficSwitch = params.get("EdgeElasticTrafficSwitch")
+        self._EdgeWidth = params.get("EdgeWidth")
+        self._SendBypassWidth = params.get("SendBypassWidth")
         if params.get("SerialRegionLst") is not None:
             self._SerialRegionLst = []
             for item in params.get("SerialRegionLst"):
                 obj = SerialRegionInfo()
                 obj._deserialize(item)
                 self._SerialRegionLst.append(obj)
-        self._UnUsedWidth = params.get("UnUsedWidth")
         self._UnUsedQuota = params.get("UnUsedQuota")
-        self._BypassWidth = params.get("BypassWidth")
-        self._SendBypassWidth = params.get("SendBypassWidth")
-        self._EdgeWidth = params.get("EdgeWidth")
-        self._EdgeElasticSwitch = params.get("EdgeElasticSwitch")
-        self._EdgeElasticBandwidth = params.get("EdgeElasticBandwidth")
-        self._EdgeElasticBandwidthLimit = params.get("EdgeElasticBandwidthLimit")
-        self._EdgeElasticTrafficSwitch = params.get("EdgeElasticTrafficSwitch")
+        self._UnUsedWidth = params.get("UnUsedWidth")
         self._RequestId = params.get("RequestId")
 
 
@@ -22153,53 +22153,31 @@ class DescribeSwitchListsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Status: 防火墙状态  0: 关闭，1：开启
-        :type Status: int
-        :param _Type: 资产类型 CVM/NAT/VPN/CLB/其它
-        :type Type: str
         :param _Area: 地域 上海/重庆/广州，等等
         :type Area: str
-        :param _SearchValue: 搜索值  例子："{"common":"106.54.189.45"}"
-        :type SearchValue: str
+        :param _By: 排序字段 PortTimes(风险端口数)
+        :type By: str
         :param _Limit: 条数  默认值:10
         :type Limit: int
         :param _Offset: 偏移值 默认值: 0
         :type Offset: int
         :param _Order: 排序，desc：降序，asc：升序
         :type Order: str
-        :param _By: 排序字段 PortTimes(风险端口数)
-        :type By: str
+        :param _SearchValue: 搜索值  例子："{"common":"106.54.189.45"}"
+        :type SearchValue: str
+        :param _Status: 防火墙状态，-1：全部，0：关闭，1：开启
+        :type Status: int
+        :param _Type: 资产类型 CVM/NAT/VPN/CLB/其它
+        :type Type: str
         """
-        self._Status = None
-        self._Type = None
         self._Area = None
-        self._SearchValue = None
+        self._By = None
         self._Limit = None
         self._Offset = None
         self._Order = None
-        self._By = None
-
-    @property
-    def Status(self):
-        r"""防火墙状态  0: 关闭，1：开启
-        :rtype: int
-        """
-        return self._Status
-
-    @Status.setter
-    def Status(self, Status):
-        self._Status = Status
-
-    @property
-    def Type(self):
-        r"""资产类型 CVM/NAT/VPN/CLB/其它
-        :rtype: str
-        """
-        return self._Type
-
-    @Type.setter
-    def Type(self, Type):
-        self._Type = Type
+        self._SearchValue = None
+        self._Status = None
+        self._Type = None
 
     @property
     def Area(self):
@@ -22213,15 +22191,15 @@ class DescribeSwitchListsRequest(AbstractModel):
         self._Area = Area
 
     @property
-    def SearchValue(self):
-        r"""搜索值  例子："{"common":"106.54.189.45"}"
+    def By(self):
+        r"""排序字段 PortTimes(风险端口数)
         :rtype: str
         """
-        return self._SearchValue
+        return self._By
 
-    @SearchValue.setter
-    def SearchValue(self, SearchValue):
-        self._SearchValue = SearchValue
+    @By.setter
+    def By(self, By):
+        self._By = By
 
     @property
     def Limit(self):
@@ -22257,26 +22235,48 @@ class DescribeSwitchListsRequest(AbstractModel):
         self._Order = Order
 
     @property
-    def By(self):
-        r"""排序字段 PortTimes(风险端口数)
+    def SearchValue(self):
+        r"""搜索值  例子："{"common":"106.54.189.45"}"
         :rtype: str
         """
-        return self._By
+        return self._SearchValue
 
-    @By.setter
-    def By(self, By):
-        self._By = By
+    @SearchValue.setter
+    def SearchValue(self, SearchValue):
+        self._SearchValue = SearchValue
+
+    @property
+    def Status(self):
+        r"""防火墙状态，-1：全部，0：关闭，1：开启
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Type(self):
+        r"""资产类型 CVM/NAT/VPN/CLB/其它
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
 
 
     def _deserialize(self, params):
-        self._Status = params.get("Status")
-        self._Type = params.get("Type")
         self._Area = params.get("Area")
-        self._SearchValue = params.get("SearchValue")
+        self._By = params.get("By")
         self._Limit = params.get("Limit")
         self._Offset = params.get("Offset")
         self._Order = params.get("Order")
-        self._By = params.get("By")
+        self._SearchValue = params.get("SearchValue")
+        self._Status = params.get("Status")
+        self._Type = params.get("Type")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -22294,47 +22294,25 @@ class DescribeSwitchListsResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Total: 总条数
-        :type Total: int
-        :param _Data: 列表数据
-        :type Data: list of SwitchListsData
         :param _AreaLists: 区域列表
         :type AreaLists: list of str
-        :param _OnNum: 打开个数
-        :type OnNum: int
+        :param _Data: 列表数据
+        :type Data: list of SwitchListsData
         :param _OffNum: 关闭个数
         :type OffNum: int
+        :param _OnNum: 打开个数
+        :type OnNum: int
+        :param _Total: 总条数
+        :type Total: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
-        self._Total = None
-        self._Data = None
         self._AreaLists = None
-        self._OnNum = None
+        self._Data = None
         self._OffNum = None
+        self._OnNum = None
+        self._Total = None
         self._RequestId = None
-
-    @property
-    def Total(self):
-        r"""总条数
-        :rtype: int
-        """
-        return self._Total
-
-    @Total.setter
-    def Total(self, Total):
-        self._Total = Total
-
-    @property
-    def Data(self):
-        r"""列表数据
-        :rtype: list of SwitchListsData
-        """
-        return self._Data
-
-    @Data.setter
-    def Data(self, Data):
-        self._Data = Data
 
     @property
     def AreaLists(self):
@@ -22348,15 +22326,15 @@ class DescribeSwitchListsResponse(AbstractModel):
         self._AreaLists = AreaLists
 
     @property
-    def OnNum(self):
-        r"""打开个数
-        :rtype: int
+    def Data(self):
+        r"""列表数据
+        :rtype: list of SwitchListsData
         """
-        return self._OnNum
+        return self._Data
 
-    @OnNum.setter
-    def OnNum(self, OnNum):
-        self._OnNum = OnNum
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
 
     @property
     def OffNum(self):
@@ -22368,6 +22346,28 @@ class DescribeSwitchListsResponse(AbstractModel):
     @OffNum.setter
     def OffNum(self, OffNum):
         self._OffNum = OffNum
+
+    @property
+    def OnNum(self):
+        r"""打开个数
+        :rtype: int
+        """
+        return self._OnNum
+
+    @OnNum.setter
+    def OnNum(self, OnNum):
+        self._OnNum = OnNum
+
+    @property
+    def Total(self):
+        r"""总条数
+        :rtype: int
+        """
+        return self._Total
+
+    @Total.setter
+    def Total(self, Total):
+        self._Total = Total
 
     @property
     def RequestId(self):
@@ -22382,16 +22382,16 @@ class DescribeSwitchListsResponse(AbstractModel):
 
 
     def _deserialize(self, params):
-        self._Total = params.get("Total")
+        self._AreaLists = params.get("AreaLists")
         if params.get("Data") is not None:
             self._Data = []
             for item in params.get("Data"):
                 obj = SwitchListsData()
                 obj._deserialize(item)
                 self._Data.append(obj)
-        self._AreaLists = params.get("AreaLists")
-        self._OnNum = params.get("OnNum")
         self._OffNum = params.get("OffNum")
+        self._OnNum = params.get("OnNum")
+        self._Total = params.get("Total")
         self._RequestId = params.get("RequestId")
 
 
@@ -22806,27 +22806,16 @@ class DescribeUnHandleEventTabListRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _StartTime: 开始时间
-        :type StartTime: str
         :param _EndTime: 结束时间
         :type EndTime: str
+        :param _StartTime: 开始时间
+        :type StartTime: str
         :param _AssetID: 查询示例ID
         :type AssetID: str
         """
-        self._StartTime = None
         self._EndTime = None
+        self._StartTime = None
         self._AssetID = None
-
-    @property
-    def StartTime(self):
-        r"""开始时间
-        :rtype: str
-        """
-        return self._StartTime
-
-    @StartTime.setter
-    def StartTime(self, StartTime):
-        self._StartTime = StartTime
 
     @property
     def EndTime(self):
@@ -22838,6 +22827,17 @@ class DescribeUnHandleEventTabListRequest(AbstractModel):
     @EndTime.setter
     def EndTime(self, EndTime):
         self._EndTime = EndTime
+
+    @property
+    def StartTime(self):
+        r"""开始时间
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
 
     @property
     def AssetID(self):
@@ -22852,8 +22852,8 @@ class DescribeUnHandleEventTabListRequest(AbstractModel):
 
 
     def _deserialize(self, params):
-        self._StartTime = params.get("StartTime")
         self._EndTime = params.get("EndTime")
+        self._StartTime = params.get("StartTime")
         self._AssetID = params.get("AssetID")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
@@ -24032,104 +24032,148 @@ class EdgeIpInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PublicIp: <p>公网IP</p>
-        :type PublicIp: str
-        :param _PublicIpType: <p>公网 IP 类型 1 公网,2 弹性,3 弹性ipv6,4 anycastIP, 6 HighQualityEIP</p>
-        :type PublicIpType: int
+        :param _AssetType: <p>资产类型</p>
+        :type AssetType: str
+        :param _Domain: <p>域名化CLB的域名</p>
+        :type Domain: str
+        :param _EipChecked: <p>资产状态展示</p><p>枚举值：</p><ul><li>0： 资产状态未同步</li><li>1： 资产状态已同步</li></ul>
+        :type EipChecked: int
+        :param _EndpointBindEipNum: <p>0: 开启开关时提示要创建私有连接。<br>1: 关闭该开关时提示删除私有连接。<br>如果大于 1: 关闭开关 、开启开关不需提示创建删除私有连接。</p>
+        :type EndpointBindEipNum: int
+        :param _EndpointId: <p>私有连接ID</p>
+        :type EndpointId: str
+        :param _EndpointIp: <p>私有连接IP</p>
+        :type EndpointIp: str
         :param _InstanceId: <p>实例ID</p>
         :type InstanceId: str
         :param _InstanceName: <p>实例名</p>
         :type InstanceName: str
         :param _IntranetIp: <p>内网IP</p>
         :type IntranetIp: str
-        :param _AssetType: <p>资产类型</p>
-        :type AssetType: str
-        :param _Region: <p>地域</p>
-        :type Region: str
-        :param _PortRiskCount: <p>风险端口数</p>
-        :type PortRiskCount: int
-        :param _LastScanTime: <p>最近扫描时间</p>
-        :type LastScanTime: str
-        :param _IsRegionEip: <p>是否为region eip<br>0 不为region eip，不能选择串行<br>1 为region eip 可以选择串行</p>
-        :type IsRegionEip: int
-        :param _VpcId: <p>EIP 所关联的VPC</p>
-        :type VpcId: str
-        :param _IsSerialRegion: <p>0: 该地域暂未支持串行<br>1: 该用户未在该地域配置串行带宽<br>2: 该用户已在该地域配置串行带宽，可以开启串行开关</p><ol start="3"><li>该地域可以支持串行，但是未部署公共集群</li></ol>
-        :type IsSerialRegion: int
         :param _IsPublicClb: <p>0: 不是公网CLB 可以开启串行开关<br>1: 是公网CLB 不可以开启串行开关</p>
         :type IsPublicClb: int
-        :param _EndpointBindEipNum: <p>0: 开启开关时提示要创建私有连接。<br>1: 关闭该开关时提示删除私有连接。<br>如果大于 1: 关闭开关 、开启开关不需提示创建删除私有连接。</p>
-        :type EndpointBindEipNum: int
+        :param _IsRegionEip: <p>是否为region eip<br>0 不为region eip，不能选择串行<br>1 为region eip 可以选择串行</p>
+        :type IsRegionEip: int
+        :param _IsSerialRegion: <p>0: 该地域暂未支持串行<br>1: 该用户未在该地域配置串行带宽<br>2: 该用户已在该地域配置串行带宽，可以开启串行开关</p><ol start="3"><li>该地域可以支持串行，但是未部署公共集群</li></ol>
+        :type IsSerialRegion: int
+        :param _LastScanTime: <p>最近扫描时间</p>
+        :type LastScanTime: str
+        :param _OverUsedStatus: <p>IP超量状态</p>
+        :type OverUsedStatus: int
+        :param _PortRiskCount: <p>风险端口数</p>
+        :type PortRiskCount: int
+        :param _PublicIp: <p>公网IP</p>
+        :type PublicIp: str
+        :param _PublicIpType: <p>公网 IP 类型 1 公网,2 弹性,3 弹性ipv6,4 anycastIP, 6 HighQualityEIP</p>
+        :type PublicIpType: int
+        :param _Region: <p>地域</p>
+        :type Region: str
         :param _ScanMode: <p>扫描深度</p>
         :type ScanMode: str
         :param _ScanStatus: <p>扫描状态</p>
         :type ScanStatus: int
         :param _Status: <p>开关状态<br>0 : 关闭<br>1 : 开启<br>2 : 开启中<br>3 : 关闭中<br>4 : 异常</p>
         :type Status: int
-        :param _EndpointId: <p>私有连接ID</p>
-        :type EndpointId: str
-        :param _EndpointIp: <p>私有连接IP</p>
-        :type EndpointIp: str
         :param _SwitchMode: <p>0 : 旁路<br>1 : 串行<br>2 : 正在模式切换</p>
         :type SwitchMode: int
-        :param _SwitchWeight: <p>开关权重</p>
-        :type SwitchWeight: int
-        :param _Domain: <p>域名化CLB的域名</p>
-        :type Domain: str
-        :param _OverUsedStatus: <p>IP超量状态</p>
-        :type OverUsedStatus: int
         :param _SwitchSupportType: <p>0 都不支持<br>1 支持旁路<br>2 支持串行<br>3 旁路串行都支持</p>
         :type SwitchSupportType: int
-        :param _EipChecked: <p>资产状态展示</p><p>枚举值：</p><ul><li>0： 资产状态未同步</li><li>1： 资产状态已同步</li></ul>
-        :type EipChecked: int
+        :param _SwitchWeight: <p>开关权重</p>
+        :type SwitchWeight: int
+        :param _VpcId: <p>EIP 所关联的VPC</p>
+        :type VpcId: str
         """
-        self._PublicIp = None
-        self._PublicIpType = None
+        self._AssetType = None
+        self._Domain = None
+        self._EipChecked = None
+        self._EndpointBindEipNum = None
+        self._EndpointId = None
+        self._EndpointIp = None
         self._InstanceId = None
         self._InstanceName = None
         self._IntranetIp = None
-        self._AssetType = None
-        self._Region = None
-        self._PortRiskCount = None
-        self._LastScanTime = None
-        self._IsRegionEip = None
-        self._VpcId = None
-        self._IsSerialRegion = None
         self._IsPublicClb = None
-        self._EndpointBindEipNum = None
+        self._IsRegionEip = None
+        self._IsSerialRegion = None
+        self._LastScanTime = None
+        self._OverUsedStatus = None
+        self._PortRiskCount = None
+        self._PublicIp = None
+        self._PublicIpType = None
+        self._Region = None
         self._ScanMode = None
         self._ScanStatus = None
         self._Status = None
-        self._EndpointId = None
-        self._EndpointIp = None
         self._SwitchMode = None
-        self._SwitchWeight = None
-        self._Domain = None
-        self._OverUsedStatus = None
         self._SwitchSupportType = None
-        self._EipChecked = None
+        self._SwitchWeight = None
+        self._VpcId = None
 
     @property
-    def PublicIp(self):
-        r"""<p>公网IP</p>
+    def AssetType(self):
+        r"""<p>资产类型</p>
         :rtype: str
         """
-        return self._PublicIp
+        return self._AssetType
 
-    @PublicIp.setter
-    def PublicIp(self, PublicIp):
-        self._PublicIp = PublicIp
+    @AssetType.setter
+    def AssetType(self, AssetType):
+        self._AssetType = AssetType
 
     @property
-    def PublicIpType(self):
-        r"""<p>公网 IP 类型 1 公网,2 弹性,3 弹性ipv6,4 anycastIP, 6 HighQualityEIP</p>
+    def Domain(self):
+        r"""<p>域名化CLB的域名</p>
+        :rtype: str
+        """
+        return self._Domain
+
+    @Domain.setter
+    def Domain(self, Domain):
+        self._Domain = Domain
+
+    @property
+    def EipChecked(self):
+        r"""<p>资产状态展示</p><p>枚举值：</p><ul><li>0： 资产状态未同步</li><li>1： 资产状态已同步</li></ul>
         :rtype: int
         """
-        return self._PublicIpType
+        return self._EipChecked
 
-    @PublicIpType.setter
-    def PublicIpType(self, PublicIpType):
-        self._PublicIpType = PublicIpType
+    @EipChecked.setter
+    def EipChecked(self, EipChecked):
+        self._EipChecked = EipChecked
+
+    @property
+    def EndpointBindEipNum(self):
+        r"""<p>0: 开启开关时提示要创建私有连接。<br>1: 关闭该开关时提示删除私有连接。<br>如果大于 1: 关闭开关 、开启开关不需提示创建删除私有连接。</p>
+        :rtype: int
+        """
+        return self._EndpointBindEipNum
+
+    @EndpointBindEipNum.setter
+    def EndpointBindEipNum(self, EndpointBindEipNum):
+        self._EndpointBindEipNum = EndpointBindEipNum
+
+    @property
+    def EndpointId(self):
+        r"""<p>私有连接ID</p>
+        :rtype: str
+        """
+        return self._EndpointId
+
+    @EndpointId.setter
+    def EndpointId(self, EndpointId):
+        self._EndpointId = EndpointId
+
+    @property
+    def EndpointIp(self):
+        r"""<p>私有连接IP</p>
+        :rtype: str
+        """
+        return self._EndpointIp
+
+    @EndpointIp.setter
+    def EndpointIp(self, EndpointIp):
+        self._EndpointIp = EndpointIp
 
     @property
     def InstanceId(self):
@@ -24165,48 +24209,15 @@ class EdgeIpInfo(AbstractModel):
         self._IntranetIp = IntranetIp
 
     @property
-    def AssetType(self):
-        r"""<p>资产类型</p>
-        :rtype: str
-        """
-        return self._AssetType
-
-    @AssetType.setter
-    def AssetType(self, AssetType):
-        self._AssetType = AssetType
-
-    @property
-    def Region(self):
-        r"""<p>地域</p>
-        :rtype: str
-        """
-        return self._Region
-
-    @Region.setter
-    def Region(self, Region):
-        self._Region = Region
-
-    @property
-    def PortRiskCount(self):
-        r"""<p>风险端口数</p>
+    def IsPublicClb(self):
+        r"""<p>0: 不是公网CLB 可以开启串行开关<br>1: 是公网CLB 不可以开启串行开关</p>
         :rtype: int
         """
-        return self._PortRiskCount
+        return self._IsPublicClb
 
-    @PortRiskCount.setter
-    def PortRiskCount(self, PortRiskCount):
-        self._PortRiskCount = PortRiskCount
-
-    @property
-    def LastScanTime(self):
-        r"""<p>最近扫描时间</p>
-        :rtype: str
-        """
-        return self._LastScanTime
-
-    @LastScanTime.setter
-    def LastScanTime(self, LastScanTime):
-        self._LastScanTime = LastScanTime
+    @IsPublicClb.setter
+    def IsPublicClb(self, IsPublicClb):
+        self._IsPublicClb = IsPublicClb
 
     @property
     def IsRegionEip(self):
@@ -24220,17 +24231,6 @@ class EdgeIpInfo(AbstractModel):
         self._IsRegionEip = IsRegionEip
 
     @property
-    def VpcId(self):
-        r"""<p>EIP 所关联的VPC</p>
-        :rtype: str
-        """
-        return self._VpcId
-
-    @VpcId.setter
-    def VpcId(self, VpcId):
-        self._VpcId = VpcId
-
-    @property
     def IsSerialRegion(self):
         r"""<p>0: 该地域暂未支持串行<br>1: 该用户未在该地域配置串行带宽<br>2: 该用户已在该地域配置串行带宽，可以开启串行开关</p><ol start="3"><li>该地域可以支持串行，但是未部署公共集群</li></ol>
         :rtype: int
@@ -24242,26 +24242,70 @@ class EdgeIpInfo(AbstractModel):
         self._IsSerialRegion = IsSerialRegion
 
     @property
-    def IsPublicClb(self):
-        r"""<p>0: 不是公网CLB 可以开启串行开关<br>1: 是公网CLB 不可以开启串行开关</p>
-        :rtype: int
+    def LastScanTime(self):
+        r"""<p>最近扫描时间</p>
+        :rtype: str
         """
-        return self._IsPublicClb
+        return self._LastScanTime
 
-    @IsPublicClb.setter
-    def IsPublicClb(self, IsPublicClb):
-        self._IsPublicClb = IsPublicClb
+    @LastScanTime.setter
+    def LastScanTime(self, LastScanTime):
+        self._LastScanTime = LastScanTime
 
     @property
-    def EndpointBindEipNum(self):
-        r"""<p>0: 开启开关时提示要创建私有连接。<br>1: 关闭该开关时提示删除私有连接。<br>如果大于 1: 关闭开关 、开启开关不需提示创建删除私有连接。</p>
+    def OverUsedStatus(self):
+        r"""<p>IP超量状态</p>
         :rtype: int
         """
-        return self._EndpointBindEipNum
+        return self._OverUsedStatus
 
-    @EndpointBindEipNum.setter
-    def EndpointBindEipNum(self, EndpointBindEipNum):
-        self._EndpointBindEipNum = EndpointBindEipNum
+    @OverUsedStatus.setter
+    def OverUsedStatus(self, OverUsedStatus):
+        self._OverUsedStatus = OverUsedStatus
+
+    @property
+    def PortRiskCount(self):
+        r"""<p>风险端口数</p>
+        :rtype: int
+        """
+        return self._PortRiskCount
+
+    @PortRiskCount.setter
+    def PortRiskCount(self, PortRiskCount):
+        self._PortRiskCount = PortRiskCount
+
+    @property
+    def PublicIp(self):
+        r"""<p>公网IP</p>
+        :rtype: str
+        """
+        return self._PublicIp
+
+    @PublicIp.setter
+    def PublicIp(self, PublicIp):
+        self._PublicIp = PublicIp
+
+    @property
+    def PublicIpType(self):
+        r"""<p>公网 IP 类型 1 公网,2 弹性,3 弹性ipv6,4 anycastIP, 6 HighQualityEIP</p>
+        :rtype: int
+        """
+        return self._PublicIpType
+
+    @PublicIpType.setter
+    def PublicIpType(self, PublicIpType):
+        self._PublicIpType = PublicIpType
+
+    @property
+    def Region(self):
+        r"""<p>地域</p>
+        :rtype: str
+        """
+        return self._Region
+
+    @Region.setter
+    def Region(self, Region):
+        self._Region = Region
 
     @property
     def ScanMode(self):
@@ -24297,28 +24341,6 @@ class EdgeIpInfo(AbstractModel):
         self._Status = Status
 
     @property
-    def EndpointId(self):
-        r"""<p>私有连接ID</p>
-        :rtype: str
-        """
-        return self._EndpointId
-
-    @EndpointId.setter
-    def EndpointId(self, EndpointId):
-        self._EndpointId = EndpointId
-
-    @property
-    def EndpointIp(self):
-        r"""<p>私有连接IP</p>
-        :rtype: str
-        """
-        return self._EndpointIp
-
-    @EndpointIp.setter
-    def EndpointIp(self, EndpointIp):
-        self._EndpointIp = EndpointIp
-
-    @property
     def SwitchMode(self):
         r"""<p>0 : 旁路<br>1 : 串行<br>2 : 正在模式切换</p>
         :rtype: int
@@ -24328,39 +24350,6 @@ class EdgeIpInfo(AbstractModel):
     @SwitchMode.setter
     def SwitchMode(self, SwitchMode):
         self._SwitchMode = SwitchMode
-
-    @property
-    def SwitchWeight(self):
-        r"""<p>开关权重</p>
-        :rtype: int
-        """
-        return self._SwitchWeight
-
-    @SwitchWeight.setter
-    def SwitchWeight(self, SwitchWeight):
-        self._SwitchWeight = SwitchWeight
-
-    @property
-    def Domain(self):
-        r"""<p>域名化CLB的域名</p>
-        :rtype: str
-        """
-        return self._Domain
-
-    @Domain.setter
-    def Domain(self, Domain):
-        self._Domain = Domain
-
-    @property
-    def OverUsedStatus(self):
-        r"""<p>IP超量状态</p>
-        :rtype: int
-        """
-        return self._OverUsedStatus
-
-    @OverUsedStatus.setter
-    def OverUsedStatus(self, OverUsedStatus):
-        self._OverUsedStatus = OverUsedStatus
 
     @property
     def SwitchSupportType(self):
@@ -24374,43 +24363,54 @@ class EdgeIpInfo(AbstractModel):
         self._SwitchSupportType = SwitchSupportType
 
     @property
-    def EipChecked(self):
-        r"""<p>资产状态展示</p><p>枚举值：</p><ul><li>0： 资产状态未同步</li><li>1： 资产状态已同步</li></ul>
+    def SwitchWeight(self):
+        r"""<p>开关权重</p>
         :rtype: int
         """
-        return self._EipChecked
+        return self._SwitchWeight
 
-    @EipChecked.setter
-    def EipChecked(self, EipChecked):
-        self._EipChecked = EipChecked
+    @SwitchWeight.setter
+    def SwitchWeight(self, SwitchWeight):
+        self._SwitchWeight = SwitchWeight
+
+    @property
+    def VpcId(self):
+        r"""<p>EIP 所关联的VPC</p>
+        :rtype: str
+        """
+        return self._VpcId
+
+    @VpcId.setter
+    def VpcId(self, VpcId):
+        self._VpcId = VpcId
 
 
     def _deserialize(self, params):
-        self._PublicIp = params.get("PublicIp")
-        self._PublicIpType = params.get("PublicIpType")
+        self._AssetType = params.get("AssetType")
+        self._Domain = params.get("Domain")
+        self._EipChecked = params.get("EipChecked")
+        self._EndpointBindEipNum = params.get("EndpointBindEipNum")
+        self._EndpointId = params.get("EndpointId")
+        self._EndpointIp = params.get("EndpointIp")
         self._InstanceId = params.get("InstanceId")
         self._InstanceName = params.get("InstanceName")
         self._IntranetIp = params.get("IntranetIp")
-        self._AssetType = params.get("AssetType")
-        self._Region = params.get("Region")
-        self._PortRiskCount = params.get("PortRiskCount")
-        self._LastScanTime = params.get("LastScanTime")
-        self._IsRegionEip = params.get("IsRegionEip")
-        self._VpcId = params.get("VpcId")
-        self._IsSerialRegion = params.get("IsSerialRegion")
         self._IsPublicClb = params.get("IsPublicClb")
-        self._EndpointBindEipNum = params.get("EndpointBindEipNum")
+        self._IsRegionEip = params.get("IsRegionEip")
+        self._IsSerialRegion = params.get("IsSerialRegion")
+        self._LastScanTime = params.get("LastScanTime")
+        self._OverUsedStatus = params.get("OverUsedStatus")
+        self._PortRiskCount = params.get("PortRiskCount")
+        self._PublicIp = params.get("PublicIp")
+        self._PublicIpType = params.get("PublicIpType")
+        self._Region = params.get("Region")
         self._ScanMode = params.get("ScanMode")
         self._ScanStatus = params.get("ScanStatus")
         self._Status = params.get("Status")
-        self._EndpointId = params.get("EndpointId")
-        self._EndpointIp = params.get("EndpointIp")
         self._SwitchMode = params.get("SwitchMode")
-        self._SwitchWeight = params.get("SwitchWeight")
-        self._Domain = params.get("Domain")
-        self._OverUsedStatus = params.get("OverUsedStatus")
         self._SwitchSupportType = params.get("SwitchSupportType")
-        self._EipChecked = params.get("EipChecked")
+        self._SwitchWeight = params.get("SwitchWeight")
+        self._VpcId = params.get("VpcId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -25609,26 +25609,26 @@ class ExpandCfwVerticalRequest(AbstractModel):
         r"""
         :param _FwType: <p>nat：nat防火墙，ew：东西向防火墙</p>
         :type FwType: str
-        :param _Width: <p>带宽值</p>
+        :param _Width: <p>带宽值，单位：Mbps</p>
         :type Width: int
         :param _CfwInstance: <p>防火墙实例id</p>
         :type CfwInstance: str
-        :param _ElasticSwitch: <p>弹性开关 1打开 0 关闭</p>
-        :type ElasticSwitch: int
         :param _ElasticBandwidth: <p>弹性带宽上限，单位Mbps</p>
         :type ElasticBandwidth: int
-        :param _Tags: <p>按量计费标签</p>
-        :type Tags: list of TagInfo
+        :param _ElasticSwitch: <p>弹性开关 1打开 0 关闭</p>
+        :type ElasticSwitch: int
         :param _ElasticTrafficSwitch: <p>按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
         :type ElasticTrafficSwitch: int
+        :param _Tags: <p>按量计费标签</p>
+        :type Tags: list of TagInfo
         """
         self._FwType = None
         self._Width = None
         self._CfwInstance = None
-        self._ElasticSwitch = None
         self._ElasticBandwidth = None
-        self._Tags = None
+        self._ElasticSwitch = None
         self._ElasticTrafficSwitch = None
+        self._Tags = None
 
     @property
     def FwType(self):
@@ -25643,7 +25643,7 @@ class ExpandCfwVerticalRequest(AbstractModel):
 
     @property
     def Width(self):
-        r"""<p>带宽值</p>
+        r"""<p>带宽值，单位：Mbps</p>
         :rtype: int
         """
         return self._Width
@@ -25664,17 +25664,6 @@ class ExpandCfwVerticalRequest(AbstractModel):
         self._CfwInstance = CfwInstance
 
     @property
-    def ElasticSwitch(self):
-        r"""<p>弹性开关 1打开 0 关闭</p>
-        :rtype: int
-        """
-        return self._ElasticSwitch
-
-    @ElasticSwitch.setter
-    def ElasticSwitch(self, ElasticSwitch):
-        self._ElasticSwitch = ElasticSwitch
-
-    @property
     def ElasticBandwidth(self):
         r"""<p>弹性带宽上限，单位Mbps</p>
         :rtype: int
@@ -25686,15 +25675,15 @@ class ExpandCfwVerticalRequest(AbstractModel):
         self._ElasticBandwidth = ElasticBandwidth
 
     @property
-    def Tags(self):
-        r"""<p>按量计费标签</p>
-        :rtype: list of TagInfo
+    def ElasticSwitch(self):
+        r"""<p>弹性开关 1打开 0 关闭</p>
+        :rtype: int
         """
-        return self._Tags
+        return self._ElasticSwitch
 
-    @Tags.setter
-    def Tags(self, Tags):
-        self._Tags = Tags
+    @ElasticSwitch.setter
+    def ElasticSwitch(self, ElasticSwitch):
+        self._ElasticSwitch = ElasticSwitch
 
     @property
     def ElasticTrafficSwitch(self):
@@ -25707,20 +25696,31 @@ class ExpandCfwVerticalRequest(AbstractModel):
     def ElasticTrafficSwitch(self, ElasticTrafficSwitch):
         self._ElasticTrafficSwitch = ElasticTrafficSwitch
 
+    @property
+    def Tags(self):
+        r"""<p>按量计费标签</p>
+        :rtype: list of TagInfo
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
 
     def _deserialize(self, params):
         self._FwType = params.get("FwType")
         self._Width = params.get("Width")
         self._CfwInstance = params.get("CfwInstance")
-        self._ElasticSwitch = params.get("ElasticSwitch")
         self._ElasticBandwidth = params.get("ElasticBandwidth")
+        self._ElasticSwitch = params.get("ElasticSwitch")
+        self._ElasticTrafficSwitch = params.get("ElasticTrafficSwitch")
         if params.get("Tags") is not None:
             self._Tags = []
             for item in params.get("Tags"):
                 obj = TagInfo()
                 obj._deserialize(item)
                 self._Tags.append(obj)
-        self._ElasticTrafficSwitch = params.get("ElasticTrafficSwitch")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -26168,14 +26168,14 @@ class FwCidrInfo(AbstractModel):
         r"""
         :param _FwCidrType: 防火墙使用的网段类型，值VpcSelf/Assis/Custom分别代表自有网段优先/扩展网段优先/自定义
         :type FwCidrType: str
-        :param _FwCidrLst: 为每个vpc指定防火墙的网段
-        :type FwCidrLst: list of FwVpcCidr
         :param _ComFwCidr: 其他防火墙占用网段，一般是防火墙需要独占vpc时指定的网段
         :type ComFwCidr: str
+        :param _FwCidrLst: 为每个vpc指定防火墙的网段
+        :type FwCidrLst: list of FwVpcCidr
         """
         self._FwCidrType = None
-        self._FwCidrLst = None
         self._ComFwCidr = None
+        self._FwCidrLst = None
 
     @property
     def FwCidrType(self):
@@ -26189,17 +26189,6 @@ class FwCidrInfo(AbstractModel):
         self._FwCidrType = FwCidrType
 
     @property
-    def FwCidrLst(self):
-        r"""为每个vpc指定防火墙的网段
-        :rtype: list of FwVpcCidr
-        """
-        return self._FwCidrLst
-
-    @FwCidrLst.setter
-    def FwCidrLst(self, FwCidrLst):
-        self._FwCidrLst = FwCidrLst
-
-    @property
     def ComFwCidr(self):
         r"""其他防火墙占用网段，一般是防火墙需要独占vpc时指定的网段
         :rtype: str
@@ -26210,16 +26199,27 @@ class FwCidrInfo(AbstractModel):
     def ComFwCidr(self, ComFwCidr):
         self._ComFwCidr = ComFwCidr
 
+    @property
+    def FwCidrLst(self):
+        r"""为每个vpc指定防火墙的网段
+        :rtype: list of FwVpcCidr
+        """
+        return self._FwCidrLst
+
+    @FwCidrLst.setter
+    def FwCidrLst(self, FwCidrLst):
+        self._FwCidrLst = FwCidrLst
+
 
     def _deserialize(self, params):
         self._FwCidrType = params.get("FwCidrType")
+        self._ComFwCidr = params.get("ComFwCidr")
         if params.get("FwCidrLst") is not None:
             self._FwCidrLst = []
             for item in params.get("FwCidrLst"):
                 obj = FwVpcCidr()
                 obj._deserialize(item)
                 self._FwCidrLst.append(obj)
-        self._ComFwCidr = params.get("ComFwCidr")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -26241,21 +26241,21 @@ class FwDeploy(AbstractModel):
         :type DeployRegion: str
         :param _Width: 带宽，单位：Mbps
         :type Width: int
+        :param _CdcId: 若为cdc防火墙时填充该id
+        :type CdcId: str
         :param _CrossAZone: 异地灾备 1：使用异地灾备；0：不使用异地灾备；为空则默认不使用异地灾备
         :type CrossAZone: int
         :param _Zone: 主可用区，为空则选择默认可用区
         :type Zone: str
         :param _ZoneBak: 备可用区，为空则选择默认可用区
         :type ZoneBak: str
-        :param _CdcId: 若为cdc防火墙时填充该id
-        :type CdcId: str
         """
         self._DeployRegion = None
         self._Width = None
+        self._CdcId = None
         self._CrossAZone = None
         self._Zone = None
         self._ZoneBak = None
-        self._CdcId = None
 
     @property
     def DeployRegion(self):
@@ -26278,6 +26278,17 @@ class FwDeploy(AbstractModel):
     @Width.setter
     def Width(self, Width):
         self._Width = Width
+
+    @property
+    def CdcId(self):
+        r"""若为cdc防火墙时填充该id
+        :rtype: str
+        """
+        return self._CdcId
+
+    @CdcId.setter
+    def CdcId(self, CdcId):
+        self._CdcId = CdcId
 
     @property
     def CrossAZone(self):
@@ -26312,25 +26323,14 @@ class FwDeploy(AbstractModel):
     def ZoneBak(self, ZoneBak):
         self._ZoneBak = ZoneBak
 
-    @property
-    def CdcId(self):
-        r"""若为cdc防火墙时填充该id
-        :rtype: str
-        """
-        return self._CdcId
-
-    @CdcId.setter
-    def CdcId(self, CdcId):
-        self._CdcId = CdcId
-
 
     def _deserialize(self, params):
         self._DeployRegion = params.get("DeployRegion")
         self._Width = params.get("Width")
+        self._CdcId = params.get("CdcId")
         self._CrossAZone = params.get("CrossAZone")
         self._Zone = params.get("Zone")
         self._ZoneBak = params.get("ZoneBak")
-        self._CdcId = params.get("CdcId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -26350,14 +26350,14 @@ class FwGateway(AbstractModel):
         r"""
         :param _GatewayId: 防火墙网关id
         :type GatewayId: str
-        :param _VpcId: 网关所属vpc id
-        :type VpcId: str
         :param _IpAddress: 网关ip地址
         :type IpAddress: str
+        :param _VpcId: 网关所属vpc id
+        :type VpcId: str
         """
         self._GatewayId = None
-        self._VpcId = None
         self._IpAddress = None
+        self._VpcId = None
 
     @property
     def GatewayId(self):
@@ -26371,17 +26371,6 @@ class FwGateway(AbstractModel):
         self._GatewayId = GatewayId
 
     @property
-    def VpcId(self):
-        r"""网关所属vpc id
-        :rtype: str
-        """
-        return self._VpcId
-
-    @VpcId.setter
-    def VpcId(self, VpcId):
-        self._VpcId = VpcId
-
-    @property
     def IpAddress(self):
         r"""网关ip地址
         :rtype: str
@@ -26392,11 +26381,22 @@ class FwGateway(AbstractModel):
     def IpAddress(self, IpAddress):
         self._IpAddress = IpAddress
 
+    @property
+    def VpcId(self):
+        r"""网关所属vpc id
+        :rtype: str
+        """
+        return self._VpcId
+
+    @VpcId.setter
+    def VpcId(self, VpcId):
+        self._VpcId = VpcId
+
 
     def _deserialize(self, params):
         self._GatewayId = params.get("GatewayId")
-        self._VpcId = params.get("VpcId")
         self._IpAddress = params.get("IpAddress")
+        self._VpcId = params.get("VpcId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -26469,59 +26469,83 @@ class FwGroupIpFlowStat(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Ip: IP
+        :param _FlowAvg: 均值带宽，单位：bps
 注意：此字段可能返回 null，表示取不到有效值。
-        :type Ip: str
+        :type FlowAvg: float
+        :param _FlowMax: 峰值流量，单位：bps
+注意：此字段可能返回 null，表示取不到有效值。
+        :type FlowMax: int
+        :param _FwInsId: 防火墙ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type FwInsId: str
         :param _InstanceId: 实例ID
 注意：此字段可能返回 null，表示取不到有效值。
         :type InstanceId: str
         :param _InstanceName: 实例名称
 注意：此字段可能返回 null，表示取不到有效值。
         :type InstanceName: str
+        :param _Ip: IP
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Ip: str
+        :param _IpVersion: 0 IPV4 , 1 IPV6
+注意：此字段可能返回 null，表示取不到有效值。
+        :type IpVersion: int
+        :param _TcRuleStatus: 限速状态
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TcRuleStatus: int
         :param _VpcId: VPCID
 注意：此字段可能返回 null，表示取不到有效值。
         :type VpcId: str
         :param _VpcName: VPC 名称
 注意：此字段可能返回 null，表示取不到有效值。
         :type VpcName: str
-        :param _FlowMax: 峰值流量
-注意：此字段可能返回 null，表示取不到有效值。
-        :type FlowMax: int
-        :param _FlowAvg: 均值带宽
-注意：此字段可能返回 null，表示取不到有效值。
-        :type FlowAvg: float
-        :param _TcRuleStatus: 限速状态
-注意：此字段可能返回 null，表示取不到有效值。
-        :type TcRuleStatus: int
-        :param _FwInsId: 防火墙ID
-注意：此字段可能返回 null，表示取不到有效值。
-        :type FwInsId: str
-        :param _IpVersion: 0 IPV4 , 1 IPV6
-注意：此字段可能返回 null，表示取不到有效值。
-        :type IpVersion: int
         """
-        self._Ip = None
+        self._FlowAvg = None
+        self._FlowMax = None
+        self._FwInsId = None
         self._InstanceId = None
         self._InstanceName = None
+        self._Ip = None
+        self._IpVersion = None
+        self._TcRuleStatus = None
         self._VpcId = None
         self._VpcName = None
-        self._FlowMax = None
-        self._FlowAvg = None
-        self._TcRuleStatus = None
-        self._FwInsId = None
-        self._IpVersion = None
 
     @property
-    def Ip(self):
-        r"""IP
+    def FlowAvg(self):
+        r"""均值带宽，单位：bps
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: float
+        """
+        return self._FlowAvg
+
+    @FlowAvg.setter
+    def FlowAvg(self, FlowAvg):
+        self._FlowAvg = FlowAvg
+
+    @property
+    def FlowMax(self):
+        r"""峰值流量，单位：bps
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._FlowMax
+
+    @FlowMax.setter
+    def FlowMax(self, FlowMax):
+        self._FlowMax = FlowMax
+
+    @property
+    def FwInsId(self):
+        r"""防火墙ID
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
-        return self._Ip
+        return self._FwInsId
 
-    @Ip.setter
-    def Ip(self, Ip):
-        self._Ip = Ip
+    @FwInsId.setter
+    def FwInsId(self, FwInsId):
+        self._FwInsId = FwInsId
 
     @property
     def InstanceId(self):
@@ -26548,6 +26572,42 @@ class FwGroupIpFlowStat(AbstractModel):
         self._InstanceName = InstanceName
 
     @property
+    def Ip(self):
+        r"""IP
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Ip
+
+    @Ip.setter
+    def Ip(self, Ip):
+        self._Ip = Ip
+
+    @property
+    def IpVersion(self):
+        r"""0 IPV4 , 1 IPV6
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._IpVersion
+
+    @IpVersion.setter
+    def IpVersion(self, IpVersion):
+        self._IpVersion = IpVersion
+
+    @property
+    def TcRuleStatus(self):
+        r"""限速状态
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._TcRuleStatus
+
+    @TcRuleStatus.setter
+    def TcRuleStatus(self, TcRuleStatus):
+        self._TcRuleStatus = TcRuleStatus
+
+    @property
     def VpcId(self):
         r"""VPCID
 注意：此字段可能返回 null，表示取不到有效值。
@@ -26571,78 +26631,18 @@ class FwGroupIpFlowStat(AbstractModel):
     def VpcName(self, VpcName):
         self._VpcName = VpcName
 
-    @property
-    def FlowMax(self):
-        r"""峰值流量
-注意：此字段可能返回 null，表示取不到有效值。
-        :rtype: int
-        """
-        return self._FlowMax
-
-    @FlowMax.setter
-    def FlowMax(self, FlowMax):
-        self._FlowMax = FlowMax
-
-    @property
-    def FlowAvg(self):
-        r"""均值带宽
-注意：此字段可能返回 null，表示取不到有效值。
-        :rtype: float
-        """
-        return self._FlowAvg
-
-    @FlowAvg.setter
-    def FlowAvg(self, FlowAvg):
-        self._FlowAvg = FlowAvg
-
-    @property
-    def TcRuleStatus(self):
-        r"""限速状态
-注意：此字段可能返回 null，表示取不到有效值。
-        :rtype: int
-        """
-        return self._TcRuleStatus
-
-    @TcRuleStatus.setter
-    def TcRuleStatus(self, TcRuleStatus):
-        self._TcRuleStatus = TcRuleStatus
-
-    @property
-    def FwInsId(self):
-        r"""防火墙ID
-注意：此字段可能返回 null，表示取不到有效值。
-        :rtype: str
-        """
-        return self._FwInsId
-
-    @FwInsId.setter
-    def FwInsId(self, FwInsId):
-        self._FwInsId = FwInsId
-
-    @property
-    def IpVersion(self):
-        r"""0 IPV4 , 1 IPV6
-注意：此字段可能返回 null，表示取不到有效值。
-        :rtype: int
-        """
-        return self._IpVersion
-
-    @IpVersion.setter
-    def IpVersion(self, IpVersion):
-        self._IpVersion = IpVersion
-
 
     def _deserialize(self, params):
-        self._Ip = params.get("Ip")
+        self._FlowAvg = params.get("FlowAvg")
+        self._FlowMax = params.get("FlowMax")
+        self._FwInsId = params.get("FwInsId")
         self._InstanceId = params.get("InstanceId")
         self._InstanceName = params.get("InstanceName")
+        self._Ip = params.get("Ip")
+        self._IpVersion = params.get("IpVersion")
+        self._TcRuleStatus = params.get("TcRuleStatus")
         self._VpcId = params.get("VpcId")
         self._VpcName = params.get("VpcName")
-        self._FlowMax = params.get("FlowMax")
-        self._FlowAvg = params.get("FlowAvg")
-        self._TcRuleStatus = params.get("TcRuleStatus")
-        self._FwInsId = params.get("FwInsId")
-        self._IpVersion = params.get("IpVersion")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -26719,110 +26719,90 @@ class FwGroupSwitchShow(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SwitchId: 防火墙开关ID
-        :type SwitchId: str
-        :param _SwitchName: 防火墙开关NAME
-        :type SwitchName: str
-        :param _SwitchMode: 互通模式
-        :type SwitchMode: int
-        :param _ConnectType: 开关边连接类型 0：对等连接， 1：云连网
-        :type ConnectType: int
-        :param _ConnectId: 连接ID
-        :type ConnectId: str
-        :param _ConnectName: 连接名称
-        :type ConnectName: str
-        :param _SrcInstancesInfo: 源实例信息
-        :type SrcInstancesInfo: list of NetInstancesInfo
-        :param _DstInstancesInfo: 目的实例信息
-        :type DstInstancesInfo: list of NetInstancesInfo
-        :param _FwGroupId: 防火墙(组)数据
-        :type FwGroupId: str
-        :param _FwGroupName: 防火墙(组)名称
-        :type FwGroupName: str
-        :param _Enable: 开关状态 0：关 ， 1：开
-        :type Enable: int
-        :param _Status: 开关的状态 0：正常， 1：转换中
-        :type Status: int
         :param _AttachWithEdge: 0-非sase实例，忽略，1-未绑定状态，2-已绑定
         :type AttachWithEdge: int
-        :param _CrossEdgeStatus: 对等防火墙和开关状态 0：正常， 1：对等未创建防火墙，2：对等已创建防火墙，未打开开关
-        :type CrossEdgeStatus: int
-        :param _FwInsRegion: 网络经过VPC防火墙CVM所在地域
-        :type FwInsRegion: list of str
-        :param _IpsAction: 0 观察 1 拦截 2 严格 3 关闭 4 不支持ips 前端展示tag
-        :type IpsAction: int
-        :param _FwInsLst: 开关关联的防火墙实例列表
-        :type FwInsLst: list of VpcFwInstanceShow
         :param _BypassStatus: 开关是否处于bypass状态
 0：正常状态
 1：bypass状态
         :type BypassStatus: int
+        :param _ConnectId: 连接ID
+        :type ConnectId: str
+        :param _ConnectName: 连接名称
+        :type ConnectName: str
+        :param _ConnectType: 开关边连接类型 0：对等连接， 1：云连网
+        :type ConnectType: int
+        :param _CrossEdgeStatus: 对等防火墙和开关状态 0：正常， 1：对等未创建防火墙，2：对等已创建防火墙，未打开开关
+        :type CrossEdgeStatus: int
+        :param _DstInstancesInfo: 目的实例信息
+        :type DstInstancesInfo: list of NetInstancesInfo
+        :param _Enable: 开关状态 0：关 ， 1：开
+        :type Enable: int
+        :param _FwGroupId: 防火墙(组)数据
+        :type FwGroupId: str
+        :param _FwGroupName: 防火墙(组)名称
+        :type FwGroupName: str
+        :param _FwInsLst: 开关关联的防火墙实例列表
+        :type FwInsLst: list of VpcFwInstanceShow
+        :param _FwInsRegion: 网络经过VPC防火墙CVM所在地域
+        :type FwInsRegion: list of str
         :param _IpVersion: 0: ipv4 , 1:ipv6
         :type IpVersion: int
+        :param _IpsAction: 0 观察 1 拦截 2 严格 3 关闭 4 不支持ips 前端展示tag
+        :type IpsAction: int
+        :param _SrcInstancesInfo: 源实例信息
+        :type SrcInstancesInfo: list of NetInstancesInfo
+        :param _Status: 开关的状态 0：正常， 1：转换中
+        :type Status: int
+        :param _SwitchId: 防火墙开关ID
+        :type SwitchId: str
+        :param _SwitchMode: 互通模式
+        :type SwitchMode: int
+        :param _SwitchName: 防火墙开关NAME
+        :type SwitchName: str
         """
-        self._SwitchId = None
-        self._SwitchName = None
-        self._SwitchMode = None
-        self._ConnectType = None
+        self._AttachWithEdge = None
+        self._BypassStatus = None
         self._ConnectId = None
         self._ConnectName = None
-        self._SrcInstancesInfo = None
+        self._ConnectType = None
+        self._CrossEdgeStatus = None
         self._DstInstancesInfo = None
+        self._Enable = None
         self._FwGroupId = None
         self._FwGroupName = None
-        self._Enable = None
-        self._Status = None
-        self._AttachWithEdge = None
-        self._CrossEdgeStatus = None
-        self._FwInsRegion = None
-        self._IpsAction = None
         self._FwInsLst = None
-        self._BypassStatus = None
+        self._FwInsRegion = None
         self._IpVersion = None
+        self._IpsAction = None
+        self._SrcInstancesInfo = None
+        self._Status = None
+        self._SwitchId = None
+        self._SwitchMode = None
+        self._SwitchName = None
 
     @property
-    def SwitchId(self):
-        r"""防火墙开关ID
-        :rtype: str
-        """
-        return self._SwitchId
-
-    @SwitchId.setter
-    def SwitchId(self, SwitchId):
-        self._SwitchId = SwitchId
-
-    @property
-    def SwitchName(self):
-        r"""防火墙开关NAME
-        :rtype: str
-        """
-        return self._SwitchName
-
-    @SwitchName.setter
-    def SwitchName(self, SwitchName):
-        self._SwitchName = SwitchName
-
-    @property
-    def SwitchMode(self):
-        r"""互通模式
+    def AttachWithEdge(self):
+        r"""0-非sase实例，忽略，1-未绑定状态，2-已绑定
         :rtype: int
         """
-        return self._SwitchMode
+        return self._AttachWithEdge
 
-    @SwitchMode.setter
-    def SwitchMode(self, SwitchMode):
-        self._SwitchMode = SwitchMode
+    @AttachWithEdge.setter
+    def AttachWithEdge(self, AttachWithEdge):
+        self._AttachWithEdge = AttachWithEdge
 
     @property
-    def ConnectType(self):
-        r"""开关边连接类型 0：对等连接， 1：云连网
+    def BypassStatus(self):
+        r"""开关是否处于bypass状态
+0：正常状态
+1：bypass状态
         :rtype: int
         """
-        return self._ConnectType
+        return self._BypassStatus
 
-    @ConnectType.setter
-    def ConnectType(self, ConnectType):
-        self._ConnectType = ConnectType
+    @BypassStatus.setter
+    def BypassStatus(self, BypassStatus):
+        self._BypassStatus = BypassStatus
 
     @property
     def ConnectId(self):
@@ -26847,15 +26827,26 @@ class FwGroupSwitchShow(AbstractModel):
         self._ConnectName = ConnectName
 
     @property
-    def SrcInstancesInfo(self):
-        r"""源实例信息
-        :rtype: list of NetInstancesInfo
+    def ConnectType(self):
+        r"""开关边连接类型 0：对等连接， 1：云连网
+        :rtype: int
         """
-        return self._SrcInstancesInfo
+        return self._ConnectType
 
-    @SrcInstancesInfo.setter
-    def SrcInstancesInfo(self, SrcInstancesInfo):
-        self._SrcInstancesInfo = SrcInstancesInfo
+    @ConnectType.setter
+    def ConnectType(self, ConnectType):
+        self._ConnectType = ConnectType
+
+    @property
+    def CrossEdgeStatus(self):
+        r"""对等防火墙和开关状态 0：正常， 1：对等未创建防火墙，2：对等已创建防火墙，未打开开关
+        :rtype: int
+        """
+        return self._CrossEdgeStatus
+
+    @CrossEdgeStatus.setter
+    def CrossEdgeStatus(self, CrossEdgeStatus):
+        self._CrossEdgeStatus = CrossEdgeStatus
 
     @property
     def DstInstancesInfo(self):
@@ -26867,6 +26858,17 @@ class FwGroupSwitchShow(AbstractModel):
     @DstInstancesInfo.setter
     def DstInstancesInfo(self, DstInstancesInfo):
         self._DstInstancesInfo = DstInstancesInfo
+
+    @property
+    def Enable(self):
+        r"""开关状态 0：关 ， 1：开
+        :rtype: int
+        """
+        return self._Enable
+
+    @Enable.setter
+    def Enable(self, Enable):
+        self._Enable = Enable
 
     @property
     def FwGroupId(self):
@@ -26891,48 +26893,15 @@ class FwGroupSwitchShow(AbstractModel):
         self._FwGroupName = FwGroupName
 
     @property
-    def Enable(self):
-        r"""开关状态 0：关 ， 1：开
-        :rtype: int
+    def FwInsLst(self):
+        r"""开关关联的防火墙实例列表
+        :rtype: list of VpcFwInstanceShow
         """
-        return self._Enable
+        return self._FwInsLst
 
-    @Enable.setter
-    def Enable(self, Enable):
-        self._Enable = Enable
-
-    @property
-    def Status(self):
-        r"""开关的状态 0：正常， 1：转换中
-        :rtype: int
-        """
-        return self._Status
-
-    @Status.setter
-    def Status(self, Status):
-        self._Status = Status
-
-    @property
-    def AttachWithEdge(self):
-        r"""0-非sase实例，忽略，1-未绑定状态，2-已绑定
-        :rtype: int
-        """
-        return self._AttachWithEdge
-
-    @AttachWithEdge.setter
-    def AttachWithEdge(self, AttachWithEdge):
-        self._AttachWithEdge = AttachWithEdge
-
-    @property
-    def CrossEdgeStatus(self):
-        r"""对等防火墙和开关状态 0：正常， 1：对等未创建防火墙，2：对等已创建防火墙，未打开开关
-        :rtype: int
-        """
-        return self._CrossEdgeStatus
-
-    @CrossEdgeStatus.setter
-    def CrossEdgeStatus(self, CrossEdgeStatus):
-        self._CrossEdgeStatus = CrossEdgeStatus
+    @FwInsLst.setter
+    def FwInsLst(self, FwInsLst):
+        self._FwInsLst = FwInsLst
 
     @property
     def FwInsRegion(self):
@@ -26946,6 +26915,17 @@ class FwGroupSwitchShow(AbstractModel):
         self._FwInsRegion = FwInsRegion
 
     @property
+    def IpVersion(self):
+        r"""0: ipv4 , 1:ipv6
+        :rtype: int
+        """
+        return self._IpVersion
+
+    @IpVersion.setter
+    def IpVersion(self, IpVersion):
+        self._IpVersion = IpVersion
+
+    @property
     def IpsAction(self):
         r"""0 观察 1 拦截 2 严格 3 关闭 4 不支持ips 前端展示tag
         :rtype: int
@@ -26957,76 +26937,96 @@ class FwGroupSwitchShow(AbstractModel):
         self._IpsAction = IpsAction
 
     @property
-    def FwInsLst(self):
-        r"""开关关联的防火墙实例列表
-        :rtype: list of VpcFwInstanceShow
+    def SrcInstancesInfo(self):
+        r"""源实例信息
+        :rtype: list of NetInstancesInfo
         """
-        return self._FwInsLst
+        return self._SrcInstancesInfo
 
-    @FwInsLst.setter
-    def FwInsLst(self, FwInsLst):
-        self._FwInsLst = FwInsLst
+    @SrcInstancesInfo.setter
+    def SrcInstancesInfo(self, SrcInstancesInfo):
+        self._SrcInstancesInfo = SrcInstancesInfo
 
     @property
-    def BypassStatus(self):
-        r"""开关是否处于bypass状态
-0：正常状态
-1：bypass状态
+    def Status(self):
+        r"""开关的状态 0：正常， 1：转换中
         :rtype: int
         """
-        return self._BypassStatus
+        return self._Status
 
-    @BypassStatus.setter
-    def BypassStatus(self, BypassStatus):
-        self._BypassStatus = BypassStatus
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
 
     @property
-    def IpVersion(self):
-        r"""0: ipv4 , 1:ipv6
+    def SwitchId(self):
+        r"""防火墙开关ID
+        :rtype: str
+        """
+        return self._SwitchId
+
+    @SwitchId.setter
+    def SwitchId(self, SwitchId):
+        self._SwitchId = SwitchId
+
+    @property
+    def SwitchMode(self):
+        r"""互通模式
         :rtype: int
         """
-        return self._IpVersion
+        return self._SwitchMode
 
-    @IpVersion.setter
-    def IpVersion(self, IpVersion):
-        self._IpVersion = IpVersion
+    @SwitchMode.setter
+    def SwitchMode(self, SwitchMode):
+        self._SwitchMode = SwitchMode
+
+    @property
+    def SwitchName(self):
+        r"""防火墙开关NAME
+        :rtype: str
+        """
+        return self._SwitchName
+
+    @SwitchName.setter
+    def SwitchName(self, SwitchName):
+        self._SwitchName = SwitchName
 
 
     def _deserialize(self, params):
-        self._SwitchId = params.get("SwitchId")
-        self._SwitchName = params.get("SwitchName")
-        self._SwitchMode = params.get("SwitchMode")
-        self._ConnectType = params.get("ConnectType")
+        self._AttachWithEdge = params.get("AttachWithEdge")
+        self._BypassStatus = params.get("BypassStatus")
         self._ConnectId = params.get("ConnectId")
         self._ConnectName = params.get("ConnectName")
-        if params.get("SrcInstancesInfo") is not None:
-            self._SrcInstancesInfo = []
-            for item in params.get("SrcInstancesInfo"):
-                obj = NetInstancesInfo()
-                obj._deserialize(item)
-                self._SrcInstancesInfo.append(obj)
+        self._ConnectType = params.get("ConnectType")
+        self._CrossEdgeStatus = params.get("CrossEdgeStatus")
         if params.get("DstInstancesInfo") is not None:
             self._DstInstancesInfo = []
             for item in params.get("DstInstancesInfo"):
                 obj = NetInstancesInfo()
                 obj._deserialize(item)
                 self._DstInstancesInfo.append(obj)
+        self._Enable = params.get("Enable")
         self._FwGroupId = params.get("FwGroupId")
         self._FwGroupName = params.get("FwGroupName")
-        self._Enable = params.get("Enable")
-        self._Status = params.get("Status")
-        self._AttachWithEdge = params.get("AttachWithEdge")
-        self._CrossEdgeStatus = params.get("CrossEdgeStatus")
-        self._FwInsRegion = params.get("FwInsRegion")
-        self._IpsAction = params.get("IpsAction")
         if params.get("FwInsLst") is not None:
             self._FwInsLst = []
             for item in params.get("FwInsLst"):
                 obj = VpcFwInstanceShow()
                 obj._deserialize(item)
                 self._FwInsLst.append(obj)
-        self._BypassStatus = params.get("BypassStatus")
+        self._FwInsRegion = params.get("FwInsRegion")
         self._IpVersion = params.get("IpVersion")
+        self._IpsAction = params.get("IpsAction")
+        if params.get("SrcInstancesInfo") is not None:
+            self._SrcInstancesInfo = []
+            for item in params.get("SrcInstancesInfo"):
+                obj = NetInstancesInfo()
+                obj._deserialize(item)
+                self._SrcInstancesInfo.append(obj)
+        self._Status = params.get("Status")
+        self._SwitchId = params.get("SwitchId")
+        self._SwitchMode = params.get("SwitchMode")
+        self._SwitchName = params.get("SwitchName")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -27044,24 +27044,13 @@ class FwVpcCidr(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _VpcId: vpc的id
-        :type VpcId: str
         :param _FwCidr: 防火墙网段，最少/24的网段
         :type FwCidr: str
+        :param _VpcId: vpc的id
+        :type VpcId: str
         """
-        self._VpcId = None
         self._FwCidr = None
-
-    @property
-    def VpcId(self):
-        r"""vpc的id
-        :rtype: str
-        """
-        return self._VpcId
-
-    @VpcId.setter
-    def VpcId(self, VpcId):
-        self._VpcId = VpcId
+        self._VpcId = None
 
     @property
     def FwCidr(self):
@@ -27074,10 +27063,21 @@ class FwVpcCidr(AbstractModel):
     def FwCidr(self, FwCidr):
         self._FwCidr = FwCidr
 
+    @property
+    def VpcId(self):
+        r"""vpc的id
+        :rtype: str
+        """
+        return self._VpcId
+
+    @VpcId.setter
+    def VpcId(self, VpcId):
+        self._VpcId = VpcId
+
 
     def _deserialize(self, params):
-        self._VpcId = params.get("VpcId")
         self._FwCidr = params.get("FwCidr")
+        self._VpcId = params.get("VpcId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -27639,21 +27639,21 @@ class IntrusionDefenseRule(AbstractModel):
         :type Direction: int
         :param _EndTime: 规则结束时间，格式：2006-01-02 15:04:05，必须大于当前时间
         :type EndTime: str
-        :param _IP: 规则IP地址，IP与Domain必填其中之一
-        :type IP: str
-        :param _Domain: 规则域名，IP与Domain必填其中之一
-        :type Domain: str
-        :param _StartTime: 规则开始时间
-        :type StartTime: str
         :param _Comment: 备注信息，长度不能超过50
         :type Comment: str
+        :param _Domain: 规则域名，IP与Domain必填其中之一
+        :type Domain: str
+        :param _IP: 规则IP地址，IP与Domain必填其中之一
+        :type IP: str
+        :param _StartTime: 规则开始时间
+        :type StartTime: str
         """
         self._Direction = None
         self._EndTime = None
-        self._IP = None
-        self._Domain = None
-        self._StartTime = None
         self._Comment = None
+        self._Domain = None
+        self._IP = None
+        self._StartTime = None
 
     @property
     def Direction(self):
@@ -27678,15 +27678,15 @@ class IntrusionDefenseRule(AbstractModel):
         self._EndTime = EndTime
 
     @property
-    def IP(self):
-        r"""规则IP地址，IP与Domain必填其中之一
+    def Comment(self):
+        r"""备注信息，长度不能超过50
         :rtype: str
         """
-        return self._IP
+        return self._Comment
 
-    @IP.setter
-    def IP(self, IP):
-        self._IP = IP
+    @Comment.setter
+    def Comment(self, Comment):
+        self._Comment = Comment
 
     @property
     def Domain(self):
@@ -27700,6 +27700,17 @@ class IntrusionDefenseRule(AbstractModel):
         self._Domain = Domain
 
     @property
+    def IP(self):
+        r"""规则IP地址，IP与Domain必填其中之一
+        :rtype: str
+        """
+        return self._IP
+
+    @IP.setter
+    def IP(self, IP):
+        self._IP = IP
+
+    @property
     def StartTime(self):
         r"""规则开始时间
         :rtype: str
@@ -27710,25 +27721,14 @@ class IntrusionDefenseRule(AbstractModel):
     def StartTime(self, StartTime):
         self._StartTime = StartTime
 
-    @property
-    def Comment(self):
-        r"""备注信息，长度不能超过50
-        :rtype: str
-        """
-        return self._Comment
-
-    @Comment.setter
-    def Comment(self, Comment):
-        self._Comment = Comment
-
 
     def _deserialize(self, params):
         self._Direction = params.get("Direction")
         self._EndTime = params.get("EndTime")
-        self._IP = params.get("IP")
-        self._Domain = params.get("Domain")
-        self._StartTime = params.get("StartTime")
         self._Comment = params.get("Comment")
+        self._Domain = params.get("Domain")
+        self._IP = params.get("IP")
+        self._StartTime = params.get("StartTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -27746,27 +27746,16 @@ class IocListData(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _IP: 待处置IP地址，IP/Domain字段二选一
-        :type IP: str
         :param _Direction: 只能为0或者1   0代表出站 1代表入站
         :type Direction: int
+        :param _IP: 待处置IP地址，IP/Domain字段二选一
+        :type IP: str
         :param _Domain: 待处置域名，IP/Domain字段二选一
         :type Domain: str
         """
-        self._IP = None
         self._Direction = None
+        self._IP = None
         self._Domain = None
-
-    @property
-    def IP(self):
-        r"""待处置IP地址，IP/Domain字段二选一
-        :rtype: str
-        """
-        return self._IP
-
-    @IP.setter
-    def IP(self, IP):
-        self._IP = IP
 
     @property
     def Direction(self):
@@ -27778,6 +27767,17 @@ class IocListData(AbstractModel):
     @Direction.setter
     def Direction(self, Direction):
         self._Direction = Direction
+
+    @property
+    def IP(self):
+        r"""待处置IP地址，IP/Domain字段二选一
+        :rtype: str
+        """
+        return self._IP
+
+    @IP.setter
+    def IP(self, IP):
+        self._IP = IP
 
     @property
     def Domain(self):
@@ -27792,8 +27792,8 @@ class IocListData(AbstractModel):
 
 
     def _deserialize(self, params):
-        self._IP = params.get("IP")
         self._Direction = params.get("Direction")
+        self._IP = params.get("IP")
         self._Domain = params.get("Domain")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
@@ -28420,17 +28420,17 @@ class ModifyAcRuleRequest(AbstractModel):
         r"""
         :param _Data: 规则数组
         :type Data: list of RuleInfoData
-        :param _EdgeId: EdgeId值
+        :param _Area: NAT地域
+        :type Area: str
+        :param _EdgeId: VPC 间防火墙两个 VPC 之间的边 ID，可通过 DescribeVpcFwGroupSwitch 或 DescribeVpcAclEdgeRange 接口获取
         :type EdgeId: str
         :param _Enable: 访问规则状态
         :type Enable: int
-        :param _Area: NAT地域
-        :type Area: str
         """
         self._Data = None
+        self._Area = None
         self._EdgeId = None
         self._Enable = None
-        self._Area = None
 
     @property
     def Data(self):
@@ -28444,8 +28444,19 @@ class ModifyAcRuleRequest(AbstractModel):
         self._Data = Data
 
     @property
+    def Area(self):
+        r"""NAT地域
+        :rtype: str
+        """
+        return self._Area
+
+    @Area.setter
+    def Area(self, Area):
+        self._Area = Area
+
+    @property
     def EdgeId(self):
-        r"""EdgeId值
+        r"""VPC 间防火墙两个 VPC 之间的边 ID，可通过 DescribeVpcFwGroupSwitch 或 DescribeVpcAclEdgeRange 接口获取
         :rtype: str
         """
         return self._EdgeId
@@ -28465,17 +28476,6 @@ class ModifyAcRuleRequest(AbstractModel):
     def Enable(self, Enable):
         self._Enable = Enable
 
-    @property
-    def Area(self):
-        r"""NAT地域
-        :rtype: str
-        """
-        return self._Area
-
-    @Area.setter
-    def Area(self, Area):
-        self._Area = Area
-
 
     def _deserialize(self, params):
         if params.get("Data") is not None:
@@ -28484,9 +28484,9 @@ class ModifyAcRuleRequest(AbstractModel):
                 obj = RuleInfoData()
                 obj._deserialize(item)
                 self._Data.append(obj)
+        self._Area = params.get("Area")
         self._EdgeId = params.get("EdgeId")
         self._Enable = params.get("Enable")
-        self._Area = params.get("Area")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -28504,27 +28504,16 @@ class ModifyAcRuleResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Status: 状态值，0:操作成功，非0：操作失败
-        :type Status: int
         :param _Info: 返回多余的信息
         :type Info: str
+        :param _Status: 状态值，0:操作成功，非0：操作失败
+        :type Status: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
-        self._Status = None
         self._Info = None
+        self._Status = None
         self._RequestId = None
-
-    @property
-    def Status(self):
-        r"""状态值，0:操作成功，非0：操作失败
-        :rtype: int
-        """
-        return self._Status
-
-    @Status.setter
-    def Status(self, Status):
-        self._Status = Status
 
     @property
     def Info(self):
@@ -28536,6 +28525,17 @@ class ModifyAcRuleResponse(AbstractModel):
     @Info.setter
     def Info(self, Info):
         self._Info = Info
+
+    @property
+    def Status(self):
+        r"""状态值，0:操作成功，非0：操作失败
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
 
     @property
     def RequestId(self):
@@ -28550,8 +28550,8 @@ class ModifyAcRuleResponse(AbstractModel):
 
 
     def _deserialize(self, params):
-        self._Status = params.get("Status")
         self._Info = params.get("Info")
+        self._Status = params.get("Status")
         self._RequestId = params.get("RequestId")
 
 
@@ -28661,48 +28661,26 @@ class ModifyAddressTemplateRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Uuid: 地址模板唯一Id
-        :type Uuid: str
-        :param _Name: 模板名称
-        :type Name: str
         :param _Detail: 模板描述
         :type Detail: str
         :param _IpString: Type为1，ip模板eg：1.1.1.1,2.2.2.2；
 Type为5，域名模板eg：www.qq.com,www.tencent.com
         :type IpString: str
+        :param _Name: 模板名称
+        :type Name: str
         :param _Type: 1 ip模板  5 域名模板
         :type Type: int
+        :param _Uuid: 地址模板唯一Id
+        :type Uuid: str
         :param _ProtocolType: 协议端口模板，协议类型，4:4层协议，7:7层协议。Type=6时必填。
         :type ProtocolType: str
         """
-        self._Uuid = None
-        self._Name = None
         self._Detail = None
         self._IpString = None
+        self._Name = None
         self._Type = None
+        self._Uuid = None
         self._ProtocolType = None
-
-    @property
-    def Uuid(self):
-        r"""地址模板唯一Id
-        :rtype: str
-        """
-        return self._Uuid
-
-    @Uuid.setter
-    def Uuid(self, Uuid):
-        self._Uuid = Uuid
-
-    @property
-    def Name(self):
-        r"""模板名称
-        :rtype: str
-        """
-        return self._Name
-
-    @Name.setter
-    def Name(self, Name):
-        self._Name = Name
 
     @property
     def Detail(self):
@@ -28728,6 +28706,17 @@ Type为5，域名模板eg：www.qq.com,www.tencent.com
         self._IpString = IpString
 
     @property
+    def Name(self):
+        r"""模板名称
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
     def Type(self):
         r"""1 ip模板  5 域名模板
         :rtype: int
@@ -28737,6 +28726,17 @@ Type为5，域名模板eg：www.qq.com,www.tencent.com
     @Type.setter
     def Type(self, Type):
         self._Type = Type
+
+    @property
+    def Uuid(self):
+        r"""地址模板唯一Id
+        :rtype: str
+        """
+        return self._Uuid
+
+    @Uuid.setter
+    def Uuid(self, Uuid):
+        self._Uuid = Uuid
 
     @property
     def ProtocolType(self):
@@ -28751,11 +28751,11 @@ Type为5，域名模板eg：www.qq.com,www.tencent.com
 
 
     def _deserialize(self, params):
-        self._Uuid = params.get("Uuid")
-        self._Name = params.get("Name")
         self._Detail = params.get("Detail")
         self._IpString = params.get("IpString")
+        self._Name = params.get("Name")
         self._Type = params.get("Type")
+        self._Uuid = params.get("Uuid")
         self._ProtocolType = params.get("ProtocolType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
@@ -28774,23 +28774,34 @@ class ModifyAddressTemplateResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Status: 创建结果,0成功
+        :param _RuleLimitNum: 规则数上限配置
+        :type RuleLimitNum: int
+        :param _Status: 修改结果，0成功
         :type Status: int
         :param _Uuid: 唯一Id
         :type Uuid: str
-        :param _RuleLimitNum: 规则数上限配置
-        :type RuleLimitNum: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
+        self._RuleLimitNum = None
         self._Status = None
         self._Uuid = None
-        self._RuleLimitNum = None
         self._RequestId = None
 
     @property
+    def RuleLimitNum(self):
+        r"""规则数上限配置
+        :rtype: int
+        """
+        return self._RuleLimitNum
+
+    @RuleLimitNum.setter
+    def RuleLimitNum(self, RuleLimitNum):
+        self._RuleLimitNum = RuleLimitNum
+
+    @property
     def Status(self):
-        r"""创建结果,0成功
+        r"""修改结果，0成功
         :rtype: int
         """
         return self._Status
@@ -28811,17 +28822,6 @@ class ModifyAddressTemplateResponse(AbstractModel):
         self._Uuid = Uuid
 
     @property
-    def RuleLimitNum(self):
-        r"""规则数上限配置
-        :rtype: int
-        """
-        return self._RuleLimitNum
-
-    @RuleLimitNum.setter
-    def RuleLimitNum(self, RuleLimitNum):
-        self._RuleLimitNum = RuleLimitNum
-
-    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -28834,9 +28834,9 @@ class ModifyAddressTemplateResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._RuleLimitNum = params.get("RuleLimitNum")
         self._Status = params.get("Status")
         self._Uuid = params.get("Uuid")
-        self._RuleLimitNum = params.get("RuleLimitNum")
         self._RequestId = params.get("RequestId")
 
 
@@ -28849,7 +28849,7 @@ class ModifyAllPublicIPSwitchStatusRequest(AbstractModel):
         r"""
         :param _Status: 状态，0：关闭，1：开启
         :type Status: int
-        :param _FireWallPublicIPs: 选中的防火墙开关Id
+        :param _FireWallPublicIPs: 选中的防火墙公网 IP 列表
         :type FireWallPublicIPs: list of str
         """
         self._Status = None
@@ -28868,7 +28868,7 @@ class ModifyAllPublicIPSwitchStatusRequest(AbstractModel):
 
     @property
     def FireWallPublicIPs(self):
-        r"""选中的防火墙开关Id
+        r"""选中的防火墙公网 IP 列表
         :rtype: list of str
         """
         return self._FireWallPublicIPs
@@ -28898,27 +28898,16 @@ class ModifyAllPublicIPSwitchStatusResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ReturnMsg: 接口返回信息
-        :type ReturnMsg: str
         :param _ReturnCode: 接口返回错误码，0请求成功  非0失败
         :type ReturnCode: int
+        :param _ReturnMsg: 接口返回信息
+        :type ReturnMsg: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
-        self._ReturnMsg = None
         self._ReturnCode = None
+        self._ReturnMsg = None
         self._RequestId = None
-
-    @property
-    def ReturnMsg(self):
-        r"""接口返回信息
-        :rtype: str
-        """
-        return self._ReturnMsg
-
-    @ReturnMsg.setter
-    def ReturnMsg(self, ReturnMsg):
-        self._ReturnMsg = ReturnMsg
 
     @property
     def ReturnCode(self):
@@ -28930,6 +28919,17 @@ class ModifyAllPublicIPSwitchStatusResponse(AbstractModel):
     @ReturnCode.setter
     def ReturnCode(self, ReturnCode):
         self._ReturnCode = ReturnCode
+
+    @property
+    def ReturnMsg(self):
+        r"""接口返回信息
+        :rtype: str
+        """
+        return self._ReturnMsg
+
+    @ReturnMsg.setter
+    def ReturnMsg(self, ReturnMsg):
+        self._ReturnMsg = ReturnMsg
 
     @property
     def RequestId(self):
@@ -28944,8 +28944,8 @@ class ModifyAllPublicIPSwitchStatusResponse(AbstractModel):
 
 
     def _deserialize(self, params):
-        self._ReturnMsg = params.get("ReturnMsg")
         self._ReturnCode = params.get("ReturnCode")
+        self._ReturnMsg = params.get("ReturnMsg")
         self._RequestId = params.get("RequestId")
 
 
@@ -29095,47 +29095,25 @@ class ModifyAssetScanRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ScanRange: 扫描范围：1端口, 2端口+漏扫
-        :type ScanRange: int
-        :param _ScanDeep: 扫描深度：'heavy', 'medium', 'light'
-        :type ScanDeep: str
         :param _RangeType: 扫描类型：1立即扫描 2 周期任务
         :type RangeType: int
-        :param _ScanPeriod: RangeType为2 是必须添加，定时任务时间
-        :type ScanPeriod: str
+        :param _ScanDeep: 扫描深度：'heavy', 'medium', 'light'
+        :type ScanDeep: str
+        :param _ScanRange: 扫描范围：1端口, 2端口+漏扫
+        :type ScanRange: int
         :param _ScanFilterIp: 立即扫描这个字段传过滤的扫描集合
         :type ScanFilterIp: list of str
+        :param _ScanPeriod: RangeType为2 时必须添加，定时任务时间
+        :type ScanPeriod: str
         :param _ScanType: 1全量2单个
         :type ScanType: int
         """
-        self._ScanRange = None
-        self._ScanDeep = None
         self._RangeType = None
-        self._ScanPeriod = None
+        self._ScanDeep = None
+        self._ScanRange = None
         self._ScanFilterIp = None
+        self._ScanPeriod = None
         self._ScanType = None
-
-    @property
-    def ScanRange(self):
-        r"""扫描范围：1端口, 2端口+漏扫
-        :rtype: int
-        """
-        return self._ScanRange
-
-    @ScanRange.setter
-    def ScanRange(self, ScanRange):
-        self._ScanRange = ScanRange
-
-    @property
-    def ScanDeep(self):
-        r"""扫描深度：'heavy', 'medium', 'light'
-        :rtype: str
-        """
-        return self._ScanDeep
-
-    @ScanDeep.setter
-    def ScanDeep(self, ScanDeep):
-        self._ScanDeep = ScanDeep
 
     @property
     def RangeType(self):
@@ -29149,15 +29127,26 @@ class ModifyAssetScanRequest(AbstractModel):
         self._RangeType = RangeType
 
     @property
-    def ScanPeriod(self):
-        r"""RangeType为2 是必须添加，定时任务时间
+    def ScanDeep(self):
+        r"""扫描深度：'heavy', 'medium', 'light'
         :rtype: str
         """
-        return self._ScanPeriod
+        return self._ScanDeep
 
-    @ScanPeriod.setter
-    def ScanPeriod(self, ScanPeriod):
-        self._ScanPeriod = ScanPeriod
+    @ScanDeep.setter
+    def ScanDeep(self, ScanDeep):
+        self._ScanDeep = ScanDeep
+
+    @property
+    def ScanRange(self):
+        r"""扫描范围：1端口, 2端口+漏扫
+        :rtype: int
+        """
+        return self._ScanRange
+
+    @ScanRange.setter
+    def ScanRange(self, ScanRange):
+        self._ScanRange = ScanRange
 
     @property
     def ScanFilterIp(self):
@@ -29169,6 +29158,17 @@ class ModifyAssetScanRequest(AbstractModel):
     @ScanFilterIp.setter
     def ScanFilterIp(self, ScanFilterIp):
         self._ScanFilterIp = ScanFilterIp
+
+    @property
+    def ScanPeriod(self):
+        r"""RangeType为2 时必须添加，定时任务时间
+        :rtype: str
+        """
+        return self._ScanPeriod
+
+    @ScanPeriod.setter
+    def ScanPeriod(self, ScanPeriod):
+        self._ScanPeriod = ScanPeriod
 
     @property
     def ScanType(self):
@@ -29183,11 +29183,11 @@ class ModifyAssetScanRequest(AbstractModel):
 
 
     def _deserialize(self, params):
-        self._ScanRange = params.get("ScanRange")
-        self._ScanDeep = params.get("ScanDeep")
         self._RangeType = params.get("RangeType")
-        self._ScanPeriod = params.get("ScanPeriod")
+        self._ScanDeep = params.get("ScanDeep")
+        self._ScanRange = params.get("ScanRange")
         self._ScanFilterIp = params.get("ScanFilterIp")
+        self._ScanPeriod = params.get("ScanPeriod")
         self._ScanType = params.get("ScanType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
@@ -29206,30 +29206,19 @@ class ModifyAssetScanResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ReturnMsg: 接口返回信息
-        :type ReturnMsg: str
         :param _ReturnCode: 接口返回错误码，0请求成功  非0失败
         :type ReturnCode: int
+        :param _ReturnMsg: 接口返回信息
+        :type ReturnMsg: str
         :param _Status: 状态值 0：成功，1 执行扫描中,其他：失败
         :type Status: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
-        self._ReturnMsg = None
         self._ReturnCode = None
+        self._ReturnMsg = None
         self._Status = None
         self._RequestId = None
-
-    @property
-    def ReturnMsg(self):
-        r"""接口返回信息
-        :rtype: str
-        """
-        return self._ReturnMsg
-
-    @ReturnMsg.setter
-    def ReturnMsg(self, ReturnMsg):
-        self._ReturnMsg = ReturnMsg
 
     @property
     def ReturnCode(self):
@@ -29241,6 +29230,17 @@ class ModifyAssetScanResponse(AbstractModel):
     @ReturnCode.setter
     def ReturnCode(self, ReturnCode):
         self._ReturnCode = ReturnCode
+
+    @property
+    def ReturnMsg(self):
+        r"""接口返回信息
+        :rtype: str
+        """
+        return self._ReturnMsg
+
+    @ReturnMsg.setter
+    def ReturnMsg(self, ReturnMsg):
+        self._ReturnMsg = ReturnMsg
 
     @property
     def Status(self):
@@ -29266,8 +29266,8 @@ class ModifyAssetScanResponse(AbstractModel):
 
 
     def _deserialize(self, params):
-        self._ReturnMsg = params.get("ReturnMsg")
         self._ReturnCode = params.get("ReturnCode")
+        self._ReturnMsg = params.get("ReturnMsg")
         self._Status = params.get("Status")
         self._RequestId = params.get("RequestId")
 
@@ -29358,36 +29358,25 @@ class ModifyBlockIgnoreListRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _RuleType: <p>1封禁列表 2 放通列表</p>
-        :type RuleType: int
         :param _IOC: <p>IP、Domain二选一（注：封禁列表，只能填写IP），不能同时为空</p>
         :type IOC: list of IocListData
         :param _IocAction: <p>可选值：delete（删除）、edit（编辑）、add（添加）  其他值无效</p>
         :type IocAction: str
-        :param _StartTime: <p>时间格式：yyyy-MM-dd HH:mm:ss，IocAction 为edit或add时必填</p>
-        :type StartTime: str
+        :param _RuleType: <p>1封禁列表 2 放通列表</p>
+        :type RuleType: int
         :param _EndTime: <p>时间格式：yyyy-MM-dd HH:mm:ss，IocAction 为edit或add时必填，必须大于当前时间且大于StartTime</p>
         :type EndTime: str
         :param _IsFromWeChat: <p>是否来自微信</p><p>取值范围：[0, 1]</p>
         :type IsFromWeChat: int
+        :param _StartTime: <p>时间格式：yyyy-MM-dd HH:mm:ss，IocAction 为edit或add时必填</p>
+        :type StartTime: str
         """
-        self._RuleType = None
         self._IOC = None
         self._IocAction = None
-        self._StartTime = None
+        self._RuleType = None
         self._EndTime = None
         self._IsFromWeChat = None
-
-    @property
-    def RuleType(self):
-        r"""<p>1封禁列表 2 放通列表</p>
-        :rtype: int
-        """
-        return self._RuleType
-
-    @RuleType.setter
-    def RuleType(self, RuleType):
-        self._RuleType = RuleType
+        self._StartTime = None
 
     @property
     def IOC(self):
@@ -29412,15 +29401,15 @@ class ModifyBlockIgnoreListRequest(AbstractModel):
         self._IocAction = IocAction
 
     @property
-    def StartTime(self):
-        r"""<p>时间格式：yyyy-MM-dd HH:mm:ss，IocAction 为edit或add时必填</p>
-        :rtype: str
+    def RuleType(self):
+        r"""<p>1封禁列表 2 放通列表</p>
+        :rtype: int
         """
-        return self._StartTime
+        return self._RuleType
 
-    @StartTime.setter
-    def StartTime(self, StartTime):
-        self._StartTime = StartTime
+    @RuleType.setter
+    def RuleType(self, RuleType):
+        self._RuleType = RuleType
 
     @property
     def EndTime(self):
@@ -29444,9 +29433,19 @@ class ModifyBlockIgnoreListRequest(AbstractModel):
     def IsFromWeChat(self, IsFromWeChat):
         self._IsFromWeChat = IsFromWeChat
 
+    @property
+    def StartTime(self):
+        r"""<p>时间格式：yyyy-MM-dd HH:mm:ss，IocAction 为edit或add时必填</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
 
     def _deserialize(self, params):
-        self._RuleType = params.get("RuleType")
         if params.get("IOC") is not None:
             self._IOC = []
             for item in params.get("IOC"):
@@ -29454,9 +29453,10 @@ class ModifyBlockIgnoreListRequest(AbstractModel):
                 obj._deserialize(item)
                 self._IOC.append(obj)
         self._IocAction = params.get("IocAction")
-        self._StartTime = params.get("StartTime")
+        self._RuleType = params.get("RuleType")
         self._EndTime = params.get("EndTime")
         self._IsFromWeChat = params.get("IsFromWeChat")
+        self._StartTime = params.get("StartTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -29474,27 +29474,16 @@ class ModifyBlockIgnoreListResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ReturnMsg: <p>接口返回信息</p>
-        :type ReturnMsg: str
         :param _ReturnCode: <p>接口返回错误码，0请求成功  非0失败</p>
         :type ReturnCode: int
+        :param _ReturnMsg: <p>接口返回信息</p>
+        :type ReturnMsg: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
-        self._ReturnMsg = None
         self._ReturnCode = None
+        self._ReturnMsg = None
         self._RequestId = None
-
-    @property
-    def ReturnMsg(self):
-        r"""<p>接口返回信息</p>
-        :rtype: str
-        """
-        return self._ReturnMsg
-
-    @ReturnMsg.setter
-    def ReturnMsg(self, ReturnMsg):
-        self._ReturnMsg = ReturnMsg
 
     @property
     def ReturnCode(self):
@@ -29506,6 +29495,17 @@ class ModifyBlockIgnoreListResponse(AbstractModel):
     @ReturnCode.setter
     def ReturnCode(self, ReturnCode):
         self._ReturnCode = ReturnCode
+
+    @property
+    def ReturnMsg(self):
+        r"""<p>接口返回信息</p>
+        :rtype: str
+        """
+        return self._ReturnMsg
+
+    @ReturnMsg.setter
+    def ReturnMsg(self, ReturnMsg):
+        self._ReturnMsg = ReturnMsg
 
     @property
     def RequestId(self):
@@ -29520,8 +29520,8 @@ class ModifyBlockIgnoreListResponse(AbstractModel):
 
 
     def _deserialize(self, params):
-        self._ReturnMsg = params.get("ReturnMsg")
         self._ReturnCode = params.get("ReturnCode")
+        self._ReturnMsg = params.get("ReturnMsg")
         self._RequestId = params.get("RequestId")
 
 
@@ -29788,34 +29788,23 @@ class ModifyClusterFwBypassRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FwType: <p>防火墙类型，&quot;VPC_FW&quot;-VPC防火墙，&quot;NAT_FW&quot;-NAT防火墙</p>
-        :type FwType: str
-        :param _CcnId: <p>云联网实例ID</p>
+        :param _CcnId: <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
         :type CcnId: str
         :param _Enable: <p>Bypass开关，true-开启Bypass（禁用正常下一跳，流量绕过防火墙），false-关闭Bypass（启用正常下一跳，流量经过防火墙）</p>
         :type Enable: bool
+        :param _FwType: <p>防火墙类型，&quot;VPC_FW&quot;-VPC防火墙，&quot;NAT_FW&quot;-NAT防火墙</p>
+        :type FwType: str
         :param _NatInsId: <p>NAT防火墙实例ID，FwType为nat时必填</p>
         :type NatInsId: str
         """
-        self._FwType = None
         self._CcnId = None
         self._Enable = None
+        self._FwType = None
         self._NatInsId = None
 
     @property
-    def FwType(self):
-        r"""<p>防火墙类型，&quot;VPC_FW&quot;-VPC防火墙，&quot;NAT_FW&quot;-NAT防火墙</p>
-        :rtype: str
-        """
-        return self._FwType
-
-    @FwType.setter
-    def FwType(self, FwType):
-        self._FwType = FwType
-
-    @property
     def CcnId(self):
-        r"""<p>云联网实例ID</p>
+        r"""<p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
         :rtype: str
         """
         return self._CcnId
@@ -29836,6 +29825,17 @@ class ModifyClusterFwBypassRequest(AbstractModel):
         self._Enable = Enable
 
     @property
+    def FwType(self):
+        r"""<p>防火墙类型，&quot;VPC_FW&quot;-VPC防火墙，&quot;NAT_FW&quot;-NAT防火墙</p>
+        :rtype: str
+        """
+        return self._FwType
+
+    @FwType.setter
+    def FwType(self, FwType):
+        self._FwType = FwType
+
+    @property
     def NatInsId(self):
         r"""<p>NAT防火墙实例ID，FwType为nat时必填</p>
         :rtype: str
@@ -29848,9 +29848,9 @@ class ModifyClusterFwBypassRequest(AbstractModel):
 
 
     def _deserialize(self, params):
-        self._FwType = params.get("FwType")
         self._CcnId = params.get("CcnId")
         self._Enable = params.get("Enable")
+        self._FwType = params.get("FwType")
         self._NatInsId = params.get("NatInsId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
@@ -30981,22 +30981,33 @@ class ModifyNatFwReSelectRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Mode: <p>模式 1：接入模式；0：新增模式</p>
-        :type Mode: int
         :param _CfwInstance: <p>防火墙实例id</p>
         :type CfwInstance: str
-        :param _NatGwList: <p>接入模式重新接入的nat网关列表，其中NatGwList和VpcList只能传递一个。</p>
-        :type NatGwList: list of str
-        :param _VpcList: <p>新增模式重新接入的vpc列表，其中NatGwList和NatgwList只能传递一个。</p>
-        :type VpcList: list of str
+        :param _Mode: <p>模式 1：接入模式；0：新增模式</p>
+        :type Mode: int
         :param _FwCidrInfo: <p>指定防火墙使用网段信息</p>
         :type FwCidrInfo: :class:`tencentcloud.cfw.v20190904.models.FwCidrInfo`
+        :param _NatGwList: <p>接入模式重新接入的nat网关列表，其中NatGwList和VpcList只能传递一个。</p>
+        :type NatGwList: list of str
+        :param _VpcList: <p>新增模式重新接入的vpc列表，其中NatGwList和VpcList只能传递一个。</p>
+        :type VpcList: list of str
         """
-        self._Mode = None
         self._CfwInstance = None
+        self._Mode = None
+        self._FwCidrInfo = None
         self._NatGwList = None
         self._VpcList = None
-        self._FwCidrInfo = None
+
+    @property
+    def CfwInstance(self):
+        r"""<p>防火墙实例id</p>
+        :rtype: str
+        """
+        return self._CfwInstance
+
+    @CfwInstance.setter
+    def CfwInstance(self, CfwInstance):
+        self._CfwInstance = CfwInstance
 
     @property
     def Mode(self):
@@ -31010,15 +31021,15 @@ class ModifyNatFwReSelectRequest(AbstractModel):
         self._Mode = Mode
 
     @property
-    def CfwInstance(self):
-        r"""<p>防火墙实例id</p>
-        :rtype: str
+    def FwCidrInfo(self):
+        r"""<p>指定防火墙使用网段信息</p>
+        :rtype: :class:`tencentcloud.cfw.v20190904.models.FwCidrInfo`
         """
-        return self._CfwInstance
+        return self._FwCidrInfo
 
-    @CfwInstance.setter
-    def CfwInstance(self, CfwInstance):
-        self._CfwInstance = CfwInstance
+    @FwCidrInfo.setter
+    def FwCidrInfo(self, FwCidrInfo):
+        self._FwCidrInfo = FwCidrInfo
 
     @property
     def NatGwList(self):
@@ -31033,7 +31044,7 @@ class ModifyNatFwReSelectRequest(AbstractModel):
 
     @property
     def VpcList(self):
-        r"""<p>新增模式重新接入的vpc列表，其中NatGwList和NatgwList只能传递一个。</p>
+        r"""<p>新增模式重新接入的vpc列表，其中NatGwList和VpcList只能传递一个。</p>
         :rtype: list of str
         """
         return self._VpcList
@@ -31042,26 +31053,15 @@ class ModifyNatFwReSelectRequest(AbstractModel):
     def VpcList(self, VpcList):
         self._VpcList = VpcList
 
-    @property
-    def FwCidrInfo(self):
-        r"""<p>指定防火墙使用网段信息</p>
-        :rtype: :class:`tencentcloud.cfw.v20190904.models.FwCidrInfo`
-        """
-        return self._FwCidrInfo
-
-    @FwCidrInfo.setter
-    def FwCidrInfo(self, FwCidrInfo):
-        self._FwCidrInfo = FwCidrInfo
-
 
     def _deserialize(self, params):
-        self._Mode = params.get("Mode")
         self._CfwInstance = params.get("CfwInstance")
-        self._NatGwList = params.get("NatGwList")
-        self._VpcList = params.get("VpcList")
+        self._Mode = params.get("Mode")
         if params.get("FwCidrInfo") is not None:
             self._FwCidrInfo = FwCidrInfo()
             self._FwCidrInfo._deserialize(params.get("FwCidrInfo"))
+        self._NatGwList = params.get("NatGwList")
+        self._VpcList = params.get("VpcList")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -33291,25 +33291,36 @@ class NatCcnSwitchConfig(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _CcnId: <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
+        :type CcnId: str
         :param _NatInsId: <p>NAT防火墙实例ID</p>
         :type NatInsId: str
-        :param _CcnId: <p>云联网实例ID</p>
-        :type CcnId: str
-        :param _SwitchMode: <p>开关接入模式，1:自动接入，2:手动接入</p>
-        :type SwitchMode: int
         :param _RoutingMode: <p>引流路由方法，0:多路由表，1:策略路由。自动接入模式仅支持策略路由(1)；手动接入模式支持多路由表(0)和策略路由(1)</p>
         :type RoutingMode: int
+        :param _SwitchMode: <p>开关接入模式，1:自动接入，2:手动接入</p>
+        :type SwitchMode: int
         :param _AccessInstanceList: <p>接入的实例列表</p>
         :type AccessInstanceList: list of AccessInstanceInfo
         :param _LeadVpcCidr: <p>引流VPC的CIDR网段</p>
         :type LeadVpcCidr: str
         """
-        self._NatInsId = None
         self._CcnId = None
-        self._SwitchMode = None
+        self._NatInsId = None
         self._RoutingMode = None
+        self._SwitchMode = None
         self._AccessInstanceList = None
         self._LeadVpcCidr = None
+
+    @property
+    def CcnId(self):
+        r"""<p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
+        :rtype: str
+        """
+        return self._CcnId
+
+    @CcnId.setter
+    def CcnId(self, CcnId):
+        self._CcnId = CcnId
 
     @property
     def NatInsId(self):
@@ -33323,15 +33334,15 @@ class NatCcnSwitchConfig(AbstractModel):
         self._NatInsId = NatInsId
 
     @property
-    def CcnId(self):
-        r"""<p>云联网实例ID</p>
-        :rtype: str
+    def RoutingMode(self):
+        r"""<p>引流路由方法，0:多路由表，1:策略路由。自动接入模式仅支持策略路由(1)；手动接入模式支持多路由表(0)和策略路由(1)</p>
+        :rtype: int
         """
-        return self._CcnId
+        return self._RoutingMode
 
-    @CcnId.setter
-    def CcnId(self, CcnId):
-        self._CcnId = CcnId
+    @RoutingMode.setter
+    def RoutingMode(self, RoutingMode):
+        self._RoutingMode = RoutingMode
 
     @property
     def SwitchMode(self):
@@ -33343,17 +33354,6 @@ class NatCcnSwitchConfig(AbstractModel):
     @SwitchMode.setter
     def SwitchMode(self, SwitchMode):
         self._SwitchMode = SwitchMode
-
-    @property
-    def RoutingMode(self):
-        r"""<p>引流路由方法，0:多路由表，1:策略路由。自动接入模式仅支持策略路由(1)；手动接入模式支持多路由表(0)和策略路由(1)</p>
-        :rtype: int
-        """
-        return self._RoutingMode
-
-    @RoutingMode.setter
-    def RoutingMode(self, RoutingMode):
-        self._RoutingMode = RoutingMode
 
     @property
     def AccessInstanceList(self):
@@ -33379,10 +33379,10 @@ class NatCcnSwitchConfig(AbstractModel):
 
 
     def _deserialize(self, params):
-        self._NatInsId = params.get("NatInsId")
         self._CcnId = params.get("CcnId")
-        self._SwitchMode = params.get("SwitchMode")
+        self._NatInsId = params.get("NatInsId")
         self._RoutingMode = params.get("RoutingMode")
+        self._SwitchMode = params.get("SwitchMode")
         if params.get("AccessInstanceList") is not None:
             self._AccessInstanceList = []
             for item in params.get("AccessInstanceList"):
@@ -34260,97 +34260,196 @@ class NatInstanceInfo(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _BandWidth: <p>实例带宽大小 Mbps</p>
+        :type BandWidth: int
+        :param _EipAddress: <p>公网ip数组</p>
+        :type EipAddress: list of str
+        :param _ElasticBandwidth: <p>弹性带宽，单位Mbps</p>
+        :type ElasticBandwidth: int
+        :param _ElasticSwitch: <p>弹性开关<br>1 打开<br>0 关闭</p>
+        :type ElasticSwitch: int
+        :param _ElasticTrafficSwitch: <p>按流量弹性开关</p><p>默认值：0</p>
+        :type ElasticTrafficSwitch: int
+        :param _EngineVersion: <p>实例引擎版本</p>
+        :type EngineVersion: str
+        :param _FwMode: <p>0: 新增模式，1:接入模式</p>
+        :type FwMode: int
+        :param _InFlowMax: <p>入向带宽峰值 bps</p>
+        :type InFlowMax: int
+        :param _IsFirstAfterPay: <p>是否首次开通按量付费<br>1 是<br>0 不是</p>
+        :type IsFirstAfterPay: int
         :param _NatinsId: <p>nat实例id</p>
         :type NatinsId: str
         :param _NatinsName: <p>nat实例名称</p>
         :type NatinsName: str
-        :param _Region: <p>实例所在地域</p>
-        :type Region: str
-        :param _FwMode: <p>0: 新增模式，1:接入模式</p>
-        :type FwMode: int
-        :param _BandWidth: <p>实例带宽大小 Mbps</p>
-        :type BandWidth: int
-        :param _InFlowMax: <p>入向带宽峰值 bps</p>
-        :type InFlowMax: int
+        :param _NeedProbeEngineUpdate: <p>是否需要升级引擎 支持 nat拨测 1需要 0不需要</p>
+        :type NeedProbeEngineUpdate: int
         :param _OutFlowMax: <p>出向带宽峰值 bps</p>
         :type OutFlowMax: int
-        :param _RegionZh: <p>地域中文信息</p>
-        :type RegionZh: str
-        :param _EipAddress: <p>公网ip数组</p>
-        :type EipAddress: list of str
-        :param _VpcIp: <p>内外使用ip数组</p>
-        :type VpcIp: list of str
-        :param _Subnets: <p>实例关联子网数组</p>
-        :type Subnets: list of str
-        :param _Status: <p>0 :正常 1：正在初始化</p>
-        :type Status: int
+        :param _Region: <p>实例所在地域</p>
+        :type Region: str
         :param _RegionDetail: <p>地域区域信息</p>
         :type RegionDetail: str
-        :param _ZoneZh: <p>实例所在可用区</p>
-        :type ZoneZh: str
-        :param _ZoneZhBak: <p>实例所在可用区</p>
-        :type ZoneZhBak: str
-        :param _RuleUsed: <p>已使用规则数</p>
-        :type RuleUsed: int
-        :param _RuleMax: <p>实例的规则限制最大规格数</p>
-        :type RuleMax: int
-        :param _EngineVersion: <p>实例引擎版本</p>
-        :type EngineVersion: str
-        :param _UpdateEnable: <p>引擎是否可升级：0，不可升级；1，可升级</p>
-        :type UpdateEnable: int
-        :param _NeedProbeEngineUpdate: <p>是的需要升级引擎 支持 nat拨测 1需要 0不需要</p>
-        :type NeedProbeEngineUpdate: int
-        :param _TrafficMode: <p>引擎运行模式，Normal:正常, OnlyRoute:透明模式</p>
-        :type TrafficMode: str
-        :param _Zone: <p>实例主所在可用区</p>
-        :type Zone: str
-        :param _ZoneBak: <p>实例备所在可用区</p>
-        :type ZoneBak: str
+        :param _RegionZh: <p>地域中文信息</p>
+        :type RegionZh: str
         :param _ReserveTime: <p>引擎预约升级时间</p>
         :type ReserveTime: str
         :param _ReserveVersion: <p>引擎预约升级版本</p>
         :type ReserveVersion: str
         :param _ReserveVersionState: <p>引擎预约升级版本状态 stable:稳定版；previewed:预览版</p>
         :type ReserveVersionState: str
-        :param _ElasticSwitch: <p>弹性开关<br>1 打开<br>0 关闭</p>
-        :type ElasticSwitch: int
-        :param _ElasticBandwidth: <p>弹性带宽，单位Mbps</p>
-        :type ElasticBandwidth: int
-        :param _IsFirstAfterPay: <p>是否首次开通按量付费<br>1 是<br>0 不是</p>
-        :type IsFirstAfterPay: int
-        :param _ElasticTrafficSwitch: <p>按流量弹性开关</p><p>默认值：0</p>
-        :type ElasticTrafficSwitch: int
+        :param _RuleMax: <p>实例的规则限制最大规格数</p>
+        :type RuleMax: int
+        :param _RuleUsed: <p>已使用规则数</p>
+        :type RuleUsed: int
+        :param _Status: <p>0 :正常 1：正在初始化</p>
+        :type Status: int
+        :param _Subnets: <p>实例关联子网数组</p>
+        :type Subnets: list of str
+        :param _TrafficMode: <p>引擎运行模式，Normal:正常, OnlyRoute:透明模式</p>
+        :type TrafficMode: str
+        :param _UpdateEnable: <p>引擎是否可升级：0，不可升级；1，可升级</p>
+        :type UpdateEnable: int
+        :param _VpcIp: <p>内外使用ip数组</p>
+        :type VpcIp: list of str
+        :param _Zone: <p>实例主所在可用区</p>
+        :type Zone: str
+        :param _ZoneBak: <p>实例备所在可用区</p>
+        :type ZoneBak: str
+        :param _ZoneZh: <p>实例所在可用区</p>
+        :type ZoneZh: str
+        :param _ZoneZhBak: <p>实例所在可用区</p>
+        :type ZoneZhBak: str
         """
+        self._BandWidth = None
+        self._EipAddress = None
+        self._ElasticBandwidth = None
+        self._ElasticSwitch = None
+        self._ElasticTrafficSwitch = None
+        self._EngineVersion = None
+        self._FwMode = None
+        self._InFlowMax = None
+        self._IsFirstAfterPay = None
         self._NatinsId = None
         self._NatinsName = None
-        self._Region = None
-        self._FwMode = None
-        self._BandWidth = None
-        self._InFlowMax = None
-        self._OutFlowMax = None
-        self._RegionZh = None
-        self._EipAddress = None
-        self._VpcIp = None
-        self._Subnets = None
-        self._Status = None
-        self._RegionDetail = None
-        self._ZoneZh = None
-        self._ZoneZhBak = None
-        self._RuleUsed = None
-        self._RuleMax = None
-        self._EngineVersion = None
-        self._UpdateEnable = None
         self._NeedProbeEngineUpdate = None
-        self._TrafficMode = None
-        self._Zone = None
-        self._ZoneBak = None
+        self._OutFlowMax = None
+        self._Region = None
+        self._RegionDetail = None
+        self._RegionZh = None
         self._ReserveTime = None
         self._ReserveVersion = None
         self._ReserveVersionState = None
-        self._ElasticSwitch = None
-        self._ElasticBandwidth = None
-        self._IsFirstAfterPay = None
-        self._ElasticTrafficSwitch = None
+        self._RuleMax = None
+        self._RuleUsed = None
+        self._Status = None
+        self._Subnets = None
+        self._TrafficMode = None
+        self._UpdateEnable = None
+        self._VpcIp = None
+        self._Zone = None
+        self._ZoneBak = None
+        self._ZoneZh = None
+        self._ZoneZhBak = None
+
+    @property
+    def BandWidth(self):
+        r"""<p>实例带宽大小 Mbps</p>
+        :rtype: int
+        """
+        return self._BandWidth
+
+    @BandWidth.setter
+    def BandWidth(self, BandWidth):
+        self._BandWidth = BandWidth
+
+    @property
+    def EipAddress(self):
+        r"""<p>公网ip数组</p>
+        :rtype: list of str
+        """
+        return self._EipAddress
+
+    @EipAddress.setter
+    def EipAddress(self, EipAddress):
+        self._EipAddress = EipAddress
+
+    @property
+    def ElasticBandwidth(self):
+        r"""<p>弹性带宽，单位Mbps</p>
+        :rtype: int
+        """
+        return self._ElasticBandwidth
+
+    @ElasticBandwidth.setter
+    def ElasticBandwidth(self, ElasticBandwidth):
+        self._ElasticBandwidth = ElasticBandwidth
+
+    @property
+    def ElasticSwitch(self):
+        r"""<p>弹性开关<br>1 打开<br>0 关闭</p>
+        :rtype: int
+        """
+        return self._ElasticSwitch
+
+    @ElasticSwitch.setter
+    def ElasticSwitch(self, ElasticSwitch):
+        self._ElasticSwitch = ElasticSwitch
+
+    @property
+    def ElasticTrafficSwitch(self):
+        r"""<p>按流量弹性开关</p><p>默认值：0</p>
+        :rtype: int
+        """
+        return self._ElasticTrafficSwitch
+
+    @ElasticTrafficSwitch.setter
+    def ElasticTrafficSwitch(self, ElasticTrafficSwitch):
+        self._ElasticTrafficSwitch = ElasticTrafficSwitch
+
+    @property
+    def EngineVersion(self):
+        r"""<p>实例引擎版本</p>
+        :rtype: str
+        """
+        return self._EngineVersion
+
+    @EngineVersion.setter
+    def EngineVersion(self, EngineVersion):
+        self._EngineVersion = EngineVersion
+
+    @property
+    def FwMode(self):
+        r"""<p>0: 新增模式，1:接入模式</p>
+        :rtype: int
+        """
+        return self._FwMode
+
+    @FwMode.setter
+    def FwMode(self, FwMode):
+        self._FwMode = FwMode
+
+    @property
+    def InFlowMax(self):
+        r"""<p>入向带宽峰值 bps</p>
+        :rtype: int
+        """
+        return self._InFlowMax
+
+    @InFlowMax.setter
+    def InFlowMax(self, InFlowMax):
+        self._InFlowMax = InFlowMax
+
+    @property
+    def IsFirstAfterPay(self):
+        r"""<p>是否首次开通按量付费<br>1 是<br>0 不是</p>
+        :rtype: int
+        """
+        return self._IsFirstAfterPay
+
+    @IsFirstAfterPay.setter
+    def IsFirstAfterPay(self, IsFirstAfterPay):
+        self._IsFirstAfterPay = IsFirstAfterPay
 
     @property
     def NatinsId(self):
@@ -34375,48 +34474,15 @@ class NatInstanceInfo(AbstractModel):
         self._NatinsName = NatinsName
 
     @property
-    def Region(self):
-        r"""<p>实例所在地域</p>
-        :rtype: str
-        """
-        return self._Region
-
-    @Region.setter
-    def Region(self, Region):
-        self._Region = Region
-
-    @property
-    def FwMode(self):
-        r"""<p>0: 新增模式，1:接入模式</p>
+    def NeedProbeEngineUpdate(self):
+        r"""<p>是否需要升级引擎 支持 nat拨测 1需要 0不需要</p>
         :rtype: int
         """
-        return self._FwMode
+        return self._NeedProbeEngineUpdate
 
-    @FwMode.setter
-    def FwMode(self, FwMode):
-        self._FwMode = FwMode
-
-    @property
-    def BandWidth(self):
-        r"""<p>实例带宽大小 Mbps</p>
-        :rtype: int
-        """
-        return self._BandWidth
-
-    @BandWidth.setter
-    def BandWidth(self, BandWidth):
-        self._BandWidth = BandWidth
-
-    @property
-    def InFlowMax(self):
-        r"""<p>入向带宽峰值 bps</p>
-        :rtype: int
-        """
-        return self._InFlowMax
-
-    @InFlowMax.setter
-    def InFlowMax(self, InFlowMax):
-        self._InFlowMax = InFlowMax
+    @NeedProbeEngineUpdate.setter
+    def NeedProbeEngineUpdate(self, NeedProbeEngineUpdate):
+        self._NeedProbeEngineUpdate = NeedProbeEngineUpdate
 
     @property
     def OutFlowMax(self):
@@ -34430,59 +34496,15 @@ class NatInstanceInfo(AbstractModel):
         self._OutFlowMax = OutFlowMax
 
     @property
-    def RegionZh(self):
-        r"""<p>地域中文信息</p>
+    def Region(self):
+        r"""<p>实例所在地域</p>
         :rtype: str
         """
-        return self._RegionZh
+        return self._Region
 
-    @RegionZh.setter
-    def RegionZh(self, RegionZh):
-        self._RegionZh = RegionZh
-
-    @property
-    def EipAddress(self):
-        r"""<p>公网ip数组</p>
-        :rtype: list of str
-        """
-        return self._EipAddress
-
-    @EipAddress.setter
-    def EipAddress(self, EipAddress):
-        self._EipAddress = EipAddress
-
-    @property
-    def VpcIp(self):
-        r"""<p>内外使用ip数组</p>
-        :rtype: list of str
-        """
-        return self._VpcIp
-
-    @VpcIp.setter
-    def VpcIp(self, VpcIp):
-        self._VpcIp = VpcIp
-
-    @property
-    def Subnets(self):
-        r"""<p>实例关联子网数组</p>
-        :rtype: list of str
-        """
-        return self._Subnets
-
-    @Subnets.setter
-    def Subnets(self, Subnets):
-        self._Subnets = Subnets
-
-    @property
-    def Status(self):
-        r"""<p>0 :正常 1：正在初始化</p>
-        :rtype: int
-        """
-        return self._Status
-
-    @Status.setter
-    def Status(self, Status):
-        self._Status = Status
+    @Region.setter
+    def Region(self, Region):
+        self._Region = Region
 
     @property
     def RegionDetail(self):
@@ -34496,114 +34518,15 @@ class NatInstanceInfo(AbstractModel):
         self._RegionDetail = RegionDetail
 
     @property
-    def ZoneZh(self):
-        r"""<p>实例所在可用区</p>
+    def RegionZh(self):
+        r"""<p>地域中文信息</p>
         :rtype: str
         """
-        return self._ZoneZh
+        return self._RegionZh
 
-    @ZoneZh.setter
-    def ZoneZh(self, ZoneZh):
-        self._ZoneZh = ZoneZh
-
-    @property
-    def ZoneZhBak(self):
-        r"""<p>实例所在可用区</p>
-        :rtype: str
-        """
-        return self._ZoneZhBak
-
-    @ZoneZhBak.setter
-    def ZoneZhBak(self, ZoneZhBak):
-        self._ZoneZhBak = ZoneZhBak
-
-    @property
-    def RuleUsed(self):
-        r"""<p>已使用规则数</p>
-        :rtype: int
-        """
-        return self._RuleUsed
-
-    @RuleUsed.setter
-    def RuleUsed(self, RuleUsed):
-        self._RuleUsed = RuleUsed
-
-    @property
-    def RuleMax(self):
-        r"""<p>实例的规则限制最大规格数</p>
-        :rtype: int
-        """
-        return self._RuleMax
-
-    @RuleMax.setter
-    def RuleMax(self, RuleMax):
-        self._RuleMax = RuleMax
-
-    @property
-    def EngineVersion(self):
-        r"""<p>实例引擎版本</p>
-        :rtype: str
-        """
-        return self._EngineVersion
-
-    @EngineVersion.setter
-    def EngineVersion(self, EngineVersion):
-        self._EngineVersion = EngineVersion
-
-    @property
-    def UpdateEnable(self):
-        r"""<p>引擎是否可升级：0，不可升级；1，可升级</p>
-        :rtype: int
-        """
-        return self._UpdateEnable
-
-    @UpdateEnable.setter
-    def UpdateEnable(self, UpdateEnable):
-        self._UpdateEnable = UpdateEnable
-
-    @property
-    def NeedProbeEngineUpdate(self):
-        r"""<p>是的需要升级引擎 支持 nat拨测 1需要 0不需要</p>
-        :rtype: int
-        """
-        return self._NeedProbeEngineUpdate
-
-    @NeedProbeEngineUpdate.setter
-    def NeedProbeEngineUpdate(self, NeedProbeEngineUpdate):
-        self._NeedProbeEngineUpdate = NeedProbeEngineUpdate
-
-    @property
-    def TrafficMode(self):
-        r"""<p>引擎运行模式，Normal:正常, OnlyRoute:透明模式</p>
-        :rtype: str
-        """
-        return self._TrafficMode
-
-    @TrafficMode.setter
-    def TrafficMode(self, TrafficMode):
-        self._TrafficMode = TrafficMode
-
-    @property
-    def Zone(self):
-        r"""<p>实例主所在可用区</p>
-        :rtype: str
-        """
-        return self._Zone
-
-    @Zone.setter
-    def Zone(self, Zone):
-        self._Zone = Zone
-
-    @property
-    def ZoneBak(self):
-        r"""<p>实例备所在可用区</p>
-        :rtype: str
-        """
-        return self._ZoneBak
-
-    @ZoneBak.setter
-    def ZoneBak(self, ZoneBak):
-        self._ZoneBak = ZoneBak
+    @RegionZh.setter
+    def RegionZh(self, RegionZh):
+        self._RegionZh = RegionZh
 
     @property
     def ReserveTime(self):
@@ -34639,81 +34562,158 @@ class NatInstanceInfo(AbstractModel):
         self._ReserveVersionState = ReserveVersionState
 
     @property
-    def ElasticSwitch(self):
-        r"""<p>弹性开关<br>1 打开<br>0 关闭</p>
+    def RuleMax(self):
+        r"""<p>实例的规则限制最大规格数</p>
         :rtype: int
         """
-        return self._ElasticSwitch
+        return self._RuleMax
 
-    @ElasticSwitch.setter
-    def ElasticSwitch(self, ElasticSwitch):
-        self._ElasticSwitch = ElasticSwitch
+    @RuleMax.setter
+    def RuleMax(self, RuleMax):
+        self._RuleMax = RuleMax
 
     @property
-    def ElasticBandwidth(self):
-        r"""<p>弹性带宽，单位Mbps</p>
+    def RuleUsed(self):
+        r"""<p>已使用规则数</p>
         :rtype: int
         """
-        return self._ElasticBandwidth
+        return self._RuleUsed
 
-    @ElasticBandwidth.setter
-    def ElasticBandwidth(self, ElasticBandwidth):
-        self._ElasticBandwidth = ElasticBandwidth
+    @RuleUsed.setter
+    def RuleUsed(self, RuleUsed):
+        self._RuleUsed = RuleUsed
 
     @property
-    def IsFirstAfterPay(self):
-        r"""<p>是否首次开通按量付费<br>1 是<br>0 不是</p>
+    def Status(self):
+        r"""<p>0 :正常 1：正在初始化</p>
         :rtype: int
         """
-        return self._IsFirstAfterPay
+        return self._Status
 
-    @IsFirstAfterPay.setter
-    def IsFirstAfterPay(self, IsFirstAfterPay):
-        self._IsFirstAfterPay = IsFirstAfterPay
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
 
     @property
-    def ElasticTrafficSwitch(self):
-        r"""<p>按流量弹性开关</p><p>默认值：0</p>
+    def Subnets(self):
+        r"""<p>实例关联子网数组</p>
+        :rtype: list of str
+        """
+        return self._Subnets
+
+    @Subnets.setter
+    def Subnets(self, Subnets):
+        self._Subnets = Subnets
+
+    @property
+    def TrafficMode(self):
+        r"""<p>引擎运行模式，Normal:正常, OnlyRoute:透明模式</p>
+        :rtype: str
+        """
+        return self._TrafficMode
+
+    @TrafficMode.setter
+    def TrafficMode(self, TrafficMode):
+        self._TrafficMode = TrafficMode
+
+    @property
+    def UpdateEnable(self):
+        r"""<p>引擎是否可升级：0，不可升级；1，可升级</p>
         :rtype: int
         """
-        return self._ElasticTrafficSwitch
+        return self._UpdateEnable
 
-    @ElasticTrafficSwitch.setter
-    def ElasticTrafficSwitch(self, ElasticTrafficSwitch):
-        self._ElasticTrafficSwitch = ElasticTrafficSwitch
+    @UpdateEnable.setter
+    def UpdateEnable(self, UpdateEnable):
+        self._UpdateEnable = UpdateEnable
+
+    @property
+    def VpcIp(self):
+        r"""<p>内外使用ip数组</p>
+        :rtype: list of str
+        """
+        return self._VpcIp
+
+    @VpcIp.setter
+    def VpcIp(self, VpcIp):
+        self._VpcIp = VpcIp
+
+    @property
+    def Zone(self):
+        r"""<p>实例主所在可用区</p>
+        :rtype: str
+        """
+        return self._Zone
+
+    @Zone.setter
+    def Zone(self, Zone):
+        self._Zone = Zone
+
+    @property
+    def ZoneBak(self):
+        r"""<p>实例备所在可用区</p>
+        :rtype: str
+        """
+        return self._ZoneBak
+
+    @ZoneBak.setter
+    def ZoneBak(self, ZoneBak):
+        self._ZoneBak = ZoneBak
+
+    @property
+    def ZoneZh(self):
+        r"""<p>实例所在可用区</p>
+        :rtype: str
+        """
+        return self._ZoneZh
+
+    @ZoneZh.setter
+    def ZoneZh(self, ZoneZh):
+        self._ZoneZh = ZoneZh
+
+    @property
+    def ZoneZhBak(self):
+        r"""<p>实例所在可用区</p>
+        :rtype: str
+        """
+        return self._ZoneZhBak
+
+    @ZoneZhBak.setter
+    def ZoneZhBak(self, ZoneZhBak):
+        self._ZoneZhBak = ZoneZhBak
 
 
     def _deserialize(self, params):
+        self._BandWidth = params.get("BandWidth")
+        self._EipAddress = params.get("EipAddress")
+        self._ElasticBandwidth = params.get("ElasticBandwidth")
+        self._ElasticSwitch = params.get("ElasticSwitch")
+        self._ElasticTrafficSwitch = params.get("ElasticTrafficSwitch")
+        self._EngineVersion = params.get("EngineVersion")
+        self._FwMode = params.get("FwMode")
+        self._InFlowMax = params.get("InFlowMax")
+        self._IsFirstAfterPay = params.get("IsFirstAfterPay")
         self._NatinsId = params.get("NatinsId")
         self._NatinsName = params.get("NatinsName")
-        self._Region = params.get("Region")
-        self._FwMode = params.get("FwMode")
-        self._BandWidth = params.get("BandWidth")
-        self._InFlowMax = params.get("InFlowMax")
-        self._OutFlowMax = params.get("OutFlowMax")
-        self._RegionZh = params.get("RegionZh")
-        self._EipAddress = params.get("EipAddress")
-        self._VpcIp = params.get("VpcIp")
-        self._Subnets = params.get("Subnets")
-        self._Status = params.get("Status")
-        self._RegionDetail = params.get("RegionDetail")
-        self._ZoneZh = params.get("ZoneZh")
-        self._ZoneZhBak = params.get("ZoneZhBak")
-        self._RuleUsed = params.get("RuleUsed")
-        self._RuleMax = params.get("RuleMax")
-        self._EngineVersion = params.get("EngineVersion")
-        self._UpdateEnable = params.get("UpdateEnable")
         self._NeedProbeEngineUpdate = params.get("NeedProbeEngineUpdate")
-        self._TrafficMode = params.get("TrafficMode")
-        self._Zone = params.get("Zone")
-        self._ZoneBak = params.get("ZoneBak")
+        self._OutFlowMax = params.get("OutFlowMax")
+        self._Region = params.get("Region")
+        self._RegionDetail = params.get("RegionDetail")
+        self._RegionZh = params.get("RegionZh")
         self._ReserveTime = params.get("ReserveTime")
         self._ReserveVersion = params.get("ReserveVersion")
         self._ReserveVersionState = params.get("ReserveVersionState")
-        self._ElasticSwitch = params.get("ElasticSwitch")
-        self._ElasticBandwidth = params.get("ElasticBandwidth")
-        self._IsFirstAfterPay = params.get("IsFirstAfterPay")
-        self._ElasticTrafficSwitch = params.get("ElasticTrafficSwitch")
+        self._RuleMax = params.get("RuleMax")
+        self._RuleUsed = params.get("RuleUsed")
+        self._Status = params.get("Status")
+        self._Subnets = params.get("Subnets")
+        self._TrafficMode = params.get("TrafficMode")
+        self._UpdateEnable = params.get("UpdateEnable")
+        self._VpcIp = params.get("VpcIp")
+        self._Zone = params.get("Zone")
+        self._ZoneBak = params.get("ZoneBak")
+        self._ZoneZh = params.get("ZoneZh")
+        self._ZoneZhBak = params.get("ZoneZhBak")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -35090,19 +35090,30 @@ class NetInstancesInfo(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _InstanceCidr: 网络cidr (多段以逗号分隔)
+        :type InstanceCidr: str
         :param _InstanceId: 网络实例ID
         :type InstanceId: str
         :param _InstanceName: 网络实例名称
         :type InstanceName: str
-        :param _InstanceCidr: 网络cidr (多段以逗号分隔)
-        :type InstanceCidr: str
         :param _Region: 网络实例所在地域
         :type Region: str
         """
+        self._InstanceCidr = None
         self._InstanceId = None
         self._InstanceName = None
-        self._InstanceCidr = None
         self._Region = None
+
+    @property
+    def InstanceCidr(self):
+        r"""网络cidr (多段以逗号分隔)
+        :rtype: str
+        """
+        return self._InstanceCidr
+
+    @InstanceCidr.setter
+    def InstanceCidr(self, InstanceCidr):
+        self._InstanceCidr = InstanceCidr
 
     @property
     def InstanceId(self):
@@ -35127,17 +35138,6 @@ class NetInstancesInfo(AbstractModel):
         self._InstanceName = InstanceName
 
     @property
-    def InstanceCidr(self):
-        r"""网络cidr (多段以逗号分隔)
-        :rtype: str
-        """
-        return self._InstanceCidr
-
-    @InstanceCidr.setter
-    def InstanceCidr(self, InstanceCidr):
-        self._InstanceCidr = InstanceCidr
-
-    @property
     def Region(self):
         r"""网络实例所在地域
         :rtype: str
@@ -35150,9 +35150,9 @@ class NetInstancesInfo(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._InstanceCidr = params.get("InstanceCidr")
         self._InstanceId = params.get("InstanceId")
         self._InstanceName = params.get("InstanceName")
-        self._InstanceCidr = params.get("InstanceCidr")
         self._Region = params.get("Region")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
@@ -35173,14 +35173,14 @@ class NewModeItems(AbstractModel):
         r"""
         :param _VpcList: 新增模式下接入的vpc列表
         :type VpcList: list of str
-        :param _Eips: 新增模式下绑定的出口弹性公网ip列表，其中Eips和AddCount至少传递一个。
-        :type Eips: list of str
         :param _AddCount: 新增模式下新增绑定的出口弹性公网ip个数，其中Eips和AddCount至少传递一个。
         :type AddCount: int
+        :param _Eips: 新增模式下绑定的出口弹性公网ip列表，其中Eips和AddCount至少传递一个。
+        :type Eips: list of str
         """
         self._VpcList = None
-        self._Eips = None
         self._AddCount = None
+        self._Eips = None
 
     @property
     def VpcList(self):
@@ -35194,17 +35194,6 @@ class NewModeItems(AbstractModel):
         self._VpcList = VpcList
 
     @property
-    def Eips(self):
-        r"""新增模式下绑定的出口弹性公网ip列表，其中Eips和AddCount至少传递一个。
-        :rtype: list of str
-        """
-        return self._Eips
-
-    @Eips.setter
-    def Eips(self, Eips):
-        self._Eips = Eips
-
-    @property
     def AddCount(self):
         r"""新增模式下新增绑定的出口弹性公网ip个数，其中Eips和AddCount至少传递一个。
         :rtype: int
@@ -35215,11 +35204,22 @@ class NewModeItems(AbstractModel):
     def AddCount(self, AddCount):
         self._AddCount = AddCount
 
+    @property
+    def Eips(self):
+        r"""新增模式下绑定的出口弹性公网ip列表，其中Eips和AddCount至少传递一个。
+        :rtype: list of str
+        """
+        return self._Eips
+
+    @Eips.setter
+    def Eips(self, Eips):
+        self._Eips = Eips
+
 
     def _deserialize(self, params):
         self._VpcList = params.get("VpcList")
-        self._Eips = params.get("Eips")
         self._AddCount = params.get("AddCount")
+        self._Eips = params.get("Eips")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -35237,58 +35237,36 @@ class OfflineExportTask(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TaskId: 任务ID
-        :type TaskId: str
-        :param _TaskName: 任务名称
-        :type TaskName: str
         :param _CreateTime: 创建时间
         :type CreateTime: str
         :param _DataLength: 日志总数
         :type DataLength: int
-        :param _Status: 任务状态，0等待下载，1下载中，2下载完成，3下载失败，4文件过期
-        :type Status: int
+        :param _ErrorInfo: 导出失败信息
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ErrorInfo: str
         :param _ExpireTime: 文件过期时间
         :type ExpireTime: str
         :param _Progress: 下载进度
         :type Progress: float
-        :param _ErrorInfo: 导出失败信息
-注意：此字段可能返回 null，表示取不到有效值。
-        :type ErrorInfo: str
+        :param _Status: 任务状态，0等待下载，1下载中，2下载完成，3下载失败，4文件过期
+        :type Status: int
+        :param _TaskId: 任务ID
+        :type TaskId: str
+        :param _TaskName: 任务名称
+        :type TaskName: str
         :param _UseUserCos: 是否使用Cos
 注意：此字段可能返回 null，表示取不到有效值。
         :type UseUserCos: int
         """
-        self._TaskId = None
-        self._TaskName = None
         self._CreateTime = None
         self._DataLength = None
-        self._Status = None
+        self._ErrorInfo = None
         self._ExpireTime = None
         self._Progress = None
-        self._ErrorInfo = None
+        self._Status = None
+        self._TaskId = None
+        self._TaskName = None
         self._UseUserCos = None
-
-    @property
-    def TaskId(self):
-        r"""任务ID
-        :rtype: str
-        """
-        return self._TaskId
-
-    @TaskId.setter
-    def TaskId(self, TaskId):
-        self._TaskId = TaskId
-
-    @property
-    def TaskName(self):
-        r"""任务名称
-        :rtype: str
-        """
-        return self._TaskName
-
-    @TaskName.setter
-    def TaskName(self, TaskName):
-        self._TaskName = TaskName
 
     @property
     def CreateTime(self):
@@ -35313,15 +35291,16 @@ class OfflineExportTask(AbstractModel):
         self._DataLength = DataLength
 
     @property
-    def Status(self):
-        r"""任务状态，0等待下载，1下载中，2下载完成，3下载失败，4文件过期
-        :rtype: int
+    def ErrorInfo(self):
+        r"""导出失败信息
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
         """
-        return self._Status
+        return self._ErrorInfo
 
-    @Status.setter
-    def Status(self, Status):
-        self._Status = Status
+    @ErrorInfo.setter
+    def ErrorInfo(self, ErrorInfo):
+        self._ErrorInfo = ErrorInfo
 
     @property
     def ExpireTime(self):
@@ -35346,16 +35325,37 @@ class OfflineExportTask(AbstractModel):
         self._Progress = Progress
 
     @property
-    def ErrorInfo(self):
-        r"""导出失败信息
-注意：此字段可能返回 null，表示取不到有效值。
+    def Status(self):
+        r"""任务状态，0等待下载，1下载中，2下载完成，3下载失败，4文件过期
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def TaskId(self):
+        r"""任务ID
         :rtype: str
         """
-        return self._ErrorInfo
+        return self._TaskId
 
-    @ErrorInfo.setter
-    def ErrorInfo(self, ErrorInfo):
-        self._ErrorInfo = ErrorInfo
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def TaskName(self):
+        r"""任务名称
+        :rtype: str
+        """
+        return self._TaskName
+
+    @TaskName.setter
+    def TaskName(self, TaskName):
+        self._TaskName = TaskName
 
     @property
     def UseUserCos(self):
@@ -35371,14 +35371,14 @@ class OfflineExportTask(AbstractModel):
 
 
     def _deserialize(self, params):
-        self._TaskId = params.get("TaskId")
-        self._TaskName = params.get("TaskName")
         self._CreateTime = params.get("CreateTime")
         self._DataLength = params.get("DataLength")
-        self._Status = params.get("Status")
+        self._ErrorInfo = params.get("ErrorInfo")
         self._ExpireTime = params.get("ExpireTime")
         self._Progress = params.get("Progress")
-        self._ErrorInfo = params.get("ErrorInfo")
+        self._Status = params.get("Status")
+        self._TaskId = params.get("TaskId")
+        self._TaskName = params.get("TaskName")
         self._UseUserCos = params.get("UseUserCos")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
@@ -38547,141 +38547,64 @@ class RuleInfoData(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _OrderIndex: 执行顺序
-        :type OrderIndex: int
-        :param _SourceIp: 访问源
-        :type SourceIp: str
-        :param _TargetIp: 访问目的
-        :type TargetIp: str
-        :param _Protocol: 协议
-        :type Protocol: str
-        :param _Strategy: 策略, 0：观察，1：阻断，2：放行
-        :type Strategy: str
-        :param _SourceType: 访问源类型，1是IP，3是域名，4是IP地址模板，5是域名地址模板
-        :type SourceType: int
-        :param _Direction: 方向，0：出站，1：入站
-        :type Direction: int
         :param _Detail: 描述
         :type Detail: str
+        :param _Direction: 方向，0：出站，1：入站
+        :type Direction: int
+        :param _OrderIndex: 执行顺序
+        :type OrderIndex: int
+        :param _Protocol: 协议
+        :type Protocol: str
+        :param _SourceIp: 访问源
+        :type SourceIp: str
+        :param _SourceType: 访问源类型，1是IP，3是域名，4是IP地址模板，5是域名地址模板
+        :type SourceType: int
+        :param _Strategy: 策略, 0：观察，1：阻断，2：放行
+        :type Strategy: str
+        :param _TargetIp: 访问目的
+        :type TargetIp: str
         :param _TargetType: 访问目的类型，1是IP，3是域名，4是IP地址模板，5是域名地址模板
         :type TargetType: int
-        :param _Port: 端口
-        :type Port: str
-        :param _Id: id值
-        :type Id: int
-        :param _LogId: 日志id，从告警处创建必传，其它为空
-        :type LogId: str
         :param _City: 城市Code
         :type City: int
-        :param _Country: 国家Code
-        :type Country: int
-        :param _CloudCode: 云厂商，支持多个，以逗号分隔， 1:腾讯云（仅中国香港及海外）,2:阿里云,3:亚马逊云,4:华为云,5:微软云
-        :type CloudCode: str
-        :param _IsRegion: 是否为地域
-        :type IsRegion: int
         :param _CityName: 城市名
         :type CityName: str
+        :param _CloudCode: 云厂商，支持多个，以逗号分隔， 1:腾讯云（仅中国香港及海外）,2:阿里云,3:亚马逊云,4:华为云,5:微软云
+        :type CloudCode: str
+        :param _Country: 国家Code
+        :type Country: int
         :param _CountryName: 国家名
         :type CountryName: str
+        :param _Id: id值
+        :type Id: int
+        :param _IsRegion: 是否为地域
+        :type IsRegion: int
+        :param _LogId: 日志id，从告警处创建必传，其它为空
+        :type LogId: str
+        :param _Port: 端口
+        :type Port: str
         :param _RegionIso: 国家二位iso代码或者省份缩写代码
         :type RegionIso: str
         """
-        self._OrderIndex = None
-        self._SourceIp = None
-        self._TargetIp = None
-        self._Protocol = None
-        self._Strategy = None
-        self._SourceType = None
-        self._Direction = None
         self._Detail = None
+        self._Direction = None
+        self._OrderIndex = None
+        self._Protocol = None
+        self._SourceIp = None
+        self._SourceType = None
+        self._Strategy = None
+        self._TargetIp = None
         self._TargetType = None
-        self._Port = None
-        self._Id = None
-        self._LogId = None
         self._City = None
-        self._Country = None
-        self._CloudCode = None
-        self._IsRegion = None
         self._CityName = None
+        self._CloudCode = None
+        self._Country = None
         self._CountryName = None
+        self._Id = None
+        self._IsRegion = None
+        self._LogId = None
+        self._Port = None
         self._RegionIso = None
-
-    @property
-    def OrderIndex(self):
-        r"""执行顺序
-        :rtype: int
-        """
-        return self._OrderIndex
-
-    @OrderIndex.setter
-    def OrderIndex(self, OrderIndex):
-        self._OrderIndex = OrderIndex
-
-    @property
-    def SourceIp(self):
-        r"""访问源
-        :rtype: str
-        """
-        return self._SourceIp
-
-    @SourceIp.setter
-    def SourceIp(self, SourceIp):
-        self._SourceIp = SourceIp
-
-    @property
-    def TargetIp(self):
-        r"""访问目的
-        :rtype: str
-        """
-        return self._TargetIp
-
-    @TargetIp.setter
-    def TargetIp(self, TargetIp):
-        self._TargetIp = TargetIp
-
-    @property
-    def Protocol(self):
-        r"""协议
-        :rtype: str
-        """
-        return self._Protocol
-
-    @Protocol.setter
-    def Protocol(self, Protocol):
-        self._Protocol = Protocol
-
-    @property
-    def Strategy(self):
-        r"""策略, 0：观察，1：阻断，2：放行
-        :rtype: str
-        """
-        return self._Strategy
-
-    @Strategy.setter
-    def Strategy(self, Strategy):
-        self._Strategy = Strategy
-
-    @property
-    def SourceType(self):
-        r"""访问源类型，1是IP，3是域名，4是IP地址模板，5是域名地址模板
-        :rtype: int
-        """
-        return self._SourceType
-
-    @SourceType.setter
-    def SourceType(self, SourceType):
-        self._SourceType = SourceType
-
-    @property
-    def Direction(self):
-        r"""方向，0：出站，1：入站
-        :rtype: int
-        """
-        return self._Direction
-
-    @Direction.setter
-    def Direction(self, Direction):
-        self._Direction = Direction
 
     @property
     def Detail(self):
@@ -38695,6 +38618,83 @@ class RuleInfoData(AbstractModel):
         self._Detail = Detail
 
     @property
+    def Direction(self):
+        r"""方向，0：出站，1：入站
+        :rtype: int
+        """
+        return self._Direction
+
+    @Direction.setter
+    def Direction(self, Direction):
+        self._Direction = Direction
+
+    @property
+    def OrderIndex(self):
+        r"""执行顺序
+        :rtype: int
+        """
+        return self._OrderIndex
+
+    @OrderIndex.setter
+    def OrderIndex(self, OrderIndex):
+        self._OrderIndex = OrderIndex
+
+    @property
+    def Protocol(self):
+        r"""协议
+        :rtype: str
+        """
+        return self._Protocol
+
+    @Protocol.setter
+    def Protocol(self, Protocol):
+        self._Protocol = Protocol
+
+    @property
+    def SourceIp(self):
+        r"""访问源
+        :rtype: str
+        """
+        return self._SourceIp
+
+    @SourceIp.setter
+    def SourceIp(self, SourceIp):
+        self._SourceIp = SourceIp
+
+    @property
+    def SourceType(self):
+        r"""访问源类型，1是IP，3是域名，4是IP地址模板，5是域名地址模板
+        :rtype: int
+        """
+        return self._SourceType
+
+    @SourceType.setter
+    def SourceType(self, SourceType):
+        self._SourceType = SourceType
+
+    @property
+    def Strategy(self):
+        r"""策略, 0：观察，1：阻断，2：放行
+        :rtype: str
+        """
+        return self._Strategy
+
+    @Strategy.setter
+    def Strategy(self, Strategy):
+        self._Strategy = Strategy
+
+    @property
+    def TargetIp(self):
+        r"""访问目的
+        :rtype: str
+        """
+        return self._TargetIp
+
+    @TargetIp.setter
+    def TargetIp(self, TargetIp):
+        self._TargetIp = TargetIp
+
+    @property
     def TargetType(self):
         r"""访问目的类型，1是IP，3是域名，4是IP地址模板，5是域名地址模板
         :rtype: int
@@ -38704,39 +38704,6 @@ class RuleInfoData(AbstractModel):
     @TargetType.setter
     def TargetType(self, TargetType):
         self._TargetType = TargetType
-
-    @property
-    def Port(self):
-        r"""端口
-        :rtype: str
-        """
-        return self._Port
-
-    @Port.setter
-    def Port(self, Port):
-        self._Port = Port
-
-    @property
-    def Id(self):
-        r"""id值
-        :rtype: int
-        """
-        return self._Id
-
-    @Id.setter
-    def Id(self, Id):
-        self._Id = Id
-
-    @property
-    def LogId(self):
-        r"""日志id，从告警处创建必传，其它为空
-        :rtype: str
-        """
-        return self._LogId
-
-    @LogId.setter
-    def LogId(self, LogId):
-        self._LogId = LogId
 
     @property
     def City(self):
@@ -38750,15 +38717,15 @@ class RuleInfoData(AbstractModel):
         self._City = City
 
     @property
-    def Country(self):
-        r"""国家Code
-        :rtype: int
+    def CityName(self):
+        r"""城市名
+        :rtype: str
         """
-        return self._Country
+        return self._CityName
 
-    @Country.setter
-    def Country(self, Country):
-        self._Country = Country
+    @CityName.setter
+    def CityName(self, CityName):
+        self._CityName = CityName
 
     @property
     def CloudCode(self):
@@ -38772,26 +38739,15 @@ class RuleInfoData(AbstractModel):
         self._CloudCode = CloudCode
 
     @property
-    def IsRegion(self):
-        r"""是否为地域
+    def Country(self):
+        r"""国家Code
         :rtype: int
         """
-        return self._IsRegion
+        return self._Country
 
-    @IsRegion.setter
-    def IsRegion(self, IsRegion):
-        self._IsRegion = IsRegion
-
-    @property
-    def CityName(self):
-        r"""城市名
-        :rtype: str
-        """
-        return self._CityName
-
-    @CityName.setter
-    def CityName(self, CityName):
-        self._CityName = CityName
+    @Country.setter
+    def Country(self, Country):
+        self._Country = Country
 
     @property
     def CountryName(self):
@@ -38803,6 +38759,50 @@ class RuleInfoData(AbstractModel):
     @CountryName.setter
     def CountryName(self, CountryName):
         self._CountryName = CountryName
+
+    @property
+    def Id(self):
+        r"""id值
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def IsRegion(self):
+        r"""是否为地域
+        :rtype: int
+        """
+        return self._IsRegion
+
+    @IsRegion.setter
+    def IsRegion(self, IsRegion):
+        self._IsRegion = IsRegion
+
+    @property
+    def LogId(self):
+        r"""日志id，从告警处创建必传，其它为空
+        :rtype: str
+        """
+        return self._LogId
+
+    @LogId.setter
+    def LogId(self, LogId):
+        self._LogId = LogId
+
+    @property
+    def Port(self):
+        r"""端口
+        :rtype: str
+        """
+        return self._Port
+
+    @Port.setter
+    def Port(self, Port):
+        self._Port = Port
 
     @property
     def RegionIso(self):
@@ -38817,24 +38817,24 @@ class RuleInfoData(AbstractModel):
 
 
     def _deserialize(self, params):
-        self._OrderIndex = params.get("OrderIndex")
-        self._SourceIp = params.get("SourceIp")
-        self._TargetIp = params.get("TargetIp")
-        self._Protocol = params.get("Protocol")
-        self._Strategy = params.get("Strategy")
-        self._SourceType = params.get("SourceType")
-        self._Direction = params.get("Direction")
         self._Detail = params.get("Detail")
+        self._Direction = params.get("Direction")
+        self._OrderIndex = params.get("OrderIndex")
+        self._Protocol = params.get("Protocol")
+        self._SourceIp = params.get("SourceIp")
+        self._SourceType = params.get("SourceType")
+        self._Strategy = params.get("Strategy")
+        self._TargetIp = params.get("TargetIp")
         self._TargetType = params.get("TargetType")
-        self._Port = params.get("Port")
-        self._Id = params.get("Id")
-        self._LogId = params.get("LogId")
         self._City = params.get("City")
-        self._Country = params.get("Country")
-        self._CloudCode = params.get("CloudCode")
-        self._IsRegion = params.get("IsRegion")
         self._CityName = params.get("CityName")
+        self._CloudCode = params.get("CloudCode")
+        self._Country = params.get("Country")
         self._CountryName = params.get("CountryName")
+        self._Id = params.get("Id")
+        self._IsRegion = params.get("IsRegion")
+        self._LogId = params.get("LogId")
+        self._Port = params.get("Port")
         self._RegionIso = params.get("RegionIso")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
@@ -39174,39 +39174,17 @@ class SearchLogInfos(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TopicId: 日志主题ID
-        :type TopicId: str
-        :param _Period: 日志存储生命周期
-        :type Period: int
         :param _Context: 透传本次接口返回的Context值，可获取后续更多日志，过期时间1小时
 注意：此字段可能返回 null，表示取不到有效值。
         :type Context: str
+        :param _Period: 日志存储生命周期，单位：天
+        :type Period: int
+        :param _TopicId: 日志主题ID
+        :type TopicId: str
         """
-        self._TopicId = None
-        self._Period = None
         self._Context = None
-
-    @property
-    def TopicId(self):
-        r"""日志主题ID
-        :rtype: str
-        """
-        return self._TopicId
-
-    @TopicId.setter
-    def TopicId(self, TopicId):
-        self._TopicId = TopicId
-
-    @property
-    def Period(self):
-        r"""日志存储生命周期
-        :rtype: int
-        """
-        return self._Period
-
-    @Period.setter
-    def Period(self, Period):
-        self._Period = Period
+        self._Period = None
+        self._TopicId = None
 
     @property
     def Context(self):
@@ -39220,11 +39198,33 @@ class SearchLogInfos(AbstractModel):
     def Context(self, Context):
         self._Context = Context
 
+    @property
+    def Period(self):
+        r"""日志存储生命周期，单位：天
+        :rtype: int
+        """
+        return self._Period
+
+    @Period.setter
+    def Period(self, Period):
+        self._Period = Period
+
+    @property
+    def TopicId(self):
+        r"""日志主题ID
+        :rtype: str
+        """
+        return self._TopicId
+
+    @TopicId.setter
+    def TopicId(self, TopicId):
+        self._TopicId = TopicId
+
 
     def _deserialize(self, params):
-        self._TopicId = params.get("TopicId")
-        self._Period = params.get("Period")
         self._Context = params.get("Context")
+        self._Period = params.get("Period")
+        self._TopicId = params.get("TopicId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -39722,73 +39722,84 @@ class SecurityGroupBothWayInfo(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _Direction: 方向，0：出站，1：入站，默认1
+        :type Direction: int
         :param _OrderIndex: 执行顺序
         :type OrderIndex: int
+        :param _Port: 目的端口
+        :type Port: str
+        :param _Protocol: 协议
+        :type Protocol: str
+        :param _Region: 地域
+        :type Region: str
         :param _SourceId: 访问源
         :type SourceId: str
         :param _SourceType: 访问源类型，默认为0，0: IP, 1: VPC, 2: SUBNET, 3: CVM, 4: CLB, 5: ENI, 6: CDB, 7: 参数模板, 100: 资产分组
         :type SourceType: int
+        :param _Strategy: 策略, 1：阻断，2：放行
+        :type Strategy: int
         :param _TargetId: 访问目的
         :type TargetId: str
         :param _TargetType: 访问目的类型，默认为0，0: IP, 1: VPC, 2: SUBNET, 3: CVM, 4: CLB, 5: ENI, 6: CDB, 7: 参数模板, 100: 资产分组
         :type TargetType: int
-        :param _Protocol: 协议
-        :type Protocol: str
-        :param _Port: 目的端口
-        :type Port: str
-        :param _Strategy: 策略, 1：阻断，2：放行
-        :type Strategy: int
-        :param _Direction: 方向，0：出站，1：入站，默认1
-        :type Direction: int
-        :param _Region: 地域
-        :type Region: str
-        :param _Detail: 描述
-        :type Detail: str
-        :param _Status: 是否开关开启，0：未开启，1：开启
-        :type Status: int
-        :param _IsNew: 是否是正常规则，0：正常，1：异常
-        :type IsNew: int
         :param _BothWay: 单/双向下发，0:单向下发，1：双向下发
         :type BothWay: int
-        :param _VpcId: 私有网络ID
-        :type VpcId: str
-        :param _SubnetId: 子网ID
-        :type SubnetId: str
-        :param _InstanceName: 实例名称
-        :type InstanceName: str
-        :param _PublicIp: 公网IP，多个以英文逗号分隔
-        :type PublicIp: str
-        :param _PrivateIp: 内网IP，多个以英文逗号分隔
-        :type PrivateIp: str
         :param _Cidr: 掩码地址，多个以英文逗号分隔
         :type Cidr: str
-        :param _ServiceTemplateId: 端口协议类型参数模板id
-        :type ServiceTemplateId: str
+        :param _Detail: 描述
+        :type Detail: str
+        :param _InstanceName: 实例名称
+        :type InstanceName: str
+        :param _IsNew: 是否是正常规则，0：正常，1：异常
+        :type IsNew: int
+        :param _PrivateIp: 内网IP，多个以英文逗号分隔
+        :type PrivateIp: str
         :param _ProtocolPortType: 是否使用端口协议模板，0：否，1：是
         :type ProtocolPortType: int
+        :param _PublicIp: 公网IP，多个以英文逗号分隔
+        :type PublicIp: str
+        :param _ServiceTemplateId: 端口协议类型参数模板id
+        :type ServiceTemplateId: str
+        :param _Status: 是否开关开启，0：未开启，1：开启
+        :type Status: int
+        :param _SubnetId: 子网ID
+        :type SubnetId: str
+        :param _VpcId: 私有网络ID
+        :type VpcId: str
         """
+        self._Direction = None
         self._OrderIndex = None
+        self._Port = None
+        self._Protocol = None
+        self._Region = None
         self._SourceId = None
         self._SourceType = None
+        self._Strategy = None
         self._TargetId = None
         self._TargetType = None
-        self._Protocol = None
-        self._Port = None
-        self._Strategy = None
-        self._Direction = None
-        self._Region = None
-        self._Detail = None
-        self._Status = None
-        self._IsNew = None
         self._BothWay = None
-        self._VpcId = None
-        self._SubnetId = None
-        self._InstanceName = None
-        self._PublicIp = None
-        self._PrivateIp = None
         self._Cidr = None
-        self._ServiceTemplateId = None
+        self._Detail = None
+        self._InstanceName = None
+        self._IsNew = None
+        self._PrivateIp = None
         self._ProtocolPortType = None
+        self._PublicIp = None
+        self._ServiceTemplateId = None
+        self._Status = None
+        self._SubnetId = None
+        self._VpcId = None
+
+    @property
+    def Direction(self):
+        r"""方向，0：出站，1：入站，默认1
+        :rtype: int
+        """
+        return self._Direction
+
+    @Direction.setter
+    def Direction(self, Direction):
+        self._Direction = Direction
 
     @property
     def OrderIndex(self):
@@ -39800,6 +39811,39 @@ class SecurityGroupBothWayInfo(AbstractModel):
     @OrderIndex.setter
     def OrderIndex(self, OrderIndex):
         self._OrderIndex = OrderIndex
+
+    @property
+    def Port(self):
+        r"""目的端口
+        :rtype: str
+        """
+        return self._Port
+
+    @Port.setter
+    def Port(self, Port):
+        self._Port = Port
+
+    @property
+    def Protocol(self):
+        r"""协议
+        :rtype: str
+        """
+        return self._Protocol
+
+    @Protocol.setter
+    def Protocol(self, Protocol):
+        self._Protocol = Protocol
+
+    @property
+    def Region(self):
+        r"""地域
+        :rtype: str
+        """
+        return self._Region
+
+    @Region.setter
+    def Region(self, Region):
+        self._Region = Region
 
     @property
     def SourceId(self):
@@ -39824,6 +39868,17 @@ class SecurityGroupBothWayInfo(AbstractModel):
         self._SourceType = SourceType
 
     @property
+    def Strategy(self):
+        r"""策略, 1：阻断，2：放行
+        :rtype: int
+        """
+        return self._Strategy
+
+    @Strategy.setter
+    def Strategy(self, Strategy):
+        self._Strategy = Strategy
+
+    @property
     def TargetId(self):
         r"""访问目的
         :rtype: str
@@ -39846,94 +39901,6 @@ class SecurityGroupBothWayInfo(AbstractModel):
         self._TargetType = TargetType
 
     @property
-    def Protocol(self):
-        r"""协议
-        :rtype: str
-        """
-        return self._Protocol
-
-    @Protocol.setter
-    def Protocol(self, Protocol):
-        self._Protocol = Protocol
-
-    @property
-    def Port(self):
-        r"""目的端口
-        :rtype: str
-        """
-        return self._Port
-
-    @Port.setter
-    def Port(self, Port):
-        self._Port = Port
-
-    @property
-    def Strategy(self):
-        r"""策略, 1：阻断，2：放行
-        :rtype: int
-        """
-        return self._Strategy
-
-    @Strategy.setter
-    def Strategy(self, Strategy):
-        self._Strategy = Strategy
-
-    @property
-    def Direction(self):
-        r"""方向，0：出站，1：入站，默认1
-        :rtype: int
-        """
-        return self._Direction
-
-    @Direction.setter
-    def Direction(self, Direction):
-        self._Direction = Direction
-
-    @property
-    def Region(self):
-        r"""地域
-        :rtype: str
-        """
-        return self._Region
-
-    @Region.setter
-    def Region(self, Region):
-        self._Region = Region
-
-    @property
-    def Detail(self):
-        r"""描述
-        :rtype: str
-        """
-        return self._Detail
-
-    @Detail.setter
-    def Detail(self, Detail):
-        self._Detail = Detail
-
-    @property
-    def Status(self):
-        r"""是否开关开启，0：未开启，1：开启
-        :rtype: int
-        """
-        return self._Status
-
-    @Status.setter
-    def Status(self, Status):
-        self._Status = Status
-
-    @property
-    def IsNew(self):
-        r"""是否是正常规则，0：正常，1：异常
-        :rtype: int
-        """
-        return self._IsNew
-
-    @IsNew.setter
-    def IsNew(self, IsNew):
-        self._IsNew = IsNew
-
-    @property
     def BothWay(self):
         r"""单/双向下发，0:单向下发，1：双向下发
         :rtype: int
@@ -39943,61 +39910,6 @@ class SecurityGroupBothWayInfo(AbstractModel):
     @BothWay.setter
     def BothWay(self, BothWay):
         self._BothWay = BothWay
-
-    @property
-    def VpcId(self):
-        r"""私有网络ID
-        :rtype: str
-        """
-        return self._VpcId
-
-    @VpcId.setter
-    def VpcId(self, VpcId):
-        self._VpcId = VpcId
-
-    @property
-    def SubnetId(self):
-        r"""子网ID
-        :rtype: str
-        """
-        return self._SubnetId
-
-    @SubnetId.setter
-    def SubnetId(self, SubnetId):
-        self._SubnetId = SubnetId
-
-    @property
-    def InstanceName(self):
-        r"""实例名称
-        :rtype: str
-        """
-        return self._InstanceName
-
-    @InstanceName.setter
-    def InstanceName(self, InstanceName):
-        self._InstanceName = InstanceName
-
-    @property
-    def PublicIp(self):
-        r"""公网IP，多个以英文逗号分隔
-        :rtype: str
-        """
-        return self._PublicIp
-
-    @PublicIp.setter
-    def PublicIp(self, PublicIp):
-        self._PublicIp = PublicIp
-
-    @property
-    def PrivateIp(self):
-        r"""内网IP，多个以英文逗号分隔
-        :rtype: str
-        """
-        return self._PrivateIp
-
-    @PrivateIp.setter
-    def PrivateIp(self, PrivateIp):
-        self._PrivateIp = PrivateIp
 
     @property
     def Cidr(self):
@@ -40011,15 +39923,48 @@ class SecurityGroupBothWayInfo(AbstractModel):
         self._Cidr = Cidr
 
     @property
-    def ServiceTemplateId(self):
-        r"""端口协议类型参数模板id
+    def Detail(self):
+        r"""描述
         :rtype: str
         """
-        return self._ServiceTemplateId
+        return self._Detail
 
-    @ServiceTemplateId.setter
-    def ServiceTemplateId(self, ServiceTemplateId):
-        self._ServiceTemplateId = ServiceTemplateId
+    @Detail.setter
+    def Detail(self, Detail):
+        self._Detail = Detail
+
+    @property
+    def InstanceName(self):
+        r"""实例名称
+        :rtype: str
+        """
+        return self._InstanceName
+
+    @InstanceName.setter
+    def InstanceName(self, InstanceName):
+        self._InstanceName = InstanceName
+
+    @property
+    def IsNew(self):
+        r"""是否是正常规则，0：正常，1：异常
+        :rtype: int
+        """
+        return self._IsNew
+
+    @IsNew.setter
+    def IsNew(self, IsNew):
+        self._IsNew = IsNew
+
+    @property
+    def PrivateIp(self):
+        r"""内网IP，多个以英文逗号分隔
+        :rtype: str
+        """
+        return self._PrivateIp
+
+    @PrivateIp.setter
+    def PrivateIp(self, PrivateIp):
+        self._PrivateIp = PrivateIp
 
     @property
     def ProtocolPortType(self):
@@ -40032,30 +39977,85 @@ class SecurityGroupBothWayInfo(AbstractModel):
     def ProtocolPortType(self, ProtocolPortType):
         self._ProtocolPortType = ProtocolPortType
 
+    @property
+    def PublicIp(self):
+        r"""公网IP，多个以英文逗号分隔
+        :rtype: str
+        """
+        return self._PublicIp
+
+    @PublicIp.setter
+    def PublicIp(self, PublicIp):
+        self._PublicIp = PublicIp
+
+    @property
+    def ServiceTemplateId(self):
+        r"""端口协议类型参数模板id
+        :rtype: str
+        """
+        return self._ServiceTemplateId
+
+    @ServiceTemplateId.setter
+    def ServiceTemplateId(self, ServiceTemplateId):
+        self._ServiceTemplateId = ServiceTemplateId
+
+    @property
+    def Status(self):
+        r"""是否开关开启，0：未开启，1：开启
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def SubnetId(self):
+        r"""子网ID
+        :rtype: str
+        """
+        return self._SubnetId
+
+    @SubnetId.setter
+    def SubnetId(self, SubnetId):
+        self._SubnetId = SubnetId
+
+    @property
+    def VpcId(self):
+        r"""私有网络ID
+        :rtype: str
+        """
+        return self._VpcId
+
+    @VpcId.setter
+    def VpcId(self, VpcId):
+        self._VpcId = VpcId
+
 
     def _deserialize(self, params):
+        self._Direction = params.get("Direction")
         self._OrderIndex = params.get("OrderIndex")
+        self._Port = params.get("Port")
+        self._Protocol = params.get("Protocol")
+        self._Region = params.get("Region")
         self._SourceId = params.get("SourceId")
         self._SourceType = params.get("SourceType")
+        self._Strategy = params.get("Strategy")
         self._TargetId = params.get("TargetId")
         self._TargetType = params.get("TargetType")
-        self._Protocol = params.get("Protocol")
-        self._Port = params.get("Port")
-        self._Strategy = params.get("Strategy")
-        self._Direction = params.get("Direction")
-        self._Region = params.get("Region")
-        self._Detail = params.get("Detail")
-        self._Status = params.get("Status")
-        self._IsNew = params.get("IsNew")
         self._BothWay = params.get("BothWay")
-        self._VpcId = params.get("VpcId")
-        self._SubnetId = params.get("SubnetId")
-        self._InstanceName = params.get("InstanceName")
-        self._PublicIp = params.get("PublicIp")
-        self._PrivateIp = params.get("PrivateIp")
         self._Cidr = params.get("Cidr")
-        self._ServiceTemplateId = params.get("ServiceTemplateId")
+        self._Detail = params.get("Detail")
+        self._InstanceName = params.get("InstanceName")
+        self._IsNew = params.get("IsNew")
+        self._PrivateIp = params.get("PrivateIp")
         self._ProtocolPortType = params.get("ProtocolPortType")
+        self._PublicIp = params.get("PublicIp")
+        self._ServiceTemplateId = params.get("ServiceTemplateId")
+        self._Status = params.get("Status")
+        self._SubnetId = params.get("SubnetId")
+        self._VpcId = params.get("VpcId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -40073,94 +40073,116 @@ class SecurityGroupListData(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _BothWay: 单/双向下发，0:单向下发，1：双向下发
+        :type BothWay: int
+        :param _Detail: 描述
+        :type Detail: str
         :param _OrderIndex: 执行顺序
         :type OrderIndex: int
+        :param _Port: 目的端口
+        :type Port: str
+        :param _Protocol: 协议
+        :type Protocol: str
         :param _SourceId: 访问源
         :type SourceId: str
         :param _SourceType: 访问源类型，默认为0，1: VPC, 2: SUBNET, 3: CVM, 4: CLB, 5: ENI, 6: CDB, 7: 参数模板, 100: 资源组
         :type SourceType: int
+        :param _Strategy: 策略, 1：阻断，2：放行
+        :type Strategy: int
         :param _TargetId: 访问目的
         :type TargetId: str
         :param _TargetType: 访问目的类型，默认为0，1: VPC, 2: SUBNET, 3: CVM, 4: CLB, 5: ENI, 6: CDB, 7: 参数模板, 100:资源组
         :type TargetType: int
-        :param _Protocol: 协议
-        :type Protocol: str
-        :param _Port: 目的端口
-        :type Port: str
-        :param _Strategy: 策略, 1：阻断，2：放行
-        :type Strategy: int
-        :param _Detail: 描述
-        :type Detail: str
-        :param _BothWay: 单/双向下发，0:单向下发，1：双向下发
-        :type BothWay: int
-        :param _Id: 规则ID
-        :type Id: int
-        :param _Status: 是否开关开启，0：未开启，1：开启
-        :type Status: int
-        :param _IsNew: 是否是正常规则，0：正常，1：异常
-        :type IsNew: int
-        :param _VpcId: 私有网络ID
-        :type VpcId: str
-        :param _SubnetId: 子网ID
-        :type SubnetId: str
-        :param _InstanceName: 实例名称
-        :type InstanceName: str
-        :param _PublicIp: 公网IP，多个以英文逗号分隔
-        :type PublicIp: str
-        :param _PrivateIp: 内网IP，多个以英文逗号分隔
-        :type PrivateIp: str
-        :param _Cidr: 掩码地址，多个以英文逗号分隔
-        :type Cidr: str
-        :param _ServiceTemplateId: 端口协议类型参数模板id
-        :type ServiceTemplateId: str
-        :param _BothWayInfo: 生成双向下发规则
-        :type BothWayInfo: list of SecurityGroupBothWayInfo
-        :param _Direction: 方向，0：出站，1：入站，默认1
-        :type Direction: int
-        :param _ProtocolPortType: 是否使用端口协议模板，0：否，1：是
-        :type ProtocolPortType: int
-        :param _Uuid: Uuid
-        :type Uuid: str
-        :param _Region: 地域
-        :type Region: str
         :param _AssetGroupNameIn: 资产分组名称
         :type AssetGroupNameIn: str
         :param _AssetGroupNameOut: 资产分组名称
         :type AssetGroupNameOut: str
+        :param _BothWayInfo: 生成双向下发规则
+        :type BothWayInfo: list of SecurityGroupBothWayInfo
+        :param _Cidr: 掩码地址，多个以英文逗号分隔
+        :type Cidr: str
+        :param _Direction: 方向，0：出站，1：入站，默认1
+        :type Direction: int
+        :param _Id: 规则ID
+        :type Id: int
+        :param _InstanceName: 实例名称
+        :type InstanceName: str
+        :param _IsNew: 是否是正常规则，0：正常，1：异常
+        :type IsNew: int
         :param _ParameterName: 模板名称
         :type ParameterName: str
+        :param _PrivateIp: 内网IP，多个以英文逗号分隔
+        :type PrivateIp: str
         :param _ProtocolPortName: 端口协议类型参数模板名称
         :type ProtocolPortName: str
+        :param _ProtocolPortType: 是否使用端口协议模板，0：否，1：是
+        :type ProtocolPortType: int
+        :param _PublicIp: 公网IP，多个以英文逗号分隔
+        :type PublicIp: str
+        :param _Region: 地域
+        :type Region: str
+        :param _ServiceTemplateId: 端口协议类型参数模板id
+        :type ServiceTemplateId: str
+        :param _Status: 是否开关开启，0：未开启，1：开启
+        :type Status: int
+        :param _SubnetId: 子网ID
+        :type SubnetId: str
+        :param _Uuid: 安全组规则唯一标识 ID
+        :type Uuid: str
+        :param _VpcId: 私有网络ID
+        :type VpcId: str
         """
+        self._BothWay = None
+        self._Detail = None
         self._OrderIndex = None
+        self._Port = None
+        self._Protocol = None
         self._SourceId = None
         self._SourceType = None
+        self._Strategy = None
         self._TargetId = None
         self._TargetType = None
-        self._Protocol = None
-        self._Port = None
-        self._Strategy = None
-        self._Detail = None
-        self._BothWay = None
-        self._Id = None
-        self._Status = None
-        self._IsNew = None
-        self._VpcId = None
-        self._SubnetId = None
-        self._InstanceName = None
-        self._PublicIp = None
-        self._PrivateIp = None
-        self._Cidr = None
-        self._ServiceTemplateId = None
-        self._BothWayInfo = None
-        self._Direction = None
-        self._ProtocolPortType = None
-        self._Uuid = None
-        self._Region = None
         self._AssetGroupNameIn = None
         self._AssetGroupNameOut = None
+        self._BothWayInfo = None
+        self._Cidr = None
+        self._Direction = None
+        self._Id = None
+        self._InstanceName = None
+        self._IsNew = None
         self._ParameterName = None
+        self._PrivateIp = None
         self._ProtocolPortName = None
+        self._ProtocolPortType = None
+        self._PublicIp = None
+        self._Region = None
+        self._ServiceTemplateId = None
+        self._Status = None
+        self._SubnetId = None
+        self._Uuid = None
+        self._VpcId = None
+
+    @property
+    def BothWay(self):
+        r"""单/双向下发，0:单向下发，1：双向下发
+        :rtype: int
+        """
+        return self._BothWay
+
+    @BothWay.setter
+    def BothWay(self, BothWay):
+        self._BothWay = BothWay
+
+    @property
+    def Detail(self):
+        r"""描述
+        :rtype: str
+        """
+        return self._Detail
+
+    @Detail.setter
+    def Detail(self, Detail):
+        self._Detail = Detail
 
     @property
     def OrderIndex(self):
@@ -40172,6 +40194,28 @@ class SecurityGroupListData(AbstractModel):
     @OrderIndex.setter
     def OrderIndex(self, OrderIndex):
         self._OrderIndex = OrderIndex
+
+    @property
+    def Port(self):
+        r"""目的端口
+        :rtype: str
+        """
+        return self._Port
+
+    @Port.setter
+    def Port(self, Port):
+        self._Port = Port
+
+    @property
+    def Protocol(self):
+        r"""协议
+        :rtype: str
+        """
+        return self._Protocol
+
+    @Protocol.setter
+    def Protocol(self, Protocol):
+        self._Protocol = Protocol
 
     @property
     def SourceId(self):
@@ -40196,6 +40240,17 @@ class SecurityGroupListData(AbstractModel):
         self._SourceType = SourceType
 
     @property
+    def Strategy(self):
+        r"""策略, 1：阻断，2：放行
+        :rtype: int
+        """
+        return self._Strategy
+
+    @Strategy.setter
+    def Strategy(self, Strategy):
+        self._Strategy = Strategy
+
+    @property
     def TargetId(self):
         r"""访问目的
         :rtype: str
@@ -40216,226 +40271,6 @@ class SecurityGroupListData(AbstractModel):
     @TargetType.setter
     def TargetType(self, TargetType):
         self._TargetType = TargetType
-
-    @property
-    def Protocol(self):
-        r"""协议
-        :rtype: str
-        """
-        return self._Protocol
-
-    @Protocol.setter
-    def Protocol(self, Protocol):
-        self._Protocol = Protocol
-
-    @property
-    def Port(self):
-        r"""目的端口
-        :rtype: str
-        """
-        return self._Port
-
-    @Port.setter
-    def Port(self, Port):
-        self._Port = Port
-
-    @property
-    def Strategy(self):
-        r"""策略, 1：阻断，2：放行
-        :rtype: int
-        """
-        return self._Strategy
-
-    @Strategy.setter
-    def Strategy(self, Strategy):
-        self._Strategy = Strategy
-
-    @property
-    def Detail(self):
-        r"""描述
-        :rtype: str
-        """
-        return self._Detail
-
-    @Detail.setter
-    def Detail(self, Detail):
-        self._Detail = Detail
-
-    @property
-    def BothWay(self):
-        r"""单/双向下发，0:单向下发，1：双向下发
-        :rtype: int
-        """
-        return self._BothWay
-
-    @BothWay.setter
-    def BothWay(self, BothWay):
-        self._BothWay = BothWay
-
-    @property
-    def Id(self):
-        r"""规则ID
-        :rtype: int
-        """
-        return self._Id
-
-    @Id.setter
-    def Id(self, Id):
-        self._Id = Id
-
-    @property
-    def Status(self):
-        r"""是否开关开启，0：未开启，1：开启
-        :rtype: int
-        """
-        return self._Status
-
-    @Status.setter
-    def Status(self, Status):
-        self._Status = Status
-
-    @property
-    def IsNew(self):
-        r"""是否是正常规则，0：正常，1：异常
-        :rtype: int
-        """
-        return self._IsNew
-
-    @IsNew.setter
-    def IsNew(self, IsNew):
-        self._IsNew = IsNew
-
-    @property
-    def VpcId(self):
-        r"""私有网络ID
-        :rtype: str
-        """
-        return self._VpcId
-
-    @VpcId.setter
-    def VpcId(self, VpcId):
-        self._VpcId = VpcId
-
-    @property
-    def SubnetId(self):
-        r"""子网ID
-        :rtype: str
-        """
-        return self._SubnetId
-
-    @SubnetId.setter
-    def SubnetId(self, SubnetId):
-        self._SubnetId = SubnetId
-
-    @property
-    def InstanceName(self):
-        r"""实例名称
-        :rtype: str
-        """
-        return self._InstanceName
-
-    @InstanceName.setter
-    def InstanceName(self, InstanceName):
-        self._InstanceName = InstanceName
-
-    @property
-    def PublicIp(self):
-        r"""公网IP，多个以英文逗号分隔
-        :rtype: str
-        """
-        return self._PublicIp
-
-    @PublicIp.setter
-    def PublicIp(self, PublicIp):
-        self._PublicIp = PublicIp
-
-    @property
-    def PrivateIp(self):
-        r"""内网IP，多个以英文逗号分隔
-        :rtype: str
-        """
-        return self._PrivateIp
-
-    @PrivateIp.setter
-    def PrivateIp(self, PrivateIp):
-        self._PrivateIp = PrivateIp
-
-    @property
-    def Cidr(self):
-        r"""掩码地址，多个以英文逗号分隔
-        :rtype: str
-        """
-        return self._Cidr
-
-    @Cidr.setter
-    def Cidr(self, Cidr):
-        self._Cidr = Cidr
-
-    @property
-    def ServiceTemplateId(self):
-        r"""端口协议类型参数模板id
-        :rtype: str
-        """
-        return self._ServiceTemplateId
-
-    @ServiceTemplateId.setter
-    def ServiceTemplateId(self, ServiceTemplateId):
-        self._ServiceTemplateId = ServiceTemplateId
-
-    @property
-    def BothWayInfo(self):
-        r"""生成双向下发规则
-        :rtype: list of SecurityGroupBothWayInfo
-        """
-        return self._BothWayInfo
-
-    @BothWayInfo.setter
-    def BothWayInfo(self, BothWayInfo):
-        self._BothWayInfo = BothWayInfo
-
-    @property
-    def Direction(self):
-        r"""方向，0：出站，1：入站，默认1
-        :rtype: int
-        """
-        return self._Direction
-
-    @Direction.setter
-    def Direction(self, Direction):
-        self._Direction = Direction
-
-    @property
-    def ProtocolPortType(self):
-        r"""是否使用端口协议模板，0：否，1：是
-        :rtype: int
-        """
-        return self._ProtocolPortType
-
-    @ProtocolPortType.setter
-    def ProtocolPortType(self, ProtocolPortType):
-        self._ProtocolPortType = ProtocolPortType
-
-    @property
-    def Uuid(self):
-        r"""Uuid
-        :rtype: str
-        """
-        return self._Uuid
-
-    @Uuid.setter
-    def Uuid(self, Uuid):
-        self._Uuid = Uuid
-
-    @property
-    def Region(self):
-        r"""地域
-        :rtype: str
-        """
-        return self._Region
-
-    @Region.setter
-    def Region(self, Region):
-        self._Region = Region
 
     @property
     def AssetGroupNameIn(self):
@@ -40460,6 +40295,72 @@ class SecurityGroupListData(AbstractModel):
         self._AssetGroupNameOut = AssetGroupNameOut
 
     @property
+    def BothWayInfo(self):
+        r"""生成双向下发规则
+        :rtype: list of SecurityGroupBothWayInfo
+        """
+        return self._BothWayInfo
+
+    @BothWayInfo.setter
+    def BothWayInfo(self, BothWayInfo):
+        self._BothWayInfo = BothWayInfo
+
+    @property
+    def Cidr(self):
+        r"""掩码地址，多个以英文逗号分隔
+        :rtype: str
+        """
+        return self._Cidr
+
+    @Cidr.setter
+    def Cidr(self, Cidr):
+        self._Cidr = Cidr
+
+    @property
+    def Direction(self):
+        r"""方向，0：出站，1：入站，默认1
+        :rtype: int
+        """
+        return self._Direction
+
+    @Direction.setter
+    def Direction(self, Direction):
+        self._Direction = Direction
+
+    @property
+    def Id(self):
+        r"""规则ID
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def InstanceName(self):
+        r"""实例名称
+        :rtype: str
+        """
+        return self._InstanceName
+
+    @InstanceName.setter
+    def InstanceName(self, InstanceName):
+        self._InstanceName = InstanceName
+
+    @property
+    def IsNew(self):
+        r"""是否是正常规则，0：正常，1：异常
+        :rtype: int
+        """
+        return self._IsNew
+
+    @IsNew.setter
+    def IsNew(self, IsNew):
+        self._IsNew = IsNew
+
+    @property
     def ParameterName(self):
         r"""模板名称
         :rtype: str
@@ -40469,6 +40370,17 @@ class SecurityGroupListData(AbstractModel):
     @ParameterName.setter
     def ParameterName(self, ParameterName):
         self._ParameterName = ParameterName
+
+    @property
+    def PrivateIp(self):
+        r"""内网IP，多个以英文逗号分隔
+        :rtype: str
+        """
+        return self._PrivateIp
+
+    @PrivateIp.setter
+    def PrivateIp(self, PrivateIp):
+        self._PrivateIp = PrivateIp
 
     @property
     def ProtocolPortName(self):
@@ -40481,42 +40393,130 @@ class SecurityGroupListData(AbstractModel):
     def ProtocolPortName(self, ProtocolPortName):
         self._ProtocolPortName = ProtocolPortName
 
+    @property
+    def ProtocolPortType(self):
+        r"""是否使用端口协议模板，0：否，1：是
+        :rtype: int
+        """
+        return self._ProtocolPortType
+
+    @ProtocolPortType.setter
+    def ProtocolPortType(self, ProtocolPortType):
+        self._ProtocolPortType = ProtocolPortType
+
+    @property
+    def PublicIp(self):
+        r"""公网IP，多个以英文逗号分隔
+        :rtype: str
+        """
+        return self._PublicIp
+
+    @PublicIp.setter
+    def PublicIp(self, PublicIp):
+        self._PublicIp = PublicIp
+
+    @property
+    def Region(self):
+        r"""地域
+        :rtype: str
+        """
+        return self._Region
+
+    @Region.setter
+    def Region(self, Region):
+        self._Region = Region
+
+    @property
+    def ServiceTemplateId(self):
+        r"""端口协议类型参数模板id
+        :rtype: str
+        """
+        return self._ServiceTemplateId
+
+    @ServiceTemplateId.setter
+    def ServiceTemplateId(self, ServiceTemplateId):
+        self._ServiceTemplateId = ServiceTemplateId
+
+    @property
+    def Status(self):
+        r"""是否开关开启，0：未开启，1：开启
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def SubnetId(self):
+        r"""子网ID
+        :rtype: str
+        """
+        return self._SubnetId
+
+    @SubnetId.setter
+    def SubnetId(self, SubnetId):
+        self._SubnetId = SubnetId
+
+    @property
+    def Uuid(self):
+        r"""安全组规则唯一标识 ID
+        :rtype: str
+        """
+        return self._Uuid
+
+    @Uuid.setter
+    def Uuid(self, Uuid):
+        self._Uuid = Uuid
+
+    @property
+    def VpcId(self):
+        r"""私有网络ID
+        :rtype: str
+        """
+        return self._VpcId
+
+    @VpcId.setter
+    def VpcId(self, VpcId):
+        self._VpcId = VpcId
+
 
     def _deserialize(self, params):
+        self._BothWay = params.get("BothWay")
+        self._Detail = params.get("Detail")
         self._OrderIndex = params.get("OrderIndex")
+        self._Port = params.get("Port")
+        self._Protocol = params.get("Protocol")
         self._SourceId = params.get("SourceId")
         self._SourceType = params.get("SourceType")
+        self._Strategy = params.get("Strategy")
         self._TargetId = params.get("TargetId")
         self._TargetType = params.get("TargetType")
-        self._Protocol = params.get("Protocol")
-        self._Port = params.get("Port")
-        self._Strategy = params.get("Strategy")
-        self._Detail = params.get("Detail")
-        self._BothWay = params.get("BothWay")
-        self._Id = params.get("Id")
-        self._Status = params.get("Status")
-        self._IsNew = params.get("IsNew")
-        self._VpcId = params.get("VpcId")
-        self._SubnetId = params.get("SubnetId")
-        self._InstanceName = params.get("InstanceName")
-        self._PublicIp = params.get("PublicIp")
-        self._PrivateIp = params.get("PrivateIp")
-        self._Cidr = params.get("Cidr")
-        self._ServiceTemplateId = params.get("ServiceTemplateId")
+        self._AssetGroupNameIn = params.get("AssetGroupNameIn")
+        self._AssetGroupNameOut = params.get("AssetGroupNameOut")
         if params.get("BothWayInfo") is not None:
             self._BothWayInfo = []
             for item in params.get("BothWayInfo"):
                 obj = SecurityGroupBothWayInfo()
                 obj._deserialize(item)
                 self._BothWayInfo.append(obj)
+        self._Cidr = params.get("Cidr")
         self._Direction = params.get("Direction")
-        self._ProtocolPortType = params.get("ProtocolPortType")
-        self._Uuid = params.get("Uuid")
-        self._Region = params.get("Region")
-        self._AssetGroupNameIn = params.get("AssetGroupNameIn")
-        self._AssetGroupNameOut = params.get("AssetGroupNameOut")
+        self._Id = params.get("Id")
+        self._InstanceName = params.get("InstanceName")
+        self._IsNew = params.get("IsNew")
         self._ParameterName = params.get("ParameterName")
+        self._PrivateIp = params.get("PrivateIp")
         self._ProtocolPortName = params.get("ProtocolPortName")
+        self._ProtocolPortType = params.get("ProtocolPortType")
+        self._PublicIp = params.get("PublicIp")
+        self._Region = params.get("Region")
+        self._ServiceTemplateId = params.get("ServiceTemplateId")
+        self._Status = params.get("Status")
+        self._SubnetId = params.get("SubnetId")
+        self._Uuid = params.get("Uuid")
+        self._VpcId = params.get("VpcId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -40890,7 +40890,7 @@ template：参数模板(ipm-dyodhpby)
 instance：资产实例(ins-123456)
 resourcegroup：资产分组(/全部分组/分组1/子分组1)
 tag：资源标签({"Key":"标签key值","Value":"标签Value值"})
-region：地域(ap-gaungzhou)
+region：地域(ap-guangzhou)
         :type DestContent: str
         :param _Protocol: 写入规则的协议。普通 IPv4 规则返回 ANY、TCP、UDP 或 ICMP；使用服务模板时，Protocol 可省略或留空，此时返回空字符串；若仍显式填写 Protocol，则只接受 ANY 并返回 ANY。
         :type Protocol: str
@@ -40906,7 +40906,7 @@ template：参数模板(ipm-dyodhpby)
 instance：资产实例(ins-123456)
 resourcegroup：资产分组(/全部分组/分组1/子分组1)
 tag：资源标签({"Key":"标签key值","Value":"标签Value值"})
-region：地域(ap-gaungzhou)
+region：地域(ap-guangzhou)
         :type SourceContent: str
         """
         self._Description = None
@@ -40936,7 +40936,7 @@ template：参数模板(ipm-dyodhpby)
 instance：资产实例(ins-123456)
 resourcegroup：资产分组(/全部分组/分组1/子分组1)
 tag：资源标签({"Key":"标签key值","Value":"标签Value值"})
-region：地域(ap-gaungzhou)
+region：地域(ap-guangzhou)
         :rtype: str
         """
         return self._DestContent
@@ -40997,7 +40997,7 @@ template：参数模板(ipm-dyodhpby)
 instance：资产实例(ins-123456)
 resourcegroup：资产分组(/全部分组/分组1/子分组1)
 tag：资源标签({"Key":"标签key值","Value":"标签Value值"})
-region：地域(ap-gaungzhou)
+region：地域(ap-guangzhou)
         :rtype: str
         """
         return self._SourceContent
@@ -41101,29 +41101,29 @@ class SerialRegionInfo(AbstractModel):
         :param _Region: <p>地域</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Region: str
-        :param _Width: <p>分配带宽值 单位Mbps</p>
-注意：此字段可能返回 null，表示取不到有效值。
-        :type Width: int
-        :param _ElasticSwitch: <p>弹性开关</p>
-注意：此字段可能返回 null，表示取不到有效值。
-        :type ElasticSwitch: int
         :param _ElasticBandwidth: <p>弹性带宽上限，单位Mbps</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ElasticBandwidth: int
+        :param _ElasticSwitch: <p>弹性开关</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ElasticSwitch: int
+        :param _ElasticTrafficSwitch: <p>边界按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
+        :type ElasticTrafficSwitch: int
         :param _InFlowMax: <p>七天入向峰值带宽，单位bps</p>
         :type InFlowMax: int
         :param _OutFlowMax: <p>七天出向峰值带宽，单位bps</p>
         :type OutFlowMax: int
-        :param _ElasticTrafficSwitch: <p>边界按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
-        :type ElasticTrafficSwitch: int
+        :param _Width: <p>分配带宽值 单位Mbps</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Width: int
         """
         self._Region = None
-        self._Width = None
-        self._ElasticSwitch = None
         self._ElasticBandwidth = None
+        self._ElasticSwitch = None
+        self._ElasticTrafficSwitch = None
         self._InFlowMax = None
         self._OutFlowMax = None
-        self._ElasticTrafficSwitch = None
+        self._Width = None
 
     @property
     def Region(self):
@@ -41138,16 +41138,16 @@ class SerialRegionInfo(AbstractModel):
         self._Region = Region
 
     @property
-    def Width(self):
-        r"""<p>分配带宽值 单位Mbps</p>
+    def ElasticBandwidth(self):
+        r"""<p>弹性带宽上限，单位Mbps</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
-        return self._Width
+        return self._ElasticBandwidth
 
-    @Width.setter
-    def Width(self, Width):
-        self._Width = Width
+    @ElasticBandwidth.setter
+    def ElasticBandwidth(self, ElasticBandwidth):
+        self._ElasticBandwidth = ElasticBandwidth
 
     @property
     def ElasticSwitch(self):
@@ -41162,16 +41162,15 @@ class SerialRegionInfo(AbstractModel):
         self._ElasticSwitch = ElasticSwitch
 
     @property
-    def ElasticBandwidth(self):
-        r"""<p>弹性带宽上限，单位Mbps</p>
-注意：此字段可能返回 null，表示取不到有效值。
+    def ElasticTrafficSwitch(self):
+        r"""<p>边界按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
         :rtype: int
         """
-        return self._ElasticBandwidth
+        return self._ElasticTrafficSwitch
 
-    @ElasticBandwidth.setter
-    def ElasticBandwidth(self, ElasticBandwidth):
-        self._ElasticBandwidth = ElasticBandwidth
+    @ElasticTrafficSwitch.setter
+    def ElasticTrafficSwitch(self, ElasticTrafficSwitch):
+        self._ElasticTrafficSwitch = ElasticTrafficSwitch
 
     @property
     def InFlowMax(self):
@@ -41196,25 +41195,26 @@ class SerialRegionInfo(AbstractModel):
         self._OutFlowMax = OutFlowMax
 
     @property
-    def ElasticTrafficSwitch(self):
-        r"""<p>边界按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
+    def Width(self):
+        r"""<p>分配带宽值 单位Mbps</p>
+注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
-        return self._ElasticTrafficSwitch
+        return self._Width
 
-    @ElasticTrafficSwitch.setter
-    def ElasticTrafficSwitch(self, ElasticTrafficSwitch):
-        self._ElasticTrafficSwitch = ElasticTrafficSwitch
+    @Width.setter
+    def Width(self, Width):
+        self._Width = Width
 
 
     def _deserialize(self, params):
         self._Region = params.get("Region")
-        self._Width = params.get("Width")
-        self._ElasticSwitch = params.get("ElasticSwitch")
         self._ElasticBandwidth = params.get("ElasticBandwidth")
+        self._ElasticSwitch = params.get("ElasticSwitch")
+        self._ElasticTrafficSwitch = params.get("ElasticTrafficSwitch")
         self._InFlowMax = params.get("InFlowMax")
         self._OutFlowMax = params.get("OutFlowMax")
-        self._ElasticTrafficSwitch = params.get("ElasticTrafficSwitch")
+        self._Width = params.get("Width")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -42083,101 +42083,46 @@ class SwitchListsData(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PublicIp: 公网IP
-        :type PublicIp: str
-        :param _IntranetIp: 内网IP
-        :type IntranetIp: str
-        :param _InstanceName: 实例名
-        :type InstanceName: str
-        :param _InstanceId: 实例ID
-        :type InstanceId: str
-        :param _AssetType: 资产类型
-        :type AssetType: str
         :param _Area: 地域
         :type Area: str
-        :param _Switch: 防火墙开关
-        :type Switch: int
+        :param _AssetType: 资产类型
+        :type AssetType: str
         :param _Id: id值
         :type Id: int
-        :param _PublicIpType: 公网 IP 类型
-        :type PublicIpType: int
-        :param _PortTimes: 风险端口数
-        :type PortTimes: int
+        :param _InstanceId: 实例ID
+        :type InstanceId: str
+        :param _InstanceName: 实例名
+        :type InstanceName: str
+        :param _IntranetIp: 内网IP
+        :type IntranetIp: str
         :param _LastTime: 最近扫描时间
         :type LastTime: str
+        :param _PortTimes: 风险端口数
+        :type PortTimes: int
+        :param _PublicIp: 公网IP
+        :type PublicIp: str
+        :param _PublicIpType: 公网 IP 类型
+        :type PublicIpType: int
         :param _ScanMode: 扫描深度
         :type ScanMode: str
         :param _ScanStatus: 扫描状态
         :type ScanStatus: int
+        :param _Switch: 防火墙开关
+        :type Switch: int
         """
-        self._PublicIp = None
-        self._IntranetIp = None
-        self._InstanceName = None
-        self._InstanceId = None
-        self._AssetType = None
         self._Area = None
-        self._Switch = None
+        self._AssetType = None
         self._Id = None
-        self._PublicIpType = None
-        self._PortTimes = None
+        self._InstanceId = None
+        self._InstanceName = None
+        self._IntranetIp = None
         self._LastTime = None
+        self._PortTimes = None
+        self._PublicIp = None
+        self._PublicIpType = None
         self._ScanMode = None
         self._ScanStatus = None
-
-    @property
-    def PublicIp(self):
-        r"""公网IP
-        :rtype: str
-        """
-        return self._PublicIp
-
-    @PublicIp.setter
-    def PublicIp(self, PublicIp):
-        self._PublicIp = PublicIp
-
-    @property
-    def IntranetIp(self):
-        r"""内网IP
-        :rtype: str
-        """
-        return self._IntranetIp
-
-    @IntranetIp.setter
-    def IntranetIp(self, IntranetIp):
-        self._IntranetIp = IntranetIp
-
-    @property
-    def InstanceName(self):
-        r"""实例名
-        :rtype: str
-        """
-        return self._InstanceName
-
-    @InstanceName.setter
-    def InstanceName(self, InstanceName):
-        self._InstanceName = InstanceName
-
-    @property
-    def InstanceId(self):
-        r"""实例ID
-        :rtype: str
-        """
-        return self._InstanceId
-
-    @InstanceId.setter
-    def InstanceId(self, InstanceId):
-        self._InstanceId = InstanceId
-
-    @property
-    def AssetType(self):
-        r"""资产类型
-        :rtype: str
-        """
-        return self._AssetType
-
-    @AssetType.setter
-    def AssetType(self, AssetType):
-        self._AssetType = AssetType
+        self._Switch = None
 
     @property
     def Area(self):
@@ -42191,15 +42136,15 @@ class SwitchListsData(AbstractModel):
         self._Area = Area
 
     @property
-    def Switch(self):
-        r"""防火墙开关
-        :rtype: int
+    def AssetType(self):
+        r"""资产类型
+        :rtype: str
         """
-        return self._Switch
+        return self._AssetType
 
-    @Switch.setter
-    def Switch(self, Switch):
-        self._Switch = Switch
+    @AssetType.setter
+    def AssetType(self, AssetType):
+        self._AssetType = AssetType
 
     @property
     def Id(self):
@@ -42213,15 +42158,48 @@ class SwitchListsData(AbstractModel):
         self._Id = Id
 
     @property
-    def PublicIpType(self):
-        r"""公网 IP 类型
-        :rtype: int
+    def InstanceId(self):
+        r"""实例ID
+        :rtype: str
         """
-        return self._PublicIpType
+        return self._InstanceId
 
-    @PublicIpType.setter
-    def PublicIpType(self, PublicIpType):
-        self._PublicIpType = PublicIpType
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def InstanceName(self):
+        r"""实例名
+        :rtype: str
+        """
+        return self._InstanceName
+
+    @InstanceName.setter
+    def InstanceName(self, InstanceName):
+        self._InstanceName = InstanceName
+
+    @property
+    def IntranetIp(self):
+        r"""内网IP
+        :rtype: str
+        """
+        return self._IntranetIp
+
+    @IntranetIp.setter
+    def IntranetIp(self, IntranetIp):
+        self._IntranetIp = IntranetIp
+
+    @property
+    def LastTime(self):
+        r"""最近扫描时间
+        :rtype: str
+        """
+        return self._LastTime
+
+    @LastTime.setter
+    def LastTime(self, LastTime):
+        self._LastTime = LastTime
 
     @property
     def PortTimes(self):
@@ -42235,15 +42213,26 @@ class SwitchListsData(AbstractModel):
         self._PortTimes = PortTimes
 
     @property
-    def LastTime(self):
-        r"""最近扫描时间
+    def PublicIp(self):
+        r"""公网IP
         :rtype: str
         """
-        return self._LastTime
+        return self._PublicIp
 
-    @LastTime.setter
-    def LastTime(self, LastTime):
-        self._LastTime = LastTime
+    @PublicIp.setter
+    def PublicIp(self, PublicIp):
+        self._PublicIp = PublicIp
+
+    @property
+    def PublicIpType(self):
+        r"""公网 IP 类型
+        :rtype: int
+        """
+        return self._PublicIpType
+
+    @PublicIpType.setter
+    def PublicIpType(self, PublicIpType):
+        self._PublicIpType = PublicIpType
 
     @property
     def ScanMode(self):
@@ -42267,21 +42256,32 @@ class SwitchListsData(AbstractModel):
     def ScanStatus(self, ScanStatus):
         self._ScanStatus = ScanStatus
 
+    @property
+    def Switch(self):
+        r"""防火墙开关
+        :rtype: int
+        """
+        return self._Switch
+
+    @Switch.setter
+    def Switch(self, Switch):
+        self._Switch = Switch
+
 
     def _deserialize(self, params):
-        self._PublicIp = params.get("PublicIp")
-        self._IntranetIp = params.get("IntranetIp")
-        self._InstanceName = params.get("InstanceName")
-        self._InstanceId = params.get("InstanceId")
-        self._AssetType = params.get("AssetType")
         self._Area = params.get("Area")
-        self._Switch = params.get("Switch")
+        self._AssetType = params.get("AssetType")
         self._Id = params.get("Id")
-        self._PublicIpType = params.get("PublicIpType")
-        self._PortTimes = params.get("PortTimes")
+        self._InstanceId = params.get("InstanceId")
+        self._InstanceName = params.get("InstanceName")
+        self._IntranetIp = params.get("IntranetIp")
         self._LastTime = params.get("LastTime")
+        self._PortTimes = params.get("PortTimes")
+        self._PublicIp = params.get("PublicIp")
+        self._PublicIpType = params.get("PublicIpType")
         self._ScanMode = params.get("ScanMode")
         self._ScanStatus = params.get("ScanStatus")
+        self._Switch = params.get("Switch")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -42741,44 +42741,22 @@ class UnHandleEvent(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _EventTableListStruct: 伪攻击链类型
-        :type EventTableListStruct: list of UnHandleEventDetail
-        :param _BaseLineUser: 1 是  0否
-        :type BaseLineUser: int
         :param _BaseLineInSwitch: 1 打开 0 关闭
         :type BaseLineInSwitch: int
         :param _BaseLineOutSwitch: 1 打开 0 关闭
         :type BaseLineOutSwitch: int
+        :param _BaseLineUser: 1 是  0否
+        :type BaseLineUser: int
+        :param _EventTableListStruct: 伪攻击链类型
+        :type EventTableListStruct: list of UnHandleEventDetail
         :param _VpcFwCount: vpc间防火墙实例数量
         :type VpcFwCount: int
         """
-        self._EventTableListStruct = None
-        self._BaseLineUser = None
         self._BaseLineInSwitch = None
         self._BaseLineOutSwitch = None
+        self._BaseLineUser = None
+        self._EventTableListStruct = None
         self._VpcFwCount = None
-
-    @property
-    def EventTableListStruct(self):
-        r"""伪攻击链类型
-        :rtype: list of UnHandleEventDetail
-        """
-        return self._EventTableListStruct
-
-    @EventTableListStruct.setter
-    def EventTableListStruct(self, EventTableListStruct):
-        self._EventTableListStruct = EventTableListStruct
-
-    @property
-    def BaseLineUser(self):
-        r"""1 是  0否
-        :rtype: int
-        """
-        return self._BaseLineUser
-
-    @BaseLineUser.setter
-    def BaseLineUser(self, BaseLineUser):
-        self._BaseLineUser = BaseLineUser
 
     @property
     def BaseLineInSwitch(self):
@@ -42803,6 +42781,28 @@ class UnHandleEvent(AbstractModel):
         self._BaseLineOutSwitch = BaseLineOutSwitch
 
     @property
+    def BaseLineUser(self):
+        r"""1 是  0否
+        :rtype: int
+        """
+        return self._BaseLineUser
+
+    @BaseLineUser.setter
+    def BaseLineUser(self, BaseLineUser):
+        self._BaseLineUser = BaseLineUser
+
+    @property
+    def EventTableListStruct(self):
+        r"""伪攻击链类型
+        :rtype: list of UnHandleEventDetail
+        """
+        return self._EventTableListStruct
+
+    @EventTableListStruct.setter
+    def EventTableListStruct(self, EventTableListStruct):
+        self._EventTableListStruct = EventTableListStruct
+
+    @property
     def VpcFwCount(self):
         r"""vpc间防火墙实例数量
         :rtype: int
@@ -42815,15 +42815,15 @@ class UnHandleEvent(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._BaseLineInSwitch = params.get("BaseLineInSwitch")
+        self._BaseLineOutSwitch = params.get("BaseLineOutSwitch")
+        self._BaseLineUser = params.get("BaseLineUser")
         if params.get("EventTableListStruct") is not None:
             self._EventTableListStruct = []
             for item in params.get("EventTableListStruct"):
                 obj = UnHandleEventDetail()
                 obj._deserialize(item)
                 self._EventTableListStruct.append(obj)
-        self._BaseLineUser = params.get("BaseLineUser")
-        self._BaseLineInSwitch = params.get("BaseLineInSwitch")
-        self._BaseLineOutSwitch = params.get("BaseLineOutSwitch")
         self._VpcFwCount = params.get("VpcFwCount")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
@@ -42893,14 +42893,14 @@ class UpdateCheckCcnNonDirectFlagRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CcnId: <p>云联网ID</p>
+        :param _CcnId: <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
         :type CcnId: str
         """
         self._CcnId = None
 
     @property
     def CcnId(self):
-        r"""<p>云联网ID</p>
+        r"""<p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
         :rtype: str
         """
         return self._CcnId
@@ -43307,32 +43307,32 @@ class VpcFwCvmInsInfo(AbstractModel):
         r"""
         :param _FwInsId: VPC防火墙实例ID
         :type FwInsId: str
+        :param _BandWidth: 防火墙CVM带宽值，单位：Mbps
+        :type BandWidth: int
         :param _Region: CVM所在地域
         :type Region: str
-        :param _RegionZh: CVM所在地域中文
-        :type RegionZh: str
         :param _RegionDetail: CVM所在地域详情
         :type RegionDetail: str
-        :param _ZoneZh: 主机所在可用区
-        :type ZoneZh: str
-        :param _ZoneZhBack: 备机所在可用区
-        :type ZoneZhBack: str
-        :param _BandWidth: 防火墙CVM带宽值
-        :type BandWidth: int
+        :param _RegionZh: CVM所在地域中文
+        :type RegionZh: str
         :param _Zone: 实例主机所在可用区
         :type Zone: str
         :param _ZoneBak: 实例备机所在可用区
         :type ZoneBak: str
+        :param _ZoneZh: 主机所在可用区
+        :type ZoneZh: str
+        :param _ZoneZhBack: 备机所在可用区
+        :type ZoneZhBack: str
         """
         self._FwInsId = None
-        self._Region = None
-        self._RegionZh = None
-        self._RegionDetail = None
-        self._ZoneZh = None
-        self._ZoneZhBack = None
         self._BandWidth = None
+        self._Region = None
+        self._RegionDetail = None
+        self._RegionZh = None
         self._Zone = None
         self._ZoneBak = None
+        self._ZoneZh = None
+        self._ZoneZhBack = None
 
     @property
     def FwInsId(self):
@@ -43346,6 +43346,17 @@ class VpcFwCvmInsInfo(AbstractModel):
         self._FwInsId = FwInsId
 
     @property
+    def BandWidth(self):
+        r"""防火墙CVM带宽值，单位：Mbps
+        :rtype: int
+        """
+        return self._BandWidth
+
+    @BandWidth.setter
+    def BandWidth(self, BandWidth):
+        self._BandWidth = BandWidth
+
+    @property
     def Region(self):
         r"""CVM所在地域
         :rtype: str
@@ -43355,17 +43366,6 @@ class VpcFwCvmInsInfo(AbstractModel):
     @Region.setter
     def Region(self, Region):
         self._Region = Region
-
-    @property
-    def RegionZh(self):
-        r"""CVM所在地域中文
-        :rtype: str
-        """
-        return self._RegionZh
-
-    @RegionZh.setter
-    def RegionZh(self, RegionZh):
-        self._RegionZh = RegionZh
 
     @property
     def RegionDetail(self):
@@ -43379,37 +43379,15 @@ class VpcFwCvmInsInfo(AbstractModel):
         self._RegionDetail = RegionDetail
 
     @property
-    def ZoneZh(self):
-        r"""主机所在可用区
+    def RegionZh(self):
+        r"""CVM所在地域中文
         :rtype: str
         """
-        return self._ZoneZh
+        return self._RegionZh
 
-    @ZoneZh.setter
-    def ZoneZh(self, ZoneZh):
-        self._ZoneZh = ZoneZh
-
-    @property
-    def ZoneZhBack(self):
-        r"""备机所在可用区
-        :rtype: str
-        """
-        return self._ZoneZhBack
-
-    @ZoneZhBack.setter
-    def ZoneZhBack(self, ZoneZhBack):
-        self._ZoneZhBack = ZoneZhBack
-
-    @property
-    def BandWidth(self):
-        r"""防火墙CVM带宽值
-        :rtype: int
-        """
-        return self._BandWidth
-
-    @BandWidth.setter
-    def BandWidth(self, BandWidth):
-        self._BandWidth = BandWidth
+    @RegionZh.setter
+    def RegionZh(self, RegionZh):
+        self._RegionZh = RegionZh
 
     @property
     def Zone(self):
@@ -43433,17 +43411,39 @@ class VpcFwCvmInsInfo(AbstractModel):
     def ZoneBak(self, ZoneBak):
         self._ZoneBak = ZoneBak
 
+    @property
+    def ZoneZh(self):
+        r"""主机所在可用区
+        :rtype: str
+        """
+        return self._ZoneZh
+
+    @ZoneZh.setter
+    def ZoneZh(self, ZoneZh):
+        self._ZoneZh = ZoneZh
+
+    @property
+    def ZoneZhBack(self):
+        r"""备机所在可用区
+        :rtype: str
+        """
+        return self._ZoneZhBack
+
+    @ZoneZhBack.setter
+    def ZoneZhBack(self, ZoneZhBack):
+        self._ZoneZhBack = ZoneZhBack
+
 
     def _deserialize(self, params):
         self._FwInsId = params.get("FwInsId")
-        self._Region = params.get("Region")
-        self._RegionZh = params.get("RegionZh")
-        self._RegionDetail = params.get("RegionDetail")
-        self._ZoneZh = params.get("ZoneZh")
-        self._ZoneZhBack = params.get("ZoneZhBack")
         self._BandWidth = params.get("BandWidth")
+        self._Region = params.get("Region")
+        self._RegionDetail = params.get("RegionDetail")
+        self._RegionZh = params.get("RegionZh")
         self._Zone = params.get("Zone")
         self._ZoneBak = params.get("ZoneBak")
+        self._ZoneZh = params.get("ZoneZh")
+        self._ZoneZhBack = params.get("ZoneZhBack")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -43461,150 +43461,61 @@ class VpcFwGroupInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FwGroupId: 防火墙(组)ID
-        :type FwGroupId: str
-        :param _FwGroupName: 防火墙(组)名称
-        :type FwGroupName: str
-        :param _FwSwitchNum: 防火墙组涉及到的开关个数
-        :type FwSwitchNum: int
-        :param _RegionLst: 防火墙(组)部署的地域
-        :type RegionLst: list of str
-        :param _Mode: 模式 1：CCN云联网模式；0：私有网络模式 2: sase 模式 3：ccn 高级模式 4: 私有网络(跨租户单边模式)
-        :type Mode: int
-        :param _SwitchMode: 防火墙实例的开关模式 1: 单点互通 2: 多点互通 3: 全互通 4: 自定义路由
-        :type SwitchMode: int
-        :param _FwInstanceLst: VPC防火墙实例卡片信息数组
-        :type FwInstanceLst: list of VpcFwInstanceInfo
-        :param _Status: 防火墙(状态) 0：正常 1: 初始化或操作中
-        :type Status: int
-        :param _FwVpcCidr: auto :自动选择
-如果为网段，则为用户自定义 192.168.0.0/20 
-        :type FwVpcCidr: str
+        :param _CcnId: 云联网模式下，实例关联的云联网id
+        :type CcnId: str
         :param _CdcId: cdc专用集群场景时表示部署所属的cdc
         :type CdcId: str
         :param _CdcName: cdc专用集群场景时表示cdc名称
         :type CdcName: str
         :param _CrossUserMode: 跨租户模式 1管理员 2单边 0 非跨租户
         :type CrossUserMode: str
+        :param _FwGroupId: 防火墙(组)ID
+        :type FwGroupId: str
+        :param _FwGroupName: 防火墙(组)名称
+        :type FwGroupName: str
+        :param _FwInstanceLst: VPC防火墙实例卡片信息数组
+        :type FwInstanceLst: list of VpcFwInstanceInfo
+        :param _FwSwitchNum: 防火墙组涉及到的开关个数
+        :type FwSwitchNum: int
+        :param _FwVpcCidr: auto :自动选择
+如果为网段，则为用户自定义 192.168.0.0/20 
+        :type FwVpcCidr: str
+        :param _Mode: 模式 1：CCN云联网模式；0：私有网络模式 2: sase 模式 3：ccn 高级模式 4: 私有网络(跨租户单边模式)
+        :type Mode: int
         :param _NeedSwitchCcnOverlap: 云联网模式下，当前实例是否需要开启重叠路由开关，1：需要开启，0：不需要开启
         :type NeedSwitchCcnOverlap: int
-        :param _CcnId: 云联网模式下，实例关联的云联网id
-        :type CcnId: str
+        :param _RegionLst: 防火墙(组)部署的地域
+        :type RegionLst: list of str
+        :param _Status: 防火墙(状态) 0：正常 1: 初始化或操作中
+        :type Status: int
+        :param _SwitchMode: 防火墙实例的开关模式 1: 单点互通 2: 多点互通 3: 全互通 4: 自定义路由
+        :type SwitchMode: int
         """
-        self._FwGroupId = None
-        self._FwGroupName = None
-        self._FwSwitchNum = None
-        self._RegionLst = None
-        self._Mode = None
-        self._SwitchMode = None
-        self._FwInstanceLst = None
-        self._Status = None
-        self._FwVpcCidr = None
+        self._CcnId = None
         self._CdcId = None
         self._CdcName = None
         self._CrossUserMode = None
+        self._FwGroupId = None
+        self._FwGroupName = None
+        self._FwInstanceLst = None
+        self._FwSwitchNum = None
+        self._FwVpcCidr = None
+        self._Mode = None
         self._NeedSwitchCcnOverlap = None
-        self._CcnId = None
+        self._RegionLst = None
+        self._Status = None
+        self._SwitchMode = None
 
     @property
-    def FwGroupId(self):
-        r"""防火墙(组)ID
+    def CcnId(self):
+        r"""云联网模式下，实例关联的云联网id
         :rtype: str
         """
-        return self._FwGroupId
+        return self._CcnId
 
-    @FwGroupId.setter
-    def FwGroupId(self, FwGroupId):
-        self._FwGroupId = FwGroupId
-
-    @property
-    def FwGroupName(self):
-        r"""防火墙(组)名称
-        :rtype: str
-        """
-        return self._FwGroupName
-
-    @FwGroupName.setter
-    def FwGroupName(self, FwGroupName):
-        self._FwGroupName = FwGroupName
-
-    @property
-    def FwSwitchNum(self):
-        r"""防火墙组涉及到的开关个数
-        :rtype: int
-        """
-        return self._FwSwitchNum
-
-    @FwSwitchNum.setter
-    def FwSwitchNum(self, FwSwitchNum):
-        self._FwSwitchNum = FwSwitchNum
-
-    @property
-    def RegionLst(self):
-        r"""防火墙(组)部署的地域
-        :rtype: list of str
-        """
-        return self._RegionLst
-
-    @RegionLst.setter
-    def RegionLst(self, RegionLst):
-        self._RegionLst = RegionLst
-
-    @property
-    def Mode(self):
-        r"""模式 1：CCN云联网模式；0：私有网络模式 2: sase 模式 3：ccn 高级模式 4: 私有网络(跨租户单边模式)
-        :rtype: int
-        """
-        return self._Mode
-
-    @Mode.setter
-    def Mode(self, Mode):
-        self._Mode = Mode
-
-    @property
-    def SwitchMode(self):
-        r"""防火墙实例的开关模式 1: 单点互通 2: 多点互通 3: 全互通 4: 自定义路由
-        :rtype: int
-        """
-        return self._SwitchMode
-
-    @SwitchMode.setter
-    def SwitchMode(self, SwitchMode):
-        self._SwitchMode = SwitchMode
-
-    @property
-    def FwInstanceLst(self):
-        r"""VPC防火墙实例卡片信息数组
-        :rtype: list of VpcFwInstanceInfo
-        """
-        return self._FwInstanceLst
-
-    @FwInstanceLst.setter
-    def FwInstanceLst(self, FwInstanceLst):
-        self._FwInstanceLst = FwInstanceLst
-
-    @property
-    def Status(self):
-        r"""防火墙(状态) 0：正常 1: 初始化或操作中
-        :rtype: int
-        """
-        return self._Status
-
-    @Status.setter
-    def Status(self, Status):
-        self._Status = Status
-
-    @property
-    def FwVpcCidr(self):
-        r"""auto :自动选择
-如果为网段，则为用户自定义 192.168.0.0/20 
-        :rtype: str
-        """
-        return self._FwVpcCidr
-
-    @FwVpcCidr.setter
-    def FwVpcCidr(self, FwVpcCidr):
-        self._FwVpcCidr = FwVpcCidr
+    @CcnId.setter
+    def CcnId(self, CcnId):
+        self._CcnId = CcnId
 
     @property
     def CdcId(self):
@@ -43640,6 +43551,73 @@ class VpcFwGroupInfo(AbstractModel):
         self._CrossUserMode = CrossUserMode
 
     @property
+    def FwGroupId(self):
+        r"""防火墙(组)ID
+        :rtype: str
+        """
+        return self._FwGroupId
+
+    @FwGroupId.setter
+    def FwGroupId(self, FwGroupId):
+        self._FwGroupId = FwGroupId
+
+    @property
+    def FwGroupName(self):
+        r"""防火墙(组)名称
+        :rtype: str
+        """
+        return self._FwGroupName
+
+    @FwGroupName.setter
+    def FwGroupName(self, FwGroupName):
+        self._FwGroupName = FwGroupName
+
+    @property
+    def FwInstanceLst(self):
+        r"""VPC防火墙实例卡片信息数组
+        :rtype: list of VpcFwInstanceInfo
+        """
+        return self._FwInstanceLst
+
+    @FwInstanceLst.setter
+    def FwInstanceLst(self, FwInstanceLst):
+        self._FwInstanceLst = FwInstanceLst
+
+    @property
+    def FwSwitchNum(self):
+        r"""防火墙组涉及到的开关个数
+        :rtype: int
+        """
+        return self._FwSwitchNum
+
+    @FwSwitchNum.setter
+    def FwSwitchNum(self, FwSwitchNum):
+        self._FwSwitchNum = FwSwitchNum
+
+    @property
+    def FwVpcCidr(self):
+        r"""auto :自动选择
+如果为网段，则为用户自定义 192.168.0.0/20 
+        :rtype: str
+        """
+        return self._FwVpcCidr
+
+    @FwVpcCidr.setter
+    def FwVpcCidr(self, FwVpcCidr):
+        self._FwVpcCidr = FwVpcCidr
+
+    @property
+    def Mode(self):
+        r"""模式 1：CCN云联网模式；0：私有网络模式 2: sase 模式 3：ccn 高级模式 4: 私有网络(跨租户单边模式)
+        :rtype: int
+        """
+        return self._Mode
+
+    @Mode.setter
+    def Mode(self, Mode):
+        self._Mode = Mode
+
+    @property
     def NeedSwitchCcnOverlap(self):
         r"""云联网模式下，当前实例是否需要开启重叠路由开关，1：需要开启，0：不需要开启
         :rtype: int
@@ -43651,37 +43629,59 @@ class VpcFwGroupInfo(AbstractModel):
         self._NeedSwitchCcnOverlap = NeedSwitchCcnOverlap
 
     @property
-    def CcnId(self):
-        r"""云联网模式下，实例关联的云联网id
-        :rtype: str
+    def RegionLst(self):
+        r"""防火墙(组)部署的地域
+        :rtype: list of str
         """
-        return self._CcnId
+        return self._RegionLst
 
-    @CcnId.setter
-    def CcnId(self, CcnId):
-        self._CcnId = CcnId
+    @RegionLst.setter
+    def RegionLst(self, RegionLst):
+        self._RegionLst = RegionLst
+
+    @property
+    def Status(self):
+        r"""防火墙(状态) 0：正常 1: 初始化或操作中
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def SwitchMode(self):
+        r"""防火墙实例的开关模式 1: 单点互通 2: 多点互通 3: 全互通 4: 自定义路由
+        :rtype: int
+        """
+        return self._SwitchMode
+
+    @SwitchMode.setter
+    def SwitchMode(self, SwitchMode):
+        self._SwitchMode = SwitchMode
 
 
     def _deserialize(self, params):
+        self._CcnId = params.get("CcnId")
+        self._CdcId = params.get("CdcId")
+        self._CdcName = params.get("CdcName")
+        self._CrossUserMode = params.get("CrossUserMode")
         self._FwGroupId = params.get("FwGroupId")
         self._FwGroupName = params.get("FwGroupName")
-        self._FwSwitchNum = params.get("FwSwitchNum")
-        self._RegionLst = params.get("RegionLst")
-        self._Mode = params.get("Mode")
-        self._SwitchMode = params.get("SwitchMode")
         if params.get("FwInstanceLst") is not None:
             self._FwInstanceLst = []
             for item in params.get("FwInstanceLst"):
                 obj = VpcFwInstanceInfo()
                 obj._deserialize(item)
                 self._FwInstanceLst.append(obj)
-        self._Status = params.get("Status")
+        self._FwSwitchNum = params.get("FwSwitchNum")
         self._FwVpcCidr = params.get("FwVpcCidr")
-        self._CdcId = params.get("CdcId")
-        self._CdcName = params.get("CdcName")
-        self._CrossUserMode = params.get("CrossUserMode")
+        self._Mode = params.get("Mode")
         self._NeedSwitchCcnOverlap = params.get("NeedSwitchCcnOverlap")
-        self._CcnId = params.get("CcnId")
+        self._RegionLst = params.get("RegionLst")
+        self._Status = params.get("Status")
+        self._SwitchMode = params.get("SwitchMode")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -43699,19 +43699,30 @@ class VpcFwInstance(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Name: 防火墙实例名称
-        :type Name: str
-        :param _VpcIds: 私有网络模式下接入的VpcId列表；仅私有网络模式使用
-        :type VpcIds: list of str
         :param _FwDeploy: 部署地域信息
         :type FwDeploy: :class:`tencentcloud.cfw.v20190904.models.FwDeploy`
+        :param _Name: 防火墙实例名称
+        :type Name: str
+        :param _VpcIds: 私有网络模式下接入的VpcId列表（仅私有网络模式使用），可通过私有网络 DescribeVpcs 接口查询获取，或在私有网络控制台查看
+        :type VpcIds: list of str
         :param _FwInsId: 防火墙实例ID (编辑场景传)
         :type FwInsId: str
         """
+        self._FwDeploy = None
         self._Name = None
         self._VpcIds = None
-        self._FwDeploy = None
         self._FwInsId = None
+
+    @property
+    def FwDeploy(self):
+        r"""部署地域信息
+        :rtype: :class:`tencentcloud.cfw.v20190904.models.FwDeploy`
+        """
+        return self._FwDeploy
+
+    @FwDeploy.setter
+    def FwDeploy(self, FwDeploy):
+        self._FwDeploy = FwDeploy
 
     @property
     def Name(self):
@@ -43726,7 +43737,7 @@ class VpcFwInstance(AbstractModel):
 
     @property
     def VpcIds(self):
-        r"""私有网络模式下接入的VpcId列表；仅私有网络模式使用
+        r"""私有网络模式下接入的VpcId列表（仅私有网络模式使用），可通过私有网络 DescribeVpcs 接口查询获取，或在私有网络控制台查看
         :rtype: list of str
         """
         return self._VpcIds
@@ -43734,17 +43745,6 @@ class VpcFwInstance(AbstractModel):
     @VpcIds.setter
     def VpcIds(self, VpcIds):
         self._VpcIds = VpcIds
-
-    @property
-    def FwDeploy(self):
-        r"""部署地域信息
-        :rtype: :class:`tencentcloud.cfw.v20190904.models.FwDeploy`
-        """
-        return self._FwDeploy
-
-    @FwDeploy.setter
-    def FwDeploy(self, FwDeploy):
-        self._FwDeploy = FwDeploy
 
     @property
     def FwInsId(self):
@@ -43759,11 +43759,11 @@ class VpcFwInstance(AbstractModel):
 
 
     def _deserialize(self, params):
-        self._Name = params.get("Name")
-        self._VpcIds = params.get("VpcIds")
         if params.get("FwDeploy") is not None:
             self._FwDeploy = FwDeploy()
             self._FwDeploy._deserialize(params.get("FwDeploy"))
+        self._Name = params.get("Name")
+        self._VpcIds = params.get("VpcIds")
         self._FwInsId = params.get("FwInsId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
@@ -43782,111 +43782,100 @@ class VpcFwInstanceInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FwInsName: <p>VPC防火墙实例名称</p>
-        :type FwInsName: str
         :param _FwInsId: <p>VPC防火墙实例ID</p>
         :type FwInsId: str
+        :param _FwInsName: <p>VPC防火墙实例名称</p>
+        :type FwInsName: str
         :param _FwMode: <p>VPC防火墙实例模式 0: 旧VPC模式防火墙 1: CCN模式防火墙</p>
         :type FwMode: int
-        :param _JoinInsNum: <p>VPC防火墙接入网络实例个数</p>
-        :type JoinInsNum: int
         :param _FwSwitchNum: <p>VPC防火墙开关个数</p>
         :type FwSwitchNum: int
+        :param _JoinInsNum: <p>VPC防火墙接入网络实例个数</p>
+        :type JoinInsNum: int
         :param _Status: <p>VPC防火墙状态 0:正常 ， 1：创建中 2: 变更中</p>
         :type Status: int
         :param _Time: <p>VPC防火墙创建时间</p>
         :type Time: str
-        :param _CcnId: <p>VPC 相关云联网ID列表</p>
+        :param _CcnId: <p>VPC 相关云联网ID列表，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
         :type CcnId: list of str
         :param _CcnName: <p>VPC 相关云联网名称列表</p>
         :type CcnName: list of str
-        :param _PeerConnectionId: <p>VPC 相关对等连接ID列表</p>
-        :type PeerConnectionId: list of str
-        :param _PeerConnectionName: <p>VPC 相关对等连接名称列表</p>
-        :type PeerConnectionName: list of str
+        :param _ElasticBandwidth: <p>弹性带宽，单位Mbps</p>
+        :type ElasticBandwidth: int
+        :param _ElasticSwitch: <p>弹性开关 1打开 0关闭</p>
+        :type ElasticSwitch: int
+        :param _ElasticTrafficSwitch: <p>按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
+        :type ElasticTrafficSwitch: int
+        :param _EngineVersion: <p>实例引擎版本</p>
+        :type EngineVersion: str
+        :param _FlowMax: <p>内网间峰值带宽 (单位 bps )</p>
+        :type FlowMax: int
         :param _FwCvmLst: <p>VPC防火墙CVM的列表</p>
         :type FwCvmLst: list of VpcFwCvmInsInfo
-        :param _JoinInsLst: <p>VPC防火墙接入网络实例类型列表</p>
-        :type JoinInsLst: list of VpcFwJoinInstanceType
         :param _FwGateway: <p>防火墙网关信息</p>
         :type FwGateway: list of FwGateway
         :param _FwGroupId: <p>防火墙(组)ID</p>
         :type FwGroupId: str
-        :param _RuleUsed: <p>已使用规则数</p>
-        :type RuleUsed: int
-        :param _RuleMax: <p>最大规则数</p>
-        :type RuleMax: int
-        :param _Width: <p>防火墙实例带宽</p>
-        :type Width: int
-        :param _UserVpcWidth: <p>用户VPC墙总带宽</p>
-        :type UserVpcWidth: int
+        :param _IsFirstAfterPay: <p>是否首次开通按量付费<br>1 是<br>0 不是</p>
+        :type IsFirstAfterPay: int
         :param _JoinInsIdLst: <p>接入的vpc列表</p>
         :type JoinInsIdLst: list of str
-        :param _FlowMax: <p>内网间峰值带宽 (单位 bps )</p>
-        :type FlowMax: int
-        :param _EngineVersion: <p>实例引擎版本</p>
-        :type EngineVersion: str
-        :param _UpdateEnable: <p>引擎是否可升级：0，不可升级；1，可升级</p>
-        :type UpdateEnable: int
-        :param _TrafficMode: <p>引擎运行模式，Normal:正常, OnlyRoute:透明模式</p>
-        :type TrafficMode: str
+        :param _JoinInsLst: <p>VPC防火墙接入网络实例类型列表</p>
+        :type JoinInsLst: list of VpcFwJoinInstanceType
+        :param _PeerConnectionId: <p>VPC 相关对等连接ID列表，可通过私有网络 DescribeVpcPeeringConnections 接口查询获取，或在私有网络控制台对等连接页查看</p>
+        :type PeerConnectionId: list of str
+        :param _PeerConnectionName: <p>VPC 相关对等连接名称列表</p>
+        :type PeerConnectionName: list of str
         :param _ReserveTime: <p>引擎预约升级时间</p>
         :type ReserveTime: str
         :param _ReserveVersion: <p>预约引擎升级版本</p>
         :type ReserveVersion: str
         :param _ReserveVersionState: <p>引擎预约升级版本状态</p>
         :type ReserveVersionState: str
-        :param _ElasticSwitch: <p>弹性开关 1打开 0关闭</p>
-        :type ElasticSwitch: int
-        :param _ElasticBandwidth: <p>弹性带宽，单位Mbps</p>
-        :type ElasticBandwidth: int
-        :param _IsFirstAfterPay: <p>是否首次开通按量付费<br>1 是<br>0 不是</p>
-        :type IsFirstAfterPay: int
-        :param _ElasticTrafficSwitch: <p>按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
-        :type ElasticTrafficSwitch: int
+        :param _RuleMax: <p>最大规则数</p>
+        :type RuleMax: int
+        :param _RuleUsed: <p>已使用规则数</p>
+        :type RuleUsed: int
+        :param _TrafficMode: <p>引擎运行模式，Normal:正常, OnlyRoute:透明模式</p>
+        :type TrafficMode: str
+        :param _UpdateEnable: <p>引擎是否可升级：0，不可升级；1，可升级</p>
+        :type UpdateEnable: int
+        :param _UserVpcWidth: <p>用户VPC墙总带宽，单位：Mbps</p>
+        :type UserVpcWidth: int
+        :param _Width: <p>防火墙实例带宽，单位：Mbps</p>
+        :type Width: int
         """
-        self._FwInsName = None
         self._FwInsId = None
+        self._FwInsName = None
         self._FwMode = None
-        self._JoinInsNum = None
         self._FwSwitchNum = None
+        self._JoinInsNum = None
         self._Status = None
         self._Time = None
         self._CcnId = None
         self._CcnName = None
-        self._PeerConnectionId = None
-        self._PeerConnectionName = None
+        self._ElasticBandwidth = None
+        self._ElasticSwitch = None
+        self._ElasticTrafficSwitch = None
+        self._EngineVersion = None
+        self._FlowMax = None
         self._FwCvmLst = None
-        self._JoinInsLst = None
         self._FwGateway = None
         self._FwGroupId = None
-        self._RuleUsed = None
-        self._RuleMax = None
-        self._Width = None
-        self._UserVpcWidth = None
+        self._IsFirstAfterPay = None
         self._JoinInsIdLst = None
-        self._FlowMax = None
-        self._EngineVersion = None
-        self._UpdateEnable = None
-        self._TrafficMode = None
+        self._JoinInsLst = None
+        self._PeerConnectionId = None
+        self._PeerConnectionName = None
         self._ReserveTime = None
         self._ReserveVersion = None
         self._ReserveVersionState = None
-        self._ElasticSwitch = None
-        self._ElasticBandwidth = None
-        self._IsFirstAfterPay = None
-        self._ElasticTrafficSwitch = None
-
-    @property
-    def FwInsName(self):
-        r"""<p>VPC防火墙实例名称</p>
-        :rtype: str
-        """
-        return self._FwInsName
-
-    @FwInsName.setter
-    def FwInsName(self, FwInsName):
-        self._FwInsName = FwInsName
+        self._RuleMax = None
+        self._RuleUsed = None
+        self._TrafficMode = None
+        self._UpdateEnable = None
+        self._UserVpcWidth = None
+        self._Width = None
 
     @property
     def FwInsId(self):
@@ -43900,6 +43889,17 @@ class VpcFwInstanceInfo(AbstractModel):
         self._FwInsId = FwInsId
 
     @property
+    def FwInsName(self):
+        r"""<p>VPC防火墙实例名称</p>
+        :rtype: str
+        """
+        return self._FwInsName
+
+    @FwInsName.setter
+    def FwInsName(self, FwInsName):
+        self._FwInsName = FwInsName
+
+    @property
     def FwMode(self):
         r"""<p>VPC防火墙实例模式 0: 旧VPC模式防火墙 1: CCN模式防火墙</p>
         :rtype: int
@@ -43911,17 +43911,6 @@ class VpcFwInstanceInfo(AbstractModel):
         self._FwMode = FwMode
 
     @property
-    def JoinInsNum(self):
-        r"""<p>VPC防火墙接入网络实例个数</p>
-        :rtype: int
-        """
-        return self._JoinInsNum
-
-    @JoinInsNum.setter
-    def JoinInsNum(self, JoinInsNum):
-        self._JoinInsNum = JoinInsNum
-
-    @property
     def FwSwitchNum(self):
         r"""<p>VPC防火墙开关个数</p>
         :rtype: int
@@ -43931,6 +43920,17 @@ class VpcFwInstanceInfo(AbstractModel):
     @FwSwitchNum.setter
     def FwSwitchNum(self, FwSwitchNum):
         self._FwSwitchNum = FwSwitchNum
+
+    @property
+    def JoinInsNum(self):
+        r"""<p>VPC防火墙接入网络实例个数</p>
+        :rtype: int
+        """
+        return self._JoinInsNum
+
+    @JoinInsNum.setter
+    def JoinInsNum(self, JoinInsNum):
+        self._JoinInsNum = JoinInsNum
 
     @property
     def Status(self):
@@ -43956,7 +43956,7 @@ class VpcFwInstanceInfo(AbstractModel):
 
     @property
     def CcnId(self):
-        r"""<p>VPC 相关云联网ID列表</p>
+        r"""<p>VPC 相关云联网ID列表，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
         :rtype: list of str
         """
         return self._CcnId
@@ -43977,26 +43977,59 @@ class VpcFwInstanceInfo(AbstractModel):
         self._CcnName = CcnName
 
     @property
-    def PeerConnectionId(self):
-        r"""<p>VPC 相关对等连接ID列表</p>
-        :rtype: list of str
+    def ElasticBandwidth(self):
+        r"""<p>弹性带宽，单位Mbps</p>
+        :rtype: int
         """
-        return self._PeerConnectionId
+        return self._ElasticBandwidth
 
-    @PeerConnectionId.setter
-    def PeerConnectionId(self, PeerConnectionId):
-        self._PeerConnectionId = PeerConnectionId
+    @ElasticBandwidth.setter
+    def ElasticBandwidth(self, ElasticBandwidth):
+        self._ElasticBandwidth = ElasticBandwidth
 
     @property
-    def PeerConnectionName(self):
-        r"""<p>VPC 相关对等连接名称列表</p>
-        :rtype: list of str
+    def ElasticSwitch(self):
+        r"""<p>弹性开关 1打开 0关闭</p>
+        :rtype: int
         """
-        return self._PeerConnectionName
+        return self._ElasticSwitch
 
-    @PeerConnectionName.setter
-    def PeerConnectionName(self, PeerConnectionName):
-        self._PeerConnectionName = PeerConnectionName
+    @ElasticSwitch.setter
+    def ElasticSwitch(self, ElasticSwitch):
+        self._ElasticSwitch = ElasticSwitch
+
+    @property
+    def ElasticTrafficSwitch(self):
+        r"""<p>按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
+        :rtype: int
+        """
+        return self._ElasticTrafficSwitch
+
+    @ElasticTrafficSwitch.setter
+    def ElasticTrafficSwitch(self, ElasticTrafficSwitch):
+        self._ElasticTrafficSwitch = ElasticTrafficSwitch
+
+    @property
+    def EngineVersion(self):
+        r"""<p>实例引擎版本</p>
+        :rtype: str
+        """
+        return self._EngineVersion
+
+    @EngineVersion.setter
+    def EngineVersion(self, EngineVersion):
+        self._EngineVersion = EngineVersion
+
+    @property
+    def FlowMax(self):
+        r"""<p>内网间峰值带宽 (单位 bps )</p>
+        :rtype: int
+        """
+        return self._FlowMax
+
+    @FlowMax.setter
+    def FlowMax(self, FlowMax):
+        self._FlowMax = FlowMax
 
     @property
     def FwCvmLst(self):
@@ -44008,17 +44041,6 @@ class VpcFwInstanceInfo(AbstractModel):
     @FwCvmLst.setter
     def FwCvmLst(self, FwCvmLst):
         self._FwCvmLst = FwCvmLst
-
-    @property
-    def JoinInsLst(self):
-        r"""<p>VPC防火墙接入网络实例类型列表</p>
-        :rtype: list of VpcFwJoinInstanceType
-        """
-        return self._JoinInsLst
-
-    @JoinInsLst.setter
-    def JoinInsLst(self, JoinInsLst):
-        self._JoinInsLst = JoinInsLst
 
     @property
     def FwGateway(self):
@@ -44043,48 +44065,15 @@ class VpcFwInstanceInfo(AbstractModel):
         self._FwGroupId = FwGroupId
 
     @property
-    def RuleUsed(self):
-        r"""<p>已使用规则数</p>
+    def IsFirstAfterPay(self):
+        r"""<p>是否首次开通按量付费<br>1 是<br>0 不是</p>
         :rtype: int
         """
-        return self._RuleUsed
+        return self._IsFirstAfterPay
 
-    @RuleUsed.setter
-    def RuleUsed(self, RuleUsed):
-        self._RuleUsed = RuleUsed
-
-    @property
-    def RuleMax(self):
-        r"""<p>最大规则数</p>
-        :rtype: int
-        """
-        return self._RuleMax
-
-    @RuleMax.setter
-    def RuleMax(self, RuleMax):
-        self._RuleMax = RuleMax
-
-    @property
-    def Width(self):
-        r"""<p>防火墙实例带宽</p>
-        :rtype: int
-        """
-        return self._Width
-
-    @Width.setter
-    def Width(self, Width):
-        self._Width = Width
-
-    @property
-    def UserVpcWidth(self):
-        r"""<p>用户VPC墙总带宽</p>
-        :rtype: int
-        """
-        return self._UserVpcWidth
-
-    @UserVpcWidth.setter
-    def UserVpcWidth(self, UserVpcWidth):
-        self._UserVpcWidth = UserVpcWidth
+    @IsFirstAfterPay.setter
+    def IsFirstAfterPay(self, IsFirstAfterPay):
+        self._IsFirstAfterPay = IsFirstAfterPay
 
     @property
     def JoinInsIdLst(self):
@@ -44098,48 +44087,37 @@ class VpcFwInstanceInfo(AbstractModel):
         self._JoinInsIdLst = JoinInsIdLst
 
     @property
-    def FlowMax(self):
-        r"""<p>内网间峰值带宽 (单位 bps )</p>
-        :rtype: int
+    def JoinInsLst(self):
+        r"""<p>VPC防火墙接入网络实例类型列表</p>
+        :rtype: list of VpcFwJoinInstanceType
         """
-        return self._FlowMax
+        return self._JoinInsLst
 
-    @FlowMax.setter
-    def FlowMax(self, FlowMax):
-        self._FlowMax = FlowMax
+    @JoinInsLst.setter
+    def JoinInsLst(self, JoinInsLst):
+        self._JoinInsLst = JoinInsLst
 
     @property
-    def EngineVersion(self):
-        r"""<p>实例引擎版本</p>
-        :rtype: str
+    def PeerConnectionId(self):
+        r"""<p>VPC 相关对等连接ID列表，可通过私有网络 DescribeVpcPeeringConnections 接口查询获取，或在私有网络控制台对等连接页查看</p>
+        :rtype: list of str
         """
-        return self._EngineVersion
+        return self._PeerConnectionId
 
-    @EngineVersion.setter
-    def EngineVersion(self, EngineVersion):
-        self._EngineVersion = EngineVersion
+    @PeerConnectionId.setter
+    def PeerConnectionId(self, PeerConnectionId):
+        self._PeerConnectionId = PeerConnectionId
 
     @property
-    def UpdateEnable(self):
-        r"""<p>引擎是否可升级：0，不可升级；1，可升级</p>
-        :rtype: int
+    def PeerConnectionName(self):
+        r"""<p>VPC 相关对等连接名称列表</p>
+        :rtype: list of str
         """
-        return self._UpdateEnable
+        return self._PeerConnectionName
 
-    @UpdateEnable.setter
-    def UpdateEnable(self, UpdateEnable):
-        self._UpdateEnable = UpdateEnable
-
-    @property
-    def TrafficMode(self):
-        r"""<p>引擎运行模式，Normal:正常, OnlyRoute:透明模式</p>
-        :rtype: str
-        """
-        return self._TrafficMode
-
-    @TrafficMode.setter
-    def TrafficMode(self, TrafficMode):
-        self._TrafficMode = TrafficMode
+    @PeerConnectionName.setter
+    def PeerConnectionName(self, PeerConnectionName):
+        self._PeerConnectionName = PeerConnectionName
 
     @property
     def ReserveTime(self):
@@ -44175,74 +44153,93 @@ class VpcFwInstanceInfo(AbstractModel):
         self._ReserveVersionState = ReserveVersionState
 
     @property
-    def ElasticSwitch(self):
-        r"""<p>弹性开关 1打开 0关闭</p>
+    def RuleMax(self):
+        r"""<p>最大规则数</p>
         :rtype: int
         """
-        return self._ElasticSwitch
+        return self._RuleMax
 
-    @ElasticSwitch.setter
-    def ElasticSwitch(self, ElasticSwitch):
-        self._ElasticSwitch = ElasticSwitch
+    @RuleMax.setter
+    def RuleMax(self, RuleMax):
+        self._RuleMax = RuleMax
 
     @property
-    def ElasticBandwidth(self):
-        r"""<p>弹性带宽，单位Mbps</p>
+    def RuleUsed(self):
+        r"""<p>已使用规则数</p>
         :rtype: int
         """
-        return self._ElasticBandwidth
+        return self._RuleUsed
 
-    @ElasticBandwidth.setter
-    def ElasticBandwidth(self, ElasticBandwidth):
-        self._ElasticBandwidth = ElasticBandwidth
+    @RuleUsed.setter
+    def RuleUsed(self, RuleUsed):
+        self._RuleUsed = RuleUsed
 
     @property
-    def IsFirstAfterPay(self):
-        r"""<p>是否首次开通按量付费<br>1 是<br>0 不是</p>
-        :rtype: int
+    def TrafficMode(self):
+        r"""<p>引擎运行模式，Normal:正常, OnlyRoute:透明模式</p>
+        :rtype: str
         """
-        return self._IsFirstAfterPay
+        return self._TrafficMode
 
-    @IsFirstAfterPay.setter
-    def IsFirstAfterPay(self, IsFirstAfterPay):
-        self._IsFirstAfterPay = IsFirstAfterPay
+    @TrafficMode.setter
+    def TrafficMode(self, TrafficMode):
+        self._TrafficMode = TrafficMode
 
     @property
-    def ElasticTrafficSwitch(self):
-        r"""<p>按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
+    def UpdateEnable(self):
+        r"""<p>引擎是否可升级：0，不可升级；1，可升级</p>
         :rtype: int
         """
-        return self._ElasticTrafficSwitch
+        return self._UpdateEnable
 
-    @ElasticTrafficSwitch.setter
-    def ElasticTrafficSwitch(self, ElasticTrafficSwitch):
-        self._ElasticTrafficSwitch = ElasticTrafficSwitch
+    @UpdateEnable.setter
+    def UpdateEnable(self, UpdateEnable):
+        self._UpdateEnable = UpdateEnable
+
+    @property
+    def UserVpcWidth(self):
+        r"""<p>用户VPC墙总带宽，单位：Mbps</p>
+        :rtype: int
+        """
+        return self._UserVpcWidth
+
+    @UserVpcWidth.setter
+    def UserVpcWidth(self, UserVpcWidth):
+        self._UserVpcWidth = UserVpcWidth
+
+    @property
+    def Width(self):
+        r"""<p>防火墙实例带宽，单位：Mbps</p>
+        :rtype: int
+        """
+        return self._Width
+
+    @Width.setter
+    def Width(self, Width):
+        self._Width = Width
 
 
     def _deserialize(self, params):
-        self._FwInsName = params.get("FwInsName")
         self._FwInsId = params.get("FwInsId")
+        self._FwInsName = params.get("FwInsName")
         self._FwMode = params.get("FwMode")
-        self._JoinInsNum = params.get("JoinInsNum")
         self._FwSwitchNum = params.get("FwSwitchNum")
+        self._JoinInsNum = params.get("JoinInsNum")
         self._Status = params.get("Status")
         self._Time = params.get("Time")
         self._CcnId = params.get("CcnId")
         self._CcnName = params.get("CcnName")
-        self._PeerConnectionId = params.get("PeerConnectionId")
-        self._PeerConnectionName = params.get("PeerConnectionName")
+        self._ElasticBandwidth = params.get("ElasticBandwidth")
+        self._ElasticSwitch = params.get("ElasticSwitch")
+        self._ElasticTrafficSwitch = params.get("ElasticTrafficSwitch")
+        self._EngineVersion = params.get("EngineVersion")
+        self._FlowMax = params.get("FlowMax")
         if params.get("FwCvmLst") is not None:
             self._FwCvmLst = []
             for item in params.get("FwCvmLst"):
                 obj = VpcFwCvmInsInfo()
                 obj._deserialize(item)
                 self._FwCvmLst.append(obj)
-        if params.get("JoinInsLst") is not None:
-            self._JoinInsLst = []
-            for item in params.get("JoinInsLst"):
-                obj = VpcFwJoinInstanceType()
-                obj._deserialize(item)
-                self._JoinInsLst.append(obj)
         if params.get("FwGateway") is not None:
             self._FwGateway = []
             for item in params.get("FwGateway"):
@@ -44250,22 +44247,25 @@ class VpcFwInstanceInfo(AbstractModel):
                 obj._deserialize(item)
                 self._FwGateway.append(obj)
         self._FwGroupId = params.get("FwGroupId")
-        self._RuleUsed = params.get("RuleUsed")
-        self._RuleMax = params.get("RuleMax")
-        self._Width = params.get("Width")
-        self._UserVpcWidth = params.get("UserVpcWidth")
+        self._IsFirstAfterPay = params.get("IsFirstAfterPay")
         self._JoinInsIdLst = params.get("JoinInsIdLst")
-        self._FlowMax = params.get("FlowMax")
-        self._EngineVersion = params.get("EngineVersion")
-        self._UpdateEnable = params.get("UpdateEnable")
-        self._TrafficMode = params.get("TrafficMode")
+        if params.get("JoinInsLst") is not None:
+            self._JoinInsLst = []
+            for item in params.get("JoinInsLst"):
+                obj = VpcFwJoinInstanceType()
+                obj._deserialize(item)
+                self._JoinInsLst.append(obj)
+        self._PeerConnectionId = params.get("PeerConnectionId")
+        self._PeerConnectionName = params.get("PeerConnectionName")
         self._ReserveTime = params.get("ReserveTime")
         self._ReserveVersion = params.get("ReserveVersion")
         self._ReserveVersionState = params.get("ReserveVersionState")
-        self._ElasticSwitch = params.get("ElasticSwitch")
-        self._ElasticBandwidth = params.get("ElasticBandwidth")
-        self._IsFirstAfterPay = params.get("IsFirstAfterPay")
-        self._ElasticTrafficSwitch = params.get("ElasticTrafficSwitch")
+        self._RuleMax = params.get("RuleMax")
+        self._RuleUsed = params.get("RuleUsed")
+        self._TrafficMode = params.get("TrafficMode")
+        self._UpdateEnable = params.get("UpdateEnable")
+        self._UserVpcWidth = params.get("UserVpcWidth")
+        self._Width = params.get("Width")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

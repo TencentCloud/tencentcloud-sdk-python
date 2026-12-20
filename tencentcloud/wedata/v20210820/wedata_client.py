@@ -6497,6 +6497,29 @@ class WedataClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def RestoreRecycleBinFiles(self, request):
+        r"""批量恢复回收站中文件
+
+        :param request: Request instance for RestoreRecycleBinFiles.
+        :type request: :class:`tencentcloud.wedata.v20210820.models.RestoreRecycleBinFilesRequest`
+        :rtype: :class:`tencentcloud.wedata.v20210820.models.RestoreRecycleBinFilesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("RestoreRecycleBinFiles", params, headers=headers)
+            response = json.loads(body)
+            model = models.RestoreRecycleBinFilesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ResumeIntegrationTask(self, request):
         r"""继续集成任务
 
