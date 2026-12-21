@@ -4343,6 +4343,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeBruteAttackConfigEDR(
+            self,
+            request: models.DescribeBruteAttackConfigEDRRequest,
+            opts: Dict = None,
+    ) -> models.DescribeBruteAttackConfigEDRResponse:
+        """
+        查询密码破解配置，包含判定规则、三个阻断开关、阻断时长以及自定义规则与内置规则各自的生效资产范围；租户未保存过判定规则时返回默认规则（未落库，IsDefault=true）
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeBruteAttackConfigEDR"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeBruteAttackConfigEDRResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeBruteAttackRules(
             self,
             request: models.DescribeBruteAttackRulesRequest,
@@ -9839,6 +9857,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeRiskLoginDetectConfigEDR(
+            self,
+            request: models.DescribeRiskLoginDetectConfigEDRRequest,
+            opts: Dict = None,
+    ) -> models.DescribeRiskLoginDetectConfigEDRResponse:
+        """
+        查询异常登录检测设置；租户无配置记录时返回按付费等级构造的默认配置（不落库）
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeRiskLoginDetectConfigEDR"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeRiskLoginDetectConfigEDRResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeRiskRuleDetail(
             self,
             request: models.DescribeRiskRuleDetailRequest,
@@ -11759,6 +11795,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyBruteAttackConfigEDR(
+            self,
+            request: models.ModifyBruteAttackConfigEDRRequest,
+            opts: Dict = None,
+    ) -> models.ModifyBruteAttackConfigEDRResponse:
+        """
+        修改密码破解配置，按AppId全量覆盖保存；判定规则支持1-5条，按5档全量覆盖、未使用档位置0；支持按安全中心标签选择资产范围，Scope=0时标签与对应Quuids为或关系
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyBruteAttackConfigEDR"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyBruteAttackConfigEDRResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyBruteAttackRules(
             self,
             request: models.ModifyBruteAttackRulesRequest,
@@ -13329,6 +13383,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "ModifyRiskCenterScanTask"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyRiskCenterScanTaskResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyRiskLoginDetectConfigEDR(
+            self,
+            request: models.ModifyRiskLoginDetectConfigEDRRequest,
+            opts: Dict = None,
+    ) -> models.ModifyRiskLoginDetectConfigEDRResponse:
+        """
+        修改异常登录检测设置，按AppId全量覆盖保存配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyRiskLoginDetectConfigEDR"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyRiskLoginDetectConfigEDRResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

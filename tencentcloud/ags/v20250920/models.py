@@ -3700,7 +3700,7 @@ class CreatePreCacheImageTaskRequest(AbstractModel):
         :type ImageRegistryType: str
         :param _PreCacheType: <p>镜像预热类型</p><p>枚举值：</p><ul><li>image： 镜像预热</li><li>image_volume： 镜像卷预热</li></ul><p>默认值：image</p>
         :type PreCacheType: str
-        :param _IdleTTL: <p>闲置清理时间</p><p>枚举值：</p><ul><li>inherit： 继承账号配置的自动清理策略</li><li>0： 永不自动清理</li><li>正整数加 m/h/d： 空闲相应时间后自动清理</li></ul><p>默认值：inherit</p>
+        :param _IdleTTL: <p>镜像或镜像卷的闲置清理设置。</p><p>枚举值：</p><ul><li>inherit： 继承账号配置的自动清理策略</li><li>0： 永不自动清理</li><li>正整数加 m/h/d： 空闲相应时间后自动清理</li></ul><p>默认值：inherit</p><p>新建资源时，未传此参数则继承账号策略。重复预热并复用已有资源时，未传此参数则保留原设置。</p>
         :type IdleTTL: str
         """
         self._Image = None
@@ -3743,7 +3743,7 @@ class CreatePreCacheImageTaskRequest(AbstractModel):
 
     @property
     def IdleTTL(self):
-        r"""<p>闲置清理时间</p><p>枚举值：</p><ul><li>inherit： 继承账号配置的自动清理策略</li><li>0： 永不自动清理</li><li>正整数加 m/h/d： 空闲相应时间后自动清理</li></ul><p>默认值：inherit</p>
+        r"""<p>镜像或镜像卷的闲置清理设置。</p><p>枚举值：</p><ul><li>inherit： 继承账号配置的自动清理策略</li><li>0： 永不自动清理</li><li>正整数加 m/h/d： 空闲相应时间后自动清理</li></ul><p>默认值：inherit</p><p>新建资源时，未传此参数则继承账号策略。重复预热并复用已有资源时，未传此参数则保留原设置。</p>
         :rtype: str
         """
         return self._IdleTTL
@@ -3781,7 +3781,7 @@ class CreatePreCacheImageTaskResponse(AbstractModel):
         :type ImageDigest: str
         :param _ImageRegistryType: <p>镜像仓库类型：<code>enterprise</code>、<code>personal</code>。</p>
         :type ImageRegistryType: str
-        :param _PreCacheImageId: <p>镜像预热ID</p>
+        :param _PreCacheImageId: <p>预热资源 ID。普通镜像以 pcimg- 开头，镜像卷以 pcvol- 开头。</p><p>使用此 ID 调用 DescribePreCacheImageTask 查询进度。查询镜像卷时，同时指定 PreCacheType 为 image_volume。</p>
         :type PreCacheImageId: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -3827,7 +3827,7 @@ class CreatePreCacheImageTaskResponse(AbstractModel):
 
     @property
     def PreCacheImageId(self):
-        r"""<p>镜像预热ID</p>
+        r"""<p>预热资源 ID。普通镜像以 pcimg- 开头，镜像卷以 pcvol- 开头。</p><p>使用此 ID 调用 DescribePreCacheImageTask 查询进度。查询镜像卷时，同时指定 PreCacheType 为 image_volume。</p>
         :rtype: str
         """
         return self._PreCacheImageId
@@ -6261,17 +6261,20 @@ class DeletePreCacheImageRequest(AbstractModel):
         r"""
         :param _Image: <p>镜像地址</p>
         :type Image: str
-        :param _ImageDigest: <p>镜像仓库配置</p>
+        :param _ImageDigest: <p>镜像摘要。按镜像参数定位时，请使用创建预热任务返回的 ImageDigest。</p>
         :type ImageDigest: str
         :param _ImageRegistryType: <p>镜像仓库类型：<code>enterprise</code>、<code>personal</code>、<code>custom</code> 。</p><p>枚举值：</p><ul><li>enterprise： tcr 企业容器镜像服务</li><li>personal： ccr 个人容器镜像服务</li></ul>
         :type ImageRegistryType: str
-        :param _PreCacheImageId: <p>镜像预热ID</p>
+        :param _PreCacheImageId: <p>预热资源 ID。普通镜像以 pcimg- 开头，镜像卷以 pcvol- 开头。</p><p>按 ID 卸载镜像卷须同时指定 PreCacheType 为 image_volume。也可改用 Image、ImageDigest 和 ImageRegistryType 三个参数定位，两种方式互斥。</p>
         :type PreCacheImageId: str
+        :param _PreCacheType: <p>预热资源类型</p><p>枚举值：</p><ul><li>image： 普通镜像</li><li>image_volume： 镜像卷</li></ul><p>默认值：image</p><p>卸载镜像卷时请指定 image_volume。仅卸载当前账号的预热记录，保留底层镜像卷，资源被引用时不能卸载。</p>
+        :type PreCacheType: str
         """
         self._Image = None
         self._ImageDigest = None
         self._ImageRegistryType = None
         self._PreCacheImageId = None
+        self._PreCacheType = None
 
     @property
     def Image(self):
@@ -6286,7 +6289,7 @@ class DeletePreCacheImageRequest(AbstractModel):
 
     @property
     def ImageDigest(self):
-        r"""<p>镜像仓库配置</p>
+        r"""<p>镜像摘要。按镜像参数定位时，请使用创建预热任务返回的 ImageDigest。</p>
         :rtype: str
         """
         return self._ImageDigest
@@ -6308,7 +6311,7 @@ class DeletePreCacheImageRequest(AbstractModel):
 
     @property
     def PreCacheImageId(self):
-        r"""<p>镜像预热ID</p>
+        r"""<p>预热资源 ID。普通镜像以 pcimg- 开头，镜像卷以 pcvol- 开头。</p><p>按 ID 卸载镜像卷须同时指定 PreCacheType 为 image_volume。也可改用 Image、ImageDigest 和 ImageRegistryType 三个参数定位，两种方式互斥。</p>
         :rtype: str
         """
         return self._PreCacheImageId
@@ -6317,12 +6320,24 @@ class DeletePreCacheImageRequest(AbstractModel):
     def PreCacheImageId(self, PreCacheImageId):
         self._PreCacheImageId = PreCacheImageId
 
+    @property
+    def PreCacheType(self):
+        r"""<p>预热资源类型</p><p>枚举值：</p><ul><li>image： 普通镜像</li><li>image_volume： 镜像卷</li></ul><p>默认值：image</p><p>卸载镜像卷时请指定 image_volume。仅卸载当前账号的预热记录，保留底层镜像卷，资源被引用时不能卸载。</p>
+        :rtype: str
+        """
+        return self._PreCacheType
+
+    @PreCacheType.setter
+    def PreCacheType(self, PreCacheType):
+        self._PreCacheType = PreCacheType
+
 
     def _deserialize(self, params):
         self._Image = params.get("Image")
         self._ImageDigest = params.get("ImageDigest")
         self._ImageRegistryType = params.get("ImageRegistryType")
         self._PreCacheImageId = params.get("PreCacheImageId")
+        self._PreCacheType = params.get("PreCacheType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -8563,7 +8578,7 @@ class DescribePreCacheImageListRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Filters: <p>查询过滤条件。支持 Image, ImageDigest, ImageRegistryType, Status, SourceType；不同 Filter 之间为 AND，同一 Filter 的 Values 之间为 OR。</p>
+        :param _Filters: <p>查询过滤条件。支持 pre-cache-image-id、image、image-digest、image-registry-type、status 和 source-type。</p><p>入参限制：最多传入 10 项。仅普通镜像支持 pre-cache-image-repository-id，镜像卷不支持该条件。</p><p>不同条件之间为“且”，同一条件的多个取值之间为“或”。image 按前缀匹配，不传 status 时返回所有状态。</p>
         :type Filters: list of Filter
         :param _MaxResults: <p>返回数据列数</p><p>取值范围：[1, 100]</p><p>默认值：20</p>
         :type MaxResults: int
@@ -8573,8 +8588,10 @@ class DescribePreCacheImageListRequest(AbstractModel):
         :type NeedTotalCount: bool
         :param _Limit: <p>返回数量</p><p>取值范围：[1, 100]</p><p>默认值：20</p>
         :type Limit: int
-        :param _Offset: <p>偏移量</p><p>默认值：0</p>
+        :param _Offset: <p>普通分页的起始偏移量</p><p>默认值：0</p><p>取值为非负整数，查询镜像卷时最大为 20000。与 Limit 配合使用，不能与 MaxResults 或 NextToken 同时使用。</p>
         :type Offset: int
+        :param _PreCacheType: <p>预热资源类型</p><p>枚举值：</p><ul><li>image： 普通镜像</li><li>image_volume： 镜像卷</li></ul><p>默认值：image</p><p>查询镜像卷时请指定 image_volume。一次仅查询一种资源。</p>
+        :type PreCacheType: str
         """
         self._Filters = None
         self._MaxResults = None
@@ -8582,10 +8599,11 @@ class DescribePreCacheImageListRequest(AbstractModel):
         self._NeedTotalCount = None
         self._Limit = None
         self._Offset = None
+        self._PreCacheType = None
 
     @property
     def Filters(self):
-        r"""<p>查询过滤条件。支持 Image, ImageDigest, ImageRegistryType, Status, SourceType；不同 Filter 之间为 AND，同一 Filter 的 Values 之间为 OR。</p>
+        r"""<p>查询过滤条件。支持 pre-cache-image-id、image、image-digest、image-registry-type、status 和 source-type。</p><p>入参限制：最多传入 10 项。仅普通镜像支持 pre-cache-image-repository-id，镜像卷不支持该条件。</p><p>不同条件之间为“且”，同一条件的多个取值之间为“或”。image 按前缀匹配，不传 status 时返回所有状态。</p>
         :rtype: list of Filter
         """
         return self._Filters
@@ -8640,7 +8658,7 @@ class DescribePreCacheImageListRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""<p>偏移量</p><p>默认值：0</p>
+        r"""<p>普通分页的起始偏移量</p><p>默认值：0</p><p>取值为非负整数，查询镜像卷时最大为 20000。与 Limit 配合使用，不能与 MaxResults 或 NextToken 同时使用。</p>
         :rtype: int
         """
         return self._Offset
@@ -8648,6 +8666,17 @@ class DescribePreCacheImageListRequest(AbstractModel):
     @Offset.setter
     def Offset(self, Offset):
         self._Offset = Offset
+
+    @property
+    def PreCacheType(self):
+        r"""<p>预热资源类型</p><p>枚举值：</p><ul><li>image： 普通镜像</li><li>image_volume： 镜像卷</li></ul><p>默认值：image</p><p>查询镜像卷时请指定 image_volume。一次仅查询一种资源。</p>
+        :rtype: str
+        """
+        return self._PreCacheType
+
+    @PreCacheType.setter
+    def PreCacheType(self, PreCacheType):
+        self._PreCacheType = PreCacheType
 
 
     def _deserialize(self, params):
@@ -8662,6 +8691,7 @@ class DescribePreCacheImageListRequest(AbstractModel):
         self._NeedTotalCount = params.get("NeedTotalCount")
         self._Limit = params.get("Limit")
         self._Offset = params.get("Offset")
+        self._PreCacheType = params.get("PreCacheType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -8763,7 +8793,7 @@ class DescribePreCacheImageTaskRequest(AbstractModel):
         :type ImageRegistryType: str
         :param _ImageDigest: <p>镜像 Digest</p>
         :type ImageDigest: str
-        :param _PreCacheImageId: <p>镜像预热ID，只能ID或三元组（Image、ImageDigest、ImageRegistrytype）二选一查询</p>
+        :param _PreCacheImageId: <p>预热资源 ID。普通镜像以 pcimg- 开头，镜像卷以 pcvol- 开头。</p><p>查询镜像卷时须指定 PreCacheType 为 image_volume。按 ID 查询时不可同时传入 Image、ImageDigest、ImageRegistryType、Scopes 或 ImageRegistryConfig。</p>
         :type PreCacheImageId: str
         :param _PreCacheType: <p>镜像预热类型</p><p>枚举值：</p><ul><li>image： 镜像预热</li><li>image_volume： 镜像卷预热</li></ul><p>默认值：image</p>
         :type PreCacheType: str
@@ -8809,7 +8839,7 @@ class DescribePreCacheImageTaskRequest(AbstractModel):
 
     @property
     def PreCacheImageId(self):
-        r"""<p>镜像预热ID，只能ID或三元组（Image、ImageDigest、ImageRegistrytype）二选一查询</p>
+        r"""<p>预热资源 ID。普通镜像以 pcimg- 开头，镜像卷以 pcvol- 开头。</p><p>查询镜像卷时须指定 PreCacheType 为 image_volume。按 ID 查询时不可同时传入 Image、ImageDigest、ImageRegistryType、Scopes 或 ImageRegistryConfig。</p>
         :rtype: str
         """
         return self._PreCacheImageId
@@ -8859,13 +8889,13 @@ class DescribePreCacheImageTaskResponse(AbstractModel):
         :type ImageDigest: str
         :param _ImageRegistryType: <p>镜像仓库类型：<code>enterprise</code>、<code>personal</code>。</p>
         :type ImageRegistryType: str
-        :param _Status: <p>镜像预热状态</p>
+        :param _Status: <p>普通镜像或镜像卷的预热状态。</p><p>枚举值：</p><ul><li>Pending： 等待预热</li><li>Processing： 预热中</li><li>Success： 预热成功</li><li>Failed： 预热失败</li><li>Cancelled： 已取消</li><li>Deleted： 已删除或已卸载</li><li>Isolated： 已隔离，仅适用于普通镜像</li></ul>
         :type Status: str
         :param _Message: <p>镜像预热状态描述</p>
         :type Message: str
         :param _CreateTime: <p>镜像预热创建时间</p>
         :type CreateTime: str
-        :param _PreCacheImageId: <p>镜像预热ID</p>
+        :param _PreCacheImageId: <p>预热资源 ID。普通镜像以 pcimg- 开头，镜像卷以 pcvol- 开头。</p><p>命中已登记的预热资源时返回。仅按镜像参数查到尚未登记的结果时，不返回此字段。</p>
         :type PreCacheImageId: str
         :param _SourceType: <p>镜像预热资源的来源类型，取值为 EXPLICIT、AUTO</p><p>枚举值：</p><ul><li>EXPLICIT： 手动创建</li><li>AUTO： 自动创建</li><li>TCR_AUTO： TCR自动预热</li></ul>
         :type SourceType: str
@@ -8932,7 +8962,7 @@ class DescribePreCacheImageTaskResponse(AbstractModel):
 
     @property
     def Status(self):
-        r"""<p>镜像预热状态</p>
+        r"""<p>普通镜像或镜像卷的预热状态。</p><p>枚举值：</p><ul><li>Pending： 等待预热</li><li>Processing： 预热中</li><li>Success： 预热成功</li><li>Failed： 预热失败</li><li>Cancelled： 已取消</li><li>Deleted： 已删除或已卸载</li><li>Isolated： 已隔离，仅适用于普通镜像</li></ul>
         :rtype: str
         """
         return self._Status
@@ -8965,7 +8995,7 @@ class DescribePreCacheImageTaskResponse(AbstractModel):
 
     @property
     def PreCacheImageId(self):
-        r"""<p>镜像预热ID</p>
+        r"""<p>预热资源 ID。普通镜像以 pcimg- 开头，镜像卷以 pcvol- 开头。</p><p>命中已登记的预热资源时返回。仅按镜像参数查到尚未登记的结果时，不返回此字段。</p>
         :rtype: str
         """
         return self._PreCacheImageId

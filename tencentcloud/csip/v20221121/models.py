@@ -4578,6 +4578,10 @@ class AiScheduleInfo(AbstractModel):
         :type UpdateTime: int
         :param _Identity: <p>身份信息</p>
         :type Identity: :class:`tencentcloud.csip.v20221121.models.AIScheduleUserIdentity`
+        :param _ScheduleType: <p>定时任务类型：HUNT=狩猎分析定时任务；普通任务不返回该字段（缺省按普通任务处理）</p><p>枚举值：</p><ul><li>HUNT： 狩猎分析定时任务</li></ul><p>默认值：GENERAL</p>
+        :type ScheduleType: str
+        :param _ConfigId: <p>狩猎分析定时任务的配置主键，仅 ScheduleType=HUNT 时返回；供编辑态回显与修改任务定位配置记录</p>
+        :type ConfigId: str
         """
         self._ScheduleId = None
         self._Name = None
@@ -4591,6 +4595,8 @@ class AiScheduleInfo(AbstractModel):
         self._CreateTime = None
         self._UpdateTime = None
         self._Identity = None
+        self._ScheduleType = None
+        self._ConfigId = None
 
     @property
     def ScheduleId(self):
@@ -4724,6 +4730,28 @@ class AiScheduleInfo(AbstractModel):
     def Identity(self, Identity):
         self._Identity = Identity
 
+    @property
+    def ScheduleType(self):
+        r"""<p>定时任务类型：HUNT=狩猎分析定时任务；普通任务不返回该字段（缺省按普通任务处理）</p><p>枚举值：</p><ul><li>HUNT： 狩猎分析定时任务</li></ul><p>默认值：GENERAL</p>
+        :rtype: str
+        """
+        return self._ScheduleType
+
+    @ScheduleType.setter
+    def ScheduleType(self, ScheduleType):
+        self._ScheduleType = ScheduleType
+
+    @property
+    def ConfigId(self):
+        r"""<p>狩猎分析定时任务的配置主键，仅 ScheduleType=HUNT 时返回；供编辑态回显与修改任务定位配置记录</p>
+        :rtype: str
+        """
+        return self._ConfigId
+
+    @ConfigId.setter
+    def ConfigId(self, ConfigId):
+        self._ConfigId = ConfigId
+
 
     def _deserialize(self, params):
         self._ScheduleId = params.get("ScheduleId")
@@ -4745,6 +4773,8 @@ class AiScheduleInfo(AbstractModel):
         if params.get("Identity") is not None:
             self._Identity = AIScheduleUserIdentity()
             self._Identity._deserialize(params.get("Identity"))
+        self._ScheduleType = params.get("ScheduleType")
+        self._ConfigId = params.get("ConfigId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -4871,6 +4901,8 @@ class AiScheduleTaskInfo(AbstractModel):
         :type TaskName: str
         :param _Prompts: <p>定时任务提示词</p>
         :type Prompts: str
+        :param _ScheduleType: <p>任务类型</p><p>枚举值：</p><ul><li>HUNT： 狩猎分析定时任务</li><li>SELFDEF： 自定义定时任务</li></ul>
+        :type ScheduleType: str
         """
         self._TaskId = None
         self._ScheduleId = None
@@ -4885,6 +4917,7 @@ class AiScheduleTaskInfo(AbstractModel):
         self._UpdateTime = None
         self._TaskName = None
         self._Prompts = None
+        self._ScheduleType = None
 
     @property
     def TaskId(self):
@@ -5040,6 +5073,17 @@ class AiScheduleTaskInfo(AbstractModel):
     def Prompts(self, Prompts):
         self._Prompts = Prompts
 
+    @property
+    def ScheduleType(self):
+        r"""<p>任务类型</p><p>枚举值：</p><ul><li>HUNT： 狩猎分析定时任务</li><li>SELFDEF： 自定义定时任务</li></ul>
+        :rtype: str
+        """
+        return self._ScheduleType
+
+    @ScheduleType.setter
+    def ScheduleType(self, ScheduleType):
+        self._ScheduleType = ScheduleType
+
 
     def _deserialize(self, params):
         self._TaskId = params.get("TaskId")
@@ -5055,6 +5099,7 @@ class AiScheduleTaskInfo(AbstractModel):
         self._UpdateTime = params.get("UpdateTime")
         self._TaskName = params.get("TaskName")
         self._Prompts = params.get("Prompts")
+        self._ScheduleType = params.get("ScheduleType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -19074,6 +19119,108 @@ class BehaviorSummary(AbstractModel):
                 self._BehaviorInfo.append(obj)
         self._AbnormalCount = params.get("AbnormalCount")
         self._IsAccess = params.get("IsAccess")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class BruteAttackConfigRuleEDR(AbstractModel):
+    r"""密码破解判定规则（出参）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TimeRange: <p>判定时长，单位分钟</p>
+        :type TimeRange: int
+        :param _LoginFailTimes: <p>判定阈值，登录失败（爆破）次数，大于0</p>
+        :type LoginFailTimes: int
+        """
+        self._TimeRange = None
+        self._LoginFailTimes = None
+
+    @property
+    def TimeRange(self):
+        r"""<p>判定时长，单位分钟</p>
+        :rtype: int
+        """
+        return self._TimeRange
+
+    @TimeRange.setter
+    def TimeRange(self, TimeRange):
+        self._TimeRange = TimeRange
+
+    @property
+    def LoginFailTimes(self):
+        r"""<p>判定阈值，登录失败（爆破）次数，大于0</p>
+        :rtype: int
+        """
+        return self._LoginFailTimes
+
+    @LoginFailTimes.setter
+    def LoginFailTimes(self, LoginFailTimes):
+        self._LoginFailTimes = LoginFailTimes
+
+
+    def _deserialize(self, params):
+        self._TimeRange = params.get("TimeRange")
+        self._LoginFailTimes = params.get("LoginFailTimes")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class BruteAttackConfigRuleEDRInput(AbstractModel):
+    r"""密码破解判定规则（入参）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TimeRange: <p>判定时长，单位分钟，取值1、5、10、15、20、30、60，各档不允许重复</p>
+        :type TimeRange: int
+        :param _LoginFailTimes: <p>判定阈值，登录失败（爆破）次数，大于0</p>
+        :type LoginFailTimes: int
+        """
+        self._TimeRange = None
+        self._LoginFailTimes = None
+
+    @property
+    def TimeRange(self):
+        r"""<p>判定时长，单位分钟，取值1、5、10、15、20、30、60，各档不允许重复</p>
+        :rtype: int
+        """
+        return self._TimeRange
+
+    @TimeRange.setter
+    def TimeRange(self, TimeRange):
+        self._TimeRange = TimeRange
+
+    @property
+    def LoginFailTimes(self):
+        r"""<p>判定阈值，登录失败（爆破）次数，大于0</p>
+        :rtype: int
+        """
+        return self._LoginFailTimes
+
+    @LoginFailTimes.setter
+    def LoginFailTimes(self, LoginFailTimes):
+        self._LoginFailTimes = LoginFailTimes
+
+
+    def _deserialize(self, params):
+        self._TimeRange = params.get("TimeRange")
+        self._LoginFailTimes = params.get("LoginFailTimes")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -47807,6 +47954,8 @@ class CreateVulFixTaskRequest(AbstractModel):
         r"""
         :param _FixItems: <p>修复项列表，每项指定一个漏洞/KB补丁及其需要修复的主机<br>入参限制：最多100项，总实例数不超过5000</p>
         :type FixItems: list of VulFixItem
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
         :param _Timeout: <p>最大修复时间<br>单位：秒<br>默认值：3600</p>
         :type Timeout: int
         :param _CreateSnapshot: <p>是否在修复前创建磁盘快照<br>默认值：false</p>
@@ -47815,15 +47964,16 @@ class CreateVulFixTaskRequest(AbstractModel):
         :type SnapshotName: str
         :param _SaveDays: <p>快照保存天数，CreateSnapshot为true时有效</p>
         :type SaveDays: int
-        :param _MemberId: 集团账号的成员id
-        :type MemberId: list of str
+        :param _SkipSnapshotInstanceIds: <p>不打快照的实例ID</p>
+        :type SkipSnapshotInstanceIds: list of str
         """
         self._FixItems = None
+        self._MemberId = None
         self._Timeout = None
         self._CreateSnapshot = None
         self._SnapshotName = None
         self._SaveDays = None
-        self._MemberId = None
+        self._SkipSnapshotInstanceIds = None
 
     @property
     def FixItems(self):
@@ -47835,6 +47985,17 @@ class CreateVulFixTaskRequest(AbstractModel):
     @FixItems.setter
     def FixItems(self, FixItems):
         self._FixItems = FixItems
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
 
     @property
     def Timeout(self):
@@ -47881,15 +48042,15 @@ class CreateVulFixTaskRequest(AbstractModel):
         self._SaveDays = SaveDays
 
     @property
-    def MemberId(self):
-        r"""集团账号的成员id
+    def SkipSnapshotInstanceIds(self):
+        r"""<p>不打快照的实例ID</p>
         :rtype: list of str
         """
-        return self._MemberId
+        return self._SkipSnapshotInstanceIds
 
-    @MemberId.setter
-    def MemberId(self, MemberId):
-        self._MemberId = MemberId
+    @SkipSnapshotInstanceIds.setter
+    def SkipSnapshotInstanceIds(self, SkipSnapshotInstanceIds):
+        self._SkipSnapshotInstanceIds = SkipSnapshotInstanceIds
 
 
     def _deserialize(self, params):
@@ -47899,11 +48060,12 @@ class CreateVulFixTaskRequest(AbstractModel):
                 obj = VulFixItem()
                 obj._deserialize(item)
                 self._FixItems.append(obj)
+        self._MemberId = params.get("MemberId")
         self._Timeout = params.get("Timeout")
         self._CreateSnapshot = params.get("CreateSnapshot")
         self._SnapshotName = params.get("SnapshotName")
         self._SaveDays = params.get("SaveDays")
-        self._MemberId = params.get("MemberId")
+        self._SkipSnapshotInstanceIds = params.get("SkipSnapshotInstanceIds")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -64907,6 +65069,315 @@ class DescribeBaselineUserWeakPasswordConfResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._UserConf = params.get("UserConf")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeBruteAttackConfigEDRRequest(AbstractModel):
+    r"""DescribeBruteAttackConfigEDR请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        """
+        self._MemberId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeBruteAttackConfigEDRResponse(AbstractModel):
+    r"""DescribeBruteAttackConfigEDR返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Rules: <p>自定义规则（判定规则）当前生效档位，1-5条；IsDefault=true时为默认规则集的展示子集（默认3条）</p>
+        :type Rules: list of BruteAttackConfigRuleEDR
+        :param _BanByRule: <p>自定义规则阻断开关：0-关 1-开</p>
+        :type BanByRule: int
+        :param _BanBlackIp: <p>内置黑IP阻断开关：0-关 1-开</p>
+        :type BanBlackIp: int
+        :param _BanVulIp: <p>内置漏洞IP阻断开关：0-关 1-开</p>
+        :type BanVulIp: int
+        :param _BanTtl: <p>阻断时长，单位秒；IsDefault=true时为默认值3600</p>
+        :type BanTtl: int
+        :param _CustomScope: <p>自定义规则生效资产范围：0-指定主机（CustomQuuids或CustomTagIds命中） 1-全部主机</p>
+        :type CustomScope: int
+        :param _CustomQuuids: <p>自定义规则-自选主机QUUID列表（CustomScope=0时有效）</p>
+        :type CustomQuuids: list of str
+        :param _CustomExcludeQuuids: <p>自定义规则-剔除主机QUUID列表，优先级最高，对所有CustomScope生效</p>
+        :type CustomExcludeQuuids: list of str
+        :param _CustomTagIds: <p>自定义规则-安全中心标签ID列表（CustomScope=0时与CustomQuuids为或关系）</p>
+        :type CustomTagIds: list of str
+        :param _SystemScope: <p>内置规则生效资产范围：0-指定主机（SystemQuuids或SystemTagIds命中） 1-全部主机</p>
+        :type SystemScope: int
+        :param _SystemQuuids: <p>内置规则-自选主机QUUID列表（SystemScope=0时有效）</p>
+        :type SystemQuuids: list of str
+        :param _SystemExcludeQuuids: <p>内置规则-剔除主机QUUID列表，优先级最高，对所有SystemScope生效</p>
+        :type SystemExcludeQuuids: list of str
+        :param _SystemTagIds: <p>内置规则-安全中心标签ID列表（SystemScope=0时与SystemQuuids为或关系）</p>
+        :type SystemTagIds: list of str
+        :param _IsDefault: <p>true表示该租户从未保存过判定规则，Rules与BanTtl为默认值（未落库）；false表示库中已保存的配置</p>
+        :type IsDefault: bool
+        :param _ModifyTime: <p>最近修改时间（YYYY-MM-DD HH:MM:SS），IsDefault=true时为空串</p>
+        :type ModifyTime: str
+        :param _OpenSmartMode: <p>是否开启智能过白</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+        :type OpenSmartMode: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Rules = None
+        self._BanByRule = None
+        self._BanBlackIp = None
+        self._BanVulIp = None
+        self._BanTtl = None
+        self._CustomScope = None
+        self._CustomQuuids = None
+        self._CustomExcludeQuuids = None
+        self._CustomTagIds = None
+        self._SystemScope = None
+        self._SystemQuuids = None
+        self._SystemExcludeQuuids = None
+        self._SystemTagIds = None
+        self._IsDefault = None
+        self._ModifyTime = None
+        self._OpenSmartMode = None
+        self._RequestId = None
+
+    @property
+    def Rules(self):
+        r"""<p>自定义规则（判定规则）当前生效档位，1-5条；IsDefault=true时为默认规则集的展示子集（默认3条）</p>
+        :rtype: list of BruteAttackConfigRuleEDR
+        """
+        return self._Rules
+
+    @Rules.setter
+    def Rules(self, Rules):
+        self._Rules = Rules
+
+    @property
+    def BanByRule(self):
+        r"""<p>自定义规则阻断开关：0-关 1-开</p>
+        :rtype: int
+        """
+        return self._BanByRule
+
+    @BanByRule.setter
+    def BanByRule(self, BanByRule):
+        self._BanByRule = BanByRule
+
+    @property
+    def BanBlackIp(self):
+        r"""<p>内置黑IP阻断开关：0-关 1-开</p>
+        :rtype: int
+        """
+        return self._BanBlackIp
+
+    @BanBlackIp.setter
+    def BanBlackIp(self, BanBlackIp):
+        self._BanBlackIp = BanBlackIp
+
+    @property
+    def BanVulIp(self):
+        r"""<p>内置漏洞IP阻断开关：0-关 1-开</p>
+        :rtype: int
+        """
+        return self._BanVulIp
+
+    @BanVulIp.setter
+    def BanVulIp(self, BanVulIp):
+        self._BanVulIp = BanVulIp
+
+    @property
+    def BanTtl(self):
+        r"""<p>阻断时长，单位秒；IsDefault=true时为默认值3600</p>
+        :rtype: int
+        """
+        return self._BanTtl
+
+    @BanTtl.setter
+    def BanTtl(self, BanTtl):
+        self._BanTtl = BanTtl
+
+    @property
+    def CustomScope(self):
+        r"""<p>自定义规则生效资产范围：0-指定主机（CustomQuuids或CustomTagIds命中） 1-全部主机</p>
+        :rtype: int
+        """
+        return self._CustomScope
+
+    @CustomScope.setter
+    def CustomScope(self, CustomScope):
+        self._CustomScope = CustomScope
+
+    @property
+    def CustomQuuids(self):
+        r"""<p>自定义规则-自选主机QUUID列表（CustomScope=0时有效）</p>
+        :rtype: list of str
+        """
+        return self._CustomQuuids
+
+    @CustomQuuids.setter
+    def CustomQuuids(self, CustomQuuids):
+        self._CustomQuuids = CustomQuuids
+
+    @property
+    def CustomExcludeQuuids(self):
+        r"""<p>自定义规则-剔除主机QUUID列表，优先级最高，对所有CustomScope生效</p>
+        :rtype: list of str
+        """
+        return self._CustomExcludeQuuids
+
+    @CustomExcludeQuuids.setter
+    def CustomExcludeQuuids(self, CustomExcludeQuuids):
+        self._CustomExcludeQuuids = CustomExcludeQuuids
+
+    @property
+    def CustomTagIds(self):
+        r"""<p>自定义规则-安全中心标签ID列表（CustomScope=0时与CustomQuuids为或关系）</p>
+        :rtype: list of str
+        """
+        return self._CustomTagIds
+
+    @CustomTagIds.setter
+    def CustomTagIds(self, CustomTagIds):
+        self._CustomTagIds = CustomTagIds
+
+    @property
+    def SystemScope(self):
+        r"""<p>内置规则生效资产范围：0-指定主机（SystemQuuids或SystemTagIds命中） 1-全部主机</p>
+        :rtype: int
+        """
+        return self._SystemScope
+
+    @SystemScope.setter
+    def SystemScope(self, SystemScope):
+        self._SystemScope = SystemScope
+
+    @property
+    def SystemQuuids(self):
+        r"""<p>内置规则-自选主机QUUID列表（SystemScope=0时有效）</p>
+        :rtype: list of str
+        """
+        return self._SystemQuuids
+
+    @SystemQuuids.setter
+    def SystemQuuids(self, SystemQuuids):
+        self._SystemQuuids = SystemQuuids
+
+    @property
+    def SystemExcludeQuuids(self):
+        r"""<p>内置规则-剔除主机QUUID列表，优先级最高，对所有SystemScope生效</p>
+        :rtype: list of str
+        """
+        return self._SystemExcludeQuuids
+
+    @SystemExcludeQuuids.setter
+    def SystemExcludeQuuids(self, SystemExcludeQuuids):
+        self._SystemExcludeQuuids = SystemExcludeQuuids
+
+    @property
+    def SystemTagIds(self):
+        r"""<p>内置规则-安全中心标签ID列表（SystemScope=0时与SystemQuuids为或关系）</p>
+        :rtype: list of str
+        """
+        return self._SystemTagIds
+
+    @SystemTagIds.setter
+    def SystemTagIds(self, SystemTagIds):
+        self._SystemTagIds = SystemTagIds
+
+    @property
+    def IsDefault(self):
+        r"""<p>true表示该租户从未保存过判定规则，Rules与BanTtl为默认值（未落库）；false表示库中已保存的配置</p>
+        :rtype: bool
+        """
+        return self._IsDefault
+
+    @IsDefault.setter
+    def IsDefault(self, IsDefault):
+        self._IsDefault = IsDefault
+
+    @property
+    def ModifyTime(self):
+        r"""<p>最近修改时间（YYYY-MM-DD HH:MM:SS），IsDefault=true时为空串</p>
+        :rtype: str
+        """
+        return self._ModifyTime
+
+    @ModifyTime.setter
+    def ModifyTime(self, ModifyTime):
+        self._ModifyTime = ModifyTime
+
+    @property
+    def OpenSmartMode(self):
+        r"""<p>是否开启智能过白</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+        :rtype: int
+        """
+        return self._OpenSmartMode
+
+    @OpenSmartMode.setter
+    def OpenSmartMode(self, OpenSmartMode):
+        self._OpenSmartMode = OpenSmartMode
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Rules") is not None:
+            self._Rules = []
+            for item in params.get("Rules"):
+                obj = BruteAttackConfigRuleEDR()
+                obj._deserialize(item)
+                self._Rules.append(obj)
+        self._BanByRule = params.get("BanByRule")
+        self._BanBlackIp = params.get("BanBlackIp")
+        self._BanVulIp = params.get("BanVulIp")
+        self._BanTtl = params.get("BanTtl")
+        self._CustomScope = params.get("CustomScope")
+        self._CustomQuuids = params.get("CustomQuuids")
+        self._CustomExcludeQuuids = params.get("CustomExcludeQuuids")
+        self._CustomTagIds = params.get("CustomTagIds")
+        self._SystemScope = params.get("SystemScope")
+        self._SystemQuuids = params.get("SystemQuuids")
+        self._SystemExcludeQuuids = params.get("SystemExcludeQuuids")
+        self._SystemTagIds = params.get("SystemTagIds")
+        self._IsDefault = params.get("IsDefault")
+        self._ModifyTime = params.get("ModifyTime")
+        self._OpenSmartMode = params.get("OpenSmartMode")
         self._RequestId = params.get("RequestId")
 
 
@@ -112559,6 +113030,310 @@ class DescribeRiskItemListResponse(AbstractModel):
                 obj._deserialize(item)
                 self._Data.append(obj)
         self._Total = params.get("Total")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeRiskLoginDetectConfigEDRRequest(AbstractModel):
+    r"""DescribeRiskLoginDetectConfigEDR请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        """
+        self._MemberId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeRiskLoginDetectConfigEDRResponse(AbstractModel):
+    r"""DescribeRiskLoginDetectConfigEDR返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _OverseasIPEnable: <p>海外IP登录开关：0-关 1-开</p>
+        :type OverseasIPEnable: int
+        :param _OverseasIPLevel: <p>海外IP登录告警等级：0高危，1提示，2中危，3低危</p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+        :type OverseasIPLevel: int
+        :param _UnusualAreaEnable: <p>IP非常用登录地开关：0-关 1-开</p>
+        :type UnusualAreaEnable: int
+        :param _UnusualAreaLevel: <p>IP非常用登录地告警等级：0高危，1提示，2中危，3低危</p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+        :type UnusualAreaLevel: int
+        :param _OffWorkTimeEnable: <p>非工作时间登录开关：0-关 1-开</p>
+        :type OffWorkTimeEnable: int
+        :param _OffWorkTimeLevel: <p>非工作时间登录告警等级：0高危，1提示，2中危，3低危</p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+        :type OffWorkTimeLevel: int
+        :param _WorkTimeStart: <p>合法工作时段起，HH:MM（00:00-23:59）</p>
+        :type WorkTimeStart: str
+        :param _WorkTimeEnd: <p>合法工作时段止，HH:MM（00:00-23:59）</p>
+        :type WorkTimeEnd: str
+        :param _WorkDays: <p>生效星期，逗号分隔1-7（1=周一），空串表示全部</p>
+        :type WorkDays: str
+        :param _AutoLearnEnable: <p>登录基线自动学习开关：0-关 1-开</p>
+        :type AutoLearnEnable: int
+        :param _Scope: <p>生效资产范围：0-指定主机（Quuids或TagIds命中） 1-全部主机</p>
+        :type Scope: int
+        :param _Quuids: <p>自选主机QUUID列表（Scope=0时有效）</p>
+        :type Quuids: list of str
+        :param _ExcludeQuuids: <p>剔除主机QUUID列表，优先级最高，对所有Scope生效</p>
+        :type ExcludeQuuids: list of str
+        :param _TagIds: <p>安全中心标签ID列表（Scope=0时与Quuids为或关系）</p>
+        :type TagIds: list of str
+        :param _IsDefault: <p>true表示该租户无配置记录，本响应为按付费等级构造的默认配置（未落库）；false表示库中已保存的配置</p>
+        :type IsDefault: bool
+        :param _ModifyTime: <p>最近修改时间（YYYY-MM-DD HH:MM:SS），IsDefault=true时为空串</p>
+        :type ModifyTime: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._OverseasIPEnable = None
+        self._OverseasIPLevel = None
+        self._UnusualAreaEnable = None
+        self._UnusualAreaLevel = None
+        self._OffWorkTimeEnable = None
+        self._OffWorkTimeLevel = None
+        self._WorkTimeStart = None
+        self._WorkTimeEnd = None
+        self._WorkDays = None
+        self._AutoLearnEnable = None
+        self._Scope = None
+        self._Quuids = None
+        self._ExcludeQuuids = None
+        self._TagIds = None
+        self._IsDefault = None
+        self._ModifyTime = None
+        self._RequestId = None
+
+    @property
+    def OverseasIPEnable(self):
+        r"""<p>海外IP登录开关：0-关 1-开</p>
+        :rtype: int
+        """
+        return self._OverseasIPEnable
+
+    @OverseasIPEnable.setter
+    def OverseasIPEnable(self, OverseasIPEnable):
+        self._OverseasIPEnable = OverseasIPEnable
+
+    @property
+    def OverseasIPLevel(self):
+        r"""<p>海外IP登录告警等级：0高危，1提示，2中危，3低危</p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+        :rtype: int
+        """
+        return self._OverseasIPLevel
+
+    @OverseasIPLevel.setter
+    def OverseasIPLevel(self, OverseasIPLevel):
+        self._OverseasIPLevel = OverseasIPLevel
+
+    @property
+    def UnusualAreaEnable(self):
+        r"""<p>IP非常用登录地开关：0-关 1-开</p>
+        :rtype: int
+        """
+        return self._UnusualAreaEnable
+
+    @UnusualAreaEnable.setter
+    def UnusualAreaEnable(self, UnusualAreaEnable):
+        self._UnusualAreaEnable = UnusualAreaEnable
+
+    @property
+    def UnusualAreaLevel(self):
+        r"""<p>IP非常用登录地告警等级：0高危，1提示，2中危，3低危</p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+        :rtype: int
+        """
+        return self._UnusualAreaLevel
+
+    @UnusualAreaLevel.setter
+    def UnusualAreaLevel(self, UnusualAreaLevel):
+        self._UnusualAreaLevel = UnusualAreaLevel
+
+    @property
+    def OffWorkTimeEnable(self):
+        r"""<p>非工作时间登录开关：0-关 1-开</p>
+        :rtype: int
+        """
+        return self._OffWorkTimeEnable
+
+    @OffWorkTimeEnable.setter
+    def OffWorkTimeEnable(self, OffWorkTimeEnable):
+        self._OffWorkTimeEnable = OffWorkTimeEnable
+
+    @property
+    def OffWorkTimeLevel(self):
+        r"""<p>非工作时间登录告警等级：0高危，1提示，2中危，3低危</p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+        :rtype: int
+        """
+        return self._OffWorkTimeLevel
+
+    @OffWorkTimeLevel.setter
+    def OffWorkTimeLevel(self, OffWorkTimeLevel):
+        self._OffWorkTimeLevel = OffWorkTimeLevel
+
+    @property
+    def WorkTimeStart(self):
+        r"""<p>合法工作时段起，HH:MM（00:00-23:59）</p>
+        :rtype: str
+        """
+        return self._WorkTimeStart
+
+    @WorkTimeStart.setter
+    def WorkTimeStart(self, WorkTimeStart):
+        self._WorkTimeStart = WorkTimeStart
+
+    @property
+    def WorkTimeEnd(self):
+        r"""<p>合法工作时段止，HH:MM（00:00-23:59）</p>
+        :rtype: str
+        """
+        return self._WorkTimeEnd
+
+    @WorkTimeEnd.setter
+    def WorkTimeEnd(self, WorkTimeEnd):
+        self._WorkTimeEnd = WorkTimeEnd
+
+    @property
+    def WorkDays(self):
+        r"""<p>生效星期，逗号分隔1-7（1=周一），空串表示全部</p>
+        :rtype: str
+        """
+        return self._WorkDays
+
+    @WorkDays.setter
+    def WorkDays(self, WorkDays):
+        self._WorkDays = WorkDays
+
+    @property
+    def AutoLearnEnable(self):
+        r"""<p>登录基线自动学习开关：0-关 1-开</p>
+        :rtype: int
+        """
+        return self._AutoLearnEnable
+
+    @AutoLearnEnable.setter
+    def AutoLearnEnable(self, AutoLearnEnable):
+        self._AutoLearnEnable = AutoLearnEnable
+
+    @property
+    def Scope(self):
+        r"""<p>生效资产范围：0-指定主机（Quuids或TagIds命中） 1-全部主机</p>
+        :rtype: int
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def Quuids(self):
+        r"""<p>自选主机QUUID列表（Scope=0时有效）</p>
+        :rtype: list of str
+        """
+        return self._Quuids
+
+    @Quuids.setter
+    def Quuids(self, Quuids):
+        self._Quuids = Quuids
+
+    @property
+    def ExcludeQuuids(self):
+        r"""<p>剔除主机QUUID列表，优先级最高，对所有Scope生效</p>
+        :rtype: list of str
+        """
+        return self._ExcludeQuuids
+
+    @ExcludeQuuids.setter
+    def ExcludeQuuids(self, ExcludeQuuids):
+        self._ExcludeQuuids = ExcludeQuuids
+
+    @property
+    def TagIds(self):
+        r"""<p>安全中心标签ID列表（Scope=0时与Quuids为或关系）</p>
+        :rtype: list of str
+        """
+        return self._TagIds
+
+    @TagIds.setter
+    def TagIds(self, TagIds):
+        self._TagIds = TagIds
+
+    @property
+    def IsDefault(self):
+        r"""<p>true表示该租户无配置记录，本响应为按付费等级构造的默认配置（未落库）；false表示库中已保存的配置</p>
+        :rtype: bool
+        """
+        return self._IsDefault
+
+    @IsDefault.setter
+    def IsDefault(self, IsDefault):
+        self._IsDefault = IsDefault
+
+    @property
+    def ModifyTime(self):
+        r"""<p>最近修改时间（YYYY-MM-DD HH:MM:SS），IsDefault=true时为空串</p>
+        :rtype: str
+        """
+        return self._ModifyTime
+
+    @ModifyTime.setter
+    def ModifyTime(self, ModifyTime):
+        self._ModifyTime = ModifyTime
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._OverseasIPEnable = params.get("OverseasIPEnable")
+        self._OverseasIPLevel = params.get("OverseasIPLevel")
+        self._UnusualAreaEnable = params.get("UnusualAreaEnable")
+        self._UnusualAreaLevel = params.get("UnusualAreaLevel")
+        self._OffWorkTimeEnable = params.get("OffWorkTimeEnable")
+        self._OffWorkTimeLevel = params.get("OffWorkTimeLevel")
+        self._WorkTimeStart = params.get("WorkTimeStart")
+        self._WorkTimeEnd = params.get("WorkTimeEnd")
+        self._WorkDays = params.get("WorkDays")
+        self._AutoLearnEnable = params.get("AutoLearnEnable")
+        self._Scope = params.get("Scope")
+        self._Quuids = params.get("Quuids")
+        self._ExcludeQuuids = params.get("ExcludeQuuids")
+        self._TagIds = params.get("TagIds")
+        self._IsDefault = params.get("IsDefault")
+        self._ModifyTime = params.get("ModifyTime")
         self._RequestId = params.get("RequestId")
 
 
@@ -165033,6 +165808,285 @@ class ModifyBruteAttackBanStatusResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class ModifyBruteAttackConfigEDRRequest(AbstractModel):
+    r"""ModifyBruteAttackConfigEDR请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Rules: <p>自定义规则（判定规则）档位，1-5条；每条TimeRange取值1、5、10、15、20、30、60且不允许重复，LoginFailTimes大于0；按5档全量覆盖，未使用档位置0</p>
+        :type Rules: list of BruteAttackConfigRuleEDRInput
+        :param _BanByRule: <p>自定义规则阻断开关：0-关 1-开</p>
+        :type BanByRule: int
+        :param _BanBlackIp: <p>内置黑IP阻断开关：0-关 1-开</p>
+        :type BanBlackIp: int
+        :param _BanVulIp: <p>内置漏洞IP阻断开关：0-关 1-开</p>
+        :type BanVulIp: int
+        :param _BanTtl: <p>阻断时长，单位秒，最小300</p>
+        :type BanTtl: int
+        :param _CustomScope: <p>自定义规则生效资产范围：0-指定主机 1-全部主机；为0时CustomQuuids与CustomTagIds不可同时为空</p>
+        :type CustomScope: int
+        :param _SystemScope: <p>内置规则生效资产范围：0-指定主机 1-全部主机；为0时SystemQuuids与SystemTagIds不可同时为空</p>
+        :type SystemScope: int
+        :param _OpenSmartMode: <p>是否打开智能过白</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+        :type OpenSmartMode: int
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _CustomQuuids: <p>自定义规则-自选主机QUUID列表（CustomScope=0时有效）</p>
+        :type CustomQuuids: list of str
+        :param _CustomExcludeQuuids: <p>自定义规则-剔除主机QUUID列表，优先级最高，对所有CustomScope生效</p>
+        :type CustomExcludeQuuids: list of str
+        :param _CustomTagIds: <p>自定义规则-安全中心标签ID列表（CustomScope=0时与CustomQuuids为或关系）</p>
+        :type CustomTagIds: list of str
+        :param _SystemQuuids: <p>内置规则-自选主机QUUID列表（SystemScope=0时有效）</p>
+        :type SystemQuuids: list of str
+        :param _SystemExcludeQuuids: <p>内置规则-剔除主机QUUID列表，优先级最高，对所有SystemScope生效</p>
+        :type SystemExcludeQuuids: list of str
+        :param _SystemTagIds: <p>内置规则-安全中心标签ID列表（SystemScope=0时与SystemQuuids为或关系）</p>
+        :type SystemTagIds: list of str
+        """
+        self._Rules = None
+        self._BanByRule = None
+        self._BanBlackIp = None
+        self._BanVulIp = None
+        self._BanTtl = None
+        self._CustomScope = None
+        self._SystemScope = None
+        self._OpenSmartMode = None
+        self._MemberId = None
+        self._CustomQuuids = None
+        self._CustomExcludeQuuids = None
+        self._CustomTagIds = None
+        self._SystemQuuids = None
+        self._SystemExcludeQuuids = None
+        self._SystemTagIds = None
+
+    @property
+    def Rules(self):
+        r"""<p>自定义规则（判定规则）档位，1-5条；每条TimeRange取值1、5、10、15、20、30、60且不允许重复，LoginFailTimes大于0；按5档全量覆盖，未使用档位置0</p>
+        :rtype: list of BruteAttackConfigRuleEDRInput
+        """
+        return self._Rules
+
+    @Rules.setter
+    def Rules(self, Rules):
+        self._Rules = Rules
+
+    @property
+    def BanByRule(self):
+        r"""<p>自定义规则阻断开关：0-关 1-开</p>
+        :rtype: int
+        """
+        return self._BanByRule
+
+    @BanByRule.setter
+    def BanByRule(self, BanByRule):
+        self._BanByRule = BanByRule
+
+    @property
+    def BanBlackIp(self):
+        r"""<p>内置黑IP阻断开关：0-关 1-开</p>
+        :rtype: int
+        """
+        return self._BanBlackIp
+
+    @BanBlackIp.setter
+    def BanBlackIp(self, BanBlackIp):
+        self._BanBlackIp = BanBlackIp
+
+    @property
+    def BanVulIp(self):
+        r"""<p>内置漏洞IP阻断开关：0-关 1-开</p>
+        :rtype: int
+        """
+        return self._BanVulIp
+
+    @BanVulIp.setter
+    def BanVulIp(self, BanVulIp):
+        self._BanVulIp = BanVulIp
+
+    @property
+    def BanTtl(self):
+        r"""<p>阻断时长，单位秒，最小300</p>
+        :rtype: int
+        """
+        return self._BanTtl
+
+    @BanTtl.setter
+    def BanTtl(self, BanTtl):
+        self._BanTtl = BanTtl
+
+    @property
+    def CustomScope(self):
+        r"""<p>自定义规则生效资产范围：0-指定主机 1-全部主机；为0时CustomQuuids与CustomTagIds不可同时为空</p>
+        :rtype: int
+        """
+        return self._CustomScope
+
+    @CustomScope.setter
+    def CustomScope(self, CustomScope):
+        self._CustomScope = CustomScope
+
+    @property
+    def SystemScope(self):
+        r"""<p>内置规则生效资产范围：0-指定主机 1-全部主机；为0时SystemQuuids与SystemTagIds不可同时为空</p>
+        :rtype: int
+        """
+        return self._SystemScope
+
+    @SystemScope.setter
+    def SystemScope(self, SystemScope):
+        self._SystemScope = SystemScope
+
+    @property
+    def OpenSmartMode(self):
+        r"""<p>是否打开智能过白</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+        :rtype: int
+        """
+        return self._OpenSmartMode
+
+    @OpenSmartMode.setter
+    def OpenSmartMode(self, OpenSmartMode):
+        self._OpenSmartMode = OpenSmartMode
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def CustomQuuids(self):
+        r"""<p>自定义规则-自选主机QUUID列表（CustomScope=0时有效）</p>
+        :rtype: list of str
+        """
+        return self._CustomQuuids
+
+    @CustomQuuids.setter
+    def CustomQuuids(self, CustomQuuids):
+        self._CustomQuuids = CustomQuuids
+
+    @property
+    def CustomExcludeQuuids(self):
+        r"""<p>自定义规则-剔除主机QUUID列表，优先级最高，对所有CustomScope生效</p>
+        :rtype: list of str
+        """
+        return self._CustomExcludeQuuids
+
+    @CustomExcludeQuuids.setter
+    def CustomExcludeQuuids(self, CustomExcludeQuuids):
+        self._CustomExcludeQuuids = CustomExcludeQuuids
+
+    @property
+    def CustomTagIds(self):
+        r"""<p>自定义规则-安全中心标签ID列表（CustomScope=0时与CustomQuuids为或关系）</p>
+        :rtype: list of str
+        """
+        return self._CustomTagIds
+
+    @CustomTagIds.setter
+    def CustomTagIds(self, CustomTagIds):
+        self._CustomTagIds = CustomTagIds
+
+    @property
+    def SystemQuuids(self):
+        r"""<p>内置规则-自选主机QUUID列表（SystemScope=0时有效）</p>
+        :rtype: list of str
+        """
+        return self._SystemQuuids
+
+    @SystemQuuids.setter
+    def SystemQuuids(self, SystemQuuids):
+        self._SystemQuuids = SystemQuuids
+
+    @property
+    def SystemExcludeQuuids(self):
+        r"""<p>内置规则-剔除主机QUUID列表，优先级最高，对所有SystemScope生效</p>
+        :rtype: list of str
+        """
+        return self._SystemExcludeQuuids
+
+    @SystemExcludeQuuids.setter
+    def SystemExcludeQuuids(self, SystemExcludeQuuids):
+        self._SystemExcludeQuuids = SystemExcludeQuuids
+
+    @property
+    def SystemTagIds(self):
+        r"""<p>内置规则-安全中心标签ID列表（SystemScope=0时与SystemQuuids为或关系）</p>
+        :rtype: list of str
+        """
+        return self._SystemTagIds
+
+    @SystemTagIds.setter
+    def SystemTagIds(self, SystemTagIds):
+        self._SystemTagIds = SystemTagIds
+
+
+    def _deserialize(self, params):
+        if params.get("Rules") is not None:
+            self._Rules = []
+            for item in params.get("Rules"):
+                obj = BruteAttackConfigRuleEDRInput()
+                obj._deserialize(item)
+                self._Rules.append(obj)
+        self._BanByRule = params.get("BanByRule")
+        self._BanBlackIp = params.get("BanBlackIp")
+        self._BanVulIp = params.get("BanVulIp")
+        self._BanTtl = params.get("BanTtl")
+        self._CustomScope = params.get("CustomScope")
+        self._SystemScope = params.get("SystemScope")
+        self._OpenSmartMode = params.get("OpenSmartMode")
+        self._MemberId = params.get("MemberId")
+        self._CustomQuuids = params.get("CustomQuuids")
+        self._CustomExcludeQuuids = params.get("CustomExcludeQuuids")
+        self._CustomTagIds = params.get("CustomTagIds")
+        self._SystemQuuids = params.get("SystemQuuids")
+        self._SystemExcludeQuuids = params.get("SystemExcludeQuuids")
+        self._SystemTagIds = params.get("SystemTagIds")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyBruteAttackConfigEDRResponse(AbstractModel):
+    r"""ModifyBruteAttackConfigEDR返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class ModifyBruteAttackRulesRequest(AbstractModel):
     r"""ModifyBruteAttackRules请求参数结构体
 
@@ -177599,6 +178653,280 @@ class ModifyRiskCenterScanTaskResponse(AbstractModel):
         self._TaskId = params.get("TaskId")
         self._Status = params.get("Status")
         self._UnAuthAsset = params.get("UnAuthAsset")
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyRiskLoginDetectConfigEDRRequest(AbstractModel):
+    r"""ModifyRiskLoginDetectConfigEDR请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _OverseasIPEnable: <p>海外IP登录开关：0-关 1-开</p>
+        :type OverseasIPEnable: int
+        :param _OverseasIPLevel: <p>海外IP登录告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+        :type OverseasIPLevel: int
+        :param _UnusualAreaEnable: <p>IP非常用登录地开关：0-关 1-开</p>
+        :type UnusualAreaEnable: int
+        :param _UnusualAreaLevel: <p>IP非常用登录地告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+        :type UnusualAreaLevel: int
+        :param _OffWorkTimeEnable: <p>非工作时间登录开关：0-关 1-开</p>
+        :type OffWorkTimeEnable: int
+        :param _OffWorkTimeLevel: <p>非工作时间登录告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+        :type OffWorkTimeLevel: int
+        :param _WorkTimeStart: <p>合法工作时段起，格式HH:MM，如08:00</p>
+        :type WorkTimeStart: str
+        :param _WorkTimeEnd: <p>合法工作时段止，格式HH:MM，如18:00</p>
+        :type WorkTimeEnd: str
+        :param _AutoLearnEnable: <p>登录基线自动学习开关：0-关 1-开</p>
+        :type AutoLearnEnable: int
+        :param _Scope: <p>生效资产范围：0-指定主机（Quuids或TagIds命中） 1-全部主机；Scope=0时Quuids与TagIds不可同时为空</p>
+        :type Scope: int
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _WorkDays: <p>生效星期，逗号分隔1-7（1=周一），不允许重复或空白项；留空表示全部</p>
+        :type WorkDays: str
+        :param _Quuids: <p>自选主机QUUID列表（Scope=0时有效）</p>
+        :type Quuids: list of str
+        :param _ExcludeQuuids: <p>剔除主机QUUID列表，优先级最高，对所有Scope生效</p>
+        :type ExcludeQuuids: list of str
+        :param _TagIds: <p>安全中心标签ID列表（Scope=0时与Quuids为或关系）</p>
+        :type TagIds: list of str
+        """
+        self._OverseasIPEnable = None
+        self._OverseasIPLevel = None
+        self._UnusualAreaEnable = None
+        self._UnusualAreaLevel = None
+        self._OffWorkTimeEnable = None
+        self._OffWorkTimeLevel = None
+        self._WorkTimeStart = None
+        self._WorkTimeEnd = None
+        self._AutoLearnEnable = None
+        self._Scope = None
+        self._MemberId = None
+        self._WorkDays = None
+        self._Quuids = None
+        self._ExcludeQuuids = None
+        self._TagIds = None
+
+    @property
+    def OverseasIPEnable(self):
+        r"""<p>海外IP登录开关：0-关 1-开</p>
+        :rtype: int
+        """
+        return self._OverseasIPEnable
+
+    @OverseasIPEnable.setter
+    def OverseasIPEnable(self, OverseasIPEnable):
+        self._OverseasIPEnable = OverseasIPEnable
+
+    @property
+    def OverseasIPLevel(self):
+        r"""<p>海外IP登录告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+        :rtype: int
+        """
+        return self._OverseasIPLevel
+
+    @OverseasIPLevel.setter
+    def OverseasIPLevel(self, OverseasIPLevel):
+        self._OverseasIPLevel = OverseasIPLevel
+
+    @property
+    def UnusualAreaEnable(self):
+        r"""<p>IP非常用登录地开关：0-关 1-开</p>
+        :rtype: int
+        """
+        return self._UnusualAreaEnable
+
+    @UnusualAreaEnable.setter
+    def UnusualAreaEnable(self, UnusualAreaEnable):
+        self._UnusualAreaEnable = UnusualAreaEnable
+
+    @property
+    def UnusualAreaLevel(self):
+        r"""<p>IP非常用登录地告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+        :rtype: int
+        """
+        return self._UnusualAreaLevel
+
+    @UnusualAreaLevel.setter
+    def UnusualAreaLevel(self, UnusualAreaLevel):
+        self._UnusualAreaLevel = UnusualAreaLevel
+
+    @property
+    def OffWorkTimeEnable(self):
+        r"""<p>非工作时间登录开关：0-关 1-开</p>
+        :rtype: int
+        """
+        return self._OffWorkTimeEnable
+
+    @OffWorkTimeEnable.setter
+    def OffWorkTimeEnable(self, OffWorkTimeEnable):
+        self._OffWorkTimeEnable = OffWorkTimeEnable
+
+    @property
+    def OffWorkTimeLevel(self):
+        r"""<p>非工作时间登录告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+        :rtype: int
+        """
+        return self._OffWorkTimeLevel
+
+    @OffWorkTimeLevel.setter
+    def OffWorkTimeLevel(self, OffWorkTimeLevel):
+        self._OffWorkTimeLevel = OffWorkTimeLevel
+
+    @property
+    def WorkTimeStart(self):
+        r"""<p>合法工作时段起，格式HH:MM，如08:00</p>
+        :rtype: str
+        """
+        return self._WorkTimeStart
+
+    @WorkTimeStart.setter
+    def WorkTimeStart(self, WorkTimeStart):
+        self._WorkTimeStart = WorkTimeStart
+
+    @property
+    def WorkTimeEnd(self):
+        r"""<p>合法工作时段止，格式HH:MM，如18:00</p>
+        :rtype: str
+        """
+        return self._WorkTimeEnd
+
+    @WorkTimeEnd.setter
+    def WorkTimeEnd(self, WorkTimeEnd):
+        self._WorkTimeEnd = WorkTimeEnd
+
+    @property
+    def AutoLearnEnable(self):
+        r"""<p>登录基线自动学习开关：0-关 1-开</p>
+        :rtype: int
+        """
+        return self._AutoLearnEnable
+
+    @AutoLearnEnable.setter
+    def AutoLearnEnable(self, AutoLearnEnable):
+        self._AutoLearnEnable = AutoLearnEnable
+
+    @property
+    def Scope(self):
+        r"""<p>生效资产范围：0-指定主机（Quuids或TagIds命中） 1-全部主机；Scope=0时Quuids与TagIds不可同时为空</p>
+        :rtype: int
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def WorkDays(self):
+        r"""<p>生效星期，逗号分隔1-7（1=周一），不允许重复或空白项；留空表示全部</p>
+        :rtype: str
+        """
+        return self._WorkDays
+
+    @WorkDays.setter
+    def WorkDays(self, WorkDays):
+        self._WorkDays = WorkDays
+
+    @property
+    def Quuids(self):
+        r"""<p>自选主机QUUID列表（Scope=0时有效）</p>
+        :rtype: list of str
+        """
+        return self._Quuids
+
+    @Quuids.setter
+    def Quuids(self, Quuids):
+        self._Quuids = Quuids
+
+    @property
+    def ExcludeQuuids(self):
+        r"""<p>剔除主机QUUID列表，优先级最高，对所有Scope生效</p>
+        :rtype: list of str
+        """
+        return self._ExcludeQuuids
+
+    @ExcludeQuuids.setter
+    def ExcludeQuuids(self, ExcludeQuuids):
+        self._ExcludeQuuids = ExcludeQuuids
+
+    @property
+    def TagIds(self):
+        r"""<p>安全中心标签ID列表（Scope=0时与Quuids为或关系）</p>
+        :rtype: list of str
+        """
+        return self._TagIds
+
+    @TagIds.setter
+    def TagIds(self, TagIds):
+        self._TagIds = TagIds
+
+
+    def _deserialize(self, params):
+        self._OverseasIPEnable = params.get("OverseasIPEnable")
+        self._OverseasIPLevel = params.get("OverseasIPLevel")
+        self._UnusualAreaEnable = params.get("UnusualAreaEnable")
+        self._UnusualAreaLevel = params.get("UnusualAreaLevel")
+        self._OffWorkTimeEnable = params.get("OffWorkTimeEnable")
+        self._OffWorkTimeLevel = params.get("OffWorkTimeLevel")
+        self._WorkTimeStart = params.get("WorkTimeStart")
+        self._WorkTimeEnd = params.get("WorkTimeEnd")
+        self._AutoLearnEnable = params.get("AutoLearnEnable")
+        self._Scope = params.get("Scope")
+        self._MemberId = params.get("MemberId")
+        self._WorkDays = params.get("WorkDays")
+        self._Quuids = params.get("Quuids")
+        self._ExcludeQuuids = params.get("ExcludeQuuids")
+        self._TagIds = params.get("TagIds")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyRiskLoginDetectConfigEDRResponse(AbstractModel):
+    r"""ModifyRiskLoginDetectConfigEDR返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
         self._RequestId = params.get("RequestId")
 
 
@@ -207029,17 +208357,18 @@ false：未收录
 
 
 class VulFixItem(AbstractModel):
-    r"""漏洞修复项，指定一个漏洞/KB补丁及其需要修复的目标主机
+    r"""漏洞修复项，指定一个漏洞或KB补丁及其目标主机
 
     """
 
     def __init__(self):
         r"""
-        :param _InstanceIds: <p>需要修复的主机实例ID列表<br>入参限制：单项最多1000个实例ID</p>
+        :param _InstanceIds: 需要修复的主机实例ID列表
+入参限制：单项最多3000个实例ID
         :type InstanceIds: list of str
-        :param _VulId: <p>漏洞ID，VulId和KBId二选一</p>
+        :param _VulId: 漏洞ID，与KBId二选一
         :type VulId: int
-        :param _KBId: <p>KB补丁ID，VulId和KBId二选一</p>
+        :param _KBId: KB补丁ID，与VulId二选一
         :type KBId: int
         """
         self._InstanceIds = None
@@ -207048,7 +208377,8 @@ class VulFixItem(AbstractModel):
 
     @property
     def InstanceIds(self):
-        r"""<p>需要修复的主机实例ID列表<br>入参限制：单项最多1000个实例ID</p>
+        r"""需要修复的主机实例ID列表
+入参限制：单项最多3000个实例ID
         :rtype: list of str
         """
         return self._InstanceIds
@@ -207059,7 +208389,7 @@ class VulFixItem(AbstractModel):
 
     @property
     def VulId(self):
-        r"""<p>漏洞ID，VulId和KBId二选一</p>
+        r"""漏洞ID，与KBId二选一
         :rtype: int
         """
         return self._VulId
@@ -207070,7 +208400,7 @@ class VulFixItem(AbstractModel):
 
     @property
     def KBId(self):
-        r"""<p>KB补丁ID，VulId和KBId二选一</p>
+        r"""KB补丁ID，与VulId二选一
         :rtype: int
         """
         return self._KBId

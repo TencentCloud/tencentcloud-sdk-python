@@ -28355,6 +28355,8 @@ class ListSemanticModelsRequest(AbstractModel):
 
     @property
     def KeyWord(self):
+        warnings.warn("parameter `KeyWord` is deprecated", DeprecationWarning) 
+
         r"""<p>【已废弃，请改用 Keyword】为兼容存量调用方保留，与 Keyword 同时传时以 Keyword 为准</p><p>关键词</p>
         :rtype: str
         """
@@ -28362,6 +28364,8 @@ class ListSemanticModelsRequest(AbstractModel):
 
     @KeyWord.setter
     def KeyWord(self, KeyWord):
+        warnings.warn("parameter `KeyWord` is deprecated", DeprecationWarning) 
+
         self._KeyWord = KeyWord
 
     @property

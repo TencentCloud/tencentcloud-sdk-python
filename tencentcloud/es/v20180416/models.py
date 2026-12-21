@@ -4749,6 +4749,130 @@ class CreateServerlessInstanceResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class CreateServerlessSpaceUserRequest(AbstractModel):
+    r"""CreateServerlessSpaceUser请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SpaceId: <p>空间的ID</p>
+        :type SpaceId: str
+        :param _Username: <p>创建索引的用户名</p>
+        :type Username: str
+        :param _Password: <p>创建索引的密码</p>
+        :type Password: str
+        :param _PrivilegeType: <p>索引权限</p>
+        :type PrivilegeType: int
+        :param _IndicesScope: <p>索引名称数组</p>
+        :type IndicesScope: list of str
+        """
+        self._SpaceId = None
+        self._Username = None
+        self._Password = None
+        self._PrivilegeType = None
+        self._IndicesScope = None
+
+    @property
+    def SpaceId(self):
+        r"""<p>空间的ID</p>
+        :rtype: str
+        """
+        return self._SpaceId
+
+    @SpaceId.setter
+    def SpaceId(self, SpaceId):
+        self._SpaceId = SpaceId
+
+    @property
+    def Username(self):
+        r"""<p>创建索引的用户名</p>
+        :rtype: str
+        """
+        return self._Username
+
+    @Username.setter
+    def Username(self, Username):
+        self._Username = Username
+
+    @property
+    def Password(self):
+        r"""<p>创建索引的密码</p>
+        :rtype: str
+        """
+        return self._Password
+
+    @Password.setter
+    def Password(self, Password):
+        self._Password = Password
+
+    @property
+    def PrivilegeType(self):
+        r"""<p>索引权限</p>
+        :rtype: int
+        """
+        return self._PrivilegeType
+
+    @PrivilegeType.setter
+    def PrivilegeType(self, PrivilegeType):
+        self._PrivilegeType = PrivilegeType
+
+    @property
+    def IndicesScope(self):
+        r"""<p>索引名称数组</p>
+        :rtype: list of str
+        """
+        return self._IndicesScope
+
+    @IndicesScope.setter
+    def IndicesScope(self, IndicesScope):
+        self._IndicesScope = IndicesScope
+
+
+    def _deserialize(self, params):
+        self._SpaceId = params.get("SpaceId")
+        self._Username = params.get("Username")
+        self._Password = params.get("Password")
+        self._PrivilegeType = params.get("PrivilegeType")
+        self._IndicesScope = params.get("IndicesScope")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateServerlessSpaceUserResponse(AbstractModel):
+    r"""CreateServerlessSpaceUser返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class CreateServerlessSpaceV2Request(AbstractModel):
     r"""CreateServerlessSpaceV2请求参数结构体
 

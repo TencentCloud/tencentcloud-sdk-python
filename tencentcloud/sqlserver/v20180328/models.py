@@ -26616,17 +26616,17 @@ class ModifyDBInstanceSSLRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 实例ID
+        :param _InstanceId: <p>实例ID</p>
         :type InstanceId: str
-        :param _Type: 操作类型。enable-开启SSL，disable-关闭SSL，renew-更新证书有效期
+        :param _Type: <p>操作类型。enable-开启SSL，disable-关闭SSL，renew-更新证书有效期</p>
         :type Type: str
-        :param _WaitSwitch: 操作设置。0-立即执行，1- 维护时间内执行，默认取值0。
+        :param _WaitSwitch: <p>操作设置。0-立即执行，1- 维护时间内执行，默认取值0。</p>
         :type WaitSwitch: int
-        :param _IsKMS: 是否被KMS加密保护，0-表示否，1表示被KMS保护，默认取值0
+        :param _IsKMS: <p>是否被KMS加密保护，0-表示否，1表示被KMS保护，默认取值0</p>
         :type IsKMS: int
-        :param _KeyId: IsKMS为1时必填
+        :param _KeyId: <p>IsKMS为1时必填</p>
         :type KeyId: str
-        :param _KeyRegion: IsKMS为1时必填
+        :param _KeyRegion: <p>IsKMS为1时必填</p>
         :type KeyRegion: str
         """
         self._InstanceId = None
@@ -26638,7 +26638,7 @@ class ModifyDBInstanceSSLRequest(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""实例ID
+        r"""<p>实例ID</p>
         :rtype: str
         """
         return self._InstanceId
@@ -26649,7 +26649,7 @@ class ModifyDBInstanceSSLRequest(AbstractModel):
 
     @property
     def Type(self):
-        r"""操作类型。enable-开启SSL，disable-关闭SSL，renew-更新证书有效期
+        r"""<p>操作类型。enable-开启SSL，disable-关闭SSL，renew-更新证书有效期</p>
         :rtype: str
         """
         return self._Type
@@ -26660,7 +26660,7 @@ class ModifyDBInstanceSSLRequest(AbstractModel):
 
     @property
     def WaitSwitch(self):
-        r"""操作设置。0-立即执行，1- 维护时间内执行，默认取值0。
+        r"""<p>操作设置。0-立即执行，1- 维护时间内执行，默认取值0。</p>
         :rtype: int
         """
         return self._WaitSwitch
@@ -26671,7 +26671,7 @@ class ModifyDBInstanceSSLRequest(AbstractModel):
 
     @property
     def IsKMS(self):
-        r"""是否被KMS加密保护，0-表示否，1表示被KMS保护，默认取值0
+        r"""<p>是否被KMS加密保护，0-表示否，1表示被KMS保护，默认取值0</p>
         :rtype: int
         """
         return self._IsKMS
@@ -26682,7 +26682,7 @@ class ModifyDBInstanceSSLRequest(AbstractModel):
 
     @property
     def KeyId(self):
-        r"""IsKMS为1时必填
+        r"""<p>IsKMS为1时必填</p>
         :rtype: str
         """
         return self._KeyId
@@ -26693,7 +26693,7 @@ class ModifyDBInstanceSSLRequest(AbstractModel):
 
     @property
     def KeyRegion(self):
-        r"""IsKMS为1时必填
+        r"""<p>IsKMS为1时必填</p>
         :rtype: str
         """
         return self._KeyRegion
@@ -26727,7 +26727,7 @@ class ModifyDBInstanceSSLResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FlowId: 异步任务流程ID
+        :param _FlowId: <p>异步任务流程ID</p>
         :type FlowId: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -26737,7 +26737,7 @@ class ModifyDBInstanceSSLResponse(AbstractModel):
 
     @property
     def FlowId(self):
-        r"""异步任务流程ID
+        r"""<p>异步任务流程ID</p>
         :rtype: int
         """
         return self._FlowId

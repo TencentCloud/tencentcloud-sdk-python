@@ -74,6 +74,29 @@ class VodClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CloneViral(self, request):
+        r"""创建爆款复刻任务。
+
+        :param request: Request instance for CloneViral.
+        :type request: :class:`tencentcloud.vod.v20180717.models.CloneViralRequest`
+        :rtype: :class:`tencentcloud.vod.v20180717.models.CloneViralResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CloneViral", params, headers=headers)
+            response = json.loads(body)
+            model = models.CloneViralResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CloneVoiceAsync(self, request):
         r"""发起音色克隆任务，基于参考音频克隆生成专属音色，生成的音色可供后续语音合成使用。音色克隆为异步任务，音色 ID 及试听音频在任务完成后产出。
 

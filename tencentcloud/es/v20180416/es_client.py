@@ -256,6 +256,29 @@ class EsClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateServerlessSpaceUser(self, request):
+        r"""创建Serverless空间子用户
+
+        :param request: Request instance for CreateServerlessSpaceUser.
+        :type request: :class:`tencentcloud.es.v20180416.models.CreateServerlessSpaceUserRequest`
+        :rtype: :class:`tencentcloud.es.v20180416.models.CreateServerlessSpaceUserResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateServerlessSpaceUser", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateServerlessSpaceUserResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateServerlessSpaceV2(self, request):
         r"""创建Serverless索引空间
 

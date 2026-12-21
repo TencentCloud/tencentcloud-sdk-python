@@ -731,6 +731,9 @@ INVALIDPARAMETERVALUE_CONTAINERGROUPAPPLICATIONIDNULL = 'InvalidParameterValue.C
 # 集群 CPU 资源不足。
 INVALIDPARAMETERVALUE_CONTAINERGROUPCPULIMITOVER = 'InvalidParameterValue.ContainergroupCpulimitOver'
 
+# 部署组环境变量已经存在
+INVALIDPARAMETERVALUE_CONTAINERGROUPENVNAMEISEXIST = 'InvalidParameterValue.ContainergroupEnvNameIsExist'
+
 # 容器Env的Value和ValueFrom不能同时使用
 INVALIDPARAMETERVALUE_CONTAINERGROUPENVVALUEBOTHSET = 'InvalidParameterValue.ContainergroupEnvValueBothSet'
 

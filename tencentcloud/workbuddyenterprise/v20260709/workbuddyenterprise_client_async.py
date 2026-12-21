@@ -766,6 +766,24 @@ class WorkbuddyenterpriseClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyAgentSession(
+            self,
+            request: models.ModifyAgentSessionRequest,
+            opts: Dict = None,
+    ) -> models.ModifyAgentSessionResponse:
+        """
+        修改会话名称、更新会话级配置，或两者同时进行。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyAgentSession"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyAgentSessionResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyAgentVersion(
             self,
             request: models.ModifyAgentVersionRequest,

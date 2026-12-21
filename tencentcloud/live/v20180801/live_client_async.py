@@ -4843,6 +4843,24 @@ class LiveClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def SendAvatarRealtimeCommand(
+            self,
+            request: models.SendAvatarRealtimeCommandRequest,
+            opts: Dict = None,
+    ) -> models.SendAvatarRealtimeCommandResponse:
+        """
+        调用该接口，用于临时驱动数字人播报。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "SendAvatarRealtimeCommand"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.SendAvatarRealtimeCommandResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def SendAvatarRealtimeText(
             self,
             request: models.SendAvatarRealtimeTextRequest,

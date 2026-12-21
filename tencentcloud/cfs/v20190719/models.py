@@ -1996,6 +1996,8 @@ class CreateCfsFileSystemRequest(AbstractModel):
         :type MetaType: str
         :param _Scenario: <p>业务场景。</p><p>枚举值：</p><ul><li>AgentSandbox： 创建 AgentCFS 时必传</li></ul>
         :type Scenario: str
+        :param _CacheSize: <p>容量型文件系统的缓存（NVMe）容量，单位 GiB。仅 StorageType=TVOL 时生效，其余类型传入将被忽略。起售 80TiB（81920 GiB），步长 40TiB（40960 GiB）。不传时按起售值 81920 创建。示例值：81920</p><p>单位：GiB</p>
+        :type CacheSize: int
         """
         self._Zone = None
         self._NetInterface = None
@@ -2019,6 +2021,7 @@ class CreateCfsFileSystemRequest(AbstractModel):
         self._CfsVersion = None
         self._MetaType = None
         self._Scenario = None
+        self._CacheSize = None
 
     @property
     def Zone(self):
@@ -2262,6 +2265,17 @@ class CreateCfsFileSystemRequest(AbstractModel):
     def Scenario(self, Scenario):
         self._Scenario = Scenario
 
+    @property
+    def CacheSize(self):
+        r"""<p>容量型文件系统的缓存（NVMe）容量，单位 GiB。仅 StorageType=TVOL 时生效，其余类型传入将被忽略。起售 80TiB（81920 GiB），步长 40TiB（40960 GiB）。不传时按起售值 81920 创建。示例值：81920</p><p>单位：GiB</p>
+        :rtype: int
+        """
+        return self._CacheSize
+
+    @CacheSize.setter
+    def CacheSize(self, CacheSize):
+        self._CacheSize = CacheSize
+
 
     def _deserialize(self, params):
         self._Zone = params.get("Zone")
@@ -2291,6 +2305,7 @@ class CreateCfsFileSystemRequest(AbstractModel):
         self._CfsVersion = params.get("CfsVersion")
         self._MetaType = params.get("MetaType")
         self._Scenario = params.get("Scenario")
+        self._CacheSize = params.get("CacheSize")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

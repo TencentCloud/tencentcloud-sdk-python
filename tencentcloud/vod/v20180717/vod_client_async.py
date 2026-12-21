@@ -63,6 +63,24 @@ class VodClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CloneViral(
+            self,
+            request: models.CloneViralRequest,
+            opts: Dict = None,
+    ) -> models.CloneViralResponse:
+        """
+        创建爆款复刻任务。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CloneViral"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CloneViralResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CloneVoiceAsync(
             self,
             request: models.CloneVoiceAsyncRequest,

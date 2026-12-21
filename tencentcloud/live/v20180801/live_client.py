@@ -6144,6 +6144,29 @@ class LiveClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def SendAvatarRealtimeCommand(self, request):
+        r"""调用该接口，用于临时驱动数字人播报。
+
+        :param request: Request instance for SendAvatarRealtimeCommand.
+        :type request: :class:`tencentcloud.live.v20180801.models.SendAvatarRealtimeCommandRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.SendAvatarRealtimeCommandResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("SendAvatarRealtimeCommand", params, headers=headers)
+            response = json.loads(body)
+            model = models.SendAvatarRealtimeCommandResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def SendAvatarRealtimeText(self, request):
         r"""调用该接口，用于临时驱动数字人播报。
 

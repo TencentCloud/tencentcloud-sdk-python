@@ -1337,7 +1337,7 @@ class TextModerationRequest(AbstractModel):
         :type SourceLanguage: str
         :param _Type: <p>服务类型，枚举值包括 TEXT 和 TEXT_AIGC：<br>TEXT：内容安全<br>TEXT_AIGC：AI生成识别</p>
         :type Type: str
-        :param _SessionId: <p>适用于上下文关联审核场景，若多条文本内容需要联合审核，通过该字段关联会话。</p>
+        :param _SessionId: <p>用于上下文关联审核场景。当该字段传入非空字符串时，本次接口调用将自动升级为流式审核：对于相同的 <code>sessionId</code>，审核服务会把同一 session 下的历史文本与本次文本拼接后再送审。</p><p><strong>调用限制</strong></p><ol><li><strong>单次文本长度</strong>：单次调用的原始文本超过 2000 字符时，<code>sessionId</code> 将失效，本次调用降级为普通审核。</li><li><strong>请求串行</strong>：同一 <code>sessionId</code> 的请求需串行发起，即下一次请求须在上一次请求返回后再发起。</li><li><strong>上下文容量</strong>：同一 session 的上下文最多保留 2000 字符，超出部分优先丢弃最早的历史文本。</li></ol>
         :type SessionId: str
         :param _BizTag: <p>该参数是送审客户的自定义参数，可用于标记客户的一些内部信息方便做审核明细取数筛选，没有特殊需求客户可不填写</p>
         :type BizTag: str
@@ -1398,6 +1398,8 @@ class TextModerationRequest(AbstractModel):
 
     @property
     def Device(self):
+        warnings.warn("parameter `Device` is deprecated", DeprecationWarning) 
+
         r"""<p>该字段标识设备信息，传入后可增强甄别有违规风险的发布者设备。</p>
         :rtype: :class:`tencentcloud.tms.v20201229.models.Device`
         """
@@ -1405,10 +1407,14 @@ class TextModerationRequest(AbstractModel):
 
     @Device.setter
     def Device(self, Device):
+        warnings.warn("parameter `Device` is deprecated", DeprecationWarning) 
+
         self._Device = Device
 
     @property
     def SourceLanguage(self):
+        warnings.warn("parameter `SourceLanguage` is deprecated", DeprecationWarning) 
+
         r"""<p>Content字段的原始语种，枚举值包括 zh 和 en：</p><ul><li>推荐使用 zh</li><li>en 适用于纯英文内容，耗时较高。若需使用 en，请先通过<a href="https://console.cloud.tencent.com/workorder/category?level1_id=141&amp;level2_id=1287&amp;source=14&amp;data_title=%E6%96%87%E6%9C%AC%E5%86%85%E5%AE%B9%E5%AE%89%E5%85%A8&amp;step=1">反馈工单</a>确认</li></ul>
         :rtype: str
         """
@@ -1416,6 +1422,8 @@ class TextModerationRequest(AbstractModel):
 
     @SourceLanguage.setter
     def SourceLanguage(self, SourceLanguage):
+        warnings.warn("parameter `SourceLanguage` is deprecated", DeprecationWarning) 
+
         self._SourceLanguage = SourceLanguage
 
     @property
@@ -1431,7 +1439,7 @@ class TextModerationRequest(AbstractModel):
 
     @property
     def SessionId(self):
-        r"""<p>适用于上下文关联审核场景，若多条文本内容需要联合审核，通过该字段关联会话。</p>
+        r"""<p>用于上下文关联审核场景。当该字段传入非空字符串时，本次接口调用将自动升级为流式审核：对于相同的 <code>sessionId</code>，审核服务会把同一 session 下的历史文本与本次文本拼接后再送审。</p><p><strong>调用限制</strong></p><ol><li><strong>单次文本长度</strong>：单次调用的原始文本超过 2000 字符时，<code>sessionId</code> 将失效，本次调用降级为普通审核。</li><li><strong>请求串行</strong>：同一 <code>sessionId</code> 的请求需串行发起，即下一次请求须在上一次请求返回后再发起。</li><li><strong>上下文容量</strong>：同一 session 的上下文最多保留 2000 字符，超出部分优先丢弃最早的历史文本。</li></ol>
         :rtype: str
         """
         return self._SessionId
@@ -1820,6 +1828,8 @@ class User(AbstractModel):
 
     @property
     def Nickname(self):
+        warnings.warn("parameter `Nickname` is deprecated", DeprecationWarning) 
+
         r"""该字段表示业务用户对应的账号昵称信息。
         :rtype: str
         """
@@ -1827,10 +1837,14 @@ class User(AbstractModel):
 
     @Nickname.setter
     def Nickname(self, Nickname):
+        warnings.warn("parameter `Nickname` is deprecated", DeprecationWarning) 
+
         self._Nickname = Nickname
 
     @property
     def AccountType(self):
+        warnings.warn("parameter `AccountType` is deprecated", DeprecationWarning) 
+
         r"""该字段表示业务用户ID对应的账号类型，取值：**1**-微信uin，**2**-QQ号，**3**-微信群uin，**4**-qq群号，**5**-微信openid，**6**-QQopenid，**7**-其它string。<br>
 该字段与账号ID参数（UserId）配合使用可确定唯一账号。
         :rtype: int
@@ -1839,10 +1853,14 @@ class User(AbstractModel):
 
     @AccountType.setter
     def AccountType(self, AccountType):
+        warnings.warn("parameter `AccountType` is deprecated", DeprecationWarning) 
+
         self._AccountType = AccountType
 
     @property
     def Gender(self):
+        warnings.warn("parameter `Gender` is deprecated", DeprecationWarning) 
+
         r"""该字段表示业务用户对应账号的性别信息。<br>
 取值：**0**（默认值，代表性别未知）、**1**（男性）、**2**（女性）。
         :rtype: int
@@ -1851,10 +1869,14 @@ class User(AbstractModel):
 
     @Gender.setter
     def Gender(self, Gender):
+        warnings.warn("parameter `Gender` is deprecated", DeprecationWarning) 
+
         self._Gender = Gender
 
     @property
     def Age(self):
+        warnings.warn("parameter `Age` is deprecated", DeprecationWarning) 
+
         r"""该字段表示业务用户对应账号的年龄信息。<br>
 取值：**0**（默认值，代表年龄未知）-（**自定义年龄上限**）之间的整数。
         :rtype: int
@@ -1863,10 +1885,14 @@ class User(AbstractModel):
 
     @Age.setter
     def Age(self, Age):
+        warnings.warn("parameter `Age` is deprecated", DeprecationWarning) 
+
         self._Age = Age
 
     @property
     def Level(self):
+        warnings.warn("parameter `Level` is deprecated", DeprecationWarning) 
+
         r"""该字段表示业务用户对应账号的等级信息。<br>
 取值：**0**（默认值，代表等级未知）、**1**（等级较低）、**2**（等级中等）、**3**（等级较高），目前**暂不支持自定义等级**。
         :rtype: int
@@ -1875,10 +1901,14 @@ class User(AbstractModel):
 
     @Level.setter
     def Level(self, Level):
+        warnings.warn("parameter `Level` is deprecated", DeprecationWarning) 
+
         self._Level = Level
 
     @property
     def Phone(self):
+        warnings.warn("parameter `Phone` is deprecated", DeprecationWarning) 
+
         r"""该字段表示业务用户对应账号的手机号信息，支持全球各地区手机号的记录。<br>
 备注：请保持手机号格式的统一，如区号格式（086/+86）等。
         :rtype: str
@@ -1887,10 +1917,14 @@ class User(AbstractModel):
 
     @Phone.setter
     def Phone(self, Phone):
+        warnings.warn("parameter `Phone` is deprecated", DeprecationWarning) 
+
         self._Phone = Phone
 
     @property
     def HeadUrl(self):
+        warnings.warn("parameter `HeadUrl` is deprecated", DeprecationWarning) 
+
         r"""该字段表示业务用户头像图片的访问链接(URL)，支持PNG、JPG、JPEG、BMP、GIF、WEBP格式。
 备注：头像图片大小不超过5MB，建议分辨率不低于256x256；图片下载时间限制为3秒，超过则会返回下载超时。
         :rtype: str
@@ -1899,10 +1933,14 @@ class User(AbstractModel):
 
     @HeadUrl.setter
     def HeadUrl(self, HeadUrl):
+        warnings.warn("parameter `HeadUrl` is deprecated", DeprecationWarning) 
+
         self._HeadUrl = HeadUrl
 
     @property
     def Desc(self):
+        warnings.warn("parameter `Desc` is deprecated", DeprecationWarning) 
+
         r"""该字段表示业务用户的简介信息，支持汉字、英文及特殊符号，长度不超过5000个汉字字符。
         :rtype: str
         """
@@ -1910,10 +1948,14 @@ class User(AbstractModel):
 
     @Desc.setter
     def Desc(self, Desc):
+        warnings.warn("parameter `Desc` is deprecated", DeprecationWarning) 
+
         self._Desc = Desc
 
     @property
     def RoomId(self):
+        warnings.warn("parameter `RoomId` is deprecated", DeprecationWarning) 
+
         r"""该字段表示业务群聊场景时的房间ID。
         :rtype: str
         """
@@ -1921,10 +1963,14 @@ class User(AbstractModel):
 
     @RoomId.setter
     def RoomId(self, RoomId):
+        warnings.warn("parameter `RoomId` is deprecated", DeprecationWarning) 
+
         self._RoomId = RoomId
 
     @property
     def ReceiverId(self):
+        warnings.warn("parameter `ReceiverId` is deprecated", DeprecationWarning) 
+
         r"""该字段表示消息接受者ID
         :rtype: str
         """
@@ -1932,10 +1978,14 @@ class User(AbstractModel):
 
     @ReceiverId.setter
     def ReceiverId(self, ReceiverId):
+        warnings.warn("parameter `ReceiverId` is deprecated", DeprecationWarning) 
+
         self._ReceiverId = ReceiverId
 
     @property
     def SendTime(self):
+        warnings.warn("parameter `SendTime` is deprecated", DeprecationWarning) 
+
         r"""消息生成时间，精确到毫秒
         :rtype: int
         """
@@ -1943,6 +1993,8 @@ class User(AbstractModel):
 
     @SendTime.setter
     def SendTime(self, SendTime):
+        warnings.warn("parameter `SendTime` is deprecated", DeprecationWarning) 
+
         self._SendTime = SendTime
 
 

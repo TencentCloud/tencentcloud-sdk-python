@@ -5539,6 +5539,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeBruteAttackConfigEDR(self, request):
+        r"""查询密码破解配置，包含判定规则、三个阻断开关、阻断时长以及自定义规则与内置规则各自的生效资产范围；租户未保存过判定规则时返回默认规则（未落库，IsDefault=true）
+
+        :param request: Request instance for DescribeBruteAttackConfigEDR.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeBruteAttackConfigEDRRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeBruteAttackConfigEDRResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeBruteAttackConfigEDR", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeBruteAttackConfigEDRResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeBruteAttackRules(self, request):
         r"""获取爆破破解规则
 
@@ -12560,6 +12583,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeRiskLoginDetectConfigEDR(self, request):
+        r"""查询异常登录检测设置；租户无配置记录时返回按付费等级构造的默认配置（不落库）
+
+        :param request: Request instance for DescribeRiskLoginDetectConfigEDR.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeRiskLoginDetectConfigEDRRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeRiskLoginDetectConfigEDRResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeRiskLoginDetectConfigEDR", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeRiskLoginDetectConfigEDRResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeRiskRuleDetail(self, request):
         r"""查询风险规则详情示例
 
@@ -15010,6 +15056,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifyBruteAttackConfigEDR(self, request):
+        r"""修改密码破解配置，按AppId全量覆盖保存；判定规则支持1-5条，按5档全量覆盖、未使用档位置0；支持按安全中心标签选择资产范围，Scope=0时标签与对应Quuids为或关系
+
+        :param request: Request instance for ModifyBruteAttackConfigEDR.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifyBruteAttackConfigEDRRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifyBruteAttackConfigEDRResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyBruteAttackConfigEDR", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyBruteAttackConfigEDRResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyBruteAttackRules(self, request):
         r"""修改暴力破解规则
 
@@ -17011,6 +17080,29 @@ class CsipClient(AbstractClient):
             body = self.call("ModifyRiskCenterScanTask", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyRiskCenterScanTaskResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyRiskLoginDetectConfigEDR(self, request):
+        r"""修改异常登录检测设置，按AppId全量覆盖保存配置
+
+        :param request: Request instance for ModifyRiskLoginDetectConfigEDR.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifyRiskLoginDetectConfigEDRRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifyRiskLoginDetectConfigEDRResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyRiskLoginDetectConfigEDR", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyRiskLoginDetectConfigEDRResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

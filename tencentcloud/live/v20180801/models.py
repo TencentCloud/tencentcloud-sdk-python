@@ -49866,6 +49866,205 @@ class ScreenshotTask(AbstractModel):
         
 
 
+class SendAvatarRealtimeCommandRequest(AbstractModel):
+    r"""SendAvatarRealtimeCommand请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ChannelId: <p>通道ID，通常是实时会话直播流ID</p>
+        :type ChannelId: str
+        :param _ImageUrl: <p>切换形象时的形象图</p>
+        :type ImageUrl: str
+        :param _Command: <p>实时会话切换形象命令</p><p>枚举值：</p><ul><li>switch_avatar： 切换形象</li><li>baseline_reset： 复位</li></ul>
+        :type Command: str
+        :param _SwitchOnReady: <p>是否形象准备好就切</p><p>枚举值：</p><ul><li>false： 转场视频播完再切</li><li>true： 形象准备就绪就切</li></ul><p>默认值：false</p>
+        :type SwitchOnReady: str
+        :param _SwitchVideos: <p>转场视频</p><p>最大支持十个转场视频</p>
+        :type SwitchVideos: list of str
+        """
+        self._ChannelId = None
+        self._ImageUrl = None
+        self._Command = None
+        self._SwitchOnReady = None
+        self._SwitchVideos = None
+
+    @property
+    def ChannelId(self):
+        r"""<p>通道ID，通常是实时会话直播流ID</p>
+        :rtype: str
+        """
+        return self._ChannelId
+
+    @ChannelId.setter
+    def ChannelId(self, ChannelId):
+        self._ChannelId = ChannelId
+
+    @property
+    def ImageUrl(self):
+        r"""<p>切换形象时的形象图</p>
+        :rtype: str
+        """
+        return self._ImageUrl
+
+    @ImageUrl.setter
+    def ImageUrl(self, ImageUrl):
+        self._ImageUrl = ImageUrl
+
+    @property
+    def Command(self):
+        r"""<p>实时会话切换形象命令</p><p>枚举值：</p><ul><li>switch_avatar： 切换形象</li><li>baseline_reset： 复位</li></ul>
+        :rtype: str
+        """
+        return self._Command
+
+    @Command.setter
+    def Command(self, Command):
+        self._Command = Command
+
+    @property
+    def SwitchOnReady(self):
+        r"""<p>是否形象准备好就切</p><p>枚举值：</p><ul><li>false： 转场视频播完再切</li><li>true： 形象准备就绪就切</li></ul><p>默认值：false</p>
+        :rtype: str
+        """
+        return self._SwitchOnReady
+
+    @SwitchOnReady.setter
+    def SwitchOnReady(self, SwitchOnReady):
+        self._SwitchOnReady = SwitchOnReady
+
+    @property
+    def SwitchVideos(self):
+        r"""<p>转场视频</p><p>最大支持十个转场视频</p>
+        :rtype: list of str
+        """
+        return self._SwitchVideos
+
+    @SwitchVideos.setter
+    def SwitchVideos(self, SwitchVideos):
+        self._SwitchVideos = SwitchVideos
+
+
+    def _deserialize(self, params):
+        self._ChannelId = params.get("ChannelId")
+        self._ImageUrl = params.get("ImageUrl")
+        self._Command = params.get("Command")
+        self._SwitchOnReady = params.get("SwitchOnReady")
+        self._SwitchVideos = params.get("SwitchVideos")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SendAvatarRealtimeCommandResponse(AbstractModel):
+    r"""SendAvatarRealtimeCommand返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ChannelId: <p>通道ID，通常是待编辑的直播流的源ID</p>
+        :type ChannelId: str
+        :param _LiveId: <p>实时编辑会话ID</p>
+        :type LiveId: str
+        :param _OperationId: <p>操作ID</p>
+        :type OperationId: str
+        :param _Command: <p>命令类型</p>
+        :type Command: str
+        :param _Status: <p>切换状态</p><p>枚举值：</p><ul><li>pending： 已受理</li><li>preparing： 准备中</li><li>running： 运行中</li><li>success： 成功</li><li>failed： 失败</li><li>timeout： 超时</li><li>not_found： 没找到频道</li></ul>
+        :type Status: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ChannelId = None
+        self._LiveId = None
+        self._OperationId = None
+        self._Command = None
+        self._Status = None
+        self._RequestId = None
+
+    @property
+    def ChannelId(self):
+        r"""<p>通道ID，通常是待编辑的直播流的源ID</p>
+        :rtype: str
+        """
+        return self._ChannelId
+
+    @ChannelId.setter
+    def ChannelId(self, ChannelId):
+        self._ChannelId = ChannelId
+
+    @property
+    def LiveId(self):
+        r"""<p>实时编辑会话ID</p>
+        :rtype: str
+        """
+        return self._LiveId
+
+    @LiveId.setter
+    def LiveId(self, LiveId):
+        self._LiveId = LiveId
+
+    @property
+    def OperationId(self):
+        r"""<p>操作ID</p>
+        :rtype: str
+        """
+        return self._OperationId
+
+    @OperationId.setter
+    def OperationId(self, OperationId):
+        self._OperationId = OperationId
+
+    @property
+    def Command(self):
+        r"""<p>命令类型</p>
+        :rtype: str
+        """
+        return self._Command
+
+    @Command.setter
+    def Command(self, Command):
+        self._Command = Command
+
+    @property
+    def Status(self):
+        r"""<p>切换状态</p><p>枚举值：</p><ul><li>pending： 已受理</li><li>preparing： 准备中</li><li>running： 运行中</li><li>success： 成功</li><li>failed： 失败</li><li>timeout： 超时</li><li>not_found： 没找到频道</li></ul>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._ChannelId = params.get("ChannelId")
+        self._LiveId = params.get("LiveId")
+        self._OperationId = params.get("OperationId")
+        self._Command = params.get("Command")
+        self._Status = params.get("Status")
+        self._RequestId = params.get("RequestId")
+
+
 class SendAvatarRealtimeTextRequest(AbstractModel):
     r"""SendAvatarRealtimeText请求参数结构体
 

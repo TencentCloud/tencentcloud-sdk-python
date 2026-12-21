@@ -36122,6 +36122,8 @@ class DescribeUserJourneySanKeyRequest(AbstractModel):
         :type EndPage: str
         :param _HasStruggle: <p>是否有挣扎事件</p>
         :type HasStruggle: bool
+        :param _StatsOnly: <p>是否仅返回全局统计数据</p><p>枚举值：</p><ul><li>true： 不返回节点、连线及步骤明细</li><li>false： 返回全量数据</li></ul><p>默认值：false</p>
+        :type StatsOnly: bool
         """
         self._AppId = None
         self._StartTime = None
@@ -36133,6 +36135,7 @@ class DescribeUserJourneySanKeyRequest(AbstractModel):
         self._StartPage = None
         self._EndPage = None
         self._HasStruggle = None
+        self._StatsOnly = None
 
     @property
     def AppId(self):
@@ -36244,6 +36247,17 @@ class DescribeUserJourneySanKeyRequest(AbstractModel):
     def HasStruggle(self, HasStruggle):
         self._HasStruggle = HasStruggle
 
+    @property
+    def StatsOnly(self):
+        r"""<p>是否仅返回全局统计数据</p><p>枚举值：</p><ul><li>true： 不返回节点、连线及步骤明细</li><li>false： 返回全量数据</li></ul><p>默认值：false</p>
+        :rtype: bool
+        """
+        return self._StatsOnly
+
+    @StatsOnly.setter
+    def StatsOnly(self, StatsOnly):
+        self._StatsOnly = StatsOnly
+
 
     def _deserialize(self, params):
         self._AppId = params.get("AppId")
@@ -36256,6 +36270,7 @@ class DescribeUserJourneySanKeyRequest(AbstractModel):
         self._StartPage = params.get("StartPage")
         self._EndPage = params.get("EndPage")
         self._HasStruggle = params.get("HasStruggle")
+        self._StatsOnly = params.get("StatsOnly")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

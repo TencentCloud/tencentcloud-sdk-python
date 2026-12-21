@@ -7975,6 +7975,12 @@ class DescribeScheduledTaskResponse(AbstractModel):
         :type EffectiveEnd: str
         :param _DeliveryTargetSet: <p>投递目标集合（BOT_CHANNEL / WEBHOOK 可并存）</p>
         :type DeliveryTargetSet: list of DeliveryTarget
+        :param _FrequencyType: <p>调度类型：CRON（周期）/ ONCE（单次）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type FrequencyType: str
+        :param _ScheduleDesc: <p>人类可读的调度描述，按请求语言本地化（如 每天 09:00 / Daily at 09:00）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ScheduleDesc: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -7993,6 +7999,8 @@ class DescribeScheduledTaskResponse(AbstractModel):
         self._EffectiveStart = None
         self._EffectiveEnd = None
         self._DeliveryTargetSet = None
+        self._FrequencyType = None
+        self._ScheduleDesc = None
         self._RequestId = None
 
     @property
@@ -8173,6 +8181,30 @@ class DescribeScheduledTaskResponse(AbstractModel):
         self._DeliveryTargetSet = DeliveryTargetSet
 
     @property
+    def FrequencyType(self):
+        r"""<p>调度类型：CRON（周期）/ ONCE（单次）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._FrequencyType
+
+    @FrequencyType.setter
+    def FrequencyType(self, FrequencyType):
+        self._FrequencyType = FrequencyType
+
+    @property
+    def ScheduleDesc(self):
+        r"""<p>人类可读的调度描述，按请求语言本地化（如 每天 09:00 / Daily at 09:00）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ScheduleDesc
+
+    @ScheduleDesc.setter
+    def ScheduleDesc(self, ScheduleDesc):
+        self._ScheduleDesc = ScheduleDesc
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -8207,6 +8239,8 @@ class DescribeScheduledTaskResponse(AbstractModel):
                 obj = DeliveryTarget()
                 obj._deserialize(item)
                 self._DeliveryTargetSet.append(obj)
+        self._FrequencyType = params.get("FrequencyType")
+        self._ScheduleDesc = params.get("ScheduleDesc")
         self._RequestId = params.get("RequestId")
 
 
@@ -12616,6 +12650,162 @@ class ModifyAgentRoutingResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class ModifyAgentSessionRequest(AbstractModel):
+    r"""ModifyAgentSession请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SessionId: 会话 ID（必填）
+        :type SessionId: str
+        :param _AgentId: Agent 业务 ID（必填），用于归属校验，必须与会话原绑定的 Agent 一致
+        :type AgentId: str
+        :param _SessionName: 新的会话名称（可选）。去除首尾空白后需同时满足不超过 60 个字符且不超过 128 字节（约 42 个汉字），不允许纯空白；只在 SessionConfig 不传时必填
+        :type SessionName: str
+        :param _SessionConfig: 会话级临时配置（可选），六类：Skills / Experts / Mcp / SystemPrompt / Model / Envs。
+        :type SessionConfig: :class:`tencentcloud.workbuddyenterprise.v20260709.models.SessionConfig`
+        """
+        self._SessionId = None
+        self._AgentId = None
+        self._SessionName = None
+        self._SessionConfig = None
+
+    @property
+    def SessionId(self):
+        r"""会话 ID（必填）
+        :rtype: str
+        """
+        return self._SessionId
+
+    @SessionId.setter
+    def SessionId(self, SessionId):
+        self._SessionId = SessionId
+
+    @property
+    def AgentId(self):
+        r"""Agent 业务 ID（必填），用于归属校验，必须与会话原绑定的 Agent 一致
+        :rtype: str
+        """
+        return self._AgentId
+
+    @AgentId.setter
+    def AgentId(self, AgentId):
+        self._AgentId = AgentId
+
+    @property
+    def SessionName(self):
+        r"""新的会话名称（可选）。去除首尾空白后需同时满足不超过 60 个字符且不超过 128 字节（约 42 个汉字），不允许纯空白；只在 SessionConfig 不传时必填
+        :rtype: str
+        """
+        return self._SessionName
+
+    @SessionName.setter
+    def SessionName(self, SessionName):
+        self._SessionName = SessionName
+
+    @property
+    def SessionConfig(self):
+        r"""会话级临时配置（可选），六类：Skills / Experts / Mcp / SystemPrompt / Model / Envs。
+        :rtype: :class:`tencentcloud.workbuddyenterprise.v20260709.models.SessionConfig`
+        """
+        return self._SessionConfig
+
+    @SessionConfig.setter
+    def SessionConfig(self, SessionConfig):
+        self._SessionConfig = SessionConfig
+
+
+    def _deserialize(self, params):
+        self._SessionId = params.get("SessionId")
+        self._AgentId = params.get("AgentId")
+        self._SessionName = params.get("SessionName")
+        if params.get("SessionConfig") is not None:
+            self._SessionConfig = SessionConfig()
+            self._SessionConfig._deserialize(params.get("SessionConfig"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyAgentSessionResponse(AbstractModel):
+    r"""ModifyAgentSession返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SessionId: 会话 ID
+        :type SessionId: str
+        :param _SessionName: 修改后的会话名称（已去除首尾空白）；只改配置时回显会话当前名称
+        :type SessionName: str
+        :param _SessionConfigProcessed: 本次请求的 SessionConfig 是否已被服务端处理；请求带了配置且处理成功时为 true，未携带配置时缺省
+        :type SessionConfigProcessed: bool
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._SessionId = None
+        self._SessionName = None
+        self._SessionConfigProcessed = None
+        self._RequestId = None
+
+    @property
+    def SessionId(self):
+        r"""会话 ID
+        :rtype: str
+        """
+        return self._SessionId
+
+    @SessionId.setter
+    def SessionId(self, SessionId):
+        self._SessionId = SessionId
+
+    @property
+    def SessionName(self):
+        r"""修改后的会话名称（已去除首尾空白）；只改配置时回显会话当前名称
+        :rtype: str
+        """
+        return self._SessionName
+
+    @SessionName.setter
+    def SessionName(self, SessionName):
+        self._SessionName = SessionName
+
+    @property
+    def SessionConfigProcessed(self):
+        r"""本次请求的 SessionConfig 是否已被服务端处理；请求带了配置且处理成功时为 true，未携带配置时缺省
+        :rtype: bool
+        """
+        return self._SessionConfigProcessed
+
+    @SessionConfigProcessed.setter
+    def SessionConfigProcessed(self, SessionConfigProcessed):
+        self._SessionConfigProcessed = SessionConfigProcessed
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._SessionId = params.get("SessionId")
+        self._SessionName = params.get("SessionName")
+        self._SessionConfigProcessed = params.get("SessionConfigProcessed")
+        self._RequestId = params.get("RequestId")
+
+
 class ModifyAgentVersionRequest(AbstractModel):
     r"""ModifyAgentVersion请求参数结构体
 
@@ -13318,6 +13508,9 @@ class ScheduledTaskLogSummary(AbstractModel):
         :param _Result: <p>执行结果预览（前 50 字符），仅用于列表页展示；完整结果请调用 DescribeScheduledTaskLog</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Result: str
+        :param _Creator: <p>日志所属任务的创建者（内部用户 UUID，与过滤条件 UserId 同源）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Creator: str
         """
         self._LogId = None
         self._TaskKey = None
@@ -13331,6 +13524,7 @@ class ScheduledTaskLogSummary(AbstractModel):
         self._ErrorMessage = None
         self._SessionName = None
         self._Result = None
+        self._Creator = None
 
     @property
     def LogId(self):
@@ -13476,6 +13670,18 @@ class ScheduledTaskLogSummary(AbstractModel):
     def Result(self, Result):
         self._Result = Result
 
+    @property
+    def Creator(self):
+        r"""<p>日志所属任务的创建者（内部用户 UUID，与过滤条件 UserId 同源）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Creator
+
+    @Creator.setter
+    def Creator(self, Creator):
+        self._Creator = Creator
+
 
     def _deserialize(self, params):
         self._LogId = params.get("LogId")
@@ -13490,6 +13696,7 @@ class ScheduledTaskLogSummary(AbstractModel):
         self._ErrorMessage = params.get("ErrorMessage")
         self._SessionName = params.get("SessionName")
         self._Result = params.get("Result")
+        self._Creator = params.get("Creator")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -13537,6 +13744,18 @@ class ScheduledTaskSummary(AbstractModel):
         :param _AgentConfig: <p>任务 Agent 配置（Prompt/Model/AgentId）</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type AgentConfig: :class:`tencentcloud.workbuddyenterprise.v20260709.models.AgentConfig`
+        :param _Description: <p>任务描述，与 DescribeScheduledTask 详情同源；有描述返回原文，无描述返回空字符串并保留该键，最长 2000 字符</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Description: str
+        :param _FrequencyType: <p>调度类型：CRON（周期）/ ONCE（单次）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type FrequencyType: str
+        :param _ScheduleDesc: <p>人类可读的调度描述，按请求语言本地化（如 每天 09:00 / Daily at 09:00）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ScheduleDesc: str
+        :param _Creator: <p>任务创建者（内部用户 UUID，与过滤条件 UserId 同源）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Creator: str
         """
         self._TaskId = None
         self._TaskKey = None
@@ -13548,6 +13767,10 @@ class ScheduledTaskSummary(AbstractModel):
         self._NextRunTime = None
         self._CreatedTime = None
         self._AgentConfig = None
+        self._Description = None
+        self._FrequencyType = None
+        self._ScheduleDesc = None
+        self._Creator = None
 
     @property
     def TaskId(self):
@@ -13669,6 +13892,54 @@ class ScheduledTaskSummary(AbstractModel):
     def AgentConfig(self, AgentConfig):
         self._AgentConfig = AgentConfig
 
+    @property
+    def Description(self):
+        r"""<p>任务描述，与 DescribeScheduledTask 详情同源；有描述返回原文，无描述返回空字符串并保留该键，最长 2000 字符</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def FrequencyType(self):
+        r"""<p>调度类型：CRON（周期）/ ONCE（单次）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._FrequencyType
+
+    @FrequencyType.setter
+    def FrequencyType(self, FrequencyType):
+        self._FrequencyType = FrequencyType
+
+    @property
+    def ScheduleDesc(self):
+        r"""<p>人类可读的调度描述，按请求语言本地化（如 每天 09:00 / Daily at 09:00）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ScheduleDesc
+
+    @ScheduleDesc.setter
+    def ScheduleDesc(self, ScheduleDesc):
+        self._ScheduleDesc = ScheduleDesc
+
+    @property
+    def Creator(self):
+        r"""<p>任务创建者（内部用户 UUID，与过滤条件 UserId 同源）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Creator
+
+    @Creator.setter
+    def Creator(self, Creator):
+        self._Creator = Creator
+
 
     def _deserialize(self, params):
         self._TaskId = params.get("TaskId")
@@ -13683,6 +13954,10 @@ class ScheduledTaskSummary(AbstractModel):
         if params.get("AgentConfig") is not None:
             self._AgentConfig = AgentConfig()
             self._AgentConfig._deserialize(params.get("AgentConfig"))
+        self._Description = params.get("Description")
+        self._FrequencyType = params.get("FrequencyType")
+        self._ScheduleDesc = params.get("ScheduleDesc")
+        self._Creator = params.get("Creator")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

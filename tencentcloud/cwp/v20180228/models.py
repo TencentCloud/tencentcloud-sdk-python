@@ -19391,20 +19391,23 @@ class CreateVulFixRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CreateVulFixTaskQuuids: 漏洞对应要修复的主机列表
+        :param _CreateVulFixTaskQuuids: <p>漏洞对应要修复的主机列表</p>
         :type CreateVulFixTaskQuuids: list of CreateVulFixTaskQuuids
-        :param _SaveDays: 快照保存天数，  0 天表示不创建快照。24小时没有快照的主机必须要创建快照才能修复
+        :param _SaveDays: <p>快照保存天数，  0 天表示不创建快照。24小时没有快照的主机必须要创建快照才能修复</p>
         :type SaveDays: int
-        :param _SnapshotName: 快照名称
+        :param _SnapshotName: <p>快照名称</p>
         :type SnapshotName: str
+        :param _SnapshotExceptionQuuids: <p>主机跳过快照并直接修复</p>
+        :type SnapshotExceptionQuuids: list of str
         """
         self._CreateVulFixTaskQuuids = None
         self._SaveDays = None
         self._SnapshotName = None
+        self._SnapshotExceptionQuuids = None
 
     @property
     def CreateVulFixTaskQuuids(self):
-        r"""漏洞对应要修复的主机列表
+        r"""<p>漏洞对应要修复的主机列表</p>
         :rtype: list of CreateVulFixTaskQuuids
         """
         return self._CreateVulFixTaskQuuids
@@ -19415,7 +19418,7 @@ class CreateVulFixRequest(AbstractModel):
 
     @property
     def SaveDays(self):
-        r"""快照保存天数，  0 天表示不创建快照。24小时没有快照的主机必须要创建快照才能修复
+        r"""<p>快照保存天数，  0 天表示不创建快照。24小时没有快照的主机必须要创建快照才能修复</p>
         :rtype: int
         """
         return self._SaveDays
@@ -19426,7 +19429,7 @@ class CreateVulFixRequest(AbstractModel):
 
     @property
     def SnapshotName(self):
-        r"""快照名称
+        r"""<p>快照名称</p>
         :rtype: str
         """
         return self._SnapshotName
@@ -19434,6 +19437,17 @@ class CreateVulFixRequest(AbstractModel):
     @SnapshotName.setter
     def SnapshotName(self, SnapshotName):
         self._SnapshotName = SnapshotName
+
+    @property
+    def SnapshotExceptionQuuids(self):
+        r"""<p>主机跳过快照并直接修复</p>
+        :rtype: list of str
+        """
+        return self._SnapshotExceptionQuuids
+
+    @SnapshotExceptionQuuids.setter
+    def SnapshotExceptionQuuids(self, SnapshotExceptionQuuids):
+        self._SnapshotExceptionQuuids = SnapshotExceptionQuuids
 
 
     def _deserialize(self, params):
@@ -19445,6 +19459,7 @@ class CreateVulFixRequest(AbstractModel):
                 self._CreateVulFixTaskQuuids.append(obj)
         self._SaveDays = params.get("SaveDays")
         self._SnapshotName = params.get("SnapshotName")
+        self._SnapshotExceptionQuuids = params.get("SnapshotExceptionQuuids")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -19462,7 +19477,7 @@ class CreateVulFixResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FixId: 任务id
+        :param _FixId: <p>任务id</p>
         :type FixId: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -19472,7 +19487,7 @@ class CreateVulFixResponse(AbstractModel):
 
     @property
     def FixId(self):
-        r"""任务id
+        r"""<p>任务id</p>
         :rtype: int
         """
         return self._FixId

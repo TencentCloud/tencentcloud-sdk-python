@@ -205,6 +205,24 @@ class EsClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CreateServerlessSpaceUser(
+            self,
+            request: models.CreateServerlessSpaceUserRequest,
+            opts: Dict = None,
+    ) -> models.CreateServerlessSpaceUserResponse:
+        """
+        创建Serverless空间子用户
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateServerlessSpaceUser"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateServerlessSpaceUserResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreateServerlessSpaceV2(
             self,
             request: models.CreateServerlessSpaceV2Request,

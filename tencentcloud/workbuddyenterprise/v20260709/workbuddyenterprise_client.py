@@ -972,6 +972,29 @@ class WorkbuddyenterpriseClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifyAgentSession(self, request):
+        r"""修改会话名称、更新会话级配置，或两者同时进行。
+
+        :param request: Request instance for ModifyAgentSession.
+        :type request: :class:`tencentcloud.workbuddyenterprise.v20260709.models.ModifyAgentSessionRequest`
+        :rtype: :class:`tencentcloud.workbuddyenterprise.v20260709.models.ModifyAgentSessionResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyAgentSession", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyAgentSessionResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyAgentVersion(self, request):
         r"""原地更新 default 或 test 版本的 Manifest / Model / Description / SandboxTemplateId / ConnectorSet，五个可选字段至少提供一个。ConnectorSet 为全量覆盖语义：缺省表示不改动连接器绑定；空数组表示解绑全部连接器。
         Manifest v2.0结构见数据结构 AgentManifest，字段明细与校验规则见[《Agent Manifest 字段说明》](https://cloud.tencent.com/document/product/1831/139534)。

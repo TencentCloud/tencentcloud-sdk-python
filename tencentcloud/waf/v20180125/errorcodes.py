@@ -209,11 +209,20 @@ INVALIDPARAMETER_SKILLSCANAPIKEYDISABLED = 'InvalidParameter.SkillScanApiKeyDisa
 # 创建扫描任务失败（服务内部错误）
 INVALIDPARAMETER_SKILLSCANCREATESCANFAILED = 'InvalidParameter.SkillScanCreateScanFailed'
 
+# InvalidParameter.SkillScanDownloadFailed
+INVALIDPARAMETER_SKILLSCANDOWNLOADFAILED = 'InvalidParameter.SkillScanDownloadFailed'
+
+# InvalidParameter.SkillScanFileTooLarge
+INVALIDPARAMETER_SKILLSCANFILETOOLARGE = 'InvalidParameter.SkillScanFileTooLarge'
+
 # FileData 不是有效的 Base64 编码
 INVALIDPARAMETER_SKILLSCANINVALIDBASE64 = 'InvalidParameter.SkillScanInvalidBase64'
 
 # 文件不是有效的 ZIP 格式
 INVALIDPARAMETER_SKILLSCANINVALIDFILEFORMAT = 'InvalidParameter.SkillScanInvalidFileFormat'
+
+# InvalidParameter.SkillScanInvalidFileUrl
+INVALIDPARAMETER_SKILLSCANINVALIDFILEURL = 'InvalidParameter.SkillScanInvalidFileUrl'
 
 # 参数校验失败（如 content_hash 格式不合法、缺少必填字段）
 INVALIDPARAMETER_SKILLSCANINVALIDPARAM = 'InvalidParameter.SkillScanInvalidParam'
@@ -223,6 +232,9 @@ INVALIDPARAMETER_SKILLSCANINVALIDREQUEST = 'InvalidParameter.SkillScanInvalidReq
 
 # 未检测到上传文件
 INVALIDPARAMETER_SKILLSCANNOFILES = 'InvalidParameter.SkillScanNoFiles'
+
+# InvalidParameter.SkillScanParamConflict
+INVALIDPARAMETER_SKILLSCANPARAMCONFLICT = 'InvalidParameter.SkillScanParamConflict'
 
 # 查询失败（服务内部错误）
 INVALIDPARAMETER_SKILLSCANQUERYFAILED = 'InvalidParameter.SkillScanQueryFailed'

@@ -59812,6 +59812,9 @@ class SmartRouterComponent(AbstractModel):
         :type BusinessStatus: str
         :param _BillingInfo: <p>费用信息（组件级计费明细 JSON 字符串，格式与 Service.BillingInfo 一致，前端可复用同一渲染逻辑）</p>
         :type BillingInfo: str
+        :param _PodInfos: <p>组件 Pod 列表。Gateway、Scheduler 各自返回未驱逐的实例，结构与 ServiceInfo.PodInfos 相同。IP 取 Pod 状态里的 PodIP，未调度时为空。只在查询响应里返回，创建和修改不读取本字段。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PodInfos: list of Pod
         """
         self._Name = None
         self._Type = None
@@ -59821,6 +59824,7 @@ class SmartRouterComponent(AbstractModel):
         self._ResourceSpec = None
         self._BusinessStatus = None
         self._BillingInfo = None
+        self._PodInfos = None
 
     @property
     def Name(self):
@@ -59913,6 +59917,18 @@ class SmartRouterComponent(AbstractModel):
     def BillingInfo(self, BillingInfo):
         self._BillingInfo = BillingInfo
 
+    @property
+    def PodInfos(self):
+        r"""<p>组件 Pod 列表。Gateway、Scheduler 各自返回未驱逐的实例，结构与 ServiceInfo.PodInfos 相同。IP 取 Pod 状态里的 PodIP，未调度时为空。只在查询响应里返回，创建和修改不读取本字段。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of Pod
+        """
+        return self._PodInfos
+
+    @PodInfos.setter
+    def PodInfos(self, PodInfos):
+        self._PodInfos = PodInfos
+
 
     def _deserialize(self, params):
         self._Name = params.get("Name")
@@ -59929,6 +59945,12 @@ class SmartRouterComponent(AbstractModel):
             self._ResourceSpec._deserialize(params.get("ResourceSpec"))
         self._BusinessStatus = params.get("BusinessStatus")
         self._BillingInfo = params.get("BillingInfo")
+        if params.get("PodInfos") is not None:
+            self._PodInfos = []
+            for item in params.get("PodInfos"):
+                obj = Pod()
+                obj._deserialize(item)
+                self._PodInfos.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -63160,10 +63182,10 @@ class Tag(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TagKey: 标签键
+        :param _TagKey: <p>标签键</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type TagKey: str
-        :param _TagValue: 标签值
+        :param _TagValue: <p>标签值</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type TagValue: str
         """
@@ -63172,7 +63194,7 @@ class Tag(AbstractModel):
 
     @property
     def TagKey(self):
-        r"""标签键
+        r"""<p>标签键</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -63184,7 +63206,7 @@ class Tag(AbstractModel):
 
     @property
     def TagValue(self):
-        r"""标签值
+        r"""<p>标签值</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """

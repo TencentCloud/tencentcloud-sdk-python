@@ -59,6 +59,227 @@ class AccountSecurityEvent(AbstractModel):
         
 
 
+class Activate(AbstractModel):
+    r"""激活事件
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ActivationType: 广告激活类型。示例：first_install（首次安装）、reinstall（重复安装）、upgrade（升级）
+        :type ActivationType: str
+        :param _AdvertiserId: 广告主标识
+        :type AdvertiserId: str
+        :param _AdvertisingId: 广告标识符，如 OAID、IDFA、CAID 的值
+        :type AdvertisingId: str
+        :param _AdvertisingType: 广告标识符类型。示例：OAID、IDFA、CAID
+        :type AdvertisingType: str
+        :param _BillingType: 广告结算方式。示例：CPA、CPC、CPI、CPS、oCPX
+        :type BillingType: str
+        :param _CampaignId: 广告系列ID
+        :type CampaignId: str
+        :param _ChannelId: 广告渠道标识（媒体/联盟/应用市场）
+        :type ChannelId: str
+        :param _ChannelType: 广告渠道类型。示例：feed、app_store、alliance、agency、own
+        :type ChannelType: str
+        :param _ClickId: 媒体点击标识
+        :type ClickId: str
+        :param _ClickTimestamp: 广告点击时间，毫秒级时间戳
+        :type ClickTimestamp: int
+        :param _Cust: 与RCE-PRO约定的定制化信息。为K:V格式的对象数组
+        :type Cust: list of Cust
+        :param _InstallTimestamp: 应用启动时间，毫秒级时间戳
+        :type InstallTimestamp: int
+        :param _SubChannelId: 广告子渠道标识（子渠道/渠道包）
+        :type SubChannelId: str
+        """
+        self._ActivationType = None
+        self._AdvertiserId = None
+        self._AdvertisingId = None
+        self._AdvertisingType = None
+        self._BillingType = None
+        self._CampaignId = None
+        self._ChannelId = None
+        self._ChannelType = None
+        self._ClickId = None
+        self._ClickTimestamp = None
+        self._Cust = None
+        self._InstallTimestamp = None
+        self._SubChannelId = None
+
+    @property
+    def ActivationType(self):
+        r"""广告激活类型。示例：first_install（首次安装）、reinstall（重复安装）、upgrade（升级）
+        :rtype: str
+        """
+        return self._ActivationType
+
+    @ActivationType.setter
+    def ActivationType(self, ActivationType):
+        self._ActivationType = ActivationType
+
+    @property
+    def AdvertiserId(self):
+        r"""广告主标识
+        :rtype: str
+        """
+        return self._AdvertiserId
+
+    @AdvertiserId.setter
+    def AdvertiserId(self, AdvertiserId):
+        self._AdvertiserId = AdvertiserId
+
+    @property
+    def AdvertisingId(self):
+        r"""广告标识符，如 OAID、IDFA、CAID 的值
+        :rtype: str
+        """
+        return self._AdvertisingId
+
+    @AdvertisingId.setter
+    def AdvertisingId(self, AdvertisingId):
+        self._AdvertisingId = AdvertisingId
+
+    @property
+    def AdvertisingType(self):
+        r"""广告标识符类型。示例：OAID、IDFA、CAID
+        :rtype: str
+        """
+        return self._AdvertisingType
+
+    @AdvertisingType.setter
+    def AdvertisingType(self, AdvertisingType):
+        self._AdvertisingType = AdvertisingType
+
+    @property
+    def BillingType(self):
+        r"""广告结算方式。示例：CPA、CPC、CPI、CPS、oCPX
+        :rtype: str
+        """
+        return self._BillingType
+
+    @BillingType.setter
+    def BillingType(self, BillingType):
+        self._BillingType = BillingType
+
+    @property
+    def CampaignId(self):
+        r"""广告系列ID
+        :rtype: str
+        """
+        return self._CampaignId
+
+    @CampaignId.setter
+    def CampaignId(self, CampaignId):
+        self._CampaignId = CampaignId
+
+    @property
+    def ChannelId(self):
+        r"""广告渠道标识（媒体/联盟/应用市场）
+        :rtype: str
+        """
+        return self._ChannelId
+
+    @ChannelId.setter
+    def ChannelId(self, ChannelId):
+        self._ChannelId = ChannelId
+
+    @property
+    def ChannelType(self):
+        r"""广告渠道类型。示例：feed、app_store、alliance、agency、own
+        :rtype: str
+        """
+        return self._ChannelType
+
+    @ChannelType.setter
+    def ChannelType(self, ChannelType):
+        self._ChannelType = ChannelType
+
+    @property
+    def ClickId(self):
+        r"""媒体点击标识
+        :rtype: str
+        """
+        return self._ClickId
+
+    @ClickId.setter
+    def ClickId(self, ClickId):
+        self._ClickId = ClickId
+
+    @property
+    def ClickTimestamp(self):
+        r"""广告点击时间，毫秒级时间戳
+        :rtype: int
+        """
+        return self._ClickTimestamp
+
+    @ClickTimestamp.setter
+    def ClickTimestamp(self, ClickTimestamp):
+        self._ClickTimestamp = ClickTimestamp
+
+    @property
+    def Cust(self):
+        r"""与RCE-PRO约定的定制化信息。为K:V格式的对象数组
+        :rtype: list of Cust
+        """
+        return self._Cust
+
+    @Cust.setter
+    def Cust(self, Cust):
+        self._Cust = Cust
+
+    @property
+    def InstallTimestamp(self):
+        r"""应用启动时间，毫秒级时间戳
+        :rtype: int
+        """
+        return self._InstallTimestamp
+
+    @InstallTimestamp.setter
+    def InstallTimestamp(self, InstallTimestamp):
+        self._InstallTimestamp = InstallTimestamp
+
+    @property
+    def SubChannelId(self):
+        r"""广告子渠道标识（子渠道/渠道包）
+        :rtype: str
+        """
+        return self._SubChannelId
+
+    @SubChannelId.setter
+    def SubChannelId(self, SubChannelId):
+        self._SubChannelId = SubChannelId
+
+
+    def _deserialize(self, params):
+        self._ActivationType = params.get("ActivationType")
+        self._AdvertiserId = params.get("AdvertiserId")
+        self._AdvertisingId = params.get("AdvertisingId")
+        self._AdvertisingType = params.get("AdvertisingType")
+        self._BillingType = params.get("BillingType")
+        self._CampaignId = params.get("CampaignId")
+        self._ChannelId = params.get("ChannelId")
+        self._ChannelType = params.get("ChannelType")
+        self._ClickId = params.get("ClickId")
+        self._ClickTimestamp = params.get("ClickTimestamp")
+        if params.get("Cust") is not None:
+            self._Cust = []
+            for item in params.get("Cust"):
+                obj = Cust()
+                obj._deserialize(item)
+                self._Cust.append(obj)
+        self._InstallTimestamp = params.get("InstallTimestamp")
+        self._SubChannelId = params.get("SubChannelId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class AddFriendEvent(AbstractModel):
     r"""添加好友事件详情
 
@@ -1134,9 +1355,9 @@ class AssessRiskRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _EventCode: <p>事件码。用于指定业务接入的场景节点。</p><p> 账号保护产品下的标准事件包含：</p><ul><li> login： 登录<p></p></li> <li>register： 注册 </li><li>sms： 短信 </li><li>logout： 登出 </li><li>modify_account： 修改账号 </li> <li>account_security： 账号安全 </li><li>modify_password： 修改密码 </li><li>security_verification： 安全验证</li></ul><p>交易保护产品下的标准事件包含：</p><ul><li>create_order： 创建订单 </li><li>transaction： 交易支付 </li><li>charge_back： 拒付</li></ul><p>营销保护产品下的标准事件包含：</p><ul><li>add_promotion： 参加营销活动 </li><li>redeem： 兑奖 </li><li>withdraw： 提现 </li><li>cust_event： 自定义事件，cust_xxx </li><li>scan_code： 扫码 </li><li>lucky_draw： 抽奖 </li><li>task： 做任务 </li><li>invitation： 邀请 </li><li>claim_red_packet： 领红包 </li><li>browse： 浏览</li></ul><p>自定义事件可与RCE约定后进行风险评估</p>
+        :param _EventCode: <p>事件码。用于指定业务接入的场景节点。</p><p>账号保护产品下的标准事件包含：</p><ul><li>login：登录</li><li>register：注册</li><li>sms：短信</li><li>logout：登出</li><li>modify_account：修改账号</li><li>account_security：账号安全</li><li>modify_password：修改密码</li><li>security_verification：安全验证</li></ul><p>交易保护产品下的标准事件包含：</p><ul><li>create_order：创建订单</li><li>transaction：交易支付</li><li>charge_back：拒付</li></ul><p>营销保护产品下的标准事件包含：</p><ul><li>add_promotion：参加营销活动</li><li>redeem：兑奖</li><li>withdraw：提现</li><li>cust_event：自定义事件，cust_xxx</li><li>scan_code：扫码</li><li>lucky_draw：抽奖</li><li>task：做任务</li><li>invitation：邀请</li><li>claim_red_packet：领红包</li><li>browse：浏览</li></ul><p>广告保护产品下的标准事件包含：</p><ul><li>activate：激活</li></ul><p>自定义事件可与RCE约定后进行风险评估</p>
         :type EventCode: str
-        :param _EventTime: <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p>
+        :param _EventTime: <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p>
         :type EventTime: str
         :param _SessionId: <p>用户当前会话 ID， 用于关联用户登录前后的动作，如果没有传UserId，则SessionId必传，如缺失则可填充空字符串</p>
         :type SessionId: str
@@ -1144,7 +1365,7 @@ class AssessRiskRequest(AbstractModel):
         :type DeviceToken: str
         :param _UserIp: <p>客户端 IP 地址（IPv4或IPv6）</p>
         :type UserIp: str
-        :param _EventDetail: <p>事件详情，根据您输入的事件码传入对应的事件信息。 注意：除&quot;account_security&quot;事件外，其他事件中该字段必填。</p>
+        :param _EventDetail: <p>事件详情，根据您输入的事件码传入对应的事件信息。注意：除 account_security 事件外，其他事件中该字段必填。</p>
         :type EventDetail: :class:`tencentcloud.rce.v20260130.models.EventDetail`
         :param _UserId: <p>用户在您系统中的唯一ID</p>
         :type UserId: str
@@ -1189,7 +1410,7 @@ class AssessRiskRequest(AbstractModel):
 
     @property
     def EventCode(self):
-        r"""<p>事件码。用于指定业务接入的场景节点。</p><p> 账号保护产品下的标准事件包含：</p><ul><li> login： 登录<p></p></li> <li>register： 注册 </li><li>sms： 短信 </li><li>logout： 登出 </li><li>modify_account： 修改账号 </li> <li>account_security： 账号安全 </li><li>modify_password： 修改密码 </li><li>security_verification： 安全验证</li></ul><p>交易保护产品下的标准事件包含：</p><ul><li>create_order： 创建订单 </li><li>transaction： 交易支付 </li><li>charge_back： 拒付</li></ul><p>营销保护产品下的标准事件包含：</p><ul><li>add_promotion： 参加营销活动 </li><li>redeem： 兑奖 </li><li>withdraw： 提现 </li><li>cust_event： 自定义事件，cust_xxx </li><li>scan_code： 扫码 </li><li>lucky_draw： 抽奖 </li><li>task： 做任务 </li><li>invitation： 邀请 </li><li>claim_red_packet： 领红包 </li><li>browse： 浏览</li></ul><p>自定义事件可与RCE约定后进行风险评估</p>
+        r"""<p>事件码。用于指定业务接入的场景节点。</p><p>账号保护产品下的标准事件包含：</p><ul><li>login：登录</li><li>register：注册</li><li>sms：短信</li><li>logout：登出</li><li>modify_account：修改账号</li><li>account_security：账号安全</li><li>modify_password：修改密码</li><li>security_verification：安全验证</li></ul><p>交易保护产品下的标准事件包含：</p><ul><li>create_order：创建订单</li><li>transaction：交易支付</li><li>charge_back：拒付</li></ul><p>营销保护产品下的标准事件包含：</p><ul><li>add_promotion：参加营销活动</li><li>redeem：兑奖</li><li>withdraw：提现</li><li>cust_event：自定义事件，cust_xxx</li><li>scan_code：扫码</li><li>lucky_draw：抽奖</li><li>task：做任务</li><li>invitation：邀请</li><li>claim_red_packet：领红包</li><li>browse：浏览</li></ul><p>广告保护产品下的标准事件包含：</p><ul><li>activate：激活</li></ul><p>自定义事件可与RCE约定后进行风险评估</p>
         :rtype: str
         """
         return self._EventCode
@@ -1200,7 +1421,7 @@ class AssessRiskRequest(AbstractModel):
 
     @property
     def EventTime(self):
-        r"""<p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p>
+        r"""<p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p>
         :rtype: str
         """
         return self._EventTime
@@ -1244,7 +1465,7 @@ class AssessRiskRequest(AbstractModel):
 
     @property
     def EventDetail(self):
-        r"""<p>事件详情，根据您输入的事件码传入对应的事件信息。 注意：除&quot;account_security&quot;事件外，其他事件中该字段必填。</p>
+        r"""<p>事件详情，根据您输入的事件码传入对应的事件信息。注意：除 account_security 事件外，其他事件中该字段必填。</p>
         :rtype: :class:`tencentcloud.rce.v20260130.models.EventDetail`
         """
         return self._EventDetail
@@ -3831,6 +4052,8 @@ class EventDetail(AbstractModel):
         :type Booking: :class:`tencentcloud.rce.v20260130.models.BookingEvent`
         :param _AccountSecurity: <p>账号安全</p>
         :type AccountSecurity: :class:`tencentcloud.rce.v20260130.models.AccountSecurityEvent`
+        :param _Activate: <p>激活</p>
+        :type Activate: :class:`tencentcloud.rce.v20260130.models.Activate`
         """
         self._Login = None
         self._Register = None
@@ -3859,6 +4082,7 @@ class EventDetail(AbstractModel):
         self._Search = None
         self._Booking = None
         self._AccountSecurity = None
+        self._Activate = None
 
     @property
     def Login(self):
@@ -4157,6 +4381,17 @@ class EventDetail(AbstractModel):
     def AccountSecurity(self, AccountSecurity):
         self._AccountSecurity = AccountSecurity
 
+    @property
+    def Activate(self):
+        r"""<p>激活</p>
+        :rtype: :class:`tencentcloud.rce.v20260130.models.Activate`
+        """
+        return self._Activate
+
+    @Activate.setter
+    def Activate(self, Activate):
+        self._Activate = Activate
+
 
     def _deserialize(self, params):
         if params.get("Login") is not None:
@@ -4240,6 +4475,9 @@ class EventDetail(AbstractModel):
         if params.get("AccountSecurity") is not None:
             self._AccountSecurity = AccountSecurityEvent()
             self._AccountSecurity._deserialize(params.get("AccountSecurity"))
+        if params.get("Activate") is not None:
+            self._Activate = Activate()
+            self._Activate._deserialize(params.get("Activate"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -7129,7 +7367,7 @@ class ReportEventRequest(AbstractModel):
         r"""
         :param _EventCode: <p>事件码。用于指定业务接入的场景节点。</p><p> 账号保护产品下的标准事件包含：</p><ul><li> login： 登录<p></p></li> <li>register： 注册 </li><li>sms： 短信 </li><li>logout： 登出 </li><li>modify_account： 修改账号 </li><li>account_security： 账号安全 </li><li>modify_password： 修改密码 </li><li>security_verification： 安全验证</li></ul><p>交易保护产品下的标准事件包含：</p><ul><li>create_order： 创建订单 </li><li>transaction： 交易支付 </li><li>charge_back： 拒付</li></ul><p>营销保护产品下的标准事件包含：</p><ul><li>add_promotion： 参加营销活动 </li><li>redeem： 兑奖 </li><li>withdraw： 提现 </li><li>cust_event： 自定义事件，cust_xxx </li><li>scan_code： 扫码 </li><li>lucky_draw： 抽奖 </li><li>task： 做任务 </li><li>invitation： 邀请 </li><li>claim_red_packet： 领红包 </li><li>browse： 浏览</li></ul><p>自定义事件可与RCE约定后进行风险评估</p>
         :type EventCode: str
-        :param _EventTime: <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p>
+        :param _EventTime: <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p>
         :type EventTime: str
         :param _SessionId: <p>用户当前会话 ID， 用于关联用户登录前后的动作，如果没有传UserId，则SessionId必传，如缺失则可填充空字符串</p>
         :type SessionId: str
@@ -7193,7 +7431,7 @@ class ReportEventRequest(AbstractModel):
 
     @property
     def EventTime(self):
-        r"""<p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p>
+        r"""<p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p>
         :rtype: str
         """
         return self._EventTime

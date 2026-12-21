@@ -7019,10 +7019,13 @@ class UpdateServiceConfigsRequest(AbstractModel):
         :type TargetReplicas: int
         :param _DeploymentConfigs: <p>启动参数、环境变量等参数</p>
         :type DeploymentConfigs: list of DeploymentConfig
+        :param _ServiceName: <p>服务名称</p>
+        :type ServiceName: str
         """
         self._ServiceId = None
         self._TargetReplicas = None
         self._DeploymentConfigs = None
+        self._ServiceName = None
 
     @property
     def ServiceId(self):
@@ -7057,6 +7060,17 @@ class UpdateServiceConfigsRequest(AbstractModel):
     def DeploymentConfigs(self, DeploymentConfigs):
         self._DeploymentConfigs = DeploymentConfigs
 
+    @property
+    def ServiceName(self):
+        r"""<p>服务名称</p>
+        :rtype: str
+        """
+        return self._ServiceName
+
+    @ServiceName.setter
+    def ServiceName(self, ServiceName):
+        self._ServiceName = ServiceName
+
 
     def _deserialize(self, params):
         self._ServiceId = params.get("ServiceId")
@@ -7067,6 +7081,7 @@ class UpdateServiceConfigsRequest(AbstractModel):
                 obj = DeploymentConfig()
                 obj._deserialize(item)
                 self._DeploymentConfigs.append(obj)
+        self._ServiceName = params.get("ServiceName")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

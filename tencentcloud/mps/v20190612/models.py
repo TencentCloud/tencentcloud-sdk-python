@@ -27387,39 +27387,40 @@ class CreateOutputInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _OutputName: 输出的名称。
+        :param _OutputName: <p>输出的名称。</p>
         :type OutputName: str
-        :param _Description: 输出描述。
+        :param _Description: <p>输出描述。</p>
         :type Description: str
-        :param _Protocol: 输出的转推协议，支持SRT|RTP|RTMP|RTMP_PULL|RTSP_PULL|RIST。
+        :param _Protocol: <p>输出的转推协议，支持SRT|RTP|RTMP|RTMP_PULL|RTSP_PULL|RIST。</p>
         :type Protocol: str
-        :param _OutputRegion: 输出地区。
+        :param _OutputRegion: <p>输出地区。</p>
         :type OutputRegion: str
-        :param _OutputType: 输出类型：Internet/TencentCSS
+        :param _OutputType: <p>输出类型：Internet/TencentCSS</p>
         :type OutputType: str
-        :param _OutputKind: 输出模块类型，包括Pinpoint（单点输出，最多支持四路并发输出）；MultiMesh（多路输出，支持大于四路的并发输出，目前可以达到200路）。默认类型为 Pinpoint 输出。对于单个 Flow 一个区域最多只能有一个 MultiMesh 输出
+        :param _OutputKind: <p>输出模块类型，包括Pinpoint（单点输出，最多支持四路并发输出）；MultiMesh（多路输出，支持大于四路的并发输出，目前可以达到200路）。默认类型为 Pinpoint 输出。对于单个 Flow 一个区域最多只能有一个 MultiMesh 输出</p>
         :type OutputKind: str
-        :param _SRTSettings: 输出的SRT的配置。
+        :param _SRTSettings: <p>输出的SRT的配置。</p>
         :type SRTSettings: :class:`tencentcloud.mps.v20190612.models.CreateOutputSRTSettings`
-        :param _RTMPSettings: 输出的RTMP的配置。
+        :param _RTMPSettings: <p>输出的RTMP的配置。</p>
         :type RTMPSettings: :class:`tencentcloud.mps.v20190612.models.CreateOutputRTMPSettings`
-        :param _RTPSettings: 输出的RTP的配置。
+        :param _RTPSettings: <p>输出的RTP的配置。</p>
         :type RTPSettings: :class:`tencentcloud.mps.v20190612.models.CreateOutputInfoRTPSettings`
-        :param _AllowIpList: IP白名单列表，格式为CIDR，如0.0.0.0/0。
-当Protocol为RTMP_PULL有效，为空代表不限制客户端IP。
+        :param _AllowIpList: <p>IP白名单列表，格式为CIDR，如0.0.0.0/0。<br>当Protocol为RTMP_PULL有效，为空代表不限制客户端IP。</p>
         :type AllowIpList: list of str
-        :param _MaxConcurrent: 最大拉流并发数，最大4，默认4。
+        :param _MaxConcurrent: <p>最大拉流并发数，最大4，默认4。</p>
         :type MaxConcurrent: int
-        :param _SecurityGroupIds: 绑定的输入安全组 ID。 
+        :param _SecurityGroupIds: <p>绑定的输入安全组 ID。</p>
         :type SecurityGroupIds: list of str
-        :param _Zones: 可用区，output最多只支持输入一个可用区。	
+        :param _Zones: <p>可用区，output最多只支持输入一个可用区。</p>
         :type Zones: list of str
-        :param _RISTSettings: 输出的RIST的配置。
+        :param _RISTSettings: <p>输出的RIST的配置。</p>
         :type RISTSettings: :class:`tencentcloud.mps.v20190612.models.CreateOutputRistSettings`
-        :param _PidSelector: 对于含有多个音/视频轨的流，可以指定需要使用的轨道。PidSelector 与 TrackSelector 只能存在一个
+        :param _PidSelector: <p>对于含有多个音/视频轨的流，可以指定需要使用的轨道。PidSelector 与 TrackSelector 只能存在一个</p>
         :type PidSelector: :class:`tencentcloud.mps.v20190612.models.PidSelector`
-        :param _StreamSelector: 对于含有多个音/视频轨的流，可以指定需要使用的轨道。PidSelector 与 TrackSelector 只能存在一个
+        :param _StreamSelector: <p>对于含有多个音/视频轨的流，可以指定需要使用的轨道。PidSelector 与 TrackSelector 只能存在一个</p>
         :type StreamSelector: :class:`tencentcloud.mps.v20190612.models.StreamSelector`
+        :param _State: <p>描述当前输出是禁用状态还是启用状态</p><p>枚举值：</p><ul><li>ENABLED： 启用</li><li>DISABLED： 禁用</li></ul><p>默认值：ENABLED</p>
+        :type State: str
         """
         self._OutputName = None
         self._Description = None
@@ -27437,10 +27438,11 @@ class CreateOutputInfo(AbstractModel):
         self._RISTSettings = None
         self._PidSelector = None
         self._StreamSelector = None
+        self._State = None
 
     @property
     def OutputName(self):
-        r"""输出的名称。
+        r"""<p>输出的名称。</p>
         :rtype: str
         """
         return self._OutputName
@@ -27451,7 +27453,7 @@ class CreateOutputInfo(AbstractModel):
 
     @property
     def Description(self):
-        r"""输出描述。
+        r"""<p>输出描述。</p>
         :rtype: str
         """
         return self._Description
@@ -27462,7 +27464,7 @@ class CreateOutputInfo(AbstractModel):
 
     @property
     def Protocol(self):
-        r"""输出的转推协议，支持SRT|RTP|RTMP|RTMP_PULL|RTSP_PULL|RIST。
+        r"""<p>输出的转推协议，支持SRT|RTP|RTMP|RTMP_PULL|RTSP_PULL|RIST。</p>
         :rtype: str
         """
         return self._Protocol
@@ -27473,7 +27475,7 @@ class CreateOutputInfo(AbstractModel):
 
     @property
     def OutputRegion(self):
-        r"""输出地区。
+        r"""<p>输出地区。</p>
         :rtype: str
         """
         return self._OutputRegion
@@ -27484,7 +27486,7 @@ class CreateOutputInfo(AbstractModel):
 
     @property
     def OutputType(self):
-        r"""输出类型：Internet/TencentCSS
+        r"""<p>输出类型：Internet/TencentCSS</p>
         :rtype: str
         """
         return self._OutputType
@@ -27495,7 +27497,7 @@ class CreateOutputInfo(AbstractModel):
 
     @property
     def OutputKind(self):
-        r"""输出模块类型，包括Pinpoint（单点输出，最多支持四路并发输出）；MultiMesh（多路输出，支持大于四路的并发输出，目前可以达到200路）。默认类型为 Pinpoint 输出。对于单个 Flow 一个区域最多只能有一个 MultiMesh 输出
+        r"""<p>输出模块类型，包括Pinpoint（单点输出，最多支持四路并发输出）；MultiMesh（多路输出，支持大于四路的并发输出，目前可以达到200路）。默认类型为 Pinpoint 输出。对于单个 Flow 一个区域最多只能有一个 MultiMesh 输出</p>
         :rtype: str
         """
         return self._OutputKind
@@ -27506,7 +27508,7 @@ class CreateOutputInfo(AbstractModel):
 
     @property
     def SRTSettings(self):
-        r"""输出的SRT的配置。
+        r"""<p>输出的SRT的配置。</p>
         :rtype: :class:`tencentcloud.mps.v20190612.models.CreateOutputSRTSettings`
         """
         return self._SRTSettings
@@ -27517,7 +27519,7 @@ class CreateOutputInfo(AbstractModel):
 
     @property
     def RTMPSettings(self):
-        r"""输出的RTMP的配置。
+        r"""<p>输出的RTMP的配置。</p>
         :rtype: :class:`tencentcloud.mps.v20190612.models.CreateOutputRTMPSettings`
         """
         return self._RTMPSettings
@@ -27528,7 +27530,7 @@ class CreateOutputInfo(AbstractModel):
 
     @property
     def RTPSettings(self):
-        r"""输出的RTP的配置。
+        r"""<p>输出的RTP的配置。</p>
         :rtype: :class:`tencentcloud.mps.v20190612.models.CreateOutputInfoRTPSettings`
         """
         return self._RTPSettings
@@ -27539,8 +27541,7 @@ class CreateOutputInfo(AbstractModel):
 
     @property
     def AllowIpList(self):
-        r"""IP白名单列表，格式为CIDR，如0.0.0.0/0。
-当Protocol为RTMP_PULL有效，为空代表不限制客户端IP。
+        r"""<p>IP白名单列表，格式为CIDR，如0.0.0.0/0。<br>当Protocol为RTMP_PULL有效，为空代表不限制客户端IP。</p>
         :rtype: list of str
         """
         return self._AllowIpList
@@ -27551,7 +27552,7 @@ class CreateOutputInfo(AbstractModel):
 
     @property
     def MaxConcurrent(self):
-        r"""最大拉流并发数，最大4，默认4。
+        r"""<p>最大拉流并发数，最大4，默认4。</p>
         :rtype: int
         """
         return self._MaxConcurrent
@@ -27562,7 +27563,7 @@ class CreateOutputInfo(AbstractModel):
 
     @property
     def SecurityGroupIds(self):
-        r"""绑定的输入安全组 ID。 
+        r"""<p>绑定的输入安全组 ID。</p>
         :rtype: list of str
         """
         return self._SecurityGroupIds
@@ -27573,7 +27574,7 @@ class CreateOutputInfo(AbstractModel):
 
     @property
     def Zones(self):
-        r"""可用区，output最多只支持输入一个可用区。	
+        r"""<p>可用区，output最多只支持输入一个可用区。</p>
         :rtype: list of str
         """
         return self._Zones
@@ -27584,7 +27585,7 @@ class CreateOutputInfo(AbstractModel):
 
     @property
     def RISTSettings(self):
-        r"""输出的RIST的配置。
+        r"""<p>输出的RIST的配置。</p>
         :rtype: :class:`tencentcloud.mps.v20190612.models.CreateOutputRistSettings`
         """
         return self._RISTSettings
@@ -27597,7 +27598,7 @@ class CreateOutputInfo(AbstractModel):
     def PidSelector(self):
         warnings.warn("parameter `PidSelector` is deprecated", DeprecationWarning) 
 
-        r"""对于含有多个音/视频轨的流，可以指定需要使用的轨道。PidSelector 与 TrackSelector 只能存在一个
+        r"""<p>对于含有多个音/视频轨的流，可以指定需要使用的轨道。PidSelector 与 TrackSelector 只能存在一个</p>
         :rtype: :class:`tencentcloud.mps.v20190612.models.PidSelector`
         """
         return self._PidSelector
@@ -27610,7 +27611,7 @@ class CreateOutputInfo(AbstractModel):
 
     @property
     def StreamSelector(self):
-        r"""对于含有多个音/视频轨的流，可以指定需要使用的轨道。PidSelector 与 TrackSelector 只能存在一个
+        r"""<p>对于含有多个音/视频轨的流，可以指定需要使用的轨道。PidSelector 与 TrackSelector 只能存在一个</p>
         :rtype: :class:`tencentcloud.mps.v20190612.models.StreamSelector`
         """
         return self._StreamSelector
@@ -27618,6 +27619,17 @@ class CreateOutputInfo(AbstractModel):
     @StreamSelector.setter
     def StreamSelector(self, StreamSelector):
         self._StreamSelector = StreamSelector
+
+    @property
+    def State(self):
+        r"""<p>描述当前输出是禁用状态还是启用状态</p><p>枚举值：</p><ul><li>ENABLED： 启用</li><li>DISABLED： 禁用</li></ul><p>默认值：ENABLED</p>
+        :rtype: str
+        """
+        return self._State
+
+    @State.setter
+    def State(self, State):
+        self._State = State
 
 
     def _deserialize(self, params):
@@ -27649,6 +27661,7 @@ class CreateOutputInfo(AbstractModel):
         if params.get("StreamSelector") is not None:
             self._StreamSelector = StreamSelector()
             self._StreamSelector._deserialize(params.get("StreamSelector"))
+        self._State = params.get("State")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -70345,39 +70358,40 @@ class ModifyOutputInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _OutputId: 需要修改的Output的Id。
+        :param _OutputId: <p>需要修改的Output的Id。</p>
         :type OutputId: str
-        :param _OutputName: 输出的名称。
+        :param _OutputName: <p>输出的名称。</p>
         :type OutputName: str
-        :param _Description: 输出的描述。
+        :param _Description: <p>输出的描述。</p>
         :type Description: str
-        :param _Protocol: 输出的转推协议，支持SRT|RTP|RTMP|RTMP_PULL|RTSP_PULL|RIST。
+        :param _Protocol: <p>输出的转推协议，支持SRT|RTP|RTMP|RTMP_PULL|RTSP_PULL|RIST。</p>
         :type Protocol: str
-        :param _OutputKind: 输出模块类型，包括Pinpoint（单点输出，最多支持四路并发输出）；MultiMesh（多路输出，支持大于四路的并发输出，目前可以达到200路）。默认类型为 Pinpoint 输出。对于单个 Flow 一个区域最多只能有一个 MultiMesh 输出。
+        :param _OutputKind: <p>输出模块类型，包括Pinpoint（单点输出，最多支持四路并发输出）；MultiMesh（多路输出，支持大于四路的并发输出，目前可以达到200路）。默认类型为 Pinpoint 输出。对于单个 Flow 一个区域最多只能有一个 MultiMesh 输出。</p>
         :type OutputKind: str
-        :param _SRTSettings: 转推SRT的配置。
+        :param _SRTSettings: <p>转推SRT的配置。</p>
         :type SRTSettings: :class:`tencentcloud.mps.v20190612.models.CreateOutputSRTSettings`
-        :param _RTPSettings: 转推RTP的配置。
+        :param _RTPSettings: <p>转推RTP的配置。</p>
         :type RTPSettings: :class:`tencentcloud.mps.v20190612.models.CreateOutputInfoRTPSettings`
-        :param _RTMPSettings: 转推RTMP的配置。
+        :param _RTMPSettings: <p>转推RTMP的配置。</p>
         :type RTMPSettings: :class:`tencentcloud.mps.v20190612.models.CreateOutputRTMPSettings`
-        :param _AllowIpList: IP白名单列表，格式为CIDR，如0.0.0.0/0。
-当Protocol为RTMP_PULL有效，为空代表不限制客户端IP。
+        :param _AllowIpList: <p>IP白名单列表，格式为CIDR，如0.0.0.0/0。<br>当Protocol为RTMP_PULL有效，为空代表不限制客户端IP。</p>
         :type AllowIpList: list of str
-        :param _MaxConcurrent: 最大拉流并发数，最大4，默认4。
+        :param _MaxConcurrent: <p>最大拉流并发数，最大4，默认4。</p>
         :type MaxConcurrent: int
-        :param _SecurityGroupIds: 绑定的安全组 ID。 仅支持关联一组安全组。	
+        :param _SecurityGroupIds: <p>绑定的安全组 ID。 仅支持关联一组安全组。</p>
         :type SecurityGroupIds: list of str
-        :param _Zones: 可用区
+        :param _Zones: <p>可用区</p>
         :type Zones: list of str
-        :param _RISTSettings: 转推RIST的配置。
+        :param _RISTSettings: <p>转推RIST的配置。</p>
         :type RISTSettings: :class:`tencentcloud.mps.v20190612.models.CreateOutputRistSettings`
-        :param _OutputType: 输出类型：Internet/TencentCSS/StreamLive
+        :param _OutputType: <p>输出类型：Internet/TencentCSS/StreamLive</p>
         :type OutputType: str
-        :param _PidSelector: 对于含有多个音/视频轨的流，可以指定需要使用的轨道
+        :param _PidSelector: <p>对于含有多个音/视频轨的流，可以指定需要使用的轨道</p>
         :type PidSelector: :class:`tencentcloud.mps.v20190612.models.PidSelector`
-        :param _StreamSelector: 对于含有多个音/视频轨的流，可以指定需要使用的轨道
+        :param _StreamSelector: <p>对于含有多个音/视频轨的流，可以指定需要使用的轨道</p>
         :type StreamSelector: :class:`tencentcloud.mps.v20190612.models.StreamSelector`
+        :param _State: <p>描述当前输出是禁用状态还是启用状态</p><p>枚举值：</p><ul><li>ENABLED： 启用</li><li>DISABLED： 禁用</li></ul><p>默认值：ENABLED</p>
+        :type State: str
         """
         self._OutputId = None
         self._OutputName = None
@@ -70395,10 +70409,11 @@ class ModifyOutputInfo(AbstractModel):
         self._OutputType = None
         self._PidSelector = None
         self._StreamSelector = None
+        self._State = None
 
     @property
     def OutputId(self):
-        r"""需要修改的Output的Id。
+        r"""<p>需要修改的Output的Id。</p>
         :rtype: str
         """
         return self._OutputId
@@ -70409,7 +70424,7 @@ class ModifyOutputInfo(AbstractModel):
 
     @property
     def OutputName(self):
-        r"""输出的名称。
+        r"""<p>输出的名称。</p>
         :rtype: str
         """
         return self._OutputName
@@ -70420,7 +70435,7 @@ class ModifyOutputInfo(AbstractModel):
 
     @property
     def Description(self):
-        r"""输出的描述。
+        r"""<p>输出的描述。</p>
         :rtype: str
         """
         return self._Description
@@ -70431,7 +70446,7 @@ class ModifyOutputInfo(AbstractModel):
 
     @property
     def Protocol(self):
-        r"""输出的转推协议，支持SRT|RTP|RTMP|RTMP_PULL|RTSP_PULL|RIST。
+        r"""<p>输出的转推协议，支持SRT|RTP|RTMP|RTMP_PULL|RTSP_PULL|RIST。</p>
         :rtype: str
         """
         return self._Protocol
@@ -70442,7 +70457,7 @@ class ModifyOutputInfo(AbstractModel):
 
     @property
     def OutputKind(self):
-        r"""输出模块类型，包括Pinpoint（单点输出，最多支持四路并发输出）；MultiMesh（多路输出，支持大于四路的并发输出，目前可以达到200路）。默认类型为 Pinpoint 输出。对于单个 Flow 一个区域最多只能有一个 MultiMesh 输出。
+        r"""<p>输出模块类型，包括Pinpoint（单点输出，最多支持四路并发输出）；MultiMesh（多路输出，支持大于四路的并发输出，目前可以达到200路）。默认类型为 Pinpoint 输出。对于单个 Flow 一个区域最多只能有一个 MultiMesh 输出。</p>
         :rtype: str
         """
         return self._OutputKind
@@ -70453,7 +70468,7 @@ class ModifyOutputInfo(AbstractModel):
 
     @property
     def SRTSettings(self):
-        r"""转推SRT的配置。
+        r"""<p>转推SRT的配置。</p>
         :rtype: :class:`tencentcloud.mps.v20190612.models.CreateOutputSRTSettings`
         """
         return self._SRTSettings
@@ -70464,7 +70479,7 @@ class ModifyOutputInfo(AbstractModel):
 
     @property
     def RTPSettings(self):
-        r"""转推RTP的配置。
+        r"""<p>转推RTP的配置。</p>
         :rtype: :class:`tencentcloud.mps.v20190612.models.CreateOutputInfoRTPSettings`
         """
         return self._RTPSettings
@@ -70475,7 +70490,7 @@ class ModifyOutputInfo(AbstractModel):
 
     @property
     def RTMPSettings(self):
-        r"""转推RTMP的配置。
+        r"""<p>转推RTMP的配置。</p>
         :rtype: :class:`tencentcloud.mps.v20190612.models.CreateOutputRTMPSettings`
         """
         return self._RTMPSettings
@@ -70486,8 +70501,7 @@ class ModifyOutputInfo(AbstractModel):
 
     @property
     def AllowIpList(self):
-        r"""IP白名单列表，格式为CIDR，如0.0.0.0/0。
-当Protocol为RTMP_PULL有效，为空代表不限制客户端IP。
+        r"""<p>IP白名单列表，格式为CIDR，如0.0.0.0/0。<br>当Protocol为RTMP_PULL有效，为空代表不限制客户端IP。</p>
         :rtype: list of str
         """
         return self._AllowIpList
@@ -70498,7 +70512,7 @@ class ModifyOutputInfo(AbstractModel):
 
     @property
     def MaxConcurrent(self):
-        r"""最大拉流并发数，最大4，默认4。
+        r"""<p>最大拉流并发数，最大4，默认4。</p>
         :rtype: int
         """
         return self._MaxConcurrent
@@ -70509,7 +70523,7 @@ class ModifyOutputInfo(AbstractModel):
 
     @property
     def SecurityGroupIds(self):
-        r"""绑定的安全组 ID。 仅支持关联一组安全组。	
+        r"""<p>绑定的安全组 ID。 仅支持关联一组安全组。</p>
         :rtype: list of str
         """
         return self._SecurityGroupIds
@@ -70520,7 +70534,7 @@ class ModifyOutputInfo(AbstractModel):
 
     @property
     def Zones(self):
-        r"""可用区
+        r"""<p>可用区</p>
         :rtype: list of str
         """
         return self._Zones
@@ -70531,7 +70545,7 @@ class ModifyOutputInfo(AbstractModel):
 
     @property
     def RISTSettings(self):
-        r"""转推RIST的配置。
+        r"""<p>转推RIST的配置。</p>
         :rtype: :class:`tencentcloud.mps.v20190612.models.CreateOutputRistSettings`
         """
         return self._RISTSettings
@@ -70542,7 +70556,7 @@ class ModifyOutputInfo(AbstractModel):
 
     @property
     def OutputType(self):
-        r"""输出类型：Internet/TencentCSS/StreamLive
+        r"""<p>输出类型：Internet/TencentCSS/StreamLive</p>
         :rtype: str
         """
         return self._OutputType
@@ -70555,7 +70569,7 @@ class ModifyOutputInfo(AbstractModel):
     def PidSelector(self):
         warnings.warn("parameter `PidSelector` is deprecated", DeprecationWarning) 
 
-        r"""对于含有多个音/视频轨的流，可以指定需要使用的轨道
+        r"""<p>对于含有多个音/视频轨的流，可以指定需要使用的轨道</p>
         :rtype: :class:`tencentcloud.mps.v20190612.models.PidSelector`
         """
         return self._PidSelector
@@ -70568,7 +70582,7 @@ class ModifyOutputInfo(AbstractModel):
 
     @property
     def StreamSelector(self):
-        r"""对于含有多个音/视频轨的流，可以指定需要使用的轨道
+        r"""<p>对于含有多个音/视频轨的流，可以指定需要使用的轨道</p>
         :rtype: :class:`tencentcloud.mps.v20190612.models.StreamSelector`
         """
         return self._StreamSelector
@@ -70576,6 +70590,17 @@ class ModifyOutputInfo(AbstractModel):
     @StreamSelector.setter
     def StreamSelector(self, StreamSelector):
         self._StreamSelector = StreamSelector
+
+    @property
+    def State(self):
+        r"""<p>描述当前输出是禁用状态还是启用状态</p><p>枚举值：</p><ul><li>ENABLED： 启用</li><li>DISABLED： 禁用</li></ul><p>默认值：ENABLED</p>
+        :rtype: str
+        """
+        return self._State
+
+    @State.setter
+    def State(self, State):
+        self._State = State
 
 
     def _deserialize(self, params):
@@ -70607,6 +70632,7 @@ class ModifyOutputInfo(AbstractModel):
         if params.get("StreamSelector") is not None:
             self._StreamSelector = StreamSelector()
             self._StreamSelector._deserialize(params.get("StreamSelector"))
+        self._State = params.get("State")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -74939,6 +74965,8 @@ class OverrideEraseParameter(AbstractModel):
 
     @property
     def SubtitleEmbedId(self):
+        warnings.warn("parameter `SubtitleEmbedId` is deprecated", DeprecationWarning) 
+
         r"""<p>擦除压制字幕模板id。</p>
         :rtype: int
         """
@@ -74946,6 +74974,8 @@ class OverrideEraseParameter(AbstractModel):
 
     @SubtitleEmbedId.setter
     def SubtitleEmbedId(self, SubtitleEmbedId):
+        warnings.warn("parameter `SubtitleEmbedId` is deprecated", DeprecationWarning) 
+
         self._SubtitleEmbedId = SubtitleEmbedId
 
 

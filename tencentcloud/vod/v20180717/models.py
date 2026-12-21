@@ -21080,6 +21080,265 @@ class CloneViralReference(AbstractModel):
         
 
 
+class CloneViralRequest(AbstractModel):
+    r"""CloneViral请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SubAppId: <p><b>点播<a href="/document/product/266/14574">应用</a> ID。从2023年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</b></p>
+        :type SubAppId: int
+        :param _FileInfos: <p>参考视频，有且只能有一个。</p>
+        :type FileInfos: list of CloneViralInputFileInfo
+        :param _Mode: <p>生成模式。</p><p>枚举值：</p><ul><li>script： 脚本级爆款复刻。</li><li>motion： 动作级爆款复刻。</li></ul><p>默认值：script</p>
+        :type Mode: str
+        :param _Product: <p>产品信息。当生成模式 为 script 和 motion 时必填。</p>
+        :type Product: :class:`tencentcloud.vod.v20180717.models.CloneViralProduct`
+        :param _Content: <p>内容/风格相关参数。</p>
+        :type Content: :class:`tencentcloud.vod.v20180717.models.CloneViralContent`
+        :param _Persona: <p>模特形象相关参数。</p>
+        :type Persona: :class:`tencentcloud.vod.v20180717.models.CloneViralPersona`
+        :param _Reference: <p>其他参考素材（如背景、服装）。</p>
+        :type Reference: :class:`tencentcloud.vod.v20180717.models.CloneViralReference`
+        :param _OutputConfig: <p>输出配置信息。</p>
+        :type OutputConfig: :class:`tencentcloud.vod.v20180717.models.CloneViralOutputConfig`
+        :param _SessionId: <p>用于去重的识别码，如果三天内曾有过相同的识别码的请求，则本次的请求会返回错误。最长 50 个字符，不带或者带空字符串表示不做去重。</p>
+        :type SessionId: str
+        :param _SessionContext: <p>来源上下文，用于透传用户请求信息，音画质重生完成回调将返回该字段值，最长 1000 个字符。</p>
+        :type SessionContext: str
+        :param _TasksPriority: <p>任务的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>
+        :type TasksPriority: int
+        :param _ExtInfo: <p>保留字段，特殊用途时使用。</p>
+        :type ExtInfo: str
+        """
+        self._SubAppId = None
+        self._FileInfos = None
+        self._Mode = None
+        self._Product = None
+        self._Content = None
+        self._Persona = None
+        self._Reference = None
+        self._OutputConfig = None
+        self._SessionId = None
+        self._SessionContext = None
+        self._TasksPriority = None
+        self._ExtInfo = None
+
+    @property
+    def SubAppId(self):
+        r"""<p><b>点播<a href="/document/product/266/14574">应用</a> ID。从2023年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</b></p>
+        :rtype: int
+        """
+        return self._SubAppId
+
+    @SubAppId.setter
+    def SubAppId(self, SubAppId):
+        self._SubAppId = SubAppId
+
+    @property
+    def FileInfos(self):
+        r"""<p>参考视频，有且只能有一个。</p>
+        :rtype: list of CloneViralInputFileInfo
+        """
+        return self._FileInfos
+
+    @FileInfos.setter
+    def FileInfos(self, FileInfos):
+        self._FileInfos = FileInfos
+
+    @property
+    def Mode(self):
+        r"""<p>生成模式。</p><p>枚举值：</p><ul><li>script： 脚本级爆款复刻。</li><li>motion： 动作级爆款复刻。</li></ul><p>默认值：script</p>
+        :rtype: str
+        """
+        return self._Mode
+
+    @Mode.setter
+    def Mode(self, Mode):
+        self._Mode = Mode
+
+    @property
+    def Product(self):
+        r"""<p>产品信息。当生成模式 为 script 和 motion 时必填。</p>
+        :rtype: :class:`tencentcloud.vod.v20180717.models.CloneViralProduct`
+        """
+        return self._Product
+
+    @Product.setter
+    def Product(self, Product):
+        self._Product = Product
+
+    @property
+    def Content(self):
+        r"""<p>内容/风格相关参数。</p>
+        :rtype: :class:`tencentcloud.vod.v20180717.models.CloneViralContent`
+        """
+        return self._Content
+
+    @Content.setter
+    def Content(self, Content):
+        self._Content = Content
+
+    @property
+    def Persona(self):
+        r"""<p>模特形象相关参数。</p>
+        :rtype: :class:`tencentcloud.vod.v20180717.models.CloneViralPersona`
+        """
+        return self._Persona
+
+    @Persona.setter
+    def Persona(self, Persona):
+        self._Persona = Persona
+
+    @property
+    def Reference(self):
+        r"""<p>其他参考素材（如背景、服装）。</p>
+        :rtype: :class:`tencentcloud.vod.v20180717.models.CloneViralReference`
+        """
+        return self._Reference
+
+    @Reference.setter
+    def Reference(self, Reference):
+        self._Reference = Reference
+
+    @property
+    def OutputConfig(self):
+        r"""<p>输出配置信息。</p>
+        :rtype: :class:`tencentcloud.vod.v20180717.models.CloneViralOutputConfig`
+        """
+        return self._OutputConfig
+
+    @OutputConfig.setter
+    def OutputConfig(self, OutputConfig):
+        self._OutputConfig = OutputConfig
+
+    @property
+    def SessionId(self):
+        r"""<p>用于去重的识别码，如果三天内曾有过相同的识别码的请求，则本次的请求会返回错误。最长 50 个字符，不带或者带空字符串表示不做去重。</p>
+        :rtype: str
+        """
+        return self._SessionId
+
+    @SessionId.setter
+    def SessionId(self, SessionId):
+        self._SessionId = SessionId
+
+    @property
+    def SessionContext(self):
+        r"""<p>来源上下文，用于透传用户请求信息，音画质重生完成回调将返回该字段值，最长 1000 个字符。</p>
+        :rtype: str
+        """
+        return self._SessionContext
+
+    @SessionContext.setter
+    def SessionContext(self, SessionContext):
+        self._SessionContext = SessionContext
+
+    @property
+    def TasksPriority(self):
+        r"""<p>任务的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>
+        :rtype: int
+        """
+        return self._TasksPriority
+
+    @TasksPriority.setter
+    def TasksPriority(self, TasksPriority):
+        self._TasksPriority = TasksPriority
+
+    @property
+    def ExtInfo(self):
+        r"""<p>保留字段，特殊用途时使用。</p>
+        :rtype: str
+        """
+        return self._ExtInfo
+
+    @ExtInfo.setter
+    def ExtInfo(self, ExtInfo):
+        self._ExtInfo = ExtInfo
+
+
+    def _deserialize(self, params):
+        self._SubAppId = params.get("SubAppId")
+        if params.get("FileInfos") is not None:
+            self._FileInfos = []
+            for item in params.get("FileInfos"):
+                obj = CloneViralInputFileInfo()
+                obj._deserialize(item)
+                self._FileInfos.append(obj)
+        self._Mode = params.get("Mode")
+        if params.get("Product") is not None:
+            self._Product = CloneViralProduct()
+            self._Product._deserialize(params.get("Product"))
+        if params.get("Content") is not None:
+            self._Content = CloneViralContent()
+            self._Content._deserialize(params.get("Content"))
+        if params.get("Persona") is not None:
+            self._Persona = CloneViralPersona()
+            self._Persona._deserialize(params.get("Persona"))
+        if params.get("Reference") is not None:
+            self._Reference = CloneViralReference()
+            self._Reference._deserialize(params.get("Reference"))
+        if params.get("OutputConfig") is not None:
+            self._OutputConfig = CloneViralOutputConfig()
+            self._OutputConfig._deserialize(params.get("OutputConfig"))
+        self._SessionId = params.get("SessionId")
+        self._SessionContext = params.get("SessionContext")
+        self._TasksPriority = params.get("TasksPriority")
+        self._ExtInfo = params.get("ExtInfo")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloneViralResponse(AbstractModel):
+    r"""CloneViral返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: <p>任务 ID。</p>
+        :type TaskId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TaskId = None
+        self._RequestId = None
+
+    @property
+    def TaskId(self):
+        r"""<p>任务 ID。</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._RequestId = params.get("RequestId")
+
+
 class CloneViralTask(AbstractModel):
     r"""爆款复刻任务信息。
 

@@ -599,29 +599,17 @@ class CreateReconstructDocumentFlowRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FileType: 文件类型。**支持的文件类型：**- `WPS、PDF`、`DOC`、`DOCX`、`XLS`、`XLSX`、`PPT`、`PPTX`、`MD`、`TXT`、`PNG`、`JPG`、`JPEG`、`CSV`、`HTML`、`EPUB`、`BMP`、`GIF`、`WEBP`、`HEIC`、`EPS`、`ICNS`、`IM`、`PCX`、`PPM`、`TIFF`、`XBM`、`HEIF`、`JP2`**支持的文件大小：** - `PDF` 最大300M - `WPS`、`DOCX`、`DOC`、`PPT`、`PPTX` 最大 200M - `TXT`、`MD` 最大10M - 其他 最大20M
+        :param _FileType: <p>文件类型。<strong>支持的文件类型：</strong>- <code>WPS、PDF</code>、<code>DOC</code>、<code>DOCX</code>、<code>XLS</code>、<code>XLSX</code>、<code>PPT</code>、<code>PPTX</code>、<code>MD</code>、<code>TXT</code>、<code>PNG</code>、<code>JPG</code>、<code>JPEG</code>、<code>CSV</code>、<code>HTML</code>、<code>EPUB</code>、<code>BMP</code>、<code>GIF</code>、<code>WEBP</code>、<code>HEIC</code>、<code>TIFF</code>、<code>HEIF</code> <strong>支持的文件大小：</strong> - <code>PDF</code> 最大300M - <code>WPS</code>、<code>DOCX</code>、<code>DOC</code>、<code>PPT</code>、<code>PPTX</code> 最大 200M - <code>TXT</code>、<code>MD</code> 最大10M - 其他 最大20M</p>
         :type FileType: str
-        :param _FileUrl: 说明：文件的 URL 地址。
-备注：文件存储于腾讯云的 URL 可保障更高的下载速度和稳定性，建议文件存储于腾讯云。 非腾讯云存储的 URL 速度和稳定性可能受一定影响。
-参考：[腾讯云COS文档](https://cloud.tencent.com/document/product/436/7749)
+        :param _FileUrl: <p>说明：文件的 URL 地址。<br>备注：文件存储于腾讯云的 URL 可保障更高的下载速度和稳定性，建议文件存储于腾讯云。 非腾讯云存储的 URL 速度和稳定性可能受一定影响。<br>参考：<a href="https://cloud.tencent.com/document/product/436/7749">腾讯云COS文档</a></p>
         :type FileUrl: str
-        :param _FileBase64: 文件的 Base64 值。
-支持的文件类型： PNG、JPG、JPEG、PDF、GIF、BMP、TIFF
-支持的文件大小：所下载文件经Base64编码后不超过 8M。文件下载时间不超过 3 秒。
-支持的图片像素：单边介于20-10000px之间。
-文件的 FileUrl、FileBase64 必须提供一个，如果都提供，只使用 FileUrl。
+        :param _FileBase64: <p>文件的 Base64 值。<br>支持的文件类型： PNG、JPG、JPEG、PDF、GIF、BMP、TIFF<br>支持的文件大小：所下载文件经Base64编码后不超过 8M。文件下载时间不超过 3 秒。<br>支持的图片像素：单边介于20-10000px之间。<br>文件的 FileUrl、FileBase64 必须提供一个，如果都提供，只使用 FileUrl。</p>
         :type FileBase64: str
-        :param _FileStartPageNumber: 说明：文档的起始页码。
-备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的起始页码，识别的页码包含当前值。
-默认值：无
+        :param _FileStartPageNumber: <p>说明：文档的起始页码。<br>备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的起始页码，识别的页码包含当前值。<br>默认值：无</p>
         :type FileStartPageNumber: int
-        :param _FileEndPageNumber: 说明：文档的结束页码。
-备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的结束页码，识别的页码包含当前值。
-默认值：无
+        :param _FileEndPageNumber: <p>说明：文档的结束页码。<br>备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的结束页码，识别的页码包含当前值。<br>默认值：无</p>
         :type FileEndPageNumber: int
-        :param _Config: 说明：创建文档解析任务配置信息。
-备注：可设置结果的返回格式
-默认值：无
+        :param _Config: <p>说明：创建文档解析任务配置信息。<br>备注：可设置结果的返回格式<br>默认值：无</p>
         :type Config: :class:`tencentcloud.lkeap.v20240522.models.CreateReconstructDocumentFlowConfig`
         """
         self._FileType = None
@@ -633,7 +621,7 @@ class CreateReconstructDocumentFlowRequest(AbstractModel):
 
     @property
     def FileType(self):
-        r"""文件类型。**支持的文件类型：**- `WPS、PDF`、`DOC`、`DOCX`、`XLS`、`XLSX`、`PPT`、`PPTX`、`MD`、`TXT`、`PNG`、`JPG`、`JPEG`、`CSV`、`HTML`、`EPUB`、`BMP`、`GIF`、`WEBP`、`HEIC`、`EPS`、`ICNS`、`IM`、`PCX`、`PPM`、`TIFF`、`XBM`、`HEIF`、`JP2`**支持的文件大小：** - `PDF` 最大300M - `WPS`、`DOCX`、`DOC`、`PPT`、`PPTX` 最大 200M - `TXT`、`MD` 最大10M - 其他 最大20M
+        r"""<p>文件类型。<strong>支持的文件类型：</strong>- <code>WPS、PDF</code>、<code>DOC</code>、<code>DOCX</code>、<code>XLS</code>、<code>XLSX</code>、<code>PPT</code>、<code>PPTX</code>、<code>MD</code>、<code>TXT</code>、<code>PNG</code>、<code>JPG</code>、<code>JPEG</code>、<code>CSV</code>、<code>HTML</code>、<code>EPUB</code>、<code>BMP</code>、<code>GIF</code>、<code>WEBP</code>、<code>HEIC</code>、<code>TIFF</code>、<code>HEIF</code> <strong>支持的文件大小：</strong> - <code>PDF</code> 最大300M - <code>WPS</code>、<code>DOCX</code>、<code>DOC</code>、<code>PPT</code>、<code>PPTX</code> 最大 200M - <code>TXT</code>、<code>MD</code> 最大10M - 其他 最大20M</p>
         :rtype: str
         """
         return self._FileType
@@ -644,9 +632,7 @@ class CreateReconstructDocumentFlowRequest(AbstractModel):
 
     @property
     def FileUrl(self):
-        r"""说明：文件的 URL 地址。
-备注：文件存储于腾讯云的 URL 可保障更高的下载速度和稳定性，建议文件存储于腾讯云。 非腾讯云存储的 URL 速度和稳定性可能受一定影响。
-参考：[腾讯云COS文档](https://cloud.tencent.com/document/product/436/7749)
+        r"""<p>说明：文件的 URL 地址。<br>备注：文件存储于腾讯云的 URL 可保障更高的下载速度和稳定性，建议文件存储于腾讯云。 非腾讯云存储的 URL 速度和稳定性可能受一定影响。<br>参考：<a href="https://cloud.tencent.com/document/product/436/7749">腾讯云COS文档</a></p>
         :rtype: str
         """
         return self._FileUrl
@@ -657,11 +643,7 @@ class CreateReconstructDocumentFlowRequest(AbstractModel):
 
     @property
     def FileBase64(self):
-        r"""文件的 Base64 值。
-支持的文件类型： PNG、JPG、JPEG、PDF、GIF、BMP、TIFF
-支持的文件大小：所下载文件经Base64编码后不超过 8M。文件下载时间不超过 3 秒。
-支持的图片像素：单边介于20-10000px之间。
-文件的 FileUrl、FileBase64 必须提供一个，如果都提供，只使用 FileUrl。
+        r"""<p>文件的 Base64 值。<br>支持的文件类型： PNG、JPG、JPEG、PDF、GIF、BMP、TIFF<br>支持的文件大小：所下载文件经Base64编码后不超过 8M。文件下载时间不超过 3 秒。<br>支持的图片像素：单边介于20-10000px之间。<br>文件的 FileUrl、FileBase64 必须提供一个，如果都提供，只使用 FileUrl。</p>
         :rtype: str
         """
         return self._FileBase64
@@ -672,9 +654,7 @@ class CreateReconstructDocumentFlowRequest(AbstractModel):
 
     @property
     def FileStartPageNumber(self):
-        r"""说明：文档的起始页码。
-备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的起始页码，识别的页码包含当前值。
-默认值：无
+        r"""<p>说明：文档的起始页码。<br>备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的起始页码，识别的页码包含当前值。<br>默认值：无</p>
         :rtype: int
         """
         return self._FileStartPageNumber
@@ -685,9 +665,7 @@ class CreateReconstructDocumentFlowRequest(AbstractModel):
 
     @property
     def FileEndPageNumber(self):
-        r"""说明：文档的结束页码。
-备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的结束页码，识别的页码包含当前值。
-默认值：无
+        r"""<p>说明：文档的结束页码。<br>备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的结束页码，识别的页码包含当前值。<br>默认值：无</p>
         :rtype: int
         """
         return self._FileEndPageNumber
@@ -698,9 +676,7 @@ class CreateReconstructDocumentFlowRequest(AbstractModel):
 
     @property
     def Config(self):
-        r"""说明：创建文档解析任务配置信息。
-备注：可设置结果的返回格式
-默认值：无
+        r"""<p>说明：创建文档解析任务配置信息。<br>备注：可设置结果的返回格式<br>默认值：无</p>
         :rtype: :class:`tencentcloud.lkeap.v20240522.models.CreateReconstructDocumentFlowConfig`
         """
         return self._Config
@@ -736,7 +712,7 @@ class CreateReconstructDocumentFlowResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TaskId: 任务唯一id。30天内可以通过GetReconstructDocumentResult接口查询TaskId对应的处理结果。
+        :param _TaskId: <p>任务唯一id。30天内可以通过GetReconstructDocumentResult接口查询TaskId对应的处理结果。</p>
         :type TaskId: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -746,7 +722,7 @@ class CreateReconstructDocumentFlowResponse(AbstractModel):
 
     @property
     def TaskId(self):
-        r"""任务唯一id。30天内可以通过GetReconstructDocumentResult接口查询TaskId对应的处理结果。
+        r"""<p>任务唯一id。30天内可以通过GetReconstructDocumentResult接口查询TaskId对应的处理结果。</p>
         :rtype: str
         """
         return self._TaskId
@@ -2358,29 +2334,17 @@ class ReconstructDocumentSSERequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FileType: 支持解析的文件类型。**支持的文件类型**：WPS、PDF、DOC、DOCX、PPT、PPTX、MD、TXT、XLS、XLSX、CSV、PNG、JPG、JPEG、BMP、GIF、WEBP、HEIC、EPS、ICNS、IM、PCX、PPM、TIFF、XBM、HEIF、JP2**支持的文件大小**：- WPS、PDF、DOC、DOCX、PPT、PPTX 支持100M- MD、TXT、XLS、XLSX、CSV 支持10M- 其他支持20M
+        :param _FileType: <p>支持解析的文件类型。<strong>支持的文件类型</strong>：WPS、PDF、DOC、DOCX、PPT、PPTX、MD、TXT、XLS、XLSX、CSV、PNG、JPG、JPEG、BMP、GIF、WEBP、HEIC、TIFF、HEIF <strong>支持的文件大小</strong>：- WPS、PDF、DOC、DOCX、PPT、PPTX 支持100M- MD、TXT、XLS、XLSX、CSV 支持10M- 其他支持20M</p>
         :type FileType: str
-        :param _FileUrl: 文件的 URL 地址。文件存储于腾讯云的 URL 可保障更高的下载速度和稳定性，建议文件存储于腾讯云。 非腾讯云存储的 URL 速度和稳定性可能受一定影响。文件的 FileUrl、FileBase64 必须提供一个，如果都提供，只使用 FileUrl。
-参考：[腾讯云COS文档](https://cloud.tencent.com/document/product/436/7749)
-
-默认值：无
+        :param _FileUrl: <p>文件的 URL 地址。文件存储于腾讯云的 URL 可保障更高的下载速度和稳定性，建议文件存储于腾讯云。 非腾讯云存储的 URL 速度和稳定性可能受一定影响。文件的 FileUrl、FileBase64 必须提供一个，如果都提供，只使用 FileUrl。<br>参考：<a href="https://cloud.tencent.com/document/product/436/7749">腾讯云COS文档</a></p><p>默认值：无</p>
         :type FileUrl: str
-        :param _FileBase64: 说明：文件的 Base64 值。
-备注：支持的文件大小：所下载文件经Base64编码后不超过 8M。文件下载时间不超过 3 秒。
-支持的图片像素：单边介于20-10000px之间。文件的 FileUrl、FileBase64 必须提供一个，如果都提供，只使用 FileUrl。
-
-默认值：无
+        :param _FileBase64: <p>说明：文件的 Base64 值。<br>备注：支持的文件大小：所下载文件经Base64编码后不超过 8M。文件下载时间不超过 3 秒。<br>支持的图片像素：单边介于20-10000px之间。文件的 FileUrl、FileBase64 必须提供一个，如果都提供，只使用 FileUrl。</p><p>默认值：无</p>
         :type FileBase64: str
-        :param _FileStartPageNumber: 说明：文档的起始页码。
-备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的起始页码，识别的页码包含当前值。
-默认值：无
+        :param _FileStartPageNumber: <p>说明：文档的起始页码。<br>备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的起始页码，识别的页码包含当前值。<br>默认值：无</p>
         :type FileStartPageNumber: int
-        :param _FileEndPageNumber: 说明：文档的结束页码。备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的结束页码，识别的页码包含当前值，文档页码大于100页建议使用异步解析接入。默认值：无
+        :param _FileEndPageNumber: <p>说明：文档的结束页码。备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的结束页码，识别的页码包含当前值，文档页码大于100页建议使用异步解析接入。默认值：无</p>
         :type FileEndPageNumber: int
-        :param _Config: 说明：文档解析配置信息	
-备注：可设置返回markdown结果的格式
-默认值：无
-
+        :param _Config: <p>说明：文档解析配置信息<br>备注：可设置返回markdown结果的格式<br>默认值：无</p>
         :type Config: :class:`tencentcloud.lkeap.v20240522.models.ReconstructDocumentSSEConfig`
         """
         self._FileType = None
@@ -2392,7 +2356,7 @@ class ReconstructDocumentSSERequest(AbstractModel):
 
     @property
     def FileType(self):
-        r"""支持解析的文件类型。**支持的文件类型**：WPS、PDF、DOC、DOCX、PPT、PPTX、MD、TXT、XLS、XLSX、CSV、PNG、JPG、JPEG、BMP、GIF、WEBP、HEIC、EPS、ICNS、IM、PCX、PPM、TIFF、XBM、HEIF、JP2**支持的文件大小**：- WPS、PDF、DOC、DOCX、PPT、PPTX 支持100M- MD、TXT、XLS、XLSX、CSV 支持10M- 其他支持20M
+        r"""<p>支持解析的文件类型。<strong>支持的文件类型</strong>：WPS、PDF、DOC、DOCX、PPT、PPTX、MD、TXT、XLS、XLSX、CSV、PNG、JPG、JPEG、BMP、GIF、WEBP、HEIC、TIFF、HEIF <strong>支持的文件大小</strong>：- WPS、PDF、DOC、DOCX、PPT、PPTX 支持100M- MD、TXT、XLS、XLSX、CSV 支持10M- 其他支持20M</p>
         :rtype: str
         """
         return self._FileType
@@ -2403,10 +2367,7 @@ class ReconstructDocumentSSERequest(AbstractModel):
 
     @property
     def FileUrl(self):
-        r"""文件的 URL 地址。文件存储于腾讯云的 URL 可保障更高的下载速度和稳定性，建议文件存储于腾讯云。 非腾讯云存储的 URL 速度和稳定性可能受一定影响。文件的 FileUrl、FileBase64 必须提供一个，如果都提供，只使用 FileUrl。
-参考：[腾讯云COS文档](https://cloud.tencent.com/document/product/436/7749)
-
-默认值：无
+        r"""<p>文件的 URL 地址。文件存储于腾讯云的 URL 可保障更高的下载速度和稳定性，建议文件存储于腾讯云。 非腾讯云存储的 URL 速度和稳定性可能受一定影响。文件的 FileUrl、FileBase64 必须提供一个，如果都提供，只使用 FileUrl。<br>参考：<a href="https://cloud.tencent.com/document/product/436/7749">腾讯云COS文档</a></p><p>默认值：无</p>
         :rtype: str
         """
         return self._FileUrl
@@ -2417,11 +2378,7 @@ class ReconstructDocumentSSERequest(AbstractModel):
 
     @property
     def FileBase64(self):
-        r"""说明：文件的 Base64 值。
-备注：支持的文件大小：所下载文件经Base64编码后不超过 8M。文件下载时间不超过 3 秒。
-支持的图片像素：单边介于20-10000px之间。文件的 FileUrl、FileBase64 必须提供一个，如果都提供，只使用 FileUrl。
-
-默认值：无
+        r"""<p>说明：文件的 Base64 值。<br>备注：支持的文件大小：所下载文件经Base64编码后不超过 8M。文件下载时间不超过 3 秒。<br>支持的图片像素：单边介于20-10000px之间。文件的 FileUrl、FileBase64 必须提供一个，如果都提供，只使用 FileUrl。</p><p>默认值：无</p>
         :rtype: str
         """
         return self._FileBase64
@@ -2432,9 +2389,7 @@ class ReconstructDocumentSSERequest(AbstractModel):
 
     @property
     def FileStartPageNumber(self):
-        r"""说明：文档的起始页码。
-备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的起始页码，识别的页码包含当前值。
-默认值：无
+        r"""<p>说明：文档的起始页码。<br>备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的起始页码，识别的页码包含当前值。<br>默认值：无</p>
         :rtype: int
         """
         return self._FileStartPageNumber
@@ -2445,7 +2400,7 @@ class ReconstructDocumentSSERequest(AbstractModel):
 
     @property
     def FileEndPageNumber(self):
-        r"""说明：文档的结束页码。备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的结束页码，识别的页码包含当前值，文档页码大于100页建议使用异步解析接入。默认值：无
+        r"""<p>说明：文档的结束页码。备注：当传入文件是PDF、PDF、PPT、PPTX、DOC类型时，用来指定识别的结束页码，识别的页码包含当前值，文档页码大于100页建议使用异步解析接入。默认值：无</p>
         :rtype: int
         """
         return self._FileEndPageNumber
@@ -2456,10 +2411,7 @@ class ReconstructDocumentSSERequest(AbstractModel):
 
     @property
     def Config(self):
-        r"""说明：文档解析配置信息	
-备注：可设置返回markdown结果的格式
-默认值：无
-
+        r"""<p>说明：文档解析配置信息<br>备注：可设置返回markdown结果的格式<br>默认值：无</p>
         :rtype: :class:`tencentcloud.lkeap.v20240522.models.ReconstructDocumentSSEConfig`
         """
         return self._Config
@@ -2495,22 +2447,21 @@ class ReconstructDocumentSSEResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TaskId: 任务ID。本次请求的唯一标识
+        :param _TaskId: <p>任务ID。本次请求的唯一标识</p>
         :type TaskId: str
-        :param _ResponseType: 响应类型。1：返回进度信息， 2：返回解析结果
+        :param _ResponseType: <p>响应类型。1：返回进度信息， 2：返回解析结果</p>
         :type ResponseType: str
-        :param _Progress: 进度。0~100
+        :param _Progress: <p>进度。0~100</p>
         :type Progress: str
-        :param _ProgressMessage: 进度信息。
+        :param _ProgressMessage: <p>进度信息。</p>
         :type ProgressMessage: str
-        :param _DocumentRecognizeResultUrl: 文档解析结果的临时下载地址。文件类型为zip压缩包，下载链接有效期30分钟。压缩包内包含*.md、*.json以及images文件夹。
-
+        :param _DocumentRecognizeResultUrl: <p>文档解析结果的临时下载地址。文件类型为zip压缩包，下载链接有效期30分钟。压缩包内包含<em>.md、</em>.json以及images文件夹。</p>
         :type DocumentRecognizeResultUrl: str
-        :param _FailedPages: 文档解析失败的页码。
+        :param _FailedPages: <p>文档解析失败的页码。</p>
         :type FailedPages: list of ReconstructDocumentFailedPage
-        :param _FailPageNum: 文档解析失败页数
+        :param _FailPageNum: <p>文档解析失败页数</p>
         :type FailPageNum: int
-        :param _SuccessPageNum: 文档解析成功页数
+        :param _SuccessPageNum: <p>文档解析成功页数</p>
         :type SuccessPageNum: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。本接口为流式响应接口，当请求成功时，RequestId 会被放在 HTTP 响应的 Header "X-TC-RequestId" 中。
         :type RequestId: str
@@ -2527,7 +2478,7 @@ class ReconstructDocumentSSEResponse(AbstractModel):
 
     @property
     def TaskId(self):
-        r"""任务ID。本次请求的唯一标识
+        r"""<p>任务ID。本次请求的唯一标识</p>
         :rtype: str
         """
         return self._TaskId
@@ -2538,7 +2489,7 @@ class ReconstructDocumentSSEResponse(AbstractModel):
 
     @property
     def ResponseType(self):
-        r"""响应类型。1：返回进度信息， 2：返回解析结果
+        r"""<p>响应类型。1：返回进度信息， 2：返回解析结果</p>
         :rtype: str
         """
         return self._ResponseType
@@ -2549,7 +2500,7 @@ class ReconstructDocumentSSEResponse(AbstractModel):
 
     @property
     def Progress(self):
-        r"""进度。0~100
+        r"""<p>进度。0~100</p>
         :rtype: str
         """
         return self._Progress
@@ -2560,7 +2511,7 @@ class ReconstructDocumentSSEResponse(AbstractModel):
 
     @property
     def ProgressMessage(self):
-        r"""进度信息。
+        r"""<p>进度信息。</p>
         :rtype: str
         """
         return self._ProgressMessage
@@ -2571,8 +2522,7 @@ class ReconstructDocumentSSEResponse(AbstractModel):
 
     @property
     def DocumentRecognizeResultUrl(self):
-        r"""文档解析结果的临时下载地址。文件类型为zip压缩包，下载链接有效期30分钟。压缩包内包含*.md、*.json以及images文件夹。
-
+        r"""<p>文档解析结果的临时下载地址。文件类型为zip压缩包，下载链接有效期30分钟。压缩包内包含<em>.md、</em>.json以及images文件夹。</p>
         :rtype: str
         """
         return self._DocumentRecognizeResultUrl
@@ -2583,7 +2533,7 @@ class ReconstructDocumentSSEResponse(AbstractModel):
 
     @property
     def FailedPages(self):
-        r"""文档解析失败的页码。
+        r"""<p>文档解析失败的页码。</p>
         :rtype: list of ReconstructDocumentFailedPage
         """
         return self._FailedPages
@@ -2594,7 +2544,7 @@ class ReconstructDocumentSSEResponse(AbstractModel):
 
     @property
     def FailPageNum(self):
-        r"""文档解析失败页数
+        r"""<p>文档解析失败页数</p>
         :rtype: int
         """
         return self._FailPageNum
@@ -2605,7 +2555,7 @@ class ReconstructDocumentSSEResponse(AbstractModel):
 
     @property
     def SuccessPageNum(self):
-        r"""文档解析成功页数
+        r"""<p>文档解析成功页数</p>
         :rtype: int
         """
         return self._SuccessPageNum
