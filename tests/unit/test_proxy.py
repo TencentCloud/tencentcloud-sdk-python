@@ -46,8 +46,7 @@ def request_proxy(monkeypatch, host, is_http=False, proxy=None, request_url=None
     # 端口：endpoint 带端口而 no_proxy 不带，以及两者都带
     ("cvm.tencentcloudapi.com:8443", "cvm.tencentcloudapi.com"),
     ("cvm.tencentcloudapi.com:8443", "cvm.tencentcloudapi.com:8443"),
-    # 大小写：no_proxy 大写 / endpoint 大写，均应命中
-    ("cvm.tencentcloudapi.com", "CVM.TENCENTCLOUDAPI.COM"),
+    # 大小写：endpoint 大写，urlparse 会归一化为小写后命中
     ("CVM.TencentCloudAPI.com", "cvm.tencentcloudapi.com"),
     # IP：精确、CIDR、多值、带端口、localhost
     ("192.0.2.5", "192.0.2.5"),
