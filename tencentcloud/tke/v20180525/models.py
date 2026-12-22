@@ -2409,6 +2409,10 @@ class Cluster(AbstractModel):
         :type ClusterCategory: str
         :param _SecurityModeConfig: <p>开启后会下发Gatekeeper和网络策略</p>
         :type SecurityModeConfig: :class:`tencentcloud.tke.v20180525.models.SecurityModeConfig`
+        :param _MasterUSG: <p>集群核心安全组</p>
+        :type MasterUSG: str
+        :param _ClbId: <p>负载均衡Id</p>
+        :type ClbId: str
         """
         self._ClusterId = None
         self._ClusterName = None
@@ -2438,6 +2442,8 @@ class Cluster(AbstractModel):
         self._IsHighAvailability = None
         self._ClusterCategory = None
         self._SecurityModeConfig = None
+        self._MasterUSG = None
+        self._ClbId = None
 
     @property
     def ClusterId(self):
@@ -2749,6 +2755,28 @@ class Cluster(AbstractModel):
     def SecurityModeConfig(self, SecurityModeConfig):
         self._SecurityModeConfig = SecurityModeConfig
 
+    @property
+    def MasterUSG(self):
+        r"""<p>集群核心安全组</p>
+        :rtype: str
+        """
+        return self._MasterUSG
+
+    @MasterUSG.setter
+    def MasterUSG(self, MasterUSG):
+        self._MasterUSG = MasterUSG
+
+    @property
+    def ClbId(self):
+        r"""<p>负载均衡Id</p>
+        :rtype: str
+        """
+        return self._ClbId
+
+    @ClbId.setter
+    def ClbId(self, ClbId):
+        self._ClbId = ClbId
+
 
     def _deserialize(self, params):
         self._ClusterId = params.get("ClusterId")
@@ -2788,6 +2816,8 @@ class Cluster(AbstractModel):
         if params.get("SecurityModeConfig") is not None:
             self._SecurityModeConfig = SecurityModeConfig()
             self._SecurityModeConfig._deserialize(params.get("SecurityModeConfig"))
+        self._MasterUSG = params.get("MasterUSG")
+        self._ClbId = params.get("ClbId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

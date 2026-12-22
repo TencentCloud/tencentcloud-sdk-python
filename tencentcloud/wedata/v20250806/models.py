@@ -8429,12 +8429,14 @@ class CreateTriggerWorkflowRequest(AbstractModel):
         :type TriggerWorkflowRunConfiguration: :class:`tencentcloud.wedata.v20250806.models.WorkflowRunConfig`
         :param _SchedulerStatus: <p>Trigger 状态 启动ACTIVE，暂停PAUSED。配置完之后，内部的Trigger状态可不配置，如果配置，内容会被该值覆盖</p><p>枚举值：</p><ul><li>ACTIVE： 启动</li><li>PAUSED： 暂停</li></ul>
         :type SchedulerStatus: str
-        :param _TriggerMode: <p>触发方式：定时触发：TIME_TRIGGER 、文件到达触发：FILE_ARRIVAL、表更新触发：TABLE_UPDATE。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件触发</li><li>TABLE_UPDATE： 表更新</li></ul>
+        :param _TriggerMode: <p>触发方式：定时触发：TIME_TRIGGER 、持续运行：CONTINUE_RUN、 文件到达触发：FILE_ARRIVAL、表更新触发：TABLE_UPDATE。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件触发</li><li>TABLE_UPDATE： 表更新</li><li>CONTINUE_RUN： 持续运行</li></ul>
         :type TriggerMode: str
         :param _ExecuteUserUin: <p>运行账号ID</p>
         :type ExecuteUserUin: str
         :param _WorkflowLabels: <p>工作流标签列表。可按ID或名称传，标签需在数据资产中已存在；同一标签Key只能选一个Value。标签写入失败时工作流创建会回滚</p>
         :type WorkflowLabels: list of WorkflowLabel
+        :param _RetryConfig: <p>工作流级统一重试模式</p>
+        :type RetryConfig: :class:`tencentcloud.wedata.v20250806.models.WorkflowRetryConfig`
         """
         self._ProjectId = None
         self._WorkflowName = None
@@ -8451,6 +8453,7 @@ class CreateTriggerWorkflowRequest(AbstractModel):
         self._TriggerMode = None
         self._ExecuteUserUin = None
         self._WorkflowLabels = None
+        self._RetryConfig = None
 
     @property
     def ProjectId(self):
@@ -8586,7 +8589,7 @@ class CreateTriggerWorkflowRequest(AbstractModel):
 
     @property
     def TriggerMode(self):
-        r"""<p>触发方式：定时触发：TIME_TRIGGER 、文件到达触发：FILE_ARRIVAL、表更新触发：TABLE_UPDATE。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件触发</li><li>TABLE_UPDATE： 表更新</li></ul>
+        r"""<p>触发方式：定时触发：TIME_TRIGGER 、持续运行：CONTINUE_RUN、 文件到达触发：FILE_ARRIVAL、表更新触发：TABLE_UPDATE。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件触发</li><li>TABLE_UPDATE： 表更新</li><li>CONTINUE_RUN： 持续运行</li></ul>
         :rtype: str
         """
         return self._TriggerMode
@@ -8616,6 +8619,17 @@ class CreateTriggerWorkflowRequest(AbstractModel):
     @WorkflowLabels.setter
     def WorkflowLabels(self, WorkflowLabels):
         self._WorkflowLabels = WorkflowLabels
+
+    @property
+    def RetryConfig(self):
+        r"""<p>工作流级统一重试模式</p>
+        :rtype: :class:`tencentcloud.wedata.v20250806.models.WorkflowRetryConfig`
+        """
+        return self._RetryConfig
+
+    @RetryConfig.setter
+    def RetryConfig(self, RetryConfig):
+        self._RetryConfig = RetryConfig
 
 
     def _deserialize(self, params):
@@ -8656,6 +8670,9 @@ class CreateTriggerWorkflowRequest(AbstractModel):
                 obj = WorkflowLabel()
                 obj._deserialize(item)
                 self._WorkflowLabels.append(obj)
+        if params.get("RetryConfig") is not None:
+            self._RetryConfig = WorkflowRetryConfig()
+            self._RetryConfig._deserialize(params.get("RetryConfig"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -8758,18 +8775,20 @@ class CreateTriggerWorkflowRunRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ProjectId: 项目ID
+        :param _ProjectId: <p>项目ID</p>
         :type ProjectId: str
-        :param _WorkflowId: 工作流ID
+        :param _WorkflowId: <p>工作流ID</p>
         :type WorkflowId: str
-        :param _AdvancedParams: 自定义运行参数，如果为空或者null则使用工作流最新配置
+        :param _AdvancedParams: <p>自定义运行参数，如果为空或者null则使用工作流最新配置</p>
         :type AdvancedParams: list of SchedulingParameter
-        :param _TaskIds: 本次需要运行指定的任务ID集合，如果为null或为空则运行全部
+        :param _TaskIds: <p>本次需要运行指定的任务ID集合，如果为null或为空则运行全部</p>
         :type TaskIds: list of str
-        :param _SchedulingResourceGroupId: 指定的调度资源组id，为空默认原资源组
+        :param _SchedulingResourceGroupId: <p>指定的调度资源组id，为空默认原资源组</p>
         :type SchedulingResourceGroupId: str
-        :param _IntegrationResourceGroupId: 指定的集成资源组id，为空默认原资源组
+        :param _IntegrationResourceGroupId: <p>指定的集成资源组id，为空默认原资源组</p>
         :type IntegrationResourceGroupId: str
+        :param _ExecuteType: <p>运行类型</p><p>枚举值：</p><ul><li>1： 普通运行</li><li>2： 高级运行</li><li>3： 重新启动持续运行的工作流</li></ul><p>普通运行和高级运行无需传入，系统根据 AdvancedParams 是否传入自动推断。重新启动(3)必须显式传入</p>
+        :type ExecuteType: int
         """
         self._ProjectId = None
         self._WorkflowId = None
@@ -8777,10 +8796,11 @@ class CreateTriggerWorkflowRunRequest(AbstractModel):
         self._TaskIds = None
         self._SchedulingResourceGroupId = None
         self._IntegrationResourceGroupId = None
+        self._ExecuteType = None
 
     @property
     def ProjectId(self):
-        r"""项目ID
+        r"""<p>项目ID</p>
         :rtype: str
         """
         return self._ProjectId
@@ -8791,7 +8811,7 @@ class CreateTriggerWorkflowRunRequest(AbstractModel):
 
     @property
     def WorkflowId(self):
-        r"""工作流ID
+        r"""<p>工作流ID</p>
         :rtype: str
         """
         return self._WorkflowId
@@ -8802,7 +8822,7 @@ class CreateTriggerWorkflowRunRequest(AbstractModel):
 
     @property
     def AdvancedParams(self):
-        r"""自定义运行参数，如果为空或者null则使用工作流最新配置
+        r"""<p>自定义运行参数，如果为空或者null则使用工作流最新配置</p>
         :rtype: list of SchedulingParameter
         """
         return self._AdvancedParams
@@ -8813,7 +8833,7 @@ class CreateTriggerWorkflowRunRequest(AbstractModel):
 
     @property
     def TaskIds(self):
-        r"""本次需要运行指定的任务ID集合，如果为null或为空则运行全部
+        r"""<p>本次需要运行指定的任务ID集合，如果为null或为空则运行全部</p>
         :rtype: list of str
         """
         return self._TaskIds
@@ -8824,7 +8844,7 @@ class CreateTriggerWorkflowRunRequest(AbstractModel):
 
     @property
     def SchedulingResourceGroupId(self):
-        r"""指定的调度资源组id，为空默认原资源组
+        r"""<p>指定的调度资源组id，为空默认原资源组</p>
         :rtype: str
         """
         return self._SchedulingResourceGroupId
@@ -8835,7 +8855,7 @@ class CreateTriggerWorkflowRunRequest(AbstractModel):
 
     @property
     def IntegrationResourceGroupId(self):
-        r"""指定的集成资源组id，为空默认原资源组
+        r"""<p>指定的集成资源组id，为空默认原资源组</p>
         :rtype: str
         """
         return self._IntegrationResourceGroupId
@@ -8843,6 +8863,17 @@ class CreateTriggerWorkflowRunRequest(AbstractModel):
     @IntegrationResourceGroupId.setter
     def IntegrationResourceGroupId(self, IntegrationResourceGroupId):
         self._IntegrationResourceGroupId = IntegrationResourceGroupId
+
+    @property
+    def ExecuteType(self):
+        r"""<p>运行类型</p><p>枚举值：</p><ul><li>1： 普通运行</li><li>2： 高级运行</li><li>3： 重新启动持续运行的工作流</li></ul><p>普通运行和高级运行无需传入，系统根据 AdvancedParams 是否传入自动推断。重新启动(3)必须显式传入</p>
+        :rtype: int
+        """
+        return self._ExecuteType
+
+    @ExecuteType.setter
+    def ExecuteType(self, ExecuteType):
+        self._ExecuteType = ExecuteType
 
 
     def _deserialize(self, params):
@@ -8857,6 +8888,7 @@ class CreateTriggerWorkflowRunRequest(AbstractModel):
         self._TaskIds = params.get("TaskIds")
         self._SchedulingResourceGroupId = params.get("SchedulingResourceGroupId")
         self._IntegrationResourceGroupId = params.get("IntegrationResourceGroupId")
+        self._ExecuteType = params.get("ExecuteType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -8874,7 +8906,7 @@ class CreateTriggerWorkflowRunResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Data: 操作结果信息
+        :param _Data: <p>操作结果信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Data: :class:`tencentcloud.wedata.v20250806.models.CreateTriggerWorkflowRunResult`
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -8885,7 +8917,7 @@ class CreateTriggerWorkflowRunResponse(AbstractModel):
 
     @property
     def Data(self):
-        r"""操作结果信息
+        r"""<p>操作结果信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.wedata.v20250806.models.CreateTriggerWorkflowRunResult`
         """
@@ -32967,6 +32999,10 @@ class ListTriggerWorkflowsRequest(AbstractModel):
         :type ModifyTime: list of str
         :param _CreateTime: <p>创建时间区间 yyyy-MM-dd HH:mm:ss，需要在数组填入两个时间</p>
         :type CreateTime: list of str
+        :param _LabelKeyIds: <p>标签Key ID列表，与LabelValueIds之间、元素之间均为OR，最多20个</p>
+        :type LabelKeyIds: list of int
+        :param _LabelValueIds: <p>标签Value ID列表，语义同LabelKeyIds，最多50个</p>
+        :type LabelValueIds: list of int
         """
         self._ProjectId = None
         self._PageNumber = None
@@ -32979,6 +33015,8 @@ class ListTriggerWorkflowsRequest(AbstractModel):
         self._ExecuteUserUin = None
         self._ModifyTime = None
         self._CreateTime = None
+        self._LabelKeyIds = None
+        self._LabelValueIds = None
 
     @property
     def ProjectId(self):
@@ -33101,6 +33139,28 @@ class ListTriggerWorkflowsRequest(AbstractModel):
     def CreateTime(self, CreateTime):
         self._CreateTime = CreateTime
 
+    @property
+    def LabelKeyIds(self):
+        r"""<p>标签Key ID列表，与LabelValueIds之间、元素之间均为OR，最多20个</p>
+        :rtype: list of int
+        """
+        return self._LabelKeyIds
+
+    @LabelKeyIds.setter
+    def LabelKeyIds(self, LabelKeyIds):
+        self._LabelKeyIds = LabelKeyIds
+
+    @property
+    def LabelValueIds(self):
+        r"""<p>标签Value ID列表，语义同LabelKeyIds，最多50个</p>
+        :rtype: list of int
+        """
+        return self._LabelValueIds
+
+    @LabelValueIds.setter
+    def LabelValueIds(self, LabelValueIds):
+        self._LabelValueIds = LabelValueIds
+
 
     def _deserialize(self, params):
         self._ProjectId = params.get("ProjectId")
@@ -33114,6 +33174,8 @@ class ListTriggerWorkflowsRequest(AbstractModel):
         self._ExecuteUserUin = params.get("ExecuteUserUin")
         self._ModifyTime = params.get("ModifyTime")
         self._CreateTime = params.get("CreateTime")
+        self._LabelKeyIds = params.get("LabelKeyIds")
+        self._LabelValueIds = params.get("LabelValueIds")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -56639,7 +56701,7 @@ class TriggerTaskRunBrief(AbstractModel):
         :param _TriggerType: <p>触发类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type TriggerType: str
-        :param _WaitTime: <p>等待时长，单位秒</p>
+        :param _WaitTime: <p>等待时长，单位毫秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type WaitTime: str
         :param _ResourceGroup: <p>所属资源组</p>
@@ -56789,12 +56851,21 @@ class TriggerTaskRunBrief(AbstractModel):
         :param _ScheduleRunType: <p>调度执行类型</p><p>枚举值：</p><ul><li>0： 正常调度</li><li>1： 空跑调度</li><li>2： 用户驱动，手动触发</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ScheduleRunType: str
-        :param _Privilege: <p>权限</p><p>枚举值：</p><ul><li>CAN_MANAGE： 可管理</li><li>CAN_VIEW： 可见</li><li>NO_PERMISSION： 无权限</li></ul>
+        :param _Privilege: <p>权限</p><p>枚举值：</p><ul><li>CAN_MANAGE： 可管理</li><li>CAN_VIEW： 可见</li><li>NO_PERMISSIONS： 无权限</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Privilege: str
         :param _TriggerTableUpdateRecords: <p>所属工作流运行中本次触发涉及的表</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type TriggerTableUpdateRecords: list of TriggerTableUpdateRecord
+        :param _ServerlessResourceSpec: <p>Serverless 资源规格（CU）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ServerlessResourceSpec: str
+        :param _ServerlessImageId: <p>Serverless 镜像 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ServerlessImageId: str
+        :param _ServerlessImageName: <p>Serverless 镜像名称，按镜像 ID 查询执行平台最新值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ServerlessImageName: str
         """
         self._ExecutionId = None
         self._ExecutionState = None
@@ -56857,6 +56928,9 @@ class TriggerTaskRunBrief(AbstractModel):
         self._ScheduleRunType = None
         self._Privilege = None
         self._TriggerTableUpdateRecords = None
+        self._ServerlessResourceSpec = None
+        self._ServerlessImageId = None
+        self._ServerlessImageName = None
 
     @property
     def ExecutionId(self):
@@ -56968,7 +57042,7 @@ class TriggerTaskRunBrief(AbstractModel):
 
     @property
     def WaitTime(self):
-        r"""<p>等待时长，单位秒</p>
+        r"""<p>等待时长，单位毫秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -57568,7 +57642,7 @@ class TriggerTaskRunBrief(AbstractModel):
 
     @property
     def Privilege(self):
-        r"""<p>权限</p><p>枚举值：</p><ul><li>CAN_MANAGE： 可管理</li><li>CAN_VIEW： 可见</li><li>NO_PERMISSION： 无权限</li></ul>
+        r"""<p>权限</p><p>枚举值：</p><ul><li>CAN_MANAGE： 可管理</li><li>CAN_VIEW： 可见</li><li>NO_PERMISSIONS： 无权限</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -57589,6 +57663,42 @@ class TriggerTaskRunBrief(AbstractModel):
     @TriggerTableUpdateRecords.setter
     def TriggerTableUpdateRecords(self, TriggerTableUpdateRecords):
         self._TriggerTableUpdateRecords = TriggerTableUpdateRecords
+
+    @property
+    def ServerlessResourceSpec(self):
+        r"""<p>Serverless 资源规格（CU）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ServerlessResourceSpec
+
+    @ServerlessResourceSpec.setter
+    def ServerlessResourceSpec(self, ServerlessResourceSpec):
+        self._ServerlessResourceSpec = ServerlessResourceSpec
+
+    @property
+    def ServerlessImageId(self):
+        r"""<p>Serverless 镜像 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ServerlessImageId
+
+    @ServerlessImageId.setter
+    def ServerlessImageId(self, ServerlessImageId):
+        self._ServerlessImageId = ServerlessImageId
+
+    @property
+    def ServerlessImageName(self):
+        r"""<p>Serverless 镜像名称，按镜像 ID 查询执行平台最新值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ServerlessImageName
+
+    @ServerlessImageName.setter
+    def ServerlessImageName(self, ServerlessImageName):
+        self._ServerlessImageName = ServerlessImageName
 
 
     def _deserialize(self, params):
@@ -57658,6 +57768,9 @@ class TriggerTaskRunBrief(AbstractModel):
                 obj = TriggerTableUpdateRecord()
                 obj._deserialize(item)
                 self._TriggerTableUpdateRecords.append(obj)
+        self._ServerlessResourceSpec = params.get("ServerlessResourceSpec")
+        self._ServerlessImageId = params.get("ServerlessImageId")
+        self._ServerlessImageName = params.get("ServerlessImageName")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -58531,7 +58644,7 @@ class TriggerWorkflowDetail(AbstractModel):
         :param _TriggerWorkflowRunConfiguration: <p>工作流运行参数配置</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type TriggerWorkflowRunConfiguration: :class:`tencentcloud.wedata.v20250806.models.WorkflowRunConfig`
-        :param _TriggerMode: <p>触发方式：定时触发：TIME_TRIGGER 。这里配置之后，内部的触发方式可不填，否则需要保持一致</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li></ul>
+        :param _TriggerMode: <p>触发方式：定时触发：TIME_TRIGGER ，持续运行：CONTINUE_RUN 。这里配置之后，内部的触发方式可不填，否则需要保持一致</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>CONTINUE_RUN： 持续运行</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
         :type TriggerMode: str
         :param _ExecuteUserUin: <p>运行账号ID</p>
@@ -58540,6 +58653,9 @@ class TriggerWorkflowDetail(AbstractModel):
         :param _WorkflowLabels: <p>工作流标签列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type WorkflowLabels: list of WorkflowLabel
+        :param _RetryConfig: <p>工作流级统一重试模式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type RetryConfig: :class:`tencentcloud.wedata.v20250806.models.WorkflowRetryConfig`
         """
         self._WorkflowName = None
         self._OwnerUin = None
@@ -58556,6 +58672,7 @@ class TriggerWorkflowDetail(AbstractModel):
         self._TriggerMode = None
         self._ExecuteUserUin = None
         self._WorkflowLabels = None
+        self._RetryConfig = None
 
     @property
     def WorkflowName(self):
@@ -58703,7 +58820,7 @@ class TriggerWorkflowDetail(AbstractModel):
 
     @property
     def TriggerMode(self):
-        r"""<p>触发方式：定时触发：TIME_TRIGGER 。这里配置之后，内部的触发方式可不填，否则需要保持一致</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li></ul>
+        r"""<p>触发方式：定时触发：TIME_TRIGGER ，持续运行：CONTINUE_RUN 。这里配置之后，内部的触发方式可不填，否则需要保持一致</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>CONTINUE_RUN： 持续运行</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -58736,6 +58853,18 @@ class TriggerWorkflowDetail(AbstractModel):
     @WorkflowLabels.setter
     def WorkflowLabels(self, WorkflowLabels):
         self._WorkflowLabels = WorkflowLabels
+
+    @property
+    def RetryConfig(self):
+        r"""<p>工作流级统一重试模式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.wedata.v20250806.models.WorkflowRetryConfig`
+        """
+        return self._RetryConfig
+
+    @RetryConfig.setter
+    def RetryConfig(self, RetryConfig):
+        self._RetryConfig = RetryConfig
 
 
     def _deserialize(self, params):
@@ -58776,6 +58905,9 @@ class TriggerWorkflowDetail(AbstractModel):
                 obj = WorkflowLabel()
                 obj._deserialize(item)
                 self._WorkflowLabels.append(obj)
+        if params.get("RetryConfig") is not None:
+            self._RetryConfig = WorkflowRetryConfig()
+            self._RetryConfig._deserialize(params.get("RetryConfig"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -58820,6 +58952,8 @@ class TriggerWorkflowInfo(AbstractModel):
         :param _ExecuteUserUin: <p>运行账号ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ExecuteUserUin: str
+        :param _WorkflowLabels: <p>工作流标签列表</p>
+        :type WorkflowLabels: list of WorkflowLabel
         """
         self._WorkflowId = None
         self._WorkflowName = None
@@ -58830,6 +58964,7 @@ class TriggerWorkflowInfo(AbstractModel):
         self._WorkflowDesc = None
         self._CreateUserUin = None
         self._ExecuteUserUin = None
+        self._WorkflowLabels = None
 
     @property
     def WorkflowId(self):
@@ -58939,6 +59074,17 @@ class TriggerWorkflowInfo(AbstractModel):
     def ExecuteUserUin(self, ExecuteUserUin):
         self._ExecuteUserUin = ExecuteUserUin
 
+    @property
+    def WorkflowLabels(self):
+        r"""<p>工作流标签列表</p>
+        :rtype: list of WorkflowLabel
+        """
+        return self._WorkflowLabels
+
+    @WorkflowLabels.setter
+    def WorkflowLabels(self, WorkflowLabels):
+        self._WorkflowLabels = WorkflowLabels
+
 
     def _deserialize(self, params):
         self._WorkflowId = params.get("WorkflowId")
@@ -58950,6 +59096,12 @@ class TriggerWorkflowInfo(AbstractModel):
         self._WorkflowDesc = params.get("WorkflowDesc")
         self._CreateUserUin = params.get("CreateUserUin")
         self._ExecuteUserUin = params.get("ExecuteUserUin")
+        if params.get("WorkflowLabels") is not None:
+            self._WorkflowLabels = []
+            for item in params.get("WorkflowLabels"):
+                obj = WorkflowLabel()
+                obj._deserialize(item)
+                self._WorkflowLabels.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -63115,12 +63267,14 @@ class UpdateTriggerWorkflowPartially(AbstractModel):
         :type TriggerWorkflowRunConfiguration: :class:`tencentcloud.wedata.v20250806.models.WorkflowRunConfig`
         :param _SchedulerStatus: <p>Trigger 状态 启动ACTIVE，暂停PAUSED。配置完之后，内部的Trigger状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>ACTIVE： 启动</li><li>PAUSED： 暂停</li></ul>
         :type SchedulerStatus: str
-        :param _TriggerMode: <p>触发方式：定时触发：TIME_TRIGGER ，文件到达：FILE_ARRIVAL。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li></ul>
+        :param _TriggerMode: <p>触发方式：定时触发：TIME_TRIGGER ，文件到达：FILE_ARRIVAL，持续运行：CONTINUE_RUN  。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>CONTINUE_RUN： 持续运行</li></ul>
         :type TriggerMode: str
         :param _ExecuteUserUin: <p>运行账号ID</p>
         :type ExecuteUserUin: str
         :param _WorkflowLabels: <p>工作流标签列表。不传则不修改；传空数组则清空；传值则整体覆盖。同一标签Key只能选一个Value，标签需在数据资产中已存在</p>
         :type WorkflowLabels: list of WorkflowLabel
+        :param _RetryConfig: <p>工作流级统一重试模式</p>
+        :type RetryConfig: :class:`tencentcloud.wedata.v20250806.models.WorkflowRetryConfig`
         """
         self._WorkflowName = None
         self._OwnerUin = None
@@ -63135,6 +63289,7 @@ class UpdateTriggerWorkflowPartially(AbstractModel):
         self._TriggerMode = None
         self._ExecuteUserUin = None
         self._WorkflowLabels = None
+        self._RetryConfig = None
 
     @property
     def WorkflowName(self):
@@ -63248,7 +63403,7 @@ class UpdateTriggerWorkflowPartially(AbstractModel):
 
     @property
     def TriggerMode(self):
-        r"""<p>触发方式：定时触发：TIME_TRIGGER ，文件到达：FILE_ARRIVAL。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li></ul>
+        r"""<p>触发方式：定时触发：TIME_TRIGGER ，文件到达：FILE_ARRIVAL，持续运行：CONTINUE_RUN  。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>CONTINUE_RUN： 持续运行</li></ul>
         :rtype: str
         """
         return self._TriggerMode
@@ -63278,6 +63433,17 @@ class UpdateTriggerWorkflowPartially(AbstractModel):
     @WorkflowLabels.setter
     def WorkflowLabels(self, WorkflowLabels):
         self._WorkflowLabels = WorkflowLabels
+
+    @property
+    def RetryConfig(self):
+        r"""<p>工作流级统一重试模式</p>
+        :rtype: :class:`tencentcloud.wedata.v20250806.models.WorkflowRetryConfig`
+        """
+        return self._RetryConfig
+
+    @RetryConfig.setter
+    def RetryConfig(self, RetryConfig):
+        self._RetryConfig = RetryConfig
 
 
     def _deserialize(self, params):
@@ -63316,6 +63482,9 @@ class UpdateTriggerWorkflowPartially(AbstractModel):
                 obj = WorkflowLabel()
                 obj._deserialize(item)
                 self._WorkflowLabels.append(obj)
+        if params.get("RetryConfig") is not None:
+            self._RetryConfig = WorkflowRetryConfig()
+            self._RetryConfig._deserialize(params.get("RetryConfig"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -63485,12 +63654,14 @@ class UpdateTriggerWorkflowRequest(AbstractModel):
         :type TriggerWorkflowRunConfiguration: :class:`tencentcloud.wedata.v20250806.models.WorkflowRunConfig`
         :param _SchedulerStatus: <p>Trigger 状态 启动ACTIVE，暂停PAUSED。配置完之后，内部的SchedulerStatus可不配置，如果配置，内容会被改值覆盖。</p><p>枚举值：</p><ul><li>ACTIVE： 启动</li><li>PAUSED： 暂停</li></ul>
         :type SchedulerStatus: str
-        :param _TriggerMode: <p>触发方式：定时触发：TIME_TRIGGER、文件到达触发：FILE_ARRIVAL、表更新触发：TABLE_UPDATE。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>TABLE_UPDATE： 表更新</li></ul>
+        :param _TriggerMode: <p>触发方式：定时触发：TIME_TRIGGER、文件到达触发：FILE_ARRIVAL、表更新触发：TABLE_UPDATE、持续运行：CONTINUE_RUN 。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>TABLE_UPDATE： 表更新</li><li>CONTINUE_RUN： 持续运行</li></ul>
         :type TriggerMode: str
         :param _ExecuteUserUin: <p>运行账号ID</p>
         :type ExecuteUserUin: str
         :param _WorkflowLabels: <p>工作流标签列表。不传则不修改；传空数组则清空；传值则整体覆盖。同一标签Key只能选一个Value，标签需在数据资产中已存在</p>
         :type WorkflowLabels: list of WorkflowLabel
+        :param _RetryConfig: <p>工作流级统一重试模式</p><p>调整重试模式时，统一调度参数TriggerWorkflowSchedulerConfigurations[0]不能为空且TriggerMode应当为CONTINUE_RUN</p>
+        :type RetryConfig: :class:`tencentcloud.wedata.v20250806.models.WorkflowRetryConfig`
         """
         self._ProjectId = None
         self._WorkflowId = None
@@ -63507,6 +63678,7 @@ class UpdateTriggerWorkflowRequest(AbstractModel):
         self._TriggerMode = None
         self._ExecuteUserUin = None
         self._WorkflowLabels = None
+        self._RetryConfig = None
 
     @property
     def ProjectId(self):
@@ -63642,7 +63814,7 @@ class UpdateTriggerWorkflowRequest(AbstractModel):
 
     @property
     def TriggerMode(self):
-        r"""<p>触发方式：定时触发：TIME_TRIGGER、文件到达触发：FILE_ARRIVAL、表更新触发：TABLE_UPDATE。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>TABLE_UPDATE： 表更新</li></ul>
+        r"""<p>触发方式：定时触发：TIME_TRIGGER、文件到达触发：FILE_ARRIVAL、表更新触发：TABLE_UPDATE、持续运行：CONTINUE_RUN 。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>TABLE_UPDATE： 表更新</li><li>CONTINUE_RUN： 持续运行</li></ul>
         :rtype: str
         """
         return self._TriggerMode
@@ -63672,6 +63844,17 @@ class UpdateTriggerWorkflowRequest(AbstractModel):
     @WorkflowLabels.setter
     def WorkflowLabels(self, WorkflowLabels):
         self._WorkflowLabels = WorkflowLabels
+
+    @property
+    def RetryConfig(self):
+        r"""<p>工作流级统一重试模式</p><p>调整重试模式时，统一调度参数TriggerWorkflowSchedulerConfigurations[0]不能为空且TriggerMode应当为CONTINUE_RUN</p>
+        :rtype: :class:`tencentcloud.wedata.v20250806.models.WorkflowRetryConfig`
+        """
+        return self._RetryConfig
+
+    @RetryConfig.setter
+    def RetryConfig(self, RetryConfig):
+        self._RetryConfig = RetryConfig
 
 
     def _deserialize(self, params):
@@ -63712,6 +63895,9 @@ class UpdateTriggerWorkflowRequest(AbstractModel):
                 obj = WorkflowLabel()
                 obj._deserialize(item)
                 self._WorkflowLabels.append(obj)
+        if params.get("RetryConfig") is not None:
+            self._RetryConfig = WorkflowRetryConfig()
+            self._RetryConfig._deserialize(params.get("RetryConfig"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -65190,6 +65376,44 @@ class WorkflowPermissionPage(AbstractModel):
         
 
 
+class WorkflowRetryConfig(AbstractModel):
+    r"""工作流级统一重试模式
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Mode: <p>任务重试模式</p><p>枚举值：</p><ul><li>FAILURE： 失败自动重试</li><li>NONE： 从不重试</li></ul><p>默认值：FAILURE</p><p>大小写不敏感</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Mode: str
+        """
+        self._Mode = None
+
+    @property
+    def Mode(self):
+        r"""<p>任务重试模式</p><p>枚举值：</p><ul><li>FAILURE： 失败自动重试</li><li>NONE： 从不重试</li></ul><p>默认值：FAILURE</p><p>大小写不敏感</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Mode
+
+    @Mode.setter
+    def Mode(self, Mode):
+        self._Mode = Mode
+
+
+    def _deserialize(self, params):
+        self._Mode = params.get("Mode")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class WorkflowRunConfig(AbstractModel):
     r"""工作流运行配置
 
@@ -65884,7 +66108,7 @@ class WorkflowTriggerConfig(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TriggerMode: <p>触发方式，非必填，外部结构的TriggerMode字段优先级比当前字段高</p><ul><li>定时触发：TIME_TRIGGER</li><li>文件到达：FILE_ARRIVAL</li><li>表更新：TABLE_UPDATE</li><li>持续运行：CONTINUE_RUN（暂不支持）</li></ul><p>注意：</p><ul><li>TIME_TRIGGER 和 CONTINUE_RUN 模式下，SchedulerStatus、SchedulerTimeZone、StartTime、EndTime、ConfigMode、CycleType、CrontabExpression 必填；</li><li>FILE_ARRIVAL 模式下，FileArrivalPath、TriggerMinimumIntervalSecond、TriggerWaitTimeSecond 必填；</li><li>TABLE_UPDATE 模式下，TriggerMinimumIntervalSecond、TriggerWaitTimeSecond、tableQualifiers、triggerPolicy 必填；</li></ul><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>TABLE_UPDATE： 表更新</li></ul>
+        :param _TriggerMode: <p>触发方式，非必填，外部结构的TriggerMode字段优先级比当前字段高</p><ul><li>定时触发：TIME_TRIGGER</li><li>文件到达：FILE_ARRIVAL </li><li>表更新：TABLE_UPDATE</li><li>持续运行：CONTINUE_RUN </li></ul><p>注意：</p><ul><li>TIME_TRIGGER 和 CONTINUE_RUN 模式下，SchedulerStatus、SchedulerTimeZone、StartTime、EndTime、ConfigMode、CycleType、CrontabExpression 必填；</li><li>FILE_ARRIVAL 模式下，FileArrivalPath、TriggerMinimumIntervalSecond、TriggerWaitTimeSecond 必填；</li><li>TABLE_UPDATE 模式下，TriggerMinimumIntervalSecond、TriggerWaitTimeSecond、tableQualifiers、triggerPolicy 必填；</li></ul><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>TABLE_UPDATE： 表更新</li><li>CONTINUE_RUN： 持续运行</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
         :type TriggerMode: str
         :param _ExtraInfo: <p>WorkflowTriggerConfig转换成Json格式，对账使用</p>
@@ -65964,7 +66188,7 @@ class WorkflowTriggerConfig(AbstractModel):
 
     @property
     def TriggerMode(self):
-        r"""<p>触发方式，非必填，外部结构的TriggerMode字段优先级比当前字段高</p><ul><li>定时触发：TIME_TRIGGER</li><li>文件到达：FILE_ARRIVAL</li><li>表更新：TABLE_UPDATE</li><li>持续运行：CONTINUE_RUN（暂不支持）</li></ul><p>注意：</p><ul><li>TIME_TRIGGER 和 CONTINUE_RUN 模式下，SchedulerStatus、SchedulerTimeZone、StartTime、EndTime、ConfigMode、CycleType、CrontabExpression 必填；</li><li>FILE_ARRIVAL 模式下，FileArrivalPath、TriggerMinimumIntervalSecond、TriggerWaitTimeSecond 必填；</li><li>TABLE_UPDATE 模式下，TriggerMinimumIntervalSecond、TriggerWaitTimeSecond、tableQualifiers、triggerPolicy 必填；</li></ul><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>TABLE_UPDATE： 表更新</li></ul>
+        r"""<p>触发方式，非必填，外部结构的TriggerMode字段优先级比当前字段高</p><ul><li>定时触发：TIME_TRIGGER</li><li>文件到达：FILE_ARRIVAL </li><li>表更新：TABLE_UPDATE</li><li>持续运行：CONTINUE_RUN </li></ul><p>注意：</p><ul><li>TIME_TRIGGER 和 CONTINUE_RUN 模式下，SchedulerStatus、SchedulerTimeZone、StartTime、EndTime、ConfigMode、CycleType、CrontabExpression 必填；</li><li>FILE_ARRIVAL 模式下，FileArrivalPath、TriggerMinimumIntervalSecond、TriggerWaitTimeSecond 必填；</li><li>TABLE_UPDATE 模式下，TriggerMinimumIntervalSecond、TriggerWaitTimeSecond、tableQualifiers、triggerPolicy 必填；</li></ul><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>TABLE_UPDATE： 表更新</li><li>CONTINUE_RUN： 持续运行</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """

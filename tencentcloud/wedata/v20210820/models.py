@@ -18067,6 +18067,8 @@ class CreateTaskVersionDsRequest(AbstractModel):
         :type AssignApprovalList: list of str
         :param _MissingInstanceStrategy: <p>MAKEUP:补录缺失的实例;FORCE_SUCCESS:将缺失的实例置成功;SKIP:不处理，忽略缺失的实例</p>
         :type MissingInstanceStrategy: str
+        :param _SelectedSonTaskIds: foreach 任务本次要提交的子任务ID。不传表示提交全部子任务（与历史行为一致）；空数组表示只提交父任务（start/end 恒定提交）
+        :type SelectedSonTaskIds: list of str
         """
         self._Task = None
         self._NeedCheckParentSubmitted = None
@@ -18079,6 +18081,7 @@ class CreateTaskVersionDsRequest(AbstractModel):
         self._EnableMakeUp = None
         self._AssignApprovalList = None
         self._MissingInstanceStrategy = None
+        self._SelectedSonTaskIds = None
 
     @property
     def Task(self):
@@ -18201,6 +18204,17 @@ class CreateTaskVersionDsRequest(AbstractModel):
     def MissingInstanceStrategy(self, MissingInstanceStrategy):
         self._MissingInstanceStrategy = MissingInstanceStrategy
 
+    @property
+    def SelectedSonTaskIds(self):
+        r"""foreach 任务本次要提交的子任务ID。不传表示提交全部子任务（与历史行为一致）；空数组表示只提交父任务（start/end 恒定提交）
+        :rtype: list of str
+        """
+        return self._SelectedSonTaskIds
+
+    @SelectedSonTaskIds.setter
+    def SelectedSonTaskIds(self, SelectedSonTaskIds):
+        self._SelectedSonTaskIds = SelectedSonTaskIds
+
 
     def _deserialize(self, params):
         if params.get("Task") is not None:
@@ -18216,6 +18230,7 @@ class CreateTaskVersionDsRequest(AbstractModel):
         self._EnableMakeUp = params.get("EnableMakeUp")
         self._AssignApprovalList = params.get("AssignApprovalList")
         self._MissingInstanceStrategy = params.get("MissingInstanceStrategy")
+        self._SelectedSonTaskIds = params.get("SelectedSonTaskIds")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -126060,6 +126075,9 @@ class WorkflowDsDTO(AbstractModel):
         :param _WorkflowLabels: <p>工作流标签列表，仅工作流调度模式返回</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type WorkflowLabels: list of WorkflowLabel
+        :param _TriggerMode: <p>工作流调度触发方式</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>CONTINUE_RUN： 持续运行</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TriggerMode: str
         """
         self._WorkflowId = None
         self._Owner = None
@@ -126083,6 +126101,7 @@ class WorkflowDsDTO(AbstractModel):
         self._ExecuteUserName = None
         self._Privilege = None
         self._WorkflowLabels = None
+        self._TriggerMode = None
 
     @property
     def WorkflowId(self):
@@ -126348,6 +126367,18 @@ class WorkflowDsDTO(AbstractModel):
     def WorkflowLabels(self, WorkflowLabels):
         self._WorkflowLabels = WorkflowLabels
 
+    @property
+    def TriggerMode(self):
+        r"""<p>工作流调度触发方式</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>CONTINUE_RUN： 持续运行</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._TriggerMode
+
+    @TriggerMode.setter
+    def TriggerMode(self, TriggerMode):
+        self._TriggerMode = TriggerMode
+
 
     def _deserialize(self, params):
         self._WorkflowId = params.get("WorkflowId")
@@ -126392,6 +126423,7 @@ class WorkflowDsDTO(AbstractModel):
                 obj = WorkflowLabel()
                 obj._deserialize(item)
                 self._WorkflowLabels.append(obj)
+        self._TriggerMode = params.get("TriggerMode")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

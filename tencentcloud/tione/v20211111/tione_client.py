@@ -98,6 +98,123 @@ class TioneClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateBillingInstanceSemiCheckTask(self, request):
+        r"""创建纳管预检查任务
+
+        :param request: Request instance for CreateBillingInstanceSemiCheckTask.
+        :type request: :class:`tencentcloud.tione.v20211111.models.CreateBillingInstanceSemiCheckTaskRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.CreateBillingInstanceSemiCheckTaskResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateBillingInstanceSemiCheckTask", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateBillingInstanceSemiCheckTaskResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateBillingPostpaidSWInstances(self, request):
+        r"""创建按量计费的资源组纳管节点
+
+        :param request: Request instance for CreateBillingPostpaidSWInstances.
+        :type request: :class:`tencentcloud.tione.v20211111.models.CreateBillingPostpaidSWInstancesRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.CreateBillingPostpaidSWInstancesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateBillingPostpaidSWInstances", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateBillingPostpaidSWInstancesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateBillingResourceGroup(self, request):
+        r"""创建资源组
+
+        :param request: Request instance for CreateBillingResourceGroup.
+        :type request: :class:`tencentcloud.tione.v20211111.models.CreateBillingResourceGroupRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.CreateBillingResourceGroupResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateBillingResourceGroup", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateBillingResourceGroupResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateBillingResourceInstance(self, request):
+        r"""真实下单购买节点请至控制台！
+        此接口仅用于校验子账号添加资源组节点资格(CAM鉴权)；
+        支持场景(资源组添加节点);
+
+        :param request: Request instance for CreateBillingResourceInstance.
+        :type request: :class:`tencentcloud.tione.v20211111.models.CreateBillingResourceInstanceRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.CreateBillingResourceInstanceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateBillingResourceInstance", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateBillingResourceInstanceResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateBillingResourceInstanceHealthCheckTask(self, request):
+        r"""创建资源组节点健康检测任务
+
+        :param request: Request instance for CreateBillingResourceInstanceHealthCheckTask.
+        :type request: :class:`tencentcloud.tione.v20211111.models.CreateBillingResourceInstanceHealthCheckTaskRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.CreateBillingResourceInstanceHealthCheckTaskResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateBillingResourceInstanceHealthCheckTask", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateBillingResourceInstanceHealthCheckTaskResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateDataSource(self, request):
         r"""创建数据源
 
@@ -1273,6 +1390,29 @@ class TioneClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeAvailableSWInstances(self, request):
+        r"""获取可纳管实例
+
+        :param request: Request instance for DescribeAvailableSWInstances.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeAvailableSWInstancesRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeAvailableSWInstancesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeAvailableSWInstances", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeAvailableSWInstancesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeBaselineComparisonData(self, request):
         r"""按已选基线查询可对比的评测项、指标选项和基线指标值；任一基线不存在、无权限或类别为 CAPABILITY 时整体失败，不返回部分结果
 
@@ -1342,6 +1482,29 @@ class TioneClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeBillingPermissionResourceGroups(self, request):
+        r"""获取有权限的资源组
+
+        :param request: Request instance for DescribeBillingPermissionResourceGroups.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeBillingPermissionResourceGroupsRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeBillingPermissionResourceGroupsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeBillingPermissionResourceGroups", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeBillingPermissionResourceGroupsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeBillingResourceGroup(self, request):
         r"""查询资源组节点列表
 
@@ -1388,6 +1551,29 @@ class TioneClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeBillingResourceGroupRunningJobs(self, request):
+        r"""查询资源组运行中的任务
+
+        :param request: Request instance for DescribeBillingResourceGroupRunningJobs.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeBillingResourceGroupRunningJobsRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeBillingResourceGroupRunningJobsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeBillingResourceGroupRunningJobs", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeBillingResourceGroupRunningJobsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeBillingResourceGroups(self, request):
         r"""查询资源组列表
 
@@ -1425,6 +1611,29 @@ class TioneClient(AbstractClient):
             body = self.call("DescribeBillingResourceInstanceRunningJobs", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeBillingResourceInstanceRunningJobsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeBillingResourceInstanceStatusStatistic(self, request):
+        r"""查询资源组节点状态统计
+
+        :param request: Request instance for DescribeBillingResourceInstanceStatusStatistic.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeBillingResourceInstanceStatusStatisticRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeBillingResourceInstanceStatusStatisticResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeBillingResourceInstanceStatusStatistic", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeBillingResourceInstanceStatusStatisticResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -1494,6 +1703,29 @@ class TioneClient(AbstractClient):
             body = self.call("DescribeBuildInImages", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeBuildInImagesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCVMSemiPrecheck(self, request):
+        r"""在纳管CVM节点前，检查CVM节点的配置是否符合纳管要求
+
+        :param request: Request instance for DescribeCVMSemiPrecheck.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DescribeCVMSemiPrecheckRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DescribeCVMSemiPrecheckResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCVMSemiPrecheck", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCVMSemiPrecheckResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -3826,6 +4058,213 @@ class TioneClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifyBillingResourceGroup(self, request):
+        r"""更新资源组名称以及标签绑定
+
+        :param request: Request instance for ModifyBillingResourceGroup.
+        :type request: :class:`tencentcloud.tione.v20211111.models.ModifyBillingResourceGroupRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ModifyBillingResourceGroupResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyBillingResourceGroup", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyBillingResourceGroupResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyBillingResourceGroupAttachedWorkspaces(self, request):
+        r"""修改资源组关联的工作空间列表
+
+        :param request: Request instance for ModifyBillingResourceGroupAttachedWorkspaces.
+        :type request: :class:`tencentcloud.tione.v20211111.models.ModifyBillingResourceGroupAttachedWorkspacesRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ModifyBillingResourceGroupAttachedWorkspacesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyBillingResourceGroupAttachedWorkspaces", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyBillingResourceGroupAttachedWorkspacesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyBillingResourceGroupContainerNetwork(self, request):
+        r"""更新第三方资源组独立容器网络配置
+
+        :param request: Request instance for ModifyBillingResourceGroupContainerNetwork.
+        :type request: :class:`tencentcloud.tione.v20211111.models.ModifyBillingResourceGroupContainerNetworkRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ModifyBillingResourceGroupContainerNetworkResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyBillingResourceGroupContainerNetwork", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyBillingResourceGroupContainerNetworkResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyBillingResourceGroupEnableModels(self, request):
+        r"""更新资源组可用模块
+
+        :param request: Request instance for ModifyBillingResourceGroupEnableModels.
+        :type request: :class:`tencentcloud.tione.v20211111.models.ModifyBillingResourceGroupEnableModelsRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ModifyBillingResourceGroupEnableModelsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyBillingResourceGroupEnableModels", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyBillingResourceGroupEnableModelsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyBillingResourceGroupHotBackup(self, request):
+        r"""更新是否热备资源组
+
+        :param request: Request instance for ModifyBillingResourceGroupHotBackup.
+        :type request: :class:`tencentcloud.tione.v20211111.models.ModifyBillingResourceGroupHotBackupRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ModifyBillingResourceGroupHotBackupResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyBillingResourceGroupHotBackup", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyBillingResourceGroupHotBackupResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyBillingResourceGroupPresetResource(self, request):
+        r"""更新资源组预设资源
+
+        :param request: Request instance for ModifyBillingResourceGroupPresetResource.
+        :type request: :class:`tencentcloud.tione.v20211111.models.ModifyBillingResourceGroupPresetResourceRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ModifyBillingResourceGroupPresetResourceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyBillingResourceGroupPresetResource", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyBillingResourceGroupPresetResourceResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyBillingResourceGroupQuota(self, request):
+        r"""修改资源组配额
+
+        :param request: Request instance for ModifyBillingResourceGroupQuota.
+        :type request: :class:`tencentcloud.tione.v20211111.models.ModifyBillingResourceGroupQuotaRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ModifyBillingResourceGroupQuotaResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyBillingResourceGroupQuota", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyBillingResourceGroupQuotaResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyBillingResourceGroupScheduleStrategy(self, request):
+        r"""更新资源组资源出借范围、调度策略、回收策略
+
+        :param request: Request instance for ModifyBillingResourceGroupScheduleStrategy.
+        :type request: :class:`tencentcloud.tione.v20211111.models.ModifyBillingResourceGroupScheduleStrategyRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ModifyBillingResourceGroupScheduleStrategyResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyBillingResourceGroupScheduleStrategy", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyBillingResourceGroupScheduleStrategyResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyBillingResourceGroupSpaceEditEnabled(self, request):
+        r"""修改资源组空间内编辑开关
+
+        :param request: Request instance for ModifyBillingResourceGroupSpaceEditEnabled.
+        :type request: :class:`tencentcloud.tione.v20211111.models.ModifyBillingResourceGroupSpaceEditEnabledRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ModifyBillingResourceGroupSpaceEditEnabledResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyBillingResourceGroupSpaceEditEnabled", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyBillingResourceGroupSpaceEditEnabledResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyEvaluationModelInfo(self, request):
         r"""编辑待评测模型服务配置；按供应商编辑与单独编辑模型互斥，Supplier 与 ModelInfo 必须且只能填写一个
 
@@ -4392,6 +4831,29 @@ class TioneClient(AbstractClient):
             body = self.call("PushTrainingMetrics", params, headers=headers)
             response = json.loads(body)
             model = models.PushTrainingMetricsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ReleaseBillingPostpaidSWInstances(self, request):
+        r"""释放按量计费的纳管节点
+
+        :param request: Request instance for ReleaseBillingPostpaidSWInstances.
+        :type request: :class:`tencentcloud.tione.v20211111.models.ReleaseBillingPostpaidSWInstancesRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ReleaseBillingPostpaidSWInstancesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ReleaseBillingPostpaidSWInstances", params, headers=headers)
+            response = json.loads(body)
+            model = models.ReleaseBillingPostpaidSWInstancesResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

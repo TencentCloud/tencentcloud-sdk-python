@@ -110,5 +110,8 @@ UNAUTHORIZEDOPERATION_PERMISSIONDENIED = 'UnauthorizedOperation.PermissionDenied
 # UnsupportedOperation.InvalidInstanceState
 UNSUPPORTEDOPERATION_INVALIDINSTANCESTATE = 'UnsupportedOperation.InvalidInstanceState'
 
+# ipv4_quota 126 exceeds 125, large quota public network instance is not supported yet
+UNSUPPORTEDOPERATION_LARGEQUOTANOTSUPPORTED = 'UnsupportedOperation.LargeQuotaNotSupported'
+
 # UnsupportedOperation.LegacyCompatBatchMixed
 UNSUPPORTEDOPERATION_LEGACYCOMPATBATCHMIXED = 'UnsupportedOperation.LegacyCompatBatchMixed'

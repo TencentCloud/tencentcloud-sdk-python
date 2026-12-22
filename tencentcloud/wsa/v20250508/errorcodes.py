@@ -20,6 +20,9 @@ INTERNALERROR = 'InternalError'
 # 参数错误。
 INVALIDPARAMETER = 'InvalidParameter'
 
+# 该版本未开通，请在控制台开启对应版本
+INVALIDPARAMETER_VERSIONNOTENABLED = 'InvalidParameter.VersionNotEnabled'
+
 # 请求的次数超过了频率限制。
 REQUESTLIMITEXCEEDED = 'RequestLimitExceeded'
 

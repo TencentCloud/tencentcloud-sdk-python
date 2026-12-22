@@ -3698,6 +3698,8 @@ class CreatePreCacheImageTaskRequest(AbstractModel):
         :type Image: str
         :param _ImageRegistryType: <p>镜像仓库类型：<code>enterprise</code>、<code>personal</code>、<code>custom</code></p><p>枚举值：</p><ul><li>enterprise： tcr 企业容器镜像服务</li><li>personal： ccr 个人容器镜像服务</li></ul>
         :type ImageRegistryType: str
+        :param _ImageRegistryConfig: <p>镜像仓库配置</p>
+        :type ImageRegistryConfig: :class:`tencentcloud.ags.v20250920.models.ImageRegistryConfig`
         :param _PreCacheType: <p>镜像预热类型</p><p>枚举值：</p><ul><li>image： 镜像预热</li><li>image_volume： 镜像卷预热</li></ul><p>默认值：image</p>
         :type PreCacheType: str
         :param _IdleTTL: <p>镜像或镜像卷的闲置清理设置。</p><p>枚举值：</p><ul><li>inherit： 继承账号配置的自动清理策略</li><li>0： 永不自动清理</li><li>正整数加 m/h/d： 空闲相应时间后自动清理</li></ul><p>默认值：inherit</p><p>新建资源时，未传此参数则继承账号策略。重复预热并复用已有资源时，未传此参数则保留原设置。</p>
@@ -3705,6 +3707,7 @@ class CreatePreCacheImageTaskRequest(AbstractModel):
         """
         self._Image = None
         self._ImageRegistryType = None
+        self._ImageRegistryConfig = None
         self._PreCacheType = None
         self._IdleTTL = None
 
@@ -3729,6 +3732,17 @@ class CreatePreCacheImageTaskRequest(AbstractModel):
     @ImageRegistryType.setter
     def ImageRegistryType(self, ImageRegistryType):
         self._ImageRegistryType = ImageRegistryType
+
+    @property
+    def ImageRegistryConfig(self):
+        r"""<p>镜像仓库配置</p>
+        :rtype: :class:`tencentcloud.ags.v20250920.models.ImageRegistryConfig`
+        """
+        return self._ImageRegistryConfig
+
+    @ImageRegistryConfig.setter
+    def ImageRegistryConfig(self, ImageRegistryConfig):
+        self._ImageRegistryConfig = ImageRegistryConfig
 
     @property
     def PreCacheType(self):
@@ -3756,6 +3770,9 @@ class CreatePreCacheImageTaskRequest(AbstractModel):
     def _deserialize(self, params):
         self._Image = params.get("Image")
         self._ImageRegistryType = params.get("ImageRegistryType")
+        if params.get("ImageRegistryConfig") is not None:
+            self._ImageRegistryConfig = ImageRegistryConfig()
+            self._ImageRegistryConfig._deserialize(params.get("ImageRegistryConfig"))
         self._PreCacheType = params.get("PreCacheType")
         self._IdleTTL = params.get("IdleTTL")
         memeber_set = set(params.keys())
@@ -13536,6 +13553,125 @@ class HttpGetAction(AbstractModel):
         self._Path = params.get("Path")
         self._Port = params.get("Port")
         self._Scheme = params.get("Scheme")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ImageRegistryConfig(AbstractModel):
+    r"""镜像仓库配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CredentialId: <p>registry 凭证资源 ID，作为唯一 credential 字段</p>
+        :type CredentialId: str
+        :param _NetworkConfig: <p>registry 只能通过用户 VPC 访问时传入</p>
+        :type NetworkConfig: :class:`tencentcloud.ags.v20250920.models.ImageRegistryNetworkConfig`
+        """
+        self._CredentialId = None
+        self._NetworkConfig = None
+
+    @property
+    def CredentialId(self):
+        r"""<p>registry 凭证资源 ID，作为唯一 credential 字段</p>
+        :rtype: str
+        """
+        return self._CredentialId
+
+    @CredentialId.setter
+    def CredentialId(self, CredentialId):
+        self._CredentialId = CredentialId
+
+    @property
+    def NetworkConfig(self):
+        r"""<p>registry 只能通过用户 VPC 访问时传入</p>
+        :rtype: :class:`tencentcloud.ags.v20250920.models.ImageRegistryNetworkConfig`
+        """
+        return self._NetworkConfig
+
+    @NetworkConfig.setter
+    def NetworkConfig(self, NetworkConfig):
+        self._NetworkConfig = NetworkConfig
+
+
+    def _deserialize(self, params):
+        self._CredentialId = params.get("CredentialId")
+        if params.get("NetworkConfig") is not None:
+            self._NetworkConfig = ImageRegistryNetworkConfig()
+            self._NetworkConfig._deserialize(params.get("NetworkConfig"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ImageRegistryNetworkConfig(AbstractModel):
+    r"""镜像仓库网络配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _VpcId: <p>镜像仓库所在vpc，ImageRegistryNetworkConfig 非空时必填</p>
+        :type VpcId: str
+        :param _SubnetId: <p>镜像仓库所在subnet，ImageRegistryNetworkConfig 非空时必填</p>
+        :type SubnetId: str
+        :param _SecurityGroupId: <p>可以访问镜像仓库的安全组，ImageRegistryNetworkConfig 非空时必填</p>
+        :type SecurityGroupId: str
+        """
+        self._VpcId = None
+        self._SubnetId = None
+        self._SecurityGroupId = None
+
+    @property
+    def VpcId(self):
+        r"""<p>镜像仓库所在vpc，ImageRegistryNetworkConfig 非空时必填</p>
+        :rtype: str
+        """
+        return self._VpcId
+
+    @VpcId.setter
+    def VpcId(self, VpcId):
+        self._VpcId = VpcId
+
+    @property
+    def SubnetId(self):
+        r"""<p>镜像仓库所在subnet，ImageRegistryNetworkConfig 非空时必填</p>
+        :rtype: str
+        """
+        return self._SubnetId
+
+    @SubnetId.setter
+    def SubnetId(self, SubnetId):
+        self._SubnetId = SubnetId
+
+    @property
+    def SecurityGroupId(self):
+        r"""<p>可以访问镜像仓库的安全组，ImageRegistryNetworkConfig 非空时必填</p>
+        :rtype: str
+        """
+        return self._SecurityGroupId
+
+    @SecurityGroupId.setter
+    def SecurityGroupId(self, SecurityGroupId):
+        self._SecurityGroupId = SecurityGroupId
+
+
+    def _deserialize(self, params):
+        self._VpcId = params.get("VpcId")
+        self._SubnetId = params.get("SubnetId")
+        self._SecurityGroupId = params.get("SecurityGroupId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

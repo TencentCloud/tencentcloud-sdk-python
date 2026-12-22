@@ -3587,6 +3587,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeAgentRunModePolicy(
+            self,
+            request: models.DescribeAgentRunModePolicyRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAgentRunModePolicyResponse:
+        """
+        返回客户端自定义运行参数和业务优先、安全优先、自定义三组主机的独立分页列表。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAgentRunModePolicy"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAgentRunModePolicyResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeAgentRunPolicy(
             self,
             request: models.DescribeAgentRunPolicyRequest,
@@ -3600,6 +3618,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeAgentRunPolicy"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeAgentRunPolicyResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeAgentSecurityConfig(
+            self,
+            request: models.DescribeAgentSecurityConfigRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAgentSecurityConfigResponse:
+        """
+        查询 CSC 独立客户端配置和日志采集资产范围，与 ModifyAgentSecurityConfig 配套使用。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAgentSecurityConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAgentSecurityConfigResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -4392,6 +4428,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeBucketInvokeIpList"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeBucketInvokeIpListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCFGRiskClassifyTrend(
+            self,
+            request: models.DescribeCFGRiskClassifyTrendRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCFGRiskClassifyTrendResponse:
+        """
+        云资源配置风险按处置分类统计趋势
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCFGRiskClassifyTrend"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCFGRiskClassifyTrendResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -8849,6 +8903,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeLogAnalysisAccessAutoSyncConfig(
+            self,
+            request: models.DescribeLogAnalysisAccessAutoSyncConfigRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisAccessAutoSyncConfigResponse:
+        """
+        查询当前集团的日志存储配置自动同步策略。开启后，源账号的日志接入与存储配置将自动同步给存量及新纳管的集团成员账号。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisAccessAutoSyncConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisAccessAutoSyncConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeLogAnalysisAccessConfig(
             self,
             request: models.DescribeLogAnalysisAccessConfigRequest,
@@ -8862,6 +8934,42 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeLogAnalysisAccessConfig"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeLogAnalysisAccessConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLogAnalysisStorageLanguage(
+            self,
+            request: models.DescribeLogAnalysisStorageLanguageRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisStorageLanguageResponse:
+        """
+        查询日志中心存储语言配置列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisStorageLanguage"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisStorageLanguageResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLogAnalysisStoreRegion(
+            self,
+            request: models.DescribeLogAnalysisStoreRegionRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisStoreRegionResponse:
+        """
+        获取用户日志存储地域
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisStoreRegion"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisStoreRegionResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -9186,6 +9294,42 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeNetAttackSetting"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeNetAttackSettingResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeNetScanQuotaInfo(
+            self,
+            request: models.DescribeNetScanQuotaInfoRequest,
+            opts: Dict = None,
+    ) -> models.DescribeNetScanQuotaInfoResponse:
+        """
+        网络扫描用户配额信息
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeNetScanQuotaInfo"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeNetScanQuotaInfoResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeNetScanVulRiskDetail(
+            self,
+            request: models.DescribeNetScanVulRiskDetailRequest,
+            opts: Dict = None,
+    ) -> models.DescribeNetScanVulRiskDetailResponse:
+        """
+        查询单条漏洞风险详情
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeNetScanVulRiskDetail"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeNetScanVulRiskDetailResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -9767,6 +9911,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeRiskCenterScanPlans(
+            self,
+            request: models.DescribeRiskCenterScanPlansRequest,
+            opts: Dict = None,
+    ) -> models.DescribeRiskCenterScanPlansResponse:
+        """
+        风险中心周期扫描计划
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeRiskCenterScanPlans"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeRiskCenterScanPlansResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeRiskCenterServerRiskList(
             self,
             request: models.DescribeRiskCenterServerRiskListRequest,
@@ -9888,6 +10050,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeRiskRuleDetail"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeRiskRuleDetailResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeRiskRuleParams(
+            self,
+            request: models.DescribeRiskRuleParamsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeRiskRuleParamsResponse:
+        """
+        查询风险规则自定义阈值表单及所选账号的当前配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeRiskRuleParams"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeRiskRuleParamsResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -10271,6 +10451,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeScanTaskStatus(
+            self,
+            request: models.DescribeScanTaskStatusRequest,
+            opts: Dict = None,
+    ) -> models.DescribeScanTaskStatusResponse:
+        """
+        获取指定扫描任务ID对应任务信息
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeScanTaskStatus"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeScanTaskStatusResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeScfCustomDomainEndpoints(
             self,
             request: models.DescribeScfCustomDomainEndpointsRequest,
@@ -10302,6 +10500,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeSearchBugInfo"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeSearchBugInfoResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeSecurityGroupBindCVMs(
+            self,
+            request: models.DescribeSecurityGroupBindCVMsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeSecurityGroupBindCVMsResponse:
+        """
+        根据安全组ID查询绑定了该安全组的云服务器（CVM）实例ID列表，用于安全组详情展示“关联实例”场景。仅支持腾讯云，结果按当前账号（含集团账号成员）可见范围过滤，单次最多返回2000个实例ID。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeSecurityGroupBindCVMs"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeSecurityGroupBindCVMsResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -11525,6 +11741,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyAgentRunModePolicy(
+            self,
+            request: models.ModifyAgentRunModePolicyRequest,
+            opts: Dict = None,
+    ) -> models.ModifyAgentRunModePolicyResponse:
+        """
+        按需修改自定义参数和两类模式的机器归属；四组 实例 ID 合计去重后最多 3000 台。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyAgentRunModePolicy"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyAgentRunModePolicyResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyAgentRunPolicy(
             self,
             request: models.ModifyAgentRunPolicyRequest,
@@ -11538,6 +11772,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "ModifyAgentRunPolicy"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyAgentRunPolicyResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyAgentSecurityConfig(
+            self,
+            request: models.ModifyAgentSecurityConfigRequest,
+            opts: Dict = None,
+    ) -> models.ModifyAgentSecurityConfigResponse:
+        """
+        按需修改 CSC 独立客户端配置和日志采集资产范围，与 DescribeAgentSecurityConfig 配套使用。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyAgentSecurityConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyAgentSecurityConfigResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -12893,6 +13145,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyLogAnalysisAccessAutoSyncConfig(
+            self,
+            request: models.ModifyLogAnalysisAccessAutoSyncConfigRequest,
+            opts: Dict = None,
+    ) -> models.ModifyLogAnalysisAccessAutoSyncConfigResponse:
+        """
+        开启、修改或关闭当前集团的日志存储配置自动同步策略。开启后，除对当前符合条件的成员账号执行同步外，后续新纳管进集团的账号也将由后台定时任务自动同步源账号配置。关闭时仅需传入 Enabled=false。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyLogAnalysisAccessAutoSyncConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyLogAnalysisAccessAutoSyncConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyLogAnalysisAccessConfig(
             self,
             request: models.ModifyLogAnalysisAccessConfigRequest,
@@ -12911,6 +13181,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyLogAnalysisCLSDeliveryConfig(
+            self,
+            request: models.ModifyLogAnalysisCLSDeliveryConfigRequest,
+            opts: Dict = None,
+    ) -> models.ModifyLogAnalysisCLSDeliveryConfigResponse:
+        """
+        保存CLS接入配置，只写接入账号；未接入时按当前用户建接入配置（即首次接入），已接入时更新member_appids
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyLogAnalysisCLSDeliveryConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyLogAnalysisCLSDeliveryConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyLogAnalysisCLSDeliveryDetail(
             self,
             request: models.ModifyLogAnalysisCLSDeliveryDetailRequest,
@@ -12924,6 +13212,78 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "ModifyLogAnalysisCLSDeliveryDetail"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyLogAnalysisCLSDeliveryDetailResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyLogAnalysisKafkaDeliveryConfig(
+            self,
+            request: models.ModifyLogAnalysisKafkaDeliveryConfigRequest,
+            opts: Dict = None,
+    ) -> models.ModifyLogAnalysisKafkaDeliveryConfigResponse:
+        """
+        保存Kafka接入配置及投递规则
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyLogAnalysisKafkaDeliveryConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyLogAnalysisKafkaDeliveryConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyLogAnalysisKafkaDeliveryDetail(
+            self,
+            request: models.ModifyLogAnalysisKafkaDeliveryDetailRequest,
+            opts: Dict = None,
+    ) -> models.ModifyLogAnalysisKafkaDeliveryDetailResponse:
+        """
+        保存Kafka投递规则
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyLogAnalysisKafkaDeliveryDetail"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyLogAnalysisKafkaDeliveryDetailResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyLogAnalysisSplunkDeliveryConfig(
+            self,
+            request: models.ModifyLogAnalysisSplunkDeliveryConfigRequest,
+            opts: Dict = None,
+    ) -> models.ModifyLogAnalysisSplunkDeliveryConfigResponse:
+        """
+        保存 SPLUNK 投递配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyLogAnalysisSplunkDeliveryConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyLogAnalysisSplunkDeliveryConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyLogAnalysisStorageLanguage(
+            self,
+            request: models.ModifyLogAnalysisStorageLanguageRequest,
+            opts: Dict = None,
+    ) -> models.ModifyLogAnalysisStorageLanguageResponse:
+        """
+        修改日志中心存储语言配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyLogAnalysisStorageLanguage"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyLogAnalysisStorageLanguageResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -13401,6 +13761,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "ModifyRiskLoginDetectConfigEDR"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyRiskLoginDetectConfigEDRResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyRiskRuleParams(
+            self,
+            request: models.ModifyRiskRuleParamsRequest,
+            opts: Dict = None,
+    ) -> models.ModifyRiskRuleParamsResponse:
+        """
+        修改风险规则自定义阈值
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyRiskRuleParams"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyRiskRuleParamsResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

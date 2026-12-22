@@ -116,6 +116,9 @@ FAILEDOPERATION_EXECTAGFAIL = 'FailedOperation.ExecTagFail'
 # 余额不足冻结失败。
 FAILEDOPERATION_FREEZEBILLFAILED = 'FailedOperation.FreezeBillFailed'
 
+# 生成id失败。
+FAILEDOPERATION_GENERATEIDFAIL = 'FailedOperation.GenerateIdFail'
+
 # 白名单免费配额不足。
 FAILEDOPERATION_INSUFFICIENTWHITELISTQUOTA = 'FailedOperation.InsufficientWhitelistQuota'
 
@@ -326,6 +329,9 @@ INVALIDPARAMETERVALUE_AIMARKETOUTPUTCONFIGEMPTY = 'InvalidParameterValue.AIMarke
 # AI市场公共算法版本Id不存在
 INVALIDPARAMETERVALUE_AIMARKETPUBLICALGOVERSIONNOTEXIST = 'InvalidParameterValue.AIMarketPublicAlgoVersionNotExist'
 
+# 参数已存在。
+INVALIDPARAMETERVALUE_ALREADYEXIST = 'InvalidParameterValue.AlreadyExist'
+
 # 无效的自动重启次数
 INVALIDPARAMETERVALUE_BACKOFFLIMITILLEGAL = 'InvalidParameterValue.BackOffLimitIllegal'
 
@@ -418,6 +424,9 @@ INVALIDPARAMETERVALUE_INVALIDFILTER = 'InvalidParameterValue.InvalidFilter'
 
 # 非法镜像
 INVALIDPARAMETERVALUE_INVALIDIMAGENAME = 'InvalidParameterValue.InvalidImageName'
+
+# 非法命名。
+INVALIDPARAMETERVALUE_INVALIDNAME = 'InvalidParameterValue.InvalidName'
 
 # 非法资源规格
 INVALIDPARAMETERVALUE_INVALIDRESOURCESPEC = 'InvalidParameterValue.InvalidResourceSpec'

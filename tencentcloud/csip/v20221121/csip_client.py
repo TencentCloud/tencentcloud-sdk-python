@@ -4573,6 +4573,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeAgentRunModePolicy(self, request):
+        r"""返回客户端自定义运行参数和业务优先、安全优先、自定义三组主机的独立分页列表。
+
+        :param request: Request instance for DescribeAgentRunModePolicy.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeAgentRunModePolicyRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeAgentRunModePolicyResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeAgentRunModePolicy", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeAgentRunModePolicyResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeAgentRunPolicy(self, request):
         r"""查询客户端运行策略（策略组），从DescribeAgentRunMode拆分出的独立接口
 
@@ -4587,6 +4610,29 @@ class CsipClient(AbstractClient):
             body = self.call("DescribeAgentRunPolicy", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeAgentRunPolicyResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeAgentSecurityConfig(self, request):
+        r"""查询 CSC 独立客户端配置和日志采集资产范围，与 ModifyAgentSecurityConfig 配套使用。
+
+        :param request: Request instance for DescribeAgentSecurityConfig.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeAgentSecurityConfigRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeAgentSecurityConfigResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeAgentSecurityConfig", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeAgentSecurityConfigResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -5599,6 +5645,29 @@ class CsipClient(AbstractClient):
             body = self.call("DescribeBucketInvokeIpList", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeBucketInvokeIpListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCFGRiskClassifyTrend(self, request):
+        r"""云资源配置风险按处置分类统计趋势
+
+        :param request: Request instance for DescribeCFGRiskClassifyTrend.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCFGRiskClassifyTrendRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCFGRiskClassifyTrendResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCFGRiskClassifyTrend", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCFGRiskClassifyTrendResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -11295,6 +11364,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeLogAnalysisAccessAutoSyncConfig(self, request):
+        r"""查询当前集团的日志存储配置自动同步策略。开启后，源账号的日志接入与存储配置将自动同步给存量及新纳管的集团成员账号。
+
+        :param request: Request instance for DescribeLogAnalysisAccessAutoSyncConfig.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisAccessAutoSyncConfigRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisAccessAutoSyncConfigResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeLogAnalysisAccessAutoSyncConfig", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeLogAnalysisAccessAutoSyncConfigResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeLogAnalysisAccessConfig(self, request):
         r"""查询日志接入概览信息列表。返回当前版本配置、检索页的 V1 栏，以及存储页和投递页使用的可配置产品列表。
 
@@ -11309,6 +11401,52 @@ class CsipClient(AbstractClient):
             body = self.call("DescribeLogAnalysisAccessConfig", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeLogAnalysisAccessConfigResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeLogAnalysisStorageLanguage(self, request):
+        r"""查询日志中心存储语言配置列表
+
+        :param request: Request instance for DescribeLogAnalysisStorageLanguage.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisStorageLanguageRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisStorageLanguageResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeLogAnalysisStorageLanguage", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeLogAnalysisStorageLanguageResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeLogAnalysisStoreRegion(self, request):
+        r"""获取用户日志存储地域
+
+        :param request: Request instance for DescribeLogAnalysisStoreRegion.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisStoreRegionRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisStoreRegionResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeLogAnalysisStoreRegion", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeLogAnalysisStoreRegionResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -11723,6 +11861,52 @@ class CsipClient(AbstractClient):
             body = self.call("DescribeNetAttackSetting", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeNetAttackSettingResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeNetScanQuotaInfo(self, request):
+        r"""网络扫描用户配额信息
+
+        :param request: Request instance for DescribeNetScanQuotaInfo.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeNetScanQuotaInfoRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeNetScanQuotaInfoResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeNetScanQuotaInfo", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeNetScanQuotaInfoResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeNetScanVulRiskDetail(self, request):
+        r"""查询单条漏洞风险详情
+
+        :param request: Request instance for DescribeNetScanVulRiskDetail.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeNetScanVulRiskDetailRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeNetScanVulRiskDetailResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeNetScanVulRiskDetail", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeNetScanVulRiskDetailResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -12468,6 +12652,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeRiskCenterScanPlans(self, request):
+        r"""风险中心周期扫描计划
+
+        :param request: Request instance for DescribeRiskCenterScanPlans.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeRiskCenterScanPlansRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeRiskCenterScanPlansResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeRiskCenterScanPlans", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeRiskCenterScanPlansResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeRiskCenterServerRiskList(self, request):
         r"""获取风险服务列表
 
@@ -12620,6 +12827,29 @@ class CsipClient(AbstractClient):
             body = self.call("DescribeRiskRuleDetail", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeRiskRuleDetailResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeRiskRuleParams(self, request):
+        r"""查询风险规则自定义阈值表单及所选账号的当前配置
+
+        :param request: Request instance for DescribeRiskRuleParams.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeRiskRuleParamsRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeRiskRuleParamsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeRiskRuleParams", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeRiskRuleParamsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -13112,6 +13342,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeScanTaskStatus(self, request):
+        r"""获取指定扫描任务ID对应任务信息
+
+        :param request: Request instance for DescribeScanTaskStatus.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeScanTaskStatusRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeScanTaskStatusResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeScanTaskStatus", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeScanTaskStatusResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeScfCustomDomainEndpoints(self, request):
         r"""查询腾讯云SCF自定义域名端点列表
 
@@ -13149,6 +13402,29 @@ class CsipClient(AbstractClient):
             body = self.call("DescribeSearchBugInfo", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeSearchBugInfoResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeSecurityGroupBindCVMs(self, request):
+        r"""根据安全组ID查询绑定了该安全组的云服务器（CVM）实例ID列表，用于安全组详情展示“关联实例”场景。仅支持腾讯云，结果按当前账号（含集团账号成员）可见范围过滤，单次最多返回2000个实例ID。
+
+        :param request: Request instance for DescribeSecurityGroupBindCVMs.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeSecurityGroupBindCVMsRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeSecurityGroupBindCVMsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeSecurityGroupBindCVMs", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeSecurityGroupBindCVMsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -14711,6 +14987,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifyAgentRunModePolicy(self, request):
+        r"""按需修改自定义参数和两类模式的机器归属；四组 实例 ID 合计去重后最多 3000 台。
+
+        :param request: Request instance for ModifyAgentRunModePolicy.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifyAgentRunModePolicyRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifyAgentRunModePolicyResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyAgentRunModePolicy", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyAgentRunModePolicyResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyAgentRunPolicy(self, request):
         r"""修改客户端运行策略（策略组），支持设置自定义策略及关联机器列表
 
@@ -14725,6 +15024,29 @@ class CsipClient(AbstractClient):
             body = self.call("ModifyAgentRunPolicy", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyAgentRunPolicyResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyAgentSecurityConfig(self, request):
+        r"""按需修改 CSC 独立客户端配置和日志采集资产范围，与 DescribeAgentSecurityConfig 配套使用。
+
+        :param request: Request instance for ModifyAgentSecurityConfig.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifyAgentSecurityConfigRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifyAgentSecurityConfigResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyAgentSecurityConfig", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyAgentSecurityConfigResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -16459,6 +16781,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifyLogAnalysisAccessAutoSyncConfig(self, request):
+        r"""开启、修改或关闭当前集团的日志存储配置自动同步策略。开启后，除对当前符合条件的成员账号执行同步外，后续新纳管进集团的账号也将由后台定时任务自动同步源账号配置。关闭时仅需传入 Enabled=false。
+
+        :param request: Request instance for ModifyLogAnalysisAccessAutoSyncConfig.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifyLogAnalysisAccessAutoSyncConfigRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifyLogAnalysisAccessAutoSyncConfigResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyLogAnalysisAccessAutoSyncConfig", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyLogAnalysisAccessAutoSyncConfigResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyLogAnalysisAccessConfig(self, request):
         r"""修改日志接入概览信息
 
@@ -16482,6 +16827,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifyLogAnalysisCLSDeliveryConfig(self, request):
+        r"""保存CLS接入配置，只写接入账号；未接入时按当前用户建接入配置（即首次接入），已接入时更新member_appids
+
+        :param request: Request instance for ModifyLogAnalysisCLSDeliveryConfig.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifyLogAnalysisCLSDeliveryConfigRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifyLogAnalysisCLSDeliveryConfigResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyLogAnalysisCLSDeliveryConfig", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyLogAnalysisCLSDeliveryConfigResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyLogAnalysisCLSDeliveryDetail(self, request):
         r"""保存CLS投递规则
 
@@ -16496,6 +16864,98 @@ class CsipClient(AbstractClient):
             body = self.call("ModifyLogAnalysisCLSDeliveryDetail", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyLogAnalysisCLSDeliveryDetailResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyLogAnalysisKafkaDeliveryConfig(self, request):
+        r"""保存Kafka接入配置及投递规则
+
+        :param request: Request instance for ModifyLogAnalysisKafkaDeliveryConfig.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifyLogAnalysisKafkaDeliveryConfigRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifyLogAnalysisKafkaDeliveryConfigResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyLogAnalysisKafkaDeliveryConfig", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyLogAnalysisKafkaDeliveryConfigResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyLogAnalysisKafkaDeliveryDetail(self, request):
+        r"""保存Kafka投递规则
+
+        :param request: Request instance for ModifyLogAnalysisKafkaDeliveryDetail.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifyLogAnalysisKafkaDeliveryDetailRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifyLogAnalysisKafkaDeliveryDetailResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyLogAnalysisKafkaDeliveryDetail", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyLogAnalysisKafkaDeliveryDetailResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyLogAnalysisSplunkDeliveryConfig(self, request):
+        r"""保存 SPLUNK 投递配置
+
+        :param request: Request instance for ModifyLogAnalysisSplunkDeliveryConfig.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifyLogAnalysisSplunkDeliveryConfigRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifyLogAnalysisSplunkDeliveryConfigResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyLogAnalysisSplunkDeliveryConfig", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyLogAnalysisSplunkDeliveryConfigResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyLogAnalysisStorageLanguage(self, request):
+        r"""修改日志中心存储语言配置
+
+        :param request: Request instance for ModifyLogAnalysisStorageLanguage.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifyLogAnalysisStorageLanguageRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifyLogAnalysisStorageLanguageResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyLogAnalysisStorageLanguage", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyLogAnalysisStorageLanguageResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -17103,6 +17563,29 @@ class CsipClient(AbstractClient):
             body = self.call("ModifyRiskLoginDetectConfigEDR", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyRiskLoginDetectConfigEDRResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyRiskRuleParams(self, request):
+        r"""修改风险规则自定义阈值
+
+        :param request: Request instance for ModifyRiskRuleParams.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifyRiskRuleParamsRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifyRiskRuleParamsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyRiskRuleParams", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyRiskRuleParamsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

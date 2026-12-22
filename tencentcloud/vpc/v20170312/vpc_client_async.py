@@ -2671,6 +2671,24 @@ class VpcClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeleteSecurityGroups(
+            self,
+            request: models.DeleteSecurityGroupsRequest,
+            opts: Dict = None,
+    ) -> models.DeleteSecurityGroupsResponse:
+        """
+        批量删除安全组
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteSecurityGroups"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteSecurityGroupsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DeleteServiceTemplate(
             self,
             request: models.DeleteServiceTemplateRequest,

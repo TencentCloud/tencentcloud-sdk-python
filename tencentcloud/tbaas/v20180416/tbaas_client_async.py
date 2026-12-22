@@ -25,6 +25,24 @@ class TbaasClient(AbstractClient):
     _endpoint = 'tbaas.tencentcloudapi.com'
     _service = 'tbaas'
 
+    async def AllocateGrouptoMember(
+            self,
+            request: models.AllocateGrouptoMemberRequest,
+            opts: Dict = None,
+    ) -> models.AllocateGrouptoMemberResponse:
+        """
+        为联盟成员分配组织
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "AllocateGrouptoMember"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.AllocateGrouptoMemberResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ApplyChainMakerBatchUserCert(
             self,
             request: models.ApplyChainMakerBatchUserCertRequest,
@@ -110,6 +128,24 @@ class TbaasClient(AbstractClient):
         kwargs["action"] = "DownloadUserCert"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DownloadUserCertResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ExportCrossRegionLocalConfigFile(
+            self,
+            request: models.ExportCrossRegionLocalConfigFileRequest,
+            opts: Dict = None,
+    ) -> models.ExportCrossRegionLocalConfigFileResponse:
+        """
+        导出跨域互联本地配置文件
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ExportCrossRegionLocalConfigFile"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ExportCrossRegionLocalConfigFileResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -218,6 +254,42 @@ class TbaasClient(AbstractClient):
         kwargs["action"] = "GetTransactionDetailForUser"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.GetTransactionDetailForUserResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def InviteConsortiumMemberJoinFabricChannel(
+            self,
+            request: models.InviteConsortiumMemberJoinFabricChannelRequest,
+            opts: Dict = None,
+    ) -> models.InviteConsortiumMemberJoinFabricChannelResponse:
+        """
+        邀请联盟成员加入Fabric通道
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "InviteConsortiumMemberJoinFabricChannel"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.InviteConsortiumMemberJoinFabricChannelResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def InviteExternalMemberJoinFabricChannel(
+            self,
+            request: models.InviteExternalMemberJoinFabricChannelRequest,
+            opts: Dict = None,
+    ) -> models.InviteExternalMemberJoinFabricChannelResponse:
+        """
+        邀请外部成员加入Fabric通道
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "InviteExternalMemberJoinFabricChannel"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.InviteExternalMemberJoinFabricChannelResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

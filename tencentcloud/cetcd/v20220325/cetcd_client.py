@@ -95,6 +95,29 @@ class CetcdClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DeleteEtcdInstance(self, request):
+        r"""删除etcd实例
+
+        :param request: Request instance for DeleteEtcdInstance.
+        :type request: :class:`tencentcloud.cetcd.v20220325.models.DeleteEtcdInstanceRequest`
+        :rtype: :class:`tencentcloud.cetcd.v20220325.models.DeleteEtcdInstanceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteEtcdInstance", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteEtcdInstanceResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeEtcdAvailableVersions(self, request):
         r"""查看etcd可用版本
 

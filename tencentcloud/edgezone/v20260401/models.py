@@ -127,6 +127,61 @@ class ApplyPublicIpsResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class BgpNeighborAddress(AbstractModel):
+    r"""BgpNeighborAddress 是一个固定含 Ipv4/Ipv6 两个字段的对象，表示该实例BGP邻居地址（仅BGP模式有值，否则为null）。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Ipv4: <p>公网IPv4</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Ipv4: str
+        :param _Ipv6: <p>公网IPv6</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Ipv6: str
+        """
+        self._Ipv4 = None
+        self._Ipv6 = None
+
+    @property
+    def Ipv4(self):
+        r"""<p>公网IPv4</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Ipv4
+
+    @Ipv4.setter
+    def Ipv4(self, Ipv4):
+        self._Ipv4 = Ipv4
+
+    @property
+    def Ipv6(self):
+        r"""<p>公网IPv6</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Ipv6
+
+    @Ipv6.setter
+    def Ipv6(self, Ipv6):
+        self._Ipv6 = Ipv6
+
+
+    def _deserialize(self, params):
+        self._Ipv4 = params.get("Ipv4")
+        self._Ipv6 = params.get("Ipv6")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class CreateEdgeNodeServiceRequest(AbstractModel):
     r"""CreateEdgeNodeService请求参数结构体
 
@@ -590,6 +645,12 @@ class CreatePublicNetworkInstanceRequest(AbstractModel):
         :type BgpPassword: str
         :param _InstanceType: <p>公网实例类型</p><p>枚举值：</p><ul><li>standard： 标准型(默认)</li><li>custom： 自定义型(暂不支持创建)</li></ul>
         :type InstanceType: str
+        :param _OspfAreaId: <p>OSPF Area ID，十进制整数。下发时转成点分格式（如 100 → 0.0.0.100），用于 OSPFv2/OSPFv3 接口的 area 配置</p>
+        :type OspfAreaId: int
+        :param _OspfHelloInterval: <p>OSPF hello 报文间隔（秒）。dead 间隔不单独入参，由它派生：dead = hello × 10</p><p>默认值：1</p>
+        :type OspfHelloInterval: int
+        :param _OspfMd5Password: <p>OSPF 接口 MD5 认证密码</p><p>入参限制：只能用于 OSPF 模式，可打印非空白 ASCII（码值 33 到 126），不能含空格和 &lt; &gt; &amp; &#39; &quot;  空字符串在 OSPF 模式内视同未设置</p>
+        :type OspfMd5Password: str
         """
         self._ZoneId = None
         self._NetworkInstanceName = None
@@ -599,6 +660,9 @@ class CreatePublicNetworkInstanceRequest(AbstractModel):
         self._BgpAsNumber = None
         self._BgpPassword = None
         self._InstanceType = None
+        self._OspfAreaId = None
+        self._OspfHelloInterval = None
+        self._OspfMd5Password = None
 
     @property
     def ZoneId(self):
@@ -688,6 +752,39 @@ class CreatePublicNetworkInstanceRequest(AbstractModel):
     def InstanceType(self, InstanceType):
         self._InstanceType = InstanceType
 
+    @property
+    def OspfAreaId(self):
+        r"""<p>OSPF Area ID，十进制整数。下发时转成点分格式（如 100 → 0.0.0.100），用于 OSPFv2/OSPFv3 接口的 area 配置</p>
+        :rtype: int
+        """
+        return self._OspfAreaId
+
+    @OspfAreaId.setter
+    def OspfAreaId(self, OspfAreaId):
+        self._OspfAreaId = OspfAreaId
+
+    @property
+    def OspfHelloInterval(self):
+        r"""<p>OSPF hello 报文间隔（秒）。dead 间隔不单独入参，由它派生：dead = hello × 10</p><p>默认值：1</p>
+        :rtype: int
+        """
+        return self._OspfHelloInterval
+
+    @OspfHelloInterval.setter
+    def OspfHelloInterval(self, OspfHelloInterval):
+        self._OspfHelloInterval = OspfHelloInterval
+
+    @property
+    def OspfMd5Password(self):
+        r"""<p>OSPF 接口 MD5 认证密码</p><p>入参限制：只能用于 OSPF 模式，可打印非空白 ASCII（码值 33 到 126），不能含空格和 &lt; &gt; &amp; &#39; &quot;  空字符串在 OSPF 模式内视同未设置</p>
+        :rtype: str
+        """
+        return self._OspfMd5Password
+
+    @OspfMd5Password.setter
+    def OspfMd5Password(self, OspfMd5Password):
+        self._OspfMd5Password = OspfMd5Password
+
 
     def _deserialize(self, params):
         self._ZoneId = params.get("ZoneId")
@@ -698,6 +795,9 @@ class CreatePublicNetworkInstanceRequest(AbstractModel):
         self._BgpAsNumber = params.get("BgpAsNumber")
         self._BgpPassword = params.get("BgpPassword")
         self._InstanceType = params.get("InstanceType")
+        self._OspfAreaId = params.get("OspfAreaId")
+        self._OspfHelloInterval = params.get("OspfHelloInterval")
+        self._OspfMd5Password = params.get("OspfMd5Password")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -1612,15 +1712,15 @@ class DescribePublicNetworkInstancesRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _NetworkInstanceId: 公网实例ID
+        :param _NetworkInstanceId: <p>公网实例ID</p>
         :type NetworkInstanceId: str
-        :param _NetworkInstanceName: 公网实例名称
+        :param _NetworkInstanceName: <p>公网实例名称</p>
         :type NetworkInstanceName: str
-        :param _ZoneId: 可用区Id
+        :param _ZoneId: <p>可用区ID</p>
         :type ZoneId: str
-        :param _Offset: 分页偏移量，默认 0
+        :param _Offset: <p>分页偏移量，默认 0</p>
         :type Offset: int
-        :param _Limit: 每页数量，默认 20，最大 100
+        :param _Limit: <p>每页数量，默认 20，最大 100</p>
         :type Limit: int
         """
         self._NetworkInstanceId = None
@@ -1631,7 +1731,7 @@ class DescribePublicNetworkInstancesRequest(AbstractModel):
 
     @property
     def NetworkInstanceId(self):
-        r"""公网实例ID
+        r"""<p>公网实例ID</p>
         :rtype: str
         """
         return self._NetworkInstanceId
@@ -1642,7 +1742,7 @@ class DescribePublicNetworkInstancesRequest(AbstractModel):
 
     @property
     def NetworkInstanceName(self):
-        r"""公网实例名称
+        r"""<p>公网实例名称</p>
         :rtype: str
         """
         return self._NetworkInstanceName
@@ -1653,7 +1753,7 @@ class DescribePublicNetworkInstancesRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""可用区Id
+        r"""<p>可用区ID</p>
         :rtype: str
         """
         return self._ZoneId
@@ -1664,7 +1764,7 @@ class DescribePublicNetworkInstancesRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""分页偏移量，默认 0
+        r"""<p>分页偏移量，默认 0</p>
         :rtype: int
         """
         return self._Offset
@@ -1675,7 +1775,7 @@ class DescribePublicNetworkInstancesRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""每页数量，默认 20，最大 100
+        r"""<p>每页数量，默认 20，最大 100</p>
         :rtype: int
         """
         return self._Limit
@@ -1708,9 +1808,9 @@ class DescribePublicNetworkInstancesResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: 公网实例总数
+        :param _TotalCount: <p>公网实例总数</p>
         :type TotalCount: int
-        :param _PublicNetworkInstanceSet: 公网实例集合
+        :param _PublicNetworkInstanceSet: <p>公网实例集合</p>
         :type PublicNetworkInstanceSet: list of PublicNetworkInstanceInfo
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -1721,7 +1821,7 @@ class DescribePublicNetworkInstancesResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""公网实例总数
+        r"""<p>公网实例总数</p>
         :rtype: int
         """
         return self._TotalCount
@@ -1732,7 +1832,7 @@ class DescribePublicNetworkInstancesResponse(AbstractModel):
 
     @property
     def PublicNetworkInstanceSet(self):
-        r"""公网实例集合
+        r"""<p>公网实例集合</p>
         :rtype: list of PublicNetworkInstanceInfo
         """
         return self._PublicNetworkInstanceSet
@@ -3033,17 +3133,32 @@ class ModifyPublicNetworkInstanceRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _NetworkInstanceId: 公网实例 ID
+        :param _NetworkInstanceId: <p>公网实例 ID</p>
         :type NetworkInstanceId: str
-        :param _NetworkInstanceName: 新实例名称
+        :param _NetworkInstanceName: <p>新实例名称</p>
         :type NetworkInstanceName: str
+        :param _Bandwidth: <p>新带宽</p>
+        :type Bandwidth: int
+        :param _BgpAsNumber: <p>BGP AS号，仅BGP模式实例可修改，仅允许无服务器时修改</p>
+        :type BgpAsNumber: int
+        :param _BgpPassword: <p>BGP认证密码，传空字符串表示清除密码，仅BGP模式实例可修改，仅允许无服务器时修改</p>
+        :type BgpPassword: str
+        :param _OspfAreaId: <p>OSPF Area ID，十进制整数。下发时转成点分格式（如 100 → 0.0.0.100），用于 OSPFv2/OSPFv3 接口的 area 配置</p>
+        :type OspfAreaId: int
+        :param _OspfHelloInterval: <p>OSPF hello 报文间隔（秒）。dead 间隔不单独入参，由它派生：dead = hello × 10</p>
+        :type OspfHelloInterval: int
         """
         self._NetworkInstanceId = None
         self._NetworkInstanceName = None
+        self._Bandwidth = None
+        self._BgpAsNumber = None
+        self._BgpPassword = None
+        self._OspfAreaId = None
+        self._OspfHelloInterval = None
 
     @property
     def NetworkInstanceId(self):
-        r"""公网实例 ID
+        r"""<p>公网实例 ID</p>
         :rtype: str
         """
         return self._NetworkInstanceId
@@ -3054,7 +3169,7 @@ class ModifyPublicNetworkInstanceRequest(AbstractModel):
 
     @property
     def NetworkInstanceName(self):
-        r"""新实例名称
+        r"""<p>新实例名称</p>
         :rtype: str
         """
         return self._NetworkInstanceName
@@ -3063,10 +3178,70 @@ class ModifyPublicNetworkInstanceRequest(AbstractModel):
     def NetworkInstanceName(self, NetworkInstanceName):
         self._NetworkInstanceName = NetworkInstanceName
 
+    @property
+    def Bandwidth(self):
+        r"""<p>新带宽</p>
+        :rtype: int
+        """
+        return self._Bandwidth
+
+    @Bandwidth.setter
+    def Bandwidth(self, Bandwidth):
+        self._Bandwidth = Bandwidth
+
+    @property
+    def BgpAsNumber(self):
+        r"""<p>BGP AS号，仅BGP模式实例可修改，仅允许无服务器时修改</p>
+        :rtype: int
+        """
+        return self._BgpAsNumber
+
+    @BgpAsNumber.setter
+    def BgpAsNumber(self, BgpAsNumber):
+        self._BgpAsNumber = BgpAsNumber
+
+    @property
+    def BgpPassword(self):
+        r"""<p>BGP认证密码，传空字符串表示清除密码，仅BGP模式实例可修改，仅允许无服务器时修改</p>
+        :rtype: str
+        """
+        return self._BgpPassword
+
+    @BgpPassword.setter
+    def BgpPassword(self, BgpPassword):
+        self._BgpPassword = BgpPassword
+
+    @property
+    def OspfAreaId(self):
+        r"""<p>OSPF Area ID，十进制整数。下发时转成点分格式（如 100 → 0.0.0.100），用于 OSPFv2/OSPFv3 接口的 area 配置</p>
+        :rtype: int
+        """
+        return self._OspfAreaId
+
+    @OspfAreaId.setter
+    def OspfAreaId(self, OspfAreaId):
+        self._OspfAreaId = OspfAreaId
+
+    @property
+    def OspfHelloInterval(self):
+        r"""<p>OSPF hello 报文间隔（秒）。dead 间隔不单独入参，由它派生：dead = hello × 10</p>
+        :rtype: int
+        """
+        return self._OspfHelloInterval
+
+    @OspfHelloInterval.setter
+    def OspfHelloInterval(self, OspfHelloInterval):
+        self._OspfHelloInterval = OspfHelloInterval
+
 
     def _deserialize(self, params):
         self._NetworkInstanceId = params.get("NetworkInstanceId")
         self._NetworkInstanceName = params.get("NetworkInstanceName")
+        self._Bandwidth = params.get("Bandwidth")
+        self._BgpAsNumber = params.get("BgpAsNumber")
+        self._BgpPassword = params.get("BgpPassword")
+        self._OspfAreaId = params.get("OspfAreaId")
+        self._OspfHelloInterval = params.get("OspfHelloInterval")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -3268,36 +3443,72 @@ class PublicNetworkInstanceInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _NetworkInstanceId: 公网实例ID
+        :param _NetworkInstanceId: <p>公网实例ID</p>
         :type NetworkInstanceId: str
-        :param _ZoneId: 可用区ID
+        :param _ZoneId: <p>可用区ID</p>
         :type ZoneId: str
-        :param _NetworkInstanceName: 公网实例名称
+        :param _NetworkInstanceName: <p>公网实例名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type NetworkInstanceName: str
-        :param _Bandwidth: 带宽，单位Mbps
+        :param _Bandwidth: <p>带宽，单位Mbps</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Bandwidth: int
-        :param _Line: 线路信息
+        :param _Line: <p>线路信息</p>
         :type Line: str
-        :param _RouteMode: 路由模式，枚举值：STATIC、BGP、OSPF
+        :param _RouteMode: <p>路由模式，枚举值：STATIC、BGP、OSPF</p>
         :type RouteMode: str
-        :param _ServerCount: 关联的物理服务器数量
+        :param _BgpAsNumber: <p>BGP AS号</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BgpAsNumber: int
+        :param _BgpPassword: <p>BGP密码</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BgpPassword: str
+        :param _ServerCount: <p>关联的物理服务器数量</p>
         :type ServerCount: int
-        :param _Ipv4Count: 已申请的Ipv4数量
+        :param _Ipv4Count: <p>已申请的Ipv4数量</p>
         :type Ipv4Count: int
-        :param _Ipv6Count: 已申请的Ipv6数量
+        :param _Ipv6Count: <p>已申请的Ipv6数量</p>
         :type Ipv6Count: int
-        :param _Ipv4CidrSet: 关联的Ipv4网段
+        :param _Ipv4CidrSet: <p>关联的Ipv4网段</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Ipv4CidrSet: list of PublicNetworkSegment
-        :param _Ipv6CidrSet: 关联的Ipv6网段
+        :param _Ipv6CidrSet: <p>关联的Ipv6网段</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Ipv6CidrSet: list of PublicNetworkSegment
-        :param _CreatedAt: 公网实例创建时间
+        :param _CreatedAt: <p>公网实例创建时间</p>
         :type CreatedAt: str
-        :param _UpdatedAt: 公网实例修改时间
+        :param _UpdatedAt: <p>公网实例修改时间</p>
         :type UpdatedAt: str
+        :param _InstanceType: <p>公网实例类型</p><p>枚举值：</p><ul><li>STANDARD： 标准型公网实例</li><li>CUSTOM： 自定义型公网实例</li></ul>
+        :type InstanceType: str
+        :param _TencentSideAs: <p>腾讯侧AS号，仅BGP模式有值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TencentSideAs: int
+        :param _TenantSideAs: <p>租户侧AS号</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type TenantSideAs: int
+        :param _NeighborRemoteAs: <p>BGP邻居remote-as，仅BGP模式有值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type NeighborRemoteAs: int
+        :param _BgpNeighborAddress: <p>BGP模式邻居地址</p>
+        :type BgpNeighborAddress: :class:`tencentcloud.edgezone.v20260401.models.BgpNeighborAddress`
+        :param _AppId: <p>用户 ID</p>
+        :type AppId: str
+        :param _OspfAreaId: <p>OSPF Area ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type OspfAreaId: int
+        :param _OspfHelloInterval: <p>OSPF hello 间隔（秒）</p><p>默认值：1</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type OspfHelloInterval: int
+        :param _OspfDeadInterval: <p>OSPF dead 间隔（秒）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type OspfDeadInterval: int
+        :param _OspfMd5Password: <p>OSPF MD5 认证密码，创建时一次确定，不支持修改和删除</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type OspfMd5Password: str
+        :param _OspfRouterId: <p>腾讯侧 OSPF router-id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type OspfRouterId: str
         """
         self._NetworkInstanceId = None
         self._ZoneId = None
@@ -3305,6 +3516,8 @@ class PublicNetworkInstanceInfo(AbstractModel):
         self._Bandwidth = None
         self._Line = None
         self._RouteMode = None
+        self._BgpAsNumber = None
+        self._BgpPassword = None
         self._ServerCount = None
         self._Ipv4Count = None
         self._Ipv6Count = None
@@ -3312,10 +3525,21 @@ class PublicNetworkInstanceInfo(AbstractModel):
         self._Ipv6CidrSet = None
         self._CreatedAt = None
         self._UpdatedAt = None
+        self._InstanceType = None
+        self._TencentSideAs = None
+        self._TenantSideAs = None
+        self._NeighborRemoteAs = None
+        self._BgpNeighborAddress = None
+        self._AppId = None
+        self._OspfAreaId = None
+        self._OspfHelloInterval = None
+        self._OspfDeadInterval = None
+        self._OspfMd5Password = None
+        self._OspfRouterId = None
 
     @property
     def NetworkInstanceId(self):
-        r"""公网实例ID
+        r"""<p>公网实例ID</p>
         :rtype: str
         """
         return self._NetworkInstanceId
@@ -3326,7 +3550,7 @@ class PublicNetworkInstanceInfo(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""可用区ID
+        r"""<p>可用区ID</p>
         :rtype: str
         """
         return self._ZoneId
@@ -3337,7 +3561,7 @@ class PublicNetworkInstanceInfo(AbstractModel):
 
     @property
     def NetworkInstanceName(self):
-        r"""公网实例名称
+        r"""<p>公网实例名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -3349,7 +3573,7 @@ class PublicNetworkInstanceInfo(AbstractModel):
 
     @property
     def Bandwidth(self):
-        r"""带宽，单位Mbps
+        r"""<p>带宽，单位Mbps</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -3361,7 +3585,7 @@ class PublicNetworkInstanceInfo(AbstractModel):
 
     @property
     def Line(self):
-        r"""线路信息
+        r"""<p>线路信息</p>
         :rtype: str
         """
         return self._Line
@@ -3372,7 +3596,7 @@ class PublicNetworkInstanceInfo(AbstractModel):
 
     @property
     def RouteMode(self):
-        r"""路由模式，枚举值：STATIC、BGP、OSPF
+        r"""<p>路由模式，枚举值：STATIC、BGP、OSPF</p>
         :rtype: str
         """
         return self._RouteMode
@@ -3382,8 +3606,32 @@ class PublicNetworkInstanceInfo(AbstractModel):
         self._RouteMode = RouteMode
 
     @property
+    def BgpAsNumber(self):
+        r"""<p>BGP AS号</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._BgpAsNumber
+
+    @BgpAsNumber.setter
+    def BgpAsNumber(self, BgpAsNumber):
+        self._BgpAsNumber = BgpAsNumber
+
+    @property
+    def BgpPassword(self):
+        r"""<p>BGP密码</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._BgpPassword
+
+    @BgpPassword.setter
+    def BgpPassword(self, BgpPassword):
+        self._BgpPassword = BgpPassword
+
+    @property
     def ServerCount(self):
-        r"""关联的物理服务器数量
+        r"""<p>关联的物理服务器数量</p>
         :rtype: int
         """
         return self._ServerCount
@@ -3394,7 +3642,7 @@ class PublicNetworkInstanceInfo(AbstractModel):
 
     @property
     def Ipv4Count(self):
-        r"""已申请的Ipv4数量
+        r"""<p>已申请的Ipv4数量</p>
         :rtype: int
         """
         return self._Ipv4Count
@@ -3405,7 +3653,7 @@ class PublicNetworkInstanceInfo(AbstractModel):
 
     @property
     def Ipv6Count(self):
-        r"""已申请的Ipv6数量
+        r"""<p>已申请的Ipv6数量</p>
         :rtype: int
         """
         return self._Ipv6Count
@@ -3416,7 +3664,7 @@ class PublicNetworkInstanceInfo(AbstractModel):
 
     @property
     def Ipv4CidrSet(self):
-        r"""关联的Ipv4网段
+        r"""<p>关联的Ipv4网段</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of PublicNetworkSegment
         """
@@ -3428,7 +3676,7 @@ class PublicNetworkInstanceInfo(AbstractModel):
 
     @property
     def Ipv6CidrSet(self):
-        r"""关联的Ipv6网段
+        r"""<p>关联的Ipv6网段</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of PublicNetworkSegment
         """
@@ -3440,7 +3688,7 @@ class PublicNetworkInstanceInfo(AbstractModel):
 
     @property
     def CreatedAt(self):
-        r"""公网实例创建时间
+        r"""<p>公网实例创建时间</p>
         :rtype: str
         """
         return self._CreatedAt
@@ -3451,7 +3699,7 @@ class PublicNetworkInstanceInfo(AbstractModel):
 
     @property
     def UpdatedAt(self):
-        r"""公网实例修改时间
+        r"""<p>公网实例修改时间</p>
         :rtype: str
         """
         return self._UpdatedAt
@@ -3459,6 +3707,135 @@ class PublicNetworkInstanceInfo(AbstractModel):
     @UpdatedAt.setter
     def UpdatedAt(self, UpdatedAt):
         self._UpdatedAt = UpdatedAt
+
+    @property
+    def InstanceType(self):
+        r"""<p>公网实例类型</p><p>枚举值：</p><ul><li>STANDARD： 标准型公网实例</li><li>CUSTOM： 自定义型公网实例</li></ul>
+        :rtype: str
+        """
+        return self._InstanceType
+
+    @InstanceType.setter
+    def InstanceType(self, InstanceType):
+        self._InstanceType = InstanceType
+
+    @property
+    def TencentSideAs(self):
+        r"""<p>腾讯侧AS号，仅BGP模式有值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._TencentSideAs
+
+    @TencentSideAs.setter
+    def TencentSideAs(self, TencentSideAs):
+        self._TencentSideAs = TencentSideAs
+
+    @property
+    def TenantSideAs(self):
+        r"""<p>租户侧AS号</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._TenantSideAs
+
+    @TenantSideAs.setter
+    def TenantSideAs(self, TenantSideAs):
+        self._TenantSideAs = TenantSideAs
+
+    @property
+    def NeighborRemoteAs(self):
+        r"""<p>BGP邻居remote-as，仅BGP模式有值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._NeighborRemoteAs
+
+    @NeighborRemoteAs.setter
+    def NeighborRemoteAs(self, NeighborRemoteAs):
+        self._NeighborRemoteAs = NeighborRemoteAs
+
+    @property
+    def BgpNeighborAddress(self):
+        r"""<p>BGP模式邻居地址</p>
+        :rtype: :class:`tencentcloud.edgezone.v20260401.models.BgpNeighborAddress`
+        """
+        return self._BgpNeighborAddress
+
+    @BgpNeighborAddress.setter
+    def BgpNeighborAddress(self, BgpNeighborAddress):
+        self._BgpNeighborAddress = BgpNeighborAddress
+
+    @property
+    def AppId(self):
+        r"""<p>用户 ID</p>
+        :rtype: str
+        """
+        return self._AppId
+
+    @AppId.setter
+    def AppId(self, AppId):
+        self._AppId = AppId
+
+    @property
+    def OspfAreaId(self):
+        r"""<p>OSPF Area ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._OspfAreaId
+
+    @OspfAreaId.setter
+    def OspfAreaId(self, OspfAreaId):
+        self._OspfAreaId = OspfAreaId
+
+    @property
+    def OspfHelloInterval(self):
+        r"""<p>OSPF hello 间隔（秒）</p><p>默认值：1</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._OspfHelloInterval
+
+    @OspfHelloInterval.setter
+    def OspfHelloInterval(self, OspfHelloInterval):
+        self._OspfHelloInterval = OspfHelloInterval
+
+    @property
+    def OspfDeadInterval(self):
+        r"""<p>OSPF dead 间隔（秒）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._OspfDeadInterval
+
+    @OspfDeadInterval.setter
+    def OspfDeadInterval(self, OspfDeadInterval):
+        self._OspfDeadInterval = OspfDeadInterval
+
+    @property
+    def OspfMd5Password(self):
+        r"""<p>OSPF MD5 认证密码，创建时一次确定，不支持修改和删除</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._OspfMd5Password
+
+    @OspfMd5Password.setter
+    def OspfMd5Password(self, OspfMd5Password):
+        self._OspfMd5Password = OspfMd5Password
+
+    @property
+    def OspfRouterId(self):
+        r"""<p>腾讯侧 OSPF router-id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._OspfRouterId
+
+    @OspfRouterId.setter
+    def OspfRouterId(self, OspfRouterId):
+        self._OspfRouterId = OspfRouterId
 
 
     def _deserialize(self, params):
@@ -3468,6 +3845,8 @@ class PublicNetworkInstanceInfo(AbstractModel):
         self._Bandwidth = params.get("Bandwidth")
         self._Line = params.get("Line")
         self._RouteMode = params.get("RouteMode")
+        self._BgpAsNumber = params.get("BgpAsNumber")
+        self._BgpPassword = params.get("BgpPassword")
         self._ServerCount = params.get("ServerCount")
         self._Ipv4Count = params.get("Ipv4Count")
         self._Ipv6Count = params.get("Ipv6Count")
@@ -3485,6 +3864,19 @@ class PublicNetworkInstanceInfo(AbstractModel):
                 self._Ipv6CidrSet.append(obj)
         self._CreatedAt = params.get("CreatedAt")
         self._UpdatedAt = params.get("UpdatedAt")
+        self._InstanceType = params.get("InstanceType")
+        self._TencentSideAs = params.get("TencentSideAs")
+        self._TenantSideAs = params.get("TenantSideAs")
+        self._NeighborRemoteAs = params.get("NeighborRemoteAs")
+        if params.get("BgpNeighborAddress") is not None:
+            self._BgpNeighborAddress = BgpNeighborAddress()
+            self._BgpNeighborAddress._deserialize(params.get("BgpNeighborAddress"))
+        self._AppId = params.get("AppId")
+        self._OspfAreaId = params.get("OspfAreaId")
+        self._OspfHelloInterval = params.get("OspfHelloInterval")
+        self._OspfDeadInterval = params.get("OspfDeadInterval")
+        self._OspfMd5Password = params.get("OspfMd5Password")
+        self._OspfRouterId = params.get("OspfRouterId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -3502,17 +3894,21 @@ class PublicNetworkSegment(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Cidr: 网段Cidr
+        :param _Cidr: <p>网段Cidr</p>
         :type Cidr: str
-        :param _Gateway: 网关Ip
+        :param _Gateway: <p>网关Ip</p>
         :type Gateway: str
+        :param _VlanId: <p>VlanId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type VlanId: int
         """
         self._Cidr = None
         self._Gateway = None
+        self._VlanId = None
 
     @property
     def Cidr(self):
-        r"""网段Cidr
+        r"""<p>网段Cidr</p>
         :rtype: str
         """
         return self._Cidr
@@ -3523,7 +3919,7 @@ class PublicNetworkSegment(AbstractModel):
 
     @property
     def Gateway(self):
-        r"""网关Ip
+        r"""<p>网关Ip</p>
         :rtype: str
         """
         return self._Gateway
@@ -3532,10 +3928,23 @@ class PublicNetworkSegment(AbstractModel):
     def Gateway(self, Gateway):
         self._Gateway = Gateway
 
+    @property
+    def VlanId(self):
+        r"""<p>VlanId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._VlanId
+
+    @VlanId.setter
+    def VlanId(self, VlanId):
+        self._VlanId = VlanId
+
 
     def _deserialize(self, params):
         self._Cidr = params.get("Cidr")
         self._Gateway = params.get("Gateway")
+        self._VlanId = params.get("VlanId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

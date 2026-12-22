@@ -14937,6 +14937,10 @@ class DescribeTasksRequest(AbstractModel):
         :type OrderBy: str
         :param _OrderByType: <p>排序方式，包括升序：asc，降序：desc，默认为desc。</p>
         :type OrderByType: str
+        :param _TaskType: <p>按任务类型过滤</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/409/116177">DescribeTasks</a> 返回值 <code>TaskSet</code></p>
+        :type TaskType: list of str
+        :param _Status: <p>按任务状态过滤</p><p>取值参考：Initial-初始状态<br>Running-运行中<br>Success-成功<br>WaitSwitch-等待切换<br>Fail-失败</p>
+        :type Status: list of str
         """
         self._TaskId = None
         self._DBInstanceId = None
@@ -14946,6 +14950,8 @@ class DescribeTasksRequest(AbstractModel):
         self._Offset = None
         self._OrderBy = None
         self._OrderByType = None
+        self._TaskType = None
+        self._Status = None
 
     @property
     def TaskId(self):
@@ -15035,6 +15041,28 @@ class DescribeTasksRequest(AbstractModel):
     def OrderByType(self, OrderByType):
         self._OrderByType = OrderByType
 
+    @property
+    def TaskType(self):
+        r"""<p>按任务类型过滤</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/409/116177">DescribeTasks</a> 返回值 <code>TaskSet</code></p>
+        :rtype: list of str
+        """
+        return self._TaskType
+
+    @TaskType.setter
+    def TaskType(self, TaskType):
+        self._TaskType = TaskType
+
+    @property
+    def Status(self):
+        r"""<p>按任务状态过滤</p><p>取值参考：Initial-初始状态<br>Running-运行中<br>Success-成功<br>WaitSwitch-等待切换<br>Fail-失败</p>
+        :rtype: list of str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
 
     def _deserialize(self, params):
         self._TaskId = params.get("TaskId")
@@ -15045,6 +15073,8 @@ class DescribeTasksRequest(AbstractModel):
         self._Offset = params.get("Offset")
         self._OrderBy = params.get("OrderBy")
         self._OrderByType = params.get("OrderByType")
+        self._TaskType = params.get("TaskType")
+        self._Status = params.get("Status")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

@@ -18,6 +18,175 @@ import warnings
 from tencentcloud.common.abstract_model import AbstractModel
 
 
+class AllocateGrouptoMemberRequest(AbstractModel):
+    r"""AllocateGrouptoMember请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Module: <p>模块名</p>
+        :type Module: str
+        :param _Operation: <p>操作名</p>
+        :type Operation: str
+        :param _ClusterId: <p>网络ID</p>
+        :type ClusterId: str
+        :param _GroupId: <p>当前组织ID</p>
+        :type GroupId: int
+        :param _MemberName: <p>成员名称</p>
+        :type MemberName: str
+        :param _MemberUin: <p>成员账号ID</p>
+        :type MemberUin: str
+        :param _MemberAppid: <p>成员appid</p>
+        :type MemberAppid: str
+        :param _AllocateGroupId: <p>待分配组织ID</p>
+        :type AllocateGroupId: int
+        """
+        self._Module = None
+        self._Operation = None
+        self._ClusterId = None
+        self._GroupId = None
+        self._MemberName = None
+        self._MemberUin = None
+        self._MemberAppid = None
+        self._AllocateGroupId = None
+
+    @property
+    def Module(self):
+        r"""<p>模块名</p>
+        :rtype: str
+        """
+        return self._Module
+
+    @Module.setter
+    def Module(self, Module):
+        self._Module = Module
+
+    @property
+    def Operation(self):
+        r"""<p>操作名</p>
+        :rtype: str
+        """
+        return self._Operation
+
+    @Operation.setter
+    def Operation(self, Operation):
+        self._Operation = Operation
+
+    @property
+    def ClusterId(self):
+        r"""<p>网络ID</p>
+        :rtype: str
+        """
+        return self._ClusterId
+
+    @ClusterId.setter
+    def ClusterId(self, ClusterId):
+        self._ClusterId = ClusterId
+
+    @property
+    def GroupId(self):
+        r"""<p>当前组织ID</p>
+        :rtype: int
+        """
+        return self._GroupId
+
+    @GroupId.setter
+    def GroupId(self, GroupId):
+        self._GroupId = GroupId
+
+    @property
+    def MemberName(self):
+        r"""<p>成员名称</p>
+        :rtype: str
+        """
+        return self._MemberName
+
+    @MemberName.setter
+    def MemberName(self, MemberName):
+        self._MemberName = MemberName
+
+    @property
+    def MemberUin(self):
+        r"""<p>成员账号ID</p>
+        :rtype: str
+        """
+        return self._MemberUin
+
+    @MemberUin.setter
+    def MemberUin(self, MemberUin):
+        self._MemberUin = MemberUin
+
+    @property
+    def MemberAppid(self):
+        r"""<p>成员appid</p>
+        :rtype: str
+        """
+        return self._MemberAppid
+
+    @MemberAppid.setter
+    def MemberAppid(self, MemberAppid):
+        self._MemberAppid = MemberAppid
+
+    @property
+    def AllocateGroupId(self):
+        r"""<p>待分配组织ID</p>
+        :rtype: int
+        """
+        return self._AllocateGroupId
+
+    @AllocateGroupId.setter
+    def AllocateGroupId(self, AllocateGroupId):
+        self._AllocateGroupId = AllocateGroupId
+
+
+    def _deserialize(self, params):
+        self._Module = params.get("Module")
+        self._Operation = params.get("Operation")
+        self._ClusterId = params.get("ClusterId")
+        self._GroupId = params.get("GroupId")
+        self._MemberName = params.get("MemberName")
+        self._MemberUin = params.get("MemberUin")
+        self._MemberAppid = params.get("MemberAppid")
+        self._AllocateGroupId = params.get("AllocateGroupId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AllocateGrouptoMemberResponse(AbstractModel):
+    r"""AllocateGrouptoMember返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class ApplyChainMakerBatchUserCertRequest(AbstractModel):
     r"""ApplyChainMakerBatchUserCert请求参数结构体
 
@@ -1349,6 +1518,100 @@ class EndorserGroup(AbstractModel):
         if len(memeber_set) > 0:
             warnings.warn("%s fileds are useless." % ",".join(memeber_set))
         
+
+
+class ExportCrossRegionLocalConfigFileRequest(AbstractModel):
+    r"""ExportCrossRegionLocalConfigFile请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AppIdList: <p>用户AppId列表</p>
+        :type AppIdList: list of str
+        """
+        self._AppIdList = None
+
+    @property
+    def AppIdList(self):
+        r"""<p>用户AppId列表</p>
+        :rtype: list of str
+        """
+        return self._AppIdList
+
+    @AppIdList.setter
+    def AppIdList(self, AppIdList):
+        self._AppIdList = AppIdList
+
+
+    def _deserialize(self, params):
+        self._AppIdList = params.get("AppIdList")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ExportCrossRegionLocalConfigFileResponse(AbstractModel):
+    r"""ExportCrossRegionLocalConfigFile返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CrossRegionConfigFileName: <p>互联配置文件名称</p>
+        :type CrossRegionConfigFileName: str
+        :param _CrossRegionConfigFile: <p>互联配置文件内容</p>
+        :type CrossRegionConfigFile: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._CrossRegionConfigFileName = None
+        self._CrossRegionConfigFile = None
+        self._RequestId = None
+
+    @property
+    def CrossRegionConfigFileName(self):
+        r"""<p>互联配置文件名称</p>
+        :rtype: str
+        """
+        return self._CrossRegionConfigFileName
+
+    @CrossRegionConfigFileName.setter
+    def CrossRegionConfigFileName(self, CrossRegionConfigFileName):
+        self._CrossRegionConfigFileName = CrossRegionConfigFileName
+
+    @property
+    def CrossRegionConfigFile(self):
+        r"""<p>互联配置文件内容</p>
+        :rtype: str
+        """
+        return self._CrossRegionConfigFile
+
+    @CrossRegionConfigFile.setter
+    def CrossRegionConfigFile(self, CrossRegionConfigFile):
+        self._CrossRegionConfigFile = CrossRegionConfigFile
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._CrossRegionConfigFileName = params.get("CrossRegionConfigFileName")
+        self._CrossRegionConfigFile = params.get("CrossRegionConfigFile")
+        self._RequestId = params.get("RequestId")
 
 
 class GetBlockListRequest(AbstractModel):
@@ -2922,6 +3185,269 @@ class GetTransactionDetailForUserResponse(AbstractModel):
                 obj = EndorserGroup()
                 obj._deserialize(item)
                 self._EndorserOrgList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class InviteConsortiumMemberJoinFabricChannelRequest(AbstractModel):
+    r"""InviteConsortiumMemberJoinFabricChannel请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ClusterId: <p>网络ID</p>
+        :type ClusterId: str
+        :param _ChannelId: <p>通道ID</p>
+        :type ChannelId: int
+        :param _ConsortiumMemberAppId: <p>联盟成员AppId</p>
+        :type ConsortiumMemberAppId: str
+        :param _LimitOrdererCount: <p>限制共识节点（Orderer）数量</p>
+        :type LimitOrdererCount: int
+        """
+        self._ClusterId = None
+        self._ChannelId = None
+        self._ConsortiumMemberAppId = None
+        self._LimitOrdererCount = None
+
+    @property
+    def ClusterId(self):
+        r"""<p>网络ID</p>
+        :rtype: str
+        """
+        return self._ClusterId
+
+    @ClusterId.setter
+    def ClusterId(self, ClusterId):
+        self._ClusterId = ClusterId
+
+    @property
+    def ChannelId(self):
+        r"""<p>通道ID</p>
+        :rtype: int
+        """
+        return self._ChannelId
+
+    @ChannelId.setter
+    def ChannelId(self, ChannelId):
+        self._ChannelId = ChannelId
+
+    @property
+    def ConsortiumMemberAppId(self):
+        r"""<p>联盟成员AppId</p>
+        :rtype: str
+        """
+        return self._ConsortiumMemberAppId
+
+    @ConsortiumMemberAppId.setter
+    def ConsortiumMemberAppId(self, ConsortiumMemberAppId):
+        self._ConsortiumMemberAppId = ConsortiumMemberAppId
+
+    @property
+    def LimitOrdererCount(self):
+        r"""<p>限制共识节点（Orderer）数量</p>
+        :rtype: int
+        """
+        return self._LimitOrdererCount
+
+    @LimitOrdererCount.setter
+    def LimitOrdererCount(self, LimitOrdererCount):
+        self._LimitOrdererCount = LimitOrdererCount
+
+
+    def _deserialize(self, params):
+        self._ClusterId = params.get("ClusterId")
+        self._ChannelId = params.get("ChannelId")
+        self._ConsortiumMemberAppId = params.get("ConsortiumMemberAppId")
+        self._LimitOrdererCount = params.get("LimitOrdererCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class InviteConsortiumMemberJoinFabricChannelResponse(AbstractModel):
+    r"""InviteConsortiumMemberJoinFabricChannel返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EventId: <p>事件ID</p>
+        :type EventId: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._EventId = None
+        self._RequestId = None
+
+    @property
+    def EventId(self):
+        r"""<p>事件ID</p>
+        :rtype: int
+        """
+        return self._EventId
+
+    @EventId.setter
+    def EventId(self, EventId):
+        self._EventId = EventId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._EventId = params.get("EventId")
+        self._RequestId = params.get("RequestId")
+
+
+class InviteExternalMemberJoinFabricChannelRequest(AbstractModel):
+    r"""InviteExternalMemberJoinFabricChannel请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ClusterId: <p>网络ID</p>
+        :type ClusterId: str
+        :param _ChannelId: <p>通道ID</p>
+        :type ChannelId: int
+        :param _ExternalBaaSId: <p>外部BaaS Id</p>
+        :type ExternalBaaSId: int
+        :param _ExternalMemberAppId: <p>外部成员AppId</p>
+        :type ExternalMemberAppId: str
+        :param _LimitOrdererCount: <p>限制共识节点（Orderer）数量</p>
+        :type LimitOrdererCount: int
+        """
+        self._ClusterId = None
+        self._ChannelId = None
+        self._ExternalBaaSId = None
+        self._ExternalMemberAppId = None
+        self._LimitOrdererCount = None
+
+    @property
+    def ClusterId(self):
+        r"""<p>网络ID</p>
+        :rtype: str
+        """
+        return self._ClusterId
+
+    @ClusterId.setter
+    def ClusterId(self, ClusterId):
+        self._ClusterId = ClusterId
+
+    @property
+    def ChannelId(self):
+        r"""<p>通道ID</p>
+        :rtype: int
+        """
+        return self._ChannelId
+
+    @ChannelId.setter
+    def ChannelId(self, ChannelId):
+        self._ChannelId = ChannelId
+
+    @property
+    def ExternalBaaSId(self):
+        r"""<p>外部BaaS Id</p>
+        :rtype: int
+        """
+        return self._ExternalBaaSId
+
+    @ExternalBaaSId.setter
+    def ExternalBaaSId(self, ExternalBaaSId):
+        self._ExternalBaaSId = ExternalBaaSId
+
+    @property
+    def ExternalMemberAppId(self):
+        r"""<p>外部成员AppId</p>
+        :rtype: str
+        """
+        return self._ExternalMemberAppId
+
+    @ExternalMemberAppId.setter
+    def ExternalMemberAppId(self, ExternalMemberAppId):
+        self._ExternalMemberAppId = ExternalMemberAppId
+
+    @property
+    def LimitOrdererCount(self):
+        r"""<p>限制共识节点（Orderer）数量</p>
+        :rtype: int
+        """
+        return self._LimitOrdererCount
+
+    @LimitOrdererCount.setter
+    def LimitOrdererCount(self, LimitOrdererCount):
+        self._LimitOrdererCount = LimitOrdererCount
+
+
+    def _deserialize(self, params):
+        self._ClusterId = params.get("ClusterId")
+        self._ChannelId = params.get("ChannelId")
+        self._ExternalBaaSId = params.get("ExternalBaaSId")
+        self._ExternalMemberAppId = params.get("ExternalMemberAppId")
+        self._LimitOrdererCount = params.get("LimitOrdererCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class InviteExternalMemberJoinFabricChannelResponse(AbstractModel):
+    r"""InviteExternalMemberJoinFabricChannel返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EventId: <p>事件ID</p>
+        :type EventId: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._EventId = None
+        self._RequestId = None
+
+    @property
+    def EventId(self):
+        r"""<p>事件ID</p>
+        :rtype: int
+        """
+        return self._EventId
+
+    @EventId.setter
+    def EventId(self, EventId):
+        self._EventId = EventId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._EventId = params.get("EventId")
         self._RequestId = params.get("RequestId")
 
 

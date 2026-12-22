@@ -26,6 +26,29 @@ class TbaasClient(AbstractClient):
     _service = 'tbaas'
 
 
+    def AllocateGrouptoMember(self, request):
+        r"""为联盟成员分配组织
+
+        :param request: Request instance for AllocateGrouptoMember.
+        :type request: :class:`tencentcloud.tbaas.v20180416.models.AllocateGrouptoMemberRequest`
+        :rtype: :class:`tencentcloud.tbaas.v20180416.models.AllocateGrouptoMemberResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("AllocateGrouptoMember", params, headers=headers)
+            response = json.loads(body)
+            model = models.AllocateGrouptoMemberResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ApplyChainMakerBatchUserCert(self, request):
         r"""批量申请长安链用户签名证书
 
@@ -132,6 +155,29 @@ class TbaasClient(AbstractClient):
             body = self.call("DownloadUserCert", params, headers=headers)
             response = json.loads(body)
             model = models.DownloadUserCertResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ExportCrossRegionLocalConfigFile(self, request):
+        r"""导出跨域互联本地配置文件
+
+        :param request: Request instance for ExportCrossRegionLocalConfigFile.
+        :type request: :class:`tencentcloud.tbaas.v20180416.models.ExportCrossRegionLocalConfigFileRequest`
+        :rtype: :class:`tencentcloud.tbaas.v20180416.models.ExportCrossRegionLocalConfigFileResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ExportCrossRegionLocalConfigFile", params, headers=headers)
+            response = json.loads(body)
+            model = models.ExportCrossRegionLocalConfigFileResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -270,6 +316,52 @@ class TbaasClient(AbstractClient):
             body = self.call("GetTransactionDetailForUser", params, headers=headers)
             response = json.loads(body)
             model = models.GetTransactionDetailForUserResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def InviteConsortiumMemberJoinFabricChannel(self, request):
+        r"""邀请联盟成员加入Fabric通道
+
+        :param request: Request instance for InviteConsortiumMemberJoinFabricChannel.
+        :type request: :class:`tencentcloud.tbaas.v20180416.models.InviteConsortiumMemberJoinFabricChannelRequest`
+        :rtype: :class:`tencentcloud.tbaas.v20180416.models.InviteConsortiumMemberJoinFabricChannelResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("InviteConsortiumMemberJoinFabricChannel", params, headers=headers)
+            response = json.loads(body)
+            model = models.InviteConsortiumMemberJoinFabricChannelResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def InviteExternalMemberJoinFabricChannel(self, request):
+        r"""邀请外部成员加入Fabric通道
+
+        :param request: Request instance for InviteExternalMemberJoinFabricChannel.
+        :type request: :class:`tencentcloud.tbaas.v20180416.models.InviteExternalMemberJoinFabricChannelRequest`
+        :rtype: :class:`tencentcloud.tbaas.v20180416.models.InviteExternalMemberJoinFabricChannelResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("InviteExternalMemberJoinFabricChannel", params, headers=headers)
+            response = json.loads(body)
+            model = models.InviteExternalMemberJoinFabricChannelResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

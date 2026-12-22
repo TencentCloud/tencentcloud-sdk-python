@@ -237,6 +237,29 @@ class CngwClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateAIGWLLMAutoRouteRecommendation(self, request):
+        r"""创建指定网关实例的 AUTO 路由推荐。
+
+        :param request: Request instance for CreateAIGWLLMAutoRouteRecommendation.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.CreateAIGWLLMAutoRouteRecommendationRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.CreateAIGWLLMAutoRouteRecommendationResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateAIGWLLMAutoRouteRecommendation", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateAIGWLLMAutoRouteRecommendationResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateAIGWMAG(self, request):
         r"""创建AI网关模型访问组。
 
@@ -557,6 +580,29 @@ class CngwClient(AbstractClient):
             body = self.call("DeleteAIGWCustomGuardrailPolicy", params, headers=headers)
             response = json.loads(body)
             model = models.DeleteAIGWCustomGuardrailPolicyResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteAIGWLLMCustomModel(self, request):
+        r"""删除指定网关实例下的自定义模型。
+
+        :param request: Request instance for DeleteAIGWLLMCustomModel.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.DeleteAIGWLLMCustomModelRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.DeleteAIGWLLMCustomModelResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteAIGWLLMCustomModel", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteAIGWLLMCustomModelResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

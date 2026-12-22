@@ -82,6 +82,98 @@ class TioneClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CreateBillingInstanceSemiCheckTask(
+            self,
+            request: models.CreateBillingInstanceSemiCheckTaskRequest,
+            opts: Dict = None,
+    ) -> models.CreateBillingInstanceSemiCheckTaskResponse:
+        """
+        创建纳管预检查任务
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateBillingInstanceSemiCheckTask"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateBillingInstanceSemiCheckTaskResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateBillingPostpaidSWInstances(
+            self,
+            request: models.CreateBillingPostpaidSWInstancesRequest,
+            opts: Dict = None,
+    ) -> models.CreateBillingPostpaidSWInstancesResponse:
+        """
+        创建按量计费的资源组纳管节点
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateBillingPostpaidSWInstances"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateBillingPostpaidSWInstancesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateBillingResourceGroup(
+            self,
+            request: models.CreateBillingResourceGroupRequest,
+            opts: Dict = None,
+    ) -> models.CreateBillingResourceGroupResponse:
+        """
+        创建资源组
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateBillingResourceGroup"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateBillingResourceGroupResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateBillingResourceInstance(
+            self,
+            request: models.CreateBillingResourceInstanceRequest,
+            opts: Dict = None,
+    ) -> models.CreateBillingResourceInstanceResponse:
+        """
+        真实下单购买节点请至控制台！
+        此接口仅用于校验子账号添加资源组节点资格(CAM鉴权)；
+        支持场景(资源组添加节点);
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateBillingResourceInstance"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateBillingResourceInstanceResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateBillingResourceInstanceHealthCheckTask(
+            self,
+            request: models.CreateBillingResourceInstanceHealthCheckTaskRequest,
+            opts: Dict = None,
+    ) -> models.CreateBillingResourceInstanceHealthCheckTaskResponse:
+        """
+        创建资源组节点健康检测任务
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateBillingResourceInstanceHealthCheckTask"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateBillingResourceInstanceHealthCheckTaskResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreateDataSource(
             self,
             request: models.CreateDataSourceRequest,
@@ -1002,6 +1094,24 @@ class TioneClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeAvailableSWInstances(
+            self,
+            request: models.DescribeAvailableSWInstancesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAvailableSWInstancesResponse:
+        """
+        获取可纳管实例
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAvailableSWInstances"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAvailableSWInstancesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeBaselineComparisonData(
             self,
             request: models.DescribeBaselineComparisonDataRequest,
@@ -1056,6 +1166,24 @@ class TioneClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeBillingPermissionResourceGroups(
+            self,
+            request: models.DescribeBillingPermissionResourceGroupsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeBillingPermissionResourceGroupsResponse:
+        """
+        获取有权限的资源组
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeBillingPermissionResourceGroups"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeBillingPermissionResourceGroupsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeBillingResourceGroup(
             self,
             request: models.DescribeBillingResourceGroupRequest,
@@ -1092,6 +1220,24 @@ class TioneClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeBillingResourceGroupRunningJobs(
+            self,
+            request: models.DescribeBillingResourceGroupRunningJobsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeBillingResourceGroupRunningJobsResponse:
+        """
+        查询资源组运行中的任务
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeBillingResourceGroupRunningJobs"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeBillingResourceGroupRunningJobsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeBillingResourceGroups(
             self,
             request: models.DescribeBillingResourceGroupsRequest,
@@ -1123,6 +1269,24 @@ class TioneClient(AbstractClient):
         kwargs["action"] = "DescribeBillingResourceInstanceRunningJobs"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeBillingResourceInstanceRunningJobsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeBillingResourceInstanceStatusStatistic(
+            self,
+            request: models.DescribeBillingResourceInstanceStatusStatisticRequest,
+            opts: Dict = None,
+    ) -> models.DescribeBillingResourceInstanceStatusStatisticResponse:
+        """
+        查询资源组节点状态统计
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeBillingResourceInstanceStatusStatistic"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeBillingResourceInstanceStatusStatisticResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -1177,6 +1341,24 @@ class TioneClient(AbstractClient):
         kwargs["action"] = "DescribeBuildInImages"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeBuildInImagesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCVMSemiPrecheck(
+            self,
+            request: models.DescribeCVMSemiPrecheckRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCVMSemiPrecheckResponse:
+        """
+        在纳管CVM节点前，检查CVM节点的配置是否符合纳管要求
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCVMSemiPrecheck"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCVMSemiPrecheckResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -3055,6 +3237,168 @@ class TioneClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyBillingResourceGroup(
+            self,
+            request: models.ModifyBillingResourceGroupRequest,
+            opts: Dict = None,
+    ) -> models.ModifyBillingResourceGroupResponse:
+        """
+        更新资源组名称以及标签绑定
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyBillingResourceGroup"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyBillingResourceGroupResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyBillingResourceGroupAttachedWorkspaces(
+            self,
+            request: models.ModifyBillingResourceGroupAttachedWorkspacesRequest,
+            opts: Dict = None,
+    ) -> models.ModifyBillingResourceGroupAttachedWorkspacesResponse:
+        """
+        修改资源组关联的工作空间列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyBillingResourceGroupAttachedWorkspaces"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyBillingResourceGroupAttachedWorkspacesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyBillingResourceGroupContainerNetwork(
+            self,
+            request: models.ModifyBillingResourceGroupContainerNetworkRequest,
+            opts: Dict = None,
+    ) -> models.ModifyBillingResourceGroupContainerNetworkResponse:
+        """
+        更新第三方资源组独立容器网络配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyBillingResourceGroupContainerNetwork"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyBillingResourceGroupContainerNetworkResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyBillingResourceGroupEnableModels(
+            self,
+            request: models.ModifyBillingResourceGroupEnableModelsRequest,
+            opts: Dict = None,
+    ) -> models.ModifyBillingResourceGroupEnableModelsResponse:
+        """
+        更新资源组可用模块
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyBillingResourceGroupEnableModels"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyBillingResourceGroupEnableModelsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyBillingResourceGroupHotBackup(
+            self,
+            request: models.ModifyBillingResourceGroupHotBackupRequest,
+            opts: Dict = None,
+    ) -> models.ModifyBillingResourceGroupHotBackupResponse:
+        """
+        更新是否热备资源组
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyBillingResourceGroupHotBackup"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyBillingResourceGroupHotBackupResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyBillingResourceGroupPresetResource(
+            self,
+            request: models.ModifyBillingResourceGroupPresetResourceRequest,
+            opts: Dict = None,
+    ) -> models.ModifyBillingResourceGroupPresetResourceResponse:
+        """
+        更新资源组预设资源
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyBillingResourceGroupPresetResource"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyBillingResourceGroupPresetResourceResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyBillingResourceGroupQuota(
+            self,
+            request: models.ModifyBillingResourceGroupQuotaRequest,
+            opts: Dict = None,
+    ) -> models.ModifyBillingResourceGroupQuotaResponse:
+        """
+        修改资源组配额
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyBillingResourceGroupQuota"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyBillingResourceGroupQuotaResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyBillingResourceGroupScheduleStrategy(
+            self,
+            request: models.ModifyBillingResourceGroupScheduleStrategyRequest,
+            opts: Dict = None,
+    ) -> models.ModifyBillingResourceGroupScheduleStrategyResponse:
+        """
+        更新资源组资源出借范围、调度策略、回收策略
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyBillingResourceGroupScheduleStrategy"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyBillingResourceGroupScheduleStrategyResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyBillingResourceGroupSpaceEditEnabled(
+            self,
+            request: models.ModifyBillingResourceGroupSpaceEditEnabledRequest,
+            opts: Dict = None,
+    ) -> models.ModifyBillingResourceGroupSpaceEditEnabledResponse:
+        """
+        修改资源组空间内编辑开关
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyBillingResourceGroupSpaceEditEnabled"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyBillingResourceGroupSpaceEditEnabledResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyEvaluationModelInfo(
             self,
             request: models.ModifyEvaluationModelInfoRequest,
@@ -3500,6 +3844,24 @@ class TioneClient(AbstractClient):
         kwargs["action"] = "PushTrainingMetrics"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.PushTrainingMetricsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ReleaseBillingPostpaidSWInstances(
+            self,
+            request: models.ReleaseBillingPostpaidSWInstancesRequest,
+            opts: Dict = None,
+    ) -> models.ReleaseBillingPostpaidSWInstancesResponse:
+        """
+        释放按量计费的纳管节点
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ReleaseBillingPostpaidSWInstances"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ReleaseBillingPostpaidSWInstancesResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

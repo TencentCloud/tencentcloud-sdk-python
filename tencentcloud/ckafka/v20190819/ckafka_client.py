@@ -532,6 +532,29 @@ class CkafkaClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateSystemMaintenanceTime(self, request):
+        r"""创建，变更系统维护时间
+
+        :param request: Request instance for CreateSystemMaintenanceTime.
+        :type request: :class:`tencentcloud.ckafka.v20190819.models.CreateSystemMaintenanceTimeRequest`
+        :rtype: :class:`tencentcloud.ckafka.v20190819.models.CreateSystemMaintenanceTimeResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateSystemMaintenanceTime", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateSystemMaintenanceTimeResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateThrottleRule(self, request):
         r"""实例限流规则相关接口
 

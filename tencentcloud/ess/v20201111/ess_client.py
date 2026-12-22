@@ -4046,9 +4046,8 @@ class EssClient(AbstractClient):
     def DescribeSignFaceVideo(self, request):
         r"""该接口用于在使用视频认证方式签署合同后，获取用户的签署人脸认证视频。
 
-        1. 该接口**仅适用于在H5端签署**的合同，**在通过视频认证后**获取人脸视频。
-        2. 该接口**不支持小程序端**的签署人脸视频获取。
-        3. 请在**签署完成后的24小时内**获取人脸视频，**过期后将无法获取**。
+        1. 该接口**仅适用于使用视频签署**的合同，**在通过视频认证后**获取人脸视频。
+        2. 请在**签署完成后的24小时内**获取人脸视频，**过期后将无法获取**。
 
         **注意：该接口需要开通白名单，请联系客户经理开通后使用。**
 
@@ -4513,6 +4512,69 @@ class EssClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifyOrganizationBusinessInfo(self, request):
+        r"""本接口用于企业完成工商变更登记后，**在电子签侧同步更新企业基础信息**，并上传最新的营业执照作为变更凭证。
+
+        >  **调用权限**：仅限企业**超级管理员**或**法人**有权调用。
+
+
+        * **不会OCR**：系统**不会**自动识别营业执照图片。变更后的新信息（企业名称、法人、地址、类型）必须通过对应字段（`OrganizationName` / `LegalName` 等）显式传入。
+        * **增量更新（只传变了的）**：仅传入**已变更**的字段新值，未变更的字段留空，系统会自动沿用电子签侧的当前值。若无任何字段变更，请勿调用此接口。
+        * **未完结合同限制**：若**企业名称**发生变更，系统会拦截检查是否存在全平台（同名的saas自建企业和子客企业）未完结的签署合同（针对白名单企业豁免，可联系对接的客户经理沟通）。若存在，须先撤销或完成签署，否则无法变更。
+        * **每日频控**：同一个操作人每日核验上限为 **10 次**。
+
+        ---
+
+        ##  变更审核流程
+
+        接口在处理变更时，会先进行工商三要素（企业名称、法人姓名、统一社会信用代码）核验，流程分为以下两条路径：
+        <img src="https://qcloudimg.tencent-cloud.cn/raw/6976bc5589fa4835d4a5d5d1d6e0d9ef.png" width="380" >
+
+        ### 触发人工审核（收录流程）的具体场景：
+
+        1. **三要素不一致**：传入的“新企业名称”或“新法人姓名”，与该统一社会信用代码（USCC）在官方工商登记中的记录不匹配。
+        2. **工商状态异常**：该 USCC 在工商库中的状态为异常（如查无此企业、已注销、已吊销等）。
+
+        ---
+
+        ##  变更成功后的影响
+
+        企业信息变更成功后，系统会自动执行以下关联操作：
+
+        | 变更维度 | 级联影响 |
+        | --- | --- |
+        | **法人变更** | 1. **作废**当前企业下的原法人印章。2. 原法人账号**降级**为普通员工。3. 向新法人手机号发送激活/通知短信。 |
+        | **企业名称变更** | 1. **作废**该企业当前的 CA 证书并**颁发新证书**。2. **生成**新的企业公章。 |
+        | **地址变更** | 仅同步修改企业登记地址。 |
+        | **企业类型变更** | 仅同步修改企业类型。 |
+
+        ---
+
+        ##  相关回调事件
+
+        * **变更直接成功/确认成功后**：触发 [企业基础信息修改通知回调](https://qian.tencent.com/developers/company/callback_types_staffs#%E5%85%AD-%E4%BC%81%E4%B8%9A%E5%9F%BA%E7%A1%80%E4%BF%A1%E6%81%AF%E5%8F%98%E6%9B%B4%E5%9B%9E%E8%B0%83%E9%80%9A%E7%9F%A5)
+        * **人工收录审核产生结果后**：触发 [企业收录申请审核结果回调](https://qian.tencent.com/developers/company/callback_types_staffs#%E4%BA%8C%E5%8D%81-%E4%BC%81%E4%B8%9A%E5%9F%BA%E7%A1%80%E4%BF%A1%E6%81%AF%E9%A3%8E%E9%99%A9%E5%9B%9E%E8%B0%83%E9%80%9A%E7%9F%A5)
+
+        :param request: Request instance for ModifyOrganizationBusinessInfo.
+        :type request: :class:`tencentcloud.ess.v20201111.models.ModifyOrganizationBusinessInfoRequest`
+        :rtype: :class:`tencentcloud.ess.v20201111.models.ModifyOrganizationBusinessInfoResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyOrganizationBusinessInfo", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyOrganizationBusinessInfoResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyPartnerAuthorization(self, request):
         r"""管理他方企业授权的第三方应用
 
@@ -4686,33 +4748,6 @@ class EssClient(AbstractClient):
             body = self.call("OperateTemplate", params, headers=headers)
             response = json.loads(body)
             model = models.OperateTemplateResponse()
-            model._deserialize(response["Response"])
-            return model
-        except Exception as e:
-            if isinstance(e, TencentCloudSDKException):
-                raise
-            else:
-                raise TencentCloudSDKException(type(e).__name__, str(e))
-
-
-    def RenewAutoSignLicense(self, request):
-        r"""已经不再使用
-
-        给医疗个人自动签许可续期。续期成功后，可对医疗自动签许可追加一年有效期，只可续期一次。
-
-        注意: `处方单等特殊场景专用，此接口为白名单功能，使用前请联系对接的客户经理沟通。`
-
-        :param request: Request instance for RenewAutoSignLicense.
-        :type request: :class:`tencentcloud.ess.v20201111.models.RenewAutoSignLicenseRequest`
-        :rtype: :class:`tencentcloud.ess.v20201111.models.RenewAutoSignLicenseResponse`
-
-        """
-        try:
-            params = request._serialize()
-            headers = request.headers
-            body = self.call("RenewAutoSignLicense", params, headers=headers)
-            response = json.loads(body)
-            model = models.RenewAutoSignLicenseResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

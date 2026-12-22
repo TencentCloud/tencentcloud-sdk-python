@@ -191,6 +191,24 @@ class CngwClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CreateAIGWLLMAutoRouteRecommendation(
+            self,
+            request: models.CreateAIGWLLMAutoRouteRecommendationRequest,
+            opts: Dict = None,
+    ) -> models.CreateAIGWLLMAutoRouteRecommendationResponse:
+        """
+        创建指定网关实例的 AUTO 路由推荐。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateAIGWLLMAutoRouteRecommendation"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateAIGWLLMAutoRouteRecommendationResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreateAIGWMAG(
             self,
             request: models.CreateAIGWMAGRequest,
@@ -445,6 +463,24 @@ class CngwClient(AbstractClient):
         kwargs["action"] = "DeleteAIGWCustomGuardrailPolicy"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DeleteAIGWCustomGuardrailPolicyResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteAIGWLLMCustomModel(
+            self,
+            request: models.DeleteAIGWLLMCustomModelRequest,
+            opts: Dict = None,
+    ) -> models.DeleteAIGWLLMCustomModelResponse:
+        """
+        删除指定网关实例下的自定义模型。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteAIGWLLMCustomModel"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteAIGWLLMCustomModelResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

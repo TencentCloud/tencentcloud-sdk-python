@@ -71,7 +71,7 @@ class AssetsInfo(AbstractModel):
         :type GroupId: str
         :param _Available: <p>PROXY_OFF: 未开启Casb代理;PROXY_ERROR:Casb代理接口返回异常;PROXY_BOUND:已绑定;PROXY_UNBOUND:未绑定;UNPAID:未购买;UNSUPPORTED:类型不支持;METADATA_NOT_FOUND:元数据不存在;QUOTA_EXCEEDED:Casb额度不足</p>
         :type Available: str
-        :param _CdbOn: <p>cdbOn</p>
+        :param _CdbOn: <p>是否开启 CDB 资产接入，1-开启，0-关闭</p>
         :type CdbOn: int
         :param _DbPlatform: <p>平台位数 32位 64位</p>
         :type DbPlatform: str
@@ -97,6 +97,8 @@ class AssetsInfo(AbstractModel):
         :type CdbErrorMsg: str
         :param _DsgcBindingInfo: <p>资产 DSGC 绑定信息</p>
         :type DsgcBindingInfo: :class:`tencentcloud.cds.v20180420.models.DsgcBindingInfo`
+        :param _CdbOnMsg: <p>云原生审计开通失败/超时原因（cdb_on=0 且本字段非空表示上次开通失败/超时）</p>
+        :type CdbOnMsg: str
         :param _BindingRules: <p>绑定的规则Ids</p>
         :type BindingRules: list of IdWithName
         :param _BindingModels: <p>绑定的模型Ids</p>
@@ -152,6 +154,7 @@ class AssetsInfo(AbstractModel):
         self._AgentBound = None
         self._CdbErrorMsg = None
         self._DsgcBindingInfo = None
+        self._CdbOnMsg = None
         self._BindingRules = None
         self._BindingModels = None
         self._GroupName = None
@@ -417,7 +420,7 @@ class AssetsInfo(AbstractModel):
 
     @property
     def CdbOn(self):
-        r"""<p>cdbOn</p>
+        r"""<p>是否开启 CDB 资产接入，1-开启，0-关闭</p>
         :rtype: int
         """
         return self._CdbOn
@@ -559,6 +562,17 @@ class AssetsInfo(AbstractModel):
         self._DsgcBindingInfo = DsgcBindingInfo
 
     @property
+    def CdbOnMsg(self):
+        r"""<p>云原生审计开通失败/超时原因（cdb_on=0 且本字段非空表示上次开通失败/超时）</p>
+        :rtype: str
+        """
+        return self._CdbOnMsg
+
+    @CdbOnMsg.setter
+    def CdbOnMsg(self, CdbOnMsg):
+        self._CdbOnMsg = CdbOnMsg
+
+    @property
     def BindingRules(self):
         r"""<p>绑定的规则Ids</p>
         :rtype: list of IdWithName
@@ -697,6 +711,7 @@ class AssetsInfo(AbstractModel):
         if params.get("DsgcBindingInfo") is not None:
             self._DsgcBindingInfo = DsgcBindingInfo()
             self._DsgcBindingInfo._deserialize(params.get("DsgcBindingInfo"))
+        self._CdbOnMsg = params.get("CdbOnMsg")
         if params.get("BindingRules") is not None:
             self._BindingRules = []
             for item in params.get("BindingRules"):

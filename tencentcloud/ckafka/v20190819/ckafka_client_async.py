@@ -421,6 +421,24 @@ class CkafkaClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CreateSystemMaintenanceTime(
+            self,
+            request: models.CreateSystemMaintenanceTimeRequest,
+            opts: Dict = None,
+    ) -> models.CreateSystemMaintenanceTimeResponse:
+        """
+        创建，变更系统维护时间
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateSystemMaintenanceTime"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateSystemMaintenanceTimeResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreateThrottleRule(
             self,
             request: models.CreateThrottleRuleRequest,

@@ -3362,6 +3362,29 @@ class VpcClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DeleteSecurityGroups(self, request):
+        r"""批量删除安全组
+
+        :param request: Request instance for DeleteSecurityGroups.
+        :type request: :class:`tencentcloud.vpc.v20170312.models.DeleteSecurityGroupsRequest`
+        :rtype: :class:`tencentcloud.vpc.v20170312.models.DeleteSecurityGroupsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteSecurityGroups", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteSecurityGroupsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DeleteServiceTemplate(self, request):
         r"""本接口（DeleteServiceTemplate）用于删除协议端口模板。
         >?本接口为异步接口，可调用 [DescribeVpcTaskResult](https://cloud.tencent.com/document/api/215/59037) 接口查询任务执行结果，待任务执行成功后再进行其他操作。

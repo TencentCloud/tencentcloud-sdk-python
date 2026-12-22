@@ -79,6 +79,24 @@ class CetcdClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeleteEtcdInstance(
+            self,
+            request: models.DeleteEtcdInstanceRequest,
+            opts: Dict = None,
+    ) -> models.DeleteEtcdInstanceResponse:
+        """
+        删除etcd实例
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteEtcdInstance"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteEtcdInstanceResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeEtcdAvailableVersions(
             self,
             request: models.DescribeEtcdAvailableVersionsRequest,

@@ -42481,8 +42481,12 @@ class StaffInfo(AbstractModel):
         :param _StaffIDs: 值班人员id组
 注意：此字段可能返回 null，表示取不到有效值。
         :type StaffIDs: list of str
+        :param _ShiftDays: 班次持续天数，仅 RotationType 为 custom 时生效，取值 1-365
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ShiftDays: int
         """
         self._StaffIDs = None
+        self._ShiftDays = None
 
     @property
     def StaffIDs(self):
@@ -42496,9 +42500,22 @@ class StaffInfo(AbstractModel):
     def StaffIDs(self, StaffIDs):
         self._StaffIDs = StaffIDs
 
+    @property
+    def ShiftDays(self):
+        r"""班次持续天数，仅 RotationType 为 custom 时生效，取值 1-365
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._ShiftDays
+
+    @ShiftDays.setter
+    def ShiftDays(self, ShiftDays):
+        self._ShiftDays = ShiftDays
+
 
     def _deserialize(self, params):
         self._StaffIDs = params.get("StaffIDs")
+        self._ShiftDays = params.get("ShiftDays")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

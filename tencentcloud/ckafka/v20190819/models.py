@@ -7508,6 +7508,132 @@ class CreateRouteResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class CreateSystemMaintenanceTimeRequest(AbstractModel):
+    r"""CreateSystemMaintenanceTime请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InstanceId: <p>ckafka集群实例Id</p>
+        :type InstanceId: str
+        :param _Duration: <p>持续维护时长，1-24小时</p>
+        :type Duration: int
+        :param _Week: <p>维护时长，第一位表示周一，0表示不维护，1表示维护</p>
+        :type Week: list of int
+        :param _StartTime: <p>每天维护窗口打开时间</p>
+        :type StartTime: str
+        """
+        self._InstanceId = None
+        self._Duration = None
+        self._Week = None
+        self._StartTime = None
+
+    @property
+    def InstanceId(self):
+        r"""<p>ckafka集群实例Id</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def Duration(self):
+        r"""<p>持续维护时长，1-24小时</p>
+        :rtype: int
+        """
+        return self._Duration
+
+    @Duration.setter
+    def Duration(self, Duration):
+        self._Duration = Duration
+
+    @property
+    def Week(self):
+        r"""<p>维护时长，第一位表示周一，0表示不维护，1表示维护</p>
+        :rtype: list of int
+        """
+        return self._Week
+
+    @Week.setter
+    def Week(self, Week):
+        self._Week = Week
+
+    @property
+    def StartTime(self):
+        r"""<p>每天维护窗口打开时间</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        self._Duration = params.get("Duration")
+        self._Week = params.get("Week")
+        self._StartTime = params.get("StartTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateSystemMaintenanceTimeResponse(AbstractModel):
+    r"""CreateSystemMaintenanceTime返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: <p>返回结果集</p>
+        :type Result: :class:`tencentcloud.ckafka.v20190819.models.JgwOperateResponse`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Result = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""<p>返回结果集</p>
+        :rtype: :class:`tencentcloud.ckafka.v20190819.models.JgwOperateResponse`
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Result") is not None:
+            self._Result = JgwOperateResponse()
+            self._Result._deserialize(params.get("Result"))
+        self._RequestId = params.get("RequestId")
+
+
 class CreateThrottleRuleRequest(AbstractModel):
     r"""CreateThrottleRule请求参数结构体
 

@@ -1281,21 +1281,20 @@ class CreateAudioModerationSyncTaskRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _BizType: Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。
+        :param _BizType: <p>Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。</p>
         :type BizType: str
-        :param _DataId: 数据标识，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符
+        :param _DataId: <p>数据标识，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
         :type DataId: str
-        :param _FileFormat: 音频文件资源格式，当前支持格式：wav、mp3、m4a，请按照实际文件格式填入。
+        :param _FileFormat: <p>音频文件资源格式，当前支持格式：wav、mp3、m4a，请按照实际文件格式填入。</p>
         :type FileFormat: str
-        :param _Name: 文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符
+        :param _Name: <p>文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
         :type Name: str
-        :param _FileContent: 数据Base64编码，短音频同步接口仅传入可音频内容；
-支持范围：文件大小不能超过5M，时长不可超过60s；
-支持格式：wav (PCM编码)、mp3、m4a (采样率：16kHz~48kHz，位深：16bit 小端，声道数：单声道/双声道，建议格式：16kHz/16bit/单声道)。
+        :param _FileContent: <p>数据Base64编码，短音频同步接口仅支持传入音频内容；<br>支持范围：文件大小不能超过5M，时长不可超过60s；<br>支持格式：wav (PCM编码)、mp3、m4a (采样率：16kHz~48kHz，位深：16bit 小端，声道数：单声道/双声道，建议格式：16kHz/16bit/单声道)。</p>
         :type FileContent: str
-        :param _FileUrl: 音频资源访问链接，与FileContent参数必须二选一输入；
-支持范围及格式：同FileContent；
+        :param _FileUrl: <p>音频资源访问链接，与FileContent参数必须二选一输入；<br>支持范围及格式：同FileContent；</p>
         :type FileUrl: str
+        :param _BizTag: <p>业务自定的业务Tag</p>
+        :type BizTag: str
         """
         self._BizType = None
         self._DataId = None
@@ -1303,10 +1302,11 @@ class CreateAudioModerationSyncTaskRequest(AbstractModel):
         self._Name = None
         self._FileContent = None
         self._FileUrl = None
+        self._BizTag = None
 
     @property
     def BizType(self):
-        r"""Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。
+        r"""<p>Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。</p>
         :rtype: str
         """
         return self._BizType
@@ -1317,7 +1317,7 @@ class CreateAudioModerationSyncTaskRequest(AbstractModel):
 
     @property
     def DataId(self):
-        r"""数据标识，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符
+        r"""<p>数据标识，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
         :rtype: str
         """
         return self._DataId
@@ -1328,7 +1328,7 @@ class CreateAudioModerationSyncTaskRequest(AbstractModel):
 
     @property
     def FileFormat(self):
-        r"""音频文件资源格式，当前支持格式：wav、mp3、m4a，请按照实际文件格式填入。
+        r"""<p>音频文件资源格式，当前支持格式：wav、mp3、m4a，请按照实际文件格式填入。</p>
         :rtype: str
         """
         return self._FileFormat
@@ -1339,7 +1339,7 @@ class CreateAudioModerationSyncTaskRequest(AbstractModel):
 
     @property
     def Name(self):
-        r"""文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符
+        r"""<p>文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
         :rtype: str
         """
         return self._Name
@@ -1350,9 +1350,7 @@ class CreateAudioModerationSyncTaskRequest(AbstractModel):
 
     @property
     def FileContent(self):
-        r"""数据Base64编码，短音频同步接口仅传入可音频内容；
-支持范围：文件大小不能超过5M，时长不可超过60s；
-支持格式：wav (PCM编码)、mp3、m4a (采样率：16kHz~48kHz，位深：16bit 小端，声道数：单声道/双声道，建议格式：16kHz/16bit/单声道)。
+        r"""<p>数据Base64编码，短音频同步接口仅支持传入音频内容；<br>支持范围：文件大小不能超过5M，时长不可超过60s；<br>支持格式：wav (PCM编码)、mp3、m4a (采样率：16kHz~48kHz，位深：16bit 小端，声道数：单声道/双声道，建议格式：16kHz/16bit/单声道)。</p>
         :rtype: str
         """
         return self._FileContent
@@ -1363,8 +1361,7 @@ class CreateAudioModerationSyncTaskRequest(AbstractModel):
 
     @property
     def FileUrl(self):
-        r"""音频资源访问链接，与FileContent参数必须二选一输入；
-支持范围及格式：同FileContent；
+        r"""<p>音频资源访问链接，与FileContent参数必须二选一输入；<br>支持范围及格式：同FileContent；</p>
         :rtype: str
         """
         return self._FileUrl
@@ -1372,6 +1369,17 @@ class CreateAudioModerationSyncTaskRequest(AbstractModel):
     @FileUrl.setter
     def FileUrl(self, FileUrl):
         self._FileUrl = FileUrl
+
+    @property
+    def BizTag(self):
+        r"""<p>业务自定的业务Tag</p>
+        :rtype: str
+        """
+        return self._BizTag
+
+    @BizTag.setter
+    def BizTag(self, BizTag):
+        self._BizTag = BizTag
 
 
     def _deserialize(self, params):
@@ -1381,6 +1389,7 @@ class CreateAudioModerationSyncTaskRequest(AbstractModel):
         self._Name = params.get("Name")
         self._FileContent = params.get("FileContent")
         self._FileUrl = params.get("FileUrl")
+        self._BizTag = params.get("BizTag")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -1398,52 +1407,38 @@ class CreateAudioModerationSyncTaskResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DataId: 请求接口时传入的数据标识
+        :param _DataId: <p>请求接口时传入的数据标识</p>
         :type DataId: str
-        :param _Name: 文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符
-注意：此字段可能返回 null，表示取不到有效值。
+        :param _Name: <p>文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
         :type Name: str
-        :param _BizType: Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。
+        :param _BizType: <p>Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。</p>
         :type BizType: str
-        :param _Suggestion: 智能审核服务对于内容违规类型的等级，可选值：
-Pass 建议通过；
-Reveiw 建议复审；
-Block 建议屏蔽；
-注意：此字段可能返回 null，表示取不到有效值。
+        :param _Suggestion: <p>智能审核服务对于内容违规类型的等级，可选值：<br>Pass 建议通过；<br>Review 建议复审；<br>Block 建议屏蔽；</p>
         :type Suggestion: str
-        :param _Label: 智能审核服务对于内容违规类型的判断，详见返回值列表
-如：Label：Porn（色情）；
-注意：此字段可能返回 null，表示取不到有效值。
+        :param _Label: <p>智能审核服务对于内容违规类型的判断，详见返回值列表<br>如：Label：Porn（色情）；</p>
         :type Label: str
-        :param _AsrText: 音频文本，备注：这里的文本最大只返回前1000个字符
-注意：此字段可能返回 null，表示取不到有效值。
+        :param _AsrText: <p>音频文本，备注：这里的文本最大只返回前1000个字符</p>
         :type AsrText: str
-        :param _TextResults: 音频中对话内容审核结果；
-注意：此字段可能返回 null，表示取不到有效值。
+        :param _TextResults: <p>音频中对话内容审核结果；</p>
         :type TextResults: list of TextResult
-        :param _MoanResults: 音频中低俗内容审核结果；
-注意：此字段可能返回 null，表示取不到有效值。
+        :param _MoanResults: <p>音频中低俗内容审核结果；</p>
         :type MoanResults: list of MoanResult
-        :param _SubLabel: 该字段用于返回当前标签（Lable）下的二级标签。
-注意：此字段可能返回null，表示取不到有效值。
-注意：此字段可能返回 null，表示取不到有效值。
+        :param _SubLabel: <p>该字段用于返回当前标签（Lable）下的二级标签。</p>
         :type SubLabel: str
-        :param _LanguageResults: 该字段用于返回音频小语种检测的详细审核结果。具体结果内容请参见AudioResultDetailLanguageResult数据结构的细节描述。
-注意：此字段可能返回 null，表示取不到有效值。
+        :param _LanguageResults: <p>该字段用于返回音频小语种检测的详细审核结果。具体结果内容请参见AudioResultDetailLanguageResult数据结构的细节描述。</p>
         :type LanguageResults: list of AudioResultDetailLanguageResult
-        :param _SpeakerResults: 音频中说话人识别返回结果；
-注意：此字段可能返回 null，表示取不到有效值。
+        :param _SpeakerResults: <p>音频中说话人识别返回结果；</p>
         :type SpeakerResults: list of AudioResultDetailSpeakerResult
-        :param _RecognitionResults: 识别类标签结果信息列表
-注意：此字段可能返回 null，表示取不到有效值。
+        :param _RecognitionResults: <p>识别类标签结果信息列表</p>
         :type RecognitionResults: list of RecognitionResult
-        :param _Duration: 识别音频时长，单位为毫秒；
-注意：此字段可能返回 null，表示取不到有效值。
+        :param _Duration: <p>识别音频时长，单位为毫秒；</p>
         :type Duration: str
-        :param _HitFlag: 是否命中(0:否, 1: 是)
+        :param _HitFlag: <p>是否命中(0:否, 1: 是)</p>
         :type HitFlag: int
-        :param _Score: 得分
+        :param _Score: <p>得分</p>
         :type Score: int
+        :param _SubTag: <p>三级标签</p>
+        :type SubTag: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -1462,11 +1457,12 @@ Block 建议屏蔽；
         self._Duration = None
         self._HitFlag = None
         self._Score = None
+        self._SubTag = None
         self._RequestId = None
 
     @property
     def DataId(self):
-        r"""请求接口时传入的数据标识
+        r"""<p>请求接口时传入的数据标识</p>
         :rtype: str
         """
         return self._DataId
@@ -1477,8 +1473,7 @@ Block 建议屏蔽；
 
     @property
     def Name(self):
-        r"""文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符
-注意：此字段可能返回 null，表示取不到有效值。
+        r"""<p>文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
         :rtype: str
         """
         return self._Name
@@ -1489,7 +1484,7 @@ Block 建议屏蔽；
 
     @property
     def BizType(self):
-        r"""Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。
+        r"""<p>Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。</p>
         :rtype: str
         """
         return self._BizType
@@ -1500,11 +1495,7 @@ Block 建议屏蔽；
 
     @property
     def Suggestion(self):
-        r"""智能审核服务对于内容违规类型的等级，可选值：
-Pass 建议通过；
-Reveiw 建议复审；
-Block 建议屏蔽；
-注意：此字段可能返回 null，表示取不到有效值。
+        r"""<p>智能审核服务对于内容违规类型的等级，可选值：<br>Pass 建议通过；<br>Review 建议复审；<br>Block 建议屏蔽；</p>
         :rtype: str
         """
         return self._Suggestion
@@ -1515,9 +1506,7 @@ Block 建议屏蔽；
 
     @property
     def Label(self):
-        r"""智能审核服务对于内容违规类型的判断，详见返回值列表
-如：Label：Porn（色情）；
-注意：此字段可能返回 null，表示取不到有效值。
+        r"""<p>智能审核服务对于内容违规类型的判断，详见返回值列表<br>如：Label：Porn（色情）；</p>
         :rtype: str
         """
         return self._Label
@@ -1528,8 +1517,7 @@ Block 建议屏蔽；
 
     @property
     def AsrText(self):
-        r"""音频文本，备注：这里的文本最大只返回前1000个字符
-注意：此字段可能返回 null，表示取不到有效值。
+        r"""<p>音频文本，备注：这里的文本最大只返回前1000个字符</p>
         :rtype: str
         """
         return self._AsrText
@@ -1540,8 +1528,7 @@ Block 建议屏蔽；
 
     @property
     def TextResults(self):
-        r"""音频中对话内容审核结果；
-注意：此字段可能返回 null，表示取不到有效值。
+        r"""<p>音频中对话内容审核结果；</p>
         :rtype: list of TextResult
         """
         return self._TextResults
@@ -1552,8 +1539,7 @@ Block 建议屏蔽；
 
     @property
     def MoanResults(self):
-        r"""音频中低俗内容审核结果；
-注意：此字段可能返回 null，表示取不到有效值。
+        r"""<p>音频中低俗内容审核结果；</p>
         :rtype: list of MoanResult
         """
         return self._MoanResults
@@ -1564,9 +1550,7 @@ Block 建议屏蔽；
 
     @property
     def SubLabel(self):
-        r"""该字段用于返回当前标签（Lable）下的二级标签。
-注意：此字段可能返回null，表示取不到有效值。
-注意：此字段可能返回 null，表示取不到有效值。
+        r"""<p>该字段用于返回当前标签（Lable）下的二级标签。</p>
         :rtype: str
         """
         return self._SubLabel
@@ -1577,8 +1561,7 @@ Block 建议屏蔽；
 
     @property
     def LanguageResults(self):
-        r"""该字段用于返回音频小语种检测的详细审核结果。具体结果内容请参见AudioResultDetailLanguageResult数据结构的细节描述。
-注意：此字段可能返回 null，表示取不到有效值。
+        r"""<p>该字段用于返回音频小语种检测的详细审核结果。具体结果内容请参见AudioResultDetailLanguageResult数据结构的细节描述。</p>
         :rtype: list of AudioResultDetailLanguageResult
         """
         return self._LanguageResults
@@ -1589,8 +1572,7 @@ Block 建议屏蔽；
 
     @property
     def SpeakerResults(self):
-        r"""音频中说话人识别返回结果；
-注意：此字段可能返回 null，表示取不到有效值。
+        r"""<p>音频中说话人识别返回结果；</p>
         :rtype: list of AudioResultDetailSpeakerResult
         """
         return self._SpeakerResults
@@ -1601,8 +1583,7 @@ Block 建议屏蔽；
 
     @property
     def RecognitionResults(self):
-        r"""识别类标签结果信息列表
-注意：此字段可能返回 null，表示取不到有效值。
+        r"""<p>识别类标签结果信息列表</p>
         :rtype: list of RecognitionResult
         """
         return self._RecognitionResults
@@ -1613,8 +1594,7 @@ Block 建议屏蔽；
 
     @property
     def Duration(self):
-        r"""识别音频时长，单位为毫秒；
-注意：此字段可能返回 null，表示取不到有效值。
+        r"""<p>识别音频时长，单位为毫秒；</p>
         :rtype: str
         """
         return self._Duration
@@ -1625,7 +1605,7 @@ Block 建议屏蔽；
 
     @property
     def HitFlag(self):
-        r"""是否命中(0:否, 1: 是)
+        r"""<p>是否命中(0:否, 1: 是)</p>
         :rtype: int
         """
         return self._HitFlag
@@ -1636,7 +1616,7 @@ Block 建议屏蔽；
 
     @property
     def Score(self):
-        r"""得分
+        r"""<p>得分</p>
         :rtype: int
         """
         return self._Score
@@ -1644,6 +1624,17 @@ Block 建议屏蔽；
     @Score.setter
     def Score(self, Score):
         self._Score = Score
+
+    @property
+    def SubTag(self):
+        r"""<p>三级标签</p>
+        :rtype: str
+        """
+        return self._SubTag
+
+    @SubTag.setter
+    def SubTag(self, SubTag):
+        self._SubTag = SubTag
 
     @property
     def RequestId(self):
@@ -1698,6 +1689,7 @@ Block 建议屏蔽；
         self._Duration = params.get("Duration")
         self._HitFlag = params.get("HitFlag")
         self._Score = params.get("Score")
+        self._SubTag = params.get("SubTag")
         self._RequestId = params.get("RequestId")
 
 
@@ -1708,19 +1700,20 @@ class CreateAudioModerationTaskRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Tasks: 该字段表示输入的音频审核任务信息，具体输入内容请参见TaskInput数据结构的详细描述。<br> 备注：最多同时可创建**10个任务**。
+        :param _Tasks: <p>该字段表示输入的音频审核任务信息，具体输入内容请参见TaskInput数据结构的详细描述。<br> 备注：最多同时可创建<strong>10个任务</strong>。</p>
         :type Tasks: list of TaskInput
-        :param _BizType: 该字段表示使用的策略的具体编号，该字段需要先在[内容安全控制台](https://console.cloud.tencent.com/cms/clouds/manage)中配置。
-备注：不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。
+        :param _BizType: <p>该字段表示使用的策略的具体编号，该字段需要先在<a href="https://console.cloud.tencent.com/cms/clouds/manage">内容安全控制台</a>中配置。<br>备注：不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。</p>
         :type BizType: str
-        :param _Type: 该字段表示输入的音频审核类型，取值含：**AUDIO**（点播音频）、**LIVE_AUDIO**（直播音频）、**AUDIO_AIGC**（AI生成识别）三种，默认值为AUDIO。
+        :param _Type: <p>该字段表示输入的音频审核类型，取值含：<strong>AUDIO</strong>（点播音频）、<strong>LIVE_AUDIO</strong>（直播音频）、<strong>AUDIO_AIGC</strong>（AI生成识别）三种，默认值为AUDIO。</p>
         :type Type: str
-        :param _Seed: 可选参数，该字段表示回调签名的key信息，用于保证数据的安全性。 签名方法为在返回的HTTP头部添加 X-Signature 的字段，值为： seed + body 的 SHA256 编码和Hex字符串，在收到回调数据后，可以根据返回的body，用 **sha256(seed + body)**, 计算出 `X-Signature` 进行验证。<br>具体使用实例可参考 [回调签名示例](https://cloud.tencent.com/document/product/1219/104000#42dd87d2-580f-46cf-a953-639a787d1eda)。
+        :param _Seed: <p>可选参数，该字段表示回调签名的key信息，用于保证数据的安全性。 签名方法为在返回的HTTP头部添加 X-Signature 的字段，值为： seed + body 的 SHA256 编码和Hex字符串，在收到回调数据后，可以根据返回的body，用 <strong>sha256(seed + body)</strong>, 计算出 <code>X-Signature</code> 进行验证。<br>具体使用实例可参考 <a href="https://cloud.tencent.com/document/product/1219/104000#42dd87d2-580f-46cf-a953-639a787d1eda">回调签名示例</a>。</p>
         :type Seed: str
-        :param _CallbackUrl: 接收审核信息回调地址。如果设置了该字段，在审核过程中发现违规音频片段结果将发送至该接口。更多详情请参阅[回调配置说明](https://cloud.tencent.com/document/product/1219/104000)。
+        :param _CallbackUrl: <p>接收审核信息回调地址。如果设置了该字段，在审核过程中发现违规音频片段结果将发送至该接口。更多详情请参阅<a href="https://cloud.tencent.com/document/product/1219/104000">回调配置说明</a>。</p>
         :type CallbackUrl: str
-        :param _User: 该字段表示待检测对象对应的用户相关信息，若填入则可甄别相应违规风险用户
+        :param _User: <p>该字段表示待检测对象对应的用户相关信息，若填入则可甄别相应违规风险用户</p>
         :type User: :class:`tencentcloud.ams.v20201229.models.User`
+        :param _BizTag: <p>业务自定义Tag</p>
+        :type BizTag: str
         """
         self._Tasks = None
         self._BizType = None
@@ -1728,10 +1721,11 @@ class CreateAudioModerationTaskRequest(AbstractModel):
         self._Seed = None
         self._CallbackUrl = None
         self._User = None
+        self._BizTag = None
 
     @property
     def Tasks(self):
-        r"""该字段表示输入的音频审核任务信息，具体输入内容请参见TaskInput数据结构的详细描述。<br> 备注：最多同时可创建**10个任务**。
+        r"""<p>该字段表示输入的音频审核任务信息，具体输入内容请参见TaskInput数据结构的详细描述。<br> 备注：最多同时可创建<strong>10个任务</strong>。</p>
         :rtype: list of TaskInput
         """
         return self._Tasks
@@ -1742,8 +1736,7 @@ class CreateAudioModerationTaskRequest(AbstractModel):
 
     @property
     def BizType(self):
-        r"""该字段表示使用的策略的具体编号，该字段需要先在[内容安全控制台](https://console.cloud.tencent.com/cms/clouds/manage)中配置。
-备注：不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。
+        r"""<p>该字段表示使用的策略的具体编号，该字段需要先在<a href="https://console.cloud.tencent.com/cms/clouds/manage">内容安全控制台</a>中配置。<br>备注：不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。</p>
         :rtype: str
         """
         return self._BizType
@@ -1754,7 +1747,7 @@ class CreateAudioModerationTaskRequest(AbstractModel):
 
     @property
     def Type(self):
-        r"""该字段表示输入的音频审核类型，取值含：**AUDIO**（点播音频）、**LIVE_AUDIO**（直播音频）、**AUDIO_AIGC**（AI生成识别）三种，默认值为AUDIO。
+        r"""<p>该字段表示输入的音频审核类型，取值含：<strong>AUDIO</strong>（点播音频）、<strong>LIVE_AUDIO</strong>（直播音频）、<strong>AUDIO_AIGC</strong>（AI生成识别）三种，默认值为AUDIO。</p>
         :rtype: str
         """
         return self._Type
@@ -1765,7 +1758,7 @@ class CreateAudioModerationTaskRequest(AbstractModel):
 
     @property
     def Seed(self):
-        r"""可选参数，该字段表示回调签名的key信息，用于保证数据的安全性。 签名方法为在返回的HTTP头部添加 X-Signature 的字段，值为： seed + body 的 SHA256 编码和Hex字符串，在收到回调数据后，可以根据返回的body，用 **sha256(seed + body)**, 计算出 `X-Signature` 进行验证。<br>具体使用实例可参考 [回调签名示例](https://cloud.tencent.com/document/product/1219/104000#42dd87d2-580f-46cf-a953-639a787d1eda)。
+        r"""<p>可选参数，该字段表示回调签名的key信息，用于保证数据的安全性。 签名方法为在返回的HTTP头部添加 X-Signature 的字段，值为： seed + body 的 SHA256 编码和Hex字符串，在收到回调数据后，可以根据返回的body，用 <strong>sha256(seed + body)</strong>, 计算出 <code>X-Signature</code> 进行验证。<br>具体使用实例可参考 <a href="https://cloud.tencent.com/document/product/1219/104000#42dd87d2-580f-46cf-a953-639a787d1eda">回调签名示例</a>。</p>
         :rtype: str
         """
         return self._Seed
@@ -1776,7 +1769,7 @@ class CreateAudioModerationTaskRequest(AbstractModel):
 
     @property
     def CallbackUrl(self):
-        r"""接收审核信息回调地址。如果设置了该字段，在审核过程中发现违规音频片段结果将发送至该接口。更多详情请参阅[回调配置说明](https://cloud.tencent.com/document/product/1219/104000)。
+        r"""<p>接收审核信息回调地址。如果设置了该字段，在审核过程中发现违规音频片段结果将发送至该接口。更多详情请参阅<a href="https://cloud.tencent.com/document/product/1219/104000">回调配置说明</a>。</p>
         :rtype: str
         """
         return self._CallbackUrl
@@ -1787,7 +1780,7 @@ class CreateAudioModerationTaskRequest(AbstractModel):
 
     @property
     def User(self):
-        r"""该字段表示待检测对象对应的用户相关信息，若填入则可甄别相应违规风险用户
+        r"""<p>该字段表示待检测对象对应的用户相关信息，若填入则可甄别相应违规风险用户</p>
         :rtype: :class:`tencentcloud.ams.v20201229.models.User`
         """
         return self._User
@@ -1795,6 +1788,17 @@ class CreateAudioModerationTaskRequest(AbstractModel):
     @User.setter
     def User(self, User):
         self._User = User
+
+    @property
+    def BizTag(self):
+        r"""<p>业务自定义Tag</p>
+        :rtype: str
+        """
+        return self._BizTag
+
+    @BizTag.setter
+    def BizTag(self, BizTag):
+        self._BizTag = BizTag
 
 
     def _deserialize(self, params):
@@ -1811,6 +1815,7 @@ class CreateAudioModerationTaskRequest(AbstractModel):
         if params.get("User") is not None:
             self._User = User()
             self._User._deserialize(params.get("User"))
+        self._BizTag = params.get("BizTag")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -1828,7 +1833,7 @@ class CreateAudioModerationTaskResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Results: 该字段用于返回任务创建的结果，具体输出内容请参见TaskResult数据结构的详细描述。
+        :param _Results: <p>该字段用于返回任务创建的结果，具体输出内容请参见TaskResult数据结构的详细描述。</p>
         :type Results: list of TaskResult
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -1838,7 +1843,7 @@ class CreateAudioModerationTaskResponse(AbstractModel):
 
     @property
     def Results(self):
-        r"""该字段用于返回任务创建的结果，具体输出内容请参见TaskResult数据结构的详细描述。
+        r"""<p>该字段用于返回任务创建的结果，具体输出内容请参见TaskResult数据结构的详细描述。</p>
         :rtype: list of TaskResult
         """
         return self._Results
@@ -1963,6 +1968,8 @@ class DescribeTaskDetailResponse(AbstractModel):
         :type MediaInfo: :class:`tencentcloud.ams.v20201229.models.MediaInfo`
         :param _HitSnippetInfos: <p>命中信息</p>
         :type HitSnippetInfos: list of HitSnippetInfos
+        :param _BizTag: <p>业务自定义Tag</p>
+        :type BizTag: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -1984,6 +1991,7 @@ class DescribeTaskDetailResponse(AbstractModel):
         self._Label = None
         self._MediaInfo = None
         self._HitSnippetInfos = None
+        self._BizTag = None
         self._RequestId = None
 
     @property
@@ -2185,6 +2193,17 @@ class DescribeTaskDetailResponse(AbstractModel):
         self._HitSnippetInfos = HitSnippetInfos
 
     @property
+    def BizTag(self):
+        r"""<p>业务自定义Tag</p>
+        :rtype: str
+        """
+        return self._BizTag
+
+    @BizTag.setter
+    def BizTag(self, BizTag):
+        self._BizTag = BizTag
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -2234,6 +2253,7 @@ class DescribeTaskDetailResponse(AbstractModel):
                 obj = HitSnippetInfos()
                 obj._deserialize(item)
                 self._HitSnippetInfos.append(obj)
+        self._BizTag = params.get("BizTag")
         self._RequestId = params.get("RequestId")
 
 
@@ -4509,6 +4529,8 @@ class User(AbstractModel):
 
     @property
     def Level(self):
+        warnings.warn("parameter `Level` is deprecated", DeprecationWarning) 
+
         r"""用户等级，默认0 未知 1 低 2 中 3 高
         :rtype: int
         """
@@ -4516,10 +4538,14 @@ class User(AbstractModel):
 
     @Level.setter
     def Level(self, Level):
+        warnings.warn("parameter `Level` is deprecated", DeprecationWarning) 
+
         self._Level = Level
 
     @property
     def Gender(self):
+        warnings.warn("parameter `Gender` is deprecated", DeprecationWarning) 
+
         r"""性别 默认0 未知 1 男性 2 女性
         :rtype: int
         """
@@ -4527,10 +4553,14 @@ class User(AbstractModel):
 
     @Gender.setter
     def Gender(self, Gender):
+        warnings.warn("parameter `Gender` is deprecated", DeprecationWarning) 
+
         self._Gender = Gender
 
     @property
     def Age(self):
+        warnings.warn("parameter `Age` is deprecated", DeprecationWarning) 
+
         r"""年龄 默认0 未知
         :rtype: int
         """
@@ -4538,6 +4568,8 @@ class User(AbstractModel):
 
     @Age.setter
     def Age(self, Age):
+        warnings.warn("parameter `Age` is deprecated", DeprecationWarning) 
+
         self._Age = Age
 
     @property
@@ -4553,6 +4585,8 @@ class User(AbstractModel):
 
     @property
     def Phone(self):
+        warnings.warn("parameter `Phone` is deprecated", DeprecationWarning) 
+
         r"""手机号
         :rtype: str
         """
@@ -4560,10 +4594,14 @@ class User(AbstractModel):
 
     @Phone.setter
     def Phone(self, Phone):
+        warnings.warn("parameter `Phone` is deprecated", DeprecationWarning) 
+
         self._Phone = Phone
 
     @property
     def AccountType(self):
+        warnings.warn("parameter `AccountType` is deprecated", DeprecationWarning) 
+
         r"""业务用户ID类型 "1-微信uin 2-QQ号 3-微信群uin 4-qq群号 5-微信openid 6-QQopenid 7-其它string"
         :rtype: str
         """
@@ -4571,10 +4609,14 @@ class User(AbstractModel):
 
     @AccountType.setter
     def AccountType(self, AccountType):
+        warnings.warn("parameter `AccountType` is deprecated", DeprecationWarning) 
+
         self._AccountType = AccountType
 
     @property
     def Nickname(self):
+        warnings.warn("parameter `Nickname` is deprecated", DeprecationWarning) 
+
         r"""用户昵称
         :rtype: str
         """
@@ -4582,10 +4624,14 @@ class User(AbstractModel):
 
     @Nickname.setter
     def Nickname(self, Nickname):
+        warnings.warn("parameter `Nickname` is deprecated", DeprecationWarning) 
+
         self._Nickname = Nickname
 
     @property
     def HeadUrl(self):
+        warnings.warn("parameter `HeadUrl` is deprecated", DeprecationWarning) 
+
         r"""用户头像图片链接
         :rtype: str
         """
@@ -4593,10 +4639,14 @@ class User(AbstractModel):
 
     @HeadUrl.setter
     def HeadUrl(self, HeadUrl):
+        warnings.warn("parameter `HeadUrl` is deprecated", DeprecationWarning) 
+
         self._HeadUrl = HeadUrl
 
     @property
     def Desc(self):
+        warnings.warn("parameter `Desc` is deprecated", DeprecationWarning) 
+
         r"""用户简介，长度不超过5000字
         :rtype: str
         """
@@ -4604,6 +4654,8 @@ class User(AbstractModel):
 
     @Desc.setter
     def Desc(self, Desc):
+        warnings.warn("parameter `Desc` is deprecated", DeprecationWarning) 
+
         self._Desc = Desc
 
     @property
@@ -4619,6 +4671,8 @@ class User(AbstractModel):
 
     @property
     def GroupId(self):
+        warnings.warn("parameter `GroupId` is deprecated", DeprecationWarning) 
+
         r"""群聊场景群ID
         :rtype: str
         """
@@ -4626,10 +4680,14 @@ class User(AbstractModel):
 
     @GroupId.setter
     def GroupId(self, GroupId):
+        warnings.warn("parameter `GroupId` is deprecated", DeprecationWarning) 
+
         self._GroupId = GroupId
 
     @property
     def GroupSize(self):
+        warnings.warn("parameter `GroupSize` is deprecated", DeprecationWarning) 
+
         r"""群聊场景群用户数
         :rtype: int
         """
@@ -4637,10 +4695,14 @@ class User(AbstractModel):
 
     @GroupSize.setter
     def GroupSize(self, GroupSize):
+        warnings.warn("parameter `GroupSize` is deprecated", DeprecationWarning) 
+
         self._GroupSize = GroupSize
 
     @property
     def ReceiverId(self):
+        warnings.warn("parameter `ReceiverId` is deprecated", DeprecationWarning) 
+
         r"""消息接收者ID
         :rtype: str
         """
@@ -4648,10 +4710,14 @@ class User(AbstractModel):
 
     @ReceiverId.setter
     def ReceiverId(self, ReceiverId):
+        warnings.warn("parameter `ReceiverId` is deprecated", DeprecationWarning) 
+
         self._ReceiverId = ReceiverId
 
     @property
     def SendTime(self):
+        warnings.warn("parameter `SendTime` is deprecated", DeprecationWarning) 
+
         r"""消息生成时间，毫秒
         :rtype: str
         """
@@ -4659,6 +4725,8 @@ class User(AbstractModel):
 
     @SendTime.setter
     def SendTime(self, SendTime):
+        warnings.warn("parameter `SendTime` is deprecated", DeprecationWarning) 
+
         self._SendTime = SendTime
 
 
