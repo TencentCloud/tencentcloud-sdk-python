@@ -11615,6 +11615,8 @@ class SpaceInfo(AbstractModel):
         :type LatestOperationState: str
         :param _PrivateIpAddresses: <p>实例的内网IP</p>
         :type PrivateIpAddresses: list of str
+        :param _SpotTerminationTime: <p>竞价工作空间实例回收的时间</p><p>参数格式：2026-12-02 17:46:11</p>
+        :type SpotTerminationTime: str
         """
         self._SpaceId = None
         self._SpaceClass = None
@@ -11632,6 +11634,7 @@ class SpaceInfo(AbstractModel):
         self._LatestOperation = None
         self._LatestOperationState = None
         self._PrivateIpAddresses = None
+        self._SpotTerminationTime = None
 
     @property
     def SpaceId(self):
@@ -11811,6 +11814,17 @@ class SpaceInfo(AbstractModel):
     def PrivateIpAddresses(self, PrivateIpAddresses):
         self._PrivateIpAddresses = PrivateIpAddresses
 
+    @property
+    def SpotTerminationTime(self):
+        r"""<p>竞价工作空间实例回收的时间</p><p>参数格式：2026-12-02 17:46:11</p>
+        :rtype: str
+        """
+        return self._SpotTerminationTime
+
+    @SpotTerminationTime.setter
+    def SpotTerminationTime(self, SpotTerminationTime):
+        self._SpotTerminationTime = SpotTerminationTime
+
 
     def _deserialize(self, params):
         self._SpaceId = params.get("SpaceId")
@@ -11836,6 +11850,7 @@ class SpaceInfo(AbstractModel):
         self._LatestOperation = params.get("LatestOperation")
         self._LatestOperationState = params.get("LatestOperationState")
         self._PrivateIpAddresses = params.get("PrivateIpAddresses")
+        self._SpotTerminationTime = params.get("SpotTerminationTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

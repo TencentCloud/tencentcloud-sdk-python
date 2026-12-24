@@ -9107,46 +9107,50 @@ class SubPackageBalance(AbstractModel):
 
 
 class TokenPlanApiKeyInfo(AbstractModel):
-    r"""Token Plan API Key 详情
+    r"""Token Plan 企业版 API Key 详情
 
     """
 
     def __init__(self):
         r"""
-        :param _ApiKeyId: API Key ID。
+        :param _ApiKeyId: <p>API Key ID。</p>
         :type ApiKeyId: str
-        :param _ApiKey: API Key 密钥值（脱敏）。
+        :param _ApiKey: <p>API Key 密钥值（脱敏）。</p>
         :type ApiKey: str
-        :param _Name: API Key 名称。
+        :param _Name: <p>API Key 名称。</p>
         :type Name: str
-        :param _TeamId: 所属套餐 ID。
+        :param _TeamId: <p>所属套餐 ID。</p>
         :type TeamId: str
-        :param _AppId: 账号APP ID。
+        :param _AppId: <p>账号APP ID。</p>
         :type AppId: str
-        :param _Uin: 主账号 UIN。
+        :param _Uin: <p>主账号 UIN。</p>
         :type Uin: str
-        :param _AllowedModels: API Key 可用模型列表（JSON 数组字符串）。
+        :param _AllowedModels: <p>API Key 可用模型列表（JSON 数组字符串）。</p>
         :type AllowedModels: str
-        :param _Status: API Key 是否可用。取值：enable（启用）、disable（停用）。
+        :param _Status: <p>API Key 是否可用。取值：enable（启用）、disable（停用）。</p>
         :type Status: str
-        :param _StopReason: API Key 停用原因。取值：NORMAL（正常，默认值），QUOTA_EXHAUSTED（API Key额度包耗尽），ABNORMAL（异常，需人工介入）
+        :param _StopReason: <p>API Key 停用原因。取值：NORMAL（正常，默认值），QUOTA_EXHAUSTED（API Key额度包耗尽），ABNORMAL（异常，需人工介入）</p>
         :type StopReason: str
-        :param _UseStatus: 用户侧开关。取值：enable（启用）、disable（停用）。
+        :param _UseStatus: <p>用户侧开关。取值：enable（启用）、disable（停用）。</p>
         :type UseStatus: str
-        :param _KeyVersion: 密钥版本号。
+        :param _KeyVersion: <p>密钥版本号。</p>
         :type KeyVersion: int
-        :param _LastRotatedAt: 最近一次重置时间。（ISO 8601）
+        :param _LastRotatedAt: <p>最近一次重置时间。（ISO 8601）</p>
         :type LastRotatedAt: str
-        :param _Creator: 创建人，如果是子账号创建，则该值为子账号UIN。
+        :param _Creator: <p>创建人，如果是子账号创建，则该值为子账号UIN。</p>
         :type Creator: str
-        :param _CreatedAt: 创建时间。
+        :param _CreatedAt: <p>创建时间。</p>
         :type CreatedAt: str
-        :param _UpdatedAt: 更新时间。
+        :param _UpdatedAt: <p>更新时间。</p>
         :type UpdatedAt: str
-        :param _TPM: TPM 限制（Tokens Per Minute）。
+        :param _TPM: <p>TPM 限制（Tokens Per Minute）。</p>
         :type TPM: int
-        :param _ProductType: 套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）
+        :param _ProductType: <p>套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）</p>
         :type ProductType: str
+        :param _IpWhitelist: <p>IP 白名单列表。支持 IPv4 单地址与 IPv4 CIDR 格式，空数组表示不限制。</p>
+        :type IpWhitelist: list of str
+        :param _OverageEnabled: <p>是否开启超额按量计费。开启后，若 APIKey 用量达到总额度上限，并且使用的模型已开启按量计费，将自动切换至按量计费模式；未开启时用量达上限后调用报错。</p>
+        :type OverageEnabled: bool
         """
         self._ApiKeyId = None
         self._ApiKey = None
@@ -9165,10 +9169,12 @@ class TokenPlanApiKeyInfo(AbstractModel):
         self._UpdatedAt = None
         self._TPM = None
         self._ProductType = None
+        self._IpWhitelist = None
+        self._OverageEnabled = None
 
     @property
     def ApiKeyId(self):
-        r"""API Key ID。
+        r"""<p>API Key ID。</p>
         :rtype: str
         """
         return self._ApiKeyId
@@ -9179,7 +9185,7 @@ class TokenPlanApiKeyInfo(AbstractModel):
 
     @property
     def ApiKey(self):
-        r"""API Key 密钥值（脱敏）。
+        r"""<p>API Key 密钥值（脱敏）。</p>
         :rtype: str
         """
         return self._ApiKey
@@ -9190,7 +9196,7 @@ class TokenPlanApiKeyInfo(AbstractModel):
 
     @property
     def Name(self):
-        r"""API Key 名称。
+        r"""<p>API Key 名称。</p>
         :rtype: str
         """
         return self._Name
@@ -9201,7 +9207,7 @@ class TokenPlanApiKeyInfo(AbstractModel):
 
     @property
     def TeamId(self):
-        r"""所属套餐 ID。
+        r"""<p>所属套餐 ID。</p>
         :rtype: str
         """
         return self._TeamId
@@ -9212,7 +9218,7 @@ class TokenPlanApiKeyInfo(AbstractModel):
 
     @property
     def AppId(self):
-        r"""账号APP ID。
+        r"""<p>账号APP ID。</p>
         :rtype: str
         """
         return self._AppId
@@ -9223,7 +9229,7 @@ class TokenPlanApiKeyInfo(AbstractModel):
 
     @property
     def Uin(self):
-        r"""主账号 UIN。
+        r"""<p>主账号 UIN。</p>
         :rtype: str
         """
         return self._Uin
@@ -9234,7 +9240,7 @@ class TokenPlanApiKeyInfo(AbstractModel):
 
     @property
     def AllowedModels(self):
-        r"""API Key 可用模型列表（JSON 数组字符串）。
+        r"""<p>API Key 可用模型列表（JSON 数组字符串）。</p>
         :rtype: str
         """
         return self._AllowedModels
@@ -9245,7 +9251,7 @@ class TokenPlanApiKeyInfo(AbstractModel):
 
     @property
     def Status(self):
-        r"""API Key 是否可用。取值：enable（启用）、disable（停用）。
+        r"""<p>API Key 是否可用。取值：enable（启用）、disable（停用）。</p>
         :rtype: str
         """
         return self._Status
@@ -9256,7 +9262,7 @@ class TokenPlanApiKeyInfo(AbstractModel):
 
     @property
     def StopReason(self):
-        r"""API Key 停用原因。取值：NORMAL（正常，默认值），QUOTA_EXHAUSTED（API Key额度包耗尽），ABNORMAL（异常，需人工介入）
+        r"""<p>API Key 停用原因。取值：NORMAL（正常，默认值），QUOTA_EXHAUSTED（API Key额度包耗尽），ABNORMAL（异常，需人工介入）</p>
         :rtype: str
         """
         return self._StopReason
@@ -9267,7 +9273,7 @@ class TokenPlanApiKeyInfo(AbstractModel):
 
     @property
     def UseStatus(self):
-        r"""用户侧开关。取值：enable（启用）、disable（停用）。
+        r"""<p>用户侧开关。取值：enable（启用）、disable（停用）。</p>
         :rtype: str
         """
         return self._UseStatus
@@ -9278,7 +9284,7 @@ class TokenPlanApiKeyInfo(AbstractModel):
 
     @property
     def KeyVersion(self):
-        r"""密钥版本号。
+        r"""<p>密钥版本号。</p>
         :rtype: int
         """
         return self._KeyVersion
@@ -9289,7 +9295,7 @@ class TokenPlanApiKeyInfo(AbstractModel):
 
     @property
     def LastRotatedAt(self):
-        r"""最近一次重置时间。（ISO 8601）
+        r"""<p>最近一次重置时间。（ISO 8601）</p>
         :rtype: str
         """
         return self._LastRotatedAt
@@ -9300,7 +9306,7 @@ class TokenPlanApiKeyInfo(AbstractModel):
 
     @property
     def Creator(self):
-        r"""创建人，如果是子账号创建，则该值为子账号UIN。
+        r"""<p>创建人，如果是子账号创建，则该值为子账号UIN。</p>
         :rtype: str
         """
         return self._Creator
@@ -9311,7 +9317,7 @@ class TokenPlanApiKeyInfo(AbstractModel):
 
     @property
     def CreatedAt(self):
-        r"""创建时间。
+        r"""<p>创建时间。</p>
         :rtype: str
         """
         return self._CreatedAt
@@ -9322,7 +9328,7 @@ class TokenPlanApiKeyInfo(AbstractModel):
 
     @property
     def UpdatedAt(self):
-        r"""更新时间。
+        r"""<p>更新时间。</p>
         :rtype: str
         """
         return self._UpdatedAt
@@ -9333,7 +9339,7 @@ class TokenPlanApiKeyInfo(AbstractModel):
 
     @property
     def TPM(self):
-        r"""TPM 限制（Tokens Per Minute）。
+        r"""<p>TPM 限制（Tokens Per Minute）。</p>
         :rtype: int
         """
         return self._TPM
@@ -9344,7 +9350,7 @@ class TokenPlanApiKeyInfo(AbstractModel):
 
     @property
     def ProductType(self):
-        r"""套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）
+        r"""<p>套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）</p>
         :rtype: str
         """
         return self._ProductType
@@ -9352,6 +9358,28 @@ class TokenPlanApiKeyInfo(AbstractModel):
     @ProductType.setter
     def ProductType(self, ProductType):
         self._ProductType = ProductType
+
+    @property
+    def IpWhitelist(self):
+        r"""<p>IP 白名单列表。支持 IPv4 单地址与 IPv4 CIDR 格式，空数组表示不限制。</p>
+        :rtype: list of str
+        """
+        return self._IpWhitelist
+
+    @IpWhitelist.setter
+    def IpWhitelist(self, IpWhitelist):
+        self._IpWhitelist = IpWhitelist
+
+    @property
+    def OverageEnabled(self):
+        r"""<p>是否开启超额按量计费。开启后，若 APIKey 用量达到总额度上限，并且使用的模型已开启按量计费，将自动切换至按量计费模式；未开启时用量达上限后调用报错。</p>
+        :rtype: bool
+        """
+        return self._OverageEnabled
+
+    @OverageEnabled.setter
+    def OverageEnabled(self, OverageEnabled):
+        self._OverageEnabled = OverageEnabled
 
 
     def _deserialize(self, params):
@@ -9372,6 +9400,8 @@ class TokenPlanApiKeyInfo(AbstractModel):
         self._UpdatedAt = params.get("UpdatedAt")
         self._TPM = params.get("TPM")
         self._ProductType = params.get("ProductType")
+        self._IpWhitelist = params.get("IpWhitelist")
+        self._OverageEnabled = params.get("OverageEnabled")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

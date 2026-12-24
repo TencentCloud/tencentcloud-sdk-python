@@ -18361,6 +18361,280 @@ class DescribeMySQLTaskStatusResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribePGRealtimeSettingsRequest(AbstractModel):
+    r"""DescribePGRealtimeSettings请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EnvId: <p>云开发环境id</p>
+        :type EnvId: str
+        """
+        self._EnvId = None
+
+    @property
+    def EnvId(self):
+        r"""<p>云开发环境id</p>
+        :rtype: str
+        """
+        return self._EnvId
+
+    @EnvId.setter
+    def EnvId(self, EnvId):
+        self._EnvId = EnvId
+
+
+    def _deserialize(self, params):
+        self._EnvId = params.get("EnvId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribePGRealtimeSettingsResponse(AbstractModel):
+    r"""DescribePGRealtimeSettings返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Suspend: <p>是否挂起。<b>全局生效</b>(所有节点):设为 true 时立即断开该全部在线 WebSocket 连接,拒绝新连接(HTTP 403 <code>Realtime was disabled for this tenant</code>),并禁用服务端广播 API。设为 false 恢复。任何 suspend 值的变化都会触发一次断连(客户端需重连)。</p><p>默认值：false</p>
+        :type Suspend: bool
+        :param _PrivateOnly: <p>仅允许 private 频道。设为 true 后,客户端无法 join 带 <code>public:</code> 前缀的频道(全部走 <code>private:</code> 前缀 + RLS 鉴权)。</p><p>默认值：false</p>
+        :type PrivateOnly: bool
+        :param _PresenceEnabled: <p>presence 总开关。设为 false 时客户端对频道的 presence join 请求被拒绝。</p><p>默认值：false</p>
+        :type PresenceEnabled: bool
+        :param _MaxConcurrentUsers: <p>最大并发用户数(按用户统计,同一用户多连接合并计数)。超限时新连接被拒。压测/生产口径可调(如 50000)。</p><p>默认值：200</p>
+        :type MaxConcurrentUsers: int
+        :param _MaxEventsPerSecond: <p>每秒最大事件数(所有客户端 broadcast 事件计数总和)。超限返回 <code>RealtimeSubscribeConflictError</code> / 429 限流。</p><p>默认值：100</p>
+        :type MaxEventsPerSecond: int
+        :param _MaxJoinsPerSecond: <p>每秒最大 join 数。超限新 join 被限流。容量口径:按重连风暴规模预留(如 40000 在线 / 30s 重连 ≈ 1300/s,配 3000 = 2 倍余量)。</p><p>默认值：100</p>
+        :type MaxJoinsPerSecond: int
+        :param _MaxBytesPerSecond: <p>每秒最大消息字节数(所有广播负载流量)。超限消息被拒。</p><p>默认值：100000</p>
+        :type MaxBytesPerSecond: int
+        :param _MaxChannelsPerClient: <p>单客户端最大频道数。超限时该客户端无法 join 更多频道。</p><p>默认值：100</p>
+        :type MaxChannelsPerClient: int
+        :param _MaxPresenceEventsPerSecond: <p>每秒最大 presence 事件数(所有客户端 track/untrack 计数总和)。超限 presence 变更被拒。</p><p>默认值：1000</p>
+        :type MaxPresenceEventsPerSecond: int
+        :param _MaxPayloadSizeInKB: <p>单条消息最大负载(KB)。超限消息被拒。</p><p>默认值：3000</p>
+        :type MaxPayloadSizeInKB: int
+        :param _ConnectionPool: <p>数据库连接池大小(供 RLS 鉴权查询使用)。每个客户端 join 需从池中借用一个连接执行鉴权查询,池满时 join 排队(表现为 join 延迟上升)。</p><p>默认值：1</p>
+        :type ConnectionPool: int
+        :param _PostgresChangesPool: <p>CDC(postgres_changes)专用数据库连接池大小,与广播/鉴权池隔离。影响 postgres_changes 订阅的读写与轮询吞吐。</p><p>默认值：1</p>
+        :type PostgresChangesPool: int
+        :param _UpdatedTime: <p>编辑更新时间</p><p>参数格式：ISO8601 格式，格式 格式  YYYY-MM-DDTHH:mm:ssZ</p>
+        :type UpdatedTime: str
+        :param _CreatedTime: <p>创建时间</p><p>参数格式：ISO8601 格式，格式 格式  YYYY-MM-DDTHH:mm:ssZ</p>
+        :type CreatedTime: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Suspend = None
+        self._PrivateOnly = None
+        self._PresenceEnabled = None
+        self._MaxConcurrentUsers = None
+        self._MaxEventsPerSecond = None
+        self._MaxJoinsPerSecond = None
+        self._MaxBytesPerSecond = None
+        self._MaxChannelsPerClient = None
+        self._MaxPresenceEventsPerSecond = None
+        self._MaxPayloadSizeInKB = None
+        self._ConnectionPool = None
+        self._PostgresChangesPool = None
+        self._UpdatedTime = None
+        self._CreatedTime = None
+        self._RequestId = None
+
+    @property
+    def Suspend(self):
+        r"""<p>是否挂起。<b>全局生效</b>(所有节点):设为 true 时立即断开该全部在线 WebSocket 连接,拒绝新连接(HTTP 403 <code>Realtime was disabled for this tenant</code>),并禁用服务端广播 API。设为 false 恢复。任何 suspend 值的变化都会触发一次断连(客户端需重连)。</p><p>默认值：false</p>
+        :rtype: bool
+        """
+        return self._Suspend
+
+    @Suspend.setter
+    def Suspend(self, Suspend):
+        self._Suspend = Suspend
+
+    @property
+    def PrivateOnly(self):
+        r"""<p>仅允许 private 频道。设为 true 后,客户端无法 join 带 <code>public:</code> 前缀的频道(全部走 <code>private:</code> 前缀 + RLS 鉴权)。</p><p>默认值：false</p>
+        :rtype: bool
+        """
+        return self._PrivateOnly
+
+    @PrivateOnly.setter
+    def PrivateOnly(self, PrivateOnly):
+        self._PrivateOnly = PrivateOnly
+
+    @property
+    def PresenceEnabled(self):
+        r"""<p>presence 总开关。设为 false 时客户端对频道的 presence join 请求被拒绝。</p><p>默认值：false</p>
+        :rtype: bool
+        """
+        return self._PresenceEnabled
+
+    @PresenceEnabled.setter
+    def PresenceEnabled(self, PresenceEnabled):
+        self._PresenceEnabled = PresenceEnabled
+
+    @property
+    def MaxConcurrentUsers(self):
+        r"""<p>最大并发用户数(按用户统计,同一用户多连接合并计数)。超限时新连接被拒。压测/生产口径可调(如 50000)。</p><p>默认值：200</p>
+        :rtype: int
+        """
+        return self._MaxConcurrentUsers
+
+    @MaxConcurrentUsers.setter
+    def MaxConcurrentUsers(self, MaxConcurrentUsers):
+        self._MaxConcurrentUsers = MaxConcurrentUsers
+
+    @property
+    def MaxEventsPerSecond(self):
+        r"""<p>每秒最大事件数(所有客户端 broadcast 事件计数总和)。超限返回 <code>RealtimeSubscribeConflictError</code> / 429 限流。</p><p>默认值：100</p>
+        :rtype: int
+        """
+        return self._MaxEventsPerSecond
+
+    @MaxEventsPerSecond.setter
+    def MaxEventsPerSecond(self, MaxEventsPerSecond):
+        self._MaxEventsPerSecond = MaxEventsPerSecond
+
+    @property
+    def MaxJoinsPerSecond(self):
+        r"""<p>每秒最大 join 数。超限新 join 被限流。容量口径:按重连风暴规模预留(如 40000 在线 / 30s 重连 ≈ 1300/s,配 3000 = 2 倍余量)。</p><p>默认值：100</p>
+        :rtype: int
+        """
+        return self._MaxJoinsPerSecond
+
+    @MaxJoinsPerSecond.setter
+    def MaxJoinsPerSecond(self, MaxJoinsPerSecond):
+        self._MaxJoinsPerSecond = MaxJoinsPerSecond
+
+    @property
+    def MaxBytesPerSecond(self):
+        r"""<p>每秒最大消息字节数(所有广播负载流量)。超限消息被拒。</p><p>默认值：100000</p>
+        :rtype: int
+        """
+        return self._MaxBytesPerSecond
+
+    @MaxBytesPerSecond.setter
+    def MaxBytesPerSecond(self, MaxBytesPerSecond):
+        self._MaxBytesPerSecond = MaxBytesPerSecond
+
+    @property
+    def MaxChannelsPerClient(self):
+        r"""<p>单客户端最大频道数。超限时该客户端无法 join 更多频道。</p><p>默认值：100</p>
+        :rtype: int
+        """
+        return self._MaxChannelsPerClient
+
+    @MaxChannelsPerClient.setter
+    def MaxChannelsPerClient(self, MaxChannelsPerClient):
+        self._MaxChannelsPerClient = MaxChannelsPerClient
+
+    @property
+    def MaxPresenceEventsPerSecond(self):
+        r"""<p>每秒最大 presence 事件数(所有客户端 track/untrack 计数总和)。超限 presence 变更被拒。</p><p>默认值：1000</p>
+        :rtype: int
+        """
+        return self._MaxPresenceEventsPerSecond
+
+    @MaxPresenceEventsPerSecond.setter
+    def MaxPresenceEventsPerSecond(self, MaxPresenceEventsPerSecond):
+        self._MaxPresenceEventsPerSecond = MaxPresenceEventsPerSecond
+
+    @property
+    def MaxPayloadSizeInKB(self):
+        r"""<p>单条消息最大负载(KB)。超限消息被拒。</p><p>默认值：3000</p>
+        :rtype: int
+        """
+        return self._MaxPayloadSizeInKB
+
+    @MaxPayloadSizeInKB.setter
+    def MaxPayloadSizeInKB(self, MaxPayloadSizeInKB):
+        self._MaxPayloadSizeInKB = MaxPayloadSizeInKB
+
+    @property
+    def ConnectionPool(self):
+        r"""<p>数据库连接池大小(供 RLS 鉴权查询使用)。每个客户端 join 需从池中借用一个连接执行鉴权查询,池满时 join 排队(表现为 join 延迟上升)。</p><p>默认值：1</p>
+        :rtype: int
+        """
+        return self._ConnectionPool
+
+    @ConnectionPool.setter
+    def ConnectionPool(self, ConnectionPool):
+        self._ConnectionPool = ConnectionPool
+
+    @property
+    def PostgresChangesPool(self):
+        r"""<p>CDC(postgres_changes)专用数据库连接池大小,与广播/鉴权池隔离。影响 postgres_changes 订阅的读写与轮询吞吐。</p><p>默认值：1</p>
+        :rtype: int
+        """
+        return self._PostgresChangesPool
+
+    @PostgresChangesPool.setter
+    def PostgresChangesPool(self, PostgresChangesPool):
+        self._PostgresChangesPool = PostgresChangesPool
+
+    @property
+    def UpdatedTime(self):
+        r"""<p>编辑更新时间</p><p>参数格式：ISO8601 格式，格式 格式  YYYY-MM-DDTHH:mm:ssZ</p>
+        :rtype: str
+        """
+        return self._UpdatedTime
+
+    @UpdatedTime.setter
+    def UpdatedTime(self, UpdatedTime):
+        self._UpdatedTime = UpdatedTime
+
+    @property
+    def CreatedTime(self):
+        r"""<p>创建时间</p><p>参数格式：ISO8601 格式，格式 格式  YYYY-MM-DDTHH:mm:ssZ</p>
+        :rtype: str
+        """
+        return self._CreatedTime
+
+    @CreatedTime.setter
+    def CreatedTime(self, CreatedTime):
+        self._CreatedTime = CreatedTime
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Suspend = params.get("Suspend")
+        self._PrivateOnly = params.get("PrivateOnly")
+        self._PresenceEnabled = params.get("PresenceEnabled")
+        self._MaxConcurrentUsers = params.get("MaxConcurrentUsers")
+        self._MaxEventsPerSecond = params.get("MaxEventsPerSecond")
+        self._MaxJoinsPerSecond = params.get("MaxJoinsPerSecond")
+        self._MaxBytesPerSecond = params.get("MaxBytesPerSecond")
+        self._MaxChannelsPerClient = params.get("MaxChannelsPerClient")
+        self._MaxPresenceEventsPerSecond = params.get("MaxPresenceEventsPerSecond")
+        self._MaxPayloadSizeInKB = params.get("MaxPayloadSizeInKB")
+        self._ConnectionPool = params.get("ConnectionPool")
+        self._PostgresChangesPool = params.get("PostgresChangesPool")
+        self._UpdatedTime = params.get("UpdatedTime")
+        self._CreatedTime = params.get("CreatedTime")
+        self._RequestId = params.get("RequestId")
+
+
 class DescribePGUserMigrationRequest(AbstractModel):
     r"""DescribePGUserMigration请求参数结构体
 
@@ -23946,9 +24220,12 @@ class FunctionVpcConfig(AbstractModel):
         :type VpcId: str
         :param _SubnetId: <p>子网的 id</p>
         :type SubnetId: str
+        :param _SecurityGroupId: <p>安全组的 id</p>
+        :type SecurityGroupId: str
         """
         self._VpcId = None
         self._SubnetId = None
+        self._SecurityGroupId = None
 
     @property
     def VpcId(self):
@@ -23972,10 +24249,22 @@ class FunctionVpcConfig(AbstractModel):
     def SubnetId(self, SubnetId):
         self._SubnetId = SubnetId
 
+    @property
+    def SecurityGroupId(self):
+        r"""<p>安全组的 id</p>
+        :rtype: str
+        """
+        return self._SecurityGroupId
+
+    @SecurityGroupId.setter
+    def SecurityGroupId(self, SecurityGroupId):
+        self._SecurityGroupId = SecurityGroupId
+
 
     def _deserialize(self, params):
         self._VpcId = params.get("VpcId")
         self._SubnetId = params.get("SubnetId")
+        self._SecurityGroupId = params.get("SecurityGroupId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -31733,6 +32022,250 @@ class ModifyPGInstanceSpecResponse(AbstractModel):
     def _deserialize(self, params):
         self._DealName = params.get("DealName")
         self._BillId = params.get("BillId")
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyPGRealtimeSettingsRequest(AbstractModel):
+    r"""ModifyPGRealtimeSettings请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _EnvId: <p>云开发环境ID</p>
+        :type EnvId: str
+        :param _Suspend: <p>挂起租户。<b>全局生效</b>(所有节点):设为 true 时立即断开该租户全部在线 WebSocket 连接,拒绝新连接(HTTP 403 <code>Realtime was disabled for this tenant</code>),并禁用服务端广播 API。设为 false 恢复。任何 suspend 值的变化都会触发一次断连(客户端需重连)。</p>
+        :type Suspend: bool
+        :param _PrivateOnly: <p>仅允许 private 频道。设为 true 后,客户端无法 join 带 <code>public:</code> 前缀的频道(全部走 <code>private:</code> 前缀 + RLS 鉴权)。</p><p>默认值：false</p>
+        :type PrivateOnly: bool
+        :param _PresenceEnabled: <p>presence 总开关。设为 false 时客户端对频道的 presence join 请求被拒绝。</p>
+        :type PresenceEnabled: bool
+        :param _MaxConcurrentUsers: <p>租户最大并发用户数(按用户统计,同一用户多连接合并计数)。超限时新连接被拒。</p>
+        :type MaxConcurrentUsers: int
+        :param _MaxEventsPerSecond: <p>每秒最大事件数(所有客户端 broadcast 事件计数总和)。超限返回 <code>RealtimeSubscribeConflictError</code> / 429 限流。</p>
+        :type MaxEventsPerSecond: int
+        :param _MaxJoinsPerSecond: <p>每秒最大 join 数。超限新 join 被限流</p>
+        :type MaxJoinsPerSecond: int
+        :param _MaxBytesPerSecond: <p>每秒最大消息字节数(所有广播负载流量)。超限消息被拒。</p>
+        :type MaxBytesPerSecond: int
+        :param _MaxChannelsPerClient: <p>单客户端最大频道数。超限时该客户端无法 join 更多频道。</p>
+        :type MaxChannelsPerClient: int
+        :param _MaxPresenceEventsPerSecond: <p>每秒最大 presence 事件数(所有客户端 track/untrack 计数总和)。超限 presence 变更被拒。</p>
+        :type MaxPresenceEventsPerSecond: int
+        :param _MaxPayloadSizeInKB: <p>单条消息最大负载(KB)。超限消息被拒。</p>
+        :type MaxPayloadSizeInKB: int
+        :param _ConnectionPool: <p>户数据库连接池大小(供 RLS 鉴权查询使用)。每个客户端 join 需从池中借用一个连接执行鉴权查询,池满时 join 排队(表现为 join 延迟上升)。高并发 join(重连风暴)场景为瓶颈点,可按 join 峰值速率与鉴权耗时的乘积估算调大。</p>
+        :type ConnectionPool: int
+        :param _PostgresChangesPool: <p>CDC(postgres_changes)专用数据库连接池大小,与广播/鉴权池隔离。影响 postgres_changes 订阅的读写与轮询吞吐。</p>
+        :type PostgresChangesPool: int
+        """
+        self._EnvId = None
+        self._Suspend = None
+        self._PrivateOnly = None
+        self._PresenceEnabled = None
+        self._MaxConcurrentUsers = None
+        self._MaxEventsPerSecond = None
+        self._MaxJoinsPerSecond = None
+        self._MaxBytesPerSecond = None
+        self._MaxChannelsPerClient = None
+        self._MaxPresenceEventsPerSecond = None
+        self._MaxPayloadSizeInKB = None
+        self._ConnectionPool = None
+        self._PostgresChangesPool = None
+
+    @property
+    def EnvId(self):
+        r"""<p>云开发环境ID</p>
+        :rtype: str
+        """
+        return self._EnvId
+
+    @EnvId.setter
+    def EnvId(self, EnvId):
+        self._EnvId = EnvId
+
+    @property
+    def Suspend(self):
+        r"""<p>挂起租户。<b>全局生效</b>(所有节点):设为 true 时立即断开该租户全部在线 WebSocket 连接,拒绝新连接(HTTP 403 <code>Realtime was disabled for this tenant</code>),并禁用服务端广播 API。设为 false 恢复。任何 suspend 值的变化都会触发一次断连(客户端需重连)。</p>
+        :rtype: bool
+        """
+        return self._Suspend
+
+    @Suspend.setter
+    def Suspend(self, Suspend):
+        self._Suspend = Suspend
+
+    @property
+    def PrivateOnly(self):
+        r"""<p>仅允许 private 频道。设为 true 后,客户端无法 join 带 <code>public:</code> 前缀的频道(全部走 <code>private:</code> 前缀 + RLS 鉴权)。</p><p>默认值：false</p>
+        :rtype: bool
+        """
+        return self._PrivateOnly
+
+    @PrivateOnly.setter
+    def PrivateOnly(self, PrivateOnly):
+        self._PrivateOnly = PrivateOnly
+
+    @property
+    def PresenceEnabled(self):
+        r"""<p>presence 总开关。设为 false 时客户端对频道的 presence join 请求被拒绝。</p>
+        :rtype: bool
+        """
+        return self._PresenceEnabled
+
+    @PresenceEnabled.setter
+    def PresenceEnabled(self, PresenceEnabled):
+        self._PresenceEnabled = PresenceEnabled
+
+    @property
+    def MaxConcurrentUsers(self):
+        r"""<p>租户最大并发用户数(按用户统计,同一用户多连接合并计数)。超限时新连接被拒。</p>
+        :rtype: int
+        """
+        return self._MaxConcurrentUsers
+
+    @MaxConcurrentUsers.setter
+    def MaxConcurrentUsers(self, MaxConcurrentUsers):
+        self._MaxConcurrentUsers = MaxConcurrentUsers
+
+    @property
+    def MaxEventsPerSecond(self):
+        r"""<p>每秒最大事件数(所有客户端 broadcast 事件计数总和)。超限返回 <code>RealtimeSubscribeConflictError</code> / 429 限流。</p>
+        :rtype: int
+        """
+        return self._MaxEventsPerSecond
+
+    @MaxEventsPerSecond.setter
+    def MaxEventsPerSecond(self, MaxEventsPerSecond):
+        self._MaxEventsPerSecond = MaxEventsPerSecond
+
+    @property
+    def MaxJoinsPerSecond(self):
+        r"""<p>每秒最大 join 数。超限新 join 被限流</p>
+        :rtype: int
+        """
+        return self._MaxJoinsPerSecond
+
+    @MaxJoinsPerSecond.setter
+    def MaxJoinsPerSecond(self, MaxJoinsPerSecond):
+        self._MaxJoinsPerSecond = MaxJoinsPerSecond
+
+    @property
+    def MaxBytesPerSecond(self):
+        r"""<p>每秒最大消息字节数(所有广播负载流量)。超限消息被拒。</p>
+        :rtype: int
+        """
+        return self._MaxBytesPerSecond
+
+    @MaxBytesPerSecond.setter
+    def MaxBytesPerSecond(self, MaxBytesPerSecond):
+        self._MaxBytesPerSecond = MaxBytesPerSecond
+
+    @property
+    def MaxChannelsPerClient(self):
+        r"""<p>单客户端最大频道数。超限时该客户端无法 join 更多频道。</p>
+        :rtype: int
+        """
+        return self._MaxChannelsPerClient
+
+    @MaxChannelsPerClient.setter
+    def MaxChannelsPerClient(self, MaxChannelsPerClient):
+        self._MaxChannelsPerClient = MaxChannelsPerClient
+
+    @property
+    def MaxPresenceEventsPerSecond(self):
+        r"""<p>每秒最大 presence 事件数(所有客户端 track/untrack 计数总和)。超限 presence 变更被拒。</p>
+        :rtype: int
+        """
+        return self._MaxPresenceEventsPerSecond
+
+    @MaxPresenceEventsPerSecond.setter
+    def MaxPresenceEventsPerSecond(self, MaxPresenceEventsPerSecond):
+        self._MaxPresenceEventsPerSecond = MaxPresenceEventsPerSecond
+
+    @property
+    def MaxPayloadSizeInKB(self):
+        r"""<p>单条消息最大负载(KB)。超限消息被拒。</p>
+        :rtype: int
+        """
+        return self._MaxPayloadSizeInKB
+
+    @MaxPayloadSizeInKB.setter
+    def MaxPayloadSizeInKB(self, MaxPayloadSizeInKB):
+        self._MaxPayloadSizeInKB = MaxPayloadSizeInKB
+
+    @property
+    def ConnectionPool(self):
+        r"""<p>户数据库连接池大小(供 RLS 鉴权查询使用)。每个客户端 join 需从池中借用一个连接执行鉴权查询,池满时 join 排队(表现为 join 延迟上升)。高并发 join(重连风暴)场景为瓶颈点,可按 join 峰值速率与鉴权耗时的乘积估算调大。</p>
+        :rtype: int
+        """
+        return self._ConnectionPool
+
+    @ConnectionPool.setter
+    def ConnectionPool(self, ConnectionPool):
+        self._ConnectionPool = ConnectionPool
+
+    @property
+    def PostgresChangesPool(self):
+        r"""<p>CDC(postgres_changes)专用数据库连接池大小,与广播/鉴权池隔离。影响 postgres_changes 订阅的读写与轮询吞吐。</p>
+        :rtype: int
+        """
+        return self._PostgresChangesPool
+
+    @PostgresChangesPool.setter
+    def PostgresChangesPool(self, PostgresChangesPool):
+        self._PostgresChangesPool = PostgresChangesPool
+
+
+    def _deserialize(self, params):
+        self._EnvId = params.get("EnvId")
+        self._Suspend = params.get("Suspend")
+        self._PrivateOnly = params.get("PrivateOnly")
+        self._PresenceEnabled = params.get("PresenceEnabled")
+        self._MaxConcurrentUsers = params.get("MaxConcurrentUsers")
+        self._MaxEventsPerSecond = params.get("MaxEventsPerSecond")
+        self._MaxJoinsPerSecond = params.get("MaxJoinsPerSecond")
+        self._MaxBytesPerSecond = params.get("MaxBytesPerSecond")
+        self._MaxChannelsPerClient = params.get("MaxChannelsPerClient")
+        self._MaxPresenceEventsPerSecond = params.get("MaxPresenceEventsPerSecond")
+        self._MaxPayloadSizeInKB = params.get("MaxPayloadSizeInKB")
+        self._ConnectionPool = params.get("ConnectionPool")
+        self._PostgresChangesPool = params.get("PostgresChangesPool")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyPGRealtimeSettingsResponse(AbstractModel):
+    r"""ModifyPGRealtimeSettings返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
         self._RequestId = params.get("RequestId")
 
 

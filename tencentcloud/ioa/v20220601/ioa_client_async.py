@@ -67,7 +67,7 @@ class IoaClient(AbstractClient):
             opts: Dict = None,
     ) -> models.CreateBusinessResourceResponse:
         """
-        创建业务资源
+        创建业务资源，会对一些必填参数进行校验和参数合法性校验，创建业务资源时，先调用下校验相同业务资源接口，看资源是不是有冲突。创建时也会做校验，但没有返回对应的异常信息
         """
         
         kwargs = {}
@@ -164,6 +164,24 @@ class IoaClient(AbstractClient):
         kwargs["action"] = "CreateDeviceVirtualGroup"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.CreateDeviceVirtualGroupResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateINacNetDev(
+            self,
+            request: models.CreateINacNetDevRequest,
+            opts: Dict = None,
+    ) -> models.CreateINacNetDevResponse:
+        """
+        创建网络设备
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateINacNetDev"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateINacNetDevResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -295,13 +313,31 @@ class IoaClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeleteINacNetDev(
+            self,
+            request: models.DeleteINacNetDevRequest,
+            opts: Dict = None,
+    ) -> models.DeleteINacNetDevResponse:
+        """
+        删除网络设备
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteINacNetDev"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteINacNetDevResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeAccountGroups(
             self,
             request: models.DescribeAccountGroupsRequest,
             opts: Dict = None,
     ) -> models.DescribeAccountGroupsResponse:
         """
-        以分页的方式查询账号分组列表，私有化调用path为：/capi/Assets/DescribeAccountGroups
+        以分页的方式查询账号分组列表
         """
         
         kwargs = {}
@@ -675,6 +711,24 @@ class IoaClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeINacNetDeviceList(
+            self,
+            request: models.DescribeINacNetDeviceListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeINacNetDeviceListResponse:
+        """
+        获取网络设备列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeINacNetDeviceList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeINacNetDeviceListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeLocalAccounts(
             self,
             request: models.DescribeLocalAccountsRequest,
@@ -843,7 +897,7 @@ class IoaClient(AbstractClient):
             opts: Dict = None,
     ) -> models.DescribeVirtualAccountsResponse:
         """
-        列表虚拟组的账户，私有化调用path为：/capi/Assets/AccountVirtualGroup/DescribeVirtualAccounts，从7.x版本开始支持
+        列表虚拟组的账户
         """
         
         kwargs = {}
@@ -969,7 +1023,7 @@ class IoaClient(AbstractClient):
             opts: Dict = None,
     ) -> models.ModifyBusinessResourceResponse:
         """
-        修改业务资源
+        修改业务资源，会对一些必填参数进行校验和参数合法性校验，修改业务资源时，先调用下校验相同业务资源接口，看资源是不是有冲突。修改时也会做校验，但没有返回对应的异常信息
         """
         
         kwargs = {}
@@ -1048,6 +1102,24 @@ class IoaClient(AbstractClient):
         kwargs["action"] = "ModifyDeviceTrustStatus"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyDeviceTrustStatusResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyINacNetDevConfig(
+            self,
+            request: models.ModifyINacNetDevConfigRequest,
+            opts: Dict = None,
+    ) -> models.ModifyINacNetDevConfigResponse:
+        """
+        修改网络设备配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyINacNetDevConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyINacNetDevConfigResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

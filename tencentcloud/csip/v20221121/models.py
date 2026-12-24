@@ -14701,6 +14701,187 @@ class AuditLogInfo(AbstractModel):
         
 
 
+class AutoShareModule(AbstractModel):
+    r"""自动共享模块信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Module: 计费模块
+枚举值：
+AKSK：云API异常监测
+DNS：DNS威胁监测
+SDL：日志分析
+DSPM：数据安全态势管理
+CSPM：云安全态势管理
+CWP：主机安全
+IMAGE_SCAN：容器镜像扫描
+CONTAINER：容器安全
+NET_SCAN：网络漏洞扫描
+        :type Module: str
+        :param _Enabled: 该模块是否已在保存的配置中开启。true 表示已开启自动共享，false 表示未开启。
+        :type Enabled: bool
+        """
+        self._Module = None
+        self._Enabled = None
+
+    @property
+    def Module(self):
+        r"""计费模块
+枚举值：
+AKSK：云API异常监测
+DNS：DNS威胁监测
+SDL：日志分析
+DSPM：数据安全态势管理
+CSPM：云安全态势管理
+CWP：主机安全
+IMAGE_SCAN：容器镜像扫描
+CONTAINER：容器安全
+NET_SCAN：网络漏洞扫描
+        :rtype: str
+        """
+        return self._Module
+
+    @Module.setter
+    def Module(self, Module):
+        self._Module = Module
+
+    @property
+    def Enabled(self):
+        r"""该模块是否已在保存的配置中开启。true 表示已开启自动共享，false 表示未开启。
+        :rtype: bool
+        """
+        return self._Enabled
+
+    @Enabled.setter
+    def Enabled(self, Enabled):
+        self._Enabled = Enabled
+
+
+    def _deserialize(self, params):
+        self._Module = params.get("Module")
+        self._Enabled = params.get("Enabled")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AutoShareOwnerAccount(AbstractModel):
+    r"""可选订单账号信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AppID: 账号 AppID。
+        :type AppID: int
+        :param _Uin: 账号 UIN。
+        :type Uin: str
+        :param _NickName: 账号昵称。多云账号优先返回账号自填的标识名。
+        :type NickName: str
+        :param _CloudType: 账号所属云类型
+枚举值：
+0：腾讯云
+1：亚马逊云
+2：微软云
+3：谷歌云
+4：阿里云
+5：华为云
+        :type CloudType: int
+        :param _ManageAllMembers: 该账号是否可管理全部集团成员。true 表示可管理全部成员；false 表示仅管理部分成员的委派管理员，不能作为订单账号保存。
+        :type ManageAllMembers: bool
+        """
+        self._AppID = None
+        self._Uin = None
+        self._NickName = None
+        self._CloudType = None
+        self._ManageAllMembers = None
+
+    @property
+    def AppID(self):
+        r"""账号 AppID。
+        :rtype: int
+        """
+        return self._AppID
+
+    @AppID.setter
+    def AppID(self, AppID):
+        self._AppID = AppID
+
+    @property
+    def Uin(self):
+        r"""账号 UIN。
+        :rtype: str
+        """
+        return self._Uin
+
+    @Uin.setter
+    def Uin(self, Uin):
+        self._Uin = Uin
+
+    @property
+    def NickName(self):
+        r"""账号昵称。多云账号优先返回账号自填的标识名。
+        :rtype: str
+        """
+        return self._NickName
+
+    @NickName.setter
+    def NickName(self, NickName):
+        self._NickName = NickName
+
+    @property
+    def CloudType(self):
+        r"""账号所属云类型
+枚举值：
+0：腾讯云
+1：亚马逊云
+2：微软云
+3：谷歌云
+4：阿里云
+5：华为云
+        :rtype: int
+        """
+        return self._CloudType
+
+    @CloudType.setter
+    def CloudType(self, CloudType):
+        self._CloudType = CloudType
+
+    @property
+    def ManageAllMembers(self):
+        r"""该账号是否可管理全部集团成员。true 表示可管理全部成员；false 表示仅管理部分成员的委派管理员，不能作为订单账号保存。
+        :rtype: bool
+        """
+        return self._ManageAllMembers
+
+    @ManageAllMembers.setter
+    def ManageAllMembers(self, ManageAllMembers):
+        self._ManageAllMembers = ManageAllMembers
+
+
+    def _deserialize(self, params):
+        self._AppID = params.get("AppID")
+        self._Uin = params.get("Uin")
+        self._NickName = params.get("NickName")
+        self._CloudType = params.get("CloudType")
+        self._ManageAllMembers = params.get("ManageAllMembers")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class AutoTagRuleItem(AbstractModel):
     r"""云边界分析自动打标项
 
@@ -20400,6 +20581,113 @@ class CICDToken(AbstractModel):
         self._FileCnt = params.get("FileCnt")
         self._LastScanStatus = params.get("LastScanStatus")
         self._LastScanTime = params.get("LastScanTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CLSRegionGroupInfo(AbstractModel):
+    r"""cls日志地域分组信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Group: <p>地区组名</p>
+        :type Group: str
+        :param _StoreRegions: <p>地域信息</p>
+        :type StoreRegions: list of CLSRegionInfo
+        """
+        self._Group = None
+        self._StoreRegions = None
+
+    @property
+    def Group(self):
+        r"""<p>地区组名</p>
+        :rtype: str
+        """
+        return self._Group
+
+    @Group.setter
+    def Group(self, Group):
+        self._Group = Group
+
+    @property
+    def StoreRegions(self):
+        r"""<p>地域信息</p>
+        :rtype: list of CLSRegionInfo
+        """
+        return self._StoreRegions
+
+    @StoreRegions.setter
+    def StoreRegions(self, StoreRegions):
+        self._StoreRegions = StoreRegions
+
+
+    def _deserialize(self, params):
+        self._Group = params.get("Group")
+        if params.get("StoreRegions") is not None:
+            self._StoreRegions = []
+            for item in params.get("StoreRegions"):
+                obj = CLSRegionInfo()
+                obj._deserialize(item)
+                self._StoreRegions.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CLSRegionInfo(AbstractModel):
+    r"""cls地域信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Region: <p>地域</p>
+        :type Region: str
+        :param _RegionName: <p>地域名称</p>
+        :type RegionName: str
+        """
+        self._Region = None
+        self._RegionName = None
+
+    @property
+    def Region(self):
+        r"""<p>地域</p>
+        :rtype: str
+        """
+        return self._Region
+
+    @Region.setter
+    def Region(self, Region):
+        self._Region = Region
+
+    @property
+    def RegionName(self):
+        r"""<p>地域名称</p>
+        :rtype: str
+        """
+        return self._RegionName
+
+    @RegionName.setter
+    def RegionName(self, RegionName):
+        self._RegionName = RegionName
+
+
+    def _deserialize(self, params):
+        self._Region = params.get("Region")
+        self._RegionName = params.get("RegionName")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -67600,6 +67888,60 @@ class DescribeCLSLogListV3Response(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeCLSRegionsRequest(AbstractModel):
+    r"""DescribeCLSRegions请求参数结构体
+
+    """
+
+
+class DescribeCLSRegionsResponse(AbstractModel):
+    r"""DescribeCLSRegions返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RegionInfo: <p>地域信息</p>
+        :type RegionInfo: list of CLSRegionGroupInfo
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RegionInfo = None
+        self._RequestId = None
+
+    @property
+    def RegionInfo(self):
+        r"""<p>地域信息</p>
+        :rtype: list of CLSRegionGroupInfo
+        """
+        return self._RegionInfo
+
+    @RegionInfo.setter
+    def RegionInfo(self, RegionInfo):
+        self._RegionInfo = RegionInfo
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("RegionInfo") is not None:
+            self._RegionInfo = []
+            for item in params.get("RegionInfo"):
+                obj = CLSRegionGroupInfo()
+                obj._deserialize(item)
+                self._RegionInfo.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeCSCPayInfoRequest(AbstractModel):
     r"""DescribeCSCPayInfo请求参数结构体
 
@@ -104784,6 +105126,464 @@ class DescribeLogAnalysisAccessConfigResponse(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _ActiveVersion: <p>LogAccessList 的日志格式版本。多成员时取第一个成员</p>枚举值：1：老版2：新版
+        :type ActiveVersion: int
+        :param _ConfigLogAccessList: <p>存储页、投递页使用的当前可配置产品，结构同 LogAccessList。按成员合并：先取 LogAccessList，再补上 V1LogAccessList 里尚未出现的产品（V2 上即主机、容器等）。同一产品以 LogAccessList 整条为准，不并入老版历史分组。V1 账号与 LogAccessList 相同</p>
+        :type ConfigLogAccessList: list of LogAccessSourceEntry
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ActiveVersion = None
+        self._ConfigLogAccessList = None
+        self._RequestId = None
+
+    @property
+    def ActiveVersion(self):
+        r"""<p>LogAccessList 的日志格式版本。多成员时取第一个成员</p>枚举值：1：老版2：新版
+        :rtype: int
+        """
+        return self._ActiveVersion
+
+    @ActiveVersion.setter
+    def ActiveVersion(self, ActiveVersion):
+        self._ActiveVersion = ActiveVersion
+
+    @property
+    def ConfigLogAccessList(self):
+        r"""<p>存储页、投递页使用的当前可配置产品，结构同 LogAccessList。按成员合并：先取 LogAccessList，再补上 V1LogAccessList 里尚未出现的产品（V2 上即主机、容器等）。同一产品以 LogAccessList 整条为准，不并入老版历史分组。V1 账号与 LogAccessList 相同</p>
+        :rtype: list of LogAccessSourceEntry
+        """
+        return self._ConfigLogAccessList
+
+    @ConfigLogAccessList.setter
+    def ConfigLogAccessList(self, ConfigLogAccessList):
+        self._ConfigLogAccessList = ConfigLogAccessList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._ActiveVersion = params.get("ActiveVersion")
+        if params.get("ConfigLogAccessList") is not None:
+            self._ConfigLogAccessList = []
+            for item in params.get("ConfigLogAccessList"):
+                obj = LogAccessSourceEntry()
+                obj._deserialize(item)
+                self._ConfigLogAccessList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLogAnalysisAccessOrganizationRequest(AbstractModel):
+    r"""DescribeLogAnalysisAccessOrganization请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>过滤与分页。不传时返回前 100 条</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.OrganizationLogAccessFilter`
+        """
+        self._MemberId = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>过滤与分页。不传时返回前 100 条</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.OrganizationLogAccessFilter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = OrganizationLogAccessFilter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLogAnalysisAccessOrganizationResponse(AbstractModel):
+    r"""DescribeLogAnalysisAccessOrganization返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _LogAccessList: <p>当前页的集团成员日志接入配置。没有符合条件的成员时为空数组</p>
+        :type LogAccessList: list of OrganizationUserLogAccess
+        :param _TotalCount: <p>符合条件的成员总数，不受分页影响</p>
+        :type TotalCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._LogAccessList = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def LogAccessList(self):
+        r"""<p>当前页的集团成员日志接入配置。没有符合条件的成员时为空数组</p>
+        :rtype: list of OrganizationUserLogAccess
+        """
+        return self._LogAccessList
+
+    @LogAccessList.setter
+    def LogAccessList(self, LogAccessList):
+        self._LogAccessList = LogAccessList
+
+    @property
+    def TotalCount(self):
+        r"""<p>符合条件的成员总数，不受分页影响</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("LogAccessList") is not None:
+            self._LogAccessList = []
+            for item in params.get("LogAccessList"):
+                obj = OrganizationUserLogAccess()
+                obj._deserialize(item)
+                self._LogAccessList.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLogAnalysisAccessSyncListRequest(AbstractModel):
+    r"""DescribeLogAnalysisAccessSyncList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        """
+        self._MemberId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLogAnalysisAccessSyncListResponse(AbstractModel):
+    r"""DescribeLogAnalysisAccessSyncList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SyncAccessConfigList: <p>可同步的管辖账号。没有其他账号时为空数组</p>
+        :type SyncAccessConfigList: list of SyncAccessConfig
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._SyncAccessConfigList = None
+        self._RequestId = None
+
+    @property
+    def SyncAccessConfigList(self):
+        r"""<p>可同步的管辖账号。没有其他账号时为空数组</p>
+        :rtype: list of SyncAccessConfig
+        """
+        return self._SyncAccessConfigList
+
+    @SyncAccessConfigList.setter
+    def SyncAccessConfigList(self, SyncAccessConfigList):
+        self._SyncAccessConfigList = SyncAccessConfigList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("SyncAccessConfigList") is not None:
+            self._SyncAccessConfigList = []
+            for item in params.get("SyncAccessConfigList"):
+                obj = SyncAccessConfig()
+                obj._deserialize(item)
+                self._SyncAccessConfigList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLogAnalysisAccessSyncTaskRequest(AbstractModel):
+    r"""DescribeLogAnalysisAccessSyncTask请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        """
+        self._MemberId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLogAnalysisAccessSyncTaskResponse(AbstractModel):
+    r"""DescribeLogAnalysisAccessSyncTask返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: <p>任务id</p>
+        :type TaskId: str
+        :param _Status: <p>任务状态</p>枚举值：0：执行中1：已完成2：失败3：超时
+        :type Status: int
+        :param _SuccessCount: <p>成功数目</p>
+        :type SuccessCount: int
+        :param _FailCount: <p>失败数目</p>
+        :type FailCount: int
+        :param _AppIdResults: <p>各账号同步结果</p>
+        :type AppIdResults: list of LogAccessSyncResult
+        :param _ErrMsg: <p>错误信息</p>
+        :type ErrMsg: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TaskId = None
+        self._Status = None
+        self._SuccessCount = None
+        self._FailCount = None
+        self._AppIdResults = None
+        self._ErrMsg = None
+        self._RequestId = None
+
+    @property
+    def TaskId(self):
+        r"""<p>任务id</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def Status(self):
+        r"""<p>任务状态</p>枚举值：0：执行中1：已完成2：失败3：超时
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def SuccessCount(self):
+        r"""<p>成功数目</p>
+        :rtype: int
+        """
+        return self._SuccessCount
+
+    @SuccessCount.setter
+    def SuccessCount(self, SuccessCount):
+        self._SuccessCount = SuccessCount
+
+    @property
+    def FailCount(self):
+        r"""<p>失败数目</p>
+        :rtype: int
+        """
+        return self._FailCount
+
+    @FailCount.setter
+    def FailCount(self, FailCount):
+        self._FailCount = FailCount
+
+    @property
+    def AppIdResults(self):
+        r"""<p>各账号同步结果</p>
+        :rtype: list of LogAccessSyncResult
+        """
+        return self._AppIdResults
+
+    @AppIdResults.setter
+    def AppIdResults(self, AppIdResults):
+        self._AppIdResults = AppIdResults
+
+    @property
+    def ErrMsg(self):
+        r"""<p>错误信息</p>
+        :rtype: str
+        """
+        return self._ErrMsg
+
+    @ErrMsg.setter
+    def ErrMsg(self, ErrMsg):
+        self._ErrMsg = ErrMsg
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._Status = params.get("Status")
+        self._SuccessCount = params.get("SuccessCount")
+        self._FailCount = params.get("FailCount")
+        if params.get("AppIdResults") is not None:
+            self._AppIdResults = []
+            for item in params.get("AppIdResults"):
+                obj = LogAccessSyncResult()
+                obj._deserialize(item)
+                self._AppIdResults.append(obj)
+        self._ErrMsg = params.get("ErrMsg")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLogAnalysisCLSDeliveryRequest(AbstractModel):
+    r"""DescribeLogAnalysisCLSDelivery请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        """
+        self._MemberId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLogAnalysisCLSDeliveryResponse(AbstractModel):
+    r"""DescribeLogAnalysisCLSDelivery返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -104802,6 +105602,958 @@ class DescribeLogAnalysisAccessConfigResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLogAnalysisCategoryTreeRequest(AbstractModel):
+    r"""DescribeLogAnalysisCategoryTree请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        """
+        self._MemberId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLogAnalysisCategoryTreeResponse(AbstractModel):
+    r"""DescribeLogAnalysisCategoryTree返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CategoryList: 日志类型
+        :type CategoryList: list of LogAnalysisProductCategory
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._CategoryList = None
+        self._RequestId = None
+
+    @property
+    def CategoryList(self):
+        r"""日志类型
+        :rtype: list of LogAnalysisProductCategory
+        """
+        return self._CategoryList
+
+    @CategoryList.setter
+    def CategoryList(self, CategoryList):
+        self._CategoryList = CategoryList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("CategoryList") is not None:
+            self._CategoryList = []
+            for item in params.get("CategoryList"):
+                obj = LogAnalysisProductCategory()
+                obj._deserialize(item)
+                self._CategoryList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLogAnalysisKafkaDeliveryRequest(AbstractModel):
+    r"""DescribeLogAnalysisKafkaDelivery请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        """
+        self._MemberId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLogAnalysisKafkaDeliveryResponse(AbstractModel):
+    r"""DescribeLogAnalysisKafkaDelivery返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SourceAppIds: <p>多账号场景下数据来源成员AppId列表</p>
+        :type SourceAppIds: list of int
+        :param _KafkaConfig: <p>kafka接入配置</p>
+        :type KafkaConfig: :class:`tencentcloud.csip.v20221121.models.KafkaConfigDetailV2`
+        :param _DeliveryCategories: <p>按日志分类聚合的投递配置</p>
+        :type DeliveryCategories: list of LogAnalysisDeliveryCategory
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._SourceAppIds = None
+        self._KafkaConfig = None
+        self._DeliveryCategories = None
+        self._RequestId = None
+
+    @property
+    def SourceAppIds(self):
+        r"""<p>多账号场景下数据来源成员AppId列表</p>
+        :rtype: list of int
+        """
+        return self._SourceAppIds
+
+    @SourceAppIds.setter
+    def SourceAppIds(self, SourceAppIds):
+        self._SourceAppIds = SourceAppIds
+
+    @property
+    def KafkaConfig(self):
+        r"""<p>kafka接入配置</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.KafkaConfigDetailV2`
+        """
+        return self._KafkaConfig
+
+    @KafkaConfig.setter
+    def KafkaConfig(self, KafkaConfig):
+        self._KafkaConfig = KafkaConfig
+
+    @property
+    def DeliveryCategories(self):
+        r"""<p>按日志分类聚合的投递配置</p>
+        :rtype: list of LogAnalysisDeliveryCategory
+        """
+        return self._DeliveryCategories
+
+    @DeliveryCategories.setter
+    def DeliveryCategories(self, DeliveryCategories):
+        self._DeliveryCategories = DeliveryCategories
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._SourceAppIds = params.get("SourceAppIds")
+        if params.get("KafkaConfig") is not None:
+            self._KafkaConfig = KafkaConfigDetailV2()
+            self._KafkaConfig._deserialize(params.get("KafkaConfig"))
+        if params.get("DeliveryCategories") is not None:
+            self._DeliveryCategories = []
+            for item in params.get("DeliveryCategories"):
+                obj = LogAnalysisDeliveryCategory()
+                obj._deserialize(item)
+                self._DeliveryCategories.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLogAnalysisKafkaInstancesRequest(AbstractModel):
+    r"""DescribeLogAnalysisKafkaInstances请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CkafkaUin: <p>CKafka 资源所属账号的 UIN。当前账号调用时必须与登录账号 UIN 一致。</p>
+        :type CkafkaUin: str
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        """
+        self._CkafkaUin = None
+        self._MemberId = None
+
+    @property
+    def CkafkaUin(self):
+        r"""<p>CKafka 资源所属账号的 UIN。当前账号调用时必须与登录账号 UIN 一致。</p>
+        :rtype: str
+        """
+        return self._CkafkaUin
+
+    @CkafkaUin.setter
+    def CkafkaUin(self, CkafkaUin):
+        self._CkafkaUin = CkafkaUin
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._CkafkaUin = params.get("CkafkaUin")
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLogAnalysisKafkaInstancesResponse(AbstractModel):
+    r"""DescribeLogAnalysisKafkaInstances返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>运行中的 CKafka 实例列表，按地域查询结果汇总返回。</p>
+        :type Data: list of KafkaInstanceItem
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>运行中的 CKafka 实例列表，按地域查询结果汇总返回。</p>
+        :rtype: list of KafkaInstanceItem
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = []
+            for item in params.get("Data"):
+                obj = KafkaInstanceItem()
+                obj._deserialize(item)
+                self._Data.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLogAnalysisKafkaRoutersRequest(AbstractModel):
+    r"""DescribeLogAnalysisKafkaRouters请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RegionId: <p>CKafka 实例所在地域 ID，例如 ap-guangzhou。</p>
+        :type RegionId: str
+        :param _Instance: <p>待查询路由的 CKafka 实例 ID，例如 ckafka-7ghz3q2m。</p>
+        :type Instance: str
+        :param _CkafkaUin: <p>CKafka 资源所属账号的 UIN。当前账号调用时必须与登录账号 UIN 一致。</p>
+        :type CkafkaUin: str
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        """
+        self._RegionId = None
+        self._Instance = None
+        self._CkafkaUin = None
+        self._MemberId = None
+
+    @property
+    def RegionId(self):
+        r"""<p>CKafka 实例所在地域 ID，例如 ap-guangzhou。</p>
+        :rtype: str
+        """
+        return self._RegionId
+
+    @RegionId.setter
+    def RegionId(self, RegionId):
+        self._RegionId = RegionId
+
+    @property
+    def Instance(self):
+        r"""<p>待查询路由的 CKafka 实例 ID，例如 ckafka-7ghz3q2m。</p>
+        :rtype: str
+        """
+        return self._Instance
+
+    @Instance.setter
+    def Instance(self, Instance):
+        self._Instance = Instance
+
+    @property
+    def CkafkaUin(self):
+        r"""<p>CKafka 资源所属账号的 UIN。当前账号调用时必须与登录账号 UIN 一致。</p>
+        :rtype: str
+        """
+        return self._CkafkaUin
+
+    @CkafkaUin.setter
+    def CkafkaUin(self, CkafkaUin):
+        self._CkafkaUin = CkafkaUin
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._RegionId = params.get("RegionId")
+        self._Instance = params.get("Instance")
+        self._CkafkaUin = params.get("CkafkaUin")
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLogAnalysisKafkaRoutersResponse(AbstractModel):
+    r"""DescribeLogAnalysisKafkaRouters返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>按公网域名、支撑环境和 VPC 内部路由三种接入方式返回的 CKafka 路由配置。</p>
+        :type Data: list of RouterConfigItem
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>按公网域名、支撑环境和 VPC 内部路由三种接入方式返回的 CKafka 路由配置。</p>
+        :rtype: list of RouterConfigItem
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = []
+            for item in params.get("Data"):
+                obj = RouterConfigItem()
+                obj._deserialize(item)
+                self._Data.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLogAnalysisKafkaTopicsRequest(AbstractModel):
+    r"""DescribeLogAnalysisKafkaTopics请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RegionId: <p>CKafka 实例所在地域 ID，例如 ap-guangzhou。</p>
+        :type RegionId: str
+        :param _Instance: <p>待查询 Topic 的 CKafka 实例 ID，例如 ckafka-7ghz3q2m。</p>
+        :type Instance: str
+        :param _CkafkaUin: <p>CKafka 资源所属账号的 UIN。当前账号调用时必须与登录账号 UIN 一致。</p>
+        :type CkafkaUin: str
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        """
+        self._RegionId = None
+        self._Instance = None
+        self._CkafkaUin = None
+        self._MemberId = None
+
+    @property
+    def RegionId(self):
+        r"""<p>CKafka 实例所在地域 ID，例如 ap-guangzhou。</p>
+        :rtype: str
+        """
+        return self._RegionId
+
+    @RegionId.setter
+    def RegionId(self, RegionId):
+        self._RegionId = RegionId
+
+    @property
+    def Instance(self):
+        r"""<p>待查询 Topic 的 CKafka 实例 ID，例如 ckafka-7ghz3q2m。</p>
+        :rtype: str
+        """
+        return self._Instance
+
+    @Instance.setter
+    def Instance(self, Instance):
+        self._Instance = Instance
+
+    @property
+    def CkafkaUin(self):
+        r"""<p>CKafka 资源所属账号的 UIN。当前账号调用时必须与登录账号 UIN 一致。</p>
+        :rtype: str
+        """
+        return self._CkafkaUin
+
+    @CkafkaUin.setter
+    def CkafkaUin(self, CkafkaUin):
+        self._CkafkaUin = CkafkaUin
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._RegionId = params.get("RegionId")
+        self._Instance = params.get("Instance")
+        self._CkafkaUin = params.get("CkafkaUin")
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLogAnalysisKafkaTopicsResponse(AbstractModel):
+    r"""DescribeLogAnalysisKafkaTopics返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>CKafka Topic 列表。接口会分页查询指定 CKafka 实例中的全部 Topic。</p>
+        :type Data: list of KafkaTopicItem
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>CKafka Topic 列表。接口会分页查询指定 CKafka 实例中的全部 Topic。</p>
+        :rtype: list of KafkaTopicItem
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = []
+            for item in params.get("Data"):
+                obj = KafkaTopicItem()
+                obj._deserialize(item)
+                self._Data.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLogAnalysisPayInfoRequest(AbstractModel):
+    r"""DescribeLogAnalysisPayInfo请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        """
+        self._MemberId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLogAnalysisPayInfoResponse(AbstractModel):
+    r"""DescribeLogAnalysisPayInfo返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AppID: <p>订单所属租户 AppID</p>
+        :type AppID: int
+        :param _Uin: <p>账号ID</p>
+        :type Uin: str
+        :param _NickName: <p>账号昵称</p>
+        :type NickName: str
+        :param _LogIngestion: <p>可用日志采集量(GB)</p>
+        :type LogIngestion: int
+        :param _LogStorage: <p>可用日志存储量(GB)，付费与赠送合并口径</p>
+        :type LogStorage: int
+        :param _UsedLogStorage: <p>已使用量(GB)</p>
+        :type UsedLogStorage: float
+        :param _BeginTime: <p>服务生效时间</p>
+        :type BeginTime: str
+        :param _EndTime: <p>服务可用至，付费与赠送取到期更晚的一侧</p>
+        :type EndTime: str
+        :param _TimeNow: <p>服务器当前时间</p>
+        :type TimeNow: str
+        :param _IsSelfBuy: <p>是否有付费订单，枚举值：1 自购、2 非自购、3 其他自购</p>
+        :type IsSelfBuy: int
+        :param _IsShareToOther: <p>是否共享给其它账号，枚举值：1 共享、2 非共享、3 其他共享</p>
+        :type IsShareToOther: int
+        :param _BetaEndTime: <p>公测结束时间</p>
+        :type BetaEndTime: str
+        :param _Items: <p>权益明细，付费与赠送各一条</p>
+        :type Items: list of LogAnalysisPayItem
+        :param _OrderStatus: <p>订单状态</p><p>枚举值：</p><ul><li>2： 隔离</li><li>1： 正常</li><li>3： 销毁</li></ul>
+        :type OrderStatus: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._AppID = None
+        self._Uin = None
+        self._NickName = None
+        self._LogIngestion = None
+        self._LogStorage = None
+        self._UsedLogStorage = None
+        self._BeginTime = None
+        self._EndTime = None
+        self._TimeNow = None
+        self._IsSelfBuy = None
+        self._IsShareToOther = None
+        self._BetaEndTime = None
+        self._Items = None
+        self._OrderStatus = None
+        self._RequestId = None
+
+    @property
+    def AppID(self):
+        r"""<p>订单所属租户 AppID</p>
+        :rtype: int
+        """
+        return self._AppID
+
+    @AppID.setter
+    def AppID(self, AppID):
+        self._AppID = AppID
+
+    @property
+    def Uin(self):
+        r"""<p>账号ID</p>
+        :rtype: str
+        """
+        return self._Uin
+
+    @Uin.setter
+    def Uin(self, Uin):
+        self._Uin = Uin
+
+    @property
+    def NickName(self):
+        r"""<p>账号昵称</p>
+        :rtype: str
+        """
+        return self._NickName
+
+    @NickName.setter
+    def NickName(self, NickName):
+        self._NickName = NickName
+
+    @property
+    def LogIngestion(self):
+        r"""<p>可用日志采集量(GB)</p>
+        :rtype: int
+        """
+        return self._LogIngestion
+
+    @LogIngestion.setter
+    def LogIngestion(self, LogIngestion):
+        self._LogIngestion = LogIngestion
+
+    @property
+    def LogStorage(self):
+        r"""<p>可用日志存储量(GB)，付费与赠送合并口径</p>
+        :rtype: int
+        """
+        return self._LogStorage
+
+    @LogStorage.setter
+    def LogStorage(self, LogStorage):
+        self._LogStorage = LogStorage
+
+    @property
+    def UsedLogStorage(self):
+        r"""<p>已使用量(GB)</p>
+        :rtype: float
+        """
+        return self._UsedLogStorage
+
+    @UsedLogStorage.setter
+    def UsedLogStorage(self, UsedLogStorage):
+        self._UsedLogStorage = UsedLogStorage
+
+    @property
+    def BeginTime(self):
+        r"""<p>服务生效时间</p>
+        :rtype: str
+        """
+        return self._BeginTime
+
+    @BeginTime.setter
+    def BeginTime(self, BeginTime):
+        self._BeginTime = BeginTime
+
+    @property
+    def EndTime(self):
+        r"""<p>服务可用至，付费与赠送取到期更晚的一侧</p>
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def TimeNow(self):
+        r"""<p>服务器当前时间</p>
+        :rtype: str
+        """
+        return self._TimeNow
+
+    @TimeNow.setter
+    def TimeNow(self, TimeNow):
+        self._TimeNow = TimeNow
+
+    @property
+    def IsSelfBuy(self):
+        r"""<p>是否有付费订单，枚举值：1 自购、2 非自购、3 其他自购</p>
+        :rtype: int
+        """
+        return self._IsSelfBuy
+
+    @IsSelfBuy.setter
+    def IsSelfBuy(self, IsSelfBuy):
+        self._IsSelfBuy = IsSelfBuy
+
+    @property
+    def IsShareToOther(self):
+        r"""<p>是否共享给其它账号，枚举值：1 共享、2 非共享、3 其他共享</p>
+        :rtype: int
+        """
+        return self._IsShareToOther
+
+    @IsShareToOther.setter
+    def IsShareToOther(self, IsShareToOther):
+        self._IsShareToOther = IsShareToOther
+
+    @property
+    def BetaEndTime(self):
+        r"""<p>公测结束时间</p>
+        :rtype: str
+        """
+        return self._BetaEndTime
+
+    @BetaEndTime.setter
+    def BetaEndTime(self, BetaEndTime):
+        self._BetaEndTime = BetaEndTime
+
+    @property
+    def Items(self):
+        r"""<p>权益明细，付费与赠送各一条</p>
+        :rtype: list of LogAnalysisPayItem
+        """
+        return self._Items
+
+    @Items.setter
+    def Items(self, Items):
+        self._Items = Items
+
+    @property
+    def OrderStatus(self):
+        r"""<p>订单状态</p><p>枚举值：</p><ul><li>2： 隔离</li><li>1： 正常</li><li>3： 销毁</li></ul>
+        :rtype: int
+        """
+        return self._OrderStatus
+
+    @OrderStatus.setter
+    def OrderStatus(self, OrderStatus):
+        self._OrderStatus = OrderStatus
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._AppID = params.get("AppID")
+        self._Uin = params.get("Uin")
+        self._NickName = params.get("NickName")
+        self._LogIngestion = params.get("LogIngestion")
+        self._LogStorage = params.get("LogStorage")
+        self._UsedLogStorage = params.get("UsedLogStorage")
+        self._BeginTime = params.get("BeginTime")
+        self._EndTime = params.get("EndTime")
+        self._TimeNow = params.get("TimeNow")
+        self._IsSelfBuy = params.get("IsSelfBuy")
+        self._IsShareToOther = params.get("IsShareToOther")
+        self._BetaEndTime = params.get("BetaEndTime")
+        if params.get("Items") is not None:
+            self._Items = []
+            for item in params.get("Items"):
+                obj = LogAnalysisPayItem()
+                obj._deserialize(item)
+                self._Items.append(obj)
+        self._OrderStatus = params.get("OrderStatus")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLogAnalysisSplunkDeliveryRequest(AbstractModel):
+    r"""DescribeLogAnalysisSplunkDelivery请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        """
+        self._MemberId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLogAnalysisSplunkDeliveryResponse(AbstractModel):
+    r"""DescribeLogAnalysisSplunkDelivery返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SPLUNKConfig: <p>SPLUNK 投递接入配置</p>
+        :type SPLUNKConfig: :class:`tencentcloud.csip.v20221121.models.LogAnalysisSplunkConfig`
+        :param _DeliveryConfigs: <p>投递配置详情</p>
+        :type DeliveryConfigs: list of LogAnalysisDeliveryConfig
+        :param _SourceAppIds: <p>多账号场景下数据来源成员AppId列表</p>
+        :type SourceAppIds: list of int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._SPLUNKConfig = None
+        self._DeliveryConfigs = None
+        self._SourceAppIds = None
+        self._RequestId = None
+
+    @property
+    def SPLUNKConfig(self):
+        r"""<p>SPLUNK 投递接入配置</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.LogAnalysisSplunkConfig`
+        """
+        return self._SPLUNKConfig
+
+    @SPLUNKConfig.setter
+    def SPLUNKConfig(self, SPLUNKConfig):
+        self._SPLUNKConfig = SPLUNKConfig
+
+    @property
+    def DeliveryConfigs(self):
+        r"""<p>投递配置详情</p>
+        :rtype: list of LogAnalysisDeliveryConfig
+        """
+        return self._DeliveryConfigs
+
+    @DeliveryConfigs.setter
+    def DeliveryConfigs(self, DeliveryConfigs):
+        self._DeliveryConfigs = DeliveryConfigs
+
+    @property
+    def SourceAppIds(self):
+        r"""<p>多账号场景下数据来源成员AppId列表</p>
+        :rtype: list of int
+        """
+        return self._SourceAppIds
+
+    @SourceAppIds.setter
+    def SourceAppIds(self, SourceAppIds):
+        self._SourceAppIds = SourceAppIds
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("SPLUNKConfig") is not None:
+            self._SPLUNKConfig = LogAnalysisSplunkConfig()
+            self._SPLUNKConfig._deserialize(params.get("SPLUNKConfig"))
+        if params.get("DeliveryConfigs") is not None:
+            self._DeliveryConfigs = []
+            for item in params.get("DeliveryConfigs"):
+                obj = LogAnalysisDeliveryConfig()
+                obj._deserialize(item)
+                self._DeliveryConfigs.append(obj)
+        self._SourceAppIds = params.get("SourceAppIds")
         self._RequestId = params.get("RequestId")
 
 
@@ -109001,6 +110753,173 @@ class DescribeNotifySettingResponse(AbstractModel):
                 obj._deserialize(item)
                 self._List.append(obj)
         self._MemberId = params.get("MemberId")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeOrganizationAutoShareConfigRequest(AbstractModel):
+    r"""DescribeOrganizationAutoShareConfig请求参数结构体
+
+    """
+
+
+class DescribeOrganizationAutoShareConfigResponse(AbstractModel):
+    r"""DescribeOrganizationAutoShareConfig返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Enabled: 自动共享开关。true 表示已开启自动共享，false 表示未开启。未保存过配置时返回 false。
+        :type Enabled: bool
+        :param _OwnerAppID: 作为共享来源的订单账号 AppID。未保存过配置时返回当前账号的 AppID。
+        :type OwnerAppID: int
+        :param _OwnerInvalidReason: 已保存的订单账号失效原因，空字符串表示正常或未保存过配置。
+枚举值：
+OWNER_LEFT_ORGANIZATION：订单账号已退出集团
+OWNER_NOT_ADMIN：订单账号仍在集团内但不再是管理员或委派管理员
+补充说明：失效期间自动共享暂停执行，原配置照常回显，需重新选择订单账号后保存。
+        :type OwnerInvalidReason: str
+        :param _OwnerManageAllMembers: 订单账号是否可管理全部集团成员。true 表示可管理全部成员，false 表示订单账号仅管理部分成员或已失效。
+补充说明：OwnerInvalidReason 为空且本字段为 false 时，订单账号仅管理部分成员，自动共享仍按其管理范围执行，但再次保存前需重新选择可管理全部集团成员的订单账号。
+        :type OwnerManageAllMembers: bool
+        :param _AccountScope: 自动共享的账号范围
+枚举值：
+ALL：全部集团账号
+ADMIN：管理员和委派管理员
+补充说明：未保存过配置时返回空字符串。
+        :type AccountScope: str
+        :param _ModuleList: 统一共享计费模块的自动共享配置，按模块枚举值升序返回，共 8 个，不包含 COS 审计。Enabled 区分该模块是否已开启自动共享。COS 审计共享请通过 ModifyCosAuditMonitorAccount 接口维护。
+        :type ModuleList: list of AutoShareModule
+        :param _OwnerAccountList: 可作为共享来源订单账号的账号信息列表，取当前集团管理员和委派管理员中，当前账号自身或其管理范围内的账号。仅管理部分成员的委派管理员同样返回，通过 ManageAllMembers 区分，该类账号不能作为订单账号保存。已保存的订单账号不在列表中时，需从列表中重新选择订单账号后保存。
+        :type OwnerAccountList: list of AutoShareOwnerAccount
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Enabled = None
+        self._OwnerAppID = None
+        self._OwnerInvalidReason = None
+        self._OwnerManageAllMembers = None
+        self._AccountScope = None
+        self._ModuleList = None
+        self._OwnerAccountList = None
+        self._RequestId = None
+
+    @property
+    def Enabled(self):
+        r"""自动共享开关。true 表示已开启自动共享，false 表示未开启。未保存过配置时返回 false。
+        :rtype: bool
+        """
+        return self._Enabled
+
+    @Enabled.setter
+    def Enabled(self, Enabled):
+        self._Enabled = Enabled
+
+    @property
+    def OwnerAppID(self):
+        r"""作为共享来源的订单账号 AppID。未保存过配置时返回当前账号的 AppID。
+        :rtype: int
+        """
+        return self._OwnerAppID
+
+    @OwnerAppID.setter
+    def OwnerAppID(self, OwnerAppID):
+        self._OwnerAppID = OwnerAppID
+
+    @property
+    def OwnerInvalidReason(self):
+        r"""已保存的订单账号失效原因，空字符串表示正常或未保存过配置。
+枚举值：
+OWNER_LEFT_ORGANIZATION：订单账号已退出集团
+OWNER_NOT_ADMIN：订单账号仍在集团内但不再是管理员或委派管理员
+补充说明：失效期间自动共享暂停执行，原配置照常回显，需重新选择订单账号后保存。
+        :rtype: str
+        """
+        return self._OwnerInvalidReason
+
+    @OwnerInvalidReason.setter
+    def OwnerInvalidReason(self, OwnerInvalidReason):
+        self._OwnerInvalidReason = OwnerInvalidReason
+
+    @property
+    def OwnerManageAllMembers(self):
+        r"""订单账号是否可管理全部集团成员。true 表示可管理全部成员，false 表示订单账号仅管理部分成员或已失效。
+补充说明：OwnerInvalidReason 为空且本字段为 false 时，订单账号仅管理部分成员，自动共享仍按其管理范围执行，但再次保存前需重新选择可管理全部集团成员的订单账号。
+        :rtype: bool
+        """
+        return self._OwnerManageAllMembers
+
+    @OwnerManageAllMembers.setter
+    def OwnerManageAllMembers(self, OwnerManageAllMembers):
+        self._OwnerManageAllMembers = OwnerManageAllMembers
+
+    @property
+    def AccountScope(self):
+        r"""自动共享的账号范围
+枚举值：
+ALL：全部集团账号
+ADMIN：管理员和委派管理员
+补充说明：未保存过配置时返回空字符串。
+        :rtype: str
+        """
+        return self._AccountScope
+
+    @AccountScope.setter
+    def AccountScope(self, AccountScope):
+        self._AccountScope = AccountScope
+
+    @property
+    def ModuleList(self):
+        r"""统一共享计费模块的自动共享配置，按模块枚举值升序返回，共 8 个，不包含 COS 审计。Enabled 区分该模块是否已开启自动共享。COS 审计共享请通过 ModifyCosAuditMonitorAccount 接口维护。
+        :rtype: list of AutoShareModule
+        """
+        return self._ModuleList
+
+    @ModuleList.setter
+    def ModuleList(self, ModuleList):
+        self._ModuleList = ModuleList
+
+    @property
+    def OwnerAccountList(self):
+        r"""可作为共享来源订单账号的账号信息列表，取当前集团管理员和委派管理员中，当前账号自身或其管理范围内的账号。仅管理部分成员的委派管理员同样返回，通过 ManageAllMembers 区分，该类账号不能作为订单账号保存。已保存的订单账号不在列表中时，需从列表中重新选择订单账号后保存。
+        :rtype: list of AutoShareOwnerAccount
+        """
+        return self._OwnerAccountList
+
+    @OwnerAccountList.setter
+    def OwnerAccountList(self, OwnerAccountList):
+        self._OwnerAccountList = OwnerAccountList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Enabled = params.get("Enabled")
+        self._OwnerAppID = params.get("OwnerAppID")
+        self._OwnerInvalidReason = params.get("OwnerInvalidReason")
+        self._OwnerManageAllMembers = params.get("OwnerManageAllMembers")
+        self._AccountScope = params.get("AccountScope")
+        if params.get("ModuleList") is not None:
+            self._ModuleList = []
+            for item in params.get("ModuleList"):
+                obj = AutoShareModule()
+                obj._deserialize(item)
+                self._ModuleList.append(obj)
+        if params.get("OwnerAccountList") is not None:
+            self._OwnerAccountList = []
+            for item in params.get("OwnerAccountList"):
+                obj = AutoShareOwnerAccount()
+                obj._deserialize(item)
+                self._OwnerAccountList.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -123145,6 +125064,152 @@ class DescribeUserInfoResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeUserSecurityLakeInfoListRequest(AbstractModel):
+    r"""DescribeUserSecurityLakeInfoList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: 过滤条件
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._MemberId = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""过滤条件
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeUserSecurityLakeInfoListResponse(AbstractModel):
+    r"""DescribeUserSecurityLakeInfoList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _List: 账号安全湖列表
+        :type List: list of UserSecurityLakeInfo
+        :param _SelectedLogIngestion: 已勾选账号日志接入量
+        :type SelectedLogIngestion: int
+        :param _SelectedLogStorage: 已勾选账号日志存储量
+        :type SelectedLogStorage: int
+        :param _Count: 安全湖数量
+        :type Count: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._List = None
+        self._SelectedLogIngestion = None
+        self._SelectedLogStorage = None
+        self._Count = None
+        self._RequestId = None
+
+    @property
+    def List(self):
+        r"""账号安全湖列表
+        :rtype: list of UserSecurityLakeInfo
+        """
+        return self._List
+
+    @List.setter
+    def List(self, List):
+        self._List = List
+
+    @property
+    def SelectedLogIngestion(self):
+        r"""已勾选账号日志接入量
+        :rtype: int
+        """
+        return self._SelectedLogIngestion
+
+    @SelectedLogIngestion.setter
+    def SelectedLogIngestion(self, SelectedLogIngestion):
+        self._SelectedLogIngestion = SelectedLogIngestion
+
+    @property
+    def SelectedLogStorage(self):
+        r"""已勾选账号日志存储量
+        :rtype: int
+        """
+        return self._SelectedLogStorage
+
+    @SelectedLogStorage.setter
+    def SelectedLogStorage(self, SelectedLogStorage):
+        self._SelectedLogStorage = SelectedLogStorage
+
+    @property
+    def Count(self):
+        r"""安全湖数量
+        :rtype: int
+        """
+        return self._Count
+
+    @Count.setter
+    def Count(self, Count):
+        self._Count = Count
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("List") is not None:
+            self._List = []
+            for item in params.get("List"):
+                obj = UserSecurityLakeInfo()
+                obj._deserialize(item)
+                self._List.append(obj)
+        self._SelectedLogIngestion = params.get("SelectedLogIngestion")
+        self._SelectedLogStorage = params.get("SelectedLogStorage")
+        self._Count = params.get("Count")
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeVULListRequest(AbstractModel):
     r"""DescribeVULList请求参数结构体
 
@@ -124502,6 +126567,170 @@ class DescribeVulFixRecommendListResponse(AbstractModel):
         self._BaseComponents = params.get("BaseComponents")
         self._AllVulIds = params.get("AllVulIds")
         self._Truncated = params.get("Truncated")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeVulFixSnapshotPreCheckRequest(AbstractModel):
+    r"""DescribeVulFixSnapshotPreCheck请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _FixItems: <p>修复项列表，用于确定本次实际选择的主机范围<br>入参限制：最多100项，总实例数不超过5000</p>
+        :type FixItems: list of VulFixItem
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        """
+        self._FixItems = None
+        self._MemberId = None
+
+    @property
+    def FixItems(self):
+        r"""<p>修复项列表，用于确定本次实际选择的主机范围<br>入参限制：最多100项，总实例数不超过5000</p>
+        :rtype: list of VulFixItem
+        """
+        return self._FixItems
+
+    @FixItems.setter
+    def FixItems(self, FixItems):
+        self._FixItems = FixItems
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        if params.get("FixItems") is not None:
+            self._FixItems = []
+            for item in params.get("FixItems"):
+                obj = VulFixItem()
+                obj._deserialize(item)
+                self._FixItems.append(obj)
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeVulFixSnapshotPreCheckResponse(AbstractModel):
+    r"""DescribeVulFixSnapshotPreCheck返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>所选主机总数，按实例ID去重</p>
+        :type TotalCount: int
+        :param _LighthouseCount: <p>所选LH主机数量</p>
+        :type LighthouseCount: int
+        :param _ReusableSnapshotCount: <p>命中近期可复用快照的LH主机数量</p>
+        :type ReusableSnapshotCount: int
+        :param _SnapshotUnavailableCount: <p>无法新建或无法确认快照可用性的LH主机数量</p>
+        :type SnapshotUnavailableCount: int
+        :param _Data: <p>快照异常主机明细，无异常时返回空数组</p>
+        :type Data: list of VulFixSnapshotPreCheckItem
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._LighthouseCount = None
+        self._ReusableSnapshotCount = None
+        self._SnapshotUnavailableCount = None
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>所选主机总数，按实例ID去重</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def LighthouseCount(self):
+        r"""<p>所选LH主机数量</p>
+        :rtype: int
+        """
+        return self._LighthouseCount
+
+    @LighthouseCount.setter
+    def LighthouseCount(self, LighthouseCount):
+        self._LighthouseCount = LighthouseCount
+
+    @property
+    def ReusableSnapshotCount(self):
+        r"""<p>命中近期可复用快照的LH主机数量</p>
+        :rtype: int
+        """
+        return self._ReusableSnapshotCount
+
+    @ReusableSnapshotCount.setter
+    def ReusableSnapshotCount(self, ReusableSnapshotCount):
+        self._ReusableSnapshotCount = ReusableSnapshotCount
+
+    @property
+    def SnapshotUnavailableCount(self):
+        r"""<p>无法新建或无法确认快照可用性的LH主机数量</p>
+        :rtype: int
+        """
+        return self._SnapshotUnavailableCount
+
+    @SnapshotUnavailableCount.setter
+    def SnapshotUnavailableCount(self, SnapshotUnavailableCount):
+        self._SnapshotUnavailableCount = SnapshotUnavailableCount
+
+    @property
+    def Data(self):
+        r"""<p>快照异常主机明细，无异常时返回空数组</p>
+        :rtype: list of VulFixSnapshotPreCheckItem
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        self._LighthouseCount = params.get("LighthouseCount")
+        self._ReusableSnapshotCount = params.get("ReusableSnapshotCount")
+        self._SnapshotUnavailableCount = params.get("SnapshotUnavailableCount")
+        if params.get("Data") is not None:
+            self._Data = []
+            for item in params.get("Data"):
+                obj = VulFixSnapshotPreCheckItem()
+                obj._deserialize(item)
+                self._Data.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -156412,6 +158641,123 @@ class KafkaConfigDetailV2(AbstractModel):
         
 
 
+class KafkaInstanceItem(AbstractModel):
+    r"""CKafka 实例信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Instance: CKafka 实例 ID
+        :type Instance: str
+        :param _InstanceName: CKafka 实例名称
+        :type InstanceName: str
+        :param _RegionId: CKafka 实例所在地域 ID，例如 ap-guangzhou
+        :type RegionId: str
+        """
+        self._Instance = None
+        self._InstanceName = None
+        self._RegionId = None
+
+    @property
+    def Instance(self):
+        r"""CKafka 实例 ID
+        :rtype: str
+        """
+        return self._Instance
+
+    @Instance.setter
+    def Instance(self, Instance):
+        self._Instance = Instance
+
+    @property
+    def InstanceName(self):
+        r"""CKafka 实例名称
+        :rtype: str
+        """
+        return self._InstanceName
+
+    @InstanceName.setter
+    def InstanceName(self, InstanceName):
+        self._InstanceName = InstanceName
+
+    @property
+    def RegionId(self):
+        r"""CKafka 实例所在地域 ID，例如 ap-guangzhou
+        :rtype: str
+        """
+        return self._RegionId
+
+    @RegionId.setter
+    def RegionId(self, RegionId):
+        self._RegionId = RegionId
+
+
+    def _deserialize(self, params):
+        self._Instance = params.get("Instance")
+        self._InstanceName = params.get("InstanceName")
+        self._RegionId = params.get("RegionId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class KafkaTopicItem(AbstractModel):
+    r"""CKafka Topic 信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TopicId: Topic ID。
+        :type TopicId: str
+        :param _TopicName: Topic 名称。
+        :type TopicName: str
+        """
+        self._TopicId = None
+        self._TopicName = None
+
+    @property
+    def TopicId(self):
+        r"""Topic ID。
+        :rtype: str
+        """
+        return self._TopicId
+
+    @TopicId.setter
+    def TopicId(self, TopicId):
+        self._TopicId = TopicId
+
+    @property
+    def TopicName(self):
+        r"""Topic 名称。
+        :rtype: str
+        """
+        return self._TopicName
+
+    @TopicName.setter
+    def TopicName(self, TopicName):
+        self._TopicName = TopicName
+
+
+    def _deserialize(self, params):
+        self._TopicId = params.get("TopicId")
+        self._TopicName = params.get("TopicName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class KeySandboxCredential(AbstractModel):
     r"""凭证数据结构，用于列表查询和详情查询的响应
 
@@ -157467,6 +159813,72 @@ class LogAccessSourceEntry(AbstractModel):
         
 
 
+class LogAccessSyncResult(AbstractModel):
+    r"""日志接入同步结果
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AppId: <p>用户appid</p>
+        :type AppId: int
+        :param _Success: <p>是否成功</p>
+        :type Success: bool
+        :param _ErrMsg: <p>错误信息</p>
+        :type ErrMsg: str
+        """
+        self._AppId = None
+        self._Success = None
+        self._ErrMsg = None
+
+    @property
+    def AppId(self):
+        r"""<p>用户appid</p>
+        :rtype: int
+        """
+        return self._AppId
+
+    @AppId.setter
+    def AppId(self, AppId):
+        self._AppId = AppId
+
+    @property
+    def Success(self):
+        r"""<p>是否成功</p>
+        :rtype: bool
+        """
+        return self._Success
+
+    @Success.setter
+    def Success(self, Success):
+        self._Success = Success
+
+    @property
+    def ErrMsg(self):
+        r"""<p>错误信息</p>
+        :rtype: str
+        """
+        return self._ErrMsg
+
+    @ErrMsg.setter
+    def ErrMsg(self, ErrMsg):
+        self._ErrMsg = ErrMsg
+
+
+    def _deserialize(self, params):
+        self._AppId = params.get("AppId")
+        self._Success = params.get("Success")
+        self._ErrMsg = params.get("ErrMsg")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class LogAnalysisDeliveryCategory(AbstractModel):
     r"""一个日志分类的投递配置
 
@@ -158020,6 +160432,293 @@ class LogAnalysisDeliveryRuleGroup(AbstractModel):
         self._DeliveryStatus = params.get("DeliveryStatus")
         self._ErrorInfo = params.get("ErrorInfo")
         self._UpdateTime = params.get("UpdateTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LogAnalysisPayItem(AbstractModel):
+    r"""单条日志分析权益明细
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ItemType: 权益类型，枚举值：paid 付费订单、granted 赠送权益
+        :type ItemType: str
+        :param _LogStorage: 日志存储量(GB)
+        :type LogStorage: int
+        :param _LogIngestion: 日志采集量(GB)
+        :type LogIngestion: int
+        :param _BeginTime: 权益生效时间
+        :type BeginTime: str
+        :param _EndTime: 权益到期时间
+        :type EndTime: str
+        :param _OrderStatus: 订单状态，枚举值：0 未购买、1 正常、2 隔离、3 销毁
+        :type OrderStatus: int
+        :param _PayMode: 支付模式，枚举值：0 后付费、1 预付费
+        :type PayMode: int
+        :param _AutoRenew: 自动续费标志，枚举值：0 未设置、1 自动续费、2 不自动续费（赠送权益恒为 0）
+        :type AutoRenew: int
+        :param _TimeSpan: 购买时长
+        :type TimeSpan: int
+        :param _TimeUnit: 时长单位
+        :type TimeUnit: str
+        :param _ResourceId: 资源ID
+        :type ResourceId: str
+        """
+        self._ItemType = None
+        self._LogStorage = None
+        self._LogIngestion = None
+        self._BeginTime = None
+        self._EndTime = None
+        self._OrderStatus = None
+        self._PayMode = None
+        self._AutoRenew = None
+        self._TimeSpan = None
+        self._TimeUnit = None
+        self._ResourceId = None
+
+    @property
+    def ItemType(self):
+        r"""权益类型，枚举值：paid 付费订单、granted 赠送权益
+        :rtype: str
+        """
+        return self._ItemType
+
+    @ItemType.setter
+    def ItemType(self, ItemType):
+        self._ItemType = ItemType
+
+    @property
+    def LogStorage(self):
+        r"""日志存储量(GB)
+        :rtype: int
+        """
+        return self._LogStorage
+
+    @LogStorage.setter
+    def LogStorage(self, LogStorage):
+        self._LogStorage = LogStorage
+
+    @property
+    def LogIngestion(self):
+        r"""日志采集量(GB)
+        :rtype: int
+        """
+        return self._LogIngestion
+
+    @LogIngestion.setter
+    def LogIngestion(self, LogIngestion):
+        self._LogIngestion = LogIngestion
+
+    @property
+    def BeginTime(self):
+        r"""权益生效时间
+        :rtype: str
+        """
+        return self._BeginTime
+
+    @BeginTime.setter
+    def BeginTime(self, BeginTime):
+        self._BeginTime = BeginTime
+
+    @property
+    def EndTime(self):
+        r"""权益到期时间
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def OrderStatus(self):
+        r"""订单状态，枚举值：0 未购买、1 正常、2 隔离、3 销毁
+        :rtype: int
+        """
+        return self._OrderStatus
+
+    @OrderStatus.setter
+    def OrderStatus(self, OrderStatus):
+        self._OrderStatus = OrderStatus
+
+    @property
+    def PayMode(self):
+        r"""支付模式，枚举值：0 后付费、1 预付费
+        :rtype: int
+        """
+        return self._PayMode
+
+    @PayMode.setter
+    def PayMode(self, PayMode):
+        self._PayMode = PayMode
+
+    @property
+    def AutoRenew(self):
+        r"""自动续费标志，枚举值：0 未设置、1 自动续费、2 不自动续费（赠送权益恒为 0）
+        :rtype: int
+        """
+        return self._AutoRenew
+
+    @AutoRenew.setter
+    def AutoRenew(self, AutoRenew):
+        self._AutoRenew = AutoRenew
+
+    @property
+    def TimeSpan(self):
+        r"""购买时长
+        :rtype: int
+        """
+        return self._TimeSpan
+
+    @TimeSpan.setter
+    def TimeSpan(self, TimeSpan):
+        self._TimeSpan = TimeSpan
+
+    @property
+    def TimeUnit(self):
+        r"""时长单位
+        :rtype: str
+        """
+        return self._TimeUnit
+
+    @TimeUnit.setter
+    def TimeUnit(self, TimeUnit):
+        self._TimeUnit = TimeUnit
+
+    @property
+    def ResourceId(self):
+        r"""资源ID
+        :rtype: str
+        """
+        return self._ResourceId
+
+    @ResourceId.setter
+    def ResourceId(self, ResourceId):
+        self._ResourceId = ResourceId
+
+
+    def _deserialize(self, params):
+        self._ItemType = params.get("ItemType")
+        self._LogStorage = params.get("LogStorage")
+        self._LogIngestion = params.get("LogIngestion")
+        self._BeginTime = params.get("BeginTime")
+        self._EndTime = params.get("EndTime")
+        self._OrderStatus = params.get("OrderStatus")
+        self._PayMode = params.get("PayMode")
+        self._AutoRenew = params.get("AutoRenew")
+        self._TimeSpan = params.get("TimeSpan")
+        self._TimeUnit = params.get("TimeUnit")
+        self._ResourceId = params.get("ResourceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LogAnalysisProductCategory(AbstractModel):
+    r"""日志分类
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Product: 产品名
+        :type Product: str
+        :param _ProductName: 产品名
+        :type ProductName: str
+        :param _LogCategory: 产品分类
+        :type LogCategory: str
+        :param _LogCategoryName: 产品分类名称
+        :type LogCategoryName: str
+        :param _LogSubCategory: 产品子分类
+        :type LogSubCategory: list of KeyValue
+        """
+        self._Product = None
+        self._ProductName = None
+        self._LogCategory = None
+        self._LogCategoryName = None
+        self._LogSubCategory = None
+
+    @property
+    def Product(self):
+        r"""产品名
+        :rtype: str
+        """
+        return self._Product
+
+    @Product.setter
+    def Product(self, Product):
+        self._Product = Product
+
+    @property
+    def ProductName(self):
+        r"""产品名
+        :rtype: str
+        """
+        return self._ProductName
+
+    @ProductName.setter
+    def ProductName(self, ProductName):
+        self._ProductName = ProductName
+
+    @property
+    def LogCategory(self):
+        r"""产品分类
+        :rtype: str
+        """
+        return self._LogCategory
+
+    @LogCategory.setter
+    def LogCategory(self, LogCategory):
+        self._LogCategory = LogCategory
+
+    @property
+    def LogCategoryName(self):
+        r"""产品分类名称
+        :rtype: str
+        """
+        return self._LogCategoryName
+
+    @LogCategoryName.setter
+    def LogCategoryName(self, LogCategoryName):
+        self._LogCategoryName = LogCategoryName
+
+    @property
+    def LogSubCategory(self):
+        r"""产品子分类
+        :rtype: list of KeyValue
+        """
+        return self._LogSubCategory
+
+    @LogSubCategory.setter
+    def LogSubCategory(self, LogSubCategory):
+        self._LogSubCategory = LogSubCategory
+
+
+    def _deserialize(self, params):
+        self._Product = params.get("Product")
+        self._ProductName = params.get("ProductName")
+        self._LogCategory = params.get("LogCategory")
+        self._LogCategoryName = params.get("LogCategoryName")
+        if params.get("LogSubCategory") is not None:
+            self._LogSubCategory = []
+            for item in params.get("LogSubCategory"):
+                obj = KeyValue()
+                obj._deserialize(item)
+                self._LogSubCategory.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -170927,6 +173626,115 @@ class ModifyCspmShardConfigResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class ModifyDisableShareSecurityLakeRequest(AbstractModel):
+    r"""ModifyDisableShareSecurityLake请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: 集团账号的成员id
+        :type MemberId: list of str
+        :param _SharedAppIDList: 关闭sdl共享账号
+        :type SharedAppIDList: list of int
+        """
+        self._MemberId = None
+        self._SharedAppIDList = None
+
+    @property
+    def MemberId(self):
+        r"""集团账号的成员id
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def SharedAppIDList(self):
+        r"""关闭sdl共享账号
+        :rtype: list of int
+        """
+        return self._SharedAppIDList
+
+    @SharedAppIDList.setter
+    def SharedAppIDList(self, SharedAppIDList):
+        self._SharedAppIDList = SharedAppIDList
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._SharedAppIDList = params.get("SharedAppIDList")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyDisableShareSecurityLakeResponse(AbstractModel):
+    r"""ModifyDisableShareSecurityLake返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: 0-成功，1-失败
+        :type Result: int
+        :param _Msg: 成功或失败信息
+        :type Msg: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Result = None
+        self._Msg = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""0-成功，1-失败
+        :rtype: int
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def Msg(self):
+        r"""成功或失败信息
+        :rtype: str
+        """
+        return self._Msg
+
+    @Msg.setter
+    def Msg(self, Msg):
+        self._Msg = Msg
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Result = params.get("Result")
+        self._Msg = params.get("Msg")
+        self._RequestId = params.get("RequestId")
+
+
 class ModifyDspmAccessRecordRequest(AbstractModel):
     r"""ModifyDspmAccessRecord请求参数结构体
 
@@ -175906,6 +178714,115 @@ class ModifyEdrLogCollectPathResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class ModifyEnableShareSecurityLakeRequest(AbstractModel):
+    r"""ModifyEnableShareSecurityLake请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: 集团账号的成员id
+        :type MemberId: list of str
+        :param _SharedAppIDList: 增加sdl共享账号
+        :type SharedAppIDList: list of int
+        """
+        self._MemberId = None
+        self._SharedAppIDList = None
+
+    @property
+    def MemberId(self):
+        r"""集团账号的成员id
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def SharedAppIDList(self):
+        r"""增加sdl共享账号
+        :rtype: list of int
+        """
+        return self._SharedAppIDList
+
+    @SharedAppIDList.setter
+    def SharedAppIDList(self, SharedAppIDList):
+        self._SharedAppIDList = SharedAppIDList
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._SharedAppIDList = params.get("SharedAppIDList")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyEnableShareSecurityLakeResponse(AbstractModel):
+    r"""ModifyEnableShareSecurityLake返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: 0-成功，1-失败
+        :type Result: int
+        :param _Msg: 成功或失败信息
+        :type Msg: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Result = None
+        self._Msg = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""0-成功，1-失败
+        :rtype: int
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def Msg(self):
+        r"""成功或失败信息
+        :rtype: str
+        """
+        return self._Msg
+
+    @Msg.setter
+    def Msg(self, Msg):
+        self._Msg = Msg
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Result = params.get("Result")
+        self._Msg = params.get("Msg")
+        self._RequestId = params.get("RequestId")
+
+
 class ModifyExposureAutoTagRuleRequest(AbstractModel):
     r"""ModifyExposureAutoTagRule请求参数结构体
 
@@ -177655,13 +180572,27 @@ class ModifyLogAnalysisAccessConfigResponse(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _ReturnCode: <p>修改结果码</p>
+        :type ReturnCode: int
         :param _ReturnMessage: <p>修改结果信息</p>
         :type ReturnMessage: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
+        self._ReturnCode = None
         self._ReturnMessage = None
         self._RequestId = None
+
+    @property
+    def ReturnCode(self):
+        r"""<p>修改结果码</p>
+        :rtype: int
+        """
+        return self._ReturnCode
+
+    @ReturnCode.setter
+    def ReturnCode(self, ReturnCode):
+        self._ReturnCode = ReturnCode
 
     @property
     def ReturnMessage(self):
@@ -177687,6 +180618,7 @@ class ModifyLogAnalysisAccessConfigResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._ReturnCode = params.get("ReturnCode")
         self._ReturnMessage = params.get("ReturnMessage")
         self._RequestId = params.get("RequestId")
 
@@ -177851,6 +180783,100 @@ class ModifyLogAnalysisCLSDeliveryDetailResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyLogAnalysisDeliverySwitchRequest(AbstractModel):
+    r"""ModifyLogAnalysisDeliverySwitch请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        """
+        self._MemberId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyLogAnalysisDeliverySwitchResponse(AbstractModel):
+    r"""ModifyLogAnalysisDeliverySwitch返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SuccessCount: <p>成功数量</p>
+        :type SuccessCount: int
+        :param _UnsetCount: <p>未设置数量</p>
+        :type UnsetCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._SuccessCount = None
+        self._UnsetCount = None
+        self._RequestId = None
+
+    @property
+    def SuccessCount(self):
+        r"""<p>成功数量</p>
+        :rtype: int
+        """
+        return self._SuccessCount
+
+    @SuccessCount.setter
+    def SuccessCount(self, SuccessCount):
+        self._SuccessCount = SuccessCount
+
+    @property
+    def UnsetCount(self):
+        r"""<p>未设置数量</p>
+        :rtype: int
+        """
+        return self._UnsetCount
+
+    @UnsetCount.setter
+    def UnsetCount(self, UnsetCount):
+        self._UnsetCount = UnsetCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._SuccessCount = params.get("SuccessCount")
+        self._UnsetCount = params.get("UnsetCount")
         self._RequestId = params.get("RequestId")
 
 
@@ -181348,6 +184374,145 @@ class ModifyOrganizationAccountStatusResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class ModifyOrganizationAutoShareConfigRequest(AbstractModel):
+    r"""ModifyOrganizationAutoShareConfig请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Enabled: <p>自动共享开关。true 表示开启或修改自动共享配置，false 表示关闭自动共享。<br>补充说明：关闭时仅可传入 Enabled=false，传入其他字段返回参数错误；关闭仅停止后续自动共享，不撤销已产生的共享。</p>
+        :type Enabled: bool
+        :param _OwnerAppID: <p>作为共享来源的订单账号 AppID。<br>补充说明：Enabled 为 true 时必填，且需为当前集团的管理员或委派管理员账号、可管理全部集团成员（仅管理部分成员的委派管理员不可选），可通过 DescribeOrganizationAutoShareConfig 接口获取。</p>
+        :type OwnerAppID: int
+        :param _AccountScope: <p>自动共享的账号范围。取值：<br>ALL：全部集团账号<br>ADMIN：管理员和委派管理员<br>补充说明：Enabled 为 true 时必填。</p>
+        :type AccountScope: str
+        :param _ModuleList: <p>开启自动共享的计费模块列表<br>枚举值：<br>AKSK：云API异常监测<br>DNS：DNS威胁监测<br>SDL：日志分析<br>DSPM：数据安全态势管理<br>CSPM：云安全态势管理<br>CWP：主机安全<br>IMAGE_SCAN：容器镜像扫描<br>CONTAINER：容器安全<br>NET_SCAN：网络漏洞扫描<br>RASP: 应用防护<br>补充说明：Enabled 为 true 时必填，至少传入一项，最多 9 项，不支持重复；同一订单表的模块不可同时传入。COS 审计不支持集团自动共享，请通过 ModifyCosAuditMonitorAccount 接口维护共享。</p>
+        :type ModuleList: list of str
+        """
+        self._Enabled = None
+        self._OwnerAppID = None
+        self._AccountScope = None
+        self._ModuleList = None
+
+    @property
+    def Enabled(self):
+        r"""<p>自动共享开关。true 表示开启或修改自动共享配置，false 表示关闭自动共享。<br>补充说明：关闭时仅可传入 Enabled=false，传入其他字段返回参数错误；关闭仅停止后续自动共享，不撤销已产生的共享。</p>
+        :rtype: bool
+        """
+        return self._Enabled
+
+    @Enabled.setter
+    def Enabled(self, Enabled):
+        self._Enabled = Enabled
+
+    @property
+    def OwnerAppID(self):
+        r"""<p>作为共享来源的订单账号 AppID。<br>补充说明：Enabled 为 true 时必填，且需为当前集团的管理员或委派管理员账号、可管理全部集团成员（仅管理部分成员的委派管理员不可选），可通过 DescribeOrganizationAutoShareConfig 接口获取。</p>
+        :rtype: int
+        """
+        return self._OwnerAppID
+
+    @OwnerAppID.setter
+    def OwnerAppID(self, OwnerAppID):
+        self._OwnerAppID = OwnerAppID
+
+    @property
+    def AccountScope(self):
+        r"""<p>自动共享的账号范围。取值：<br>ALL：全部集团账号<br>ADMIN：管理员和委派管理员<br>补充说明：Enabled 为 true 时必填。</p>
+        :rtype: str
+        """
+        return self._AccountScope
+
+    @AccountScope.setter
+    def AccountScope(self, AccountScope):
+        self._AccountScope = AccountScope
+
+    @property
+    def ModuleList(self):
+        r"""<p>开启自动共享的计费模块列表<br>枚举值：<br>AKSK：云API异常监测<br>DNS：DNS威胁监测<br>SDL：日志分析<br>DSPM：数据安全态势管理<br>CSPM：云安全态势管理<br>CWP：主机安全<br>IMAGE_SCAN：容器镜像扫描<br>CONTAINER：容器安全<br>NET_SCAN：网络漏洞扫描<br>RASP: 应用防护<br>补充说明：Enabled 为 true 时必填，至少传入一项，最多 9 项，不支持重复；同一订单表的模块不可同时传入。COS 审计不支持集团自动共享，请通过 ModifyCosAuditMonitorAccount 接口维护共享。</p>
+        :rtype: list of str
+        """
+        return self._ModuleList
+
+    @ModuleList.setter
+    def ModuleList(self, ModuleList):
+        self._ModuleList = ModuleList
+
+
+    def _deserialize(self, params):
+        self._Enabled = params.get("Enabled")
+        self._OwnerAppID = params.get("OwnerAppID")
+        self._AccountScope = params.get("AccountScope")
+        self._ModuleList = params.get("ModuleList")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyOrganizationAutoShareConfigResponse(AbstractModel):
+    r"""ModifyOrganizationAutoShareConfig返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: <p>请求处理结果。取值：0（配置已保存）。</p>
+        :type Result: int
+        :param _Msg: <p>保存结果说明。保存成功时为 success。</p>
+        :type Msg: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Result = None
+        self._Msg = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""<p>请求处理结果。取值：0（配置已保存）。</p>
+        :rtype: int
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def Msg(self):
+        r"""<p>保存结果说明。保存成功时为 success。</p>
+        :rtype: str
+        """
+        return self._Msg
+
+    @Msg.setter
+    def Msg(self, Msg):
+        self._Msg = Msg
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Result = params.get("Result")
+        self._Msg = params.get("Msg")
+        self._RequestId = params.get("RequestId")
+
+
 class ModifyPayConfigRequest(AbstractModel):
     r"""ModifyPayConfig请求参数结构体
 
@@ -183718,6 +186883,100 @@ DELETE：删除（不可恢复）
 
 class ModifySandboxAlertStatusResponse(AbstractModel):
     r"""ModifySandboxAlertStatus返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifySandboxAutoHookSwitchRequest(AbstractModel):
+    r"""ModifySandboxAutoHookSwitch请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Enable: <p>是否下发启用 hook 的配置<br>true：开启<br>false：关闭</p>
+        :type Enable: bool
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _InstanceIDs: <p>目标主机实例 ID 列表，为空表示当前账号下全部 AI Agent 主机<br>入参限制：最多 1000 个，元素不可为空字符串</p>
+        :type InstanceIDs: list of str
+        """
+        self._Enable = None
+        self._MemberId = None
+        self._InstanceIDs = None
+
+    @property
+    def Enable(self):
+        r"""<p>是否下发启用 hook 的配置<br>true：开启<br>false：关闭</p>
+        :rtype: bool
+        """
+        return self._Enable
+
+    @Enable.setter
+    def Enable(self, Enable):
+        self._Enable = Enable
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def InstanceIDs(self):
+        r"""<p>目标主机实例 ID 列表，为空表示当前账号下全部 AI Agent 主机<br>入参限制：最多 1000 个，元素不可为空字符串</p>
+        :rtype: list of str
+        """
+        return self._InstanceIDs
+
+    @InstanceIDs.setter
+    def InstanceIDs(self, InstanceIDs):
+        self._InstanceIDs = InstanceIDs
+
+
+    def _deserialize(self, params):
+        self._Enable = params.get("Enable")
+        self._MemberId = params.get("MemberId")
+        self._InstanceIDs = params.get("InstanceIDs")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifySandboxAutoHookSwitchResponse(AbstractModel):
+    r"""ModifySandboxAutoHookSwitch返回参数结构体
 
     """
 
@@ -188901,6 +192160,171 @@ class OrganizationInfo(AbstractModel):
         
 
 
+class OrganizationLogAccessFilter(AbstractModel):
+    r"""集团成员日志接入过滤与分页。不传时 Offset 为 0，Limit 为 100
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Filters: <p>过滤条件。不识别的字段会被忽略</p>
+        :type Filters: list of OrganizationLogAccessFilterItem
+        :param _Offset: <p>偏移量。不传为 0</p>
+        :type Offset: int
+        :param _Limit: <p>返回数量。不传或为 0 时按 100 返回</p>
+        :type Limit: int
+        """
+        self._Filters = None
+        self._Offset = None
+        self._Limit = None
+
+    @property
+    def Filters(self):
+        r"""<p>过滤条件。不识别的字段会被忽略</p>
+        :rtype: list of OrganizationLogAccessFilterItem
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Offset(self):
+        r"""<p>偏移量。不传为 0</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""<p>返回数量。不传或为 0 时按 100 返回</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+
+    def _deserialize(self, params):
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = OrganizationLogAccessFilterItem()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class OrganizationLogAccessFilterItem(AbstractModel):
+    r"""集团成员日志接入的一条过滤条件
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: <p>过滤字段。多个过滤条件之间为 AND。Common 在 Uin、NickName、MemberId 之间为 OR</p>
+枚举值：
+Common：同时搜索 Uin、NickName、MemberId
+Uin：主账号 UIN
+NickName：账号昵称
+MemberId：成员 ID
+AppId：AppId
+NodeName：部门名称
+        :type Name: str
+        :param _Values: <p>过滤值</p>
+        :type Values: list of str
+        :param _OperatorType: <p>比较方式</p>
+枚举值：
+1：等于
+6：不等于
+7：在列表中
+8：不在列表中
+9：模糊匹配
+13：非模糊匹配
+        :type OperatorType: int
+        """
+        self._Name = None
+        self._Values = None
+        self._OperatorType = None
+
+    @property
+    def Name(self):
+        r"""<p>过滤字段。多个过滤条件之间为 AND。Common 在 Uin、NickName、MemberId 之间为 OR</p>
+枚举值：
+Common：同时搜索 Uin、NickName、MemberId
+Uin：主账号 UIN
+NickName：账号昵称
+MemberId：成员 ID
+AppId：AppId
+NodeName：部门名称
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Values(self):
+        r"""<p>过滤值</p>
+        :rtype: list of str
+        """
+        return self._Values
+
+    @Values.setter
+    def Values(self, Values):
+        self._Values = Values
+
+    @property
+    def OperatorType(self):
+        r"""<p>比较方式</p>
+枚举值：
+1：等于
+6：不等于
+7：在列表中
+8：不在列表中
+9：模糊匹配
+13：非模糊匹配
+        :rtype: int
+        """
+        return self._OperatorType
+
+    @OperatorType.setter
+    def OperatorType(self, OperatorType):
+        self._OperatorType = OperatorType
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Values = params.get("Values")
+        self._OperatorType = params.get("OperatorType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class OrganizationUserInfo(AbstractModel):
     r"""集团账号成员详情
 
@@ -189302,6 +192726,207 @@ class OrganizationUserInfo(AbstractModel):
         self._JoinTypeInfo = params.get("JoinTypeInfo")
         self._SharedModules = params.get("SharedModules")
         self._SecurityScore = params.get("SecurityScore")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class OrganizationUserLogAccess(AbstractModel):
+    r"""集团成员日志存储情况
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AppId: <p>账号AppId</p>
+        :type AppId: int
+        :param _Uin: <p>账号Uin信息</p>
+        :type Uin: str
+        :param _NickName: <p>昵称</p>
+        :type NickName: str
+        :param _NodeName: <p>所属部门</p>
+        :type NodeName: str
+        :param _JoinType: <p>加入方式</p>
+        :type JoinType: str
+        :param _ProductList: <p>开启的产品列表</p>
+        :type ProductList: list of str
+        :param _CloudType: <p>云账号类型</p>
+        :type CloudType: int
+        :param _MemberId: <p>成员Id</p>
+        :type MemberId: str
+        :param _IsShared: <p>是否共享: 1共享，2非共享</p>
+        :type IsShared: int
+        :param _IsSelfBuy: <p>是否自购: 1自购 2非自购</p>
+        :type IsSelfBuy: int
+        :param _Version: <p>当前写入的日志格式版本。无版本记录为 V1</p>枚举值：V1：老版V2：新版
+        :type Version: str
+        :param _MigrationPhase: <p>升级阶段。为空表示未在升级，升级中版本仍是当前写入版本</p>枚举值：空：未在升级PREPARING：创建新版资源HANDOVER：切换中
+        :type MigrationPhase: str
+        """
+        self._AppId = None
+        self._Uin = None
+        self._NickName = None
+        self._NodeName = None
+        self._JoinType = None
+        self._ProductList = None
+        self._CloudType = None
+        self._MemberId = None
+        self._IsShared = None
+        self._IsSelfBuy = None
+        self._Version = None
+        self._MigrationPhase = None
+
+    @property
+    def AppId(self):
+        r"""<p>账号AppId</p>
+        :rtype: int
+        """
+        return self._AppId
+
+    @AppId.setter
+    def AppId(self, AppId):
+        self._AppId = AppId
+
+    @property
+    def Uin(self):
+        r"""<p>账号Uin信息</p>
+        :rtype: str
+        """
+        return self._Uin
+
+    @Uin.setter
+    def Uin(self, Uin):
+        self._Uin = Uin
+
+    @property
+    def NickName(self):
+        r"""<p>昵称</p>
+        :rtype: str
+        """
+        return self._NickName
+
+    @NickName.setter
+    def NickName(self, NickName):
+        self._NickName = NickName
+
+    @property
+    def NodeName(self):
+        r"""<p>所属部门</p>
+        :rtype: str
+        """
+        return self._NodeName
+
+    @NodeName.setter
+    def NodeName(self, NodeName):
+        self._NodeName = NodeName
+
+    @property
+    def JoinType(self):
+        r"""<p>加入方式</p>
+        :rtype: str
+        """
+        return self._JoinType
+
+    @JoinType.setter
+    def JoinType(self, JoinType):
+        self._JoinType = JoinType
+
+    @property
+    def ProductList(self):
+        r"""<p>开启的产品列表</p>
+        :rtype: list of str
+        """
+        return self._ProductList
+
+    @ProductList.setter
+    def ProductList(self, ProductList):
+        self._ProductList = ProductList
+
+    @property
+    def CloudType(self):
+        r"""<p>云账号类型</p>
+        :rtype: int
+        """
+        return self._CloudType
+
+    @CloudType.setter
+    def CloudType(self, CloudType):
+        self._CloudType = CloudType
+
+    @property
+    def MemberId(self):
+        r"""<p>成员Id</p>
+        :rtype: str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def IsShared(self):
+        r"""<p>是否共享: 1共享，2非共享</p>
+        :rtype: int
+        """
+        return self._IsShared
+
+    @IsShared.setter
+    def IsShared(self, IsShared):
+        self._IsShared = IsShared
+
+    @property
+    def IsSelfBuy(self):
+        r"""<p>是否自购: 1自购 2非自购</p>
+        :rtype: int
+        """
+        return self._IsSelfBuy
+
+    @IsSelfBuy.setter
+    def IsSelfBuy(self, IsSelfBuy):
+        self._IsSelfBuy = IsSelfBuy
+
+    @property
+    def Version(self):
+        r"""<p>当前写入的日志格式版本。无版本记录为 V1</p>枚举值：V1：老版V2：新版
+        :rtype: str
+        """
+        return self._Version
+
+    @Version.setter
+    def Version(self, Version):
+        self._Version = Version
+
+    @property
+    def MigrationPhase(self):
+        r"""<p>升级阶段。为空表示未在升级，升级中版本仍是当前写入版本</p>枚举值：空：未在升级PREPARING：创建新版资源HANDOVER：切换中
+        :rtype: str
+        """
+        return self._MigrationPhase
+
+    @MigrationPhase.setter
+    def MigrationPhase(self, MigrationPhase):
+        self._MigrationPhase = MigrationPhase
+
+
+    def _deserialize(self, params):
+        self._AppId = params.get("AppId")
+        self._Uin = params.get("Uin")
+        self._NickName = params.get("NickName")
+        self._NodeName = params.get("NodeName")
+        self._JoinType = params.get("JoinType")
+        self._ProductList = params.get("ProductList")
+        self._CloudType = params.get("CloudType")
+        self._MemberId = params.get("MemberId")
+        self._IsShared = params.get("IsShared")
+        self._IsSelfBuy = params.get("IsSelfBuy")
+        self._Version = params.get("Version")
+        self._MigrationPhase = params.get("MigrationPhase")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -189872,6 +193497,63 @@ class PortViewPortRisk(AbstractModel):
         self._Nick = params.get("Nick")
         self._Uin = params.get("Uin")
         self._Service = params.get("Service")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ProductAccessStatus(AbstractModel):
+    r"""某个产品的日志接入配置状态
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Product: <p>产品编码</p>
+        :type Product: str
+        :param _IsConfig: <p>该产品是否已配置接入</p>
+枚举值：
+0：未配置
+1：已配置
+        :type IsConfig: int
+        """
+        self._Product = None
+        self._IsConfig = None
+
+    @property
+    def Product(self):
+        r"""<p>产品编码</p>
+        :rtype: str
+        """
+        return self._Product
+
+    @Product.setter
+    def Product(self, Product):
+        self._Product = Product
+
+    @property
+    def IsConfig(self):
+        r"""<p>该产品是否已配置接入</p>
+枚举值：
+0：未配置
+1：已配置
+        :rtype: int
+        """
+        return self._IsConfig
+
+    @IsConfig.setter
+    def IsConfig(self, IsConfig):
+        self._IsConfig = IsConfig
+
+
+    def _deserialize(self, params):
+        self._Product = params.get("Product")
+        self._IsConfig = params.get("IsConfig")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -194542,6 +198224,70 @@ class RouteInfo(AbstractModel):
         self._Vport = params.get("Vport")
         self._Domain = params.get("Domain")
         self._DomainPort = params.get("DomainPort")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class RouterConfigItem(AbstractModel):
+    r"""按接入方式分组的 CKafka 路由配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AccessMethod: CKafka 接入方式
+枚举值：
+1：公网域名接入
+2：支撑环境接入
+4：VPC 内部路由接入
+        :type AccessMethod: int
+        :param _VipList: 该接入方式对应的 CKafka 接入地址列表
+        :type VipList: list of VipConfigItem
+        """
+        self._AccessMethod = None
+        self._VipList = None
+
+    @property
+    def AccessMethod(self):
+        r"""CKafka 接入方式
+枚举值：
+1：公网域名接入
+2：支撑环境接入
+4：VPC 内部路由接入
+        :rtype: int
+        """
+        return self._AccessMethod
+
+    @AccessMethod.setter
+    def AccessMethod(self, AccessMethod):
+        self._AccessMethod = AccessMethod
+
+    @property
+    def VipList(self):
+        r"""该接入方式对应的 CKafka 接入地址列表
+        :rtype: list of VipConfigItem
+        """
+        return self._VipList
+
+    @VipList.setter
+    def VipList(self, VipList):
+        self._VipList = VipList
+
+
+    def _deserialize(self, params):
+        self._AccessMethod = params.get("AccessMethod")
+        if params.get("VipList") is not None:
+            self._VipList = []
+            for item in params.get("VipList"):
+                obj = VipConfigItem()
+                obj._deserialize(item)
+                self._VipList.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -202558,6 +206304,182 @@ class SuperNodeWithAppIdItem(AbstractModel):
         
 
 
+class SyncAccessConfig(AbstractModel):
+    r"""可同步日志接入配置的一个管辖账号
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AppId: <p>账号 AppId</p>
+        :type AppId: int
+        :param _Uin: <p>账号 UIN</p>
+        :type Uin: str
+        :param _NickName: <p>账号昵称</p>
+        :type NickName: str
+        :param _MemberId: <p>账号所属集团成员 ID</p>
+        :type MemberId: str
+        :param _IsConfig: <p>是否已配置日志接入。任一产品已配置即为已配置</p>枚举值：0：未配置1：已配置
+        :type IsConfig: int
+        :param _ExistCreating: <p>是否存在创建中的主题。存储天数变更不算创建中</p>枚举值：0：不存在1：存在
+        :type ExistCreating: int
+        :param _ProductAccessStatus: <p>按产品给出的接入配置状态。产品范围是本次结果中出现过的产品</p>
+        :type ProductAccessStatus: list of ProductAccessStatus
+        :param _IsSameRegion: <p>地域是否与当前账号一致。当前固定返回 true</p>
+        :type IsSameRegion: bool
+        :param _Version: <p>当前写入的日志格式版本。无版本记录为 V1</p>枚举值：V1：老版V2：新版
+        :type Version: str
+        :param _MigrationPhase: <p>升级阶段。为空表示未在升级，升级中版本仍是当前写入版本</p>枚举值：空：未在升级PREPARING：创建新版资源HANDOVER：切换中
+        :type MigrationPhase: str
+        """
+        self._AppId = None
+        self._Uin = None
+        self._NickName = None
+        self._MemberId = None
+        self._IsConfig = None
+        self._ExistCreating = None
+        self._ProductAccessStatus = None
+        self._IsSameRegion = None
+        self._Version = None
+        self._MigrationPhase = None
+
+    @property
+    def AppId(self):
+        r"""<p>账号 AppId</p>
+        :rtype: int
+        """
+        return self._AppId
+
+    @AppId.setter
+    def AppId(self, AppId):
+        self._AppId = AppId
+
+    @property
+    def Uin(self):
+        r"""<p>账号 UIN</p>
+        :rtype: str
+        """
+        return self._Uin
+
+    @Uin.setter
+    def Uin(self, Uin):
+        self._Uin = Uin
+
+    @property
+    def NickName(self):
+        r"""<p>账号昵称</p>
+        :rtype: str
+        """
+        return self._NickName
+
+    @NickName.setter
+    def NickName(self, NickName):
+        self._NickName = NickName
+
+    @property
+    def MemberId(self):
+        r"""<p>账号所属集团成员 ID</p>
+        :rtype: str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def IsConfig(self):
+        r"""<p>是否已配置日志接入。任一产品已配置即为已配置</p>枚举值：0：未配置1：已配置
+        :rtype: int
+        """
+        return self._IsConfig
+
+    @IsConfig.setter
+    def IsConfig(self, IsConfig):
+        self._IsConfig = IsConfig
+
+    @property
+    def ExistCreating(self):
+        r"""<p>是否存在创建中的主题。存储天数变更不算创建中</p>枚举值：0：不存在1：存在
+        :rtype: int
+        """
+        return self._ExistCreating
+
+    @ExistCreating.setter
+    def ExistCreating(self, ExistCreating):
+        self._ExistCreating = ExistCreating
+
+    @property
+    def ProductAccessStatus(self):
+        r"""<p>按产品给出的接入配置状态。产品范围是本次结果中出现过的产品</p>
+        :rtype: list of ProductAccessStatus
+        """
+        return self._ProductAccessStatus
+
+    @ProductAccessStatus.setter
+    def ProductAccessStatus(self, ProductAccessStatus):
+        self._ProductAccessStatus = ProductAccessStatus
+
+    @property
+    def IsSameRegion(self):
+        r"""<p>地域是否与当前账号一致。当前固定返回 true</p>
+        :rtype: bool
+        """
+        return self._IsSameRegion
+
+    @IsSameRegion.setter
+    def IsSameRegion(self, IsSameRegion):
+        self._IsSameRegion = IsSameRegion
+
+    @property
+    def Version(self):
+        r"""<p>当前写入的日志格式版本。无版本记录为 V1</p>枚举值：V1：老版V2：新版
+        :rtype: str
+        """
+        return self._Version
+
+    @Version.setter
+    def Version(self, Version):
+        self._Version = Version
+
+    @property
+    def MigrationPhase(self):
+        r"""<p>升级阶段。为空表示未在升级，升级中版本仍是当前写入版本</p>枚举值：空：未在升级PREPARING：创建新版资源HANDOVER：切换中
+        :rtype: str
+        """
+        return self._MigrationPhase
+
+    @MigrationPhase.setter
+    def MigrationPhase(self, MigrationPhase):
+        self._MigrationPhase = MigrationPhase
+
+
+    def _deserialize(self, params):
+        self._AppId = params.get("AppId")
+        self._Uin = params.get("Uin")
+        self._NickName = params.get("NickName")
+        self._MemberId = params.get("MemberId")
+        self._IsConfig = params.get("IsConfig")
+        self._ExistCreating = params.get("ExistCreating")
+        if params.get("ProductAccessStatus") is not None:
+            self._ProductAccessStatus = []
+            for item in params.get("ProductAccessStatus"):
+                obj = ProductAccessStatus()
+                obj._deserialize(item)
+                self._ProductAccessStatus.append(obj)
+        self._IsSameRegion = params.get("IsSameRegion")
+        self._Version = params.get("Version")
+        self._MigrationPhase = params.get("MigrationPhase")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class SyncDspmAssetsRequest(AbstractModel):
     r"""SyncDspmAssets请求参数结构体
 
@@ -202747,6 +206669,115 @@ class SyncImageRegistryResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class SyncLogAnalysisAccessConfigRequest(AbstractModel):
+    r"""SyncLogAnalysisAccessConfig请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SyncMode: <p>同步模式</p>
+        :type SyncMode: int
+        :param _TargetAppIds: <p>目标appID</p>
+        :type TargetAppIds: list of int
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        """
+        self._SyncMode = None
+        self._TargetAppIds = None
+        self._MemberId = None
+
+    @property
+    def SyncMode(self):
+        r"""<p>同步模式</p>
+        :rtype: int
+        """
+        return self._SyncMode
+
+    @SyncMode.setter
+    def SyncMode(self, SyncMode):
+        self._SyncMode = SyncMode
+
+    @property
+    def TargetAppIds(self):
+        r"""<p>目标appID</p>
+        :rtype: list of int
+        """
+        return self._TargetAppIds
+
+    @TargetAppIds.setter
+    def TargetAppIds(self, TargetAppIds):
+        self._TargetAppIds = TargetAppIds
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._SyncMode = params.get("SyncMode")
+        self._TargetAppIds = params.get("TargetAppIds")
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SyncLogAnalysisAccessConfigResponse(AbstractModel):
+    r"""SyncLogAnalysisAccessConfig返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: <p>任务id</p>
+        :type TaskId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TaskId = None
+        self._RequestId = None
+
+    @property
+    def TaskId(self):
+        r"""<p>任务id</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
         self._RequestId = params.get("RequestId")
 
 
@@ -209873,6 +213904,207 @@ class UserItem(AbstractModel):
         
 
 
+class UserSecurityLakeInfo(AbstractModel):
+    r"""账号安全湖数量信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AppID: APPID
+        :type AppID: int
+        :param _Uin: UIN
+        :type Uin: str
+        :param _NickName: 账号昵称
+        :type NickName: str
+        :param _NodeName: 所属部分
+        :type NodeName: str
+        :param _LogIngestion: 账号下日志接入量
+        :type LogIngestion: int
+        :param _LogStorage: 账号下日志存储量
+        :type LogStorage: int
+        :param _IsShared: 是否被共享，1-被共享，2-未被共享
+        :type IsShared: int
+        :param _IsSelfBuy: 是否单独购买，1-单独购买，2-未单独购买
+        :type IsSelfBuy: int
+        :param _ShareFromAppID: 配额来源账号
+        :type ShareFromAppID: int
+        :param _IsIsolating: 是否隔离中
+        :type IsIsolating: bool
+        :param _IsDataCleaning: 是否清理中
+        :type IsDataCleaning: bool
+        :param _CloudType: 云类型
+        :type CloudType: int
+        """
+        self._AppID = None
+        self._Uin = None
+        self._NickName = None
+        self._NodeName = None
+        self._LogIngestion = None
+        self._LogStorage = None
+        self._IsShared = None
+        self._IsSelfBuy = None
+        self._ShareFromAppID = None
+        self._IsIsolating = None
+        self._IsDataCleaning = None
+        self._CloudType = None
+
+    @property
+    def AppID(self):
+        r"""APPID
+        :rtype: int
+        """
+        return self._AppID
+
+    @AppID.setter
+    def AppID(self, AppID):
+        self._AppID = AppID
+
+    @property
+    def Uin(self):
+        r"""UIN
+        :rtype: str
+        """
+        return self._Uin
+
+    @Uin.setter
+    def Uin(self, Uin):
+        self._Uin = Uin
+
+    @property
+    def NickName(self):
+        r"""账号昵称
+        :rtype: str
+        """
+        return self._NickName
+
+    @NickName.setter
+    def NickName(self, NickName):
+        self._NickName = NickName
+
+    @property
+    def NodeName(self):
+        r"""所属部分
+        :rtype: str
+        """
+        return self._NodeName
+
+    @NodeName.setter
+    def NodeName(self, NodeName):
+        self._NodeName = NodeName
+
+    @property
+    def LogIngestion(self):
+        r"""账号下日志接入量
+        :rtype: int
+        """
+        return self._LogIngestion
+
+    @LogIngestion.setter
+    def LogIngestion(self, LogIngestion):
+        self._LogIngestion = LogIngestion
+
+    @property
+    def LogStorage(self):
+        r"""账号下日志存储量
+        :rtype: int
+        """
+        return self._LogStorage
+
+    @LogStorage.setter
+    def LogStorage(self, LogStorage):
+        self._LogStorage = LogStorage
+
+    @property
+    def IsShared(self):
+        r"""是否被共享，1-被共享，2-未被共享
+        :rtype: int
+        """
+        return self._IsShared
+
+    @IsShared.setter
+    def IsShared(self, IsShared):
+        self._IsShared = IsShared
+
+    @property
+    def IsSelfBuy(self):
+        r"""是否单独购买，1-单独购买，2-未单独购买
+        :rtype: int
+        """
+        return self._IsSelfBuy
+
+    @IsSelfBuy.setter
+    def IsSelfBuy(self, IsSelfBuy):
+        self._IsSelfBuy = IsSelfBuy
+
+    @property
+    def ShareFromAppID(self):
+        r"""配额来源账号
+        :rtype: int
+        """
+        return self._ShareFromAppID
+
+    @ShareFromAppID.setter
+    def ShareFromAppID(self, ShareFromAppID):
+        self._ShareFromAppID = ShareFromAppID
+
+    @property
+    def IsIsolating(self):
+        r"""是否隔离中
+        :rtype: bool
+        """
+        return self._IsIsolating
+
+    @IsIsolating.setter
+    def IsIsolating(self, IsIsolating):
+        self._IsIsolating = IsIsolating
+
+    @property
+    def IsDataCleaning(self):
+        r"""是否清理中
+        :rtype: bool
+        """
+        return self._IsDataCleaning
+
+    @IsDataCleaning.setter
+    def IsDataCleaning(self, IsDataCleaning):
+        self._IsDataCleaning = IsDataCleaning
+
+    @property
+    def CloudType(self):
+        r"""云类型
+        :rtype: int
+        """
+        return self._CloudType
+
+    @CloudType.setter
+    def CloudType(self, CloudType):
+        self._CloudType = CloudType
+
+
+    def _deserialize(self, params):
+        self._AppID = params.get("AppID")
+        self._Uin = params.get("Uin")
+        self._NickName = params.get("NickName")
+        self._NodeName = params.get("NodeName")
+        self._LogIngestion = params.get("LogIngestion")
+        self._LogStorage = params.get("LogStorage")
+        self._IsShared = params.get("IsShared")
+        self._IsSelfBuy = params.get("IsSelfBuy")
+        self._ShareFromAppID = params.get("ShareFromAppID")
+        self._IsIsolating = params.get("IsIsolating")
+        self._IsDataCleaning = params.get("IsDataCleaning")
+        self._CloudType = params.get("CloudType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class VPRExplainDimension(AbstractModel):
     r"""VPR解释卡片中的单个维度
 
@@ -212248,6 +216480,84 @@ class VerifyDspmAssetLoginCodeResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class VipConfigItem(AbstractModel):
+    r"""CKafka 路由 VIP 配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Vip: CKafka 接入地址，格式为域名或 IP 加端口，例如 kafka.example.com:9092
+        :type Vip: str
+        :param _HasPwd: 是否需要密码认证
+枚举值：
+0：不需要密码
+1：需要密码
+        :type HasPwd: int
+        :param _EnableSSL: 是否启用 SSL
+枚举值：
+0：未启用
+1：已启用
+        :type EnableSSL: int
+        """
+        self._Vip = None
+        self._HasPwd = None
+        self._EnableSSL = None
+
+    @property
+    def Vip(self):
+        r"""CKafka 接入地址，格式为域名或 IP 加端口，例如 kafka.example.com:9092
+        :rtype: str
+        """
+        return self._Vip
+
+    @Vip.setter
+    def Vip(self, Vip):
+        self._Vip = Vip
+
+    @property
+    def HasPwd(self):
+        r"""是否需要密码认证
+枚举值：
+0：不需要密码
+1：需要密码
+        :rtype: int
+        """
+        return self._HasPwd
+
+    @HasPwd.setter
+    def HasPwd(self, HasPwd):
+        self._HasPwd = HasPwd
+
+    @property
+    def EnableSSL(self):
+        r"""是否启用 SSL
+枚举值：
+0：未启用
+1：已启用
+        :rtype: int
+        """
+        return self._EnableSSL
+
+    @EnableSSL.setter
+    def EnableSSL(self, EnableSSL):
+        self._EnableSSL = EnableSSL
+
+
+    def _deserialize(self, params):
+        self._Vip = params.get("Vip")
+        self._HasPwd = params.get("HasPwd")
+        self._EnableSSL = params.get("EnableSSL")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class Vpc(AbstractModel):
     r"""vpc列表数据
 
@@ -213604,6 +217914,114 @@ true 时前端展示「当前漏洞」标签，且该行不可取消勾选
         self._InstanceIds = params.get("InstanceIds")
         self._Components = params.get("Components")
         self._NeedReboot = params.get("NeedReboot")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class VulFixSnapshotPreCheckItem(AbstractModel):
+    r"""无法创建或无法确认快照可用性的LH主机明细
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InstanceId: 主机实例ID
+参数格式：形如lhins-xxxxxxxx
+        :type InstanceId: str
+        :param _MachineName: 主机名称
+        :type MachineName: str
+        :param _Region: 主机地域
+        :type Region: str
+        :param _ReasonCode: 快照异常原因码
+枚举值：
+SNAPSHOT_QUOTA_EXHAUSTED：快照配额已用满
+SNAPSHOT_QUOTA_INSUFFICIENT：剩余配额不足以覆盖本次任务
+SNAPSHOT_BUNDLE_NOT_SUPPORTED：当前实例套餐不支持创建快照
+SNAPSHOT_CHECK_FAILED：快照可用性检查失败
+        :type ReasonCode: str
+        :param _ReasonMessage: 快照异常原因描述
+        :type ReasonMessage: str
+        """
+        self._InstanceId = None
+        self._MachineName = None
+        self._Region = None
+        self._ReasonCode = None
+        self._ReasonMessage = None
+
+    @property
+    def InstanceId(self):
+        r"""主机实例ID
+参数格式：形如lhins-xxxxxxxx
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def MachineName(self):
+        r"""主机名称
+        :rtype: str
+        """
+        return self._MachineName
+
+    @MachineName.setter
+    def MachineName(self, MachineName):
+        self._MachineName = MachineName
+
+    @property
+    def Region(self):
+        r"""主机地域
+        :rtype: str
+        """
+        return self._Region
+
+    @Region.setter
+    def Region(self, Region):
+        self._Region = Region
+
+    @property
+    def ReasonCode(self):
+        r"""快照异常原因码
+枚举值：
+SNAPSHOT_QUOTA_EXHAUSTED：快照配额已用满
+SNAPSHOT_QUOTA_INSUFFICIENT：剩余配额不足以覆盖本次任务
+SNAPSHOT_BUNDLE_NOT_SUPPORTED：当前实例套餐不支持创建快照
+SNAPSHOT_CHECK_FAILED：快照可用性检查失败
+        :rtype: str
+        """
+        return self._ReasonCode
+
+    @ReasonCode.setter
+    def ReasonCode(self, ReasonCode):
+        self._ReasonCode = ReasonCode
+
+    @property
+    def ReasonMessage(self):
+        r"""快照异常原因描述
+        :rtype: str
+        """
+        return self._ReasonMessage
+
+    @ReasonMessage.setter
+    def ReasonMessage(self, ReasonMessage):
+        self._ReasonMessage = ReasonMessage
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        self._MachineName = params.get("MachineName")
+        self._Region = params.get("Region")
+        self._ReasonCode = params.get("ReasonCode")
+        self._ReasonMessage = params.get("ReasonMessage")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

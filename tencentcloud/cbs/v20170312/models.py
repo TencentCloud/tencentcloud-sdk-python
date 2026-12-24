@@ -2420,10 +2420,24 @@ class CreateRemoteDisksResponse(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _RemoteDiskIdSet: <p>创建的单副本SSD硬盘ID列表</p>
+        :type RemoteDiskIdSet: list of str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
+        self._RemoteDiskIdSet = None
         self._RequestId = None
+
+    @property
+    def RemoteDiskIdSet(self):
+        r"""<p>创建的单副本SSD硬盘ID列表</p>
+        :rtype: list of str
+        """
+        return self._RemoteDiskIdSet
+
+    @RemoteDiskIdSet.setter
+    def RemoteDiskIdSet(self, RemoteDiskIdSet):
+        self._RemoteDiskIdSet = RemoteDiskIdSet
 
     @property
     def RequestId(self):
@@ -2438,6 +2452,7 @@ class CreateRemoteDisksResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._RemoteDiskIdSet = params.get("RemoteDiskIdSet")
         self._RequestId = params.get("RequestId")
 
 
@@ -4453,8 +4468,11 @@ class DescribeRemoteDisksRequest(AbstractModel):
         r"""
         :param _Filters: <p>过滤条件。此参数不支持与 RemoteDiskIds 同时指定。</p>
         :type Filters: list of Filter
+        :param _RemoteDiskIds: <p>一个或多个单副本SSD硬盘ID。此参数不支持与 Filters 同时指定。一次最多传入100个。</p>
+        :type RemoteDiskIds: list of str
         """
         self._Filters = None
+        self._RemoteDiskIds = None
 
     @property
     def Filters(self):
@@ -4467,6 +4485,17 @@ class DescribeRemoteDisksRequest(AbstractModel):
     def Filters(self, Filters):
         self._Filters = Filters
 
+    @property
+    def RemoteDiskIds(self):
+        r"""<p>一个或多个单副本SSD硬盘ID。此参数不支持与 Filters 同时指定。一次最多传入100个。</p>
+        :rtype: list of str
+        """
+        return self._RemoteDiskIds
+
+    @RemoteDiskIds.setter
+    def RemoteDiskIds(self, RemoteDiskIds):
+        self._RemoteDiskIds = RemoteDiskIds
+
 
     def _deserialize(self, params):
         if params.get("Filters") is not None:
@@ -4475,6 +4504,7 @@ class DescribeRemoteDisksRequest(AbstractModel):
                 obj = Filter()
                 obj._deserialize(item)
                 self._Filters.append(obj)
+        self._RemoteDiskIds = params.get("RemoteDiskIds")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

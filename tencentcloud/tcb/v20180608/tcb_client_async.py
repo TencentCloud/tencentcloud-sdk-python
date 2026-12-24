@@ -1500,6 +1500,24 @@ class TcbClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribePGRealtimeSettings(
+            self,
+            request: models.DescribePGRealtimeSettingsRequest,
+            opts: Dict = None,
+    ) -> models.DescribePGRealtimeSettingsResponse:
+        """
+        查询 Realtime 配置信息，包括冻结状态，连接数量、消息频率、消息大小等设置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribePGRealtimeSettings"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribePGRealtimeSettingsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribePGUserMigration(
             self,
             request: models.DescribePGUserMigrationRequest,
@@ -2330,6 +2348,28 @@ class TcbClient(AbstractClient):
         kwargs["action"] = "ModifyPGInstanceSpec"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyPGInstanceSpecResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyPGRealtimeSettings(
+            self,
+            request: models.ModifyPGRealtimeSettingsRequest,
+            opts: Dict = None,
+    ) -> models.ModifyPGRealtimeSettingsResponse:
+        """
+        修改 Realtime 配置信息，可开启/关闭 Realtime 能力，关闭后断开所有已有连接。可更改 连接数、消息频率、消息体积等限制。
+
+        使用时可配合 DescribePGRealtimeSettings 获取目前配置，基于当前配置可按需增量调整。
+
+        资源描述六段式为 `qcs::tcb:${Region}:uin/:env/${EnvId}`
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyPGRealtimeSettings"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyPGRealtimeSettingsResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

@@ -5792,6 +5792,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeCLSRegions(self, request):
+        r"""获取cls地域信息
+
+        :param request: Request instance for DescribeCLSRegions.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeCLSRegionsRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeCLSRegionsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCLSRegions", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCLSRegionsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeCSCPayInfo(self, request):
         r"""查询当前账号的合并版计费信息，包括订单状态、付费模式以及配额等详细信息。
 
@@ -11410,6 +11433,259 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeLogAnalysisAccessOrganization(self, request):
+        r"""查询管理员管辖的集团成员日志接入配置。集团管理员查看整个集团，委派管理员只查看其管辖账号。仅管理员或委派管理员可调用，否则返回 UnauthorizedOperation。
+
+        :param request: Request instance for DescribeLogAnalysisAccessOrganization.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisAccessOrganizationRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisAccessOrganizationResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeLogAnalysisAccessOrganization", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeLogAnalysisAccessOrganizationResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeLogAnalysisAccessSyncList(self, request):
+        r"""查询可同步日志接入配置的管辖账号，不包含公共参数 MemberAppIDs 的第一个账号。集团管理员查看整个集团，委派管理员只查看其管辖账号。仅管理员或委派管理员可调用，否则返回 UnauthorizedOperation。
+
+        :param request: Request instance for DescribeLogAnalysisAccessSyncList.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisAccessSyncListRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisAccessSyncListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeLogAnalysisAccessSyncList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeLogAnalysisAccessSyncListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeLogAnalysisAccessSyncTask(self, request):
+        r"""查询当前运行中的日志接入配置同步任务。仅管理员或委派管理员可调用，否则返回 UnauthorizedOperation。没有运行中任务时返回空结果。
+
+        :param request: Request instance for DescribeLogAnalysisAccessSyncTask.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisAccessSyncTaskRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisAccessSyncTaskResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeLogAnalysisAccessSyncTask", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeLogAnalysisAccessSyncTaskResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeLogAnalysisCLSDelivery(self, request):
+        r"""查询 CLS 日志投递配置，按日志分类聚合，规则组嵌在分类下。
+
+        :param request: Request instance for DescribeLogAnalysisCLSDelivery.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisCLSDeliveryRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisCLSDeliveryResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeLogAnalysisCLSDelivery", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeLogAnalysisCLSDeliveryResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeLogAnalysisCategoryTree(self, request):
+        r"""查询日志类型
+
+        :param request: Request instance for DescribeLogAnalysisCategoryTree.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisCategoryTreeRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisCategoryTreeResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeLogAnalysisCategoryTree", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeLogAnalysisCategoryTreeResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeLogAnalysisKafkaDelivery(self, request):
+        r"""查询 Kafka 日志投递配置
+
+        :param request: Request instance for DescribeLogAnalysisKafkaDelivery.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisKafkaDeliveryRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisKafkaDeliveryResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeLogAnalysisKafkaDelivery", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeLogAnalysisKafkaDeliveryResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeLogAnalysisKafkaInstances(self, request):
+        r"""查询当前账号下运行中的 CKafka 实例列表，结果覆盖 CKafka 支持的多个地域。
+
+        :param request: Request instance for DescribeLogAnalysisKafkaInstances.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisKafkaInstancesRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisKafkaInstancesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeLogAnalysisKafkaInstances", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeLogAnalysisKafkaInstancesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeLogAnalysisKafkaRouters(self, request):
+        r"""查询指定地域 CKafka 实例的路由配置，并按接入方式返回接入地址及认证信息。
+
+        :param request: Request instance for DescribeLogAnalysisKafkaRouters.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisKafkaRoutersRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisKafkaRoutersResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeLogAnalysisKafkaRouters", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeLogAnalysisKafkaRoutersResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeLogAnalysisKafkaTopics(self, request):
+        r"""查询指定地域 CKafka 实例中的 Topic 列表。
+
+        :param request: Request instance for DescribeLogAnalysisKafkaTopics.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisKafkaTopicsRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisKafkaTopicsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeLogAnalysisKafkaTopics", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeLogAnalysisKafkaTopicsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeLogAnalysisPayInfo(self, request):
+        r"""查询日志分析的整体权益信息
+
+        :param request: Request instance for DescribeLogAnalysisPayInfo.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisPayInfoRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisPayInfoResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeLogAnalysisPayInfo", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeLogAnalysisPayInfoResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeLogAnalysisSplunkDelivery(self, request):
+        r"""获取当前账号的 SPLUNK 投递配置（仅目标地址类配置）及投递的日志类型开关
+
+        :param request: Request instance for DescribeLogAnalysisSplunkDelivery.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisSplunkDeliveryRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeLogAnalysisSplunkDeliveryResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeLogAnalysisSplunkDelivery", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeLogAnalysisSplunkDeliveryResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeLogAnalysisStorageLanguage(self, request):
         r"""查询日志中心存储语言配置列表
 
@@ -12022,6 +12298,37 @@ class CsipClient(AbstractClient):
             body = self.call("DescribeNotifySettingAlert", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeNotifySettingAlertResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeOrganizationAutoShareConfig(self, request):
+        r"""查询当前账号所属集团的自动共享配置，用于「集团自动共享」配置弹窗回显。
+
+        返回自动共享开关、作为共享来源的订单账号、共享账号范围，以及统一共享模块的开启状态与可选的订单账号列表。共享配额的配额数值与共享关系请调用 DescribeShareQuotaInfo 查询。
+
+        补充说明：
+        1. 仅管理员或委派管理员可调用，普通成员调用返回操作无权限；当前账号未加入任何集团时返回参数错误；
+        2. 配置归属集团由当前登录账号定位，无需传入成员；
+        3. 未保存过配置时不报错，返回关闭状态及以当前账号为订单账号的默认配置，查询不会创建配置记录；
+        4. 已保存的订单账号退出集团或不再是管理员时，OwnerInvalidReason 返回失效原因，自动共享暂停执行，原配置照常回显，需重新选择订单账号后保存。
+
+        :param request: Request instance for DescribeOrganizationAutoShareConfig.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeOrganizationAutoShareConfigRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeOrganizationAutoShareConfigResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeOrganizationAutoShareConfig", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeOrganizationAutoShareConfigResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -14055,6 +14362,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeUserSecurityLakeInfoList(self, request):
+        r"""获取账号安全湖信息
+
+        :param request: Request instance for DescribeUserSecurityLakeInfoList.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeUserSecurityLakeInfoListRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeUserSecurityLakeInfoListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeUserSecurityLakeInfoList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeUserSecurityLakeInfoListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeVULList(self, request):
         r"""新安全中心风险中心-漏洞列表
 
@@ -14230,6 +14560,29 @@ class CsipClient(AbstractClient):
             body = self.call("DescribeVulFixRecommendList", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeVulFixRecommendListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeVulFixSnapshotPreCheck(self, request):
+        r"""在提交漏洞修复任务前，检查所选LH主机的快照套餐能力、主账号共享快照配额及近期可复用快照。CVM不做快照数量配额检查。
+
+        :param request: Request instance for DescribeVulFixSnapshotPreCheck.
+        :type request: :class:`tencentcloud.csip.v20221121.models.DescribeVulFixSnapshotPreCheckRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.DescribeVulFixSnapshotPreCheckResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeVulFixSnapshotPreCheck", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeVulFixSnapshotPreCheckResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -15700,6 +16053,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifyDisableShareSecurityLake(self, request):
+        r"""编辑sdl共享账号
+
+        :param request: Request instance for ModifyDisableShareSecurityLake.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifyDisableShareSecurityLakeRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifyDisableShareSecurityLakeResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyDisableShareSecurityLake", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyDisableShareSecurityLakeResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyDspmAccessRecord(self, request):
         r"""修改Dspm访问管理信息
 
@@ -16574,6 +16950,29 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifyEnableShareSecurityLake(self, request):
+        r"""编辑sdl共享账号
+
+        :param request: Request instance for ModifyEnableShareSecurityLake.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifyEnableShareSecurityLakeRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifyEnableShareSecurityLakeResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyEnableShareSecurityLake", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyEnableShareSecurityLakeResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyExposureAutoTagRule(self, request):
         r"""云边界自动打标-更新规则
 
@@ -16864,6 +17263,29 @@ class CsipClient(AbstractClient):
             body = self.call("ModifyLogAnalysisCLSDeliveryDetail", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyLogAnalysisCLSDeliveryDetailResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyLogAnalysisDeliverySwitch(self, request):
+        r"""修改日志分类的投递开关（kafka / cls / splunk），每个分类下全部投递规则组一起生效。
+
+        :param request: Request instance for ModifyLogAnalysisDeliverySwitch.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifyLogAnalysisDeliverySwitchRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifyLogAnalysisDeliverySwitchResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyLogAnalysisDeliverySwitch", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyLogAnalysisDeliverySwitchResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -17379,6 +17801,41 @@ class CsipClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifyOrganizationAutoShareConfig(self, request):
+        r"""保存当前账号所属集团的自动共享配置，用于「集团自动共享」配置弹窗提交。
+
+        开启或修改后，由后台按配置将指定订单账号的模块配额自动共享给范围内的集团成员账号；关闭仅停止后续自动共享，不撤销已产生的共享。
+
+        补充说明：
+        1. 仅管理员或委派管理员可调用，普通成员调用返回操作无权限；当前账号未加入任何集团时返回参数错误；
+        2. 配置归属集团由当前登录账号定位，无需传入成员；
+        3. 关闭时仅传入 Enabled=false，已保存的共享范围与模块配置会保留，重复关闭返回成功；
+        4. 开启或修改时，OwnerAppID 需为当前集团的管理员或委派管理员账号，且可管理全部集团成员，仅管理部分成员的委派管理员返回操作无权限；AccountScope 为 ALL 时共享给全部集团账号，为 ADMIN 时仅共享给管理员和委派管理员；
+        5. 提交的配置与已保存配置完全一致时不重复保存，直接返回成功；修改配置按提交内容整体生效，不追溯处理已产生的共享；
+        6. 同一集团的配置同时被多个管理员修改时，后提交的请求可能因配置已被其他管理员修改而失败，请重新查询后再提交；
+        7. 保存成功仅表示配置已保存，自动共享按配置逐步执行；再次调用 DescribeOrganizationAutoShareConfig 可确认最新配置；
+        8. 仅支持上述统一共享模块，不支持 COS_AUDIT；请求包含不支持的模块时整体返回参数错误，不保存任何配置。COS 审计共享请通过 ModifyCosAuditMonitorAccount 接口维护。
+
+        :param request: Request instance for ModifyOrganizationAutoShareConfig.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifyOrganizationAutoShareConfigRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifyOrganizationAutoShareConfigResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyOrganizationAutoShareConfig", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyOrganizationAutoShareConfigResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyPayConfig(self, request):
         r"""修改自动扩容配置（多模块可扩展，本期仅主机安全模块）。
 
@@ -17678,6 +18135,29 @@ class CsipClient(AbstractClient):
             body = self.call("ModifySandboxAlertStatus", params, headers=headers)
             response = json.loads(body)
             model = models.ModifySandboxAlertStatusResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifySandboxAutoHookSwitch(self, request):
+        r"""批量设置主机 AI Agent 的沙箱 hook 自动注入开关，控制策略是否下发启用 hook 的配置。
+
+        :param request: Request instance for ModifySandboxAutoHookSwitch.
+        :type request: :class:`tencentcloud.csip.v20221121.models.ModifySandboxAutoHookSwitchRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ModifySandboxAutoHookSwitchResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifySandboxAutoHookSwitch", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifySandboxAutoHookSwitchResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -18690,6 +19170,29 @@ class CsipClient(AbstractClient):
             body = self.call("SyncImageRegistry", params, headers=headers)
             response = json.loads(body)
             model = models.SyncImageRegistryResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def SyncLogAnalysisAccessConfig(self, request):
+        r"""同步日志接入配置
+
+        :param request: Request instance for SyncLogAnalysisAccessConfig.
+        :type request: :class:`tencentcloud.csip.v20221121.models.SyncLogAnalysisAccessConfigRequest`
+        :rtype: :class:`tencentcloud.csip.v20221121.models.SyncLogAnalysisAccessConfigResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("SyncLogAnalysisAccessConfig", params, headers=headers)
+            response = json.loads(body)
+            model = models.SyncLogAnalysisAccessConfigResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

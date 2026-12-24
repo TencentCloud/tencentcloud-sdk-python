@@ -12805,36 +12805,38 @@ class CreateNatGatewayRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _NatGatewayName: NAT网关名称，限制60字符
+        :param _NatGatewayName: <p>NAT网关名称，限制60字符</p>
         :type NatGatewayName: str
-        :param _VpcId: VPC实例ID。可通过DescribeVpcs接口返回值中的VpcId获取。
+        :param _VpcId: <p>VPC实例ID。可通过DescribeVpcs接口返回值中的VpcId获取。</p>
         :type VpcId: str
-        :param _InternetMaxBandwidthOut: NAT网关最大外网出带宽(单位：Mbps)，支持的参数值：20, 50, 100, 200, 500, 1000, 2000, 5000，默认: 100Mbps。  当以下NatProductVersion参数值为2即标准型时，此参数无需填写，默认为5000Mbps。
+        :param _InternetMaxBandwidthOut: <p>NAT网关最大外网出带宽(单位：Mbps)，支持的参数值：20, 50, 100, 200, 500, 1000, 2000, 5000，默认: 100Mbps。  当以下NatProductVersion参数值为2即标准型时，此参数无需填写，默认为5000Mbps。</p>
         :type InternetMaxBandwidthOut: int
-        :param _MaxConcurrentConnection: NAT网关并发连接数上限，支持参数值：1000000、3000000、10000000，默认值为1000000。 当NatProductVersion参数值为2即标准型时，此参数无需填写，默认为2000000。
+        :param _MaxConcurrentConnection: <p>NAT网关并发连接数上限，支持参数值：1000000、3000000、10000000，默认值为1000000。 当NatProductVersion参数值为2即标准型时，此参数无需填写，默认为2000000。</p>
         :type MaxConcurrentConnection: int
-        :param _AddressCount: 新建弹性公网IP个数，系统会按您的要求创建对应数量的弹性公网IP，其中AddressCount和PublicAddresses两个参数至少填写一个。
+        :param _AddressCount: <p>新建弹性公网IP个数，系统会按您的要求创建对应数量的弹性公网IP，其中AddressCount和PublicAddresses两个参数至少填写一个。</p>
         :type AddressCount: int
-        :param _PublicIpAddresses: 绑定NAT网关的已有弹性公网IP数组，其中AddressCount和PublicAddresses两个参数至少填写一个。 示例值：["139.199.232.119"]
+        :param _PublicIpAddresses: <p>绑定NAT网关的已有弹性公网IP数组，其中AddressCount和PublicAddresses两个参数至少填写一个。 示例值：[&quot;139.199.232.119&quot;]</p>
         :type PublicIpAddresses: list of str
-        :param _Zone: 可用区，形如：`ap-guangzhou-1`。
+        :param _Zone: <p>可用区，形如：<code>ap-guangzhou-1</code>。</p>
         :type Zone: str
-        :param _Tags: 指定绑定的标签列表，例如：[{"Key": "city", "Value": "shanghai"}]
+        :param _Tags: <p>指定绑定的标签列表，例如：[{&quot;Key&quot;: &quot;city&quot;, &quot;Value&quot;: &quot;shanghai&quot;}]</p>
         :type Tags: list of Tag
-        :param _SubnetId: NAT网关所属子网，已废弃
+        :param _SubnetId: <p>NAT网关所属子网，已废弃</p>
         :type SubnetId: str
-        :param _StockPublicIpAddressesBandwidthOut: 绑定NAT网关的弹性公网IP带宽值（单位：Mbps）。不填写此参数时：则该参数默认为弹性公网IP的带宽值，部分用户默认为该用户类型的弹性公网IP的带宽上限。
+        :param _StockPublicIpAddressesBandwidthOut: <p>绑定NAT网关的弹性公网IP带宽值（单位：Mbps）。不填写此参数时：则该参数默认为弹性公网IP的带宽值，部分用户默认为该用户类型的弹性公网IP的带宽上限。</p>
         :type StockPublicIpAddressesBandwidthOut: int
-        :param _PublicIpAddressesBandwidthOut: 需要申请公网IP带宽大小（单位Mbps），默认为当前用户类型所能使用的最大值。
+        :param _PublicIpAddressesBandwidthOut: <p>需要申请公网IP带宽大小（单位Mbps），默认为当前用户类型所能使用的最大值。</p>
         :type PublicIpAddressesBandwidthOut: int
-        :param _PublicIpFromSameZone: 公网IP是否强制与NAT网关来自同可用区，true表示需要与NAT网关同可用区；false表示可与NAT网关不是同一个可用区。此参数只有当参数Zone存在时才能生效。
+        :param _PublicIpFromSameZone: <p>公网IP是否强制与NAT网关来自同可用区，true表示需要与NAT网关同可用区；false表示可与NAT网关不是同一个可用区。此参数只有当参数Zone存在时才能生效。</p>
         :type PublicIpFromSameZone: bool
-        :param _NatProductVersion: NAT网关类型，1表示传统型NAT网关，2表示标准型NAT网关，默认值是1。
+        :param _NatProductVersion: <p>NAT网关类型，1表示传统型NAT网关，2表示标准型NAT网关，默认值是1。</p>
         :type NatProductVersion: int
-        :param _DeletionProtectionEnabled: NAT实例是否开启删除保护
+        :param _DeletionProtectionEnabled: <p>NAT实例是否开启删除保护</p>
         :type DeletionProtectionEnabled: bool
-        :param _ExclusiveType: 独享实例规格。取值范围：ExclusiveSmall/ExclusiveMedium1/ExclusiveLarge1
+        :param _ExclusiveType: <p>独享实例规格。取值范围：ExclusiveSmall/ExclusiveMedium1/ExclusiveLarge1</p>
         :type ExclusiveType: str
+        :param _ClientToken: <p>客户端创建请求的幂等标识，相同账号下使用相同ClientToken和相同请求参数重复请求时，仅创建一个NAT实例。</p><p>入参限制：限制64个字符</p>
+        :type ClientToken: str
         """
         self._NatGatewayName = None
         self._VpcId = None
@@ -12851,10 +12853,11 @@ class CreateNatGatewayRequest(AbstractModel):
         self._NatProductVersion = None
         self._DeletionProtectionEnabled = None
         self._ExclusiveType = None
+        self._ClientToken = None
 
     @property
     def NatGatewayName(self):
-        r"""NAT网关名称，限制60字符
+        r"""<p>NAT网关名称，限制60字符</p>
         :rtype: str
         """
         return self._NatGatewayName
@@ -12865,7 +12868,7 @@ class CreateNatGatewayRequest(AbstractModel):
 
     @property
     def VpcId(self):
-        r"""VPC实例ID。可通过DescribeVpcs接口返回值中的VpcId获取。
+        r"""<p>VPC实例ID。可通过DescribeVpcs接口返回值中的VpcId获取。</p>
         :rtype: str
         """
         return self._VpcId
@@ -12876,7 +12879,7 @@ class CreateNatGatewayRequest(AbstractModel):
 
     @property
     def InternetMaxBandwidthOut(self):
-        r"""NAT网关最大外网出带宽(单位：Mbps)，支持的参数值：20, 50, 100, 200, 500, 1000, 2000, 5000，默认: 100Mbps。  当以下NatProductVersion参数值为2即标准型时，此参数无需填写，默认为5000Mbps。
+        r"""<p>NAT网关最大外网出带宽(单位：Mbps)，支持的参数值：20, 50, 100, 200, 500, 1000, 2000, 5000，默认: 100Mbps。  当以下NatProductVersion参数值为2即标准型时，此参数无需填写，默认为5000Mbps。</p>
         :rtype: int
         """
         return self._InternetMaxBandwidthOut
@@ -12887,7 +12890,7 @@ class CreateNatGatewayRequest(AbstractModel):
 
     @property
     def MaxConcurrentConnection(self):
-        r"""NAT网关并发连接数上限，支持参数值：1000000、3000000、10000000，默认值为1000000。 当NatProductVersion参数值为2即标准型时，此参数无需填写，默认为2000000。
+        r"""<p>NAT网关并发连接数上限，支持参数值：1000000、3000000、10000000，默认值为1000000。 当NatProductVersion参数值为2即标准型时，此参数无需填写，默认为2000000。</p>
         :rtype: int
         """
         return self._MaxConcurrentConnection
@@ -12898,7 +12901,7 @@ class CreateNatGatewayRequest(AbstractModel):
 
     @property
     def AddressCount(self):
-        r"""新建弹性公网IP个数，系统会按您的要求创建对应数量的弹性公网IP，其中AddressCount和PublicAddresses两个参数至少填写一个。
+        r"""<p>新建弹性公网IP个数，系统会按您的要求创建对应数量的弹性公网IP，其中AddressCount和PublicAddresses两个参数至少填写一个。</p>
         :rtype: int
         """
         return self._AddressCount
@@ -12909,7 +12912,7 @@ class CreateNatGatewayRequest(AbstractModel):
 
     @property
     def PublicIpAddresses(self):
-        r"""绑定NAT网关的已有弹性公网IP数组，其中AddressCount和PublicAddresses两个参数至少填写一个。 示例值：["139.199.232.119"]
+        r"""<p>绑定NAT网关的已有弹性公网IP数组，其中AddressCount和PublicAddresses两个参数至少填写一个。 示例值：[&quot;139.199.232.119&quot;]</p>
         :rtype: list of str
         """
         return self._PublicIpAddresses
@@ -12920,7 +12923,7 @@ class CreateNatGatewayRequest(AbstractModel):
 
     @property
     def Zone(self):
-        r"""可用区，形如：`ap-guangzhou-1`。
+        r"""<p>可用区，形如：<code>ap-guangzhou-1</code>。</p>
         :rtype: str
         """
         return self._Zone
@@ -12931,7 +12934,7 @@ class CreateNatGatewayRequest(AbstractModel):
 
     @property
     def Tags(self):
-        r"""指定绑定的标签列表，例如：[{"Key": "city", "Value": "shanghai"}]
+        r"""<p>指定绑定的标签列表，例如：[{&quot;Key&quot;: &quot;city&quot;, &quot;Value&quot;: &quot;shanghai&quot;}]</p>
         :rtype: list of Tag
         """
         return self._Tags
@@ -12944,7 +12947,7 @@ class CreateNatGatewayRequest(AbstractModel):
     def SubnetId(self):
         warnings.warn("parameter `SubnetId` is deprecated", DeprecationWarning) 
 
-        r"""NAT网关所属子网，已废弃
+        r"""<p>NAT网关所属子网，已废弃</p>
         :rtype: str
         """
         return self._SubnetId
@@ -12957,7 +12960,7 @@ class CreateNatGatewayRequest(AbstractModel):
 
     @property
     def StockPublicIpAddressesBandwidthOut(self):
-        r"""绑定NAT网关的弹性公网IP带宽值（单位：Mbps）。不填写此参数时：则该参数默认为弹性公网IP的带宽值，部分用户默认为该用户类型的弹性公网IP的带宽上限。
+        r"""<p>绑定NAT网关的弹性公网IP带宽值（单位：Mbps）。不填写此参数时：则该参数默认为弹性公网IP的带宽值，部分用户默认为该用户类型的弹性公网IP的带宽上限。</p>
         :rtype: int
         """
         return self._StockPublicIpAddressesBandwidthOut
@@ -12968,7 +12971,7 @@ class CreateNatGatewayRequest(AbstractModel):
 
     @property
     def PublicIpAddressesBandwidthOut(self):
-        r"""需要申请公网IP带宽大小（单位Mbps），默认为当前用户类型所能使用的最大值。
+        r"""<p>需要申请公网IP带宽大小（单位Mbps），默认为当前用户类型所能使用的最大值。</p>
         :rtype: int
         """
         return self._PublicIpAddressesBandwidthOut
@@ -12979,7 +12982,7 @@ class CreateNatGatewayRequest(AbstractModel):
 
     @property
     def PublicIpFromSameZone(self):
-        r"""公网IP是否强制与NAT网关来自同可用区，true表示需要与NAT网关同可用区；false表示可与NAT网关不是同一个可用区。此参数只有当参数Zone存在时才能生效。
+        r"""<p>公网IP是否强制与NAT网关来自同可用区，true表示需要与NAT网关同可用区；false表示可与NAT网关不是同一个可用区。此参数只有当参数Zone存在时才能生效。</p>
         :rtype: bool
         """
         return self._PublicIpFromSameZone
@@ -12990,7 +12993,7 @@ class CreateNatGatewayRequest(AbstractModel):
 
     @property
     def NatProductVersion(self):
-        r"""NAT网关类型，1表示传统型NAT网关，2表示标准型NAT网关，默认值是1。
+        r"""<p>NAT网关类型，1表示传统型NAT网关，2表示标准型NAT网关，默认值是1。</p>
         :rtype: int
         """
         return self._NatProductVersion
@@ -13001,7 +13004,7 @@ class CreateNatGatewayRequest(AbstractModel):
 
     @property
     def DeletionProtectionEnabled(self):
-        r"""NAT实例是否开启删除保护
+        r"""<p>NAT实例是否开启删除保护</p>
         :rtype: bool
         """
         return self._DeletionProtectionEnabled
@@ -13012,7 +13015,7 @@ class CreateNatGatewayRequest(AbstractModel):
 
     @property
     def ExclusiveType(self):
-        r"""独享实例规格。取值范围：ExclusiveSmall/ExclusiveMedium1/ExclusiveLarge1
+        r"""<p>独享实例规格。取值范围：ExclusiveSmall/ExclusiveMedium1/ExclusiveLarge1</p>
         :rtype: str
         """
         return self._ExclusiveType
@@ -13020,6 +13023,17 @@ class CreateNatGatewayRequest(AbstractModel):
     @ExclusiveType.setter
     def ExclusiveType(self, ExclusiveType):
         self._ExclusiveType = ExclusiveType
+
+    @property
+    def ClientToken(self):
+        r"""<p>客户端创建请求的幂等标识，相同账号下使用相同ClientToken和相同请求参数重复请求时，仅创建一个NAT实例。</p><p>入参限制：限制64个字符</p>
+        :rtype: str
+        """
+        return self._ClientToken
+
+    @ClientToken.setter
+    def ClientToken(self, ClientToken):
+        self._ClientToken = ClientToken
 
 
     def _deserialize(self, params):
@@ -13043,6 +13057,7 @@ class CreateNatGatewayRequest(AbstractModel):
         self._NatProductVersion = params.get("NatProductVersion")
         self._DeletionProtectionEnabled = params.get("DeletionProtectionEnabled")
         self._ExclusiveType = params.get("ExclusiveType")
+        self._ClientToken = params.get("ClientToken")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -13060,9 +13075,9 @@ class CreateNatGatewayResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _NatGatewaySet: NAT网关对象数组。
+        :param _NatGatewaySet: <p>NAT网关对象数组。</p>
         :type NatGatewaySet: list of NatGateway
-        :param _TotalCount: 符合条件的 NAT网关对象数量。
+        :param _TotalCount: <p>符合条件的 NAT网关对象数量。</p>
         :type TotalCount: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -13073,7 +13088,7 @@ class CreateNatGatewayResponse(AbstractModel):
 
     @property
     def NatGatewaySet(self):
-        r"""NAT网关对象数组。
+        r"""<p>NAT网关对象数组。</p>
         :rtype: list of NatGateway
         """
         return self._NatGatewaySet
@@ -13084,7 +13099,7 @@ class CreateNatGatewayResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""符合条件的 NAT网关对象数量。
+        r"""<p>符合条件的 NAT网关对象数量。</p>
         :rtype: int
         """
         return self._TotalCount
@@ -14124,20 +14139,22 @@ class CreatePrivateNatGatewayRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _NatGatewayName: 私网网关名称，限制60个字符
+        :param _NatGatewayName: <p>私网网关名称，限制60个字符</p>
         :type NatGatewayName: str
-        :param _VpcId: 私有网络实例ID。当创建VPC类型私网NAT网关或者专线网关类型私网NAT网关时，此参数必填。
+        :param _VpcId: <p>私有网络实例ID。当创建VPC类型私网NAT网关或者专线网关类型私网NAT网关时，此参数必填。</p>
         :type VpcId: str
-        :param _CrossDomain: 跨域参数。仅当取值为True时，才会支持跨域绑定VPC。
+        :param _CrossDomain: <p>跨域参数。仅当取值为True时，才会支持跨域绑定VPC。</p>
         :type CrossDomain: bool
-        :param _Tags: 实例标签
+        :param _Tags: <p>实例标签</p>
         :type Tags: list of Tag
-        :param _VpcType: VPC类型私网NAT网关。仅当取值为True时，才会创建VPC类型私网NAT网关。
+        :param _VpcType: <p>VPC类型私网NAT网关。仅当取值为True时，才会创建VPC类型私网NAT网关。</p>
         :type VpcType: bool
-        :param _CcnId: 云联网类型私网NAT网关需要绑定的云联网实例ID。
+        :param _CcnId: <p>云联网类型私网NAT网关需要绑定的云联网实例ID。</p>
         :type CcnId: str
-        :param _DeletionProtectionEnabled: 私网NAT实例是否开启删除保护
+        :param _DeletionProtectionEnabled: <p>私网NAT实例是否开启删除保护</p>
         :type DeletionProtectionEnabled: bool
+        :param _ClientToken: <p>客户端创建请求的幂等标识，相同账号下使用相同ClientToken和相同请求参数重复请求时，仅创建一个私网NAT实例。</p><p>入参限制：限制64个字符</p>
+        :type ClientToken: str
         """
         self._NatGatewayName = None
         self._VpcId = None
@@ -14146,10 +14163,11 @@ class CreatePrivateNatGatewayRequest(AbstractModel):
         self._VpcType = None
         self._CcnId = None
         self._DeletionProtectionEnabled = None
+        self._ClientToken = None
 
     @property
     def NatGatewayName(self):
-        r"""私网网关名称，限制60个字符
+        r"""<p>私网网关名称，限制60个字符</p>
         :rtype: str
         """
         return self._NatGatewayName
@@ -14160,7 +14178,7 @@ class CreatePrivateNatGatewayRequest(AbstractModel):
 
     @property
     def VpcId(self):
-        r"""私有网络实例ID。当创建VPC类型私网NAT网关或者专线网关类型私网NAT网关时，此参数必填。
+        r"""<p>私有网络实例ID。当创建VPC类型私网NAT网关或者专线网关类型私网NAT网关时，此参数必填。</p>
         :rtype: str
         """
         return self._VpcId
@@ -14171,7 +14189,7 @@ class CreatePrivateNatGatewayRequest(AbstractModel):
 
     @property
     def CrossDomain(self):
-        r"""跨域参数。仅当取值为True时，才会支持跨域绑定VPC。
+        r"""<p>跨域参数。仅当取值为True时，才会支持跨域绑定VPC。</p>
         :rtype: bool
         """
         return self._CrossDomain
@@ -14182,7 +14200,7 @@ class CreatePrivateNatGatewayRequest(AbstractModel):
 
     @property
     def Tags(self):
-        r"""实例标签
+        r"""<p>实例标签</p>
         :rtype: list of Tag
         """
         return self._Tags
@@ -14193,7 +14211,7 @@ class CreatePrivateNatGatewayRequest(AbstractModel):
 
     @property
     def VpcType(self):
-        r"""VPC类型私网NAT网关。仅当取值为True时，才会创建VPC类型私网NAT网关。
+        r"""<p>VPC类型私网NAT网关。仅当取值为True时，才会创建VPC类型私网NAT网关。</p>
         :rtype: bool
         """
         return self._VpcType
@@ -14204,7 +14222,7 @@ class CreatePrivateNatGatewayRequest(AbstractModel):
 
     @property
     def CcnId(self):
-        r"""云联网类型私网NAT网关需要绑定的云联网实例ID。
+        r"""<p>云联网类型私网NAT网关需要绑定的云联网实例ID。</p>
         :rtype: str
         """
         return self._CcnId
@@ -14215,7 +14233,7 @@ class CreatePrivateNatGatewayRequest(AbstractModel):
 
     @property
     def DeletionProtectionEnabled(self):
-        r"""私网NAT实例是否开启删除保护
+        r"""<p>私网NAT实例是否开启删除保护</p>
         :rtype: bool
         """
         return self._DeletionProtectionEnabled
@@ -14223,6 +14241,17 @@ class CreatePrivateNatGatewayRequest(AbstractModel):
     @DeletionProtectionEnabled.setter
     def DeletionProtectionEnabled(self, DeletionProtectionEnabled):
         self._DeletionProtectionEnabled = DeletionProtectionEnabled
+
+    @property
+    def ClientToken(self):
+        r"""<p>客户端创建请求的幂等标识，相同账号下使用相同ClientToken和相同请求参数重复请求时，仅创建一个私网NAT实例。</p><p>入参限制：限制64个字符</p>
+        :rtype: str
+        """
+        return self._ClientToken
+
+    @ClientToken.setter
+    def ClientToken(self, ClientToken):
+        self._ClientToken = ClientToken
 
 
     def _deserialize(self, params):
@@ -14238,6 +14267,7 @@ class CreatePrivateNatGatewayRequest(AbstractModel):
         self._VpcType = params.get("VpcType")
         self._CcnId = params.get("CcnId")
         self._DeletionProtectionEnabled = params.get("DeletionProtectionEnabled")
+        self._ClientToken = params.get("ClientToken")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -14255,9 +14285,9 @@ class CreatePrivateNatGatewayResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PrivateNatGatewaySet: 私网网关对象。
+        :param _PrivateNatGatewaySet: <p>私网网关对象。</p>
         :type PrivateNatGatewaySet: list of PrivateNatGateway
-        :param _TotalCount: 创建实例个数
+        :param _TotalCount: <p>创建实例个数</p>
         :type TotalCount: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -14268,7 +14298,7 @@ class CreatePrivateNatGatewayResponse(AbstractModel):
 
     @property
     def PrivateNatGatewaySet(self):
-        r"""私网网关对象。
+        r"""<p>私网网关对象。</p>
         :rtype: list of PrivateNatGateway
         """
         return self._PrivateNatGatewaySet
@@ -14279,7 +14309,7 @@ class CreatePrivateNatGatewayResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""创建实例个数
+        r"""<p>创建实例个数</p>
         :rtype: int
         """
         return self._TotalCount

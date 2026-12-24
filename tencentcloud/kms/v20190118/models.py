@@ -1837,15 +1837,21 @@ class DecryptRequest(AbstractModel):
         :type CiphertextBlob: str
         :param _EncryptionContext: <p>key/value对的json字符串，如果Encrypt指定了该参数，则在调用Decrypt API时需要提供同样的参数，最大支持1024字符</p>
         :type EncryptionContext: str
-        :param _EncryptionPublicKey: <p>PEM 格式公钥字符串，支持 RSA2048，RSA3072，RSA4096 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。</p>
+        :param _EncryptionPublicKey: <p>PEM 格式公钥字符串，如果是ML-KEM算法的公钥则为原始 ML-KEM 公钥字节的 RFC 4648 标准 Base64，支持 RSA2048，RSA3072，RSA4096 ，ML_KEM_768，ML_KEM_1024 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。</p>
         :type EncryptionPublicKey: str
-        :param _EncryptionAlgorithm: <p>非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256。若为空，则默认为 SM2。</p>
+        :param _EncryptionAlgorithm: <p>非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256，ML_KEM_768，ML_KEM_1024。若为空，则默认为 SM2。</p>
         :type EncryptionAlgorithm: str
+        :param _KemKdf: <p>使用的密钥派生算法，只对ML-KEM算法场景有效，可选；仅支持 HKDF-SHA256，未指定时默认使用该算法。</p>
+        :type KemKdf: str
+        :param _DekWrapAlgorithm: <p>保护解密结果的算法，只对ML-KEM算法场景有效，可选 AES_256_GCM 或 SM4_GCM；未指定时默认 AES_256_GCM。</p>
+        :type DekWrapAlgorithm: str
         """
         self._CiphertextBlob = None
         self._EncryptionContext = None
         self._EncryptionPublicKey = None
         self._EncryptionAlgorithm = None
+        self._KemKdf = None
+        self._DekWrapAlgorithm = None
 
     @property
     def CiphertextBlob(self):
@@ -1871,7 +1877,7 @@ class DecryptRequest(AbstractModel):
 
     @property
     def EncryptionPublicKey(self):
-        r"""<p>PEM 格式公钥字符串，支持 RSA2048，RSA3072，RSA4096 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。</p>
+        r"""<p>PEM 格式公钥字符串，如果是ML-KEM算法的公钥则为原始 ML-KEM 公钥字节的 RFC 4648 标准 Base64，支持 RSA2048，RSA3072，RSA4096 ，ML_KEM_768，ML_KEM_1024 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。</p>
         :rtype: str
         """
         return self._EncryptionPublicKey
@@ -1882,7 +1888,7 @@ class DecryptRequest(AbstractModel):
 
     @property
     def EncryptionAlgorithm(self):
-        r"""<p>非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256。若为空，则默认为 SM2。</p>
+        r"""<p>非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256，ML_KEM_768，ML_KEM_1024。若为空，则默认为 SM2。</p>
         :rtype: str
         """
         return self._EncryptionAlgorithm
@@ -1891,12 +1897,36 @@ class DecryptRequest(AbstractModel):
     def EncryptionAlgorithm(self, EncryptionAlgorithm):
         self._EncryptionAlgorithm = EncryptionAlgorithm
 
+    @property
+    def KemKdf(self):
+        r"""<p>使用的密钥派生算法，只对ML-KEM算法场景有效，可选；仅支持 HKDF-SHA256，未指定时默认使用该算法。</p>
+        :rtype: str
+        """
+        return self._KemKdf
+
+    @KemKdf.setter
+    def KemKdf(self, KemKdf):
+        self._KemKdf = KemKdf
+
+    @property
+    def DekWrapAlgorithm(self):
+        r"""<p>保护解密结果的算法，只对ML-KEM算法场景有效，可选 AES_256_GCM 或 SM4_GCM；未指定时默认 AES_256_GCM。</p>
+        :rtype: str
+        """
+        return self._DekWrapAlgorithm
+
+    @DekWrapAlgorithm.setter
+    def DekWrapAlgorithm(self, DekWrapAlgorithm):
+        self._DekWrapAlgorithm = DekWrapAlgorithm
+
 
     def _deserialize(self, params):
         self._CiphertextBlob = params.get("CiphertextBlob")
         self._EncryptionContext = params.get("EncryptionContext")
         self._EncryptionPublicKey = params.get("EncryptionPublicKey")
         self._EncryptionAlgorithm = params.get("EncryptionAlgorithm")
+        self._KemKdf = params.get("KemKdf")
+        self._DekWrapAlgorithm = params.get("DekWrapAlgorithm")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -1918,11 +1948,20 @@ class DecryptResponse(AbstractModel):
         :type KeyId: str
         :param _Plaintext: <p>若调用时未提供 EncryptionPublicKey，该字段值为 Base64 编码的明文，需进行 Base64 解码以获取明文。<br>若调用时提供了 EncryptionPublicKey，则该字段值为使用 EncryptionPublicKey 公钥进行非对称加密后的 Base64 编码的密文。需在 Base64 解码后，使用用户上传的公钥对应的私钥进行进一步解密，以获取明文。</p>
         :type Plaintext: str
+        :param _KemCiphertext: <p>ML-KEM 封装密文的 Base64 编码，用于接收方解封装共享密钥。</p>
+        :type KemCiphertext: str
+        :param _KemAlgorithm: <p>实际使用的 ML-KEM 算法（ML_KEM_768 或 ML_KEM_1024）。</p>
+        :type KemAlgorithm: str
+        :param _DekWrapAlgorithm: <p>ML-KEM 交付时实际用于加密返回数据的算法（AES_256_GCM 或 SM4_GCM）。</p>
+        :type DekWrapAlgorithm: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
         self._KeyId = None
         self._Plaintext = None
+        self._KemCiphertext = None
+        self._KemAlgorithm = None
+        self._DekWrapAlgorithm = None
         self._RequestId = None
 
     @property
@@ -1948,6 +1987,39 @@ class DecryptResponse(AbstractModel):
         self._Plaintext = Plaintext
 
     @property
+    def KemCiphertext(self):
+        r"""<p>ML-KEM 封装密文的 Base64 编码，用于接收方解封装共享密钥。</p>
+        :rtype: str
+        """
+        return self._KemCiphertext
+
+    @KemCiphertext.setter
+    def KemCiphertext(self, KemCiphertext):
+        self._KemCiphertext = KemCiphertext
+
+    @property
+    def KemAlgorithm(self):
+        r"""<p>实际使用的 ML-KEM 算法（ML_KEM_768 或 ML_KEM_1024）。</p>
+        :rtype: str
+        """
+        return self._KemAlgorithm
+
+    @KemAlgorithm.setter
+    def KemAlgorithm(self, KemAlgorithm):
+        self._KemAlgorithm = KemAlgorithm
+
+    @property
+    def DekWrapAlgorithm(self):
+        r"""<p>ML-KEM 交付时实际用于加密返回数据的算法（AES_256_GCM 或 SM4_GCM）。</p>
+        :rtype: str
+        """
+        return self._DekWrapAlgorithm
+
+    @DekWrapAlgorithm.setter
+    def DekWrapAlgorithm(self, DekWrapAlgorithm):
+        self._DekWrapAlgorithm = DekWrapAlgorithm
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -1962,6 +2034,9 @@ class DecryptResponse(AbstractModel):
     def _deserialize(self, params):
         self._KeyId = params.get("KeyId")
         self._Plaintext = params.get("Plaintext")
+        self._KemCiphertext = params.get("KemCiphertext")
+        self._KemAlgorithm = params.get("KemAlgorithm")
+        self._DekWrapAlgorithm = params.get("DekWrapAlgorithm")
         self._RequestId = params.get("RequestId")
 
 
@@ -4460,9 +4535,9 @@ class GenerateDataKeyRequest(AbstractModel):
         :type NumberOfBytes: int
         :param _EncryptionContext: <p>key/value对的json字符串，如果使用该字段，则返回的DataKey在解密时需要填入相同的字符串</p>
         :type EncryptionContext: str
-        :param _EncryptionPublicKey: <p>PEM 格式公钥字符串，支持 RSA2048，RSA3072，RSA4096 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。</p>
+        :param _EncryptionPublicKey: <p>PEM 格式公钥字符串，ML-KEM 的公钥为 RFC 4648 标准 Base64格式，支持 RSA2048，RSA3072，RSA4096，ML_KEM_768，ML_KEM_1024 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。</p>
         :type EncryptionPublicKey: str
-        :param _EncryptionAlgorithm: <p>非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256。若为空，则默认为 SM2。</p>
+        :param _EncryptionAlgorithm: <p>非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256，ML_KEM_768，ML_KEM_1024。若为空，则默认为 SM2。</p>
         :type EncryptionAlgorithm: str
         :param _IsHostedByKms: <p>表示生成的数据密钥是否被KMS托管。1:表示被KMS托管保存,0:表示KMS不托管。</p>
         :type IsHostedByKms: int
@@ -4474,6 +4549,10 @@ class GenerateDataKeyRequest(AbstractModel):
         :type HsmClusterId: str
         :param _Tags: <p>标签列表,当参数IsHostedByKms=1，数据密钥托管到kms时有效.</p>
         :type Tags: list of Tag
+        :param _KemKdf: <p>密钥派生算法，只对ML-KEM算法场景有效，可选；仅支持 HKDF-SHA256，未指定时默认使用该算法。</p>
+        :type KemKdf: str
+        :param _DekWrapAlgorithm: <p>保护数据密钥的算法，只对ML-KEM算法场景有效，可选 AES_256_GCM 或 SM4_GCM；未指定时默认 AES_256_GCM。</p>
+        :type DekWrapAlgorithm: str
         """
         self._KeyId = None
         self._KeySpec = None
@@ -4486,6 +4565,8 @@ class GenerateDataKeyRequest(AbstractModel):
         self._Description = None
         self._HsmClusterId = None
         self._Tags = None
+        self._KemKdf = None
+        self._DekWrapAlgorithm = None
 
     @property
     def KeyId(self):
@@ -4533,7 +4614,7 @@ class GenerateDataKeyRequest(AbstractModel):
 
     @property
     def EncryptionPublicKey(self):
-        r"""<p>PEM 格式公钥字符串，支持 RSA2048，RSA3072，RSA4096 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。</p>
+        r"""<p>PEM 格式公钥字符串，ML-KEM 的公钥为 RFC 4648 标准 Base64格式，支持 RSA2048，RSA3072，RSA4096，ML_KEM_768，ML_KEM_1024 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。</p>
         :rtype: str
         """
         return self._EncryptionPublicKey
@@ -4544,7 +4625,7 @@ class GenerateDataKeyRequest(AbstractModel):
 
     @property
     def EncryptionAlgorithm(self):
-        r"""<p>非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256。若为空，则默认为 SM2。</p>
+        r"""<p>非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256，ML_KEM_768，ML_KEM_1024。若为空，则默认为 SM2。</p>
         :rtype: str
         """
         return self._EncryptionAlgorithm
@@ -4608,6 +4689,28 @@ class GenerateDataKeyRequest(AbstractModel):
     def Tags(self, Tags):
         self._Tags = Tags
 
+    @property
+    def KemKdf(self):
+        r"""<p>密钥派生算法，只对ML-KEM算法场景有效，可选；仅支持 HKDF-SHA256，未指定时默认使用该算法。</p>
+        :rtype: str
+        """
+        return self._KemKdf
+
+    @KemKdf.setter
+    def KemKdf(self, KemKdf):
+        self._KemKdf = KemKdf
+
+    @property
+    def DekWrapAlgorithm(self):
+        r"""<p>保护数据密钥的算法，只对ML-KEM算法场景有效，可选 AES_256_GCM 或 SM4_GCM；未指定时默认 AES_256_GCM。</p>
+        :rtype: str
+        """
+        return self._DekWrapAlgorithm
+
+    @DekWrapAlgorithm.setter
+    def DekWrapAlgorithm(self, DekWrapAlgorithm):
+        self._DekWrapAlgorithm = DekWrapAlgorithm
+
 
     def _deserialize(self, params):
         self._KeyId = params.get("KeyId")
@@ -4626,6 +4729,8 @@ class GenerateDataKeyRequest(AbstractModel):
                 obj = Tag()
                 obj._deserialize(item)
                 self._Tags.append(obj)
+        self._KemKdf = params.get("KemKdf")
+        self._DekWrapAlgorithm = params.get("DekWrapAlgorithm")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -4655,6 +4760,12 @@ class GenerateDataKeyResponse(AbstractModel):
         :type TagCode: int
         :param _TagMsg: <p>标签操作的返回信息</p>
         :type TagMsg: str
+        :param _KemCiphertext: <p>ML-KEM 封装密文的 Base64 编码，用于接收方解封装共享密钥。</p>
+        :type KemCiphertext: str
+        :param _KemAlgorithm: <p>实际使用的 ML-KEM 算法（ML_KEM_768 或 ML_KEM_1024）。</p>
+        :type KemAlgorithm: str
+        :param _DekWrapAlgorithm: <p>实际用于加密数据密钥的算法（AES_256_GCM 或 SM4_GCM）。</p>
+        :type DekWrapAlgorithm: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -4664,6 +4775,9 @@ class GenerateDataKeyResponse(AbstractModel):
         self._DataKeyId = None
         self._TagCode = None
         self._TagMsg = None
+        self._KemCiphertext = None
+        self._KemAlgorithm = None
+        self._DekWrapAlgorithm = None
         self._RequestId = None
 
     @property
@@ -4733,6 +4847,39 @@ class GenerateDataKeyResponse(AbstractModel):
         self._TagMsg = TagMsg
 
     @property
+    def KemCiphertext(self):
+        r"""<p>ML-KEM 封装密文的 Base64 编码，用于接收方解封装共享密钥。</p>
+        :rtype: str
+        """
+        return self._KemCiphertext
+
+    @KemCiphertext.setter
+    def KemCiphertext(self, KemCiphertext):
+        self._KemCiphertext = KemCiphertext
+
+    @property
+    def KemAlgorithm(self):
+        r"""<p>实际使用的 ML-KEM 算法（ML_KEM_768 或 ML_KEM_1024）。</p>
+        :rtype: str
+        """
+        return self._KemAlgorithm
+
+    @KemAlgorithm.setter
+    def KemAlgorithm(self, KemAlgorithm):
+        self._KemAlgorithm = KemAlgorithm
+
+    @property
+    def DekWrapAlgorithm(self):
+        r"""<p>实际用于加密数据密钥的算法（AES_256_GCM 或 SM4_GCM）。</p>
+        :rtype: str
+        """
+        return self._DekWrapAlgorithm
+
+    @DekWrapAlgorithm.setter
+    def DekWrapAlgorithm(self, DekWrapAlgorithm):
+        self._DekWrapAlgorithm = DekWrapAlgorithm
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -4751,6 +4898,9 @@ class GenerateDataKeyResponse(AbstractModel):
         self._DataKeyId = params.get("DataKeyId")
         self._TagCode = params.get("TagCode")
         self._TagMsg = params.get("TagMsg")
+        self._KemCiphertext = params.get("KemCiphertext")
+        self._KemAlgorithm = params.get("KemAlgorithm")
+        self._DekWrapAlgorithm = params.get("DekWrapAlgorithm")
         self._RequestId = params.get("RequestId")
 
 
@@ -4938,14 +5088,20 @@ class GetDataKeyPlaintextRequest(AbstractModel):
         r"""
         :param _DataKeyId: <p>数据密钥的唯一标志符</p>
         :type DataKeyId: str
-        :param _EncryptionPublicKey: <p>PEM 格式公钥字符串，支持 RSA2048 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。</p>
+        :param _EncryptionPublicKey: <p>PEM 格式公钥字符串，如果是ML-KEM算法的公钥则为原始 ML-KEM 公钥字节的 RFC 4648 标准 Base64，支持 RSA2048，RSA3072，RSA4096 ，ML_KEM_768，ML_KEM_1024 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。</p>
         :type EncryptionPublicKey: str
-        :param _EncryptionAlgorithm: <p>非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256。若为空，则默认为 SM2。</p>
+        :param _EncryptionAlgorithm: <p>非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256，ML_KEM_768，ML_KEM_1024。若为空，则默认为 SM2。</p>
         :type EncryptionAlgorithm: str
+        :param _KemKdf: <p>密钥派生算法，只对ML-KEM算法场景有效，可选；仅支持 HKDF-SHA256，未指定时默认使用该算法。</p>
+        :type KemKdf: str
+        :param _DekWrapAlgorithm: <p>保护数据密钥的算法，只对ML-KEM算法场景有效，可选 AES_256_GCM 或 SM4_GCM；未指定时默认 AES_256_GCM。</p>
+        :type DekWrapAlgorithm: str
         """
         self._DataKeyId = None
         self._EncryptionPublicKey = None
         self._EncryptionAlgorithm = None
+        self._KemKdf = None
+        self._DekWrapAlgorithm = None
 
     @property
     def DataKeyId(self):
@@ -4960,7 +5116,7 @@ class GetDataKeyPlaintextRequest(AbstractModel):
 
     @property
     def EncryptionPublicKey(self):
-        r"""<p>PEM 格式公钥字符串，支持 RSA2048 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。</p>
+        r"""<p>PEM 格式公钥字符串，如果是ML-KEM算法的公钥则为原始 ML-KEM 公钥字节的 RFC 4648 标准 Base64，支持 RSA2048，RSA3072，RSA4096 ，ML_KEM_768，ML_KEM_1024 和 SM2 公钥，用于对返回数据中的 Plaintext 值进行加密。若为空，则不对 Plaintext 值加密。</p>
         :rtype: str
         """
         return self._EncryptionPublicKey
@@ -4971,7 +5127,7 @@ class GetDataKeyPlaintextRequest(AbstractModel):
 
     @property
     def EncryptionAlgorithm(self):
-        r"""<p>非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256。若为空，则默认为 SM2。</p>
+        r"""<p>非对称加密算法，配合 EncryptionPublicKey 对返回数据进行加密。目前支持：SM2（以 C1C3C2 格式返回密文），SM2_C1C3C2_ASN1 （以 C1C3C2 ASN1 格式返回密文），RSAES_PKCS1_V1_5，RSAES_OAEP_SHA_1，RSAES_OAEP_SHA_256，ML_KEM_768，ML_KEM_1024。若为空，则默认为 SM2。</p>
         :rtype: str
         """
         return self._EncryptionAlgorithm
@@ -4980,11 +5136,35 @@ class GetDataKeyPlaintextRequest(AbstractModel):
     def EncryptionAlgorithm(self, EncryptionAlgorithm):
         self._EncryptionAlgorithm = EncryptionAlgorithm
 
+    @property
+    def KemKdf(self):
+        r"""<p>密钥派生算法，只对ML-KEM算法场景有效，可选；仅支持 HKDF-SHA256，未指定时默认使用该算法。</p>
+        :rtype: str
+        """
+        return self._KemKdf
+
+    @KemKdf.setter
+    def KemKdf(self, KemKdf):
+        self._KemKdf = KemKdf
+
+    @property
+    def DekWrapAlgorithm(self):
+        r"""<p>保护数据密钥的算法，只对ML-KEM算法场景有效，可选 AES_256_GCM 或 SM4_GCM；未指定时默认 AES_256_GCM。</p>
+        :rtype: str
+        """
+        return self._DekWrapAlgorithm
+
+    @DekWrapAlgorithm.setter
+    def DekWrapAlgorithm(self, DekWrapAlgorithm):
+        self._DekWrapAlgorithm = DekWrapAlgorithm
+
 
     def _deserialize(self, params):
         self._DataKeyId = params.get("DataKeyId")
         self._EncryptionPublicKey = params.get("EncryptionPublicKey")
         self._EncryptionAlgorithm = params.get("EncryptionAlgorithm")
+        self._KemKdf = params.get("KemKdf")
+        self._DekWrapAlgorithm = params.get("DekWrapAlgorithm")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -5004,10 +5184,19 @@ class GetDataKeyPlaintextResponse(AbstractModel):
         r"""
         :param _Plaintext: <p>若调用时未提供 EncryptionPublicKey，该字段值为 Base64 编码的明文，需进行 Base64 解码以获取明文。 若调用时提供了 EncryptionPublicKey，则该字段值为使用 EncryptionPublicKey 公钥进行非对称加密后的 Base64 编码的密文。需在 Base64 解码后，使用用户上传的公钥对应的私钥进行进一步解密，以获取明文。</p>
         :type Plaintext: str
+        :param _KemCiphertext: <p>ML-KEM 封装密文的 Base64 编码，用于接收方解封装共享密钥。</p>
+        :type KemCiphertext: str
+        :param _KemAlgorithm: <p>实际使用的 ML-KEM 算法（ML_KEM_768 或 ML_KEM_1024）。</p>
+        :type KemAlgorithm: str
+        :param _DekWrapAlgorithm: <p>实际使用的 ML-KEM 算法（ML_KEM_768 或 ML_KEM_1024）。</p>
+        :type DekWrapAlgorithm: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
         self._Plaintext = None
+        self._KemCiphertext = None
+        self._KemAlgorithm = None
+        self._DekWrapAlgorithm = None
         self._RequestId = None
 
     @property
@@ -5020,6 +5209,39 @@ class GetDataKeyPlaintextResponse(AbstractModel):
     @Plaintext.setter
     def Plaintext(self, Plaintext):
         self._Plaintext = Plaintext
+
+    @property
+    def KemCiphertext(self):
+        r"""<p>ML-KEM 封装密文的 Base64 编码，用于接收方解封装共享密钥。</p>
+        :rtype: str
+        """
+        return self._KemCiphertext
+
+    @KemCiphertext.setter
+    def KemCiphertext(self, KemCiphertext):
+        self._KemCiphertext = KemCiphertext
+
+    @property
+    def KemAlgorithm(self):
+        r"""<p>实际使用的 ML-KEM 算法（ML_KEM_768 或 ML_KEM_1024）。</p>
+        :rtype: str
+        """
+        return self._KemAlgorithm
+
+    @KemAlgorithm.setter
+    def KemAlgorithm(self, KemAlgorithm):
+        self._KemAlgorithm = KemAlgorithm
+
+    @property
+    def DekWrapAlgorithm(self):
+        r"""<p>实际使用的 ML-KEM 算法（ML_KEM_768 或 ML_KEM_1024）。</p>
+        :rtype: str
+        """
+        return self._DekWrapAlgorithm
+
+    @DekWrapAlgorithm.setter
+    def DekWrapAlgorithm(self, DekWrapAlgorithm):
+        self._DekWrapAlgorithm = DekWrapAlgorithm
 
     @property
     def RequestId(self):
@@ -5035,6 +5257,9 @@ class GetDataKeyPlaintextResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._Plaintext = params.get("Plaintext")
+        self._KemCiphertext = params.get("KemCiphertext")
+        self._KemAlgorithm = params.get("KemAlgorithm")
+        self._DekWrapAlgorithm = params.get("DekWrapAlgorithm")
         self._RequestId = params.get("RequestId")
 
 

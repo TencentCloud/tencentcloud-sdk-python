@@ -43,6 +43,10 @@ class SearchProRequest(AbstractModel):
         :type Deeplinks: bool
         :param _NeedContent: <p>是否返回content全文，未传参默认返回截断content</p><p>枚举值：</p><ul><li>true： 返回content全文</li><li>false： 不返回content</li></ul>
         :type NeedContent: bool
+        :param _VersionID: <p>请求版本</p><p>枚举值：</p><ul><li>general： 通用版</li><li>flagship： 旗舰版</li></ul><p>默认值：不传时使用账号在控制台设置的默认版本</p>
+        :type VersionID: str
+        :param _SourceScope: <p>信源范围控制</p><p>枚举值：</p><ul><li>global_acc： 召回境内+境外低风险站点</li><li>cn_only： 只召回境内站点，过滤全部境外站点</li><li>icp_only： 只召回境内有ICP备案站点</li></ul>
+        :type SourceScope: str
         """
         self._Query = None
         self._Mode = None
@@ -53,6 +57,8 @@ class SearchProRequest(AbstractModel):
         self._Freshness = None
         self._Deeplinks = None
         self._NeedContent = None
+        self._VersionID = None
+        self._SourceScope = None
 
     @property
     def Query(self):
@@ -153,6 +159,28 @@ class SearchProRequest(AbstractModel):
     def NeedContent(self, NeedContent):
         self._NeedContent = NeedContent
 
+    @property
+    def VersionID(self):
+        r"""<p>请求版本</p><p>枚举值：</p><ul><li>general： 通用版</li><li>flagship： 旗舰版</li></ul><p>默认值：不传时使用账号在控制台设置的默认版本</p>
+        :rtype: str
+        """
+        return self._VersionID
+
+    @VersionID.setter
+    def VersionID(self, VersionID):
+        self._VersionID = VersionID
+
+    @property
+    def SourceScope(self):
+        r"""<p>信源范围控制</p><p>枚举值：</p><ul><li>global_acc： 召回境内+境外低风险站点</li><li>cn_only： 只召回境内站点，过滤全部境外站点</li><li>icp_only： 只召回境内有ICP备案站点</li></ul>
+        :rtype: str
+        """
+        return self._SourceScope
+
+    @SourceScope.setter
+    def SourceScope(self, SourceScope):
+        self._SourceScope = SourceScope
+
 
     def _deserialize(self, params):
         self._Query = params.get("Query")
@@ -164,6 +192,8 @@ class SearchProRequest(AbstractModel):
         self._Freshness = params.get("Freshness")
         self._Deeplinks = params.get("Deeplinks")
         self._NeedContent = params.get("NeedContent")
+        self._VersionID = params.get("VersionID")
+        self._SourceScope = params.get("SourceScope")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

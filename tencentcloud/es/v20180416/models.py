@@ -4764,6 +4764,8 @@ class CreateServerlessSpaceUserRequest(AbstractModel):
         :type Password: str
         :param _PrivilegeType: <p>索引权限</p>
         :type PrivilegeType: int
+        :param _RoleType: <p>子用户角色类型</p><p>枚举值：</p><ul><li>0： 指定索引 / 部分索引（用户设置）</li><li>1： 所有索引（当前及未来创建的，用户设置）</li></ul>
+        :type RoleType: int
         :param _IndicesScope: <p>索引名称数组</p>
         :type IndicesScope: list of str
         """
@@ -4771,6 +4773,7 @@ class CreateServerlessSpaceUserRequest(AbstractModel):
         self._Username = None
         self._Password = None
         self._PrivilegeType = None
+        self._RoleType = None
         self._IndicesScope = None
 
     @property
@@ -4818,6 +4821,17 @@ class CreateServerlessSpaceUserRequest(AbstractModel):
         self._PrivilegeType = PrivilegeType
 
     @property
+    def RoleType(self):
+        r"""<p>子用户角色类型</p><p>枚举值：</p><ul><li>0： 指定索引 / 部分索引（用户设置）</li><li>1： 所有索引（当前及未来创建的，用户设置）</li></ul>
+        :rtype: int
+        """
+        return self._RoleType
+
+    @RoleType.setter
+    def RoleType(self, RoleType):
+        self._RoleType = RoleType
+
+    @property
     def IndicesScope(self):
         r"""<p>索引名称数组</p>
         :rtype: list of str
@@ -4834,6 +4848,7 @@ class CreateServerlessSpaceUserRequest(AbstractModel):
         self._Username = params.get("Username")
         self._Password = params.get("Password")
         self._PrivilegeType = params.get("PrivilegeType")
+        self._RoleType = params.get("RoleType")
         self._IndicesScope = params.get("IndicesScope")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
@@ -16516,6 +16531,8 @@ class InstanceInfo(AbstractModel):
         :type LvmStatus: int
         :param _LvmSwitchFlowId: <p>仅 LvmStatus=2 时返回，值为流程id</p>
         :type LvmSwitchFlowId: int
+        :param _TlsVersion: <p>TLS版本</p>
+        :type TlsVersion: str
         """
         self._InstanceId = None
         self._InstanceName = None
@@ -16627,6 +16644,7 @@ class InstanceInfo(AbstractModel):
         self._NeedOfflineOldNodesNotify = None
         self._LvmStatus = None
         self._LvmSwitchFlowId = None
+        self._TlsVersion = None
 
     @property
     def InstanceId(self):
@@ -17897,6 +17915,17 @@ class InstanceInfo(AbstractModel):
     def LvmSwitchFlowId(self, LvmSwitchFlowId):
         self._LvmSwitchFlowId = LvmSwitchFlowId
 
+    @property
+    def TlsVersion(self):
+        r"""<p>TLS版本</p>
+        :rtype: str
+        """
+        return self._TlsVersion
+
+    @TlsVersion.setter
+    def TlsVersion(self, TlsVersion):
+        self._TlsVersion = TlsVersion
+
 
     def _deserialize(self, params):
         self._InstanceId = params.get("InstanceId")
@@ -18057,6 +18086,7 @@ class InstanceInfo(AbstractModel):
         self._NeedOfflineOldNodesNotify = params.get("NeedOfflineOldNodesNotify")
         self._LvmStatus = params.get("LvmStatus")
         self._LvmSwitchFlowId = params.get("LvmSwitchFlowId")
+        self._TlsVersion = params.get("TlsVersion")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

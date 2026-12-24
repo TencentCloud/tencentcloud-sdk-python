@@ -4874,6 +4874,8 @@ class User(AbstractModel):
 
     @property
     def AccountType(self):
+        warnings.warn("parameter `AccountType` is deprecated", DeprecationWarning) 
+
         r"""该字段表示业务用户ID对应的账号类型，取值：1-微信uin，2-QQ号，3-微信群uin，4-qq群号，5-微信openid，6-QQopenid，7-其它string。
 该字段与账号ID参数（UserId）配合使用可确定唯一账号。
         :rtype: str
@@ -4882,10 +4884,14 @@ class User(AbstractModel):
 
     @AccountType.setter
     def AccountType(self, AccountType):
+        warnings.warn("parameter `AccountType` is deprecated", DeprecationWarning) 
+
         self._AccountType = AccountType
 
     @property
     def Nickname(self):
+        warnings.warn("parameter `Nickname` is deprecated", DeprecationWarning) 
+
         r"""用户昵称
         :rtype: str
         """
@@ -4893,10 +4899,14 @@ class User(AbstractModel):
 
     @Nickname.setter
     def Nickname(self, Nickname):
+        warnings.warn("parameter `Nickname` is deprecated", DeprecationWarning) 
+
         self._Nickname = Nickname
 
     @property
     def Gender(self):
+        warnings.warn("parameter `Gender` is deprecated", DeprecationWarning) 
+
         r"""性别 默认0 未知 1 男性 2 女性
         :rtype: int
         """
@@ -4904,10 +4914,14 @@ class User(AbstractModel):
 
     @Gender.setter
     def Gender(self, Gender):
+        warnings.warn("parameter `Gender` is deprecated", DeprecationWarning) 
+
         self._Gender = Gender
 
     @property
     def Age(self):
+        warnings.warn("parameter `Age` is deprecated", DeprecationWarning) 
+
         r"""年龄 默认0 未知
         :rtype: int
         """
@@ -4915,10 +4929,14 @@ class User(AbstractModel):
 
     @Age.setter
     def Age(self, Age):
+        warnings.warn("parameter `Age` is deprecated", DeprecationWarning) 
+
         self._Age = Age
 
     @property
     def Level(self):
+        warnings.warn("parameter `Level` is deprecated", DeprecationWarning) 
+
         r"""用户等级，默认0 未知 1 低 2 中 3 高
         :rtype: int
         """
@@ -4926,10 +4944,14 @@ class User(AbstractModel):
 
     @Level.setter
     def Level(self, Level):
+        warnings.warn("parameter `Level` is deprecated", DeprecationWarning) 
+
         self._Level = Level
 
     @property
     def Phone(self):
+        warnings.warn("parameter `Phone` is deprecated", DeprecationWarning) 
+
         r"""手机号
         :rtype: str
         """
@@ -4937,10 +4959,14 @@ class User(AbstractModel):
 
     @Phone.setter
     def Phone(self, Phone):
+        warnings.warn("parameter `Phone` is deprecated", DeprecationWarning) 
+
         self._Phone = Phone
 
     @property
     def Desc(self):
+        warnings.warn("parameter `Desc` is deprecated", DeprecationWarning) 
+
         r"""用户简介，长度不超过5000字
         :rtype: str
         """
@@ -4948,10 +4974,14 @@ class User(AbstractModel):
 
     @Desc.setter
     def Desc(self, Desc):
+        warnings.warn("parameter `Desc` is deprecated", DeprecationWarning) 
+
         self._Desc = Desc
 
     @property
     def HeadUrl(self):
+        warnings.warn("parameter `HeadUrl` is deprecated", DeprecationWarning) 
+
         r"""用户头像图片链接
         :rtype: str
         """
@@ -4959,10 +4989,14 @@ class User(AbstractModel):
 
     @HeadUrl.setter
     def HeadUrl(self, HeadUrl):
+        warnings.warn("parameter `HeadUrl` is deprecated", DeprecationWarning) 
+
         self._HeadUrl = HeadUrl
 
     @property
     def RoomId(self):
+        warnings.warn("parameter `RoomId` is deprecated", DeprecationWarning) 
+
         r"""群聊场景房间ID
         :rtype: str
         """
@@ -4970,10 +5004,14 @@ class User(AbstractModel):
 
     @RoomId.setter
     def RoomId(self, RoomId):
+        warnings.warn("parameter `RoomId` is deprecated", DeprecationWarning) 
+
         self._RoomId = RoomId
 
     @property
     def GroupId(self):
+        warnings.warn("parameter `GroupId` is deprecated", DeprecationWarning) 
+
         r"""群聊场景群ID
         :rtype: str
         """
@@ -4981,10 +5019,14 @@ class User(AbstractModel):
 
     @GroupId.setter
     def GroupId(self, GroupId):
+        warnings.warn("parameter `GroupId` is deprecated", DeprecationWarning) 
+
         self._GroupId = GroupId
 
     @property
     def GroupSize(self):
+        warnings.warn("parameter `GroupSize` is deprecated", DeprecationWarning) 
+
         r"""群聊场景群用户数
         :rtype: int
         """
@@ -4992,10 +5034,14 @@ class User(AbstractModel):
 
     @GroupSize.setter
     def GroupSize(self, GroupSize):
+        warnings.warn("parameter `GroupSize` is deprecated", DeprecationWarning) 
+
         self._GroupSize = GroupSize
 
     @property
     def ReceiverId(self):
+        warnings.warn("parameter `ReceiverId` is deprecated", DeprecationWarning) 
+
         r"""消息接收者ID
         :rtype: str
         """
@@ -5003,10 +5049,14 @@ class User(AbstractModel):
 
     @ReceiverId.setter
     def ReceiverId(self, ReceiverId):
+        warnings.warn("parameter `ReceiverId` is deprecated", DeprecationWarning) 
+
         self._ReceiverId = ReceiverId
 
     @property
     def SendTime(self):
+        warnings.warn("parameter `SendTime` is deprecated", DeprecationWarning) 
+
         r"""消息生成时间，毫秒
         :rtype: str
         """
@@ -5014,6 +5064,8 @@ class User(AbstractModel):
 
     @SendTime.setter
     def SendTime(self, SendTime):
+        warnings.warn("parameter `SendTime` is deprecated", DeprecationWarning) 
+
         self._SendTime = SendTime
 
 

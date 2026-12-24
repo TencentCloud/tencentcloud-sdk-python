@@ -1881,6 +1881,29 @@ class TcbClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribePGRealtimeSettings(self, request):
+        r"""查询 Realtime 配置信息，包括冻结状态，连接数量、消息频率、消息大小等设置
+
+        :param request: Request instance for DescribePGRealtimeSettings.
+        :type request: :class:`tencentcloud.tcb.v20180608.models.DescribePGRealtimeSettingsRequest`
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.DescribePGRealtimeSettingsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribePGRealtimeSettings", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribePGRealtimeSettingsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribePGUserMigration(self, request):
         r"""本接口（DescribePGUserMigration）用于查询目标环境指定 migration 详情。
 
@@ -2922,6 +2945,33 @@ class TcbClient(AbstractClient):
             body = self.call("ModifyPGInstanceSpec", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyPGInstanceSpecResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyPGRealtimeSettings(self, request):
+        r"""修改 Realtime 配置信息，可开启/关闭 Realtime 能力，关闭后断开所有已有连接。可更改 连接数、消息频率、消息体积等限制。
+
+        使用时可配合 DescribePGRealtimeSettings 获取目前配置，基于当前配置可按需增量调整。
+
+        资源描述六段式为 `qcs::tcb:${Region}:uin/:env/${EnvId}`
+
+        :param request: Request instance for ModifyPGRealtimeSettings.
+        :type request: :class:`tencentcloud.tcb.v20180608.models.ModifyPGRealtimeSettingsRequest`
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.ModifyPGRealtimeSettingsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyPGRealtimeSettings", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyPGRealtimeSettingsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

@@ -4541,6 +4541,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeCLSRegions(
+            self,
+            request: models.DescribeCLSRegionsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCLSRegionsResponse:
+        """
+        获取cls地域信息
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCLSRegions"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCLSRegionsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeCSCPayInfo(
             self,
             request: models.DescribeCSCPayInfoRequest,
@@ -8939,6 +8957,204 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeLogAnalysisAccessOrganization(
+            self,
+            request: models.DescribeLogAnalysisAccessOrganizationRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisAccessOrganizationResponse:
+        """
+        查询管理员管辖的集团成员日志接入配置。集团管理员查看整个集团，委派管理员只查看其管辖账号。仅管理员或委派管理员可调用，否则返回 UnauthorizedOperation。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisAccessOrganization"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisAccessOrganizationResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLogAnalysisAccessSyncList(
+            self,
+            request: models.DescribeLogAnalysisAccessSyncListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisAccessSyncListResponse:
+        """
+        查询可同步日志接入配置的管辖账号，不包含公共参数 MemberAppIDs 的第一个账号。集团管理员查看整个集团，委派管理员只查看其管辖账号。仅管理员或委派管理员可调用，否则返回 UnauthorizedOperation。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisAccessSyncList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisAccessSyncListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLogAnalysisAccessSyncTask(
+            self,
+            request: models.DescribeLogAnalysisAccessSyncTaskRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisAccessSyncTaskResponse:
+        """
+        查询当前运行中的日志接入配置同步任务。仅管理员或委派管理员可调用，否则返回 UnauthorizedOperation。没有运行中任务时返回空结果。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisAccessSyncTask"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisAccessSyncTaskResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLogAnalysisCLSDelivery(
+            self,
+            request: models.DescribeLogAnalysisCLSDeliveryRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisCLSDeliveryResponse:
+        """
+        查询 CLS 日志投递配置，按日志分类聚合，规则组嵌在分类下。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisCLSDelivery"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisCLSDeliveryResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLogAnalysisCategoryTree(
+            self,
+            request: models.DescribeLogAnalysisCategoryTreeRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisCategoryTreeResponse:
+        """
+        查询日志类型
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisCategoryTree"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisCategoryTreeResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLogAnalysisKafkaDelivery(
+            self,
+            request: models.DescribeLogAnalysisKafkaDeliveryRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisKafkaDeliveryResponse:
+        """
+        查询 Kafka 日志投递配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisKafkaDelivery"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisKafkaDeliveryResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLogAnalysisKafkaInstances(
+            self,
+            request: models.DescribeLogAnalysisKafkaInstancesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisKafkaInstancesResponse:
+        """
+        查询当前账号下运行中的 CKafka 实例列表，结果覆盖 CKafka 支持的多个地域。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisKafkaInstances"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisKafkaInstancesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLogAnalysisKafkaRouters(
+            self,
+            request: models.DescribeLogAnalysisKafkaRoutersRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisKafkaRoutersResponse:
+        """
+        查询指定地域 CKafka 实例的路由配置，并按接入方式返回接入地址及认证信息。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisKafkaRouters"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisKafkaRoutersResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLogAnalysisKafkaTopics(
+            self,
+            request: models.DescribeLogAnalysisKafkaTopicsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisKafkaTopicsResponse:
+        """
+        查询指定地域 CKafka 实例中的 Topic 列表。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisKafkaTopics"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisKafkaTopicsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLogAnalysisPayInfo(
+            self,
+            request: models.DescribeLogAnalysisPayInfoRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisPayInfoResponse:
+        """
+        查询日志分析的整体权益信息
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisPayInfo"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisPayInfoResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLogAnalysisSplunkDelivery(
+            self,
+            request: models.DescribeLogAnalysisSplunkDeliveryRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisSplunkDeliveryResponse:
+        """
+        获取当前账号的 SPLUNK 投递配置（仅目标地址类配置）及投递的日志类型开关
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisSplunkDelivery"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisSplunkDeliveryResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeLogAnalysisStorageLanguage(
             self,
             request: models.DescribeLogAnalysisStorageLanguageRequest,
@@ -9420,6 +9636,32 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeNotifySettingAlert"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeNotifySettingAlertResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeOrganizationAutoShareConfig(
+            self,
+            request: models.DescribeOrganizationAutoShareConfigRequest,
+            opts: Dict = None,
+    ) -> models.DescribeOrganizationAutoShareConfigResponse:
+        """
+        查询当前账号所属集团的自动共享配置，用于「集团自动共享」配置弹窗回显。
+
+        返回自动共享开关、作为共享来源的订单账号、共享账号范围，以及统一共享模块的开启状态与可选的订单账号列表。共享配额的配额数值与共享关系请调用 DescribeShareQuotaInfo 查询。
+
+        补充说明：
+        1. 仅管理员或委派管理员可调用，普通成员调用返回操作无权限；当前账号未加入任何集团时返回参数错误；
+        2. 配置归属集团由当前登录账号定位，无需传入成员；
+        3. 未保存过配置时不报错，返回关闭状态及以当前账号为订单账号的默认配置，查询不会创建配置记录；
+        4. 已保存的订单账号退出集团或不再是管理员时，OwnerInvalidReason 返回失效原因，自动共享暂停执行，原配置照常回显，需重新选择订单账号后保存。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeOrganizationAutoShareConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeOrganizationAutoShareConfigResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -11009,6 +11251,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeUserSecurityLakeInfoList(
+            self,
+            request: models.DescribeUserSecurityLakeInfoListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeUserSecurityLakeInfoListResponse:
+        """
+        获取账号安全湖信息
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeUserSecurityLakeInfoList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeUserSecurityLakeInfoListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeVULList(
             self,
             request: models.DescribeVULListRequest,
@@ -11148,6 +11408,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeVulFixRecommendList"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeVulFixRecommendListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeVulFixSnapshotPreCheck(
+            self,
+            request: models.DescribeVulFixSnapshotPreCheckRequest,
+            opts: Dict = None,
+    ) -> models.DescribeVulFixSnapshotPreCheckResponse:
+        """
+        在提交漏洞修复任务前，检查所选LH主机的快照套餐能力、主账号共享快照配额及近期可复用快照。CVM不做快照数量配额检查。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeVulFixSnapshotPreCheck"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeVulFixSnapshotPreCheckResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -12299,6 +12577,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyDisableShareSecurityLake(
+            self,
+            request: models.ModifyDisableShareSecurityLakeRequest,
+            opts: Dict = None,
+    ) -> models.ModifyDisableShareSecurityLakeResponse:
+        """
+        编辑sdl共享账号
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyDisableShareSecurityLake"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyDisableShareSecurityLakeResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyDspmAccessRecord(
             self,
             request: models.ModifyDspmAccessRecordRequest,
@@ -12983,6 +13279,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyEnableShareSecurityLake(
+            self,
+            request: models.ModifyEnableShareSecurityLakeRequest,
+            opts: Dict = None,
+    ) -> models.ModifyEnableShareSecurityLakeResponse:
+        """
+        编辑sdl共享账号
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyEnableShareSecurityLake"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyEnableShareSecurityLakeResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyExposureAutoTagRule(
             self,
             request: models.ModifyExposureAutoTagRuleRequest,
@@ -13212,6 +13526,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "ModifyLogAnalysisCLSDeliveryDetail"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyLogAnalysisCLSDeliveryDetailResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyLogAnalysisDeliverySwitch(
+            self,
+            request: models.ModifyLogAnalysisDeliverySwitchRequest,
+            opts: Dict = None,
+    ) -> models.ModifyLogAnalysisDeliverySwitchResponse:
+        """
+        修改日志分类的投递开关（kafka / cls / splunk），每个分类下全部投递规则组一起生效。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyLogAnalysisDeliverySwitch"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyLogAnalysisDeliverySwitchResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -13613,6 +13945,36 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyOrganizationAutoShareConfig(
+            self,
+            request: models.ModifyOrganizationAutoShareConfigRequest,
+            opts: Dict = None,
+    ) -> models.ModifyOrganizationAutoShareConfigResponse:
+        """
+        保存当前账号所属集团的自动共享配置，用于「集团自动共享」配置弹窗提交。
+
+        开启或修改后，由后台按配置将指定订单账号的模块配额自动共享给范围内的集团成员账号；关闭仅停止后续自动共享，不撤销已产生的共享。
+
+        补充说明：
+        1. 仅管理员或委派管理员可调用，普通成员调用返回操作无权限；当前账号未加入任何集团时返回参数错误；
+        2. 配置归属集团由当前登录账号定位，无需传入成员；
+        3. 关闭时仅传入 Enabled=false，已保存的共享范围与模块配置会保留，重复关闭返回成功；
+        4. 开启或修改时，OwnerAppID 需为当前集团的管理员或委派管理员账号，且可管理全部集团成员，仅管理部分成员的委派管理员返回操作无权限；AccountScope 为 ALL 时共享给全部集团账号，为 ADMIN 时仅共享给管理员和委派管理员；
+        5. 提交的配置与已保存配置完全一致时不重复保存，直接返回成功；修改配置按提交内容整体生效，不追溯处理已产生的共享；
+        6. 同一集团的配置同时被多个管理员修改时，后提交的请求可能因配置已被其他管理员修改而失败，请重新查询后再提交；
+        7. 保存成功仅表示配置已保存，自动共享按配置逐步执行；再次调用 DescribeOrganizationAutoShareConfig 可确认最新配置；
+        8. 仅支持上述统一共享模块，不支持 COS_AUDIT；请求包含不支持的模块时整体返回参数错误，不保存任何配置。COS 审计共享请通过 ModifyCosAuditMonitorAccount 接口维护。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyOrganizationAutoShareConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyOrganizationAutoShareConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyPayConfig(
             self,
             request: models.ModifyPayConfigRequest,
@@ -13851,6 +14213,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "ModifySandboxAlertStatus"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifySandboxAlertStatusResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifySandboxAutoHookSwitch(
+            self,
+            request: models.ModifySandboxAutoHookSwitchRequest,
+            opts: Dict = None,
+    ) -> models.ModifySandboxAutoHookSwitchResponse:
+        """
+        批量设置主机 AI Agent 的沙箱 hook 自动注入开关，控制策略是否下发启用 hook 的配置。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifySandboxAutoHookSwitch"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifySandboxAutoHookSwitchResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -14643,6 +15023,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "SyncImageRegistry"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.SyncImageRegistryResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def SyncLogAnalysisAccessConfig(
+            self,
+            request: models.SyncLogAnalysisAccessConfigRequest,
+            opts: Dict = None,
+    ) -> models.SyncLogAnalysisAccessConfigResponse:
+        """
+        同步日志接入配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "SyncLogAnalysisAccessConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.SyncLogAnalysisAccessConfigResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

@@ -17527,6 +17527,8 @@ class StartSandboxInstanceRequest(AbstractModel):
         :type StartMode: str
         :param _ComputerConfiguration: <p>桌面电脑环境类沙箱配置</p>
         :type ComputerConfiguration: :class:`tencentcloud.ags.v20250920.models.ComputerConfiguration`
+        :param _QuotaGroupId: <p>指定配额组</p>
+        :type QuotaGroupId: str
         """
         self._ToolId = None
         self._ToolName = None
@@ -17541,6 +17543,7 @@ class StartSandboxInstanceRequest(AbstractModel):
         self._StorageMounts = None
         self._StartMode = None
         self._ComputerConfiguration = None
+        self._QuotaGroupId = None
 
     @property
     def ToolId(self):
@@ -17685,6 +17688,17 @@ class StartSandboxInstanceRequest(AbstractModel):
     def ComputerConfiguration(self, ComputerConfiguration):
         self._ComputerConfiguration = ComputerConfiguration
 
+    @property
+    def QuotaGroupId(self):
+        r"""<p>指定配额组</p>
+        :rtype: str
+        """
+        return self._QuotaGroupId
+
+    @QuotaGroupId.setter
+    def QuotaGroupId(self, QuotaGroupId):
+        self._QuotaGroupId = QuotaGroupId
+
 
     def _deserialize(self, params):
         self._ToolId = params.get("ToolId")
@@ -17719,6 +17733,7 @@ class StartSandboxInstanceRequest(AbstractModel):
         if params.get("ComputerConfiguration") is not None:
             self._ComputerConfiguration = ComputerConfiguration()
             self._ComputerConfiguration._deserialize(params.get("ComputerConfiguration"))
+        self._QuotaGroupId = params.get("QuotaGroupId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

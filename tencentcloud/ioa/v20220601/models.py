@@ -76,42 +76,42 @@ class AggrCategorySoftDetailRow(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ID: ID
+        :param _ID: <p>软件列表行序号（从 0 开始递增）</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ID: int
-        :param _Name: 软件名称
+        :param _Name: <p>软件名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Name: str
-        :param _PiracyRisk: 盗版风险
+        :param _PiracyRisk: <p>盗版风险</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type PiracyRisk: int
-        :param _OsType: 系统平台
+        :param _OsType: <p>系统平台</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type OsType: int
-        :param _CorpName: 企业名
+        :param _CorpName: <p>企业名</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type CorpName: str
-        :param _InstalledDeviceNum: 安装设备数量(只支持32位)
+        :param _InstalledDeviceNum: <p>安装设备数量(只支持32位)</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type InstalledDeviceNum: int
-        :param _PiracyInstalledDeviceNum: 盗版安装设备数
+        :param _PiracyInstalledDeviceNum: <p>盗版安装设备数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type PiracyInstalledDeviceNum: int
-        :param _InstalledUserNum: 已安装用户数
+        :param _InstalledUserNum: <p>已安装用户数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type InstalledUserNum: int
-        :param _PiracyInstalledUserNum: 盗版软件用户数
+        :param _PiracyInstalledUserNum: <p>盗版软件用户数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type PiracyInstalledUserNum: int
-        :param _AuthNum: 授权总数
+        :param _AuthNum: <p>授权总数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type AuthNum: int
-        :param _GenuineRate: 正版率
+        :param _GenuineRate: <p>正版率</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type GenuineRate: float
-        :param _UpgradableDeviceNum: 有新版本可升级的设备数量
+        :param _UpgradableDeviceNum: <p>有新版本可升级的设备数量</p>
         :type UpgradableDeviceNum: int
-        :param _UpgradeDeviceNum: 有新版本可升级的设备数量
+        :param _UpgradeDeviceNum: <p>有新版本可升级的设备数量（下线废弃）</p>
         :type UpgradeDeviceNum: int
         """
         self._ID = None
@@ -130,7 +130,7 @@ class AggrCategorySoftDetailRow(AbstractModel):
 
     @property
     def ID(self):
-        r"""ID
+        r"""<p>软件列表行序号（从 0 开始递增）</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -142,7 +142,7 @@ class AggrCategorySoftDetailRow(AbstractModel):
 
     @property
     def Name(self):
-        r"""软件名称
+        r"""<p>软件名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -154,7 +154,7 @@ class AggrCategorySoftDetailRow(AbstractModel):
 
     @property
     def PiracyRisk(self):
-        r"""盗版风险
+        r"""<p>盗版风险</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -166,7 +166,7 @@ class AggrCategorySoftDetailRow(AbstractModel):
 
     @property
     def OsType(self):
-        r"""系统平台
+        r"""<p>系统平台</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -178,7 +178,7 @@ class AggrCategorySoftDetailRow(AbstractModel):
 
     @property
     def CorpName(self):
-        r"""企业名
+        r"""<p>企业名</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -190,7 +190,7 @@ class AggrCategorySoftDetailRow(AbstractModel):
 
     @property
     def InstalledDeviceNum(self):
-        r"""安装设备数量(只支持32位)
+        r"""<p>安装设备数量(只支持32位)</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -202,7 +202,7 @@ class AggrCategorySoftDetailRow(AbstractModel):
 
     @property
     def PiracyInstalledDeviceNum(self):
-        r"""盗版安装设备数
+        r"""<p>盗版安装设备数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -214,7 +214,7 @@ class AggrCategorySoftDetailRow(AbstractModel):
 
     @property
     def InstalledUserNum(self):
-        r"""已安装用户数
+        r"""<p>已安装用户数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -226,7 +226,7 @@ class AggrCategorySoftDetailRow(AbstractModel):
 
     @property
     def PiracyInstalledUserNum(self):
-        r"""盗版软件用户数
+        r"""<p>盗版软件用户数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -238,7 +238,7 @@ class AggrCategorySoftDetailRow(AbstractModel):
 
     @property
     def AuthNum(self):
-        r"""授权总数
+        r"""<p>授权总数</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -250,7 +250,7 @@ class AggrCategorySoftDetailRow(AbstractModel):
 
     @property
     def GenuineRate(self):
-        r"""正版率
+        r"""<p>正版率</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: float
         """
@@ -262,7 +262,7 @@ class AggrCategorySoftDetailRow(AbstractModel):
 
     @property
     def UpgradableDeviceNum(self):
-        r"""有新版本可升级的设备数量
+        r"""<p>有新版本可升级的设备数量</p>
         :rtype: int
         """
         return self._UpgradableDeviceNum
@@ -273,7 +273,7 @@ class AggrCategorySoftDetailRow(AbstractModel):
 
     @property
     def UpgradeDeviceNum(self):
-        r"""有新版本可升级的设备数量
+        r"""<p>有新版本可升级的设备数量（下线废弃）</p>
         :rtype: int
         """
         return self._UpgradeDeviceNum
@@ -907,7 +907,7 @@ class BindVirtualAccountsRequest(AbstractModel):
         :type AccountIdList: list of int
         :param _AccountUserList: <p>Comment: 要绑定的账户(目录MenuId+登录账号UserId)集合，与AccountIdList二选一或并用，查不到的账号会被跳过;Required:false</p>
         :type AccountUserList: list of AccountUserIdItem
-        :param _DomainInstanceId: Comment: 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+        :param _DomainInstanceId: <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
         :type DomainInstanceId: str
         """
         self._VirtualGroupId = None
@@ -950,7 +950,7 @@ class BindVirtualAccountsRequest(AbstractModel):
 
     @property
     def DomainInstanceId(self):
-        r"""Comment: 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+        r"""<p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
         :rtype: str
         """
         return self._DomainInstanceId
@@ -1233,7 +1233,6 @@ class CreateBusinessResourceData(AbstractModel):
     def __init__(self):
         r"""
         :param _ServiceId: 创建成功的业务资源数据id
-注意：此字段可能返回 null，表示取不到有效值。
         :type ServiceId: int
         """
         self._ServiceId = None
@@ -1241,7 +1240,6 @@ class CreateBusinessResourceData(AbstractModel):
     @property
     def ServiceId(self):
         r"""创建成功的业务资源数据id
-注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
         return self._ServiceId
@@ -1272,59 +1270,59 @@ class CreateBusinessResourceRequest(AbstractModel):
         r"""
         :param _AreaId: <p>业务资源所在的模块id，没有资源模块先创建资源模块(只支持32位)</p>
         :type AreaId: int
-        :param _Protocol: <p>业务资源协议类型, 1:UDP, 2:TCP, 3:所有协议(只支持32位)</p>
-        :type Protocol: int
-        :param _ServiceName: <p>业务资源名称，同一个资源模块下面不可重复</p>
-        :type ServiceName: str
-        :param _ServiceType: <p>业务资源类型:ip,domain,ip_section，对应ip、域名、ip段</p>
-        :type ServiceType: str
-        :param _ServicePort: <p>业务资源端口 all,1-65535</p>
-        :type ServicePort: str
         :param _Levels: <p>业务资源优先级 1-65535(只支持32位)</p>
         :type Levels: int
+        :param _Protocol: <p>业务资源协议类型, 1:UDP, 2:TCP, 3:所有协议(只支持32位)</p>
+        :type Protocol: int
         :param _ServiceAddress: <p>业务资源地址(ip、域名、ip段)</p>
         :type ServiceAddress: str
-        :param _DirectConn: <p>是否走代理,该参数不传，默认为0, 2：内外网直连，1：内网直连， 0：不启用代理配置(只支持32位)</p>
-        :type DirectConn: int
-        :param _ConnectivityCheckSwitch: <p>连通性检查开关，0-关闭 1-开启，默认1(只支持32位)</p>
-        :type ConnectivityCheckSwitch: int
+        :param _ServiceName: <p>业务资源名称，同一个资源模块下面不可重复</p>
+        :type ServiceName: str
+        :param _ServicePort: <p>业务资源端口 all,1-65535</p>
+        :type ServicePort: str
+        :param _ServiceType: <p>业务资源类型:ip,domain,ip_section，对应ip、域名、ip段</p>
+        :type ServiceType: str
         :param _ConnectivityCheckInterval: <p>连通性检查测试间隔数值，最小为1，默认1(只支持32位)</p>
         :type ConnectivityCheckInterval: int
         :param _ConnectivityCheckIntervalUnit: <p>连通性检查测试间隔单位 minutes/hours/days，默认hours</p>
         :type ConnectivityCheckIntervalUnit: str
-        :param _ServiceNetwork: <p>资源网络类型：1-内网资源 2-外网资源，默认1</p>
-        :type ServiceNetwork: int
-        :param _WireGuardTunnel: <p>是否启用L3网络：1-不启用 2-启用，默认1</p>
-        :type WireGuardTunnel: int
+        :param _ConnectivityCheckSwitch: <p>连通性检查开关，0-关闭 1-开启，默认1(只支持32位)</p>
+        :type ConnectivityCheckSwitch: int
         :param _Description: <p>资源描述</p>
         :type Description: str
-        :param _URLAuditState: <p>URL审计开关：0-关闭 1-开启，默认0</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
-        :type URLAuditState: int
-        :param _URLAuditId: <p>URL审计证书ID列表，多个用分号分隔</p>
-        :type URLAuditId: str
-        :param _URLPath: <p>URL审计路径，多个用分号分隔</p>
-        :type URLPath: str
+        :param _DirectConn: <p>是否走代理,该参数不传，默认为0, 2：内外网直连，1：内网直连， 0：不启用代理配置(只支持32位)</p>
+        :type DirectConn: int
         :param _SSLCertId: <p>证书Id</p>
         :type SSLCertId: str
+        :param _ServiceNetwork: <p>资源网络类型：1-内网资源 2-外网资源，默认1</p>
+        :type ServiceNetwork: int
+        :param _URLAuditId: <p>URL审计证书ID列表，多个用分号分隔</p>
+        :type URLAuditId: str
+        :param _URLAuditState: <p>URL审计开关：0-关闭 1-开启，默认0</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+        :type URLAuditState: int
+        :param _URLPath: <p>URL审计路径，多个用分号分隔</p>
+        :type URLPath: str
+        :param _WireGuardTunnel: <p>是否启用L3网络：1-不启用 2-启用，默认1</p>
+        :type WireGuardTunnel: int
         """
         self._AreaId = None
-        self._Protocol = None
-        self._ServiceName = None
-        self._ServiceType = None
-        self._ServicePort = None
         self._Levels = None
+        self._Protocol = None
         self._ServiceAddress = None
-        self._DirectConn = None
-        self._ConnectivityCheckSwitch = None
+        self._ServiceName = None
+        self._ServicePort = None
+        self._ServiceType = None
         self._ConnectivityCheckInterval = None
         self._ConnectivityCheckIntervalUnit = None
-        self._ServiceNetwork = None
-        self._WireGuardTunnel = None
+        self._ConnectivityCheckSwitch = None
         self._Description = None
-        self._URLAuditState = None
-        self._URLAuditId = None
-        self._URLPath = None
+        self._DirectConn = None
         self._SSLCertId = None
+        self._ServiceNetwork = None
+        self._URLAuditId = None
+        self._URLAuditState = None
+        self._URLPath = None
+        self._WireGuardTunnel = None
 
     @property
     def AreaId(self):
@@ -1338,50 +1336,6 @@ class CreateBusinessResourceRequest(AbstractModel):
         self._AreaId = AreaId
 
     @property
-    def Protocol(self):
-        r"""<p>业务资源协议类型, 1:UDP, 2:TCP, 3:所有协议(只支持32位)</p>
-        :rtype: int
-        """
-        return self._Protocol
-
-    @Protocol.setter
-    def Protocol(self, Protocol):
-        self._Protocol = Protocol
-
-    @property
-    def ServiceName(self):
-        r"""<p>业务资源名称，同一个资源模块下面不可重复</p>
-        :rtype: str
-        """
-        return self._ServiceName
-
-    @ServiceName.setter
-    def ServiceName(self, ServiceName):
-        self._ServiceName = ServiceName
-
-    @property
-    def ServiceType(self):
-        r"""<p>业务资源类型:ip,domain,ip_section，对应ip、域名、ip段</p>
-        :rtype: str
-        """
-        return self._ServiceType
-
-    @ServiceType.setter
-    def ServiceType(self, ServiceType):
-        self._ServiceType = ServiceType
-
-    @property
-    def ServicePort(self):
-        r"""<p>业务资源端口 all,1-65535</p>
-        :rtype: str
-        """
-        return self._ServicePort
-
-    @ServicePort.setter
-    def ServicePort(self, ServicePort):
-        self._ServicePort = ServicePort
-
-    @property
     def Levels(self):
         r"""<p>业务资源优先级 1-65535(只支持32位)</p>
         :rtype: int
@@ -1391,6 +1345,17 @@ class CreateBusinessResourceRequest(AbstractModel):
     @Levels.setter
     def Levels(self, Levels):
         self._Levels = Levels
+
+    @property
+    def Protocol(self):
+        r"""<p>业务资源协议类型, 1:UDP, 2:TCP, 3:所有协议(只支持32位)</p>
+        :rtype: int
+        """
+        return self._Protocol
+
+    @Protocol.setter
+    def Protocol(self, Protocol):
+        self._Protocol = Protocol
 
     @property
     def ServiceAddress(self):
@@ -1404,26 +1369,37 @@ class CreateBusinessResourceRequest(AbstractModel):
         self._ServiceAddress = ServiceAddress
 
     @property
-    def DirectConn(self):
-        r"""<p>是否走代理,该参数不传，默认为0, 2：内外网直连，1：内网直连， 0：不启用代理配置(只支持32位)</p>
-        :rtype: int
+    def ServiceName(self):
+        r"""<p>业务资源名称，同一个资源模块下面不可重复</p>
+        :rtype: str
         """
-        return self._DirectConn
+        return self._ServiceName
 
-    @DirectConn.setter
-    def DirectConn(self, DirectConn):
-        self._DirectConn = DirectConn
+    @ServiceName.setter
+    def ServiceName(self, ServiceName):
+        self._ServiceName = ServiceName
 
     @property
-    def ConnectivityCheckSwitch(self):
-        r"""<p>连通性检查开关，0-关闭 1-开启，默认1(只支持32位)</p>
-        :rtype: int
+    def ServicePort(self):
+        r"""<p>业务资源端口 all,1-65535</p>
+        :rtype: str
         """
-        return self._ConnectivityCheckSwitch
+        return self._ServicePort
 
-    @ConnectivityCheckSwitch.setter
-    def ConnectivityCheckSwitch(self, ConnectivityCheckSwitch):
-        self._ConnectivityCheckSwitch = ConnectivityCheckSwitch
+    @ServicePort.setter
+    def ServicePort(self, ServicePort):
+        self._ServicePort = ServicePort
+
+    @property
+    def ServiceType(self):
+        r"""<p>业务资源类型:ip,domain,ip_section，对应ip、域名、ip段</p>
+        :rtype: str
+        """
+        return self._ServiceType
+
+    @ServiceType.setter
+    def ServiceType(self, ServiceType):
+        self._ServiceType = ServiceType
 
     @property
     def ConnectivityCheckInterval(self):
@@ -1448,26 +1424,15 @@ class CreateBusinessResourceRequest(AbstractModel):
         self._ConnectivityCheckIntervalUnit = ConnectivityCheckIntervalUnit
 
     @property
-    def ServiceNetwork(self):
-        r"""<p>资源网络类型：1-内网资源 2-外网资源，默认1</p>
+    def ConnectivityCheckSwitch(self):
+        r"""<p>连通性检查开关，0-关闭 1-开启，默认1(只支持32位)</p>
         :rtype: int
         """
-        return self._ServiceNetwork
+        return self._ConnectivityCheckSwitch
 
-    @ServiceNetwork.setter
-    def ServiceNetwork(self, ServiceNetwork):
-        self._ServiceNetwork = ServiceNetwork
-
-    @property
-    def WireGuardTunnel(self):
-        r"""<p>是否启用L3网络：1-不启用 2-启用，默认1</p>
-        :rtype: int
-        """
-        return self._WireGuardTunnel
-
-    @WireGuardTunnel.setter
-    def WireGuardTunnel(self, WireGuardTunnel):
-        self._WireGuardTunnel = WireGuardTunnel
+    @ConnectivityCheckSwitch.setter
+    def ConnectivityCheckSwitch(self, ConnectivityCheckSwitch):
+        self._ConnectivityCheckSwitch = ConnectivityCheckSwitch
 
     @property
     def Description(self):
@@ -1481,15 +1446,37 @@ class CreateBusinessResourceRequest(AbstractModel):
         self._Description = Description
 
     @property
-    def URLAuditState(self):
-        r"""<p>URL审计开关：0-关闭 1-开启，默认0</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+    def DirectConn(self):
+        r"""<p>是否走代理,该参数不传，默认为0, 2：内外网直连，1：内网直连， 0：不启用代理配置(只支持32位)</p>
         :rtype: int
         """
-        return self._URLAuditState
+        return self._DirectConn
 
-    @URLAuditState.setter
-    def URLAuditState(self, URLAuditState):
-        self._URLAuditState = URLAuditState
+    @DirectConn.setter
+    def DirectConn(self, DirectConn):
+        self._DirectConn = DirectConn
+
+    @property
+    def SSLCertId(self):
+        r"""<p>证书Id</p>
+        :rtype: str
+        """
+        return self._SSLCertId
+
+    @SSLCertId.setter
+    def SSLCertId(self, SSLCertId):
+        self._SSLCertId = SSLCertId
+
+    @property
+    def ServiceNetwork(self):
+        r"""<p>资源网络类型：1-内网资源 2-外网资源，默认1</p>
+        :rtype: int
+        """
+        return self._ServiceNetwork
+
+    @ServiceNetwork.setter
+    def ServiceNetwork(self, ServiceNetwork):
+        self._ServiceNetwork = ServiceNetwork
 
     @property
     def URLAuditId(self):
@@ -1503,6 +1490,17 @@ class CreateBusinessResourceRequest(AbstractModel):
         self._URLAuditId = URLAuditId
 
     @property
+    def URLAuditState(self):
+        r"""<p>URL审计开关：0-关闭 1-开启，默认0</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+        :rtype: int
+        """
+        return self._URLAuditState
+
+    @URLAuditState.setter
+    def URLAuditState(self, URLAuditState):
+        self._URLAuditState = URLAuditState
+
+    @property
     def URLPath(self):
         r"""<p>URL审计路径，多个用分号分隔</p>
         :rtype: str
@@ -1514,36 +1512,36 @@ class CreateBusinessResourceRequest(AbstractModel):
         self._URLPath = URLPath
 
     @property
-    def SSLCertId(self):
-        r"""<p>证书Id</p>
-        :rtype: str
+    def WireGuardTunnel(self):
+        r"""<p>是否启用L3网络：1-不启用 2-启用，默认1</p>
+        :rtype: int
         """
-        return self._SSLCertId
+        return self._WireGuardTunnel
 
-    @SSLCertId.setter
-    def SSLCertId(self, SSLCertId):
-        self._SSLCertId = SSLCertId
+    @WireGuardTunnel.setter
+    def WireGuardTunnel(self, WireGuardTunnel):
+        self._WireGuardTunnel = WireGuardTunnel
 
 
     def _deserialize(self, params):
         self._AreaId = params.get("AreaId")
-        self._Protocol = params.get("Protocol")
-        self._ServiceName = params.get("ServiceName")
-        self._ServiceType = params.get("ServiceType")
-        self._ServicePort = params.get("ServicePort")
         self._Levels = params.get("Levels")
+        self._Protocol = params.get("Protocol")
         self._ServiceAddress = params.get("ServiceAddress")
-        self._DirectConn = params.get("DirectConn")
-        self._ConnectivityCheckSwitch = params.get("ConnectivityCheckSwitch")
+        self._ServiceName = params.get("ServiceName")
+        self._ServicePort = params.get("ServicePort")
+        self._ServiceType = params.get("ServiceType")
         self._ConnectivityCheckInterval = params.get("ConnectivityCheckInterval")
         self._ConnectivityCheckIntervalUnit = params.get("ConnectivityCheckIntervalUnit")
-        self._ServiceNetwork = params.get("ServiceNetwork")
-        self._WireGuardTunnel = params.get("WireGuardTunnel")
+        self._ConnectivityCheckSwitch = params.get("ConnectivityCheckSwitch")
         self._Description = params.get("Description")
-        self._URLAuditState = params.get("URLAuditState")
-        self._URLAuditId = params.get("URLAuditId")
-        self._URLPath = params.get("URLPath")
+        self._DirectConn = params.get("DirectConn")
         self._SSLCertId = params.get("SSLCertId")
+        self._ServiceNetwork = params.get("ServiceNetwork")
+        self._URLAuditId = params.get("URLAuditId")
+        self._URLAuditState = params.get("URLAuditState")
+        self._URLPath = params.get("URLPath")
+        self._WireGuardTunnel = params.get("WireGuardTunnel")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -1562,7 +1560,6 @@ class CreateBusinessResourceResponse(AbstractModel):
     def __init__(self):
         r"""
         :param _Data: <p>创建业务资源响应的数据</p>
-注意：此字段可能返回 null，表示取不到有效值。
         :type Data: :class:`tencentcloud.ioa.v20220601.models.CreateBusinessResourceData`
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -1573,7 +1570,6 @@ class CreateBusinessResourceResponse(AbstractModel):
     @property
     def Data(self):
         r"""<p>创建业务资源响应的数据</p>
-注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.ioa.v20220601.models.CreateBusinessResourceData`
         """
         return self._Data
@@ -2513,6 +2509,258 @@ class CreateDeviceVirtualGroupRspData(AbstractModel):
         
 
 
+class CreateINacNetDevData(AbstractModel):
+    r"""创建网络设备响应返回数据
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>新建设备ID</p>
+        :type Id: int
+        """
+        self._Id = None
+
+    @property
+    def Id(self):
+        r"""<p>新建设备ID</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateINacNetDevRequest(AbstractModel):
+    r"""CreateINacNetDev请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: <p>设备名称</p>
+        :type Name: str
+        :param _Brand: <p>品牌</p>
+        :type Brand: str
+        :param _Ip: <p>IP地址</p>
+        :type Ip: str
+        :param _Mac: <p>MAC地址</p>
+        :type Mac: str
+        :param _CoAPort: <p>CoA端口</p>
+        :type CoAPort: int
+        :param _UseType: <p>开启能力类型（1:访客wifi, 2:员工wifi, 3:有线）</p>
+        :type UseType: list of int
+        :param _AuthAddress: <p>认证地址</p>
+        :type AuthAddress: str
+        :param _UsernameField: <p>用户名字段</p>
+        :type UsernameField: str
+        :param _PasswordField: <p>密码字段</p>
+        :type PasswordField: str
+        :param _CustomField: <p>自定义字段</p>
+        :type CustomField: str
+        """
+        self._Name = None
+        self._Brand = None
+        self._Ip = None
+        self._Mac = None
+        self._CoAPort = None
+        self._UseType = None
+        self._AuthAddress = None
+        self._UsernameField = None
+        self._PasswordField = None
+        self._CustomField = None
+
+    @property
+    def Name(self):
+        r"""<p>设备名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Brand(self):
+        r"""<p>品牌</p>
+        :rtype: str
+        """
+        return self._Brand
+
+    @Brand.setter
+    def Brand(self, Brand):
+        self._Brand = Brand
+
+    @property
+    def Ip(self):
+        r"""<p>IP地址</p>
+        :rtype: str
+        """
+        return self._Ip
+
+    @Ip.setter
+    def Ip(self, Ip):
+        self._Ip = Ip
+
+    @property
+    def Mac(self):
+        r"""<p>MAC地址</p>
+        :rtype: str
+        """
+        return self._Mac
+
+    @Mac.setter
+    def Mac(self, Mac):
+        self._Mac = Mac
+
+    @property
+    def CoAPort(self):
+        r"""<p>CoA端口</p>
+        :rtype: int
+        """
+        return self._CoAPort
+
+    @CoAPort.setter
+    def CoAPort(self, CoAPort):
+        self._CoAPort = CoAPort
+
+    @property
+    def UseType(self):
+        r"""<p>开启能力类型（1:访客wifi, 2:员工wifi, 3:有线）</p>
+        :rtype: list of int
+        """
+        return self._UseType
+
+    @UseType.setter
+    def UseType(self, UseType):
+        self._UseType = UseType
+
+    @property
+    def AuthAddress(self):
+        r"""<p>认证地址</p>
+        :rtype: str
+        """
+        return self._AuthAddress
+
+    @AuthAddress.setter
+    def AuthAddress(self, AuthAddress):
+        self._AuthAddress = AuthAddress
+
+    @property
+    def UsernameField(self):
+        r"""<p>用户名字段</p>
+        :rtype: str
+        """
+        return self._UsernameField
+
+    @UsernameField.setter
+    def UsernameField(self, UsernameField):
+        self._UsernameField = UsernameField
+
+    @property
+    def PasswordField(self):
+        r"""<p>密码字段</p>
+        :rtype: str
+        """
+        return self._PasswordField
+
+    @PasswordField.setter
+    def PasswordField(self, PasswordField):
+        self._PasswordField = PasswordField
+
+    @property
+    def CustomField(self):
+        r"""<p>自定义字段</p>
+        :rtype: str
+        """
+        return self._CustomField
+
+    @CustomField.setter
+    def CustomField(self, CustomField):
+        self._CustomField = CustomField
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Brand = params.get("Brand")
+        self._Ip = params.get("Ip")
+        self._Mac = params.get("Mac")
+        self._CoAPort = params.get("CoAPort")
+        self._UseType = params.get("UseType")
+        self._AuthAddress = params.get("AuthAddress")
+        self._UsernameField = params.get("UsernameField")
+        self._PasswordField = params.get("PasswordField")
+        self._CustomField = params.get("CustomField")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateINacNetDevResponse(AbstractModel):
+    r"""CreateINacNetDev返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>返回数据</p>
+        :type Data: :class:`tencentcloud.ioa.v20220601.models.CreateINacNetDevData`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>返回数据</p>
+        :rtype: :class:`tencentcloud.ioa.v20220601.models.CreateINacNetDevData`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = CreateINacNetDevData()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
 class CreatePrivilegeCodeRequest(AbstractModel):
     r"""CreatePrivilegeCode请求参数结构体
 
@@ -3085,6 +3333,70 @@ class DeleteDeviceVirtualGroupRequest(AbstractModel):
 
 class DeleteDeviceVirtualGroupResponse(AbstractModel):
     r"""DeleteDeviceVirtualGroup返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteINacNetDevRequest(AbstractModel):
+    r"""DeleteINacNetDev请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>设备ID</p>
+        :type Id: int
+        """
+        self._Id = None
+
+    @property
+    def Id(self):
+        r"""<p>设备ID</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteINacNetDevResponse(AbstractModel):
+    r"""DeleteINacNetDev返回参数结构体
 
     """
 
@@ -4193,7 +4505,7 @@ class DescribeAccountGroupsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DomainInstanceId: 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+        :param _DomainInstanceId: <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
         :type DomainInstanceId: str
         :param _Deepin: （仅SaaS版本适用）搜索范围：0-仅当前分组的直接子组，1-当前分组的所有子组。默认为0。
         :type Deepin: int
@@ -4220,7 +4532,7 @@ class DescribeAccountGroupsRequest(AbstractModel):
 
     @property
     def DomainInstanceId(self):
-        r"""管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+        r"""<p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
         :rtype: str
         """
         return self._DomainInstanceId
@@ -4864,9 +5176,9 @@ class DescribeAccountVirtualGroupsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DomainInstanceId: 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+        :param _DomainInstanceId: <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
         :type DomainInstanceId: str
-        :param _Condition: <p>滤条件、分页参数</p><li>Name - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按账号虚拟组名称过滤。</li>
+        :param _Condition: <p>过滤条件、分页参数</p><li>Name - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按账号虚拟组名称过滤。</li>
         :type Condition: :class:`tencentcloud.ioa.v20220601.models.Condition`
         :param _AccountGroupId: <p>顶层目录分组ID，表示要查询哪个目录下的虚拟组</p>
         :type AccountGroupId: int
@@ -4877,7 +5189,7 @@ class DescribeAccountVirtualGroupsRequest(AbstractModel):
 
     @property
     def DomainInstanceId(self):
-        r"""管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+        r"""<p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
         :rtype: str
         """
         return self._DomainInstanceId
@@ -4888,7 +5200,7 @@ class DescribeAccountVirtualGroupsRequest(AbstractModel):
 
     @property
     def Condition(self):
-        r"""<p>滤条件、分页参数</p><li>Name - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按账号虚拟组名称过滤。</li>
+        r"""<p>过滤条件、分页参数</p><li>Name - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按账号虚拟组名称过滤。</li>
         :rtype: :class:`tencentcloud.ioa.v20220601.models.Condition`
         """
         return self._Condition
@@ -10423,6 +10735,165 @@ class DescribeDirectAccountGroupResourcesResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeINacNetDeviceListData(AbstractModel):
+    r"""获取网络设备列表响应返回数据
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Count: <p>总数</p>
+        :type Count: int
+        :param _NetDeviceList: <p>网络设备列表</p>
+        :type NetDeviceList: list of NetDeviceDetail
+        :param _RadiusList: <p>Radius列表</p>
+        :type RadiusList: list of NetDevRadiusInfo
+        """
+        self._Count = None
+        self._NetDeviceList = None
+        self._RadiusList = None
+
+    @property
+    def Count(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._Count
+
+    @Count.setter
+    def Count(self, Count):
+        self._Count = Count
+
+    @property
+    def NetDeviceList(self):
+        r"""<p>网络设备列表</p>
+        :rtype: list of NetDeviceDetail
+        """
+        return self._NetDeviceList
+
+    @NetDeviceList.setter
+    def NetDeviceList(self, NetDeviceList):
+        self._NetDeviceList = NetDeviceList
+
+    @property
+    def RadiusList(self):
+        r"""<p>Radius列表</p>
+        :rtype: list of NetDevRadiusInfo
+        """
+        return self._RadiusList
+
+    @RadiusList.setter
+    def RadiusList(self, RadiusList):
+        self._RadiusList = RadiusList
+
+
+    def _deserialize(self, params):
+        self._Count = params.get("Count")
+        if params.get("NetDeviceList") is not None:
+            self._NetDeviceList = []
+            for item in params.get("NetDeviceList"):
+                obj = NetDeviceDetail()
+                obj._deserialize(item)
+                self._NetDeviceList.append(obj)
+        if params.get("RadiusList") is not None:
+            self._RadiusList = []
+            for item in params.get("RadiusList"):
+                obj = NetDevRadiusInfo()
+                obj._deserialize(item)
+                self._RadiusList.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeINacNetDeviceListRequest(AbstractModel):
+    r"""DescribeINacNetDeviceList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Condition: <p>分页查询条件</p>
+        :type Condition: :class:`tencentcloud.ioa.v20220601.models.Condition`
+        """
+        self._Condition = None
+
+    @property
+    def Condition(self):
+        r"""<p>分页查询条件</p>
+        :rtype: :class:`tencentcloud.ioa.v20220601.models.Condition`
+        """
+        return self._Condition
+
+    @Condition.setter
+    def Condition(self, Condition):
+        self._Condition = Condition
+
+
+    def _deserialize(self, params):
+        if params.get("Condition") is not None:
+            self._Condition = Condition()
+            self._Condition._deserialize(params.get("Condition"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeINacNetDeviceListResponse(AbstractModel):
+    r"""DescribeINacNetDeviceList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: <p>返回数据</p>
+        :type Data: :class:`tencentcloud.ioa.v20220601.models.DescribeINacNetDeviceListData`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""<p>返回数据</p>
+        :rtype: :class:`tencentcloud.ioa.v20220601.models.DescribeINacNetDeviceListData`
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = DescribeINacNetDeviceListData()
+            self._Data._deserialize(params.get("Data"))
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeLocalAccountAccountGroupsData(AbstractModel):
     r"""所属组
 
@@ -12661,9 +13132,9 @@ class DescribeVirtualAccountsRequest(AbstractModel):
         r"""
         :param _VirtualGroupId: <p>账户虚拟组Id(只支持32位)</p>
         :type VirtualGroupId: int
-        :param _DomainInstanceId: 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+        :param _DomainInstanceId: <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
         :type DomainInstanceId: str
-        :param _Condition: <p>滤条件、分页参数</p><li>UserName - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按用户名称过滤。</li><li>UserId - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按用户账号过滤。</li><li>Phone - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按电话过滤。</li>
+        :param _Condition: <p>过滤条件、分页参数</p><li>UserName - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按用户名称过滤。</li><li>UserId - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按用户账号过滤。</li><li>Phone - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按电话过滤。</li>
         :type Condition: :class:`tencentcloud.ioa.v20220601.models.Condition`
         """
         self._VirtualGroupId = None
@@ -12683,7 +13154,7 @@ class DescribeVirtualAccountsRequest(AbstractModel):
 
     @property
     def DomainInstanceId(self):
-        r"""管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+        r"""<p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
         :rtype: str
         """
         return self._DomainInstanceId
@@ -12694,7 +13165,7 @@ class DescribeVirtualAccountsRequest(AbstractModel):
 
     @property
     def Condition(self):
-        r"""<p>滤条件、分页参数</p><li>UserName - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按用户名称过滤。</li><li>UserId - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按用户账号过滤。</li><li>Phone - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按电话过滤。</li>
+        r"""<p>过滤条件、分页参数</p><li>UserName - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按用户名称过滤。</li><li>UserId - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按用户账号过滤。</li><li>Phone - String - 是否必填：否 - 操作符: eq,like  - 排序支持：否- 按电话过滤。</li>
         :rtype: :class:`tencentcloud.ioa.v20220601.models.Condition`
         """
         return self._Condition
@@ -13073,6 +13544,10 @@ class DeviceDetail(AbstractModel):
         :type AccountName: str
         :param _AccountGroupId: <p>账号组id</p>
         :type AccountGroupId: int
+        :param _ActiveStatus: <p>活跃状态 ，1： 活跃、 0： 不活跃</p>
+        :type ActiveStatus: int
+        :param _LatestLoginTime: <p>最新登录时间</p>
+        :type LatestLoginTime: str
         :param _ScreenRecordingPermission: <p>是否开启录屏权限，仅macOS， 0： 未开启 、1： 开启</p>
         :type ScreenRecordingPermission: int
         :param _DiskAccessPermission: <p>是否开启磁盘访问权限，仅macOS， 0： 未开启、 1： 开启</p>
@@ -13133,6 +13608,8 @@ class DeviceDetail(AbstractModel):
         self._AccountGroupName = None
         self._AccountName = None
         self._AccountGroupId = None
+        self._ActiveStatus = None
+        self._LatestLoginTime = None
         self._ScreenRecordingPermission = None
         self._DiskAccessPermission = None
         self._InstallationStatus = None
@@ -13679,6 +14156,28 @@ class DeviceDetail(AbstractModel):
         self._AccountGroupId = AccountGroupId
 
     @property
+    def ActiveStatus(self):
+        r"""<p>活跃状态 ，1： 活跃、 0： 不活跃</p>
+        :rtype: int
+        """
+        return self._ActiveStatus
+
+    @ActiveStatus.setter
+    def ActiveStatus(self, ActiveStatus):
+        self._ActiveStatus = ActiveStatus
+
+    @property
+    def LatestLoginTime(self):
+        r"""<p>最新登录时间</p>
+        :rtype: str
+        """
+        return self._LatestLoginTime
+
+    @LatestLoginTime.setter
+    def LatestLoginTime(self, LatestLoginTime):
+        self._LatestLoginTime = LatestLoginTime
+
+    @property
     def ScreenRecordingPermission(self):
         r"""<p>是否开启录屏权限，仅macOS， 0： 未开启 、1： 开启</p>
         :rtype: int
@@ -13789,6 +14288,8 @@ class DeviceDetail(AbstractModel):
         self._AccountGroupName = params.get("AccountGroupName")
         self._AccountName = params.get("AccountName")
         self._AccountGroupId = params.get("AccountGroupId")
+        self._ActiveStatus = params.get("ActiveStatus")
+        self._LatestLoginTime = params.get("LatestLoginTime")
         self._ScreenRecordingPermission = params.get("ScreenRecordingPermission")
         self._DiskAccessPermission = params.get("DiskAccessPermission")
         self._InstallationStatus = params.get("InstallationStatus")
@@ -17034,59 +17535,59 @@ class ModifyBusinessResourceRequest(AbstractModel):
         r"""
         :param _AreaId: <p>业务资源所在的模块id，没有资源模块先创建资源模块(只支持32位)</p>
         :type AreaId: int
-        :param _Protocol: <p>业务资源协议类型,3：所有,2：UDP，1：TCP(只支持32位)</p>
-        :type Protocol: int
-        :param _ServiceName: <p>业务资源名称，同一个资源模块下面不可重复</p>
-        :type ServiceName: str
         :param _Levels: <p>业务资源优先级 1-65535(只支持32位)</p>
         :type Levels: int
-        :param _ServiceType: <p>业务资源类型:ip,domain,ip_section，对应ip、域名、ip段</p>
-        :type ServiceType: str
-        :param _ServicePort: <p>业务资源端口 all,1-65535</p>
-        :type ServicePort: str
-        :param _ServiceId: <p>修改业务资源的id(只支持32位)</p>
-        :type ServiceId: int
+        :param _Protocol: <p>业务资源协议类型,3：所有,2：UDP，1：TCP(只支持32位)</p>
+        :type Protocol: int
         :param _ServiceAddress: <p>业务资源地址(ip、域名、ip段)</p>
         :type ServiceAddress: str
-        :param _DirectConn: <p>是否走代理,该参数不传，默认为0, 2：内外网直连，1：内网直连， 0：不启用代理配置(只支持32位)</p>
-        :type DirectConn: int
-        :param _ConnectivityCheckSwitch: <p>连通性检查开关，0-关闭 1-开启，默认1(只支持32位)</p>
-        :type ConnectivityCheckSwitch: int
+        :param _ServiceId: <p>修改业务资源的id(只支持32位)</p>
+        :type ServiceId: int
+        :param _ServiceName: <p>业务资源名称，同一个资源模块下面不可重复</p>
+        :type ServiceName: str
+        :param _ServicePort: <p>业务资源端口 all,1-65535</p>
+        :type ServicePort: str
+        :param _ServiceType: <p>业务资源类型:ip,domain,ip_section，对应ip、域名、ip段</p>
+        :type ServiceType: str
         :param _ConnectivityCheckInterval: <p>连通性检查测试间隔数值，最小为1，默认1(只支持32位)</p>
         :type ConnectivityCheckInterval: int
         :param _ConnectivityCheckIntervalUnit: <p>连通性检查测试间隔单位 minutes/hours/days，默认hours</p>
         :type ConnectivityCheckIntervalUnit: str
-        :param _ServiceNetwork: <p>资源网络类型：1-内网资源 2-外网资源，默认1</p>
-        :type ServiceNetwork: int
-        :param _WireGuardTunnel: <p>是否启用L3网络：1-不启用 2-启用，默认1</p>
-        :type WireGuardTunnel: int
+        :param _ConnectivityCheckSwitch: <p>连通性检查开关，0-关闭 1-开启，默认1(只支持32位)</p>
+        :type ConnectivityCheckSwitch: int
         :param _Description: <p>资源描述</p>
         :type Description: str
-        :param _URLAuditState: <p>URL审计开关：0-关闭 1-开启，默认0</p>
-        :type URLAuditState: int
+        :param _DirectConn: <p>是否走代理,该参数不传，默认为0, 2：内外网直连，1：内网直连， 0：不启用代理配置(只支持32位)</p>
+        :type DirectConn: int
+        :param _ServiceNetwork: <p>资源网络类型：1-内网资源 2-外网资源，默认1</p>
+        :type ServiceNetwork: int
         :param _URLAuditId: <p>URL审计证书ID列表，多个用分号分隔</p>
         :type URLAuditId: str
+        :param _URLAuditState: <p>URL审计开关：0-关闭 1-开启，默认0</p>
+        :type URLAuditState: int
         :param _URLPath: <p>URL审计路径，多个用分号分隔</p>
         :type URLPath: str
+        :param _WireGuardTunnel: <p>是否启用L3网络：1-不启用 2-启用，默认1</p>
+        :type WireGuardTunnel: int
         """
         self._AreaId = None
-        self._Protocol = None
-        self._ServiceName = None
         self._Levels = None
-        self._ServiceType = None
-        self._ServicePort = None
-        self._ServiceId = None
+        self._Protocol = None
         self._ServiceAddress = None
-        self._DirectConn = None
-        self._ConnectivityCheckSwitch = None
+        self._ServiceId = None
+        self._ServiceName = None
+        self._ServicePort = None
+        self._ServiceType = None
         self._ConnectivityCheckInterval = None
         self._ConnectivityCheckIntervalUnit = None
-        self._ServiceNetwork = None
-        self._WireGuardTunnel = None
+        self._ConnectivityCheckSwitch = None
         self._Description = None
-        self._URLAuditState = None
+        self._DirectConn = None
+        self._ServiceNetwork = None
         self._URLAuditId = None
+        self._URLAuditState = None
         self._URLPath = None
+        self._WireGuardTunnel = None
 
     @property
     def AreaId(self):
@@ -17100,28 +17601,6 @@ class ModifyBusinessResourceRequest(AbstractModel):
         self._AreaId = AreaId
 
     @property
-    def Protocol(self):
-        r"""<p>业务资源协议类型,3：所有,2：UDP，1：TCP(只支持32位)</p>
-        :rtype: int
-        """
-        return self._Protocol
-
-    @Protocol.setter
-    def Protocol(self, Protocol):
-        self._Protocol = Protocol
-
-    @property
-    def ServiceName(self):
-        r"""<p>业务资源名称，同一个资源模块下面不可重复</p>
-        :rtype: str
-        """
-        return self._ServiceName
-
-    @ServiceName.setter
-    def ServiceName(self, ServiceName):
-        self._ServiceName = ServiceName
-
-    @property
     def Levels(self):
         r"""<p>业务资源优先级 1-65535(只支持32位)</p>
         :rtype: int
@@ -17133,37 +17612,15 @@ class ModifyBusinessResourceRequest(AbstractModel):
         self._Levels = Levels
 
     @property
-    def ServiceType(self):
-        r"""<p>业务资源类型:ip,domain,ip_section，对应ip、域名、ip段</p>
-        :rtype: str
-        """
-        return self._ServiceType
-
-    @ServiceType.setter
-    def ServiceType(self, ServiceType):
-        self._ServiceType = ServiceType
-
-    @property
-    def ServicePort(self):
-        r"""<p>业务资源端口 all,1-65535</p>
-        :rtype: str
-        """
-        return self._ServicePort
-
-    @ServicePort.setter
-    def ServicePort(self, ServicePort):
-        self._ServicePort = ServicePort
-
-    @property
-    def ServiceId(self):
-        r"""<p>修改业务资源的id(只支持32位)</p>
+    def Protocol(self):
+        r"""<p>业务资源协议类型,3：所有,2：UDP，1：TCP(只支持32位)</p>
         :rtype: int
         """
-        return self._ServiceId
+        return self._Protocol
 
-    @ServiceId.setter
-    def ServiceId(self, ServiceId):
-        self._ServiceId = ServiceId
+    @Protocol.setter
+    def Protocol(self, Protocol):
+        self._Protocol = Protocol
 
     @property
     def ServiceAddress(self):
@@ -17177,26 +17634,48 @@ class ModifyBusinessResourceRequest(AbstractModel):
         self._ServiceAddress = ServiceAddress
 
     @property
-    def DirectConn(self):
-        r"""<p>是否走代理,该参数不传，默认为0, 2：内外网直连，1：内网直连， 0：不启用代理配置(只支持32位)</p>
+    def ServiceId(self):
+        r"""<p>修改业务资源的id(只支持32位)</p>
         :rtype: int
         """
-        return self._DirectConn
+        return self._ServiceId
 
-    @DirectConn.setter
-    def DirectConn(self, DirectConn):
-        self._DirectConn = DirectConn
+    @ServiceId.setter
+    def ServiceId(self, ServiceId):
+        self._ServiceId = ServiceId
 
     @property
-    def ConnectivityCheckSwitch(self):
-        r"""<p>连通性检查开关，0-关闭 1-开启，默认1(只支持32位)</p>
-        :rtype: int
+    def ServiceName(self):
+        r"""<p>业务资源名称，同一个资源模块下面不可重复</p>
+        :rtype: str
         """
-        return self._ConnectivityCheckSwitch
+        return self._ServiceName
 
-    @ConnectivityCheckSwitch.setter
-    def ConnectivityCheckSwitch(self, ConnectivityCheckSwitch):
-        self._ConnectivityCheckSwitch = ConnectivityCheckSwitch
+    @ServiceName.setter
+    def ServiceName(self, ServiceName):
+        self._ServiceName = ServiceName
+
+    @property
+    def ServicePort(self):
+        r"""<p>业务资源端口 all,1-65535</p>
+        :rtype: str
+        """
+        return self._ServicePort
+
+    @ServicePort.setter
+    def ServicePort(self, ServicePort):
+        self._ServicePort = ServicePort
+
+    @property
+    def ServiceType(self):
+        r"""<p>业务资源类型:ip,domain,ip_section，对应ip、域名、ip段</p>
+        :rtype: str
+        """
+        return self._ServiceType
+
+    @ServiceType.setter
+    def ServiceType(self, ServiceType):
+        self._ServiceType = ServiceType
 
     @property
     def ConnectivityCheckInterval(self):
@@ -17221,26 +17700,15 @@ class ModifyBusinessResourceRequest(AbstractModel):
         self._ConnectivityCheckIntervalUnit = ConnectivityCheckIntervalUnit
 
     @property
-    def ServiceNetwork(self):
-        r"""<p>资源网络类型：1-内网资源 2-外网资源，默认1</p>
+    def ConnectivityCheckSwitch(self):
+        r"""<p>连通性检查开关，0-关闭 1-开启，默认1(只支持32位)</p>
         :rtype: int
         """
-        return self._ServiceNetwork
+        return self._ConnectivityCheckSwitch
 
-    @ServiceNetwork.setter
-    def ServiceNetwork(self, ServiceNetwork):
-        self._ServiceNetwork = ServiceNetwork
-
-    @property
-    def WireGuardTunnel(self):
-        r"""<p>是否启用L3网络：1-不启用 2-启用，默认1</p>
-        :rtype: int
-        """
-        return self._WireGuardTunnel
-
-    @WireGuardTunnel.setter
-    def WireGuardTunnel(self, WireGuardTunnel):
-        self._WireGuardTunnel = WireGuardTunnel
+    @ConnectivityCheckSwitch.setter
+    def ConnectivityCheckSwitch(self, ConnectivityCheckSwitch):
+        self._ConnectivityCheckSwitch = ConnectivityCheckSwitch
 
     @property
     def Description(self):
@@ -17254,15 +17722,26 @@ class ModifyBusinessResourceRequest(AbstractModel):
         self._Description = Description
 
     @property
-    def URLAuditState(self):
-        r"""<p>URL审计开关：0-关闭 1-开启，默认0</p>
+    def DirectConn(self):
+        r"""<p>是否走代理,该参数不传，默认为0, 2：内外网直连，1：内网直连， 0：不启用代理配置(只支持32位)</p>
         :rtype: int
         """
-        return self._URLAuditState
+        return self._DirectConn
 
-    @URLAuditState.setter
-    def URLAuditState(self, URLAuditState):
-        self._URLAuditState = URLAuditState
+    @DirectConn.setter
+    def DirectConn(self, DirectConn):
+        self._DirectConn = DirectConn
+
+    @property
+    def ServiceNetwork(self):
+        r"""<p>资源网络类型：1-内网资源 2-外网资源，默认1</p>
+        :rtype: int
+        """
+        return self._ServiceNetwork
+
+    @ServiceNetwork.setter
+    def ServiceNetwork(self, ServiceNetwork):
+        self._ServiceNetwork = ServiceNetwork
 
     @property
     def URLAuditId(self):
@@ -17276,6 +17755,17 @@ class ModifyBusinessResourceRequest(AbstractModel):
         self._URLAuditId = URLAuditId
 
     @property
+    def URLAuditState(self):
+        r"""<p>URL审计开关：0-关闭 1-开启，默认0</p>
+        :rtype: int
+        """
+        return self._URLAuditState
+
+    @URLAuditState.setter
+    def URLAuditState(self, URLAuditState):
+        self._URLAuditState = URLAuditState
+
+    @property
     def URLPath(self):
         r"""<p>URL审计路径，多个用分号分隔</p>
         :rtype: str
@@ -17286,26 +17776,37 @@ class ModifyBusinessResourceRequest(AbstractModel):
     def URLPath(self, URLPath):
         self._URLPath = URLPath
 
+    @property
+    def WireGuardTunnel(self):
+        r"""<p>是否启用L3网络：1-不启用 2-启用，默认1</p>
+        :rtype: int
+        """
+        return self._WireGuardTunnel
+
+    @WireGuardTunnel.setter
+    def WireGuardTunnel(self, WireGuardTunnel):
+        self._WireGuardTunnel = WireGuardTunnel
+
 
     def _deserialize(self, params):
         self._AreaId = params.get("AreaId")
-        self._Protocol = params.get("Protocol")
-        self._ServiceName = params.get("ServiceName")
         self._Levels = params.get("Levels")
-        self._ServiceType = params.get("ServiceType")
-        self._ServicePort = params.get("ServicePort")
-        self._ServiceId = params.get("ServiceId")
+        self._Protocol = params.get("Protocol")
         self._ServiceAddress = params.get("ServiceAddress")
-        self._DirectConn = params.get("DirectConn")
-        self._ConnectivityCheckSwitch = params.get("ConnectivityCheckSwitch")
+        self._ServiceId = params.get("ServiceId")
+        self._ServiceName = params.get("ServiceName")
+        self._ServicePort = params.get("ServicePort")
+        self._ServiceType = params.get("ServiceType")
         self._ConnectivityCheckInterval = params.get("ConnectivityCheckInterval")
         self._ConnectivityCheckIntervalUnit = params.get("ConnectivityCheckIntervalUnit")
-        self._ServiceNetwork = params.get("ServiceNetwork")
-        self._WireGuardTunnel = params.get("WireGuardTunnel")
+        self._ConnectivityCheckSwitch = params.get("ConnectivityCheckSwitch")
         self._Description = params.get("Description")
-        self._URLAuditState = params.get("URLAuditState")
+        self._DirectConn = params.get("DirectConn")
+        self._ServiceNetwork = params.get("ServiceNetwork")
         self._URLAuditId = params.get("URLAuditId")
+        self._URLAuditState = params.get("URLAuditState")
         self._URLPath = params.get("URLPath")
+        self._WireGuardTunnel = params.get("WireGuardTunnel")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -18030,6 +18531,220 @@ class ModifyDeviceTrustStatusResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class ModifyINacNetDevConfigRequest(AbstractModel):
+    r"""ModifyINacNetDevConfig请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>设备ID</p>
+        :type Id: int
+        :param _Name: <p>设备名称</p>
+        :type Name: str
+        :param _Ip: <p>IP地址</p>
+        :type Ip: str
+        :param _Mac: <p>MAC地址</p>
+        :type Mac: str
+        :param _CoAPort: <p>CoA端口</p>
+        :type CoAPort: int
+        :param _UseType: <p>开启能力类型（1:访客wifi, 2:员工wifi, 3:有线）</p>
+        :type UseType: list of int
+        :param _AuthAddress: <p>认证地址</p>
+        :type AuthAddress: str
+        :param _UsernameField: <p>用户名字段</p>
+        :type UsernameField: str
+        :param _PasswordField: <p>密码字段</p>
+        :type PasswordField: str
+        :param _Brand: <p>品牌</p>
+        :type Brand: str
+        :param _CustomField: <p>自定义字段</p>
+        :type CustomField: str
+        """
+        self._Id = None
+        self._Name = None
+        self._Ip = None
+        self._Mac = None
+        self._CoAPort = None
+        self._UseType = None
+        self._AuthAddress = None
+        self._UsernameField = None
+        self._PasswordField = None
+        self._Brand = None
+        self._CustomField = None
+
+    @property
+    def Id(self):
+        r"""<p>设备ID</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Name(self):
+        r"""<p>设备名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Ip(self):
+        r"""<p>IP地址</p>
+        :rtype: str
+        """
+        return self._Ip
+
+    @Ip.setter
+    def Ip(self, Ip):
+        self._Ip = Ip
+
+    @property
+    def Mac(self):
+        r"""<p>MAC地址</p>
+        :rtype: str
+        """
+        return self._Mac
+
+    @Mac.setter
+    def Mac(self, Mac):
+        self._Mac = Mac
+
+    @property
+    def CoAPort(self):
+        r"""<p>CoA端口</p>
+        :rtype: int
+        """
+        return self._CoAPort
+
+    @CoAPort.setter
+    def CoAPort(self, CoAPort):
+        self._CoAPort = CoAPort
+
+    @property
+    def UseType(self):
+        r"""<p>开启能力类型（1:访客wifi, 2:员工wifi, 3:有线）</p>
+        :rtype: list of int
+        """
+        return self._UseType
+
+    @UseType.setter
+    def UseType(self, UseType):
+        self._UseType = UseType
+
+    @property
+    def AuthAddress(self):
+        r"""<p>认证地址</p>
+        :rtype: str
+        """
+        return self._AuthAddress
+
+    @AuthAddress.setter
+    def AuthAddress(self, AuthAddress):
+        self._AuthAddress = AuthAddress
+
+    @property
+    def UsernameField(self):
+        r"""<p>用户名字段</p>
+        :rtype: str
+        """
+        return self._UsernameField
+
+    @UsernameField.setter
+    def UsernameField(self, UsernameField):
+        self._UsernameField = UsernameField
+
+    @property
+    def PasswordField(self):
+        r"""<p>密码字段</p>
+        :rtype: str
+        """
+        return self._PasswordField
+
+    @PasswordField.setter
+    def PasswordField(self, PasswordField):
+        self._PasswordField = PasswordField
+
+    @property
+    def Brand(self):
+        r"""<p>品牌</p>
+        :rtype: str
+        """
+        return self._Brand
+
+    @Brand.setter
+    def Brand(self, Brand):
+        self._Brand = Brand
+
+    @property
+    def CustomField(self):
+        r"""<p>自定义字段</p>
+        :rtype: str
+        """
+        return self._CustomField
+
+    @CustomField.setter
+    def CustomField(self, CustomField):
+        self._CustomField = CustomField
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._Name = params.get("Name")
+        self._Ip = params.get("Ip")
+        self._Mac = params.get("Mac")
+        self._CoAPort = params.get("CoAPort")
+        self._UseType = params.get("UseType")
+        self._AuthAddress = params.get("AuthAddress")
+        self._UsernameField = params.get("UsernameField")
+        self._PasswordField = params.get("PasswordField")
+        self._Brand = params.get("Brand")
+        self._CustomField = params.get("CustomField")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyINacNetDevConfigResponse(AbstractModel):
+    r"""ModifyINacNetDevConfig返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class ModifyVirtualDeviceGroupsReqItem(AbstractModel):
     r"""操作的设备列表
 
@@ -18208,6 +18923,348 @@ class ModifyVirtualDeviceGroupsResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._RequestId = params.get("RequestId")
+
+
+class NetDevRadiusInfo(AbstractModel):
+    r"""Radius列表
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: <p>名称</p>
+        :type Name: str
+        :param _Ip: <p>IP地址</p>
+        :type Ip: str
+        :param _EmployeeAuthPort: <p>员工认证端口</p>
+        :type EmployeeAuthPort: int
+        :param _EmployeeAccountingPort: <p>员工计费端口</p>
+        :type EmployeeAccountingPort: int
+        :param _GuestAuthPort: <p>访客认证端口</p>
+        :type GuestAuthPort: int
+        :param _GuestAccountingPort: <p>访客计费端口</p>
+        :type GuestAccountingPort: int
+        :param _WiredAccountingPort: <p>有线计费端口</p>
+        :type WiredAccountingPort: int
+        :param _WiredAuthPort: <p>有线认证端口</p>
+        :type WiredAuthPort: int
+        """
+        self._Name = None
+        self._Ip = None
+        self._EmployeeAuthPort = None
+        self._EmployeeAccountingPort = None
+        self._GuestAuthPort = None
+        self._GuestAccountingPort = None
+        self._WiredAccountingPort = None
+        self._WiredAuthPort = None
+
+    @property
+    def Name(self):
+        r"""<p>名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Ip(self):
+        r"""<p>IP地址</p>
+        :rtype: str
+        """
+        return self._Ip
+
+    @Ip.setter
+    def Ip(self, Ip):
+        self._Ip = Ip
+
+    @property
+    def EmployeeAuthPort(self):
+        r"""<p>员工认证端口</p>
+        :rtype: int
+        """
+        return self._EmployeeAuthPort
+
+    @EmployeeAuthPort.setter
+    def EmployeeAuthPort(self, EmployeeAuthPort):
+        self._EmployeeAuthPort = EmployeeAuthPort
+
+    @property
+    def EmployeeAccountingPort(self):
+        r"""<p>员工计费端口</p>
+        :rtype: int
+        """
+        return self._EmployeeAccountingPort
+
+    @EmployeeAccountingPort.setter
+    def EmployeeAccountingPort(self, EmployeeAccountingPort):
+        self._EmployeeAccountingPort = EmployeeAccountingPort
+
+    @property
+    def GuestAuthPort(self):
+        r"""<p>访客认证端口</p>
+        :rtype: int
+        """
+        return self._GuestAuthPort
+
+    @GuestAuthPort.setter
+    def GuestAuthPort(self, GuestAuthPort):
+        self._GuestAuthPort = GuestAuthPort
+
+    @property
+    def GuestAccountingPort(self):
+        r"""<p>访客计费端口</p>
+        :rtype: int
+        """
+        return self._GuestAccountingPort
+
+    @GuestAccountingPort.setter
+    def GuestAccountingPort(self, GuestAccountingPort):
+        self._GuestAccountingPort = GuestAccountingPort
+
+    @property
+    def WiredAccountingPort(self):
+        r"""<p>有线计费端口</p>
+        :rtype: int
+        """
+        return self._WiredAccountingPort
+
+    @WiredAccountingPort.setter
+    def WiredAccountingPort(self, WiredAccountingPort):
+        self._WiredAccountingPort = WiredAccountingPort
+
+    @property
+    def WiredAuthPort(self):
+        r"""<p>有线认证端口</p>
+        :rtype: int
+        """
+        return self._WiredAuthPort
+
+    @WiredAuthPort.setter
+    def WiredAuthPort(self, WiredAuthPort):
+        self._WiredAuthPort = WiredAuthPort
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Ip = params.get("Ip")
+        self._EmployeeAuthPort = params.get("EmployeeAuthPort")
+        self._EmployeeAccountingPort = params.get("EmployeeAccountingPort")
+        self._GuestAuthPort = params.get("GuestAuthPort")
+        self._GuestAccountingPort = params.get("GuestAccountingPort")
+        self._WiredAccountingPort = params.get("WiredAccountingPort")
+        self._WiredAuthPort = params.get("WiredAuthPort")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class NetDeviceDetail(AbstractModel):
+    r"""网络设备列表
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>设备ID</p>
+        :type Id: int
+        :param _Name: <p>设备名称</p>
+        :type Name: str
+        :param _Ip: <p>IP地址</p>
+        :type Ip: str
+        :param _Mac: <p>MAC地址</p>
+        :type Mac: str
+        :param _CoAPort: <p>CoA端口</p>
+        :type CoAPort: int
+        :param _UseType: <p>开启能力类型（1:访客wifi, 2:员工wifi, 3:有线）</p>
+        :type UseType: list of int
+        :param _Secret: <p>共享密钥</p>
+        :type Secret: str
+        :param _AuthAddress: <p>认证地址</p>
+        :type AuthAddress: str
+        :param _UsernameField: <p>用户名字段</p>
+        :type UsernameField: str
+        :param _PasswordField: <p>密码字段</p>
+        :type PasswordField: str
+        :param _Brand: <p>品牌</p>
+        :type Brand: str
+        :param _CustomField: <p>自定义字段</p>
+        :type CustomField: str
+        """
+        self._Id = None
+        self._Name = None
+        self._Ip = None
+        self._Mac = None
+        self._CoAPort = None
+        self._UseType = None
+        self._Secret = None
+        self._AuthAddress = None
+        self._UsernameField = None
+        self._PasswordField = None
+        self._Brand = None
+        self._CustomField = None
+
+    @property
+    def Id(self):
+        r"""<p>设备ID</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Name(self):
+        r"""<p>设备名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Ip(self):
+        r"""<p>IP地址</p>
+        :rtype: str
+        """
+        return self._Ip
+
+    @Ip.setter
+    def Ip(self, Ip):
+        self._Ip = Ip
+
+    @property
+    def Mac(self):
+        r"""<p>MAC地址</p>
+        :rtype: str
+        """
+        return self._Mac
+
+    @Mac.setter
+    def Mac(self, Mac):
+        self._Mac = Mac
+
+    @property
+    def CoAPort(self):
+        r"""<p>CoA端口</p>
+        :rtype: int
+        """
+        return self._CoAPort
+
+    @CoAPort.setter
+    def CoAPort(self, CoAPort):
+        self._CoAPort = CoAPort
+
+    @property
+    def UseType(self):
+        r"""<p>开启能力类型（1:访客wifi, 2:员工wifi, 3:有线）</p>
+        :rtype: list of int
+        """
+        return self._UseType
+
+    @UseType.setter
+    def UseType(self, UseType):
+        self._UseType = UseType
+
+    @property
+    def Secret(self):
+        r"""<p>共享密钥</p>
+        :rtype: str
+        """
+        return self._Secret
+
+    @Secret.setter
+    def Secret(self, Secret):
+        self._Secret = Secret
+
+    @property
+    def AuthAddress(self):
+        r"""<p>认证地址</p>
+        :rtype: str
+        """
+        return self._AuthAddress
+
+    @AuthAddress.setter
+    def AuthAddress(self, AuthAddress):
+        self._AuthAddress = AuthAddress
+
+    @property
+    def UsernameField(self):
+        r"""<p>用户名字段</p>
+        :rtype: str
+        """
+        return self._UsernameField
+
+    @UsernameField.setter
+    def UsernameField(self, UsernameField):
+        self._UsernameField = UsernameField
+
+    @property
+    def PasswordField(self):
+        r"""<p>密码字段</p>
+        :rtype: str
+        """
+        return self._PasswordField
+
+    @PasswordField.setter
+    def PasswordField(self, PasswordField):
+        self._PasswordField = PasswordField
+
+    @property
+    def Brand(self):
+        r"""<p>品牌</p>
+        :rtype: str
+        """
+        return self._Brand
+
+    @Brand.setter
+    def Brand(self, Brand):
+        self._Brand = Brand
+
+    @property
+    def CustomField(self):
+        r"""<p>自定义字段</p>
+        :rtype: str
+        """
+        return self._CustomField
+
+    @CustomField.setter
+    def CustomField(self, CustomField):
+        self._CustomField = CustomField
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._Name = params.get("Name")
+        self._Ip = params.get("Ip")
+        self._Mac = params.get("Mac")
+        self._CoAPort = params.get("CoAPort")
+        self._UseType = params.get("UseType")
+        self._Secret = params.get("Secret")
+        self._AuthAddress = params.get("AuthAddress")
+        self._UsernameField = params.get("UsernameField")
+        self._PasswordField = params.get("PasswordField")
+        self._Brand = params.get("Brand")
+        self._CustomField = params.get("CustomField")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
 
 
 class OptionsItem(AbstractModel):
@@ -19394,7 +20451,7 @@ class UnbindVirtualAccountsRequest(AbstractModel):
         :type AccountIdList: list of int
         :param _AccountUserList: <p>Comment: 要取消绑定的账户(目录MenuId+登录账号UserId)集合，与AccountIdList二选一或并用，查不到的账号会被跳过;Required:false</p>
         :type AccountUserList: list of AccountUserIdItem
-        :param _DomainInstanceId: Comment: 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+        :param _DomainInstanceId: <p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
         :type DomainInstanceId: str
         """
         self._VirtualGroupId = None
@@ -19437,7 +20494,7 @@ class UnbindVirtualAccountsRequest(AbstractModel):
 
     @property
     def DomainInstanceId(self):
-        r"""Comment: 管理域实例ID，用于CAM管理域权限分配。若企业未进行管理域的划分，可直接传入根域"1"，此时表示针对当前企业的全部设备和账号进行接口CRUD，具体CRUD的影响范围限制于相应接口的入参。
+        r"""<p>管理域ID，用于表示管理员当前所处的管辖范围。若企业未进行管理域的划分，可直接传入根域&quot;1&quot;，此时表示针对当前企业的全部设备和账号进行接口CRUD。若企业配置了管理域划分，可结合当前管理员有权限管辖的域，传入对应的域 ID，域 ID 对应数值在页面「系统通用设置」-「管理员及权限」-「管理域列表」-“域ID”列</p>
         :rtype: str
         """
         return self._DomainInstanceId

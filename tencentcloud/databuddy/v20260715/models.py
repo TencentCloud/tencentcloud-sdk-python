@@ -21049,6 +21049,9 @@ class GetWorkflowTaskRunRsp(AbstractModel):
         :param _FileArrivalConfig: <p>工作流调度文件到达方式配置</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type FileArrivalConfig: :class:`tencentcloud.databuddy.v20260715.models.FileArrivalConfig`
+        :param _OutputParams: <p>任务输出参数（JSON 字符串）。物理任务来自执行平台 BatchDescribeJobMetaData 的 ParamJson，质量任务取 RunResult。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type OutputParams: str
         """
         self._TaskName = None
         self._WorkflowTaskRunId = None
@@ -21090,6 +21093,7 @@ class GetWorkflowTaskRunRsp(AbstractModel):
         self._InnerWorkflowTaskRun = None
         self._ScheduledTime = None
         self._FileArrivalConfig = None
+        self._OutputParams = None
 
     @property
     def TaskName(self):
@@ -21571,6 +21575,18 @@ class GetWorkflowTaskRunRsp(AbstractModel):
     def FileArrivalConfig(self, FileArrivalConfig):
         self._FileArrivalConfig = FileArrivalConfig
 
+    @property
+    def OutputParams(self):
+        r"""<p>任务输出参数（JSON 字符串）。物理任务来自执行平台 BatchDescribeJobMetaData 的 ParamJson，质量任务取 RunResult。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._OutputParams
+
+    @OutputParams.setter
+    def OutputParams(self, OutputParams):
+        self._OutputParams = OutputParams
+
 
     def _deserialize(self, params):
         self._TaskName = params.get("TaskName")
@@ -21622,6 +21638,7 @@ class GetWorkflowTaskRunRsp(AbstractModel):
         if params.get("FileArrivalConfig") is not None:
             self._FileArrivalConfig = FileArrivalConfig()
             self._FileArrivalConfig._deserialize(params.get("FileArrivalConfig"))
+        self._OutputParams = params.get("OutputParams")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -53586,6 +53603,9 @@ class WorkflowTaskRun(AbstractModel):
         :param _FileArrivalConfig: <p>工作流调度文件到达方式配置</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type FileArrivalConfig: :class:`tencentcloud.databuddy.v20260715.models.FileArrivalConfig`
+        :param _OutputParams: <p>任务输出参数（JSON 字符串）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type OutputParams: str
         """
         self._TaskName = None
         self._WorkflowTaskRunId = None
@@ -53628,6 +53648,7 @@ class WorkflowTaskRun(AbstractModel):
         self._InnerTask = None
         self._ScheduledTime = None
         self._FileArrivalConfig = None
+        self._OutputParams = None
 
     @property
     def TaskName(self):
@@ -54121,6 +54142,18 @@ class WorkflowTaskRun(AbstractModel):
     def FileArrivalConfig(self, FileArrivalConfig):
         self._FileArrivalConfig = FileArrivalConfig
 
+    @property
+    def OutputParams(self):
+        r"""<p>任务输出参数（JSON 字符串）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._OutputParams
+
+    @OutputParams.setter
+    def OutputParams(self, OutputParams):
+        self._OutputParams = OutputParams
+
 
     def _deserialize(self, params):
         self._TaskName = params.get("TaskName")
@@ -54175,6 +54208,7 @@ class WorkflowTaskRun(AbstractModel):
         if params.get("FileArrivalConfig") is not None:
             self._FileArrivalConfig = FileArrivalConfig()
             self._FileArrivalConfig._deserialize(params.get("FileArrivalConfig"))
+        self._OutputParams = params.get("OutputParams")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

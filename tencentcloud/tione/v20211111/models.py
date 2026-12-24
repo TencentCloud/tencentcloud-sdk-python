@@ -66283,10 +66283,13 @@ class TrainToolConfig(AbstractModel):
         :type HangMonitorNodes: list of str
         :param _LogHangTimeoutInMinute: <p>Hang 超时时间</p><p>取值范围：[1, 14400]</p><p>单位：分</p>
         :type LogHangTimeoutInMinute: int
+        :param _EnableProfiling: <p>是否开启训练诊断</p><p>默认值：false</p><p>只能在创建任务时指定，运行中不可修改；任务重启沿用创建时的值。</p>
+        :type EnableProfiling: bool
         """
         self._EnableHangMonitor = None
         self._HangMonitorNodes = None
         self._LogHangTimeoutInMinute = None
+        self._EnableProfiling = None
 
     @property
     def EnableHangMonitor(self):
@@ -66321,11 +66324,23 @@ class TrainToolConfig(AbstractModel):
     def LogHangTimeoutInMinute(self, LogHangTimeoutInMinute):
         self._LogHangTimeoutInMinute = LogHangTimeoutInMinute
 
+    @property
+    def EnableProfiling(self):
+        r"""<p>是否开启训练诊断</p><p>默认值：false</p><p>只能在创建任务时指定，运行中不可修改；任务重启沿用创建时的值。</p>
+        :rtype: bool
+        """
+        return self._EnableProfiling
+
+    @EnableProfiling.setter
+    def EnableProfiling(self, EnableProfiling):
+        self._EnableProfiling = EnableProfiling
+
 
     def _deserialize(self, params):
         self._EnableHangMonitor = params.get("EnableHangMonitor")
         self._HangMonitorNodes = params.get("HangMonitorNodes")
         self._LogHangTimeoutInMinute = params.get("LogHangTimeoutInMinute")
+        self._EnableProfiling = params.get("EnableProfiling")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -67690,6 +67705,8 @@ class TrainingTaskSetItem(AbstractModel):
         :type Envs: list of EnvVar
         :param _LatestOperatorInfo: <p>操作者信息</p>
         :type LatestOperatorInfo: :class:`tencentcloud.tione.v20211111.models.OperatorInfo`
+        :param _LatestInstanceId: <p>训练任务最新实例ID</p>
+        :type LatestInstanceId: str
         """
         self._Id = None
         self._Name = None
@@ -67720,6 +67737,7 @@ class TrainingTaskSetItem(AbstractModel):
         self._AppId = None
         self._Envs = None
         self._LatestOperatorInfo = None
+        self._LatestInstanceId = None
 
     @property
     def Id(self):
@@ -68055,6 +68073,17 @@ class TrainingTaskSetItem(AbstractModel):
     def LatestOperatorInfo(self, LatestOperatorInfo):
         self._LatestOperatorInfo = LatestOperatorInfo
 
+    @property
+    def LatestInstanceId(self):
+        r"""<p>训练任务最新实例ID</p>
+        :rtype: str
+        """
+        return self._LatestInstanceId
+
+    @LatestInstanceId.setter
+    def LatestInstanceId(self, LatestInstanceId):
+        self._LatestInstanceId = LatestInstanceId
+
 
     def _deserialize(self, params):
         self._Id = params.get("Id")
@@ -68107,6 +68136,7 @@ class TrainingTaskSetItem(AbstractModel):
         if params.get("LatestOperatorInfo") is not None:
             self._LatestOperatorInfo = OperatorInfo()
             self._LatestOperatorInfo._deserialize(params.get("LatestOperatorInfo"))
+        self._LatestInstanceId = params.get("LatestInstanceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

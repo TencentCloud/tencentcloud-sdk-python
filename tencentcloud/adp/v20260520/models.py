@@ -11702,6 +11702,8 @@ class Conversation(AbstractModel):
         :type Title: str
         :param _AgentId: <p>会话使用的用户端 AgentId</p>
         :type AgentId: str
+        :param _LastMessageTime: <p>最后一次消息时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type LastMessageTime: str
         """
         self._AppId = None
         self._ConversationId = None
@@ -11710,6 +11712,7 @@ class Conversation(AbstractModel):
         self._UpdateTime = None
         self._Title = None
         self._AgentId = None
+        self._LastMessageTime = None
 
     @property
     def AppId(self):
@@ -11788,6 +11791,17 @@ class Conversation(AbstractModel):
     def AgentId(self, AgentId):
         self._AgentId = AgentId
 
+    @property
+    def LastMessageTime(self):
+        r"""<p>最后一次消息时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._LastMessageTime
+
+    @LastMessageTime.setter
+    def LastMessageTime(self, LastMessageTime):
+        self._LastMessageTime = LastMessageTime
+
 
     def _deserialize(self, params):
         self._AppId = params.get("AppId")
@@ -11797,6 +11811,7 @@ class Conversation(AbstractModel):
         self._UpdateTime = params.get("UpdateTime")
         self._Title = params.get("Title")
         self._AgentId = params.get("AgentId")
+        self._LastMessageTime = params.get("LastMessageTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -23233,8 +23248,10 @@ class DescribeConversationListRequest(AbstractModel):
         :type ShareCode: str
         :param _UserId: <p>Type=CONVERSATION_TYPE_API 时必填，访客ID</p>
         :type UserId: str
-        :param _AgentId: <p>用户端 AgentId，当需要查询基于用户端 AgentId 创建的会话时使用</p>
+        :param _AgentId: <p>用户端 AgentId，当需要查询基于用户端 AgentId 创建的会话时使用。传空表示查默认配置下的会话</p>
         :type AgentId: str
+        :param _IgnoreAgentId: <p>是否使用AgentId筛选会话</p>
+        :type IgnoreAgentId: bool
         """
         self._Type = None
         self._AppId = None
@@ -23247,6 +23264,7 @@ class DescribeConversationListRequest(AbstractModel):
         self._ShareCode = None
         self._UserId = None
         self._AgentId = None
+        self._IgnoreAgentId = None
 
     @property
     def Type(self):
@@ -23360,7 +23378,7 @@ class DescribeConversationListRequest(AbstractModel):
 
     @property
     def AgentId(self):
-        r"""<p>用户端 AgentId，当需要查询基于用户端 AgentId 创建的会话时使用</p>
+        r"""<p>用户端 AgentId，当需要查询基于用户端 AgentId 创建的会话时使用。传空表示查默认配置下的会话</p>
         :rtype: str
         """
         return self._AgentId
@@ -23368,6 +23386,17 @@ class DescribeConversationListRequest(AbstractModel):
     @AgentId.setter
     def AgentId(self, AgentId):
         self._AgentId = AgentId
+
+    @property
+    def IgnoreAgentId(self):
+        r"""<p>是否使用AgentId筛选会话</p>
+        :rtype: bool
+        """
+        return self._IgnoreAgentId
+
+    @IgnoreAgentId.setter
+    def IgnoreAgentId(self, IgnoreAgentId):
+        self._IgnoreAgentId = IgnoreAgentId
 
 
     def _deserialize(self, params):
@@ -23382,6 +23411,7 @@ class DescribeConversationListRequest(AbstractModel):
         self._ShareCode = params.get("ShareCode")
         self._UserId = params.get("UserId")
         self._AgentId = params.get("AgentId")
+        self._IgnoreAgentId = params.get("IgnoreAgentId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

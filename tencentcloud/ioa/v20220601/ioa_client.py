@@ -73,7 +73,7 @@ class IoaClient(AbstractClient):
 
 
     def CreateBusinessResource(self, request):
-        r"""创建业务资源
+        r"""创建业务资源，会对一些必填参数进行校验和参数合法性校验，创建业务资源时，先调用下校验相同业务资源接口，看资源是不是有冲突。创建时也会做校验，但没有返回对应的异常信息
 
         :param request: Request instance for CreateBusinessResource.
         :type request: :class:`tencentcloud.ioa.v20220601.models.CreateBusinessResourceRequest`
@@ -201,6 +201,29 @@ class IoaClient(AbstractClient):
             body = self.call("CreateDeviceVirtualGroup", params, headers=headers)
             response = json.loads(body)
             model = models.CreateDeviceVirtualGroupResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateINacNetDev(self, request):
+        r"""创建网络设备
+
+        :param request: Request instance for CreateINacNetDev.
+        :type request: :class:`tencentcloud.ioa.v20220601.models.CreateINacNetDevRequest`
+        :rtype: :class:`tencentcloud.ioa.v20220601.models.CreateINacNetDevResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateINacNetDev", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateINacNetDevResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -371,8 +394,31 @@ class IoaClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DeleteINacNetDev(self, request):
+        r"""删除网络设备
+
+        :param request: Request instance for DeleteINacNetDev.
+        :type request: :class:`tencentcloud.ioa.v20220601.models.DeleteINacNetDevRequest`
+        :rtype: :class:`tencentcloud.ioa.v20220601.models.DeleteINacNetDevResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteINacNetDev", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteINacNetDevResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeAccountGroups(self, request):
-        r"""以分页的方式查询账号分组列表，私有化调用path为：/capi/Assets/DescribeAccountGroups
+        r"""以分页的方式查询账号分组列表
 
         :param request: Request instance for DescribeAccountGroups.
         :type request: :class:`tencentcloud.ioa.v20220601.models.DescribeAccountGroupsRequest`
@@ -856,6 +902,29 @@ class IoaClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeINacNetDeviceList(self, request):
+        r"""获取网络设备列表
+
+        :param request: Request instance for DescribeINacNetDeviceList.
+        :type request: :class:`tencentcloud.ioa.v20220601.models.DescribeINacNetDeviceListRequest`
+        :rtype: :class:`tencentcloud.ioa.v20220601.models.DescribeINacNetDeviceListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeINacNetDeviceList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeINacNetDeviceListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeLocalAccounts(self, request):
         r"""获取账号列表，支持分页，模糊搜索，私有化调用path为：/capi/Assets/Account/DescribeLocalAccounts
 
@@ -1064,7 +1133,7 @@ class IoaClient(AbstractClient):
 
 
     def DescribeVirtualAccounts(self, request):
-        r"""列表虚拟组的账户，私有化调用path为：/capi/Assets/AccountVirtualGroup/DescribeVirtualAccounts，从7.x版本开始支持
+        r"""列表虚拟组的账户
 
         :param request: Request instance for DescribeVirtualAccounts.
         :type request: :class:`tencentcloud.ioa.v20220601.models.DescribeVirtualAccountsRequest`
@@ -1225,7 +1294,7 @@ class IoaClient(AbstractClient):
 
 
     def ModifyBusinessResource(self, request):
-        r"""修改业务资源
+        r"""修改业务资源，会对一些必填参数进行校验和参数合法性校验，修改业务资源时，先调用下校验相同业务资源接口，看资源是不是有冲突。修改时也会做校验，但没有返回对应的异常信息
 
         :param request: Request instance for ModifyBusinessResource.
         :type request: :class:`tencentcloud.ioa.v20220601.models.ModifyBusinessResourceRequest`
@@ -1330,6 +1399,29 @@ class IoaClient(AbstractClient):
             body = self.call("ModifyDeviceTrustStatus", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyDeviceTrustStatusResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyINacNetDevConfig(self, request):
+        r"""修改网络设备配置
+
+        :param request: Request instance for ModifyINacNetDevConfig.
+        :type request: :class:`tencentcloud.ioa.v20220601.models.ModifyINacNetDevConfigRequest`
+        :rtype: :class:`tencentcloud.ioa.v20220601.models.ModifyINacNetDevConfigResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyINacNetDevConfig", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyINacNetDevConfigResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

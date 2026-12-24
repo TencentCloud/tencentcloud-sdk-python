@@ -1084,12 +1084,11 @@ class InputCryptoManageMarketingRisk(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _IsAuthorized: 是否授权：1已授权，否则未授权。
- 调用全栈式风控引擎接口服务时，客户需先明确授权。
+        :param _IsAuthorized: <p>是否授权：1已授权，否则未授权。 调用风险识别RCE接口服务时，客户需先明确授权。</p>
         :type IsAuthorized: str
-        :param _CryptoType: 加密类型：1AES加密
+        :param _CryptoType: <p>加密类型：1AES加密</p>
         :type CryptoType: str
-        :param _CryptoContent: 加密内容，非空时接口采用加密模式。
+        :param _CryptoContent: <p>加密内容，非空时接口采用加密模式。</p>
         :type CryptoContent: str
         """
         self._IsAuthorized = None
@@ -1098,8 +1097,7 @@ class InputCryptoManageMarketingRisk(AbstractModel):
 
     @property
     def IsAuthorized(self):
-        r"""是否授权：1已授权，否则未授权。
- 调用全栈式风控引擎接口服务时，客户需先明确授权。
+        r"""<p>是否授权：1已授权，否则未授权。 调用风险识别RCE接口服务时，客户需先明确授权。</p>
         :rtype: str
         """
         return self._IsAuthorized
@@ -1110,7 +1108,7 @@ class InputCryptoManageMarketingRisk(AbstractModel):
 
     @property
     def CryptoType(self):
-        r"""加密类型：1AES加密
+        r"""<p>加密类型：1AES加密</p>
         :rtype: str
         """
         return self._CryptoType
@@ -1121,7 +1119,7 @@ class InputCryptoManageMarketingRisk(AbstractModel):
 
     @property
     def CryptoContent(self):
-        r"""加密内容，非空时接口采用加密模式。
+        r"""<p>加密内容，非空时接口采用加密模式。</p>
         :rtype: str
         """
         return self._CryptoContent
@@ -1583,7 +1581,7 @@ class InputImportNameListDataFront(AbstractModel):
 
 
 class InputManageMarketingRisk(AbstractModel):
-    r"""全栈式风控引擎入参
+    r"""风险识别RCE入参
 
     """
 
@@ -3982,7 +3980,7 @@ class OutputImportNameListDataFront(AbstractModel):
 
 
 class OutputManageMarketingRisk(AbstractModel):
-    r"""全栈式风控引擎出参
+    r"""风险识别RCE出参
 
     """
 
@@ -4067,7 +4065,7 @@ class OutputManageMarketingRisk(AbstractModel):
 
 
 class OutputManageMarketingRiskValue(AbstractModel):
-    r"""全栈式风控引擎出参值
+    r"""风险识别RCE出参值
 
     """
 
