@@ -14558,6 +14558,8 @@ class InstanceUserInfo(AbstractModel):
         :type EnablePasswordRotation: int
         :param _Description: <p>自定义描述</p>
         :type Description: str
+        :param _AccountStatus: <p>账号状态：LOCKED、UNLOCKED</p>
+        :type AccountStatus: str
         """
         self._UserName = None
         self._Database = None
@@ -14568,6 +14570,7 @@ class InstanceUserInfo(AbstractModel):
         self._ConsolePassUpdateTime = None
         self._EnablePasswordRotation = None
         self._Description = None
+        self._AccountStatus = None
 
     @property
     def UserName(self):
@@ -14668,6 +14671,17 @@ class InstanceUserInfo(AbstractModel):
     def Description(self, Description):
         self._Description = Description
 
+    @property
+    def AccountStatus(self):
+        r"""<p>账号状态：LOCKED、UNLOCKED</p>
+        :rtype: str
+        """
+        return self._AccountStatus
+
+    @AccountStatus.setter
+    def AccountStatus(self, AccountStatus):
+        self._AccountStatus = AccountStatus
+
 
     def _deserialize(self, params):
         self._UserName = params.get("UserName")
@@ -14689,6 +14703,7 @@ class InstanceUserInfo(AbstractModel):
         self._ConsolePassUpdateTime = params.get("ConsolePassUpdateTime")
         self._EnablePasswordRotation = params.get("EnablePasswordRotation")
         self._Description = params.get("Description")
+        self._AccountStatus = params.get("AccountStatus")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -20924,6 +20939,8 @@ class UpdateInstanceUserRequest(AbstractModel):
         :type AuthRole: list of Auth
         :param _Description: <p>用户描述（可选，为空则不修改描述）</p>
         :type Description: str
+        :param _AccountStatus: <p>账号状态：LOCKED、UNLOCKED</p>
+        :type AccountStatus: str
         """
         self._InstanceId = None
         self._UserName = None
@@ -20933,6 +20950,7 @@ class UpdateInstanceUserRequest(AbstractModel):
         self._Roles = None
         self._AuthRole = None
         self._Description = None
+        self._AccountStatus = None
 
     @property
     def InstanceId(self):
@@ -21022,6 +21040,17 @@ class UpdateInstanceUserRequest(AbstractModel):
     def Description(self, Description):
         self._Description = Description
 
+    @property
+    def AccountStatus(self):
+        r"""<p>账号状态：LOCKED、UNLOCKED</p>
+        :rtype: str
+        """
+        return self._AccountStatus
+
+    @AccountStatus.setter
+    def AccountStatus(self, AccountStatus):
+        self._AccountStatus = AccountStatus
+
 
     def _deserialize(self, params):
         self._InstanceId = params.get("InstanceId")
@@ -21042,6 +21071,7 @@ class UpdateInstanceUserRequest(AbstractModel):
                 obj._deserialize(item)
                 self._AuthRole.append(obj)
         self._Description = params.get("Description")
+        self._AccountStatus = params.get("AccountStatus")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

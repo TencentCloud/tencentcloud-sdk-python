@@ -15421,7 +15421,7 @@ class LoginSetting(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TimeOut: <p>登录会话超时，10分钟，20分钟，30分钟，默认20分钟</p>
+        :param _TimeOut: <p>登录会话超时时间</p><p>取值范围：[10, 1440]</p><p>单位：分</p><p>该字段准备废弃，推荐使用Timeout</p>
         :type TimeOut: int
         :param _LockThreshold: <p>连续密码错误次数，超过锁定账号，3-5</p>
         :type LockThreshold: int
@@ -15433,6 +15433,8 @@ class LoginSetting(AbstractModel):
         :type EnableSingleLogin: int
         :param _EnableDeviceFingerprintVerify: <p>主机指纹校验开关</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
         :type EnableDeviceFingerprintVerify: int
+        :param _Timeout: <p>登录会话超时时间</p><p>取值范围：[10, 1440]</p><p>单位：分</p>
+        :type Timeout: int
         """
         self._TimeOut = None
         self._LockThreshold = None
@@ -15440,10 +15442,11 @@ class LoginSetting(AbstractModel):
         self._InactiveUserLock = None
         self._EnableSingleLogin = None
         self._EnableDeviceFingerprintVerify = None
+        self._Timeout = None
 
     @property
     def TimeOut(self):
-        r"""<p>登录会话超时，10分钟，20分钟，30分钟，默认20分钟</p>
+        r"""<p>登录会话超时时间</p><p>取值范围：[10, 1440]</p><p>单位：分</p><p>该字段准备废弃，推荐使用Timeout</p>
         :rtype: int
         """
         return self._TimeOut
@@ -15507,6 +15510,17 @@ class LoginSetting(AbstractModel):
     def EnableDeviceFingerprintVerify(self, EnableDeviceFingerprintVerify):
         self._EnableDeviceFingerprintVerify = EnableDeviceFingerprintVerify
 
+    @property
+    def Timeout(self):
+        r"""<p>登录会话超时时间</p><p>取值范围：[10, 1440]</p><p>单位：分</p>
+        :rtype: int
+        """
+        return self._Timeout
+
+    @Timeout.setter
+    def Timeout(self, Timeout):
+        self._Timeout = Timeout
+
 
     def _deserialize(self, params):
         self._TimeOut = params.get("TimeOut")
@@ -15515,6 +15529,7 @@ class LoginSetting(AbstractModel):
         self._InactiveUserLock = params.get("InactiveUserLock")
         self._EnableSingleLogin = params.get("EnableSingleLogin")
         self._EnableDeviceFingerprintVerify = params.get("EnableDeviceFingerprintVerify")
+        self._Timeout = params.get("Timeout")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

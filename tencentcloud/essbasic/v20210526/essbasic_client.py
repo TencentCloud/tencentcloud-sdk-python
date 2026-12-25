@@ -3225,6 +3225,44 @@ class EssbasicClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifyFlowApproverPinCodes(self, request):
+        r"""在已发起的合同中，可对 PIN 码授权签类型签署方（本方企业 PIN 码授权、他方企业 PIN 码授权、个人 PIN 码授权）的 PinCode 进行更新操作，主要分为以下两个层面：
+
+          1. <b> 批量层面</b>：单次最多可更新 100 个合同，各合同独立校验、独立返回结果，单个合同处理失败不影响其余合同。
+          2. <b> 签署方层面</b>：同一合同下各签署方独立校验、独立成败，<b>支持部分成功</b>；新 PIN 码与已记录一致的签署方幂等跳过，仍计为更新成功。
+
+        典型的使用场景
+
+        签署方进行 PIN码授权签署时 PIN 码校验失败（如签署人在合同发起后重置了 PIN 码），此时会通过 PIN码验证签署失败回调（PinCodeSignVerifyFailed）通知发起方；发起方在签署人设置好新 PIN 码后，可通过此接口更新合同中的 PIN 码凭据，更新成功后，若当前已轮到此签署方签署，则会重新触发签署；若尚未轮到，则会在轮到该签署方时使用更新后的 PIN码进行验证。注意签署是异步进行的，具体是否签署成功，可通过监听合同状态变更回调获取。
+
+          此接口存在以下限制：
+          1. 执行操作的员工须为<font  color="red">发起方企业的超级管理员、法定代表人或合同发起人</font>。
+          2. 仅可操作<font  color="red">本企业发起</font>的合同。
+          3. 合同不能处于<font  color="red">已全部签署完成、已拒签、已过期、已撤回、拒绝填写、已解除等终态</font>。
+          4. 仅 PIN 码签类型的签署方支持更新，其他类型签署方该条更新失败。
+          5. 签署方不能处于<font  color="red">已签署、已拒签、已过期、已取消、已终止、拒绝填写等终态</font>。
+          6. <font  color="red">支持合同组，但须传子合同 ID</font>；由于各子合同的 FlowName 不同，PIN 码须按各子合同名称分别计算 HMAC 值。
+
+        :param request: Request instance for ModifyFlowApproverPinCodes.
+        :type request: :class:`tencentcloud.essbasic.v20210526.models.ModifyFlowApproverPinCodesRequest`
+        :rtype: :class:`tencentcloud.essbasic.v20210526.models.ModifyFlowApproverPinCodesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyFlowApproverPinCodes", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyFlowApproverPinCodesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyFlowDeadline(self, request):
         r"""在已启动的签署流程中，可对签署截止日期进行延期操作，主要分为以下两个层面：
         1. <b> 合同（流程）层面</b>：仅需提供签署流程ID。此操作将对整个签署流程以及未单独设置签署截止时间的签署人进行延期。

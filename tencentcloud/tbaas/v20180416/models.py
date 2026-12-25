@@ -500,6 +500,192 @@ class ApplyUserCertResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class AuthData(AbstractModel):
+    r"""用户认证信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberType: <p>成员类型:0个人，1企业</p>
+        :type MemberType: str
+        :param _MemberName: <p>成员名称:个人姓名或企业名称</p>
+        :type MemberName: str
+        :param _MemberArea: <p>成员地域:0大陆、1港澳、2台湾、3外籍</p>
+        :type MemberArea: str
+        :param _AuthType: <p>实名认证方式:0未知，1有效证件，2财富通，3银行卡，4微信，5手Q</p>
+        :type AuthType: str
+        :param _AuthenticateType: <p>企业认证类型:0营业执照号认证,1社会信用代码认证,2非盈利机构认证；type=1时才关注这个字段</p>
+        :type AuthenticateType: str
+        :param _IdCardType: <p>证件类型:身份证号/护照/回乡证/台胞证/营业执照号/社会信用代码</p>
+        :type IdCardType: str
+        :param _IdCard: <p>证件号码:身份证号/护照/回乡证/台胞证/营业执照号/社会信用代码</p>
+        :type IdCard: str
+        :param _OrgCode: <p>组织结构代码:0营业执照号认证,1社会信用代码认证,2非盈利机构认证；type=1时才关注这个字段</p>
+        :type OrgCode: str
+        :param _Contact: <p>企业联系人</p>
+        :type Contact: str
+        :param _PassTime: <p>实名认证通过时间</p>
+        :type PassTime: str
+        :param _Address: <p>地址</p>
+        :type Address: str
+        """
+        self._MemberType = None
+        self._MemberName = None
+        self._MemberArea = None
+        self._AuthType = None
+        self._AuthenticateType = None
+        self._IdCardType = None
+        self._IdCard = None
+        self._OrgCode = None
+        self._Contact = None
+        self._PassTime = None
+        self._Address = None
+
+    @property
+    def MemberType(self):
+        r"""<p>成员类型:0个人，1企业</p>
+        :rtype: str
+        """
+        return self._MemberType
+
+    @MemberType.setter
+    def MemberType(self, MemberType):
+        self._MemberType = MemberType
+
+    @property
+    def MemberName(self):
+        r"""<p>成员名称:个人姓名或企业名称</p>
+        :rtype: str
+        """
+        return self._MemberName
+
+    @MemberName.setter
+    def MemberName(self, MemberName):
+        self._MemberName = MemberName
+
+    @property
+    def MemberArea(self):
+        r"""<p>成员地域:0大陆、1港澳、2台湾、3外籍</p>
+        :rtype: str
+        """
+        return self._MemberArea
+
+    @MemberArea.setter
+    def MemberArea(self, MemberArea):
+        self._MemberArea = MemberArea
+
+    @property
+    def AuthType(self):
+        r"""<p>实名认证方式:0未知，1有效证件，2财富通，3银行卡，4微信，5手Q</p>
+        :rtype: str
+        """
+        return self._AuthType
+
+    @AuthType.setter
+    def AuthType(self, AuthType):
+        self._AuthType = AuthType
+
+    @property
+    def AuthenticateType(self):
+        r"""<p>企业认证类型:0营业执照号认证,1社会信用代码认证,2非盈利机构认证；type=1时才关注这个字段</p>
+        :rtype: str
+        """
+        return self._AuthenticateType
+
+    @AuthenticateType.setter
+    def AuthenticateType(self, AuthenticateType):
+        self._AuthenticateType = AuthenticateType
+
+    @property
+    def IdCardType(self):
+        r"""<p>证件类型:身份证号/护照/回乡证/台胞证/营业执照号/社会信用代码</p>
+        :rtype: str
+        """
+        return self._IdCardType
+
+    @IdCardType.setter
+    def IdCardType(self, IdCardType):
+        self._IdCardType = IdCardType
+
+    @property
+    def IdCard(self):
+        r"""<p>证件号码:身份证号/护照/回乡证/台胞证/营业执照号/社会信用代码</p>
+        :rtype: str
+        """
+        return self._IdCard
+
+    @IdCard.setter
+    def IdCard(self, IdCard):
+        self._IdCard = IdCard
+
+    @property
+    def OrgCode(self):
+        r"""<p>组织结构代码:0营业执照号认证,1社会信用代码认证,2非盈利机构认证；type=1时才关注这个字段</p>
+        :rtype: str
+        """
+        return self._OrgCode
+
+    @OrgCode.setter
+    def OrgCode(self, OrgCode):
+        self._OrgCode = OrgCode
+
+    @property
+    def Contact(self):
+        r"""<p>企业联系人</p>
+        :rtype: str
+        """
+        return self._Contact
+
+    @Contact.setter
+    def Contact(self, Contact):
+        self._Contact = Contact
+
+    @property
+    def PassTime(self):
+        r"""<p>实名认证通过时间</p>
+        :rtype: str
+        """
+        return self._PassTime
+
+    @PassTime.setter
+    def PassTime(self, PassTime):
+        self._PassTime = PassTime
+
+    @property
+    def Address(self):
+        r"""<p>地址</p>
+        :rtype: str
+        """
+        return self._Address
+
+    @Address.setter
+    def Address(self, Address):
+        self._Address = Address
+
+
+    def _deserialize(self, params):
+        self._MemberType = params.get("MemberType")
+        self._MemberName = params.get("MemberName")
+        self._MemberArea = params.get("MemberArea")
+        self._AuthType = params.get("AuthType")
+        self._AuthenticateType = params.get("AuthenticateType")
+        self._IdCardType = params.get("IdCardType")
+        self._IdCard = params.get("IdCard")
+        self._OrgCode = params.get("OrgCode")
+        self._Contact = params.get("Contact")
+        self._PassTime = params.get("PassTime")
+        self._Address = params.get("Address")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class Block(AbstractModel):
     r"""区块对象
 
@@ -2386,6 +2572,147 @@ class GetClusterSummaryResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class GetConsortiumMemberAuthDataRequest(AbstractModel):
+    r"""GetConsortiumMemberAuthData请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Module: <p>模块名</p>
+        :type Module: str
+        :param _Operation: <p>操作名</p>
+        :type Operation: str
+        :param _MemberUin: <p>成员账号ID</p>
+        :type MemberUin: str
+        :param _MemberAppId: <p>成员APPID</p>
+        :type MemberAppId: str
+        """
+        self._Module = None
+        self._Operation = None
+        self._MemberUin = None
+        self._MemberAppId = None
+
+    @property
+    def Module(self):
+        r"""<p>模块名</p>
+        :rtype: str
+        """
+        return self._Module
+
+    @Module.setter
+    def Module(self, Module):
+        self._Module = Module
+
+    @property
+    def Operation(self):
+        r"""<p>操作名</p>
+        :rtype: str
+        """
+        return self._Operation
+
+    @Operation.setter
+    def Operation(self, Operation):
+        self._Operation = Operation
+
+    @property
+    def MemberUin(self):
+        r"""<p>成员账号ID</p>
+        :rtype: str
+        """
+        return self._MemberUin
+
+    @MemberUin.setter
+    def MemberUin(self, MemberUin):
+        self._MemberUin = MemberUin
+
+    @property
+    def MemberAppId(self):
+        r"""<p>成员APPID</p>
+        :rtype: str
+        """
+        return self._MemberAppId
+
+    @MemberAppId.setter
+    def MemberAppId(self, MemberAppId):
+        self._MemberAppId = MemberAppId
+
+
+    def _deserialize(self, params):
+        self._Module = params.get("Module")
+        self._Operation = params.get("Operation")
+        self._MemberUin = params.get("MemberUin")
+        self._MemberAppId = params.get("MemberAppId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class GetConsortiumMemberAuthDataResponse(AbstractModel):
+    r"""GetConsortiumMemberAuthData返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _IsAuthenticated: <p>是否实名认证：0，无；1，有</p>
+        :type IsAuthenticated: int
+        :param _AuthData: <p>用户认证信息，IsAuthenticated=1时有效</p>
+        :type AuthData: :class:`tencentcloud.tbaas.v20180416.models.AuthData`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._IsAuthenticated = None
+        self._AuthData = None
+        self._RequestId = None
+
+    @property
+    def IsAuthenticated(self):
+        r"""<p>是否实名认证：0，无；1，有</p>
+        :rtype: int
+        """
+        return self._IsAuthenticated
+
+    @IsAuthenticated.setter
+    def IsAuthenticated(self, IsAuthenticated):
+        self._IsAuthenticated = IsAuthenticated
+
+    @property
+    def AuthData(self):
+        r"""<p>用户认证信息，IsAuthenticated=1时有效</p>
+        :rtype: :class:`tencentcloud.tbaas.v20180416.models.AuthData`
+        """
+        return self._AuthData
+
+    @AuthData.setter
+    def AuthData(self, AuthData):
+        self._AuthData = AuthData
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._IsAuthenticated = params.get("IsAuthenticated")
+        if params.get("AuthData") is not None:
+            self._AuthData = AuthData()
+            self._AuthData._deserialize(params.get("AuthData"))
+        self._RequestId = params.get("RequestId")
+
+
 class GetInvokeTxRequest(AbstractModel):
     r"""GetInvokeTx请求参数结构体
 
@@ -3309,6 +3636,205 @@ class InviteConsortiumMemberJoinFabricChannelResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._EventId = params.get("EventId")
+        self._RequestId = params.get("RequestId")
+
+
+class InviteConsortiumMemberRequest(AbstractModel):
+    r"""InviteConsortiumMember请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Module: <p>模块名称</p>
+        :type Module: str
+        :param _Operation: <p>操作名</p>
+        :type Operation: str
+        :param _MemberName: <p>成员名称</p>
+        :type MemberName: str
+        :param _MemberUin: <p>成员账号</p>
+        :type MemberUin: str
+        :param _ConsortiumId: <p>联盟ID</p>
+        :type ConsortiumId: int
+        :param _MemberAppId: <p>邀请成员Appid</p>
+        :type MemberAppId: str
+        :param _PhoneNumber: <p>成员电话</p>
+        :type PhoneNumber: str
+        :param _Email: <p>成员邮箱</p>
+        :type Email: str
+        :param _Notes: <p>备注</p>
+        :type Notes: str
+        :param _InviteReason: <p>邀请原因</p>
+        :type InviteReason: str
+        """
+        self._Module = None
+        self._Operation = None
+        self._MemberName = None
+        self._MemberUin = None
+        self._ConsortiumId = None
+        self._MemberAppId = None
+        self._PhoneNumber = None
+        self._Email = None
+        self._Notes = None
+        self._InviteReason = None
+
+    @property
+    def Module(self):
+        r"""<p>模块名称</p>
+        :rtype: str
+        """
+        return self._Module
+
+    @Module.setter
+    def Module(self, Module):
+        self._Module = Module
+
+    @property
+    def Operation(self):
+        r"""<p>操作名</p>
+        :rtype: str
+        """
+        return self._Operation
+
+    @Operation.setter
+    def Operation(self, Operation):
+        self._Operation = Operation
+
+    @property
+    def MemberName(self):
+        r"""<p>成员名称</p>
+        :rtype: str
+        """
+        return self._MemberName
+
+    @MemberName.setter
+    def MemberName(self, MemberName):
+        self._MemberName = MemberName
+
+    @property
+    def MemberUin(self):
+        r"""<p>成员账号</p>
+        :rtype: str
+        """
+        return self._MemberUin
+
+    @MemberUin.setter
+    def MemberUin(self, MemberUin):
+        self._MemberUin = MemberUin
+
+    @property
+    def ConsortiumId(self):
+        r"""<p>联盟ID</p>
+        :rtype: int
+        """
+        return self._ConsortiumId
+
+    @ConsortiumId.setter
+    def ConsortiumId(self, ConsortiumId):
+        self._ConsortiumId = ConsortiumId
+
+    @property
+    def MemberAppId(self):
+        r"""<p>邀请成员Appid</p>
+        :rtype: str
+        """
+        return self._MemberAppId
+
+    @MemberAppId.setter
+    def MemberAppId(self, MemberAppId):
+        self._MemberAppId = MemberAppId
+
+    @property
+    def PhoneNumber(self):
+        r"""<p>成员电话</p>
+        :rtype: str
+        """
+        return self._PhoneNumber
+
+    @PhoneNumber.setter
+    def PhoneNumber(self, PhoneNumber):
+        self._PhoneNumber = PhoneNumber
+
+    @property
+    def Email(self):
+        r"""<p>成员邮箱</p>
+        :rtype: str
+        """
+        return self._Email
+
+    @Email.setter
+    def Email(self, Email):
+        self._Email = Email
+
+    @property
+    def Notes(self):
+        r"""<p>备注</p>
+        :rtype: str
+        """
+        return self._Notes
+
+    @Notes.setter
+    def Notes(self, Notes):
+        self._Notes = Notes
+
+    @property
+    def InviteReason(self):
+        r"""<p>邀请原因</p>
+        :rtype: str
+        """
+        return self._InviteReason
+
+    @InviteReason.setter
+    def InviteReason(self, InviteReason):
+        self._InviteReason = InviteReason
+
+
+    def _deserialize(self, params):
+        self._Module = params.get("Module")
+        self._Operation = params.get("Operation")
+        self._MemberName = params.get("MemberName")
+        self._MemberUin = params.get("MemberUin")
+        self._ConsortiumId = params.get("ConsortiumId")
+        self._MemberAppId = params.get("MemberAppId")
+        self._PhoneNumber = params.get("PhoneNumber")
+        self._Email = params.get("Email")
+        self._Notes = params.get("Notes")
+        self._InviteReason = params.get("InviteReason")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class InviteConsortiumMemberResponse(AbstractModel):
+    r"""InviteConsortiumMember返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
         self._RequestId = params.get("RequestId")
 
 

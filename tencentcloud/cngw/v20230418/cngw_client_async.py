@@ -25,6 +25,60 @@ class CngwClient(AbstractClient):
     _endpoint = 'cngw.tencentcloudapi.com'
     _service = 'cngw'
 
+    async def AddAIGWAuthResourceToConsumer(
+            self,
+            request: models.AddAIGWAuthResourceToConsumerRequest,
+            opts: Dict = None,
+    ) -> models.AddAIGWAuthResourceToConsumerResponse:
+        """
+        批量授权指定消费者可访问的资源列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "AddAIGWAuthResourceToConsumer"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.AddAIGWAuthResourceToConsumerResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def AddAIGWConsumerAuthToResource(
+            self,
+            request: models.AddAIGWConsumerAuthToResourceRequest,
+            opts: Dict = None,
+    ) -> models.AddAIGWConsumerAuthToResourceResponse:
+        """
+        将消费者（Consumer）授权到指定资源，实现消费者维度认证。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "AddAIGWConsumerAuthToResource"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.AddAIGWConsumerAuthToResourceResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def AddCloudNativeAPIGatewayAuthResourceToConsumerGroup(
+            self,
+            request: models.AddCloudNativeAPIGatewayAuthResourceToConsumerGroupRequest,
+            opts: Dict = None,
+    ) -> models.AddCloudNativeAPIGatewayAuthResourceToConsumerGroupResponse:
+        """
+        消费者组添加授权资源
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "AddCloudNativeAPIGatewayAuthResourceToConsumerGroup"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.AddCloudNativeAPIGatewayAuthResourceToConsumerGroupResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def AddCloudNativeAPIGatewayConsumerGroupAuth(
             self,
             request: models.AddCloudNativeAPIGatewayConsumerGroupAuthRequest,
@@ -56,6 +110,24 @@ class CngwClient(AbstractClient):
         kwargs["action"] = "AddCloudNativeAPIGatewayConsumerInGroup"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.AddCloudNativeAPIGatewayConsumerInGroupResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def AddCloudNativeAPIGatewayToolsToMCPToolGroup(
+            self,
+            request: models.AddCloudNativeAPIGatewayToolsToMCPToolGroupRequest,
+            opts: Dict = None,
+    ) -> models.AddCloudNativeAPIGatewayToolsToMCPToolGroupResponse:
+        """
+        添加Tools到MCP Tool分组
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "AddCloudNativeAPIGatewayToolsToMCPToolGroup"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.AddCloudNativeAPIGatewayToolsToMCPToolGroupResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -227,6 +299,24 @@ class CngwClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CreateCloudNativeAPIGateway(
+            self,
+            request: models.CreateCloudNativeAPIGatewayRequest,
+            opts: Dict = None,
+    ) -> models.CreateCloudNativeAPIGatewayResponse:
+        """
+        创建云原生API网关实例
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateCloudNativeAPIGateway"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateCloudNativeAPIGatewayResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreateCloudNativeAPIGatewayAIQuota(
             self,
             request: models.CreateCloudNativeAPIGatewayAIQuotaRequest,
@@ -260,6 +350,24 @@ class CngwClient(AbstractClient):
         kwargs["action"] = "CreateCloudNativeAPIGatewayAIServiceSource"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.CreateCloudNativeAPIGatewayAIServiceSourceResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateCloudNativeAPIGatewayCertificate(
+            self,
+            request: models.CreateCloudNativeAPIGatewayCertificateRequest,
+            opts: Dict = None,
+    ) -> models.CreateCloudNativeAPIGatewayCertificateResponse:
+        """
+        创建云原生网关证书
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateCloudNativeAPIGatewayCertificate"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateCloudNativeAPIGatewayCertificateResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -315,6 +423,24 @@ class CngwClient(AbstractClient):
         kwargs["action"] = "CreateCloudNativeAPIGatewayLLMModelAPI"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.CreateCloudNativeAPIGatewayLLMModelAPIResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateCloudNativeAPIGatewayLLMModelAPIBindModelService(
+            self,
+            request: models.CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceRequest,
+            opts: Dict = None,
+    ) -> models.CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse:
+        """
+        创建模型 API 和模型服务的关联关系
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateCloudNativeAPIGatewayLLMModelAPIBindModelService"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -405,6 +531,24 @@ class CngwClient(AbstractClient):
         kwargs["action"] = "CreateCloudNativeAPIGatewayMCPTool"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.CreateCloudNativeAPIGatewayMCPToolResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateCloudNativeAPIGatewayMCPToolGroup(
+            self,
+            request: models.CreateCloudNativeAPIGatewayMCPToolGroupRequest,
+            opts: Dict = None,
+    ) -> models.CreateCloudNativeAPIGatewayMCPToolGroupResponse:
+        """
+        创建MCP Tool分组
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateCloudNativeAPIGatewayMCPToolGroup"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateCloudNativeAPIGatewayMCPToolGroupResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -504,6 +648,24 @@ class CngwClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeleteCloudNativeAPIGateway(
+            self,
+            request: models.DeleteCloudNativeAPIGatewayRequest,
+            opts: Dict = None,
+    ) -> models.DeleteCloudNativeAPIGatewayResponse:
+        """
+        删除云原生API网关实例
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteCloudNativeAPIGateway"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteCloudNativeAPIGatewayResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DeleteCloudNativeAPIGatewayAIQuota(
             self,
             request: models.DeleteCloudNativeAPIGatewayAIQuotaRequest,
@@ -537,6 +699,24 @@ class CngwClient(AbstractClient):
         kwargs["action"] = "DeleteCloudNativeAPIGatewayAIServiceSource"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DeleteCloudNativeAPIGatewayAIServiceSourceResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteCloudNativeAPIGatewayCertificate(
+            self,
+            request: models.DeleteCloudNativeAPIGatewayCertificateRequest,
+            opts: Dict = None,
+    ) -> models.DeleteCloudNativeAPIGatewayCertificateResponse:
+        """
+        删除云原生网关证书
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteCloudNativeAPIGatewayCertificate"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteCloudNativeAPIGatewayCertificateResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -634,6 +814,24 @@ class CngwClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeleteCloudNativeAPIGatewayLLMModelAPIBindModelService(
+            self,
+            request: models.DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceRequest,
+            opts: Dict = None,
+    ) -> models.DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse:
+        """
+        删除模型 API 和模型服务的关联关系
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteCloudNativeAPIGatewayLLMModelAPIBindModelService"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DeleteCloudNativeAPIGatewayLLMModelPrice(
             self,
             request: models.DeleteCloudNativeAPIGatewayLLMModelPriceRequest,
@@ -719,6 +917,24 @@ class CngwClient(AbstractClient):
         kwargs["action"] = "DeleteCloudNativeAPIGatewayMCPTool"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DeleteCloudNativeAPIGatewayMCPToolResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteCloudNativeAPIGatewayMCPToolGroup(
+            self,
+            request: models.DeleteCloudNativeAPIGatewayMCPToolGroupRequest,
+            opts: Dict = None,
+    ) -> models.DeleteCloudNativeAPIGatewayMCPToolGroupResponse:
+        """
+        删除MCP Tool 分组
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteCloudNativeAPIGatewayMCPToolGroup"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteCloudNativeAPIGatewayMCPToolGroupResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -990,6 +1206,24 @@ class CngwClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeCloudNativeAPIGateway(
+            self,
+            request: models.DescribeCloudNativeAPIGatewayRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCloudNativeAPIGatewayResponse:
+        """
+        获取云原生API网关实例信息
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCloudNativeAPIGateway"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCloudNativeAPIGatewayResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeCloudNativeAPIGatewayAIQuota(
             self,
             request: models.DescribeCloudNativeAPIGatewayAIQuotaRequest,
@@ -1048,6 +1282,42 @@ class CngwClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeCloudNativeAPIGatewayCertificateDetails(
+            self,
+            request: models.DescribeCloudNativeAPIGatewayCertificateDetailsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCloudNativeAPIGatewayCertificateDetailsResponse:
+        """
+        查询云原生网关单个证书详情
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCloudNativeAPIGatewayCertificateDetails"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCloudNativeAPIGatewayCertificateDetailsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCloudNativeAPIGatewayCertificates(
+            self,
+            request: models.DescribeCloudNativeAPIGatewayCertificatesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCloudNativeAPIGatewayCertificatesResponse:
+        """
+        查询云原生网关证书列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCloudNativeAPIGatewayCertificates"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCloudNativeAPIGatewayCertificatesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeCloudNativeAPIGatewayConsumer(
             self,
             request: models.DescribeCloudNativeAPIGatewayConsumerRequest,
@@ -1083,6 +1353,44 @@ class CngwClient(AbstractClient):
         kwargs["action"] = "DescribeCloudNativeAPIGatewayConsumerGroup"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeCloudNativeAPIGatewayConsumerGroupResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCloudNativeAPIGatewayConsumerGroupList(
+            self,
+            request: models.DescribeCloudNativeAPIGatewayConsumerGroupListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCloudNativeAPIGatewayConsumerGroupListResponse:
+        """
+        查询消费者组平铺列表。普通查询在 GatewayVersion≥3.9.8 的 AI 网关中合并存量组、自定义部门和已配置同步源的部门（含暂停源）；其他网关保留原查询。默认排除系统根、未归属、软删除及旧组的重复投影，Status=soft_deleted 可显式查询暂留部门。UseToBind=true 或指定 ResourceId 时仍只查询原授权消费者组。统一分页顺序：存量组原 id 倒序、自定义部门、按 SourceId 字典序的同步部门；各来源内按 Name、ExternalId、ID 升序。组织变化导致本次查询无法一致读取时返回 OperationDenied（OrganizationSnapshotChanged），应重试本次请求。不新增 Revision 或跨请求快照保证。新行为需配套发布管控及 Kong common 插件。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCloudNativeAPIGatewayConsumerGroupList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCloudNativeAPIGatewayConsumerGroupListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCloudNativeAPIGatewayConsumerList(
+            self,
+            request: models.DescribeCloudNativeAPIGatewayConsumerListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCloudNativeAPIGatewayConsumerListResponse:
+        """
+        查询消费者列表。
+
+        组织架构扩展：支持 SyncSourceId、WithoutSyncSource、Origin、Status；Origin 使用 manual/sync，Status 使用 active/disabled/soft_deleted。保留原筛选、分页、返回模型及字段。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCloudNativeAPIGatewayConsumerList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCloudNativeAPIGatewayConsumerListResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -1250,6 +1558,26 @@ class CngwClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeCloudNativeAPIGatewayLLMParamRewritesV2(
+            self,
+            request: models.DescribeCloudNativeAPIGatewayLLMParamRewritesV2Request,
+            opts: Dict = None,
+    ) -> models.DescribeCloudNativeAPIGatewayLLMParamRewritesV2Response:
+        """
+        查询指定模型 API 或模型服务的有序参数改写规则。
+
+        资源上仍是旧结构时，本次响应转换成有序规则返回，不会改写已保存的配置。未配置或配置不可读时不返回 Result。Schema 为 v2。Legacy 为 true 表示该配置或动作来自旧结构。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCloudNativeAPIGatewayLLMParamRewritesV2"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCloudNativeAPIGatewayLLMParamRewritesV2Response
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeCloudNativeAPIGatewayLLMTokenUsageList(
             self,
             request: models.DescribeCloudNativeAPIGatewayLLMTokenUsageListRequest,
@@ -1407,6 +1735,42 @@ class CngwClient(AbstractClient):
         kwargs["action"] = "DescribeCloudNativeAPIGatewayMCPToolACLList"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeCloudNativeAPIGatewayMCPToolACLListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCloudNativeAPIGatewayMCPToolGroup(
+            self,
+            request: models.DescribeCloudNativeAPIGatewayMCPToolGroupRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCloudNativeAPIGatewayMCPToolGroupResponse:
+        """
+        查询MCP Tool分组的详情
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCloudNativeAPIGatewayMCPToolGroup"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCloudNativeAPIGatewayMCPToolGroupResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeCloudNativeAPIGatewayMCPToolGroupToolList(
+            self,
+            request: models.DescribeCloudNativeAPIGatewayMCPToolGroupToolListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeCloudNativeAPIGatewayMCPToolGroupToolListResponse:
+        """
+        查询MCP Tool分组内 Tool 列表（分页）
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeCloudNativeAPIGatewayMCPToolGroupToolList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeCloudNativeAPIGatewayMCPToolGroupToolListResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -1637,6 +2001,24 @@ class CngwClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyCloudNativeAPIGateway(
+            self,
+            request: models.ModifyCloudNativeAPIGatewayRequest,
+            opts: Dict = None,
+    ) -> models.ModifyCloudNativeAPIGatewayResponse:
+        """
+        修改云原生API网关实例基础信息
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyCloudNativeAPIGateway"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyCloudNativeAPIGatewayResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyCloudNativeAPIGatewayAIQuota(
             self,
             request: models.ModifyCloudNativeAPIGatewayAIQuotaRequest,
@@ -1670,6 +2052,28 @@ class CngwClient(AbstractClient):
         kwargs["action"] = "ModifyCloudNativeAPIGatewayAIServiceSource"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyCloudNativeAPIGatewayAIServiceSourceResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyCloudNativeAPIGatewayCertificate(
+            self,
+            request: models.ModifyCloudNativeAPIGatewayCertificateRequest,
+            opts: Dict = None,
+    ) -> models.ModifyCloudNativeAPIGatewayCertificateResponse:
+        """
+        本接口用于更新云原生API网关中的SSL/TLS证书。支持两种证书来源：
+        - SSL平台证书（ssl）：通过指定CertId更新，证书由SSL证书平台统一管理
+        - 自定义证书（native）：通过直接上传证书私钥（Key）和证书PEM内容（Crt）进行更新
+
+        更新证书后，网关会自动加载新证书配置，已有路由的HTTPS配置不受影响。如需修改证书的绑定域名或名称，请使用UpdateCloudNativeAPIGatewayCertificateInfo接口。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyCloudNativeAPIGatewayCertificate"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyCloudNativeAPIGatewayCertificateResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -1760,6 +2164,24 @@ class CngwClient(AbstractClient):
         kwargs["action"] = "ModifyCloudNativeAPIGatewayLLMModelService"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyCloudNativeAPIGatewayLLMModelServiceResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyCloudNativeAPIGatewayLLMParamRewritesV2(
+            self,
+            request: models.ModifyCloudNativeAPIGatewayLLMParamRewritesV2Request,
+            opts: Dict = None,
+    ) -> models.ModifyCloudNativeAPIGatewayLLMParamRewritesV2Response:
+        """
+        编辑配置参数改写规则
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyCloudNativeAPIGatewayLLMParamRewritesV2"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyCloudNativeAPIGatewayLLMParamRewritesV2Response
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -1909,6 +2331,24 @@ class CngwClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyCloudNativeAPIGatewayMCPToolGroup(
+            self,
+            request: models.ModifyCloudNativeAPIGatewayMCPToolGroupRequest,
+            opts: Dict = None,
+    ) -> models.ModifyCloudNativeAPIGatewayMCPToolGroupResponse:
+        """
+        修改MCP Tool分组的信息
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyCloudNativeAPIGatewayMCPToolGroup"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyCloudNativeAPIGatewayMCPToolGroupResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyCloudNativeAPIGatewayMCPToolStatus(
             self,
             request: models.ModifyCloudNativeAPIGatewayMCPToolStatusRequest,
@@ -1947,6 +2387,60 @@ class CngwClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def RemoveAIGWAuthResourceFromConsumer(
+            self,
+            request: models.RemoveAIGWAuthResourceFromConsumerRequest,
+            opts: Dict = None,
+    ) -> models.RemoveAIGWAuthResourceFromConsumerResponse:
+        """
+        批量解除消费者与资源的授权关系
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "RemoveAIGWAuthResourceFromConsumer"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.RemoveAIGWAuthResourceFromConsumerResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def RemoveAIGWConsumerAuthFromResource(
+            self,
+            request: models.RemoveAIGWConsumerAuthFromResourceRequest,
+            opts: Dict = None,
+    ) -> models.RemoveAIGWConsumerAuthFromResourceResponse:
+        """
+        解除消费者与指定资源的认证授权关系。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "RemoveAIGWConsumerAuthFromResource"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.RemoveAIGWConsumerAuthFromResourceResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroup(
+            self,
+            request: models.RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupRequest,
+            opts: Dict = None,
+    ) -> models.RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupResponse:
+        """
+        消费者组移除授权资源
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroup"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def RemoveCloudNativeAPIGatewayConsumerGroupAuth(
             self,
             request: models.RemoveCloudNativeAPIGatewayConsumerGroupAuthRequest,
@@ -1978,6 +2472,24 @@ class CngwClient(AbstractClient):
         kwargs["action"] = "RemoveCloudNativeAPIGatewayConsumerInGroup"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.RemoveCloudNativeAPIGatewayConsumerInGroupResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def RemoveCloudNativeAPIGatewayToolsFromMCPToolGroup(
+            self,
+            request: models.RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupRequest,
+            opts: Dict = None,
+    ) -> models.RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupResponse:
+        """
+        移除MCP Tool分组的Tools
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "RemoveCloudNativeAPIGatewayToolsFromMCPToolGroup"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

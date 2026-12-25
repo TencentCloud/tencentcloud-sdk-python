@@ -10002,7 +10002,7 @@ class VpcClient(AbstractClient):
 
 
     def ReplaceRoutesWithRoutePolicy(self, request):
-        r"""本接口（ReplaceRoutes）根据路由策略ID（RouteId）修改指定的路由策略（Route），支持批量修改。
+        r"""本接口（ReplaceRoutesWithRoutePolicy）根据路由策略ID（RouteId）修改指定的路由策略（Route），支持批量修改。
 
         :param request: Request instance for ReplaceRoutesWithRoutePolicy.
         :type request: :class:`tencentcloud.vpc.v20170312.models.ReplaceRoutesWithRoutePolicyRequest`

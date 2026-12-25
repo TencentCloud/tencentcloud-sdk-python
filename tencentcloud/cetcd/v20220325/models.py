@@ -668,6 +668,164 @@ class DeleteEtcdInstanceResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DeleteEtcdSnapshotPolicyRequest(AbstractModel):
+    r"""DeleteEtcdSnapshotPolicy请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InstanceId: <p>etcd实例id</p>
+        :type InstanceId: str
+        :param _SnapshotPolicyName: <p>快照策略名称</p>
+        :type SnapshotPolicyName: str
+        """
+        self._InstanceId = None
+        self._SnapshotPolicyName = None
+
+    @property
+    def InstanceId(self):
+        r"""<p>etcd实例id</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def SnapshotPolicyName(self):
+        r"""<p>快照策略名称</p>
+        :rtype: str
+        """
+        return self._SnapshotPolicyName
+
+    @SnapshotPolicyName.setter
+    def SnapshotPolicyName(self, SnapshotPolicyName):
+        self._SnapshotPolicyName = SnapshotPolicyName
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        self._SnapshotPolicyName = params.get("SnapshotPolicyName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteEtcdSnapshotPolicyResponse(AbstractModel):
+    r"""DeleteEtcdSnapshotPolicy返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteEtcdSnapshotRequest(AbstractModel):
+    r"""DeleteEtcdSnapshot请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InstanceId: <p>etcd实例id</p>
+        :type InstanceId: str
+        :param _SnapshotName: <p>快照名称</p>
+        :type SnapshotName: str
+        """
+        self._InstanceId = None
+        self._SnapshotName = None
+
+    @property
+    def InstanceId(self):
+        r"""<p>etcd实例id</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def SnapshotName(self):
+        r"""<p>快照名称</p>
+        :rtype: str
+        """
+        return self._SnapshotName
+
+    @SnapshotName.setter
+    def SnapshotName(self, SnapshotName):
+        self._SnapshotName = SnapshotName
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        self._SnapshotName = params.get("SnapshotName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteEtcdSnapshotResponse(AbstractModel):
+    r"""DeleteEtcdSnapshot返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeEtcdAvailableVersionsRequest(AbstractModel):
     r"""DescribeEtcdAvailableVersions请求参数结构体
 

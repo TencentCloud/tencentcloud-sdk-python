@@ -25,42 +25,44 @@ class ApiKeyDetail(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ApiKeyId: API 密钥 ID。
+        :param _ApiKeyId: <p>API 密钥 ID。</p>
         :type ApiKeyId: str
-        :param _Name: 名称。
+        :param _Name: <p>名称。</p>
         :type Name: str
-        :param _ApiKey: API 密钥值。接口返回脱敏值
+        :param _ApiKey: <p>API 密钥值。接口返回脱敏值</p>
         :type ApiKey: str
-        :param _Remark: 备注。
+        :param _Remark: <p>备注。</p>
         :type Remark: str
-        :param _Platform: 平台类型。当前支持填值：maas
+        :param _Platform: <p>平台类型。当前支持填值：maas</p>
         :type Platform: str
-        :param _Uin: 主账号。
+        :param _Uin: <p>主账号。</p>
         :type Uin: str
-        :param _SubUin: 子账号。
+        :param _SubUin: <p>子账号。</p>
         :type SubUin: str
-        :param _Status: 状态。取值：enable（启用）、disable（禁用）。
+        :param _Status: <p>状态。取值：enable（启用）、disable（禁用）。</p>
         :type Status: str
-        :param _BindType: 绑定类型。取值：all（全部模型和服务）、model_all_endpoint_custom（全部模型+自定义服务）、model_custom_endpoint_all（自定义模型+全部服务）、model_custom_endpoint_custom（自定义模型+自定义服务）。
+        :param _BindType: <p>绑定类型。取值：all（全部模型和服务）、model_all_endpoint_custom（全部模型+自定义服务）、model_custom_endpoint_all（自定义模型+全部服务）、model_custom_endpoint_custom（自定义模型+自定义服务）。</p>
         :type BindType: str
-        :param _CreateTime: 创建时间。格式：YYYY-MM-DD HH:mm:ss。
+        :param _CreateTime: <p>创建时间。格式：YYYY-MM-DD HH:mm:ss。</p>
         :type CreateTime: str
-        :param _UpdateTime: 更新时间。格式：YYYY-MM-DD HH:mm:ss。
+        :param _UpdateTime: <p>更新时间。格式：YYYY-MM-DD HH:mm:ss。</p>
         :type UpdateTime: str
-        :param _AppId: 应用 ID。
+        :param _AppId: <p>应用 ID。</p>
         :type AppId: str
-        :param _Editable: 是否可编辑。true 表示可编辑，false 表示不可编辑。
+        :param _Editable: <p>是否可编辑。true 表示可编辑，false 表示不可编辑。</p>
         :type Editable: bool
-        :param _BindingItems: 绑定资源列表，区分 endpoint 和 model 类型。
+        :param _BindingItems: <p>绑定资源列表，区分 endpoint 和 model 类型。</p>
         :type BindingItems: list of BindingItem
-        :param _IpWhitelist: IP 白名单列表。支持 IPv4 和 CIDR 格式。空数组表示不限制 IP。
+        :param _IpWhitelist: <p>IP 白名单列表。支持 IPv4 和 CIDR 格式。空数组表示不限制 IP。</p>
         :type IpWhitelist: list of str
-        :param _Creator: 当Platform为maas时该字段为空
+        :param _Creator: <p>当Platform为maas时该字段为空</p>
         :type Creator: str
-        :param _QuotaSet: Token 限额信息多维度列表。未配置限额时不返回该字段。
+        :param _QuotaSet: <p>Token 限额信息多维度列表。未配置限额时不返回该字段。</p>
         :type QuotaSet: list of QuotaInfo
-        :param _QuotaStatus: Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽
+        :param _QuotaStatus: <p>Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽</p>
         :type QuotaStatus: str
+        :param _WorkspaceId: <p>所属企业空间 ID。</p>
+        :type WorkspaceId: str
         """
         self._ApiKeyId = None
         self._Name = None
@@ -80,10 +82,11 @@ class ApiKeyDetail(AbstractModel):
         self._Creator = None
         self._QuotaSet = None
         self._QuotaStatus = None
+        self._WorkspaceId = None
 
     @property
     def ApiKeyId(self):
-        r"""API 密钥 ID。
+        r"""<p>API 密钥 ID。</p>
         :rtype: str
         """
         return self._ApiKeyId
@@ -94,7 +97,7 @@ class ApiKeyDetail(AbstractModel):
 
     @property
     def Name(self):
-        r"""名称。
+        r"""<p>名称。</p>
         :rtype: str
         """
         return self._Name
@@ -105,7 +108,7 @@ class ApiKeyDetail(AbstractModel):
 
     @property
     def ApiKey(self):
-        r"""API 密钥值。接口返回脱敏值
+        r"""<p>API 密钥值。接口返回脱敏值</p>
         :rtype: str
         """
         return self._ApiKey
@@ -116,7 +119,7 @@ class ApiKeyDetail(AbstractModel):
 
     @property
     def Remark(self):
-        r"""备注。
+        r"""<p>备注。</p>
         :rtype: str
         """
         return self._Remark
@@ -127,7 +130,7 @@ class ApiKeyDetail(AbstractModel):
 
     @property
     def Platform(self):
-        r"""平台类型。当前支持填值：maas
+        r"""<p>平台类型。当前支持填值：maas</p>
         :rtype: str
         """
         return self._Platform
@@ -138,7 +141,7 @@ class ApiKeyDetail(AbstractModel):
 
     @property
     def Uin(self):
-        r"""主账号。
+        r"""<p>主账号。</p>
         :rtype: str
         """
         return self._Uin
@@ -149,7 +152,7 @@ class ApiKeyDetail(AbstractModel):
 
     @property
     def SubUin(self):
-        r"""子账号。
+        r"""<p>子账号。</p>
         :rtype: str
         """
         return self._SubUin
@@ -160,7 +163,7 @@ class ApiKeyDetail(AbstractModel):
 
     @property
     def Status(self):
-        r"""状态。取值：enable（启用）、disable（禁用）。
+        r"""<p>状态。取值：enable（启用）、disable（禁用）。</p>
         :rtype: str
         """
         return self._Status
@@ -171,7 +174,7 @@ class ApiKeyDetail(AbstractModel):
 
     @property
     def BindType(self):
-        r"""绑定类型。取值：all（全部模型和服务）、model_all_endpoint_custom（全部模型+自定义服务）、model_custom_endpoint_all（自定义模型+全部服务）、model_custom_endpoint_custom（自定义模型+自定义服务）。
+        r"""<p>绑定类型。取值：all（全部模型和服务）、model_all_endpoint_custom（全部模型+自定义服务）、model_custom_endpoint_all（自定义模型+全部服务）、model_custom_endpoint_custom（自定义模型+自定义服务）。</p>
         :rtype: str
         """
         return self._BindType
@@ -182,7 +185,7 @@ class ApiKeyDetail(AbstractModel):
 
     @property
     def CreateTime(self):
-        r"""创建时间。格式：YYYY-MM-DD HH:mm:ss。
+        r"""<p>创建时间。格式：YYYY-MM-DD HH:mm:ss。</p>
         :rtype: str
         """
         return self._CreateTime
@@ -193,7 +196,7 @@ class ApiKeyDetail(AbstractModel):
 
     @property
     def UpdateTime(self):
-        r"""更新时间。格式：YYYY-MM-DD HH:mm:ss。
+        r"""<p>更新时间。格式：YYYY-MM-DD HH:mm:ss。</p>
         :rtype: str
         """
         return self._UpdateTime
@@ -204,7 +207,7 @@ class ApiKeyDetail(AbstractModel):
 
     @property
     def AppId(self):
-        r"""应用 ID。
+        r"""<p>应用 ID。</p>
         :rtype: str
         """
         return self._AppId
@@ -215,7 +218,7 @@ class ApiKeyDetail(AbstractModel):
 
     @property
     def Editable(self):
-        r"""是否可编辑。true 表示可编辑，false 表示不可编辑。
+        r"""<p>是否可编辑。true 表示可编辑，false 表示不可编辑。</p>
         :rtype: bool
         """
         return self._Editable
@@ -226,7 +229,7 @@ class ApiKeyDetail(AbstractModel):
 
     @property
     def BindingItems(self):
-        r"""绑定资源列表，区分 endpoint 和 model 类型。
+        r"""<p>绑定资源列表，区分 endpoint 和 model 类型。</p>
         :rtype: list of BindingItem
         """
         return self._BindingItems
@@ -237,7 +240,7 @@ class ApiKeyDetail(AbstractModel):
 
     @property
     def IpWhitelist(self):
-        r"""IP 白名单列表。支持 IPv4 和 CIDR 格式。空数组表示不限制 IP。
+        r"""<p>IP 白名单列表。支持 IPv4 和 CIDR 格式。空数组表示不限制 IP。</p>
         :rtype: list of str
         """
         return self._IpWhitelist
@@ -248,7 +251,7 @@ class ApiKeyDetail(AbstractModel):
 
     @property
     def Creator(self):
-        r"""当Platform为maas时该字段为空
+        r"""<p>当Platform为maas时该字段为空</p>
         :rtype: str
         """
         return self._Creator
@@ -259,7 +262,7 @@ class ApiKeyDetail(AbstractModel):
 
     @property
     def QuotaSet(self):
-        r"""Token 限额信息多维度列表。未配置限额时不返回该字段。
+        r"""<p>Token 限额信息多维度列表。未配置限额时不返回该字段。</p>
         :rtype: list of QuotaInfo
         """
         return self._QuotaSet
@@ -270,7 +273,7 @@ class ApiKeyDetail(AbstractModel):
 
     @property
     def QuotaStatus(self):
-        r"""Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽
+        r"""<p>Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽</p>
         :rtype: str
         """
         return self._QuotaStatus
@@ -278,6 +281,17 @@ class ApiKeyDetail(AbstractModel):
     @QuotaStatus.setter
     def QuotaStatus(self, QuotaStatus):
         self._QuotaStatus = QuotaStatus
+
+    @property
+    def WorkspaceId(self):
+        r"""<p>所属企业空间 ID。</p>
+        :rtype: str
+        """
+        return self._WorkspaceId
+
+    @WorkspaceId.setter
+    def WorkspaceId(self, WorkspaceId):
+        self._WorkspaceId = WorkspaceId
 
 
     def _deserialize(self, params):
@@ -309,6 +323,7 @@ class ApiKeyDetail(AbstractModel):
                 obj._deserialize(item)
                 self._QuotaSet.append(obj)
         self._QuotaStatus = params.get("QuotaStatus")
+        self._WorkspaceId = params.get("WorkspaceId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -3753,6 +3768,10 @@ class DescribeModelQuotaResponse(AbstractModel):
         :type TPMInputReservePostPaidLimit: int
         :param _TPMOutputReservePostPaidLimit: <p>TPM 预留后付费 output 配额</p>
         :type TPMOutputReservePostPaidLimit: int
+        :param _FlexEnabled: <p>是否开通 Flex 低优模式</p>
+        :type FlexEnabled: bool
+        :param _FlexTpmLimit: <p>当前用户该模型生效的 Flex TPM 额度</p>
+        :type FlexTpmLimit: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -3765,6 +3784,8 @@ class DescribeModelQuotaResponse(AbstractModel):
         self._TPMOutputReserveLimit = None
         self._TPMInputReservePostPaidLimit = None
         self._TPMOutputReservePostPaidLimit = None
+        self._FlexEnabled = None
+        self._FlexTpmLimit = None
         self._RequestId = None
 
     @property
@@ -3867,6 +3888,28 @@ class DescribeModelQuotaResponse(AbstractModel):
         self._TPMOutputReservePostPaidLimit = TPMOutputReservePostPaidLimit
 
     @property
+    def FlexEnabled(self):
+        r"""<p>是否开通 Flex 低优模式</p>
+        :rtype: bool
+        """
+        return self._FlexEnabled
+
+    @FlexEnabled.setter
+    def FlexEnabled(self, FlexEnabled):
+        self._FlexEnabled = FlexEnabled
+
+    @property
+    def FlexTpmLimit(self):
+        r"""<p>当前用户该模型生效的 Flex TPM 额度</p>
+        :rtype: int
+        """
+        return self._FlexTpmLimit
+
+    @FlexTpmLimit.setter
+    def FlexTpmLimit(self, FlexTpmLimit):
+        self._FlexTpmLimit = FlexTpmLimit
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -3888,6 +3931,8 @@ class DescribeModelQuotaResponse(AbstractModel):
         self._TPMOutputReserveLimit = params.get("TPMOutputReserveLimit")
         self._TPMInputReservePostPaidLimit = params.get("TPMInputReservePostPaidLimit")
         self._TPMOutputReservePostPaidLimit = params.get("TPMOutputReservePostPaidLimit")
+        self._FlexEnabled = params.get("FlexEnabled")
+        self._FlexTpmLimit = params.get("FlexTpmLimit")
         self._RequestId = params.get("RequestId")
 
 
@@ -8569,20 +8614,22 @@ class QuotaInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PkgId: 限额包 ID。
+        :param _PkgId: <p>限额包 ID。</p>
         :type PkgId: str
-        :param _Status: 限额包状态。取值：1（正常）、3（已耗尽）、4（已销毁）。
+        :param _Status: <p>限额包状态。取值：1（正常）、3（已耗尽）、4（已销毁）。</p>
         :type Status: int
-        :param _CycleUnit: 限额周期。取值：d（按日）、m（按月）、lifetime（总额度，不重置）。
+        :param _CycleUnit: <p>限额周期。取值：d（按日）、m（按月）、lifetime（总额度，不重置）。</p>
         :type CycleUnit: str
-        :param _CycleCredits: 维度当期限额总量（Token 数）。使用字符串避免大数精度丢失。
+        :param _CycleCredits: <p>维度当期限额总量（Token 数）。使用字符串避免大数精度丢失。</p>
         :type CycleCredits: str
-        :param _CycleUsed: 维度当期已使用量（Token 数）。使用字符串避免大数精度丢失。
+        :param _CycleUsed: <p>维度当期已使用量（Token 数）。使用字符串避免大数精度丢失。</p>
         :type CycleUsed: str
-        :param _StartTime: 限额生效起始时间。
+        :param _StartTime: <p>限额生效起始时间。</p>
         :type StartTime: str
-        :param _ExpireTime: 限额过期时间。
+        :param _ExpireTime: <p>限额过期时间。</p>
         :type ExpireTime: str
+        :param _MonthStartDay: <p>月度重置日，1–31；仅月度周期返回。</p>
+        :type MonthStartDay: int
         """
         self._PkgId = None
         self._Status = None
@@ -8591,10 +8638,11 @@ class QuotaInfo(AbstractModel):
         self._CycleUsed = None
         self._StartTime = None
         self._ExpireTime = None
+        self._MonthStartDay = None
 
     @property
     def PkgId(self):
-        r"""限额包 ID。
+        r"""<p>限额包 ID。</p>
         :rtype: str
         """
         return self._PkgId
@@ -8605,7 +8653,7 @@ class QuotaInfo(AbstractModel):
 
     @property
     def Status(self):
-        r"""限额包状态。取值：1（正常）、3（已耗尽）、4（已销毁）。
+        r"""<p>限额包状态。取值：1（正常）、3（已耗尽）、4（已销毁）。</p>
         :rtype: int
         """
         return self._Status
@@ -8616,7 +8664,7 @@ class QuotaInfo(AbstractModel):
 
     @property
     def CycleUnit(self):
-        r"""限额周期。取值：d（按日）、m（按月）、lifetime（总额度，不重置）。
+        r"""<p>限额周期。取值：d（按日）、m（按月）、lifetime（总额度，不重置）。</p>
         :rtype: str
         """
         return self._CycleUnit
@@ -8627,7 +8675,7 @@ class QuotaInfo(AbstractModel):
 
     @property
     def CycleCredits(self):
-        r"""维度当期限额总量（Token 数）。使用字符串避免大数精度丢失。
+        r"""<p>维度当期限额总量（Token 数）。使用字符串避免大数精度丢失。</p>
         :rtype: str
         """
         return self._CycleCredits
@@ -8638,7 +8686,7 @@ class QuotaInfo(AbstractModel):
 
     @property
     def CycleUsed(self):
-        r"""维度当期已使用量（Token 数）。使用字符串避免大数精度丢失。
+        r"""<p>维度当期已使用量（Token 数）。使用字符串避免大数精度丢失。</p>
         :rtype: str
         """
         return self._CycleUsed
@@ -8649,7 +8697,7 @@ class QuotaInfo(AbstractModel):
 
     @property
     def StartTime(self):
-        r"""限额生效起始时间。
+        r"""<p>限额生效起始时间。</p>
         :rtype: str
         """
         return self._StartTime
@@ -8660,7 +8708,7 @@ class QuotaInfo(AbstractModel):
 
     @property
     def ExpireTime(self):
-        r"""限额过期时间。
+        r"""<p>限额过期时间。</p>
         :rtype: str
         """
         return self._ExpireTime
@@ -8668,6 +8716,17 @@ class QuotaInfo(AbstractModel):
     @ExpireTime.setter
     def ExpireTime(self, ExpireTime):
         self._ExpireTime = ExpireTime
+
+    @property
+    def MonthStartDay(self):
+        r"""<p>月度重置日，1–31；仅月度周期返回。</p>
+        :rtype: int
+        """
+        return self._MonthStartDay
+
+    @MonthStartDay.setter
+    def MonthStartDay(self, MonthStartDay):
+        self._MonthStartDay = MonthStartDay
 
 
     def _deserialize(self, params):
@@ -8678,6 +8737,7 @@ class QuotaInfo(AbstractModel):
         self._CycleUsed = params.get("CycleUsed")
         self._StartTime = params.get("StartTime")
         self._ExpireTime = params.get("ExpireTime")
+        self._MonthStartDay = params.get("MonthStartDay")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

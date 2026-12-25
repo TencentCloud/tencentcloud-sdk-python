@@ -331,6 +331,24 @@ class MakersClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeletePlatformMiddleware(
+            self,
+            request: models.DeletePlatformMiddlewareRequest,
+            opts: Dict = None,
+    ) -> models.DeletePlatformMiddlewareResponse:
+        """
+        删除平台请求中间件
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeletePlatformMiddleware"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeletePlatformMiddlewareResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DeleteProject(
             self,
             request: models.DeleteProjectRequest,
@@ -727,6 +745,42 @@ class MakersClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribePlatformMiddleware(
+            self,
+            request: models.DescribePlatformMiddlewareRequest,
+            opts: Dict = None,
+    ) -> models.DescribePlatformMiddlewareResponse:
+        """
+        查询平台请求中间件。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribePlatformMiddleware"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribePlatformMiddlewareResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribePlatformMiddlewareToken(
+            self,
+            request: models.DescribePlatformMiddlewareTokenRequest,
+            opts: Dict = None,
+    ) -> models.DescribePlatformMiddlewareTokenResponse:
+        """
+        查询平台中间件上传Token。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribePlatformMiddlewareToken"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribePlatformMiddlewareTokenResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeProjectDatabases(
             self,
             request: models.DescribeProjectDatabasesRequest,
@@ -938,6 +992,31 @@ class MakersClient(AbstractClient):
         kwargs["action"] = "ModifyEventSubscriptions"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyEventSubscriptionsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyPlatformMiddleware(
+            self,
+            request: models.ModifyPlatformMiddlewareRequest,
+            opts: Dict = None,
+    ) -> models.ModifyPlatformMiddlewareResponse:
+        """
+        修改平台请求中间件。
+        此接口无法直接上传文件或上传代码内容，正确步骤如下：
+
+        1. 先使用DescribePlatformMiddlewareToken查询腾讯云COS临时秘钥
+        2. 使用第一步的临时秘钥将中间件内容传至平台COS桶。
+        3. 调用此接口传入DescribePlatformMiddlewareToken返回的SourceKey和FileName。
+
+        否则此接口会报错。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyPlatformMiddleware"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyPlatformMiddlewareResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

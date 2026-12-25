@@ -356,6 +356,9 @@ FAILEDOPERATION_GROUPILLEGAL = 'FailedOperation.GroupIllegal'
 # 异步任务插入出错。
 FAILEDOPERATION_INSERTASYNTASK = 'FailedOperation.InsertAsynTask'
 
+# 接口限定地域与指定地域不匹配。
+FAILEDOPERATION_INTERFACEREGIONERROR = 'FailedOperation.InterfaceRegionError'
+
 # 用户无权限访问。
 FAILEDOPERATION_INVALIDAUTH = 'FailedOperation.InvalidAuth'
 
@@ -562,6 +565,9 @@ INVALIDPARAMETERVALUE_ILLEGALVALUE = 'InvalidParameterValue.IllegalValue'
 
 # 参数值为空。
 INVALIDPARAMETERVALUE_PARAMETEREMPTY = 'InvalidParameterValue.ParameterEmpty'
+
+# 缺少参数错误。
+MISSINGPARAMETER = 'MissingParameter'
 
 # Bcos缺少参数。
 MISSINGPARAMETER_EMPTYPARAM = 'MissingParameter.EmptyParam'

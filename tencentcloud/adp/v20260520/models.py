@@ -36830,11 +36830,11 @@ class ModelParams(AbstractModel):
         :param _Temperature: <p>温度</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Temperature: float
+        :param _TopK: <p>top_k</p>
+        :type TopK: int
         :param _TopP: <p>top_p</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type TopP: float
-        :param _TopK: <p>top_k</p>
-        :type TopK: int
         """
         self._DeepThinking = None
         self._FrequencyPenalty = None
@@ -36846,8 +36846,8 @@ class ModelParams(AbstractModel):
         self._Seed = None
         self._StopSequenceList = None
         self._Temperature = None
-        self._TopP = None
         self._TopK = None
+        self._TopP = None
 
     @property
     def DeepThinking(self):
@@ -36966,6 +36966,17 @@ class ModelParams(AbstractModel):
         self._Temperature = Temperature
 
     @property
+    def TopK(self):
+        r"""<p>top_k</p>
+        :rtype: int
+        """
+        return self._TopK
+
+    @TopK.setter
+    def TopK(self, TopK):
+        self._TopK = TopK
+
+    @property
     def TopP(self):
         r"""<p>top_p</p>
 注意：此字段可能返回 null，表示取不到有效值。
@@ -36976,17 +36987,6 @@ class ModelParams(AbstractModel):
     @TopP.setter
     def TopP(self, TopP):
         self._TopP = TopP
-
-    @property
-    def TopK(self):
-        r"""<p>top_k</p>
-        :rtype: int
-        """
-        return self._TopK
-
-    @TopK.setter
-    def TopK(self, TopK):
-        self._TopK = TopK
 
 
     def _deserialize(self, params):
@@ -37000,8 +37000,8 @@ class ModelParams(AbstractModel):
         self._Seed = params.get("Seed")
         self._StopSequenceList = params.get("StopSequenceList")
         self._Temperature = params.get("Temperature")
-        self._TopP = params.get("TopP")
         self._TopK = params.get("TopK")
+        self._TopP = params.get("TopP")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

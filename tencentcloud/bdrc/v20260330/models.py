@@ -5699,46 +5699,50 @@ class CreateInstanceModel(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SourceInstanceId: 源CVM ID
+        :param _SourceInstanceId: <p>源CVM ID</p>
         :type SourceInstanceId: str
-        :param _InstanceChargeType: 实例计费模式
+        :param _InstanceChargeType: <p>实例计费模式</p>
         :type InstanceChargeType: str
-        :param _Placement: 实例所在的位置。通过该参数可以指定实例所属可用区，所属项目等属性。
+        :param _Placement: <p>实例所在的位置。通过该参数可以指定实例所属可用区，所属项目等属性。</p>
         :type Placement: :class:`tencentcloud.bdrc.v20260330.models.Placement`
-        :param _ImageId: 镜像ID
+        :param _ImageId: <p>镜像ID</p>
         :type ImageId: str
-        :param _SystemDisk: 指定系统盘规格
+        :param _SystemDisk: <p>指定系统盘规格</p>
         :type SystemDisk: :class:`tencentcloud.bdrc.v20260330.models.DiskModel`
-        :param _InstanceChargePrepaid: 预付费模式，即包年包月相关参数设置。通过该参数可以指定包年包月实例的购买时长、是否设置自动续费等属性。若指定实例的付费模式为预付费则该参数必传。
+        :param _InstanceChargePrepaid: <p>预付费模式，即包年包月相关参数设置。通过该参数可以指定包年包月实例的购买时长、是否设置自动续费等属性。若指定实例的付费模式为预付费则该参数必传。</p>
         :type InstanceChargePrepaid: :class:`tencentcloud.bdrc.v20260330.models.InstanceChargePrepaid`
-        :param _InstanceType: 实例类型
+        :param _InstanceType: <p>实例类型</p>
         :type InstanceType: str
-        :param _DataDisks: 指定数据盘规格列表
+        :param _DataDisks: <p>指定数据盘规格列表</p>
         :type DataDisks: list of DiskModel
-        :param _VirtualPrivateCloud: 私有网络相关信息配置
+        :param _VirtualPrivateCloud: <p>私有网络相关信息配置</p>
         :type VirtualPrivateCloud: :class:`tencentcloud.bdrc.v20260330.models.VirtualPrivateCloud`
-        :param _InternetAccessible: 公网带宽相关信息设置
+        :param _InternetAccessible: <p>公网带宽相关信息设置</p>
         :type InternetAccessible: :class:`tencentcloud.bdrc.v20260330.models.InternetAccessible`
-        :param _InstanceName: 实例显示名称。不传则新实例名为"未命名"。最大长度不能超60个字节。
+        :param _InstanceName: <p>实例显示名称。不传则新实例名为&quot;未命名&quot;。最大长度不能超60个字节。</p>
         :type InstanceName: str
-        :param _LoginSettings: 实例登录设置
+        :param _LoginSettings: <p>实例登录设置</p>
         :type LoginSettings: :class:`tencentcloud.bdrc.v20260330.models.LoginSettings`
-        :param _EnhancedService: 增强服务配置
+        :param _EnhancedService: <p>增强服务配置</p>
         :type EnhancedService: :class:`tencentcloud.bdrc.v20260330.models.EnhancedService`
-        :param _SpotPrice: 竞价实例最高出价
+        :param _SpotPrice: <p>竞价实例最高出价</p>
         :type SpotPrice: str
-        :param _HostName: 实例主机名
+        :param _HostName: <p>实例主机名</p>
         :type HostName: str
-        :param _UserData: 提供给实例使用的用户数据
+        :param _UserData: <p>提供给实例使用的用户数据</p>
         :type UserData: str
-        :param _DisasterRecoverGroupIds: 放置群组ID
+        :param _DisasterRecoverGroupIds: <p>放置群组ID</p>
         :type DisasterRecoverGroupIds: list of str
-        :param _StoppedMode: 关机计费模式，默认关机收费（KEEP_CHARGING / STOP_CHARGING），仅 CreateInstanceCopyPair 场景生效
+        :param _StoppedMode: <p>关机计费模式，默认关机收费（KEEP_CHARGING / STOP_CHARGING），仅 CreateInstanceCopyPair 场景生效</p>
         :type StoppedMode: str
-        :param _CopyPairId: 容灾演练使用的复制对ID，仅 CreateInstanceDrillPairs 场景生效
+        :param _CopyPairId: <p>容灾演练使用的复制对ID，仅 CreateInstanceDrillPairs 场景生效</p>
         :type CopyPairId: str
-        :param _RecoveryTime: 容灾演练的恢复时间点，仅 CreateInstanceDrillPairs 场景生效
+        :param _RecoveryTime: <p>容灾演练的恢复时间点，仅 CreateInstanceDrillPairs 场景生效</p>
         :type RecoveryTime: str
+        :param _DiskKmsInfos: <p>创建复制对场景使用，目标端加密盘使用的 KMS ID 信息，只有生产端 CVM 包含加密盘时需要传。</p>
+        :type DiskKmsInfos: list of DiskKmsInfo
+        :param _SecurityGroupIds: <p>实例所属安全组。若不指定该参数，则绑定指定项目下的默认安全组，如默认安全组不存在则将自动创建。</p>
+        :type SecurityGroupIds: list of str
         """
         self._SourceInstanceId = None
         self._InstanceChargeType = None
@@ -5760,10 +5764,12 @@ class CreateInstanceModel(AbstractModel):
         self._StoppedMode = None
         self._CopyPairId = None
         self._RecoveryTime = None
+        self._DiskKmsInfos = None
+        self._SecurityGroupIds = None
 
     @property
     def SourceInstanceId(self):
-        r"""源CVM ID
+        r"""<p>源CVM ID</p>
         :rtype: str
         """
         return self._SourceInstanceId
@@ -5774,7 +5780,7 @@ class CreateInstanceModel(AbstractModel):
 
     @property
     def InstanceChargeType(self):
-        r"""实例计费模式
+        r"""<p>实例计费模式</p>
         :rtype: str
         """
         return self._InstanceChargeType
@@ -5785,7 +5791,7 @@ class CreateInstanceModel(AbstractModel):
 
     @property
     def Placement(self):
-        r"""实例所在的位置。通过该参数可以指定实例所属可用区，所属项目等属性。
+        r"""<p>实例所在的位置。通过该参数可以指定实例所属可用区，所属项目等属性。</p>
         :rtype: :class:`tencentcloud.bdrc.v20260330.models.Placement`
         """
         return self._Placement
@@ -5796,7 +5802,7 @@ class CreateInstanceModel(AbstractModel):
 
     @property
     def ImageId(self):
-        r"""镜像ID
+        r"""<p>镜像ID</p>
         :rtype: str
         """
         return self._ImageId
@@ -5807,7 +5813,7 @@ class CreateInstanceModel(AbstractModel):
 
     @property
     def SystemDisk(self):
-        r"""指定系统盘规格
+        r"""<p>指定系统盘规格</p>
         :rtype: :class:`tencentcloud.bdrc.v20260330.models.DiskModel`
         """
         return self._SystemDisk
@@ -5818,7 +5824,7 @@ class CreateInstanceModel(AbstractModel):
 
     @property
     def InstanceChargePrepaid(self):
-        r"""预付费模式，即包年包月相关参数设置。通过该参数可以指定包年包月实例的购买时长、是否设置自动续费等属性。若指定实例的付费模式为预付费则该参数必传。
+        r"""<p>预付费模式，即包年包月相关参数设置。通过该参数可以指定包年包月实例的购买时长、是否设置自动续费等属性。若指定实例的付费模式为预付费则该参数必传。</p>
         :rtype: :class:`tencentcloud.bdrc.v20260330.models.InstanceChargePrepaid`
         """
         return self._InstanceChargePrepaid
@@ -5829,7 +5835,7 @@ class CreateInstanceModel(AbstractModel):
 
     @property
     def InstanceType(self):
-        r"""实例类型
+        r"""<p>实例类型</p>
         :rtype: str
         """
         return self._InstanceType
@@ -5840,7 +5846,7 @@ class CreateInstanceModel(AbstractModel):
 
     @property
     def DataDisks(self):
-        r"""指定数据盘规格列表
+        r"""<p>指定数据盘规格列表</p>
         :rtype: list of DiskModel
         """
         return self._DataDisks
@@ -5851,7 +5857,7 @@ class CreateInstanceModel(AbstractModel):
 
     @property
     def VirtualPrivateCloud(self):
-        r"""私有网络相关信息配置
+        r"""<p>私有网络相关信息配置</p>
         :rtype: :class:`tencentcloud.bdrc.v20260330.models.VirtualPrivateCloud`
         """
         return self._VirtualPrivateCloud
@@ -5862,7 +5868,7 @@ class CreateInstanceModel(AbstractModel):
 
     @property
     def InternetAccessible(self):
-        r"""公网带宽相关信息设置
+        r"""<p>公网带宽相关信息设置</p>
         :rtype: :class:`tencentcloud.bdrc.v20260330.models.InternetAccessible`
         """
         return self._InternetAccessible
@@ -5873,7 +5879,7 @@ class CreateInstanceModel(AbstractModel):
 
     @property
     def InstanceName(self):
-        r"""实例显示名称。不传则新实例名为"未命名"。最大长度不能超60个字节。
+        r"""<p>实例显示名称。不传则新实例名为&quot;未命名&quot;。最大长度不能超60个字节。</p>
         :rtype: str
         """
         return self._InstanceName
@@ -5884,7 +5890,7 @@ class CreateInstanceModel(AbstractModel):
 
     @property
     def LoginSettings(self):
-        r"""实例登录设置
+        r"""<p>实例登录设置</p>
         :rtype: :class:`tencentcloud.bdrc.v20260330.models.LoginSettings`
         """
         return self._LoginSettings
@@ -5895,7 +5901,7 @@ class CreateInstanceModel(AbstractModel):
 
     @property
     def EnhancedService(self):
-        r"""增强服务配置
+        r"""<p>增强服务配置</p>
         :rtype: :class:`tencentcloud.bdrc.v20260330.models.EnhancedService`
         """
         return self._EnhancedService
@@ -5906,7 +5912,7 @@ class CreateInstanceModel(AbstractModel):
 
     @property
     def SpotPrice(self):
-        r"""竞价实例最高出价
+        r"""<p>竞价实例最高出价</p>
         :rtype: str
         """
         return self._SpotPrice
@@ -5917,7 +5923,7 @@ class CreateInstanceModel(AbstractModel):
 
     @property
     def HostName(self):
-        r"""实例主机名
+        r"""<p>实例主机名</p>
         :rtype: str
         """
         return self._HostName
@@ -5928,7 +5934,7 @@ class CreateInstanceModel(AbstractModel):
 
     @property
     def UserData(self):
-        r"""提供给实例使用的用户数据
+        r"""<p>提供给实例使用的用户数据</p>
         :rtype: str
         """
         return self._UserData
@@ -5939,7 +5945,7 @@ class CreateInstanceModel(AbstractModel):
 
     @property
     def DisasterRecoverGroupIds(self):
-        r"""放置群组ID
+        r"""<p>放置群组ID</p>
         :rtype: list of str
         """
         return self._DisasterRecoverGroupIds
@@ -5950,7 +5956,7 @@ class CreateInstanceModel(AbstractModel):
 
     @property
     def StoppedMode(self):
-        r"""关机计费模式，默认关机收费（KEEP_CHARGING / STOP_CHARGING），仅 CreateInstanceCopyPair 场景生效
+        r"""<p>关机计费模式，默认关机收费（KEEP_CHARGING / STOP_CHARGING），仅 CreateInstanceCopyPair 场景生效</p>
         :rtype: str
         """
         return self._StoppedMode
@@ -5961,7 +5967,7 @@ class CreateInstanceModel(AbstractModel):
 
     @property
     def CopyPairId(self):
-        r"""容灾演练使用的复制对ID，仅 CreateInstanceDrillPairs 场景生效
+        r"""<p>容灾演练使用的复制对ID，仅 CreateInstanceDrillPairs 场景生效</p>
         :rtype: str
         """
         return self._CopyPairId
@@ -5972,7 +5978,7 @@ class CreateInstanceModel(AbstractModel):
 
     @property
     def RecoveryTime(self):
-        r"""容灾演练的恢复时间点，仅 CreateInstanceDrillPairs 场景生效
+        r"""<p>容灾演练的恢复时间点，仅 CreateInstanceDrillPairs 场景生效</p>
         :rtype: str
         """
         return self._RecoveryTime
@@ -5980,6 +5986,28 @@ class CreateInstanceModel(AbstractModel):
     @RecoveryTime.setter
     def RecoveryTime(self, RecoveryTime):
         self._RecoveryTime = RecoveryTime
+
+    @property
+    def DiskKmsInfos(self):
+        r"""<p>创建复制对场景使用，目标端加密盘使用的 KMS ID 信息，只有生产端 CVM 包含加密盘时需要传。</p>
+        :rtype: list of DiskKmsInfo
+        """
+        return self._DiskKmsInfos
+
+    @DiskKmsInfos.setter
+    def DiskKmsInfos(self, DiskKmsInfos):
+        self._DiskKmsInfos = DiskKmsInfos
+
+    @property
+    def SecurityGroupIds(self):
+        r"""<p>实例所属安全组。若不指定该参数，则绑定指定项目下的默认安全组，如默认安全组不存在则将自动创建。</p>
+        :rtype: list of str
+        """
+        return self._SecurityGroupIds
+
+    @SecurityGroupIds.setter
+    def SecurityGroupIds(self, SecurityGroupIds):
+        self._SecurityGroupIds = SecurityGroupIds
 
 
     def _deserialize(self, params):
@@ -6022,6 +6050,13 @@ class CreateInstanceModel(AbstractModel):
         self._StoppedMode = params.get("StoppedMode")
         self._CopyPairId = params.get("CopyPairId")
         self._RecoveryTime = params.get("RecoveryTime")
+        if params.get("DiskKmsInfos") is not None:
+            self._DiskKmsInfos = []
+            for item in params.get("DiskKmsInfos"):
+                obj = DiskKmsInfo()
+                obj._deserialize(item)
+                self._DiskKmsInfos.append(obj)
+        self._SecurityGroupIds = params.get("SecurityGroupIds")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -12836,6 +12871,57 @@ class DiskInfo(AbstractModel):
         
 
 
+class DiskKmsInfo(AbstractModel):
+    r"""云盘 KMS 相关信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SourceDiskId: <p>生产端云盘ID</p>
+        :type SourceDiskId: str
+        :param _TargetKmsKeyId: <p>目标端云盘使用的 KMS ID，只有生产端为加密盘时需要传，不传使用默认 KMS。</p>
+        :type TargetKmsKeyId: str
+        """
+        self._SourceDiskId = None
+        self._TargetKmsKeyId = None
+
+    @property
+    def SourceDiskId(self):
+        r"""<p>生产端云盘ID</p>
+        :rtype: str
+        """
+        return self._SourceDiskId
+
+    @SourceDiskId.setter
+    def SourceDiskId(self, SourceDiskId):
+        self._SourceDiskId = SourceDiskId
+
+    @property
+    def TargetKmsKeyId(self):
+        r"""<p>目标端云盘使用的 KMS ID，只有生产端为加密盘时需要传，不传使用默认 KMS。</p>
+        :rtype: str
+        """
+        return self._TargetKmsKeyId
+
+    @TargetKmsKeyId.setter
+    def TargetKmsKeyId(self, TargetKmsKeyId):
+        self._TargetKmsKeyId = TargetKmsKeyId
+
+
+    def _deserialize(self, params):
+        self._SourceDiskId = params.get("SourceDiskId")
+        self._TargetKmsKeyId = params.get("TargetKmsKeyId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class DiskModel(AbstractModel):
     r"""云盘信息
 
@@ -12843,11 +12929,11 @@ class DiskModel(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DiskType: 云盘类型
+        :param _DiskType: <p>云盘类型</p>
         :type DiskType: str
-        :param _DiskSize: 云盘大小（单位GB，范围 (0, 32000]）
+        :param _DiskSize: <p>云盘大小（单位GB，范围 (0, 32000]）</p>
         :type DiskSize: int
-        :param _DeleteWithInstance: 是否随实例删除（仅 DataDisks 元素能传）
+        :param _DeleteWithInstance: <p>是否随实例删除（仅 DataDisks 元素能传）</p>
         :type DeleteWithInstance: bool
         """
         self._DiskType = None
@@ -12856,7 +12942,7 @@ class DiskModel(AbstractModel):
 
     @property
     def DiskType(self):
-        r"""云盘类型
+        r"""<p>云盘类型</p>
         :rtype: str
         """
         return self._DiskType
@@ -12867,7 +12953,7 @@ class DiskModel(AbstractModel):
 
     @property
     def DiskSize(self):
-        r"""云盘大小（单位GB，范围 (0, 32000]）
+        r"""<p>云盘大小（单位GB，范围 (0, 32000]）</p>
         :rtype: int
         """
         return self._DiskSize
@@ -12878,7 +12964,7 @@ class DiskModel(AbstractModel):
 
     @property
     def DeleteWithInstance(self):
-        r"""是否随实例删除（仅 DataDisks 元素能传）
+        r"""<p>是否随实例删除（仅 DataDisks 元素能传）</p>
         :rtype: bool
         """
         return self._DeleteWithInstance
@@ -14110,23 +14196,26 @@ class InternetAccessible(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InternetChargeType: 网络计费类型。取值范围：BANDWIDTH_PREPAID（预付费按带宽结算）、TRAFFIC_POSTPAID_BY_HOUR（流量按小时后付费）、BANDWIDTH_POSTPAID_BY_HOUR（带宽按小时后付费）、BANDWIDTH_PACKAGE（带宽包用户）。默认取值：非带宽包用户默认与子机付费类型保持一致。
+        :param _InternetChargeType: <p>网络计费类型。取值范围：BANDWIDTH_PREPAID（预付费按带宽结算）、TRAFFIC_POSTPAID_BY_HOUR（流量按小时后付费）、BANDWIDTH_POSTPAID_BY_HOUR（带宽按小时后付费）、BANDWIDTH_PACKAGE（带宽包用户）。默认取值：非带宽包用户默认与子机付费类型保持一致。</p>
         :type InternetChargeType: str
-        :param _InternetMaxBandwidthOut: 公网出带宽上限，单位：Mbps。默认值：0Mbps。不同机型带宽上限范围不一致，具体限制详见购买网络带宽。
+        :param _InternetMaxBandwidthOut: <p>公网出带宽上限，单位：Mbps。默认值：0Mbps。不同机型带宽上限范围不一致，具体限制详见购买网络带宽。</p>
         :type InternetMaxBandwidthOut: int
-        :param _PublicIpAssigned: 是否分配公网IP。取值范围：true（表示分配公网IP）/false（表示不分配公网IP）。当公网带宽大于0Mbps时，可自由选择开通与否，默认开通公网IP；当公网带宽为0，则不允许分配公网IP。该参数仅在 RunInstances 接口中作为入参使用。
+        :param _PublicIpAssigned: <p>是否分配公网IP。取值范围：true（表示分配公网IP）/false（表示不分配公网IP）。当公网带宽大于0Mbps时，可自由选择开通与否，默认开通公网IP；当公网带宽为0，则不允许分配公网IP。该参数仅在 RunInstances 接口中作为入参使用。</p>
         :type PublicIpAssigned: bool
-        :param _InternetServiceProvider: 网络模式：移动:"CMCC"、电信:"CTCC"、联通:"CUCC"。
+        :param _InternetServiceProvider: <p>网络模式：常规BGP线路：&quot;BGP&quot;、移动:&quot;CMCC&quot;、电信:&quot;CTCC&quot;、联通:&quot;CUCC&quot;。</p><p>枚举值：</p><ul><li>BGP： 常规BGP线路</li><li>CMCC： 移动线路</li><li>CTCC： 电信线路</li><li>CUCC： 联通线路</li></ul>
         :type InternetServiceProvider: str
+        :param _BandwidthPackageId: <p>带宽包 ID，计费类型为 BANDWIDTH_PACKAGE 时必传</p>
+        :type BandwidthPackageId: str
         """
         self._InternetChargeType = None
         self._InternetMaxBandwidthOut = None
         self._PublicIpAssigned = None
         self._InternetServiceProvider = None
+        self._BandwidthPackageId = None
 
     @property
     def InternetChargeType(self):
-        r"""网络计费类型。取值范围：BANDWIDTH_PREPAID（预付费按带宽结算）、TRAFFIC_POSTPAID_BY_HOUR（流量按小时后付费）、BANDWIDTH_POSTPAID_BY_HOUR（带宽按小时后付费）、BANDWIDTH_PACKAGE（带宽包用户）。默认取值：非带宽包用户默认与子机付费类型保持一致。
+        r"""<p>网络计费类型。取值范围：BANDWIDTH_PREPAID（预付费按带宽结算）、TRAFFIC_POSTPAID_BY_HOUR（流量按小时后付费）、BANDWIDTH_POSTPAID_BY_HOUR（带宽按小时后付费）、BANDWIDTH_PACKAGE（带宽包用户）。默认取值：非带宽包用户默认与子机付费类型保持一致。</p>
         :rtype: str
         """
         return self._InternetChargeType
@@ -14137,7 +14226,7 @@ class InternetAccessible(AbstractModel):
 
     @property
     def InternetMaxBandwidthOut(self):
-        r"""公网出带宽上限，单位：Mbps。默认值：0Mbps。不同机型带宽上限范围不一致，具体限制详见购买网络带宽。
+        r"""<p>公网出带宽上限，单位：Mbps。默认值：0Mbps。不同机型带宽上限范围不一致，具体限制详见购买网络带宽。</p>
         :rtype: int
         """
         return self._InternetMaxBandwidthOut
@@ -14148,7 +14237,7 @@ class InternetAccessible(AbstractModel):
 
     @property
     def PublicIpAssigned(self):
-        r"""是否分配公网IP。取值范围：true（表示分配公网IP）/false（表示不分配公网IP）。当公网带宽大于0Mbps时，可自由选择开通与否，默认开通公网IP；当公网带宽为0，则不允许分配公网IP。该参数仅在 RunInstances 接口中作为入参使用。
+        r"""<p>是否分配公网IP。取值范围：true（表示分配公网IP）/false（表示不分配公网IP）。当公网带宽大于0Mbps时，可自由选择开通与否，默认开通公网IP；当公网带宽为0，则不允许分配公网IP。该参数仅在 RunInstances 接口中作为入参使用。</p>
         :rtype: bool
         """
         return self._PublicIpAssigned
@@ -14159,7 +14248,7 @@ class InternetAccessible(AbstractModel):
 
     @property
     def InternetServiceProvider(self):
-        r"""网络模式：移动:"CMCC"、电信:"CTCC"、联通:"CUCC"。
+        r"""<p>网络模式：常规BGP线路：&quot;BGP&quot;、移动:&quot;CMCC&quot;、电信:&quot;CTCC&quot;、联通:&quot;CUCC&quot;。</p><p>枚举值：</p><ul><li>BGP： 常规BGP线路</li><li>CMCC： 移动线路</li><li>CTCC： 电信线路</li><li>CUCC： 联通线路</li></ul>
         :rtype: str
         """
         return self._InternetServiceProvider
@@ -14168,12 +14257,24 @@ class InternetAccessible(AbstractModel):
     def InternetServiceProvider(self, InternetServiceProvider):
         self._InternetServiceProvider = InternetServiceProvider
 
+    @property
+    def BandwidthPackageId(self):
+        r"""<p>带宽包 ID，计费类型为 BANDWIDTH_PACKAGE 时必传</p>
+        :rtype: str
+        """
+        return self._BandwidthPackageId
+
+    @BandwidthPackageId.setter
+    def BandwidthPackageId(self, BandwidthPackageId):
+        self._BandwidthPackageId = BandwidthPackageId
+
 
     def _deserialize(self, params):
         self._InternetChargeType = params.get("InternetChargeType")
         self._InternetMaxBandwidthOut = params.get("InternetMaxBandwidthOut")
         self._PublicIpAssigned = params.get("PublicIpAssigned")
         self._InternetServiceProvider = params.get("InternetServiceProvider")
+        self._BandwidthPackageId = params.get("BandwidthPackageId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

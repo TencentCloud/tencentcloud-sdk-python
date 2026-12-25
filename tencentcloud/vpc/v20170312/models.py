@@ -16987,6 +16987,10 @@ class CreateVpcEndPointRequest(AbstractModel):
         :type Tags: list of Tag
         :param _IpAddressType: 协议类型，支持 Ipv4，Ipv6，默认 Ipv4
         :type IpAddressType: str
+        :param _TerminationProtection: 删除保护。
+        :type TerminationProtection: bool
+        :param _TrafficProtection: 流量保护。
+        :type TrafficProtection: bool
         """
         self._VpcId = None
         self._SubnetId = None
@@ -16996,6 +17000,8 @@ class CreateVpcEndPointRequest(AbstractModel):
         self._SecurityGroupId = None
         self._Tags = None
         self._IpAddressType = None
+        self._TerminationProtection = None
+        self._TrafficProtection = None
 
     @property
     def VpcId(self):
@@ -17085,6 +17091,28 @@ class CreateVpcEndPointRequest(AbstractModel):
     def IpAddressType(self, IpAddressType):
         self._IpAddressType = IpAddressType
 
+    @property
+    def TerminationProtection(self):
+        r"""删除保护。
+        :rtype: bool
+        """
+        return self._TerminationProtection
+
+    @TerminationProtection.setter
+    def TerminationProtection(self, TerminationProtection):
+        self._TerminationProtection = TerminationProtection
+
+    @property
+    def TrafficProtection(self):
+        r"""流量保护。
+        :rtype: bool
+        """
+        return self._TrafficProtection
+
+    @TrafficProtection.setter
+    def TrafficProtection(self, TrafficProtection):
+        self._TrafficProtection = TrafficProtection
+
 
     def _deserialize(self, params):
         self._VpcId = params.get("VpcId")
@@ -17100,6 +17128,8 @@ class CreateVpcEndPointRequest(AbstractModel):
                 obj._deserialize(item)
                 self._Tags.append(obj)
         self._IpAddressType = params.get("IpAddressType")
+        self._TerminationProtection = params.get("TerminationProtection")
+        self._TrafficProtection = params.get("TrafficProtection")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -22232,8 +22262,11 @@ class DeleteNetworkInterfaceRequest(AbstractModel):
         :param _NetworkInterfaceId: 弹性网卡实例ID，例如：eni-m6dyj72l。可通过[DescribeNetworkInterfaces](https://cloud.tencent.com/document/product/215/15817)接口获取。
 
         :type NetworkInterfaceId: str
+        :param _SkipTerminationProtection: 忽略删除保护。
+        :type SkipTerminationProtection: bool
         """
         self._NetworkInterfaceId = None
+        self._SkipTerminationProtection = None
 
     @property
     def NetworkInterfaceId(self):
@@ -22247,9 +22280,21 @@ class DeleteNetworkInterfaceRequest(AbstractModel):
     def NetworkInterfaceId(self, NetworkInterfaceId):
         self._NetworkInterfaceId = NetworkInterfaceId
 
+    @property
+    def SkipTerminationProtection(self):
+        r"""忽略删除保护。
+        :rtype: bool
+        """
+        return self._SkipTerminationProtection
+
+    @SkipTerminationProtection.setter
+    def SkipTerminationProtection(self, SkipTerminationProtection):
+        self._SkipTerminationProtection = SkipTerminationProtection
+
 
     def _deserialize(self, params):
         self._NetworkInterfaceId = params.get("NetworkInterfaceId")
+        self._SkipTerminationProtection = params.get("SkipTerminationProtection")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -23952,9 +23997,12 @@ class DeleteVpcEndPointRequest(AbstractModel):
         :type EndPointId: str
         :param _IpAddressType: 协议类型，支持 Ipv4，Ipv6，默认 Ipv4。
         :type IpAddressType: str
+        :param _SkipTerminationProtection: 忽略删除保护。
+        :type SkipTerminationProtection: bool
         """
         self._EndPointId = None
         self._IpAddressType = None
+        self._SkipTerminationProtection = None
 
     @property
     def EndPointId(self):
@@ -23978,10 +24026,22 @@ class DeleteVpcEndPointRequest(AbstractModel):
     def IpAddressType(self, IpAddressType):
         self._IpAddressType = IpAddressType
 
+    @property
+    def SkipTerminationProtection(self):
+        r"""忽略删除保护。
+        :rtype: bool
+        """
+        return self._SkipTerminationProtection
+
+    @SkipTerminationProtection.setter
+    def SkipTerminationProtection(self, SkipTerminationProtection):
+        self._SkipTerminationProtection = SkipTerminationProtection
+
 
     def _deserialize(self, params):
         self._EndPointId = params.get("EndPointId")
         self._IpAddressType = params.get("IpAddressType")
+        self._SkipTerminationProtection = params.get("SkipTerminationProtection")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -39667,13 +39727,16 @@ class DescribeVpcEndPointRequest(AbstractModel):
     def __init__(self):
         r"""
         :param _Filters: 过滤条件。当前支持如下过滤条件：
-<li> end-point-service-id- String - （过滤条件）终端节点服务ID。可通过[DescribeVpcEndPointService](https://cloud.tencent.com/document/product/215/54678)接口获取。
+<li> end-point-service-id - String - （过滤条件）终端节点服务ID。可通过[DescribeVpcEndPointService](https://cloud.tencent.com/document/product/215/54678)接口获取。
 </li>
 <li>end-point-name - String - （过滤条件）终端节点实例名称。</li>
-<li> end-point-id- String - （过滤条件）终端节点实例ID。可通过[DescribeVpcEndPoint](https://cloud.tencent.com/document/product/215/54679) 
+<li> end-point-id - String - （过滤条件）终端节点实例ID。可通过[DescribeVpcEndPoint](https://cloud.tencent.com/document/product/215/54679) 
 接口获取。</li>
-<li> vpc-id- String - （过滤条件）VPC实例ID。可通过[DescribeVpcs](https://cloud.tencent.com/document/product/1108/43663)接口获取。
+<li> vpc-id - String - （过滤条件）VPC实例ID。可通过[DescribeVpcs](https://cloud.tencent.com/document/product/1108/43663)接口获取。
 </li>
+<li>termination-protection - String - 删除保护。取值: true; false。</li>
+<li>traffic-protection - String - 流量保护。取值: true; false。</li>
+
         :type Filters: list of Filter
         :param _Offset: 偏移量，默认为0。
         :type Offset: int
@@ -39700,13 +39763,16 @@ class DescribeVpcEndPointRequest(AbstractModel):
     @property
     def Filters(self):
         r"""过滤条件。当前支持如下过滤条件：
-<li> end-point-service-id- String - （过滤条件）终端节点服务ID。可通过[DescribeVpcEndPointService](https://cloud.tencent.com/document/product/215/54678)接口获取。
+<li> end-point-service-id - String - （过滤条件）终端节点服务ID。可通过[DescribeVpcEndPointService](https://cloud.tencent.com/document/product/215/54678)接口获取。
 </li>
 <li>end-point-name - String - （过滤条件）终端节点实例名称。</li>
-<li> end-point-id- String - （过滤条件）终端节点实例ID。可通过[DescribeVpcEndPoint](https://cloud.tencent.com/document/product/215/54679) 
+<li> end-point-id - String - （过滤条件）终端节点实例ID。可通过[DescribeVpcEndPoint](https://cloud.tencent.com/document/product/215/54679) 
 接口获取。</li>
-<li> vpc-id- String - （过滤条件）VPC实例ID。可通过[DescribeVpcs](https://cloud.tencent.com/document/product/1108/43663)接口获取。
+<li> vpc-id - String - （过滤条件）VPC实例ID。可通过[DescribeVpcs](https://cloud.tencent.com/document/product/1108/43663)接口获取。
 </li>
+<li>termination-protection - String - 删除保护。取值: true; false。</li>
+<li>traffic-protection - String - 流量保护。取值: true; false。</li>
+
         :rtype: list of Filter
         """
         return self._Filters
@@ -42967,10 +43033,13 @@ class DetachNetworkInterfaceRequest(AbstractModel):
         :type InstanceId: str
         :param _ClientToken: 用于保证请求幂等性的字符串。该字符串由客户生成，需保证不同请求之间唯一，最大值不超过64个ASCII字符。若不指定该参数，则无法保证请求的幂等性。	
         :type ClientToken: str
+        :param _SkipTerminationProtection: 忽略删除保护。
+        :type SkipTerminationProtection: bool
         """
         self._NetworkInterfaceId = None
         self._InstanceId = None
         self._ClientToken = None
+        self._SkipTerminationProtection = None
 
     @property
     def NetworkInterfaceId(self):
@@ -43007,11 +43076,23 @@ class DetachNetworkInterfaceRequest(AbstractModel):
     def ClientToken(self, ClientToken):
         self._ClientToken = ClientToken
 
+    @property
+    def SkipTerminationProtection(self):
+        r"""忽略删除保护。
+        :rtype: bool
+        """
+        return self._SkipTerminationProtection
+
+    @SkipTerminationProtection.setter
+    def SkipTerminationProtection(self, SkipTerminationProtection):
+        self._SkipTerminationProtection = SkipTerminationProtection
+
 
     def _deserialize(self, params):
         self._NetworkInterfaceId = params.get("NetworkInterfaceId")
         self._InstanceId = params.get("InstanceId")
         self._ClientToken = params.get("ClientToken")
+        self._SkipTerminationProtection = params.get("SkipTerminationProtection")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -46008,6 +46089,10 @@ class EndPoint(AbstractModel):
         :type CdcId: str
         :param _TagSet: 标签键值对。	
         :type TagSet: list of Tag
+        :param _TerminationProtection: 删除保护。
+        :type TerminationProtection: bool
+        :param _TrafficProtection: 流量保护。
+        :type TrafficProtection: bool
         """
         self._EndPointId = None
         self._VpcId = None
@@ -46024,6 +46109,8 @@ class EndPoint(AbstractModel):
         self._ServiceName = None
         self._CdcId = None
         self._TagSet = None
+        self._TerminationProtection = None
+        self._TrafficProtection = None
 
     @property
     def EndPointId(self):
@@ -46190,6 +46277,28 @@ class EndPoint(AbstractModel):
     def TagSet(self, TagSet):
         self._TagSet = TagSet
 
+    @property
+    def TerminationProtection(self):
+        r"""删除保护。
+        :rtype: bool
+        """
+        return self._TerminationProtection
+
+    @TerminationProtection.setter
+    def TerminationProtection(self, TerminationProtection):
+        self._TerminationProtection = TerminationProtection
+
+    @property
+    def TrafficProtection(self):
+        r"""流量保护。
+        :rtype: bool
+        """
+        return self._TrafficProtection
+
+    @TrafficProtection.setter
+    def TrafficProtection(self, TrafficProtection):
+        self._TrafficProtection = TrafficProtection
+
 
     def _deserialize(self, params):
         self._EndPointId = params.get("EndPointId")
@@ -46212,6 +46321,8 @@ class EndPoint(AbstractModel):
                 obj = Tag()
                 obj._deserialize(item)
                 self._TagSet.append(obj)
+        self._TerminationProtection = params.get("TerminationProtection")
+        self._TrafficProtection = params.get("TrafficProtection")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -58417,11 +58528,17 @@ class ModifyVpcEndPointAttributeRequest(AbstractModel):
         :type SecurityGroupIds: list of str
         :param _IpAddressType: 协议类型，支持 Ipv4，Ipv6，默认 Ipv4。
         :type IpAddressType: str
+        :param _TerminationProtection: 删除保护。
+        :type TerminationProtection: bool
+        :param _TrafficProtection: 流量保护。
+        :type TrafficProtection: bool
         """
         self._EndPointId = None
         self._EndPointName = None
         self._SecurityGroupIds = None
         self._IpAddressType = None
+        self._TerminationProtection = None
+        self._TrafficProtection = None
 
     @property
     def EndPointId(self):
@@ -58467,12 +58584,36 @@ class ModifyVpcEndPointAttributeRequest(AbstractModel):
     def IpAddressType(self, IpAddressType):
         self._IpAddressType = IpAddressType
 
+    @property
+    def TerminationProtection(self):
+        r"""删除保护。
+        :rtype: bool
+        """
+        return self._TerminationProtection
+
+    @TerminationProtection.setter
+    def TerminationProtection(self, TerminationProtection):
+        self._TerminationProtection = TerminationProtection
+
+    @property
+    def TrafficProtection(self):
+        r"""流量保护。
+        :rtype: bool
+        """
+        return self._TrafficProtection
+
+    @TrafficProtection.setter
+    def TrafficProtection(self, TrafficProtection):
+        self._TrafficProtection = TrafficProtection
+
 
     def _deserialize(self, params):
         self._EndPointId = params.get("EndPointId")
         self._EndPointName = params.get("EndPointName")
         self._SecurityGroupIds = params.get("SecurityGroupIds")
         self._IpAddressType = params.get("IpAddressType")
+        self._TerminationProtection = params.get("TerminationProtection")
+        self._TrafficProtection = params.get("TrafficProtection")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

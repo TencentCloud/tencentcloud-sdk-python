@@ -1009,20 +1009,22 @@ class CreateVideoModerationTaskRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _BizType: 该字段表示特定审核策略的编号，用于接口调度。需要提前在[内容安全控制台](https://console.cloud.tencent.com/cms/clouds/manage)中创建策略后获取该Biztype字段，传入该字段，会根据业务场景在审核时调用相应的审核策略。 备注：Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。
+        :param _BizType: <p>该字段表示特定审核策略的编号，用于接口调度。需要提前在<a href="https://console.cloud.tencent.com/cms/clouds/manage">内容安全控制台</a>中创建策略后获取该Biztype字段，传入该字段，会根据业务场景在审核时调用相应的审核策略。 备注：Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。</p>
         :type BizType: str
-        :param _Type: 任务类型：可选VIDEO（点播视频），LIVE_VIDEO（直播视频），VIDEO_AIGC（AI生成检测）
+        :param _Type: <p>任务类型：可选VIDEO（点播视频），LIVE_VIDEO（直播视频），VIDEO_AIGC（AI生成检测）</p>
         :type Type: str
-        :param _Tasks: 输入的任务信息，最多可以同时创建10个任务
+        :param _Tasks: <p>输入的任务信息，最多可以同时创建10个任务</p>
         :type Tasks: list of TaskInput
-        :param _Seed: 可选参数，该字段表示回调签名的key信息，用于保证数据的安全性。 签名方法为在返回的HTTP头部添加 X-Signature 的字段，值为： seed + body 的 SHA256 编码和Hex字符串，在收到回调数据后，可以根据返回的body，用 **sha256(seed + body)**, 计算出 `X-Signature` 进行验证。<br>具体使用实例可参考 [回调签名示例](https://cloud.tencent.com/document/product/1265/104001#42dd87d2-580f-46cf-a953-639a787d1eda)。
+        :param _Seed: <p>可选参数，该字段表示回调签名的key信息，用于保证数据的安全性。 签名方法为在返回的HTTP头部添加 X-Signature 的字段，值为： seed + body 的 SHA256 编码和Hex字符串，在收到回调数据后，可以根据返回的body，用 <strong>sha256(seed + body)</strong>, 计算出 <code>X-Signature</code> 进行验证。<br>具体使用实例可参考 <a href="https://cloud.tencent.com/document/product/1265/104001#42dd87d2-580f-46cf-a953-639a787d1eda">回调签名示例</a>。</p>
         :type Seed: str
-        :param _CallbackUrl: 接收审核信息回调地址。如果设置了该字段，在审核过程中发现违规音频片段和画面截帧结果将发送至该接口。更多详情请参阅[回调配置说明](https://cloud.tencent.com/document/product/1265/104001)。
+        :param _CallbackUrl: <p>接收审核信息回调地址。如果设置了该字段，在审核过程中发现违规音频片段和画面截帧结果将发送至该接口。更多详情请参阅<a href="https://cloud.tencent.com/document/product/1265/104001">回调配置说明</a>。</p>
         :type CallbackUrl: str
-        :param _Priority: 审核排队优先级。当您有多个视频审核任务排队时，可以根据这个参数控制排队优先级。用于处理插队等逻辑。默认该参数为0
+        :param _Priority: <p>审核排队优先级。当您有多个视频审核任务排队时，可以根据这个参数控制排队优先级。用于处理插队等逻辑。默认该参数为0</p>
         :type Priority: int
-        :param _User: 该字段表示待检测对象对应的用户相关信息，若填入则可甄别相应违规风险用户
+        :param _User: <p>该字段表示待检测对象对应的用户相关信息，若填入则可甄别相应违规风险用户</p>
         :type User: :class:`tencentcloud.vm.v20210922.models.User`
+        :param _BizTag: <p>业务自定义Tag</p>
+        :type BizTag: str
         """
         self._BizType = None
         self._Type = None
@@ -1031,10 +1033,11 @@ class CreateVideoModerationTaskRequest(AbstractModel):
         self._CallbackUrl = None
         self._Priority = None
         self._User = None
+        self._BizTag = None
 
     @property
     def BizType(self):
-        r"""该字段表示特定审核策略的编号，用于接口调度。需要提前在[内容安全控制台](https://console.cloud.tencent.com/cms/clouds/manage)中创建策略后获取该Biztype字段，传入该字段，会根据业务场景在审核时调用相应的审核策略。 备注：Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。
+        r"""<p>该字段表示特定审核策略的编号，用于接口调度。需要提前在<a href="https://console.cloud.tencent.com/cms/clouds/manage">内容安全控制台</a>中创建策略后获取该Biztype字段，传入该字段，会根据业务场景在审核时调用相应的审核策略。 备注：Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。</p>
         :rtype: str
         """
         return self._BizType
@@ -1045,7 +1048,7 @@ class CreateVideoModerationTaskRequest(AbstractModel):
 
     @property
     def Type(self):
-        r"""任务类型：可选VIDEO（点播视频），LIVE_VIDEO（直播视频），VIDEO_AIGC（AI生成检测）
+        r"""<p>任务类型：可选VIDEO（点播视频），LIVE_VIDEO（直播视频），VIDEO_AIGC（AI生成检测）</p>
         :rtype: str
         """
         return self._Type
@@ -1056,7 +1059,7 @@ class CreateVideoModerationTaskRequest(AbstractModel):
 
     @property
     def Tasks(self):
-        r"""输入的任务信息，最多可以同时创建10个任务
+        r"""<p>输入的任务信息，最多可以同时创建10个任务</p>
         :rtype: list of TaskInput
         """
         return self._Tasks
@@ -1067,7 +1070,7 @@ class CreateVideoModerationTaskRequest(AbstractModel):
 
     @property
     def Seed(self):
-        r"""可选参数，该字段表示回调签名的key信息，用于保证数据的安全性。 签名方法为在返回的HTTP头部添加 X-Signature 的字段，值为： seed + body 的 SHA256 编码和Hex字符串，在收到回调数据后，可以根据返回的body，用 **sha256(seed + body)**, 计算出 `X-Signature` 进行验证。<br>具体使用实例可参考 [回调签名示例](https://cloud.tencent.com/document/product/1265/104001#42dd87d2-580f-46cf-a953-639a787d1eda)。
+        r"""<p>可选参数，该字段表示回调签名的key信息，用于保证数据的安全性。 签名方法为在返回的HTTP头部添加 X-Signature 的字段，值为： seed + body 的 SHA256 编码和Hex字符串，在收到回调数据后，可以根据返回的body，用 <strong>sha256(seed + body)</strong>, 计算出 <code>X-Signature</code> 进行验证。<br>具体使用实例可参考 <a href="https://cloud.tencent.com/document/product/1265/104001#42dd87d2-580f-46cf-a953-639a787d1eda">回调签名示例</a>。</p>
         :rtype: str
         """
         return self._Seed
@@ -1078,7 +1081,7 @@ class CreateVideoModerationTaskRequest(AbstractModel):
 
     @property
     def CallbackUrl(self):
-        r"""接收审核信息回调地址。如果设置了该字段，在审核过程中发现违规音频片段和画面截帧结果将发送至该接口。更多详情请参阅[回调配置说明](https://cloud.tencent.com/document/product/1265/104001)。
+        r"""<p>接收审核信息回调地址。如果设置了该字段，在审核过程中发现违规音频片段和画面截帧结果将发送至该接口。更多详情请参阅<a href="https://cloud.tencent.com/document/product/1265/104001">回调配置说明</a>。</p>
         :rtype: str
         """
         return self._CallbackUrl
@@ -1089,7 +1092,7 @@ class CreateVideoModerationTaskRequest(AbstractModel):
 
     @property
     def Priority(self):
-        r"""审核排队优先级。当您有多个视频审核任务排队时，可以根据这个参数控制排队优先级。用于处理插队等逻辑。默认该参数为0
+        r"""<p>审核排队优先级。当您有多个视频审核任务排队时，可以根据这个参数控制排队优先级。用于处理插队等逻辑。默认该参数为0</p>
         :rtype: int
         """
         return self._Priority
@@ -1100,7 +1103,7 @@ class CreateVideoModerationTaskRequest(AbstractModel):
 
     @property
     def User(self):
-        r"""该字段表示待检测对象对应的用户相关信息，若填入则可甄别相应违规风险用户
+        r"""<p>该字段表示待检测对象对应的用户相关信息，若填入则可甄别相应违规风险用户</p>
         :rtype: :class:`tencentcloud.vm.v20210922.models.User`
         """
         return self._User
@@ -1108,6 +1111,17 @@ class CreateVideoModerationTaskRequest(AbstractModel):
     @User.setter
     def User(self, User):
         self._User = User
+
+    @property
+    def BizTag(self):
+        r"""<p>业务自定义Tag</p>
+        :rtype: str
+        """
+        return self._BizTag
+
+    @BizTag.setter
+    def BizTag(self, BizTag):
+        self._BizTag = BizTag
 
 
     def _deserialize(self, params):
@@ -1125,6 +1139,7 @@ class CreateVideoModerationTaskRequest(AbstractModel):
         if params.get("User") is not None:
             self._User = User()
             self._User._deserialize(params.get("User"))
+        self._BizTag = params.get("BizTag")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -1142,7 +1157,7 @@ class CreateVideoModerationTaskResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Results: 任务创建结果
+        :param _Results: <p>任务创建结果</p>
         :type Results: list of TaskResult
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -1152,7 +1167,7 @@ class CreateVideoModerationTaskResponse(AbstractModel):
 
     @property
     def Results(self):
-        r"""任务创建结果
+        r"""<p>任务创建结果</p>
         :rtype: list of TaskResult
         """
         return self._Results
@@ -1323,6 +1338,8 @@ class DescribeTaskDetailResponse(AbstractModel):
         :type VideoSegments: list of VideoSegment
         :param _HitSnippetInfos: <p>命中信息</p>
         :type HitSnippetInfos: list of HitSnippetInfo
+        :param _BizTag: <p>业务自定义Tag</p>
+        :type BizTag: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -1349,6 +1366,7 @@ class DescribeTaskDetailResponse(AbstractModel):
         self._SegmentCosUrlList = None
         self._VideoSegments = None
         self._HitSnippetInfos = None
+        self._BizTag = None
         self._RequestId = None
 
     @property
@@ -1605,6 +1623,17 @@ class DescribeTaskDetailResponse(AbstractModel):
         self._HitSnippetInfos = HitSnippetInfos
 
     @property
+    def BizTag(self):
+        r"""<p>业务自定义Tag</p>
+        :rtype: str
+        """
+        return self._BizTag
+
+    @BizTag.setter
+    def BizTag(self, BizTag):
+        self._BizTag = BizTag
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -1676,6 +1705,7 @@ class DescribeTaskDetailResponse(AbstractModel):
                 obj = HitSnippetInfo()
                 obj._deserialize(item)
                 self._HitSnippetInfos.append(obj)
+        self._BizTag = params.get("BizTag")
         self._RequestId = params.get("RequestId")
 
 

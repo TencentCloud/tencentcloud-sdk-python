@@ -1694,6 +1694,57 @@ class ClearInstanceResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class CloneCustomAccountPasswordConfig(AbstractModel):
+    r"""克隆实例接口选择克隆账号配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AccountName: <p>自定义账号名称</p>
+        :type AccountName: str
+        :param _AccountPassword: <p>自定义账号密码</p>
+        :type AccountPassword: str
+        """
+        self._AccountName = None
+        self._AccountPassword = None
+
+    @property
+    def AccountName(self):
+        r"""<p>自定义账号名称</p>
+        :rtype: str
+        """
+        return self._AccountName
+
+    @AccountName.setter
+    def AccountName(self, AccountName):
+        self._AccountName = AccountName
+
+    @property
+    def AccountPassword(self):
+        r"""<p>自定义账号密码</p>
+        :rtype: str
+        """
+        return self._AccountPassword
+
+    @AccountPassword.setter
+    def AccountPassword(self, AccountPassword):
+        self._AccountPassword = AccountPassword
+
+
+    def _deserialize(self, params):
+        self._AccountName = params.get("AccountName")
+        self._AccountPassword = params.get("AccountPassword")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class CloneInstancesRequest(AbstractModel):
     r"""CloneInstances请求参数结构体
 
@@ -1751,6 +1802,12 @@ class CloneInstancesRequest(AbstractModel):
         :type SSLBindPrivateIPv4: bool
         :param _ProductVersion: <p>指实例类型</p><p>枚举值：</p><ul><li>local： 通用 I 型</li><li>localv2： 通用 II 型</li></ul><p>不传则默认和原实例类型保持一致</p>
         :type ProductVersion: str
+        :param _CloneCustomAccounts: <p>是否同步自定义账号和权限</p><p>默认值：false</p>
+        :type CloneCustomAccounts: bool
+        :param _CustomAccountPasswordMode: <p>密码模式：inherit（继承源密码）或 reset（统一重置）</p><p>枚举值：</p><ul><li>inherit： 继承源密码</li><li>reset： 统一重置</li></ul>
+        :type CustomAccountPasswordMode: str
+        :param _CustomAccountPasswordConfigs: <p>逐账号密码配置</p>
+        :type CustomAccountPasswordConfigs: list of CloneCustomAccountPasswordConfig
         """
         self._InstanceId = None
         self._GoodsNum = None
@@ -1777,6 +1834,9 @@ class CloneInstancesRequest(AbstractModel):
         self._EnableSSL = None
         self._SSLBindPrivateIPv4 = None
         self._ProductVersion = None
+        self._CloneCustomAccounts = None
+        self._CustomAccountPasswordMode = None
+        self._CustomAccountPasswordConfigs = None
 
     @property
     def InstanceId(self):
@@ -2053,6 +2113,39 @@ class CloneInstancesRequest(AbstractModel):
     def ProductVersion(self, ProductVersion):
         self._ProductVersion = ProductVersion
 
+    @property
+    def CloneCustomAccounts(self):
+        r"""<p>是否同步自定义账号和权限</p><p>默认值：false</p>
+        :rtype: bool
+        """
+        return self._CloneCustomAccounts
+
+    @CloneCustomAccounts.setter
+    def CloneCustomAccounts(self, CloneCustomAccounts):
+        self._CloneCustomAccounts = CloneCustomAccounts
+
+    @property
+    def CustomAccountPasswordMode(self):
+        r"""<p>密码模式：inherit（继承源密码）或 reset（统一重置）</p><p>枚举值：</p><ul><li>inherit： 继承源密码</li><li>reset： 统一重置</li></ul>
+        :rtype: str
+        """
+        return self._CustomAccountPasswordMode
+
+    @CustomAccountPasswordMode.setter
+    def CustomAccountPasswordMode(self, CustomAccountPasswordMode):
+        self._CustomAccountPasswordMode = CustomAccountPasswordMode
+
+    @property
+    def CustomAccountPasswordConfigs(self):
+        r"""<p>逐账号密码配置</p>
+        :rtype: list of CloneCustomAccountPasswordConfig
+        """
+        return self._CustomAccountPasswordConfigs
+
+    @CustomAccountPasswordConfigs.setter
+    def CustomAccountPasswordConfigs(self, CustomAccountPasswordConfigs):
+        self._CustomAccountPasswordConfigs = CustomAccountPasswordConfigs
+
 
     def _deserialize(self, params):
         self._InstanceId = params.get("InstanceId")
@@ -2092,6 +2185,14 @@ class CloneInstancesRequest(AbstractModel):
         self._EnableSSL = params.get("EnableSSL")
         self._SSLBindPrivateIPv4 = params.get("SSLBindPrivateIPv4")
         self._ProductVersion = params.get("ProductVersion")
+        self._CloneCustomAccounts = params.get("CloneCustomAccounts")
+        self._CustomAccountPasswordMode = params.get("CustomAccountPasswordMode")
+        if params.get("CustomAccountPasswordConfigs") is not None:
+            self._CustomAccountPasswordConfigs = []
+            for item in params.get("CustomAccountPasswordConfigs"):
+                obj = CloneCustomAccountPasswordConfig()
+                obj._deserialize(item)
+                self._CustomAccountPasswordConfigs.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

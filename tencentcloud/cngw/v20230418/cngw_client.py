@@ -26,6 +26,75 @@ class CngwClient(AbstractClient):
     _service = 'cngw'
 
 
+    def AddAIGWAuthResourceToConsumer(self, request):
+        r"""批量授权指定消费者可访问的资源列表
+
+        :param request: Request instance for AddAIGWAuthResourceToConsumer.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.AddAIGWAuthResourceToConsumerRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.AddAIGWAuthResourceToConsumerResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("AddAIGWAuthResourceToConsumer", params, headers=headers)
+            response = json.loads(body)
+            model = models.AddAIGWAuthResourceToConsumerResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def AddAIGWConsumerAuthToResource(self, request):
+        r"""将消费者（Consumer）授权到指定资源，实现消费者维度认证。
+
+        :param request: Request instance for AddAIGWConsumerAuthToResource.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.AddAIGWConsumerAuthToResourceRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.AddAIGWConsumerAuthToResourceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("AddAIGWConsumerAuthToResource", params, headers=headers)
+            response = json.loads(body)
+            model = models.AddAIGWConsumerAuthToResourceResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def AddCloudNativeAPIGatewayAuthResourceToConsumerGroup(self, request):
+        r"""消费者组添加授权资源
+
+        :param request: Request instance for AddCloudNativeAPIGatewayAuthResourceToConsumerGroup.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.AddCloudNativeAPIGatewayAuthResourceToConsumerGroupRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.AddCloudNativeAPIGatewayAuthResourceToConsumerGroupResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("AddCloudNativeAPIGatewayAuthResourceToConsumerGroup", params, headers=headers)
+            response = json.loads(body)
+            model = models.AddCloudNativeAPIGatewayAuthResourceToConsumerGroupResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def AddCloudNativeAPIGatewayConsumerGroupAuth(self, request):
         r"""为资源（模型 API / MCP Server）添加消费者组授权。
 
@@ -63,6 +132,29 @@ class CngwClient(AbstractClient):
             body = self.call("AddCloudNativeAPIGatewayConsumerInGroup", params, headers=headers)
             response = json.loads(body)
             model = models.AddCloudNativeAPIGatewayConsumerInGroupResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def AddCloudNativeAPIGatewayToolsToMCPToolGroup(self, request):
+        r"""添加Tools到MCP Tool分组
+
+        :param request: Request instance for AddCloudNativeAPIGatewayToolsToMCPToolGroup.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.AddCloudNativeAPIGatewayToolsToMCPToolGroupRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.AddCloudNativeAPIGatewayToolsToMCPToolGroupResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("AddCloudNativeAPIGatewayToolsToMCPToolGroup", params, headers=headers)
+            response = json.loads(body)
+            model = models.AddCloudNativeAPIGatewayToolsToMCPToolGroupResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -283,6 +375,29 @@ class CngwClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateCloudNativeAPIGateway(self, request):
+        r"""创建云原生API网关实例
+
+        :param request: Request instance for CreateCloudNativeAPIGateway.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.CreateCloudNativeAPIGatewayRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.CreateCloudNativeAPIGatewayResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateCloudNativeAPIGateway", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateCloudNativeAPIGatewayResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateCloudNativeAPIGatewayAIQuota(self, request):
         r"""创建AI网关配额
 
@@ -322,6 +437,29 @@ class CngwClient(AbstractClient):
             body = self.call("CreateCloudNativeAPIGatewayAIServiceSource", params, headers=headers)
             response = json.loads(body)
             model = models.CreateCloudNativeAPIGatewayAIServiceSourceResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateCloudNativeAPIGatewayCertificate(self, request):
+        r"""创建云原生网关证书
+
+        :param request: Request instance for CreateCloudNativeAPIGatewayCertificate.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.CreateCloudNativeAPIGatewayCertificateRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.CreateCloudNativeAPIGatewayCertificateResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateCloudNativeAPIGatewayCertificate", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateCloudNativeAPIGatewayCertificateResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -392,6 +530,29 @@ class CngwClient(AbstractClient):
             body = self.call("CreateCloudNativeAPIGatewayLLMModelAPI", params, headers=headers)
             response = json.loads(body)
             model = models.CreateCloudNativeAPIGatewayLLMModelAPIResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateCloudNativeAPIGatewayLLMModelAPIBindModelService(self, request):
+        r"""创建模型 API 和模型服务的关联关系
+
+        :param request: Request instance for CreateCloudNativeAPIGatewayLLMModelAPIBindModelService.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateCloudNativeAPIGatewayLLMModelAPIBindModelService", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -507,6 +668,29 @@ class CngwClient(AbstractClient):
             body = self.call("CreateCloudNativeAPIGatewayMCPTool", params, headers=headers)
             response = json.loads(body)
             model = models.CreateCloudNativeAPIGatewayMCPToolResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateCloudNativeAPIGatewayMCPToolGroup(self, request):
+        r"""创建MCP Tool分组
+
+        :param request: Request instance for CreateCloudNativeAPIGatewayMCPToolGroup.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.CreateCloudNativeAPIGatewayMCPToolGroupRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.CreateCloudNativeAPIGatewayMCPToolGroupResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateCloudNativeAPIGatewayMCPToolGroup", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateCloudNativeAPIGatewayMCPToolGroupResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -635,6 +819,29 @@ class CngwClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DeleteCloudNativeAPIGateway(self, request):
+        r"""删除云原生API网关实例
+
+        :param request: Request instance for DeleteCloudNativeAPIGateway.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.DeleteCloudNativeAPIGatewayRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.DeleteCloudNativeAPIGatewayResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteCloudNativeAPIGateway", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteCloudNativeAPIGatewayResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DeleteCloudNativeAPIGatewayAIQuota(self, request):
         r"""删除AI网关配额
 
@@ -674,6 +881,29 @@ class CngwClient(AbstractClient):
             body = self.call("DeleteCloudNativeAPIGatewayAIServiceSource", params, headers=headers)
             response = json.loads(body)
             model = models.DeleteCloudNativeAPIGatewayAIServiceSourceResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteCloudNativeAPIGatewayCertificate(self, request):
+        r"""删除云原生网关证书
+
+        :param request: Request instance for DeleteCloudNativeAPIGatewayCertificate.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.DeleteCloudNativeAPIGatewayCertificateRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.DeleteCloudNativeAPIGatewayCertificateResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteCloudNativeAPIGatewayCertificate", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteCloudNativeAPIGatewayCertificateResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -800,6 +1030,29 @@ class CngwClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DeleteCloudNativeAPIGatewayLLMModelAPIBindModelService(self, request):
+        r"""删除模型 API 和模型服务的关联关系
+
+        :param request: Request instance for DeleteCloudNativeAPIGatewayLLMModelAPIBindModelService.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteCloudNativeAPIGatewayLLMModelAPIBindModelService", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DeleteCloudNativeAPIGatewayLLMModelPrice(self, request):
         r"""删除AI网关LLM模型单价配置
 
@@ -906,6 +1159,29 @@ class CngwClient(AbstractClient):
             body = self.call("DeleteCloudNativeAPIGatewayMCPTool", params, headers=headers)
             response = json.loads(body)
             model = models.DeleteCloudNativeAPIGatewayMCPToolResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteCloudNativeAPIGatewayMCPToolGroup(self, request):
+        r"""删除MCP Tool 分组
+
+        :param request: Request instance for DeleteCloudNativeAPIGatewayMCPToolGroup.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.DeleteCloudNativeAPIGatewayMCPToolGroupRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.DeleteCloudNativeAPIGatewayMCPToolGroupResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteCloudNativeAPIGatewayMCPToolGroup", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteCloudNativeAPIGatewayMCPToolGroupResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -1251,6 +1527,29 @@ class CngwClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeCloudNativeAPIGateway(self, request):
+        r"""获取云原生API网关实例信息
+
+        :param request: Request instance for DescribeCloudNativeAPIGateway.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.DescribeCloudNativeAPIGatewayRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.DescribeCloudNativeAPIGatewayResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCloudNativeAPIGateway", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCloudNativeAPIGatewayResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeCloudNativeAPIGatewayAIQuota(self, request):
         r"""查询AI网关配额
 
@@ -1324,6 +1623,52 @@ class CngwClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeCloudNativeAPIGatewayCertificateDetails(self, request):
+        r"""查询云原生网关单个证书详情
+
+        :param request: Request instance for DescribeCloudNativeAPIGatewayCertificateDetails.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.DescribeCloudNativeAPIGatewayCertificateDetailsRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.DescribeCloudNativeAPIGatewayCertificateDetailsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCloudNativeAPIGatewayCertificateDetails", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCloudNativeAPIGatewayCertificateDetailsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCloudNativeAPIGatewayCertificates(self, request):
+        r"""查询云原生网关证书列表
+
+        :param request: Request instance for DescribeCloudNativeAPIGatewayCertificates.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.DescribeCloudNativeAPIGatewayCertificatesRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.DescribeCloudNativeAPIGatewayCertificatesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCloudNativeAPIGatewayCertificates", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCloudNativeAPIGatewayCertificatesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeCloudNativeAPIGatewayConsumer(self, request):
         r"""查询云原生消费者详情
 
@@ -1365,6 +1710,54 @@ class CngwClient(AbstractClient):
             body = self.call("DescribeCloudNativeAPIGatewayConsumerGroup", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeCloudNativeAPIGatewayConsumerGroupResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCloudNativeAPIGatewayConsumerGroupList(self, request):
+        r"""查询消费者组平铺列表。普通查询在 GatewayVersion≥3.9.8 的 AI 网关中合并存量组、自定义部门和已配置同步源的部门（含暂停源）；其他网关保留原查询。默认排除系统根、未归属、软删除及旧组的重复投影，Status=soft_deleted 可显式查询暂留部门。UseToBind=true 或指定 ResourceId 时仍只查询原授权消费者组。统一分页顺序：存量组原 id 倒序、自定义部门、按 SourceId 字典序的同步部门；各来源内按 Name、ExternalId、ID 升序。组织变化导致本次查询无法一致读取时返回 OperationDenied（OrganizationSnapshotChanged），应重试本次请求。不新增 Revision 或跨请求快照保证。新行为需配套发布管控及 Kong common 插件。
+
+        :param request: Request instance for DescribeCloudNativeAPIGatewayConsumerGroupList.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.DescribeCloudNativeAPIGatewayConsumerGroupListRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.DescribeCloudNativeAPIGatewayConsumerGroupListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCloudNativeAPIGatewayConsumerGroupList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCloudNativeAPIGatewayConsumerGroupListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCloudNativeAPIGatewayConsumerList(self, request):
+        r"""查询消费者列表。
+
+        组织架构扩展：支持 SyncSourceId、WithoutSyncSource、Origin、Status；Origin 使用 manual/sync，Status 使用 active/disabled/soft_deleted。保留原筛选、分页、返回模型及字段。
+
+        :param request: Request instance for DescribeCloudNativeAPIGatewayConsumerList.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.DescribeCloudNativeAPIGatewayConsumerListRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.DescribeCloudNativeAPIGatewayConsumerListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCloudNativeAPIGatewayConsumerList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCloudNativeAPIGatewayConsumerListResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -1581,6 +1974,31 @@ class CngwClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeCloudNativeAPIGatewayLLMParamRewritesV2(self, request):
+        r"""查询指定模型 API 或模型服务的有序参数改写规则。
+
+        资源上仍是旧结构时，本次响应转换成有序规则返回，不会改写已保存的配置。未配置或配置不可读时不返回 Result。Schema 为 v2。Legacy 为 true 表示该配置或动作来自旧结构。
+
+        :param request: Request instance for DescribeCloudNativeAPIGatewayLLMParamRewritesV2.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.DescribeCloudNativeAPIGatewayLLMParamRewritesV2Request`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.DescribeCloudNativeAPIGatewayLLMParamRewritesV2Response`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCloudNativeAPIGatewayLLMParamRewritesV2", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCloudNativeAPIGatewayLLMParamRewritesV2Response()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeCloudNativeAPIGatewayLLMTokenUsageList(self, request):
         r"""查询 AI 网关 Token 用量列表。网关版本不低于 3.9.8 且 Dimension=ConsumerGroup 时，未指定节点筛选则列出 Kong CP 当前目录的全部真实节点，包含同步、自定义、禁用及保留中的软删节点，排除合成展示节点。按当前名称、节点 UUID 升序，先分页节点再查询历史指标；无调用节点仍返回，Token 与请求数补零。节点指标包含历史下属，同一请求可计入多个组行，不能逐行相加作为网关总量。 网关版本不低于 3.9.8 时，所有支持维度的消费者组筛选统一为 ConsumerGroupId / ConsumerGroupName，均按历史归属查询；旧 OrganizationNodeId / OrganizationNodeName 筛选不再接受。
 
@@ -1779,6 +2197,52 @@ class CngwClient(AbstractClient):
             body = self.call("DescribeCloudNativeAPIGatewayMCPToolACLList", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeCloudNativeAPIGatewayMCPToolACLListResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCloudNativeAPIGatewayMCPToolGroup(self, request):
+        r"""查询MCP Tool分组的详情
+
+        :param request: Request instance for DescribeCloudNativeAPIGatewayMCPToolGroup.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.DescribeCloudNativeAPIGatewayMCPToolGroupRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.DescribeCloudNativeAPIGatewayMCPToolGroupResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCloudNativeAPIGatewayMCPToolGroup", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCloudNativeAPIGatewayMCPToolGroupResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeCloudNativeAPIGatewayMCPToolGroupToolList(self, request):
+        r"""查询MCP Tool分组内 Tool 列表（分页）
+
+        :param request: Request instance for DescribeCloudNativeAPIGatewayMCPToolGroupToolList.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.DescribeCloudNativeAPIGatewayMCPToolGroupToolListRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.DescribeCloudNativeAPIGatewayMCPToolGroupToolListResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeCloudNativeAPIGatewayMCPToolGroupToolList", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeCloudNativeAPIGatewayMCPToolGroupToolListResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -2073,6 +2537,29 @@ class CngwClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifyCloudNativeAPIGateway(self, request):
+        r"""修改云原生API网关实例基础信息
+
+        :param request: Request instance for ModifyCloudNativeAPIGateway.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.ModifyCloudNativeAPIGatewayRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.ModifyCloudNativeAPIGatewayResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyCloudNativeAPIGateway", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyCloudNativeAPIGatewayResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyCloudNativeAPIGatewayAIQuota(self, request):
         r"""修改AI网关配额
 
@@ -2112,6 +2599,33 @@ class CngwClient(AbstractClient):
             body = self.call("ModifyCloudNativeAPIGatewayAIServiceSource", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyCloudNativeAPIGatewayAIServiceSourceResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyCloudNativeAPIGatewayCertificate(self, request):
+        r"""本接口用于更新云原生API网关中的SSL/TLS证书。支持两种证书来源：
+        - SSL平台证书（ssl）：通过指定CertId更新，证书由SSL证书平台统一管理
+        - 自定义证书（native）：通过直接上传证书私钥（Key）和证书PEM内容（Crt）进行更新
+
+        更新证书后，网关会自动加载新证书配置，已有路由的HTTPS配置不受影响。如需修改证书的绑定域名或名称，请使用UpdateCloudNativeAPIGatewayCertificateInfo接口。
+
+        :param request: Request instance for ModifyCloudNativeAPIGatewayCertificate.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.ModifyCloudNativeAPIGatewayCertificateRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.ModifyCloudNativeAPIGatewayCertificateResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyCloudNativeAPIGatewayCertificate", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyCloudNativeAPIGatewayCertificateResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -2227,6 +2741,29 @@ class CngwClient(AbstractClient):
             body = self.call("ModifyCloudNativeAPIGatewayLLMModelService", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyCloudNativeAPIGatewayLLMModelServiceResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyCloudNativeAPIGatewayLLMParamRewritesV2(self, request):
+        r"""编辑配置参数改写规则
+
+        :param request: Request instance for ModifyCloudNativeAPIGatewayLLMParamRewritesV2.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.ModifyCloudNativeAPIGatewayLLMParamRewritesV2Request`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.ModifyCloudNativeAPIGatewayLLMParamRewritesV2Response`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyCloudNativeAPIGatewayLLMParamRewritesV2", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyCloudNativeAPIGatewayLLMParamRewritesV2Response()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -2420,6 +2957,29 @@ class CngwClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifyCloudNativeAPIGatewayMCPToolGroup(self, request):
+        r"""修改MCP Tool分组的信息
+
+        :param request: Request instance for ModifyCloudNativeAPIGatewayMCPToolGroup.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.ModifyCloudNativeAPIGatewayMCPToolGroupRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.ModifyCloudNativeAPIGatewayMCPToolGroupResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyCloudNativeAPIGatewayMCPToolGroup", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyCloudNativeAPIGatewayMCPToolGroupResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyCloudNativeAPIGatewayMCPToolStatus(self, request):
         r"""AI网关修改MCP Tool上下线状态
 
@@ -2468,6 +3028,75 @@ class CngwClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def RemoveAIGWAuthResourceFromConsumer(self, request):
+        r"""批量解除消费者与资源的授权关系
+
+        :param request: Request instance for RemoveAIGWAuthResourceFromConsumer.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.RemoveAIGWAuthResourceFromConsumerRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.RemoveAIGWAuthResourceFromConsumerResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("RemoveAIGWAuthResourceFromConsumer", params, headers=headers)
+            response = json.loads(body)
+            model = models.RemoveAIGWAuthResourceFromConsumerResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def RemoveAIGWConsumerAuthFromResource(self, request):
+        r"""解除消费者与指定资源的认证授权关系。
+
+        :param request: Request instance for RemoveAIGWConsumerAuthFromResource.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.RemoveAIGWConsumerAuthFromResourceRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.RemoveAIGWConsumerAuthFromResourceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("RemoveAIGWConsumerAuthFromResource", params, headers=headers)
+            response = json.loads(body)
+            model = models.RemoveAIGWConsumerAuthFromResourceResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroup(self, request):
+        r"""消费者组移除授权资源
+
+        :param request: Request instance for RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroup.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroup", params, headers=headers)
+            response = json.loads(body)
+            model = models.RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def RemoveCloudNativeAPIGatewayConsumerGroupAuth(self, request):
         r"""从资源（模型 API / MCP Server）移除消费者组授权。
 
@@ -2505,6 +3134,29 @@ class CngwClient(AbstractClient):
             body = self.call("RemoveCloudNativeAPIGatewayConsumerInGroup", params, headers=headers)
             response = json.loads(body)
             model = models.RemoveCloudNativeAPIGatewayConsumerInGroupResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def RemoveCloudNativeAPIGatewayToolsFromMCPToolGroup(self, request):
+        r"""移除MCP Tool分组的Tools
+
+        :param request: Request instance for RemoveCloudNativeAPIGatewayToolsFromMCPToolGroup.
+        :type request: :class:`tencentcloud.cngw.v20230418.models.RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupRequest`
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("RemoveCloudNativeAPIGatewayToolsFromMCPToolGroup", params, headers=headers)
+            response = json.loads(body)
+            model = models.RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

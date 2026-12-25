@@ -2291,6 +2291,246 @@ class CFSTurbo(AbstractModel):
         
 
 
+class CVMInstanceWithSpec(AbstractModel):
+    r"""CVM实例信息与TI配置项信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>CVM实例ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Id: str
+        :param _Name: <p>CVM实例名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Name: str
+        :param _Spec: <p>配置项</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Spec: :class:`tencentcloud.tione.v20211111.models.Spec`
+        :param _Price: <p>刊例价</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Price: float
+        :param _RejectedReasons: <p>无法纳管原因</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type RejectedReasons: list of str
+        :param _SecurityGroupIds: <p>相关安全组ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SecurityGroupIds: list of str
+        :param _VirtualPrivateCloud: <p>VPC相关信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type VirtualPrivateCloud: :class:`tencentcloud.tione.v20211111.models.VPCInfo`
+        :param _SystemDisk: <p>系统盘信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SystemDisk: :class:`tencentcloud.tione.v20211111.models.SystemDisk`
+        :param _DataDisks: <p>数据盘信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DataDisks: list of DataDisk
+        :param _TagSet: <p>节点的标签信息</p>
+        :type TagSet: list of Tag
+        :param _LocalDiskTypeList: <p>本地盘信息</p>
+        :type LocalDiskTypeList: list of LocalDiskType
+        :param _Quota: <p>队列ID</p>
+        :type Quota: int
+        """
+        self._Id = None
+        self._Name = None
+        self._Spec = None
+        self._Price = None
+        self._RejectedReasons = None
+        self._SecurityGroupIds = None
+        self._VirtualPrivateCloud = None
+        self._SystemDisk = None
+        self._DataDisks = None
+        self._TagSet = None
+        self._LocalDiskTypeList = None
+        self._Quota = None
+
+    @property
+    def Id(self):
+        r"""<p>CVM实例ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Name(self):
+        r"""<p>CVM实例名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Spec(self):
+        r"""<p>配置项</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.tione.v20211111.models.Spec`
+        """
+        return self._Spec
+
+    @Spec.setter
+    def Spec(self, Spec):
+        self._Spec = Spec
+
+    @property
+    def Price(self):
+        r"""<p>刊例价</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: float
+        """
+        return self._Price
+
+    @Price.setter
+    def Price(self, Price):
+        self._Price = Price
+
+    @property
+    def RejectedReasons(self):
+        r"""<p>无法纳管原因</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._RejectedReasons
+
+    @RejectedReasons.setter
+    def RejectedReasons(self, RejectedReasons):
+        self._RejectedReasons = RejectedReasons
+
+    @property
+    def SecurityGroupIds(self):
+        r"""<p>相关安全组ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._SecurityGroupIds
+
+    @SecurityGroupIds.setter
+    def SecurityGroupIds(self, SecurityGroupIds):
+        self._SecurityGroupIds = SecurityGroupIds
+
+    @property
+    def VirtualPrivateCloud(self):
+        r"""<p>VPC相关信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.tione.v20211111.models.VPCInfo`
+        """
+        return self._VirtualPrivateCloud
+
+    @VirtualPrivateCloud.setter
+    def VirtualPrivateCloud(self, VirtualPrivateCloud):
+        self._VirtualPrivateCloud = VirtualPrivateCloud
+
+    @property
+    def SystemDisk(self):
+        r"""<p>系统盘信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.tione.v20211111.models.SystemDisk`
+        """
+        return self._SystemDisk
+
+    @SystemDisk.setter
+    def SystemDisk(self, SystemDisk):
+        self._SystemDisk = SystemDisk
+
+    @property
+    def DataDisks(self):
+        r"""<p>数据盘信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of DataDisk
+        """
+        return self._DataDisks
+
+    @DataDisks.setter
+    def DataDisks(self, DataDisks):
+        self._DataDisks = DataDisks
+
+    @property
+    def TagSet(self):
+        r"""<p>节点的标签信息</p>
+        :rtype: list of Tag
+        """
+        return self._TagSet
+
+    @TagSet.setter
+    def TagSet(self, TagSet):
+        self._TagSet = TagSet
+
+    @property
+    def LocalDiskTypeList(self):
+        r"""<p>本地盘信息</p>
+        :rtype: list of LocalDiskType
+        """
+        return self._LocalDiskTypeList
+
+    @LocalDiskTypeList.setter
+    def LocalDiskTypeList(self, LocalDiskTypeList):
+        self._LocalDiskTypeList = LocalDiskTypeList
+
+    @property
+    def Quota(self):
+        r"""<p>队列ID</p>
+        :rtype: int
+        """
+        return self._Quota
+
+    @Quota.setter
+    def Quota(self, Quota):
+        self._Quota = Quota
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._Name = params.get("Name")
+        if params.get("Spec") is not None:
+            self._Spec = Spec()
+            self._Spec._deserialize(params.get("Spec"))
+        self._Price = params.get("Price")
+        self._RejectedReasons = params.get("RejectedReasons")
+        self._SecurityGroupIds = params.get("SecurityGroupIds")
+        if params.get("VirtualPrivateCloud") is not None:
+            self._VirtualPrivateCloud = VPCInfo()
+            self._VirtualPrivateCloud._deserialize(params.get("VirtualPrivateCloud"))
+        if params.get("SystemDisk") is not None:
+            self._SystemDisk = SystemDisk()
+            self._SystemDisk._deserialize(params.get("SystemDisk"))
+        if params.get("DataDisks") is not None:
+            self._DataDisks = []
+            for item in params.get("DataDisks"):
+                obj = DataDisk()
+                obj._deserialize(item)
+                self._DataDisks.append(obj)
+        if params.get("TagSet") is not None:
+            self._TagSet = []
+            for item in params.get("TagSet"):
+                obj = Tag()
+                obj._deserialize(item)
+                self._TagSet.append(obj)
+        if params.get("LocalDiskTypeList") is not None:
+            self._LocalDiskTypeList = []
+            for item in params.get("LocalDiskTypeList"):
+                obj = LocalDiskType()
+                obj._deserialize(item)
+                self._LocalDiskTypeList.append(obj)
+        self._Quota = params.get("Quota")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class CamTag(AbstractModel):
     r"""cam详细信息
 
@@ -4402,6 +4642,87 @@ class ClsTopicInfo(AbstractModel):
         self._IsSourceFrom = params.get("IsSourceFrom")
         self._BillingMode = params.get("BillingMode")
         self._NewBillingMode = params.get("NewBillingMode")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ClusterRoomInfo(AbstractModel):
+    r"""集群机房信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ClusterId: <p>集群id</p>
+        :type ClusterId: str
+        :param _RoomId: <p>机房id</p>
+        :type RoomId: str
+        :param _QueueId: <p>队列id</p>
+        :type QueueId: str
+        :param _Supplier: <p>供给说明</p>
+        :type Supplier: str
+        """
+        self._ClusterId = None
+        self._RoomId = None
+        self._QueueId = None
+        self._Supplier = None
+
+    @property
+    def ClusterId(self):
+        r"""<p>集群id</p>
+        :rtype: str
+        """
+        return self._ClusterId
+
+    @ClusterId.setter
+    def ClusterId(self, ClusterId):
+        self._ClusterId = ClusterId
+
+    @property
+    def RoomId(self):
+        r"""<p>机房id</p>
+        :rtype: str
+        """
+        return self._RoomId
+
+    @RoomId.setter
+    def RoomId(self, RoomId):
+        self._RoomId = RoomId
+
+    @property
+    def QueueId(self):
+        r"""<p>队列id</p>
+        :rtype: str
+        """
+        return self._QueueId
+
+    @QueueId.setter
+    def QueueId(self, QueueId):
+        self._QueueId = QueueId
+
+    @property
+    def Supplier(self):
+        r"""<p>供给说明</p>
+        :rtype: str
+        """
+        return self._Supplier
+
+    @Supplier.setter
+    def Supplier(self, Supplier):
+        self._Supplier = Supplier
+
+
+    def _deserialize(self, params):
+        self._ClusterId = params.get("ClusterId")
+        self._RoomId = params.get("RoomId")
+        self._QueueId = params.get("QueueId")
+        self._Supplier = params.get("Supplier")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -6686,10 +7007,30 @@ class CreateBillingInstanceSemiCheckTaskRequest(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _ResourceGroupId: 资源组id
+        :type ResourceGroupId: str
         :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
         :type TiProjectId: str
+        :param _ChargeType: 计费类型
+        :type ChargeType: str
+        :param _CVMInstanceIds: cvm实例id
+        :type CVMInstanceIds: list of str
         """
+        self._ResourceGroupId = None
         self._TiProjectId = None
+        self._ChargeType = None
+        self._CVMInstanceIds = None
+
+    @property
+    def ResourceGroupId(self):
+        r"""资源组id
+        :rtype: str
+        """
+        return self._ResourceGroupId
+
+    @ResourceGroupId.setter
+    def ResourceGroupId(self, ResourceGroupId):
+        self._ResourceGroupId = ResourceGroupId
 
     @property
     def TiProjectId(self):
@@ -6702,9 +7043,34 @@ class CreateBillingInstanceSemiCheckTaskRequest(AbstractModel):
     def TiProjectId(self, TiProjectId):
         self._TiProjectId = TiProjectId
 
+    @property
+    def ChargeType(self):
+        r"""计费类型
+        :rtype: str
+        """
+        return self._ChargeType
+
+    @ChargeType.setter
+    def ChargeType(self, ChargeType):
+        self._ChargeType = ChargeType
+
+    @property
+    def CVMInstanceIds(self):
+        r"""cvm实例id
+        :rtype: list of str
+        """
+        return self._CVMInstanceIds
+
+    @CVMInstanceIds.setter
+    def CVMInstanceIds(self, CVMInstanceIds):
+        self._CVMInstanceIds = CVMInstanceIds
+
 
     def _deserialize(self, params):
+        self._ResourceGroupId = params.get("ResourceGroupId")
         self._TiProjectId = params.get("TiProjectId")
+        self._ChargeType = params.get("ChargeType")
+        self._CVMInstanceIds = params.get("CVMInstanceIds")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -6722,10 +7088,24 @@ class CreateBillingInstanceSemiCheckTaskResponse(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _TaskId: 任务id
+        :type TaskId: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
+        self._TaskId = None
         self._RequestId = None
+
+    @property
+    def TaskId(self):
+        r"""任务id
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
 
     @property
     def RequestId(self):
@@ -6740,6 +7120,7 @@ class CreateBillingInstanceSemiCheckTaskResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
         self._RequestId = params.get("RequestId")
 
 
@@ -6750,10 +7131,33 @@ class CreateBillingPostpaidSWInstancesRequest(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _ResourceGroupId: 资源组ID
+        :type ResourceGroupId: str
         :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
         :type TiProjectId: str
+        :param _CVMInstanceIds: 纳管的CVM节点列表
+        :type CVMInstanceIds: list of str
+        :param _ExternalNodes: 第三方节点
+        :type ExternalNodes: list of ExternalNode
+        :param _SpotPaidNodes: 竞价资源购买节点
+        :type SpotPaidNodes: list of SpotPaidNode
         """
+        self._ResourceGroupId = None
         self._TiProjectId = None
+        self._CVMInstanceIds = None
+        self._ExternalNodes = None
+        self._SpotPaidNodes = None
+
+    @property
+    def ResourceGroupId(self):
+        r"""资源组ID
+        :rtype: str
+        """
+        return self._ResourceGroupId
+
+    @ResourceGroupId.setter
+    def ResourceGroupId(self, ResourceGroupId):
+        self._ResourceGroupId = ResourceGroupId
 
     @property
     def TiProjectId(self):
@@ -6766,9 +7170,56 @@ class CreateBillingPostpaidSWInstancesRequest(AbstractModel):
     def TiProjectId(self, TiProjectId):
         self._TiProjectId = TiProjectId
 
+    @property
+    def CVMInstanceIds(self):
+        r"""纳管的CVM节点列表
+        :rtype: list of str
+        """
+        return self._CVMInstanceIds
+
+    @CVMInstanceIds.setter
+    def CVMInstanceIds(self, CVMInstanceIds):
+        self._CVMInstanceIds = CVMInstanceIds
+
+    @property
+    def ExternalNodes(self):
+        r"""第三方节点
+        :rtype: list of ExternalNode
+        """
+        return self._ExternalNodes
+
+    @ExternalNodes.setter
+    def ExternalNodes(self, ExternalNodes):
+        self._ExternalNodes = ExternalNodes
+
+    @property
+    def SpotPaidNodes(self):
+        r"""竞价资源购买节点
+        :rtype: list of SpotPaidNode
+        """
+        return self._SpotPaidNodes
+
+    @SpotPaidNodes.setter
+    def SpotPaidNodes(self, SpotPaidNodes):
+        self._SpotPaidNodes = SpotPaidNodes
+
 
     def _deserialize(self, params):
+        self._ResourceGroupId = params.get("ResourceGroupId")
         self._TiProjectId = params.get("TiProjectId")
+        self._CVMInstanceIds = params.get("CVMInstanceIds")
+        if params.get("ExternalNodes") is not None:
+            self._ExternalNodes = []
+            for item in params.get("ExternalNodes"):
+                obj = ExternalNode()
+                obj._deserialize(item)
+                self._ExternalNodes.append(obj)
+        if params.get("SpotPaidNodes") is not None:
+            self._SpotPaidNodes = []
+            for item in params.get("SpotPaidNodes"):
+                obj = SpotPaidNode()
+                obj._deserialize(item)
+                self._SpotPaidNodes.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -6786,10 +7237,24 @@ class CreateBillingPostpaidSWInstancesResponse(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _FailedCVMInstances: 纳管失败的节点列表
+        :type FailedCVMInstances: list of FailedPostpaidSWInstance
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
+        self._FailedCVMInstances = None
         self._RequestId = None
+
+    @property
+    def FailedCVMInstances(self):
+        r"""纳管失败的节点列表
+        :rtype: list of FailedPostpaidSWInstance
+        """
+        return self._FailedCVMInstances
+
+    @FailedCVMInstances.setter
+    def FailedCVMInstances(self, FailedCVMInstances):
+        self._FailedCVMInstances = FailedCVMInstances
 
     @property
     def RequestId(self):
@@ -6804,6 +7269,12 @@ class CreateBillingPostpaidSWInstancesResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        if params.get("FailedCVMInstances") is not None:
+            self._FailedCVMInstances = []
+            for item in params.get("FailedCVMInstances"):
+                obj = FailedPostpaidSWInstance()
+                obj._deserialize(item)
+                self._FailedCVMInstances.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -6822,11 +7293,50 @@ class CreateBillingResourceGroupRequest(AbstractModel):
         :type Type: str
         :param _TagSet: <p>资源组标签列表<br>注意：此字段从腾讯云标签服务获取。</p>
         :type TagSet: list of Tag
+        :param _SWType: <p>纳管资源组类型，可填空、NORMAL、SW</p>
+        :type SWType: str
+        :param _ScheduleStrategy: <p>调度策略</p>
+        :type ScheduleStrategy: str
+        :param _GpuPackageEnabled: <p>是否限制GPU按比例申请资源</p>
+        :type GpuPackageEnabled: bool
+        :param _SupervisorUins: <p>资源组负责人</p>
+        :type SupervisorUins: list of str
+        :param _ResourceLendingScopes: <p>资源出借范围</p>
+        :type ResourceLendingScopes: list of str
+        :param _IsHotBackupResourceGroup: <p>是否热备资源组</p>
+        :type IsHotBackupResourceGroup: bool
+        :param _AttachedWorkspaceIds: <p>需要关联的工作空间ID列表</p>
+        :type AttachedWorkspaceIds: list of str
+        :param _SpaceEditEnabled: <p>是否启用空间编辑, true-启用，false-禁用</p>
+        :type SpaceEditEnabled: bool
+        :param _VpcId: <p>第三方资源组关联的VpcId</p>
+        :type VpcId: str
+        :param _SubnetId: <p>第三方资源组关联的子网ID</p>
+        :type SubnetId: str
+        :param _ResourceMode: <p>资源组节点来源类型</p><p>枚举值：</p><ul><li>TIDE： 潮汐</li><li>EXCLUSIVE： 独占</li></ul>
+        :type ResourceMode: str
+        :param _ScheduleStrategyMode: <p>调度策略模式：form=表单模式，json=JSON模式；不传默认 json</p><p>枚举值：</p><ul><li>form： 表单模式</li><li>json： JSON模式</li></ul>
+        :type ScheduleStrategyMode: str
+        :param _ScheduleStrategyForm: <p>表单模式调度策略参数</p>
+        :type ScheduleStrategyForm: :class:`tencentcloud.tione.v20211111.models.ScheduleStrategyForm`
         """
         self._Name = None
         self._TiProjectId = None
         self._Type = None
         self._TagSet = None
+        self._SWType = None
+        self._ScheduleStrategy = None
+        self._GpuPackageEnabled = None
+        self._SupervisorUins = None
+        self._ResourceLendingScopes = None
+        self._IsHotBackupResourceGroup = None
+        self._AttachedWorkspaceIds = None
+        self._SpaceEditEnabled = None
+        self._VpcId = None
+        self._SubnetId = None
+        self._ResourceMode = None
+        self._ScheduleStrategyMode = None
+        self._ScheduleStrategyForm = None
 
     @property
     def Name(self):
@@ -6872,6 +7382,149 @@ class CreateBillingResourceGroupRequest(AbstractModel):
     def TagSet(self, TagSet):
         self._TagSet = TagSet
 
+    @property
+    def SWType(self):
+        r"""<p>纳管资源组类型，可填空、NORMAL、SW</p>
+        :rtype: str
+        """
+        return self._SWType
+
+    @SWType.setter
+    def SWType(self, SWType):
+        self._SWType = SWType
+
+    @property
+    def ScheduleStrategy(self):
+        r"""<p>调度策略</p>
+        :rtype: str
+        """
+        return self._ScheduleStrategy
+
+    @ScheduleStrategy.setter
+    def ScheduleStrategy(self, ScheduleStrategy):
+        self._ScheduleStrategy = ScheduleStrategy
+
+    @property
+    def GpuPackageEnabled(self):
+        r"""<p>是否限制GPU按比例申请资源</p>
+        :rtype: bool
+        """
+        return self._GpuPackageEnabled
+
+    @GpuPackageEnabled.setter
+    def GpuPackageEnabled(self, GpuPackageEnabled):
+        self._GpuPackageEnabled = GpuPackageEnabled
+
+    @property
+    def SupervisorUins(self):
+        r"""<p>资源组负责人</p>
+        :rtype: list of str
+        """
+        return self._SupervisorUins
+
+    @SupervisorUins.setter
+    def SupervisorUins(self, SupervisorUins):
+        self._SupervisorUins = SupervisorUins
+
+    @property
+    def ResourceLendingScopes(self):
+        r"""<p>资源出借范围</p>
+        :rtype: list of str
+        """
+        return self._ResourceLendingScopes
+
+    @ResourceLendingScopes.setter
+    def ResourceLendingScopes(self, ResourceLendingScopes):
+        self._ResourceLendingScopes = ResourceLendingScopes
+
+    @property
+    def IsHotBackupResourceGroup(self):
+        r"""<p>是否热备资源组</p>
+        :rtype: bool
+        """
+        return self._IsHotBackupResourceGroup
+
+    @IsHotBackupResourceGroup.setter
+    def IsHotBackupResourceGroup(self, IsHotBackupResourceGroup):
+        self._IsHotBackupResourceGroup = IsHotBackupResourceGroup
+
+    @property
+    def AttachedWorkspaceIds(self):
+        r"""<p>需要关联的工作空间ID列表</p>
+        :rtype: list of str
+        """
+        return self._AttachedWorkspaceIds
+
+    @AttachedWorkspaceIds.setter
+    def AttachedWorkspaceIds(self, AttachedWorkspaceIds):
+        self._AttachedWorkspaceIds = AttachedWorkspaceIds
+
+    @property
+    def SpaceEditEnabled(self):
+        r"""<p>是否启用空间编辑, true-启用，false-禁用</p>
+        :rtype: bool
+        """
+        return self._SpaceEditEnabled
+
+    @SpaceEditEnabled.setter
+    def SpaceEditEnabled(self, SpaceEditEnabled):
+        self._SpaceEditEnabled = SpaceEditEnabled
+
+    @property
+    def VpcId(self):
+        r"""<p>第三方资源组关联的VpcId</p>
+        :rtype: str
+        """
+        return self._VpcId
+
+    @VpcId.setter
+    def VpcId(self, VpcId):
+        self._VpcId = VpcId
+
+    @property
+    def SubnetId(self):
+        r"""<p>第三方资源组关联的子网ID</p>
+        :rtype: str
+        """
+        return self._SubnetId
+
+    @SubnetId.setter
+    def SubnetId(self, SubnetId):
+        self._SubnetId = SubnetId
+
+    @property
+    def ResourceMode(self):
+        r"""<p>资源组节点来源类型</p><p>枚举值：</p><ul><li>TIDE： 潮汐</li><li>EXCLUSIVE： 独占</li></ul>
+        :rtype: str
+        """
+        return self._ResourceMode
+
+    @ResourceMode.setter
+    def ResourceMode(self, ResourceMode):
+        self._ResourceMode = ResourceMode
+
+    @property
+    def ScheduleStrategyMode(self):
+        r"""<p>调度策略模式：form=表单模式，json=JSON模式；不传默认 json</p><p>枚举值：</p><ul><li>form： 表单模式</li><li>json： JSON模式</li></ul>
+        :rtype: str
+        """
+        return self._ScheduleStrategyMode
+
+    @ScheduleStrategyMode.setter
+    def ScheduleStrategyMode(self, ScheduleStrategyMode):
+        self._ScheduleStrategyMode = ScheduleStrategyMode
+
+    @property
+    def ScheduleStrategyForm(self):
+        r"""<p>表单模式调度策略参数</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ScheduleStrategyForm`
+        """
+        return self._ScheduleStrategyForm
+
+    @ScheduleStrategyForm.setter
+    def ScheduleStrategyForm(self, ScheduleStrategyForm):
+        self._ScheduleStrategyForm = ScheduleStrategyForm
+
 
     def _deserialize(self, params):
         self._Name = params.get("Name")
@@ -6883,6 +7536,21 @@ class CreateBillingResourceGroupRequest(AbstractModel):
                 obj = Tag()
                 obj._deserialize(item)
                 self._TagSet.append(obj)
+        self._SWType = params.get("SWType")
+        self._ScheduleStrategy = params.get("ScheduleStrategy")
+        self._GpuPackageEnabled = params.get("GpuPackageEnabled")
+        self._SupervisorUins = params.get("SupervisorUins")
+        self._ResourceLendingScopes = params.get("ResourceLendingScopes")
+        self._IsHotBackupResourceGroup = params.get("IsHotBackupResourceGroup")
+        self._AttachedWorkspaceIds = params.get("AttachedWorkspaceIds")
+        self._SpaceEditEnabled = params.get("SpaceEditEnabled")
+        self._VpcId = params.get("VpcId")
+        self._SubnetId = params.get("SubnetId")
+        self._ResourceMode = params.get("ResourceMode")
+        self._ScheduleStrategyMode = params.get("ScheduleStrategyMode")
+        if params.get("ScheduleStrategyForm") is not None:
+            self._ScheduleStrategyForm = ScheduleStrategyForm()
+            self._ScheduleStrategyForm._deserialize(params.get("ScheduleStrategyForm"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -13109,6 +13777,197 @@ class DataConfig(AbstractModel):
         
 
 
+class DataDisk(AbstractModel):
+    r"""CVM节点数据盘
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DiskSize: 云硬盘容量
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DiskSize: int
+        :param _DiskType: 云硬盘类型
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DiskType: str
+        :param _DiskId: 云硬盘ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DiskId: str
+        :param _DeleteWithInstance: 是否在CVM实例删除时一并删掉
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DeleteWithInstance: bool
+        :param _SnapshotId: 磁盘快照ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SnapshotId: str
+        :param _Encrypt: 是否加密
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Encrypt: bool
+        :param _KmsKeyId: 加密key的ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type KmsKeyId: str
+        :param _ThroughputPerformance: 云硬盘性能，单位：MB/s
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ThroughputPerformance: int
+        :param _CdcId: 所属的独享集群ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CdcId: str
+        :param _BurstPerformance: 突发性能
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BurstPerformance: bool
+        """
+        self._DiskSize = None
+        self._DiskType = None
+        self._DiskId = None
+        self._DeleteWithInstance = None
+        self._SnapshotId = None
+        self._Encrypt = None
+        self._KmsKeyId = None
+        self._ThroughputPerformance = None
+        self._CdcId = None
+        self._BurstPerformance = None
+
+    @property
+    def DiskSize(self):
+        r"""云硬盘容量
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._DiskSize
+
+    @DiskSize.setter
+    def DiskSize(self, DiskSize):
+        self._DiskSize = DiskSize
+
+    @property
+    def DiskType(self):
+        r"""云硬盘类型
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DiskType
+
+    @DiskType.setter
+    def DiskType(self, DiskType):
+        self._DiskType = DiskType
+
+    @property
+    def DiskId(self):
+        r"""云硬盘ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DiskId
+
+    @DiskId.setter
+    def DiskId(self, DiskId):
+        self._DiskId = DiskId
+
+    @property
+    def DeleteWithInstance(self):
+        r"""是否在CVM实例删除时一并删掉
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._DeleteWithInstance
+
+    @DeleteWithInstance.setter
+    def DeleteWithInstance(self, DeleteWithInstance):
+        self._DeleteWithInstance = DeleteWithInstance
+
+    @property
+    def SnapshotId(self):
+        r"""磁盘快照ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SnapshotId
+
+    @SnapshotId.setter
+    def SnapshotId(self, SnapshotId):
+        self._SnapshotId = SnapshotId
+
+    @property
+    def Encrypt(self):
+        r"""是否加密
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._Encrypt
+
+    @Encrypt.setter
+    def Encrypt(self, Encrypt):
+        self._Encrypt = Encrypt
+
+    @property
+    def KmsKeyId(self):
+        r"""加密key的ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._KmsKeyId
+
+    @KmsKeyId.setter
+    def KmsKeyId(self, KmsKeyId):
+        self._KmsKeyId = KmsKeyId
+
+    @property
+    def ThroughputPerformance(self):
+        r"""云硬盘性能，单位：MB/s
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._ThroughputPerformance
+
+    @ThroughputPerformance.setter
+    def ThroughputPerformance(self, ThroughputPerformance):
+        self._ThroughputPerformance = ThroughputPerformance
+
+    @property
+    def CdcId(self):
+        r"""所属的独享集群ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CdcId
+
+    @CdcId.setter
+    def CdcId(self, CdcId):
+        self._CdcId = CdcId
+
+    @property
+    def BurstPerformance(self):
+        r"""突发性能
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._BurstPerformance
+
+    @BurstPerformance.setter
+    def BurstPerformance(self, BurstPerformance):
+        self._BurstPerformance = BurstPerformance
+
+
+    def _deserialize(self, params):
+        self._DiskSize = params.get("DiskSize")
+        self._DiskType = params.get("DiskType")
+        self._DiskId = params.get("DiskId")
+        self._DeleteWithInstance = params.get("DeleteWithInstance")
+        self._SnapshotId = params.get("SnapshotId")
+        self._Encrypt = params.get("Encrypt")
+        self._KmsKeyId = params.get("KmsKeyId")
+        self._ThroughputPerformance = params.get("ThroughputPerformance")
+        self._CdcId = params.get("CdcId")
+        self._BurstPerformance = params.get("BurstPerformance")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class DataPoint(AbstractModel):
     r"""数据点
 
@@ -17717,8 +18576,23 @@ class DescribeAvailableSWInstancesRequest(AbstractModel):
         r"""
         :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
         :type TiProjectId: str
+        :param _ResourceGroupId: 资源组ID
+        :type ResourceGroupId: str
+        :param _ChargeType: 节点计费类型，可选值为PREPAID和POSTPAID_BY_HOUR，默认值为PREPAID
+        :type ChargeType: str
+        :param _Marker: 分页的Marker
+        :type Marker: str
+        :param _Filters: 过滤条件
+        :type Filters: list of Filter
+        :param _TagFilters: 标签过滤条件
+        :type TagFilters: list of TagFilter
         """
         self._TiProjectId = None
+        self._ResourceGroupId = None
+        self._ChargeType = None
+        self._Marker = None
+        self._Filters = None
+        self._TagFilters = None
 
     @property
     def TiProjectId(self):
@@ -17731,9 +18605,79 @@ class DescribeAvailableSWInstancesRequest(AbstractModel):
     def TiProjectId(self, TiProjectId):
         self._TiProjectId = TiProjectId
 
+    @property
+    def ResourceGroupId(self):
+        r"""资源组ID
+        :rtype: str
+        """
+        return self._ResourceGroupId
+
+    @ResourceGroupId.setter
+    def ResourceGroupId(self, ResourceGroupId):
+        self._ResourceGroupId = ResourceGroupId
+
+    @property
+    def ChargeType(self):
+        r"""节点计费类型，可选值为PREPAID和POSTPAID_BY_HOUR，默认值为PREPAID
+        :rtype: str
+        """
+        return self._ChargeType
+
+    @ChargeType.setter
+    def ChargeType(self, ChargeType):
+        self._ChargeType = ChargeType
+
+    @property
+    def Marker(self):
+        r"""分页的Marker
+        :rtype: str
+        """
+        return self._Marker
+
+    @Marker.setter
+    def Marker(self, Marker):
+        self._Marker = Marker
+
+    @property
+    def Filters(self):
+        r"""过滤条件
+        :rtype: list of Filter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def TagFilters(self):
+        r"""标签过滤条件
+        :rtype: list of TagFilter
+        """
+        return self._TagFilters
+
+    @TagFilters.setter
+    def TagFilters(self, TagFilters):
+        self._TagFilters = TagFilters
+
 
     def _deserialize(self, params):
         self._TiProjectId = params.get("TiProjectId")
+        self._ResourceGroupId = params.get("ResourceGroupId")
+        self._ChargeType = params.get("ChargeType")
+        self._Marker = params.get("Marker")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = Filter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        if params.get("TagFilters") is not None:
+            self._TagFilters = []
+            for item in params.get("TagFilters"):
+                obj = TagFilter()
+                obj._deserialize(item)
+                self._TagFilters.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -17751,10 +18695,38 @@ class DescribeAvailableSWInstancesResponse(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _Instances: CVM实例与TI配置项信息
+        :type Instances: list of CVMInstanceWithSpec
+        :param _Marker: 下一页分页的Marker
+        :type Marker: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
+        self._Instances = None
+        self._Marker = None
         self._RequestId = None
+
+    @property
+    def Instances(self):
+        r"""CVM实例与TI配置项信息
+        :rtype: list of CVMInstanceWithSpec
+        """
+        return self._Instances
+
+    @Instances.setter
+    def Instances(self, Instances):
+        self._Instances = Instances
+
+    @property
+    def Marker(self):
+        r"""下一页分页的Marker
+        :rtype: str
+        """
+        return self._Marker
+
+    @Marker.setter
+    def Marker(self, Marker):
+        self._Marker = Marker
 
     @property
     def RequestId(self):
@@ -17769,6 +18741,13 @@ class DescribeAvailableSWInstancesResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        if params.get("Instances") is not None:
+            self._Instances = []
+            for item in params.get("Instances"):
+                obj = CVMInstanceWithSpec()
+                obj._deserialize(item)
+                self._Instances.append(obj)
+        self._Marker = params.get("Marker")
         self._RequestId = params.get("RequestId")
 
 
@@ -18249,8 +19228,11 @@ class DescribeBillingPermissionResourceGroupsRequest(AbstractModel):
         r"""
         :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
         :type TiProjectId: str
+        :param _ResourceGroupIds: <p>资源组id列表</p>
+        :type ResourceGroupIds: list of str
         """
         self._TiProjectId = None
+        self._ResourceGroupIds = None
 
     @property
     def TiProjectId(self):
@@ -18263,9 +19245,21 @@ class DescribeBillingPermissionResourceGroupsRequest(AbstractModel):
     def TiProjectId(self, TiProjectId):
         self._TiProjectId = TiProjectId
 
+    @property
+    def ResourceGroupIds(self):
+        r"""<p>资源组id列表</p>
+        :rtype: list of str
+        """
+        return self._ResourceGroupIds
+
+    @ResourceGroupIds.setter
+    def ResourceGroupIds(self, ResourceGroupIds):
+        self._ResourceGroupIds = ResourceGroupIds
+
 
     def _deserialize(self, params):
         self._TiProjectId = params.get("TiProjectId")
+        self._ResourceGroupIds = params.get("ResourceGroupIds")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -18283,10 +19277,24 @@ class DescribeBillingPermissionResourceGroupsResponse(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _ResourceGroups: <p>有权限的资源组</p>
+        :type ResourceGroups: list of PermissionResourceGroup
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
+        self._ResourceGroups = None
         self._RequestId = None
+
+    @property
+    def ResourceGroups(self):
+        r"""<p>有权限的资源组</p>
+        :rtype: list of PermissionResourceGroup
+        """
+        return self._ResourceGroups
+
+    @ResourceGroups.setter
+    def ResourceGroups(self, ResourceGroups):
+        self._ResourceGroups = ResourceGroups
 
     @property
     def RequestId(self):
@@ -18301,6 +19309,12 @@ class DescribeBillingPermissionResourceGroupsResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        if params.get("ResourceGroups") is not None:
+            self._ResourceGroups = []
+            for item in params.get("ResourceGroups"):
+                obj = PermissionResourceGroup()
+                obj._deserialize(item)
+                self._ResourceGroups.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -18362,10 +19376,24 @@ class DescribeBillingResourceGroupAttachedWorkspacesResponse(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _Workspaces: <p>工作空间列表</p>
+        :type Workspaces: list of ResourceGroupAttachedWorkspace
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
+        self._Workspaces = None
         self._RequestId = None
+
+    @property
+    def Workspaces(self):
+        r"""<p>工作空间列表</p>
+        :rtype: list of ResourceGroupAttachedWorkspace
+        """
+        return self._Workspaces
+
+    @Workspaces.setter
+    def Workspaces(self, Workspaces):
+        self._Workspaces = Workspaces
 
     @property
     def RequestId(self):
@@ -18380,6 +19408,12 @@ class DescribeBillingResourceGroupAttachedWorkspacesResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        if params.get("Workspaces") is not None:
+            self._Workspaces = []
+            for item in params.get("Workspaces"):
+                obj = ResourceGroupAttachedWorkspace()
+                obj._deserialize(item)
+                self._Workspaces.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -18603,10 +19637,39 @@ class DescribeBillingResourceGroupRunningJobsRequest(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _ResourceGroupId: <p>资源组id</p>
+        :type ResourceGroupId: str
         :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
         :type TiProjectId: str
+        :param _Filters: <p>过滤条件。ResourceInstanceId: 资源组节点ID，TaskType: 任务类型，TaskId: 任务 ID，TaskName: 任务名称，JobStatus: 任务状态</p>
+        :type Filters: list of Filter
+        :param _Offset: <p>偏移量</p>
+        :type Offset: int
+        :param _Limit: <p>数据条数</p>
+        :type Limit: int
+        :param _Order: <p>排序方向，ASC|DESC</p>
+        :type Order: str
+        :param _OrderField: <p>排序字段</p>
+        :type OrderField: str
         """
+        self._ResourceGroupId = None
         self._TiProjectId = None
+        self._Filters = None
+        self._Offset = None
+        self._Limit = None
+        self._Order = None
+        self._OrderField = None
+
+    @property
+    def ResourceGroupId(self):
+        r"""<p>资源组id</p>
+        :rtype: str
+        """
+        return self._ResourceGroupId
+
+    @ResourceGroupId.setter
+    def ResourceGroupId(self, ResourceGroupId):
+        self._ResourceGroupId = ResourceGroupId
 
     @property
     def TiProjectId(self):
@@ -18619,9 +19682,75 @@ class DescribeBillingResourceGroupRunningJobsRequest(AbstractModel):
     def TiProjectId(self, TiProjectId):
         self._TiProjectId = TiProjectId
 
+    @property
+    def Filters(self):
+        r"""<p>过滤条件。ResourceInstanceId: 资源组节点ID，TaskType: 任务类型，TaskId: 任务 ID，TaskName: 任务名称，JobStatus: 任务状态</p>
+        :rtype: list of Filter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Offset(self):
+        r"""<p>偏移量</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""<p>数据条数</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def Order(self):
+        r"""<p>排序方向，ASC|DESC</p>
+        :rtype: str
+        """
+        return self._Order
+
+    @Order.setter
+    def Order(self, Order):
+        self._Order = Order
+
+    @property
+    def OrderField(self):
+        r"""<p>排序字段</p>
+        :rtype: str
+        """
+        return self._OrderField
+
+    @OrderField.setter
+    def OrderField(self, OrderField):
+        self._OrderField = OrderField
+
 
     def _deserialize(self, params):
+        self._ResourceGroupId = params.get("ResourceGroupId")
         self._TiProjectId = params.get("TiProjectId")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = Filter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        self._Order = params.get("Order")
+        self._OrderField = params.get("OrderField")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -18639,13 +19768,29 @@ class DescribeBillingResourceGroupRunningJobsResponse(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _ResourceGroupRunningJobInfos: <p>资源组运行中的任务信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ResourceGroupRunningJobInfos: list of ResourceGroupRunningJobInfo
         :param _ResourceGroupJobInfos: <p>资源组中调度的任务信息</p>
         :type ResourceGroupJobInfos: list of ResourceGroupJobInfo
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
+        self._ResourceGroupRunningJobInfos = None
         self._ResourceGroupJobInfos = None
         self._RequestId = None
+
+    @property
+    def ResourceGroupRunningJobInfos(self):
+        r"""<p>资源组运行中的任务信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of ResourceGroupRunningJobInfo
+        """
+        return self._ResourceGroupRunningJobInfos
+
+    @ResourceGroupRunningJobInfos.setter
+    def ResourceGroupRunningJobInfos(self, ResourceGroupRunningJobInfos):
+        self._ResourceGroupRunningJobInfos = ResourceGroupRunningJobInfos
 
     @property
     def ResourceGroupJobInfos(self):
@@ -18671,6 +19816,12 @@ class DescribeBillingResourceGroupRunningJobsResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        if params.get("ResourceGroupRunningJobInfos") is not None:
+            self._ResourceGroupRunningJobInfos = []
+            for item in params.get("ResourceGroupRunningJobInfos"):
+                obj = ResourceGroupRunningJobInfo()
+                obj._deserialize(item)
+                self._ResourceGroupRunningJobInfos.append(obj)
         if params.get("ResourceGroupJobInfos") is not None:
             self._ResourceGroupJobInfos = []
             for item in params.get("ResourceGroupJobInfos"):
@@ -19012,9 +20163,12 @@ class DescribeBillingResourceInstanceStatusStatisticRequest(AbstractModel):
         :type ResourceGroupId: str
         :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
         :type TiProjectId: str
+        :param _HistoryInstances: 是否用在现实历史节点
+        :type HistoryInstances: bool
         """
         self._ResourceGroupId = None
         self._TiProjectId = None
+        self._HistoryInstances = None
 
     @property
     def ResourceGroupId(self):
@@ -19038,10 +20192,22 @@ class DescribeBillingResourceInstanceStatusStatisticRequest(AbstractModel):
     def TiProjectId(self, TiProjectId):
         self._TiProjectId = TiProjectId
 
+    @property
+    def HistoryInstances(self):
+        r"""是否用在现实历史节点
+        :rtype: bool
+        """
+        return self._HistoryInstances
+
+    @HistoryInstances.setter
+    def HistoryInstances(self, HistoryInstances):
+        self._HistoryInstances = HistoryInstances
+
 
     def _deserialize(self, params):
         self._ResourceGroupId = params.get("ResourceGroupId")
         self._TiProjectId = params.get("TiProjectId")
+        self._HistoryInstances = params.get("HistoryInstances")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -19448,10 +20614,30 @@ class DescribeCVMSemiPrecheckRequest(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _CVMInstanceIds: 需要检查的CVM节点ID
+        :type CVMInstanceIds: list of str
         :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
         :type TiProjectId: str
+        :param _ResourceGroupId: 资源组ID
+        :type ResourceGroupId: str
+        :param _ChargeType: 计费类型，当前无用
+        :type ChargeType: str
         """
+        self._CVMInstanceIds = None
         self._TiProjectId = None
+        self._ResourceGroupId = None
+        self._ChargeType = None
+
+    @property
+    def CVMInstanceIds(self):
+        r"""需要检查的CVM节点ID
+        :rtype: list of str
+        """
+        return self._CVMInstanceIds
+
+    @CVMInstanceIds.setter
+    def CVMInstanceIds(self, CVMInstanceIds):
+        self._CVMInstanceIds = CVMInstanceIds
 
     @property
     def TiProjectId(self):
@@ -19464,9 +20650,34 @@ class DescribeCVMSemiPrecheckRequest(AbstractModel):
     def TiProjectId(self, TiProjectId):
         self._TiProjectId = TiProjectId
 
+    @property
+    def ResourceGroupId(self):
+        r"""资源组ID
+        :rtype: str
+        """
+        return self._ResourceGroupId
+
+    @ResourceGroupId.setter
+    def ResourceGroupId(self, ResourceGroupId):
+        self._ResourceGroupId = ResourceGroupId
+
+    @property
+    def ChargeType(self):
+        r"""计费类型，当前无用
+        :rtype: str
+        """
+        return self._ChargeType
+
+    @ChargeType.setter
+    def ChargeType(self, ChargeType):
+        self._ChargeType = ChargeType
+
 
     def _deserialize(self, params):
+        self._CVMInstanceIds = params.get("CVMInstanceIds")
         self._TiProjectId = params.get("TiProjectId")
+        self._ResourceGroupId = params.get("ResourceGroupId")
+        self._ChargeType = params.get("ChargeType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -19484,10 +20695,24 @@ class DescribeCVMSemiPrecheckResponse(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _Result: 预检结果
+        :type Result: list of PrecheckResult
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
+        self._Result = None
         self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""预检结果
+        :rtype: list of PrecheckResult
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
 
     @property
     def RequestId(self):
@@ -19502,6 +20727,12 @@ class DescribeCVMSemiPrecheckResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        if params.get("Result") is not None:
+            self._Result = []
+            for item in params.get("Result"):
+                obj = PrecheckResult()
+                obj._deserialize(item)
+                self._Result.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -38271,6 +39502,202 @@ class ExposePortConfig(AbstractModel):
         
 
 
+class ExternalNode(AbstractModel):
+    r"""第三方节点
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Ip: <p>节点ip</p>
+        :type Ip: str
+        :param _Port: <p>ssh登录端口号</p>
+        :type Port: str
+        :param _User: <p>ssh登录用户名</p>
+        :type User: str
+        :param _Password: <p>ssh登录用户密码</p>
+        :type Password: str
+        :param _KeyId: <p>kms加密秘钥ID</p>
+        :type KeyId: str
+        :param _Name: <p>节点名称</p>
+        :type Name: str
+        :param _AcceleratorType: <p>异构加速器类型，可选值NVIDIA、AMD、DCU、XPU、ZIXIAO等</p>
+        :type AcceleratorType: str
+        :param _EnableHugePages: <p>节点是否开启大页(目前仅服务内网版)</p><p>默认值：false</p>
+        :type EnableHugePages: bool
+        """
+        self._Ip = None
+        self._Port = None
+        self._User = None
+        self._Password = None
+        self._KeyId = None
+        self._Name = None
+        self._AcceleratorType = None
+        self._EnableHugePages = None
+
+    @property
+    def Ip(self):
+        r"""<p>节点ip</p>
+        :rtype: str
+        """
+        return self._Ip
+
+    @Ip.setter
+    def Ip(self, Ip):
+        self._Ip = Ip
+
+    @property
+    def Port(self):
+        r"""<p>ssh登录端口号</p>
+        :rtype: str
+        """
+        return self._Port
+
+    @Port.setter
+    def Port(self, Port):
+        self._Port = Port
+
+    @property
+    def User(self):
+        r"""<p>ssh登录用户名</p>
+        :rtype: str
+        """
+        return self._User
+
+    @User.setter
+    def User(self, User):
+        self._User = User
+
+    @property
+    def Password(self):
+        r"""<p>ssh登录用户密码</p>
+        :rtype: str
+        """
+        return self._Password
+
+    @Password.setter
+    def Password(self, Password):
+        self._Password = Password
+
+    @property
+    def KeyId(self):
+        r"""<p>kms加密秘钥ID</p>
+        :rtype: str
+        """
+        return self._KeyId
+
+    @KeyId.setter
+    def KeyId(self, KeyId):
+        self._KeyId = KeyId
+
+    @property
+    def Name(self):
+        r"""<p>节点名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def AcceleratorType(self):
+        r"""<p>异构加速器类型，可选值NVIDIA、AMD、DCU、XPU、ZIXIAO等</p>
+        :rtype: str
+        """
+        return self._AcceleratorType
+
+    @AcceleratorType.setter
+    def AcceleratorType(self, AcceleratorType):
+        self._AcceleratorType = AcceleratorType
+
+    @property
+    def EnableHugePages(self):
+        r"""<p>节点是否开启大页(目前仅服务内网版)</p><p>默认值：false</p>
+        :rtype: bool
+        """
+        return self._EnableHugePages
+
+    @EnableHugePages.setter
+    def EnableHugePages(self, EnableHugePages):
+        self._EnableHugePages = EnableHugePages
+
+
+    def _deserialize(self, params):
+        self._Ip = params.get("Ip")
+        self._Port = params.get("Port")
+        self._User = params.get("User")
+        self._Password = params.get("Password")
+        self._KeyId = params.get("KeyId")
+        self._Name = params.get("Name")
+        self._AcceleratorType = params.get("AcceleratorType")
+        self._EnableHugePages = params.get("EnableHugePages")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class FailedPostpaidSWInstance(AbstractModel):
+    r"""按量计费纳管失败的节点信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CVMInstanceId: CVM节点ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CVMInstanceId: str
+        :param _FailedErrorMessage: 纳管失败原因
+注意：此字段可能返回 null，表示取不到有效值。
+        :type FailedErrorMessage: str
+        """
+        self._CVMInstanceId = None
+        self._FailedErrorMessage = None
+
+    @property
+    def CVMInstanceId(self):
+        r"""CVM节点ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CVMInstanceId
+
+    @CVMInstanceId.setter
+    def CVMInstanceId(self, CVMInstanceId):
+        self._CVMInstanceId = CVMInstanceId
+
+    @property
+    def FailedErrorMessage(self):
+        r"""纳管失败原因
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._FailedErrorMessage
+
+    @FailedErrorMessage.setter
+    def FailedErrorMessage(self, FailedErrorMessage):
+        self._FailedErrorMessage = FailedErrorMessage
+
+
+    def _deserialize(self, params):
+        self._CVMInstanceId = params.get("CVMInstanceId")
+        self._FailedErrorMessage = params.get("FailedErrorMessage")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class Filter(AbstractModel):
     r"""过滤器
 
@@ -40411,6 +41838,59 @@ class Instance(AbstractModel):
         
 
 
+class InstanceMarketOptions(AbstractModel):
+    r"""cvm购买市场选项
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SpotOptions: 竞价市场选项
+        :type SpotOptions: :class:`tencentcloud.tione.v20211111.models.SpotOptions`
+        :param _MarketType: 市场类型
+        :type MarketType: str
+        """
+        self._SpotOptions = None
+        self._MarketType = None
+
+    @property
+    def SpotOptions(self):
+        r"""竞价市场选项
+        :rtype: :class:`tencentcloud.tione.v20211111.models.SpotOptions`
+        """
+        return self._SpotOptions
+
+    @SpotOptions.setter
+    def SpotOptions(self, SpotOptions):
+        self._SpotOptions = SpotOptions
+
+    @property
+    def MarketType(self):
+        r"""市场类型
+        :rtype: str
+        """
+        return self._MarketType
+
+    @MarketType.setter
+    def MarketType(self, MarketType):
+        self._MarketType = MarketType
+
+
+    def _deserialize(self, params):
+        if params.get("SpotOptions") is not None:
+            self._SpotOptions = SpotOptions()
+            self._SpotOptions._deserialize(params.get("SpotOptions"))
+        self._MarketType = params.get("MarketType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class InstanceStatusStatistic(AbstractModel):
     r"""资源组节点状态统计
 
@@ -40470,6 +41950,102 @@ RELEASING （释放中）
     def _deserialize(self, params):
         self._InstanceStatus = params.get("InstanceStatus")
         self._Count = params.get("Count")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class InternetAccessible(AbstractModel):
+    r"""网络带宽相关信息配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InternetChargeType: <p>计费类型</p>
+        :type InternetChargeType: str
+        :param _InternetMaxBandwidthOut: <p>带宽</p>
+        :type InternetMaxBandwidthOut: int
+        :param _PublicIpAssigned: <p>是否已指定公网ip</p>
+        :type PublicIpAssigned: bool
+        :param _BandwidthPackageId: <p>带宽包</p>
+        :type BandwidthPackageId: str
+        :param _InternetServiceProvider: <p>网络提供方</p>
+        :type InternetServiceProvider: str
+        """
+        self._InternetChargeType = None
+        self._InternetMaxBandwidthOut = None
+        self._PublicIpAssigned = None
+        self._BandwidthPackageId = None
+        self._InternetServiceProvider = None
+
+    @property
+    def InternetChargeType(self):
+        r"""<p>计费类型</p>
+        :rtype: str
+        """
+        return self._InternetChargeType
+
+    @InternetChargeType.setter
+    def InternetChargeType(self, InternetChargeType):
+        self._InternetChargeType = InternetChargeType
+
+    @property
+    def InternetMaxBandwidthOut(self):
+        r"""<p>带宽</p>
+        :rtype: int
+        """
+        return self._InternetMaxBandwidthOut
+
+    @InternetMaxBandwidthOut.setter
+    def InternetMaxBandwidthOut(self, InternetMaxBandwidthOut):
+        self._InternetMaxBandwidthOut = InternetMaxBandwidthOut
+
+    @property
+    def PublicIpAssigned(self):
+        r"""<p>是否已指定公网ip</p>
+        :rtype: bool
+        """
+        return self._PublicIpAssigned
+
+    @PublicIpAssigned.setter
+    def PublicIpAssigned(self, PublicIpAssigned):
+        self._PublicIpAssigned = PublicIpAssigned
+
+    @property
+    def BandwidthPackageId(self):
+        r"""<p>带宽包</p>
+        :rtype: str
+        """
+        return self._BandwidthPackageId
+
+    @BandwidthPackageId.setter
+    def BandwidthPackageId(self, BandwidthPackageId):
+        self._BandwidthPackageId = BandwidthPackageId
+
+    @property
+    def InternetServiceProvider(self):
+        r"""<p>网络提供方</p>
+        :rtype: str
+        """
+        return self._InternetServiceProvider
+
+    @InternetServiceProvider.setter
+    def InternetServiceProvider(self, InternetServiceProvider):
+        self._InternetServiceProvider = InternetServiceProvider
+
+
+    def _deserialize(self, params):
+        self._InternetChargeType = params.get("InternetChargeType")
+        self._InternetMaxBandwidthOut = params.get("InternetMaxBandwidthOut")
+        self._PublicIpAssigned = params.get("PublicIpAssigned")
+        self._BandwidthPackageId = params.get("BandwidthPackageId")
+        self._InternetServiceProvider = params.get("InternetServiceProvider")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -40649,6 +42225,187 @@ class IsaacSimConfig(AbstractModel):
     def _deserialize(self, params):
         self._Enable = params.get("Enable")
         self._AccessType = params.get("AccessType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class JobBrief(AbstractModel):
+    r"""资源组中的任务简要信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: <p>任务ID</p>
+        :type TaskId: str
+        :param _TaskName: <p>任务名称</p>
+        :type TaskName: str
+        :param _TaskType: <p>任务类型</p>
+        :type TaskType: str
+        :param _TaskStatus: <p>任务状态</p>
+        :type TaskStatus: str
+        :param _SubUin: <p>任务创建者子账号UIN</p>
+        :type SubUin: str
+        :param _SubUinName: <p>任务创建者子账号名称</p>
+        :type SubUinName: str
+        :param _StartTime: <p>启动时间</p>
+        :type StartTime: str
+        :param _TaskResourceInfos: <p>任务占用的资源信息</p>
+        :type TaskResourceInfos: list of TaskResourceInfo
+        :param _InstanceSet: <p>任务调度到的节点信息</p>
+        :type InstanceSet: list of ResourceInstanceInfo
+        :param _PodNames: <p>任务启动的Pod名</p>
+        :type PodNames: list of str
+        """
+        self._TaskId = None
+        self._TaskName = None
+        self._TaskType = None
+        self._TaskStatus = None
+        self._SubUin = None
+        self._SubUinName = None
+        self._StartTime = None
+        self._TaskResourceInfos = None
+        self._InstanceSet = None
+        self._PodNames = None
+
+    @property
+    def TaskId(self):
+        r"""<p>任务ID</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def TaskName(self):
+        r"""<p>任务名称</p>
+        :rtype: str
+        """
+        return self._TaskName
+
+    @TaskName.setter
+    def TaskName(self, TaskName):
+        self._TaskName = TaskName
+
+    @property
+    def TaskType(self):
+        r"""<p>任务类型</p>
+        :rtype: str
+        """
+        return self._TaskType
+
+    @TaskType.setter
+    def TaskType(self, TaskType):
+        self._TaskType = TaskType
+
+    @property
+    def TaskStatus(self):
+        r"""<p>任务状态</p>
+        :rtype: str
+        """
+        return self._TaskStatus
+
+    @TaskStatus.setter
+    def TaskStatus(self, TaskStatus):
+        self._TaskStatus = TaskStatus
+
+    @property
+    def SubUin(self):
+        r"""<p>任务创建者子账号UIN</p>
+        :rtype: str
+        """
+        return self._SubUin
+
+    @SubUin.setter
+    def SubUin(self, SubUin):
+        self._SubUin = SubUin
+
+    @property
+    def SubUinName(self):
+        r"""<p>任务创建者子账号名称</p>
+        :rtype: str
+        """
+        return self._SubUinName
+
+    @SubUinName.setter
+    def SubUinName(self, SubUinName):
+        self._SubUinName = SubUinName
+
+    @property
+    def StartTime(self):
+        r"""<p>启动时间</p>
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def TaskResourceInfos(self):
+        r"""<p>任务占用的资源信息</p>
+        :rtype: list of TaskResourceInfo
+        """
+        return self._TaskResourceInfos
+
+    @TaskResourceInfos.setter
+    def TaskResourceInfos(self, TaskResourceInfos):
+        self._TaskResourceInfos = TaskResourceInfos
+
+    @property
+    def InstanceSet(self):
+        r"""<p>任务调度到的节点信息</p>
+        :rtype: list of ResourceInstanceInfo
+        """
+        return self._InstanceSet
+
+    @InstanceSet.setter
+    def InstanceSet(self, InstanceSet):
+        self._InstanceSet = InstanceSet
+
+    @property
+    def PodNames(self):
+        r"""<p>任务启动的Pod名</p>
+        :rtype: list of str
+        """
+        return self._PodNames
+
+    @PodNames.setter
+    def PodNames(self, PodNames):
+        self._PodNames = PodNames
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._TaskName = params.get("TaskName")
+        self._TaskType = params.get("TaskType")
+        self._TaskStatus = params.get("TaskStatus")
+        self._SubUin = params.get("SubUin")
+        self._SubUinName = params.get("SubUinName")
+        self._StartTime = params.get("StartTime")
+        if params.get("TaskResourceInfos") is not None:
+            self._TaskResourceInfos = []
+            for item in params.get("TaskResourceInfos"):
+                obj = TaskResourceInfo()
+                obj._deserialize(item)
+                self._TaskResourceInfos.append(obj)
+        if params.get("InstanceSet") is not None:
+            self._InstanceSet = []
+            for item in params.get("InstanceSet"):
+                obj = ResourceInstanceInfo()
+                obj._deserialize(item)
+                self._InstanceSet.append(obj)
+        self._PodNames = params.get("PodNames")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -41341,6 +43098,117 @@ class LocalDisk(AbstractModel):
     def _deserialize(self, params):
         self._InstanceId = params.get("InstanceId")
         self._LocalPath = params.get("LocalPath")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LocalDiskType(AbstractModel):
+    r"""本地磁盘规格
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Type: 本地磁盘类型。
+        :type Type: str
+        :param _PartitionType: 本地磁盘属性。
+        :type PartitionType: str
+        :param _MinSize: 本地磁盘最小值。
+        :type MinSize: int
+        :param _MaxSize: 本地磁盘最大值。
+        :type MaxSize: int
+        :param _RequiredLength: 购买时本地盘是否为必选。取值范围：<br><li>REQUIRED：表示必选</li><li>OPTIONAL：表示可选。</li>
+        :type RequiredLength: str
+        :param _Required: 购买时本地盘是否为必选。取值范围：<br><li>REQUIRED：表示必选</li><li>OPTIONAL：表示可选。</li>
+        :type Required: str
+        """
+        self._Type = None
+        self._PartitionType = None
+        self._MinSize = None
+        self._MaxSize = None
+        self._RequiredLength = None
+        self._Required = None
+
+    @property
+    def Type(self):
+        r"""本地磁盘类型。
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def PartitionType(self):
+        r"""本地磁盘属性。
+        :rtype: str
+        """
+        return self._PartitionType
+
+    @PartitionType.setter
+    def PartitionType(self, PartitionType):
+        self._PartitionType = PartitionType
+
+    @property
+    def MinSize(self):
+        r"""本地磁盘最小值。
+        :rtype: int
+        """
+        return self._MinSize
+
+    @MinSize.setter
+    def MinSize(self, MinSize):
+        self._MinSize = MinSize
+
+    @property
+    def MaxSize(self):
+        r"""本地磁盘最大值。
+        :rtype: int
+        """
+        return self._MaxSize
+
+    @MaxSize.setter
+    def MaxSize(self, MaxSize):
+        self._MaxSize = MaxSize
+
+    @property
+    def RequiredLength(self):
+        r"""购买时本地盘是否为必选。取值范围：<br><li>REQUIRED：表示必选</li><li>OPTIONAL：表示可选。</li>
+        :rtype: str
+        """
+        return self._RequiredLength
+
+    @RequiredLength.setter
+    def RequiredLength(self, RequiredLength):
+        self._RequiredLength = RequiredLength
+
+    @property
+    def Required(self):
+        r"""购买时本地盘是否为必选。取值范围：<br><li>REQUIRED：表示必选</li><li>OPTIONAL：表示可选。</li>
+        :rtype: str
+        """
+        return self._Required
+
+    @Required.setter
+    def Required(self, Required):
+        self._Required = Required
+
+
+    def _deserialize(self, params):
+        self._Type = params.get("Type")
+        self._PartitionType = params.get("PartitionType")
+        self._MinSize = params.get("MinSize")
+        self._MaxSize = params.get("MaxSize")
+        self._RequiredLength = params.get("RequiredLength")
+        self._Required = params.get("Required")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -45177,12 +47045,48 @@ class ModifyBillingResourceGroupRequest(AbstractModel):
         :type Type: str
         :param _TagSet: <p>资源组标签列表</p>
         :type TagSet: list of Tag
+        :param _ScheduleStrategy: <p>资源组调度策略</p>
+        :type ScheduleStrategy: str
+        :param _GpuPackageEnabled: <p>是否限制GPU按比例申请资源</p>
+        :type GpuPackageEnabled: bool
+        :param _EnableModels: <p>更多配置开启模块</p>
+        :type EnableModels: list of str
+        :param _SpecTemps: <p>规格模版</p>
+        :type SpecTemps: list of SpecTemp
+        :param _PresetResourceSwitch: <p>预设资源开关：枚举值： CLOSE,GPU.TEMPLATE</p>
+        :type PresetResourceSwitch: str
+        :param _IsCanModifyPreset: <p>是否可修改预设资源</p>
+        :type IsCanModifyPreset: bool
+        :param _SupervisorUins: <p>资源组负责人</p>
+        :type SupervisorUins: list of str
+        :param _ResourceLendingScopes: <p>资源出借范围</p>
+        :type ResourceLendingScopes: list of str
+        :param _ReclaimPolicy: <p>源组回收策略，取值范围：unified-scheduling（统一调度）或 force-reclaim（强制回收）</p>
+        :type ReclaimPolicy: str
+        :param _SpaceEditEnabled: <p>是否启用空间编辑, true-启用，false-禁用</p>
+        :type SpaceEditEnabled: bool
+        :param _ScheduleStrategyMode: <p>调度策略模式</p><p>枚举值：</p><ul><li>form： 表单模式</li><li>json： JSON模式</li></ul>
+        :type ScheduleStrategyMode: str
+        :param _ScheduleStrategyForm: <p>表单模式调度策略参数</p>
+        :type ScheduleStrategyForm: :class:`tencentcloud.tione.v20211111.models.ScheduleStrategyForm`
         """
         self._ResourceGroupId = None
         self._Name = None
         self._TiProjectId = None
         self._Type = None
         self._TagSet = None
+        self._ScheduleStrategy = None
+        self._GpuPackageEnabled = None
+        self._EnableModels = None
+        self._SpecTemps = None
+        self._PresetResourceSwitch = None
+        self._IsCanModifyPreset = None
+        self._SupervisorUins = None
+        self._ResourceLendingScopes = None
+        self._ReclaimPolicy = None
+        self._SpaceEditEnabled = None
+        self._ScheduleStrategyMode = None
+        self._ScheduleStrategyForm = None
 
     @property
     def ResourceGroupId(self):
@@ -45239,6 +47143,138 @@ class ModifyBillingResourceGroupRequest(AbstractModel):
     def TagSet(self, TagSet):
         self._TagSet = TagSet
 
+    @property
+    def ScheduleStrategy(self):
+        r"""<p>资源组调度策略</p>
+        :rtype: str
+        """
+        return self._ScheduleStrategy
+
+    @ScheduleStrategy.setter
+    def ScheduleStrategy(self, ScheduleStrategy):
+        self._ScheduleStrategy = ScheduleStrategy
+
+    @property
+    def GpuPackageEnabled(self):
+        r"""<p>是否限制GPU按比例申请资源</p>
+        :rtype: bool
+        """
+        return self._GpuPackageEnabled
+
+    @GpuPackageEnabled.setter
+    def GpuPackageEnabled(self, GpuPackageEnabled):
+        self._GpuPackageEnabled = GpuPackageEnabled
+
+    @property
+    def EnableModels(self):
+        r"""<p>更多配置开启模块</p>
+        :rtype: list of str
+        """
+        return self._EnableModels
+
+    @EnableModels.setter
+    def EnableModels(self, EnableModels):
+        self._EnableModels = EnableModels
+
+    @property
+    def SpecTemps(self):
+        r"""<p>规格模版</p>
+        :rtype: list of SpecTemp
+        """
+        return self._SpecTemps
+
+    @SpecTemps.setter
+    def SpecTemps(self, SpecTemps):
+        self._SpecTemps = SpecTemps
+
+    @property
+    def PresetResourceSwitch(self):
+        r"""<p>预设资源开关：枚举值： CLOSE,GPU.TEMPLATE</p>
+        :rtype: str
+        """
+        return self._PresetResourceSwitch
+
+    @PresetResourceSwitch.setter
+    def PresetResourceSwitch(self, PresetResourceSwitch):
+        self._PresetResourceSwitch = PresetResourceSwitch
+
+    @property
+    def IsCanModifyPreset(self):
+        r"""<p>是否可修改预设资源</p>
+        :rtype: bool
+        """
+        return self._IsCanModifyPreset
+
+    @IsCanModifyPreset.setter
+    def IsCanModifyPreset(self, IsCanModifyPreset):
+        self._IsCanModifyPreset = IsCanModifyPreset
+
+    @property
+    def SupervisorUins(self):
+        r"""<p>资源组负责人</p>
+        :rtype: list of str
+        """
+        return self._SupervisorUins
+
+    @SupervisorUins.setter
+    def SupervisorUins(self, SupervisorUins):
+        self._SupervisorUins = SupervisorUins
+
+    @property
+    def ResourceLendingScopes(self):
+        r"""<p>资源出借范围</p>
+        :rtype: list of str
+        """
+        return self._ResourceLendingScopes
+
+    @ResourceLendingScopes.setter
+    def ResourceLendingScopes(self, ResourceLendingScopes):
+        self._ResourceLendingScopes = ResourceLendingScopes
+
+    @property
+    def ReclaimPolicy(self):
+        r"""<p>源组回收策略，取值范围：unified-scheduling（统一调度）或 force-reclaim（强制回收）</p>
+        :rtype: str
+        """
+        return self._ReclaimPolicy
+
+    @ReclaimPolicy.setter
+    def ReclaimPolicy(self, ReclaimPolicy):
+        self._ReclaimPolicy = ReclaimPolicy
+
+    @property
+    def SpaceEditEnabled(self):
+        r"""<p>是否启用空间编辑, true-启用，false-禁用</p>
+        :rtype: bool
+        """
+        return self._SpaceEditEnabled
+
+    @SpaceEditEnabled.setter
+    def SpaceEditEnabled(self, SpaceEditEnabled):
+        self._SpaceEditEnabled = SpaceEditEnabled
+
+    @property
+    def ScheduleStrategyMode(self):
+        r"""<p>调度策略模式</p><p>枚举值：</p><ul><li>form： 表单模式</li><li>json： JSON模式</li></ul>
+        :rtype: str
+        """
+        return self._ScheduleStrategyMode
+
+    @ScheduleStrategyMode.setter
+    def ScheduleStrategyMode(self, ScheduleStrategyMode):
+        self._ScheduleStrategyMode = ScheduleStrategyMode
+
+    @property
+    def ScheduleStrategyForm(self):
+        r"""<p>表单模式调度策略参数</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ScheduleStrategyForm`
+        """
+        return self._ScheduleStrategyForm
+
+    @ScheduleStrategyForm.setter
+    def ScheduleStrategyForm(self, ScheduleStrategyForm):
+        self._ScheduleStrategyForm = ScheduleStrategyForm
+
 
     def _deserialize(self, params):
         self._ResourceGroupId = params.get("ResourceGroupId")
@@ -45251,6 +47287,25 @@ class ModifyBillingResourceGroupRequest(AbstractModel):
                 obj = Tag()
                 obj._deserialize(item)
                 self._TagSet.append(obj)
+        self._ScheduleStrategy = params.get("ScheduleStrategy")
+        self._GpuPackageEnabled = params.get("GpuPackageEnabled")
+        self._EnableModels = params.get("EnableModels")
+        if params.get("SpecTemps") is not None:
+            self._SpecTemps = []
+            for item in params.get("SpecTemps"):
+                obj = SpecTemp()
+                obj._deserialize(item)
+                self._SpecTemps.append(obj)
+        self._PresetResourceSwitch = params.get("PresetResourceSwitch")
+        self._IsCanModifyPreset = params.get("IsCanModifyPreset")
+        self._SupervisorUins = params.get("SupervisorUins")
+        self._ResourceLendingScopes = params.get("ResourceLendingScopes")
+        self._ReclaimPolicy = params.get("ReclaimPolicy")
+        self._SpaceEditEnabled = params.get("SpaceEditEnabled")
+        self._ScheduleStrategyMode = params.get("ScheduleStrategyMode")
+        if params.get("ScheduleStrategyForm") is not None:
+            self._ScheduleStrategyForm = ScheduleStrategyForm()
+            self._ScheduleStrategyForm._deserialize(params.get("ScheduleStrategyForm"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -54048,6 +56103,57 @@ class PerformanceTimeSeriesPoint(AbstractModel):
         
 
 
+class PermissionResourceGroup(AbstractModel):
+    r"""有权限的资源组
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ResourceGroupId: 资源组id
+        :type ResourceGroupId: str
+        :param _SpaceEditEnabled: 是否开启空间内编辑
+        :type SpaceEditEnabled: bool
+        """
+        self._ResourceGroupId = None
+        self._SpaceEditEnabled = None
+
+    @property
+    def ResourceGroupId(self):
+        r"""资源组id
+        :rtype: str
+        """
+        return self._ResourceGroupId
+
+    @ResourceGroupId.setter
+    def ResourceGroupId(self, ResourceGroupId):
+        self._ResourceGroupId = ResourceGroupId
+
+    @property
+    def SpaceEditEnabled(self):
+        r"""是否开启空间内编辑
+        :rtype: bool
+        """
+        return self._SpaceEditEnabled
+
+    @SpaceEditEnabled.setter
+    def SpaceEditEnabled(self, SpaceEditEnabled):
+        self._SpaceEditEnabled = SpaceEditEnabled
+
+
+    def _deserialize(self, params):
+        self._ResourceGroupId = params.get("ResourceGroupId")
+        self._SpaceEditEnabled = params.get("SpaceEditEnabled")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class PipelineDetailedResults(AbstractModel):
     r"""针对当前评测集、当前评测指标的某一条数据的打分详情
 
@@ -54287,6 +56393,102 @@ class PipelineItemResult(AbstractModel):
             self._PostProcessDetail = PostProcessDetail()
             self._PostProcessDetail._deserialize(params.get("PostProcessDetail"))
         self._IsDefault = params.get("IsDefault")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class Placement(AbstractModel):
+    r"""可用区信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Zone: <p>地域</p>
+        :type Zone: str
+        :param _ProjectIdSet: <p>项目Id</p>
+        :type ProjectIdSet: str
+        :param _HostIds: <p>主机Id</p>
+        :type HostIds: list of str
+        :param _HostIp: <p>主机ip</p>
+        :type HostIp: str
+        :param _ProjectId: <p>项目Id</p>
+        :type ProjectId: str
+        """
+        self._Zone = None
+        self._ProjectIdSet = None
+        self._HostIds = None
+        self._HostIp = None
+        self._ProjectId = None
+
+    @property
+    def Zone(self):
+        r"""<p>地域</p>
+        :rtype: str
+        """
+        return self._Zone
+
+    @Zone.setter
+    def Zone(self, Zone):
+        self._Zone = Zone
+
+    @property
+    def ProjectIdSet(self):
+        r"""<p>项目Id</p>
+        :rtype: str
+        """
+        return self._ProjectIdSet
+
+    @ProjectIdSet.setter
+    def ProjectIdSet(self, ProjectIdSet):
+        self._ProjectIdSet = ProjectIdSet
+
+    @property
+    def HostIds(self):
+        r"""<p>主机Id</p>
+        :rtype: list of str
+        """
+        return self._HostIds
+
+    @HostIds.setter
+    def HostIds(self, HostIds):
+        self._HostIds = HostIds
+
+    @property
+    def HostIp(self):
+        r"""<p>主机ip</p>
+        :rtype: str
+        """
+        return self._HostIp
+
+    @HostIp.setter
+    def HostIp(self, HostIp):
+        self._HostIp = HostIp
+
+    @property
+    def ProjectId(self):
+        r"""<p>项目Id</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
+
+    def _deserialize(self, params):
+        self._Zone = params.get("Zone")
+        self._ProjectIdSet = params.get("ProjectIdSet")
+        self._HostIds = params.get("HostIds")
+        self._HostIp = params.get("HostIp")
+        self._ProjectId = params.get("ProjectId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -55287,6 +57489,77 @@ class PreProcessDetail(AbstractModel):
     def _deserialize(self, params):
         self._Result = params.get("Result")
         self._Error = params.get("Error")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PrecheckResult(AbstractModel):
+    r"""CVM纳管前的预检查结果
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CVMInstanceId: <p>CVM节点ID</p>
+        :type CVMInstanceId: str
+        :param _Valid: <p>是否能被纳管，为true时RejectedInfo为空，为false的时候需要展示RejectedInfo中的信息</p>
+        :type Valid: bool
+        :param _RejectedInfo: <p>被拒绝纳管的原因</p>
+        :type RejectedInfo: list of RejectedInfo
+        """
+        self._CVMInstanceId = None
+        self._Valid = None
+        self._RejectedInfo = None
+
+    @property
+    def CVMInstanceId(self):
+        r"""<p>CVM节点ID</p>
+        :rtype: str
+        """
+        return self._CVMInstanceId
+
+    @CVMInstanceId.setter
+    def CVMInstanceId(self, CVMInstanceId):
+        self._CVMInstanceId = CVMInstanceId
+
+    @property
+    def Valid(self):
+        r"""<p>是否能被纳管，为true时RejectedInfo为空，为false的时候需要展示RejectedInfo中的信息</p>
+        :rtype: bool
+        """
+        return self._Valid
+
+    @Valid.setter
+    def Valid(self, Valid):
+        self._Valid = Valid
+
+    @property
+    def RejectedInfo(self):
+        r"""<p>被拒绝纳管的原因</p>
+        :rtype: list of RejectedInfo
+        """
+        return self._RejectedInfo
+
+    @RejectedInfo.setter
+    def RejectedInfo(self, RejectedInfo):
+        self._RejectedInfo = RejectedInfo
+
+
+    def _deserialize(self, params):
+        self._CVMInstanceId = params.get("CVMInstanceId")
+        self._Valid = params.get("Valid")
+        if params.get("RejectedInfo") is not None:
+            self._RejectedInfo = []
+            for item in params.get("RejectedInfo"):
+                obj = RejectedInfo()
+                obj._deserialize(item)
+                self._RejectedInfo.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -56865,6 +59138,57 @@ class RDMAConfig(AbstractModel):
         
 
 
+class RejectedInfo(AbstractModel):
+    r"""CVM节点被拒绝纳管的原因
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Code: CVM节点被拒绝纳管的原因类型
+        :type Code: str
+        :param _Reason: CVM节点被拒绝纳管的具体原因信息
+        :type Reason: str
+        """
+        self._Code = None
+        self._Reason = None
+
+    @property
+    def Code(self):
+        r"""CVM节点被拒绝纳管的原因类型
+        :rtype: str
+        """
+        return self._Code
+
+    @Code.setter
+    def Code(self, Code):
+        self._Code = Code
+
+    @property
+    def Reason(self):
+        r"""CVM节点被拒绝纳管的具体原因信息
+        :rtype: str
+        """
+        return self._Reason
+
+    @Reason.setter
+    def Reason(self, Reason):
+        self._Reason = Reason
+
+
+    def _deserialize(self, params):
+        self._Code = params.get("Code")
+        self._Reason = params.get("Reason")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ReleaseBillingPostpaidSWInstancesRequest(AbstractModel):
     r"""ReleaseBillingPostpaidSWInstances请求参数结构体
 
@@ -56872,10 +59196,38 @@ class ReleaseBillingPostpaidSWInstancesRequest(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _ResourceGroupId: 资源组ID
+        :type ResourceGroupId: str
+        :param _InstanceIds: 纳管节点列表
+        :type InstanceIds: list of str
         :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
         :type TiProjectId: str
         """
+        self._ResourceGroupId = None
+        self._InstanceIds = None
         self._TiProjectId = None
+
+    @property
+    def ResourceGroupId(self):
+        r"""资源组ID
+        :rtype: str
+        """
+        return self._ResourceGroupId
+
+    @ResourceGroupId.setter
+    def ResourceGroupId(self, ResourceGroupId):
+        self._ResourceGroupId = ResourceGroupId
+
+    @property
+    def InstanceIds(self):
+        r"""纳管节点列表
+        :rtype: list of str
+        """
+        return self._InstanceIds
+
+    @InstanceIds.setter
+    def InstanceIds(self, InstanceIds):
+        self._InstanceIds = InstanceIds
 
     @property
     def TiProjectId(self):
@@ -56890,6 +59242,8 @@ class ReleaseBillingPostpaidSWInstancesRequest(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._ResourceGroupId = params.get("ResourceGroupId")
+        self._InstanceIds = params.get("InstanceIds")
         self._TiProjectId = params.get("TiProjectId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
@@ -57527,6 +59881,77 @@ class ResourceGroup(AbstractModel):
         
 
 
+class ResourceGroupAttachedWorkspace(AbstractModel):
+    r"""资源组关联的工作空间信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TiProjectId: <p>工作空间ID</p>
+        :type TiProjectId: str
+        :param _TiProjectName: <p>工作空间名</p>
+        :type TiProjectName: str
+        :param _RunningJobs: <p>资源组在当前工作空间下占用资源的任务列表</p>
+        :type RunningJobs: list of JobBrief
+        """
+        self._TiProjectId = None
+        self._TiProjectName = None
+        self._RunningJobs = None
+
+    @property
+    def TiProjectId(self):
+        r"""<p>工作空间ID</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
+    def TiProjectName(self):
+        r"""<p>工作空间名</p>
+        :rtype: str
+        """
+        return self._TiProjectName
+
+    @TiProjectName.setter
+    def TiProjectName(self, TiProjectName):
+        self._TiProjectName = TiProjectName
+
+    @property
+    def RunningJobs(self):
+        r"""<p>资源组在当前工作空间下占用资源的任务列表</p>
+        :rtype: list of JobBrief
+        """
+        return self._RunningJobs
+
+    @RunningJobs.setter
+    def RunningJobs(self, RunningJobs):
+        self._RunningJobs = RunningJobs
+
+
+    def _deserialize(self, params):
+        self._TiProjectId = params.get("TiProjectId")
+        self._TiProjectName = params.get("TiProjectName")
+        if params.get("RunningJobs") is not None:
+            self._RunningJobs = []
+            for item in params.get("RunningJobs"):
+                obj = JobBrief()
+                obj._deserialize(item)
+                self._RunningJobs.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ResourceGroupInWorkspace(AbstractModel):
     r"""工作空间绑定的资源组信息
 
@@ -57690,6 +60115,8 @@ class ResourceGroupJobInfo(AbstractModel):
         :type SubUin: str
         :param _SubUinName: <p>子账号名称</p>
         :type SubUinName: str
+        :param _InstanceSet: <p>资源组节点信息</p>
+        :type InstanceSet: list of ResourceInstanceInfo
         :param _Tags: <p>标签信息</p>
         :type Tags: list of Tag
         :param _WorkspaceBriefInfo: <p>工作空间信息</p>
@@ -57711,6 +60138,7 @@ class ResourceGroupJobInfo(AbstractModel):
         self._Uin = None
         self._SubUin = None
         self._SubUinName = None
+        self._InstanceSet = None
         self._Tags = None
         self._WorkspaceBriefInfo = None
         self._OriginalTaskId = None
@@ -57849,6 +60277,17 @@ class ResourceGroupJobInfo(AbstractModel):
         self._SubUinName = SubUinName
 
     @property
+    def InstanceSet(self):
+        r"""<p>资源组节点信息</p>
+        :rtype: list of ResourceInstanceInfo
+        """
+        return self._InstanceSet
+
+    @InstanceSet.setter
+    def InstanceSet(self, InstanceSet):
+        self._InstanceSet = InstanceSet
+
+    @property
     def Tags(self):
         r"""<p>标签信息</p>
         :rtype: list of Tag
@@ -57911,6 +60350,320 @@ class ResourceGroupJobInfo(AbstractModel):
         self._Uin = params.get("Uin")
         self._SubUin = params.get("SubUin")
         self._SubUinName = params.get("SubUinName")
+        if params.get("InstanceSet") is not None:
+            self._InstanceSet = []
+            for item in params.get("InstanceSet"):
+                obj = ResourceInstanceInfo()
+                obj._deserialize(item)
+                self._InstanceSet.append(obj)
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = Tag()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        if params.get("WorkspaceBriefInfo") is not None:
+            self._WorkspaceBriefInfo = WorkspaceBriefInfo()
+            self._WorkspaceBriefInfo._deserialize(params.get("WorkspaceBriefInfo"))
+        self._OriginalTaskId = params.get("OriginalTaskId")
+        self._Priority = params.get("Priority")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ResourceGroupRunningJobInfo(AbstractModel):
+    r"""资源组运行中的任务信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskType: <p>任务类型</p>
+        :type TaskType: str
+        :param _TaskId: <p>任务 ID</p>
+        :type TaskId: str
+        :param _TaskName: <p>任务名称</p>
+        :type TaskName: str
+        :param _TaskInstanceId: <p>任务运行实例ID</p>
+        :type TaskInstanceId: str
+        :param _RunningSeconds: <p>占用资源的时长，单位秒</p>
+        :type RunningSeconds: int
+        :param _TaskResourceInfos: <p>资源配置信息</p>
+        :type TaskResourceInfos: list of TaskResourceInfo
+        :param _Uin: <p>用户UIN</p>
+        :type Uin: str
+        :param _SubUin: <p>子账号UIN</p>
+        :type SubUin: str
+        :param _SubUinName: <p>子账号名称</p>
+        :type SubUinName: str
+        :param _TaskGpuUtilizationAvg: <p>GPU平均利用率</p>
+        :type TaskGpuUtilizationAvg: int
+        :param _TaskGpuUtilizationMax: <p>GPU最大利用率</p>
+        :type TaskGpuUtilizationMax: int
+        :param _InstanceSet: <p>资源组节点信息</p>
+        :type InstanceSet: list of ResourceInstanceInfo
+        :param _CreateTime: <p>任务创建时间</p>
+        :type CreateTime: str
+        :param _PodNames: <p>运行的pod的名称</p>
+        :type PodNames: list of str
+        :param _Tags: <p>标签信息</p>
+        :type Tags: list of Tag
+        :param _WorkspaceBriefInfo: <p>任务所在的工作空间信息</p>
+        :type WorkspaceBriefInfo: :class:`tencentcloud.tione.v20211111.models.WorkspaceBriefInfo`
+        :param _OriginalTaskId: <p>源头任务ID</p>
+        :type OriginalTaskId: str
+        :param _Priority: <p>任务运行优先级 0-9（0 为最高），默认值为5</p>
+        :type Priority: int
+        """
+        self._TaskType = None
+        self._TaskId = None
+        self._TaskName = None
+        self._TaskInstanceId = None
+        self._RunningSeconds = None
+        self._TaskResourceInfos = None
+        self._Uin = None
+        self._SubUin = None
+        self._SubUinName = None
+        self._TaskGpuUtilizationAvg = None
+        self._TaskGpuUtilizationMax = None
+        self._InstanceSet = None
+        self._CreateTime = None
+        self._PodNames = None
+        self._Tags = None
+        self._WorkspaceBriefInfo = None
+        self._OriginalTaskId = None
+        self._Priority = None
+
+    @property
+    def TaskType(self):
+        r"""<p>任务类型</p>
+        :rtype: str
+        """
+        return self._TaskType
+
+    @TaskType.setter
+    def TaskType(self, TaskType):
+        self._TaskType = TaskType
+
+    @property
+    def TaskId(self):
+        r"""<p>任务 ID</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def TaskName(self):
+        r"""<p>任务名称</p>
+        :rtype: str
+        """
+        return self._TaskName
+
+    @TaskName.setter
+    def TaskName(self, TaskName):
+        self._TaskName = TaskName
+
+    @property
+    def TaskInstanceId(self):
+        r"""<p>任务运行实例ID</p>
+        :rtype: str
+        """
+        return self._TaskInstanceId
+
+    @TaskInstanceId.setter
+    def TaskInstanceId(self, TaskInstanceId):
+        self._TaskInstanceId = TaskInstanceId
+
+    @property
+    def RunningSeconds(self):
+        r"""<p>占用资源的时长，单位秒</p>
+        :rtype: int
+        """
+        return self._RunningSeconds
+
+    @RunningSeconds.setter
+    def RunningSeconds(self, RunningSeconds):
+        self._RunningSeconds = RunningSeconds
+
+    @property
+    def TaskResourceInfos(self):
+        r"""<p>资源配置信息</p>
+        :rtype: list of TaskResourceInfo
+        """
+        return self._TaskResourceInfos
+
+    @TaskResourceInfos.setter
+    def TaskResourceInfos(self, TaskResourceInfos):
+        self._TaskResourceInfos = TaskResourceInfos
+
+    @property
+    def Uin(self):
+        r"""<p>用户UIN</p>
+        :rtype: str
+        """
+        return self._Uin
+
+    @Uin.setter
+    def Uin(self, Uin):
+        self._Uin = Uin
+
+    @property
+    def SubUin(self):
+        r"""<p>子账号UIN</p>
+        :rtype: str
+        """
+        return self._SubUin
+
+    @SubUin.setter
+    def SubUin(self, SubUin):
+        self._SubUin = SubUin
+
+    @property
+    def SubUinName(self):
+        r"""<p>子账号名称</p>
+        :rtype: str
+        """
+        return self._SubUinName
+
+    @SubUinName.setter
+    def SubUinName(self, SubUinName):
+        self._SubUinName = SubUinName
+
+    @property
+    def TaskGpuUtilizationAvg(self):
+        r"""<p>GPU平均利用率</p>
+        :rtype: int
+        """
+        return self._TaskGpuUtilizationAvg
+
+    @TaskGpuUtilizationAvg.setter
+    def TaskGpuUtilizationAvg(self, TaskGpuUtilizationAvg):
+        self._TaskGpuUtilizationAvg = TaskGpuUtilizationAvg
+
+    @property
+    def TaskGpuUtilizationMax(self):
+        r"""<p>GPU最大利用率</p>
+        :rtype: int
+        """
+        return self._TaskGpuUtilizationMax
+
+    @TaskGpuUtilizationMax.setter
+    def TaskGpuUtilizationMax(self, TaskGpuUtilizationMax):
+        self._TaskGpuUtilizationMax = TaskGpuUtilizationMax
+
+    @property
+    def InstanceSet(self):
+        r"""<p>资源组节点信息</p>
+        :rtype: list of ResourceInstanceInfo
+        """
+        return self._InstanceSet
+
+    @InstanceSet.setter
+    def InstanceSet(self, InstanceSet):
+        self._InstanceSet = InstanceSet
+
+    @property
+    def CreateTime(self):
+        r"""<p>任务创建时间</p>
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def PodNames(self):
+        r"""<p>运行的pod的名称</p>
+        :rtype: list of str
+        """
+        return self._PodNames
+
+    @PodNames.setter
+    def PodNames(self, PodNames):
+        self._PodNames = PodNames
+
+    @property
+    def Tags(self):
+        r"""<p>标签信息</p>
+        :rtype: list of Tag
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+    @property
+    def WorkspaceBriefInfo(self):
+        r"""<p>任务所在的工作空间信息</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.WorkspaceBriefInfo`
+        """
+        return self._WorkspaceBriefInfo
+
+    @WorkspaceBriefInfo.setter
+    def WorkspaceBriefInfo(self, WorkspaceBriefInfo):
+        self._WorkspaceBriefInfo = WorkspaceBriefInfo
+
+    @property
+    def OriginalTaskId(self):
+        r"""<p>源头任务ID</p>
+        :rtype: str
+        """
+        return self._OriginalTaskId
+
+    @OriginalTaskId.setter
+    def OriginalTaskId(self, OriginalTaskId):
+        self._OriginalTaskId = OriginalTaskId
+
+    @property
+    def Priority(self):
+        r"""<p>任务运行优先级 0-9（0 为最高），默认值为5</p>
+        :rtype: int
+        """
+        return self._Priority
+
+    @Priority.setter
+    def Priority(self, Priority):
+        self._Priority = Priority
+
+
+    def _deserialize(self, params):
+        self._TaskType = params.get("TaskType")
+        self._TaskId = params.get("TaskId")
+        self._TaskName = params.get("TaskName")
+        self._TaskInstanceId = params.get("TaskInstanceId")
+        self._RunningSeconds = params.get("RunningSeconds")
+        if params.get("TaskResourceInfos") is not None:
+            self._TaskResourceInfos = []
+            for item in params.get("TaskResourceInfos"):
+                obj = TaskResourceInfo()
+                obj._deserialize(item)
+                self._TaskResourceInfos.append(obj)
+        self._Uin = params.get("Uin")
+        self._SubUin = params.get("SubUin")
+        self._SubUinName = params.get("SubUinName")
+        self._TaskGpuUtilizationAvg = params.get("TaskGpuUtilizationAvg")
+        self._TaskGpuUtilizationMax = params.get("TaskGpuUtilizationMax")
+        if params.get("InstanceSet") is not None:
+            self._InstanceSet = []
+            for item in params.get("InstanceSet"):
+                obj = ResourceInstanceInfo()
+                obj._deserialize(item)
+                self._InstanceSet.append(obj)
+        self._CreateTime = params.get("CreateTime")
+        self._PodNames = params.get("PodNames")
         if params.get("Tags") is not None:
             self._Tags = []
             for item in params.get("Tags"):
@@ -58123,6 +60876,57 @@ class ResourceInfo(AbstractModel):
         self._RootDisk = params.get("RootDisk")
         self._DataDisk = params.get("DataDisk")
         self._Rdma = params.get("Rdma")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ResourceInstanceInfo(AbstractModel):
+    r"""资源组节点信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InstanceId: <p>资源组节点ID</p>
+        :type InstanceId: str
+        :param _InstanceName: <p>资源组节点名称</p>
+        :type InstanceName: str
+        """
+        self._InstanceId = None
+        self._InstanceName = None
+
+    @property
+    def InstanceId(self):
+        r"""<p>资源组节点ID</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def InstanceName(self):
+        r"""<p>资源组节点名称</p>
+        :rtype: str
+        """
+        return self._InstanceName
+
+    @InstanceName.setter
+    def InstanceName(self, InstanceName):
+        self._InstanceName = InstanceName
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        self._InstanceName = params.get("InstanceName")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -59147,6 +61951,87 @@ class SchedulePolicy(AbstractModel):
         if params.get("ResourceReservationConfig") is not None:
             self._ResourceReservationConfig = ResourceReservationConfig()
             self._ResourceReservationConfig._deserialize(params.get("ResourceReservationConfig"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ScheduleStrategyForm(AbstractModel):
+    r"""表单模式调度策略参数
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DefaultPriority: <p>默认优先级 0-9</p>
+        :type DefaultPriority: int
+        :param _QueuePolicy: <p>排队策略</p>
+        :type QueuePolicy: str
+        :param _DisablePreempt: <p>是否禁用抢占</p>
+        :type DisablePreempt: bool
+        :param _PreemptiveTaskTypes: <p>可被抢占的任务类型</p>
+        :type PreemptiveTaskTypes: list of str
+        """
+        self._DefaultPriority = None
+        self._QueuePolicy = None
+        self._DisablePreempt = None
+        self._PreemptiveTaskTypes = None
+
+    @property
+    def DefaultPriority(self):
+        r"""<p>默认优先级 0-9</p>
+        :rtype: int
+        """
+        return self._DefaultPriority
+
+    @DefaultPriority.setter
+    def DefaultPriority(self, DefaultPriority):
+        self._DefaultPriority = DefaultPriority
+
+    @property
+    def QueuePolicy(self):
+        r"""<p>排队策略</p>
+        :rtype: str
+        """
+        return self._QueuePolicy
+
+    @QueuePolicy.setter
+    def QueuePolicy(self, QueuePolicy):
+        self._QueuePolicy = QueuePolicy
+
+    @property
+    def DisablePreempt(self):
+        r"""<p>是否禁用抢占</p>
+        :rtype: bool
+        """
+        return self._DisablePreempt
+
+    @DisablePreempt.setter
+    def DisablePreempt(self, DisablePreempt):
+        self._DisablePreempt = DisablePreempt
+
+    @property
+    def PreemptiveTaskTypes(self):
+        r"""<p>可被抢占的任务类型</p>
+        :rtype: list of str
+        """
+        return self._PreemptiveTaskTypes
+
+    @PreemptiveTaskTypes.setter
+    def PreemptiveTaskTypes(self, PreemptiveTaskTypes):
+        self._PreemptiveTaskTypes = PreemptiveTaskTypes
+
+
+    def _deserialize(self, params):
+        self._DefaultPriority = params.get("DefaultPriority")
+        self._QueuePolicy = params.get("QueuePolicy")
+        self._DisablePreempt = params.get("DisablePreempt")
+        self._PreemptiveTaskTypes = params.get("PreemptiveTaskTypes")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -62856,9 +65741,41 @@ class Spec(AbstractModel):
         :param _GpuType: <p>GPU类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type GpuType: str
+        :param _Pid: <p>计费项pid</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Pid: str
         :param _CategoryId: <p>计费项CategoryId</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type CategoryId: str
+        :param _Cpu: <p>CPU核数; 单位为1/1000核，比如100表示0.1核</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Cpu: int
+        :param _Memory: <p>内存；单位为1MB</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Memory: int
+        :param _Gpu: <p>总卡数；单位为1/100卡，比如100代表1卡</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Gpu: int
+        :param _GpuMemory: <p>显存；单位为1/100GB，比如100代表1GB</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type GpuMemory: int
+        :param _CVMInstanceType: <p>cvm类型</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CVMInstanceType: str
+        :param _QuotaAllowed: <p>是否被配额限制</p>
+        :type QuotaAllowed: bool
+        :param _InstanceFamily: <p>CVM机型实例族</p>
+        :type InstanceFamily: str
+        :param _LocalDiskTypeList: <p>本地磁盘信息</p>
+        :type LocalDiskTypeList: list of LocalDiskType
+        :param _Quota: <p>规格对应的额度(非精确)</p>
+        :type Quota: int
+        :param _SupportedClusterList: <p>支持的集群队列列表</p>
+        :type SupportedClusterList: list of ClusterRoomInfo
+        :param _AvailableZones: <p>可供货的可用区列表</p>
+        :type AvailableZones: list of ZoneInfo
+        :param _SoldOutReason: <p>售罄原因</p>
+        :type SoldOutReason: str
         """
         self._SpecId = None
         self._SpecName = None
@@ -62868,7 +65785,20 @@ class Spec(AbstractModel):
         self._SpecFeatures = None
         self._SpecType = None
         self._GpuType = None
+        self._Pid = None
         self._CategoryId = None
+        self._Cpu = None
+        self._Memory = None
+        self._Gpu = None
+        self._GpuMemory = None
+        self._CVMInstanceType = None
+        self._QuotaAllowed = None
+        self._InstanceFamily = None
+        self._LocalDiskTypeList = None
+        self._Quota = None
+        self._SupportedClusterList = None
+        self._AvailableZones = None
+        self._SoldOutReason = None
 
     @property
     def SpecId(self):
@@ -62962,6 +65892,18 @@ class Spec(AbstractModel):
         self._GpuType = GpuType
 
     @property
+    def Pid(self):
+        r"""<p>计费项pid</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Pid
+
+    @Pid.setter
+    def Pid(self, Pid):
+        self._Pid = Pid
+
+    @property
     def CategoryId(self):
         r"""<p>计费项CategoryId</p>
 注意：此字段可能返回 null，表示取不到有效值。
@@ -62973,6 +65915,143 @@ class Spec(AbstractModel):
     def CategoryId(self, CategoryId):
         self._CategoryId = CategoryId
 
+    @property
+    def Cpu(self):
+        r"""<p>CPU核数; 单位为1/1000核，比如100表示0.1核</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Cpu
+
+    @Cpu.setter
+    def Cpu(self, Cpu):
+        self._Cpu = Cpu
+
+    @property
+    def Memory(self):
+        r"""<p>内存；单位为1MB</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Memory
+
+    @Memory.setter
+    def Memory(self, Memory):
+        self._Memory = Memory
+
+    @property
+    def Gpu(self):
+        r"""<p>总卡数；单位为1/100卡，比如100代表1卡</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Gpu
+
+    @Gpu.setter
+    def Gpu(self, Gpu):
+        self._Gpu = Gpu
+
+    @property
+    def GpuMemory(self):
+        r"""<p>显存；单位为1/100GB，比如100代表1GB</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._GpuMemory
+
+    @GpuMemory.setter
+    def GpuMemory(self, GpuMemory):
+        self._GpuMemory = GpuMemory
+
+    @property
+    def CVMInstanceType(self):
+        r"""<p>cvm类型</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CVMInstanceType
+
+    @CVMInstanceType.setter
+    def CVMInstanceType(self, CVMInstanceType):
+        self._CVMInstanceType = CVMInstanceType
+
+    @property
+    def QuotaAllowed(self):
+        r"""<p>是否被配额限制</p>
+        :rtype: bool
+        """
+        return self._QuotaAllowed
+
+    @QuotaAllowed.setter
+    def QuotaAllowed(self, QuotaAllowed):
+        self._QuotaAllowed = QuotaAllowed
+
+    @property
+    def InstanceFamily(self):
+        r"""<p>CVM机型实例族</p>
+        :rtype: str
+        """
+        return self._InstanceFamily
+
+    @InstanceFamily.setter
+    def InstanceFamily(self, InstanceFamily):
+        self._InstanceFamily = InstanceFamily
+
+    @property
+    def LocalDiskTypeList(self):
+        r"""<p>本地磁盘信息</p>
+        :rtype: list of LocalDiskType
+        """
+        return self._LocalDiskTypeList
+
+    @LocalDiskTypeList.setter
+    def LocalDiskTypeList(self, LocalDiskTypeList):
+        self._LocalDiskTypeList = LocalDiskTypeList
+
+    @property
+    def Quota(self):
+        r"""<p>规格对应的额度(非精确)</p>
+        :rtype: int
+        """
+        return self._Quota
+
+    @Quota.setter
+    def Quota(self, Quota):
+        self._Quota = Quota
+
+    @property
+    def SupportedClusterList(self):
+        r"""<p>支持的集群队列列表</p>
+        :rtype: list of ClusterRoomInfo
+        """
+        return self._SupportedClusterList
+
+    @SupportedClusterList.setter
+    def SupportedClusterList(self, SupportedClusterList):
+        self._SupportedClusterList = SupportedClusterList
+
+    @property
+    def AvailableZones(self):
+        r"""<p>可供货的可用区列表</p>
+        :rtype: list of ZoneInfo
+        """
+        return self._AvailableZones
+
+    @AvailableZones.setter
+    def AvailableZones(self, AvailableZones):
+        self._AvailableZones = AvailableZones
+
+    @property
+    def SoldOutReason(self):
+        r"""<p>售罄原因</p>
+        :rtype: str
+        """
+        return self._SoldOutReason
+
+    @SoldOutReason.setter
+    def SoldOutReason(self, SoldOutReason):
+        self._SoldOutReason = SoldOutReason
+
 
     def _deserialize(self, params):
         self._SpecId = params.get("SpecId")
@@ -62983,7 +66062,35 @@ class Spec(AbstractModel):
         self._SpecFeatures = params.get("SpecFeatures")
         self._SpecType = params.get("SpecType")
         self._GpuType = params.get("GpuType")
+        self._Pid = params.get("Pid")
         self._CategoryId = params.get("CategoryId")
+        self._Cpu = params.get("Cpu")
+        self._Memory = params.get("Memory")
+        self._Gpu = params.get("Gpu")
+        self._GpuMemory = params.get("GpuMemory")
+        self._CVMInstanceType = params.get("CVMInstanceType")
+        self._QuotaAllowed = params.get("QuotaAllowed")
+        self._InstanceFamily = params.get("InstanceFamily")
+        if params.get("LocalDiskTypeList") is not None:
+            self._LocalDiskTypeList = []
+            for item in params.get("LocalDiskTypeList"):
+                obj = LocalDiskType()
+                obj._deserialize(item)
+                self._LocalDiskTypeList.append(obj)
+        self._Quota = params.get("Quota")
+        if params.get("SupportedClusterList") is not None:
+            self._SupportedClusterList = []
+            for item in params.get("SupportedClusterList"):
+                obj = ClusterRoomInfo()
+                obj._deserialize(item)
+                self._SupportedClusterList.append(obj)
+        if params.get("AvailableZones") is not None:
+            self._AvailableZones = []
+            for item in params.get("AvailableZones"):
+                obj = ZoneInfo()
+                obj._deserialize(item)
+                self._AvailableZones.append(obj)
+        self._SoldOutReason = params.get("SoldOutReason")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -63075,6 +66182,134 @@ class SpecPrice(AbstractModel):
         
 
 
+class SpecTemp(AbstractModel):
+    r"""规格模版
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: 规格模版名称
+        :type Name: str
+        :param _Cpu: 默认取值1.0，范围0.0-10000.0，步长为0.1
+        :type Cpu: float
+        :param _Memory: 单位G，默认取值1.00，范围0.25-1024000.00，步长为0.25
+        :type Memory: float
+        :param _Id: 规格模版id，新增可不传，修改必传
+        :type Id: str
+        :param _GpuType: 卡型号
+        :type GpuType: str
+        :param _Gpu: 默认取值0.0，范围0.0-1025，步长为0.1（取值在0-1之间时）和1（取值大于等于1时）
+        :type Gpu: float
+        :param _Available: 规格模版是否资源充足
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Available: bool
+        """
+        self._Name = None
+        self._Cpu = None
+        self._Memory = None
+        self._Id = None
+        self._GpuType = None
+        self._Gpu = None
+        self._Available = None
+
+    @property
+    def Name(self):
+        r"""规格模版名称
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Cpu(self):
+        r"""默认取值1.0，范围0.0-10000.0，步长为0.1
+        :rtype: float
+        """
+        return self._Cpu
+
+    @Cpu.setter
+    def Cpu(self, Cpu):
+        self._Cpu = Cpu
+
+    @property
+    def Memory(self):
+        r"""单位G，默认取值1.00，范围0.25-1024000.00，步长为0.25
+        :rtype: float
+        """
+        return self._Memory
+
+    @Memory.setter
+    def Memory(self, Memory):
+        self._Memory = Memory
+
+    @property
+    def Id(self):
+        r"""规格模版id，新增可不传，修改必传
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def GpuType(self):
+        r"""卡型号
+        :rtype: str
+        """
+        return self._GpuType
+
+    @GpuType.setter
+    def GpuType(self, GpuType):
+        self._GpuType = GpuType
+
+    @property
+    def Gpu(self):
+        r"""默认取值0.0，范围0.0-1025，步长为0.1（取值在0-1之间时）和1（取值大于等于1时）
+        :rtype: float
+        """
+        return self._Gpu
+
+    @Gpu.setter
+    def Gpu(self, Gpu):
+        self._Gpu = Gpu
+
+    @property
+    def Available(self):
+        r"""规格模版是否资源充足
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._Available
+
+    @Available.setter
+    def Available(self, Available):
+        self._Available = Available
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Cpu = params.get("Cpu")
+        self._Memory = params.get("Memory")
+        self._Id = params.get("Id")
+        self._GpuType = params.get("GpuType")
+        self._Gpu = params.get("Gpu")
+        self._Available = params.get("Available")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class SpecUnit(AbstractModel):
     r"""计费项询价单元
 
@@ -63116,6 +66351,288 @@ class SpecUnit(AbstractModel):
     def _deserialize(self, params):
         self._SpecName = params.get("SpecName")
         self._SpecCount = params.get("SpecCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SpotOptions(AbstractModel):
+    r"""竞价实例购买选项
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MaxPrice: 最高价格
+        :type MaxPrice: str
+        :param _SpotInstanceType: 竞价类型
+        :type SpotInstanceType: str
+        """
+        self._MaxPrice = None
+        self._SpotInstanceType = None
+
+    @property
+    def MaxPrice(self):
+        r"""最高价格
+        :rtype: str
+        """
+        return self._MaxPrice
+
+    @MaxPrice.setter
+    def MaxPrice(self, MaxPrice):
+        self._MaxPrice = MaxPrice
+
+    @property
+    def SpotInstanceType(self):
+        r"""竞价类型
+        :rtype: str
+        """
+        return self._SpotInstanceType
+
+    @SpotInstanceType.setter
+    def SpotInstanceType(self, SpotInstanceType):
+        self._SpotInstanceType = SpotInstanceType
+
+
+    def _deserialize(self, params):
+        self._MaxPrice = params.get("MaxPrice")
+        self._SpotInstanceType = params.get("SpotInstanceType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SpotPaidNode(AbstractModel):
+    r"""竞价类型节点购买参数
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InstanceChargeType: <p>计费类型, 竞价默认写SPOTPAID</p>
+        :type InstanceChargeType: str
+        :param _Placement: <p>实例所属可用区</p>
+        :type Placement: :class:`tencentcloud.tione.v20211111.models.Placement`
+        :param _InstanceType: <p>实例机型, S5.LARGE4</p>
+        :type InstanceType: str
+        :param _SystemDisk: <p>实例系统盘配置信息</p>
+        :type SystemDisk: :class:`tencentcloud.tione.v20211111.models.SystemDisk`
+        :param _DataDisks: <p>实例数据盘配置信息</p>
+        :type DataDisks: list of DataDisk
+        :param _VirtualPrivateCloud: <p>私有网络相关信息配置</p>
+        :type VirtualPrivateCloud: :class:`tencentcloud.tione.v20211111.models.VirtualPrivateCloud`
+        :param _InternetAccessible: <p>网络带宽相关信息配置</p>
+        :type InternetAccessible: :class:`tencentcloud.tione.v20211111.models.InternetAccessible`
+        :param _InstanceCount: <p>购买实例数量</p>
+        :type InstanceCount: int
+        :param _InstanceMarketOptions: <p>实例计费参数</p>
+        :type InstanceMarketOptions: :class:`tencentcloud.tione.v20211111.models.InstanceMarketOptions`
+        :param _HpcClusterId: <p>高性能计算集群ID</p>
+        :type HpcClusterId: str
+        :param _SecurityGroupIds: <p>实例所属安全组</p>
+        :type SecurityGroupIds: list of str
+        :param _AutoRenew: <p>是否自动续买</p>
+        :type AutoRenew: bool
+        :param _InstanceName: <p>实例名称模板</p>
+        :type InstanceName: str
+        """
+        self._InstanceChargeType = None
+        self._Placement = None
+        self._InstanceType = None
+        self._SystemDisk = None
+        self._DataDisks = None
+        self._VirtualPrivateCloud = None
+        self._InternetAccessible = None
+        self._InstanceCount = None
+        self._InstanceMarketOptions = None
+        self._HpcClusterId = None
+        self._SecurityGroupIds = None
+        self._AutoRenew = None
+        self._InstanceName = None
+
+    @property
+    def InstanceChargeType(self):
+        r"""<p>计费类型, 竞价默认写SPOTPAID</p>
+        :rtype: str
+        """
+        return self._InstanceChargeType
+
+    @InstanceChargeType.setter
+    def InstanceChargeType(self, InstanceChargeType):
+        self._InstanceChargeType = InstanceChargeType
+
+    @property
+    def Placement(self):
+        r"""<p>实例所属可用区</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.Placement`
+        """
+        return self._Placement
+
+    @Placement.setter
+    def Placement(self, Placement):
+        self._Placement = Placement
+
+    @property
+    def InstanceType(self):
+        r"""<p>实例机型, S5.LARGE4</p>
+        :rtype: str
+        """
+        return self._InstanceType
+
+    @InstanceType.setter
+    def InstanceType(self, InstanceType):
+        self._InstanceType = InstanceType
+
+    @property
+    def SystemDisk(self):
+        r"""<p>实例系统盘配置信息</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.SystemDisk`
+        """
+        return self._SystemDisk
+
+    @SystemDisk.setter
+    def SystemDisk(self, SystemDisk):
+        self._SystemDisk = SystemDisk
+
+    @property
+    def DataDisks(self):
+        r"""<p>实例数据盘配置信息</p>
+        :rtype: list of DataDisk
+        """
+        return self._DataDisks
+
+    @DataDisks.setter
+    def DataDisks(self, DataDisks):
+        self._DataDisks = DataDisks
+
+    @property
+    def VirtualPrivateCloud(self):
+        r"""<p>私有网络相关信息配置</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.VirtualPrivateCloud`
+        """
+        return self._VirtualPrivateCloud
+
+    @VirtualPrivateCloud.setter
+    def VirtualPrivateCloud(self, VirtualPrivateCloud):
+        self._VirtualPrivateCloud = VirtualPrivateCloud
+
+    @property
+    def InternetAccessible(self):
+        r"""<p>网络带宽相关信息配置</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.InternetAccessible`
+        """
+        return self._InternetAccessible
+
+    @InternetAccessible.setter
+    def InternetAccessible(self, InternetAccessible):
+        self._InternetAccessible = InternetAccessible
+
+    @property
+    def InstanceCount(self):
+        r"""<p>购买实例数量</p>
+        :rtype: int
+        """
+        return self._InstanceCount
+
+    @InstanceCount.setter
+    def InstanceCount(self, InstanceCount):
+        self._InstanceCount = InstanceCount
+
+    @property
+    def InstanceMarketOptions(self):
+        r"""<p>实例计费参数</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.InstanceMarketOptions`
+        """
+        return self._InstanceMarketOptions
+
+    @InstanceMarketOptions.setter
+    def InstanceMarketOptions(self, InstanceMarketOptions):
+        self._InstanceMarketOptions = InstanceMarketOptions
+
+    @property
+    def HpcClusterId(self):
+        r"""<p>高性能计算集群ID</p>
+        :rtype: str
+        """
+        return self._HpcClusterId
+
+    @HpcClusterId.setter
+    def HpcClusterId(self, HpcClusterId):
+        self._HpcClusterId = HpcClusterId
+
+    @property
+    def SecurityGroupIds(self):
+        r"""<p>实例所属安全组</p>
+        :rtype: list of str
+        """
+        return self._SecurityGroupIds
+
+    @SecurityGroupIds.setter
+    def SecurityGroupIds(self, SecurityGroupIds):
+        self._SecurityGroupIds = SecurityGroupIds
+
+    @property
+    def AutoRenew(self):
+        r"""<p>是否自动续买</p>
+        :rtype: bool
+        """
+        return self._AutoRenew
+
+    @AutoRenew.setter
+    def AutoRenew(self, AutoRenew):
+        self._AutoRenew = AutoRenew
+
+    @property
+    def InstanceName(self):
+        r"""<p>实例名称模板</p>
+        :rtype: str
+        """
+        return self._InstanceName
+
+    @InstanceName.setter
+    def InstanceName(self, InstanceName):
+        self._InstanceName = InstanceName
+
+
+    def _deserialize(self, params):
+        self._InstanceChargeType = params.get("InstanceChargeType")
+        if params.get("Placement") is not None:
+            self._Placement = Placement()
+            self._Placement._deserialize(params.get("Placement"))
+        self._InstanceType = params.get("InstanceType")
+        if params.get("SystemDisk") is not None:
+            self._SystemDisk = SystemDisk()
+            self._SystemDisk._deserialize(params.get("SystemDisk"))
+        if params.get("DataDisks") is not None:
+            self._DataDisks = []
+            for item in params.get("DataDisks"):
+                obj = DataDisk()
+                obj._deserialize(item)
+                self._DataDisks.append(obj)
+        if params.get("VirtualPrivateCloud") is not None:
+            self._VirtualPrivateCloud = VirtualPrivateCloud()
+            self._VirtualPrivateCloud._deserialize(params.get("VirtualPrivateCloud"))
+        if params.get("InternetAccessible") is not None:
+            self._InternetAccessible = InternetAccessible()
+            self._InternetAccessible._deserialize(params.get("InternetAccessible"))
+        self._InstanceCount = params.get("InstanceCount")
+        if params.get("InstanceMarketOptions") is not None:
+            self._InstanceMarketOptions = InstanceMarketOptions()
+            self._InstanceMarketOptions._deserialize(params.get("InstanceMarketOptions"))
+        self._HpcClusterId = params.get("HpcClusterId")
+        self._SecurityGroupIds = params.get("SecurityGroupIds")
+        self._AutoRenew = params.get("AutoRenew")
+        self._InstanceName = params.get("InstanceName")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -65661,6 +69178,95 @@ class Supplier(AbstractModel):
             self._Creator._deserialize(params.get("Creator"))
         self._UpdateTime = params.get("UpdateTime")
         self._CreateTime = params.get("CreateTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SystemDisk(AbstractModel):
+    r"""系统盘信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DiskSize: 云硬盘大小
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DiskSize: int
+        :param _DiskType: 云硬盘类型
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DiskType: str
+        :param _DiskId: 云硬盘ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DiskId: str
+        :param _CdcId: 所属的独享集群ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CdcId: str
+        """
+        self._DiskSize = None
+        self._DiskType = None
+        self._DiskId = None
+        self._CdcId = None
+
+    @property
+    def DiskSize(self):
+        r"""云硬盘大小
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._DiskSize
+
+    @DiskSize.setter
+    def DiskSize(self, DiskSize):
+        self._DiskSize = DiskSize
+
+    @property
+    def DiskType(self):
+        r"""云硬盘类型
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DiskType
+
+    @DiskType.setter
+    def DiskType(self, DiskType):
+        self._DiskType = DiskType
+
+    @property
+    def DiskId(self):
+        r"""云硬盘ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DiskId
+
+    @DiskId.setter
+    def DiskId(self, DiskId):
+        self._DiskId = DiskId
+
+    @property
+    def CdcId(self):
+        r"""所属的独享集群ID
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CdcId
+
+    @CdcId.setter
+    def CdcId(self, CdcId):
+        self._CdcId = CdcId
+
+
+    def _deserialize(self, params):
+        self._DiskSize = params.get("DiskSize")
+        self._DiskType = params.get("DiskType")
+        self._DiskId = params.get("DiskId")
+        self._CdcId = params.get("CdcId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -68756,6 +72362,208 @@ class UserRoleInfo(AbstractModel):
         
 
 
+class VPCInfo(AbstractModel):
+    r"""预付费纳管节点VPC信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _VpcId: vpc id
+注意：此字段可能返回 null，表示取不到有效值。
+        :type VpcId: str
+        :param _SubnetId: subnet id
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SubnetId: str
+        :param _PrivateIpAddresses: 内网IP地址
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PrivateIpAddresses: list of str
+        :param _AsVpcGateway: 是否作为VPC网关
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AsVpcGateway: bool
+        :param _Ipv6AddressCount: ip v6地址数
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Ipv6AddressCount: int
+        """
+        self._VpcId = None
+        self._SubnetId = None
+        self._PrivateIpAddresses = None
+        self._AsVpcGateway = None
+        self._Ipv6AddressCount = None
+
+    @property
+    def VpcId(self):
+        r"""vpc id
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._VpcId
+
+    @VpcId.setter
+    def VpcId(self, VpcId):
+        self._VpcId = VpcId
+
+    @property
+    def SubnetId(self):
+        r"""subnet id
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SubnetId
+
+    @SubnetId.setter
+    def SubnetId(self, SubnetId):
+        self._SubnetId = SubnetId
+
+    @property
+    def PrivateIpAddresses(self):
+        r"""内网IP地址
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._PrivateIpAddresses
+
+    @PrivateIpAddresses.setter
+    def PrivateIpAddresses(self, PrivateIpAddresses):
+        self._PrivateIpAddresses = PrivateIpAddresses
+
+    @property
+    def AsVpcGateway(self):
+        r"""是否作为VPC网关
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._AsVpcGateway
+
+    @AsVpcGateway.setter
+    def AsVpcGateway(self, AsVpcGateway):
+        self._AsVpcGateway = AsVpcGateway
+
+    @property
+    def Ipv6AddressCount(self):
+        r"""ip v6地址数
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Ipv6AddressCount
+
+    @Ipv6AddressCount.setter
+    def Ipv6AddressCount(self, Ipv6AddressCount):
+        self._Ipv6AddressCount = Ipv6AddressCount
+
+
+    def _deserialize(self, params):
+        self._VpcId = params.get("VpcId")
+        self._SubnetId = params.get("SubnetId")
+        self._PrivateIpAddresses = params.get("PrivateIpAddresses")
+        self._AsVpcGateway = params.get("AsVpcGateway")
+        self._Ipv6AddressCount = params.get("Ipv6AddressCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class VirtualPrivateCloud(AbstractModel):
+    r"""私有网络相关信息配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _VpcId: <p>vpcid</p>
+        :type VpcId: str
+        :param _SubnetId: <p>子网id</p>
+        :type SubnetId: str
+        :param _AsVpcGateway: <p>是否是VpcGateway</p>
+        :type AsVpcGateway: bool
+        :param _PrivateIpAddresses: <p>ip</p>
+        :type PrivateIpAddresses: list of str
+        :param _Ipv6AddressCount: <p>0</p>
+        :type Ipv6AddressCount: int
+        """
+        self._VpcId = None
+        self._SubnetId = None
+        self._AsVpcGateway = None
+        self._PrivateIpAddresses = None
+        self._Ipv6AddressCount = None
+
+    @property
+    def VpcId(self):
+        r"""<p>vpcid</p>
+        :rtype: str
+        """
+        return self._VpcId
+
+    @VpcId.setter
+    def VpcId(self, VpcId):
+        self._VpcId = VpcId
+
+    @property
+    def SubnetId(self):
+        r"""<p>子网id</p>
+        :rtype: str
+        """
+        return self._SubnetId
+
+    @SubnetId.setter
+    def SubnetId(self, SubnetId):
+        self._SubnetId = SubnetId
+
+    @property
+    def AsVpcGateway(self):
+        r"""<p>是否是VpcGateway</p>
+        :rtype: bool
+        """
+        return self._AsVpcGateway
+
+    @AsVpcGateway.setter
+    def AsVpcGateway(self, AsVpcGateway):
+        self._AsVpcGateway = AsVpcGateway
+
+    @property
+    def PrivateIpAddresses(self):
+        r"""<p>ip</p>
+        :rtype: list of str
+        """
+        return self._PrivateIpAddresses
+
+    @PrivateIpAddresses.setter
+    def PrivateIpAddresses(self, PrivateIpAddresses):
+        self._PrivateIpAddresses = PrivateIpAddresses
+
+    @property
+    def Ipv6AddressCount(self):
+        r"""<p>0</p>
+        :rtype: int
+        """
+        return self._Ipv6AddressCount
+
+    @Ipv6AddressCount.setter
+    def Ipv6AddressCount(self, Ipv6AddressCount):
+        self._Ipv6AddressCount = Ipv6AddressCount
+
+
+    def _deserialize(self, params):
+        self._VpcId = params.get("VpcId")
+        self._SubnetId = params.get("SubnetId")
+        self._AsVpcGateway = params.get("AsVpcGateway")
+        self._PrivateIpAddresses = params.get("PrivateIpAddresses")
+        self._Ipv6AddressCount = params.get("Ipv6AddressCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class VolumeMount(AbstractModel):
     r"""外部挂载信息
 
@@ -69699,6 +73507,57 @@ class WorkspaceTaskInfo(AbstractModel):
         self._Region = params.get("Region")
         self._ResourceTaskType = params.get("ResourceTaskType")
         self._ResourceGroupId = params.get("ResourceGroupId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ZoneInfo(AbstractModel):
+    r"""可用区基础信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Zone: <p>可用区名</p>
+        :type Zone: str
+        :param _ZoneId: <p>可用区ID</p>
+        :type ZoneId: int
+        """
+        self._Zone = None
+        self._ZoneId = None
+
+    @property
+    def Zone(self):
+        r"""<p>可用区名</p>
+        :rtype: str
+        """
+        return self._Zone
+
+    @Zone.setter
+    def Zone(self, Zone):
+        self._Zone = Zone
+
+    @property
+    def ZoneId(self):
+        r"""<p>可用区ID</p>
+        :rtype: int
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+
+    def _deserialize(self, params):
+        self._Zone = params.get("Zone")
+        self._ZoneId = params.get("ZoneId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

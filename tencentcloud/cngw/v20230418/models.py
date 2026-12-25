@@ -2201,6 +2201,147 @@ class AIGWGatewayVerifyOAuthConfig(AbstractModel):
         
 
 
+class AIGWGroupToolItem(AbstractModel):
+    r"""MCP Tool分组的Tool信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ServerId: <p>MCP Tool所属的MCP Server的ID</p>
+        :type ServerId: str
+        :param _ToolId: <p>MCP Tool的ID</p>
+        :type ToolId: str
+        :param _AliasName: <p>MCP Tool在分组内的名称</p>
+        :type AliasName: str
+        :param _CreateTime: <p>MCP Tool在分组里的添加时间</p><p>参数格式：YYYY-MM-DD HH:mm:ss</p>
+        :type CreateTime: str
+        :param _Description: <p>MCP Tool的描述</p>
+        :type Description: str
+        :param _ServerName: <p>MCP Tool所属的MCP Server的名称</p>
+        :type ServerName: str
+        :param _Status: <p>MCP Tool的状态</p><p>枚举值：</p><ul><li>Enable： 启用</li><li>Disable： 禁用</li></ul>
+        :type Status: str
+        :param _ToolName: <p>MCP Tool的名称</p>
+        :type ToolName: str
+        """
+        self._ServerId = None
+        self._ToolId = None
+        self._AliasName = None
+        self._CreateTime = None
+        self._Description = None
+        self._ServerName = None
+        self._Status = None
+        self._ToolName = None
+
+    @property
+    def ServerId(self):
+        r"""<p>MCP Tool所属的MCP Server的ID</p>
+        :rtype: str
+        """
+        return self._ServerId
+
+    @ServerId.setter
+    def ServerId(self, ServerId):
+        self._ServerId = ServerId
+
+    @property
+    def ToolId(self):
+        r"""<p>MCP Tool的ID</p>
+        :rtype: str
+        """
+        return self._ToolId
+
+    @ToolId.setter
+    def ToolId(self, ToolId):
+        self._ToolId = ToolId
+
+    @property
+    def AliasName(self):
+        r"""<p>MCP Tool在分组内的名称</p>
+        :rtype: str
+        """
+        return self._AliasName
+
+    @AliasName.setter
+    def AliasName(self, AliasName):
+        self._AliasName = AliasName
+
+    @property
+    def CreateTime(self):
+        r"""<p>MCP Tool在分组里的添加时间</p><p>参数格式：YYYY-MM-DD HH:mm:ss</p>
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def Description(self):
+        r"""<p>MCP Tool的描述</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def ServerName(self):
+        r"""<p>MCP Tool所属的MCP Server的名称</p>
+        :rtype: str
+        """
+        return self._ServerName
+
+    @ServerName.setter
+    def ServerName(self, ServerName):
+        self._ServerName = ServerName
+
+    @property
+    def Status(self):
+        r"""<p>MCP Tool的状态</p><p>枚举值：</p><ul><li>Enable： 启用</li><li>Disable： 禁用</li></ul>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def ToolName(self):
+        r"""<p>MCP Tool的名称</p>
+        :rtype: str
+        """
+        return self._ToolName
+
+    @ToolName.setter
+    def ToolName(self, ToolName):
+        self._ToolName = ToolName
+
+
+    def _deserialize(self, params):
+        self._ServerId = params.get("ServerId")
+        self._ToolId = params.get("ToolId")
+        self._AliasName = params.get("AliasName")
+        self._CreateTime = params.get("CreateTime")
+        self._Description = params.get("Description")
+        self._ServerName = params.get("ServerName")
+        self._Status = params.get("Status")
+        self._ToolName = params.get("ToolName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class AIGWHeaderRule(AbstractModel):
     r"""MCP路由 Header规则对象
 
@@ -4700,6 +4841,436 @@ class AIGWLLMModelServiceSubRoute(AbstractModel):
         if params.get("ModelServiceConfig") is not None:
             self._ModelServiceConfig = AIGWRouteModelServiceConfig()
             self._ModelServiceConfig._deserialize(params.get("ModelServiceConfig"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AIGWLLMParamRewriteAction(AbstractModel):
+    r"""有序参数改写动作
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Operate: <p>动作。取值：</p><ul><li>add：仅当目标不存在时写入</li><li>set：覆盖已有值，不存在则创建</li><li>remove：删除</li><li>rename：重命名<br>与旧接口相同。旧结构的 rename 仅响应 Body 支持，新路径写在 Value。有序规则的 rename 新路径写在 NewKey，不要传 Type 和 Value。</li></ul>
+        :type Operate: str
+        :param _Key: <p>参数路径。最大 128 字符。未转义的点号表示分层，反斜杠加点表示键名里的点。不支持数组下标。旧结构中，请求 Body 最多 1 个未转义点号，响应 Body 最多 2 个。有序规则的路径最多 5 段。查询参数不能分层，只允许字母、数字、下划线和中划线。</p>
+        :type Key: str
+        :param _Type: <p>参数类型。取值：</p><ul><li>string：字符串</li><li>number：数字</li><li>boolean：布尔</li><li>json：对象或数组</li><li>unset：仅 Legacy 为 true 的兼容动作使用<br>add 和 set 必填。remove 和 rename 不要传。查询参数只允许 string。</li></ul>
+        :type Type: str
+        :param _Value: <p>参数值。按 JSON 书写，长度不超过 4096 字节。字符串、数字、布尔、对象或数组直接写 JSON 值。等于和不等于时必填；存在、不存在和删除时不要传。旧结构重命名时，该字段是新的参数路径字符串。有序规则重命名使用 NewKey，不要传本字段。</p>
+        :type Value: str
+        :param _NewKey: <p>重命名后的参数路径。最大 128 字符。仅动作为 rename 时必填，不能与原路径相同，也不能互为父子路径。其他动作不要传。</p>
+        :type NewKey: str
+        :param _Legacy: <p>是否来自旧结构。true 表示该配置或动作由旧结构转换而来，类型为 unset，可以按旧结构写回。不改变 add 和 set 的执行方式。false 表示调用方直接提交的有序规则。</p>
+        :type Legacy: bool
+        """
+        self._Operate = None
+        self._Key = None
+        self._Type = None
+        self._Value = None
+        self._NewKey = None
+        self._Legacy = None
+
+    @property
+    def Operate(self):
+        r"""<p>动作。取值：</p><ul><li>add：仅当目标不存在时写入</li><li>set：覆盖已有值，不存在则创建</li><li>remove：删除</li><li>rename：重命名<br>与旧接口相同。旧结构的 rename 仅响应 Body 支持，新路径写在 Value。有序规则的 rename 新路径写在 NewKey，不要传 Type 和 Value。</li></ul>
+        :rtype: str
+        """
+        return self._Operate
+
+    @Operate.setter
+    def Operate(self, Operate):
+        self._Operate = Operate
+
+    @property
+    def Key(self):
+        r"""<p>参数路径。最大 128 字符。未转义的点号表示分层，反斜杠加点表示键名里的点。不支持数组下标。旧结构中，请求 Body 最多 1 个未转义点号，响应 Body 最多 2 个。有序规则的路径最多 5 段。查询参数不能分层，只允许字母、数字、下划线和中划线。</p>
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def Type(self):
+        r"""<p>参数类型。取值：</p><ul><li>string：字符串</li><li>number：数字</li><li>boolean：布尔</li><li>json：对象或数组</li><li>unset：仅 Legacy 为 true 的兼容动作使用<br>add 和 set 必填。remove 和 rename 不要传。查询参数只允许 string。</li></ul>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def Value(self):
+        r"""<p>参数值。按 JSON 书写，长度不超过 4096 字节。字符串、数字、布尔、对象或数组直接写 JSON 值。等于和不等于时必填；存在、不存在和删除时不要传。旧结构重命名时，该字段是新的参数路径字符串。有序规则重命名使用 NewKey，不要传本字段。</p>
+        :rtype: str
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+    @property
+    def NewKey(self):
+        r"""<p>重命名后的参数路径。最大 128 字符。仅动作为 rename 时必填，不能与原路径相同，也不能互为父子路径。其他动作不要传。</p>
+        :rtype: str
+        """
+        return self._NewKey
+
+    @NewKey.setter
+    def NewKey(self, NewKey):
+        self._NewKey = NewKey
+
+    @property
+    def Legacy(self):
+        r"""<p>是否来自旧结构。true 表示该配置或动作由旧结构转换而来，类型为 unset，可以按旧结构写回。不改变 add 和 set 的执行方式。false 表示调用方直接提交的有序规则。</p>
+        :rtype: bool
+        """
+        return self._Legacy
+
+    @Legacy.setter
+    def Legacy(self, Legacy):
+        self._Legacy = Legacy
+
+
+    def _deserialize(self, params):
+        self._Operate = params.get("Operate")
+        self._Key = params.get("Key")
+        self._Type = params.get("Type")
+        self._Value = params.get("Value")
+        self._NewKey = params.get("NewKey")
+        self._Legacy = params.get("Legacy")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AIGWLLMParamRewriteCondition(AbstractModel):
+    r"""参数改写匹配条件
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Location: 位置。规则取值：
+- req-body：请求 Body
+- req-query：请求 Query
+- resp-body：响应 Body
+条件还可以取 req-header、resp-header。请求阶段只能使用请求侧位置，响应阶段只能使用响应侧位置。Header 键名不区分大小写。
+        :type Location: str
+        :param _Key: 参数路径。最大 128 字符。未转义的点号表示分层，反斜杠加点表示键名里的点。不支持数组下标。旧结构中，请求 Body 最多 1 个未转义点号，响应 Body 最多 2 个。有序规则的路径最多 5 段。查询参数不能分层，只允许字母、数字、下划线和中划线。
+        :type Key: str
+        :param _Operator: 比较方式。取值：
+- eq：等于
+- ne：不等于
+- exists：字段存在
+- absent：字段不存在
+等于和不等于需要 Value。存在和不存在不要传 Value。
+        :type Operator: str
+        :param _ValueType: 条件值类型。取值：string、number、boolean、json。等于和不等于未传时按 string 处理。
+        :type ValueType: str
+        :param _Value: 参数值。按 JSON 书写，长度不超过 4096 字节。字符串、数字、布尔、对象或数组直接写 JSON 值。等于和不等于时必填；存在、不存在和删除时不要传。旧结构重命名时，该字段是新的参数路径字符串。有序规则重命名使用 NewKey，不要传本字段。
+        :type Value: str
+        """
+        self._Location = None
+        self._Key = None
+        self._Operator = None
+        self._ValueType = None
+        self._Value = None
+
+    @property
+    def Location(self):
+        r"""位置。规则取值：
+- req-body：请求 Body
+- req-query：请求 Query
+- resp-body：响应 Body
+条件还可以取 req-header、resp-header。请求阶段只能使用请求侧位置，响应阶段只能使用响应侧位置。Header 键名不区分大小写。
+        :rtype: str
+        """
+        return self._Location
+
+    @Location.setter
+    def Location(self, Location):
+        self._Location = Location
+
+    @property
+    def Key(self):
+        r"""参数路径。最大 128 字符。未转义的点号表示分层，反斜杠加点表示键名里的点。不支持数组下标。旧结构中，请求 Body 最多 1 个未转义点号，响应 Body 最多 2 个。有序规则的路径最多 5 段。查询参数不能分层，只允许字母、数字、下划线和中划线。
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def Operator(self):
+        r"""比较方式。取值：
+- eq：等于
+- ne：不等于
+- exists：字段存在
+- absent：字段不存在
+等于和不等于需要 Value。存在和不存在不要传 Value。
+        :rtype: str
+        """
+        return self._Operator
+
+    @Operator.setter
+    def Operator(self, Operator):
+        self._Operator = Operator
+
+    @property
+    def ValueType(self):
+        r"""条件值类型。取值：string、number、boolean、json。等于和不等于未传时按 string 处理。
+        :rtype: str
+        """
+        return self._ValueType
+
+    @ValueType.setter
+    def ValueType(self, ValueType):
+        self._ValueType = ValueType
+
+    @property
+    def Value(self):
+        r"""参数值。按 JSON 书写，长度不超过 4096 字节。字符串、数字、布尔、对象或数组直接写 JSON 值。等于和不等于时必填；存在、不存在和删除时不要传。旧结构重命名时，该字段是新的参数路径字符串。有序规则重命名使用 NewKey，不要传本字段。
+        :rtype: str
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+
+    def _deserialize(self, params):
+        self._Location = params.get("Location")
+        self._Key = params.get("Key")
+        self._Operator = params.get("Operator")
+        self._ValueType = params.get("ValueType")
+        self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AIGWLLMParamRewriteConfigV2(AbstractModel):
+    r"""有序参数改写配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Schema: 规则格式。取值：v2。
+        :type Schema: str
+        :param _Enabled: 是否启用参数改写。true 表示启用，false 表示停用。停用后已保存的规则不生效。
+        :type Enabled: bool
+        :param _Legacy: 是否来自旧结构。true 表示该配置或动作由旧结构转换而来，类型为 unset，可以按旧结构写回。不改变 add 和 set 的执行方式。false 表示调用方直接提交的有序规则。
+        :type Legacy: bool
+        :param _RequestRules: 请求阶段规则列表。最多 32 条。规则位置只允许 req-body 或 req-query。
+        :type RequestRules: list of AIGWLLMParamRewriteRuleV2
+        :param _ResponseRules: 响应阶段规则列表。最多 32 条。规则位置只允许 resp-body。非空数组按元素改写，空数组保持为空数组，空对象可以写入子字段。
+        :type ResponseRules: list of AIGWLLMParamRewriteRuleV2
+        """
+        self._Schema = None
+        self._Enabled = None
+        self._Legacy = None
+        self._RequestRules = None
+        self._ResponseRules = None
+
+    @property
+    def Schema(self):
+        r"""规则格式。取值：v2。
+        :rtype: str
+        """
+        return self._Schema
+
+    @Schema.setter
+    def Schema(self, Schema):
+        self._Schema = Schema
+
+    @property
+    def Enabled(self):
+        r"""是否启用参数改写。true 表示启用，false 表示停用。停用后已保存的规则不生效。
+        :rtype: bool
+        """
+        return self._Enabled
+
+    @Enabled.setter
+    def Enabled(self, Enabled):
+        self._Enabled = Enabled
+
+    @property
+    def Legacy(self):
+        r"""是否来自旧结构。true 表示该配置或动作由旧结构转换而来，类型为 unset，可以按旧结构写回。不改变 add 和 set 的执行方式。false 表示调用方直接提交的有序规则。
+        :rtype: bool
+        """
+        return self._Legacy
+
+    @Legacy.setter
+    def Legacy(self, Legacy):
+        self._Legacy = Legacy
+
+    @property
+    def RequestRules(self):
+        r"""请求阶段规则列表。最多 32 条。规则位置只允许 req-body 或 req-query。
+        :rtype: list of AIGWLLMParamRewriteRuleV2
+        """
+        return self._RequestRules
+
+    @RequestRules.setter
+    def RequestRules(self, RequestRules):
+        self._RequestRules = RequestRules
+
+    @property
+    def ResponseRules(self):
+        r"""响应阶段规则列表。最多 32 条。规则位置只允许 resp-body。非空数组按元素改写，空数组保持为空数组，空对象可以写入子字段。
+        :rtype: list of AIGWLLMParamRewriteRuleV2
+        """
+        return self._ResponseRules
+
+    @ResponseRules.setter
+    def ResponseRules(self, ResponseRules):
+        self._ResponseRules = ResponseRules
+
+
+    def _deserialize(self, params):
+        self._Schema = params.get("Schema")
+        self._Enabled = params.get("Enabled")
+        self._Legacy = params.get("Legacy")
+        if params.get("RequestRules") is not None:
+            self._RequestRules = []
+            for item in params.get("RequestRules"):
+                obj = AIGWLLMParamRewriteRuleV2()
+                obj._deserialize(item)
+                self._RequestRules.append(obj)
+        if params.get("ResponseRules") is not None:
+            self._ResponseRules = []
+            for item in params.get("ResponseRules"):
+                obj = AIGWLLMParamRewriteRuleV2()
+                obj._deserialize(item)
+                self._ResponseRules.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AIGWLLMParamRewriteRuleV2(AbstractModel):
+    r"""有序参数改写规则
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: 规则 ID。
+        :type Id: str
+        :param _Location: 位置。规则取值：
+- req-body：请求 Body
+- req-query：请求 Query
+- resp-body：响应 Body
+条件还可以取 req-header、resp-header。请求阶段只能使用请求侧位置，响应阶段只能使用响应侧位置。Header 键名不区分大小写。
+        :type Location: str
+        :param _Conditions: 匹配条件列表。最多 5 条，全部满足才执行。条件按改写前的原始内容判断。
+        :type Conditions: list of AIGWLLMParamRewriteCondition
+        :param _Actions: 动作列表。按数组顺序执行，后一条可以看到前一条的写入结果。
+        :type Actions: list of AIGWLLMParamRewriteAction
+        """
+        self._Id = None
+        self._Location = None
+        self._Conditions = None
+        self._Actions = None
+
+    @property
+    def Id(self):
+        r"""规则 ID。
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Location(self):
+        r"""位置。规则取值：
+- req-body：请求 Body
+- req-query：请求 Query
+- resp-body：响应 Body
+条件还可以取 req-header、resp-header。请求阶段只能使用请求侧位置，响应阶段只能使用响应侧位置。Header 键名不区分大小写。
+        :rtype: str
+        """
+        return self._Location
+
+    @Location.setter
+    def Location(self, Location):
+        self._Location = Location
+
+    @property
+    def Conditions(self):
+        r"""匹配条件列表。最多 5 条，全部满足才执行。条件按改写前的原始内容判断。
+        :rtype: list of AIGWLLMParamRewriteCondition
+        """
+        return self._Conditions
+
+    @Conditions.setter
+    def Conditions(self, Conditions):
+        self._Conditions = Conditions
+
+    @property
+    def Actions(self):
+        r"""动作列表。按数组顺序执行，后一条可以看到前一条的写入结果。
+        :rtype: list of AIGWLLMParamRewriteAction
+        """
+        return self._Actions
+
+    @Actions.setter
+    def Actions(self, Actions):
+        self._Actions = Actions
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._Location = params.get("Location")
+        if params.get("Conditions") is not None:
+            self._Conditions = []
+            for item in params.get("Conditions"):
+                obj = AIGWLLMParamRewriteCondition()
+                obj._deserialize(item)
+                self._Conditions.append(obj)
+        if params.get("Actions") is not None:
+            self._Actions = []
+            for item in params.get("Actions"):
+                obj = AIGWLLMParamRewriteAction()
+                obj._deserialize(item)
+                self._Actions.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -12191,6 +12762,233 @@ class AIGWTokenLengthRouteRule(AbstractModel):
         
 
 
+class AIGWToolGroup(AbstractModel):
+    r"""MCP Tool分组信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ConflictStrategy: <p>MCP Tool分组的冲突处理策略</p>
+        :type ConflictStrategy: str
+        :param _CreateTime: <p>MCP Tool分组的创建时间</p>
+        :type CreateTime: str
+        :param _Description: <p>MCP Tool分组的描述</p>
+        :type Description: str
+        :param _DisplayName: <p>MCP Tool分组的展示名称</p>
+        :type DisplayName: str
+        :param _GroupId: <p>MCP Tool分组ID</p>
+        :type GroupId: str
+        :param _MCPEndpoint: <p>MCP Tool的访问端点</p>
+        :type MCPEndpoint: str
+        :param _Name: <p>MCP Tool分组名称</p>
+        :type Name: str
+        :param _Status: <p>MCP Tool分组的状态</p><p>枚举值：</p><ul><li>Online： 在线</li><li>Offline： 下线</li><li>Error： 健康检查失败</li></ul>
+        :type Status: str
+        :param _ToolCountLimit: <p>MCP Tool分组的工具数量上限</p>
+        :type ToolCountLimit: int
+        :param _UpdateTime: <p>MCP Tool分组的修改时间</p>
+        :type UpdateTime: str
+        """
+        self._ConflictStrategy = None
+        self._CreateTime = None
+        self._Description = None
+        self._DisplayName = None
+        self._GroupId = None
+        self._MCPEndpoint = None
+        self._Name = None
+        self._Status = None
+        self._ToolCountLimit = None
+        self._UpdateTime = None
+
+    @property
+    def ConflictStrategy(self):
+        r"""<p>MCP Tool分组的冲突处理策略</p>
+        :rtype: str
+        """
+        return self._ConflictStrategy
+
+    @ConflictStrategy.setter
+    def ConflictStrategy(self, ConflictStrategy):
+        self._ConflictStrategy = ConflictStrategy
+
+    @property
+    def CreateTime(self):
+        r"""<p>MCP Tool分组的创建时间</p>
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def Description(self):
+        r"""<p>MCP Tool分组的描述</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def DisplayName(self):
+        r"""<p>MCP Tool分组的展示名称</p>
+        :rtype: str
+        """
+        return self._DisplayName
+
+    @DisplayName.setter
+    def DisplayName(self, DisplayName):
+        self._DisplayName = DisplayName
+
+    @property
+    def GroupId(self):
+        r"""<p>MCP Tool分组ID</p>
+        :rtype: str
+        """
+        return self._GroupId
+
+    @GroupId.setter
+    def GroupId(self, GroupId):
+        self._GroupId = GroupId
+
+    @property
+    def MCPEndpoint(self):
+        r"""<p>MCP Tool的访问端点</p>
+        :rtype: str
+        """
+        return self._MCPEndpoint
+
+    @MCPEndpoint.setter
+    def MCPEndpoint(self, MCPEndpoint):
+        self._MCPEndpoint = MCPEndpoint
+
+    @property
+    def Name(self):
+        r"""<p>MCP Tool分组名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Status(self):
+        r"""<p>MCP Tool分组的状态</p><p>枚举值：</p><ul><li>Online： 在线</li><li>Offline： 下线</li><li>Error： 健康检查失败</li></ul>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def ToolCountLimit(self):
+        r"""<p>MCP Tool分组的工具数量上限</p>
+        :rtype: int
+        """
+        return self._ToolCountLimit
+
+    @ToolCountLimit.setter
+    def ToolCountLimit(self, ToolCountLimit):
+        self._ToolCountLimit = ToolCountLimit
+
+    @property
+    def UpdateTime(self):
+        r"""<p>MCP Tool分组的修改时间</p>
+        :rtype: str
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+
+    def _deserialize(self, params):
+        self._ConflictStrategy = params.get("ConflictStrategy")
+        self._CreateTime = params.get("CreateTime")
+        self._Description = params.get("Description")
+        self._DisplayName = params.get("DisplayName")
+        self._GroupId = params.get("GroupId")
+        self._MCPEndpoint = params.get("MCPEndpoint")
+        self._Name = params.get("Name")
+        self._Status = params.get("Status")
+        self._ToolCountLimit = params.get("ToolCountLimit")
+        self._UpdateTime = params.get("UpdateTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AIGWToolGroupToolListResult(AbstractModel):
+    r"""MCP Tool分组的Tool列表结果
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DataList: <p>MCP Tool分组内的Tool列表</p>
+        :type DataList: list of AIGWGroupToolItem
+        :param _TotalCount: <p>MCP Tool分组内的Tool数量</p>
+        :type TotalCount: int
+        """
+        self._DataList = None
+        self._TotalCount = None
+
+    @property
+    def DataList(self):
+        r"""<p>MCP Tool分组内的Tool列表</p>
+        :rtype: list of AIGWGroupToolItem
+        """
+        return self._DataList
+
+    @DataList.setter
+    def DataList(self, DataList):
+        self._DataList = DataList
+
+    @property
+    def TotalCount(self):
+        r"""<p>MCP Tool分组内的Tool数量</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+
+    def _deserialize(self, params):
+        if params.get("DataList") is not None:
+            self._DataList = []
+            for item in params.get("DataList"):
+                obj = AIGWGroupToolItem()
+                obj._deserialize(item)
+                self._DataList.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class AIGWTopConsumersItem(AbstractModel):
     r"""最高Token用量消费者
 
@@ -12577,6 +13375,393 @@ class APIKeyValidity(AbstractModel):
         
 
 
+class AddAIGWAuthResourceToConsumerRequest(AbstractModel):
+    r"""AddAIGWAuthResourceToConsumer请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ConsumerId: <p>消费者ID</p>
+        :type ConsumerId: str
+        :param _GatewayId: <p>网关实例ID</p>
+        :type GatewayId: str
+        :param _ResourceIds: <p>资源ID列表</p>
+        :type ResourceIds: list of str
+        :param _ResourceType: <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPSever： MCP服务</li></ul>
+        :type ResourceType: str
+        :param _ModelScopes: <p>模型可用范围，与 ResourceIds 一一对应，长度必须一致</p>
+        :type ModelScopes: list of AIGWModelScope
+        """
+        self._ConsumerId = None
+        self._GatewayId = None
+        self._ResourceIds = None
+        self._ResourceType = None
+        self._ModelScopes = None
+
+    @property
+    def ConsumerId(self):
+        r"""<p>消费者ID</p>
+        :rtype: str
+        """
+        return self._ConsumerId
+
+    @ConsumerId.setter
+    def ConsumerId(self, ConsumerId):
+        self._ConsumerId = ConsumerId
+
+    @property
+    def GatewayId(self):
+        r"""<p>网关实例ID</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def ResourceIds(self):
+        r"""<p>资源ID列表</p>
+        :rtype: list of str
+        """
+        return self._ResourceIds
+
+    @ResourceIds.setter
+    def ResourceIds(self, ResourceIds):
+        self._ResourceIds = ResourceIds
+
+    @property
+    def ResourceType(self):
+        r"""<p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPSever： MCP服务</li></ul>
+        :rtype: str
+        """
+        return self._ResourceType
+
+    @ResourceType.setter
+    def ResourceType(self, ResourceType):
+        self._ResourceType = ResourceType
+
+    @property
+    def ModelScopes(self):
+        r"""<p>模型可用范围，与 ResourceIds 一一对应，长度必须一致</p>
+        :rtype: list of AIGWModelScope
+        """
+        return self._ModelScopes
+
+    @ModelScopes.setter
+    def ModelScopes(self, ModelScopes):
+        self._ModelScopes = ModelScopes
+
+
+    def _deserialize(self, params):
+        self._ConsumerId = params.get("ConsumerId")
+        self._GatewayId = params.get("GatewayId")
+        self._ResourceIds = params.get("ResourceIds")
+        self._ResourceType = params.get("ResourceType")
+        if params.get("ModelScopes") is not None:
+            self._ModelScopes = []
+            for item in params.get("ModelScopes"):
+                obj = AIGWModelScope()
+                obj._deserialize(item)
+                self._ModelScopes.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AddAIGWAuthResourceToConsumerResponse(AbstractModel):
+    r"""AddAIGWAuthResourceToConsumer返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class AddAIGWConsumerAuthToResourceRequest(AbstractModel):
+    r"""AddAIGWConsumerAuthToResource请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ConsumerIds: <p>消费者ID列表</p>
+        :type ConsumerIds: list of str
+        :param _GatewayId: <p>网关实例ID</p>
+        :type GatewayId: str
+        :param _ResourceId: <p>资源ID</p>
+        :type ResourceId: str
+        :param _ResourceType: <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPServer： MCP服务</li></ul>
+        :type ResourceType: str
+        :param _ModelScopes: <p>AI网关模型可用范围</p>
+        :type ModelScopes: list of AIGWModelScope
+        """
+        self._ConsumerIds = None
+        self._GatewayId = None
+        self._ResourceId = None
+        self._ResourceType = None
+        self._ModelScopes = None
+
+    @property
+    def ConsumerIds(self):
+        r"""<p>消费者ID列表</p>
+        :rtype: list of str
+        """
+        return self._ConsumerIds
+
+    @ConsumerIds.setter
+    def ConsumerIds(self, ConsumerIds):
+        self._ConsumerIds = ConsumerIds
+
+    @property
+    def GatewayId(self):
+        r"""<p>网关实例ID</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def ResourceId(self):
+        r"""<p>资源ID</p>
+        :rtype: str
+        """
+        return self._ResourceId
+
+    @ResourceId.setter
+    def ResourceId(self, ResourceId):
+        self._ResourceId = ResourceId
+
+    @property
+    def ResourceType(self):
+        r"""<p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPServer： MCP服务</li></ul>
+        :rtype: str
+        """
+        return self._ResourceType
+
+    @ResourceType.setter
+    def ResourceType(self, ResourceType):
+        self._ResourceType = ResourceType
+
+    @property
+    def ModelScopes(self):
+        r"""<p>AI网关模型可用范围</p>
+        :rtype: list of AIGWModelScope
+        """
+        return self._ModelScopes
+
+    @ModelScopes.setter
+    def ModelScopes(self, ModelScopes):
+        self._ModelScopes = ModelScopes
+
+
+    def _deserialize(self, params):
+        self._ConsumerIds = params.get("ConsumerIds")
+        self._GatewayId = params.get("GatewayId")
+        self._ResourceId = params.get("ResourceId")
+        self._ResourceType = params.get("ResourceType")
+        if params.get("ModelScopes") is not None:
+            self._ModelScopes = []
+            for item in params.get("ModelScopes"):
+                obj = AIGWModelScope()
+                obj._deserialize(item)
+                self._ModelScopes.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AddAIGWConsumerAuthToResourceResponse(AbstractModel):
+    r"""AddAIGWConsumerAuthToResource返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class AddCloudNativeAPIGatewayAuthResourceToConsumerGroupRequest(AbstractModel):
+    r"""AddCloudNativeAPIGatewayAuthResourceToConsumerGroup请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ConsumerGroupId: <p>资源类型</p>
+        :type ConsumerGroupId: str
+        :param _GatewayId: <p>网关实例id</p>
+        :type GatewayId: str
+        :param _ResourceIds: <p>资源id, 最多10个</p>
+        :type ResourceIds: list of str
+        :param _ResourceType: <p>资源类型：</p><ul><li>ModelAPI: 模型API</li></ul>
+        :type ResourceType: str
+        :param _ModelScopes: <p>模型可用范围，与 ResourceIds 一一对应，长度必须一致</p>
+        :type ModelScopes: list of AIGWModelScope
+        """
+        self._ConsumerGroupId = None
+        self._GatewayId = None
+        self._ResourceIds = None
+        self._ResourceType = None
+        self._ModelScopes = None
+
+    @property
+    def ConsumerGroupId(self):
+        r"""<p>资源类型</p>
+        :rtype: str
+        """
+        return self._ConsumerGroupId
+
+    @ConsumerGroupId.setter
+    def ConsumerGroupId(self, ConsumerGroupId):
+        self._ConsumerGroupId = ConsumerGroupId
+
+    @property
+    def GatewayId(self):
+        r"""<p>网关实例id</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def ResourceIds(self):
+        r"""<p>资源id, 最多10个</p>
+        :rtype: list of str
+        """
+        return self._ResourceIds
+
+    @ResourceIds.setter
+    def ResourceIds(self, ResourceIds):
+        self._ResourceIds = ResourceIds
+
+    @property
+    def ResourceType(self):
+        r"""<p>资源类型：</p><ul><li>ModelAPI: 模型API</li></ul>
+        :rtype: str
+        """
+        return self._ResourceType
+
+    @ResourceType.setter
+    def ResourceType(self, ResourceType):
+        self._ResourceType = ResourceType
+
+    @property
+    def ModelScopes(self):
+        r"""<p>模型可用范围，与 ResourceIds 一一对应，长度必须一致</p>
+        :rtype: list of AIGWModelScope
+        """
+        return self._ModelScopes
+
+    @ModelScopes.setter
+    def ModelScopes(self, ModelScopes):
+        self._ModelScopes = ModelScopes
+
+
+    def _deserialize(self, params):
+        self._ConsumerGroupId = params.get("ConsumerGroupId")
+        self._GatewayId = params.get("GatewayId")
+        self._ResourceIds = params.get("ResourceIds")
+        self._ResourceType = params.get("ResourceType")
+        if params.get("ModelScopes") is not None:
+            self._ModelScopes = []
+            for item in params.get("ModelScopes"):
+                obj = AIGWModelScope()
+                obj._deserialize(item)
+                self._ModelScopes.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AddCloudNativeAPIGatewayAuthResourceToConsumerGroupResponse(AbstractModel):
+    r"""AddCloudNativeAPIGatewayAuthResourceToConsumerGroup返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class AddCloudNativeAPIGatewayConsumerGroupAuthRequest(AbstractModel):
     r"""AddCloudNativeAPIGatewayConsumerGroupAuth请求参数结构体
 
@@ -12790,6 +13975,115 @@ class AddCloudNativeAPIGatewayConsumerInGroupResponse(AbstractModel):
     @property
     def Result(self):
         r"""<p>是否成功。</p>
+        :rtype: bool
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Result = params.get("Result")
+        self._RequestId = params.get("RequestId")
+
+
+class AddCloudNativeAPIGatewayToolsToMCPToolGroupRequest(AbstractModel):
+    r"""AddCloudNativeAPIGatewayToolsToMCPToolGroup请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: <p>网关实例ID</p>
+        :type GatewayId: str
+        :param _GroupId: <p>MCP Tool分组ID</p>
+        :type GroupId: str
+        :param _ToolIdList: <p>待导入的MCP Tool的ID</p>
+        :type ToolIdList: list of str
+        """
+        self._GatewayId = None
+        self._GroupId = None
+        self._ToolIdList = None
+
+    @property
+    def GatewayId(self):
+        r"""<p>网关实例ID</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def GroupId(self):
+        r"""<p>MCP Tool分组ID</p>
+        :rtype: str
+        """
+        return self._GroupId
+
+    @GroupId.setter
+    def GroupId(self, GroupId):
+        self._GroupId = GroupId
+
+    @property
+    def ToolIdList(self):
+        r"""<p>待导入的MCP Tool的ID</p>
+        :rtype: list of str
+        """
+        return self._ToolIdList
+
+    @ToolIdList.setter
+    def ToolIdList(self, ToolIdList):
+        self._ToolIdList = ToolIdList
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._GroupId = params.get("GroupId")
+        self._ToolIdList = params.get("ToolIdList")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AddCloudNativeAPIGatewayToolsToMCPToolGroupResponse(AbstractModel):
+    r"""AddCloudNativeAPIGatewayToolsToMCPToolGroup返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: <p>添加结果</p>
+        :type Result: bool
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Result = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""<p>添加结果</p>
         :rtype: bool
         """
         return self._Result
@@ -14133,6 +15427,120 @@ class CNAPIGwConsumerGroup(AbstractModel):
                 obj = AIGWAllowedModel()
                 obj._deserialize(item)
                 self._EffectiveAllowedModels.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CNAPIGwConsumerGroupList(AbstractModel):
+    r"""分组列表
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: 总数
+        :type TotalCount: int
+        :param _ConsumerGroups: 消费者分组信息
+        :type ConsumerGroups: list of CNAPIGwConsumerGroup
+        """
+        self._TotalCount = None
+        self._ConsumerGroups = None
+
+    @property
+    def TotalCount(self):
+        r"""总数
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def ConsumerGroups(self):
+        r"""消费者分组信息
+        :rtype: list of CNAPIGwConsumerGroup
+        """
+        return self._ConsumerGroups
+
+    @ConsumerGroups.setter
+    def ConsumerGroups(self, ConsumerGroups):
+        self._ConsumerGroups = ConsumerGroups
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("ConsumerGroups") is not None:
+            self._ConsumerGroups = []
+            for item in params.get("ConsumerGroups"):
+                obj = CNAPIGwConsumerGroup()
+                obj._deserialize(item)
+                self._ConsumerGroups.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CNAPIGwConsumerList(AbstractModel):
+    r"""消费者列表
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: 总数
+        :type TotalCount: int
+        :param _Consumers: 消费者列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Consumers: list of CNAPIGwConsumer
+        """
+        self._TotalCount = None
+        self._Consumers = None
+
+    @property
+    def TotalCount(self):
+        r"""总数
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def Consumers(self):
+        r"""消费者列表
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of CNAPIGwConsumer
+        """
+        return self._Consumers
+
+    @Consumers.setter
+    def Consumers(self, Consumers):
+        self._Consumers = Consumers
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("Consumers") is not None:
+            self._Consumers = []
+            for item in params.get("Consumers"):
+                obj = CNAPIGwConsumer()
+                obj._deserialize(item)
+                self._Consumers.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -15936,6 +17344,42 @@ class CNAPIGwSecretKeyList(AbstractModel):
                 self._SecretKeys.append(obj)
         self._TotalCount = params.get("TotalCount")
         self._ExpiringSoonCount = params.get("ExpiringSoonCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CertificateInfo(AbstractModel):
+    r"""证书信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: 唯一id
+        :type Id: str
+        """
+        self._Id = None
+
+    @property
+    def Id(self):
+        r"""唯一id
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -18129,6 +19573,108 @@ class CloudNativeAPIGatewayLLMModelServiceRouteWeightedStrategy(AbstractModel):
         
 
 
+class CloudNativeAPIGatewayNodeConfig(AbstractModel):
+    r"""云原生API网关节点配置。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Specification: <p>节点配置, 1c2g|2c4g|4c8g|8c16g。</p>
+        :type Specification: str
+        :param _Number: <p>节点数量，2-9。</p>
+        :type Number: int
+        """
+        self._Specification = None
+        self._Number = None
+
+    @property
+    def Specification(self):
+        r"""<p>节点配置, 1c2g|2c4g|4c8g|8c16g。</p>
+        :rtype: str
+        """
+        return self._Specification
+
+    @Specification.setter
+    def Specification(self, Specification):
+        self._Specification = Specification
+
+    @property
+    def Number(self):
+        r"""<p>节点数量，2-9。</p>
+        :rtype: int
+        """
+        return self._Number
+
+    @Number.setter
+    def Number(self, Number):
+        self._Number = Number
+
+
+    def _deserialize(self, params):
+        self._Specification = params.get("Specification")
+        self._Number = params.get("Number")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CloudNativeAPIGatewayVpcConfig(AbstractModel):
+    r"""云原生API网关vpc配置。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _VpcId: 私有网络ID。
+        :type VpcId: str
+        :param _SubnetId: 子网ID。
+        :type SubnetId: str
+        """
+        self._VpcId = None
+        self._SubnetId = None
+
+    @property
+    def VpcId(self):
+        r"""私有网络ID。
+        :rtype: str
+        """
+        return self._VpcId
+
+    @VpcId.setter
+    def VpcId(self, VpcId):
+        self._VpcId = VpcId
+
+    @property
+    def SubnetId(self):
+        r"""子网ID。
+        :rtype: str
+        """
+        return self._SubnetId
+
+    @SubnetId.setter
+    def SubnetId(self, SubnetId):
+        self._SubnetId = SubnetId
+
+
+    def _deserialize(self, params):
+        self._VpcId = params.get("VpcId")
+        self._SubnetId = params.get("SubnetId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class CompareCloudNativeAPIGatewayMCPToolVersionRequest(AbstractModel):
     r"""CompareCloudNativeAPIGatewayMCPToolVersion请求参数结构体
 
@@ -19345,6 +20891,200 @@ class CreateCloudNativeAPIGatewayAIServiceSourceResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class CreateCloudNativeAPIGatewayCertificateRequest(AbstractModel):
+    r"""CreateCloudNativeAPIGatewayCertificate请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CertId: <p>ssl平台证书 Id</p>
+        :type CertId: str
+        :param _GatewayId: <p>网关ID</p>
+        :type GatewayId: str
+        :param _BindDomains: <p>绑定的域名</p>
+        :type BindDomains: list of str
+        :param _Name: <p>证书名称</p>
+        :type Name: str
+        :param _CertType: <p>证书类型</p><p>枚举值：</p><ul><li>SVR：  服务证书</li><li>CA： CA证书</li></ul>
+        :type CertType: str
+        :param _CertUsage: <p>证书用途</p><p>枚举值：</p><ul><li>SERVER： 作为服务端证书</li><li>CLIENT： 作为客户端证书</li></ul><p>默认值：SERVER</p>
+        :type CertUsage: str
+        :param _Key: <p>证书私钥（已废弃，请使用 CertId 通过SSL平台管理证书）</p>
+        :type Key: str
+        :param _Crt: <p>证书PEM格式内容（已废弃，请使用 CertId 通过SSL平台管理证书）</p>
+        :type Crt: str
+        """
+        self._CertId = None
+        self._GatewayId = None
+        self._BindDomains = None
+        self._Name = None
+        self._CertType = None
+        self._CertUsage = None
+        self._Key = None
+        self._Crt = None
+
+    @property
+    def CertId(self):
+        r"""<p>ssl平台证书 Id</p>
+        :rtype: str
+        """
+        return self._CertId
+
+    @CertId.setter
+    def CertId(self, CertId):
+        self._CertId = CertId
+
+    @property
+    def GatewayId(self):
+        r"""<p>网关ID</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def BindDomains(self):
+        r"""<p>绑定的域名</p>
+        :rtype: list of str
+        """
+        return self._BindDomains
+
+    @BindDomains.setter
+    def BindDomains(self, BindDomains):
+        self._BindDomains = BindDomains
+
+    @property
+    def Name(self):
+        r"""<p>证书名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def CertType(self):
+        r"""<p>证书类型</p><p>枚举值：</p><ul><li>SVR：  服务证书</li><li>CA： CA证书</li></ul>
+        :rtype: str
+        """
+        return self._CertType
+
+    @CertType.setter
+    def CertType(self, CertType):
+        self._CertType = CertType
+
+    @property
+    def CertUsage(self):
+        r"""<p>证书用途</p><p>枚举值：</p><ul><li>SERVER： 作为服务端证书</li><li>CLIENT： 作为客户端证书</li></ul><p>默认值：SERVER</p>
+        :rtype: str
+        """
+        return self._CertUsage
+
+    @CertUsage.setter
+    def CertUsage(self, CertUsage):
+        self._CertUsage = CertUsage
+
+    @property
+    def Key(self):
+        warnings.warn("parameter `Key` is deprecated", DeprecationWarning) 
+
+        r"""<p>证书私钥（已废弃，请使用 CertId 通过SSL平台管理证书）</p>
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        warnings.warn("parameter `Key` is deprecated", DeprecationWarning) 
+
+        self._Key = Key
+
+    @property
+    def Crt(self):
+        warnings.warn("parameter `Crt` is deprecated", DeprecationWarning) 
+
+        r"""<p>证书PEM格式内容（已废弃，请使用 CertId 通过SSL平台管理证书）</p>
+        :rtype: str
+        """
+        return self._Crt
+
+    @Crt.setter
+    def Crt(self, Crt):
+        warnings.warn("parameter `Crt` is deprecated", DeprecationWarning) 
+
+        self._Crt = Crt
+
+
+    def _deserialize(self, params):
+        self._CertId = params.get("CertId")
+        self._GatewayId = params.get("GatewayId")
+        self._BindDomains = params.get("BindDomains")
+        self._Name = params.get("Name")
+        self._CertType = params.get("CertType")
+        self._CertUsage = params.get("CertUsage")
+        self._Key = params.get("Key")
+        self._Crt = params.get("Crt")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateCloudNativeAPIGatewayCertificateResponse(AbstractModel):
+    r"""CreateCloudNativeAPIGatewayCertificate返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: <p>创建证书结果</p>
+        :type Result: :class:`tencentcloud.cngw.v20230418.models.CertificateInfo`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Result = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""<p>创建证书结果</p>
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.CertificateInfo`
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Result") is not None:
+            self._Result = CertificateInfo()
+            self._Result._deserialize(params.get("Result"))
+        self._RequestId = params.get("RequestId")
+
+
 class CreateCloudNativeAPIGatewayConsumerGroupRequest(AbstractModel):
     r"""CreateCloudNativeAPIGatewayConsumerGroup请求参数结构体
 
@@ -19686,6 +21426,130 @@ class CreateCloudNativeAPIGatewayConsumerResponse(AbstractModel):
         if params.get("Result") is not None:
             self._Result = CNAPIGwCreateCommonResult()
             self._Result._deserialize(params.get("Result"))
+        self._RequestId = params.get("RequestId")
+
+
+class CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceRequest(AbstractModel):
+    r"""CreateCloudNativeAPIGatewayLLMModelAPIBindModelService请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: <p>网关 id。</p>
+        :type GatewayId: str
+        :param _ModelAPIId: <p>模型 API ID，全局唯一标识</p>
+        :type ModelAPIId: str
+        :param _ModelServiceId: <p>关联的模型服务 ID，目前限制了一个模型 API 只能关联一个模型服务。</p>
+        :type ModelServiceId: str
+        :param _StandardModelName: <p>标准模型名称</p>
+        :type StandardModelName: str
+        """
+        self._GatewayId = None
+        self._ModelAPIId = None
+        self._ModelServiceId = None
+        self._StandardModelName = None
+
+    @property
+    def GatewayId(self):
+        r"""<p>网关 id。</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def ModelAPIId(self):
+        r"""<p>模型 API ID，全局唯一标识</p>
+        :rtype: str
+        """
+        return self._ModelAPIId
+
+    @ModelAPIId.setter
+    def ModelAPIId(self, ModelAPIId):
+        self._ModelAPIId = ModelAPIId
+
+    @property
+    def ModelServiceId(self):
+        r"""<p>关联的模型服务 ID，目前限制了一个模型 API 只能关联一个模型服务。</p>
+        :rtype: str
+        """
+        return self._ModelServiceId
+
+    @ModelServiceId.setter
+    def ModelServiceId(self, ModelServiceId):
+        self._ModelServiceId = ModelServiceId
+
+    @property
+    def StandardModelName(self):
+        r"""<p>标准模型名称</p>
+        :rtype: str
+        """
+        return self._StandardModelName
+
+    @StandardModelName.setter
+    def StandardModelName(self, StandardModelName):
+        self._StandardModelName = StandardModelName
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._ModelAPIId = params.get("ModelAPIId")
+        self._ModelServiceId = params.get("ModelServiceId")
+        self._StandardModelName = params.get("StandardModelName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse(AbstractModel):
+    r"""CreateCloudNativeAPIGatewayLLMModelAPIBindModelService返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: <p>是否成功</p>
+        :type Result: bool
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Result = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""<p>是否成功</p>
+        :rtype: bool
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Result = params.get("Result")
         self._RequestId = params.get("RequestId")
 
 
@@ -21649,6 +23513,162 @@ class CreateCloudNativeAPIGatewayMCPServerResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class CreateCloudNativeAPIGatewayMCPToolGroupRequest(AbstractModel):
+    r"""CreateCloudNativeAPIGatewayMCPToolGroup请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DisplayName: <p>MCP分组的展示名称</p>
+        :type DisplayName: str
+        :param _GatewayId: <p>网关实例ID</p>
+        :type GatewayId: str
+        :param _Name: <p>MCP 分组名称</p>
+        :type Name: str
+        :param _ConflictStrategy: <p>Tool名称冲突处理策略</p><p>枚举值：</p><ul><li>AutoPrefix： 分组内已有的同名tool时自动增加MCP 名称作为前缀</li><li>Reject： 不允许存在同名的Tool</li></ul>
+        :type ConflictStrategy: str
+        :param _Description: <p>MCP分组描述</p>
+        :type Description: str
+        :param _ToolCountLimit: <p>MCP 分组内的允许的最大工具数量</p><p>取值范围：[1, 100]</p>
+        :type ToolCountLimit: int
+        """
+        self._DisplayName = None
+        self._GatewayId = None
+        self._Name = None
+        self._ConflictStrategy = None
+        self._Description = None
+        self._ToolCountLimit = None
+
+    @property
+    def DisplayName(self):
+        r"""<p>MCP分组的展示名称</p>
+        :rtype: str
+        """
+        return self._DisplayName
+
+    @DisplayName.setter
+    def DisplayName(self, DisplayName):
+        self._DisplayName = DisplayName
+
+    @property
+    def GatewayId(self):
+        r"""<p>网关实例ID</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def Name(self):
+        r"""<p>MCP 分组名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def ConflictStrategy(self):
+        r"""<p>Tool名称冲突处理策略</p><p>枚举值：</p><ul><li>AutoPrefix： 分组内已有的同名tool时自动增加MCP 名称作为前缀</li><li>Reject： 不允许存在同名的Tool</li></ul>
+        :rtype: str
+        """
+        return self._ConflictStrategy
+
+    @ConflictStrategy.setter
+    def ConflictStrategy(self, ConflictStrategy):
+        self._ConflictStrategy = ConflictStrategy
+
+    @property
+    def Description(self):
+        r"""<p>MCP分组描述</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def ToolCountLimit(self):
+        r"""<p>MCP 分组内的允许的最大工具数量</p><p>取值范围：[1, 100]</p>
+        :rtype: int
+        """
+        return self._ToolCountLimit
+
+    @ToolCountLimit.setter
+    def ToolCountLimit(self, ToolCountLimit):
+        self._ToolCountLimit = ToolCountLimit
+
+
+    def _deserialize(self, params):
+        self._DisplayName = params.get("DisplayName")
+        self._GatewayId = params.get("GatewayId")
+        self._Name = params.get("Name")
+        self._ConflictStrategy = params.get("ConflictStrategy")
+        self._Description = params.get("Description")
+        self._ToolCountLimit = params.get("ToolCountLimit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateCloudNativeAPIGatewayMCPToolGroupResponse(AbstractModel):
+    r"""CreateCloudNativeAPIGatewayMCPToolGroup返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: <p>MCP Tool分组的创建结果</p>
+        :type Result: :class:`tencentcloud.cngw.v20230418.models.CNAPIGwCreateCommonResult`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Result = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""<p>MCP Tool分组的创建结果</p>
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.CNAPIGwCreateCommonResult`
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Result") is not None:
+            self._Result = CNAPIGwCreateCommonResult()
+            self._Result._deserialize(params.get("Result"))
+        self._RequestId = params.get("RequestId")
+
+
 class CreateCloudNativeAPIGatewayMCPToolRequest(AbstractModel):
     r"""CreateCloudNativeAPIGatewayMCPTool请求参数结构体
 
@@ -21868,6 +23888,389 @@ class CreateCloudNativeAPIGatewayMCPToolResponse(AbstractModel):
             self._Result = CNAPIGwCreateCommonResult()
             self._Result._deserialize(params.get("Result"))
         self._RequestId = params.get("RequestId")
+
+
+class CreateCloudNativeAPIGatewayRequest(AbstractModel):
+    r"""CreateCloudNativeAPIGateway请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: <p>云原生API网关名字, 最多支持60个字符。</p>
+        :type Name: str
+        :param _Type: <p>云原生API网关类型, 目前只支持kong。</p>
+        :type Type: str
+        :param _GatewayVersion: <p>云原生API网关版本。参考值：</p><ul><li>2.4.1</li><li>2.5.1</li></ul>
+        :type GatewayVersion: str
+        :param _NodeConfig: <p>云原生API网关节点配置。</p>
+        :type NodeConfig: :class:`tencentcloud.cngw.v20230418.models.CloudNativeAPIGatewayNodeConfig`
+        :param _VpcConfig: <p>云原生API网关vpc配置。</p>
+        :type VpcConfig: :class:`tencentcloud.cngw.v20230418.models.CloudNativeAPIGatewayVpcConfig`
+        :param _Description: <p>云原生API网关描述信息, 最多支持120个字符。</p>
+        :type Description: str
+        :param _Tags: <p>标签列表</p>
+        :type Tags: list of InstanceTagInfo
+        :param _EnableCls: <p>是否开启 CLS 日志。默认值：fasle</p>
+        :type EnableCls: bool
+        :param _FeatureVersion: <p>产品版本</p><p>枚举值：</p><ul><li>STANDARD： 标准版</li><li>PROFESSIONAL： 专业版</li></ul>
+        :type FeatureVersion: str
+        :param _InternetMaxBandwidthOut: <p>公网出流量带宽，[1,2048]Mbps</p>
+        :type InternetMaxBandwidthOut: int
+        :param _EngineRegion: <p>实例实际的地域信息，默认值：ap-guangzhou</p>
+        :type EngineRegion: str
+        :param _IngressClassName: <p>ingress Class名称</p>
+        :type IngressClassName: str
+        :param _TradeType: <p>付费类型。参考值：<br>0：后付费（默认值）<br>1：预付费（接口暂不支持创建预付费实例）</p>
+        :type TradeType: int
+        :param _InternetConfig: <p>公网相关配置</p>
+        :type InternetConfig: :class:`tencentcloud.cngw.v20230418.models.InternetConfig`
+        :param _PromId: <p>关联的prometheus ID</p>
+        :type PromId: str
+        :param _EnableHttpPort: <p>是否开启HTTP 80 端口访问</p>
+        :type EnableHttpPort: bool
+        """
+        self._Name = None
+        self._Type = None
+        self._GatewayVersion = None
+        self._NodeConfig = None
+        self._VpcConfig = None
+        self._Description = None
+        self._Tags = None
+        self._EnableCls = None
+        self._FeatureVersion = None
+        self._InternetMaxBandwidthOut = None
+        self._EngineRegion = None
+        self._IngressClassName = None
+        self._TradeType = None
+        self._InternetConfig = None
+        self._PromId = None
+        self._EnableHttpPort = None
+
+    @property
+    def Name(self):
+        r"""<p>云原生API网关名字, 最多支持60个字符。</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Type(self):
+        r"""<p>云原生API网关类型, 目前只支持kong。</p>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def GatewayVersion(self):
+        r"""<p>云原生API网关版本。参考值：</p><ul><li>2.4.1</li><li>2.5.1</li></ul>
+        :rtype: str
+        """
+        return self._GatewayVersion
+
+    @GatewayVersion.setter
+    def GatewayVersion(self, GatewayVersion):
+        self._GatewayVersion = GatewayVersion
+
+    @property
+    def NodeConfig(self):
+        r"""<p>云原生API网关节点配置。</p>
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.CloudNativeAPIGatewayNodeConfig`
+        """
+        return self._NodeConfig
+
+    @NodeConfig.setter
+    def NodeConfig(self, NodeConfig):
+        self._NodeConfig = NodeConfig
+
+    @property
+    def VpcConfig(self):
+        r"""<p>云原生API网关vpc配置。</p>
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.CloudNativeAPIGatewayVpcConfig`
+        """
+        return self._VpcConfig
+
+    @VpcConfig.setter
+    def VpcConfig(self, VpcConfig):
+        self._VpcConfig = VpcConfig
+
+    @property
+    def Description(self):
+        r"""<p>云原生API网关描述信息, 最多支持120个字符。</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def Tags(self):
+        r"""<p>标签列表</p>
+        :rtype: list of InstanceTagInfo
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+    @property
+    def EnableCls(self):
+        r"""<p>是否开启 CLS 日志。默认值：fasle</p>
+        :rtype: bool
+        """
+        return self._EnableCls
+
+    @EnableCls.setter
+    def EnableCls(self, EnableCls):
+        self._EnableCls = EnableCls
+
+    @property
+    def FeatureVersion(self):
+        r"""<p>产品版本</p><p>枚举值：</p><ul><li>STANDARD： 标准版</li><li>PROFESSIONAL： 专业版</li></ul>
+        :rtype: str
+        """
+        return self._FeatureVersion
+
+    @FeatureVersion.setter
+    def FeatureVersion(self, FeatureVersion):
+        self._FeatureVersion = FeatureVersion
+
+    @property
+    def InternetMaxBandwidthOut(self):
+        r"""<p>公网出流量带宽，[1,2048]Mbps</p>
+        :rtype: int
+        """
+        return self._InternetMaxBandwidthOut
+
+    @InternetMaxBandwidthOut.setter
+    def InternetMaxBandwidthOut(self, InternetMaxBandwidthOut):
+        self._InternetMaxBandwidthOut = InternetMaxBandwidthOut
+
+    @property
+    def EngineRegion(self):
+        r"""<p>实例实际的地域信息，默认值：ap-guangzhou</p>
+        :rtype: str
+        """
+        return self._EngineRegion
+
+    @EngineRegion.setter
+    def EngineRegion(self, EngineRegion):
+        self._EngineRegion = EngineRegion
+
+    @property
+    def IngressClassName(self):
+        r"""<p>ingress Class名称</p>
+        :rtype: str
+        """
+        return self._IngressClassName
+
+    @IngressClassName.setter
+    def IngressClassName(self, IngressClassName):
+        self._IngressClassName = IngressClassName
+
+    @property
+    def TradeType(self):
+        r"""<p>付费类型。参考值：<br>0：后付费（默认值）<br>1：预付费（接口暂不支持创建预付费实例）</p>
+        :rtype: int
+        """
+        return self._TradeType
+
+    @TradeType.setter
+    def TradeType(self, TradeType):
+        self._TradeType = TradeType
+
+    @property
+    def InternetConfig(self):
+        r"""<p>公网相关配置</p>
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.InternetConfig`
+        """
+        return self._InternetConfig
+
+    @InternetConfig.setter
+    def InternetConfig(self, InternetConfig):
+        self._InternetConfig = InternetConfig
+
+    @property
+    def PromId(self):
+        r"""<p>关联的prometheus ID</p>
+        :rtype: str
+        """
+        return self._PromId
+
+    @PromId.setter
+    def PromId(self, PromId):
+        self._PromId = PromId
+
+    @property
+    def EnableHttpPort(self):
+        r"""<p>是否开启HTTP 80 端口访问</p>
+        :rtype: bool
+        """
+        return self._EnableHttpPort
+
+    @EnableHttpPort.setter
+    def EnableHttpPort(self, EnableHttpPort):
+        self._EnableHttpPort = EnableHttpPort
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Type = params.get("Type")
+        self._GatewayVersion = params.get("GatewayVersion")
+        if params.get("NodeConfig") is not None:
+            self._NodeConfig = CloudNativeAPIGatewayNodeConfig()
+            self._NodeConfig._deserialize(params.get("NodeConfig"))
+        if params.get("VpcConfig") is not None:
+            self._VpcConfig = CloudNativeAPIGatewayVpcConfig()
+            self._VpcConfig._deserialize(params.get("VpcConfig"))
+        self._Description = params.get("Description")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = InstanceTagInfo()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        self._EnableCls = params.get("EnableCls")
+        self._FeatureVersion = params.get("FeatureVersion")
+        self._InternetMaxBandwidthOut = params.get("InternetMaxBandwidthOut")
+        self._EngineRegion = params.get("EngineRegion")
+        self._IngressClassName = params.get("IngressClassName")
+        self._TradeType = params.get("TradeType")
+        if params.get("InternetConfig") is not None:
+            self._InternetConfig = InternetConfig()
+            self._InternetConfig._deserialize(params.get("InternetConfig"))
+        self._PromId = params.get("PromId")
+        self._EnableHttpPort = params.get("EnableHttpPort")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateCloudNativeAPIGatewayResponse(AbstractModel):
+    r"""CreateCloudNativeAPIGateway返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: <p>创建云原生API网关实例响应结果。</p>
+        :type Result: :class:`tencentcloud.cngw.v20230418.models.CreateCloudNativeAPIGatewayResult`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Result = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""<p>创建云原生API网关实例响应结果。</p>
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.CreateCloudNativeAPIGatewayResult`
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Result") is not None:
+            self._Result = CreateCloudNativeAPIGatewayResult()
+            self._Result._deserialize(params.get("Result"))
+        self._RequestId = params.get("RequestId")
+
+
+class CreateCloudNativeAPIGatewayResult(AbstractModel):
+    r"""创建云原生API网关响应结果。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: 云原生API网关ID。
+        :type GatewayId: str
+        :param _Status: 云原生网关状态。
+        :type Status: str
+        :param _TaskId: 任务ID
+        :type TaskId: str
+        """
+        self._GatewayId = None
+        self._Status = None
+        self._TaskId = None
+
+    @property
+    def GatewayId(self):
+        r"""云原生API网关ID。
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def Status(self):
+        r"""云原生网关状态。
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def TaskId(self):
+        r"""任务ID
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._Status = params.get("Status")
+        self._TaskId = params.get("TaskId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
 
 
 class CreateCloudNativeAPIGatewaySecretKeyRequest(AbstractModel):
@@ -26384,6 +28787,85 @@ class DeleteCloudNativeAPIGatewayAIServiceSourceResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DeleteCloudNativeAPIGatewayCertificateRequest(AbstractModel):
+    r"""DeleteCloudNativeAPIGatewayCertificate请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: 网关ID
+        :type GatewayId: str
+        :param _Id: 证书Id
+        :type Id: str
+        """
+        self._GatewayId = None
+        self._Id = None
+
+    @property
+    def GatewayId(self):
+        r"""网关ID
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def Id(self):
+        r"""证书Id
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._Id = params.get("Id")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteCloudNativeAPIGatewayCertificateResponse(AbstractModel):
+    r"""DeleteCloudNativeAPIGatewayCertificate返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class DeleteCloudNativeAPIGatewayConsumerGroupRequest(AbstractModel):
     r"""DeleteCloudNativeAPIGatewayConsumerGroup请求参数结构体
 
@@ -26757,6 +29239,115 @@ class DeleteCloudNativeAPIGatewayLLMCacheResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceRequest(AbstractModel):
+    r"""DeleteCloudNativeAPIGatewayLLMModelAPIBindModelService请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: 网关 id。
+        :type GatewayId: str
+        :param _ModelAPIId: 模型 API ID，全局唯一标识
+        :type ModelAPIId: str
+        :param _ModelServiceId: 关联的模型服务 ID，目前限制了一个模型 API 只能关联一个模型服务。
+        :type ModelServiceId: str
+        """
+        self._GatewayId = None
+        self._ModelAPIId = None
+        self._ModelServiceId = None
+
+    @property
+    def GatewayId(self):
+        r"""网关 id。
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def ModelAPIId(self):
+        r"""模型 API ID，全局唯一标识
+        :rtype: str
+        """
+        return self._ModelAPIId
+
+    @ModelAPIId.setter
+    def ModelAPIId(self, ModelAPIId):
+        self._ModelAPIId = ModelAPIId
+
+    @property
+    def ModelServiceId(self):
+        r"""关联的模型服务 ID，目前限制了一个模型 API 只能关联一个模型服务。
+        :rtype: str
+        """
+        return self._ModelServiceId
+
+    @ModelServiceId.setter
+    def ModelServiceId(self, ModelServiceId):
+        self._ModelServiceId = ModelServiceId
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._ModelAPIId = params.get("ModelAPIId")
+        self._ModelServiceId = params.get("ModelServiceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse(AbstractModel):
+    r"""DeleteCloudNativeAPIGatewayLLMModelAPIBindModelService返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: 是否成功
+        :type Result: bool
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Result = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""是否成功
+        :rtype: bool
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Result = params.get("Result")
         self._RequestId = params.get("RequestId")
 
 
@@ -27219,6 +29810,100 @@ class DeleteCloudNativeAPIGatewayMCPServerResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DeleteCloudNativeAPIGatewayMCPToolGroupRequest(AbstractModel):
+    r"""DeleteCloudNativeAPIGatewayMCPToolGroup请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: <p>网关实例ID</p>
+        :type GatewayId: str
+        :param _GroupId: <p>MCP Tool分组ID</p>
+        :type GroupId: str
+        """
+        self._GatewayId = None
+        self._GroupId = None
+
+    @property
+    def GatewayId(self):
+        r"""<p>网关实例ID</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def GroupId(self):
+        r"""<p>MCP Tool分组ID</p>
+        :rtype: str
+        """
+        return self._GroupId
+
+    @GroupId.setter
+    def GroupId(self, GroupId):
+        self._GroupId = GroupId
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._GroupId = params.get("GroupId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteCloudNativeAPIGatewayMCPToolGroupResponse(AbstractModel):
+    r"""DeleteCloudNativeAPIGatewayMCPToolGroup返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: <p>删除结果</p>
+        :type Result: bool
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Result = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""<p>删除结果</p>
+        :rtype: bool
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Result = params.get("Result")
+        self._RequestId = params.get("RequestId")
+
+
 class DeleteCloudNativeAPIGatewayMCPToolRequest(AbstractModel):
     r"""DeleteCloudNativeAPIGatewayMCPTool请求参数结构体
 
@@ -27435,6 +30120,168 @@ class DeleteCloudNativeAPIGatewayMCPToolVersionResponse(AbstractModel):
     def _deserialize(self, params):
         self._Result = params.get("Result")
         self._RequestId = params.get("RequestId")
+
+
+class DeleteCloudNativeAPIGatewayRequest(AbstractModel):
+    r"""DeleteCloudNativeAPIGateway请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: 云原生API网关实例ID。
+        :type GatewayId: str
+        :param _DeleteClsTopic: 是否删除实例关联的 CLS 日志主题。
+        :type DeleteClsTopic: bool
+        """
+        self._GatewayId = None
+        self._DeleteClsTopic = None
+
+    @property
+    def GatewayId(self):
+        r"""云原生API网关实例ID。
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def DeleteClsTopic(self):
+        r"""是否删除实例关联的 CLS 日志主题。
+        :rtype: bool
+        """
+        return self._DeleteClsTopic
+
+    @DeleteClsTopic.setter
+    def DeleteClsTopic(self, DeleteClsTopic):
+        self._DeleteClsTopic = DeleteClsTopic
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._DeleteClsTopic = params.get("DeleteClsTopic")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteCloudNativeAPIGatewayResponse(AbstractModel):
+    r"""DeleteCloudNativeAPIGateway返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: 删除云原生API网关实例响应结果。
+        :type Result: :class:`tencentcloud.cngw.v20230418.models.DeleteCloudNativeAPIGatewayResult`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Result = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""删除云原生API网关实例响应结果。
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.DeleteCloudNativeAPIGatewayResult`
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Result") is not None:
+            self._Result = DeleteCloudNativeAPIGatewayResult()
+            self._Result._deserialize(params.get("Result"))
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteCloudNativeAPIGatewayResult(AbstractModel):
+    r"""删除云原生API网关响应结果。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: <p>云原生网关ID。</p>
+        :type GatewayId: str
+        :param _Status: <p>云原生网关状态。</p>
+        :type Status: str
+        :param _TaskId: <p>任务ID</p>
+        :type TaskId: str
+        """
+        self._GatewayId = None
+        self._Status = None
+        self._TaskId = None
+
+    @property
+    def GatewayId(self):
+        r"""<p>云原生网关ID。</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def Status(self):
+        r"""<p>云原生网关状态。</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def TaskId(self):
+        r"""<p>任务ID</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._Status = params.get("Status")
+        self._TaskId = params.get("TaskId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
 
 
 class DeleteCloudNativeAPIGatewaySecretKeyRequest(AbstractModel):
@@ -30115,6 +32962,374 @@ class DescribeCloudNativeAPIGatewayAIServiceSourceListResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeCloudNativeAPIGatewayCertificateDetailsRequest(AbstractModel):
+    r"""DescribeCloudNativeAPIGatewayCertificateDetails请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: 网关ID
+        :type GatewayId: str
+        :param _Id: 证书Id
+        :type Id: str
+        """
+        self._GatewayId = None
+        self._Id = None
+
+    @property
+    def GatewayId(self):
+        r"""网关ID
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def Id(self):
+        r"""证书Id
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._Id = params.get("Id")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCloudNativeAPIGatewayCertificateDetailsResponse(AbstractModel):
+    r"""DescribeCloudNativeAPIGatewayCertificateDetails返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: 证书详情
+        :type Result: :class:`tencentcloud.cngw.v20230418.models.KongCertificate`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Result = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""证书详情
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.KongCertificate`
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Result") is not None:
+            self._Result = KongCertificate()
+            self._Result._deserialize(params.get("Result"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCloudNativeAPIGatewayCertificatesRequest(AbstractModel):
+    r"""DescribeCloudNativeAPIGatewayCertificates请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: <p>网关ID</p>
+        :type GatewayId: str
+        :param _Limit: <p>列表数量</p>
+        :type Limit: int
+        :param _Offset: <p>列表offset</p>
+        :type Offset: int
+        :param _Filters: <p>过滤条件，多个过滤条件之间是与的关系，支持BindDomain ，Name</p>
+        :type Filters: list of ListFilter
+        :param _CertType: <p>证书类型</p><p>枚举值：</p><ul><li>SVR： 服务证书</li><li>CA： CA证书</li></ul>
+        :type CertType: str
+        :param _CertUsage: <p>证书用途</p><p>枚举值：</p><ul><li>SERVER： 用作服务端证书</li><li>CLIENT： 用作客户端证书</li></ul>
+        :type CertUsage: str
+        """
+        self._GatewayId = None
+        self._Limit = None
+        self._Offset = None
+        self._Filters = None
+        self._CertType = None
+        self._CertUsage = None
+
+    @property
+    def GatewayId(self):
+        r"""<p>网关ID</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def Limit(self):
+        r"""<p>列表数量</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def Offset(self):
+        r"""<p>列表offset</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Filters(self):
+        r"""<p>过滤条件，多个过滤条件之间是与的关系，支持BindDomain ，Name</p>
+        :rtype: list of ListFilter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def CertType(self):
+        r"""<p>证书类型</p><p>枚举值：</p><ul><li>SVR： 服务证书</li><li>CA： CA证书</li></ul>
+        :rtype: str
+        """
+        return self._CertType
+
+    @CertType.setter
+    def CertType(self, CertType):
+        self._CertType = CertType
+
+    @property
+    def CertUsage(self):
+        r"""<p>证书用途</p><p>枚举值：</p><ul><li>SERVER： 用作服务端证书</li><li>CLIENT： 用作客户端证书</li></ul>
+        :rtype: str
+        """
+        return self._CertUsage
+
+    @CertUsage.setter
+    def CertUsage(self, CertUsage):
+        self._CertUsage = CertUsage
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._Limit = params.get("Limit")
+        self._Offset = params.get("Offset")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = ListFilter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._CertType = params.get("CertType")
+        self._CertUsage = params.get("CertUsage")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCloudNativeAPIGatewayCertificatesResponse(AbstractModel):
+    r"""DescribeCloudNativeAPIGatewayCertificates返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: <p>无</p>
+        :type Result: :class:`tencentcloud.cngw.v20230418.models.KongCertificatesList`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Result = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""<p>无</p>
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.KongCertificatesList`
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Result") is not None:
+            self._Result = KongCertificatesList()
+            self._Result._deserialize(params.get("Result"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCloudNativeAPIGatewayConsumerGroupListRequest(AbstractModel):
+    r"""DescribeCloudNativeAPIGatewayConsumerGroupList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: <p>网关实例id</p>
+        :type GatewayId: str
+        :param _Limit: <p>必填，每页条数范围 [1, 100]，作用于整个合并列表。</p>
+        :type Limit: int
+        :param _Offset: <p>整个合并列表的起始位置，从 0 开始。</p>
+        :type Offset: int
+        """
+        self._GatewayId = None
+        self._Limit = None
+        self._Offset = None
+
+    @property
+    def GatewayId(self):
+        r"""<p>网关实例id</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def Limit(self):
+        r"""<p>必填，每页条数范围 [1, 100]，作用于整个合并列表。</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def Offset(self):
+        r"""<p>整个合并列表的起始位置，从 0 开始。</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._Limit = params.get("Limit")
+        self._Offset = params.get("Offset")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCloudNativeAPIGatewayConsumerGroupListResponse(AbstractModel):
+    r"""DescribeCloudNativeAPIGatewayConsumerGroupList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: <p>普通查询返回合并列表及总数，保持原字段结构。存量组保留 cg-*，部门用 UUID；部门 Status 映射为 Enable/Disable（soft_deleted 原样），BindCount 为直属成员数，缺失时间返回空字符串。SourceType 保持公共资源来源语义，实例内部门为 Private，SyncedVersion 为空。授权资源查询仍为原组列表。</p>
+        :type Result: :class:`tencentcloud.cngw.v20230418.models.CNAPIGwConsumerGroupList`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Result = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""<p>普通查询返回合并列表及总数，保持原字段结构。存量组保留 cg-*，部门用 UUID；部门 Status 映射为 Enable/Disable（soft_deleted 原样），BindCount 为直属成员数，缺失时间返回空字符串。SourceType 保持公共资源来源语义，实例内部门为 Private，SyncedVersion 为空。授权资源查询仍为原组列表。</p>
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.CNAPIGwConsumerGroupList`
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Result") is not None:
+            self._Result = CNAPIGwConsumerGroupList()
+            self._Result._deserialize(params.get("Result"))
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeCloudNativeAPIGatewayConsumerGroupRequest(AbstractModel):
     r"""DescribeCloudNativeAPIGatewayConsumerGroup请求参数结构体
 
@@ -30207,6 +33422,207 @@ class DescribeCloudNativeAPIGatewayConsumerGroupResponse(AbstractModel):
     def _deserialize(self, params):
         if params.get("Result") is not None:
             self._Result = CNAPIGwConsumerGroup()
+            self._Result._deserialize(params.get("Result"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCloudNativeAPIGatewayConsumerListRequest(AbstractModel):
+    r"""DescribeCloudNativeAPIGatewayConsumerList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: <p>网关实例id</p>
+        :type GatewayId: str
+        :param _Limit: <p>页显示条数，最大20</p>
+        :type Limit: int
+        :param _Offset: <p>起始位置</p>
+        :type Offset: int
+        :param _ResourceId: <p>资源ID</p>
+        :type ResourceId: str
+        :param _ResourceType: <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPServer： MCP服务</li></ul>
+        :type ResourceType: str
+        :param _SyncSourceId: <p>仅查询指定同步源产生的消费者。</p>
+        :type SyncSourceId: str
+        :param _WithoutSyncSource: <p>仅查询不属于外部同步源的消费者；不能与 SyncSourceId 同时设置。</p>
+        :type WithoutSyncSource: bool
+        :param _Origin: <p>消费者来源筛选：manual / sync（小写），与现有控制面校验一致。</p>
+        :type Origin: str
+        :param _Status: <p>目录消费者状态筛选：active / disabled / soft_deleted（小写）。</p>
+        :type Status: str
+        """
+        self._GatewayId = None
+        self._Limit = None
+        self._Offset = None
+        self._ResourceId = None
+        self._ResourceType = None
+        self._SyncSourceId = None
+        self._WithoutSyncSource = None
+        self._Origin = None
+        self._Status = None
+
+    @property
+    def GatewayId(self):
+        r"""<p>网关实例id</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def Limit(self):
+        r"""<p>页显示条数，最大20</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def Offset(self):
+        r"""<p>起始位置</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def ResourceId(self):
+        r"""<p>资源ID</p>
+        :rtype: str
+        """
+        return self._ResourceId
+
+    @ResourceId.setter
+    def ResourceId(self, ResourceId):
+        self._ResourceId = ResourceId
+
+    @property
+    def ResourceType(self):
+        r"""<p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPServer： MCP服务</li></ul>
+        :rtype: str
+        """
+        return self._ResourceType
+
+    @ResourceType.setter
+    def ResourceType(self, ResourceType):
+        self._ResourceType = ResourceType
+
+    @property
+    def SyncSourceId(self):
+        r"""<p>仅查询指定同步源产生的消费者。</p>
+        :rtype: str
+        """
+        return self._SyncSourceId
+
+    @SyncSourceId.setter
+    def SyncSourceId(self, SyncSourceId):
+        self._SyncSourceId = SyncSourceId
+
+    @property
+    def WithoutSyncSource(self):
+        r"""<p>仅查询不属于外部同步源的消费者；不能与 SyncSourceId 同时设置。</p>
+        :rtype: bool
+        """
+        return self._WithoutSyncSource
+
+    @WithoutSyncSource.setter
+    def WithoutSyncSource(self, WithoutSyncSource):
+        self._WithoutSyncSource = WithoutSyncSource
+
+    @property
+    def Origin(self):
+        r"""<p>消费者来源筛选：manual / sync（小写），与现有控制面校验一致。</p>
+        :rtype: str
+        """
+        return self._Origin
+
+    @Origin.setter
+    def Origin(self, Origin):
+        self._Origin = Origin
+
+    @property
+    def Status(self):
+        r"""<p>目录消费者状态筛选：active / disabled / soft_deleted（小写）。</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._Limit = params.get("Limit")
+        self._Offset = params.get("Offset")
+        self._ResourceId = params.get("ResourceId")
+        self._ResourceType = params.get("ResourceType")
+        self._SyncSourceId = params.get("SyncSourceId")
+        self._WithoutSyncSource = params.get("WithoutSyncSource")
+        self._Origin = params.get("Origin")
+        self._Status = params.get("Status")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCloudNativeAPIGatewayConsumerListResponse(AbstractModel):
+    r"""DescribeCloudNativeAPIGatewayConsumerList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: <p>消费者列表</p>
+        :type Result: :class:`tencentcloud.cngw.v20230418.models.CNAPIGwConsumerList`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Result = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""<p>消费者列表</p>
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.CNAPIGwConsumerList`
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Result") is not None:
+            self._Result = CNAPIGwConsumerList()
             self._Result._deserialize(params.get("Result"))
         self._RequestId = params.get("RequestId")
 
@@ -31458,6 +34874,117 @@ class DescribeCloudNativeAPIGatewayLLMModelServicesResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeCloudNativeAPIGatewayLLMParamRewritesV2Request(AbstractModel):
+    r"""DescribeCloudNativeAPIGatewayLLMParamRewritesV2请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: <p>网关实例 ID。可通过 DescribeCloudNativeAPIGateways 接口获取。</p>
+        :type GatewayId: str
+        :param _ResourceType: <p>资源类型。取值：</p><ul><li>ModelAPI：模型 API</li><li>ModelService：模型服务</li></ul>
+        :type ResourceType: str
+        :param _ResourceId: <p>资源 ID。模型 API 可通过 DescribeCloudNativeAPIGatewayLLMModelAPIs 接口获取，模型服务可通过 DescribeCloudNativeAPIGatewayLLMModelServices 接口获取。</p>
+        :type ResourceId: str
+        """
+        self._GatewayId = None
+        self._ResourceType = None
+        self._ResourceId = None
+
+    @property
+    def GatewayId(self):
+        r"""<p>网关实例 ID。可通过 DescribeCloudNativeAPIGateways 接口获取。</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def ResourceType(self):
+        r"""<p>资源类型。取值：</p><ul><li>ModelAPI：模型 API</li><li>ModelService：模型服务</li></ul>
+        :rtype: str
+        """
+        return self._ResourceType
+
+    @ResourceType.setter
+    def ResourceType(self, ResourceType):
+        self._ResourceType = ResourceType
+
+    @property
+    def ResourceId(self):
+        r"""<p>资源 ID。模型 API 可通过 DescribeCloudNativeAPIGatewayLLMModelAPIs 接口获取，模型服务可通过 DescribeCloudNativeAPIGatewayLLMModelServices 接口获取。</p>
+        :rtype: str
+        """
+        return self._ResourceId
+
+    @ResourceId.setter
+    def ResourceId(self, ResourceId):
+        self._ResourceId = ResourceId
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._ResourceType = params.get("ResourceType")
+        self._ResourceId = params.get("ResourceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCloudNativeAPIGatewayLLMParamRewritesV2Response(AbstractModel):
+    r"""DescribeCloudNativeAPIGatewayLLMParamRewritesV2返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: <p>查询结果。未配置或配置不可读时不返回该字段。资源上仍是旧结构时，本次响应会转换成有序规则，不会改写已保存的配置。</p>
+        :type Result: :class:`tencentcloud.cngw.v20230418.models.AIGWLLMParamRewriteConfigV2`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Result = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""<p>查询结果。未配置或配置不可读时不返回该字段。资源上仍是旧结构时，本次响应会转换成有序规则，不会改写已保存的配置。</p>
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.AIGWLLMParamRewriteConfigV2`
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Result") is not None:
+            self._Result = AIGWLLMParamRewriteConfigV2()
+            self._Result._deserialize(params.get("Result"))
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeCloudNativeAPIGatewayLLMTokenUsageListRequest(AbstractModel):
     r"""DescribeCloudNativeAPIGatewayLLMTokenUsageList请求参数结构体
 
@@ -32463,6 +35990,243 @@ class DescribeCloudNativeAPIGatewayMCPToolACLListResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeCloudNativeAPIGatewayMCPToolGroupRequest(AbstractModel):
+    r"""DescribeCloudNativeAPIGatewayMCPToolGroup请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: <p>网关实例ID</p>
+        :type GatewayId: str
+        :param _GroupId: <p>MCP Tool分组ID</p>
+        :type GroupId: str
+        """
+        self._GatewayId = None
+        self._GroupId = None
+
+    @property
+    def GatewayId(self):
+        r"""<p>网关实例ID</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def GroupId(self):
+        r"""<p>MCP Tool分组ID</p>
+        :rtype: str
+        """
+        return self._GroupId
+
+    @GroupId.setter
+    def GroupId(self, GroupId):
+        self._GroupId = GroupId
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._GroupId = params.get("GroupId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCloudNativeAPIGatewayMCPToolGroupResponse(AbstractModel):
+    r"""DescribeCloudNativeAPIGatewayMCPToolGroup返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: <p>MCP Tool Group的详情</p>
+        :type Result: :class:`tencentcloud.cngw.v20230418.models.AIGWToolGroup`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Result = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""<p>MCP Tool Group的详情</p>
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.AIGWToolGroup`
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Result") is not None:
+            self._Result = AIGWToolGroup()
+            self._Result._deserialize(params.get("Result"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCloudNativeAPIGatewayMCPToolGroupToolListRequest(AbstractModel):
+    r"""DescribeCloudNativeAPIGatewayMCPToolGroupToolList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: <p>网关实例ID</p>
+        :type GatewayId: str
+        :param _GroupId: <p>MCP Tool分组ID</p>
+        :type GroupId: str
+        :param _Keyword: <p>搜索的关键字</p>
+        :type Keyword: str
+        :param _Limit: <p>分页参数</p>
+        :type Limit: int
+        :param _Offset: <p>分页参数</p>
+        :type Offset: int
+        """
+        self._GatewayId = None
+        self._GroupId = None
+        self._Keyword = None
+        self._Limit = None
+        self._Offset = None
+
+    @property
+    def GatewayId(self):
+        r"""<p>网关实例ID</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def GroupId(self):
+        r"""<p>MCP Tool分组ID</p>
+        :rtype: str
+        """
+        return self._GroupId
+
+    @GroupId.setter
+    def GroupId(self, GroupId):
+        self._GroupId = GroupId
+
+    @property
+    def Keyword(self):
+        r"""<p>搜索的关键字</p>
+        :rtype: str
+        """
+        return self._Keyword
+
+    @Keyword.setter
+    def Keyword(self, Keyword):
+        self._Keyword = Keyword
+
+    @property
+    def Limit(self):
+        r"""<p>分页参数</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def Offset(self):
+        r"""<p>分页参数</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._GroupId = params.get("GroupId")
+        self._Keyword = params.get("Keyword")
+        self._Limit = params.get("Limit")
+        self._Offset = params.get("Offset")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCloudNativeAPIGatewayMCPToolGroupToolListResponse(AbstractModel):
+    r"""DescribeCloudNativeAPIGatewayMCPToolGroupToolList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: <p>查询结果</p>
+        :type Result: :class:`tencentcloud.cngw.v20230418.models.AIGWToolGroupToolListResult`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Result = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""<p>查询结果</p>
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.AIGWToolGroupToolListResult`
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Result") is not None:
+            self._Result = AIGWToolGroupToolListResult()
+            self._Result._deserialize(params.get("Result"))
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeCloudNativeAPIGatewayMCPToolImportTaskRequest(AbstractModel):
     r"""DescribeCloudNativeAPIGatewayMCPToolImportTask请求参数结构体
 
@@ -33183,6 +36947,601 @@ class DescribeCloudNativeAPIGatewayMCPToolsFromFileResponse(AbstractModel):
             self._Result = CNAPIGwParseMCPToolsResult()
             self._Result._deserialize(params.get("Result"))
         self._RequestId = params.get("RequestId")
+
+
+class DescribeCloudNativeAPIGatewayRequest(AbstractModel):
+    r"""DescribeCloudNativeAPIGateway请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: 云原生API网关实例ID
+        :type GatewayId: str
+        """
+        self._GatewayId = None
+
+    @property
+    def GatewayId(self):
+        r"""云原生API网关实例ID
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeCloudNativeAPIGatewayResponse(AbstractModel):
+    r"""DescribeCloudNativeAPIGateway返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: 获取云原生API网关基础信息响应结果。
+        :type Result: :class:`tencentcloud.cngw.v20230418.models.DescribeCloudNativeAPIGatewayResult`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Result = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""获取云原生API网关基础信息响应结果。
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.DescribeCloudNativeAPIGatewayResult`
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Result") is not None:
+            self._Result = DescribeCloudNativeAPIGatewayResult()
+            self._Result._deserialize(params.get("Result"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeCloudNativeAPIGatewayResult(AbstractModel):
+    r"""获取云原生API网关基础信息响应结果。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: <p>云原生API网关ID。</p>
+        :type GatewayId: str
+        :param _Status: <p>云原生API网关状态。</p>
+        :type Status: str
+        :param _Name: <p>云原生API网关名。</p>
+        :type Name: str
+        :param _Type: <p>云原生API网关类型。</p>
+        :type Type: str
+        :param _GatewayVersion: <p>实例版本：</p><ul><li>2.4.1</li><li>2.5.1</li></ul>
+        :type GatewayVersion: str
+        :param _NodeConfig: <p>云原生API网关节点信息。</p>
+        :type NodeConfig: :class:`tencentcloud.cngw.v20230418.models.CloudNativeAPIGatewayNodeConfig`
+        :param _VpcConfig: <p>云原生API网关vpc配置。</p>
+        :type VpcConfig: :class:`tencentcloud.cngw.v20230418.models.CloudNativeAPIGatewayVpcConfig`
+        :param _Description: <p>云原生API网关描述。</p>
+        :type Description: str
+        :param _CreateTime: <p>云原生API网关创建时间。</p>
+        :type CreateTime: str
+        :param _Tags: <p>实例的标签信息</p>
+        :type Tags: list of InstanceTagInfo
+        :param _EnableCls: <p>是否开启 cls 日志</p>
+        :type EnableCls: bool
+        :param _TradeType: <p>付费模式，0表示后付费，1预付费</p>
+        :type TradeType: int
+        :param _FeatureVersion: <p>实例版本，当前支持开发版、标准版、专业版【TRIAL、STANDARD、PROFESSIONAL】</p>
+        :type FeatureVersion: str
+        :param _InternetMaxBandwidthOut: <p>公网出流量带宽，[1,2048]Mbps</p>
+        :type InternetMaxBandwidthOut: int
+        :param _AutoRenewFlag: <p>自动续费标记，0表示默认状态(用户未设置，即初始状态)；<br>1表示自动续费，2表示明确不自动续费(用户设置)，若业务无续费概念或无需自动续费，需要设置为0</p>
+        :type AutoRenewFlag: int
+        :param _CurDeadline: <p>到期时间，预付费时使用</p>
+        :type CurDeadline: str
+        :param _IsolateTime: <p>隔离时间，实例隔离时使用</p>
+        :type IsolateTime: str
+        :param _EnableInternet: <p>是否开启客户端公网。</p>
+        :type EnableInternet: bool
+        :param _EngineRegion: <p>实例实际的地域信息</p>
+        :type EngineRegion: str
+        :param _IngressClassName: <p>Ingress class名称</p>
+        :type IngressClassName: str
+        :param _InternetPayMode: <p>公网计费方式。可选取值 BANDWIDTH | TRAFFIC ，表示按带宽和按流量计费。</p>
+        :type InternetPayMode: str
+        :param _GatewayMinorVersion: <p>云原生API网关小版本号</p>
+        :type GatewayMinorVersion: str
+        :param _InstancePort: <p>实例监听的端口信息</p>
+        :type InstancePort: :class:`tencentcloud.cngw.v20230418.models.InstancePort`
+        :param _LoadBalancerType: <p>公网CLB默认类型</p>
+        :type LoadBalancerType: str
+        :param _PublicIpAddresses: <p>公网IP地址列表</p>
+        :type PublicIpAddresses: list of str
+        :param _DeleteProtect: <p>是否开启删除保护</p>
+        :type DeleteProtect: bool
+        :param _AvailableVersions: <p>表示可以升级的版本号</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AvailableVersions: list of str
+        :param _AvailableUpgradeVersions: <p>网关可以升级的版本号列表</p>
+        :type AvailableUpgradeVersions: list of str
+        :param _AvailableUpgrade: <p>是否提示可升级</p>
+        :type AvailableUpgrade: bool
+        :param _AvailableRollbackVersion: <p>可回退的版本</p>
+        :type AvailableRollbackVersion: str
+        :param _ForceHTTPSRedirect: <p>强制跳转HTTPS开关</p>
+        :type ForceHTTPSRedirect: bool
+        :param _PrivateIpAddresses: <p>内网IP地址列表</p>
+        :type PrivateIpAddresses: list of str
+        """
+        self._GatewayId = None
+        self._Status = None
+        self._Name = None
+        self._Type = None
+        self._GatewayVersion = None
+        self._NodeConfig = None
+        self._VpcConfig = None
+        self._Description = None
+        self._CreateTime = None
+        self._Tags = None
+        self._EnableCls = None
+        self._TradeType = None
+        self._FeatureVersion = None
+        self._InternetMaxBandwidthOut = None
+        self._AutoRenewFlag = None
+        self._CurDeadline = None
+        self._IsolateTime = None
+        self._EnableInternet = None
+        self._EngineRegion = None
+        self._IngressClassName = None
+        self._InternetPayMode = None
+        self._GatewayMinorVersion = None
+        self._InstancePort = None
+        self._LoadBalancerType = None
+        self._PublicIpAddresses = None
+        self._DeleteProtect = None
+        self._AvailableVersions = None
+        self._AvailableUpgradeVersions = None
+        self._AvailableUpgrade = None
+        self._AvailableRollbackVersion = None
+        self._ForceHTTPSRedirect = None
+        self._PrivateIpAddresses = None
+
+    @property
+    def GatewayId(self):
+        r"""<p>云原生API网关ID。</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def Status(self):
+        r"""<p>云原生API网关状态。</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Name(self):
+        r"""<p>云原生API网关名。</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Type(self):
+        r"""<p>云原生API网关类型。</p>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def GatewayVersion(self):
+        r"""<p>实例版本：</p><ul><li>2.4.1</li><li>2.5.1</li></ul>
+        :rtype: str
+        """
+        return self._GatewayVersion
+
+    @GatewayVersion.setter
+    def GatewayVersion(self, GatewayVersion):
+        self._GatewayVersion = GatewayVersion
+
+    @property
+    def NodeConfig(self):
+        r"""<p>云原生API网关节点信息。</p>
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.CloudNativeAPIGatewayNodeConfig`
+        """
+        return self._NodeConfig
+
+    @NodeConfig.setter
+    def NodeConfig(self, NodeConfig):
+        self._NodeConfig = NodeConfig
+
+    @property
+    def VpcConfig(self):
+        r"""<p>云原生API网关vpc配置。</p>
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.CloudNativeAPIGatewayVpcConfig`
+        """
+        return self._VpcConfig
+
+    @VpcConfig.setter
+    def VpcConfig(self, VpcConfig):
+        self._VpcConfig = VpcConfig
+
+    @property
+    def Description(self):
+        r"""<p>云原生API网关描述。</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def CreateTime(self):
+        r"""<p>云原生API网关创建时间。</p>
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def Tags(self):
+        r"""<p>实例的标签信息</p>
+        :rtype: list of InstanceTagInfo
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+    @property
+    def EnableCls(self):
+        r"""<p>是否开启 cls 日志</p>
+        :rtype: bool
+        """
+        return self._EnableCls
+
+    @EnableCls.setter
+    def EnableCls(self, EnableCls):
+        self._EnableCls = EnableCls
+
+    @property
+    def TradeType(self):
+        r"""<p>付费模式，0表示后付费，1预付费</p>
+        :rtype: int
+        """
+        return self._TradeType
+
+    @TradeType.setter
+    def TradeType(self, TradeType):
+        self._TradeType = TradeType
+
+    @property
+    def FeatureVersion(self):
+        r"""<p>实例版本，当前支持开发版、标准版、专业版【TRIAL、STANDARD、PROFESSIONAL】</p>
+        :rtype: str
+        """
+        return self._FeatureVersion
+
+    @FeatureVersion.setter
+    def FeatureVersion(self, FeatureVersion):
+        self._FeatureVersion = FeatureVersion
+
+    @property
+    def InternetMaxBandwidthOut(self):
+        r"""<p>公网出流量带宽，[1,2048]Mbps</p>
+        :rtype: int
+        """
+        return self._InternetMaxBandwidthOut
+
+    @InternetMaxBandwidthOut.setter
+    def InternetMaxBandwidthOut(self, InternetMaxBandwidthOut):
+        self._InternetMaxBandwidthOut = InternetMaxBandwidthOut
+
+    @property
+    def AutoRenewFlag(self):
+        r"""<p>自动续费标记，0表示默认状态(用户未设置，即初始状态)；<br>1表示自动续费，2表示明确不自动续费(用户设置)，若业务无续费概念或无需自动续费，需要设置为0</p>
+        :rtype: int
+        """
+        return self._AutoRenewFlag
+
+    @AutoRenewFlag.setter
+    def AutoRenewFlag(self, AutoRenewFlag):
+        self._AutoRenewFlag = AutoRenewFlag
+
+    @property
+    def CurDeadline(self):
+        r"""<p>到期时间，预付费时使用</p>
+        :rtype: str
+        """
+        return self._CurDeadline
+
+    @CurDeadline.setter
+    def CurDeadline(self, CurDeadline):
+        self._CurDeadline = CurDeadline
+
+    @property
+    def IsolateTime(self):
+        r"""<p>隔离时间，实例隔离时使用</p>
+        :rtype: str
+        """
+        return self._IsolateTime
+
+    @IsolateTime.setter
+    def IsolateTime(self, IsolateTime):
+        self._IsolateTime = IsolateTime
+
+    @property
+    def EnableInternet(self):
+        r"""<p>是否开启客户端公网。</p>
+        :rtype: bool
+        """
+        return self._EnableInternet
+
+    @EnableInternet.setter
+    def EnableInternet(self, EnableInternet):
+        self._EnableInternet = EnableInternet
+
+    @property
+    def EngineRegion(self):
+        r"""<p>实例实际的地域信息</p>
+        :rtype: str
+        """
+        return self._EngineRegion
+
+    @EngineRegion.setter
+    def EngineRegion(self, EngineRegion):
+        self._EngineRegion = EngineRegion
+
+    @property
+    def IngressClassName(self):
+        r"""<p>Ingress class名称</p>
+        :rtype: str
+        """
+        return self._IngressClassName
+
+    @IngressClassName.setter
+    def IngressClassName(self, IngressClassName):
+        self._IngressClassName = IngressClassName
+
+    @property
+    def InternetPayMode(self):
+        r"""<p>公网计费方式。可选取值 BANDWIDTH | TRAFFIC ，表示按带宽和按流量计费。</p>
+        :rtype: str
+        """
+        return self._InternetPayMode
+
+    @InternetPayMode.setter
+    def InternetPayMode(self, InternetPayMode):
+        self._InternetPayMode = InternetPayMode
+
+    @property
+    def GatewayMinorVersion(self):
+        r"""<p>云原生API网关小版本号</p>
+        :rtype: str
+        """
+        return self._GatewayMinorVersion
+
+    @GatewayMinorVersion.setter
+    def GatewayMinorVersion(self, GatewayMinorVersion):
+        self._GatewayMinorVersion = GatewayMinorVersion
+
+    @property
+    def InstancePort(self):
+        r"""<p>实例监听的端口信息</p>
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.InstancePort`
+        """
+        return self._InstancePort
+
+    @InstancePort.setter
+    def InstancePort(self, InstancePort):
+        self._InstancePort = InstancePort
+
+    @property
+    def LoadBalancerType(self):
+        r"""<p>公网CLB默认类型</p>
+        :rtype: str
+        """
+        return self._LoadBalancerType
+
+    @LoadBalancerType.setter
+    def LoadBalancerType(self, LoadBalancerType):
+        self._LoadBalancerType = LoadBalancerType
+
+    @property
+    def PublicIpAddresses(self):
+        r"""<p>公网IP地址列表</p>
+        :rtype: list of str
+        """
+        return self._PublicIpAddresses
+
+    @PublicIpAddresses.setter
+    def PublicIpAddresses(self, PublicIpAddresses):
+        self._PublicIpAddresses = PublicIpAddresses
+
+    @property
+    def DeleteProtect(self):
+        r"""<p>是否开启删除保护</p>
+        :rtype: bool
+        """
+        return self._DeleteProtect
+
+    @DeleteProtect.setter
+    def DeleteProtect(self, DeleteProtect):
+        self._DeleteProtect = DeleteProtect
+
+    @property
+    def AvailableVersions(self):
+        r"""<p>表示可以升级的版本号</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._AvailableVersions
+
+    @AvailableVersions.setter
+    def AvailableVersions(self, AvailableVersions):
+        self._AvailableVersions = AvailableVersions
+
+    @property
+    def AvailableUpgradeVersions(self):
+        r"""<p>网关可以升级的版本号列表</p>
+        :rtype: list of str
+        """
+        return self._AvailableUpgradeVersions
+
+    @AvailableUpgradeVersions.setter
+    def AvailableUpgradeVersions(self, AvailableUpgradeVersions):
+        self._AvailableUpgradeVersions = AvailableUpgradeVersions
+
+    @property
+    def AvailableUpgrade(self):
+        r"""<p>是否提示可升级</p>
+        :rtype: bool
+        """
+        return self._AvailableUpgrade
+
+    @AvailableUpgrade.setter
+    def AvailableUpgrade(self, AvailableUpgrade):
+        self._AvailableUpgrade = AvailableUpgrade
+
+    @property
+    def AvailableRollbackVersion(self):
+        r"""<p>可回退的版本</p>
+        :rtype: str
+        """
+        return self._AvailableRollbackVersion
+
+    @AvailableRollbackVersion.setter
+    def AvailableRollbackVersion(self, AvailableRollbackVersion):
+        self._AvailableRollbackVersion = AvailableRollbackVersion
+
+    @property
+    def ForceHTTPSRedirect(self):
+        r"""<p>强制跳转HTTPS开关</p>
+        :rtype: bool
+        """
+        return self._ForceHTTPSRedirect
+
+    @ForceHTTPSRedirect.setter
+    def ForceHTTPSRedirect(self, ForceHTTPSRedirect):
+        self._ForceHTTPSRedirect = ForceHTTPSRedirect
+
+    @property
+    def PrivateIpAddresses(self):
+        r"""<p>内网IP地址列表</p>
+        :rtype: list of str
+        """
+        return self._PrivateIpAddresses
+
+    @PrivateIpAddresses.setter
+    def PrivateIpAddresses(self, PrivateIpAddresses):
+        self._PrivateIpAddresses = PrivateIpAddresses
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._Status = params.get("Status")
+        self._Name = params.get("Name")
+        self._Type = params.get("Type")
+        self._GatewayVersion = params.get("GatewayVersion")
+        if params.get("NodeConfig") is not None:
+            self._NodeConfig = CloudNativeAPIGatewayNodeConfig()
+            self._NodeConfig._deserialize(params.get("NodeConfig"))
+        if params.get("VpcConfig") is not None:
+            self._VpcConfig = CloudNativeAPIGatewayVpcConfig()
+            self._VpcConfig._deserialize(params.get("VpcConfig"))
+        self._Description = params.get("Description")
+        self._CreateTime = params.get("CreateTime")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = InstanceTagInfo()
+                obj._deserialize(item)
+                self._Tags.append(obj)
+        self._EnableCls = params.get("EnableCls")
+        self._TradeType = params.get("TradeType")
+        self._FeatureVersion = params.get("FeatureVersion")
+        self._InternetMaxBandwidthOut = params.get("InternetMaxBandwidthOut")
+        self._AutoRenewFlag = params.get("AutoRenewFlag")
+        self._CurDeadline = params.get("CurDeadline")
+        self._IsolateTime = params.get("IsolateTime")
+        self._EnableInternet = params.get("EnableInternet")
+        self._EngineRegion = params.get("EngineRegion")
+        self._IngressClassName = params.get("IngressClassName")
+        self._InternetPayMode = params.get("InternetPayMode")
+        self._GatewayMinorVersion = params.get("GatewayMinorVersion")
+        if params.get("InstancePort") is not None:
+            self._InstancePort = InstancePort()
+            self._InstancePort._deserialize(params.get("InstancePort"))
+        self._LoadBalancerType = params.get("LoadBalancerType")
+        self._PublicIpAddresses = params.get("PublicIpAddresses")
+        self._DeleteProtect = params.get("DeleteProtect")
+        self._AvailableVersions = params.get("AvailableVersions")
+        self._AvailableUpgradeVersions = params.get("AvailableUpgradeVersions")
+        self._AvailableUpgrade = params.get("AvailableUpgrade")
+        self._AvailableRollbackVersion = params.get("AvailableRollbackVersion")
+        self._ForceHTTPSRedirect = params.get("ForceHTTPSRedirect")
+        self._PrivateIpAddresses = params.get("PrivateIpAddresses")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
 
 
 class DescribeCloudNativeAPIGatewaySecretKeyListRequest(AbstractModel):
@@ -33995,6 +38354,279 @@ class Filter(AbstractModel):
         
 
 
+class InstancePort(AbstractModel):
+    r"""实例监听端口信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _HttpPort: 监听的 http 端口范围。
+        :type HttpPort: str
+        :param _HttpsPort: 监听的 https 端口范围。
+        :type HttpsPort: str
+        :param _TcpPort: 监听的 tcp 端口范围。
+        :type TcpPort: str
+        :param _UdpPort: 监听的 udp 端口范围。
+        :type UdpPort: str
+        """
+        self._HttpPort = None
+        self._HttpsPort = None
+        self._TcpPort = None
+        self._UdpPort = None
+
+    @property
+    def HttpPort(self):
+        r"""监听的 http 端口范围。
+        :rtype: str
+        """
+        return self._HttpPort
+
+    @HttpPort.setter
+    def HttpPort(self, HttpPort):
+        self._HttpPort = HttpPort
+
+    @property
+    def HttpsPort(self):
+        r"""监听的 https 端口范围。
+        :rtype: str
+        """
+        return self._HttpsPort
+
+    @HttpsPort.setter
+    def HttpsPort(self, HttpsPort):
+        self._HttpsPort = HttpsPort
+
+    @property
+    def TcpPort(self):
+        r"""监听的 tcp 端口范围。
+        :rtype: str
+        """
+        return self._TcpPort
+
+    @TcpPort.setter
+    def TcpPort(self, TcpPort):
+        self._TcpPort = TcpPort
+
+    @property
+    def UdpPort(self):
+        r"""监听的 udp 端口范围。
+        :rtype: str
+        """
+        return self._UdpPort
+
+    @UdpPort.setter
+    def UdpPort(self, UdpPort):
+        self._UdpPort = UdpPort
+
+
+    def _deserialize(self, params):
+        self._HttpPort = params.get("HttpPort")
+        self._HttpsPort = params.get("HttpsPort")
+        self._TcpPort = params.get("TcpPort")
+        self._UdpPort = params.get("UdpPort")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class InstanceTagInfo(AbstractModel):
+    r"""引擎实例的标签信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TagKey: 标签键
+        :type TagKey: str
+        :param _TagValue: 标签值
+        :type TagValue: str
+        """
+        self._TagKey = None
+        self._TagValue = None
+
+    @property
+    def TagKey(self):
+        r"""标签键
+        :rtype: str
+        """
+        return self._TagKey
+
+    @TagKey.setter
+    def TagKey(self, TagKey):
+        self._TagKey = TagKey
+
+    @property
+    def TagValue(self):
+        r"""标签值
+        :rtype: str
+        """
+        return self._TagValue
+
+    @TagValue.setter
+    def TagValue(self, TagValue):
+        self._TagValue = TagValue
+
+
+    def _deserialize(self, params):
+        self._TagKey = params.get("TagKey")
+        self._TagValue = params.get("TagValue")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class InternetConfig(AbstractModel):
+    r"""公网负载均衡配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InternetAddressVersion: 公网地址版本，可选："IPV4" | "IPV6" 。不填默认 IPV4 。
+        :type InternetAddressVersion: str
+        :param _InternetPayMode: 公网付费类型，当前仅可选："BANDWIDTH"。不填默认为 "BANDWIDTH"
+        :type InternetPayMode: str
+        :param _InternetMaxBandwidthOut: 公网带宽。
+        :type InternetMaxBandwidthOut: int
+        :param _Description: 负载均衡描述
+        :type Description: str
+        :param _SlaType: 负载均衡的规格类型，支持clb.c2.medium、clb.c3.small、clb.c3.medium、clb.c4.small、clb.c4.medium、clb.c4.large、clb.c4.xlarge，不传为共享型。
+        :type SlaType: str
+        :param _MultiZoneFlag: 负载均衡是否多可用区
+        :type MultiZoneFlag: bool
+        :param _MasterZoneId: 主可用区
+        :type MasterZoneId: str
+        :param _SlaveZoneId: 备可用区
+        :type SlaveZoneId: str
+        """
+        self._InternetAddressVersion = None
+        self._InternetPayMode = None
+        self._InternetMaxBandwidthOut = None
+        self._Description = None
+        self._SlaType = None
+        self._MultiZoneFlag = None
+        self._MasterZoneId = None
+        self._SlaveZoneId = None
+
+    @property
+    def InternetAddressVersion(self):
+        r"""公网地址版本，可选："IPV4" | "IPV6" 。不填默认 IPV4 。
+        :rtype: str
+        """
+        return self._InternetAddressVersion
+
+    @InternetAddressVersion.setter
+    def InternetAddressVersion(self, InternetAddressVersion):
+        self._InternetAddressVersion = InternetAddressVersion
+
+    @property
+    def InternetPayMode(self):
+        r"""公网付费类型，当前仅可选："BANDWIDTH"。不填默认为 "BANDWIDTH"
+        :rtype: str
+        """
+        return self._InternetPayMode
+
+    @InternetPayMode.setter
+    def InternetPayMode(self, InternetPayMode):
+        self._InternetPayMode = InternetPayMode
+
+    @property
+    def InternetMaxBandwidthOut(self):
+        r"""公网带宽。
+        :rtype: int
+        """
+        return self._InternetMaxBandwidthOut
+
+    @InternetMaxBandwidthOut.setter
+    def InternetMaxBandwidthOut(self, InternetMaxBandwidthOut):
+        self._InternetMaxBandwidthOut = InternetMaxBandwidthOut
+
+    @property
+    def Description(self):
+        r"""负载均衡描述
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def SlaType(self):
+        r"""负载均衡的规格类型，支持clb.c2.medium、clb.c3.small、clb.c3.medium、clb.c4.small、clb.c4.medium、clb.c4.large、clb.c4.xlarge，不传为共享型。
+        :rtype: str
+        """
+        return self._SlaType
+
+    @SlaType.setter
+    def SlaType(self, SlaType):
+        self._SlaType = SlaType
+
+    @property
+    def MultiZoneFlag(self):
+        r"""负载均衡是否多可用区
+        :rtype: bool
+        """
+        return self._MultiZoneFlag
+
+    @MultiZoneFlag.setter
+    def MultiZoneFlag(self, MultiZoneFlag):
+        self._MultiZoneFlag = MultiZoneFlag
+
+    @property
+    def MasterZoneId(self):
+        r"""主可用区
+        :rtype: str
+        """
+        return self._MasterZoneId
+
+    @MasterZoneId.setter
+    def MasterZoneId(self, MasterZoneId):
+        self._MasterZoneId = MasterZoneId
+
+    @property
+    def SlaveZoneId(self):
+        r"""备可用区
+        :rtype: str
+        """
+        return self._SlaveZoneId
+
+    @SlaveZoneId.setter
+    def SlaveZoneId(self, SlaveZoneId):
+        self._SlaveZoneId = SlaveZoneId
+
+
+    def _deserialize(self, params):
+        self._InternetAddressVersion = params.get("InternetAddressVersion")
+        self._InternetPayMode = params.get("InternetPayMode")
+        self._InternetMaxBandwidthOut = params.get("InternetMaxBandwidthOut")
+        self._Description = params.get("Description")
+        self._SlaType = params.get("SlaType")
+        self._MultiZoneFlag = params.get("MultiZoneFlag")
+        self._MasterZoneId = params.get("MasterZoneId")
+        self._SlaveZoneId = params.get("SlaveZoneId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class KVMapping(AbstractModel):
     r"""键值对
 
@@ -34087,6 +38719,354 @@ class KeyValue(AbstractModel):
     def _deserialize(self, params):
         self._Key = params.get("Key")
         self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class KongCertificate(AbstractModel):
+    r"""云原生网关证书
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Cert: 证书预览信息
+        :type Cert: :class:`tencentcloud.cngw.v20230418.models.KongCertificatesPreview`
+        """
+        self._Cert = None
+
+    @property
+    def Cert(self):
+        r"""证书预览信息
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.KongCertificatesPreview`
+        """
+        return self._Cert
+
+    @Cert.setter
+    def Cert(self, Cert):
+        self._Cert = Cert
+
+
+    def _deserialize(self, params):
+        if params.get("Cert") is not None:
+            self._Cert = KongCertificatesPreview()
+            self._Cert._deserialize(params.get("Cert"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class KongCertificatesList(AbstractModel):
+    r"""kong证书列表
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CertificatesList: <p>证书列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CertificatesList: list of KongCertificatesPreview
+        :param _Total: <p>证书列表总数</p>
+        :type Total: int
+        :param _Pages: <p>分页</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Pages: int
+        """
+        self._CertificatesList = None
+        self._Total = None
+        self._Pages = None
+
+    @property
+    def CertificatesList(self):
+        r"""<p>证书列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of KongCertificatesPreview
+        """
+        return self._CertificatesList
+
+    @CertificatesList.setter
+    def CertificatesList(self, CertificatesList):
+        self._CertificatesList = CertificatesList
+
+    @property
+    def Total(self):
+        r"""<p>证书列表总数</p>
+        :rtype: int
+        """
+        return self._Total
+
+    @Total.setter
+    def Total(self, Total):
+        self._Total = Total
+
+    @property
+    def Pages(self):
+        warnings.warn("parameter `Pages` is deprecated", DeprecationWarning) 
+
+        r"""<p>分页</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Pages
+
+    @Pages.setter
+    def Pages(self, Pages):
+        warnings.warn("parameter `Pages` is deprecated", DeprecationWarning) 
+
+        self._Pages = Pages
+
+
+    def _deserialize(self, params):
+        if params.get("CertificatesList") is not None:
+            self._CertificatesList = []
+            for item in params.get("CertificatesList"):
+                obj = KongCertificatesPreview()
+                obj._deserialize(item)
+                self._CertificatesList.append(obj)
+        self._Total = params.get("Total")
+        self._Pages = params.get("Pages")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class KongCertificatesPreview(AbstractModel):
+    r"""云原生网关证书预览信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BindDomains: <p>绑定的域名</p>
+        :type BindDomains: list of str
+        :param _CertId: <p>ssl平台证书Id</p>
+        :type CertId: str
+        :param _CertSource: <p>证书来源：native(kong自定义证书)<br>                    ssl(ssl平台证书)</p>
+        :type CertSource: str
+        :param _CreateTime: <p>证书上传时间</p>
+        :type CreateTime: str
+        :param _Crt: <p>证书pem格式</p>
+        :type Crt: str
+        :param _ExpireTime: <p>证书过期时间</p>
+        :type ExpireTime: str
+        :param _Id: <p>证书预览ID</p>
+        :type Id: str
+        :param _IssueTime: <p>证书签发时间</p>
+        :type IssueTime: str
+        :param _Key: <p>证书私钥</p>
+        :type Key: str
+        :param _Name: <p>证书名称</p>
+        :type Name: str
+        :param _Status: <p>证书状态：expired(已过期)<br>                   active(生效中)</p>
+        :type Status: str
+        :param _CertType: <p>证书类型</p><p>枚举值：</p><ul><li>SVR： 服务证书</li><li>CA： CA证书</li></ul>
+        :type CertType: str
+        :param _CertUsage: <p>证书用途</p><p>枚举值：</p><ul><li>SERVER： 用作服务端证书</li><li>CLIENT： 用作客户端证书</li></ul><p>默认值：SERVER</p>
+        :type CertUsage: str
+        :param _ReferCount: <p>证书被引用的次数</p>
+        :type ReferCount: int
+        """
+        self._BindDomains = None
+        self._CertId = None
+        self._CertSource = None
+        self._CreateTime = None
+        self._Crt = None
+        self._ExpireTime = None
+        self._Id = None
+        self._IssueTime = None
+        self._Key = None
+        self._Name = None
+        self._Status = None
+        self._CertType = None
+        self._CertUsage = None
+        self._ReferCount = None
+
+    @property
+    def BindDomains(self):
+        r"""<p>绑定的域名</p>
+        :rtype: list of str
+        """
+        return self._BindDomains
+
+    @BindDomains.setter
+    def BindDomains(self, BindDomains):
+        self._BindDomains = BindDomains
+
+    @property
+    def CertId(self):
+        r"""<p>ssl平台证书Id</p>
+        :rtype: str
+        """
+        return self._CertId
+
+    @CertId.setter
+    def CertId(self, CertId):
+        self._CertId = CertId
+
+    @property
+    def CertSource(self):
+        r"""<p>证书来源：native(kong自定义证书)<br>                    ssl(ssl平台证书)</p>
+        :rtype: str
+        """
+        return self._CertSource
+
+    @CertSource.setter
+    def CertSource(self, CertSource):
+        self._CertSource = CertSource
+
+    @property
+    def CreateTime(self):
+        r"""<p>证书上传时间</p>
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def Crt(self):
+        r"""<p>证书pem格式</p>
+        :rtype: str
+        """
+        return self._Crt
+
+    @Crt.setter
+    def Crt(self, Crt):
+        self._Crt = Crt
+
+    @property
+    def ExpireTime(self):
+        r"""<p>证书过期时间</p>
+        :rtype: str
+        """
+        return self._ExpireTime
+
+    @ExpireTime.setter
+    def ExpireTime(self, ExpireTime):
+        self._ExpireTime = ExpireTime
+
+    @property
+    def Id(self):
+        r"""<p>证书预览ID</p>
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def IssueTime(self):
+        r"""<p>证书签发时间</p>
+        :rtype: str
+        """
+        return self._IssueTime
+
+    @IssueTime.setter
+    def IssueTime(self, IssueTime):
+        self._IssueTime = IssueTime
+
+    @property
+    def Key(self):
+        r"""<p>证书私钥</p>
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def Name(self):
+        r"""<p>证书名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Status(self):
+        r"""<p>证书状态：expired(已过期)<br>                   active(生效中)</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def CertType(self):
+        r"""<p>证书类型</p><p>枚举值：</p><ul><li>SVR： 服务证书</li><li>CA： CA证书</li></ul>
+        :rtype: str
+        """
+        return self._CertType
+
+    @CertType.setter
+    def CertType(self, CertType):
+        self._CertType = CertType
+
+    @property
+    def CertUsage(self):
+        r"""<p>证书用途</p><p>枚举值：</p><ul><li>SERVER： 用作服务端证书</li><li>CLIENT： 用作客户端证书</li></ul><p>默认值：SERVER</p>
+        :rtype: str
+        """
+        return self._CertUsage
+
+    @CertUsage.setter
+    def CertUsage(self, CertUsage):
+        self._CertUsage = CertUsage
+
+    @property
+    def ReferCount(self):
+        r"""<p>证书被引用的次数</p>
+        :rtype: int
+        """
+        return self._ReferCount
+
+    @ReferCount.setter
+    def ReferCount(self, ReferCount):
+        self._ReferCount = ReferCount
+
+
+    def _deserialize(self, params):
+        self._BindDomains = params.get("BindDomains")
+        self._CertId = params.get("CertId")
+        self._CertSource = params.get("CertSource")
+        self._CreateTime = params.get("CreateTime")
+        self._Crt = params.get("Crt")
+        self._ExpireTime = params.get("ExpireTime")
+        self._Id = params.get("Id")
+        self._IssueTime = params.get("IssueTime")
+        self._Key = params.get("Key")
+        self._Name = params.get("Name")
+        self._Status = params.get("Status")
+        self._CertType = params.get("CertType")
+        self._CertUsage = params.get("CertUsage")
+        self._ReferCount = params.get("ReferCount")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -36657,6 +41637,187 @@ class ModifyCloudNativeAPIGatewayAIServiceSourceResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class ModifyCloudNativeAPIGatewayCertificateRequest(AbstractModel):
+    r"""ModifyCloudNativeAPIGatewayCertificate请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: 网关实例ID，格式如 gateway-xxxxxxxx。可通过DescribeCloudNativeAPIGateways接口获取。
+        :type GatewayId: str
+        :param _Id: 证书ID，用于唯一标识一个证书。可通过DescribeCloudNativeAPIGatewayCertificates接口获取。
+        :type Id: str
+        :param _CertId: SSL平台证书ID，当CertSource为ssl时必填。可在SSL证书管理控制台获取证书ID。
+        :type CertId: str
+        :param _CertSource: 证书来源类型：
+- ssl：SSL平台证书（默认值），需同时提供CertId
+- native：自定义证书，需同时提供Key和Crt
+        :type CertSource: str
+        :param _Crt: 证书PEM格式的公钥内容，当CertSource为native时必填。需包含完整的证书链（含BEGIN CERTIFICATE和END CERTIFICATE标记）。
+        :type Crt: str
+        :param _Key: 证书私钥内容，当CertSource为native时必填。需包含完整的私钥内容（含BEGIN PRIVATE KEY/END PRIVATE KEY或BEGIN RSA PRIVATE KEY/END RSA PRIVATE KEY标记）。
+        :type Key: str
+        :param _BindDomains: 绑定的域名列表（已废弃）。如需修改证书的绑定域名，请使用UpdateCloudNativeAPIGatewayCertificateInfo接口。
+        :type BindDomains: list of str
+        :param _Name: 证书名称（已废弃）。如需修改证书名称，请使用UpdateCloudNativeAPIGatewayCertificateInfo接口。
+        :type Name: str
+        """
+        self._GatewayId = None
+        self._Id = None
+        self._CertId = None
+        self._CertSource = None
+        self._Crt = None
+        self._Key = None
+        self._BindDomains = None
+        self._Name = None
+
+    @property
+    def GatewayId(self):
+        r"""网关实例ID，格式如 gateway-xxxxxxxx。可通过DescribeCloudNativeAPIGateways接口获取。
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def Id(self):
+        r"""证书ID，用于唯一标识一个证书。可通过DescribeCloudNativeAPIGatewayCertificates接口获取。
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def CertId(self):
+        r"""SSL平台证书ID，当CertSource为ssl时必填。可在SSL证书管理控制台获取证书ID。
+        :rtype: str
+        """
+        return self._CertId
+
+    @CertId.setter
+    def CertId(self, CertId):
+        self._CertId = CertId
+
+    @property
+    def CertSource(self):
+        r"""证书来源类型：
+- ssl：SSL平台证书（默认值），需同时提供CertId
+- native：自定义证书，需同时提供Key和Crt
+        :rtype: str
+        """
+        return self._CertSource
+
+    @CertSource.setter
+    def CertSource(self, CertSource):
+        self._CertSource = CertSource
+
+    @property
+    def Crt(self):
+        r"""证书PEM格式的公钥内容，当CertSource为native时必填。需包含完整的证书链（含BEGIN CERTIFICATE和END CERTIFICATE标记）。
+        :rtype: str
+        """
+        return self._Crt
+
+    @Crt.setter
+    def Crt(self, Crt):
+        self._Crt = Crt
+
+    @property
+    def Key(self):
+        r"""证书私钥内容，当CertSource为native时必填。需包含完整的私钥内容（含BEGIN PRIVATE KEY/END PRIVATE KEY或BEGIN RSA PRIVATE KEY/END RSA PRIVATE KEY标记）。
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def BindDomains(self):
+        warnings.warn("parameter `BindDomains` is deprecated", DeprecationWarning) 
+
+        r"""绑定的域名列表（已废弃）。如需修改证书的绑定域名，请使用UpdateCloudNativeAPIGatewayCertificateInfo接口。
+        :rtype: list of str
+        """
+        return self._BindDomains
+
+    @BindDomains.setter
+    def BindDomains(self, BindDomains):
+        warnings.warn("parameter `BindDomains` is deprecated", DeprecationWarning) 
+
+        self._BindDomains = BindDomains
+
+    @property
+    def Name(self):
+        warnings.warn("parameter `Name` is deprecated", DeprecationWarning) 
+
+        r"""证书名称（已废弃）。如需修改证书名称，请使用UpdateCloudNativeAPIGatewayCertificateInfo接口。
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        warnings.warn("parameter `Name` is deprecated", DeprecationWarning) 
+
+        self._Name = Name
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._Id = params.get("Id")
+        self._CertId = params.get("CertId")
+        self._CertSource = params.get("CertSource")
+        self._Crt = params.get("Crt")
+        self._Key = params.get("Key")
+        self._BindDomains = params.get("BindDomains")
+        self._Name = params.get("Name")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyCloudNativeAPIGatewayCertificateResponse(AbstractModel):
+    r"""ModifyCloudNativeAPIGatewayCertificate返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class ModifyCloudNativeAPIGatewayConsumerGroupRequest(AbstractModel):
     r"""ModifyCloudNativeAPIGatewayConsumerGroup请求参数结构体
 
@@ -38216,6 +43377,117 @@ class ModifyCloudNativeAPIGatewayLLMModelServiceResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class ModifyCloudNativeAPIGatewayLLMParamRewritesV2Request(AbstractModel):
+    r"""ModifyCloudNativeAPIGatewayLLMParamRewritesV2请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: <p>网关Id</p>
+        :type GatewayId: str
+        :param _ResourceType: <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li></ul>
+        :type ResourceType: str
+        :param _ResourceId: <p>资源Id</p>
+        :type ResourceId: str
+        :param _Config: <p>参数改写配置</p>
+        :type Config: :class:`tencentcloud.cngw.v20230418.models.AIGWLLMParamRewriteConfigV2`
+        """
+        self._GatewayId = None
+        self._ResourceType = None
+        self._ResourceId = None
+        self._Config = None
+
+    @property
+    def GatewayId(self):
+        r"""<p>网关Id</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def ResourceType(self):
+        r"""<p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li></ul>
+        :rtype: str
+        """
+        return self._ResourceType
+
+    @ResourceType.setter
+    def ResourceType(self, ResourceType):
+        self._ResourceType = ResourceType
+
+    @property
+    def ResourceId(self):
+        r"""<p>资源Id</p>
+        :rtype: str
+        """
+        return self._ResourceId
+
+    @ResourceId.setter
+    def ResourceId(self, ResourceId):
+        self._ResourceId = ResourceId
+
+    @property
+    def Config(self):
+        r"""<p>参数改写配置</p>
+        :rtype: :class:`tencentcloud.cngw.v20230418.models.AIGWLLMParamRewriteConfigV2`
+        """
+        return self._Config
+
+    @Config.setter
+    def Config(self, Config):
+        self._Config = Config
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._ResourceType = params.get("ResourceType")
+        self._ResourceId = params.get("ResourceId")
+        if params.get("Config") is not None:
+            self._Config = AIGWLLMParamRewriteConfigV2()
+            self._Config._deserialize(params.get("Config"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyCloudNativeAPIGatewayLLMParamRewritesV2Response(AbstractModel):
+    r"""ModifyCloudNativeAPIGatewayLLMParamRewritesV2返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class ModifyCloudNativeAPIGatewayMCPRouteRequest(AbstractModel):
     r"""ModifyCloudNativeAPIGatewayMCPRoute请求参数结构体
 
@@ -39349,6 +44621,160 @@ class ModifyCloudNativeAPIGatewayMCPToolACLResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class ModifyCloudNativeAPIGatewayMCPToolGroupRequest(AbstractModel):
+    r"""ModifyCloudNativeAPIGatewayMCPToolGroup请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: <p>网关实例ID</p>
+        :type GatewayId: str
+        :param _GroupId: <p>MCP Tool分组ID</p>
+        :type GroupId: str
+        :param _ConflictStrategy: <p>MCP Tool分组的命名冲突处理策略</p>
+        :type ConflictStrategy: str
+        :param _Description: <p>MCP Tool分组的描述</p>
+        :type Description: str
+        :param _DisplayName: <p>MCP Tool分组的展示名称</p>
+        :type DisplayName: str
+        :param _ToolCountLimit: <p>MCP Tool分组内的工具数量上限</p>
+        :type ToolCountLimit: int
+        """
+        self._GatewayId = None
+        self._GroupId = None
+        self._ConflictStrategy = None
+        self._Description = None
+        self._DisplayName = None
+        self._ToolCountLimit = None
+
+    @property
+    def GatewayId(self):
+        r"""<p>网关实例ID</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def GroupId(self):
+        r"""<p>MCP Tool分组ID</p>
+        :rtype: str
+        """
+        return self._GroupId
+
+    @GroupId.setter
+    def GroupId(self, GroupId):
+        self._GroupId = GroupId
+
+    @property
+    def ConflictStrategy(self):
+        r"""<p>MCP Tool分组的命名冲突处理策略</p>
+        :rtype: str
+        """
+        return self._ConflictStrategy
+
+    @ConflictStrategy.setter
+    def ConflictStrategy(self, ConflictStrategy):
+        self._ConflictStrategy = ConflictStrategy
+
+    @property
+    def Description(self):
+        r"""<p>MCP Tool分组的描述</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def DisplayName(self):
+        r"""<p>MCP Tool分组的展示名称</p>
+        :rtype: str
+        """
+        return self._DisplayName
+
+    @DisplayName.setter
+    def DisplayName(self, DisplayName):
+        self._DisplayName = DisplayName
+
+    @property
+    def ToolCountLimit(self):
+        r"""<p>MCP Tool分组内的工具数量上限</p>
+        :rtype: int
+        """
+        return self._ToolCountLimit
+
+    @ToolCountLimit.setter
+    def ToolCountLimit(self, ToolCountLimit):
+        self._ToolCountLimit = ToolCountLimit
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._GroupId = params.get("GroupId")
+        self._ConflictStrategy = params.get("ConflictStrategy")
+        self._Description = params.get("Description")
+        self._DisplayName = params.get("DisplayName")
+        self._ToolCountLimit = params.get("ToolCountLimit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyCloudNativeAPIGatewayMCPToolGroupResponse(AbstractModel):
+    r"""ModifyCloudNativeAPIGatewayMCPToolGroup返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: <p>修改结果</p>
+        :type Result: bool
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Result = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""<p>修改结果</p>
+        :rtype: bool
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Result = params.get("Result")
+        self._RequestId = params.get("RequestId")
+
+
 class ModifyCloudNativeAPIGatewayMCPToolRequest(AbstractModel):
     r"""ModifyCloudNativeAPIGatewayMCPTool请求参数结构体
 
@@ -39692,6 +45118,145 @@ class ModifyCloudNativeAPIGatewayMCPToolStatusResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class ModifyCloudNativeAPIGatewayRequest(AbstractModel):
+    r"""ModifyCloudNativeAPIGateway请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: 云原生API网关实例ID。
+        :type GatewayId: str
+        :param _DeleteProtect: 是否开启实例删除保护,默认false
+        :type DeleteProtect: bool
+        :param _Description: 云原生API网关描述信息, 最多支持120个字符。
+        :type Description: str
+        :param _EnableCls: 是否开启 CLS 日志。暂时取值只能是 true，即只能从关闭状态变成开启状态。
+        :type EnableCls: bool
+        :param _InternetPayMode: 公网计费模式。可选取值 BANDWIDTH | TRAFFIC ，表示按带宽和按流量计费。
+        :type InternetPayMode: str
+        :param _Name: 云原生API网关名字, 最多支持60个字符。
+        :type Name: str
+        """
+        self._GatewayId = None
+        self._DeleteProtect = None
+        self._Description = None
+        self._EnableCls = None
+        self._InternetPayMode = None
+        self._Name = None
+
+    @property
+    def GatewayId(self):
+        r"""云原生API网关实例ID。
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def DeleteProtect(self):
+        r"""是否开启实例删除保护,默认false
+        :rtype: bool
+        """
+        return self._DeleteProtect
+
+    @DeleteProtect.setter
+    def DeleteProtect(self, DeleteProtect):
+        self._DeleteProtect = DeleteProtect
+
+    @property
+    def Description(self):
+        r"""云原生API网关描述信息, 最多支持120个字符。
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def EnableCls(self):
+        r"""是否开启 CLS 日志。暂时取值只能是 true，即只能从关闭状态变成开启状态。
+        :rtype: bool
+        """
+        return self._EnableCls
+
+    @EnableCls.setter
+    def EnableCls(self, EnableCls):
+        self._EnableCls = EnableCls
+
+    @property
+    def InternetPayMode(self):
+        r"""公网计费模式。可选取值 BANDWIDTH | TRAFFIC ，表示按带宽和按流量计费。
+        :rtype: str
+        """
+        return self._InternetPayMode
+
+    @InternetPayMode.setter
+    def InternetPayMode(self, InternetPayMode):
+        self._InternetPayMode = InternetPayMode
+
+    @property
+    def Name(self):
+        r"""云原生API网关名字, 最多支持60个字符。
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._DeleteProtect = params.get("DeleteProtect")
+        self._Description = params.get("Description")
+        self._EnableCls = params.get("EnableCls")
+        self._InternetPayMode = params.get("InternetPayMode")
+        self._Name = params.get("Name")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyCloudNativeAPIGatewayResponse(AbstractModel):
+    r"""ModifyCloudNativeAPIGateway返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class ModifyCloudNativeAPIGatewaySecretKeyRequest(AbstractModel):
     r"""ModifyCloudNativeAPIGatewaySecretKey请求参数结构体
 
@@ -39775,6 +45340,337 @@ class ModifyCloudNativeAPIGatewaySecretKeyRequest(AbstractModel):
 
 class ModifyCloudNativeAPIGatewaySecretKeyResponse(AbstractModel):
     r"""ModifyCloudNativeAPIGatewaySecretKey返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class RemoveAIGWAuthResourceFromConsumerRequest(AbstractModel):
+    r"""RemoveAIGWAuthResourceFromConsumer请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ConsumerId: <p>消费者ID</p>
+        :type ConsumerId: str
+        :param _GatewayId: <p>网关实例ID</p>
+        :type GatewayId: str
+        :param _ResourceIds: <p>资源ID列表</p>
+        :type ResourceIds: list of str
+        :param _ResourceType: <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPServer： MCP服务</li></ul>
+        :type ResourceType: str
+        """
+        self._ConsumerId = None
+        self._GatewayId = None
+        self._ResourceIds = None
+        self._ResourceType = None
+
+    @property
+    def ConsumerId(self):
+        r"""<p>消费者ID</p>
+        :rtype: str
+        """
+        return self._ConsumerId
+
+    @ConsumerId.setter
+    def ConsumerId(self, ConsumerId):
+        self._ConsumerId = ConsumerId
+
+    @property
+    def GatewayId(self):
+        r"""<p>网关实例ID</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def ResourceIds(self):
+        r"""<p>资源ID列表</p>
+        :rtype: list of str
+        """
+        return self._ResourceIds
+
+    @ResourceIds.setter
+    def ResourceIds(self, ResourceIds):
+        self._ResourceIds = ResourceIds
+
+    @property
+    def ResourceType(self):
+        r"""<p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPServer： MCP服务</li></ul>
+        :rtype: str
+        """
+        return self._ResourceType
+
+    @ResourceType.setter
+    def ResourceType(self, ResourceType):
+        self._ResourceType = ResourceType
+
+
+    def _deserialize(self, params):
+        self._ConsumerId = params.get("ConsumerId")
+        self._GatewayId = params.get("GatewayId")
+        self._ResourceIds = params.get("ResourceIds")
+        self._ResourceType = params.get("ResourceType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class RemoveAIGWAuthResourceFromConsumerResponse(AbstractModel):
+    r"""RemoveAIGWAuthResourceFromConsumer返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class RemoveAIGWConsumerAuthFromResourceRequest(AbstractModel):
+    r"""RemoveAIGWConsumerAuthFromResource请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ConsumerIds: <p>消费者ID列表</p>
+        :type ConsumerIds: list of str
+        :param _GatewayId: <p>网关实例ID</p>
+        :type GatewayId: str
+        :param _ResourceId: <p>资源ID</p>
+        :type ResourceId: str
+        :param _ResourceType: <p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPServer： MCP服务</li></ul>
+        :type ResourceType: str
+        """
+        self._ConsumerIds = None
+        self._GatewayId = None
+        self._ResourceId = None
+        self._ResourceType = None
+
+    @property
+    def ConsumerIds(self):
+        r"""<p>消费者ID列表</p>
+        :rtype: list of str
+        """
+        return self._ConsumerIds
+
+    @ConsumerIds.setter
+    def ConsumerIds(self, ConsumerIds):
+        self._ConsumerIds = ConsumerIds
+
+    @property
+    def GatewayId(self):
+        r"""<p>网关实例ID</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def ResourceId(self):
+        r"""<p>资源ID</p>
+        :rtype: str
+        """
+        return self._ResourceId
+
+    @ResourceId.setter
+    def ResourceId(self, ResourceId):
+        self._ResourceId = ResourceId
+
+    @property
+    def ResourceType(self):
+        r"""<p>资源类型</p><p>枚举值：</p><ul><li>ModelAPI： 模型API</li><li>MCPServer： MCP服务</li></ul>
+        :rtype: str
+        """
+        return self._ResourceType
+
+    @ResourceType.setter
+    def ResourceType(self, ResourceType):
+        self._ResourceType = ResourceType
+
+
+    def _deserialize(self, params):
+        self._ConsumerIds = params.get("ConsumerIds")
+        self._GatewayId = params.get("GatewayId")
+        self._ResourceId = params.get("ResourceId")
+        self._ResourceType = params.get("ResourceType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class RemoveAIGWConsumerAuthFromResourceResponse(AbstractModel):
+    r"""RemoveAIGWConsumerAuthFromResource返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupRequest(AbstractModel):
+    r"""RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroup请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ConsumerGroupId: 分组id
+        :type ConsumerGroupId: str
+        :param _GatewayId: 网关实例id
+        :type GatewayId: str
+        :param _ResourceIds: 资源ID列表
+        :type ResourceIds: list of str
+        :param _ResourceType: 资源类型
+
+- ModelAPI: 模型API
+        :type ResourceType: str
+        """
+        self._ConsumerGroupId = None
+        self._GatewayId = None
+        self._ResourceIds = None
+        self._ResourceType = None
+
+    @property
+    def ConsumerGroupId(self):
+        r"""分组id
+        :rtype: str
+        """
+        return self._ConsumerGroupId
+
+    @ConsumerGroupId.setter
+    def ConsumerGroupId(self, ConsumerGroupId):
+        self._ConsumerGroupId = ConsumerGroupId
+
+    @property
+    def GatewayId(self):
+        r"""网关实例id
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def ResourceIds(self):
+        r"""资源ID列表
+        :rtype: list of str
+        """
+        return self._ResourceIds
+
+    @ResourceIds.setter
+    def ResourceIds(self, ResourceIds):
+        self._ResourceIds = ResourceIds
+
+    @property
+    def ResourceType(self):
+        r"""资源类型
+
+- ModelAPI: 模型API
+        :rtype: str
+        """
+        return self._ResourceType
+
+    @ResourceType.setter
+    def ResourceType(self, ResourceType):
+        self._ResourceType = ResourceType
+
+
+    def _deserialize(self, params):
+        self._ConsumerGroupId = params.get("ConsumerGroupId")
+        self._GatewayId = params.get("GatewayId")
+        self._ResourceIds = params.get("ResourceIds")
+        self._ResourceType = params.get("ResourceType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupResponse(AbstractModel):
+    r"""RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroup返回参数结构体
 
     """
 
@@ -40001,6 +45897,115 @@ class RemoveCloudNativeAPIGatewayConsumerInGroupResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupRequest(AbstractModel):
+    r"""RemoveCloudNativeAPIGatewayToolsFromMCPToolGroup请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GatewayId: <p>网关实例ID</p>
+        :type GatewayId: str
+        :param _GroupId: <p>MCP Tool分组的ID</p>
+        :type GroupId: str
+        :param _ToolIdList: <p>待移除的Tools的ID</p>
+        :type ToolIdList: list of str
+        """
+        self._GatewayId = None
+        self._GroupId = None
+        self._ToolIdList = None
+
+    @property
+    def GatewayId(self):
+        r"""<p>网关实例ID</p>
+        :rtype: str
+        """
+        return self._GatewayId
+
+    @GatewayId.setter
+    def GatewayId(self, GatewayId):
+        self._GatewayId = GatewayId
+
+    @property
+    def GroupId(self):
+        r"""<p>MCP Tool分组的ID</p>
+        :rtype: str
+        """
+        return self._GroupId
+
+    @GroupId.setter
+    def GroupId(self, GroupId):
+        self._GroupId = GroupId
+
+    @property
+    def ToolIdList(self):
+        r"""<p>待移除的Tools的ID</p>
+        :rtype: list of str
+        """
+        return self._ToolIdList
+
+    @ToolIdList.setter
+    def ToolIdList(self, ToolIdList):
+        self._ToolIdList = ToolIdList
+
+
+    def _deserialize(self, params):
+        self._GatewayId = params.get("GatewayId")
+        self._GroupId = params.get("GroupId")
+        self._ToolIdList = params.get("ToolIdList")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupResponse(AbstractModel):
+    r"""RemoveCloudNativeAPIGatewayToolsFromMCPToolGroup返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: <p>Tool移除结果</p>
+        :type Result: bool
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Result = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""<p>Tool移除结果</p>
+        :rtype: bool
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Result = params.get("Result")
         self._RequestId = params.get("RequestId")
 
 

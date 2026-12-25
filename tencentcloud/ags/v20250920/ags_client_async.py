@@ -592,6 +592,24 @@ class AgsClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeAsyncTask(
+            self,
+            request: models.DescribeAsyncTaskRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAsyncTaskResponse:
+        """
+        通用异步任务查询接口，用于查询指定异步任务的相关信息
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAsyncTask"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAsyncTaskResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeDeployment(
             self,
             request: models.DescribeDeploymentRequest,
@@ -1242,6 +1260,24 @@ class AgsClient(AbstractClient):
         kwargs["action"] = "RejectRegistryRecord"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.RejectRegistryRecordResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ResizeSandboxInstance(
+            self,
+            request: models.ResizeSandboxInstanceRequest,
+            opts: Dict = None,
+    ) -> models.ResizeSandboxInstanceResponse:
+        """
+        沙箱实例资源升降配
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ResizeSandboxInstance"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ResizeSandboxInstanceResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

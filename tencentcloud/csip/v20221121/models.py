@@ -51848,14 +51848,17 @@ class DeleteCosAkAssetRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CosAkSet: 要删除的cos ak集合
+        :param _CosAkSet: <p>要删除的cos ak集合</p>
         :type CosAkSet: list of CosAkSet
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
         """
         self._CosAkSet = None
+        self._MemberId = None
 
     @property
     def CosAkSet(self):
-        r"""要删除的cos ak集合
+        r"""<p>要删除的cos ak集合</p>
         :rtype: list of CosAkSet
         """
         return self._CosAkSet
@@ -51863,6 +51866,17 @@ class DeleteCosAkAssetRequest(AbstractModel):
     @CosAkSet.setter
     def CosAkSet(self, CosAkSet):
         self._CosAkSet = CosAkSet
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
 
 
     def _deserialize(self, params):
@@ -51872,6 +51886,7 @@ class DeleteCosAkAssetRequest(AbstractModel):
                 obj = CosAkSet()
                 obj._deserialize(item)
                 self._CosAkSet.append(obj)
+        self._MemberId = params.get("MemberId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -51917,17 +51932,31 @@ class DeleteCosPolicyRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PolicyIdSet: 要删除的策略集合
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _PolicyIdSet: <p>要删除的策略集合</p>
         :type PolicyIdSet: list of int
-        :param _IsDeleteAll: 是否删除所有
+        :param _IsDeleteAll: <p>是否删除所有</p>
         :type IsDeleteAll: int
         """
+        self._MemberId = None
         self._PolicyIdSet = None
         self._IsDeleteAll = None
 
     @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
     def PolicyIdSet(self):
-        r"""要删除的策略集合
+        r"""<p>要删除的策略集合</p>
         :rtype: list of int
         """
         return self._PolicyIdSet
@@ -51938,7 +51967,7 @@ class DeleteCosPolicyRequest(AbstractModel):
 
     @property
     def IsDeleteAll(self):
-        r"""是否删除所有
+        r"""<p>是否删除所有</p>
         :rtype: int
         """
         return self._IsDeleteAll
@@ -51949,6 +51978,7 @@ class DeleteCosPolicyRequest(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
         self._PolicyIdSet = params.get("PolicyIdSet")
         self._IsDeleteAll = params.get("IsDeleteAll")
         memeber_set = set(params.keys())
@@ -80968,14 +80998,28 @@ class DescribeCosActionListRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Filter: 过滤器
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>过滤器</p>
         :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
         """
+        self._MemberId = None
         self._Filter = None
 
     @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
     def Filter(self):
-        r"""过滤器
+        r"""<p>过滤器</p>
         :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
         """
         return self._Filter
@@ -80986,6 +81030,7 @@ class DescribeCosActionListRequest(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
         if params.get("Filter") is not None:
             self._Filter = Filter()
             self._Filter._deserialize(params.get("Filter"))
@@ -81006,7 +81051,7 @@ class DescribeCosActionListResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Data: 列表
+        :param _Data: <p>列表</p>
         :type Data: list of CosActionInfo
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -81016,7 +81061,7 @@ class DescribeCosActionListResponse(AbstractModel):
 
     @property
     def Data(self):
-        r"""列表
+        r"""<p>列表</p>
         :rtype: list of CosActionInfo
         """
         return self._Data
@@ -81714,6 +81759,36 @@ class DescribeCosAuditAppIdListRequest(AbstractModel):
 
     """
 
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        """
+        self._MemberId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
 
 class DescribeCosAuditAppIdListResponse(AbstractModel):
     r"""DescribeCosAuditAppIdList返回参数结构体
@@ -81722,7 +81797,7 @@ class DescribeCosAuditAppIdListResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Data: 已购买appid集合
+        :param _Data: <p>已购买appid集合</p>
         :type Data: list of int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -81732,7 +81807,7 @@ class DescribeCosAuditAppIdListResponse(AbstractModel):
 
     @property
     def Data(self):
-        r"""已购买appid集合
+        r"""<p>已购买appid集合</p>
         :rtype: list of int
         """
         return self._Data
@@ -81767,10 +81842,13 @@ class DescribeCosAuditDictionaryListRequest(AbstractModel):
         r"""
         :param _DictType: <p>字典类型（RootCategory：一级分类，IdentifyRule:敏感识别数据项）</p>
         :type DictType: str
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
         :param _Filters: <p>筛选条件</p>
         :type Filters: list of WhereFilter
         """
         self._DictType = None
+        self._MemberId = None
         self._Filters = None
 
     @property
@@ -81783,6 +81861,17 @@ class DescribeCosAuditDictionaryListRequest(AbstractModel):
     @DictType.setter
     def DictType(self, DictType):
         self._DictType = DictType
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
 
     @property
     def Filters(self):
@@ -81798,6 +81887,7 @@ class DescribeCosAuditDictionaryListRequest(AbstractModel):
 
     def _deserialize(self, params):
         self._DictType = params.get("DictType")
+        self._MemberId = params.get("MemberId")
         if params.get("Filters") is not None:
             self._Filters = []
             for item in params.get("Filters"):
@@ -81867,6 +81957,36 @@ class DescribeCosAuditPayInfoRequest(AbstractModel):
 
     """
 
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        """
+        self._MemberId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
 
 class DescribeCosAuditPayInfoResponse(AbstractModel):
     r"""DescribeCosAuditPayInfo返回参数结构体
@@ -81875,7 +81995,7 @@ class DescribeCosAuditPayInfoResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CosAuditPayInfo: cos审计支付信息
+        :param _CosAuditPayInfo: <p>cos审计支付信息</p>
         :type CosAuditPayInfo: :class:`tencentcloud.csip.v20221121.models.CosAuditPayInfo`
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -81885,7 +82005,7 @@ class DescribeCosAuditPayInfoResponse(AbstractModel):
 
     @property
     def CosAuditPayInfo(self):
-        r"""cos审计支付信息
+        r"""<p>cos审计支付信息</p>
         :rtype: :class:`tencentcloud.csip.v20221121.models.CosAuditPayInfo`
         """
         return self._CosAuditPayInfo
@@ -103849,14 +103969,28 @@ class DescribeIpInvokeRecordRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Filter: 过滤条件
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>过滤条件</p>
         :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
         """
+        self._MemberId = None
         self._Filter = None
 
     @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
     def Filter(self):
-        r"""过滤条件
+        r"""<p>过滤条件</p>
         :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
         """
         return self._Filter
@@ -103867,6 +104001,7 @@ class DescribeIpInvokeRecordRequest(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
         if params.get("Filter") is not None:
             self._Filter = Filter()
             self._Filter._deserialize(params.get("Filter"))
@@ -170201,20 +170336,23 @@ class ModifyAlarmRiskStatusRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _AlarmRiskIdSet: 告警或者风险id
+        :param _AlarmRiskIdSet: <p>告警或者风险id</p>
         :type AlarmRiskIdSet: list of CosAlarmRiskIdInfo
-        :param _AlarmRiskType: 风险或告警状态  1 告警 2风险
+        :param _AlarmRiskType: <p>风险或告警状态  1 告警 2风险</p>
         :type AlarmRiskType: int
-        :param _HandleStatus: 处置状态
+        :param _HandleStatus: <p>处置状态</p>
         :type HandleStatus: int
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
         """
         self._AlarmRiskIdSet = None
         self._AlarmRiskType = None
         self._HandleStatus = None
+        self._MemberId = None
 
     @property
     def AlarmRiskIdSet(self):
-        r"""告警或者风险id
+        r"""<p>告警或者风险id</p>
         :rtype: list of CosAlarmRiskIdInfo
         """
         return self._AlarmRiskIdSet
@@ -170225,7 +170363,7 @@ class ModifyAlarmRiskStatusRequest(AbstractModel):
 
     @property
     def AlarmRiskType(self):
-        r"""风险或告警状态  1 告警 2风险
+        r"""<p>风险或告警状态  1 告警 2风险</p>
         :rtype: int
         """
         return self._AlarmRiskType
@@ -170236,7 +170374,7 @@ class ModifyAlarmRiskStatusRequest(AbstractModel):
 
     @property
     def HandleStatus(self):
-        r"""处置状态
+        r"""<p>处置状态</p>
         :rtype: int
         """
         return self._HandleStatus
@@ -170244,6 +170382,17 @@ class ModifyAlarmRiskStatusRequest(AbstractModel):
     @HandleStatus.setter
     def HandleStatus(self, HandleStatus):
         self._HandleStatus = HandleStatus
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
 
 
     def _deserialize(self, params):
@@ -170255,6 +170404,7 @@ class ModifyAlarmRiskStatusRequest(AbstractModel):
                 self._AlarmRiskIdSet.append(obj)
         self._AlarmRiskType = params.get("AlarmRiskType")
         self._HandleStatus = params.get("HandleStatus")
+        self._MemberId = params.get("MemberId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -173014,17 +173164,20 @@ class ModifyCosAuditBucketMonitorStatusRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _BucketNameSet: 存储桶集合
+        :param _BucketNameSet: <p>存储桶集合</p>
         :type BucketNameSet: list of str
-        :param _MonitorStatus: 0 关闭 1 开启
+        :param _MonitorStatus: <p>0 关闭 1 开启</p>
         :type MonitorStatus: int
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
         """
         self._BucketNameSet = None
         self._MonitorStatus = None
+        self._MemberId = None
 
     @property
     def BucketNameSet(self):
-        r"""存储桶集合
+        r"""<p>存储桶集合</p>
         :rtype: list of str
         """
         return self._BucketNameSet
@@ -173035,7 +173188,7 @@ class ModifyCosAuditBucketMonitorStatusRequest(AbstractModel):
 
     @property
     def MonitorStatus(self):
-        r"""0 关闭 1 开启
+        r"""<p>0 关闭 1 开启</p>
         :rtype: int
         """
         return self._MonitorStatus
@@ -173044,10 +173197,22 @@ class ModifyCosAuditBucketMonitorStatusRequest(AbstractModel):
     def MonitorStatus(self, MonitorStatus):
         self._MonitorStatus = MonitorStatus
 
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
 
     def _deserialize(self, params):
         self._BucketNameSet = params.get("BucketNameSet")
         self._MonitorStatus = params.get("MonitorStatus")
+        self._MemberId = params.get("MemberId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -173093,20 +173258,23 @@ class ModifyCosAuditMonitorAccountRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ResourceId: 资源id
+        :param _ResourceId: <p>资源id</p>
         :type ResourceId: str
-        :param _MonitorAppIdSet: 需要监测的appid信息
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _MonitorAppIdSet: <p>需要监测的appid信息</p>
         :type MonitorAppIdSet: list of int non-negative
-        :param _BindBucket: 选择存储桶映射关系
+        :param _BindBucket: <p>选择存储桶映射关系</p>
         :type BindBucket: list of CosBucketId
         """
         self._ResourceId = None
+        self._MemberId = None
         self._MonitorAppIdSet = None
         self._BindBucket = None
 
     @property
     def ResourceId(self):
-        r"""资源id
+        r"""<p>资源id</p>
         :rtype: str
         """
         return self._ResourceId
@@ -173116,8 +173284,19 @@ class ModifyCosAuditMonitorAccountRequest(AbstractModel):
         self._ResourceId = ResourceId
 
     @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
     def MonitorAppIdSet(self):
-        r"""需要监测的appid信息
+        r"""<p>需要监测的appid信息</p>
         :rtype: list of int non-negative
         """
         return self._MonitorAppIdSet
@@ -173128,7 +173307,7 @@ class ModifyCosAuditMonitorAccountRequest(AbstractModel):
 
     @property
     def BindBucket(self):
-        r"""选择存储桶映射关系
+        r"""<p>选择存储桶映射关系</p>
         :rtype: list of CosBucketId
         """
         return self._BindBucket
@@ -173140,6 +173319,7 @@ class ModifyCosAuditMonitorAccountRequest(AbstractModel):
 
     def _deserialize(self, params):
         self._ResourceId = params.get("ResourceId")
+        self._MemberId = params.get("MemberId")
         self._MonitorAppIdSet = params.get("MonitorAppIdSet")
         if params.get("BindBucket") is not None:
             self._BindBucket = []
@@ -173198,10 +173378,13 @@ class ModifyCosAuditObjectIdentifyStatusRequest(AbstractModel):
         :type TextIdentifyStatus: int
         :param _ImageIdentifyStatus: <p>图片识别状态</p>
         :type ImageIdentifyStatus: int
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
         """
         self._ResourceId = None
         self._TextIdentifyStatus = None
         self._ImageIdentifyStatus = None
+        self._MemberId = None
 
     @property
     def ResourceId(self):
@@ -173236,11 +173419,23 @@ class ModifyCosAuditObjectIdentifyStatusRequest(AbstractModel):
     def ImageIdentifyStatus(self, ImageIdentifyStatus):
         self._ImageIdentifyStatus = ImageIdentifyStatus
 
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
 
     def _deserialize(self, params):
         self._ResourceId = params.get("ResourceId")
         self._TextIdentifyStatus = params.get("TextIdentifyStatus")
         self._ImageIdentifyStatus = params.get("ImageIdentifyStatus")
+        self._MemberId = params.get("MemberId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -173286,6 +173481,8 @@ class ModifyCosAuditObjectSampleRateRequest(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
         :param _BucketIdSet: <p>存储桶资产id集合</p>
         :type BucketIdSet: list of int non-negative
         :param _SampleRateSet: <p>采样率集合</p>
@@ -173295,10 +173492,22 @@ class ModifyCosAuditObjectSampleRateRequest(AbstractModel):
         :param _DefaultSampleRate: <p>传入时修改 TargetAppId 的新增桶默认值； 不传时不修改默认值</p><p>取值范围：[0.001, 1]</p>
         :type DefaultSampleRate: float
         """
+        self._MemberId = None
         self._BucketIdSet = None
         self._SampleRateSet = None
         self._TargetAppId = None
         self._DefaultSampleRate = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
 
     @property
     def BucketIdSet(self):
@@ -173346,6 +173555,7 @@ class ModifyCosAuditObjectSampleRateRequest(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
         self._BucketIdSet = params.get("BucketIdSet")
         self._SampleRateSet = params.get("SampleRateSet")
         self._TargetAppId = params.get("TargetAppId")
@@ -173440,17 +173650,20 @@ class ModifyCosMarkInfoRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _BucketNameSet: 需要修改的存储桶列表
+        :param _BucketNameSet: <p>需要修改的存储桶列表</p>
         :type BucketNameSet: list of CosBucketInfo
-        :param _MarkInfo: 备注信息
+        :param _MarkInfo: <p>备注信息</p>
         :type MarkInfo: str
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
         """
         self._BucketNameSet = None
         self._MarkInfo = None
+        self._MemberId = None
 
     @property
     def BucketNameSet(self):
-        r"""需要修改的存储桶列表
+        r"""<p>需要修改的存储桶列表</p>
         :rtype: list of CosBucketInfo
         """
         return self._BucketNameSet
@@ -173461,7 +173674,7 @@ class ModifyCosMarkInfoRequest(AbstractModel):
 
     @property
     def MarkInfo(self):
-        r"""备注信息
+        r"""<p>备注信息</p>
         :rtype: str
         """
         return self._MarkInfo
@@ -173469,6 +173682,17 @@ class ModifyCosMarkInfoRequest(AbstractModel):
     @MarkInfo.setter
     def MarkInfo(self, MarkInfo):
         self._MarkInfo = MarkInfo
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
 
 
     def _deserialize(self, params):
@@ -173479,6 +173703,7 @@ class ModifyCosMarkInfoRequest(AbstractModel):
                 obj._deserialize(item)
                 self._BucketNameSet.append(obj)
         self._MarkInfo = params.get("MarkInfo")
+        self._MemberId = params.get("MemberId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -184603,17 +184828,20 @@ class ModifyPolicyStatusRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PolicyIdSet: 策略id集合
+        :param _PolicyIdSet: <p>策略id集合</p>
         :type PolicyIdSet: list of int
-        :param _Status: 状态值
+        :param _Status: <p>状态值</p>
         :type Status: int
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
         """
         self._PolicyIdSet = None
         self._Status = None
+        self._MemberId = None
 
     @property
     def PolicyIdSet(self):
-        r"""策略id集合
+        r"""<p>策略id集合</p>
         :rtype: list of int
         """
         return self._PolicyIdSet
@@ -184624,7 +184852,7 @@ class ModifyPolicyStatusRequest(AbstractModel):
 
     @property
     def Status(self):
-        r"""状态值
+        r"""<p>状态值</p>
         :rtype: int
         """
         return self._Status
@@ -184633,10 +184861,22 @@ class ModifyPolicyStatusRequest(AbstractModel):
     def Status(self, Status):
         self._Status = Status
 
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
 
     def _deserialize(self, params):
         self._PolicyIdSet = params.get("PolicyIdSet")
         self._Status = params.get("Status")
+        self._MemberId = params.get("MemberId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

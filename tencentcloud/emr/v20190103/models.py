@@ -45531,9 +45531,9 @@ class StageInfoDetail(AbstractModel):
         :type TimeConsuming: str
         :param _Id: <p>id，前端用</p>
         :type Id: int
-        :param _EndTime: <p>开始时间</p>
+        :param _EndTime: <p>结束时间</p>
         :type EndTime: str
-        :param _StartTime: <p>结束时间</p>
+        :param _StartTime: <p>开始时间</p>
         :type StartTime: str
         """
         self._Stage = None
@@ -45735,7 +45735,7 @@ class StageInfoDetail(AbstractModel):
 
     @property
     def EndTime(self):
-        r"""<p>开始时间</p>
+        r"""<p>结束时间</p>
         :rtype: str
         """
         return self._EndTime
@@ -45746,7 +45746,7 @@ class StageInfoDetail(AbstractModel):
 
     @property
     def StartTime(self):
-        r"""<p>结束时间</p>
+        r"""<p>开始时间</p>
         :rtype: str
         """
         return self._StartTime

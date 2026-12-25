@@ -256,6 +256,29 @@ class TbaasClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def GetConsortiumMemberAuthData(self, request):
+        r"""获取成员认证信息
+
+        :param request: Request instance for GetConsortiumMemberAuthData.
+        :type request: :class:`tencentcloud.tbaas.v20180416.models.GetConsortiumMemberAuthDataRequest`
+        :rtype: :class:`tencentcloud.tbaas.v20180416.models.GetConsortiumMemberAuthDataResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("GetConsortiumMemberAuthData", params, headers=headers)
+            response = json.loads(body)
+            model = models.GetConsortiumMemberAuthDataResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def GetInvokeTx(self, request):
         r"""Invoke异步调用结果查询
 
@@ -316,6 +339,29 @@ class TbaasClient(AbstractClient):
             body = self.call("GetTransactionDetailForUser", params, headers=headers)
             response = json.loads(body)
             model = models.GetTransactionDetailForUserResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def InviteConsortiumMember(self, request):
+        r"""邀请成员加入联盟
+
+        :param request: Request instance for InviteConsortiumMember.
+        :type request: :class:`tencentcloud.tbaas.v20180416.models.InviteConsortiumMemberRequest`
+        :rtype: :class:`tencentcloud.tbaas.v20180416.models.InviteConsortiumMemberResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("InviteConsortiumMember", params, headers=headers)
+            response = json.loads(body)
+            model = models.InviteConsortiumMemberResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

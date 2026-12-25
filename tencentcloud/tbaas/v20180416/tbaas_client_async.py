@@ -205,6 +205,24 @@ class TbaasClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def GetConsortiumMemberAuthData(
+            self,
+            request: models.GetConsortiumMemberAuthDataRequest,
+            opts: Dict = None,
+    ) -> models.GetConsortiumMemberAuthDataResponse:
+        """
+        获取成员认证信息
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "GetConsortiumMemberAuthData"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.GetConsortiumMemberAuthDataResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def GetInvokeTx(
             self,
             request: models.GetInvokeTxRequest,
@@ -254,6 +272,24 @@ class TbaasClient(AbstractClient):
         kwargs["action"] = "GetTransactionDetailForUser"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.GetTransactionDetailForUserResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def InviteConsortiumMember(
+            self,
+            request: models.InviteConsortiumMemberRequest,
+            opts: Dict = None,
+    ) -> models.InviteConsortiumMemberResponse:
+        """
+        邀请成员加入联盟
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "InviteConsortiumMember"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.InviteConsortiumMemberResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

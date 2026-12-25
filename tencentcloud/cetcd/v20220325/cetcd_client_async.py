@@ -97,6 +97,42 @@ class CetcdClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeleteEtcdSnapshot(
+            self,
+            request: models.DeleteEtcdSnapshotRequest,
+            opts: Dict = None,
+    ) -> models.DeleteEtcdSnapshotResponse:
+        """
+        删除etcd快照
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteEtcdSnapshot"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteEtcdSnapshotResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteEtcdSnapshotPolicy(
+            self,
+            request: models.DeleteEtcdSnapshotPolicyRequest,
+            opts: Dict = None,
+    ) -> models.DeleteEtcdSnapshotPolicyResponse:
+        """
+        删除etcd快照策略
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteEtcdSnapshotPolicy"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteEtcdSnapshotPolicyResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeEtcdAvailableVersions(
             self,
             request: models.DescribeEtcdAvailableVersionsRequest,

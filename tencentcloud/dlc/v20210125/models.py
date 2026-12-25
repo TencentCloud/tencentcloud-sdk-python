@@ -9911,9 +9911,15 @@ class CreateApiKeyRequest(AbstractModel):
         :type Name: str
         :param _ServiceId: <p>绑定的推理服务ID（可选，为空表示创建后不绑定任何服务）</p>
         :type ServiceId: str
+        :param _WorkloadId: <p>负载类型编号</p>
+        :type WorkloadId: str
+        :param _PublicKey: <p>lab 公钥</p>
+        :type PublicKey: str
         """
         self._Name = None
         self._ServiceId = None
+        self._WorkloadId = None
+        self._PublicKey = None
 
     @property
     def Name(self):
@@ -9937,10 +9943,34 @@ class CreateApiKeyRequest(AbstractModel):
     def ServiceId(self, ServiceId):
         self._ServiceId = ServiceId
 
+    @property
+    def WorkloadId(self):
+        r"""<p>负载类型编号</p>
+        :rtype: str
+        """
+        return self._WorkloadId
+
+    @WorkloadId.setter
+    def WorkloadId(self, WorkloadId):
+        self._WorkloadId = WorkloadId
+
+    @property
+    def PublicKey(self):
+        r"""<p>lab 公钥</p>
+        :rtype: str
+        """
+        return self._PublicKey
+
+    @PublicKey.setter
+    def PublicKey(self, PublicKey):
+        self._PublicKey = PublicKey
+
 
     def _deserialize(self, params):
         self._Name = params.get("Name")
         self._ServiceId = params.get("ServiceId")
+        self._WorkloadId = params.get("WorkloadId")
+        self._PublicKey = params.get("PublicKey")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -9980,6 +10010,18 @@ class CreateApiKeyResponse(AbstractModel):
         :type UpdateTime: int
         :param _SubAccountUin: <p>子账号UIN（实际操作者）</p>
         :type SubAccountUin: str
+        :param _WorkloadId: <p>负载类型编号</p>
+        :type WorkloadId: str
+        :param _ExpiresAt: <p>apikey 过期时间</p>
+        :type ExpiresAt: int
+        :param _TunnelUrl: <p>通道类型</p>
+        :type TunnelUrl: str
+        :param _HostKey: <p>Lab 上 SSH 服务的主机公钥</p>
+        :type HostKey: str
+        :param _User: <p>用户名称</p>
+        :type User: str
+        :param _DashboardUrl: <p>访问地址</p>
+        :type DashboardUrl: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -9994,6 +10036,12 @@ class CreateApiKeyResponse(AbstractModel):
         self._CreateTime = None
         self._UpdateTime = None
         self._SubAccountUin = None
+        self._WorkloadId = None
+        self._ExpiresAt = None
+        self._TunnelUrl = None
+        self._HostKey = None
+        self._User = None
+        self._DashboardUrl = None
         self._RequestId = None
 
     @property
@@ -10118,6 +10166,72 @@ class CreateApiKeyResponse(AbstractModel):
         self._SubAccountUin = SubAccountUin
 
     @property
+    def WorkloadId(self):
+        r"""<p>负载类型编号</p>
+        :rtype: str
+        """
+        return self._WorkloadId
+
+    @WorkloadId.setter
+    def WorkloadId(self, WorkloadId):
+        self._WorkloadId = WorkloadId
+
+    @property
+    def ExpiresAt(self):
+        r"""<p>apikey 过期时间</p>
+        :rtype: int
+        """
+        return self._ExpiresAt
+
+    @ExpiresAt.setter
+    def ExpiresAt(self, ExpiresAt):
+        self._ExpiresAt = ExpiresAt
+
+    @property
+    def TunnelUrl(self):
+        r"""<p>通道类型</p>
+        :rtype: str
+        """
+        return self._TunnelUrl
+
+    @TunnelUrl.setter
+    def TunnelUrl(self, TunnelUrl):
+        self._TunnelUrl = TunnelUrl
+
+    @property
+    def HostKey(self):
+        r"""<p>Lab 上 SSH 服务的主机公钥</p>
+        :rtype: str
+        """
+        return self._HostKey
+
+    @HostKey.setter
+    def HostKey(self, HostKey):
+        self._HostKey = HostKey
+
+    @property
+    def User(self):
+        r"""<p>用户名称</p>
+        :rtype: str
+        """
+        return self._User
+
+    @User.setter
+    def User(self, User):
+        self._User = User
+
+    @property
+    def DashboardUrl(self):
+        r"""<p>访问地址</p>
+        :rtype: str
+        """
+        return self._DashboardUrl
+
+    @DashboardUrl.setter
+    def DashboardUrl(self, DashboardUrl):
+        self._DashboardUrl = DashboardUrl
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -10141,6 +10255,12 @@ class CreateApiKeyResponse(AbstractModel):
         self._CreateTime = params.get("CreateTime")
         self._UpdateTime = params.get("UpdateTime")
         self._SubAccountUin = params.get("SubAccountUin")
+        self._WorkloadId = params.get("WorkloadId")
+        self._ExpiresAt = params.get("ExpiresAt")
+        self._TunnelUrl = params.get("TunnelUrl")
+        self._HostKey = params.get("HostKey")
+        self._User = params.get("User")
+        self._DashboardUrl = params.get("DashboardUrl")
         self._RequestId = params.get("RequestId")
 
 

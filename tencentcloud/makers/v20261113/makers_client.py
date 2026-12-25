@@ -417,6 +417,29 @@ class MakersClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DeletePlatformMiddleware(self, request):
+        r"""删除平台请求中间件
+
+        :param request: Request instance for DeletePlatformMiddleware.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DeletePlatformMiddlewareRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DeletePlatformMiddlewareResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeletePlatformMiddleware", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeletePlatformMiddlewareResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DeleteProject(self, request):
         r"""删除项目。进行中的构建会阻止删除。
 
@@ -923,6 +946,52 @@ class MakersClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribePlatformMiddleware(self, request):
+        r"""查询平台请求中间件。
+
+        :param request: Request instance for DescribePlatformMiddleware.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribePlatformMiddlewareRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribePlatformMiddlewareResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribePlatformMiddleware", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribePlatformMiddlewareResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribePlatformMiddlewareToken(self, request):
+        r"""查询平台中间件上传Token。
+
+        :param request: Request instance for DescribePlatformMiddlewareToken.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribePlatformMiddlewareTokenRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribePlatformMiddlewareTokenResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribePlatformMiddlewareToken", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribePlatformMiddlewareTokenResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeProjectDatabases(self, request):
         r"""列出某项目已绑定的库，按绑定时间降序。已删除的库不出现。
 
@@ -1190,6 +1259,36 @@ class MakersClient(AbstractClient):
             body = self.call("ModifyEventSubscriptions", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyEventSubscriptionsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyPlatformMiddleware(self, request):
+        r"""修改平台请求中间件。
+        此接口无法直接上传文件或上传代码内容，正确步骤如下：
+
+        1. 先使用DescribePlatformMiddlewareToken查询腾讯云COS临时秘钥
+        2. 使用第一步的临时秘钥将中间件内容传至平台COS桶。
+        3. 调用此接口传入DescribePlatformMiddlewareToken返回的SourceKey和FileName。
+
+        否则此接口会报错。
+
+        :param request: Request instance for ModifyPlatformMiddleware.
+        :type request: :class:`tencentcloud.makers.v20261113.models.ModifyPlatformMiddlewareRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.ModifyPlatformMiddlewareResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyPlatformMiddleware", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyPlatformMiddlewareResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

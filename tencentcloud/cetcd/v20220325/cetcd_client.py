@@ -118,6 +118,52 @@ class CetcdClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DeleteEtcdSnapshot(self, request):
+        r"""删除etcd快照
+
+        :param request: Request instance for DeleteEtcdSnapshot.
+        :type request: :class:`tencentcloud.cetcd.v20220325.models.DeleteEtcdSnapshotRequest`
+        :rtype: :class:`tencentcloud.cetcd.v20220325.models.DeleteEtcdSnapshotResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteEtcdSnapshot", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteEtcdSnapshotResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteEtcdSnapshotPolicy(self, request):
+        r"""删除etcd快照策略
+
+        :param request: Request instance for DeleteEtcdSnapshotPolicy.
+        :type request: :class:`tencentcloud.cetcd.v20220325.models.DeleteEtcdSnapshotPolicyRequest`
+        :rtype: :class:`tencentcloud.cetcd.v20220325.models.DeleteEtcdSnapshotPolicyResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteEtcdSnapshotPolicy", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteEtcdSnapshotPolicyResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeEtcdAvailableVersions(self, request):
         r"""查看etcd可用版本
 

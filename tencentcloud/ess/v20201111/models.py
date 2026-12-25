@@ -1094,6 +1094,123 @@ class ApproverOption(AbstractModel):
         
 
 
+class ApproverPinCode(AbstractModel):
+    r"""签署方PinCode
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RecipientId: <p>签署方的参与角色 ID，为 32 位字符串</p>
+        :type RecipientId: str
+        :param _PinCode: <h2>PinCode计算规则</h2>  <p>当使用 PIN 码授权签进行身份验证时，需要按以下规则生成 <code>PinCode</code>。</p>  <h3 id="计算公式">计算公式</h3>  <pre><code class="language-text">PinCode = HMAC_SHA256(SHA256(PIN 码)，合同名称) </code></pre>  <p>示例： PinCode = HMAC_SHA256(SHA256("v0ZIwH8lRDLsWRHJWJT7PR05FoXdl4S2")，"给张三的入职合同")</p>  <table> <thead> <tr> <th>参数</th> <th>说明</th> </tr> </thead>  <tbody> <tr> <td><strong>PIN 码</strong></td> <td>企业员工、他方(合作方)企业、个人授权的 PIN 码</td> </tr>  <tr> <td><strong>合同名称</strong></td> <td>签署流程名称，即FlowName，<font color="#FF0000">需去除合同名称前后空格后再进行计算</font></td> </tr>   </tbody> </table>
+        :type PinCode: str
+        """
+        self._RecipientId = None
+        self._PinCode = None
+
+    @property
+    def RecipientId(self):
+        r"""<p>签署方的参与角色 ID，为 32 位字符串</p>
+        :rtype: str
+        """
+        return self._RecipientId
+
+    @RecipientId.setter
+    def RecipientId(self, RecipientId):
+        self._RecipientId = RecipientId
+
+    @property
+    def PinCode(self):
+        r"""<h2>PinCode计算规则</h2>  <p>当使用 PIN 码授权签进行身份验证时，需要按以下规则生成 <code>PinCode</code>。</p>  <h3 id="计算公式">计算公式</h3>  <pre><code class="language-text">PinCode = HMAC_SHA256(SHA256(PIN 码)，合同名称) </code></pre>  <p>示例： PinCode = HMAC_SHA256(SHA256("v0ZIwH8lRDLsWRHJWJT7PR05FoXdl4S2")，"给张三的入职合同")</p>  <table> <thead> <tr> <th>参数</th> <th>说明</th> </tr> </thead>  <tbody> <tr> <td><strong>PIN 码</strong></td> <td>企业员工、他方(合作方)企业、个人授权的 PIN 码</td> </tr>  <tr> <td><strong>合同名称</strong></td> <td>签署流程名称，即FlowName，<font color="#FF0000">需去除合同名称前后空格后再进行计算</font></td> </tr>   </tbody> </table>
+        :rtype: str
+        """
+        return self._PinCode
+
+    @PinCode.setter
+    def PinCode(self, PinCode):
+        self._PinCode = PinCode
+
+
+    def _deserialize(self, params):
+        self._RecipientId = params.get("RecipientId")
+        self._PinCode = params.get("PinCode")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ApproverPinUpdateResult(AbstractModel):
+    r"""签署方PinCode更新结果
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RecipientId: <p>签署方的参与角色 ID，为 32 位字符串</p>
+        :type RecipientId: str
+        :param _Success: <p>是否成功</p>
+        :type Success: bool
+        :param _FailReason: <p>失败原因，仅在更新失败时返回</p>
+        :type FailReason: str
+        """
+        self._RecipientId = None
+        self._Success = None
+        self._FailReason = None
+
+    @property
+    def RecipientId(self):
+        r"""<p>签署方的参与角色 ID，为 32 位字符串</p>
+        :rtype: str
+        """
+        return self._RecipientId
+
+    @RecipientId.setter
+    def RecipientId(self, RecipientId):
+        self._RecipientId = RecipientId
+
+    @property
+    def Success(self):
+        r"""<p>是否成功</p>
+        :rtype: bool
+        """
+        return self._Success
+
+    @Success.setter
+    def Success(self, Success):
+        self._Success = Success
+
+    @property
+    def FailReason(self):
+        r"""<p>失败原因，仅在更新失败时返回</p>
+        :rtype: str
+        """
+        return self._FailReason
+
+    @FailReason.setter
+    def FailReason(self, FailReason):
+        self._FailReason = FailReason
+
+
+    def _deserialize(self, params):
+        self._RecipientId = params.get("RecipientId")
+        self._Success = params.get("Success")
+        self._FailReason = params.get("FailReason")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ApproverRestriction(AbstractModel):
     r"""指定签署人限制项
 
@@ -32684,6 +32801,62 @@ class FlowApproverDetail(AbstractModel):
         
 
 
+class FlowApproverPinCodeInfo(AbstractModel):
+    r"""合同中多个签署方PinCode信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _FlowId: <p>合同ID</p>
+        :type FlowId: str
+        :param _ApproverPinCodes: <p>签署方PinCode信息</p>
+        :type ApproverPinCodes: list of ApproverPinCode
+        """
+        self._FlowId = None
+        self._ApproverPinCodes = None
+
+    @property
+    def FlowId(self):
+        r"""<p>合同ID</p>
+        :rtype: str
+        """
+        return self._FlowId
+
+    @FlowId.setter
+    def FlowId(self, FlowId):
+        self._FlowId = FlowId
+
+    @property
+    def ApproverPinCodes(self):
+        r"""<p>签署方PinCode信息</p>
+        :rtype: list of ApproverPinCode
+        """
+        return self._ApproverPinCodes
+
+    @ApproverPinCodes.setter
+    def ApproverPinCodes(self, ApproverPinCodes):
+        self._ApproverPinCodes = ApproverPinCodes
+
+
+    def _deserialize(self, params):
+        self._FlowId = params.get("FlowId")
+        if params.get("ApproverPinCodes") is not None:
+            self._ApproverPinCodes = []
+            for item in params.get("ApproverPinCodes"):
+                obj = ApproverPinCode()
+                obj._deserialize(item)
+                self._ApproverPinCodes.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class FlowApproverUrlInfo(AbstractModel):
     r"""签署链接信息。
 
@@ -34670,6 +34843,78 @@ class FlowOperateLimit(AbstractModel):
 
     def _deserialize(self, params):
         self._NoRelease = params.get("NoRelease")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class FlowPinUpdateResult(AbstractModel):
+    r"""合同签署方PInCode更新结果
+    同一合同下各签署方独立成败，允许部分成功
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _FlowId: <p>合同ID</p>
+        :type FlowId: str
+        :param _ResultStatus: <p>此合同下签署人PinCode更新汇总结果状态</p><p>枚举值：</p><ul><li>0： 全部成功</li><li>1： 部分成功</li><li>2： 全部失败</li></ul>
+        :type ResultStatus: int
+        :param _ApproverResults: <p>此合同下所有签署人PinCode更新的具体结果</p>
+        :type ApproverResults: list of ApproverPinUpdateResult
+        """
+        self._FlowId = None
+        self._ResultStatus = None
+        self._ApproverResults = None
+
+    @property
+    def FlowId(self):
+        r"""<p>合同ID</p>
+        :rtype: str
+        """
+        return self._FlowId
+
+    @FlowId.setter
+    def FlowId(self, FlowId):
+        self._FlowId = FlowId
+
+    @property
+    def ResultStatus(self):
+        r"""<p>此合同下签署人PinCode更新汇总结果状态</p><p>枚举值：</p><ul><li>0： 全部成功</li><li>1： 部分成功</li><li>2： 全部失败</li></ul>
+        :rtype: int
+        """
+        return self._ResultStatus
+
+    @ResultStatus.setter
+    def ResultStatus(self, ResultStatus):
+        self._ResultStatus = ResultStatus
+
+    @property
+    def ApproverResults(self):
+        r"""<p>此合同下所有签署人PinCode更新的具体结果</p>
+        :rtype: list of ApproverPinUpdateResult
+        """
+        return self._ApproverResults
+
+    @ApproverResults.setter
+    def ApproverResults(self, ApproverResults):
+        self._ApproverResults = ApproverResults
+
+
+    def _deserialize(self, params):
+        self._FlowId = params.get("FlowId")
+        self._ResultStatus = params.get("ResultStatus")
+        if params.get("ApproverResults") is not None:
+            self._ApproverResults = []
+            for item in params.get("ApproverResults"):
+                obj = ApproverPinUpdateResult()
+                obj._deserialize(item)
+                self._ApproverResults.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -37883,6 +38128,129 @@ class ModifyExtendedServiceResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._OperateUrl = params.get("OperateUrl")
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyFlowApproverPinCodesRequest(AbstractModel):
+    r"""ModifyFlowApproverPinCodes请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Operator: <p>执行本接口操作的员工信息。<br>注: <code>在调用此接口时，请确保指定的员工已获得所需的接口调用权限，并具备接口传入的相应资源的数据权限。</code></p>
+        :type Operator: :class:`tencentcloud.ess.v20201111.models.UserInfo`
+        :param _FlowPinCodes: <p>待更新的合同及其签署方PIN码，单次最多100个合同（合同组请传子合同id）</p>
+        :type FlowPinCodes: list of FlowApproverPinCodeInfo
+        :param _Agent: <p>代理相关应用信息，如集团主企业代子企业操作的场景中ProxyOrganizationId必填</p>
+        :type Agent: :class:`tencentcloud.ess.v20201111.models.Agent`
+        """
+        self._Operator = None
+        self._FlowPinCodes = None
+        self._Agent = None
+
+    @property
+    def Operator(self):
+        r"""<p>执行本接口操作的员工信息。<br>注: <code>在调用此接口时，请确保指定的员工已获得所需的接口调用权限，并具备接口传入的相应资源的数据权限。</code></p>
+        :rtype: :class:`tencentcloud.ess.v20201111.models.UserInfo`
+        """
+        return self._Operator
+
+    @Operator.setter
+    def Operator(self, Operator):
+        self._Operator = Operator
+
+    @property
+    def FlowPinCodes(self):
+        r"""<p>待更新的合同及其签署方PIN码，单次最多100个合同（合同组请传子合同id）</p>
+        :rtype: list of FlowApproverPinCodeInfo
+        """
+        return self._FlowPinCodes
+
+    @FlowPinCodes.setter
+    def FlowPinCodes(self, FlowPinCodes):
+        self._FlowPinCodes = FlowPinCodes
+
+    @property
+    def Agent(self):
+        r"""<p>代理相关应用信息，如集团主企业代子企业操作的场景中ProxyOrganizationId必填</p>
+        :rtype: :class:`tencentcloud.ess.v20201111.models.Agent`
+        """
+        return self._Agent
+
+    @Agent.setter
+    def Agent(self, Agent):
+        self._Agent = Agent
+
+
+    def _deserialize(self, params):
+        if params.get("Operator") is not None:
+            self._Operator = UserInfo()
+            self._Operator._deserialize(params.get("Operator"))
+        if params.get("FlowPinCodes") is not None:
+            self._FlowPinCodes = []
+            for item in params.get("FlowPinCodes"):
+                obj = FlowApproverPinCodeInfo()
+                obj._deserialize(item)
+                self._FlowPinCodes.append(obj)
+        if params.get("Agent") is not None:
+            self._Agent = Agent()
+            self._Agent._deserialize(params.get("Agent"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyFlowApproverPinCodesResponse(AbstractModel):
+    r"""ModifyFlowApproverPinCodes返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _FlowResults: <p>逐合同更新结果（顺序与请求一致）；同一合同下各签署方独立成败，允许部分成功</p>
+        :type FlowResults: list of FlowPinUpdateResult
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._FlowResults = None
+        self._RequestId = None
+
+    @property
+    def FlowResults(self):
+        r"""<p>逐合同更新结果（顺序与请求一致）；同一合同下各签署方独立成败，允许部分成功</p>
+        :rtype: list of FlowPinUpdateResult
+        """
+        return self._FlowResults
+
+    @FlowResults.setter
+    def FlowResults(self, FlowResults):
+        self._FlowResults = FlowResults
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("FlowResults") is not None:
+            self._FlowResults = []
+            for item in params.get("FlowResults"):
+                obj = FlowPinUpdateResult()
+                obj._deserialize(item)
+                self._FlowResults.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -44080,13 +44448,11 @@ class SignUrl(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _AppSignUrl: 跳转至电子签名小程序签署的链接地址。
-适用于客户端APP及小程序直接唤起电子签名小程序。
+        :param _AppSignUrl: <p>跳转至电子签名小程序签署的链接地址。<br>适用于客户端APP及小程序直接唤起电子签名小程序。</p>
         :type AppSignUrl: str
-        :param _EffectiveTime: 签署链接有效时间，格式类似"2022-08-05 15:55:01"
+        :param _EffectiveTime: <p>签署链接有效时间，格式类似&quot;2022-08-05 15:55:01&quot;</p>
         :type EffectiveTime: str
-        :param _HttpSignUrl: 跳转至电子签名小程序签署的链接地址，格式类似于https://essurl.cn/xxx。
-打开此链接将会展示H5中间页面，随后唤起电子签名小程序以进行合同签署。
+        :param _HttpSignUrl: <p>跳转至电子签名小程序签署的链接地址，格式类似于https://res.ess.tencent.cn/xxxxx。<br>打开此链接将会展示H5中间页面，随后唤起电子签名小程序以进行合同签署。</p>
         :type HttpSignUrl: str
         """
         self._AppSignUrl = None
@@ -44095,8 +44461,7 @@ class SignUrl(AbstractModel):
 
     @property
     def AppSignUrl(self):
-        r"""跳转至电子签名小程序签署的链接地址。
-适用于客户端APP及小程序直接唤起电子签名小程序。
+        r"""<p>跳转至电子签名小程序签署的链接地址。<br>适用于客户端APP及小程序直接唤起电子签名小程序。</p>
         :rtype: str
         """
         return self._AppSignUrl
@@ -44107,7 +44472,7 @@ class SignUrl(AbstractModel):
 
     @property
     def EffectiveTime(self):
-        r"""签署链接有效时间，格式类似"2022-08-05 15:55:01"
+        r"""<p>签署链接有效时间，格式类似&quot;2022-08-05 15:55:01&quot;</p>
         :rtype: str
         """
         return self._EffectiveTime
@@ -44118,8 +44483,7 @@ class SignUrl(AbstractModel):
 
     @property
     def HttpSignUrl(self):
-        r"""跳转至电子签名小程序签署的链接地址，格式类似于https://essurl.cn/xxx。
-打开此链接将会展示H5中间页面，随后唤起电子签名小程序以进行合同签署。
+        r"""<p>跳转至电子签名小程序签署的链接地址，格式类似于https://res.ess.tencent.cn/xxxxx。<br>打开此链接将会展示H5中间页面，随后唤起电子签名小程序以进行合同签署。</p>
         :rtype: str
         """
         return self._HttpSignUrl

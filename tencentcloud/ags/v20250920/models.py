@@ -849,6 +849,295 @@ class ApproveRegistryRecordResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class AsyncTask(AbstractModel):
+    r"""异步任务
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: <p>异步任务 ID。变配任务的 ID 由 ResizeSandboxInstance 接口返回。</p>
+        :type TaskId: str
+        :param _TaskType: <p>异步任务类型。SANDBOX_INSTANCE_RESIZE 表示沙箱实例变配。</p>
+        :type TaskType: str
+        :param _ResourceId: <p>任务关联的资源 ID。变配任务中为沙箱实例 ID。</p>
+        :type ResourceId: str
+        :param _CreateTime: <p>任务创建时间，采用 RFC 3339 格式，使用 UTC 时间。</p>
+        :type CreateTime: str
+        :param _FinishTime: <p>任务结束时间，采用 RFC 3339 格式，使用 UTC 时间。任务尚未结束时不返回。</p>
+        :type FinishTime: str
+        :param _Error: <p>任务失败时返回的错误码和错误描述。</p>
+        :type Error: :class:`tencentcloud.ags.v20250920.models.AsyncTaskError`
+        :param _Details: <p>与任务类型对应的执行详情。沙箱实例变配任务可查看 Resize 字段。</p>
+        :type Details: :class:`tencentcloud.ags.v20250920.models.AsyncTaskDetails`
+        """
+        self._TaskId = None
+        self._TaskType = None
+        self._ResourceId = None
+        self._CreateTime = None
+        self._FinishTime = None
+        self._Error = None
+        self._Details = None
+
+    @property
+    def TaskId(self):
+        r"""<p>异步任务 ID。变配任务的 ID 由 ResizeSandboxInstance 接口返回。</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def TaskType(self):
+        r"""<p>异步任务类型。SANDBOX_INSTANCE_RESIZE 表示沙箱实例变配。</p>
+        :rtype: str
+        """
+        return self._TaskType
+
+    @TaskType.setter
+    def TaskType(self, TaskType):
+        self._TaskType = TaskType
+
+    @property
+    def ResourceId(self):
+        r"""<p>任务关联的资源 ID。变配任务中为沙箱实例 ID。</p>
+        :rtype: str
+        """
+        return self._ResourceId
+
+    @ResourceId.setter
+    def ResourceId(self, ResourceId):
+        self._ResourceId = ResourceId
+
+    @property
+    def CreateTime(self):
+        r"""<p>任务创建时间，采用 RFC 3339 格式，使用 UTC 时间。</p>
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def FinishTime(self):
+        r"""<p>任务结束时间，采用 RFC 3339 格式，使用 UTC 时间。任务尚未结束时不返回。</p>
+        :rtype: str
+        """
+        return self._FinishTime
+
+    @FinishTime.setter
+    def FinishTime(self, FinishTime):
+        self._FinishTime = FinishTime
+
+    @property
+    def Error(self):
+        r"""<p>任务失败时返回的错误码和错误描述。</p>
+        :rtype: :class:`tencentcloud.ags.v20250920.models.AsyncTaskError`
+        """
+        return self._Error
+
+    @Error.setter
+    def Error(self, Error):
+        self._Error = Error
+
+    @property
+    def Details(self):
+        r"""<p>与任务类型对应的执行详情。沙箱实例变配任务可查看 Resize 字段。</p>
+        :rtype: :class:`tencentcloud.ags.v20250920.models.AsyncTaskDetails`
+        """
+        return self._Details
+
+    @Details.setter
+    def Details(self, Details):
+        self._Details = Details
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._TaskType = params.get("TaskType")
+        self._ResourceId = params.get("ResourceId")
+        self._CreateTime = params.get("CreateTime")
+        self._FinishTime = params.get("FinishTime")
+        if params.get("Error") is not None:
+            self._Error = AsyncTaskError()
+            self._Error._deserialize(params.get("Error"))
+        if params.get("Details") is not None:
+            self._Details = AsyncTaskDetails()
+            self._Details._deserialize(params.get("Details"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AsyncTaskDetails(AbstractModel):
+    r"""异步任务详情
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Resize: <p>沙箱实例变配任务详情，包含原规格、目标规格及是否保留内存。</p>
+        :type Resize: :class:`tencentcloud.ags.v20250920.models.AsyncTaskResizeDetails`
+        """
+        self._Resize = None
+
+    @property
+    def Resize(self):
+        r"""<p>沙箱实例变配任务详情，包含原规格、目标规格及是否保留内存。</p>
+        :rtype: :class:`tencentcloud.ags.v20250920.models.AsyncTaskResizeDetails`
+        """
+        return self._Resize
+
+    @Resize.setter
+    def Resize(self, Resize):
+        self._Resize = Resize
+
+
+    def _deserialize(self, params):
+        if params.get("Resize") is not None:
+            self._Resize = AsyncTaskResizeDetails()
+            self._Resize._deserialize(params.get("Resize"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AsyncTaskError(AbstractModel):
+    r"""异步任务错误信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Code: <p>任务失败的错误码。FailedOperation.ResizeRolledBack 表示变配失败，实例已回退至原规格。</p>
+        :type Code: str
+        :param _Message: <p>任务失败的原因，可结合错误码判断是否需要检查实例状态后再重试。</p>
+        :type Message: str
+        """
+        self._Code = None
+        self._Message = None
+
+    @property
+    def Code(self):
+        r"""<p>任务失败的错误码。FailedOperation.ResizeRolledBack 表示变配失败，实例已回退至原规格。</p>
+        :rtype: str
+        """
+        return self._Code
+
+    @Code.setter
+    def Code(self, Code):
+        self._Code = Code
+
+    @property
+    def Message(self):
+        r"""<p>任务失败的原因，可结合错误码判断是否需要检查实例状态后再重试。</p>
+        :rtype: str
+        """
+        return self._Message
+
+    @Message.setter
+    def Message(self, Message):
+        self._Message = Message
+
+
+    def _deserialize(self, params):
+        self._Code = params.get("Code")
+        self._Message = params.get("Message")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AsyncTaskResizeDetails(AbstractModel):
+    r"""变配异步任务详情
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _PreserveMemory: <p>是否保留进程内存。当前仅支持 false，恢复后需重新启动业务进程。</p>
+        :type PreserveMemory: bool
+        :param _SourceResources: <p>本次变配前的主容器规格。</p>
+        :type SourceResources: :class:`tencentcloud.ags.v20250920.models.ResizeResources`
+        :param _TargetResources: <p>本次变配请求指定的主容器目标规格。</p>
+        :type TargetResources: :class:`tencentcloud.ags.v20250920.models.ResizeResources`
+        """
+        self._PreserveMemory = None
+        self._SourceResources = None
+        self._TargetResources = None
+
+    @property
+    def PreserveMemory(self):
+        r"""<p>是否保留进程内存。当前仅支持 false，恢复后需重新启动业务进程。</p>
+        :rtype: bool
+        """
+        return self._PreserveMemory
+
+    @PreserveMemory.setter
+    def PreserveMemory(self, PreserveMemory):
+        self._PreserveMemory = PreserveMemory
+
+    @property
+    def SourceResources(self):
+        r"""<p>本次变配前的主容器规格。</p>
+        :rtype: :class:`tencentcloud.ags.v20250920.models.ResizeResources`
+        """
+        return self._SourceResources
+
+    @SourceResources.setter
+    def SourceResources(self, SourceResources):
+        self._SourceResources = SourceResources
+
+    @property
+    def TargetResources(self):
+        r"""<p>本次变配请求指定的主容器目标规格。</p>
+        :rtype: :class:`tencentcloud.ags.v20250920.models.ResizeResources`
+        """
+        return self._TargetResources
+
+    @TargetResources.setter
+    def TargetResources(self, TargetResources):
+        self._TargetResources = TargetResources
+
+
+    def _deserialize(self, params):
+        self._PreserveMemory = params.get("PreserveMemory")
+        if params.get("SourceResources") is not None:
+            self._SourceResources = ResizeResources()
+            self._SourceResources._deserialize(params.get("SourceResources"))
+        if params.get("TargetResources") is not None:
+            self._TargetResources = ResizeResources()
+            self._TargetResources._deserialize(params.get("TargetResources"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class CLSConfig(AbstractModel):
     r"""沙箱工具日志推送CLS相关配置
 
@@ -7292,6 +7581,132 @@ class DescribeAPIKeyListResponse(AbstractModel):
                 obj._deserialize(item)
                 self._APIKeySet.append(obj)
         self._TotalCount = params.get("TotalCount")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeAsyncTaskRequest(AbstractModel):
+    r"""DescribeAsyncTask请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: <p>异步任务 ID。查询变配结果时，传入 ResizeSandboxInstance 返回的 ResizeTaskId。未传入时须同时指定 TaskType 和 ResourceId。</p>
+        :type TaskId: str
+        :param _TaskType: <p>异步任务类型。沙箱实例变配使用 SANDBOX_INSTANCE_RESIZE。按实例查询时须同时指定 ResourceId。</p>
+        :type TaskType: str
+        :param _ResourceId: <p>任务关联的资源 ID。查询沙箱实例变配任务时填写实例 ID，并指定 TaskType。未指定 TaskId 时返回该实例最近一次变配任务。</p>
+        :type ResourceId: str
+        """
+        self._TaskId = None
+        self._TaskType = None
+        self._ResourceId = None
+
+    @property
+    def TaskId(self):
+        r"""<p>异步任务 ID。查询变配结果时，传入 ResizeSandboxInstance 返回的 ResizeTaskId。未传入时须同时指定 TaskType 和 ResourceId。</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def TaskType(self):
+        r"""<p>异步任务类型。沙箱实例变配使用 SANDBOX_INSTANCE_RESIZE。按实例查询时须同时指定 ResourceId。</p>
+        :rtype: str
+        """
+        return self._TaskType
+
+    @TaskType.setter
+    def TaskType(self, TaskType):
+        self._TaskType = TaskType
+
+    @property
+    def ResourceId(self):
+        r"""<p>任务关联的资源 ID。查询沙箱实例变配任务时填写实例 ID，并指定 TaskType。未指定 TaskId 时返回该实例最近一次变配任务。</p>
+        :rtype: str
+        """
+        return self._ResourceId
+
+    @ResourceId.setter
+    def ResourceId(self, ResourceId):
+        self._ResourceId = ResourceId
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._TaskType = params.get("TaskType")
+        self._ResourceId = params.get("ResourceId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAsyncTaskResponse(AbstractModel):
+    r"""DescribeAsyncTask返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskStatus: <p>任务状态。NOT_FOUND 表示未找到匹配任务，PROCESSING 表示处理中，SUCCEEDED 表示成功，FAILED 表示失败。失败时可查看 AsyncTask.Error。</p>
+        :type TaskStatus: str
+        :param _AsyncTask: <p>匹配的异步任务信息。TaskStatus 为 NOT_FOUND 时不返回此字段。</p>
+        :type AsyncTask: :class:`tencentcloud.ags.v20250920.models.AsyncTask`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TaskStatus = None
+        self._AsyncTask = None
+        self._RequestId = None
+
+    @property
+    def TaskStatus(self):
+        r"""<p>任务状态。NOT_FOUND 表示未找到匹配任务，PROCESSING 表示处理中，SUCCEEDED 表示成功，FAILED 表示失败。失败时可查看 AsyncTask.Error。</p>
+        :rtype: str
+        """
+        return self._TaskStatus
+
+    @TaskStatus.setter
+    def TaskStatus(self, TaskStatus):
+        self._TaskStatus = TaskStatus
+
+    @property
+    def AsyncTask(self):
+        r"""<p>匹配的异步任务信息。TaskStatus 为 NOT_FOUND 时不返回此字段。</p>
+        :rtype: :class:`tencentcloud.ags.v20250920.models.AsyncTask`
+        """
+        return self._AsyncTask
+
+    @AsyncTask.setter
+    def AsyncTask(self, AsyncTask):
+        self._AsyncTask = AsyncTask
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TaskStatus = params.get("TaskStatus")
+        if params.get("AsyncTask") is not None:
+            self._AsyncTask = AsyncTask()
+            self._AsyncTask._deserialize(params.get("AsyncTask"))
         self._RequestId = params.get("RequestId")
 
 
@@ -16004,6 +16419,185 @@ class RejectRegistryRecordResponse(AbstractModel):
         if params.get("Version") is not None:
             self._Version = CloudRecordVersion()
             self._Version._deserialize(params.get("Version"))
+        self._RequestId = params.get("RequestId")
+
+
+class ResizeResources(AbstractModel):
+    r"""自定义沙箱实例需要调整的 CPU 和内存规格配置。
+    - CPU 配置。例如 2 表示 2 核，2000m 表示 2000 毫核
+    - 内存配置。例如 4Gi 或 4096Mi
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CPU: <p>沙箱实例主容器的 CPU 规格。可按核或毫核指定，例如 2 和 2000m 均表示 2 核。</p>
+        :type CPU: str
+        :param _Memory: <p>沙箱实例主容器的内存规格。使用 Gi 或 Mi 指定，例如 4Gi 和 4096Mi 均表示 4 GiB。</p>
+        :type Memory: str
+        """
+        self._CPU = None
+        self._Memory = None
+
+    @property
+    def CPU(self):
+        r"""<p>沙箱实例主容器的 CPU 规格。可按核或毫核指定，例如 2 和 2000m 均表示 2 核。</p>
+        :rtype: str
+        """
+        return self._CPU
+
+    @CPU.setter
+    def CPU(self, CPU):
+        self._CPU = CPU
+
+    @property
+    def Memory(self):
+        r"""<p>沙箱实例主容器的内存规格。使用 Gi 或 Mi 指定，例如 4Gi 和 4096Mi 均表示 4 GiB。</p>
+        :rtype: str
+        """
+        return self._Memory
+
+    @Memory.setter
+    def Memory(self, Memory):
+        self._Memory = Memory
+
+
+    def _deserialize(self, params):
+        self._CPU = params.get("CPU")
+        self._Memory = params.get("Memory")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ResizeSandboxInstanceRequest(AbstractModel):
+    r"""ResizeSandboxInstance请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InstanceId: <p>待变配的自定义沙箱实例 ID。</p>
+        :type InstanceId: str
+        :param _Resources: <p>主容器的目标规格。需同时指定 CPU 和内存。</p>
+        :type Resources: :class:`tencentcloud.ags.v20250920.models.ResizeResources`
+        :param _PreserveMemory: <p>是否保留进程内存。当前仅支持传入 false，运行中的实例会重启，进程内存不会保留。</p>
+        :type PreserveMemory: bool
+        :param _ClientToken: <p>用于保证请求幂等性的客户端令牌，区分大小写，最长 64 个字符。重试同一请求时请保持令牌和请求参数不变。</p>
+        :type ClientToken: str
+        """
+        self._InstanceId = None
+        self._Resources = None
+        self._PreserveMemory = None
+        self._ClientToken = None
+
+    @property
+    def InstanceId(self):
+        r"""<p>待变配的自定义沙箱实例 ID。</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def Resources(self):
+        r"""<p>主容器的目标规格。需同时指定 CPU 和内存。</p>
+        :rtype: :class:`tencentcloud.ags.v20250920.models.ResizeResources`
+        """
+        return self._Resources
+
+    @Resources.setter
+    def Resources(self, Resources):
+        self._Resources = Resources
+
+    @property
+    def PreserveMemory(self):
+        r"""<p>是否保留进程内存。当前仅支持传入 false，运行中的实例会重启，进程内存不会保留。</p>
+        :rtype: bool
+        """
+        return self._PreserveMemory
+
+    @PreserveMemory.setter
+    def PreserveMemory(self, PreserveMemory):
+        self._PreserveMemory = PreserveMemory
+
+    @property
+    def ClientToken(self):
+        r"""<p>用于保证请求幂等性的客户端令牌，区分大小写，最长 64 个字符。重试同一请求时请保持令牌和请求参数不变。</p>
+        :rtype: str
+        """
+        return self._ClientToken
+
+    @ClientToken.setter
+    def ClientToken(self, ClientToken):
+        self._ClientToken = ClientToken
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        if params.get("Resources") is not None:
+            self._Resources = ResizeResources()
+            self._Resources._deserialize(params.get("Resources"))
+        self._PreserveMemory = params.get("PreserveMemory")
+        self._ClientToken = params.get("ClientToken")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ResizeSandboxInstanceResponse(AbstractModel):
+    r"""ResizeSandboxInstance返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ResizeTaskId: <p>变配任务 ID。返回该 ID 表示请求已受理。将其作为 TaskId 传给 DescribeAsyncTask 可查询执行结果。</p>
+        :type ResizeTaskId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ResizeTaskId = None
+        self._RequestId = None
+
+    @property
+    def ResizeTaskId(self):
+        r"""<p>变配任务 ID。返回该 ID 表示请求已受理。将其作为 TaskId 传给 DescribeAsyncTask 可查询执行结果。</p>
+        :rtype: str
+        """
+        return self._ResizeTaskId
+
+    @ResizeTaskId.setter
+    def ResizeTaskId(self, ResizeTaskId):
+        self._ResizeTaskId = ResizeTaskId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._ResizeTaskId = params.get("ResizeTaskId")
         self._RequestId = params.get("RequestId")
 
 

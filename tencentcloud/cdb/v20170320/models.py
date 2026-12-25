@@ -420,19 +420,19 @@ class AddressInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ResourceId: 地址的资源id标识。
+        :param _ResourceId: <p>地址的资源id标识。</p>
         :type ResourceId: str
-        :param _UniqVpcId: 地址所在的vpc。
+        :param _UniqVpcId: <p>地址所在的vpc。</p>
         :type UniqVpcId: str
-        :param _UniqSubnetId: 地址所在的子网。
+        :param _UniqSubnetId: <p>地址所在的子网。</p>
         :type UniqSubnetId: str
-        :param _Vip: 地址的vip。
+        :param _Vip: <p>地址的vip。</p>
         :type Vip: str
-        :param _VPort: 地址的端口。
+        :param _VPort: <p>地址的端口。</p>
         :type VPort: int
-        :param _WanDomain: 外网地址域名。
+        :param _WanDomain: <p>外网地址域名。</p>
         :type WanDomain: str
-        :param _WanPort: 外网地址端口。
+        :param _WanPort: <p>外网地址端口。</p>
         :type WanPort: int
         """
         self._ResourceId = None
@@ -445,7 +445,7 @@ class AddressInfo(AbstractModel):
 
     @property
     def ResourceId(self):
-        r"""地址的资源id标识。
+        r"""<p>地址的资源id标识。</p>
         :rtype: str
         """
         return self._ResourceId
@@ -456,7 +456,7 @@ class AddressInfo(AbstractModel):
 
     @property
     def UniqVpcId(self):
-        r"""地址所在的vpc。
+        r"""<p>地址所在的vpc。</p>
         :rtype: str
         """
         return self._UniqVpcId
@@ -467,7 +467,7 @@ class AddressInfo(AbstractModel):
 
     @property
     def UniqSubnetId(self):
-        r"""地址所在的子网。
+        r"""<p>地址所在的子网。</p>
         :rtype: str
         """
         return self._UniqSubnetId
@@ -478,7 +478,7 @@ class AddressInfo(AbstractModel):
 
     @property
     def Vip(self):
-        r"""地址的vip。
+        r"""<p>地址的vip。</p>
         :rtype: str
         """
         return self._Vip
@@ -489,7 +489,7 @@ class AddressInfo(AbstractModel):
 
     @property
     def VPort(self):
-        r"""地址的端口。
+        r"""<p>地址的端口。</p>
         :rtype: int
         """
         return self._VPort
@@ -500,7 +500,7 @@ class AddressInfo(AbstractModel):
 
     @property
     def WanDomain(self):
-        r"""外网地址域名。
+        r"""<p>外网地址域名。</p>
         :rtype: str
         """
         return self._WanDomain
@@ -511,7 +511,7 @@ class AddressInfo(AbstractModel):
 
     @property
     def WanPort(self):
-        r"""外网地址端口。
+        r"""<p>外网地址端口。</p>
         :rtype: int
         """
         return self._WanPort
@@ -36250,53 +36250,53 @@ class RoInstanceInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _MasterInstanceId: RO组对应的主实例的ID
+        :param _MasterInstanceId: <p>RO组对应的主实例的ID</p>
         :type MasterInstanceId: str
-        :param _RoStatus: RO实例在RO组内的状态，可能的值：online-在线，offline-下线
+        :param _RoStatus: <p>RO实例在RO组内的状态，可能的值：online-在线，offline-下线</p>
         :type RoStatus: str
-        :param _OfflineTime: RO实例在RO组内上一次下线的时间
+        :param _OfflineTime: <p>RO实例在RO组内上一次下线的时间</p>
         :type OfflineTime: str
-        :param _Weight: RO实例在RO组内的权重
+        :param _Weight: <p>RO实例在RO组内的权重</p>
         :type Weight: int
-        :param _Region: RO实例所在区域名称，如ap-shanghai
+        :param _Region: <p>RO实例所在区域名称，如ap-shanghai</p>
         :type Region: str
-        :param _Zone: RO可用区的正式名称，如 ap-shanghai-2
+        :param _Zone: <p>RO可用区的正式名称，如 ap-shanghai-2</p>
         :type Zone: str
-        :param _InstanceId: RO实例ID，格式如：cdbro-c1nl9rpv
+        :param _InstanceId: <p>RO实例ID，格式如：cdbro-c1nl9rpv</p>
         :type InstanceId: str
-        :param _Status: RO实例状态，可能返回值：0-创建中，1-运行中，3-异地RO（仅在使用DescribeDBInstances查询主实例信息时，返回值中异地RO的状态恒等于3，其他场景下无此值），4-删除中
+        :param _Status: <p>RO实例状态，可能返回值：0-创建中，1-运行中，3-异地RO（仅在使用DescribeDBInstances查询主实例信息时，返回值中异地RO的状态恒等于3，其他场景下无此值），4-删除中</p>
         :type Status: int
-        :param _InstanceType: 实例类型，可能返回值：1-主实例，2-灾备实例，3-只读实例
+        :param _InstanceType: <p>实例类型，可能返回值：1-主实例，2-灾备实例，3-只读实例</p>
         :type InstanceType: int
-        :param _InstanceName: RO实例名称
+        :param _InstanceName: <p>RO实例名称</p>
         :type InstanceName: str
-        :param _HourFeeStatus: 按量计费状态，可能的取值：1-正常，2-欠费
+        :param _HourFeeStatus: <p>按量计费状态，可能的取值：1-正常，2-欠费</p>
         :type HourFeeStatus: int
-        :param _TaskStatus: RO实例任务状态，可能返回值：<br>0-没有任务<br>1-升级中<br>2-数据导入中<br>3-开放Slave中<br>4-外网访问开通中<br>5-批量操作执行中<br>6-回档中<br>7-外网访问关闭中<br>8-密码修改中<br>9-实例名修改中<br>10-重启中<br>12-自建迁移中<br>13-删除库表中<br>14-灾备实例创建同步中
+        :param _TaskStatus: <p>RO实例任务状态，可能返回值：<br>0-没有任务<br>1-升级中<br>2-数据导入中<br>3-开放Slave中<br>4-外网访问开通中<br>5-批量操作执行中<br>6-回档中<br>7-外网访问关闭中<br>8-密码修改中<br>9-实例名修改中<br>10-重启中<br>12-自建迁移中<br>13-删除库表中<br>14-灾备实例创建同步中</p>
         :type TaskStatus: int
-        :param _Memory: RO实例内存大小，单位：MB
+        :param _Memory: <p>RO实例内存大小，单位：MB</p>
         :type Memory: int
-        :param _Volume: RO实例硬盘大小，单位：GB
+        :param _Volume: <p>RO实例硬盘大小，单位：GB</p>
         :type Volume: int
-        :param _Qps: 每次查询数量
+        :param _Qps: <p>每次查询数量</p>
         :type Qps: int
-        :param _Vip: RO实例的内网IP地址
+        :param _Vip: <p>RO实例的内网IP地址</p>
         :type Vip: str
-        :param _Vport: RO实例访问端口
+        :param _Vport: <p>RO实例访问端口</p>
         :type Vport: int
-        :param _VpcId: RO实例所在私有网络ID
+        :param _VpcId: <p>RO实例所在私有网络ID</p>
         :type VpcId: int
-        :param _SubnetId: RO实例所在私有网络子网ID
+        :param _SubnetId: <p>RO实例所在私有网络子网ID</p>
         :type SubnetId: int
-        :param _DeviceType: RO实例规格描述，目前可取值 CUSTOM
+        :param _DeviceType: <p>RO实例规格描述，目前可取值 CUSTOM</p>
         :type DeviceType: str
-        :param _EngineVersion: RO实例数据库引擎版本，可能返回值：5.1、5.5、5.6、5.7、8.0
+        :param _EngineVersion: <p>RO实例数据库引擎版本，可能返回值：5.1、5.5、5.6、5.7、8.0</p>
         :type EngineVersion: str
-        :param _DeadlineTime: RO实例到期时间，时间格式：yyyy-mm-dd hh:mm:ss，如实例为按量计费模式，则此字段值为0000-00-00 00:00:00
+        :param _DeadlineTime: <p>RO实例到期时间，时间格式：yyyy-mm-dd hh:mm:ss，如实例为按量计费模式，则此字段值为0000-00-00 00:00:00</p>
         :type DeadlineTime: str
-        :param _PayType: RO实例计费类型，可能返回值：0-包年包月，1-按量计费，2-后付费月结
+        :param _PayType: <p>RO实例计费类型，可能返回值：0-包年包月，1-按量计费，2-后付费月结</p>
         :type PayType: int
-        :param _ReplicationStatus: RO延迟复制状态。
+        :param _ReplicationStatus: <p>RO延迟复制状态。</p>
         :type ReplicationStatus: str
         """
         self._MasterInstanceId = None
@@ -36326,7 +36326,7 @@ class RoInstanceInfo(AbstractModel):
 
     @property
     def MasterInstanceId(self):
-        r"""RO组对应的主实例的ID
+        r"""<p>RO组对应的主实例的ID</p>
         :rtype: str
         """
         return self._MasterInstanceId
@@ -36337,7 +36337,7 @@ class RoInstanceInfo(AbstractModel):
 
     @property
     def RoStatus(self):
-        r"""RO实例在RO组内的状态，可能的值：online-在线，offline-下线
+        r"""<p>RO实例在RO组内的状态，可能的值：online-在线，offline-下线</p>
         :rtype: str
         """
         return self._RoStatus
@@ -36348,7 +36348,7 @@ class RoInstanceInfo(AbstractModel):
 
     @property
     def OfflineTime(self):
-        r"""RO实例在RO组内上一次下线的时间
+        r"""<p>RO实例在RO组内上一次下线的时间</p>
         :rtype: str
         """
         return self._OfflineTime
@@ -36359,7 +36359,7 @@ class RoInstanceInfo(AbstractModel):
 
     @property
     def Weight(self):
-        r"""RO实例在RO组内的权重
+        r"""<p>RO实例在RO组内的权重</p>
         :rtype: int
         """
         return self._Weight
@@ -36370,7 +36370,7 @@ class RoInstanceInfo(AbstractModel):
 
     @property
     def Region(self):
-        r"""RO实例所在区域名称，如ap-shanghai
+        r"""<p>RO实例所在区域名称，如ap-shanghai</p>
         :rtype: str
         """
         return self._Region
@@ -36381,7 +36381,7 @@ class RoInstanceInfo(AbstractModel):
 
     @property
     def Zone(self):
-        r"""RO可用区的正式名称，如 ap-shanghai-2
+        r"""<p>RO可用区的正式名称，如 ap-shanghai-2</p>
         :rtype: str
         """
         return self._Zone
@@ -36392,7 +36392,7 @@ class RoInstanceInfo(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""RO实例ID，格式如：cdbro-c1nl9rpv
+        r"""<p>RO实例ID，格式如：cdbro-c1nl9rpv</p>
         :rtype: str
         """
         return self._InstanceId
@@ -36403,7 +36403,7 @@ class RoInstanceInfo(AbstractModel):
 
     @property
     def Status(self):
-        r"""RO实例状态，可能返回值：0-创建中，1-运行中，3-异地RO（仅在使用DescribeDBInstances查询主实例信息时，返回值中异地RO的状态恒等于3，其他场景下无此值），4-删除中
+        r"""<p>RO实例状态，可能返回值：0-创建中，1-运行中，3-异地RO（仅在使用DescribeDBInstances查询主实例信息时，返回值中异地RO的状态恒等于3，其他场景下无此值），4-删除中</p>
         :rtype: int
         """
         return self._Status
@@ -36414,7 +36414,7 @@ class RoInstanceInfo(AbstractModel):
 
     @property
     def InstanceType(self):
-        r"""实例类型，可能返回值：1-主实例，2-灾备实例，3-只读实例
+        r"""<p>实例类型，可能返回值：1-主实例，2-灾备实例，3-只读实例</p>
         :rtype: int
         """
         return self._InstanceType
@@ -36425,7 +36425,7 @@ class RoInstanceInfo(AbstractModel):
 
     @property
     def InstanceName(self):
-        r"""RO实例名称
+        r"""<p>RO实例名称</p>
         :rtype: str
         """
         return self._InstanceName
@@ -36436,7 +36436,7 @@ class RoInstanceInfo(AbstractModel):
 
     @property
     def HourFeeStatus(self):
-        r"""按量计费状态，可能的取值：1-正常，2-欠费
+        r"""<p>按量计费状态，可能的取值：1-正常，2-欠费</p>
         :rtype: int
         """
         return self._HourFeeStatus
@@ -36447,7 +36447,7 @@ class RoInstanceInfo(AbstractModel):
 
     @property
     def TaskStatus(self):
-        r"""RO实例任务状态，可能返回值：<br>0-没有任务<br>1-升级中<br>2-数据导入中<br>3-开放Slave中<br>4-外网访问开通中<br>5-批量操作执行中<br>6-回档中<br>7-外网访问关闭中<br>8-密码修改中<br>9-实例名修改中<br>10-重启中<br>12-自建迁移中<br>13-删除库表中<br>14-灾备实例创建同步中
+        r"""<p>RO实例任务状态，可能返回值：<br>0-没有任务<br>1-升级中<br>2-数据导入中<br>3-开放Slave中<br>4-外网访问开通中<br>5-批量操作执行中<br>6-回档中<br>7-外网访问关闭中<br>8-密码修改中<br>9-实例名修改中<br>10-重启中<br>12-自建迁移中<br>13-删除库表中<br>14-灾备实例创建同步中</p>
         :rtype: int
         """
         return self._TaskStatus
@@ -36458,7 +36458,7 @@ class RoInstanceInfo(AbstractModel):
 
     @property
     def Memory(self):
-        r"""RO实例内存大小，单位：MB
+        r"""<p>RO实例内存大小，单位：MB</p>
         :rtype: int
         """
         return self._Memory
@@ -36469,7 +36469,7 @@ class RoInstanceInfo(AbstractModel):
 
     @property
     def Volume(self):
-        r"""RO实例硬盘大小，单位：GB
+        r"""<p>RO实例硬盘大小，单位：GB</p>
         :rtype: int
         """
         return self._Volume
@@ -36480,7 +36480,7 @@ class RoInstanceInfo(AbstractModel):
 
     @property
     def Qps(self):
-        r"""每次查询数量
+        r"""<p>每次查询数量</p>
         :rtype: int
         """
         return self._Qps
@@ -36491,7 +36491,7 @@ class RoInstanceInfo(AbstractModel):
 
     @property
     def Vip(self):
-        r"""RO实例的内网IP地址
+        r"""<p>RO实例的内网IP地址</p>
         :rtype: str
         """
         return self._Vip
@@ -36502,7 +36502,7 @@ class RoInstanceInfo(AbstractModel):
 
     @property
     def Vport(self):
-        r"""RO实例访问端口
+        r"""<p>RO实例访问端口</p>
         :rtype: int
         """
         return self._Vport
@@ -36513,7 +36513,7 @@ class RoInstanceInfo(AbstractModel):
 
     @property
     def VpcId(self):
-        r"""RO实例所在私有网络ID
+        r"""<p>RO实例所在私有网络ID</p>
         :rtype: int
         """
         return self._VpcId
@@ -36524,7 +36524,7 @@ class RoInstanceInfo(AbstractModel):
 
     @property
     def SubnetId(self):
-        r"""RO实例所在私有网络子网ID
+        r"""<p>RO实例所在私有网络子网ID</p>
         :rtype: int
         """
         return self._SubnetId
@@ -36535,7 +36535,7 @@ class RoInstanceInfo(AbstractModel):
 
     @property
     def DeviceType(self):
-        r"""RO实例规格描述，目前可取值 CUSTOM
+        r"""<p>RO实例规格描述，目前可取值 CUSTOM</p>
         :rtype: str
         """
         return self._DeviceType
@@ -36546,7 +36546,7 @@ class RoInstanceInfo(AbstractModel):
 
     @property
     def EngineVersion(self):
-        r"""RO实例数据库引擎版本，可能返回值：5.1、5.5、5.6、5.7、8.0
+        r"""<p>RO实例数据库引擎版本，可能返回值：5.1、5.5、5.6、5.7、8.0</p>
         :rtype: str
         """
         return self._EngineVersion
@@ -36557,7 +36557,7 @@ class RoInstanceInfo(AbstractModel):
 
     @property
     def DeadlineTime(self):
-        r"""RO实例到期时间，时间格式：yyyy-mm-dd hh:mm:ss，如实例为按量计费模式，则此字段值为0000-00-00 00:00:00
+        r"""<p>RO实例到期时间，时间格式：yyyy-mm-dd hh:mm:ss，如实例为按量计费模式，则此字段值为0000-00-00 00:00:00</p>
         :rtype: str
         """
         return self._DeadlineTime
@@ -36568,7 +36568,7 @@ class RoInstanceInfo(AbstractModel):
 
     @property
     def PayType(self):
-        r"""RO实例计费类型，可能返回值：0-包年包月，1-按量计费，2-后付费月结
+        r"""<p>RO实例计费类型，可能返回值：0-包年包月，1-按量计费，2-后付费月结</p>
         :rtype: int
         """
         return self._PayType
@@ -36579,7 +36579,7 @@ class RoInstanceInfo(AbstractModel):
 
     @property
     def ReplicationStatus(self):
-        r"""RO延迟复制状态。
+        r"""<p>RO延迟复制状态。</p>
         :rtype: str
         """
         return self._ReplicationStatus
@@ -36631,15 +36631,15 @@ class RoVipInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _RoVipStatus: 只读vip状态
+        :param _RoVipStatus: <p>只读vip状态</p>
         :type RoVipStatus: int
-        :param _RoSubnetId: 只读vip的子网
+        :param _RoSubnetId: <p>只读vip的子网</p>
         :type RoSubnetId: int
-        :param _RoVpcId: 只读vip的私有网络
+        :param _RoVpcId: <p>只读vip的私有网络</p>
         :type RoVpcId: int
-        :param _RoVport: 只读vip的端口号
+        :param _RoVport: <p>只读vip的端口号</p>
         :type RoVport: int
-        :param _RoVip: 只读vip
+        :param _RoVip: <p>只读vip</p>
         :type RoVip: str
         """
         self._RoVipStatus = None
@@ -36650,7 +36650,7 @@ class RoVipInfo(AbstractModel):
 
     @property
     def RoVipStatus(self):
-        r"""只读vip状态
+        r"""<p>只读vip状态</p>
         :rtype: int
         """
         return self._RoVipStatus
@@ -36661,7 +36661,7 @@ class RoVipInfo(AbstractModel):
 
     @property
     def RoSubnetId(self):
-        r"""只读vip的子网
+        r"""<p>只读vip的子网</p>
         :rtype: int
         """
         return self._RoSubnetId
@@ -36672,7 +36672,7 @@ class RoVipInfo(AbstractModel):
 
     @property
     def RoVpcId(self):
-        r"""只读vip的私有网络
+        r"""<p>只读vip的私有网络</p>
         :rtype: int
         """
         return self._RoVpcId
@@ -36683,7 +36683,7 @@ class RoVipInfo(AbstractModel):
 
     @property
     def RoVport(self):
-        r"""只读vip的端口号
+        r"""<p>只读vip的端口号</p>
         :rtype: int
         """
         return self._RoVport
@@ -36694,7 +36694,7 @@ class RoVipInfo(AbstractModel):
 
     @property
     def RoVip(self):
-        r"""只读vip
+        r"""<p>只读vip</p>
         :rtype: str
         """
         return self._RoVip

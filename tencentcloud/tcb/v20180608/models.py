@@ -4519,6 +4519,172 @@ class BuildStepStatus(AbstractModel):
         
 
 
+class CfsConfig(AbstractModel):
+    r"""同[CfsConfig](https://document.capi.woa.com/document/product/583/17244#CfsConfig)
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CfsInsList: <p>文件系统配置列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CfsInsList: list of CfsIns
+        """
+        self._CfsInsList = None
+
+    @property
+    def CfsInsList(self):
+        r"""<p>文件系统配置列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of CfsIns
+        """
+        return self._CfsInsList
+
+    @CfsInsList.setter
+    def CfsInsList(self, CfsInsList):
+        self._CfsInsList = CfsInsList
+
+
+    def _deserialize(self, params):
+        if params.get("CfsInsList") is not None:
+            self._CfsInsList = []
+            for item in params.get("CfsInsList"):
+                obj = CfsIns()
+                obj._deserialize(item)
+                self._CfsInsList.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CfsIns(AbstractModel):
+    r"""同[CfsInsInfo](https://document.capi.woa.com/document/product/583/17244#CfsInsInfo)
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CfsId: <p>文件系统ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CfsId: str
+        :param _MountInsId: <p>mount id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MountInsId: str
+        :param _LocalMountDir: <p>本地mount路径</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LocalMountDir: str
+        :param _RemoteMountDir: <p>远程mount地址</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type RemoteMountDir: str
+        :param _UserId: <p>用户id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type UserId: str
+        :param _UserGroupId: <p>用户组id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type UserGroupId: str
+        """
+        self._CfsId = None
+        self._MountInsId = None
+        self._LocalMountDir = None
+        self._RemoteMountDir = None
+        self._UserId = None
+        self._UserGroupId = None
+
+    @property
+    def CfsId(self):
+        r"""<p>文件系统ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CfsId
+
+    @CfsId.setter
+    def CfsId(self, CfsId):
+        self._CfsId = CfsId
+
+    @property
+    def MountInsId(self):
+        r"""<p>mount id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._MountInsId
+
+    @MountInsId.setter
+    def MountInsId(self, MountInsId):
+        self._MountInsId = MountInsId
+
+    @property
+    def LocalMountDir(self):
+        r"""<p>本地mount路径</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._LocalMountDir
+
+    @LocalMountDir.setter
+    def LocalMountDir(self, LocalMountDir):
+        self._LocalMountDir = LocalMountDir
+
+    @property
+    def RemoteMountDir(self):
+        r"""<p>远程mount地址</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._RemoteMountDir
+
+    @RemoteMountDir.setter
+    def RemoteMountDir(self, RemoteMountDir):
+        self._RemoteMountDir = RemoteMountDir
+
+    @property
+    def UserId(self):
+        r"""<p>用户id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._UserId
+
+    @UserId.setter
+    def UserId(self, UserId):
+        self._UserId = UserId
+
+    @property
+    def UserGroupId(self):
+        r"""<p>用户组id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._UserGroupId
+
+    @UserGroupId.setter
+    def UserGroupId(self, UserGroupId):
+        self._UserGroupId = UserGroupId
+
+
+    def _deserialize(self, params):
+        self._CfsId = params.get("CfsId")
+        self._MountInsId = params.get("MountInsId")
+        self._LocalMountDir = params.get("LocalMountDir")
+        self._RemoteMountDir = params.get("RemoteMountDir")
+        self._UserId = params.get("UserId")
+        self._UserGroupId = params.get("UserGroupId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class CheckTcbServiceRequest(AbstractModel):
     r"""CheckTcbService请求参数结构体
 
@@ -8182,16 +8348,24 @@ class CreateFunctionRequest(AbstractModel):
         :type ProtocolType: str
         :param _Environment: <p>环境变量</p>
         :type Environment: :class:`tencentcloud.tcb.v20180608.models.FunctionEnvironment`
+        :param _InstanceConcurrencyConfig: <p>单实例多并发配置。只支持Web函数。</p>
+        :type InstanceConcurrencyConfig: :class:`tencentcloud.tcb.v20180608.models.InstanceConcurrencyConfig`
         :param _InitTimeout: <p>函数初始化超时时间，默认 65s，镜像部署函数默认 90s。</p>
         :type InitTimeout: int
+        :param _ProtocolParams: <p>HTTP函数配置ProtocolType访问协议，当前协议可配置的参数</p>
+        :type ProtocolParams: :class:`tencentcloud.tcb.v20180608.models.ProtocolParams`
         :param _CodeSource: <p>代码来源，支持ZipFile, Cos, Demo 其中之一</p>
         :type CodeSource: str
         :param _VpcConfig: <p>函数的私有网络配置</p>
         :type VpcConfig: :class:`tencentcloud.tcb.v20180608.models.FunctionVpcConfig`
         :param _Layers: <p>函数要关联的Layer版本列表，Layer会按照在列表中顺序依次覆盖。</p>
         :type Layers: list of FunctionLayer
+        :param _DeadLetterConfig: <p>死信队列参数</p>
+        :type DeadLetterConfig: :class:`tencentcloud.tcb.v20180608.models.DeadLetterConfig`
         :param _PublicNetConfig: <p>公网访问配置</p>
         :type PublicNetConfig: :class:`tencentcloud.tcb.v20180608.models.FunctionPublicNetConfig`
+        :param _CfsConfig: <p>文件系统配置参数，用于云函数挂载文件系统</p>
+        :type CfsConfig: :class:`tencentcloud.tcb.v20180608.models.CfsConfig`
         :param _AsyncRunEnable: <p>是否开启异步属性，TRUE 为开启，FALSE为关闭</p>
         :type AsyncRunEnable: str
         :param _TraceEnable: <p>是否开启事件追踪，TRUE 为开启，FALSE为关闭</p>
@@ -8202,6 +8376,8 @@ class CreateFunctionRequest(AbstractModel):
         :type AutoDeployClsTopicIndex: str
         :param _DnsCache: <p>是否开启Dns缓存能力。只支持EVENT函数。默认为FALSE，TRUE 为开启，FALSE为关闭</p>
         :type DnsCache: str
+        :param _IntranetConfig: <p>内网访问配置</p>
+        :type IntranetConfig: :class:`tencentcloud.tcb.v20180608.models.IntranetConfigIn`
         :param _EipConfig: <p>EipConfig固定ip配置</p>
         :type EipConfig: :class:`tencentcloud.tcb.v20180608.models.FunctionEipConfigFixed`
         """
@@ -8223,16 +8399,21 @@ class CreateFunctionRequest(AbstractModel):
         self._Type = None
         self._ProtocolType = None
         self._Environment = None
+        self._InstanceConcurrencyConfig = None
         self._InitTimeout = None
+        self._ProtocolParams = None
         self._CodeSource = None
         self._VpcConfig = None
         self._Layers = None
+        self._DeadLetterConfig = None
         self._PublicNetConfig = None
+        self._CfsConfig = None
         self._AsyncRunEnable = None
         self._TraceEnable = None
         self._AutoCreateClsTopic = None
         self._AutoDeployClsTopicIndex = None
         self._DnsCache = None
+        self._IntranetConfig = None
         self._EipConfig = None
 
     @property
@@ -8434,6 +8615,17 @@ class CreateFunctionRequest(AbstractModel):
         self._Environment = Environment
 
     @property
+    def InstanceConcurrencyConfig(self):
+        r"""<p>单实例多并发配置。只支持Web函数。</p>
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.InstanceConcurrencyConfig`
+        """
+        return self._InstanceConcurrencyConfig
+
+    @InstanceConcurrencyConfig.setter
+    def InstanceConcurrencyConfig(self, InstanceConcurrencyConfig):
+        self._InstanceConcurrencyConfig = InstanceConcurrencyConfig
+
+    @property
     def InitTimeout(self):
         r"""<p>函数初始化超时时间，默认 65s，镜像部署函数默认 90s。</p>
         :rtype: int
@@ -8443,6 +8635,17 @@ class CreateFunctionRequest(AbstractModel):
     @InitTimeout.setter
     def InitTimeout(self, InitTimeout):
         self._InitTimeout = InitTimeout
+
+    @property
+    def ProtocolParams(self):
+        r"""<p>HTTP函数配置ProtocolType访问协议，当前协议可配置的参数</p>
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.ProtocolParams`
+        """
+        return self._ProtocolParams
+
+    @ProtocolParams.setter
+    def ProtocolParams(self, ProtocolParams):
+        self._ProtocolParams = ProtocolParams
 
     @property
     def CodeSource(self):
@@ -8478,6 +8681,17 @@ class CreateFunctionRequest(AbstractModel):
         self._Layers = Layers
 
     @property
+    def DeadLetterConfig(self):
+        r"""<p>死信队列参数</p>
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.DeadLetterConfig`
+        """
+        return self._DeadLetterConfig
+
+    @DeadLetterConfig.setter
+    def DeadLetterConfig(self, DeadLetterConfig):
+        self._DeadLetterConfig = DeadLetterConfig
+
+    @property
     def PublicNetConfig(self):
         r"""<p>公网访问配置</p>
         :rtype: :class:`tencentcloud.tcb.v20180608.models.FunctionPublicNetConfig`
@@ -8487,6 +8701,17 @@ class CreateFunctionRequest(AbstractModel):
     @PublicNetConfig.setter
     def PublicNetConfig(self, PublicNetConfig):
         self._PublicNetConfig = PublicNetConfig
+
+    @property
+    def CfsConfig(self):
+        r"""<p>文件系统配置参数，用于云函数挂载文件系统</p>
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.CfsConfig`
+        """
+        return self._CfsConfig
+
+    @CfsConfig.setter
+    def CfsConfig(self, CfsConfig):
+        self._CfsConfig = CfsConfig
 
     @property
     def AsyncRunEnable(self):
@@ -8544,6 +8769,17 @@ class CreateFunctionRequest(AbstractModel):
         self._DnsCache = DnsCache
 
     @property
+    def IntranetConfig(self):
+        r"""<p>内网访问配置</p>
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.IntranetConfigIn`
+        """
+        return self._IntranetConfig
+
+    @IntranetConfig.setter
+    def IntranetConfig(self, IntranetConfig):
+        self._IntranetConfig = IntranetConfig
+
+    @property
     def EipConfig(self):
         r"""<p>EipConfig固定ip配置</p>
         :rtype: :class:`tencentcloud.tcb.v20180608.models.FunctionEipConfigFixed`
@@ -8580,7 +8816,13 @@ class CreateFunctionRequest(AbstractModel):
         if params.get("Environment") is not None:
             self._Environment = FunctionEnvironment()
             self._Environment._deserialize(params.get("Environment"))
+        if params.get("InstanceConcurrencyConfig") is not None:
+            self._InstanceConcurrencyConfig = InstanceConcurrencyConfig()
+            self._InstanceConcurrencyConfig._deserialize(params.get("InstanceConcurrencyConfig"))
         self._InitTimeout = params.get("InitTimeout")
+        if params.get("ProtocolParams") is not None:
+            self._ProtocolParams = ProtocolParams()
+            self._ProtocolParams._deserialize(params.get("ProtocolParams"))
         self._CodeSource = params.get("CodeSource")
         if params.get("VpcConfig") is not None:
             self._VpcConfig = FunctionVpcConfig()
@@ -8591,14 +8833,23 @@ class CreateFunctionRequest(AbstractModel):
                 obj = FunctionLayer()
                 obj._deserialize(item)
                 self._Layers.append(obj)
+        if params.get("DeadLetterConfig") is not None:
+            self._DeadLetterConfig = DeadLetterConfig()
+            self._DeadLetterConfig._deserialize(params.get("DeadLetterConfig"))
         if params.get("PublicNetConfig") is not None:
             self._PublicNetConfig = FunctionPublicNetConfig()
             self._PublicNetConfig._deserialize(params.get("PublicNetConfig"))
+        if params.get("CfsConfig") is not None:
+            self._CfsConfig = CfsConfig()
+            self._CfsConfig._deserialize(params.get("CfsConfig"))
         self._AsyncRunEnable = params.get("AsyncRunEnable")
         self._TraceEnable = params.get("TraceEnable")
         self._AutoCreateClsTopic = params.get("AutoCreateClsTopic")
         self._AutoDeployClsTopicIndex = params.get("AutoDeployClsTopicIndex")
         self._DnsCache = params.get("DnsCache")
+        if params.get("IntranetConfig") is not None:
+            self._IntranetConfig = IntranetConfigIn()
+            self._IntranetConfig._deserialize(params.get("IntranetConfig"))
         if params.get("EipConfig") is not None:
             self._EipConfig = FunctionEipConfigFixed()
             self._EipConfig._deserialize(params.get("EipConfig"))
@@ -10732,6 +10983,78 @@ class DbInstance(AbstractModel):
         self._EnvId = params.get("EnvId")
         self._InstanceId = params.get("InstanceId")
         self._Schema = params.get("Schema")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeadLetterConfig(AbstractModel):
+    r"""同[DeadLetterConfig](https://document.capi.woa.com/document/product/583/17244#DeadLetterConfig)
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Type: <p>类型（如 cos、cmq）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Type: str
+        :param _Name: <p>资源名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Name: str
+        :param _FilterType: <p>过滤类型</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type FilterType: str
+        """
+        self._Type = None
+        self._Name = None
+        self._FilterType = None
+
+    @property
+    def Type(self):
+        r"""<p>类型（如 cos、cmq）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def Name(self):
+        r"""<p>资源名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def FilterType(self):
+        r"""<p>过滤类型</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._FilterType
+
+    @FilterType.setter
+    def FilterType(self, FilterType):
+        self._FilterType = FilterType
+
+
+    def _deserialize(self, params):
+        self._Type = params.get("Type")
+        self._Name = params.get("Name")
+        self._FilterType = params.get("FilterType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -16790,10 +17113,24 @@ class DescribeEnvInfoResponse(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _EnvInfo: <p>环境资源详情</p>
+        :type EnvInfo: :class:`tencentcloud.tcb.v20180608.models.EnvInfoInner`
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
+        self._EnvInfo = None
         self._RequestId = None
+
+    @property
+    def EnvInfo(self):
+        r"""<p>环境资源详情</p>
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.EnvInfoInner`
+        """
+        return self._EnvInfo
+
+    @EnvInfo.setter
+    def EnvInfo(self, EnvInfo):
+        self._EnvInfo = EnvInfo
 
     @property
     def RequestId(self):
@@ -16808,6 +17145,9 @@ class DescribeEnvInfoResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        if params.get("EnvInfo") is not None:
+            self._EnvInfo = EnvInfoInner()
+            self._EnvInfo._deserialize(params.get("EnvInfo"))
         self._RequestId = params.get("RequestId")
 
 
@@ -21885,6 +22225,12 @@ class DropIndex(AbstractModel):
         
 
 
+class EipConfig(AbstractModel):
+    r"""同[EipConfigOut](https://document.capi.woa.com/document/product/583/17244#EipConfigOut)
+
+    """
+
+
 class EipOutConfig(AbstractModel):
     r"""同[EipOutConfig](https://document.capi.woa.com/document/product/583/17244#EipOutConfig)
 
@@ -23046,6 +23392,42 @@ class EnvInfo(AbstractModel):
                 obj._deserialize(item)
                 self._PostgreSQL.append(obj)
         self._PlatformId = params.get("PlatformId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EnvInfoInner(AbstractModel):
+    r"""EnvInfo，环境详细信息（公司内部版）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CircleEndTime: <p>当前周期结束时间</p>
+        :type CircleEndTime: str
+        """
+        self._CircleEndTime = None
+
+    @property
+    def CircleEndTime(self):
+        r"""<p>当前周期结束时间</p>
+        :rtype: str
+        """
+        return self._CircleEndTime
+
+    @CircleEndTime.setter
+    def CircleEndTime(self, CircleEndTime):
+        self._CircleEndTime = CircleEndTime
+
+
+    def _deserialize(self, params):
+        self._CircleEndTime = params.get("CircleEndTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -24610,10 +24992,22 @@ class GetFunctionResponse(AbstractModel):
         :type Type: str
         :param _L5Enable: <p>是否启用 L5 (&quot;TRUE&quot;/&quot;FALSE&quot;)</p>
         :type L5Enable: str
+        :param _Layers: <p>关联的 Layer（注意：文档字段名为 Layers）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Layers: list of LayerVersionInfo
+        :param _DeadLetterConfig: <p>死信队列</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DeadLetterConfig: :class:`tencentcloud.tcb.v20180608.models.DeadLetterConfig`
         :param _AddTime: <p>函数创建时间</p>
         :type AddTime: str
+        :param _PublicNetConfig: <p>公网访问配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PublicNetConfig: :class:`tencentcloud.tcb.v20180608.models.PublicNetConfig`
         :param _OnsEnable: <p>对应scf.GetFunction接口的OnsEnable，是否启用 Ons (&quot;TRUE&quot;/&quot;FALSE&quot;)</p>
         :type OnsEnable: str
+        :param _CfsConfig: <p>对应scf.GetFunction接口的CfsConfig，文件系统配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CfsConfig: :class:`tencentcloud.tcb.v20180608.models.CfsConfig`
         :param _AvailableStatus: <p>计费状态 (&quot;Available&quot; 等)</p>
         :type AvailableStatus: str
         :param _Qualifier: <p>函数版本（查询时传入的）</p>
@@ -24627,6 +25021,19 @@ class GetFunctionResponse(AbstractModel):
         :param _ImageConfig: <p>镜像配置</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ImageConfig: :class:`tencentcloud.tcb.v20180608.models.AgentRuntimeCodeImageConfig`
+        :param _ProtocolType: <p>HTTP 协议类型（如 &quot;WebSockets&quot;）</p>
+        :type ProtocolType: str
+        :param _ProtocolParams: <p>协议参数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ProtocolParams: :class:`tencentcloud.tcb.v20180608.models.ProtocolParams`
+        :param _InstanceConcurrencyConfig: <p>单实例并发</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type InstanceConcurrencyConfig: :class:`tencentcloud.tcb.v20180608.models.InstanceConcurrencyConfig`
+        :param _DnsCache: <p>是否开启 DNS 缓存 (&quot;TRUE&quot;/&quot;FALSE&quot;)</p>
+        :type DnsCache: str
+        :param _IntranetConfig: <p>内网访问配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type IntranetConfig: :class:`tencentcloud.tcb.v20180608.models.IntranetConfigOut`
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -24657,14 +25064,23 @@ class GetFunctionResponse(AbstractModel):
         self._EipConfig = None
         self._Type = None
         self._L5Enable = None
+        self._Layers = None
+        self._DeadLetterConfig = None
         self._AddTime = None
+        self._PublicNetConfig = None
         self._OnsEnable = None
+        self._CfsConfig = None
         self._AvailableStatus = None
         self._Qualifier = None
         self._InitTimeout = None
         self._AsyncRunEnable = None
         self._TraceEnable = None
         self._ImageConfig = None
+        self._ProtocolType = None
+        self._ProtocolParams = None
+        self._InstanceConcurrencyConfig = None
+        self._DnsCache = None
+        self._IntranetConfig = None
         self._RequestId = None
 
     @property
@@ -24970,6 +25386,30 @@ class GetFunctionResponse(AbstractModel):
         self._L5Enable = L5Enable
 
     @property
+    def Layers(self):
+        r"""<p>关联的 Layer（注意：文档字段名为 Layers）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of LayerVersionInfo
+        """
+        return self._Layers
+
+    @Layers.setter
+    def Layers(self, Layers):
+        self._Layers = Layers
+
+    @property
+    def DeadLetterConfig(self):
+        r"""<p>死信队列</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.DeadLetterConfig`
+        """
+        return self._DeadLetterConfig
+
+    @DeadLetterConfig.setter
+    def DeadLetterConfig(self, DeadLetterConfig):
+        self._DeadLetterConfig = DeadLetterConfig
+
+    @property
     def AddTime(self):
         r"""<p>函数创建时间</p>
         :rtype: str
@@ -24981,6 +25421,18 @@ class GetFunctionResponse(AbstractModel):
         self._AddTime = AddTime
 
     @property
+    def PublicNetConfig(self):
+        r"""<p>公网访问配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.PublicNetConfig`
+        """
+        return self._PublicNetConfig
+
+    @PublicNetConfig.setter
+    def PublicNetConfig(self, PublicNetConfig):
+        self._PublicNetConfig = PublicNetConfig
+
+    @property
     def OnsEnable(self):
         r"""<p>对应scf.GetFunction接口的OnsEnable，是否启用 Ons (&quot;TRUE&quot;/&quot;FALSE&quot;)</p>
         :rtype: str
@@ -24990,6 +25442,18 @@ class GetFunctionResponse(AbstractModel):
     @OnsEnable.setter
     def OnsEnable(self, OnsEnable):
         self._OnsEnable = OnsEnable
+
+    @property
+    def CfsConfig(self):
+        r"""<p>对应scf.GetFunction接口的CfsConfig，文件系统配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.CfsConfig`
+        """
+        return self._CfsConfig
+
+    @CfsConfig.setter
+    def CfsConfig(self, CfsConfig):
+        self._CfsConfig = CfsConfig
 
     @property
     def AvailableStatus(self):
@@ -25059,6 +25523,64 @@ class GetFunctionResponse(AbstractModel):
         self._ImageConfig = ImageConfig
 
     @property
+    def ProtocolType(self):
+        r"""<p>HTTP 协议类型（如 &quot;WebSockets&quot;）</p>
+        :rtype: str
+        """
+        return self._ProtocolType
+
+    @ProtocolType.setter
+    def ProtocolType(self, ProtocolType):
+        self._ProtocolType = ProtocolType
+
+    @property
+    def ProtocolParams(self):
+        r"""<p>协议参数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.ProtocolParams`
+        """
+        return self._ProtocolParams
+
+    @ProtocolParams.setter
+    def ProtocolParams(self, ProtocolParams):
+        self._ProtocolParams = ProtocolParams
+
+    @property
+    def InstanceConcurrencyConfig(self):
+        r"""<p>单实例并发</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.InstanceConcurrencyConfig`
+        """
+        return self._InstanceConcurrencyConfig
+
+    @InstanceConcurrencyConfig.setter
+    def InstanceConcurrencyConfig(self, InstanceConcurrencyConfig):
+        self._InstanceConcurrencyConfig = InstanceConcurrencyConfig
+
+    @property
+    def DnsCache(self):
+        r"""<p>是否开启 DNS 缓存 (&quot;TRUE&quot;/&quot;FALSE&quot;)</p>
+        :rtype: str
+        """
+        return self._DnsCache
+
+    @DnsCache.setter
+    def DnsCache(self, DnsCache):
+        self._DnsCache = DnsCache
+
+    @property
+    def IntranetConfig(self):
+        r"""<p>内网访问配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.IntranetConfigOut`
+        """
+        return self._IntranetConfig
+
+    @IntranetConfig.setter
+    def IntranetConfig(self, IntranetConfig):
+        self._IntranetConfig = IntranetConfig
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -25114,8 +25636,23 @@ class GetFunctionResponse(AbstractModel):
             self._EipConfig._deserialize(params.get("EipConfig"))
         self._Type = params.get("Type")
         self._L5Enable = params.get("L5Enable")
+        if params.get("Layers") is not None:
+            self._Layers = []
+            for item in params.get("Layers"):
+                obj = LayerVersionInfo()
+                obj._deserialize(item)
+                self._Layers.append(obj)
+        if params.get("DeadLetterConfig") is not None:
+            self._DeadLetterConfig = DeadLetterConfig()
+            self._DeadLetterConfig._deserialize(params.get("DeadLetterConfig"))
         self._AddTime = params.get("AddTime")
+        if params.get("PublicNetConfig") is not None:
+            self._PublicNetConfig = PublicNetConfig()
+            self._PublicNetConfig._deserialize(params.get("PublicNetConfig"))
         self._OnsEnable = params.get("OnsEnable")
+        if params.get("CfsConfig") is not None:
+            self._CfsConfig = CfsConfig()
+            self._CfsConfig._deserialize(params.get("CfsConfig"))
         self._AvailableStatus = params.get("AvailableStatus")
         self._Qualifier = params.get("Qualifier")
         self._InitTimeout = params.get("InitTimeout")
@@ -25124,6 +25661,17 @@ class GetFunctionResponse(AbstractModel):
         if params.get("ImageConfig") is not None:
             self._ImageConfig = AgentRuntimeCodeImageConfig()
             self._ImageConfig._deserialize(params.get("ImageConfig"))
+        self._ProtocolType = params.get("ProtocolType")
+        if params.get("ProtocolParams") is not None:
+            self._ProtocolParams = ProtocolParams()
+            self._ProtocolParams._deserialize(params.get("ProtocolParams"))
+        if params.get("InstanceConcurrencyConfig") is not None:
+            self._InstanceConcurrencyConfig = InstanceConcurrencyConfig()
+            self._InstanceConcurrencyConfig._deserialize(params.get("InstanceConcurrencyConfig"))
+        self._DnsCache = params.get("DnsCache")
+        if params.get("IntranetConfig") is not None:
+            self._IntranetConfig = IntranetConfigOut()
+            self._IntranetConfig._deserialize(params.get("IntranetConfig"))
         self._RequestId = params.get("RequestId")
 
 
@@ -27516,6 +28064,219 @@ class Indexkey(AbstractModel):
         
 
 
+class InstanceConcurrencyConfig(AbstractModel):
+    r"""同[InstanceConcurrencyConfig](https://document.capi.woa.com/document/product/583/17244#InstanceConcurrencyConfig)
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DynamicEnabled: <p>是否开启智能动态并发</p>
+        :type DynamicEnabled: str
+        :param _MaxConcurrency: <p>单实例并发数最大值</p>
+        :type MaxConcurrency: int
+        :param _InstanceIsolationEnabled: <p>安全隔离开关</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type InstanceIsolationEnabled: str
+        :param _Type: <p>基于会话：Session-Based ， 或者基于请求：Request-Based，二选一</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Type: str
+        :param _MixNodeConfig: <p>动态并发参数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MixNodeConfig: list of MixNodeConfig
+        :param _SessionConfig: <p>会话配置参数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SessionConfig: :class:`tencentcloud.tcb.v20180608.models.SessionConfig`
+        """
+        self._DynamicEnabled = None
+        self._MaxConcurrency = None
+        self._InstanceIsolationEnabled = None
+        self._Type = None
+        self._MixNodeConfig = None
+        self._SessionConfig = None
+
+    @property
+    def DynamicEnabled(self):
+        r"""<p>是否开启智能动态并发</p>
+        :rtype: str
+        """
+        return self._DynamicEnabled
+
+    @DynamicEnabled.setter
+    def DynamicEnabled(self, DynamicEnabled):
+        self._DynamicEnabled = DynamicEnabled
+
+    @property
+    def MaxConcurrency(self):
+        r"""<p>单实例并发数最大值</p>
+        :rtype: int
+        """
+        return self._MaxConcurrency
+
+    @MaxConcurrency.setter
+    def MaxConcurrency(self, MaxConcurrency):
+        self._MaxConcurrency = MaxConcurrency
+
+    @property
+    def InstanceIsolationEnabled(self):
+        r"""<p>安全隔离开关</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._InstanceIsolationEnabled
+
+    @InstanceIsolationEnabled.setter
+    def InstanceIsolationEnabled(self, InstanceIsolationEnabled):
+        self._InstanceIsolationEnabled = InstanceIsolationEnabled
+
+    @property
+    def Type(self):
+        r"""<p>基于会话：Session-Based ， 或者基于请求：Request-Based，二选一</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def MixNodeConfig(self):
+        r"""<p>动态并发参数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of MixNodeConfig
+        """
+        return self._MixNodeConfig
+
+    @MixNodeConfig.setter
+    def MixNodeConfig(self, MixNodeConfig):
+        self._MixNodeConfig = MixNodeConfig
+
+    @property
+    def SessionConfig(self):
+        r"""<p>会话配置参数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.SessionConfig`
+        """
+        return self._SessionConfig
+
+    @SessionConfig.setter
+    def SessionConfig(self, SessionConfig):
+        self._SessionConfig = SessionConfig
+
+
+    def _deserialize(self, params):
+        self._DynamicEnabled = params.get("DynamicEnabled")
+        self._MaxConcurrency = params.get("MaxConcurrency")
+        self._InstanceIsolationEnabled = params.get("InstanceIsolationEnabled")
+        self._Type = params.get("Type")
+        if params.get("MixNodeConfig") is not None:
+            self._MixNodeConfig = []
+            for item in params.get("MixNodeConfig"):
+                obj = MixNodeConfig()
+                obj._deserialize(item)
+                self._MixNodeConfig.append(obj)
+        if params.get("SessionConfig") is not None:
+            self._SessionConfig = SessionConfig()
+            self._SessionConfig._deserialize(params.get("SessionConfig"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class IntranetConfigIn(AbstractModel):
+    r"""云函数内网访问配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _IpFixed: <p>ENABLE 开启固定内网 IP，DISABLE 关闭</p>
+        :type IpFixed: str
+        """
+        self._IpFixed = None
+
+    @property
+    def IpFixed(self):
+        r"""<p>ENABLE 开启固定内网 IP，DISABLE 关闭</p>
+        :rtype: str
+        """
+        return self._IpFixed
+
+    @IpFixed.setter
+    def IpFixed(self, IpFixed):
+        self._IpFixed = IpFixed
+
+
+    def _deserialize(self, params):
+        self._IpFixed = params.get("IpFixed")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class IntranetConfigOut(AbstractModel):
+    r"""内网配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _IpFixed: <p>是否固定内网 IP</p>
+        :type IpFixed: str
+        :param _IpAddress: <p>若已启用固定内网IP，则该字段返回使用的IP列表</p>
+        :type IpAddress: list of str
+        """
+        self._IpFixed = None
+        self._IpAddress = None
+
+    @property
+    def IpFixed(self):
+        r"""<p>是否固定内网 IP</p>
+        :rtype: str
+        """
+        return self._IpFixed
+
+    @IpFixed.setter
+    def IpFixed(self, IpFixed):
+        self._IpFixed = IpFixed
+
+    @property
+    def IpAddress(self):
+        r"""<p>若已启用固定内网IP，则该字段返回使用的IP列表</p>
+        :rtype: list of str
+        """
+        return self._IpAddress
+
+    @IpAddress.setter
+    def IpAddress(self, IpAddress):
+        self._IpAddress = IpAddress
+
+
+    def _deserialize(self, params):
+        self._IpFixed = params.get("IpFixed")
+        self._IpAddress = params.get("IpAddress")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class KVPair(AbstractModel):
     r"""键值对
 
@@ -27557,6 +28318,185 @@ class KVPair(AbstractModel):
     def _deserialize(self, params):
         self._Key = params.get("Key")
         self._Value = params.get("Value")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LayerVersionInfo(AbstractModel):
+    r"""同[LayerVersionInfo](https://document.capi.woa.com/document/product/583/17244#LayerVersionInfo)
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _CompatibleRuntimes: <p>适用的运行时列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CompatibleRuntimes: list of str
+        :param _AddTime: <p>创建时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AddTime: str
+        :param _Description: <p>版本描述</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Description: str
+        :param _LicenseInfo: <p>许可证信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LicenseInfo: str
+        :param _LayerVersion: <p>版本号（整数）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LayerVersion: int
+        :param _LayerName: <p>层名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LayerName: str
+        :param _Status: <p>状态（如 &quot;Active&quot;）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Status: str
+        :param _Stamp: <p>Stamp 字段</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Stamp: str
+        :param _Tags: <p>标签列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Tags: list of Tag
+        """
+        self._CompatibleRuntimes = None
+        self._AddTime = None
+        self._Description = None
+        self._LicenseInfo = None
+        self._LayerVersion = None
+        self._LayerName = None
+        self._Status = None
+        self._Stamp = None
+        self._Tags = None
+
+    @property
+    def CompatibleRuntimes(self):
+        r"""<p>适用的运行时列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._CompatibleRuntimes
+
+    @CompatibleRuntimes.setter
+    def CompatibleRuntimes(self, CompatibleRuntimes):
+        self._CompatibleRuntimes = CompatibleRuntimes
+
+    @property
+    def AddTime(self):
+        r"""<p>创建时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._AddTime
+
+    @AddTime.setter
+    def AddTime(self, AddTime):
+        self._AddTime = AddTime
+
+    @property
+    def Description(self):
+        r"""<p>版本描述</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def LicenseInfo(self):
+        r"""<p>许可证信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._LicenseInfo
+
+    @LicenseInfo.setter
+    def LicenseInfo(self, LicenseInfo):
+        self._LicenseInfo = LicenseInfo
+
+    @property
+    def LayerVersion(self):
+        r"""<p>版本号（整数）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._LayerVersion
+
+    @LayerVersion.setter
+    def LayerVersion(self, LayerVersion):
+        self._LayerVersion = LayerVersion
+
+    @property
+    def LayerName(self):
+        r"""<p>层名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._LayerName
+
+    @LayerName.setter
+    def LayerName(self, LayerName):
+        self._LayerName = LayerName
+
+    @property
+    def Status(self):
+        r"""<p>状态（如 &quot;Active&quot;）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Stamp(self):
+        r"""<p>Stamp 字段</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Stamp
+
+    @Stamp.setter
+    def Stamp(self, Stamp):
+        self._Stamp = Stamp
+
+    @property
+    def Tags(self):
+        r"""<p>标签列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of Tag
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+
+    def _deserialize(self, params):
+        self._CompatibleRuntimes = params.get("CompatibleRuntimes")
+        self._AddTime = params.get("AddTime")
+        self._Description = params.get("Description")
+        self._LicenseInfo = params.get("LicenseInfo")
+        self._LayerVersion = params.get("LayerVersion")
+        self._LayerName = params.get("LayerName")
+        self._Status = params.get("Status")
+        self._Stamp = params.get("Stamp")
+        if params.get("Tags") is not None:
+            self._Tags = []
+            for item in params.get("Tags"):
+                obj = Tag()
+                obj._deserialize(item)
+                self._Tags.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -29921,6 +30861,63 @@ class MigrationSummary(AbstractModel):
         self._AppliedAt = params.get("AppliedAt")
         self._Source = params.get("Source")
         self._CreatedBy = params.get("CreatedBy")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MixNodeConfig(AbstractModel):
+    r"""动态并发配置
+
+    同[MixNodeConfig](https://document.capi.woa.com/document/product/583/17244#MixNodeConfig)
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _NodeSpec: <p>GPU机型名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type NodeSpec: str
+        :param _Num: <p>并发个数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Num: int
+        """
+        self._NodeSpec = None
+        self._Num = None
+
+    @property
+    def NodeSpec(self):
+        r"""<p>GPU机型名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._NodeSpec
+
+    @NodeSpec.setter
+    def NodeSpec(self, NodeSpec):
+        self._NodeSpec = NodeSpec
+
+    @property
+    def Num(self):
+        r"""<p>并发个数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._Num
+
+    @Num.setter
+    def Num(self, Num):
+        self._Num = Num
+
+
+    def _deserialize(self, params):
+        self._NodeSpec = params.get("NodeSpec")
+        self._Num = params.get("Num")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -35582,6 +36579,44 @@ class PrivateConfig(AbstractModel):
         
 
 
+class ProtocolParams(AbstractModel):
+    r"""同(ProtocolParams)[https://document.capi.woa.com/document/product/583/17244#ProtocolParams]
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _WSParams: <p>协议参数（HTTP 函数）</p>
+        :type WSParams: :class:`tencentcloud.tcb.v20180608.models.WSParams`
+        """
+        self._WSParams = None
+
+    @property
+    def WSParams(self):
+        r"""<p>协议参数（HTTP 函数）</p>
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.WSParams`
+        """
+        return self._WSParams
+
+    @WSParams.setter
+    def WSParams(self, WSParams):
+        self._WSParams = WSParams
+
+
+    def _deserialize(self, params):
+        if params.get("WSParams") is not None:
+            self._WSParams = WSParams()
+            self._WSParams._deserialize(params.get("WSParams"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class Provider(AbstractModel):
     r"""身份源配置信息。描述云开发环境下用户登录身份源的完整配置，定义了用户通过何种方式进入系统并完成身份认证。支持多种类型：包括标准协议身份源（OAuth 2.0、OIDC、SAML 2.0）、内置身份源（邮箱登录、自定义登录）以及通过插件机制扩展的身份源（如 CAS）。每个身份源包含认证配置、启用状态、用户自动注册策略、信息透传模式等核心属性，是登录认证流程的核心数据结构。
 
@@ -36453,6 +37488,63 @@ class ProviderResponseParametersMap(AbstractModel):
         self._Email = params.get("Email")
         self._PhoneNumber = params.get("PhoneNumber")
         self._Groups = params.get("Groups")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PublicNetConfig(AbstractModel):
+    r"""云函数公网访问配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _PublicNetStatus: 是否开启公网访问能力取值['DISABLE','ENABLE']
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PublicNetStatus: str
+        :param _EipConfig: Eip配置
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EipConfig: :class:`tencentcloud.tcb.v20180608.models.EipConfig`
+        """
+        self._PublicNetStatus = None
+        self._EipConfig = None
+
+    @property
+    def PublicNetStatus(self):
+        r"""是否开启公网访问能力取值['DISABLE','ENABLE']
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._PublicNetStatus
+
+    @PublicNetStatus.setter
+    def PublicNetStatus(self, PublicNetStatus):
+        self._PublicNetStatus = PublicNetStatus
+
+    @property
+    def EipConfig(self):
+        r"""Eip配置
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.EipConfig`
+        """
+        return self._EipConfig
+
+    @EipConfig.setter
+    def EipConfig(self, EipConfig):
+        self._EipConfig = EipConfig
+
+
+    def _deserialize(self, params):
+        self._PublicNetStatus = params.get("PublicNetStatus")
+        if params.get("EipConfig") is not None:
+            self._EipConfig = EipConfig()
+            self._EipConfig._deserialize(params.get("EipConfig"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -38219,6 +39311,214 @@ class SearchClsLogResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class SessionConfig(AbstractModel):
+    r"""会话参数
+
+    同[SessionConfig](https://document.capi.woa.com/document/product/583/17244#SessionConfig)
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SessionSource: <p>session 来源，三选一：&#39;HEADER&#39;, &#39;COOKIE&#39;, &#39;QUERY_STRING&#39;</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SessionSource: str
+        :param _SessionName: <p>session 名称，以字母开头，非首字母可包含数字、字母、下划线、中划线，长度5-40个字符</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SessionName: str
+        :param _MaximumConcurrencySessionPerInstance: <p>最大并发会话数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MaximumConcurrencySessionPerInstance: int
+        :param _MaximumTTLInSeconds: <p>生命周期</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MaximumTTLInSeconds: int
+        :param _MaximumIdleTimeInSeconds: <p>空闲时长</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MaximumIdleTimeInSeconds: int
+        :param _SessionPath: <p>session 对应的路径信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SessionPath: str
+        :param _IdleTimeoutStrategy: <p>自动销毁 FATAL、自动暂停PAUSE， 只有启动安全隔离的时候才会有</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type IdleTimeoutStrategy: str
+        """
+        self._SessionSource = None
+        self._SessionName = None
+        self._MaximumConcurrencySessionPerInstance = None
+        self._MaximumTTLInSeconds = None
+        self._MaximumIdleTimeInSeconds = None
+        self._SessionPath = None
+        self._IdleTimeoutStrategy = None
+
+    @property
+    def SessionSource(self):
+        r"""<p>session 来源，三选一：&#39;HEADER&#39;, &#39;COOKIE&#39;, &#39;QUERY_STRING&#39;</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SessionSource
+
+    @SessionSource.setter
+    def SessionSource(self, SessionSource):
+        self._SessionSource = SessionSource
+
+    @property
+    def SessionName(self):
+        r"""<p>session 名称，以字母开头，非首字母可包含数字、字母、下划线、中划线，长度5-40个字符</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SessionName
+
+    @SessionName.setter
+    def SessionName(self, SessionName):
+        self._SessionName = SessionName
+
+    @property
+    def MaximumConcurrencySessionPerInstance(self):
+        r"""<p>最大并发会话数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._MaximumConcurrencySessionPerInstance
+
+    @MaximumConcurrencySessionPerInstance.setter
+    def MaximumConcurrencySessionPerInstance(self, MaximumConcurrencySessionPerInstance):
+        self._MaximumConcurrencySessionPerInstance = MaximumConcurrencySessionPerInstance
+
+    @property
+    def MaximumTTLInSeconds(self):
+        r"""<p>生命周期</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._MaximumTTLInSeconds
+
+    @MaximumTTLInSeconds.setter
+    def MaximumTTLInSeconds(self, MaximumTTLInSeconds):
+        self._MaximumTTLInSeconds = MaximumTTLInSeconds
+
+    @property
+    def MaximumIdleTimeInSeconds(self):
+        r"""<p>空闲时长</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: int
+        """
+        return self._MaximumIdleTimeInSeconds
+
+    @MaximumIdleTimeInSeconds.setter
+    def MaximumIdleTimeInSeconds(self, MaximumIdleTimeInSeconds):
+        self._MaximumIdleTimeInSeconds = MaximumIdleTimeInSeconds
+
+    @property
+    def SessionPath(self):
+        r"""<p>session 对应的路径信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._SessionPath
+
+    @SessionPath.setter
+    def SessionPath(self, SessionPath):
+        self._SessionPath = SessionPath
+
+    @property
+    def IdleTimeoutStrategy(self):
+        r"""<p>自动销毁 FATAL、自动暂停PAUSE， 只有启动安全隔离的时候才会有</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._IdleTimeoutStrategy
+
+    @IdleTimeoutStrategy.setter
+    def IdleTimeoutStrategy(self, IdleTimeoutStrategy):
+        self._IdleTimeoutStrategy = IdleTimeoutStrategy
+
+
+    def _deserialize(self, params):
+        self._SessionSource = params.get("SessionSource")
+        self._SessionName = params.get("SessionName")
+        self._MaximumConcurrencySessionPerInstance = params.get("MaximumConcurrencySessionPerInstance")
+        self._MaximumTTLInSeconds = params.get("MaximumTTLInSeconds")
+        self._MaximumIdleTimeInSeconds = params.get("MaximumIdleTimeInSeconds")
+        self._SessionPath = params.get("SessionPath")
+        self._IdleTimeoutStrategy = params.get("IdleTimeoutStrategy")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SessionSourceInfo(AbstractModel):
+    r"""session 源配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SessionSource: <p>session 来源</p><p>枚举值：</p><ul><li>HEADER： 请求头</li><li>COOKIE： 请求cookie</li><li>QUERY_STRING： 请求query</li></ul>
+        :type SessionSource: str
+        :param _SessionName: <p>session 名称，以字母开头，非首字母可包含数字、字母、下划线、中划线，长度5-40个字符</p>
+        :type SessionName: str
+        :param _SessionPath: <p>session 对应的路径信息</p>
+        :type SessionPath: str
+        """
+        self._SessionSource = None
+        self._SessionName = None
+        self._SessionPath = None
+
+    @property
+    def SessionSource(self):
+        r"""<p>session 来源</p><p>枚举值：</p><ul><li>HEADER： 请求头</li><li>COOKIE： 请求cookie</li><li>QUERY_STRING： 请求query</li></ul>
+        :rtype: str
+        """
+        return self._SessionSource
+
+    @SessionSource.setter
+    def SessionSource(self, SessionSource):
+        self._SessionSource = SessionSource
+
+    @property
+    def SessionName(self):
+        r"""<p>session 名称，以字母开头，非首字母可包含数字、字母、下划线、中划线，长度5-40个字符</p>
+        :rtype: str
+        """
+        return self._SessionName
+
+    @SessionName.setter
+    def SessionName(self, SessionName):
+        self._SessionName = SessionName
+
+    @property
+    def SessionPath(self):
+        r"""<p>session 对应的路径信息</p>
+        :rtype: str
+        """
+        return self._SessionPath
+
+    @SessionPath.setter
+    def SessionPath(self, SessionPath):
+        self._SessionPath = SessionPath
+
+
+    def _deserialize(self, params):
+        self._SessionSource = params.get("SessionSource")
+        self._SessionName = params.get("SessionName")
+        self._SessionPath = params.get("SessionPath")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class StaticCmd(AbstractModel):
     r"""静态托管的执行命令
 
@@ -39648,6 +40948,8 @@ class UpdateFunctionConfigurationRequest(AbstractModel):
         :type VpcConfig: :class:`tencentcloud.tcb.v20180608.models.FunctionVpcConfig`
         :param _PublicNetConfig: <p>公网访问配置</p>
         :type PublicNetConfig: :class:`tencentcloud.tcb.v20180608.models.FunctionPublicNetConfig`
+        :param _InstanceConcurrencyConfig: <p>单实例多并发配置。只支持Web函数。</p>
+        :type InstanceConcurrencyConfig: :class:`tencentcloud.tcb.v20180608.models.InstanceConcurrencyConfig`
         :param _Runtime: <p>函数运行环境，创建时指定，目前不支持修改。</p>
         :type Runtime: str
         :param _Role: <p>函数绑定的角色</p>
@@ -39664,12 +40966,24 @@ class UpdateFunctionConfigurationRequest(AbstractModel):
         :type L5Enable: str
         :param _Layers: <p>函数要关联的层版本列表，层的版本会按照在列表中顺序依次覆盖。</p>
         :type Layers: list of FunctionLayer
+        :param _DeadLetterConfig: <p>函数关联的死信队列信息</p>
+        :type DeadLetterConfig: :class:`tencentcloud.tcb.v20180608.models.DeadLetterConfig`
+        :param _CfsConfig: <p>文件系统配置入参，用于云函数绑定CFS文件系统</p>
+        :type CfsConfig: :class:`tencentcloud.tcb.v20180608.models.CfsConfig`
         :param _InitTimeout: <p>函数初始化执行超时时间</p>
         :type InitTimeout: int
+        :param _ProtocolParams: <p>HTTP函数配置ProtocolType访问协议，当前协议可配置的参数</p>
+        :type ProtocolParams: :class:`tencentcloud.tcb.v20180608.models.ProtocolParams`
         :param _DnsCache: <p>是否开启Dns缓存能力。只支持EVENT函数。</p><p>默认值：FALSE</p>
         :type DnsCache: str
+        :param _IntranetConfig: <p>内网访问配置</p>
+        :type IntranetConfig: :class:`tencentcloud.tcb.v20180608.models.IntranetConfigIn`
         :param _IgnoreSysLog: <p>忽略系统日志上报</p>
         :type IgnoreSysLog: str
+        :param _SessionSourceConfig: <p>session源配置</p>
+        :type SessionSourceConfig: list of SessionSourceInfo
+        :param _RequestType: <p>请求类型</p><p>枚举值：</p><ul><li>Session-Based： 基于会话</li><li>Request-Based： 基于请求</li></ul>
+        :type RequestType: str
         """
         self._EnvId = None
         self._FunctionName = None
@@ -39679,6 +40993,7 @@ class UpdateFunctionConfigurationRequest(AbstractModel):
         self._Environment = None
         self._VpcConfig = None
         self._PublicNetConfig = None
+        self._InstanceConcurrencyConfig = None
         self._Runtime = None
         self._Role = None
         self._InstallDependency = None
@@ -39687,9 +41002,15 @@ class UpdateFunctionConfigurationRequest(AbstractModel):
         self._Publish = None
         self._L5Enable = None
         self._Layers = None
+        self._DeadLetterConfig = None
+        self._CfsConfig = None
         self._InitTimeout = None
+        self._ProtocolParams = None
         self._DnsCache = None
+        self._IntranetConfig = None
         self._IgnoreSysLog = None
+        self._SessionSourceConfig = None
+        self._RequestType = None
 
     @property
     def EnvId(self):
@@ -39780,6 +41101,17 @@ class UpdateFunctionConfigurationRequest(AbstractModel):
         self._PublicNetConfig = PublicNetConfig
 
     @property
+    def InstanceConcurrencyConfig(self):
+        r"""<p>单实例多并发配置。只支持Web函数。</p>
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.InstanceConcurrencyConfig`
+        """
+        return self._InstanceConcurrencyConfig
+
+    @InstanceConcurrencyConfig.setter
+    def InstanceConcurrencyConfig(self, InstanceConcurrencyConfig):
+        self._InstanceConcurrencyConfig = InstanceConcurrencyConfig
+
+    @property
     def Runtime(self):
         r"""<p>函数运行环境，创建时指定，目前不支持修改。</p>
         :rtype: str
@@ -39868,6 +41200,28 @@ class UpdateFunctionConfigurationRequest(AbstractModel):
         self._Layers = Layers
 
     @property
+    def DeadLetterConfig(self):
+        r"""<p>函数关联的死信队列信息</p>
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.DeadLetterConfig`
+        """
+        return self._DeadLetterConfig
+
+    @DeadLetterConfig.setter
+    def DeadLetterConfig(self, DeadLetterConfig):
+        self._DeadLetterConfig = DeadLetterConfig
+
+    @property
+    def CfsConfig(self):
+        r"""<p>文件系统配置入参，用于云函数绑定CFS文件系统</p>
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.CfsConfig`
+        """
+        return self._CfsConfig
+
+    @CfsConfig.setter
+    def CfsConfig(self, CfsConfig):
+        self._CfsConfig = CfsConfig
+
+    @property
     def InitTimeout(self):
         r"""<p>函数初始化执行超时时间</p>
         :rtype: int
@@ -39877,6 +41231,17 @@ class UpdateFunctionConfigurationRequest(AbstractModel):
     @InitTimeout.setter
     def InitTimeout(self, InitTimeout):
         self._InitTimeout = InitTimeout
+
+    @property
+    def ProtocolParams(self):
+        r"""<p>HTTP函数配置ProtocolType访问协议，当前协议可配置的参数</p>
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.ProtocolParams`
+        """
+        return self._ProtocolParams
+
+    @ProtocolParams.setter
+    def ProtocolParams(self, ProtocolParams):
+        self._ProtocolParams = ProtocolParams
 
     @property
     def DnsCache(self):
@@ -39890,6 +41255,17 @@ class UpdateFunctionConfigurationRequest(AbstractModel):
         self._DnsCache = DnsCache
 
     @property
+    def IntranetConfig(self):
+        r"""<p>内网访问配置</p>
+        :rtype: :class:`tencentcloud.tcb.v20180608.models.IntranetConfigIn`
+        """
+        return self._IntranetConfig
+
+    @IntranetConfig.setter
+    def IntranetConfig(self, IntranetConfig):
+        self._IntranetConfig = IntranetConfig
+
+    @property
     def IgnoreSysLog(self):
         r"""<p>忽略系统日志上报</p>
         :rtype: str
@@ -39899,6 +41275,28 @@ class UpdateFunctionConfigurationRequest(AbstractModel):
     @IgnoreSysLog.setter
     def IgnoreSysLog(self, IgnoreSysLog):
         self._IgnoreSysLog = IgnoreSysLog
+
+    @property
+    def SessionSourceConfig(self):
+        r"""<p>session源配置</p>
+        :rtype: list of SessionSourceInfo
+        """
+        return self._SessionSourceConfig
+
+    @SessionSourceConfig.setter
+    def SessionSourceConfig(self, SessionSourceConfig):
+        self._SessionSourceConfig = SessionSourceConfig
+
+    @property
+    def RequestType(self):
+        r"""<p>请求类型</p><p>枚举值：</p><ul><li>Session-Based： 基于会话</li><li>Request-Based： 基于请求</li></ul>
+        :rtype: str
+        """
+        return self._RequestType
+
+    @RequestType.setter
+    def RequestType(self, RequestType):
+        self._RequestType = RequestType
 
 
     def _deserialize(self, params):
@@ -39916,6 +41314,9 @@ class UpdateFunctionConfigurationRequest(AbstractModel):
         if params.get("PublicNetConfig") is not None:
             self._PublicNetConfig = FunctionPublicNetConfig()
             self._PublicNetConfig._deserialize(params.get("PublicNetConfig"))
+        if params.get("InstanceConcurrencyConfig") is not None:
+            self._InstanceConcurrencyConfig = InstanceConcurrencyConfig()
+            self._InstanceConcurrencyConfig._deserialize(params.get("InstanceConcurrencyConfig"))
         self._Runtime = params.get("Runtime")
         self._Role = params.get("Role")
         self._InstallDependency = params.get("InstallDependency")
@@ -39929,9 +41330,28 @@ class UpdateFunctionConfigurationRequest(AbstractModel):
                 obj = FunctionLayer()
                 obj._deserialize(item)
                 self._Layers.append(obj)
+        if params.get("DeadLetterConfig") is not None:
+            self._DeadLetterConfig = DeadLetterConfig()
+            self._DeadLetterConfig._deserialize(params.get("DeadLetterConfig"))
+        if params.get("CfsConfig") is not None:
+            self._CfsConfig = CfsConfig()
+            self._CfsConfig._deserialize(params.get("CfsConfig"))
         self._InitTimeout = params.get("InitTimeout")
+        if params.get("ProtocolParams") is not None:
+            self._ProtocolParams = ProtocolParams()
+            self._ProtocolParams._deserialize(params.get("ProtocolParams"))
         self._DnsCache = params.get("DnsCache")
+        if params.get("IntranetConfig") is not None:
+            self._IntranetConfig = IntranetConfigIn()
+            self._IntranetConfig._deserialize(params.get("IntranetConfig"))
         self._IgnoreSysLog = params.get("IgnoreSysLog")
+        if params.get("SessionSourceConfig") is not None:
+            self._SessionSourceConfig = []
+            for item in params.get("SessionSourceConfig"):
+                obj = SessionSourceInfo()
+                obj._deserialize(item)
+                self._SessionSourceConfig.append(obj)
+        self._RequestType = params.get("RequestType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -41522,6 +42942,42 @@ class VerifyPlatformHTTPServiceRouteResponse(AbstractModel):
             self._EO = VerifyHTTPServiceRouteCheckItem()
             self._EO._deserialize(params.get("EO"))
         self._RequestId = params.get("RequestId")
+
+
+class WSParams(AbstractModel):
+    r"""同[WSParams](https://document.capi.woa.com/document/product/583/17244#WSParams)
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _IdleTimeOut: <p>空闲超时时间, 单位秒，默认15s。可配置范围1~1800s。</p>
+        :type IdleTimeOut: int
+        """
+        self._IdleTimeOut = None
+
+    @property
+    def IdleTimeOut(self):
+        r"""<p>空闲超时时间, 单位秒，默认15s。可配置范围1~1800s。</p>
+        :rtype: int
+        """
+        return self._IdleTimeOut
+
+    @IdleTimeOut.setter
+    def IdleTimeOut(self, IdleTimeOut):
+        self._IdleTimeOut = IdleTimeOut
+
+
+    def _deserialize(self, params):
+        self._IdleTimeOut = params.get("IdleTimeOut")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
 
 
 class WxGatewayCustomConfig(AbstractModel):

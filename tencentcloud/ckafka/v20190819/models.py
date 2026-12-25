@@ -28292,7 +28292,7 @@ class ModifyTopicAttributesRequest(AbstractModel):
         :type EnableAclRule: int
         :param _AclRuleName: <p>ACL规则名</p>
         :type AclRuleName: str
-        :param _RetentionBytes: <p>可选, 保留文件大小</p><p>取值范围：[1073741824, 1099511627776]</p><p>单位：Bytes</p><p>特殊值：-1表示无限制</p>
+        :param _RetentionBytes: <p>可选, 保留文件大小</p><p>取值范围：[1073741824, 1099511627776]</p><p>单位：Bytes</p>
         :type RetentionBytes: int
         :param _Tags: <p>标签列表</p>
         :type Tags: list of Tag
@@ -28470,7 +28470,7 @@ class ModifyTopicAttributesRequest(AbstractModel):
 
     @property
     def RetentionBytes(self):
-        r"""<p>可选, 保留文件大小</p><p>取值范围：[1073741824, 1099511627776]</p><p>单位：Bytes</p><p>特殊值：-1表示无限制</p>
+        r"""<p>可选, 保留文件大小</p><p>取值范围：[1073741824, 1099511627776]</p><p>单位：Bytes</p>
         :rtype: int
         """
         return self._RetentionBytes

@@ -5185,6 +5185,100 @@ class DeleteKVRecordResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DeletePlatformMiddlewareRequest(AbstractModel):
+    r"""DeletePlatformMiddleware请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>工作空间ID。</p>
+        :type ZoneId: str
+        """
+        self._ZoneId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>工作空间ID。</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeletePlatformMiddlewareResponse(AbstractModel):
+    r"""DeletePlatformMiddleware返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>工作空间ID。</p>
+        :type ZoneId: str
+        :param _Published: <p>中间件生效状态。false为中间件已下线。</p>
+        :type Published: bool
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ZoneId = None
+        self._Published = None
+        self._RequestId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>工作空间ID。</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def Published(self):
+        r"""<p>中间件生效状态。false为中间件已下线。</p>
+        :rtype: bool
+        """
+        return self._Published
+
+    @Published.setter
+    def Published(self, Published):
+        self._Published = Published
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._Published = params.get("Published")
+        self._RequestId = params.get("RequestId")
+
+
 class DeleteProjectCustomDomainsRequest(AbstractModel):
     r"""DeleteProjectCustomDomains请求参数结构体
 
@@ -9039,6 +9133,289 @@ class DescribeKVRecordResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribePlatformMiddlewareRequest(AbstractModel):
+    r"""DescribePlatformMiddleware请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>工作空间ID。</p>
+        :type ZoneId: str
+        """
+        self._ZoneId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>工作空间ID。</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribePlatformMiddlewareResponse(AbstractModel):
+    r"""DescribePlatformMiddleware返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Scripts: <p>中间件列表。</p>
+        :type Scripts: list of MiddlewareScript
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Scripts = None
+        self._RequestId = None
+
+    @property
+    def Scripts(self):
+        r"""<p>中间件列表。</p>
+        :rtype: list of MiddlewareScript
+        """
+        return self._Scripts
+
+    @Scripts.setter
+    def Scripts(self, Scripts):
+        self._Scripts = Scripts
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Scripts") is not None:
+            self._Scripts = []
+            for item in params.get("Scripts"):
+                obj = MiddlewareScript()
+                obj._deserialize(item)
+                self._Scripts.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribePlatformMiddlewareTokenRequest(AbstractModel):
+    r"""DescribePlatformMiddlewareToken请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>工作空间ID。</p>
+        :type ZoneId: str
+        :param _FileName: <p>中间件文件名。</p>
+        :type FileName: str
+        """
+        self._ZoneId = None
+        self._FileName = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>工作空间ID。</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def FileName(self):
+        r"""<p>中间件文件名。</p>
+        :rtype: str
+        """
+        return self._FileName
+
+    @FileName.setter
+    def FileName(self, FileName):
+        self._FileName = FileName
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._FileName = params.get("FileName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribePlatformMiddlewareTokenResponse(AbstractModel):
+    r"""DescribePlatformMiddlewareToken返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Bucket: <p>腾讯云 COS 桶。</p>
+        :type Bucket: str
+        :param _Region: <p>腾讯云 COS 地域。</p>
+        :type Region: str
+        :param _SourceKey: <p>实际上传路径，调用ModifyPlatformMiddleware时传入。</p>
+        :type SourceKey: str
+        :param _TmpSecretId: <p>腾讯云 COS 桶临时密钥ID。</p>
+        :type TmpSecretId: str
+        :param _TmpSecretKey: <p>腾讯云 COS 桶临时密钥Key。</p>
+        :type TmpSecretKey: str
+        :param _SessionToken: <p>腾讯云 COS Token。</p>
+        :type SessionToken: str
+        :param _ExpiredTime: <p>临时秘钥过期时间戳。</p><p>单位：秒</p>
+        :type ExpiredTime: int
+        :param _MaxFileSizeBytes: <p>可上传最大文件大小。</p><p>单位：字节</p>
+        :type MaxFileSizeBytes: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Bucket = None
+        self._Region = None
+        self._SourceKey = None
+        self._TmpSecretId = None
+        self._TmpSecretKey = None
+        self._SessionToken = None
+        self._ExpiredTime = None
+        self._MaxFileSizeBytes = None
+        self._RequestId = None
+
+    @property
+    def Bucket(self):
+        r"""<p>腾讯云 COS 桶。</p>
+        :rtype: str
+        """
+        return self._Bucket
+
+    @Bucket.setter
+    def Bucket(self, Bucket):
+        self._Bucket = Bucket
+
+    @property
+    def Region(self):
+        r"""<p>腾讯云 COS 地域。</p>
+        :rtype: str
+        """
+        return self._Region
+
+    @Region.setter
+    def Region(self, Region):
+        self._Region = Region
+
+    @property
+    def SourceKey(self):
+        r"""<p>实际上传路径，调用ModifyPlatformMiddleware时传入。</p>
+        :rtype: str
+        """
+        return self._SourceKey
+
+    @SourceKey.setter
+    def SourceKey(self, SourceKey):
+        self._SourceKey = SourceKey
+
+    @property
+    def TmpSecretId(self):
+        r"""<p>腾讯云 COS 桶临时密钥ID。</p>
+        :rtype: str
+        """
+        return self._TmpSecretId
+
+    @TmpSecretId.setter
+    def TmpSecretId(self, TmpSecretId):
+        self._TmpSecretId = TmpSecretId
+
+    @property
+    def TmpSecretKey(self):
+        r"""<p>腾讯云 COS 桶临时密钥Key。</p>
+        :rtype: str
+        """
+        return self._TmpSecretKey
+
+    @TmpSecretKey.setter
+    def TmpSecretKey(self, TmpSecretKey):
+        self._TmpSecretKey = TmpSecretKey
+
+    @property
+    def SessionToken(self):
+        r"""<p>腾讯云 COS Token。</p>
+        :rtype: str
+        """
+        return self._SessionToken
+
+    @SessionToken.setter
+    def SessionToken(self, SessionToken):
+        self._SessionToken = SessionToken
+
+    @property
+    def ExpiredTime(self):
+        r"""<p>临时秘钥过期时间戳。</p><p>单位：秒</p>
+        :rtype: int
+        """
+        return self._ExpiredTime
+
+    @ExpiredTime.setter
+    def ExpiredTime(self, ExpiredTime):
+        self._ExpiredTime = ExpiredTime
+
+    @property
+    def MaxFileSizeBytes(self):
+        r"""<p>可上传最大文件大小。</p><p>单位：字节</p>
+        :rtype: int
+        """
+        return self._MaxFileSizeBytes
+
+    @MaxFileSizeBytes.setter
+    def MaxFileSizeBytes(self, MaxFileSizeBytes):
+        self._MaxFileSizeBytes = MaxFileSizeBytes
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Bucket = params.get("Bucket")
+        self._Region = params.get("Region")
+        self._SourceKey = params.get("SourceKey")
+        self._TmpSecretId = params.get("TmpSecretId")
+        self._TmpSecretKey = params.get("TmpSecretKey")
+        self._SessionToken = params.get("SessionToken")
+        self._ExpiredTime = params.get("ExpiredTime")
+        self._MaxFileSizeBytes = params.get("MaxFileSizeBytes")
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeProjectDatabasesRequest(AbstractModel):
     r"""DescribeProjectDatabases请求参数结构体
 
@@ -11917,6 +12294,102 @@ class MetricTypeValue(AbstractModel):
         
 
 
+class MiddlewareScript(AbstractModel):
+    r"""平台中间件
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>工作空间ID。</p>
+        :type ZoneId: str
+        :param _FileName: <p>中间件文件名。</p>
+        :type FileName: str
+        :param _FileSize: <p>中间件文件大小。</p>
+        :type FileSize: int
+        :param _ModifiedOn: <p>最后一次上传时间。</p>
+        :type ModifiedOn: str
+        :param _Published: <p>中间件生效状态。</p>
+        :type Published: bool
+        """
+        self._ZoneId = None
+        self._FileName = None
+        self._FileSize = None
+        self._ModifiedOn = None
+        self._Published = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>工作空间ID。</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def FileName(self):
+        r"""<p>中间件文件名。</p>
+        :rtype: str
+        """
+        return self._FileName
+
+    @FileName.setter
+    def FileName(self, FileName):
+        self._FileName = FileName
+
+    @property
+    def FileSize(self):
+        r"""<p>中间件文件大小。</p>
+        :rtype: int
+        """
+        return self._FileSize
+
+    @FileSize.setter
+    def FileSize(self, FileSize):
+        self._FileSize = FileSize
+
+    @property
+    def ModifiedOn(self):
+        r"""<p>最后一次上传时间。</p>
+        :rtype: str
+        """
+        return self._ModifiedOn
+
+    @ModifiedOn.setter
+    def ModifiedOn(self, ModifiedOn):
+        self._ModifiedOn = ModifiedOn
+
+    @property
+    def Published(self):
+        r"""<p>中间件生效状态。</p>
+        :rtype: bool
+        """
+        return self._Published
+
+    @Published.setter
+    def Published(self, Published):
+        self._Published = Published
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._FileName = params.get("FileName")
+        self._FileSize = params.get("FileSize")
+        self._ModifiedOn = params.get("ModifiedOn")
+        self._Published = params.get("Published")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ModifyDatabaseBindingRequest(AbstractModel):
     r"""ModifyDatabaseBinding请求参数结构体
 
@@ -12421,6 +12894,175 @@ class ModifyEventSubscriptionsResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._SubscriptionId = params.get("SubscriptionId")
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyPlatformMiddlewareRequest(AbstractModel):
+    r"""ModifyPlatformMiddleware请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>工作空间ID。</p>
+        :type ZoneId: str
+        :param _FileName: <p>上传的中间件文件名。</p>
+        :type FileName: str
+        :param _SourceKey: <p>DescribePlatformMiddlewareToken 返回的 SourceKey。<br>调用此接口前请务必先使用上述接口查询COS临时秘钥后再将中间件内容传至平台COS桶。</p>
+        :type SourceKey: str
+        """
+        self._ZoneId = None
+        self._FileName = None
+        self._SourceKey = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>工作空间ID。</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def FileName(self):
+        r"""<p>上传的中间件文件名。</p>
+        :rtype: str
+        """
+        return self._FileName
+
+    @FileName.setter
+    def FileName(self, FileName):
+        self._FileName = FileName
+
+    @property
+    def SourceKey(self):
+        r"""<p>DescribePlatformMiddlewareToken 返回的 SourceKey。<br>调用此接口前请务必先使用上述接口查询COS临时秘钥后再将中间件内容传至平台COS桶。</p>
+        :rtype: str
+        """
+        return self._SourceKey
+
+    @SourceKey.setter
+    def SourceKey(self, SourceKey):
+        self._SourceKey = SourceKey
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._FileName = params.get("FileName")
+        self._SourceKey = params.get("SourceKey")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyPlatformMiddlewareResponse(AbstractModel):
+    r"""ModifyPlatformMiddleware返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>工作空间ID。</p>
+        :type ZoneId: str
+        :param _FileName: <p>上传的中间件文件名。</p>
+        :type FileName: str
+        :param _FileSize: <p>文件大小。</p>
+        :type FileSize: int
+        :param _ModifiedOn: <p>最后一次上传时间。</p>
+        :type ModifiedOn: str
+        :param _Published: <p>平台中间件生效状态。</p><p>枚举值：</p><ul><li>true： 已生效</li><li>false： 未生效</li></ul>
+        :type Published: bool
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ZoneId = None
+        self._FileName = None
+        self._FileSize = None
+        self._ModifiedOn = None
+        self._Published = None
+        self._RequestId = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>工作空间ID。</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def FileName(self):
+        r"""<p>上传的中间件文件名。</p>
+        :rtype: str
+        """
+        return self._FileName
+
+    @FileName.setter
+    def FileName(self, FileName):
+        self._FileName = FileName
+
+    @property
+    def FileSize(self):
+        r"""<p>文件大小。</p>
+        :rtype: int
+        """
+        return self._FileSize
+
+    @FileSize.setter
+    def FileSize(self, FileSize):
+        self._FileSize = FileSize
+
+    @property
+    def ModifiedOn(self):
+        r"""<p>最后一次上传时间。</p>
+        :rtype: str
+        """
+        return self._ModifiedOn
+
+    @ModifiedOn.setter
+    def ModifiedOn(self, ModifiedOn):
+        self._ModifiedOn = ModifiedOn
+
+    @property
+    def Published(self):
+        r"""<p>平台中间件生效状态。</p><p>枚举值：</p><ul><li>true： 已生效</li><li>false： 未生效</li></ul>
+        :rtype: bool
+        """
+        return self._Published
+
+    @Published.setter
+    def Published(self, Published):
+        self._Published = Published
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._FileName = params.get("FileName")
+        self._FileSize = params.get("FileSize")
+        self._ModifiedOn = params.get("ModifiedOn")
+        self._Published = params.get("Published")
         self._RequestId = params.get("RequestId")
 
 

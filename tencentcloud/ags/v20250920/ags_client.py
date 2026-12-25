@@ -748,6 +748,29 @@ class AgsClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeAsyncTask(self, request):
+        r"""通用异步任务查询接口，用于查询指定异步任务的相关信息
+
+        :param request: Request instance for DescribeAsyncTask.
+        :type request: :class:`tencentcloud.ags.v20250920.models.DescribeAsyncTaskRequest`
+        :rtype: :class:`tencentcloud.ags.v20250920.models.DescribeAsyncTaskResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeAsyncTask", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeAsyncTaskResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeDeployment(self, request):
         r"""查询 Deployment 信息
 
@@ -1574,6 +1597,29 @@ class AgsClient(AbstractClient):
             body = self.call("RejectRegistryRecord", params, headers=headers)
             response = json.loads(body)
             model = models.RejectRegistryRecordResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ResizeSandboxInstance(self, request):
+        r"""沙箱实例资源升降配
+
+        :param request: Request instance for ResizeSandboxInstance.
+        :type request: :class:`tencentcloud.ags.v20250920.models.ResizeSandboxInstanceRequest`
+        :rtype: :class:`tencentcloud.ags.v20250920.models.ResizeSandboxInstanceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ResizeSandboxInstance", params, headers=headers)
+            response = json.loads(body)
+            model = models.ResizeSandboxInstanceResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
