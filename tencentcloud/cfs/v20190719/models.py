@@ -12283,17 +12283,20 @@ class ScaleUpFileSystemRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FileSystemId: 文件系统ID，通过查询文件系统列表获取；[DescribeCfsFileSystems](https://cloud.tencent.com/document/product/582/38170)
+        :param _FileSystemId: <p>文件系统ID，通过查询文件系统列表获取；<a href="https://cloud.tencent.com/document/product/582/38170">DescribeCfsFileSystems</a></p>
         :type FileSystemId: str
-        :param _TargetCapacity: 扩容的目标容量（单位GiB）
+        :param _TargetCapacity: <p>扩容的目标容量（单位GiB）</p>
         :type TargetCapacity: int
+        :param _TargetCacheSize: <p>缓存空间扩容的目标容量，单位 GiB。仅 StorageType=TVOL 时生效，其余类型传入将被忽略。步长 40960 GiB（40TiB）。不传表示仅扩容容量空间、缓存空间保持不变</p><p>单位：GiB</p>
+        :type TargetCacheSize: int
         """
         self._FileSystemId = None
         self._TargetCapacity = None
+        self._TargetCacheSize = None
 
     @property
     def FileSystemId(self):
-        r"""文件系统ID，通过查询文件系统列表获取；[DescribeCfsFileSystems](https://cloud.tencent.com/document/product/582/38170)
+        r"""<p>文件系统ID，通过查询文件系统列表获取；<a href="https://cloud.tencent.com/document/product/582/38170">DescribeCfsFileSystems</a></p>
         :rtype: str
         """
         return self._FileSystemId
@@ -12304,7 +12307,7 @@ class ScaleUpFileSystemRequest(AbstractModel):
 
     @property
     def TargetCapacity(self):
-        r"""扩容的目标容量（单位GiB）
+        r"""<p>扩容的目标容量（单位GiB）</p>
         :rtype: int
         """
         return self._TargetCapacity
@@ -12313,10 +12316,22 @@ class ScaleUpFileSystemRequest(AbstractModel):
     def TargetCapacity(self, TargetCapacity):
         self._TargetCapacity = TargetCapacity
 
+    @property
+    def TargetCacheSize(self):
+        r"""<p>缓存空间扩容的目标容量，单位 GiB。仅 StorageType=TVOL 时生效，其余类型传入将被忽略。步长 40960 GiB（40TiB）。不传表示仅扩容容量空间、缓存空间保持不变</p><p>单位：GiB</p>
+        :rtype: int
+        """
+        return self._TargetCacheSize
+
+    @TargetCacheSize.setter
+    def TargetCacheSize(self, TargetCacheSize):
+        self._TargetCacheSize = TargetCacheSize
+
 
     def _deserialize(self, params):
         self._FileSystemId = params.get("FileSystemId")
         self._TargetCapacity = params.get("TargetCapacity")
+        self._TargetCacheSize = params.get("TargetCacheSize")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -12334,20 +12349,23 @@ class ScaleUpFileSystemResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FileSystemId: 文件系统Id
+        :param _FileSystemId: <p>文件系统Id</p>
         :type FileSystemId: str
-        :param _TargetCapacity: 扩容的目标容量（单位GiB）
+        :param _TargetCapacity: <p>扩容的目标容量（单位GiB）</p>
         :type TargetCapacity: int
+        :param _TargetCacheSize: <p>缓存空间扩容的目标容量，单位 GiB。仅 StorageType=TVOL 时生效，其余类型传入将被忽略。步长 40960 GiB（40TiB）。不传表示仅扩容容量空间、缓存空间保持不变</p><p>单位：GIB</p>
+        :type TargetCacheSize: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
         self._FileSystemId = None
         self._TargetCapacity = None
+        self._TargetCacheSize = None
         self._RequestId = None
 
     @property
     def FileSystemId(self):
-        r"""文件系统Id
+        r"""<p>文件系统Id</p>
         :rtype: str
         """
         return self._FileSystemId
@@ -12358,7 +12376,7 @@ class ScaleUpFileSystemResponse(AbstractModel):
 
     @property
     def TargetCapacity(self):
-        r"""扩容的目标容量（单位GiB）
+        r"""<p>扩容的目标容量（单位GiB）</p>
         :rtype: int
         """
         return self._TargetCapacity
@@ -12366,6 +12384,17 @@ class ScaleUpFileSystemResponse(AbstractModel):
     @TargetCapacity.setter
     def TargetCapacity(self, TargetCapacity):
         self._TargetCapacity = TargetCapacity
+
+    @property
+    def TargetCacheSize(self):
+        r"""<p>缓存空间扩容的目标容量，单位 GiB。仅 StorageType=TVOL 时生效，其余类型传入将被忽略。步长 40960 GiB（40TiB）。不传表示仅扩容容量空间、缓存空间保持不变</p><p>单位：GIB</p>
+        :rtype: int
+        """
+        return self._TargetCacheSize
+
+    @TargetCacheSize.setter
+    def TargetCacheSize(self, TargetCacheSize):
+        self._TargetCacheSize = TargetCacheSize
 
     @property
     def RequestId(self):
@@ -12382,6 +12411,7 @@ class ScaleUpFileSystemResponse(AbstractModel):
     def _deserialize(self, params):
         self._FileSystemId = params.get("FileSystemId")
         self._TargetCapacity = params.get("TargetCapacity")
+        self._TargetCacheSize = params.get("TargetCacheSize")
         self._RequestId = params.get("RequestId")
 
 

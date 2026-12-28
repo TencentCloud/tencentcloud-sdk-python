@@ -18750,6 +18750,100 @@ class BatchModifyBaselinePolicyResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class BatchModifyImageBuildRiskWhitelistRequest(AbstractModel):
+    r"""BatchModifyImageBuildRiskWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RuleId: <p>敏感信息白名单id</p>
+        :type RuleId: list of int non-negative
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Status: <p>白名单状态</p>
+        :type Status: int
+        """
+        self._RuleId = None
+        self._MemberId = None
+        self._Status = None
+
+    @property
+    def RuleId(self):
+        r"""<p>敏感信息白名单id</p>
+        :rtype: list of int non-negative
+        """
+        return self._RuleId
+
+    @RuleId.setter
+    def RuleId(self, RuleId):
+        self._RuleId = RuleId
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Status(self):
+        r"""<p>白名单状态</p>
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+
+    def _deserialize(self, params):
+        self._RuleId = params.get("RuleId")
+        self._MemberId = params.get("MemberId")
+        self._Status = params.get("Status")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class BatchModifyImageBuildRiskWhitelistResponse(AbstractModel):
+    r"""BatchModifyImageBuildRiskWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class BatchModifyImageRegistryTimedScanTaskConfigRequest(AbstractModel):
     r"""BatchModifyImageRegistryTimedScanTaskConfig请求参数结构体
 
@@ -18865,6 +18959,100 @@ class BatchModifyImageRegistryTimedScanTaskConfigRequest(AbstractModel):
 
 class BatchModifyImageRegistryTimedScanTaskConfigResponse(AbstractModel):
     r"""BatchModifyImageRegistryTimedScanTaskConfig返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class BatchModifyImageSensitiveFileWhitelistRequest(AbstractModel):
+    r"""BatchModifyImageSensitiveFileWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RuleId: <p>敏感信息白名单id</p>
+        :type RuleId: list of int non-negative
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Status: <p>白名单状态</p>
+        :type Status: int
+        """
+        self._RuleId = None
+        self._MemberId = None
+        self._Status = None
+
+    @property
+    def RuleId(self):
+        r"""<p>敏感信息白名单id</p>
+        :rtype: list of int non-negative
+        """
+        return self._RuleId
+
+    @RuleId.setter
+    def RuleId(self, RuleId):
+        self._RuleId = RuleId
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Status(self):
+        r"""<p>白名单状态</p>
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+
+    def _deserialize(self, params):
+        self._RuleId = params.get("RuleId")
+        self._MemberId = params.get("MemberId")
+        self._Status = params.get("Status")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class BatchModifyImageSensitiveFileWhitelistResponse(AbstractModel):
+    r"""BatchModifyImageSensitiveFileWhitelist返回参数结构体
 
     """
 
@@ -19147,6 +19335,523 @@ class BatchModifyImageVulWhitelistRequest(AbstractModel):
 
 class BatchModifyImageVulWhitelistResponse(AbstractModel):
     r"""BatchModifyImageVulWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class BatchModifyLocalImageBuildRiskWhitelistRequest(AbstractModel):
+    r"""BatchModifyLocalImageBuildRiskWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RuleId: <p>敏感信息白名单id</p>
+        :type RuleId: list of int non-negative
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Status: <p>白名单状态</p>
+        :type Status: int
+        """
+        self._RuleId = None
+        self._MemberId = None
+        self._Status = None
+
+    @property
+    def RuleId(self):
+        r"""<p>敏感信息白名单id</p>
+        :rtype: list of int non-negative
+        """
+        return self._RuleId
+
+    @RuleId.setter
+    def RuleId(self, RuleId):
+        self._RuleId = RuleId
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Status(self):
+        r"""<p>白名单状态</p>
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+
+    def _deserialize(self, params):
+        self._RuleId = params.get("RuleId")
+        self._MemberId = params.get("MemberId")
+        self._Status = params.get("Status")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class BatchModifyLocalImageBuildRiskWhitelistResponse(AbstractModel):
+    r"""BatchModifyLocalImageBuildRiskWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class BatchModifyLocalImageSensitiveFileWhitelistRequest(AbstractModel):
+    r"""BatchModifyLocalImageSensitiveFileWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RuleId: <p>敏感信息白名单id</p>
+        :type RuleId: list of int non-negative
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Status: <p>白名单状态</p>
+        :type Status: int
+        """
+        self._RuleId = None
+        self._MemberId = None
+        self._Status = None
+
+    @property
+    def RuleId(self):
+        r"""<p>敏感信息白名单id</p>
+        :rtype: list of int non-negative
+        """
+        return self._RuleId
+
+    @RuleId.setter
+    def RuleId(self, RuleId):
+        self._RuleId = RuleId
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Status(self):
+        r"""<p>白名单状态</p>
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+
+    def _deserialize(self, params):
+        self._RuleId = params.get("RuleId")
+        self._MemberId = params.get("MemberId")
+        self._Status = params.get("Status")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class BatchModifyLocalImageSensitiveFileWhitelistResponse(AbstractModel):
+    r"""BatchModifyLocalImageSensitiveFileWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class BatchModifyLocalImageTimedScanTaskConfigRequest(AbstractModel):
+    r"""BatchModifyLocalImageTimedScanTaskConfig请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Id: <p>任务id</p>
+        :type Id: list of int non-negative
+        :param _Enable: <p>是否启用</p>
+        :type Enable: bool
+        :param _ScanType: <p>扫描类别</p><p>枚举值：</p><ul><li>CVE： 漏洞</li><li>RISK： 风险</li><li>VIRUS： 木马</li></ul>
+        :type ScanType: list of str
+        :param _Schedule: <p>定时任务调度配置</p>
+        :type Schedule: :class:`tencentcloud.csip.v20221121.models.ImageScanScheduleConfig`
+        :param _Timeout: <p>超时时间，单位秒</p>
+        :type Timeout: int
+        """
+        self._MemberId = None
+        self._Id = None
+        self._Enable = None
+        self._ScanType = None
+        self._Schedule = None
+        self._Timeout = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Id(self):
+        r"""<p>任务id</p>
+        :rtype: list of int non-negative
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Enable(self):
+        r"""<p>是否启用</p>
+        :rtype: bool
+        """
+        return self._Enable
+
+    @Enable.setter
+    def Enable(self, Enable):
+        self._Enable = Enable
+
+    @property
+    def ScanType(self):
+        r"""<p>扫描类别</p><p>枚举值：</p><ul><li>CVE： 漏洞</li><li>RISK： 风险</li><li>VIRUS： 木马</li></ul>
+        :rtype: list of str
+        """
+        return self._ScanType
+
+    @ScanType.setter
+    def ScanType(self, ScanType):
+        self._ScanType = ScanType
+
+    @property
+    def Schedule(self):
+        r"""<p>定时任务调度配置</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ImageScanScheduleConfig`
+        """
+        return self._Schedule
+
+    @Schedule.setter
+    def Schedule(self, Schedule):
+        self._Schedule = Schedule
+
+    @property
+    def Timeout(self):
+        r"""<p>超时时间，单位秒</p>
+        :rtype: int
+        """
+        return self._Timeout
+
+    @Timeout.setter
+    def Timeout(self, Timeout):
+        self._Timeout = Timeout
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._Id = params.get("Id")
+        self._Enable = params.get("Enable")
+        self._ScanType = params.get("ScanType")
+        if params.get("Schedule") is not None:
+            self._Schedule = ImageScanScheduleConfig()
+            self._Schedule._deserialize(params.get("Schedule"))
+        self._Timeout = params.get("Timeout")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class BatchModifyLocalImageTimedScanTaskConfigResponse(AbstractModel):
+    r"""BatchModifyLocalImageTimedScanTaskConfig返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class BatchModifyLocalImageVirusWhitelistRequest(AbstractModel):
+    r"""BatchModifyLocalImageVirusWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RuleId: <p>木马白名单id</p>
+        :type RuleId: list of int non-negative
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Status: <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+        :type Status: int
+        """
+        self._RuleId = None
+        self._MemberId = None
+        self._Status = None
+
+    @property
+    def RuleId(self):
+        r"""<p>木马白名单id</p>
+        :rtype: list of int non-negative
+        """
+        return self._RuleId
+
+    @RuleId.setter
+    def RuleId(self, RuleId):
+        self._RuleId = RuleId
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Status(self):
+        r"""<p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+
+    def _deserialize(self, params):
+        self._RuleId = params.get("RuleId")
+        self._MemberId = params.get("MemberId")
+        self._Status = params.get("Status")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class BatchModifyLocalImageVirusWhitelistResponse(AbstractModel):
+    r"""BatchModifyLocalImageVirusWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class BatchModifyLocalImageVulWhitelistRequest(AbstractModel):
+    r"""BatchModifyLocalImageVulWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RuleId: <p>漏洞白名单id</p>
+        :type RuleId: list of int non-negative
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Status: <p>白名单状态</p>
+        :type Status: int
+        """
+        self._RuleId = None
+        self._MemberId = None
+        self._Status = None
+
+    @property
+    def RuleId(self):
+        r"""<p>漏洞白名单id</p>
+        :rtype: list of int non-negative
+        """
+        return self._RuleId
+
+    @RuleId.setter
+    def RuleId(self, RuleId):
+        self._RuleId = RuleId
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Status(self):
+        r"""<p>白名单状态</p>
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+
+    def _deserialize(self, params):
+        self._RuleId = params.get("RuleId")
+        self._MemberId = params.get("MemberId")
+        self._Status = params.get("Status")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class BatchModifyLocalImageVulWhitelistResponse(AbstractModel):
+    r"""BatchModifyLocalImageVulWhitelist返回参数结构体
 
     """
 
@@ -20581,6 +21286,87 @@ class CICDToken(AbstractModel):
         self._FileCnt = params.get("FileCnt")
         self._LastScanStatus = params.get("LastScanStatus")
         self._LastScanTime = params.get("LastScanTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CLSConfigDetailV2(AbstractModel):
+    r"""CLS 接入配置详情
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AppId: <p>账号 AppId</p>
+        :type AppId: str
+        :param _Uin: <p>CLS 账号 UIN</p>
+        :type Uin: str
+        :param _Region: <p>地域</p>
+        :type Region: str
+        :param _MemberId: <p>成员 ID</p>
+        :type MemberId: str
+        """
+        self._AppId = None
+        self._Uin = None
+        self._Region = None
+        self._MemberId = None
+
+    @property
+    def AppId(self):
+        r"""<p>账号 AppId</p>
+        :rtype: str
+        """
+        return self._AppId
+
+    @AppId.setter
+    def AppId(self, AppId):
+        self._AppId = AppId
+
+    @property
+    def Uin(self):
+        r"""<p>CLS 账号 UIN</p>
+        :rtype: str
+        """
+        return self._Uin
+
+    @Uin.setter
+    def Uin(self, Uin):
+        self._Uin = Uin
+
+    @property
+    def Region(self):
+        r"""<p>地域</p>
+        :rtype: str
+        """
+        return self._Region
+
+    @Region.setter
+    def Region(self, Region):
+        self._Region = Region
+
+    @property
+    def MemberId(self):
+        r"""<p>成员 ID</p>
+        :rtype: str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._AppId = params.get("AppId")
+        self._Uin = params.get("Uin")
+        self._Region = params.get("Region")
+        self._MemberId = params.get("MemberId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -25968,6 +26754,333 @@ class ClusterCustomParameters(AbstractModel):
         self._Name = params.get("Name")
         self._Values = params.get("Values")
         self._ExactMatch = params.get("ExactMatch")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ClusterDefendQuotaGroup(AbstractModel):
+    r"""集群防护额度分组。组内账号共用同一主机旗舰版授权池与同一容器防护核数池。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AppIDList: 本组账号 AppID 列表，为请求账号中属于本组的账号。最多与请求账号数相同，不重复，顺序与请求一致。
+        :type AppIDList: list of int
+        :param _HostLicense: 主机旗舰版授权额度池。
+        :type HostLicense: :class:`tencentcloud.csip.v20221121.models.ClusterDefendQuotaPool`
+        :param _ContainerCore: 容器防护核数额度池。
+        :type ContainerCore: :class:`tencentcloud.csip.v20221121.models.ClusterDefendQuotaPool`
+        """
+        self._AppIDList = None
+        self._HostLicense = None
+        self._ContainerCore = None
+
+    @property
+    def AppIDList(self):
+        r"""本组账号 AppID 列表，为请求账号中属于本组的账号。最多与请求账号数相同，不重复，顺序与请求一致。
+        :rtype: list of int
+        """
+        return self._AppIDList
+
+    @AppIDList.setter
+    def AppIDList(self, AppIDList):
+        self._AppIDList = AppIDList
+
+    @property
+    def HostLicense(self):
+        r"""主机旗舰版授权额度池。
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ClusterDefendQuotaPool`
+        """
+        return self._HostLicense
+
+    @HostLicense.setter
+    def HostLicense(self, HostLicense):
+        self._HostLicense = HostLicense
+
+    @property
+    def ContainerCore(self):
+        r"""容器防护核数额度池。
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ClusterDefendQuotaPool`
+        """
+        return self._ContainerCore
+
+    @ContainerCore.setter
+    def ContainerCore(self, ContainerCore):
+        self._ContainerCore = ContainerCore
+
+
+    def _deserialize(self, params):
+        self._AppIDList = params.get("AppIDList")
+        if params.get("HostLicense") is not None:
+            self._HostLicense = ClusterDefendQuotaPool()
+            self._HostLicense._deserialize(params.get("HostLicense"))
+        if params.get("ContainerCore") is not None:
+            self._ContainerCore = ClusterDefendQuotaPool()
+            self._ContainerCore._deserialize(params.get("ContainerCore"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ClusterDefendQuotaPool(AbstractModel):
+    r"""集群防护额度池。额度由订单账号购买，订单账号与全部共享账号共用。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _HasOrder: 是否存在有效订单。true 表示存在有效订单（含正常、隔离、试用中），false 表示无有效订单，此时其余数值字段为 0、SharedAppList 为空数组。
+        :type HasOrder: bool
+        :param _IsTrial: 额度是否来自试用订单。true 表示试用中，此类额度不可共享、不可直接扩容，到期后额度失效。
+        :type IsTrial: bool
+        :param _ElasticEnabled: 额度池订单是否已开启弹性扩容，与计费方式无关。主机池取订单的自动扩容总开关（预付费自动加购与后付费弹性两种模式都为已开启），容器池取容器弹性扩容开关。true 表示订单已开启弹性扩容，false 表示未开启，无有效订单时也为 false。该字段仅回显订单开关，超额部分是否可继续使用及是否按量计费，还取决于订单状态、到期时间与后付费资源开通情况，由开启防护的额度校验与计费链路判定。
+        :type ElasticEnabled: bool
+        :param _OwnerAppID: 订单账号 AppID。无有效订单时为 0。
+        :type OwnerAppID: int
+        :param _OwnerUin: 订单账号 UIN。无有效订单时为空字符串。
+        :type OwnerUin: str
+        :param _OwnerNickName: 订单账号昵称。无有效订单时为空字符串。
+        :type OwnerNickName: str
+        :param _CanExpand: 是否可直接扩容。true 表示当前登录账号为订单账号且订单非试用订单；false 表示需前往订单账号扩容或试用订单需先购买转正。
+        :type CanExpand: bool
+        :param _Total: 购买量。主机旗舰版授权单位为个，容器防护核数单位为核。
+        :type Total: int
+        :param _Used: 用量，为订单账号与全部共享账号的合计。主机旗舰版授权为已绑定授权数，单位为个；容器防护核数为已开启防护集群的计费核数之和（向上取整），单位为核。
+        :type Used: int
+        :param _Remain: 剩余量，等于购买量减用量，最小为 0。
+        :type Remain: int
+        :param _SharedAppList: 共享账号列表，不含订单账号，不重复。无共享或无有效订单时为空数组。
+        :type SharedAppList: list of ClusterDefendQuotaShareApp
+        """
+        self._HasOrder = None
+        self._IsTrial = None
+        self._ElasticEnabled = None
+        self._OwnerAppID = None
+        self._OwnerUin = None
+        self._OwnerNickName = None
+        self._CanExpand = None
+        self._Total = None
+        self._Used = None
+        self._Remain = None
+        self._SharedAppList = None
+
+    @property
+    def HasOrder(self):
+        r"""是否存在有效订单。true 表示存在有效订单（含正常、隔离、试用中），false 表示无有效订单，此时其余数值字段为 0、SharedAppList 为空数组。
+        :rtype: bool
+        """
+        return self._HasOrder
+
+    @HasOrder.setter
+    def HasOrder(self, HasOrder):
+        self._HasOrder = HasOrder
+
+    @property
+    def IsTrial(self):
+        r"""额度是否来自试用订单。true 表示试用中，此类额度不可共享、不可直接扩容，到期后额度失效。
+        :rtype: bool
+        """
+        return self._IsTrial
+
+    @IsTrial.setter
+    def IsTrial(self, IsTrial):
+        self._IsTrial = IsTrial
+
+    @property
+    def ElasticEnabled(self):
+        r"""额度池订单是否已开启弹性扩容，与计费方式无关。主机池取订单的自动扩容总开关（预付费自动加购与后付费弹性两种模式都为已开启），容器池取容器弹性扩容开关。true 表示订单已开启弹性扩容，false 表示未开启，无有效订单时也为 false。该字段仅回显订单开关，超额部分是否可继续使用及是否按量计费，还取决于订单状态、到期时间与后付费资源开通情况，由开启防护的额度校验与计费链路判定。
+        :rtype: bool
+        """
+        return self._ElasticEnabled
+
+    @ElasticEnabled.setter
+    def ElasticEnabled(self, ElasticEnabled):
+        self._ElasticEnabled = ElasticEnabled
+
+    @property
+    def OwnerAppID(self):
+        r"""订单账号 AppID。无有效订单时为 0。
+        :rtype: int
+        """
+        return self._OwnerAppID
+
+    @OwnerAppID.setter
+    def OwnerAppID(self, OwnerAppID):
+        self._OwnerAppID = OwnerAppID
+
+    @property
+    def OwnerUin(self):
+        r"""订单账号 UIN。无有效订单时为空字符串。
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
+    @property
+    def OwnerNickName(self):
+        r"""订单账号昵称。无有效订单时为空字符串。
+        :rtype: str
+        """
+        return self._OwnerNickName
+
+    @OwnerNickName.setter
+    def OwnerNickName(self, OwnerNickName):
+        self._OwnerNickName = OwnerNickName
+
+    @property
+    def CanExpand(self):
+        r"""是否可直接扩容。true 表示当前登录账号为订单账号且订单非试用订单；false 表示需前往订单账号扩容或试用订单需先购买转正。
+        :rtype: bool
+        """
+        return self._CanExpand
+
+    @CanExpand.setter
+    def CanExpand(self, CanExpand):
+        self._CanExpand = CanExpand
+
+    @property
+    def Total(self):
+        r"""购买量。主机旗舰版授权单位为个，容器防护核数单位为核。
+        :rtype: int
+        """
+        return self._Total
+
+    @Total.setter
+    def Total(self, Total):
+        self._Total = Total
+
+    @property
+    def Used(self):
+        r"""用量，为订单账号与全部共享账号的合计。主机旗舰版授权为已绑定授权数，单位为个；容器防护核数为已开启防护集群的计费核数之和（向上取整），单位为核。
+        :rtype: int
+        """
+        return self._Used
+
+    @Used.setter
+    def Used(self, Used):
+        self._Used = Used
+
+    @property
+    def Remain(self):
+        r"""剩余量，等于购买量减用量，最小为 0。
+        :rtype: int
+        """
+        return self._Remain
+
+    @Remain.setter
+    def Remain(self, Remain):
+        self._Remain = Remain
+
+    @property
+    def SharedAppList(self):
+        r"""共享账号列表，不含订单账号，不重复。无共享或无有效订单时为空数组。
+        :rtype: list of ClusterDefendQuotaShareApp
+        """
+        return self._SharedAppList
+
+    @SharedAppList.setter
+    def SharedAppList(self, SharedAppList):
+        self._SharedAppList = SharedAppList
+
+
+    def _deserialize(self, params):
+        self._HasOrder = params.get("HasOrder")
+        self._IsTrial = params.get("IsTrial")
+        self._ElasticEnabled = params.get("ElasticEnabled")
+        self._OwnerAppID = params.get("OwnerAppID")
+        self._OwnerUin = params.get("OwnerUin")
+        self._OwnerNickName = params.get("OwnerNickName")
+        self._CanExpand = params.get("CanExpand")
+        self._Total = params.get("Total")
+        self._Used = params.get("Used")
+        self._Remain = params.get("Remain")
+        if params.get("SharedAppList") is not None:
+            self._SharedAppList = []
+            for item in params.get("SharedAppList"):
+                obj = ClusterDefendQuotaShareApp()
+                obj._deserialize(item)
+                self._SharedAppList.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ClusterDefendQuotaShareApp(AbstractModel):
+    r"""共享账号信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AppID: 账号 AppID。
+        :type AppID: int
+        :param _Uin: 账号 UIN。
+        :type Uin: str
+        :param _NickName: 账号昵称。
+        :type NickName: str
+        """
+        self._AppID = None
+        self._Uin = None
+        self._NickName = None
+
+    @property
+    def AppID(self):
+        r"""账号 AppID。
+        :rtype: int
+        """
+        return self._AppID
+
+    @AppID.setter
+    def AppID(self, AppID):
+        self._AppID = AppID
+
+    @property
+    def Uin(self):
+        r"""账号 UIN。
+        :rtype: str
+        """
+        return self._Uin
+
+    @Uin.setter
+    def Uin(self, Uin):
+        self._Uin = Uin
+
+    @property
+    def NickName(self):
+        r"""账号昵称。
+        :rtype: str
+        """
+        return self._NickName
+
+    @NickName.setter
+    def NickName(self, NickName):
+        self._NickName = NickName
+
+
+    def _deserialize(self, params):
+        self._AppID = params.get("AppID")
+        self._Uin = params.get("Uin")
+        self._NickName = params.get("NickName")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -44210,6 +45323,506 @@ class CreateImageAssociatedHostListExportJobResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class CreateImageAssociatedSuperNodeListExportJobRequest(AbstractModel):
+    r"""CreateImageAssociatedSuperNodeListExportJob请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Id: <p>镜像id</p>
+        :type Id: int
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :type Save: int
+        :param _ExportName: <p>导出文件名</p>
+        :type ExportName: str
+        """
+        self._MemberId = None
+        self._Id = None
+        self._Filter = None
+        self._Save = None
+        self._ExportName = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Id(self):
+        r"""<p>镜像id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def Save(self):
+        r"""<p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :rtype: int
+        """
+        return self._Save
+
+    @Save.setter
+    def Save(self, Save):
+        self._Save = Save
+
+    @property
+    def ExportName(self):
+        r"""<p>导出文件名</p>
+        :rtype: str
+        """
+        return self._ExportName
+
+    @ExportName.setter
+    def ExportName(self, ExportName):
+        self._ExportName = ExportName
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._Id = params.get("Id")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._Save = params.get("Save")
+        self._ExportName = params.get("ExportName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateImageAssociatedSuperNodeListExportJobResponse(AbstractModel):
+    r"""CreateImageAssociatedSuperNodeListExportJob返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _JobID: <p>导出任务ID</p>
+        :type JobID: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._JobID = None
+        self._RequestId = None
+
+    @property
+    def JobID(self):
+        r"""<p>导出任务ID</p>
+        :rtype: str
+        """
+        return self._JobID
+
+    @JobID.setter
+    def JobID(self, JobID):
+        self._JobID = JobID
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._JobID = params.get("JobID")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateImageBuildRiskListExportJobRequest(AbstractModel):
+    r"""CreateImageBuildRiskListExportJob请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :type Save: int
+        :param _ExportName: <p>导出文件名</p>
+        :type ExportName: str
+        """
+        self._MemberId = None
+        self._Filter = None
+        self._Save = None
+        self._ExportName = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def Save(self):
+        r"""<p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :rtype: int
+        """
+        return self._Save
+
+    @Save.setter
+    def Save(self, Save):
+        self._Save = Save
+
+    @property
+    def ExportName(self):
+        r"""<p>导出文件名</p>
+        :rtype: str
+        """
+        return self._ExportName
+
+    @ExportName.setter
+    def ExportName(self, ExportName):
+        self._ExportName = ExportName
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._Save = params.get("Save")
+        self._ExportName = params.get("ExportName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateImageBuildRiskListExportJobResponse(AbstractModel):
+    r"""CreateImageBuildRiskListExportJob返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _JobID: <p>导出任务ID</p>
+        :type JobID: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._JobID = None
+        self._RequestId = None
+
+    @property
+    def JobID(self):
+        r"""<p>导出任务ID</p>
+        :rtype: str
+        """
+        return self._JobID
+
+    @JobID.setter
+    def JobID(self, JobID):
+        self._JobID = JobID
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._JobID = params.get("JobID")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateImageBuildRiskWhitelistRequest(AbstractModel):
+    r"""CreateImageBuildRiskWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _BuildRuleIds: <p>构建风险规则id</p>
+        :type BuildRuleIds: list of int non-negative
+        :param _Scope: <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+        :type Scope: int
+        :param _Remark: <p>备注</p>
+        :type Remark: str
+        :param _Status: <p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+        :type Status: int
+        """
+        self._MemberId = None
+        self._BuildRuleIds = None
+        self._Scope = None
+        self._Remark = None
+        self._Status = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def BuildRuleIds(self):
+        r"""<p>构建风险规则id</p>
+        :rtype: list of int non-negative
+        """
+        return self._BuildRuleIds
+
+    @BuildRuleIds.setter
+    def BuildRuleIds(self, BuildRuleIds):
+        self._BuildRuleIds = BuildRuleIds
+
+    @property
+    def Scope(self):
+        r"""<p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+        :rtype: int
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def Remark(self):
+        r"""<p>备注</p>
+        :rtype: str
+        """
+        return self._Remark
+
+    @Remark.setter
+    def Remark(self, Remark):
+        self._Remark = Remark
+
+    @property
+    def Status(self):
+        r"""<p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._BuildRuleIds = params.get("BuildRuleIds")
+        self._Scope = params.get("Scope")
+        self._Remark = params.get("Remark")
+        self._Status = params.get("Status")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateImageBuildRiskWhitelistResponse(AbstractModel):
+    r"""CreateImageBuildRiskWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class CreateImageCICDAccessTokenRequest(AbstractModel):
+    r"""CreateImageCICDAccessToken请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Name: <p>CI/CD名称</p>
+        :type Name: str
+        :param _Period: <p>扫描结果存储时长(30/60/90/120/150/180天)</p><p>单位：天</p>
+        :type Period: int
+        """
+        self._MemberId = None
+        self._Name = None
+        self._Period = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Name(self):
+        r"""<p>CI/CD名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Period(self):
+        r"""<p>扫描结果存储时长(30/60/90/120/150/180天)</p><p>单位：天</p>
+        :rtype: int
+        """
+        return self._Period
+
+    @Period.setter
+    def Period(self, Period):
+        self._Period = Period
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._Name = params.get("Name")
+        self._Period = params.get("Period")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateImageCICDAccessTokenResponse(AbstractModel):
+    r"""CreateImageCICDAccessToken返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Token: <p>接入Token</p>
+        :type Token: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Token = None
+        self._RequestId = None
+
+    @property
+    def Token(self):
+        r"""<p>接入Token</p>
+        :rtype: str
+        """
+        return self._Token
+
+    @Token.setter
+    def Token(self, Token):
+        self._Token = Token
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Token = params.get("Token")
+        self._RequestId = params.get("RequestId")
+
+
 class CreateImageComponentListExportJobRequest(AbstractModel):
     r"""CreateImageComponentListExportJob请求参数结构体
 
@@ -45170,6 +46783,256 @@ class CreateImageRegistryTimedScanTaskConfigResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class CreateImageSensitiveFileListExportJobRequest(AbstractModel):
+    r"""CreateImageSensitiveFileListExportJob请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :type Save: int
+        :param _ExportName: <p>导出文件名</p>
+        :type ExportName: str
+        """
+        self._MemberId = None
+        self._Filter = None
+        self._Save = None
+        self._ExportName = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def Save(self):
+        r"""<p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :rtype: int
+        """
+        return self._Save
+
+    @Save.setter
+    def Save(self, Save):
+        self._Save = Save
+
+    @property
+    def ExportName(self):
+        r"""<p>导出文件名</p>
+        :rtype: str
+        """
+        return self._ExportName
+
+    @ExportName.setter
+    def ExportName(self, ExportName):
+        self._ExportName = ExportName
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._Save = params.get("Save")
+        self._ExportName = params.get("ExportName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateImageSensitiveFileListExportJobResponse(AbstractModel):
+    r"""CreateImageSensitiveFileListExportJob返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _JobID: <p>导出任务ID</p>
+        :type JobID: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._JobID = None
+        self._RequestId = None
+
+    @property
+    def JobID(self):
+        r"""<p>导出任务ID</p>
+        :rtype: str
+        """
+        return self._JobID
+
+    @JobID.setter
+    def JobID(self, JobID):
+        self._JobID = JobID
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._JobID = params.get("JobID")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateImageSensitiveFileWhitelistRequest(AbstractModel):
+    r"""CreateImageSensitiveFileWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _SecretFileAggIds: <p>敏感文件聚合Id</p>
+        :type SecretFileAggIds: list of str
+        :param _Scope: <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+        :type Scope: int
+        :param _Remark: <p>备注</p>
+        :type Remark: str
+        :param _Status: <p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+        :type Status: int
+        """
+        self._MemberId = None
+        self._SecretFileAggIds = None
+        self._Scope = None
+        self._Remark = None
+        self._Status = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def SecretFileAggIds(self):
+        r"""<p>敏感文件聚合Id</p>
+        :rtype: list of str
+        """
+        return self._SecretFileAggIds
+
+    @SecretFileAggIds.setter
+    def SecretFileAggIds(self, SecretFileAggIds):
+        self._SecretFileAggIds = SecretFileAggIds
+
+    @property
+    def Scope(self):
+        r"""<p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+        :rtype: int
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def Remark(self):
+        r"""<p>备注</p>
+        :rtype: str
+        """
+        return self._Remark
+
+    @Remark.setter
+    def Remark(self, Remark):
+        self._Remark = Remark
+
+    @property
+    def Status(self):
+        r"""<p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._SecretFileAggIds = params.get("SecretFileAggIds")
+        self._Scope = params.get("Scope")
+        self._Remark = params.get("Remark")
+        self._Status = params.get("Status")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateImageSensitiveFileWhitelistResponse(AbstractModel):
+    r"""CreateImageSensitiveFileWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class CreateImageSensitiveInfoListExportJobRequest(AbstractModel):
     r"""CreateImageSensitiveInfoListExportJob请求参数结构体
 
@@ -46095,6 +47958,2734 @@ class CreateImageVulWhitelistRequest(AbstractModel):
 
 class CreateImageVulWhitelistResponse(AbstractModel):
     r"""CreateImageVulWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class CreateLocalImageAssetComponentListExportJobRequest(AbstractModel):
+    r"""CreateLocalImageAssetComponentListExportJob请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :type Save: int
+        :param _ExportName: <p>保存文件名</p>
+        :type ExportName: str
+        """
+        self._MemberId = None
+        self._Filter = None
+        self._Save = None
+        self._ExportName = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def Save(self):
+        r"""<p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :rtype: int
+        """
+        return self._Save
+
+    @Save.setter
+    def Save(self, Save):
+        self._Save = Save
+
+    @property
+    def ExportName(self):
+        r"""<p>保存文件名</p>
+        :rtype: str
+        """
+        return self._ExportName
+
+    @ExportName.setter
+    def ExportName(self, ExportName):
+        self._ExportName = ExportName
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._Save = params.get("Save")
+        self._ExportName = params.get("ExportName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateLocalImageAssetComponentListExportJobResponse(AbstractModel):
+    r"""CreateLocalImageAssetComponentListExportJob返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _JobID: <p>导出任务ID</p>
+        :type JobID: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._JobID = None
+        self._RequestId = None
+
+    @property
+    def JobID(self):
+        r"""<p>导出任务ID</p>
+        :rtype: str
+        """
+        return self._JobID
+
+    @JobID.setter
+    def JobID(self, JobID):
+        self._JobID = JobID
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._JobID = params.get("JobID")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateLocalImageAssetComponentRelatedImageListExportJobRequest(AbstractModel):
+    r"""CreateLocalImageAssetComponentRelatedImageListExportJob请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Id: <p>组件id</p>
+        :type Id: str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :type Save: int
+        :param _ExportName: <p>导出文件名</p>
+        :type ExportName: str
+        """
+        self._MemberId = None
+        self._Id = None
+        self._Filter = None
+        self._Save = None
+        self._ExportName = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Id(self):
+        r"""<p>组件id</p>
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def Save(self):
+        r"""<p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :rtype: int
+        """
+        return self._Save
+
+    @Save.setter
+    def Save(self, Save):
+        self._Save = Save
+
+    @property
+    def ExportName(self):
+        r"""<p>导出文件名</p>
+        :rtype: str
+        """
+        return self._ExportName
+
+    @ExportName.setter
+    def ExportName(self, ExportName):
+        self._ExportName = ExportName
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._Id = params.get("Id")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._Save = params.get("Save")
+        self._ExportName = params.get("ExportName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateLocalImageAssetComponentRelatedImageListExportJobResponse(AbstractModel):
+    r"""CreateLocalImageAssetComponentRelatedImageListExportJob返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _JobID: <p>导出任务ID</p>
+        :type JobID: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._JobID = None
+        self._RequestId = None
+
+    @property
+    def JobID(self):
+        r"""<p>导出任务ID</p>
+        :rtype: str
+        """
+        return self._JobID
+
+    @JobID.setter
+    def JobID(self, JobID):
+        self._JobID = JobID
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._JobID = params.get("JobID")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateLocalImageAssetListExportJobRequest(AbstractModel):
+    r"""CreateLocalImageAssetListExportJob请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :type Save: int
+        :param _ExportName: <p>导出文件名</p>
+        :type ExportName: str
+        """
+        self._MemberId = None
+        self._Filter = None
+        self._Save = None
+        self._ExportName = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def Save(self):
+        r"""<p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :rtype: int
+        """
+        return self._Save
+
+    @Save.setter
+    def Save(self, Save):
+        self._Save = Save
+
+    @property
+    def ExportName(self):
+        r"""<p>导出文件名</p>
+        :rtype: str
+        """
+        return self._ExportName
+
+    @ExportName.setter
+    def ExportName(self, ExportName):
+        self._ExportName = ExportName
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._Save = params.get("Save")
+        self._ExportName = params.get("ExportName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateLocalImageAssetListExportJobResponse(AbstractModel):
+    r"""CreateLocalImageAssetListExportJob返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _JobID: <p>导出任务ID</p>
+        :type JobID: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._JobID = None
+        self._RequestId = None
+
+    @property
+    def JobID(self):
+        r"""<p>导出任务ID</p>
+        :rtype: str
+        """
+        return self._JobID
+
+    @JobID.setter
+    def JobID(self, JobID):
+        self._JobID = JobID
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._JobID = params.get("JobID")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateLocalImageAssociatedClusterListExportJobRequest(AbstractModel):
+    r"""CreateLocalImageAssociatedClusterListExportJob请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Id: <p>镜像id</p>
+        :type Id: int
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :type Save: int
+        :param _ExportName: <p>导出文件名</p>
+        :type ExportName: str
+        """
+        self._MemberId = None
+        self._Id = None
+        self._Filter = None
+        self._Save = None
+        self._ExportName = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Id(self):
+        r"""<p>镜像id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def Save(self):
+        r"""<p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :rtype: int
+        """
+        return self._Save
+
+    @Save.setter
+    def Save(self, Save):
+        self._Save = Save
+
+    @property
+    def ExportName(self):
+        r"""<p>导出文件名</p>
+        :rtype: str
+        """
+        return self._ExportName
+
+    @ExportName.setter
+    def ExportName(self, ExportName):
+        self._ExportName = ExportName
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._Id = params.get("Id")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._Save = params.get("Save")
+        self._ExportName = params.get("ExportName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateLocalImageAssociatedClusterListExportJobResponse(AbstractModel):
+    r"""CreateLocalImageAssociatedClusterListExportJob返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _JobID: <p>导出任务ID</p>
+        :type JobID: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._JobID = None
+        self._RequestId = None
+
+    @property
+    def JobID(self):
+        r"""<p>导出任务ID</p>
+        :rtype: str
+        """
+        return self._JobID
+
+    @JobID.setter
+    def JobID(self, JobID):
+        self._JobID = JobID
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._JobID = params.get("JobID")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateLocalImageAssociatedContainerListExportJobRequest(AbstractModel):
+    r"""CreateLocalImageAssociatedContainerListExportJob请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Id: <p>镜像id</p>
+        :type Id: int
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :type Save: int
+        :param _ExportName: <p>导出文件名</p>
+        :type ExportName: str
+        """
+        self._MemberId = None
+        self._Id = None
+        self._Filter = None
+        self._Save = None
+        self._ExportName = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Id(self):
+        r"""<p>镜像id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def Save(self):
+        r"""<p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :rtype: int
+        """
+        return self._Save
+
+    @Save.setter
+    def Save(self, Save):
+        self._Save = Save
+
+    @property
+    def ExportName(self):
+        r"""<p>导出文件名</p>
+        :rtype: str
+        """
+        return self._ExportName
+
+    @ExportName.setter
+    def ExportName(self, ExportName):
+        self._ExportName = ExportName
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._Id = params.get("Id")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._Save = params.get("Save")
+        self._ExportName = params.get("ExportName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateLocalImageAssociatedContainerListExportJobResponse(AbstractModel):
+    r"""CreateLocalImageAssociatedContainerListExportJob返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _JobID: <p>导出任务ID</p>
+        :type JobID: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._JobID = None
+        self._RequestId = None
+
+    @property
+    def JobID(self):
+        r"""<p>导出任务ID</p>
+        :rtype: str
+        """
+        return self._JobID
+
+    @JobID.setter
+    def JobID(self, JobID):
+        self._JobID = JobID
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._JobID = params.get("JobID")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateLocalImageAssociatedHostListExportJobRequest(AbstractModel):
+    r"""CreateLocalImageAssociatedHostListExportJob请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Id: <p>镜像id</p>
+        :type Id: int
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :type Save: int
+        :param _ExportName: <p>导出文件名</p>
+        :type ExportName: str
+        """
+        self._MemberId = None
+        self._Id = None
+        self._Filter = None
+        self._Save = None
+        self._ExportName = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Id(self):
+        r"""<p>镜像id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def Save(self):
+        r"""<p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :rtype: int
+        """
+        return self._Save
+
+    @Save.setter
+    def Save(self, Save):
+        self._Save = Save
+
+    @property
+    def ExportName(self):
+        r"""<p>导出文件名</p>
+        :rtype: str
+        """
+        return self._ExportName
+
+    @ExportName.setter
+    def ExportName(self, ExportName):
+        self._ExportName = ExportName
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._Id = params.get("Id")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._Save = params.get("Save")
+        self._ExportName = params.get("ExportName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateLocalImageAssociatedHostListExportJobResponse(AbstractModel):
+    r"""CreateLocalImageAssociatedHostListExportJob返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _JobID: <p>导出任务ID</p>
+        :type JobID: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._JobID = None
+        self._RequestId = None
+
+    @property
+    def JobID(self):
+        r"""<p>导出任务ID</p>
+        :rtype: str
+        """
+        return self._JobID
+
+    @JobID.setter
+    def JobID(self, JobID):
+        self._JobID = JobID
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._JobID = params.get("JobID")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateLocalImageAssociatedSuperNodeListExportJobRequest(AbstractModel):
+    r"""CreateLocalImageAssociatedSuperNodeListExportJob请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Id: <p>镜像id</p>
+        :type Id: int
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :type Save: int
+        :param _ExportName: <p>导出文件名</p>
+        :type ExportName: str
+        """
+        self._MemberId = None
+        self._Id = None
+        self._Filter = None
+        self._Save = None
+        self._ExportName = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Id(self):
+        r"""<p>镜像id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def Save(self):
+        r"""<p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :rtype: int
+        """
+        return self._Save
+
+    @Save.setter
+    def Save(self, Save):
+        self._Save = Save
+
+    @property
+    def ExportName(self):
+        r"""<p>导出文件名</p>
+        :rtype: str
+        """
+        return self._ExportName
+
+    @ExportName.setter
+    def ExportName(self, ExportName):
+        self._ExportName = ExportName
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._Id = params.get("Id")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._Save = params.get("Save")
+        self._ExportName = params.get("ExportName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateLocalImageAssociatedSuperNodeListExportJobResponse(AbstractModel):
+    r"""CreateLocalImageAssociatedSuperNodeListExportJob返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _JobID: <p>导出任务ID</p>
+        :type JobID: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._JobID = None
+        self._RequestId = None
+
+    @property
+    def JobID(self):
+        r"""<p>导出任务ID</p>
+        :rtype: str
+        """
+        return self._JobID
+
+    @JobID.setter
+    def JobID(self, JobID):
+        self._JobID = JobID
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._JobID = params.get("JobID")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateLocalImageBuildRiskListExportJobRequest(AbstractModel):
+    r"""CreateLocalImageBuildRiskListExportJob请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :type Save: int
+        :param _ExportName: <p>导出文件名</p>
+        :type ExportName: str
+        """
+        self._MemberId = None
+        self._Filter = None
+        self._Save = None
+        self._ExportName = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def Save(self):
+        r"""<p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :rtype: int
+        """
+        return self._Save
+
+    @Save.setter
+    def Save(self, Save):
+        self._Save = Save
+
+    @property
+    def ExportName(self):
+        r"""<p>导出文件名</p>
+        :rtype: str
+        """
+        return self._ExportName
+
+    @ExportName.setter
+    def ExportName(self, ExportName):
+        self._ExportName = ExportName
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._Save = params.get("Save")
+        self._ExportName = params.get("ExportName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateLocalImageBuildRiskListExportJobResponse(AbstractModel):
+    r"""CreateLocalImageBuildRiskListExportJob返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _JobID: <p>导出任务ID</p>
+        :type JobID: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._JobID = None
+        self._RequestId = None
+
+    @property
+    def JobID(self):
+        r"""<p>导出任务ID</p>
+        :rtype: str
+        """
+        return self._JobID
+
+    @JobID.setter
+    def JobID(self, JobID):
+        self._JobID = JobID
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._JobID = params.get("JobID")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateLocalImageBuildRiskWhitelistRequest(AbstractModel):
+    r"""CreateLocalImageBuildRiskWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _BuildRuleIds: <p>构建风险规则id</p>
+        :type BuildRuleIds: list of int non-negative
+        :param _Scope: <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+        :type Scope: int
+        :param _Remark: <p>备注</p>
+        :type Remark: str
+        :param _Status: <p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+        :type Status: int
+        """
+        self._MemberId = None
+        self._BuildRuleIds = None
+        self._Scope = None
+        self._Remark = None
+        self._Status = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def BuildRuleIds(self):
+        r"""<p>构建风险规则id</p>
+        :rtype: list of int non-negative
+        """
+        return self._BuildRuleIds
+
+    @BuildRuleIds.setter
+    def BuildRuleIds(self, BuildRuleIds):
+        self._BuildRuleIds = BuildRuleIds
+
+    @property
+    def Scope(self):
+        r"""<p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+        :rtype: int
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def Remark(self):
+        r"""<p>备注</p>
+        :rtype: str
+        """
+        return self._Remark
+
+    @Remark.setter
+    def Remark(self, Remark):
+        self._Remark = Remark
+
+    @property
+    def Status(self):
+        r"""<p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._BuildRuleIds = params.get("BuildRuleIds")
+        self._Scope = params.get("Scope")
+        self._Remark = params.get("Remark")
+        self._Status = params.get("Status")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateLocalImageBuildRiskWhitelistResponse(AbstractModel):
+    r"""CreateLocalImageBuildRiskWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class CreateLocalImageComponentListExportJobRequest(AbstractModel):
+    r"""CreateLocalImageComponentListExportJob请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>镜像id</p>
+        :type Id: str
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :type Save: int
+        :param _ExportName: <p>导出文件名</p>
+        :type ExportName: str
+        """
+        self._Id = None
+        self._MemberId = None
+        self._Filter = None
+        self._Save = None
+        self._ExportName = None
+
+    @property
+    def Id(self):
+        r"""<p>镜像id</p>
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def Save(self):
+        r"""<p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :rtype: int
+        """
+        return self._Save
+
+    @Save.setter
+    def Save(self, Save):
+        self._Save = Save
+
+    @property
+    def ExportName(self):
+        r"""<p>导出文件名</p>
+        :rtype: str
+        """
+        return self._ExportName
+
+    @ExportName.setter
+    def ExportName(self, ExportName):
+        self._ExportName = ExportName
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._Save = params.get("Save")
+        self._ExportName = params.get("ExportName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateLocalImageComponentListExportJobResponse(AbstractModel):
+    r"""CreateLocalImageComponentListExportJob返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _JobID: <p>导出任务ID</p>
+        :type JobID: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._JobID = None
+        self._RequestId = None
+
+    @property
+    def JobID(self):
+        r"""<p>导出任务ID</p>
+        :rtype: str
+        """
+        return self._JobID
+
+    @JobID.setter
+    def JobID(self, JobID):
+        self._JobID = JobID
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._JobID = params.get("JobID")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateLocalImageScanTaskRequest(AbstractModel):
+    r"""CreateLocalImageScanTask请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _ScanType: <p>扫描类型</p><p>枚举值：</p><ul><li>VUL： 漏洞</li><li>VIRUS： 木马</li><li>RISK： 敏感信息</li></ul>
+        :type ScanType: list of str
+        :param _Timeout: <p>超时时间，单位秒</p>
+        :type Timeout: int
+        :param _Name: <p>任务名</p>
+        :type Name: str
+        :param _Target: <p>扫描目标镜像过滤配置</p>
+        :type Target: :class:`tencentcloud.csip.v20221121.models.ImageScanAssetTarget`
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.ImageScanRegistryFilter`
+        """
+        self._MemberId = None
+        self._ScanType = None
+        self._Timeout = None
+        self._Name = None
+        self._Target = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def ScanType(self):
+        r"""<p>扫描类型</p><p>枚举值：</p><ul><li>VUL： 漏洞</li><li>VIRUS： 木马</li><li>RISK： 敏感信息</li></ul>
+        :rtype: list of str
+        """
+        return self._ScanType
+
+    @ScanType.setter
+    def ScanType(self, ScanType):
+        self._ScanType = ScanType
+
+    @property
+    def Timeout(self):
+        r"""<p>超时时间，单位秒</p>
+        :rtype: int
+        """
+        return self._Timeout
+
+    @Timeout.setter
+    def Timeout(self, Timeout):
+        self._Timeout = Timeout
+
+    @property
+    def Name(self):
+        r"""<p>任务名</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Target(self):
+        r"""<p>扫描目标镜像过滤配置</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ImageScanAssetTarget`
+        """
+        return self._Target
+
+    @Target.setter
+    def Target(self, Target):
+        self._Target = Target
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ImageScanRegistryFilter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._ScanType = params.get("ScanType")
+        self._Timeout = params.get("Timeout")
+        self._Name = params.get("Name")
+        if params.get("Target") is not None:
+            self._Target = ImageScanAssetTarget()
+            self._Target._deserialize(params.get("Target"))
+        if params.get("Filter") is not None:
+            self._Filter = ImageScanRegistryFilter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateLocalImageScanTaskResponse(AbstractModel):
+    r"""CreateLocalImageScanTask返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class CreateLocalImageSensitiveFileListExportJobRequest(AbstractModel):
+    r"""CreateLocalImageSensitiveFileListExportJob请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :type Save: int
+        :param _ExportName: <p>导出文件名</p>
+        :type ExportName: str
+        """
+        self._MemberId = None
+        self._Filter = None
+        self._Save = None
+        self._ExportName = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def Save(self):
+        r"""<p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :rtype: int
+        """
+        return self._Save
+
+    @Save.setter
+    def Save(self, Save):
+        self._Save = Save
+
+    @property
+    def ExportName(self):
+        r"""<p>导出文件名</p>
+        :rtype: str
+        """
+        return self._ExportName
+
+    @ExportName.setter
+    def ExportName(self, ExportName):
+        self._ExportName = ExportName
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._Save = params.get("Save")
+        self._ExportName = params.get("ExportName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateLocalImageSensitiveFileListExportJobResponse(AbstractModel):
+    r"""CreateLocalImageSensitiveFileListExportJob返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _JobID: <p>导出任务ID</p>
+        :type JobID: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._JobID = None
+        self._RequestId = None
+
+    @property
+    def JobID(self):
+        r"""<p>导出任务ID</p>
+        :rtype: str
+        """
+        return self._JobID
+
+    @JobID.setter
+    def JobID(self, JobID):
+        self._JobID = JobID
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._JobID = params.get("JobID")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateLocalImageSensitiveFileWhitelistRequest(AbstractModel):
+    r"""CreateLocalImageSensitiveFileWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _SecretFileAggIds: <p>敏感文件聚合Id</p>
+        :type SecretFileAggIds: list of str
+        :param _Scope: <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+        :type Scope: int
+        :param _Remark: <p>备注</p>
+        :type Remark: str
+        :param _Status: <p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+        :type Status: int
+        """
+        self._MemberId = None
+        self._SecretFileAggIds = None
+        self._Scope = None
+        self._Remark = None
+        self._Status = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def SecretFileAggIds(self):
+        r"""<p>敏感文件聚合Id</p>
+        :rtype: list of str
+        """
+        return self._SecretFileAggIds
+
+    @SecretFileAggIds.setter
+    def SecretFileAggIds(self, SecretFileAggIds):
+        self._SecretFileAggIds = SecretFileAggIds
+
+    @property
+    def Scope(self):
+        r"""<p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+        :rtype: int
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def Remark(self):
+        r"""<p>备注</p>
+        :rtype: str
+        """
+        return self._Remark
+
+    @Remark.setter
+    def Remark(self, Remark):
+        self._Remark = Remark
+
+    @property
+    def Status(self):
+        r"""<p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._SecretFileAggIds = params.get("SecretFileAggIds")
+        self._Scope = params.get("Scope")
+        self._Remark = params.get("Remark")
+        self._Status = params.get("Status")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateLocalImageSensitiveFileWhitelistResponse(AbstractModel):
+    r"""CreateLocalImageSensitiveFileWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class CreateLocalImageSyncTaskRequest(AbstractModel):
+    r"""CreateLocalImageSyncTask请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _SyncMode: <p>同步模式</p><p>枚举值：</p><ul><li>CLUSTER： 按集群同步</li><li>ALL： 全量同步</li></ul>
+        :type SyncMode: str
+        :param _ClusterCaMd5: <p>需要同步的集群CaMd5</p>
+        :type ClusterCaMd5: list of str
+        :param _ExcludeClusterCaMd5: <p>排除同步的集群CaMd5</p>
+        :type ExcludeClusterCaMd5: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._MemberId = None
+        self._SyncMode = None
+        self._ClusterCaMd5 = None
+        self._ExcludeClusterCaMd5 = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def SyncMode(self):
+        r"""<p>同步模式</p><p>枚举值：</p><ul><li>CLUSTER： 按集群同步</li><li>ALL： 全量同步</li></ul>
+        :rtype: str
+        """
+        return self._SyncMode
+
+    @SyncMode.setter
+    def SyncMode(self, SyncMode):
+        self._SyncMode = SyncMode
+
+    @property
+    def ClusterCaMd5(self):
+        r"""<p>需要同步的集群CaMd5</p>
+        :rtype: list of str
+        """
+        return self._ClusterCaMd5
+
+    @ClusterCaMd5.setter
+    def ClusterCaMd5(self, ClusterCaMd5):
+        self._ClusterCaMd5 = ClusterCaMd5
+
+    @property
+    def ExcludeClusterCaMd5(self):
+        r"""<p>排除同步的集群CaMd5</p>
+        :rtype: list of str
+        """
+        return self._ExcludeClusterCaMd5
+
+    @ExcludeClusterCaMd5.setter
+    def ExcludeClusterCaMd5(self, ExcludeClusterCaMd5):
+        self._ExcludeClusterCaMd5 = ExcludeClusterCaMd5
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._SyncMode = params.get("SyncMode")
+        self._ClusterCaMd5 = params.get("ClusterCaMd5")
+        self._ExcludeClusterCaMd5 = params.get("ExcludeClusterCaMd5")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateLocalImageSyncTaskResponse(AbstractModel):
+    r"""CreateLocalImageSyncTask返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class CreateLocalImageTimedScanTaskConfigRequest(AbstractModel):
+    r"""CreateLocalImageTimedScanTaskConfig请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Name: <p>任务名</p>
+        :type Name: str
+        :param _Enable: <p>是否启用</p><p>枚举值：</p><ul><li>true： 启用</li><li>false： 不启用</li></ul>
+        :type Enable: bool
+        :param _ScanType: <p>扫描类别</p><p>枚举值：</p><ul><li>VUL： 漏洞</li><li>VIRUS： 木马</li><li>RISK： 敏感信息</li></ul>
+        :type ScanType: list of str
+        :param _Schedule: <p>定时任务调度配置</p>
+        :type Schedule: :class:`tencentcloud.csip.v20221121.models.ImageScanScheduleConfig`
+        :param _Target: <p>扫描目标镜像过滤配置</p>
+        :type Target: :class:`tencentcloud.csip.v20221121.models.ImageScanAssetTarget`
+        :param _Filter: <p>镜像过滤配置</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.ImageScanRegistryFilter`
+        :param _Timeout: <p>CreateImageRegistryTimedScanTaskConfig</p>
+        :type Timeout: int
+        """
+        self._MemberId = None
+        self._Name = None
+        self._Enable = None
+        self._ScanType = None
+        self._Schedule = None
+        self._Target = None
+        self._Filter = None
+        self._Timeout = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Name(self):
+        r"""<p>任务名</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Enable(self):
+        r"""<p>是否启用</p><p>枚举值：</p><ul><li>true： 启用</li><li>false： 不启用</li></ul>
+        :rtype: bool
+        """
+        return self._Enable
+
+    @Enable.setter
+    def Enable(self, Enable):
+        self._Enable = Enable
+
+    @property
+    def ScanType(self):
+        r"""<p>扫描类别</p><p>枚举值：</p><ul><li>VUL： 漏洞</li><li>VIRUS： 木马</li><li>RISK： 敏感信息</li></ul>
+        :rtype: list of str
+        """
+        return self._ScanType
+
+    @ScanType.setter
+    def ScanType(self, ScanType):
+        self._ScanType = ScanType
+
+    @property
+    def Schedule(self):
+        r"""<p>定时任务调度配置</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ImageScanScheduleConfig`
+        """
+        return self._Schedule
+
+    @Schedule.setter
+    def Schedule(self, Schedule):
+        self._Schedule = Schedule
+
+    @property
+    def Target(self):
+        r"""<p>扫描目标镜像过滤配置</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ImageScanAssetTarget`
+        """
+        return self._Target
+
+    @Target.setter
+    def Target(self, Target):
+        self._Target = Target
+
+    @property
+    def Filter(self):
+        r"""<p>镜像过滤配置</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ImageScanRegistryFilter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def Timeout(self):
+        r"""<p>CreateImageRegistryTimedScanTaskConfig</p>
+        :rtype: int
+        """
+        return self._Timeout
+
+    @Timeout.setter
+    def Timeout(self, Timeout):
+        self._Timeout = Timeout
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._Name = params.get("Name")
+        self._Enable = params.get("Enable")
+        self._ScanType = params.get("ScanType")
+        if params.get("Schedule") is not None:
+            self._Schedule = ImageScanScheduleConfig()
+            self._Schedule._deserialize(params.get("Schedule"))
+        if params.get("Target") is not None:
+            self._Target = ImageScanAssetTarget()
+            self._Target._deserialize(params.get("Target"))
+        if params.get("Filter") is not None:
+            self._Filter = ImageScanRegistryFilter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._Timeout = params.get("Timeout")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateLocalImageTimedScanTaskConfigResponse(AbstractModel):
+    r"""CreateLocalImageTimedScanTaskConfig返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class CreateLocalImageVirusListExportJobRequest(AbstractModel):
+    r"""CreateLocalImageVirusListExportJob请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :type Save: int
+        :param _ExportName: <p>导出文件名</p>
+        :type ExportName: str
+        """
+        self._MemberId = None
+        self._Filter = None
+        self._Save = None
+        self._ExportName = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def Save(self):
+        r"""<p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :rtype: int
+        """
+        return self._Save
+
+    @Save.setter
+    def Save(self, Save):
+        self._Save = Save
+
+    @property
+    def ExportName(self):
+        r"""<p>导出文件名</p>
+        :rtype: str
+        """
+        return self._ExportName
+
+    @ExportName.setter
+    def ExportName(self, ExportName):
+        self._ExportName = ExportName
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._Save = params.get("Save")
+        self._ExportName = params.get("ExportName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateLocalImageVirusListExportJobResponse(AbstractModel):
+    r"""CreateLocalImageVirusListExportJob返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _JobID: <p>导出任务ID</p>
+        :type JobID: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._JobID = None
+        self._RequestId = None
+
+    @property
+    def JobID(self):
+        r"""<p>导出任务ID</p>
+        :rtype: str
+        """
+        return self._JobID
+
+    @JobID.setter
+    def JobID(self, JobID):
+        self._JobID = JobID
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._JobID = params.get("JobID")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateLocalImageVirusWhitelistRequest(AbstractModel):
+    r"""CreateLocalImageVirusWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Md5List: <p>木马白名单md5</p>
+        :type Md5List: list of str
+        :param _Scope: <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+        :type Scope: int
+        :param _ImageIds: <p>镜像id</p>
+        :type ImageIds: list of int non-negative
+        :param _Remark: <p>备注</p>
+        :type Remark: str
+        :param _VirusId: <p>木马id</p>
+        :type VirusId: list of int non-negative
+        :param _Name: <p>木马白名单名</p>
+        :type Name: str
+        :param _Status: <p>状态</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+        :type Status: int
+        """
+        self._MemberId = None
+        self._Md5List = None
+        self._Scope = None
+        self._ImageIds = None
+        self._Remark = None
+        self._VirusId = None
+        self._Name = None
+        self._Status = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Md5List(self):
+        r"""<p>木马白名单md5</p>
+        :rtype: list of str
+        """
+        return self._Md5List
+
+    @Md5List.setter
+    def Md5List(self, Md5List):
+        self._Md5List = Md5List
+
+    @property
+    def Scope(self):
+        r"""<p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+        :rtype: int
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def ImageIds(self):
+        r"""<p>镜像id</p>
+        :rtype: list of int non-negative
+        """
+        return self._ImageIds
+
+    @ImageIds.setter
+    def ImageIds(self, ImageIds):
+        self._ImageIds = ImageIds
+
+    @property
+    def Remark(self):
+        r"""<p>备注</p>
+        :rtype: str
+        """
+        return self._Remark
+
+    @Remark.setter
+    def Remark(self, Remark):
+        self._Remark = Remark
+
+    @property
+    def VirusId(self):
+        r"""<p>木马id</p>
+        :rtype: list of int non-negative
+        """
+        return self._VirusId
+
+    @VirusId.setter
+    def VirusId(self, VirusId):
+        self._VirusId = VirusId
+
+    @property
+    def Name(self):
+        r"""<p>木马白名单名</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Status(self):
+        r"""<p>状态</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._Md5List = params.get("Md5List")
+        self._Scope = params.get("Scope")
+        self._ImageIds = params.get("ImageIds")
+        self._Remark = params.get("Remark")
+        self._VirusId = params.get("VirusId")
+        self._Name = params.get("Name")
+        self._Status = params.get("Status")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateLocalImageVirusWhitelistResponse(AbstractModel):
+    r"""CreateLocalImageVirusWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class CreateLocalImageVulListExportJobRequest(AbstractModel):
+    r"""CreateLocalImageVulListExportJob请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :type Save: int
+        :param _ExportName: <p>导出文件名</p>
+        :type ExportName: str
+        """
+        self._MemberId = None
+        self._Filter = None
+        self._Save = None
+        self._ExportName = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def Save(self):
+        r"""<p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :rtype: int
+        """
+        return self._Save
+
+    @Save.setter
+    def Save(self, Save):
+        self._Save = Save
+
+    @property
+    def ExportName(self):
+        r"""<p>导出文件名</p>
+        :rtype: str
+        """
+        return self._ExportName
+
+    @ExportName.setter
+    def ExportName(self, ExportName):
+        self._ExportName = ExportName
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._Save = params.get("Save")
+        self._ExportName = params.get("ExportName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateLocalImageVulListExportJobResponse(AbstractModel):
+    r"""CreateLocalImageVulListExportJob返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _JobID: <p>导出任务ID</p>
+        :type JobID: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._JobID = None
+        self._RequestId = None
+
+    @property
+    def JobID(self):
+        r"""<p>导出任务ID</p>
+        :rtype: str
+        """
+        return self._JobID
+
+    @JobID.setter
+    def JobID(self, JobID):
+        self._JobID = JobID
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._JobID = params.get("JobID")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateLocalImageVulSummaryListExportJobRequest(AbstractModel):
+    r"""CreateLocalImageVulSummaryListExportJob请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _Save: <p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :type Save: int
+        :param _ExportName: <p>导出文件名</p>
+        :type ExportName: str
+        """
+        self._MemberId = None
+        self._Filter = None
+        self._Save = None
+        self._ExportName = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def Save(self):
+        r"""<p>是否保存到导出任务中</p><p>枚举值：</p><ul><li>0： 不保存</li><li>1： 保存</li></ul>
+        :rtype: int
+        """
+        return self._Save
+
+    @Save.setter
+    def Save(self, Save):
+        self._Save = Save
+
+    @property
+    def ExportName(self):
+        r"""<p>导出文件名</p>
+        :rtype: str
+        """
+        return self._ExportName
+
+    @ExportName.setter
+    def ExportName(self, ExportName):
+        self._ExportName = ExportName
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._Save = params.get("Save")
+        self._ExportName = params.get("ExportName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateLocalImageVulSummaryListExportJobResponse(AbstractModel):
+    r"""CreateLocalImageVulSummaryListExportJob返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _JobID: <p>导出任务ID</p>
+        :type JobID: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._JobID = None
+        self._RequestId = None
+
+    @property
+    def JobID(self):
+        r"""<p>导出任务ID</p>
+        :rtype: str
+        """
+        return self._JobID
+
+    @JobID.setter
+    def JobID(self, JobID):
+        self._JobID = JobID
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._JobID = params.get("JobID")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateLocalImageVulWhitelistRequest(AbstractModel):
+    r"""CreateLocalImageVulWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _PocId: <p>漏洞id</p>
+        :type PocId: list of str
+        :param _ImageIds: <p>生效镜像id</p>
+        :type ImageIds: list of str
+        :param _Scope: <p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+        :type Scope: int
+        :param _Status: <p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+        :type Status: int
+        :param _Remark: <p>备注</p>
+        :type Remark: str
+        """
+        self._MemberId = None
+        self._PocId = None
+        self._ImageIds = None
+        self._Scope = None
+        self._Status = None
+        self._Remark = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def PocId(self):
+        r"""<p>漏洞id</p>
+        :rtype: list of str
+        """
+        return self._PocId
+
+    @PocId.setter
+    def PocId(self, PocId):
+        self._PocId = PocId
+
+    @property
+    def ImageIds(self):
+        r"""<p>生效镜像id</p>
+        :rtype: list of str
+        """
+        return self._ImageIds
+
+    @ImageIds.setter
+    def ImageIds(self, ImageIds):
+        self._ImageIds = ImageIds
+
+    @property
+    def Scope(self):
+        r"""<p>白名单生效范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+        :rtype: int
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def Status(self):
+        r"""<p>生效状态</p><p>枚举值：</p><ul><li>0： 失效</li><li>1： 生效</li></ul>
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Remark(self):
+        r"""<p>备注</p>
+        :rtype: str
+        """
+        return self._Remark
+
+    @Remark.setter
+    def Remark(self, Remark):
+        self._Remark = Remark
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._PocId = params.get("PocId")
+        self._ImageIds = params.get("ImageIds")
+        self._Scope = params.get("Scope")
+        self._Status = params.get("Status")
+        self._Remark = params.get("Remark")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateLocalImageVulWhitelistResponse(AbstractModel):
+    r"""CreateLocalImageVulWhitelist返回参数结构体
 
     """
 
@@ -48374,7 +52965,7 @@ class CreateVulFixTaskRequest(AbstractModel):
         :type SnapshotName: str
         :param _SaveDays: <p>快照保存天数，CreateSnapshot为true时有效</p>
         :type SaveDays: int
-        :param _SkipSnapshotInstanceIds: <p>不打快照的实例ID</p>
+        :param _SkipSnapshotInstanceIds: <p>不保留快照的实例ID</p>
         :type SkipSnapshotInstanceIds: list of str
         """
         self._FixItems = None
@@ -48453,7 +53044,7 @@ class CreateVulFixTaskRequest(AbstractModel):
 
     @property
     def SkipSnapshotInstanceIds(self):
-        r"""<p>不打快照的实例ID</p>
+        r"""<p>不保留快照的实例ID</p>
         :rtype: list of str
         """
         return self._SkipSnapshotInstanceIds
@@ -54165,6 +58756,164 @@ class DeleteIaCFileResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DeleteImageBuildRiskWhitelistRequest(AbstractModel):
+    r"""DeleteImageBuildRiskWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _RuleId: <p>敏感信息白名单id</p>
+        :type RuleId: list of int non-negative
+        """
+        self._MemberId = None
+        self._RuleId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def RuleId(self):
+        r"""<p>敏感信息白名单id</p>
+        :rtype: list of int non-negative
+        """
+        return self._RuleId
+
+    @RuleId.setter
+    def RuleId(self, RuleId):
+        self._RuleId = RuleId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._RuleId = params.get("RuleId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteImageBuildRiskWhitelistResponse(AbstractModel):
+    r"""DeleteImageBuildRiskWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteImageCICDAccessTokenRequest(AbstractModel):
+    r"""DeleteImageCICDAccessToken请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Id: <p>删除Token ID列表</p>
+        :type Id: list of int non-negative
+        """
+        self._MemberId = None
+        self._Id = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Id(self):
+        r"""<p>删除Token ID列表</p>
+        :rtype: list of int non-negative
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._Id = params.get("Id")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteImageCICDAccessTokenResponse(AbstractModel):
+    r"""DeleteImageCICDAccessToken返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class DeleteImageRegistryRequest(AbstractModel):
     r"""DeleteImageRegistry请求参数结构体
 
@@ -54402,6 +59151,85 @@ class DeleteImageRegistryTimedScanTaskConfigResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DeleteImageSensitiveFileWhitelistRequest(AbstractModel):
+    r"""DeleteImageSensitiveFileWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _RuleId: <p>敏感信息白名单id</p>
+        :type RuleId: list of int non-negative
+        """
+        self._MemberId = None
+        self._RuleId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def RuleId(self):
+        r"""<p>敏感信息白名单id</p>
+        :rtype: list of int non-negative
+        """
+        return self._RuleId
+
+    @RuleId.setter
+    def RuleId(self, RuleId):
+        self._RuleId = RuleId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._RuleId = params.get("RuleId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteImageSensitiveFileWhitelistResponse(AbstractModel):
+    r"""DeleteImageSensitiveFileWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class DeleteImageSensitiveWhitelistRequest(AbstractModel):
     r"""DeleteImageSensitiveWhitelist请求参数结构体
 
@@ -54613,6 +59441,480 @@ class DeleteImageVulWhitelistRequest(AbstractModel):
 
 class DeleteImageVulWhitelistResponse(AbstractModel):
     r"""DeleteImageVulWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteLocalImageBuildRiskWhitelistRequest(AbstractModel):
+    r"""DeleteLocalImageBuildRiskWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _RuleId: <p>敏感信息白名单id</p>
+        :type RuleId: list of int non-negative
+        """
+        self._MemberId = None
+        self._RuleId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def RuleId(self):
+        r"""<p>敏感信息白名单id</p>
+        :rtype: list of int non-negative
+        """
+        return self._RuleId
+
+    @RuleId.setter
+    def RuleId(self, RuleId):
+        self._RuleId = RuleId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._RuleId = params.get("RuleId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteLocalImageBuildRiskWhitelistResponse(AbstractModel):
+    r"""DeleteLocalImageBuildRiskWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteLocalImageScanTaskRequest(AbstractModel):
+    r"""DeleteLocalImageScanTask请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _TaskId: <p>扫描任务id</p>
+        :type TaskId: list of int non-negative
+        """
+        self._MemberId = None
+        self._TaskId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def TaskId(self):
+        r"""<p>扫描任务id</p>
+        :rtype: list of int non-negative
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._TaskId = params.get("TaskId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteLocalImageScanTaskResponse(AbstractModel):
+    r"""DeleteLocalImageScanTask返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteLocalImageSensitiveFileWhitelistRequest(AbstractModel):
+    r"""DeleteLocalImageSensitiveFileWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _RuleId: <p>敏感信息白名单id</p>
+        :type RuleId: list of int non-negative
+        """
+        self._MemberId = None
+        self._RuleId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def RuleId(self):
+        r"""<p>敏感信息白名单id</p>
+        :rtype: list of int non-negative
+        """
+        return self._RuleId
+
+    @RuleId.setter
+    def RuleId(self, RuleId):
+        self._RuleId = RuleId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._RuleId = params.get("RuleId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteLocalImageSensitiveFileWhitelistResponse(AbstractModel):
+    r"""DeleteLocalImageSensitiveFileWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteLocalImageTimedScanTaskConfigRequest(AbstractModel):
+    r"""DeleteLocalImageTimedScanTaskConfig请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Ids: <p>定时任务id</p>
+        :type Ids: list of int non-negative
+        """
+        self._MemberId = None
+        self._Ids = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Ids(self):
+        r"""<p>定时任务id</p>
+        :rtype: list of int non-negative
+        """
+        return self._Ids
+
+    @Ids.setter
+    def Ids(self, Ids):
+        self._Ids = Ids
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._Ids = params.get("Ids")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteLocalImageTimedScanTaskConfigResponse(AbstractModel):
+    r"""DeleteLocalImageTimedScanTaskConfig返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteLocalImageVirusWhitelistRequest(AbstractModel):
+    r"""DeleteLocalImageVirusWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _RuleId: <p>木马白名单id</p>
+        :type RuleId: list of int non-negative
+        """
+        self._MemberId = None
+        self._RuleId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def RuleId(self):
+        r"""<p>木马白名单id</p>
+        :rtype: list of int non-negative
+        """
+        return self._RuleId
+
+    @RuleId.setter
+    def RuleId(self, RuleId):
+        self._RuleId = RuleId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._RuleId = params.get("RuleId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteLocalImageVirusWhitelistResponse(AbstractModel):
+    r"""DeleteLocalImageVirusWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteLocalImageVulWhitelistRequest(AbstractModel):
+    r"""DeleteLocalImageVulWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _RuleId: <p>漏洞白名单id</p>
+        :type RuleId: list of int non-negative
+        """
+        self._MemberId = None
+        self._RuleId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def RuleId(self):
+        r"""<p>漏洞白名单id</p>
+        :rtype: list of int non-negative
+        """
+        return self._RuleId
+
+    @RuleId.setter
+    def RuleId(self, RuleId):
+        self._RuleId = RuleId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._RuleId = params.get("RuleId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteLocalImageVulWhitelistResponse(AbstractModel):
+    r"""DeleteLocalImageVulWhitelist返回参数结构体
 
     """
 
@@ -76966,6 +82268,105 @@ class DescribeClusterContainerWebServiceListResponse(AbstractModel):
                 obj = ContainerWebServiceItem()
                 obj._deserialize(item)
                 self._List.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeClusterDefendQuotaInfoRequest(AbstractModel):
+    r"""DescribeClusterDefendQuotaInfo请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AppIDList: 待开启防护集群所属账号 AppID 列表。最多为当前账号可访问的成员账号数，重复值自动去重，不能包含 0，必须在当前账号可访问的成员范围内；不传时取 MemberId 对应的成员账号（未传 MemberId 时为当前登录账号）。可通过 DescribeClusterListV2 接口返回项中的 AppID 字段获取。
+        :type AppIDList: list of int
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        """
+        self._AppIDList = None
+        self._MemberId = None
+
+    @property
+    def AppIDList(self):
+        r"""待开启防护集群所属账号 AppID 列表。最多为当前账号可访问的成员账号数，重复值自动去重，不能包含 0，必须在当前账号可访问的成员范围内；不传时取 MemberId 对应的成员账号（未传 MemberId 时为当前登录账号）。可通过 DescribeClusterListV2 接口返回项中的 AppID 字段获取。
+        :rtype: list of int
+        """
+        return self._AppIDList
+
+    @AppIDList.setter
+    def AppIDList(self, AppIDList):
+        self._AppIDList = AppIDList
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._AppIDList = params.get("AppIDList")
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeClusterDefendQuotaInfoResponse(AbstractModel):
+    r"""DescribeClusterDefendQuotaInfo返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GroupList: 集群防护额度分组列表，按请求账号首次出现的顺序返回，最多与请求账号数相同。
+        :type GroupList: list of ClusterDefendQuotaGroup
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._GroupList = None
+        self._RequestId = None
+
+    @property
+    def GroupList(self):
+        r"""集群防护额度分组列表，按请求账号首次出现的顺序返回，最多与请求账号数相同。
+        :rtype: list of ClusterDefendQuotaGroup
+        """
+        return self._GroupList
+
+    @GroupList.setter
+    def GroupList(self, GroupList):
+        self._GroupList = GroupList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("GroupList") is not None:
+            self._GroupList = []
+            for item in params.get("GroupList"):
+                obj = ClusterDefendQuotaGroup()
+                obj._deserialize(item)
+                self._GroupList.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -99342,6 +104743,137 @@ class DescribeHighBaseLineRiskListResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeHostImageListRequest(AbstractModel):
+    r"""DescribeHostImageList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _ClusterCaMD5: <p>集群 CA 证书 MD5（32 位十六进制）。为空表示查全量镜像（不富化风险信息）；不为空时按集群过滤并富化扫描状态+漏洞/木马/敏感信息计数+扫描时间。入参限制：长度必须等于 32 个字符</p>
+        :type ClusterCaMD5: str
+        :param _Filter: <p>通用 ListFilter 结构（含 Filters 数组 + ListFindOption 分页）。支持的过滤字段：Host / ImageId / ImageName / HasRunningContainer。排序字段：CreateTime / ContainerCount / HostCount / ImageName，默认 id</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._MemberId = None
+        self._ClusterCaMD5 = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def ClusterCaMD5(self):
+        r"""<p>集群 CA 证书 MD5（32 位十六进制）。为空表示查全量镜像（不富化风险信息）；不为空时按集群过滤并富化扫描状态+漏洞/木马/敏感信息计数+扫描时间。入参限制：长度必须等于 32 个字符</p>
+        :rtype: str
+        """
+        return self._ClusterCaMD5
+
+    @ClusterCaMD5.setter
+    def ClusterCaMD5(self, ClusterCaMD5):
+        self._ClusterCaMD5 = ClusterCaMD5
+
+    @property
+    def Filter(self):
+        r"""<p>通用 ListFilter 结构（含 Filters 数组 + ListFindOption 分页）。支持的过滤字段：Host / ImageId / ImageName / HasRunningContainer。排序字段：CreateTime / ContainerCount / HostCount / ImageName，默认 id</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._ClusterCaMD5 = params.get("ClusterCaMD5")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeHostImageListResponse(AbstractModel):
+    r"""DescribeHostImageList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>镜像总数（filter 后）。</p>
+        :type TotalCount: int
+        :param _List: <p>镜像列表。</p>
+        :type List: list of LocalImageListItem
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._List = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>镜像总数（filter 后）。</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def List(self):
+        r"""<p>镜像列表。</p>
+        :rtype: list of LocalImageListItem
+        """
+        return self._List
+
+    @List.setter
+    def List(self, List):
+        self._List = List
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("List") is not None:
+            self._List = []
+            for item in params.get("List"):
+                obj = LocalImageListItem()
+                obj._deserialize(item)
+                self._List.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeHostKBRiskListRequest(AbstractModel):
     r"""DescribeHostKBRiskList请求参数结构体
 
@@ -101250,6 +106782,581 @@ class DescribeImageAssociatedHostListResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeImageAssociatedSuperNodeListRequest(AbstractModel):
+    r"""DescribeImageAssociatedSuperNodeList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Id: <p>镜像id</p>
+        :type Id: int
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._MemberId = None
+        self._Id = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Id(self):
+        r"""<p>镜像id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._Id = params.get("Id")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeImageAssociatedSuperNodeListResponse(AbstractModel):
+    r"""DescribeImageAssociatedSuperNodeList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _NodeList: <p>超级节点列表</p>
+        :type NodeList: list of ImageAssociatedSuperNode
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._NodeList = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def NodeList(self):
+        r"""<p>超级节点列表</p>
+        :rtype: list of ImageAssociatedSuperNode
+        """
+        return self._NodeList
+
+    @NodeList.setter
+    def NodeList(self, NodeList):
+        self._NodeList = NodeList
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("NodeList") is not None:
+            self._NodeList = []
+            for item in params.get("NodeList"):
+                obj = ImageAssociatedSuperNode()
+                obj._deserialize(item)
+                self._NodeList.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeImageBuildRiskDetailRequest(AbstractModel):
+    r"""DescribeImageBuildRiskDetail请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Id: <p>风险id</p>
+        :type Id: str
+        """
+        self._MemberId = None
+        self._Id = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Id(self):
+        r"""<p>风险id</p>
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._Id = params.get("Id")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeImageBuildRiskDetailResponse(AbstractModel):
+    r"""DescribeImageBuildRiskDetail返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Detail: <p>构建风险详情</p>
+        :type Detail: :class:`tencentcloud.csip.v20221121.models.ImageBuildRiskDetail`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Detail = None
+        self._RequestId = None
+
+    @property
+    def Detail(self):
+        r"""<p>构建风险详情</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ImageBuildRiskDetail`
+        """
+        return self._Detail
+
+    @Detail.setter
+    def Detail(self, Detail):
+        self._Detail = Detail
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Detail") is not None:
+            self._Detail = ImageBuildRiskDetail()
+            self._Detail._deserialize(params.get("Detail"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeImageBuildRiskListRequest(AbstractModel):
+    r"""DescribeImageBuildRiskList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._MemberId = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeImageBuildRiskListResponse(AbstractModel):
+    r"""DescribeImageBuildRiskList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _BuildRiskList: <p>构建风险列表</p>
+        :type BuildRiskList: list of ImageBuildRisk
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._BuildRiskList = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def BuildRiskList(self):
+        r"""<p>构建风险列表</p>
+        :rtype: list of ImageBuildRisk
+        """
+        return self._BuildRiskList
+
+    @BuildRiskList.setter
+    def BuildRiskList(self, BuildRiskList):
+        self._BuildRiskList = BuildRiskList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("BuildRiskList") is not None:
+            self._BuildRiskList = []
+            for item in params.get("BuildRiskList"):
+                obj = ImageBuildRisk()
+                obj._deserialize(item)
+                self._BuildRiskList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeImageBuildRiskWhitelistRequest(AbstractModel):
+    r"""DescribeImageBuildRiskWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._MemberId = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeImageBuildRiskWhitelistResponse(AbstractModel):
+    r"""DescribeImageBuildRiskWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _WhiteList: <p>构建风险白名单列表</p>
+        :type WhiteList: list of ImageBuildRiskWhitelist
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._WhiteList = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def WhiteList(self):
+        r"""<p>构建风险白名单列表</p>
+        :rtype: list of ImageBuildRiskWhitelist
+        """
+        return self._WhiteList
+
+    @WhiteList.setter
+    def WhiteList(self, WhiteList):
+        self._WhiteList = WhiteList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("WhiteList") is not None:
+            self._WhiteList = []
+            for item in params.get("WhiteList"):
+                obj = ImageBuildRiskWhitelist()
+                obj._deserialize(item)
+                self._WhiteList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeImageCICDAccessTokenListRequest(AbstractModel):
+    r"""DescribeImageCICDAccessTokenList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._MemberId = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeImageCICDAccessTokenListResponse(AbstractModel):
+    r"""DescribeImageCICDAccessTokenList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _TokenList: <p>CI/CD Token列表</p>
+        :type TokenList: list of ImageCICDAccessToken
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._TokenList = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def TokenList(self):
+        r"""<p>CI/CD Token列表</p>
+        :rtype: list of ImageCICDAccessToken
+        """
+        return self._TokenList
+
+    @TokenList.setter
+    def TokenList(self, TokenList):
+        self._TokenList = TokenList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("TokenList") is not None:
+            self._TokenList = []
+            for item in params.get("TokenList"):
+                obj = ImageCICDAccessToken()
+                obj._deserialize(item)
+                self._TokenList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeImageComponentListRequest(AbstractModel):
     r"""DescribeImageComponentList请求参数结构体
 
@@ -102945,6 +109052,418 @@ class DescribeImageRegistryTimedScanTaskPreviewResponse(AbstractModel):
                 obj._deserialize(item)
                 self._Images.append(obj)
         self._PreviewUpdatedAt = params.get("PreviewUpdatedAt")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeImageSensitiveFileCategoryListRequest(AbstractModel):
+    r"""DescribeImageSensitiveFileCategoryList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        """
+        self._MemberId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeImageSensitiveFileCategoryListResponse(AbstractModel):
+    r"""DescribeImageSensitiveFileCategoryList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _List: <p>镜像敏感文件分类列表</p>
+        :type List: list of ImageSensitiveFileCategoryItem
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._List = None
+        self._RequestId = None
+
+    @property
+    def List(self):
+        r"""<p>镜像敏感文件分类列表</p>
+        :rtype: list of ImageSensitiveFileCategoryItem
+        """
+        return self._List
+
+    @List.setter
+    def List(self, List):
+        self._List = List
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("List") is not None:
+            self._List = []
+            for item in params.get("List"):
+                obj = ImageSensitiveFileCategoryItem()
+                obj._deserialize(item)
+                self._List.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeImageSensitiveFileDetailRequest(AbstractModel):
+    r"""DescribeImageSensitiveFileDetail请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _SecretFileAggId: <p>敏感文件id</p>
+        :type SecretFileAggId: str
+        """
+        self._MemberId = None
+        self._SecretFileAggId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def SecretFileAggId(self):
+        r"""<p>敏感文件id</p>
+        :rtype: str
+        """
+        return self._SecretFileAggId
+
+    @SecretFileAggId.setter
+    def SecretFileAggId(self, SecretFileAggId):
+        self._SecretFileAggId = SecretFileAggId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._SecretFileAggId = params.get("SecretFileAggId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeImageSensitiveFileDetailResponse(AbstractModel):
+    r"""DescribeImageSensitiveFileDetail返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Detail: <p>敏感文件详情</p>
+        :type Detail: :class:`tencentcloud.csip.v20221121.models.ImageSensitiveFileDetail`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Detail = None
+        self._RequestId = None
+
+    @property
+    def Detail(self):
+        r"""<p>敏感文件详情</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ImageSensitiveFileDetail`
+        """
+        return self._Detail
+
+    @Detail.setter
+    def Detail(self, Detail):
+        self._Detail = Detail
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Detail") is not None:
+            self._Detail = ImageSensitiveFileDetail()
+            self._Detail._deserialize(params.get("Detail"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeImageSensitiveFileListRequest(AbstractModel):
+    r"""DescribeImageSensitiveFileList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._MemberId = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeImageSensitiveFileListResponse(AbstractModel):
+    r"""DescribeImageSensitiveFileList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _SensitiveFileList: <p>敏感文件列表</p>
+        :type SensitiveFileList: list of ImageSensitiveFile
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._SensitiveFileList = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def SensitiveFileList(self):
+        r"""<p>敏感文件列表</p>
+        :rtype: list of ImageSensitiveFile
+        """
+        return self._SensitiveFileList
+
+    @SensitiveFileList.setter
+    def SensitiveFileList(self, SensitiveFileList):
+        self._SensitiveFileList = SensitiveFileList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("SensitiveFileList") is not None:
+            self._SensitiveFileList = []
+            for item in params.get("SensitiveFileList"):
+                obj = ImageSensitiveFile()
+                obj._deserialize(item)
+                self._SensitiveFileList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeImageSensitiveFileWhitelistRequest(AbstractModel):
+    r"""DescribeImageSensitiveFileWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._MemberId = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeImageSensitiveFileWhitelistResponse(AbstractModel):
+    r"""DescribeImageSensitiveFileWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _WhiteList: <p>敏感信息白名单列表</p>
+        :type WhiteList: list of ImageSensitiveFileWhitelist
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._WhiteList = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def WhiteList(self):
+        r"""<p>敏感信息白名单列表</p>
+        :rtype: list of ImageSensitiveFileWhitelist
+        """
+        return self._WhiteList
+
+    @WhiteList.setter
+    def WhiteList(self, WhiteList):
+        self._WhiteList = WhiteList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("WhiteList") is not None:
+            self._WhiteList = []
+            for item in params.get("WhiteList"):
+                obj = ImageSensitiveFileWhitelist()
+                obj._deserialize(item)
+                self._WhiteList.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -105079,6 +111598,3382 @@ class DescribeListenerListResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeLocalImageAssetComponentListRequest(AbstractModel):
+    r"""DescribeLocalImageAssetComponentList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._MemberId = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLocalImageAssetComponentListResponse(AbstractModel):
+    r"""DescribeLocalImageAssetComponentList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _ComponentList: <p>资产组件信息列表</p>
+        :type ComponentList: list of LocalAssetComponent
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._ComponentList = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def ComponentList(self):
+        r"""<p>资产组件信息列表</p>
+        :rtype: list of LocalAssetComponent
+        """
+        return self._ComponentList
+
+    @ComponentList.setter
+    def ComponentList(self, ComponentList):
+        self._ComponentList = ComponentList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("ComponentList") is not None:
+            self._ComponentList = []
+            for item in params.get("ComponentList"):
+                obj = LocalAssetComponent()
+                obj._deserialize(item)
+                self._ComponentList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLocalImageAssetComponentRelatedImageListRequest(AbstractModel):
+    r"""DescribeLocalImageAssetComponentRelatedImageList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Id: <p>组件id</p>
+        :type Id: str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._MemberId = None
+        self._Id = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Id(self):
+        r"""<p>组件id</p>
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._Id = params.get("Id")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLocalImageAssetComponentRelatedImageListResponse(AbstractModel):
+    r"""DescribeLocalImageAssetComponentRelatedImageList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _ImageList: <p>包含组件的镜像信息</p>
+        :type ImageList: list of LocalImageAssetInfo
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._ImageList = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def ImageList(self):
+        r"""<p>包含组件的镜像信息</p>
+        :rtype: list of LocalImageAssetInfo
+        """
+        return self._ImageList
+
+    @ImageList.setter
+    def ImageList(self, ImageList):
+        self._ImageList = ImageList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("ImageList") is not None:
+            self._ImageList = []
+            for item in params.get("ImageList"):
+                obj = LocalImageAssetInfo()
+                obj._deserialize(item)
+                self._ImageList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLocalImageAssetDetailRequest(AbstractModel):
+    r"""DescribeLocalImageAssetDetail请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Id: <p>id</p>
+        :type Id: str
+        """
+        self._MemberId = None
+        self._Id = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Id(self):
+        r"""<p>id</p>
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._Id = params.get("Id")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLocalImageAssetDetailResponse(AbstractModel):
+    r"""DescribeLocalImageAssetDetail返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Detail: <p>镜像详情</p>
+        :type Detail: :class:`tencentcloud.csip.v20221121.models.LocalImageAssetDetail`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Detail = None
+        self._RequestId = None
+
+    @property
+    def Detail(self):
+        r"""<p>镜像详情</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.LocalImageAssetDetail`
+        """
+        return self._Detail
+
+    @Detail.setter
+    def Detail(self, Detail):
+        self._Detail = Detail
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Detail") is not None:
+            self._Detail = LocalImageAssetDetail()
+            self._Detail._deserialize(params.get("Detail"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLocalImageAssetListRequest(AbstractModel):
+    r"""DescribeLocalImageAssetList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._MemberId = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLocalImageAssetListResponse(AbstractModel):
+    r"""DescribeLocalImageAssetList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _ImageList: <p>镜像信息</p>
+        :type ImageList: list of LocalImageAssetInfo
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._ImageList = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def ImageList(self):
+        r"""<p>镜像信息</p>
+        :rtype: list of LocalImageAssetInfo
+        """
+        return self._ImageList
+
+    @ImageList.setter
+    def ImageList(self, ImageList):
+        self._ImageList = ImageList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("ImageList") is not None:
+            self._ImageList = []
+            for item in params.get("ImageList"):
+                obj = LocalImageAssetInfo()
+                obj._deserialize(item)
+                self._ImageList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLocalImageAssetOverviewRequest(AbstractModel):
+    r"""DescribeLocalImageAssetOverview请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        """
+        self._MemberId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLocalImageAssetOverviewResponse(AbstractModel):
+    r"""DescribeLocalImageAssetOverview返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ImageCnt: <p>镜像总数</p>
+        :type ImageCnt: int
+        :param _ImageScannedCnt: <p>已扫描镜像数</p>
+        :type ImageScannedCnt: int
+        :param _ComponentCnt: <p>组件数</p>
+        :type ComponentCnt: int
+        :param _VulCnt: <p>漏洞数</p>
+        :type VulCnt: int
+        :param _VirusCnt: <p>木马数</p>
+        :type VirusCnt: int
+        :param _TimedScanTaskConfigCnt: <p>定时扫描配置数</p>
+        :type TimedScanTaskConfigCnt: int
+        :param _TotalQuota: <p>总配额</p>
+        :type TotalQuota: int
+        :param _UsedQuota: <p>已使用配额</p>
+        :type UsedQuota: int
+        :param _RemainingQuota: <p>剩余配额</p>
+        :type RemainingQuota: int
+        :param _TrialQuota: <p>试用配额</p>
+        :type TrialQuota: int
+        :param _RiskImageCnt: <p>有风险的镜像数</p>
+        :type RiskImageCnt: int
+        :param _SecretFileCnt: <p>敏感文件数</p>
+        :type SecretFileCnt: int
+        :param _BuildRiskCnt: <p>构建风险数</p>
+        :type BuildRiskCnt: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ImageCnt = None
+        self._ImageScannedCnt = None
+        self._ComponentCnt = None
+        self._VulCnt = None
+        self._VirusCnt = None
+        self._TimedScanTaskConfigCnt = None
+        self._TotalQuota = None
+        self._UsedQuota = None
+        self._RemainingQuota = None
+        self._TrialQuota = None
+        self._RiskImageCnt = None
+        self._SecretFileCnt = None
+        self._BuildRiskCnt = None
+        self._RequestId = None
+
+    @property
+    def ImageCnt(self):
+        r"""<p>镜像总数</p>
+        :rtype: int
+        """
+        return self._ImageCnt
+
+    @ImageCnt.setter
+    def ImageCnt(self, ImageCnt):
+        self._ImageCnt = ImageCnt
+
+    @property
+    def ImageScannedCnt(self):
+        r"""<p>已扫描镜像数</p>
+        :rtype: int
+        """
+        return self._ImageScannedCnt
+
+    @ImageScannedCnt.setter
+    def ImageScannedCnt(self, ImageScannedCnt):
+        self._ImageScannedCnt = ImageScannedCnt
+
+    @property
+    def ComponentCnt(self):
+        r"""<p>组件数</p>
+        :rtype: int
+        """
+        return self._ComponentCnt
+
+    @ComponentCnt.setter
+    def ComponentCnt(self, ComponentCnt):
+        self._ComponentCnt = ComponentCnt
+
+    @property
+    def VulCnt(self):
+        r"""<p>漏洞数</p>
+        :rtype: int
+        """
+        return self._VulCnt
+
+    @VulCnt.setter
+    def VulCnt(self, VulCnt):
+        self._VulCnt = VulCnt
+
+    @property
+    def VirusCnt(self):
+        r"""<p>木马数</p>
+        :rtype: int
+        """
+        return self._VirusCnt
+
+    @VirusCnt.setter
+    def VirusCnt(self, VirusCnt):
+        self._VirusCnt = VirusCnt
+
+    @property
+    def TimedScanTaskConfigCnt(self):
+        r"""<p>定时扫描配置数</p>
+        :rtype: int
+        """
+        return self._TimedScanTaskConfigCnt
+
+    @TimedScanTaskConfigCnt.setter
+    def TimedScanTaskConfigCnt(self, TimedScanTaskConfigCnt):
+        self._TimedScanTaskConfigCnt = TimedScanTaskConfigCnt
+
+    @property
+    def TotalQuota(self):
+        r"""<p>总配额</p>
+        :rtype: int
+        """
+        return self._TotalQuota
+
+    @TotalQuota.setter
+    def TotalQuota(self, TotalQuota):
+        self._TotalQuota = TotalQuota
+
+    @property
+    def UsedQuota(self):
+        r"""<p>已使用配额</p>
+        :rtype: int
+        """
+        return self._UsedQuota
+
+    @UsedQuota.setter
+    def UsedQuota(self, UsedQuota):
+        self._UsedQuota = UsedQuota
+
+    @property
+    def RemainingQuota(self):
+        r"""<p>剩余配额</p>
+        :rtype: int
+        """
+        return self._RemainingQuota
+
+    @RemainingQuota.setter
+    def RemainingQuota(self, RemainingQuota):
+        self._RemainingQuota = RemainingQuota
+
+    @property
+    def TrialQuota(self):
+        r"""<p>试用配额</p>
+        :rtype: int
+        """
+        return self._TrialQuota
+
+    @TrialQuota.setter
+    def TrialQuota(self, TrialQuota):
+        self._TrialQuota = TrialQuota
+
+    @property
+    def RiskImageCnt(self):
+        r"""<p>有风险的镜像数</p>
+        :rtype: int
+        """
+        return self._RiskImageCnt
+
+    @RiskImageCnt.setter
+    def RiskImageCnt(self, RiskImageCnt):
+        self._RiskImageCnt = RiskImageCnt
+
+    @property
+    def SecretFileCnt(self):
+        r"""<p>敏感文件数</p>
+        :rtype: int
+        """
+        return self._SecretFileCnt
+
+    @SecretFileCnt.setter
+    def SecretFileCnt(self, SecretFileCnt):
+        self._SecretFileCnt = SecretFileCnt
+
+    @property
+    def BuildRiskCnt(self):
+        r"""<p>构建风险数</p>
+        :rtype: int
+        """
+        return self._BuildRiskCnt
+
+    @BuildRiskCnt.setter
+    def BuildRiskCnt(self, BuildRiskCnt):
+        self._BuildRiskCnt = BuildRiskCnt
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._ImageCnt = params.get("ImageCnt")
+        self._ImageScannedCnt = params.get("ImageScannedCnt")
+        self._ComponentCnt = params.get("ComponentCnt")
+        self._VulCnt = params.get("VulCnt")
+        self._VirusCnt = params.get("VirusCnt")
+        self._TimedScanTaskConfigCnt = params.get("TimedScanTaskConfigCnt")
+        self._TotalQuota = params.get("TotalQuota")
+        self._UsedQuota = params.get("UsedQuota")
+        self._RemainingQuota = params.get("RemainingQuota")
+        self._TrialQuota = params.get("TrialQuota")
+        self._RiskImageCnt = params.get("RiskImageCnt")
+        self._SecretFileCnt = params.get("SecretFileCnt")
+        self._BuildRiskCnt = params.get("BuildRiskCnt")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLocalImageAssociatedAssetCountRequest(AbstractModel):
+    r"""DescribeLocalImageAssociatedAssetCount请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Id: <p>镜像id</p>
+        :type Id: list of int non-negative
+        :param _PreviewId: <p>预览数据镜像Id</p>
+        :type PreviewId: list of int non-negative
+        """
+        self._MemberId = None
+        self._Id = None
+        self._PreviewId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Id(self):
+        r"""<p>镜像id</p>
+        :rtype: list of int non-negative
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def PreviewId(self):
+        r"""<p>预览数据镜像Id</p>
+        :rtype: list of int non-negative
+        """
+        return self._PreviewId
+
+    @PreviewId.setter
+    def PreviewId(self, PreviewId):
+        self._PreviewId = PreviewId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._Id = params.get("Id")
+        self._PreviewId = params.get("PreviewId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLocalImageAssociatedAssetCountResponse(AbstractModel):
+    r"""DescribeLocalImageAssociatedAssetCount返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ImageCountList: <p>镜像关联资产统计数</p>
+        :type ImageCountList: list of LocalImageAssociatedAssetCount
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ImageCountList = None
+        self._RequestId = None
+
+    @property
+    def ImageCountList(self):
+        r"""<p>镜像关联资产统计数</p>
+        :rtype: list of LocalImageAssociatedAssetCount
+        """
+        return self._ImageCountList
+
+    @ImageCountList.setter
+    def ImageCountList(self, ImageCountList):
+        self._ImageCountList = ImageCountList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("ImageCountList") is not None:
+            self._ImageCountList = []
+            for item in params.get("ImageCountList"):
+                obj = LocalImageAssociatedAssetCount()
+                obj._deserialize(item)
+                self._ImageCountList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLocalImageAssociatedClusterListRequest(AbstractModel):
+    r"""DescribeLocalImageAssociatedClusterList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Id: <p>镜像id</p>
+        :type Id: int
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._MemberId = None
+        self._Id = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Id(self):
+        r"""<p>镜像id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._Id = params.get("Id")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLocalImageAssociatedClusterListResponse(AbstractModel):
+    r"""DescribeLocalImageAssociatedClusterList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ClusterList: <p>本地镜像关联集群信息</p>
+        :type ClusterList: list of ImageAssociatedCluster
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ClusterList = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def ClusterList(self):
+        r"""<p>本地镜像关联集群信息</p>
+        :rtype: list of ImageAssociatedCluster
+        """
+        return self._ClusterList
+
+    @ClusterList.setter
+    def ClusterList(self, ClusterList):
+        self._ClusterList = ClusterList
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("ClusterList") is not None:
+            self._ClusterList = []
+            for item in params.get("ClusterList"):
+                obj = ImageAssociatedCluster()
+                obj._deserialize(item)
+                self._ClusterList.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLocalImageAssociatedContainerListRequest(AbstractModel):
+    r"""DescribeLocalImageAssociatedContainerList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Id: <p>镜像id</p>
+        :type Id: int
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._MemberId = None
+        self._Id = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Id(self):
+        r"""<p>镜像id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._Id = params.get("Id")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLocalImageAssociatedContainerListResponse(AbstractModel):
+    r"""DescribeLocalImageAssociatedContainerList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ContainerList: <p>镜像关联容器信息</p>
+        :type ContainerList: list of ImageAssociatedContainer
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ContainerList = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def ContainerList(self):
+        r"""<p>镜像关联容器信息</p>
+        :rtype: list of ImageAssociatedContainer
+        """
+        return self._ContainerList
+
+    @ContainerList.setter
+    def ContainerList(self, ContainerList):
+        self._ContainerList = ContainerList
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("ContainerList") is not None:
+            self._ContainerList = []
+            for item in params.get("ContainerList"):
+                obj = ImageAssociatedContainer()
+                obj._deserialize(item)
+                self._ContainerList.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLocalImageAssociatedHostListRequest(AbstractModel):
+    r"""DescribeLocalImageAssociatedHostList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Id: <p>镜像id</p>
+        :type Id: int
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._MemberId = None
+        self._Id = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Id(self):
+        r"""<p>镜像id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._Id = params.get("Id")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLocalImageAssociatedHostListResponse(AbstractModel):
+    r"""DescribeLocalImageAssociatedHostList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _HostList: <p>镜像关联主机信息列表</p>
+        :type HostList: list of ImageAssociatedHostAsset
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._HostList = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def HostList(self):
+        r"""<p>镜像关联主机信息列表</p>
+        :rtype: list of ImageAssociatedHostAsset
+        """
+        return self._HostList
+
+    @HostList.setter
+    def HostList(self, HostList):
+        self._HostList = HostList
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("HostList") is not None:
+            self._HostList = []
+            for item in params.get("HostList"):
+                obj = ImageAssociatedHostAsset()
+                obj._deserialize(item)
+                self._HostList.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLocalImageAssociatedSuperNodeListRequest(AbstractModel):
+    r"""DescribeLocalImageAssociatedSuperNodeList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Id: <p>镜像id</p>
+        :type Id: int
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._MemberId = None
+        self._Id = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Id(self):
+        r"""<p>镜像id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._Id = params.get("Id")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLocalImageAssociatedSuperNodeListResponse(AbstractModel):
+    r"""DescribeLocalImageAssociatedSuperNodeList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _NodeList: <p>超级节点列表</p>
+        :type NodeList: list of ImageAssociatedSuperNode
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._NodeList = None
+        self._TotalCount = None
+        self._RequestId = None
+
+    @property
+    def NodeList(self):
+        r"""<p>超级节点列表</p>
+        :rtype: list of ImageAssociatedSuperNode
+        """
+        return self._NodeList
+
+    @NodeList.setter
+    def NodeList(self, NodeList):
+        self._NodeList = NodeList
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("NodeList") is not None:
+            self._NodeList = []
+            for item in params.get("NodeList"):
+                obj = ImageAssociatedSuperNode()
+                obj._deserialize(item)
+                self._NodeList.append(obj)
+        self._TotalCount = params.get("TotalCount")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLocalImageBuildRiskListRequest(AbstractModel):
+    r"""DescribeLocalImageBuildRiskList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._MemberId = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLocalImageBuildRiskListResponse(AbstractModel):
+    r"""DescribeLocalImageBuildRiskList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _BuildRiskList: <p>构建风险列表</p>
+        :type BuildRiskList: list of LocalImageBuildRisk
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._BuildRiskList = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def BuildRiskList(self):
+        r"""<p>构建风险列表</p>
+        :rtype: list of LocalImageBuildRisk
+        """
+        return self._BuildRiskList
+
+    @BuildRiskList.setter
+    def BuildRiskList(self, BuildRiskList):
+        self._BuildRiskList = BuildRiskList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("BuildRiskList") is not None:
+            self._BuildRiskList = []
+            for item in params.get("BuildRiskList"):
+                obj = LocalImageBuildRisk()
+                obj._deserialize(item)
+                self._BuildRiskList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLocalImageBuildRiskWhitelistRequest(AbstractModel):
+    r"""DescribeLocalImageBuildRiskWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._MemberId = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLocalImageBuildRiskWhitelistResponse(AbstractModel):
+    r"""DescribeLocalImageBuildRiskWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _WhiteList: <p>构建风险白名单列表</p>
+        :type WhiteList: list of ImageBuildRiskWhitelist
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._WhiteList = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def WhiteList(self):
+        r"""<p>构建风险白名单列表</p>
+        :rtype: list of ImageBuildRiskWhitelist
+        """
+        return self._WhiteList
+
+    @WhiteList.setter
+    def WhiteList(self, WhiteList):
+        self._WhiteList = WhiteList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("WhiteList") is not None:
+            self._WhiteList = []
+            for item in params.get("WhiteList"):
+                obj = ImageBuildRiskWhitelist()
+                obj._deserialize(item)
+                self._WhiteList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLocalImageComponentListRequest(AbstractModel):
+    r"""DescribeLocalImageComponentList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>镜像id</p>
+        :type Id: str
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._Id = None
+        self._MemberId = None
+        self._Filter = None
+
+    @property
+    def Id(self):
+        r"""<p>镜像id</p>
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLocalImageComponentListResponse(AbstractModel):
+    r"""DescribeLocalImageComponentList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _ComponentList: <p>组件信息列表</p>
+        :type ComponentList: list of ImageComponent
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._ComponentList = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def ComponentList(self):
+        r"""<p>组件信息列表</p>
+        :rtype: list of ImageComponent
+        """
+        return self._ComponentList
+
+    @ComponentList.setter
+    def ComponentList(self, ComponentList):
+        self._ComponentList = ComponentList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("ComponentList") is not None:
+            self._ComponentList = []
+            for item in params.get("ComponentList"):
+                obj = ImageComponent()
+                obj._deserialize(item)
+                self._ComponentList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLocalImageLastSyncTimeRequest(AbstractModel):
+    r"""DescribeLocalImageLastSyncTime请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        """
+        self._MemberId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLocalImageLastSyncTimeResponse(AbstractModel):
+    r"""DescribeLocalImageLastSyncTime返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _LastSyncTime: <p>最后同步时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type LastSyncTime: str
+        :param _IsSyncing: <p>是否同步中</p>
+        :type IsSyncing: bool
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._LastSyncTime = None
+        self._IsSyncing = None
+        self._RequestId = None
+
+    @property
+    def LastSyncTime(self):
+        r"""<p>最后同步时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._LastSyncTime
+
+    @LastSyncTime.setter
+    def LastSyncTime(self, LastSyncTime):
+        self._LastSyncTime = LastSyncTime
+
+    @property
+    def IsSyncing(self):
+        r"""<p>是否同步中</p>
+        :rtype: bool
+        """
+        return self._IsSyncing
+
+    @IsSyncing.setter
+    def IsSyncing(self, IsSyncing):
+        self._IsSyncing = IsSyncing
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._LastSyncTime = params.get("LastSyncTime")
+        self._IsSyncing = params.get("IsSyncing")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLocalImageLayerListRequest(AbstractModel):
+    r"""DescribeLocalImageLayerList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>镜像id</p>
+        :type Id: str
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._Id = None
+        self._MemberId = None
+        self._Filter = None
+
+    @property
+    def Id(self):
+        r"""<p>镜像id</p>
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLocalImageLayerListResponse(AbstractModel):
+    r"""DescribeLocalImageLayerList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _LayerList: <p>镜像层信息</p>
+        :type LayerList: list of LocalImageLayer
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._LayerList = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def LayerList(self):
+        r"""<p>镜像层信息</p>
+        :rtype: list of LocalImageLayer
+        """
+        return self._LayerList
+
+    @LayerList.setter
+    def LayerList(self, LayerList):
+        self._LayerList = LayerList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("LayerList") is not None:
+            self._LayerList = []
+            for item in params.get("LayerList"):
+                obj = LocalImageLayer()
+                obj._deserialize(item)
+                self._LayerList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLocalImageScanSubTaskListRequest(AbstractModel):
+    r"""DescribeLocalImageScanSubTaskList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _TaskId: <p>扫描任务id</p>
+        :type TaskId: int
+        """
+        self._MemberId = None
+        self._Filter = None
+        self._TaskId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def TaskId(self):
+        r"""<p>扫描任务id</p>
+        :rtype: int
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._TaskId = params.get("TaskId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLocalImageScanSubTaskListResponse(AbstractModel):
+    r"""DescribeLocalImageScanSubTaskList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _SubTaskList: <p>扫描子任务列表</p>
+        :type SubTaskList: list of LocalImageScanSubTaskInfo
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._SubTaskList = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def SubTaskList(self):
+        r"""<p>扫描子任务列表</p>
+        :rtype: list of LocalImageScanSubTaskInfo
+        """
+        return self._SubTaskList
+
+    @SubTaskList.setter
+    def SubTaskList(self, SubTaskList):
+        self._SubTaskList = SubTaskList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("SubTaskList") is not None:
+            self._SubTaskList = []
+            for item in params.get("SubTaskList"):
+                obj = LocalImageScanSubTaskInfo()
+                obj._deserialize(item)
+                self._SubTaskList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLocalImageScanTaskListRequest(AbstractModel):
+    r"""DescribeLocalImageScanTaskList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._MemberId = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLocalImageScanTaskListResponse(AbstractModel):
+    r"""DescribeLocalImageScanTaskList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _TaskList: <p>扫描任务列表</p>
+        :type TaskList: list of LocalImageScanTaskInfo
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._TaskList = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def TaskList(self):
+        r"""<p>扫描任务列表</p>
+        :rtype: list of LocalImageScanTaskInfo
+        """
+        return self._TaskList
+
+    @TaskList.setter
+    def TaskList(self, TaskList):
+        self._TaskList = TaskList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("TaskList") is not None:
+            self._TaskList = []
+            for item in params.get("TaskList"):
+                obj = LocalImageScanTaskInfo()
+                obj._deserialize(item)
+                self._TaskList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLocalImageSensitiveFileDetailRequest(AbstractModel):
+    r"""DescribeLocalImageSensitiveFileDetail请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _SecretFileAggId: <p>敏感文件id</p>
+        :type SecretFileAggId: str
+        """
+        self._MemberId = None
+        self._SecretFileAggId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def SecretFileAggId(self):
+        r"""<p>敏感文件id</p>
+        :rtype: str
+        """
+        return self._SecretFileAggId
+
+    @SecretFileAggId.setter
+    def SecretFileAggId(self, SecretFileAggId):
+        self._SecretFileAggId = SecretFileAggId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._SecretFileAggId = params.get("SecretFileAggId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLocalImageSensitiveFileDetailResponse(AbstractModel):
+    r"""DescribeLocalImageSensitiveFileDetail返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Detail: <p>敏感文件详情</p>
+        :type Detail: :class:`tencentcloud.csip.v20221121.models.LocalImageSensitiveFileDetail`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Detail = None
+        self._RequestId = None
+
+    @property
+    def Detail(self):
+        r"""<p>敏感文件详情</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.LocalImageSensitiveFileDetail`
+        """
+        return self._Detail
+
+    @Detail.setter
+    def Detail(self, Detail):
+        self._Detail = Detail
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Detail") is not None:
+            self._Detail = LocalImageSensitiveFileDetail()
+            self._Detail._deserialize(params.get("Detail"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLocalImageSensitiveFileListRequest(AbstractModel):
+    r"""DescribeLocalImageSensitiveFileList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._MemberId = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLocalImageSensitiveFileListResponse(AbstractModel):
+    r"""DescribeLocalImageSensitiveFileList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _SensitiveFileList: <p>敏感文件列表</p>
+        :type SensitiveFileList: list of LocalImageSensitiveFile
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._SensitiveFileList = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def SensitiveFileList(self):
+        r"""<p>敏感文件列表</p>
+        :rtype: list of LocalImageSensitiveFile
+        """
+        return self._SensitiveFileList
+
+    @SensitiveFileList.setter
+    def SensitiveFileList(self, SensitiveFileList):
+        self._SensitiveFileList = SensitiveFileList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("SensitiveFileList") is not None:
+            self._SensitiveFileList = []
+            for item in params.get("SensitiveFileList"):
+                obj = LocalImageSensitiveFile()
+                obj._deserialize(item)
+                self._SensitiveFileList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLocalImageSensitiveFileWhitelistRequest(AbstractModel):
+    r"""DescribeLocalImageSensitiveFileWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._MemberId = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLocalImageSensitiveFileWhitelistResponse(AbstractModel):
+    r"""DescribeLocalImageSensitiveFileWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _WhiteList: <p>敏感信息白名单列表</p>
+        :type WhiteList: list of ImageSensitiveFileWhitelist
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._WhiteList = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def WhiteList(self):
+        r"""<p>敏感信息白名单列表</p>
+        :rtype: list of ImageSensitiveFileWhitelist
+        """
+        return self._WhiteList
+
+    @WhiteList.setter
+    def WhiteList(self, WhiteList):
+        self._WhiteList = WhiteList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("WhiteList") is not None:
+            self._WhiteList = []
+            for item in params.get("WhiteList"):
+                obj = ImageSensitiveFileWhitelist()
+                obj._deserialize(item)
+                self._WhiteList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLocalImageTimedScanTaskConfigRequest(AbstractModel):
+    r"""DescribeLocalImageTimedScanTaskConfig请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._MemberId = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLocalImageTimedScanTaskConfigResponse(AbstractModel):
+    r"""DescribeLocalImageTimedScanTaskConfig返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _TaskInfo: <p>定时任务列表</p>
+        :type TaskInfo: list of LocalImageTimedScanTaskInfo
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._TaskInfo = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def TaskInfo(self):
+        r"""<p>定时任务列表</p>
+        :rtype: list of LocalImageTimedScanTaskInfo
+        """
+        return self._TaskInfo
+
+    @TaskInfo.setter
+    def TaskInfo(self, TaskInfo):
+        self._TaskInfo = TaskInfo
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("TaskInfo") is not None:
+            self._TaskInfo = []
+            for item in params.get("TaskInfo"):
+                obj = LocalImageTimedScanTaskInfo()
+                obj._deserialize(item)
+                self._TaskInfo.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLocalImageTimedScanTaskPreviewRequest(AbstractModel):
+    r"""DescribeLocalImageTimedScanTaskPreview请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        :param _TaskId: <p>定时任务配置Id</p>
+        :type TaskId: int
+        :param _TargetType: <p>预览类型</p>
+        :type TargetType: str
+        """
+        self._MemberId = None
+        self._Filter = None
+        self._TaskId = None
+        self._TargetType = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def TaskId(self):
+        r"""<p>定时任务配置Id</p>
+        :rtype: int
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def TargetType(self):
+        r"""<p>预览类型</p>
+        :rtype: str
+        """
+        return self._TargetType
+
+    @TargetType.setter
+    def TargetType(self, TargetType):
+        self._TargetType = TargetType
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._TaskId = params.get("TaskId")
+        self._TargetType = params.get("TargetType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLocalImageTimedScanTaskPreviewResponse(AbstractModel):
+    r"""DescribeLocalImageTimedScanTaskPreview返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _Images: <p>预览镜像列表</p>
+        :type Images: list of LocalTimedScanTaskPreviewInfo
+        :param _PreviewUpdatedAt: <p>预览数据更新时间</p>
+        :type PreviewUpdatedAt: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._Images = None
+        self._PreviewUpdatedAt = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def Images(self):
+        r"""<p>预览镜像列表</p>
+        :rtype: list of LocalTimedScanTaskPreviewInfo
+        """
+        return self._Images
+
+    @Images.setter
+    def Images(self, Images):
+        self._Images = Images
+
+    @property
+    def PreviewUpdatedAt(self):
+        r"""<p>预览数据更新时间</p>
+        :rtype: str
+        """
+        return self._PreviewUpdatedAt
+
+    @PreviewUpdatedAt.setter
+    def PreviewUpdatedAt(self, PreviewUpdatedAt):
+        self._PreviewUpdatedAt = PreviewUpdatedAt
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("Images") is not None:
+            self._Images = []
+            for item in params.get("Images"):
+                obj = LocalTimedScanTaskPreviewInfo()
+                obj._deserialize(item)
+                self._Images.append(obj)
+        self._PreviewUpdatedAt = params.get("PreviewUpdatedAt")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLocalImageVirusListRequest(AbstractModel):
+    r"""DescribeLocalImageVirusList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._MemberId = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLocalImageVirusListResponse(AbstractModel):
+    r"""DescribeLocalImageVirusList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _VirusList: <p>木马列表</p>
+        :type VirusList: list of LocalImageVirus
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._VirusList = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def VirusList(self):
+        r"""<p>木马列表</p>
+        :rtype: list of LocalImageVirus
+        """
+        return self._VirusList
+
+    @VirusList.setter
+    def VirusList(self, VirusList):
+        self._VirusList = VirusList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("VirusList") is not None:
+            self._VirusList = []
+            for item in params.get("VirusList"):
+                obj = LocalImageVirus()
+                obj._deserialize(item)
+                self._VirusList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLocalImageVirusWhitelistRequest(AbstractModel):
+    r"""DescribeLocalImageVirusWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._MemberId = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLocalImageVirusWhitelistResponse(AbstractModel):
+    r"""DescribeLocalImageVirusWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _WhiteList: <p>木马白名单列表</p>
+        :type WhiteList: list of ImageVirusWhitelist
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._WhiteList = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def WhiteList(self):
+        r"""<p>木马白名单列表</p>
+        :rtype: list of ImageVirusWhitelist
+        """
+        return self._WhiteList
+
+    @WhiteList.setter
+    def WhiteList(self, WhiteList):
+        self._WhiteList = WhiteList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("WhiteList") is not None:
+            self._WhiteList = []
+            for item in params.get("WhiteList"):
+                obj = ImageVirusWhitelist()
+                obj._deserialize(item)
+                self._WhiteList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLocalImageVulListRequest(AbstractModel):
+    r"""DescribeLocalImageVulList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._MemberId = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLocalImageVulListResponse(AbstractModel):
+    r"""DescribeLocalImageVulList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _ImageVulList: <p>漏洞列表</p>
+        :type ImageVulList: list of LocalImageVul
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._ImageVulList = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def ImageVulList(self):
+        r"""<p>漏洞列表</p>
+        :rtype: list of LocalImageVul
+        """
+        return self._ImageVulList
+
+    @ImageVulList.setter
+    def ImageVulList(self, ImageVulList):
+        self._ImageVulList = ImageVulList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("ImageVulList") is not None:
+            self._ImageVulList = []
+            for item in params.get("ImageVulList"):
+                obj = LocalImageVul()
+                obj._deserialize(item)
+                self._ImageVulList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLocalImageVulSummaryListRequest(AbstractModel):
+    r"""DescribeLocalImageVulSummaryList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._MemberId = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLocalImageVulSummaryListResponse(AbstractModel):
+    r"""DescribeLocalImageVulSummaryList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _ImageVulSummaryList: <p>漏洞概览列表</p>
+        :type ImageVulSummaryList: list of LocalImageVulSummary
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._ImageVulSummaryList = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def ImageVulSummaryList(self):
+        r"""<p>漏洞概览列表</p>
+        :rtype: list of LocalImageVulSummary
+        """
+        return self._ImageVulSummaryList
+
+    @ImageVulSummaryList.setter
+    def ImageVulSummaryList(self, ImageVulSummaryList):
+        self._ImageVulSummaryList = ImageVulSummaryList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("ImageVulSummaryList") is not None:
+            self._ImageVulSummaryList = []
+            for item in params.get("ImageVulSummaryList"):
+                obj = LocalImageVulSummary()
+                obj._deserialize(item)
+                self._ImageVulSummaryList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLocalImageVulWhitelistRequest(AbstractModel):
+    r"""DescribeLocalImageVulWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Filter: <p>筛选项</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        self._MemberId = None
+        self._Filter = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Filter(self):
+        r"""<p>筛选项</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.Filter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        if params.get("Filter") is not None:
+            self._Filter = Filter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLocalImageVulWhitelistResponse(AbstractModel):
+    r"""DescribeLocalImageVulWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>总数</p>
+        :type TotalCount: int
+        :param _WhiteList: <p>漏洞白名单列表</p>
+        :type WhiteList: list of ImageVulWhitelist
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._WhiteList = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def WhiteList(self):
+        r"""<p>漏洞白名单列表</p>
+        :rtype: list of ImageVulWhitelist
+        """
+        return self._WhiteList
+
+    @WhiteList.setter
+    def WhiteList(self, WhiteList):
+        self._WhiteList = WhiteList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("WhiteList") is not None:
+            self._WhiteList = []
+            for item in params.get("WhiteList"):
+                obj = ImageVulWhitelist()
+                obj._deserialize(item)
+                self._WhiteList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeLogAnalysisAccessAutoSyncConfigRequest(AbstractModel):
     r"""DescribeLogAnalysisAccessAutoSyncConfig请求参数结构体
 
@@ -105719,10 +115614,66 @@ class DescribeLogAnalysisCLSDeliveryResponse(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _SourceAppIds: <p>多账号场景下数据来源成员AppId列表</p>
+        :type SourceAppIds: list of int
+        :param _CLSConfig: <p>CLS接入配置</p>
+        :type CLSConfig: :class:`tencentcloud.csip.v20221121.models.CLSConfigDetailV2`
+        :param _DeliveryCategories: <p>按日志分类聚合的投递配置</p>
+        :type DeliveryCategories: list of LogAnalysisDeliveryCategory
+        :param _TotalCount: <p>投递配置总数</p>
+        :type TotalCount: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
+        self._SourceAppIds = None
+        self._CLSConfig = None
+        self._DeliveryCategories = None
+        self._TotalCount = None
         self._RequestId = None
+
+    @property
+    def SourceAppIds(self):
+        r"""<p>多账号场景下数据来源成员AppId列表</p>
+        :rtype: list of int
+        """
+        return self._SourceAppIds
+
+    @SourceAppIds.setter
+    def SourceAppIds(self, SourceAppIds):
+        self._SourceAppIds = SourceAppIds
+
+    @property
+    def CLSConfig(self):
+        r"""<p>CLS接入配置</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.CLSConfigDetailV2`
+        """
+        return self._CLSConfig
+
+    @CLSConfig.setter
+    def CLSConfig(self, CLSConfig):
+        self._CLSConfig = CLSConfig
+
+    @property
+    def DeliveryCategories(self):
+        r"""<p>按日志分类聚合的投递配置</p>
+        :rtype: list of LogAnalysisDeliveryCategory
+        """
+        return self._DeliveryCategories
+
+    @DeliveryCategories.setter
+    def DeliveryCategories(self, DeliveryCategories):
+        self._DeliveryCategories = DeliveryCategories
+
+    @property
+    def TotalCount(self):
+        r"""<p>投递配置总数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
 
     @property
     def RequestId(self):
@@ -105737,6 +115688,17 @@ class DescribeLogAnalysisCLSDeliveryResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        self._SourceAppIds = params.get("SourceAppIds")
+        if params.get("CLSConfig") is not None:
+            self._CLSConfig = CLSConfigDetailV2()
+            self._CLSConfig._deserialize(params.get("CLSConfig"))
+        if params.get("DeliveryCategories") is not None:
+            self._DeliveryCategories = []
+            for item in params.get("DeliveryCategories"):
+                obj = LogAnalysisDeliveryCategory()
+                obj._deserialize(item)
+                self._DeliveryCategories.append(obj)
+        self._TotalCount = params.get("TotalCount")
         self._RequestId = params.get("RequestId")
 
 
@@ -106573,6 +116535,467 @@ class DescribeLogAnalysisPayInfoResponse(AbstractModel):
                 obj._deserialize(item)
                 self._Items.append(obj)
         self._OrderStatus = params.get("OrderStatus")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLogAnalysisSearchRequest(AbstractModel):
+    r"""DescribeLogAnalysisSearch请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _From: <p>开始时间</p>
+        :type From: int
+        :param _To: <p>结束时间</p>
+        :type To: int
+        :param _Query: <p>查询条件</p>
+        :type Query: str
+        :param _SyntaxRule: <p>语法</p>
+        :type SyntaxRule: int
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Topics: <p>主题</p>
+        :type Topics: list of LogContextInfo
+        :param _Sort: <p>排序</p>
+        :type Sort: str
+        :param _Limit: <p>limit</p>
+        :type Limit: int
+        :param _Offset: <p>offset</p>
+        :type Offset: int
+        :param _SamplingRate: <p>采样</p>
+        :type SamplingRate: float
+        :param _HighLight: <p>是否高亮</p>
+        :type HighLight: bool
+        :param _UseNewAnalysis: <p>是否采用新分析</p>
+        :type UseNewAnalysis: bool
+        :param _QueryOptimize: <p>查询优化</p>
+        :type QueryOptimize: int
+        :param _TopicId: <p>主题id</p>
+        :type TopicId: str
+        :param _Context: <p>上下文信息</p>
+        :type Context: str
+        :param _SubQueryTypes: <p>查询类型</p>
+        :type SubQueryTypes: list of str
+        """
+        self._From = None
+        self._To = None
+        self._Query = None
+        self._SyntaxRule = None
+        self._MemberId = None
+        self._Topics = None
+        self._Sort = None
+        self._Limit = None
+        self._Offset = None
+        self._SamplingRate = None
+        self._HighLight = None
+        self._UseNewAnalysis = None
+        self._QueryOptimize = None
+        self._TopicId = None
+        self._Context = None
+        self._SubQueryTypes = None
+
+    @property
+    def From(self):
+        r"""<p>开始时间</p>
+        :rtype: int
+        """
+        return self._From
+
+    @From.setter
+    def From(self, From):
+        self._From = From
+
+    @property
+    def To(self):
+        r"""<p>结束时间</p>
+        :rtype: int
+        """
+        return self._To
+
+    @To.setter
+    def To(self, To):
+        self._To = To
+
+    @property
+    def Query(self):
+        r"""<p>查询条件</p>
+        :rtype: str
+        """
+        return self._Query
+
+    @Query.setter
+    def Query(self, Query):
+        self._Query = Query
+
+    @property
+    def SyntaxRule(self):
+        r"""<p>语法</p>
+        :rtype: int
+        """
+        return self._SyntaxRule
+
+    @SyntaxRule.setter
+    def SyntaxRule(self, SyntaxRule):
+        self._SyntaxRule = SyntaxRule
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Topics(self):
+        r"""<p>主题</p>
+        :rtype: list of LogContextInfo
+        """
+        return self._Topics
+
+    @Topics.setter
+    def Topics(self, Topics):
+        self._Topics = Topics
+
+    @property
+    def Sort(self):
+        r"""<p>排序</p>
+        :rtype: str
+        """
+        return self._Sort
+
+    @Sort.setter
+    def Sort(self, Sort):
+        self._Sort = Sort
+
+    @property
+    def Limit(self):
+        r"""<p>limit</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def Offset(self):
+        r"""<p>offset</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def SamplingRate(self):
+        r"""<p>采样</p>
+        :rtype: float
+        """
+        return self._SamplingRate
+
+    @SamplingRate.setter
+    def SamplingRate(self, SamplingRate):
+        self._SamplingRate = SamplingRate
+
+    @property
+    def HighLight(self):
+        r"""<p>是否高亮</p>
+        :rtype: bool
+        """
+        return self._HighLight
+
+    @HighLight.setter
+    def HighLight(self, HighLight):
+        self._HighLight = HighLight
+
+    @property
+    def UseNewAnalysis(self):
+        r"""<p>是否采用新分析</p>
+        :rtype: bool
+        """
+        return self._UseNewAnalysis
+
+    @UseNewAnalysis.setter
+    def UseNewAnalysis(self, UseNewAnalysis):
+        self._UseNewAnalysis = UseNewAnalysis
+
+    @property
+    def QueryOptimize(self):
+        r"""<p>查询优化</p>
+        :rtype: int
+        """
+        return self._QueryOptimize
+
+    @QueryOptimize.setter
+    def QueryOptimize(self, QueryOptimize):
+        self._QueryOptimize = QueryOptimize
+
+    @property
+    def TopicId(self):
+        r"""<p>主题id</p>
+        :rtype: str
+        """
+        return self._TopicId
+
+    @TopicId.setter
+    def TopicId(self, TopicId):
+        self._TopicId = TopicId
+
+    @property
+    def Context(self):
+        r"""<p>上下文信息</p>
+        :rtype: str
+        """
+        return self._Context
+
+    @Context.setter
+    def Context(self, Context):
+        self._Context = Context
+
+    @property
+    def SubQueryTypes(self):
+        r"""<p>查询类型</p>
+        :rtype: list of str
+        """
+        return self._SubQueryTypes
+
+    @SubQueryTypes.setter
+    def SubQueryTypes(self, SubQueryTypes):
+        self._SubQueryTypes = SubQueryTypes
+
+
+    def _deserialize(self, params):
+        self._From = params.get("From")
+        self._To = params.get("To")
+        self._Query = params.get("Query")
+        self._SyntaxRule = params.get("SyntaxRule")
+        self._MemberId = params.get("MemberId")
+        if params.get("Topics") is not None:
+            self._Topics = []
+            for item in params.get("Topics"):
+                obj = LogContextInfo()
+                obj._deserialize(item)
+                self._Topics.append(obj)
+        self._Sort = params.get("Sort")
+        self._Limit = params.get("Limit")
+        self._Offset = params.get("Offset")
+        self._SamplingRate = params.get("SamplingRate")
+        self._HighLight = params.get("HighLight")
+        self._UseNewAnalysis = params.get("UseNewAnalysis")
+        self._QueryOptimize = params.get("QueryOptimize")
+        self._TopicId = params.get("TopicId")
+        self._Context = params.get("Context")
+        self._SubQueryTypes = params.get("SubQueryTypes")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLogAnalysisSearchResponse(AbstractModel):
+    r"""DescribeLogAnalysisSearch返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Context: <p>上下文</p>
+        :type Context: str
+        :param _ListOver: <p>listover</p>
+        :type ListOver: bool
+        :param _Analysis: <p>是否采用分析</p>
+        :type Analysis: bool
+        :param _Results: <p>结果</p>
+        :type Results: list of LogSearchResult
+        :param _ColNames: <p>列名</p>
+        :type ColNames: list of str
+        :param _AnalysisResults: <p>分析结果</p>
+        :type AnalysisResults: list of LogItems
+        :param _AnalysisRecords: <p>分析记录</p>
+        :type AnalysisRecords: list of str
+        :param _Columns: <p>列名</p>
+        :type Columns: list of LogColumn
+        :param _SamplingRate: <p>采样</p>
+        :type SamplingRate: float
+        :param _Topics: <p>主题信息</p>
+        :type Topics: :class:`tencentcloud.csip.v20221121.models.LogSearchTopics`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Context = None
+        self._ListOver = None
+        self._Analysis = None
+        self._Results = None
+        self._ColNames = None
+        self._AnalysisResults = None
+        self._AnalysisRecords = None
+        self._Columns = None
+        self._SamplingRate = None
+        self._Topics = None
+        self._RequestId = None
+
+    @property
+    def Context(self):
+        r"""<p>上下文</p>
+        :rtype: str
+        """
+        return self._Context
+
+    @Context.setter
+    def Context(self, Context):
+        self._Context = Context
+
+    @property
+    def ListOver(self):
+        r"""<p>listover</p>
+        :rtype: bool
+        """
+        return self._ListOver
+
+    @ListOver.setter
+    def ListOver(self, ListOver):
+        self._ListOver = ListOver
+
+    @property
+    def Analysis(self):
+        r"""<p>是否采用分析</p>
+        :rtype: bool
+        """
+        return self._Analysis
+
+    @Analysis.setter
+    def Analysis(self, Analysis):
+        self._Analysis = Analysis
+
+    @property
+    def Results(self):
+        r"""<p>结果</p>
+        :rtype: list of LogSearchResult
+        """
+        return self._Results
+
+    @Results.setter
+    def Results(self, Results):
+        self._Results = Results
+
+    @property
+    def ColNames(self):
+        r"""<p>列名</p>
+        :rtype: list of str
+        """
+        return self._ColNames
+
+    @ColNames.setter
+    def ColNames(self, ColNames):
+        self._ColNames = ColNames
+
+    @property
+    def AnalysisResults(self):
+        r"""<p>分析结果</p>
+        :rtype: list of LogItems
+        """
+        return self._AnalysisResults
+
+    @AnalysisResults.setter
+    def AnalysisResults(self, AnalysisResults):
+        self._AnalysisResults = AnalysisResults
+
+    @property
+    def AnalysisRecords(self):
+        r"""<p>分析记录</p>
+        :rtype: list of str
+        """
+        return self._AnalysisRecords
+
+    @AnalysisRecords.setter
+    def AnalysisRecords(self, AnalysisRecords):
+        self._AnalysisRecords = AnalysisRecords
+
+    @property
+    def Columns(self):
+        r"""<p>列名</p>
+        :rtype: list of LogColumn
+        """
+        return self._Columns
+
+    @Columns.setter
+    def Columns(self, Columns):
+        self._Columns = Columns
+
+    @property
+    def SamplingRate(self):
+        r"""<p>采样</p>
+        :rtype: float
+        """
+        return self._SamplingRate
+
+    @SamplingRate.setter
+    def SamplingRate(self, SamplingRate):
+        self._SamplingRate = SamplingRate
+
+    @property
+    def Topics(self):
+        r"""<p>主题信息</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.LogSearchTopics`
+        """
+        return self._Topics
+
+    @Topics.setter
+    def Topics(self, Topics):
+        self._Topics = Topics
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Context = params.get("Context")
+        self._ListOver = params.get("ListOver")
+        self._Analysis = params.get("Analysis")
+        if params.get("Results") is not None:
+            self._Results = []
+            for item in params.get("Results"):
+                obj = LogSearchResult()
+                obj._deserialize(item)
+                self._Results.append(obj)
+        self._ColNames = params.get("ColNames")
+        if params.get("AnalysisResults") is not None:
+            self._AnalysisResults = []
+            for item in params.get("AnalysisResults"):
+                obj = LogItems()
+                obj._deserialize(item)
+                self._AnalysisResults.append(obj)
+        self._AnalysisRecords = params.get("AnalysisRecords")
+        if params.get("Columns") is not None:
+            self._Columns = []
+            for item in params.get("Columns"):
+                obj = LogColumn()
+                obj._deserialize(item)
+                self._Columns.append(obj)
+        self._SamplingRate = params.get("SamplingRate")
+        if params.get("Topics") is not None:
+            self._Topics = LogSearchTopics()
+            self._Topics._deserialize(params.get("Topics"))
         self._RequestId = params.get("RequestId")
 
 
@@ -111992,6 +122415,100 @@ class DescribePortScanTaskCountResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribePostPayStatusRequest(AbstractModel):
+    r"""DescribePostPayStatus请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ModuleList: 后付费模块列表。单次请求支持 1～100 项，重复项自动去重。
+枚举值：
+COS_AUDIT_POST：对象存储异常检测后付费
+SKILL_SCAN_POST：Skill 安全检测后付费
+CONTAINER_POST：容器安全弹性扩容后付费
+CWP_POST：主机安全弹性扩容后付费
+        :type ModuleList: list of str
+        """
+        self._ModuleList = None
+
+    @property
+    def ModuleList(self):
+        r"""后付费模块列表。单次请求支持 1～100 项，重复项自动去重。
+枚举值：
+COS_AUDIT_POST：对象存储异常检测后付费
+SKILL_SCAN_POST：Skill 安全检测后付费
+CONTAINER_POST：容器安全弹性扩容后付费
+CWP_POST：主机安全弹性扩容后付费
+        :rtype: list of str
+        """
+        return self._ModuleList
+
+    @ModuleList.setter
+    def ModuleList(self, ModuleList):
+        self._ModuleList = ModuleList
+
+
+    def _deserialize(self, params):
+        self._ModuleList = params.get("ModuleList")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribePostPayStatusResponse(AbstractModel):
+    r"""DescribePostPayStatus返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Data: 后付费资源信息。每个去重后的请求模块返回一项，顺序与请求一致；未开通的模块也返回。
+        :type Data: list of PostPayResourceInfo
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Data = None
+        self._RequestId = None
+
+    @property
+    def Data(self):
+        r"""后付费资源信息。每个去重后的请求模块返回一项，顺序与请求一致；未开通的模块也返回。
+        :rtype: list of PostPayResourceInfo
+        """
+        return self._Data
+
+    @Data.setter
+    def Data(self, Data):
+        self._Data = Data
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Data") is not None:
+            self._Data = []
+            for item in params.get("Data"):
+                obj = PostPayResourceInfo()
+                obj._deserialize(item)
+                self._Data.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
 class DescribePreventUninstallGlobalConfRequest(AbstractModel):
     r"""DescribePreventUninstallGlobalConf请求参数结构体
 
@@ -116823,9 +127340,9 @@ class DescribeRiskLoginDetectConfigEDRResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _OverseasIPEnable: <p>海外IP登录开关：0-关 1-开</p>
+        :param _OverseasIPEnable: <p>境外IP登录开关：0-关 1-开</p>
         :type OverseasIPEnable: int
-        :param _OverseasIPLevel: <p>海外IP登录告警等级：0高危，1提示，2中危，3低危</p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+        :param _OverseasIPLevel: <p>境外IP登录告警等级：0高危，1提示，2中危，3低危</p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
         :type OverseasIPLevel: int
         :param _UnusualAreaEnable: <p>IP非常用登录地开关：0-关 1-开</p>
         :type UnusualAreaEnable: int
@@ -116878,7 +127395,7 @@ class DescribeRiskLoginDetectConfigEDRResponse(AbstractModel):
 
     @property
     def OverseasIPEnable(self):
-        r"""<p>海外IP登录开关：0-关 1-开</p>
+        r"""<p>境外IP登录开关：0-关 1-开</p>
         :rtype: int
         """
         return self._OverseasIPEnable
@@ -116889,7 +127406,7 @@ class DescribeRiskLoginDetectConfigEDRResponse(AbstractModel):
 
     @property
     def OverseasIPLevel(self):
-        r"""<p>海外IP登录告警等级：0高危，1提示，2中危，3低危</p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+        r"""<p>境外IP登录告警等级：0高危，1提示，2中危，3低危</p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
         :rtype: int
         """
         return self._OverseasIPLevel
@@ -121466,6 +131983,110 @@ class DescribeSecurityScoreRuleResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeShareQuotaInfoRequest(AbstractModel):
+    r"""DescribeShareQuotaInfo请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        """
+        self._MemberId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeShareQuotaInfoResponse(AbstractModel):
+    r"""DescribeShareQuotaInfo返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _List: 统一共享计费模块的共享信息列表，按模块枚举值升序返回，共 8 个，不包含 COS 审计。COS 审计共享请通过 ModifyCosAuditMonitorAccount 接口维护。
+        :type List: list of ShareQuotaModuleInfo
+        :param _AppInfoList: 目标账号集合的账号信息列表，顺序与 MemberId 转换后的 AppID 列表排序去重后的顺序一致，最多为组织成员数。
+        :type AppInfoList: list of ShareQuotaAppInfo
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._List = None
+        self._AppInfoList = None
+        self._RequestId = None
+
+    @property
+    def List(self):
+        r"""统一共享计费模块的共享信息列表，按模块枚举值升序返回，共 8 个，不包含 COS 审计。COS 审计共享请通过 ModifyCosAuditMonitorAccount 接口维护。
+        :rtype: list of ShareQuotaModuleInfo
+        """
+        return self._List
+
+    @List.setter
+    def List(self, List):
+        self._List = List
+
+    @property
+    def AppInfoList(self):
+        r"""目标账号集合的账号信息列表，顺序与 MemberId 转换后的 AppID 列表排序去重后的顺序一致，最多为组织成员数。
+        :rtype: list of ShareQuotaAppInfo
+        """
+        return self._AppInfoList
+
+    @AppInfoList.setter
+    def AppInfoList(self, AppInfoList):
+        self._AppInfoList = AppInfoList
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("List") is not None:
+            self._List = []
+            for item in params.get("List"):
+                obj = ShareQuotaModuleInfo()
+                obj._deserialize(item)
+                self._List.append(obj)
+        if params.get("AppInfoList") is not None:
+            self._AppInfoList = []
+            for item in params.get("AppInfoList"):
+                obj = ShareQuotaAppInfo()
+                obj._deserialize(item)
+                self._AppInfoList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeSkillScanAlertDetailRequest(AbstractModel):
     r"""DescribeSkillScanAlertDetail请求参数结构体
 
@@ -122817,6 +133438,142 @@ class DescribeSkillScanTaskListResponse(AbstractModel):
                 obj = SkillScanTaskItem()
                 obj._deserialize(item)
                 self._TaskList.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeSkillScanUsageStatRequest(AbstractModel):
+    r"""DescribeSkillScanUsageStat请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _StartTime: 开始时间，统计上传时间不早于该时刻的任务
+参数格式：YYYY-MM-DD HH:mm:ss
+最大长度：128 字符
+建议与 EndTime 同时传入；未传入时默认统计本月数据
+        :type StartTime: str
+        :param _EndTime: 结束时间，统计上传时间不晚于该时刻的任务
+参数格式：YYYY-MM-DD HH:mm:ss
+最大长度：128 字符
+建议与 StartTime 同时传入；未传入时默认统计本月数据
+        :type EndTime: str
+        """
+        self._StartTime = None
+        self._EndTime = None
+
+    @property
+    def StartTime(self):
+        r"""开始时间，统计上传时间不早于该时刻的任务
+参数格式：YYYY-MM-DD HH:mm:ss
+最大长度：128 字符
+建议与 EndTime 同时传入；未传入时默认统计本月数据
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""结束时间，统计上传时间不晚于该时刻的任务
+参数格式：YYYY-MM-DD HH:mm:ss
+最大长度：128 字符
+建议与 StartTime 同时传入；未传入时默认统计本月数据
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+
+    def _deserialize(self, params):
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeSkillScanUsageStatResponse(AbstractModel):
+    r"""DescribeSkillScanUsageStat返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _DeductCount: 总消耗次数总和
+        :type DeductCount: int
+        :param _PrepaidCount: 预付费消耗次数总和
+        :type PrepaidCount: int
+        :param _PostpaidCount: 后付费消耗次数总和
+        :type PostpaidCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._DeductCount = None
+        self._PrepaidCount = None
+        self._PostpaidCount = None
+        self._RequestId = None
+
+    @property
+    def DeductCount(self):
+        r"""总消耗次数总和
+        :rtype: int
+        """
+        return self._DeductCount
+
+    @DeductCount.setter
+    def DeductCount(self, DeductCount):
+        self._DeductCount = DeductCount
+
+    @property
+    def PrepaidCount(self):
+        r"""预付费消耗次数总和
+        :rtype: int
+        """
+        return self._PrepaidCount
+
+    @PrepaidCount.setter
+    def PrepaidCount(self, PrepaidCount):
+        self._PrepaidCount = PrepaidCount
+
+    @property
+    def PostpaidCount(self):
+        r"""后付费消耗次数总和
+        :rtype: int
+        """
+        return self._PostpaidCount
+
+    @PostpaidCount.setter
+    def PostpaidCount(self, PostpaidCount):
+        self._PostpaidCount = PostpaidCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._DeductCount = params.get("DeductCount")
+        self._PrepaidCount = params.get("PrepaidCount")
+        self._PostpaidCount = params.get("PostpaidCount")
         self._RequestId = params.get("RequestId")
 
 
@@ -125148,6 +135905,105 @@ class DescribeUserDspmInfoListResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeUserImageScanInfoListRequest(AbstractModel):
+    r"""DescribeUserImageScanInfoList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        """
+        self._MemberId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeUserImageScanInfoListResponse(AbstractModel):
+    r"""DescribeUserImageScanInfoList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _List: 各账号的容器镜像扫描配额信息列表，按 AppID 升序返回，最多为组织成员数。
+        :type List: list of UserImageScanInfo
+        :param _Count: 列表中的账号总数。
+        :type Count: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._List = None
+        self._Count = None
+        self._RequestId = None
+
+    @property
+    def List(self):
+        r"""各账号的容器镜像扫描配额信息列表，按 AppID 升序返回，最多为组织成员数。
+        :rtype: list of UserImageScanInfo
+        """
+        return self._List
+
+    @List.setter
+    def List(self, List):
+        self._List = List
+
+    @property
+    def Count(self):
+        r"""列表中的账号总数。
+        :rtype: int
+        """
+        return self._Count
+
+    @Count.setter
+    def Count(self, Count):
+        self._Count = Count
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("List") is not None:
+            self._List = []
+            for item in params.get("List"):
+                obj = UserImageScanInfo()
+                obj._deserialize(item)
+                self._List.append(obj)
+        self._Count = params.get("Count")
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeUserInfoRequest(AbstractModel):
     r"""DescribeUserInfo请求参数结构体
 
@@ -125196,6 +136052,105 @@ class DescribeUserInfoResponse(AbstractModel):
         if params.get("UserInfo") is not None:
             self._UserInfo = UserItem()
             self._UserInfo._deserialize(params.get("UserInfo"))
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeUserNetScanInfoListRequest(AbstractModel):
+    r"""DescribeUserNetScanInfoList请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        """
+        self._MemberId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeUserNetScanInfoListResponse(AbstractModel):
+    r"""DescribeUserNetScanInfoList返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _List: 各账号的网络风险扫描配额信息列表，按 AppID 升序返回，最多为组织成员数。
+        :type List: list of UserNetScanInfo
+        :param _Count: 列表中的账号总数。
+        :type Count: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._List = None
+        self._Count = None
+        self._RequestId = None
+
+    @property
+    def List(self):
+        r"""各账号的网络风险扫描配额信息列表，按 AppID 升序返回，最多为组织成员数。
+        :rtype: list of UserNetScanInfo
+        """
+        return self._List
+
+    @List.setter
+    def List(self, List):
+        self._List = List
+
+    @property
+    def Count(self):
+        r"""列表中的账号总数。
+        :rtype: int
+        """
+        return self._Count
+
+    @Count.setter
+    def Count(self, Count):
+        self._Count = Count
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("List") is not None:
+            self._List = []
+            for item in params.get("List"):
+                obj = UserNetScanInfo()
+                obj._deserialize(item)
+                self._List.append(obj)
+        self._Count = params.get("Count")
         self._RequestId = params.get("RequestId")
 
 
@@ -152124,6 +163079,147 @@ class ImageAssociatedAssetCount(AbstractModel):
         
 
 
+class ImageAssociatedCluster(AbstractModel):
+    r"""镜像关联集群信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ClusterId: <p>集群id</p>
+        :type ClusterId: str
+        :param _ClusterName: <p>集群名</p>
+        :type ClusterName: str
+        :param _OwnerAccountName: <p>pod所属账号名</p>
+        :type OwnerAccountName: str
+        :param _OwnerAppId: <p>pod所属账号appid</p>
+        :type OwnerAppId: int
+        :param _OwnerUin: <p>pod所属账号uin</p>
+        :type OwnerUin: str
+        :param _ClusterType: <p>集群类型</p><p>枚举值：</p><ul><li>TKE_MANAGED_CLUSTER： TKE标准集群</li><li>TKE_INDEPENDENT_CLUSTER： TKE标准集群（Master 自维护）</li><li>TKE_SERVERLESS_CLUSTER： TKE Serverless 集群</li><li>SELF_BUILT： 腾讯云自建集群</li><li>SELF_BUILT_OTHER： 非腾讯云集群</li></ul>
+        :type ClusterType: str
+        :param _ClusterCaMd5: <p>集群唯一Id</p>
+        :type ClusterCaMd5: str
+        :param _ClusterStatus: <p>集群状态</p><p>枚举值：</p><ul><li>Running： 运行中</li><li>Exception： 异常</li><li>Unknown： 未知</li><li>Creating： 创建中</li></ul>
+        :type ClusterStatus: str
+        """
+        self._ClusterId = None
+        self._ClusterName = None
+        self._OwnerAccountName = None
+        self._OwnerAppId = None
+        self._OwnerUin = None
+        self._ClusterType = None
+        self._ClusterCaMd5 = None
+        self._ClusterStatus = None
+
+    @property
+    def ClusterId(self):
+        r"""<p>集群id</p>
+        :rtype: str
+        """
+        return self._ClusterId
+
+    @ClusterId.setter
+    def ClusterId(self, ClusterId):
+        self._ClusterId = ClusterId
+
+    @property
+    def ClusterName(self):
+        r"""<p>集群名</p>
+        :rtype: str
+        """
+        return self._ClusterName
+
+    @ClusterName.setter
+    def ClusterName(self, ClusterName):
+        self._ClusterName = ClusterName
+
+    @property
+    def OwnerAccountName(self):
+        r"""<p>pod所属账号名</p>
+        :rtype: str
+        """
+        return self._OwnerAccountName
+
+    @OwnerAccountName.setter
+    def OwnerAccountName(self, OwnerAccountName):
+        self._OwnerAccountName = OwnerAccountName
+
+    @property
+    def OwnerAppId(self):
+        r"""<p>pod所属账号appid</p>
+        :rtype: int
+        """
+        return self._OwnerAppId
+
+    @OwnerAppId.setter
+    def OwnerAppId(self, OwnerAppId):
+        self._OwnerAppId = OwnerAppId
+
+    @property
+    def OwnerUin(self):
+        r"""<p>pod所属账号uin</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
+    @property
+    def ClusterType(self):
+        r"""<p>集群类型</p><p>枚举值：</p><ul><li>TKE_MANAGED_CLUSTER： TKE标准集群</li><li>TKE_INDEPENDENT_CLUSTER： TKE标准集群（Master 自维护）</li><li>TKE_SERVERLESS_CLUSTER： TKE Serverless 集群</li><li>SELF_BUILT： 腾讯云自建集群</li><li>SELF_BUILT_OTHER： 非腾讯云集群</li></ul>
+        :rtype: str
+        """
+        return self._ClusterType
+
+    @ClusterType.setter
+    def ClusterType(self, ClusterType):
+        self._ClusterType = ClusterType
+
+    @property
+    def ClusterCaMd5(self):
+        r"""<p>集群唯一Id</p>
+        :rtype: str
+        """
+        return self._ClusterCaMd5
+
+    @ClusterCaMd5.setter
+    def ClusterCaMd5(self, ClusterCaMd5):
+        self._ClusterCaMd5 = ClusterCaMd5
+
+    @property
+    def ClusterStatus(self):
+        r"""<p>集群状态</p><p>枚举值：</p><ul><li>Running： 运行中</li><li>Exception： 异常</li><li>Unknown： 未知</li><li>Creating： 创建中</li></ul>
+        :rtype: str
+        """
+        return self._ClusterStatus
+
+    @ClusterStatus.setter
+    def ClusterStatus(self, ClusterStatus):
+        self._ClusterStatus = ClusterStatus
+
+
+    def _deserialize(self, params):
+        self._ClusterId = params.get("ClusterId")
+        self._ClusterName = params.get("ClusterName")
+        self._OwnerAccountName = params.get("OwnerAccountName")
+        self._OwnerAppId = params.get("OwnerAppId")
+        self._OwnerUin = params.get("OwnerUin")
+        self._ClusterType = params.get("ClusterType")
+        self._ClusterCaMd5 = params.get("ClusterCaMd5")
+        self._ClusterStatus = params.get("ClusterStatus")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class ImageAssociatedContainer(AbstractModel):
     r"""镜像关联容器资产
 
@@ -152531,6 +163627,1221 @@ class ImageAssociatedHostAsset(AbstractModel):
         self._AgentStatus = params.get("AgentStatus")
         self._InstanceID = params.get("InstanceID")
         self._InstanceState = params.get("InstanceState")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ImageAssociatedSuperNode(AbstractModel):
+    r"""镜像关联超级节点
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InstanceId: <p>实例Id</p>
+        :type InstanceId: str
+        :param _InstanceName: <p>实例名</p>
+        :type InstanceName: str
+        :param _OwnerAccountName: <p>pod所属账号名</p>
+        :type OwnerAccountName: str
+        :param _OwnerAppId: <p>pod所属账号appid</p>
+        :type OwnerAppId: int
+        :param _OwnerUin: <p>pod所属账号uin</p>
+        :type OwnerUin: str
+        :param _ClientStatus: <p>客户端状态</p>
+        :type ClientStatus: str
+        :param _NodeId: <p>节点Id</p>
+        :type NodeId: str
+        :param _NodeName: <p>节点名</p>
+        :type NodeName: str
+        :param _RunStatus: <p>节点状态</p>
+        :type RunStatus: str
+        :param _ClusterId: <p>集群id</p>
+        :type ClusterId: str
+        :param _ClusterCaMd5: <p>集群唯一Id</p>
+        :type ClusterCaMd5: str
+        :param _UniqueID: <p>节点唯一Id</p>
+        :type UniqueID: str
+        :param _CidrBlock: <p>节点所在网段</p>
+        :type CidrBlock: str
+        """
+        self._InstanceId = None
+        self._InstanceName = None
+        self._OwnerAccountName = None
+        self._OwnerAppId = None
+        self._OwnerUin = None
+        self._ClientStatus = None
+        self._NodeId = None
+        self._NodeName = None
+        self._RunStatus = None
+        self._ClusterId = None
+        self._ClusterCaMd5 = None
+        self._UniqueID = None
+        self._CidrBlock = None
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例Id</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def InstanceName(self):
+        r"""<p>实例名</p>
+        :rtype: str
+        """
+        return self._InstanceName
+
+    @InstanceName.setter
+    def InstanceName(self, InstanceName):
+        self._InstanceName = InstanceName
+
+    @property
+    def OwnerAccountName(self):
+        r"""<p>pod所属账号名</p>
+        :rtype: str
+        """
+        return self._OwnerAccountName
+
+    @OwnerAccountName.setter
+    def OwnerAccountName(self, OwnerAccountName):
+        self._OwnerAccountName = OwnerAccountName
+
+    @property
+    def OwnerAppId(self):
+        r"""<p>pod所属账号appid</p>
+        :rtype: int
+        """
+        return self._OwnerAppId
+
+    @OwnerAppId.setter
+    def OwnerAppId(self, OwnerAppId):
+        self._OwnerAppId = OwnerAppId
+
+    @property
+    def OwnerUin(self):
+        r"""<p>pod所属账号uin</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
+    @property
+    def ClientStatus(self):
+        r"""<p>客户端状态</p>
+        :rtype: str
+        """
+        return self._ClientStatus
+
+    @ClientStatus.setter
+    def ClientStatus(self, ClientStatus):
+        self._ClientStatus = ClientStatus
+
+    @property
+    def NodeId(self):
+        r"""<p>节点Id</p>
+        :rtype: str
+        """
+        return self._NodeId
+
+    @NodeId.setter
+    def NodeId(self, NodeId):
+        self._NodeId = NodeId
+
+    @property
+    def NodeName(self):
+        r"""<p>节点名</p>
+        :rtype: str
+        """
+        return self._NodeName
+
+    @NodeName.setter
+    def NodeName(self, NodeName):
+        self._NodeName = NodeName
+
+    @property
+    def RunStatus(self):
+        r"""<p>节点状态</p>
+        :rtype: str
+        """
+        return self._RunStatus
+
+    @RunStatus.setter
+    def RunStatus(self, RunStatus):
+        self._RunStatus = RunStatus
+
+    @property
+    def ClusterId(self):
+        r"""<p>集群id</p>
+        :rtype: str
+        """
+        return self._ClusterId
+
+    @ClusterId.setter
+    def ClusterId(self, ClusterId):
+        self._ClusterId = ClusterId
+
+    @property
+    def ClusterCaMd5(self):
+        r"""<p>集群唯一Id</p>
+        :rtype: str
+        """
+        return self._ClusterCaMd5
+
+    @ClusterCaMd5.setter
+    def ClusterCaMd5(self, ClusterCaMd5):
+        self._ClusterCaMd5 = ClusterCaMd5
+
+    @property
+    def UniqueID(self):
+        r"""<p>节点唯一Id</p>
+        :rtype: str
+        """
+        return self._UniqueID
+
+    @UniqueID.setter
+    def UniqueID(self, UniqueID):
+        self._UniqueID = UniqueID
+
+    @property
+    def CidrBlock(self):
+        r"""<p>节点所在网段</p>
+        :rtype: str
+        """
+        return self._CidrBlock
+
+    @CidrBlock.setter
+    def CidrBlock(self, CidrBlock):
+        self._CidrBlock = CidrBlock
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        self._InstanceName = params.get("InstanceName")
+        self._OwnerAccountName = params.get("OwnerAccountName")
+        self._OwnerAppId = params.get("OwnerAppId")
+        self._OwnerUin = params.get("OwnerUin")
+        self._ClientStatus = params.get("ClientStatus")
+        self._NodeId = params.get("NodeId")
+        self._NodeName = params.get("NodeName")
+        self._RunStatus = params.get("RunStatus")
+        self._ClusterId = params.get("ClusterId")
+        self._ClusterCaMd5 = params.get("ClusterCaMd5")
+        self._UniqueID = params.get("UniqueID")
+        self._CidrBlock = params.get("CidrBlock")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ImageBuildRisk(AbstractModel):
+    r"""镜像构建指令风险
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>镜像Id</p>
+        :type Id: int
+        :param _RuleId: <p>规则Id</p>
+        :type RuleId: int
+        :param _RuleName: <p>规则名</p>
+        :type RuleName: str
+        :param _Description: <p>规则描述</p>
+        :type Description: str
+        :param _Instruction: <p>指令内容</p>
+        :type Instruction: str
+        :param _ImageId: <p>镜像id</p>
+        :type ImageId: int
+        :param _LayerId: <p>镜像层Id</p>
+        :type LayerId: str
+        :param _LayerIndex: <p>镜像层序号</p>
+        :type LayerIndex: int
+        :param _Level: <p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+        :type Level: str
+        :param _AffectedRegistryImageCount: <p>影响仓库镜像数</p>
+        :type AffectedRegistryImageCount: int
+        :param _AffectedCICDImageCount: <p>影响CICD镜像数</p>
+        :type AffectedCICDImageCount: int
+        :param _FirstFoundTime: <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type FirstFoundTime: str
+        :param _LatestFoundTime: <p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type LatestFoundTime: str
+        :param _OwnerAccountName: <p>所属账号名</p>
+        :type OwnerAccountName: str
+        :param _OwnerAppId: <p>所属账号appid</p>
+        :type OwnerAppId: int
+        :param _OwnerUin: <p>所属账号uin</p>
+        :type OwnerUin: str
+        """
+        self._Id = None
+        self._RuleId = None
+        self._RuleName = None
+        self._Description = None
+        self._Instruction = None
+        self._ImageId = None
+        self._LayerId = None
+        self._LayerIndex = None
+        self._Level = None
+        self._AffectedRegistryImageCount = None
+        self._AffectedCICDImageCount = None
+        self._FirstFoundTime = None
+        self._LatestFoundTime = None
+        self._OwnerAccountName = None
+        self._OwnerAppId = None
+        self._OwnerUin = None
+
+    @property
+    def Id(self):
+        r"""<p>镜像Id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def RuleId(self):
+        r"""<p>规则Id</p>
+        :rtype: int
+        """
+        return self._RuleId
+
+    @RuleId.setter
+    def RuleId(self, RuleId):
+        self._RuleId = RuleId
+
+    @property
+    def RuleName(self):
+        r"""<p>规则名</p>
+        :rtype: str
+        """
+        return self._RuleName
+
+    @RuleName.setter
+    def RuleName(self, RuleName):
+        self._RuleName = RuleName
+
+    @property
+    def Description(self):
+        r"""<p>规则描述</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def Instruction(self):
+        r"""<p>指令内容</p>
+        :rtype: str
+        """
+        return self._Instruction
+
+    @Instruction.setter
+    def Instruction(self, Instruction):
+        self._Instruction = Instruction
+
+    @property
+    def ImageId(self):
+        r"""<p>镜像id</p>
+        :rtype: int
+        """
+        return self._ImageId
+
+    @ImageId.setter
+    def ImageId(self, ImageId):
+        self._ImageId = ImageId
+
+    @property
+    def LayerId(self):
+        r"""<p>镜像层Id</p>
+        :rtype: str
+        """
+        return self._LayerId
+
+    @LayerId.setter
+    def LayerId(self, LayerId):
+        self._LayerId = LayerId
+
+    @property
+    def LayerIndex(self):
+        r"""<p>镜像层序号</p>
+        :rtype: int
+        """
+        return self._LayerIndex
+
+    @LayerIndex.setter
+    def LayerIndex(self, LayerIndex):
+        self._LayerIndex = LayerIndex
+
+    @property
+    def Level(self):
+        r"""<p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+        :rtype: str
+        """
+        return self._Level
+
+    @Level.setter
+    def Level(self, Level):
+        self._Level = Level
+
+    @property
+    def AffectedRegistryImageCount(self):
+        r"""<p>影响仓库镜像数</p>
+        :rtype: int
+        """
+        return self._AffectedRegistryImageCount
+
+    @AffectedRegistryImageCount.setter
+    def AffectedRegistryImageCount(self, AffectedRegistryImageCount):
+        self._AffectedRegistryImageCount = AffectedRegistryImageCount
+
+    @property
+    def AffectedCICDImageCount(self):
+        r"""<p>影响CICD镜像数</p>
+        :rtype: int
+        """
+        return self._AffectedCICDImageCount
+
+    @AffectedCICDImageCount.setter
+    def AffectedCICDImageCount(self, AffectedCICDImageCount):
+        self._AffectedCICDImageCount = AffectedCICDImageCount
+
+    @property
+    def FirstFoundTime(self):
+        r"""<p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._FirstFoundTime
+
+    @FirstFoundTime.setter
+    def FirstFoundTime(self, FirstFoundTime):
+        self._FirstFoundTime = FirstFoundTime
+
+    @property
+    def LatestFoundTime(self):
+        r"""<p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._LatestFoundTime
+
+    @LatestFoundTime.setter
+    def LatestFoundTime(self, LatestFoundTime):
+        self._LatestFoundTime = LatestFoundTime
+
+    @property
+    def OwnerAccountName(self):
+        r"""<p>所属账号名</p>
+        :rtype: str
+        """
+        return self._OwnerAccountName
+
+    @OwnerAccountName.setter
+    def OwnerAccountName(self, OwnerAccountName):
+        self._OwnerAccountName = OwnerAccountName
+
+    @property
+    def OwnerAppId(self):
+        r"""<p>所属账号appid</p>
+        :rtype: int
+        """
+        return self._OwnerAppId
+
+    @OwnerAppId.setter
+    def OwnerAppId(self, OwnerAppId):
+        self._OwnerAppId = OwnerAppId
+
+    @property
+    def OwnerUin(self):
+        r"""<p>所属账号uin</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._RuleId = params.get("RuleId")
+        self._RuleName = params.get("RuleName")
+        self._Description = params.get("Description")
+        self._Instruction = params.get("Instruction")
+        self._ImageId = params.get("ImageId")
+        self._LayerId = params.get("LayerId")
+        self._LayerIndex = params.get("LayerIndex")
+        self._Level = params.get("Level")
+        self._AffectedRegistryImageCount = params.get("AffectedRegistryImageCount")
+        self._AffectedCICDImageCount = params.get("AffectedCICDImageCount")
+        self._FirstFoundTime = params.get("FirstFoundTime")
+        self._LatestFoundTime = params.get("LatestFoundTime")
+        self._OwnerAccountName = params.get("OwnerAccountName")
+        self._OwnerAppId = params.get("OwnerAppId")
+        self._OwnerUin = params.get("OwnerUin")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ImageBuildRiskDetail(AbstractModel):
+    r"""镜像构建指令风险详情
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>镜像Id</p>
+        :type Id: int
+        :param _RuleId: <p>构建风险规则Id</p>
+        :type RuleId: int
+        :param _RuleName: <p>规则名</p>
+        :type RuleName: str
+        :param _Description: <p>规则描述</p>
+        :type Description: str
+        :param _Instruction: <p>指令内容</p>
+        :type Instruction: str
+        :param _ImageId: <p>镜像id</p>
+        :type ImageId: int
+        :param _LayerId: <p>镜像层Id</p>
+        :type LayerId: str
+        :param _LayerIndex: <p>镜像层序号</p>
+        :type LayerIndex: int
+        :param _Level: <p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+        :type Level: str
+        :param _AffectedRegistryImageCount: <p>影响仓库镜像数</p>
+        :type AffectedRegistryImageCount: int
+        :param _AffectedCICDImageCount: <p>影响CICD镜像数</p>
+        :type AffectedCICDImageCount: int
+        :param _FirstFoundTime: <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type FirstFoundTime: str
+        :param _LatestFoundTime: <p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type LatestFoundTime: str
+        :param _FixSuggestion: <p>修复建议</p>
+        :type FixSuggestion: str
+        :param _ImageName: <p>镜像名</p>
+        :type ImageName: str
+        :param _ImageTag: <p>镜像Tag</p>
+        :type ImageTag: str
+        """
+        self._Id = None
+        self._RuleId = None
+        self._RuleName = None
+        self._Description = None
+        self._Instruction = None
+        self._ImageId = None
+        self._LayerId = None
+        self._LayerIndex = None
+        self._Level = None
+        self._AffectedRegistryImageCount = None
+        self._AffectedCICDImageCount = None
+        self._FirstFoundTime = None
+        self._LatestFoundTime = None
+        self._FixSuggestion = None
+        self._ImageName = None
+        self._ImageTag = None
+
+    @property
+    def Id(self):
+        r"""<p>镜像Id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def RuleId(self):
+        r"""<p>构建风险规则Id</p>
+        :rtype: int
+        """
+        return self._RuleId
+
+    @RuleId.setter
+    def RuleId(self, RuleId):
+        self._RuleId = RuleId
+
+    @property
+    def RuleName(self):
+        r"""<p>规则名</p>
+        :rtype: str
+        """
+        return self._RuleName
+
+    @RuleName.setter
+    def RuleName(self, RuleName):
+        self._RuleName = RuleName
+
+    @property
+    def Description(self):
+        r"""<p>规则描述</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def Instruction(self):
+        r"""<p>指令内容</p>
+        :rtype: str
+        """
+        return self._Instruction
+
+    @Instruction.setter
+    def Instruction(self, Instruction):
+        self._Instruction = Instruction
+
+    @property
+    def ImageId(self):
+        r"""<p>镜像id</p>
+        :rtype: int
+        """
+        return self._ImageId
+
+    @ImageId.setter
+    def ImageId(self, ImageId):
+        self._ImageId = ImageId
+
+    @property
+    def LayerId(self):
+        r"""<p>镜像层Id</p>
+        :rtype: str
+        """
+        return self._LayerId
+
+    @LayerId.setter
+    def LayerId(self, LayerId):
+        self._LayerId = LayerId
+
+    @property
+    def LayerIndex(self):
+        r"""<p>镜像层序号</p>
+        :rtype: int
+        """
+        return self._LayerIndex
+
+    @LayerIndex.setter
+    def LayerIndex(self, LayerIndex):
+        self._LayerIndex = LayerIndex
+
+    @property
+    def Level(self):
+        r"""<p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+        :rtype: str
+        """
+        return self._Level
+
+    @Level.setter
+    def Level(self, Level):
+        self._Level = Level
+
+    @property
+    def AffectedRegistryImageCount(self):
+        r"""<p>影响仓库镜像数</p>
+        :rtype: int
+        """
+        return self._AffectedRegistryImageCount
+
+    @AffectedRegistryImageCount.setter
+    def AffectedRegistryImageCount(self, AffectedRegistryImageCount):
+        self._AffectedRegistryImageCount = AffectedRegistryImageCount
+
+    @property
+    def AffectedCICDImageCount(self):
+        r"""<p>影响CICD镜像数</p>
+        :rtype: int
+        """
+        return self._AffectedCICDImageCount
+
+    @AffectedCICDImageCount.setter
+    def AffectedCICDImageCount(self, AffectedCICDImageCount):
+        self._AffectedCICDImageCount = AffectedCICDImageCount
+
+    @property
+    def FirstFoundTime(self):
+        r"""<p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._FirstFoundTime
+
+    @FirstFoundTime.setter
+    def FirstFoundTime(self, FirstFoundTime):
+        self._FirstFoundTime = FirstFoundTime
+
+    @property
+    def LatestFoundTime(self):
+        r"""<p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._LatestFoundTime
+
+    @LatestFoundTime.setter
+    def LatestFoundTime(self, LatestFoundTime):
+        self._LatestFoundTime = LatestFoundTime
+
+    @property
+    def FixSuggestion(self):
+        r"""<p>修复建议</p>
+        :rtype: str
+        """
+        return self._FixSuggestion
+
+    @FixSuggestion.setter
+    def FixSuggestion(self, FixSuggestion):
+        self._FixSuggestion = FixSuggestion
+
+    @property
+    def ImageName(self):
+        r"""<p>镜像名</p>
+        :rtype: str
+        """
+        return self._ImageName
+
+    @ImageName.setter
+    def ImageName(self, ImageName):
+        self._ImageName = ImageName
+
+    @property
+    def ImageTag(self):
+        r"""<p>镜像Tag</p>
+        :rtype: str
+        """
+        return self._ImageTag
+
+    @ImageTag.setter
+    def ImageTag(self, ImageTag):
+        self._ImageTag = ImageTag
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._RuleId = params.get("RuleId")
+        self._RuleName = params.get("RuleName")
+        self._Description = params.get("Description")
+        self._Instruction = params.get("Instruction")
+        self._ImageId = params.get("ImageId")
+        self._LayerId = params.get("LayerId")
+        self._LayerIndex = params.get("LayerIndex")
+        self._Level = params.get("Level")
+        self._AffectedRegistryImageCount = params.get("AffectedRegistryImageCount")
+        self._AffectedCICDImageCount = params.get("AffectedCICDImageCount")
+        self._FirstFoundTime = params.get("FirstFoundTime")
+        self._LatestFoundTime = params.get("LatestFoundTime")
+        self._FixSuggestion = params.get("FixSuggestion")
+        self._ImageName = params.get("ImageName")
+        self._ImageTag = params.get("ImageTag")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ImageBuildRiskWhitelist(AbstractModel):
+    r"""容器镜像构建指令风险白名单
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RuleId: <p>敏感信息白名单id</p>
+        :type RuleId: int
+        :param _BuildRuleId: <p>风险规则id</p>
+        :type BuildRuleId: int
+        :param _RuleName: <p>风险规则名</p>
+        :type RuleName: str
+        :param _Name: <p>构建风险白名单名</p>
+        :type Name: str
+        :param _OwnerAccountName: <p>白名单所属账号名</p>
+        :type OwnerAccountName: str
+        :param _OwnerUin: <p>白名单所属账号uin</p>
+        :type OwnerUin: str
+        :param _OwnerAppId: <p>白名单所属账号appid</p>
+        :type OwnerAppId: int
+        :param _Remark: <p>备注</p>
+        :type Remark: str
+        :param _Scope: <p>白名单范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+        :type Scope: int
+        :param _Status: <p>生效状态</p><p>枚举值：</p><ul><li>0： 白名单失效</li><li>1： 白名单生效</li></ul>
+        :type Status: int
+        :param _UpdateTime: <p>更新时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type UpdateTime: str
+        """
+        self._RuleId = None
+        self._BuildRuleId = None
+        self._RuleName = None
+        self._Name = None
+        self._OwnerAccountName = None
+        self._OwnerUin = None
+        self._OwnerAppId = None
+        self._Remark = None
+        self._Scope = None
+        self._Status = None
+        self._UpdateTime = None
+
+    @property
+    def RuleId(self):
+        r"""<p>敏感信息白名单id</p>
+        :rtype: int
+        """
+        return self._RuleId
+
+    @RuleId.setter
+    def RuleId(self, RuleId):
+        self._RuleId = RuleId
+
+    @property
+    def BuildRuleId(self):
+        r"""<p>风险规则id</p>
+        :rtype: int
+        """
+        return self._BuildRuleId
+
+    @BuildRuleId.setter
+    def BuildRuleId(self, BuildRuleId):
+        self._BuildRuleId = BuildRuleId
+
+    @property
+    def RuleName(self):
+        r"""<p>风险规则名</p>
+        :rtype: str
+        """
+        return self._RuleName
+
+    @RuleName.setter
+    def RuleName(self, RuleName):
+        self._RuleName = RuleName
+
+    @property
+    def Name(self):
+        r"""<p>构建风险白名单名</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def OwnerAccountName(self):
+        r"""<p>白名单所属账号名</p>
+        :rtype: str
+        """
+        return self._OwnerAccountName
+
+    @OwnerAccountName.setter
+    def OwnerAccountName(self, OwnerAccountName):
+        self._OwnerAccountName = OwnerAccountName
+
+    @property
+    def OwnerUin(self):
+        r"""<p>白名单所属账号uin</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
+    @property
+    def OwnerAppId(self):
+        r"""<p>白名单所属账号appid</p>
+        :rtype: int
+        """
+        return self._OwnerAppId
+
+    @OwnerAppId.setter
+    def OwnerAppId(self, OwnerAppId):
+        self._OwnerAppId = OwnerAppId
+
+    @property
+    def Remark(self):
+        r"""<p>备注</p>
+        :rtype: str
+        """
+        return self._Remark
+
+    @Remark.setter
+    def Remark(self, Remark):
+        self._Remark = Remark
+
+    @property
+    def Scope(self):
+        r"""<p>白名单范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+        :rtype: int
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def Status(self):
+        r"""<p>生效状态</p><p>枚举值：</p><ul><li>0： 白名单失效</li><li>1： 白名单生效</li></ul>
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def UpdateTime(self):
+        r"""<p>更新时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+
+    def _deserialize(self, params):
+        self._RuleId = params.get("RuleId")
+        self._BuildRuleId = params.get("BuildRuleId")
+        self._RuleName = params.get("RuleName")
+        self._Name = params.get("Name")
+        self._OwnerAccountName = params.get("OwnerAccountName")
+        self._OwnerUin = params.get("OwnerUin")
+        self._OwnerAppId = params.get("OwnerAppId")
+        self._Remark = params.get("Remark")
+        self._Scope = params.get("Scope")
+        self._Status = params.get("Status")
+        self._UpdateTime = params.get("UpdateTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ImageCICDAccessToken(AbstractModel):
+    r"""容器镜像cicd访问token
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>CI/CD Token Id</p>
+        :type Id: int
+        :param _Name: <p>CI/CD名称</p>
+        :type Name: str
+        :param _Token: <p>脱敏后的CI/CD Token</p>
+        :type Token: str
+        :param _Period: <p>扫描结果存储时长</p><p>单位：天</p>
+        :type Period: int
+        :param _ImageCnt: <p>已扫描镜像数</p>
+        :type ImageCnt: int
+        :param _IaCFileCnt: <p>已扫描文件数</p>
+        :type IaCFileCnt: int
+        :param _OwnerAccountName: <p>所属账号名</p>
+        :type OwnerAccountName: str
+        :param _OwnerUin: <p>所属账号uin</p>
+        :type OwnerUin: str
+        :param _OwnerAppId: <p>所属账号appid</p>
+        :type OwnerAppId: int
+        :param _LastScanStatus: <p>最近扫描状态</p><p>枚举值：</p><ul><li>NOT_SCANNED： 未扫描</li><li>SCANNING： 扫描中</li><li>SCAN_EXCEPTION： 扫描异常</li><li>FINISHED： 已扫描</li></ul>
+        :type LastScanStatus: str
+        :param _LastCICDScanStatus: <p>CICD最后扫描状态</p>
+        :type LastCICDScanStatus: str
+        :param _LastCICDScanTime: <p>CICD最后扫描时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type LastCICDScanTime: str
+        :param _CICDScanFailReason: <p>CICD最后扫描失败原因</p>
+        :type CICDScanFailReason: str
+        :param _CICDScanSolution: <p>CICD最后扫描失败解决方案</p>
+        :type CICDScanSolution: str
+        :param _LastIaCScanStatus: <p>IaC最后扫描状态</p>
+        :type LastIaCScanStatus: str
+        :param _LastIaCScanTime: <p>IaC最后扫描时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type LastIaCScanTime: str
+        :param _IaCScanFailReason: <p>IaC最后扫描失败原因</p>
+        :type IaCScanFailReason: str
+        :param _IaCScanSolution: <p>IaC最后扫描失败解决方案</p>
+        :type IaCScanSolution: str
+        """
+        self._Id = None
+        self._Name = None
+        self._Token = None
+        self._Period = None
+        self._ImageCnt = None
+        self._IaCFileCnt = None
+        self._OwnerAccountName = None
+        self._OwnerUin = None
+        self._OwnerAppId = None
+        self._LastScanStatus = None
+        self._LastCICDScanStatus = None
+        self._LastCICDScanTime = None
+        self._CICDScanFailReason = None
+        self._CICDScanSolution = None
+        self._LastIaCScanStatus = None
+        self._LastIaCScanTime = None
+        self._IaCScanFailReason = None
+        self._IaCScanSolution = None
+
+    @property
+    def Id(self):
+        r"""<p>CI/CD Token Id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Name(self):
+        r"""<p>CI/CD名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Token(self):
+        r"""<p>脱敏后的CI/CD Token</p>
+        :rtype: str
+        """
+        return self._Token
+
+    @Token.setter
+    def Token(self, Token):
+        self._Token = Token
+
+    @property
+    def Period(self):
+        r"""<p>扫描结果存储时长</p><p>单位：天</p>
+        :rtype: int
+        """
+        return self._Period
+
+    @Period.setter
+    def Period(self, Period):
+        self._Period = Period
+
+    @property
+    def ImageCnt(self):
+        r"""<p>已扫描镜像数</p>
+        :rtype: int
+        """
+        return self._ImageCnt
+
+    @ImageCnt.setter
+    def ImageCnt(self, ImageCnt):
+        self._ImageCnt = ImageCnt
+
+    @property
+    def IaCFileCnt(self):
+        r"""<p>已扫描文件数</p>
+        :rtype: int
+        """
+        return self._IaCFileCnt
+
+    @IaCFileCnt.setter
+    def IaCFileCnt(self, IaCFileCnt):
+        self._IaCFileCnt = IaCFileCnt
+
+    @property
+    def OwnerAccountName(self):
+        r"""<p>所属账号名</p>
+        :rtype: str
+        """
+        return self._OwnerAccountName
+
+    @OwnerAccountName.setter
+    def OwnerAccountName(self, OwnerAccountName):
+        self._OwnerAccountName = OwnerAccountName
+
+    @property
+    def OwnerUin(self):
+        r"""<p>所属账号uin</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
+    @property
+    def OwnerAppId(self):
+        r"""<p>所属账号appid</p>
+        :rtype: int
+        """
+        return self._OwnerAppId
+
+    @OwnerAppId.setter
+    def OwnerAppId(self, OwnerAppId):
+        self._OwnerAppId = OwnerAppId
+
+    @property
+    def LastScanStatus(self):
+        r"""<p>最近扫描状态</p><p>枚举值：</p><ul><li>NOT_SCANNED： 未扫描</li><li>SCANNING： 扫描中</li><li>SCAN_EXCEPTION： 扫描异常</li><li>FINISHED： 已扫描</li></ul>
+        :rtype: str
+        """
+        return self._LastScanStatus
+
+    @LastScanStatus.setter
+    def LastScanStatus(self, LastScanStatus):
+        self._LastScanStatus = LastScanStatus
+
+    @property
+    def LastCICDScanStatus(self):
+        r"""<p>CICD最后扫描状态</p>
+        :rtype: str
+        """
+        return self._LastCICDScanStatus
+
+    @LastCICDScanStatus.setter
+    def LastCICDScanStatus(self, LastCICDScanStatus):
+        self._LastCICDScanStatus = LastCICDScanStatus
+
+    @property
+    def LastCICDScanTime(self):
+        r"""<p>CICD最后扫描时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._LastCICDScanTime
+
+    @LastCICDScanTime.setter
+    def LastCICDScanTime(self, LastCICDScanTime):
+        self._LastCICDScanTime = LastCICDScanTime
+
+    @property
+    def CICDScanFailReason(self):
+        r"""<p>CICD最后扫描失败原因</p>
+        :rtype: str
+        """
+        return self._CICDScanFailReason
+
+    @CICDScanFailReason.setter
+    def CICDScanFailReason(self, CICDScanFailReason):
+        self._CICDScanFailReason = CICDScanFailReason
+
+    @property
+    def CICDScanSolution(self):
+        r"""<p>CICD最后扫描失败解决方案</p>
+        :rtype: str
+        """
+        return self._CICDScanSolution
+
+    @CICDScanSolution.setter
+    def CICDScanSolution(self, CICDScanSolution):
+        self._CICDScanSolution = CICDScanSolution
+
+    @property
+    def LastIaCScanStatus(self):
+        r"""<p>IaC最后扫描状态</p>
+        :rtype: str
+        """
+        return self._LastIaCScanStatus
+
+    @LastIaCScanStatus.setter
+    def LastIaCScanStatus(self, LastIaCScanStatus):
+        self._LastIaCScanStatus = LastIaCScanStatus
+
+    @property
+    def LastIaCScanTime(self):
+        r"""<p>IaC最后扫描时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._LastIaCScanTime
+
+    @LastIaCScanTime.setter
+    def LastIaCScanTime(self, LastIaCScanTime):
+        self._LastIaCScanTime = LastIaCScanTime
+
+    @property
+    def IaCScanFailReason(self):
+        r"""<p>IaC最后扫描失败原因</p>
+        :rtype: str
+        """
+        return self._IaCScanFailReason
+
+    @IaCScanFailReason.setter
+    def IaCScanFailReason(self, IaCScanFailReason):
+        self._IaCScanFailReason = IaCScanFailReason
+
+    @property
+    def IaCScanSolution(self):
+        r"""<p>IaC最后扫描失败解决方案</p>
+        :rtype: str
+        """
+        return self._IaCScanSolution
+
+    @IaCScanSolution.setter
+    def IaCScanSolution(self, IaCScanSolution):
+        self._IaCScanSolution = IaCScanSolution
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._Name = params.get("Name")
+        self._Token = params.get("Token")
+        self._Period = params.get("Period")
+        self._ImageCnt = params.get("ImageCnt")
+        self._IaCFileCnt = params.get("IaCFileCnt")
+        self._OwnerAccountName = params.get("OwnerAccountName")
+        self._OwnerUin = params.get("OwnerUin")
+        self._OwnerAppId = params.get("OwnerAppId")
+        self._LastScanStatus = params.get("LastScanStatus")
+        self._LastCICDScanStatus = params.get("LastCICDScanStatus")
+        self._LastCICDScanTime = params.get("LastCICDScanTime")
+        self._CICDScanFailReason = params.get("CICDScanFailReason")
+        self._CICDScanSolution = params.get("CICDScanSolution")
+        self._LastIaCScanStatus = params.get("LastIaCScanStatus")
+        self._LastIaCScanTime = params.get("LastIaCScanTime")
+        self._IaCScanFailReason = params.get("IaCScanFailReason")
+        self._IaCScanSolution = params.get("IaCScanSolution")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -154921,6 +167232,821 @@ class ImageScanScheduleConfig(AbstractModel):
         self._CycleDays = params.get("CycleDays")
         self._StartTime = params.get("StartTime")
         self._Timezone = params.get("Timezone")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ImageSensitiveFile(AbstractModel):
+    r"""镜像敏感文件信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>镜像Id</p>
+        :type Id: int
+        :param _LayerId: <p>镜像层Id</p>
+        :type LayerId: str
+        :param _Category: <p>类别</p>
+        :type Category: list of str
+        :param _Level: <p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+        :type Level: str
+        :param _FirstFoundTime: <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type FirstFoundTime: str
+        :param _LatestFoundTime: <p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type LatestFoundTime: str
+        :param _FilePath: <p>文件路径</p>
+        :type FilePath: str
+        :param _FileName: <p>文件名</p>
+        :type FileName: str
+        :param _AffectedRegistryImageCount: <p>影响仓库镜像数</p>
+        :type AffectedRegistryImageCount: int
+        :param _AffectedCICDImageCount: <p>影响CICD镜像数</p>
+        :type AffectedCICDImageCount: int
+        :param _FileMd5: <p>风险文件md5</p>
+        :type FileMd5: str
+        :param _SecretFileAggId: <p>风险文件聚合id</p>
+        :type SecretFileAggId: str
+        """
+        self._Id = None
+        self._LayerId = None
+        self._Category = None
+        self._Level = None
+        self._FirstFoundTime = None
+        self._LatestFoundTime = None
+        self._FilePath = None
+        self._FileName = None
+        self._AffectedRegistryImageCount = None
+        self._AffectedCICDImageCount = None
+        self._FileMd5 = None
+        self._SecretFileAggId = None
+
+    @property
+    def Id(self):
+        r"""<p>镜像Id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def LayerId(self):
+        r"""<p>镜像层Id</p>
+        :rtype: str
+        """
+        return self._LayerId
+
+    @LayerId.setter
+    def LayerId(self, LayerId):
+        self._LayerId = LayerId
+
+    @property
+    def Category(self):
+        r"""<p>类别</p>
+        :rtype: list of str
+        """
+        return self._Category
+
+    @Category.setter
+    def Category(self, Category):
+        self._Category = Category
+
+    @property
+    def Level(self):
+        r"""<p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+        :rtype: str
+        """
+        return self._Level
+
+    @Level.setter
+    def Level(self, Level):
+        self._Level = Level
+
+    @property
+    def FirstFoundTime(self):
+        r"""<p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._FirstFoundTime
+
+    @FirstFoundTime.setter
+    def FirstFoundTime(self, FirstFoundTime):
+        self._FirstFoundTime = FirstFoundTime
+
+    @property
+    def LatestFoundTime(self):
+        r"""<p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._LatestFoundTime
+
+    @LatestFoundTime.setter
+    def LatestFoundTime(self, LatestFoundTime):
+        self._LatestFoundTime = LatestFoundTime
+
+    @property
+    def FilePath(self):
+        r"""<p>文件路径</p>
+        :rtype: str
+        """
+        return self._FilePath
+
+    @FilePath.setter
+    def FilePath(self, FilePath):
+        self._FilePath = FilePath
+
+    @property
+    def FileName(self):
+        r"""<p>文件名</p>
+        :rtype: str
+        """
+        return self._FileName
+
+    @FileName.setter
+    def FileName(self, FileName):
+        self._FileName = FileName
+
+    @property
+    def AffectedRegistryImageCount(self):
+        r"""<p>影响仓库镜像数</p>
+        :rtype: int
+        """
+        return self._AffectedRegistryImageCount
+
+    @AffectedRegistryImageCount.setter
+    def AffectedRegistryImageCount(self, AffectedRegistryImageCount):
+        self._AffectedRegistryImageCount = AffectedRegistryImageCount
+
+    @property
+    def AffectedCICDImageCount(self):
+        r"""<p>影响CICD镜像数</p>
+        :rtype: int
+        """
+        return self._AffectedCICDImageCount
+
+    @AffectedCICDImageCount.setter
+    def AffectedCICDImageCount(self, AffectedCICDImageCount):
+        self._AffectedCICDImageCount = AffectedCICDImageCount
+
+    @property
+    def FileMd5(self):
+        r"""<p>风险文件md5</p>
+        :rtype: str
+        """
+        return self._FileMd5
+
+    @FileMd5.setter
+    def FileMd5(self, FileMd5):
+        self._FileMd5 = FileMd5
+
+    @property
+    def SecretFileAggId(self):
+        r"""<p>风险文件聚合id</p>
+        :rtype: str
+        """
+        return self._SecretFileAggId
+
+    @SecretFileAggId.setter
+    def SecretFileAggId(self, SecretFileAggId):
+        self._SecretFileAggId = SecretFileAggId
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._LayerId = params.get("LayerId")
+        self._Category = params.get("Category")
+        self._Level = params.get("Level")
+        self._FirstFoundTime = params.get("FirstFoundTime")
+        self._LatestFoundTime = params.get("LatestFoundTime")
+        self._FilePath = params.get("FilePath")
+        self._FileName = params.get("FileName")
+        self._AffectedRegistryImageCount = params.get("AffectedRegistryImageCount")
+        self._AffectedCICDImageCount = params.get("AffectedCICDImageCount")
+        self._FileMd5 = params.get("FileMd5")
+        self._SecretFileAggId = params.get("SecretFileAggId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ImageSensitiveFileCategoryItem(AbstractModel):
+    r"""镜像敏感文件分类信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Category: <p>镜像敏感文件中文分类</p>
+        :type Category: str
+        :param _CategoryEn: <p>镜像敏感文件英文分类</p>
+        :type CategoryEn: str
+        """
+        self._Category = None
+        self._CategoryEn = None
+
+    @property
+    def Category(self):
+        r"""<p>镜像敏感文件中文分类</p>
+        :rtype: str
+        """
+        return self._Category
+
+    @Category.setter
+    def Category(self, Category):
+        self._Category = Category
+
+    @property
+    def CategoryEn(self):
+        r"""<p>镜像敏感文件英文分类</p>
+        :rtype: str
+        """
+        return self._CategoryEn
+
+    @CategoryEn.setter
+    def CategoryEn(self, CategoryEn):
+        self._CategoryEn = CategoryEn
+
+
+    def _deserialize(self, params):
+        self._Category = params.get("Category")
+        self._CategoryEn = params.get("CategoryEn")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ImageSensitiveFileDetail(AbstractModel):
+    r"""镜像敏感文件信息详情
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>镜像Id</p>
+        :type Id: int
+        :param _FilePath: <p>敏感文件路径</p>
+        :type FilePath: str
+        :param _FileName: <p>敏感文件名</p>
+        :type FileName: str
+        :param _FileMd5: <p>敏感文件md5</p>
+        :type FileMd5: str
+        :param _LayerId: <p>镜像层Id</p>
+        :type LayerId: str
+        :param _Category: <p>命中规则分类</p>
+        :type Category: list of str
+        :param _Level: <p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+        :type Level: str
+        :param _FirstFoundTime: <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type FirstFoundTime: str
+        :param _LatestFoundTime: <p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type LatestFoundTime: str
+        :param _MatchDetails: <p>敏感文件命中详情</p>
+        :type MatchDetails: list of ImageSensitiveFileMatchDetail
+        :param _SecretFileAggId: <p>敏感文件聚合id</p>
+        :type SecretFileAggId: str
+        :param _AffectedRegistryImageCount: <p>影响仓库镜像数</p>
+        :type AffectedRegistryImageCount: int
+        :param _AffectedCICDImageCount: <p>影响CICD镜像数</p>
+        :type AffectedCICDImageCount: int
+        """
+        self._Id = None
+        self._FilePath = None
+        self._FileName = None
+        self._FileMd5 = None
+        self._LayerId = None
+        self._Category = None
+        self._Level = None
+        self._FirstFoundTime = None
+        self._LatestFoundTime = None
+        self._MatchDetails = None
+        self._SecretFileAggId = None
+        self._AffectedRegistryImageCount = None
+        self._AffectedCICDImageCount = None
+
+    @property
+    def Id(self):
+        r"""<p>镜像Id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def FilePath(self):
+        r"""<p>敏感文件路径</p>
+        :rtype: str
+        """
+        return self._FilePath
+
+    @FilePath.setter
+    def FilePath(self, FilePath):
+        self._FilePath = FilePath
+
+    @property
+    def FileName(self):
+        r"""<p>敏感文件名</p>
+        :rtype: str
+        """
+        return self._FileName
+
+    @FileName.setter
+    def FileName(self, FileName):
+        self._FileName = FileName
+
+    @property
+    def FileMd5(self):
+        r"""<p>敏感文件md5</p>
+        :rtype: str
+        """
+        return self._FileMd5
+
+    @FileMd5.setter
+    def FileMd5(self, FileMd5):
+        self._FileMd5 = FileMd5
+
+    @property
+    def LayerId(self):
+        r"""<p>镜像层Id</p>
+        :rtype: str
+        """
+        return self._LayerId
+
+    @LayerId.setter
+    def LayerId(self, LayerId):
+        self._LayerId = LayerId
+
+    @property
+    def Category(self):
+        r"""<p>命中规则分类</p>
+        :rtype: list of str
+        """
+        return self._Category
+
+    @Category.setter
+    def Category(self, Category):
+        self._Category = Category
+
+    @property
+    def Level(self):
+        r"""<p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+        :rtype: str
+        """
+        return self._Level
+
+    @Level.setter
+    def Level(self, Level):
+        self._Level = Level
+
+    @property
+    def FirstFoundTime(self):
+        r"""<p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._FirstFoundTime
+
+    @FirstFoundTime.setter
+    def FirstFoundTime(self, FirstFoundTime):
+        self._FirstFoundTime = FirstFoundTime
+
+    @property
+    def LatestFoundTime(self):
+        r"""<p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._LatestFoundTime
+
+    @LatestFoundTime.setter
+    def LatestFoundTime(self, LatestFoundTime):
+        self._LatestFoundTime = LatestFoundTime
+
+    @property
+    def MatchDetails(self):
+        r"""<p>敏感文件命中详情</p>
+        :rtype: list of ImageSensitiveFileMatchDetail
+        """
+        return self._MatchDetails
+
+    @MatchDetails.setter
+    def MatchDetails(self, MatchDetails):
+        self._MatchDetails = MatchDetails
+
+    @property
+    def SecretFileAggId(self):
+        r"""<p>敏感文件聚合id</p>
+        :rtype: str
+        """
+        return self._SecretFileAggId
+
+    @SecretFileAggId.setter
+    def SecretFileAggId(self, SecretFileAggId):
+        self._SecretFileAggId = SecretFileAggId
+
+    @property
+    def AffectedRegistryImageCount(self):
+        r"""<p>影响仓库镜像数</p>
+        :rtype: int
+        """
+        return self._AffectedRegistryImageCount
+
+    @AffectedRegistryImageCount.setter
+    def AffectedRegistryImageCount(self, AffectedRegistryImageCount):
+        self._AffectedRegistryImageCount = AffectedRegistryImageCount
+
+    @property
+    def AffectedCICDImageCount(self):
+        r"""<p>影响CICD镜像数</p>
+        :rtype: int
+        """
+        return self._AffectedCICDImageCount
+
+    @AffectedCICDImageCount.setter
+    def AffectedCICDImageCount(self, AffectedCICDImageCount):
+        self._AffectedCICDImageCount = AffectedCICDImageCount
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._FilePath = params.get("FilePath")
+        self._FileName = params.get("FileName")
+        self._FileMd5 = params.get("FileMd5")
+        self._LayerId = params.get("LayerId")
+        self._Category = params.get("Category")
+        self._Level = params.get("Level")
+        self._FirstFoundTime = params.get("FirstFoundTime")
+        self._LatestFoundTime = params.get("LatestFoundTime")
+        if params.get("MatchDetails") is not None:
+            self._MatchDetails = []
+            for item in params.get("MatchDetails"):
+                obj = ImageSensitiveFileMatchDetail()
+                obj._deserialize(item)
+                self._MatchDetails.append(obj)
+        self._SecretFileAggId = params.get("SecretFileAggId")
+        self._AffectedRegistryImageCount = params.get("AffectedRegistryImageCount")
+        self._AffectedCICDImageCount = params.get("AffectedCICDImageCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ImageSensitiveFileMatchDetail(AbstractModel):
+    r"""镜像敏感文件信息命中详情
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _StartLine: <p>风险起始所在行号</p>
+        :type StartLine: int
+        :param _EndLine: <p>风险结束所在行号</p>
+        :type EndLine: int
+        :param _MatchData: <p>脱敏后的风险信息</p>
+        :type MatchData: str
+        :param _RuleId: <p>命中规则id</p>
+        :type RuleId: str
+        :param _RuleName: <p>命中规则名</p>
+        :type RuleName: str
+        :param _Category: <p>命中规则分类</p>
+        :type Category: str
+        :param _Description: <p>规则描述信息</p>
+        :type Description: str
+        :param _FixSuggestion: <p>风险修复建议</p>
+        :type FixSuggestion: str
+        :param _Level: <p>风险级别</p><p>枚举值：</p><ul><li>LOW： 低风险</li><li>MEDIUM： 中分线</li><li>HIGH： 高风险</li><li>CRITICAL： 严重风险</li></ul>
+        :type Level: str
+        """
+        self._StartLine = None
+        self._EndLine = None
+        self._MatchData = None
+        self._RuleId = None
+        self._RuleName = None
+        self._Category = None
+        self._Description = None
+        self._FixSuggestion = None
+        self._Level = None
+
+    @property
+    def StartLine(self):
+        r"""<p>风险起始所在行号</p>
+        :rtype: int
+        """
+        return self._StartLine
+
+    @StartLine.setter
+    def StartLine(self, StartLine):
+        self._StartLine = StartLine
+
+    @property
+    def EndLine(self):
+        r"""<p>风险结束所在行号</p>
+        :rtype: int
+        """
+        return self._EndLine
+
+    @EndLine.setter
+    def EndLine(self, EndLine):
+        self._EndLine = EndLine
+
+    @property
+    def MatchData(self):
+        r"""<p>脱敏后的风险信息</p>
+        :rtype: str
+        """
+        return self._MatchData
+
+    @MatchData.setter
+    def MatchData(self, MatchData):
+        self._MatchData = MatchData
+
+    @property
+    def RuleId(self):
+        r"""<p>命中规则id</p>
+        :rtype: str
+        """
+        return self._RuleId
+
+    @RuleId.setter
+    def RuleId(self, RuleId):
+        self._RuleId = RuleId
+
+    @property
+    def RuleName(self):
+        r"""<p>命中规则名</p>
+        :rtype: str
+        """
+        return self._RuleName
+
+    @RuleName.setter
+    def RuleName(self, RuleName):
+        self._RuleName = RuleName
+
+    @property
+    def Category(self):
+        r"""<p>命中规则分类</p>
+        :rtype: str
+        """
+        return self._Category
+
+    @Category.setter
+    def Category(self, Category):
+        self._Category = Category
+
+    @property
+    def Description(self):
+        r"""<p>规则描述信息</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def FixSuggestion(self):
+        r"""<p>风险修复建议</p>
+        :rtype: str
+        """
+        return self._FixSuggestion
+
+    @FixSuggestion.setter
+    def FixSuggestion(self, FixSuggestion):
+        self._FixSuggestion = FixSuggestion
+
+    @property
+    def Level(self):
+        r"""<p>风险级别</p><p>枚举值：</p><ul><li>LOW： 低风险</li><li>MEDIUM： 中分线</li><li>HIGH： 高风险</li><li>CRITICAL： 严重风险</li></ul>
+        :rtype: str
+        """
+        return self._Level
+
+    @Level.setter
+    def Level(self, Level):
+        self._Level = Level
+
+
+    def _deserialize(self, params):
+        self._StartLine = params.get("StartLine")
+        self._EndLine = params.get("EndLine")
+        self._MatchData = params.get("MatchData")
+        self._RuleId = params.get("RuleId")
+        self._RuleName = params.get("RuleName")
+        self._Category = params.get("Category")
+        self._Description = params.get("Description")
+        self._FixSuggestion = params.get("FixSuggestion")
+        self._Level = params.get("Level")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ImageSensitiveFileWhitelist(AbstractModel):
+    r"""容器镜像敏感文件白名单
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RuleId: <p>敏感信息白名单id</p>
+        :type RuleId: int
+        :param _OwnerAccountName: <p>白名单所属账号名</p>
+        :type OwnerAccountName: str
+        :param _OwnerUin: <p>白名单所属账号uin</p>
+        :type OwnerUin: str
+        :param _OwnerAppId: <p>白名单所属账号appid</p>
+        :type OwnerAppId: int
+        :param _Scope: <p>白名单范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+        :type Scope: int
+        :param _ImageIds: <p>白名单生效镜像id</p>
+        :type ImageIds: list of int non-negative
+        :param _Md5: <p>文件Md5</p>
+        :type Md5: str
+        :param _Remark: <p>备注</p>
+        :type Remark: str
+        :param _Status: <p>生效状态</p><p>枚举值：</p><ul><li>0： 白名单失效</li><li>1： 白名单生效</li></ul>
+        :type Status: int
+        :param _Name: <p>敏感信息白名单名</p>
+        :type Name: str
+        :param _UpdateTime: <p>更新时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type UpdateTime: str
+        """
+        self._RuleId = None
+        self._OwnerAccountName = None
+        self._OwnerUin = None
+        self._OwnerAppId = None
+        self._Scope = None
+        self._ImageIds = None
+        self._Md5 = None
+        self._Remark = None
+        self._Status = None
+        self._Name = None
+        self._UpdateTime = None
+
+    @property
+    def RuleId(self):
+        r"""<p>敏感信息白名单id</p>
+        :rtype: int
+        """
+        return self._RuleId
+
+    @RuleId.setter
+    def RuleId(self, RuleId):
+        self._RuleId = RuleId
+
+    @property
+    def OwnerAccountName(self):
+        r"""<p>白名单所属账号名</p>
+        :rtype: str
+        """
+        return self._OwnerAccountName
+
+    @OwnerAccountName.setter
+    def OwnerAccountName(self, OwnerAccountName):
+        self._OwnerAccountName = OwnerAccountName
+
+    @property
+    def OwnerUin(self):
+        r"""<p>白名单所属账号uin</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
+    @property
+    def OwnerAppId(self):
+        r"""<p>白名单所属账号appid</p>
+        :rtype: int
+        """
+        return self._OwnerAppId
+
+    @OwnerAppId.setter
+    def OwnerAppId(self, OwnerAppId):
+        self._OwnerAppId = OwnerAppId
+
+    @property
+    def Scope(self):
+        r"""<p>白名单范围</p><p>枚举值：</p><ul><li>0： 自选镜像</li><li>1： 全部镜像</li></ul>
+        :rtype: int
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def ImageIds(self):
+        r"""<p>白名单生效镜像id</p>
+        :rtype: list of int non-negative
+        """
+        return self._ImageIds
+
+    @ImageIds.setter
+    def ImageIds(self, ImageIds):
+        self._ImageIds = ImageIds
+
+    @property
+    def Md5(self):
+        r"""<p>文件Md5</p>
+        :rtype: str
+        """
+        return self._Md5
+
+    @Md5.setter
+    def Md5(self, Md5):
+        self._Md5 = Md5
+
+    @property
+    def Remark(self):
+        r"""<p>备注</p>
+        :rtype: str
+        """
+        return self._Remark
+
+    @Remark.setter
+    def Remark(self, Remark):
+        self._Remark = Remark
+
+    @property
+    def Status(self):
+        r"""<p>生效状态</p><p>枚举值：</p><ul><li>0： 白名单失效</li><li>1： 白名单生效</li></ul>
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Name(self):
+        r"""<p>敏感信息白名单名</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def UpdateTime(self):
+        r"""<p>更新时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+
+    def _deserialize(self, params):
+        self._RuleId = params.get("RuleId")
+        self._OwnerAccountName = params.get("OwnerAccountName")
+        self._OwnerUin = params.get("OwnerUin")
+        self._OwnerAppId = params.get("OwnerAppId")
+        self._Scope = params.get("Scope")
+        self._ImageIds = params.get("ImageIds")
+        self._Md5 = params.get("Md5")
+        self._Remark = params.get("Remark")
+        self._Status = params.get("Status")
+        self._Name = params.get("Name")
+        self._UpdateTime = params.get("UpdateTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -159836,6 +172962,3708 @@ class LighthouseFirewallRule(AbstractModel):
         self._Ipv6CidrBlock = params.get("Ipv6CidrBlock")
         self._Action = params.get("Action")
         self._FirewallRuleDescription = params.get("FirewallRuleDescription")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LocalAssetComponent(AbstractModel):
+    r"""资产中组件信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Name: <p>组件名</p>
+        :type Name: str
+        :param _Version: <p>组件版本</p>
+        :type Version: str
+        :param _Type: <p>组件类型</p>
+        :type Type: str
+        :param _FirstFoundTime: <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type FirstFoundTime: str
+        :param _LatestFoundTime: <p>最后发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type LatestFoundTime: str
+        :param _Id: <p>组件id</p>
+        :type Id: str
+        :param _OwnerAccountName: <p>组件所属账号名</p>
+        :type OwnerAccountName: str
+        :param _OwnerAppId: <p>组件所属账号appid</p>
+        :type OwnerAppId: int
+        :param _OwnerUin: <p>组件所属账号uin</p>
+        :type OwnerUin: str
+        :param _AffectedLocalImageCount: <p>影响本地镜像数</p>
+        :type AffectedLocalImageCount: int
+        """
+        self._Name = None
+        self._Version = None
+        self._Type = None
+        self._FirstFoundTime = None
+        self._LatestFoundTime = None
+        self._Id = None
+        self._OwnerAccountName = None
+        self._OwnerAppId = None
+        self._OwnerUin = None
+        self._AffectedLocalImageCount = None
+
+    @property
+    def Name(self):
+        r"""<p>组件名</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Version(self):
+        r"""<p>组件版本</p>
+        :rtype: str
+        """
+        return self._Version
+
+    @Version.setter
+    def Version(self, Version):
+        self._Version = Version
+
+    @property
+    def Type(self):
+        r"""<p>组件类型</p>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def FirstFoundTime(self):
+        r"""<p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._FirstFoundTime
+
+    @FirstFoundTime.setter
+    def FirstFoundTime(self, FirstFoundTime):
+        self._FirstFoundTime = FirstFoundTime
+
+    @property
+    def LatestFoundTime(self):
+        r"""<p>最后发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._LatestFoundTime
+
+    @LatestFoundTime.setter
+    def LatestFoundTime(self, LatestFoundTime):
+        self._LatestFoundTime = LatestFoundTime
+
+    @property
+    def Id(self):
+        r"""<p>组件id</p>
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def OwnerAccountName(self):
+        r"""<p>组件所属账号名</p>
+        :rtype: str
+        """
+        return self._OwnerAccountName
+
+    @OwnerAccountName.setter
+    def OwnerAccountName(self, OwnerAccountName):
+        self._OwnerAccountName = OwnerAccountName
+
+    @property
+    def OwnerAppId(self):
+        r"""<p>组件所属账号appid</p>
+        :rtype: int
+        """
+        return self._OwnerAppId
+
+    @OwnerAppId.setter
+    def OwnerAppId(self, OwnerAppId):
+        self._OwnerAppId = OwnerAppId
+
+    @property
+    def OwnerUin(self):
+        r"""<p>组件所属账号uin</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
+    @property
+    def AffectedLocalImageCount(self):
+        r"""<p>影响本地镜像数</p>
+        :rtype: int
+        """
+        return self._AffectedLocalImageCount
+
+    @AffectedLocalImageCount.setter
+    def AffectedLocalImageCount(self, AffectedLocalImageCount):
+        self._AffectedLocalImageCount = AffectedLocalImageCount
+
+
+    def _deserialize(self, params):
+        self._Name = params.get("Name")
+        self._Version = params.get("Version")
+        self._Type = params.get("Type")
+        self._FirstFoundTime = params.get("FirstFoundTime")
+        self._LatestFoundTime = params.get("LatestFoundTime")
+        self._Id = params.get("Id")
+        self._OwnerAccountName = params.get("OwnerAccountName")
+        self._OwnerAppId = params.get("OwnerAppId")
+        self._OwnerUin = params.get("OwnerUin")
+        self._AffectedLocalImageCount = params.get("AffectedLocalImageCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LocalImageAssetDetail(AbstractModel):
+    r"""本地镜像资产详情
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ImageDigest: <p>镜像摘要</p>
+        :type ImageDigest: str
+        :param _ImageRepoAddress: <p>仓库地址</p>
+        :type ImageRepoAddress: str
+        :param _ImageName: <p>镜像名</p>
+        :type ImageName: str
+        :param _ImageTag: <p>镜像tag</p>
+        :type ImageTag: str
+        :param _LatestScanTime: <p>最后扫描时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type LatestScanTime: str
+        :param _ScanStatus: <p>扫描状态</p><p>枚举值：</p><ul><li>0： 初始状态</li><li>1： 已下发</li><li>2： 扫描中</li><li>3： 扫描完成</li><li>4： 扫描超时</li><li>5： 扫描失败</li></ul>
+        :type ScanStatus: int
+        :param _VulCnt: <p>漏洞数</p>
+        :type VulCnt: int
+        :param _VirusCnt: <p>木马数</p>
+        :type VirusCnt: int
+        :param _ImageSize: <p>镜像大小</p>
+        :type ImageSize: int
+        :param _ImageId: <p>镜像id</p>
+        :type ImageId: str
+        :param _ImageCreateTime: <p>镜像创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type ImageCreateTime: str
+        :param _Id: <p>id</p>
+        :type Id: str
+        :param _OwnerAccountName: <p>镜像所属账号名</p>
+        :type OwnerAccountName: str
+        :param _OwnerUin: <p>镜像所属账号uin</p>
+        :type OwnerUin: str
+        :param _OwnerAppId: <p>镜像所属账号appid</p>
+        :type OwnerAppId: int
+        :param _LowLevelVulCnt: <p>低风险漏洞数</p>
+        :type LowLevelVulCnt: int
+        :param _MediumLevelVulCnt: <p>中风险漏洞数</p>
+        :type MediumLevelVulCnt: int
+        :param _HighLevelVulCnt: <p>高风险漏洞数</p>
+        :type HighLevelVulCnt: int
+        :param _CriticalLevelVulCnt: <p>严重风险漏洞数</p>
+        :type CriticalLevelVulCnt: int
+        :param _LowLevelVirusCnt: <p>低危木马数</p>
+        :type LowLevelVirusCnt: int
+        :param _MediumLevelVirusCnt: <p>中危木马数</p>
+        :type MediumLevelVirusCnt: int
+        :param _HighLevelVirusCnt: <p>高危木马数</p>
+        :type HighLevelVirusCnt: int
+        :param _CriticalLevelVirusCnt: <p>严重木马数</p>
+        :type CriticalLevelVirusCnt: int
+        :param _EmergencyVulCnt: <p>应急漏洞数</p>
+        :type EmergencyVulCnt: int
+        :param _SecretFileCnt: <p>敏感文件数</p>
+        :type SecretFileCnt: int
+        :param _BuildRiskCnt: <p>构建风险数</p>
+        :type BuildRiskCnt: int
+        """
+        self._ImageDigest = None
+        self._ImageRepoAddress = None
+        self._ImageName = None
+        self._ImageTag = None
+        self._LatestScanTime = None
+        self._ScanStatus = None
+        self._VulCnt = None
+        self._VirusCnt = None
+        self._ImageSize = None
+        self._ImageId = None
+        self._ImageCreateTime = None
+        self._Id = None
+        self._OwnerAccountName = None
+        self._OwnerUin = None
+        self._OwnerAppId = None
+        self._LowLevelVulCnt = None
+        self._MediumLevelVulCnt = None
+        self._HighLevelVulCnt = None
+        self._CriticalLevelVulCnt = None
+        self._LowLevelVirusCnt = None
+        self._MediumLevelVirusCnt = None
+        self._HighLevelVirusCnt = None
+        self._CriticalLevelVirusCnt = None
+        self._EmergencyVulCnt = None
+        self._SecretFileCnt = None
+        self._BuildRiskCnt = None
+
+    @property
+    def ImageDigest(self):
+        r"""<p>镜像摘要</p>
+        :rtype: str
+        """
+        return self._ImageDigest
+
+    @ImageDigest.setter
+    def ImageDigest(self, ImageDigest):
+        self._ImageDigest = ImageDigest
+
+    @property
+    def ImageRepoAddress(self):
+        r"""<p>仓库地址</p>
+        :rtype: str
+        """
+        return self._ImageRepoAddress
+
+    @ImageRepoAddress.setter
+    def ImageRepoAddress(self, ImageRepoAddress):
+        self._ImageRepoAddress = ImageRepoAddress
+
+    @property
+    def ImageName(self):
+        r"""<p>镜像名</p>
+        :rtype: str
+        """
+        return self._ImageName
+
+    @ImageName.setter
+    def ImageName(self, ImageName):
+        self._ImageName = ImageName
+
+    @property
+    def ImageTag(self):
+        r"""<p>镜像tag</p>
+        :rtype: str
+        """
+        return self._ImageTag
+
+    @ImageTag.setter
+    def ImageTag(self, ImageTag):
+        self._ImageTag = ImageTag
+
+    @property
+    def LatestScanTime(self):
+        r"""<p>最后扫描时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._LatestScanTime
+
+    @LatestScanTime.setter
+    def LatestScanTime(self, LatestScanTime):
+        self._LatestScanTime = LatestScanTime
+
+    @property
+    def ScanStatus(self):
+        r"""<p>扫描状态</p><p>枚举值：</p><ul><li>0： 初始状态</li><li>1： 已下发</li><li>2： 扫描中</li><li>3： 扫描完成</li><li>4： 扫描超时</li><li>5： 扫描失败</li></ul>
+        :rtype: int
+        """
+        return self._ScanStatus
+
+    @ScanStatus.setter
+    def ScanStatus(self, ScanStatus):
+        self._ScanStatus = ScanStatus
+
+    @property
+    def VulCnt(self):
+        r"""<p>漏洞数</p>
+        :rtype: int
+        """
+        return self._VulCnt
+
+    @VulCnt.setter
+    def VulCnt(self, VulCnt):
+        self._VulCnt = VulCnt
+
+    @property
+    def VirusCnt(self):
+        r"""<p>木马数</p>
+        :rtype: int
+        """
+        return self._VirusCnt
+
+    @VirusCnt.setter
+    def VirusCnt(self, VirusCnt):
+        self._VirusCnt = VirusCnt
+
+    @property
+    def ImageSize(self):
+        r"""<p>镜像大小</p>
+        :rtype: int
+        """
+        return self._ImageSize
+
+    @ImageSize.setter
+    def ImageSize(self, ImageSize):
+        self._ImageSize = ImageSize
+
+    @property
+    def ImageId(self):
+        r"""<p>镜像id</p>
+        :rtype: str
+        """
+        return self._ImageId
+
+    @ImageId.setter
+    def ImageId(self, ImageId):
+        self._ImageId = ImageId
+
+    @property
+    def ImageCreateTime(self):
+        r"""<p>镜像创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._ImageCreateTime
+
+    @ImageCreateTime.setter
+    def ImageCreateTime(self, ImageCreateTime):
+        self._ImageCreateTime = ImageCreateTime
+
+    @property
+    def Id(self):
+        r"""<p>id</p>
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def OwnerAccountName(self):
+        r"""<p>镜像所属账号名</p>
+        :rtype: str
+        """
+        return self._OwnerAccountName
+
+    @OwnerAccountName.setter
+    def OwnerAccountName(self, OwnerAccountName):
+        self._OwnerAccountName = OwnerAccountName
+
+    @property
+    def OwnerUin(self):
+        r"""<p>镜像所属账号uin</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
+    @property
+    def OwnerAppId(self):
+        r"""<p>镜像所属账号appid</p>
+        :rtype: int
+        """
+        return self._OwnerAppId
+
+    @OwnerAppId.setter
+    def OwnerAppId(self, OwnerAppId):
+        self._OwnerAppId = OwnerAppId
+
+    @property
+    def LowLevelVulCnt(self):
+        r"""<p>低风险漏洞数</p>
+        :rtype: int
+        """
+        return self._LowLevelVulCnt
+
+    @LowLevelVulCnt.setter
+    def LowLevelVulCnt(self, LowLevelVulCnt):
+        self._LowLevelVulCnt = LowLevelVulCnt
+
+    @property
+    def MediumLevelVulCnt(self):
+        r"""<p>中风险漏洞数</p>
+        :rtype: int
+        """
+        return self._MediumLevelVulCnt
+
+    @MediumLevelVulCnt.setter
+    def MediumLevelVulCnt(self, MediumLevelVulCnt):
+        self._MediumLevelVulCnt = MediumLevelVulCnt
+
+    @property
+    def HighLevelVulCnt(self):
+        r"""<p>高风险漏洞数</p>
+        :rtype: int
+        """
+        return self._HighLevelVulCnt
+
+    @HighLevelVulCnt.setter
+    def HighLevelVulCnt(self, HighLevelVulCnt):
+        self._HighLevelVulCnt = HighLevelVulCnt
+
+    @property
+    def CriticalLevelVulCnt(self):
+        r"""<p>严重风险漏洞数</p>
+        :rtype: int
+        """
+        return self._CriticalLevelVulCnt
+
+    @CriticalLevelVulCnt.setter
+    def CriticalLevelVulCnt(self, CriticalLevelVulCnt):
+        self._CriticalLevelVulCnt = CriticalLevelVulCnt
+
+    @property
+    def LowLevelVirusCnt(self):
+        r"""<p>低危木马数</p>
+        :rtype: int
+        """
+        return self._LowLevelVirusCnt
+
+    @LowLevelVirusCnt.setter
+    def LowLevelVirusCnt(self, LowLevelVirusCnt):
+        self._LowLevelVirusCnt = LowLevelVirusCnt
+
+    @property
+    def MediumLevelVirusCnt(self):
+        r"""<p>中危木马数</p>
+        :rtype: int
+        """
+        return self._MediumLevelVirusCnt
+
+    @MediumLevelVirusCnt.setter
+    def MediumLevelVirusCnt(self, MediumLevelVirusCnt):
+        self._MediumLevelVirusCnt = MediumLevelVirusCnt
+
+    @property
+    def HighLevelVirusCnt(self):
+        r"""<p>高危木马数</p>
+        :rtype: int
+        """
+        return self._HighLevelVirusCnt
+
+    @HighLevelVirusCnt.setter
+    def HighLevelVirusCnt(self, HighLevelVirusCnt):
+        self._HighLevelVirusCnt = HighLevelVirusCnt
+
+    @property
+    def CriticalLevelVirusCnt(self):
+        r"""<p>严重木马数</p>
+        :rtype: int
+        """
+        return self._CriticalLevelVirusCnt
+
+    @CriticalLevelVirusCnt.setter
+    def CriticalLevelVirusCnt(self, CriticalLevelVirusCnt):
+        self._CriticalLevelVirusCnt = CriticalLevelVirusCnt
+
+    @property
+    def EmergencyVulCnt(self):
+        r"""<p>应急漏洞数</p>
+        :rtype: int
+        """
+        return self._EmergencyVulCnt
+
+    @EmergencyVulCnt.setter
+    def EmergencyVulCnt(self, EmergencyVulCnt):
+        self._EmergencyVulCnt = EmergencyVulCnt
+
+    @property
+    def SecretFileCnt(self):
+        r"""<p>敏感文件数</p>
+        :rtype: int
+        """
+        return self._SecretFileCnt
+
+    @SecretFileCnt.setter
+    def SecretFileCnt(self, SecretFileCnt):
+        self._SecretFileCnt = SecretFileCnt
+
+    @property
+    def BuildRiskCnt(self):
+        r"""<p>构建风险数</p>
+        :rtype: int
+        """
+        return self._BuildRiskCnt
+
+    @BuildRiskCnt.setter
+    def BuildRiskCnt(self, BuildRiskCnt):
+        self._BuildRiskCnt = BuildRiskCnt
+
+
+    def _deserialize(self, params):
+        self._ImageDigest = params.get("ImageDigest")
+        self._ImageRepoAddress = params.get("ImageRepoAddress")
+        self._ImageName = params.get("ImageName")
+        self._ImageTag = params.get("ImageTag")
+        self._LatestScanTime = params.get("LatestScanTime")
+        self._ScanStatus = params.get("ScanStatus")
+        self._VulCnt = params.get("VulCnt")
+        self._VirusCnt = params.get("VirusCnt")
+        self._ImageSize = params.get("ImageSize")
+        self._ImageId = params.get("ImageId")
+        self._ImageCreateTime = params.get("ImageCreateTime")
+        self._Id = params.get("Id")
+        self._OwnerAccountName = params.get("OwnerAccountName")
+        self._OwnerUin = params.get("OwnerUin")
+        self._OwnerAppId = params.get("OwnerAppId")
+        self._LowLevelVulCnt = params.get("LowLevelVulCnt")
+        self._MediumLevelVulCnt = params.get("MediumLevelVulCnt")
+        self._HighLevelVulCnt = params.get("HighLevelVulCnt")
+        self._CriticalLevelVulCnt = params.get("CriticalLevelVulCnt")
+        self._LowLevelVirusCnt = params.get("LowLevelVirusCnt")
+        self._MediumLevelVirusCnt = params.get("MediumLevelVirusCnt")
+        self._HighLevelVirusCnt = params.get("HighLevelVirusCnt")
+        self._CriticalLevelVirusCnt = params.get("CriticalLevelVirusCnt")
+        self._EmergencyVulCnt = params.get("EmergencyVulCnt")
+        self._SecretFileCnt = params.get("SecretFileCnt")
+        self._BuildRiskCnt = params.get("BuildRiskCnt")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LocalImageAssetInfo(AbstractModel):
+    r"""本地镜像资产信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>id</p>
+        :type Id: str
+        :param _OwnerAppId: <p>所属账号appid</p>
+        :type OwnerAppId: int
+        :param _OwnerAccountName: <p>所属账号名</p>
+        :type OwnerAccountName: str
+        :param _OwnerUin: <p>所属账号uin</p>
+        :type OwnerUin: str
+        :param _ImageId: <p>镜像id</p>
+        :type ImageId: str
+        :param _ImageName: <p>镜像名</p>
+        :type ImageName: str
+        :param _ImageSize: <p>镜像大小</p>
+        :type ImageSize: int
+        :param _IsLatestImage: <p>是否是最新镜像</p>
+        :type IsLatestImage: bool
+        :param _VulCnt: <p>漏洞数</p>
+        :type VulCnt: int
+        :param _VirusCnt: <p>木马数</p>
+        :type VirusCnt: int
+        :param _ImageRepoAddress: <p>镜像仓库地址</p>
+        :type ImageRepoAddress: str
+        :param _ImageDigest: <p>镜像摘要</p>
+        :type ImageDigest: str
+        :param _ImageTag: <p>镜像tag</p>
+        :type ImageTag: str
+        :param _LatestScanTime: <p>最后扫描时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type LatestScanTime: str
+        :param _ScanStatus: <p>扫描状态</p><p>枚举值：</p><ul><li>INIT： 未扫描</li><li>SCANNING： 扫描中</li><li>FINISH： 扫描成功</li><li>TIMEOUT： 扫描超时</li><li>FAILED： 扫描失败</li><li>STOPPING： 终止中</li><li>CANCELLED： 扫描已取消</li><li>CREATING： 扫描任务创建中</li><li>LICENSE_NOT_ENOUGH： 授权不足</li></ul>
+        :type ScanStatus: str
+        :param _ImageCreateTime: <p>镜像创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type ImageCreateTime: str
+        :param _LowLevelVulCnt: <p>低风险漏洞数</p>
+        :type LowLevelVulCnt: int
+        :param _MediumLevelVulCnt: <p>中风险漏洞数</p>
+        :type MediumLevelVulCnt: int
+        :param _HighLevelVulCnt: <p>高风险漏洞数</p>
+        :type HighLevelVulCnt: int
+        :param _CriticalLevelVulCnt: <p>严重风险漏洞数</p>
+        :type CriticalLevelVulCnt: int
+        :param _LowLevelVirusCnt: <p>低危木马数</p>
+        :type LowLevelVirusCnt: int
+        :param _MediumLevelVirusCnt: <p>中危木马数</p>
+        :type MediumLevelVirusCnt: int
+        :param _HighLevelVirusCnt: <p>高危木马数</p>
+        :type HighLevelVirusCnt: int
+        :param _CriticalLevelVirusCnt: <p>严重木马数</p>
+        :type CriticalLevelVirusCnt: int
+        :param _EmergencyVulCnt: <p>应急漏洞数</p>
+        :type EmergencyVulCnt: int
+        :param _RiskCnt: <p>风险数</p>
+        :type RiskCnt: int
+        :param _ScanFailReason: <p>扫描失败原因</p>
+        :type ScanFailReason: str
+        :param _ScanSolution: <p>扫描失败解决方案</p>
+        :type ScanSolution: str
+        :param _ScanTaskId: <p>最近扫描任务Id</p>
+        :type ScanTaskId: int
+        :param _SecretFileCnt: <p>敏感文件数</p>
+        :type SecretFileCnt: int
+        :param _BuildRiskCnt: <p>构建风险数</p>
+        :type BuildRiskCnt: int
+        :param _HighLevelSecretFileCnt: <p>高危敏感文件数</p>
+        :type HighLevelSecretFileCnt: int
+        :param _CriticalLevelSecretFileCnt: <p>严重敏感文件数</p>
+        :type CriticalLevelSecretFileCnt: int
+        :param _HighLevelBuildRiskCnt: <p>高危构建风险数</p>
+        :type HighLevelBuildRiskCnt: int
+        :param _CriticalLevelBuildRiskCnt: <p>严重构建风险数</p>
+        :type CriticalLevelBuildRiskCnt: int
+        """
+        self._Id = None
+        self._OwnerAppId = None
+        self._OwnerAccountName = None
+        self._OwnerUin = None
+        self._ImageId = None
+        self._ImageName = None
+        self._ImageSize = None
+        self._IsLatestImage = None
+        self._VulCnt = None
+        self._VirusCnt = None
+        self._ImageRepoAddress = None
+        self._ImageDigest = None
+        self._ImageTag = None
+        self._LatestScanTime = None
+        self._ScanStatus = None
+        self._ImageCreateTime = None
+        self._LowLevelVulCnt = None
+        self._MediumLevelVulCnt = None
+        self._HighLevelVulCnt = None
+        self._CriticalLevelVulCnt = None
+        self._LowLevelVirusCnt = None
+        self._MediumLevelVirusCnt = None
+        self._HighLevelVirusCnt = None
+        self._CriticalLevelVirusCnt = None
+        self._EmergencyVulCnt = None
+        self._RiskCnt = None
+        self._ScanFailReason = None
+        self._ScanSolution = None
+        self._ScanTaskId = None
+        self._SecretFileCnt = None
+        self._BuildRiskCnt = None
+        self._HighLevelSecretFileCnt = None
+        self._CriticalLevelSecretFileCnt = None
+        self._HighLevelBuildRiskCnt = None
+        self._CriticalLevelBuildRiskCnt = None
+
+    @property
+    def Id(self):
+        r"""<p>id</p>
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def OwnerAppId(self):
+        r"""<p>所属账号appid</p>
+        :rtype: int
+        """
+        return self._OwnerAppId
+
+    @OwnerAppId.setter
+    def OwnerAppId(self, OwnerAppId):
+        self._OwnerAppId = OwnerAppId
+
+    @property
+    def OwnerAccountName(self):
+        r"""<p>所属账号名</p>
+        :rtype: str
+        """
+        return self._OwnerAccountName
+
+    @OwnerAccountName.setter
+    def OwnerAccountName(self, OwnerAccountName):
+        self._OwnerAccountName = OwnerAccountName
+
+    @property
+    def OwnerUin(self):
+        r"""<p>所属账号uin</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
+    @property
+    def ImageId(self):
+        r"""<p>镜像id</p>
+        :rtype: str
+        """
+        return self._ImageId
+
+    @ImageId.setter
+    def ImageId(self, ImageId):
+        self._ImageId = ImageId
+
+    @property
+    def ImageName(self):
+        r"""<p>镜像名</p>
+        :rtype: str
+        """
+        return self._ImageName
+
+    @ImageName.setter
+    def ImageName(self, ImageName):
+        self._ImageName = ImageName
+
+    @property
+    def ImageSize(self):
+        r"""<p>镜像大小</p>
+        :rtype: int
+        """
+        return self._ImageSize
+
+    @ImageSize.setter
+    def ImageSize(self, ImageSize):
+        self._ImageSize = ImageSize
+
+    @property
+    def IsLatestImage(self):
+        r"""<p>是否是最新镜像</p>
+        :rtype: bool
+        """
+        return self._IsLatestImage
+
+    @IsLatestImage.setter
+    def IsLatestImage(self, IsLatestImage):
+        self._IsLatestImage = IsLatestImage
+
+    @property
+    def VulCnt(self):
+        r"""<p>漏洞数</p>
+        :rtype: int
+        """
+        return self._VulCnt
+
+    @VulCnt.setter
+    def VulCnt(self, VulCnt):
+        self._VulCnt = VulCnt
+
+    @property
+    def VirusCnt(self):
+        r"""<p>木马数</p>
+        :rtype: int
+        """
+        return self._VirusCnt
+
+    @VirusCnt.setter
+    def VirusCnt(self, VirusCnt):
+        self._VirusCnt = VirusCnt
+
+    @property
+    def ImageRepoAddress(self):
+        r"""<p>镜像仓库地址</p>
+        :rtype: str
+        """
+        return self._ImageRepoAddress
+
+    @ImageRepoAddress.setter
+    def ImageRepoAddress(self, ImageRepoAddress):
+        self._ImageRepoAddress = ImageRepoAddress
+
+    @property
+    def ImageDigest(self):
+        r"""<p>镜像摘要</p>
+        :rtype: str
+        """
+        return self._ImageDigest
+
+    @ImageDigest.setter
+    def ImageDigest(self, ImageDigest):
+        self._ImageDigest = ImageDigest
+
+    @property
+    def ImageTag(self):
+        r"""<p>镜像tag</p>
+        :rtype: str
+        """
+        return self._ImageTag
+
+    @ImageTag.setter
+    def ImageTag(self, ImageTag):
+        self._ImageTag = ImageTag
+
+    @property
+    def LatestScanTime(self):
+        r"""<p>最后扫描时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._LatestScanTime
+
+    @LatestScanTime.setter
+    def LatestScanTime(self, LatestScanTime):
+        self._LatestScanTime = LatestScanTime
+
+    @property
+    def ScanStatus(self):
+        r"""<p>扫描状态</p><p>枚举值：</p><ul><li>INIT： 未扫描</li><li>SCANNING： 扫描中</li><li>FINISH： 扫描成功</li><li>TIMEOUT： 扫描超时</li><li>FAILED： 扫描失败</li><li>STOPPING： 终止中</li><li>CANCELLED： 扫描已取消</li><li>CREATING： 扫描任务创建中</li><li>LICENSE_NOT_ENOUGH： 授权不足</li></ul>
+        :rtype: str
+        """
+        return self._ScanStatus
+
+    @ScanStatus.setter
+    def ScanStatus(self, ScanStatus):
+        self._ScanStatus = ScanStatus
+
+    @property
+    def ImageCreateTime(self):
+        r"""<p>镜像创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._ImageCreateTime
+
+    @ImageCreateTime.setter
+    def ImageCreateTime(self, ImageCreateTime):
+        self._ImageCreateTime = ImageCreateTime
+
+    @property
+    def LowLevelVulCnt(self):
+        r"""<p>低风险漏洞数</p>
+        :rtype: int
+        """
+        return self._LowLevelVulCnt
+
+    @LowLevelVulCnt.setter
+    def LowLevelVulCnt(self, LowLevelVulCnt):
+        self._LowLevelVulCnt = LowLevelVulCnt
+
+    @property
+    def MediumLevelVulCnt(self):
+        r"""<p>中风险漏洞数</p>
+        :rtype: int
+        """
+        return self._MediumLevelVulCnt
+
+    @MediumLevelVulCnt.setter
+    def MediumLevelVulCnt(self, MediumLevelVulCnt):
+        self._MediumLevelVulCnt = MediumLevelVulCnt
+
+    @property
+    def HighLevelVulCnt(self):
+        r"""<p>高风险漏洞数</p>
+        :rtype: int
+        """
+        return self._HighLevelVulCnt
+
+    @HighLevelVulCnt.setter
+    def HighLevelVulCnt(self, HighLevelVulCnt):
+        self._HighLevelVulCnt = HighLevelVulCnt
+
+    @property
+    def CriticalLevelVulCnt(self):
+        r"""<p>严重风险漏洞数</p>
+        :rtype: int
+        """
+        return self._CriticalLevelVulCnt
+
+    @CriticalLevelVulCnt.setter
+    def CriticalLevelVulCnt(self, CriticalLevelVulCnt):
+        self._CriticalLevelVulCnt = CriticalLevelVulCnt
+
+    @property
+    def LowLevelVirusCnt(self):
+        r"""<p>低危木马数</p>
+        :rtype: int
+        """
+        return self._LowLevelVirusCnt
+
+    @LowLevelVirusCnt.setter
+    def LowLevelVirusCnt(self, LowLevelVirusCnt):
+        self._LowLevelVirusCnt = LowLevelVirusCnt
+
+    @property
+    def MediumLevelVirusCnt(self):
+        r"""<p>中危木马数</p>
+        :rtype: int
+        """
+        return self._MediumLevelVirusCnt
+
+    @MediumLevelVirusCnt.setter
+    def MediumLevelVirusCnt(self, MediumLevelVirusCnt):
+        self._MediumLevelVirusCnt = MediumLevelVirusCnt
+
+    @property
+    def HighLevelVirusCnt(self):
+        r"""<p>高危木马数</p>
+        :rtype: int
+        """
+        return self._HighLevelVirusCnt
+
+    @HighLevelVirusCnt.setter
+    def HighLevelVirusCnt(self, HighLevelVirusCnt):
+        self._HighLevelVirusCnt = HighLevelVirusCnt
+
+    @property
+    def CriticalLevelVirusCnt(self):
+        r"""<p>严重木马数</p>
+        :rtype: int
+        """
+        return self._CriticalLevelVirusCnt
+
+    @CriticalLevelVirusCnt.setter
+    def CriticalLevelVirusCnt(self, CriticalLevelVirusCnt):
+        self._CriticalLevelVirusCnt = CriticalLevelVirusCnt
+
+    @property
+    def EmergencyVulCnt(self):
+        r"""<p>应急漏洞数</p>
+        :rtype: int
+        """
+        return self._EmergencyVulCnt
+
+    @EmergencyVulCnt.setter
+    def EmergencyVulCnt(self, EmergencyVulCnt):
+        self._EmergencyVulCnt = EmergencyVulCnt
+
+    @property
+    def RiskCnt(self):
+        r"""<p>风险数</p>
+        :rtype: int
+        """
+        return self._RiskCnt
+
+    @RiskCnt.setter
+    def RiskCnt(self, RiskCnt):
+        self._RiskCnt = RiskCnt
+
+    @property
+    def ScanFailReason(self):
+        r"""<p>扫描失败原因</p>
+        :rtype: str
+        """
+        return self._ScanFailReason
+
+    @ScanFailReason.setter
+    def ScanFailReason(self, ScanFailReason):
+        self._ScanFailReason = ScanFailReason
+
+    @property
+    def ScanSolution(self):
+        r"""<p>扫描失败解决方案</p>
+        :rtype: str
+        """
+        return self._ScanSolution
+
+    @ScanSolution.setter
+    def ScanSolution(self, ScanSolution):
+        self._ScanSolution = ScanSolution
+
+    @property
+    def ScanTaskId(self):
+        r"""<p>最近扫描任务Id</p>
+        :rtype: int
+        """
+        return self._ScanTaskId
+
+    @ScanTaskId.setter
+    def ScanTaskId(self, ScanTaskId):
+        self._ScanTaskId = ScanTaskId
+
+    @property
+    def SecretFileCnt(self):
+        r"""<p>敏感文件数</p>
+        :rtype: int
+        """
+        return self._SecretFileCnt
+
+    @SecretFileCnt.setter
+    def SecretFileCnt(self, SecretFileCnt):
+        self._SecretFileCnt = SecretFileCnt
+
+    @property
+    def BuildRiskCnt(self):
+        r"""<p>构建风险数</p>
+        :rtype: int
+        """
+        return self._BuildRiskCnt
+
+    @BuildRiskCnt.setter
+    def BuildRiskCnt(self, BuildRiskCnt):
+        self._BuildRiskCnt = BuildRiskCnt
+
+    @property
+    def HighLevelSecretFileCnt(self):
+        r"""<p>高危敏感文件数</p>
+        :rtype: int
+        """
+        return self._HighLevelSecretFileCnt
+
+    @HighLevelSecretFileCnt.setter
+    def HighLevelSecretFileCnt(self, HighLevelSecretFileCnt):
+        self._HighLevelSecretFileCnt = HighLevelSecretFileCnt
+
+    @property
+    def CriticalLevelSecretFileCnt(self):
+        r"""<p>严重敏感文件数</p>
+        :rtype: int
+        """
+        return self._CriticalLevelSecretFileCnt
+
+    @CriticalLevelSecretFileCnt.setter
+    def CriticalLevelSecretFileCnt(self, CriticalLevelSecretFileCnt):
+        self._CriticalLevelSecretFileCnt = CriticalLevelSecretFileCnt
+
+    @property
+    def HighLevelBuildRiskCnt(self):
+        r"""<p>高危构建风险数</p>
+        :rtype: int
+        """
+        return self._HighLevelBuildRiskCnt
+
+    @HighLevelBuildRiskCnt.setter
+    def HighLevelBuildRiskCnt(self, HighLevelBuildRiskCnt):
+        self._HighLevelBuildRiskCnt = HighLevelBuildRiskCnt
+
+    @property
+    def CriticalLevelBuildRiskCnt(self):
+        r"""<p>严重构建风险数</p>
+        :rtype: int
+        """
+        return self._CriticalLevelBuildRiskCnt
+
+    @CriticalLevelBuildRiskCnt.setter
+    def CriticalLevelBuildRiskCnt(self, CriticalLevelBuildRiskCnt):
+        self._CriticalLevelBuildRiskCnt = CriticalLevelBuildRiskCnt
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._OwnerAppId = params.get("OwnerAppId")
+        self._OwnerAccountName = params.get("OwnerAccountName")
+        self._OwnerUin = params.get("OwnerUin")
+        self._ImageId = params.get("ImageId")
+        self._ImageName = params.get("ImageName")
+        self._ImageSize = params.get("ImageSize")
+        self._IsLatestImage = params.get("IsLatestImage")
+        self._VulCnt = params.get("VulCnt")
+        self._VirusCnt = params.get("VirusCnt")
+        self._ImageRepoAddress = params.get("ImageRepoAddress")
+        self._ImageDigest = params.get("ImageDigest")
+        self._ImageTag = params.get("ImageTag")
+        self._LatestScanTime = params.get("LatestScanTime")
+        self._ScanStatus = params.get("ScanStatus")
+        self._ImageCreateTime = params.get("ImageCreateTime")
+        self._LowLevelVulCnt = params.get("LowLevelVulCnt")
+        self._MediumLevelVulCnt = params.get("MediumLevelVulCnt")
+        self._HighLevelVulCnt = params.get("HighLevelVulCnt")
+        self._CriticalLevelVulCnt = params.get("CriticalLevelVulCnt")
+        self._LowLevelVirusCnt = params.get("LowLevelVirusCnt")
+        self._MediumLevelVirusCnt = params.get("MediumLevelVirusCnt")
+        self._HighLevelVirusCnt = params.get("HighLevelVirusCnt")
+        self._CriticalLevelVirusCnt = params.get("CriticalLevelVirusCnt")
+        self._EmergencyVulCnt = params.get("EmergencyVulCnt")
+        self._RiskCnt = params.get("RiskCnt")
+        self._ScanFailReason = params.get("ScanFailReason")
+        self._ScanSolution = params.get("ScanSolution")
+        self._ScanTaskId = params.get("ScanTaskId")
+        self._SecretFileCnt = params.get("SecretFileCnt")
+        self._BuildRiskCnt = params.get("BuildRiskCnt")
+        self._HighLevelSecretFileCnt = params.get("HighLevelSecretFileCnt")
+        self._CriticalLevelSecretFileCnt = params.get("CriticalLevelSecretFileCnt")
+        self._HighLevelBuildRiskCnt = params.get("HighLevelBuildRiskCnt")
+        self._CriticalLevelBuildRiskCnt = params.get("CriticalLevelBuildRiskCnt")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LocalImageAssociatedAssetCount(AbstractModel):
+    r"""本地镜像关联资产数
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>镜像id</p>
+        :type Id: int
+        :param _HostCount: <p>镜像关联主机数</p>
+        :type HostCount: int
+        :param _ContainerCount: <p>镜像关联容器数</p>
+        :type ContainerCount: int
+        :param _OwnerAccountName: <p>镜像所属账号名</p>
+        :type OwnerAccountName: str
+        :param _OwnerAppId: <p>镜像所属账号appid</p>
+        :type OwnerAppId: int
+        :param _OwnerUin: <p>镜像所属账号uin</p>
+        :type OwnerUin: str
+        :param _SuperNodeHostCount: <p>镜像关联超级节点数</p>
+        :type SuperNodeHostCount: int
+        :param _ClusterCount: <p>镜像关联集群数</p>
+        :type ClusterCount: int
+        """
+        self._Id = None
+        self._HostCount = None
+        self._ContainerCount = None
+        self._OwnerAccountName = None
+        self._OwnerAppId = None
+        self._OwnerUin = None
+        self._SuperNodeHostCount = None
+        self._ClusterCount = None
+
+    @property
+    def Id(self):
+        r"""<p>镜像id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def HostCount(self):
+        r"""<p>镜像关联主机数</p>
+        :rtype: int
+        """
+        return self._HostCount
+
+    @HostCount.setter
+    def HostCount(self, HostCount):
+        self._HostCount = HostCount
+
+    @property
+    def ContainerCount(self):
+        r"""<p>镜像关联容器数</p>
+        :rtype: int
+        """
+        return self._ContainerCount
+
+    @ContainerCount.setter
+    def ContainerCount(self, ContainerCount):
+        self._ContainerCount = ContainerCount
+
+    @property
+    def OwnerAccountName(self):
+        r"""<p>镜像所属账号名</p>
+        :rtype: str
+        """
+        return self._OwnerAccountName
+
+    @OwnerAccountName.setter
+    def OwnerAccountName(self, OwnerAccountName):
+        self._OwnerAccountName = OwnerAccountName
+
+    @property
+    def OwnerAppId(self):
+        r"""<p>镜像所属账号appid</p>
+        :rtype: int
+        """
+        return self._OwnerAppId
+
+    @OwnerAppId.setter
+    def OwnerAppId(self, OwnerAppId):
+        self._OwnerAppId = OwnerAppId
+
+    @property
+    def OwnerUin(self):
+        r"""<p>镜像所属账号uin</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
+    @property
+    def SuperNodeHostCount(self):
+        r"""<p>镜像关联超级节点数</p>
+        :rtype: int
+        """
+        return self._SuperNodeHostCount
+
+    @SuperNodeHostCount.setter
+    def SuperNodeHostCount(self, SuperNodeHostCount):
+        self._SuperNodeHostCount = SuperNodeHostCount
+
+    @property
+    def ClusterCount(self):
+        r"""<p>镜像关联集群数</p>
+        :rtype: int
+        """
+        return self._ClusterCount
+
+    @ClusterCount.setter
+    def ClusterCount(self, ClusterCount):
+        self._ClusterCount = ClusterCount
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._HostCount = params.get("HostCount")
+        self._ContainerCount = params.get("ContainerCount")
+        self._OwnerAccountName = params.get("OwnerAccountName")
+        self._OwnerAppId = params.get("OwnerAppId")
+        self._OwnerUin = params.get("OwnerUin")
+        self._SuperNodeHostCount = params.get("SuperNodeHostCount")
+        self._ClusterCount = params.get("ClusterCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LocalImageBuildRisk(AbstractModel):
+    r"""本地镜像构建指令风险
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>镜像Id</p>
+        :type Id: int
+        :param _RuleId: <p>规则Id</p>
+        :type RuleId: int
+        :param _RuleName: <p>规则名</p>
+        :type RuleName: str
+        :param _Description: <p>规则描述</p>
+        :type Description: str
+        :param _Instruction: <p>指令内容</p>
+        :type Instruction: str
+        :param _ImageId: <p>镜像id</p>
+        :type ImageId: int
+        :param _Level: <p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+        :type Level: str
+        :param _AffectedLocalImageCount: <p>影响本地镜像数</p>
+        :type AffectedLocalImageCount: int
+        :param _FirstFoundTime: <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type FirstFoundTime: str
+        :param _LatestFoundTime: <p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type LatestFoundTime: str
+        :param _OwnerAccountName: <p>所属账号名</p>
+        :type OwnerAccountName: str
+        :param _OwnerAppId: <p>所属账号appid</p>
+        :type OwnerAppId: int
+        :param _OwnerUin: <p>所属账号uin</p>
+        :type OwnerUin: str
+        """
+        self._Id = None
+        self._RuleId = None
+        self._RuleName = None
+        self._Description = None
+        self._Instruction = None
+        self._ImageId = None
+        self._Level = None
+        self._AffectedLocalImageCount = None
+        self._FirstFoundTime = None
+        self._LatestFoundTime = None
+        self._OwnerAccountName = None
+        self._OwnerAppId = None
+        self._OwnerUin = None
+
+    @property
+    def Id(self):
+        r"""<p>镜像Id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def RuleId(self):
+        r"""<p>规则Id</p>
+        :rtype: int
+        """
+        return self._RuleId
+
+    @RuleId.setter
+    def RuleId(self, RuleId):
+        self._RuleId = RuleId
+
+    @property
+    def RuleName(self):
+        r"""<p>规则名</p>
+        :rtype: str
+        """
+        return self._RuleName
+
+    @RuleName.setter
+    def RuleName(self, RuleName):
+        self._RuleName = RuleName
+
+    @property
+    def Description(self):
+        r"""<p>规则描述</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def Instruction(self):
+        r"""<p>指令内容</p>
+        :rtype: str
+        """
+        return self._Instruction
+
+    @Instruction.setter
+    def Instruction(self, Instruction):
+        self._Instruction = Instruction
+
+    @property
+    def ImageId(self):
+        r"""<p>镜像id</p>
+        :rtype: int
+        """
+        return self._ImageId
+
+    @ImageId.setter
+    def ImageId(self, ImageId):
+        self._ImageId = ImageId
+
+    @property
+    def Level(self):
+        r"""<p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+        :rtype: str
+        """
+        return self._Level
+
+    @Level.setter
+    def Level(self, Level):
+        self._Level = Level
+
+    @property
+    def AffectedLocalImageCount(self):
+        r"""<p>影响本地镜像数</p>
+        :rtype: int
+        """
+        return self._AffectedLocalImageCount
+
+    @AffectedLocalImageCount.setter
+    def AffectedLocalImageCount(self, AffectedLocalImageCount):
+        self._AffectedLocalImageCount = AffectedLocalImageCount
+
+    @property
+    def FirstFoundTime(self):
+        r"""<p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._FirstFoundTime
+
+    @FirstFoundTime.setter
+    def FirstFoundTime(self, FirstFoundTime):
+        self._FirstFoundTime = FirstFoundTime
+
+    @property
+    def LatestFoundTime(self):
+        r"""<p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._LatestFoundTime
+
+    @LatestFoundTime.setter
+    def LatestFoundTime(self, LatestFoundTime):
+        self._LatestFoundTime = LatestFoundTime
+
+    @property
+    def OwnerAccountName(self):
+        r"""<p>所属账号名</p>
+        :rtype: str
+        """
+        return self._OwnerAccountName
+
+    @OwnerAccountName.setter
+    def OwnerAccountName(self, OwnerAccountName):
+        self._OwnerAccountName = OwnerAccountName
+
+    @property
+    def OwnerAppId(self):
+        r"""<p>所属账号appid</p>
+        :rtype: int
+        """
+        return self._OwnerAppId
+
+    @OwnerAppId.setter
+    def OwnerAppId(self, OwnerAppId):
+        self._OwnerAppId = OwnerAppId
+
+    @property
+    def OwnerUin(self):
+        r"""<p>所属账号uin</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._RuleId = params.get("RuleId")
+        self._RuleName = params.get("RuleName")
+        self._Description = params.get("Description")
+        self._Instruction = params.get("Instruction")
+        self._ImageId = params.get("ImageId")
+        self._Level = params.get("Level")
+        self._AffectedLocalImageCount = params.get("AffectedLocalImageCount")
+        self._FirstFoundTime = params.get("FirstFoundTime")
+        self._LatestFoundTime = params.get("LatestFoundTime")
+        self._OwnerAccountName = params.get("OwnerAccountName")
+        self._OwnerAppId = params.get("OwnerAppId")
+        self._OwnerUin = params.get("OwnerUin")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LocalImageLayer(AbstractModel):
+    r"""镜像层信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _LayerIndex: <p>镜像层序号</p>
+        :type LayerIndex: int
+        :param _LayerId: <p>镜像层id</p>
+        :type LayerId: str
+        :param _LayerCmd: <p>镜像层命令行</p>
+        :type LayerCmd: str
+        :param _Size: <p>镜像层大小</p>
+        :type Size: int
+        :param _LayerCreateTime: <p>镜像层创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type LayerCreateTime: str
+        """
+        self._LayerIndex = None
+        self._LayerId = None
+        self._LayerCmd = None
+        self._Size = None
+        self._LayerCreateTime = None
+
+    @property
+    def LayerIndex(self):
+        r"""<p>镜像层序号</p>
+        :rtype: int
+        """
+        return self._LayerIndex
+
+    @LayerIndex.setter
+    def LayerIndex(self, LayerIndex):
+        self._LayerIndex = LayerIndex
+
+    @property
+    def LayerId(self):
+        r"""<p>镜像层id</p>
+        :rtype: str
+        """
+        return self._LayerId
+
+    @LayerId.setter
+    def LayerId(self, LayerId):
+        self._LayerId = LayerId
+
+    @property
+    def LayerCmd(self):
+        r"""<p>镜像层命令行</p>
+        :rtype: str
+        """
+        return self._LayerCmd
+
+    @LayerCmd.setter
+    def LayerCmd(self, LayerCmd):
+        self._LayerCmd = LayerCmd
+
+    @property
+    def Size(self):
+        r"""<p>镜像层大小</p>
+        :rtype: int
+        """
+        return self._Size
+
+    @Size.setter
+    def Size(self, Size):
+        self._Size = Size
+
+    @property
+    def LayerCreateTime(self):
+        r"""<p>镜像层创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._LayerCreateTime
+
+    @LayerCreateTime.setter
+    def LayerCreateTime(self, LayerCreateTime):
+        self._LayerCreateTime = LayerCreateTime
+
+
+    def _deserialize(self, params):
+        self._LayerIndex = params.get("LayerIndex")
+        self._LayerId = params.get("LayerId")
+        self._LayerCmd = params.get("LayerCmd")
+        self._Size = params.get("Size")
+        self._LayerCreateTime = params.get("LayerCreateTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LocalImageListItem(AbstractModel):
+    r"""本地镜像列表项
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AppID: <p>所属账号 appid。</p>
+        :type AppID: int
+        :param _ImageId: <p>镜像 ID。</p>
+        :type ImageId: str
+        :param _ImageName: <p>镜像名。</p>
+        :type ImageName: str
+        :param _ImageVersion: <p>镜像版本（tag），从 image_name 按 : 解析取最后一段。</p>
+        :type ImageVersion: str
+        :param _ContainerCount: <p>关联容器数。</p>
+        :type ContainerCount: int
+        :param _HostCount: <p>关联主机数。</p>
+        :type HostCount: int
+        :param _UpdateTime: <p>最近同步时间</p>
+        :type UpdateTime: str
+        :param _NickName: <p>所属账号昵称。</p>
+        :type NickName: str
+        :param _ImageSize: <p>镜像大小</p><p>单位：字节</p>
+        :type ImageSize: int
+        """
+        self._AppID = None
+        self._ImageId = None
+        self._ImageName = None
+        self._ImageVersion = None
+        self._ContainerCount = None
+        self._HostCount = None
+        self._UpdateTime = None
+        self._NickName = None
+        self._ImageSize = None
+
+    @property
+    def AppID(self):
+        r"""<p>所属账号 appid。</p>
+        :rtype: int
+        """
+        return self._AppID
+
+    @AppID.setter
+    def AppID(self, AppID):
+        self._AppID = AppID
+
+    @property
+    def ImageId(self):
+        r"""<p>镜像 ID。</p>
+        :rtype: str
+        """
+        return self._ImageId
+
+    @ImageId.setter
+    def ImageId(self, ImageId):
+        self._ImageId = ImageId
+
+    @property
+    def ImageName(self):
+        r"""<p>镜像名。</p>
+        :rtype: str
+        """
+        return self._ImageName
+
+    @ImageName.setter
+    def ImageName(self, ImageName):
+        self._ImageName = ImageName
+
+    @property
+    def ImageVersion(self):
+        r"""<p>镜像版本（tag），从 image_name 按 : 解析取最后一段。</p>
+        :rtype: str
+        """
+        return self._ImageVersion
+
+    @ImageVersion.setter
+    def ImageVersion(self, ImageVersion):
+        self._ImageVersion = ImageVersion
+
+    @property
+    def ContainerCount(self):
+        r"""<p>关联容器数。</p>
+        :rtype: int
+        """
+        return self._ContainerCount
+
+    @ContainerCount.setter
+    def ContainerCount(self, ContainerCount):
+        self._ContainerCount = ContainerCount
+
+    @property
+    def HostCount(self):
+        r"""<p>关联主机数。</p>
+        :rtype: int
+        """
+        return self._HostCount
+
+    @HostCount.setter
+    def HostCount(self, HostCount):
+        self._HostCount = HostCount
+
+    @property
+    def UpdateTime(self):
+        r"""<p>最近同步时间</p>
+        :rtype: str
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def NickName(self):
+        r"""<p>所属账号昵称。</p>
+        :rtype: str
+        """
+        return self._NickName
+
+    @NickName.setter
+    def NickName(self, NickName):
+        self._NickName = NickName
+
+    @property
+    def ImageSize(self):
+        r"""<p>镜像大小</p><p>单位：字节</p>
+        :rtype: int
+        """
+        return self._ImageSize
+
+    @ImageSize.setter
+    def ImageSize(self, ImageSize):
+        self._ImageSize = ImageSize
+
+
+    def _deserialize(self, params):
+        self._AppID = params.get("AppID")
+        self._ImageId = params.get("ImageId")
+        self._ImageName = params.get("ImageName")
+        self._ImageVersion = params.get("ImageVersion")
+        self._ContainerCount = params.get("ContainerCount")
+        self._HostCount = params.get("HostCount")
+        self._UpdateTime = params.get("UpdateTime")
+        self._NickName = params.get("NickName")
+        self._ImageSize = params.get("ImageSize")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LocalImageScanSubTaskInfo(AbstractModel):
+    r"""本地镜像扫描子任务信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _SubTaskId: <p>任务子id</p>
+        :type SubTaskId: int
+        :param _ImageId: <p>镜像id</p>
+        :type ImageId: str
+        :param _ImageName: <p>镜像名</p>
+        :type ImageName: str
+        :param _ScanStatus: <p>任务状态</p><p>枚举值：</p><ul><li>FINISHED： 扫描完成</li><li>SCANNING： 扫描中</li><li>CANCELLED： 已取消</li><li>SCAN_EXCEPTION： 扫描异常</li></ul>
+        :type ScanStatus: str
+        :param _FailedReason: <p>失败原因</p>
+        :type FailedReason: str
+        :param _Solution: <p>解决方案</p>
+        :type Solution: str
+        :param _OwnerAccountName: <p>定时任务所属账号名</p>
+        :type OwnerAccountName: str
+        :param _OwnerUin: <p>定时任务所属账号uin</p>
+        :type OwnerUin: str
+        :param _OwnerAppId: <p>定时任务所属账号appid</p>
+        :type OwnerAppId: int
+        :param _IsLatestImage: <p>是否最新镜像</p>
+        :type IsLatestImage: bool
+        :param _ImageRepoAddress: <p>镜像地址</p>
+        :type ImageRepoAddress: str
+        :param _ImageTag: <p>镜像tag</p>
+        :type ImageTag: str
+        """
+        self._SubTaskId = None
+        self._ImageId = None
+        self._ImageName = None
+        self._ScanStatus = None
+        self._FailedReason = None
+        self._Solution = None
+        self._OwnerAccountName = None
+        self._OwnerUin = None
+        self._OwnerAppId = None
+        self._IsLatestImage = None
+        self._ImageRepoAddress = None
+        self._ImageTag = None
+
+    @property
+    def SubTaskId(self):
+        r"""<p>任务子id</p>
+        :rtype: int
+        """
+        return self._SubTaskId
+
+    @SubTaskId.setter
+    def SubTaskId(self, SubTaskId):
+        self._SubTaskId = SubTaskId
+
+    @property
+    def ImageId(self):
+        r"""<p>镜像id</p>
+        :rtype: str
+        """
+        return self._ImageId
+
+    @ImageId.setter
+    def ImageId(self, ImageId):
+        self._ImageId = ImageId
+
+    @property
+    def ImageName(self):
+        r"""<p>镜像名</p>
+        :rtype: str
+        """
+        return self._ImageName
+
+    @ImageName.setter
+    def ImageName(self, ImageName):
+        self._ImageName = ImageName
+
+    @property
+    def ScanStatus(self):
+        r"""<p>任务状态</p><p>枚举值：</p><ul><li>FINISHED： 扫描完成</li><li>SCANNING： 扫描中</li><li>CANCELLED： 已取消</li><li>SCAN_EXCEPTION： 扫描异常</li></ul>
+        :rtype: str
+        """
+        return self._ScanStatus
+
+    @ScanStatus.setter
+    def ScanStatus(self, ScanStatus):
+        self._ScanStatus = ScanStatus
+
+    @property
+    def FailedReason(self):
+        r"""<p>失败原因</p>
+        :rtype: str
+        """
+        return self._FailedReason
+
+    @FailedReason.setter
+    def FailedReason(self, FailedReason):
+        self._FailedReason = FailedReason
+
+    @property
+    def Solution(self):
+        r"""<p>解决方案</p>
+        :rtype: str
+        """
+        return self._Solution
+
+    @Solution.setter
+    def Solution(self, Solution):
+        self._Solution = Solution
+
+    @property
+    def OwnerAccountName(self):
+        r"""<p>定时任务所属账号名</p>
+        :rtype: str
+        """
+        return self._OwnerAccountName
+
+    @OwnerAccountName.setter
+    def OwnerAccountName(self, OwnerAccountName):
+        self._OwnerAccountName = OwnerAccountName
+
+    @property
+    def OwnerUin(self):
+        r"""<p>定时任务所属账号uin</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
+    @property
+    def OwnerAppId(self):
+        r"""<p>定时任务所属账号appid</p>
+        :rtype: int
+        """
+        return self._OwnerAppId
+
+    @OwnerAppId.setter
+    def OwnerAppId(self, OwnerAppId):
+        self._OwnerAppId = OwnerAppId
+
+    @property
+    def IsLatestImage(self):
+        r"""<p>是否最新镜像</p>
+        :rtype: bool
+        """
+        return self._IsLatestImage
+
+    @IsLatestImage.setter
+    def IsLatestImage(self, IsLatestImage):
+        self._IsLatestImage = IsLatestImage
+
+    @property
+    def ImageRepoAddress(self):
+        r"""<p>镜像地址</p>
+        :rtype: str
+        """
+        return self._ImageRepoAddress
+
+    @ImageRepoAddress.setter
+    def ImageRepoAddress(self, ImageRepoAddress):
+        self._ImageRepoAddress = ImageRepoAddress
+
+    @property
+    def ImageTag(self):
+        r"""<p>镜像tag</p>
+        :rtype: str
+        """
+        return self._ImageTag
+
+    @ImageTag.setter
+    def ImageTag(self, ImageTag):
+        self._ImageTag = ImageTag
+
+
+    def _deserialize(self, params):
+        self._SubTaskId = params.get("SubTaskId")
+        self._ImageId = params.get("ImageId")
+        self._ImageName = params.get("ImageName")
+        self._ScanStatus = params.get("ScanStatus")
+        self._FailedReason = params.get("FailedReason")
+        self._Solution = params.get("Solution")
+        self._OwnerAccountName = params.get("OwnerAccountName")
+        self._OwnerUin = params.get("OwnerUin")
+        self._OwnerAppId = params.get("OwnerAppId")
+        self._IsLatestImage = params.get("IsLatestImage")
+        self._ImageRepoAddress = params.get("ImageRepoAddress")
+        self._ImageTag = params.get("ImageTag")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LocalImageScanTaskInfo(AbstractModel):
+    r"""本地镜像扫描任务信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>任务id</p>
+        :type Id: int
+        :param _TimedScanConfigId: <p>定时扫描任务id</p>
+        :type TimedScanConfigId: int
+        :param _AutoMatchMode: <p>自动匹配模式</p><p>枚举值：</p><ul><li>BY_CLUSTER： 按集群选择</li><li>LATEST_VERSION： 仅扫描最新版本镜像</li><li>LOCAL_IMAGE： 本地镜像</li></ul>
+        :type AutoMatchMode: list of str
+        :param _ScopeMode: <p>扫描资产模式</p><p>枚举值：</p><ul><li>ALL： 全部</li><li>MANUAL： 手动选择</li><li>AUTO_MATCH： 自动匹配</li></ul>
+        :type ScopeMode: str
+        :param _TriggerType: <p>任务触发类型</p><p>枚举值：</p><ul><li>TIMED： 定时任务</li><li>MANUAL： 手动触发</li></ul>
+        :type TriggerType: str
+        :param _ScanType: <p>扫描类别</p><p>枚举值：</p><ul><li>CVE： 漏洞</li><li>RISK： 风险</li><li>VIRUS： 木马</li></ul>
+        :type ScanType: list of str
+        :param _ImageIds: <p>扫描的镜像id</p>
+        :type ImageIds: list of int non-negative
+        :param _Status: <p>任务状态</p><p>枚举值：</p><ul><li>RUNNING： 执行中</li><li>SUCCESS： 任务成功</li><li>TIMEOUT： 任务超时</li><li>FAILED： 任务失败</li><li>CANCELLED： 已取消</li></ul>
+        :type Status: str
+        :param _OwnerAccountName: <p>定时任务所属账号名</p>
+        :type OwnerAccountName: str
+        :param _OwnerAppId: <p>定时任务所属账号appid</p>
+        :type OwnerAppId: int
+        :param _OwnerUin: <p>定时任务所属账号uin</p>
+        :type OwnerUin: str
+        :param _ScanImageCount: <p>扫描镜像数</p>
+        :type ScanImageCount: int
+        :param _SuccessImageCount: <p>扫描成功镜像数</p>
+        :type SuccessImageCount: int
+        :param _FailureImageCount: <p>扫描失败镜像数</p>
+        :type FailureImageCount: int
+        :param _IgnoredImageCount: <p>任务忽略的镜像数</p>
+        :type IgnoredImageCount: int
+        :param _CancelledImageCount: <p>任务被取消镜像数</p>
+        :type CancelledImageCount: int
+        :param _ScanStartTime: <p>扫描启动时间</p><p>参数格式：hh:mm</p>
+        :type ScanStartTime: str
+        :param _ScanEndTime: <p>扫描停止时间</p><p>参数格式：hh:mm</p>
+        :type ScanEndTime: str
+        :param _Timeout: <p>超时时间，单位秒</p>
+        :type Timeout: int
+        :param _CancelReason: <p>任务取消原因</p>
+        :type CancelReason: str
+        :param _Name: <p>任务名</p>
+        :type Name: str
+        :param _Schedule: <p>扫描任务调度配置</p>
+        :type Schedule: :class:`tencentcloud.csip.v20221121.models.ImageScanScheduleConfig`
+        :param _Target: <p>扫描任务目标</p>
+        :type Target: :class:`tencentcloud.csip.v20221121.models.ImageScanAssetTarget`
+        :param _Filter: <p>扫描任务过滤配置</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.ImageScanRegistryFilter`
+        """
+        self._Id = None
+        self._TimedScanConfigId = None
+        self._AutoMatchMode = None
+        self._ScopeMode = None
+        self._TriggerType = None
+        self._ScanType = None
+        self._ImageIds = None
+        self._Status = None
+        self._OwnerAccountName = None
+        self._OwnerAppId = None
+        self._OwnerUin = None
+        self._ScanImageCount = None
+        self._SuccessImageCount = None
+        self._FailureImageCount = None
+        self._IgnoredImageCount = None
+        self._CancelledImageCount = None
+        self._ScanStartTime = None
+        self._ScanEndTime = None
+        self._Timeout = None
+        self._CancelReason = None
+        self._Name = None
+        self._Schedule = None
+        self._Target = None
+        self._Filter = None
+
+    @property
+    def Id(self):
+        r"""<p>任务id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def TimedScanConfigId(self):
+        r"""<p>定时扫描任务id</p>
+        :rtype: int
+        """
+        return self._TimedScanConfigId
+
+    @TimedScanConfigId.setter
+    def TimedScanConfigId(self, TimedScanConfigId):
+        self._TimedScanConfigId = TimedScanConfigId
+
+    @property
+    def AutoMatchMode(self):
+        r"""<p>自动匹配模式</p><p>枚举值：</p><ul><li>BY_CLUSTER： 按集群选择</li><li>LATEST_VERSION： 仅扫描最新版本镜像</li><li>LOCAL_IMAGE： 本地镜像</li></ul>
+        :rtype: list of str
+        """
+        return self._AutoMatchMode
+
+    @AutoMatchMode.setter
+    def AutoMatchMode(self, AutoMatchMode):
+        self._AutoMatchMode = AutoMatchMode
+
+    @property
+    def ScopeMode(self):
+        r"""<p>扫描资产模式</p><p>枚举值：</p><ul><li>ALL： 全部</li><li>MANUAL： 手动选择</li><li>AUTO_MATCH： 自动匹配</li></ul>
+        :rtype: str
+        """
+        return self._ScopeMode
+
+    @ScopeMode.setter
+    def ScopeMode(self, ScopeMode):
+        self._ScopeMode = ScopeMode
+
+    @property
+    def TriggerType(self):
+        r"""<p>任务触发类型</p><p>枚举值：</p><ul><li>TIMED： 定时任务</li><li>MANUAL： 手动触发</li></ul>
+        :rtype: str
+        """
+        return self._TriggerType
+
+    @TriggerType.setter
+    def TriggerType(self, TriggerType):
+        self._TriggerType = TriggerType
+
+    @property
+    def ScanType(self):
+        r"""<p>扫描类别</p><p>枚举值：</p><ul><li>CVE： 漏洞</li><li>RISK： 风险</li><li>VIRUS： 木马</li></ul>
+        :rtype: list of str
+        """
+        return self._ScanType
+
+    @ScanType.setter
+    def ScanType(self, ScanType):
+        self._ScanType = ScanType
+
+    @property
+    def ImageIds(self):
+        r"""<p>扫描的镜像id</p>
+        :rtype: list of int non-negative
+        """
+        return self._ImageIds
+
+    @ImageIds.setter
+    def ImageIds(self, ImageIds):
+        self._ImageIds = ImageIds
+
+    @property
+    def Status(self):
+        r"""<p>任务状态</p><p>枚举值：</p><ul><li>RUNNING： 执行中</li><li>SUCCESS： 任务成功</li><li>TIMEOUT： 任务超时</li><li>FAILED： 任务失败</li><li>CANCELLED： 已取消</li></ul>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def OwnerAccountName(self):
+        r"""<p>定时任务所属账号名</p>
+        :rtype: str
+        """
+        return self._OwnerAccountName
+
+    @OwnerAccountName.setter
+    def OwnerAccountName(self, OwnerAccountName):
+        self._OwnerAccountName = OwnerAccountName
+
+    @property
+    def OwnerAppId(self):
+        r"""<p>定时任务所属账号appid</p>
+        :rtype: int
+        """
+        return self._OwnerAppId
+
+    @OwnerAppId.setter
+    def OwnerAppId(self, OwnerAppId):
+        self._OwnerAppId = OwnerAppId
+
+    @property
+    def OwnerUin(self):
+        r"""<p>定时任务所属账号uin</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
+    @property
+    def ScanImageCount(self):
+        r"""<p>扫描镜像数</p>
+        :rtype: int
+        """
+        return self._ScanImageCount
+
+    @ScanImageCount.setter
+    def ScanImageCount(self, ScanImageCount):
+        self._ScanImageCount = ScanImageCount
+
+    @property
+    def SuccessImageCount(self):
+        r"""<p>扫描成功镜像数</p>
+        :rtype: int
+        """
+        return self._SuccessImageCount
+
+    @SuccessImageCount.setter
+    def SuccessImageCount(self, SuccessImageCount):
+        self._SuccessImageCount = SuccessImageCount
+
+    @property
+    def FailureImageCount(self):
+        r"""<p>扫描失败镜像数</p>
+        :rtype: int
+        """
+        return self._FailureImageCount
+
+    @FailureImageCount.setter
+    def FailureImageCount(self, FailureImageCount):
+        self._FailureImageCount = FailureImageCount
+
+    @property
+    def IgnoredImageCount(self):
+        r"""<p>任务忽略的镜像数</p>
+        :rtype: int
+        """
+        return self._IgnoredImageCount
+
+    @IgnoredImageCount.setter
+    def IgnoredImageCount(self, IgnoredImageCount):
+        self._IgnoredImageCount = IgnoredImageCount
+
+    @property
+    def CancelledImageCount(self):
+        r"""<p>任务被取消镜像数</p>
+        :rtype: int
+        """
+        return self._CancelledImageCount
+
+    @CancelledImageCount.setter
+    def CancelledImageCount(self, CancelledImageCount):
+        self._CancelledImageCount = CancelledImageCount
+
+    @property
+    def ScanStartTime(self):
+        r"""<p>扫描启动时间</p><p>参数格式：hh:mm</p>
+        :rtype: str
+        """
+        return self._ScanStartTime
+
+    @ScanStartTime.setter
+    def ScanStartTime(self, ScanStartTime):
+        self._ScanStartTime = ScanStartTime
+
+    @property
+    def ScanEndTime(self):
+        r"""<p>扫描停止时间</p><p>参数格式：hh:mm</p>
+        :rtype: str
+        """
+        return self._ScanEndTime
+
+    @ScanEndTime.setter
+    def ScanEndTime(self, ScanEndTime):
+        self._ScanEndTime = ScanEndTime
+
+    @property
+    def Timeout(self):
+        r"""<p>超时时间，单位秒</p>
+        :rtype: int
+        """
+        return self._Timeout
+
+    @Timeout.setter
+    def Timeout(self, Timeout):
+        self._Timeout = Timeout
+
+    @property
+    def CancelReason(self):
+        r"""<p>任务取消原因</p>
+        :rtype: str
+        """
+        return self._CancelReason
+
+    @CancelReason.setter
+    def CancelReason(self, CancelReason):
+        self._CancelReason = CancelReason
+
+    @property
+    def Name(self):
+        r"""<p>任务名</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Schedule(self):
+        r"""<p>扫描任务调度配置</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ImageScanScheduleConfig`
+        """
+        return self._Schedule
+
+    @Schedule.setter
+    def Schedule(self, Schedule):
+        self._Schedule = Schedule
+
+    @property
+    def Target(self):
+        r"""<p>扫描任务目标</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ImageScanAssetTarget`
+        """
+        return self._Target
+
+    @Target.setter
+    def Target(self, Target):
+        self._Target = Target
+
+    @property
+    def Filter(self):
+        r"""<p>扫描任务过滤配置</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ImageScanRegistryFilter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._TimedScanConfigId = params.get("TimedScanConfigId")
+        self._AutoMatchMode = params.get("AutoMatchMode")
+        self._ScopeMode = params.get("ScopeMode")
+        self._TriggerType = params.get("TriggerType")
+        self._ScanType = params.get("ScanType")
+        self._ImageIds = params.get("ImageIds")
+        self._Status = params.get("Status")
+        self._OwnerAccountName = params.get("OwnerAccountName")
+        self._OwnerAppId = params.get("OwnerAppId")
+        self._OwnerUin = params.get("OwnerUin")
+        self._ScanImageCount = params.get("ScanImageCount")
+        self._SuccessImageCount = params.get("SuccessImageCount")
+        self._FailureImageCount = params.get("FailureImageCount")
+        self._IgnoredImageCount = params.get("IgnoredImageCount")
+        self._CancelledImageCount = params.get("CancelledImageCount")
+        self._ScanStartTime = params.get("ScanStartTime")
+        self._ScanEndTime = params.get("ScanEndTime")
+        self._Timeout = params.get("Timeout")
+        self._CancelReason = params.get("CancelReason")
+        self._Name = params.get("Name")
+        if params.get("Schedule") is not None:
+            self._Schedule = ImageScanScheduleConfig()
+            self._Schedule._deserialize(params.get("Schedule"))
+        if params.get("Target") is not None:
+            self._Target = ImageScanAssetTarget()
+            self._Target._deserialize(params.get("Target"))
+        if params.get("Filter") is not None:
+            self._Filter = ImageScanRegistryFilter()
+            self._Filter._deserialize(params.get("Filter"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LocalImageSensitiveFile(AbstractModel):
+    r"""本地镜像敏感文件信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>镜像Id</p>
+        :type Id: int
+        :param _Category: <p>类别</p>
+        :type Category: list of str
+        :param _Level: <p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+        :type Level: str
+        :param _FirstFoundTime: <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type FirstFoundTime: str
+        :param _LatestFoundTime: <p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type LatestFoundTime: str
+        :param _FilePath: <p>文件路径</p>
+        :type FilePath: str
+        :param _FileName: <p>文件名</p>
+        :type FileName: str
+        :param _AffectedLocalImageCount: <p>影响本地镜像数</p>
+        :type AffectedLocalImageCount: int
+        :param _FileMd5: <p>风险文件md5</p>
+        :type FileMd5: str
+        :param _SecretFileAggId: <p>风险文件聚合id</p>
+        :type SecretFileAggId: str
+        """
+        self._Id = None
+        self._Category = None
+        self._Level = None
+        self._FirstFoundTime = None
+        self._LatestFoundTime = None
+        self._FilePath = None
+        self._FileName = None
+        self._AffectedLocalImageCount = None
+        self._FileMd5 = None
+        self._SecretFileAggId = None
+
+    @property
+    def Id(self):
+        r"""<p>镜像Id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Category(self):
+        r"""<p>类别</p>
+        :rtype: list of str
+        """
+        return self._Category
+
+    @Category.setter
+    def Category(self, Category):
+        self._Category = Category
+
+    @property
+    def Level(self):
+        r"""<p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+        :rtype: str
+        """
+        return self._Level
+
+    @Level.setter
+    def Level(self, Level):
+        self._Level = Level
+
+    @property
+    def FirstFoundTime(self):
+        r"""<p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._FirstFoundTime
+
+    @FirstFoundTime.setter
+    def FirstFoundTime(self, FirstFoundTime):
+        self._FirstFoundTime = FirstFoundTime
+
+    @property
+    def LatestFoundTime(self):
+        r"""<p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._LatestFoundTime
+
+    @LatestFoundTime.setter
+    def LatestFoundTime(self, LatestFoundTime):
+        self._LatestFoundTime = LatestFoundTime
+
+    @property
+    def FilePath(self):
+        r"""<p>文件路径</p>
+        :rtype: str
+        """
+        return self._FilePath
+
+    @FilePath.setter
+    def FilePath(self, FilePath):
+        self._FilePath = FilePath
+
+    @property
+    def FileName(self):
+        r"""<p>文件名</p>
+        :rtype: str
+        """
+        return self._FileName
+
+    @FileName.setter
+    def FileName(self, FileName):
+        self._FileName = FileName
+
+    @property
+    def AffectedLocalImageCount(self):
+        r"""<p>影响本地镜像数</p>
+        :rtype: int
+        """
+        return self._AffectedLocalImageCount
+
+    @AffectedLocalImageCount.setter
+    def AffectedLocalImageCount(self, AffectedLocalImageCount):
+        self._AffectedLocalImageCount = AffectedLocalImageCount
+
+    @property
+    def FileMd5(self):
+        r"""<p>风险文件md5</p>
+        :rtype: str
+        """
+        return self._FileMd5
+
+    @FileMd5.setter
+    def FileMd5(self, FileMd5):
+        self._FileMd5 = FileMd5
+
+    @property
+    def SecretFileAggId(self):
+        r"""<p>风险文件聚合id</p>
+        :rtype: str
+        """
+        return self._SecretFileAggId
+
+    @SecretFileAggId.setter
+    def SecretFileAggId(self, SecretFileAggId):
+        self._SecretFileAggId = SecretFileAggId
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._Category = params.get("Category")
+        self._Level = params.get("Level")
+        self._FirstFoundTime = params.get("FirstFoundTime")
+        self._LatestFoundTime = params.get("LatestFoundTime")
+        self._FilePath = params.get("FilePath")
+        self._FileName = params.get("FileName")
+        self._AffectedLocalImageCount = params.get("AffectedLocalImageCount")
+        self._FileMd5 = params.get("FileMd5")
+        self._SecretFileAggId = params.get("SecretFileAggId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LocalImageSensitiveFileDetail(AbstractModel):
+    r"""本地镜像敏感文件信息详情
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>镜像Id</p>
+        :type Id: int
+        :param _FilePath: <p>敏感文件路径</p>
+        :type FilePath: str
+        :param _FileName: <p>敏感文件名</p>
+        :type FileName: str
+        :param _FileMd5: <p>敏感文件md5</p>
+        :type FileMd5: str
+        :param _Category: <p>命中规则分类</p>
+        :type Category: list of str
+        :param _Level: <p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+        :type Level: str
+        :param _FirstFoundTime: <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type FirstFoundTime: str
+        :param _LatestFoundTime: <p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type LatestFoundTime: str
+        :param _MatchDetails: <p>敏感文件命中详情</p>
+        :type MatchDetails: list of ImageSensitiveFileMatchDetail
+        :param _SecretFileAggId: <p>敏感文件聚合id</p>
+        :type SecretFileAggId: str
+        :param _AffectedLocalImageCount: <p>影响本地镜像数</p>
+        :type AffectedLocalImageCount: int
+        """
+        self._Id = None
+        self._FilePath = None
+        self._FileName = None
+        self._FileMd5 = None
+        self._Category = None
+        self._Level = None
+        self._FirstFoundTime = None
+        self._LatestFoundTime = None
+        self._MatchDetails = None
+        self._SecretFileAggId = None
+        self._AffectedLocalImageCount = None
+
+    @property
+    def Id(self):
+        r"""<p>镜像Id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def FilePath(self):
+        r"""<p>敏感文件路径</p>
+        :rtype: str
+        """
+        return self._FilePath
+
+    @FilePath.setter
+    def FilePath(self, FilePath):
+        self._FilePath = FilePath
+
+    @property
+    def FileName(self):
+        r"""<p>敏感文件名</p>
+        :rtype: str
+        """
+        return self._FileName
+
+    @FileName.setter
+    def FileName(self, FileName):
+        self._FileName = FileName
+
+    @property
+    def FileMd5(self):
+        r"""<p>敏感文件md5</p>
+        :rtype: str
+        """
+        return self._FileMd5
+
+    @FileMd5.setter
+    def FileMd5(self, FileMd5):
+        self._FileMd5 = FileMd5
+
+    @property
+    def Category(self):
+        r"""<p>命中规则分类</p>
+        :rtype: list of str
+        """
+        return self._Category
+
+    @Category.setter
+    def Category(self, Category):
+        self._Category = Category
+
+    @property
+    def Level(self):
+        r"""<p>风险级别</p><p>枚举值：</p><ul><li>1： 低风险</li><li>2： 中分线</li><li>3： 高风险</li><li>4： 严重风险</li></ul>
+        :rtype: str
+        """
+        return self._Level
+
+    @Level.setter
+    def Level(self, Level):
+        self._Level = Level
+
+    @property
+    def FirstFoundTime(self):
+        r"""<p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._FirstFoundTime
+
+    @FirstFoundTime.setter
+    def FirstFoundTime(self, FirstFoundTime):
+        self._FirstFoundTime = FirstFoundTime
+
+    @property
+    def LatestFoundTime(self):
+        r"""<p>最近发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._LatestFoundTime
+
+    @LatestFoundTime.setter
+    def LatestFoundTime(self, LatestFoundTime):
+        self._LatestFoundTime = LatestFoundTime
+
+    @property
+    def MatchDetails(self):
+        r"""<p>敏感文件命中详情</p>
+        :rtype: list of ImageSensitiveFileMatchDetail
+        """
+        return self._MatchDetails
+
+    @MatchDetails.setter
+    def MatchDetails(self, MatchDetails):
+        self._MatchDetails = MatchDetails
+
+    @property
+    def SecretFileAggId(self):
+        r"""<p>敏感文件聚合id</p>
+        :rtype: str
+        """
+        return self._SecretFileAggId
+
+    @SecretFileAggId.setter
+    def SecretFileAggId(self, SecretFileAggId):
+        self._SecretFileAggId = SecretFileAggId
+
+    @property
+    def AffectedLocalImageCount(self):
+        r"""<p>影响本地镜像数</p>
+        :rtype: int
+        """
+        return self._AffectedLocalImageCount
+
+    @AffectedLocalImageCount.setter
+    def AffectedLocalImageCount(self, AffectedLocalImageCount):
+        self._AffectedLocalImageCount = AffectedLocalImageCount
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._FilePath = params.get("FilePath")
+        self._FileName = params.get("FileName")
+        self._FileMd5 = params.get("FileMd5")
+        self._Category = params.get("Category")
+        self._Level = params.get("Level")
+        self._FirstFoundTime = params.get("FirstFoundTime")
+        self._LatestFoundTime = params.get("LatestFoundTime")
+        if params.get("MatchDetails") is not None:
+            self._MatchDetails = []
+            for item in params.get("MatchDetails"):
+                obj = ImageSensitiveFileMatchDetail()
+                obj._deserialize(item)
+                self._MatchDetails.append(obj)
+        self._SecretFileAggId = params.get("SecretFileAggId")
+        self._AffectedLocalImageCount = params.get("AffectedLocalImageCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LocalImageTimedScanTaskInfo(AbstractModel):
+    r"""本地镜像周期扫描任务信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>任务id</p>
+        :type Id: int
+        :param _Name: <p>任务名</p>
+        :type Name: str
+        :param _Enable: <p>是否启用</p>
+        :type Enable: bool
+        :param _ScanType: <p>扫描类别</p><p>枚举值：</p><ul><li>CVE： 漏洞</li><li>RISK： 风险</li><li>VIRUS： 木马</li></ul>
+        :type ScanType: list of str
+        :param _Schedule: <p>定时任务调度配置</p>
+        :type Schedule: :class:`tencentcloud.csip.v20221121.models.ImageScanScheduleConfig`
+        :param _Target: <p>扫描目标镜像过滤配置</p>
+        :type Target: :class:`tencentcloud.csip.v20221121.models.ImageScanAssetTarget`
+        :param _Filter: <p>镜像过滤配置</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.ImageScanRegistryFilter`
+        :param _Timeout: <p>超时时间，单位秒</p>
+        :type Timeout: int
+        :param _LastScanTime: <p>最后扫描时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type LastScanTime: str
+        :param _OwnerAccountName: <p>定时任务所属账号名</p>
+        :type OwnerAccountName: str
+        :param _OwnerAppId: <p>定时任务所属账号appid</p>
+        :type OwnerAppId: int
+        :param _OwnerUin: <p>定时任务所属账号uin</p>
+        :type OwnerUin: str
+        :param _CreateTime: <p>配置创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type CreateTime: str
+        :param _UpdateTime: <p>配置更新时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type UpdateTime: str
+        """
+        self._Id = None
+        self._Name = None
+        self._Enable = None
+        self._ScanType = None
+        self._Schedule = None
+        self._Target = None
+        self._Filter = None
+        self._Timeout = None
+        self._LastScanTime = None
+        self._OwnerAccountName = None
+        self._OwnerAppId = None
+        self._OwnerUin = None
+        self._CreateTime = None
+        self._UpdateTime = None
+
+    @property
+    def Id(self):
+        r"""<p>任务id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Name(self):
+        r"""<p>任务名</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Enable(self):
+        r"""<p>是否启用</p>
+        :rtype: bool
+        """
+        return self._Enable
+
+    @Enable.setter
+    def Enable(self, Enable):
+        self._Enable = Enable
+
+    @property
+    def ScanType(self):
+        r"""<p>扫描类别</p><p>枚举值：</p><ul><li>CVE： 漏洞</li><li>RISK： 风险</li><li>VIRUS： 木马</li></ul>
+        :rtype: list of str
+        """
+        return self._ScanType
+
+    @ScanType.setter
+    def ScanType(self, ScanType):
+        self._ScanType = ScanType
+
+    @property
+    def Schedule(self):
+        r"""<p>定时任务调度配置</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ImageScanScheduleConfig`
+        """
+        return self._Schedule
+
+    @Schedule.setter
+    def Schedule(self, Schedule):
+        self._Schedule = Schedule
+
+    @property
+    def Target(self):
+        r"""<p>扫描目标镜像过滤配置</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ImageScanAssetTarget`
+        """
+        return self._Target
+
+    @Target.setter
+    def Target(self, Target):
+        self._Target = Target
+
+    @property
+    def Filter(self):
+        r"""<p>镜像过滤配置</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ImageScanRegistryFilter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def Timeout(self):
+        r"""<p>超时时间，单位秒</p>
+        :rtype: int
+        """
+        return self._Timeout
+
+    @Timeout.setter
+    def Timeout(self, Timeout):
+        self._Timeout = Timeout
+
+    @property
+    def LastScanTime(self):
+        r"""<p>最后扫描时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._LastScanTime
+
+    @LastScanTime.setter
+    def LastScanTime(self, LastScanTime):
+        self._LastScanTime = LastScanTime
+
+    @property
+    def OwnerAccountName(self):
+        r"""<p>定时任务所属账号名</p>
+        :rtype: str
+        """
+        return self._OwnerAccountName
+
+    @OwnerAccountName.setter
+    def OwnerAccountName(self, OwnerAccountName):
+        self._OwnerAccountName = OwnerAccountName
+
+    @property
+    def OwnerAppId(self):
+        r"""<p>定时任务所属账号appid</p>
+        :rtype: int
+        """
+        return self._OwnerAppId
+
+    @OwnerAppId.setter
+    def OwnerAppId(self, OwnerAppId):
+        self._OwnerAppId = OwnerAppId
+
+    @property
+    def OwnerUin(self):
+        r"""<p>定时任务所属账号uin</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
+    @property
+    def CreateTime(self):
+        r"""<p>配置创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def UpdateTime(self):
+        r"""<p>配置更新时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._Name = params.get("Name")
+        self._Enable = params.get("Enable")
+        self._ScanType = params.get("ScanType")
+        if params.get("Schedule") is not None:
+            self._Schedule = ImageScanScheduleConfig()
+            self._Schedule._deserialize(params.get("Schedule"))
+        if params.get("Target") is not None:
+            self._Target = ImageScanAssetTarget()
+            self._Target._deserialize(params.get("Target"))
+        if params.get("Filter") is not None:
+            self._Filter = ImageScanRegistryFilter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._Timeout = params.get("Timeout")
+        self._LastScanTime = params.get("LastScanTime")
+        self._OwnerAccountName = params.get("OwnerAccountName")
+        self._OwnerAppId = params.get("OwnerAppId")
+        self._OwnerUin = params.get("OwnerUin")
+        self._CreateTime = params.get("CreateTime")
+        self._UpdateTime = params.get("UpdateTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LocalImageVirus(AbstractModel):
+    r"""镜像病毒信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Path: <p>木马路径</p>
+        :type Path: str
+        :param _RiskLevel: <p>风险级别</p>
+        :type RiskLevel: str
+        :param _Category: <p>类别</p>
+        :type Category: str
+        :param _VirusName: <p>木马名</p>
+        :type VirusName: str
+        :param _Tags: <p>木马Tag</p>
+        :type Tags: str
+        :param _FileType: <p>文件类型</p>
+        :type FileType: str
+        :param _FileName: <p>文件名</p>
+        :type FileName: str
+        :param _FileMd5: <p>文件md5</p>
+        :type FileMd5: str
+        :param _FileSize: <p>文件大小</p>
+        :type FileSize: int
+        :param _FirstDetectedTime: <p>首次检测时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type FirstDetectedTime: str
+        :param _LatestDetectedTime: <p>最后检测时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type LatestDetectedTime: str
+        :param _ImageId: <p>镜像id</p>
+        :type ImageId: str
+        :param _OwnerAccountName: <p>所属账号名</p>
+        :type OwnerAccountName: str
+        :param _OwnerUin: <p>所属账号uin</p>
+        :type OwnerUin: str
+        :param _OwnerAppId: <p>所属账号appid</p>
+        :type OwnerAppId: int
+        :param _CheckPlatform: <p>检出平台</p>
+        :type CheckPlatform: str
+        :param _Id: <p>木马记录id</p>
+        :type Id: int
+        :param _Suggestion: <p>木马处置建议</p>
+        :type Suggestion: str
+        :param _Description: <p>木马描述</p>
+        :type Description: str
+        :param _VirusType: <p>木马类型</p>
+        :type VirusType: str
+        :param _AffectedLocalImageCount: <p>影响本地镜像数</p>
+        :type AffectedLocalImageCount: int
+        """
+        self._Path = None
+        self._RiskLevel = None
+        self._Category = None
+        self._VirusName = None
+        self._Tags = None
+        self._FileType = None
+        self._FileName = None
+        self._FileMd5 = None
+        self._FileSize = None
+        self._FirstDetectedTime = None
+        self._LatestDetectedTime = None
+        self._ImageId = None
+        self._OwnerAccountName = None
+        self._OwnerUin = None
+        self._OwnerAppId = None
+        self._CheckPlatform = None
+        self._Id = None
+        self._Suggestion = None
+        self._Description = None
+        self._VirusType = None
+        self._AffectedLocalImageCount = None
+
+    @property
+    def Path(self):
+        r"""<p>木马路径</p>
+        :rtype: str
+        """
+        return self._Path
+
+    @Path.setter
+    def Path(self, Path):
+        self._Path = Path
+
+    @property
+    def RiskLevel(self):
+        r"""<p>风险级别</p>
+        :rtype: str
+        """
+        return self._RiskLevel
+
+    @RiskLevel.setter
+    def RiskLevel(self, RiskLevel):
+        self._RiskLevel = RiskLevel
+
+    @property
+    def Category(self):
+        r"""<p>类别</p>
+        :rtype: str
+        """
+        return self._Category
+
+    @Category.setter
+    def Category(self, Category):
+        self._Category = Category
+
+    @property
+    def VirusName(self):
+        r"""<p>木马名</p>
+        :rtype: str
+        """
+        return self._VirusName
+
+    @VirusName.setter
+    def VirusName(self, VirusName):
+        self._VirusName = VirusName
+
+    @property
+    def Tags(self):
+        r"""<p>木马Tag</p>
+        :rtype: str
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
+    @property
+    def FileType(self):
+        r"""<p>文件类型</p>
+        :rtype: str
+        """
+        return self._FileType
+
+    @FileType.setter
+    def FileType(self, FileType):
+        self._FileType = FileType
+
+    @property
+    def FileName(self):
+        r"""<p>文件名</p>
+        :rtype: str
+        """
+        return self._FileName
+
+    @FileName.setter
+    def FileName(self, FileName):
+        self._FileName = FileName
+
+    @property
+    def FileMd5(self):
+        r"""<p>文件md5</p>
+        :rtype: str
+        """
+        return self._FileMd5
+
+    @FileMd5.setter
+    def FileMd5(self, FileMd5):
+        self._FileMd5 = FileMd5
+
+    @property
+    def FileSize(self):
+        r"""<p>文件大小</p>
+        :rtype: int
+        """
+        return self._FileSize
+
+    @FileSize.setter
+    def FileSize(self, FileSize):
+        self._FileSize = FileSize
+
+    @property
+    def FirstDetectedTime(self):
+        r"""<p>首次检测时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._FirstDetectedTime
+
+    @FirstDetectedTime.setter
+    def FirstDetectedTime(self, FirstDetectedTime):
+        self._FirstDetectedTime = FirstDetectedTime
+
+    @property
+    def LatestDetectedTime(self):
+        r"""<p>最后检测时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._LatestDetectedTime
+
+    @LatestDetectedTime.setter
+    def LatestDetectedTime(self, LatestDetectedTime):
+        self._LatestDetectedTime = LatestDetectedTime
+
+    @property
+    def ImageId(self):
+        r"""<p>镜像id</p>
+        :rtype: str
+        """
+        return self._ImageId
+
+    @ImageId.setter
+    def ImageId(self, ImageId):
+        self._ImageId = ImageId
+
+    @property
+    def OwnerAccountName(self):
+        r"""<p>所属账号名</p>
+        :rtype: str
+        """
+        return self._OwnerAccountName
+
+    @OwnerAccountName.setter
+    def OwnerAccountName(self, OwnerAccountName):
+        self._OwnerAccountName = OwnerAccountName
+
+    @property
+    def OwnerUin(self):
+        r"""<p>所属账号uin</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
+    @property
+    def OwnerAppId(self):
+        r"""<p>所属账号appid</p>
+        :rtype: int
+        """
+        return self._OwnerAppId
+
+    @OwnerAppId.setter
+    def OwnerAppId(self, OwnerAppId):
+        self._OwnerAppId = OwnerAppId
+
+    @property
+    def CheckPlatform(self):
+        r"""<p>检出平台</p>
+        :rtype: str
+        """
+        return self._CheckPlatform
+
+    @CheckPlatform.setter
+    def CheckPlatform(self, CheckPlatform):
+        self._CheckPlatform = CheckPlatform
+
+    @property
+    def Id(self):
+        r"""<p>木马记录id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Suggestion(self):
+        r"""<p>木马处置建议</p>
+        :rtype: str
+        """
+        return self._Suggestion
+
+    @Suggestion.setter
+    def Suggestion(self, Suggestion):
+        self._Suggestion = Suggestion
+
+    @property
+    def Description(self):
+        r"""<p>木马描述</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def VirusType(self):
+        r"""<p>木马类型</p>
+        :rtype: str
+        """
+        return self._VirusType
+
+    @VirusType.setter
+    def VirusType(self, VirusType):
+        self._VirusType = VirusType
+
+    @property
+    def AffectedLocalImageCount(self):
+        r"""<p>影响本地镜像数</p>
+        :rtype: int
+        """
+        return self._AffectedLocalImageCount
+
+    @AffectedLocalImageCount.setter
+    def AffectedLocalImageCount(self, AffectedLocalImageCount):
+        self._AffectedLocalImageCount = AffectedLocalImageCount
+
+
+    def _deserialize(self, params):
+        self._Path = params.get("Path")
+        self._RiskLevel = params.get("RiskLevel")
+        self._Category = params.get("Category")
+        self._VirusName = params.get("VirusName")
+        self._Tags = params.get("Tags")
+        self._FileType = params.get("FileType")
+        self._FileName = params.get("FileName")
+        self._FileMd5 = params.get("FileMd5")
+        self._FileSize = params.get("FileSize")
+        self._FirstDetectedTime = params.get("FirstDetectedTime")
+        self._LatestDetectedTime = params.get("LatestDetectedTime")
+        self._ImageId = params.get("ImageId")
+        self._OwnerAccountName = params.get("OwnerAccountName")
+        self._OwnerUin = params.get("OwnerUin")
+        self._OwnerAppId = params.get("OwnerAppId")
+        self._CheckPlatform = params.get("CheckPlatform")
+        self._Id = params.get("Id")
+        self._Suggestion = params.get("Suggestion")
+        self._Description = params.get("Description")
+        self._VirusType = params.get("VirusType")
+        self._AffectedLocalImageCount = params.get("AffectedLocalImageCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LocalImageVul(AbstractModel):
+    r"""本地镜像漏洞信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _OwnerAccountName: <p>所有者账号名</p>
+        :type OwnerAccountName: str
+        :param _OwnerUin: <p>所有者账号uin</p>
+        :type OwnerUin: str
+        :param _OwnerAppId: <p>所有者账号appid</p>
+        :type OwnerAppId: int
+        :param _ID: <p>记录id</p>
+        :type ID: int
+        :param _FirstFoundTime: <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type FirstFoundTime: str
+        :param _LatestFoundTime: <p>最后发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type LatestFoundTime: str
+        :param _VulInfo: <p>漏洞详情</p>
+        :type VulInfo: :class:`tencentcloud.csip.v20221121.models.ImageVulBaseInfo`
+        :param _ImageId: <p>镜像id</p>
+        :type ImageId: str
+        """
+        self._OwnerAccountName = None
+        self._OwnerUin = None
+        self._OwnerAppId = None
+        self._ID = None
+        self._FirstFoundTime = None
+        self._LatestFoundTime = None
+        self._VulInfo = None
+        self._ImageId = None
+
+    @property
+    def OwnerAccountName(self):
+        r"""<p>所有者账号名</p>
+        :rtype: str
+        """
+        return self._OwnerAccountName
+
+    @OwnerAccountName.setter
+    def OwnerAccountName(self, OwnerAccountName):
+        self._OwnerAccountName = OwnerAccountName
+
+    @property
+    def OwnerUin(self):
+        r"""<p>所有者账号uin</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
+    @property
+    def OwnerAppId(self):
+        r"""<p>所有者账号appid</p>
+        :rtype: int
+        """
+        return self._OwnerAppId
+
+    @OwnerAppId.setter
+    def OwnerAppId(self, OwnerAppId):
+        self._OwnerAppId = OwnerAppId
+
+    @property
+    def ID(self):
+        r"""<p>记录id</p>
+        :rtype: int
+        """
+        return self._ID
+
+    @ID.setter
+    def ID(self, ID):
+        self._ID = ID
+
+    @property
+    def FirstFoundTime(self):
+        r"""<p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._FirstFoundTime
+
+    @FirstFoundTime.setter
+    def FirstFoundTime(self, FirstFoundTime):
+        self._FirstFoundTime = FirstFoundTime
+
+    @property
+    def LatestFoundTime(self):
+        r"""<p>最后发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._LatestFoundTime
+
+    @LatestFoundTime.setter
+    def LatestFoundTime(self, LatestFoundTime):
+        self._LatestFoundTime = LatestFoundTime
+
+    @property
+    def VulInfo(self):
+        r"""<p>漏洞详情</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ImageVulBaseInfo`
+        """
+        return self._VulInfo
+
+    @VulInfo.setter
+    def VulInfo(self, VulInfo):
+        self._VulInfo = VulInfo
+
+    @property
+    def ImageId(self):
+        r"""<p>镜像id</p>
+        :rtype: str
+        """
+        return self._ImageId
+
+    @ImageId.setter
+    def ImageId(self, ImageId):
+        self._ImageId = ImageId
+
+
+    def _deserialize(self, params):
+        self._OwnerAccountName = params.get("OwnerAccountName")
+        self._OwnerUin = params.get("OwnerUin")
+        self._OwnerAppId = params.get("OwnerAppId")
+        self._ID = params.get("ID")
+        self._FirstFoundTime = params.get("FirstFoundTime")
+        self._LatestFoundTime = params.get("LatestFoundTime")
+        if params.get("VulInfo") is not None:
+            self._VulInfo = ImageVulBaseInfo()
+            self._VulInfo._deserialize(params.get("VulInfo"))
+        self._ImageId = params.get("ImageId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LocalImageVulSummary(AbstractModel):
+    r"""镜像漏洞信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _OwnerAccountName: <p>所有者账号名</p>
+        :type OwnerAccountName: str
+        :param _OwnerUin: <p>所有者账号uin</p>
+        :type OwnerUin: str
+        :param _OwnerAppId: <p>所有者账号appid</p>
+        :type OwnerAppId: int
+        :param _FirstFoundTime: <p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type FirstFoundTime: str
+        :param _LatestFoundTime: <p>最后发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :type LatestFoundTime: str
+        :param _VulInfo: <p>漏洞信息</p>
+        :type VulInfo: :class:`tencentcloud.csip.v20221121.models.ImageVulBaseInfo`
+        :param _ID: <p>记录id</p>
+        :type ID: int
+        :param _AffectedLocalImageCount: <p>影响本地镜像数</p>
+        :type AffectedLocalImageCount: int
+        """
+        self._OwnerAccountName = None
+        self._OwnerUin = None
+        self._OwnerAppId = None
+        self._FirstFoundTime = None
+        self._LatestFoundTime = None
+        self._VulInfo = None
+        self._ID = None
+        self._AffectedLocalImageCount = None
+
+    @property
+    def OwnerAccountName(self):
+        r"""<p>所有者账号名</p>
+        :rtype: str
+        """
+        return self._OwnerAccountName
+
+    @OwnerAccountName.setter
+    def OwnerAccountName(self, OwnerAccountName):
+        self._OwnerAccountName = OwnerAccountName
+
+    @property
+    def OwnerUin(self):
+        r"""<p>所有者账号uin</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
+    @property
+    def OwnerAppId(self):
+        r"""<p>所有者账号appid</p>
+        :rtype: int
+        """
+        return self._OwnerAppId
+
+    @OwnerAppId.setter
+    def OwnerAppId(self, OwnerAppId):
+        self._OwnerAppId = OwnerAppId
+
+    @property
+    def FirstFoundTime(self):
+        r"""<p>首次发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._FirstFoundTime
+
+    @FirstFoundTime.setter
+    def FirstFoundTime(self, FirstFoundTime):
+        self._FirstFoundTime = FirstFoundTime
+
+    @property
+    def LatestFoundTime(self):
+        r"""<p>最后发现时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+        :rtype: str
+        """
+        return self._LatestFoundTime
+
+    @LatestFoundTime.setter
+    def LatestFoundTime(self, LatestFoundTime):
+        self._LatestFoundTime = LatestFoundTime
+
+    @property
+    def VulInfo(self):
+        r"""<p>漏洞信息</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ImageVulBaseInfo`
+        """
+        return self._VulInfo
+
+    @VulInfo.setter
+    def VulInfo(self, VulInfo):
+        self._VulInfo = VulInfo
+
+    @property
+    def ID(self):
+        r"""<p>记录id</p>
+        :rtype: int
+        """
+        return self._ID
+
+    @ID.setter
+    def ID(self, ID):
+        self._ID = ID
+
+    @property
+    def AffectedLocalImageCount(self):
+        r"""<p>影响本地镜像数</p>
+        :rtype: int
+        """
+        return self._AffectedLocalImageCount
+
+    @AffectedLocalImageCount.setter
+    def AffectedLocalImageCount(self, AffectedLocalImageCount):
+        self._AffectedLocalImageCount = AffectedLocalImageCount
+
+
+    def _deserialize(self, params):
+        self._OwnerAccountName = params.get("OwnerAccountName")
+        self._OwnerUin = params.get("OwnerUin")
+        self._OwnerAppId = params.get("OwnerAppId")
+        self._FirstFoundTime = params.get("FirstFoundTime")
+        self._LatestFoundTime = params.get("LatestFoundTime")
+        if params.get("VulInfo") is not None:
+            self._VulInfo = ImageVulBaseInfo()
+            self._VulInfo._deserialize(params.get("VulInfo"))
+        self._ID = params.get("ID")
+        self._AffectedLocalImageCount = params.get("AffectedLocalImageCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LocalTimedScanTaskPreviewInfo(AbstractModel):
+    r"""本地镜像定时任务预览镜像信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>预览数据id</p>
+        :type Id: int
+        :param _ImageId: <p>镜像id</p>
+        :type ImageId: str
+        :param _ImageName: <p>镜像名</p>
+        :type ImageName: str
+        :param _OwnerAccountName: <p>定时任务所属账号名</p>
+        :type OwnerAccountName: str
+        :param _OwnerUin: <p>定时任务所属账号uin</p>
+        :type OwnerUin: str
+        :param _OwnerAppId: <p>定时任务所属账号appid</p>
+        :type OwnerAppId: int
+        :param _IsLatestImage: <p>是否最新镜像</p>
+        :type IsLatestImage: bool
+        :param _ImageRepoAddress: <p>镜像地址</p>
+        :type ImageRepoAddress: str
+        :param _ImageTag: <p>镜像tag</p>
+        :type ImageTag: str
+        """
+        self._Id = None
+        self._ImageId = None
+        self._ImageName = None
+        self._OwnerAccountName = None
+        self._OwnerUin = None
+        self._OwnerAppId = None
+        self._IsLatestImage = None
+        self._ImageRepoAddress = None
+        self._ImageTag = None
+
+    @property
+    def Id(self):
+        r"""<p>预览数据id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def ImageId(self):
+        r"""<p>镜像id</p>
+        :rtype: str
+        """
+        return self._ImageId
+
+    @ImageId.setter
+    def ImageId(self, ImageId):
+        self._ImageId = ImageId
+
+    @property
+    def ImageName(self):
+        r"""<p>镜像名</p>
+        :rtype: str
+        """
+        return self._ImageName
+
+    @ImageName.setter
+    def ImageName(self, ImageName):
+        self._ImageName = ImageName
+
+    @property
+    def OwnerAccountName(self):
+        r"""<p>定时任务所属账号名</p>
+        :rtype: str
+        """
+        return self._OwnerAccountName
+
+    @OwnerAccountName.setter
+    def OwnerAccountName(self, OwnerAccountName):
+        self._OwnerAccountName = OwnerAccountName
+
+    @property
+    def OwnerUin(self):
+        r"""<p>定时任务所属账号uin</p>
+        :rtype: str
+        """
+        return self._OwnerUin
+
+    @OwnerUin.setter
+    def OwnerUin(self, OwnerUin):
+        self._OwnerUin = OwnerUin
+
+    @property
+    def OwnerAppId(self):
+        r"""<p>定时任务所属账号appid</p>
+        :rtype: int
+        """
+        return self._OwnerAppId
+
+    @OwnerAppId.setter
+    def OwnerAppId(self, OwnerAppId):
+        self._OwnerAppId = OwnerAppId
+
+    @property
+    def IsLatestImage(self):
+        r"""<p>是否最新镜像</p>
+        :rtype: bool
+        """
+        return self._IsLatestImage
+
+    @IsLatestImage.setter
+    def IsLatestImage(self, IsLatestImage):
+        self._IsLatestImage = IsLatestImage
+
+    @property
+    def ImageRepoAddress(self):
+        r"""<p>镜像地址</p>
+        :rtype: str
+        """
+        return self._ImageRepoAddress
+
+    @ImageRepoAddress.setter
+    def ImageRepoAddress(self, ImageRepoAddress):
+        self._ImageRepoAddress = ImageRepoAddress
+
+    @property
+    def ImageTag(self):
+        r"""<p>镜像tag</p>
+        :rtype: str
+        """
+        return self._ImageTag
+
+    @ImageTag.setter
+    def ImageTag(self, ImageTag):
+        self._ImageTag = ImageTag
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._ImageId = params.get("ImageId")
+        self._ImageName = params.get("ImageName")
+        self._OwnerAccountName = params.get("OwnerAccountName")
+        self._OwnerUin = params.get("OwnerUin")
+        self._OwnerAppId = params.get("OwnerAppId")
+        self._IsLatestImage = params.get("IsLatestImage")
+        self._ImageRepoAddress = params.get("ImageRepoAddress")
+        self._ImageTag = params.get("ImageTag")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -179589,6 +196417,239 @@ class ModifyIaCTokenPeriodResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class ModifyImageBuildRiskWhitelistRequest(AbstractModel):
+    r"""ModifyImageBuildRiskWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RuleId: <p>木马白名单id</p>
+        :type RuleId: int
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Scope: <p>白名单生效范围</p>
+        :type Scope: int
+        :param _Remark: <p>备注</p>
+        :type Remark: str
+        :param _Status: <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+        :type Status: int
+        :param _Name: <p>白名单名称</p>
+        :type Name: str
+        """
+        self._RuleId = None
+        self._MemberId = None
+        self._Scope = None
+        self._Remark = None
+        self._Status = None
+        self._Name = None
+
+    @property
+    def RuleId(self):
+        r"""<p>木马白名单id</p>
+        :rtype: int
+        """
+        return self._RuleId
+
+    @RuleId.setter
+    def RuleId(self, RuleId):
+        self._RuleId = RuleId
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Scope(self):
+        r"""<p>白名单生效范围</p>
+        :rtype: int
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def Remark(self):
+        r"""<p>备注</p>
+        :rtype: str
+        """
+        return self._Remark
+
+    @Remark.setter
+    def Remark(self, Remark):
+        self._Remark = Remark
+
+    @property
+    def Status(self):
+        r"""<p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Name(self):
+        r"""<p>白名单名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+
+    def _deserialize(self, params):
+        self._RuleId = params.get("RuleId")
+        self._MemberId = params.get("MemberId")
+        self._Scope = params.get("Scope")
+        self._Remark = params.get("Remark")
+        self._Status = params.get("Status")
+        self._Name = params.get("Name")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyImageBuildRiskWhitelistResponse(AbstractModel):
+    r"""ModifyImageBuildRiskWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyImageCICDAccessTokenRequest(AbstractModel):
+    r"""ModifyImageCICDAccessToken请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Id: <p>镜像仓库id</p>
+        :type Id: int
+        :param _Period: <p>扫描结果存储时长</p>
+        :type Period: int
+        """
+        self._MemberId = None
+        self._Id = None
+        self._Period = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Id(self):
+        r"""<p>镜像仓库id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Period(self):
+        r"""<p>扫描结果存储时长</p>
+        :rtype: int
+        """
+        return self._Period
+
+    @Period.setter
+    def Period(self, Period):
+        self._Period = Period
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._Id = params.get("Id")
+        self._Period = params.get("Period")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyImageCICDAccessTokenResponse(AbstractModel):
+    r"""ModifyImageCICDAccessToken返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class ModifyImageRegistryRequest(AbstractModel):
     r"""ModifyImageRegistry请求参数结构体
 
@@ -180088,6 +197149,145 @@ class ModifyImageRegistryTimedScanTaskConfigResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class ModifyImageSensitiveFileWhitelistRequest(AbstractModel):
+    r"""ModifyImageSensitiveFileWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RuleId: <p>木马白名单id</p>
+        :type RuleId: int
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Scope: <p>白名单生效范围</p>
+        :type Scope: int
+        :param _Remark: <p>备注</p>
+        :type Remark: str
+        :param _Status: <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+        :type Status: int
+        :param _Name: <p>白名单名称</p>
+        :type Name: str
+        """
+        self._RuleId = None
+        self._MemberId = None
+        self._Scope = None
+        self._Remark = None
+        self._Status = None
+        self._Name = None
+
+    @property
+    def RuleId(self):
+        r"""<p>木马白名单id</p>
+        :rtype: int
+        """
+        return self._RuleId
+
+    @RuleId.setter
+    def RuleId(self, RuleId):
+        self._RuleId = RuleId
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Scope(self):
+        r"""<p>白名单生效范围</p>
+        :rtype: int
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def Remark(self):
+        r"""<p>备注</p>
+        :rtype: str
+        """
+        return self._Remark
+
+    @Remark.setter
+    def Remark(self, Remark):
+        self._Remark = Remark
+
+    @property
+    def Status(self):
+        r"""<p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Name(self):
+        r"""<p>白名单名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+
+    def _deserialize(self, params):
+        self._RuleId = params.get("RuleId")
+        self._MemberId = params.get("MemberId")
+        self._Scope = params.get("Scope")
+        self._Remark = params.get("Remark")
+        self._Status = params.get("Status")
+        self._Name = params.get("Name")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyImageSensitiveFileWhitelistResponse(AbstractModel):
+    r"""ModifyImageSensitiveFileWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class ModifyImageSensitiveWhitelistRequest(AbstractModel):
     r"""ModifyImageSensitiveWhitelist请求参数结构体
 
@@ -180539,6 +197739,797 @@ class ModifyImageVulWhitelistRequest(AbstractModel):
 
 class ModifyImageVulWhitelistResponse(AbstractModel):
     r"""ModifyImageVulWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyLocalImageBuildRiskWhitelistRequest(AbstractModel):
+    r"""ModifyLocalImageBuildRiskWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RuleId: <p>木马白名单id</p>
+        :type RuleId: int
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Scope: <p>白名单生效范围</p>
+        :type Scope: int
+        :param _Remark: <p>备注</p>
+        :type Remark: str
+        :param _Status: <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+        :type Status: int
+        :param _Name: <p>白名单名称</p>
+        :type Name: str
+        """
+        self._RuleId = None
+        self._MemberId = None
+        self._Scope = None
+        self._Remark = None
+        self._Status = None
+        self._Name = None
+
+    @property
+    def RuleId(self):
+        r"""<p>木马白名单id</p>
+        :rtype: int
+        """
+        return self._RuleId
+
+    @RuleId.setter
+    def RuleId(self, RuleId):
+        self._RuleId = RuleId
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Scope(self):
+        r"""<p>白名单生效范围</p>
+        :rtype: int
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def Remark(self):
+        r"""<p>备注</p>
+        :rtype: str
+        """
+        return self._Remark
+
+    @Remark.setter
+    def Remark(self, Remark):
+        self._Remark = Remark
+
+    @property
+    def Status(self):
+        r"""<p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Name(self):
+        r"""<p>白名单名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+
+    def _deserialize(self, params):
+        self._RuleId = params.get("RuleId")
+        self._MemberId = params.get("MemberId")
+        self._Scope = params.get("Scope")
+        self._Remark = params.get("Remark")
+        self._Status = params.get("Status")
+        self._Name = params.get("Name")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyLocalImageBuildRiskWhitelistResponse(AbstractModel):
+    r"""ModifyLocalImageBuildRiskWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyLocalImageSensitiveFileWhitelistRequest(AbstractModel):
+    r"""ModifyLocalImageSensitiveFileWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RuleId: <p>木马白名单id</p>
+        :type RuleId: int
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Scope: <p>白名单生效范围</p>
+        :type Scope: int
+        :param _Remark: <p>备注</p>
+        :type Remark: str
+        :param _Status: <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+        :type Status: int
+        :param _Name: <p>白名单名称</p>
+        :type Name: str
+        """
+        self._RuleId = None
+        self._MemberId = None
+        self._Scope = None
+        self._Remark = None
+        self._Status = None
+        self._Name = None
+
+    @property
+    def RuleId(self):
+        r"""<p>木马白名单id</p>
+        :rtype: int
+        """
+        return self._RuleId
+
+    @RuleId.setter
+    def RuleId(self, RuleId):
+        self._RuleId = RuleId
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Scope(self):
+        r"""<p>白名单生效范围</p>
+        :rtype: int
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def Remark(self):
+        r"""<p>备注</p>
+        :rtype: str
+        """
+        return self._Remark
+
+    @Remark.setter
+    def Remark(self, Remark):
+        self._Remark = Remark
+
+    @property
+    def Status(self):
+        r"""<p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Name(self):
+        r"""<p>白名单名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+
+    def _deserialize(self, params):
+        self._RuleId = params.get("RuleId")
+        self._MemberId = params.get("MemberId")
+        self._Scope = params.get("Scope")
+        self._Remark = params.get("Remark")
+        self._Status = params.get("Status")
+        self._Name = params.get("Name")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyLocalImageSensitiveFileWhitelistResponse(AbstractModel):
+    r"""ModifyLocalImageSensitiveFileWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyLocalImageTimedScanTaskConfigRequest(AbstractModel):
+    r"""ModifyLocalImageTimedScanTaskConfig请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Id: <p>任务id</p>
+        :type Id: int
+        :param _Name: <p>任务名</p>
+        :type Name: str
+        :param _Enable: <p>是否启用</p>
+        :type Enable: bool
+        :param _ScanType: <p>扫描类别</p><p>枚举值：</p><ul><li>CVE： 漏洞</li><li>RISK： 风险</li><li>VIRUS： 木马</li></ul>
+        :type ScanType: list of str
+        :param _Schedule: <p>定时任务调度配置</p>
+        :type Schedule: :class:`tencentcloud.csip.v20221121.models.ImageScanScheduleConfig`
+        :param _Target: <p>扫描目标镜像过滤配置</p>
+        :type Target: :class:`tencentcloud.csip.v20221121.models.ImageScanAssetTarget`
+        :param _Filter: <p>镜像过滤配置</p>
+        :type Filter: :class:`tencentcloud.csip.v20221121.models.ImageScanRegistryFilter`
+        :param _Timeout: <p>超时时间，单位秒</p>
+        :type Timeout: int
+        """
+        self._MemberId = None
+        self._Id = None
+        self._Name = None
+        self._Enable = None
+        self._ScanType = None
+        self._Schedule = None
+        self._Target = None
+        self._Filter = None
+        self._Timeout = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Id(self):
+        r"""<p>任务id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def Name(self):
+        r"""<p>任务名</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+    @property
+    def Enable(self):
+        r"""<p>是否启用</p>
+        :rtype: bool
+        """
+        return self._Enable
+
+    @Enable.setter
+    def Enable(self, Enable):
+        self._Enable = Enable
+
+    @property
+    def ScanType(self):
+        r"""<p>扫描类别</p><p>枚举值：</p><ul><li>CVE： 漏洞</li><li>RISK： 风险</li><li>VIRUS： 木马</li></ul>
+        :rtype: list of str
+        """
+        return self._ScanType
+
+    @ScanType.setter
+    def ScanType(self, ScanType):
+        self._ScanType = ScanType
+
+    @property
+    def Schedule(self):
+        r"""<p>定时任务调度配置</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ImageScanScheduleConfig`
+        """
+        return self._Schedule
+
+    @Schedule.setter
+    def Schedule(self, Schedule):
+        self._Schedule = Schedule
+
+    @property
+    def Target(self):
+        r"""<p>扫描目标镜像过滤配置</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ImageScanAssetTarget`
+        """
+        return self._Target
+
+    @Target.setter
+    def Target(self, Target):
+        self._Target = Target
+
+    @property
+    def Filter(self):
+        r"""<p>镜像过滤配置</p>
+        :rtype: :class:`tencentcloud.csip.v20221121.models.ImageScanRegistryFilter`
+        """
+        return self._Filter
+
+    @Filter.setter
+    def Filter(self, Filter):
+        self._Filter = Filter
+
+    @property
+    def Timeout(self):
+        r"""<p>超时时间，单位秒</p>
+        :rtype: int
+        """
+        return self._Timeout
+
+    @Timeout.setter
+    def Timeout(self, Timeout):
+        self._Timeout = Timeout
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._Id = params.get("Id")
+        self._Name = params.get("Name")
+        self._Enable = params.get("Enable")
+        self._ScanType = params.get("ScanType")
+        if params.get("Schedule") is not None:
+            self._Schedule = ImageScanScheduleConfig()
+            self._Schedule._deserialize(params.get("Schedule"))
+        if params.get("Target") is not None:
+            self._Target = ImageScanAssetTarget()
+            self._Target._deserialize(params.get("Target"))
+        if params.get("Filter") is not None:
+            self._Filter = ImageScanRegistryFilter()
+            self._Filter._deserialize(params.get("Filter"))
+        self._Timeout = params.get("Timeout")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyLocalImageTimedScanTaskConfigResponse(AbstractModel):
+    r"""ModifyLocalImageTimedScanTaskConfig返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyLocalImageVirusWhitelistRequest(AbstractModel):
+    r"""ModifyLocalImageVirusWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RuleId: <p>木马白名单id</p>
+        :type RuleId: int
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _Md5List: <p>木马白名单md5</p>
+        :type Md5List: list of str
+        :param _Scope: <p>白名单生效范围</p>
+        :type Scope: int
+        :param _ImageIds: <p>生效白名单的镜像id列表</p>
+        :type ImageIds: list of str
+        :param _Remark: <p>备注</p>
+        :type Remark: str
+        :param _Status: <p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+        :type Status: int
+        :param _Name: <p>白名单名称</p>
+        :type Name: str
+        """
+        self._RuleId = None
+        self._MemberId = None
+        self._Md5List = None
+        self._Scope = None
+        self._ImageIds = None
+        self._Remark = None
+        self._Status = None
+        self._Name = None
+
+    @property
+    def RuleId(self):
+        r"""<p>木马白名单id</p>
+        :rtype: int
+        """
+        return self._RuleId
+
+    @RuleId.setter
+    def RuleId(self, RuleId):
+        self._RuleId = RuleId
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def Md5List(self):
+        r"""<p>木马白名单md5</p>
+        :rtype: list of str
+        """
+        return self._Md5List
+
+    @Md5List.setter
+    def Md5List(self, Md5List):
+        self._Md5List = Md5List
+
+    @property
+    def Scope(self):
+        r"""<p>白名单生效范围</p>
+        :rtype: int
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def ImageIds(self):
+        r"""<p>生效白名单的镜像id列表</p>
+        :rtype: list of str
+        """
+        return self._ImageIds
+
+    @ImageIds.setter
+    def ImageIds(self, ImageIds):
+        self._ImageIds = ImageIds
+
+    @property
+    def Remark(self):
+        r"""<p>备注</p>
+        :rtype: str
+        """
+        return self._Remark
+
+    @Remark.setter
+    def Remark(self, Remark):
+        self._Remark = Remark
+
+    @property
+    def Status(self):
+        r"""<p>是否启用</p><p>枚举值：</p><ul><li>0： 禁用</li><li>1： 启用</li></ul>
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Name(self):
+        r"""<p>白名单名称</p>
+        :rtype: str
+        """
+        return self._Name
+
+    @Name.setter
+    def Name(self, Name):
+        self._Name = Name
+
+
+    def _deserialize(self, params):
+        self._RuleId = params.get("RuleId")
+        self._MemberId = params.get("MemberId")
+        self._Md5List = params.get("Md5List")
+        self._Scope = params.get("Scope")
+        self._ImageIds = params.get("ImageIds")
+        self._Remark = params.get("Remark")
+        self._Status = params.get("Status")
+        self._Name = params.get("Name")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyLocalImageVirusWhitelistResponse(AbstractModel):
+    r"""ModifyLocalImageVirusWhitelist返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyLocalImageVulWhitelistRequest(AbstractModel):
+    r"""ModifyLocalImageVulWhitelist请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RuleId: <p>漏洞白名单id</p>
+        :type RuleId: int
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _PocId: <p>漏洞id</p>
+        :type PocId: str
+        :param _ImageIds: <p>镜像id</p>
+        :type ImageIds: list of str
+        :param _Scope: <p>生效范围</p>
+        :type Scope: int
+        :param _Status: <p>白名单状态</p>
+        :type Status: int
+        :param _Remark: <p>备注</p>
+        :type Remark: str
+        """
+        self._RuleId = None
+        self._MemberId = None
+        self._PocId = None
+        self._ImageIds = None
+        self._Scope = None
+        self._Status = None
+        self._Remark = None
+
+    @property
+    def RuleId(self):
+        r"""<p>漏洞白名单id</p>
+        :rtype: int
+        """
+        return self._RuleId
+
+    @RuleId.setter
+    def RuleId(self, RuleId):
+        self._RuleId = RuleId
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def PocId(self):
+        r"""<p>漏洞id</p>
+        :rtype: str
+        """
+        return self._PocId
+
+    @PocId.setter
+    def PocId(self, PocId):
+        self._PocId = PocId
+
+    @property
+    def ImageIds(self):
+        r"""<p>镜像id</p>
+        :rtype: list of str
+        """
+        return self._ImageIds
+
+    @ImageIds.setter
+    def ImageIds(self, ImageIds):
+        self._ImageIds = ImageIds
+
+    @property
+    def Scope(self):
+        r"""<p>生效范围</p>
+        :rtype: int
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def Status(self):
+        r"""<p>白名单状态</p>
+        :rtype: int
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Remark(self):
+        r"""<p>备注</p>
+        :rtype: str
+        """
+        return self._Remark
+
+    @Remark.setter
+    def Remark(self, Remark):
+        self._Remark = Remark
+
+
+    def _deserialize(self, params):
+        self._RuleId = params.get("RuleId")
+        self._MemberId = params.get("MemberId")
+        self._PocId = params.get("PocId")
+        self._ImageIds = params.get("ImageIds")
+        self._Scope = params.get("Scope")
+        self._Status = params.get("Status")
+        self._Remark = params.get("Remark")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyLocalImageVulWhitelistResponse(AbstractModel):
+    r"""ModifyLocalImageVulWhitelist返回参数结构体
 
     """
 
@@ -186035,9 +204026,9 @@ class ModifyRiskLoginDetectConfigEDRRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _OverseasIPEnable: <p>海外IP登录开关：0-关 1-开</p>
+        :param _OverseasIPEnable: <p>境外IP登录开关：0-关 1-开</p>
         :type OverseasIPEnable: int
-        :param _OverseasIPLevel: <p>海外IP登录告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+        :param _OverseasIPLevel: <p>境外IP登录告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
         :type OverseasIPLevel: int
         :param _UnusualAreaEnable: <p>IP非常用登录地开关：0-关 1-开</p>
         :type UnusualAreaEnable: int
@@ -186084,7 +204075,7 @@ class ModifyRiskLoginDetectConfigEDRRequest(AbstractModel):
 
     @property
     def OverseasIPEnable(self):
-        r"""<p>海外IP登录开关：0-关 1-开</p>
+        r"""<p>境外IP登录开关：0-关 1-开</p>
         :rtype: int
         """
         return self._OverseasIPEnable
@@ -186095,7 +204086,7 @@ class ModifyRiskLoginDetectConfigEDRRequest(AbstractModel):
 
     @property
     def OverseasIPLevel(self):
-        r"""<p>海外IP登录告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
+        r"""<p>境外IP登录告警等级：0高危，1提示，2中危，3低危 </p><p>枚举值：</p><ul><li>0： 高危</li><li>1： 提示</li><li>2： 中危</li><li>3： 低危</li></ul>
         :rtype: int
         """
         return self._OverseasIPLevel
@@ -188112,6 +206103,334 @@ class ModifySecurityScoreRuleResponse(AbstractModel):
                 obj = ScoreRuleItem()
                 obj._deserialize(item)
                 self._Rules.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyShareQuotaModule(AbstractModel):
+    r"""单模块共享账号编辑项
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Module: 计费模块
+枚举值：
+AKSK：云API异常监测
+DNS：DNS威胁监测
+SDL：日志分析
+DSPM：数据安全态势管理
+CSPM：云安全态势管理
+CWP：主机安全
+IMAGE_SCAN：容器镜像扫描
+CONTAINER：容器安全
+NET_SCAN：网络漏洞扫描
+        :type Module: str
+        :param _SharedAppIDList: 该模块最终的共享账号 AppID 列表（全量替换）。
+入参限制：需为组织内成员账号，最多为组织成员数，重复账号自动去重；不可管理账号以 NOT_MANAGED 剔除。账号可以不在本次 MemberId 所选列表内，但必须在订单账号的可管理范围内。传空数组（或省略该字段）表示关闭该模块共享。
+        :type SharedAppIDList: list of int
+        """
+        self._Module = None
+        self._SharedAppIDList = None
+
+    @property
+    def Module(self):
+        r"""计费模块
+枚举值：
+AKSK：云API异常监测
+DNS：DNS威胁监测
+SDL：日志分析
+DSPM：数据安全态势管理
+CSPM：云安全态势管理
+CWP：主机安全
+IMAGE_SCAN：容器镜像扫描
+CONTAINER：容器安全
+NET_SCAN：网络漏洞扫描
+        :rtype: str
+        """
+        return self._Module
+
+    @Module.setter
+    def Module(self, Module):
+        self._Module = Module
+
+    @property
+    def SharedAppIDList(self):
+        r"""该模块最终的共享账号 AppID 列表（全量替换）。
+入参限制：需为组织内成员账号，最多为组织成员数，重复账号自动去重；不可管理账号以 NOT_MANAGED 剔除。账号可以不在本次 MemberId 所选列表内，但必须在订单账号的可管理范围内。传空数组（或省略该字段）表示关闭该模块共享。
+        :rtype: list of int
+        """
+        return self._SharedAppIDList
+
+    @SharedAppIDList.setter
+    def SharedAppIDList(self, SharedAppIDList):
+        self._SharedAppIDList = SharedAppIDList
+
+
+    def _deserialize(self, params):
+        self._Module = params.get("Module")
+        self._SharedAppIDList = params.get("SharedAppIDList")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyShareQuotaModuleResult(AbstractModel):
+    r"""单模块处理结果
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Module: 计费模块
+枚举值：
+AKSK：云API异常监测
+DNS：DNS威胁监测
+SDL：日志分析
+DSPM：数据安全态势管理
+CSPM：云安全态势管理
+CWP：主机安全
+IMAGE_SCAN：容器镜像扫描
+CONTAINER：容器安全
+NET_SCAN：网络漏洞扫描
+        :type Module: str
+        :param _Status: 该模块是否写入成功。true 表示成功，false 表示失败，失败原因见 Msg。
+        :type Status: bool
+        :param _Msg: 模块级结果说明。写入成功为 success；传入账号被全部剔除时为 all shared appids skipped；失败时为失败原因（如 no active order）。
+        :type Msg: str
+        :param _SuccessAppIDList: 该模块实际写入共享的账号 AppID 列表（已剔除冲突账号）。最多为组织成员数，不支持重复；模块失败时为空数组。
+        :type SuccessAppIDList: list of int
+        :param _SkippedAppIDList: 该模块被剔除的账号及原因列表。最多为组织成员数；无剔除时为空数组。
+        :type SkippedAppIDList: list of SkippedAppInfo
+        """
+        self._Module = None
+        self._Status = None
+        self._Msg = None
+        self._SuccessAppIDList = None
+        self._SkippedAppIDList = None
+
+    @property
+    def Module(self):
+        r"""计费模块
+枚举值：
+AKSK：云API异常监测
+DNS：DNS威胁监测
+SDL：日志分析
+DSPM：数据安全态势管理
+CSPM：云安全态势管理
+CWP：主机安全
+IMAGE_SCAN：容器镜像扫描
+CONTAINER：容器安全
+NET_SCAN：网络漏洞扫描
+        :rtype: str
+        """
+        return self._Module
+
+    @Module.setter
+    def Module(self, Module):
+        self._Module = Module
+
+    @property
+    def Status(self):
+        r"""该模块是否写入成功。true 表示成功，false 表示失败，失败原因见 Msg。
+        :rtype: bool
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Msg(self):
+        r"""模块级结果说明。写入成功为 success；传入账号被全部剔除时为 all shared appids skipped；失败时为失败原因（如 no active order）。
+        :rtype: str
+        """
+        return self._Msg
+
+    @Msg.setter
+    def Msg(self, Msg):
+        self._Msg = Msg
+
+    @property
+    def SuccessAppIDList(self):
+        r"""该模块实际写入共享的账号 AppID 列表（已剔除冲突账号）。最多为组织成员数，不支持重复；模块失败时为空数组。
+        :rtype: list of int
+        """
+        return self._SuccessAppIDList
+
+    @SuccessAppIDList.setter
+    def SuccessAppIDList(self, SuccessAppIDList):
+        self._SuccessAppIDList = SuccessAppIDList
+
+    @property
+    def SkippedAppIDList(self):
+        r"""该模块被剔除的账号及原因列表。最多为组织成员数；无剔除时为空数组。
+        :rtype: list of SkippedAppInfo
+        """
+        return self._SkippedAppIDList
+
+    @SkippedAppIDList.setter
+    def SkippedAppIDList(self, SkippedAppIDList):
+        self._SkippedAppIDList = SkippedAppIDList
+
+
+    def _deserialize(self, params):
+        self._Module = params.get("Module")
+        self._Status = params.get("Status")
+        self._Msg = params.get("Msg")
+        self._SuccessAppIDList = params.get("SuccessAppIDList")
+        if params.get("SkippedAppIDList") is not None:
+            self._SkippedAppIDList = []
+            for item in params.get("SkippedAppIDList"):
+                obj = SkippedAppInfo()
+                obj._deserialize(item)
+                self._SkippedAppIDList.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyShareQuotaRequest(AbstractModel):
+    r"""ModifyShareQuota请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ModuleList: 各计费模块的共享账号编辑项。至少需传入一项，同一模块不可重复传入。
+        :type ModuleList: list of ModifyShareQuotaModule
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        """
+        self._ModuleList = None
+        self._MemberId = None
+
+    @property
+    def ModuleList(self):
+        r"""各计费模块的共享账号编辑项。至少需传入一项，同一模块不可重复传入。
+        :rtype: list of ModifyShareQuotaModule
+        """
+        return self._ModuleList
+
+    @ModuleList.setter
+    def ModuleList(self, ModuleList):
+        self._ModuleList = ModuleList
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+
+    def _deserialize(self, params):
+        if params.get("ModuleList") is not None:
+            self._ModuleList = []
+            for item in params.get("ModuleList"):
+                obj = ModifyShareQuotaModule()
+                obj._deserialize(item)
+                self._ModuleList.append(obj)
+        self._MemberId = params.get("MemberId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyShareQuotaResponse(AbstractModel):
+    r"""ModifyShareQuota返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Result: 请求处理结果。取值：0（请求已被正常处理，含部分账号被剔除或部分模块写入失败），明细见 ModuleResults。
+        :type Result: int
+        :param _Msg: 请求级结果说明。全部模块写入成功时为 success；任一模块失败时为 partial failure: <模块名列表>，模块级明细见 ModuleResults。
+        :type Msg: str
+        :param _ModuleResults: 各模块处理结果列表，顺序与请求 ModuleList 一致，最多 8 个。
+        :type ModuleResults: list of ModifyShareQuotaModuleResult
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Result = None
+        self._Msg = None
+        self._ModuleResults = None
+        self._RequestId = None
+
+    @property
+    def Result(self):
+        r"""请求处理结果。取值：0（请求已被正常处理，含部分账号被剔除或部分模块写入失败），明细见 ModuleResults。
+        :rtype: int
+        """
+        return self._Result
+
+    @Result.setter
+    def Result(self, Result):
+        self._Result = Result
+
+    @property
+    def Msg(self):
+        r"""请求级结果说明。全部模块写入成功时为 success；任一模块失败时为 partial failure: <模块名列表>，模块级明细见 ModuleResults。
+        :rtype: str
+        """
+        return self._Msg
+
+    @Msg.setter
+    def Msg(self, Msg):
+        self._Msg = Msg
+
+    @property
+    def ModuleResults(self):
+        r"""各模块处理结果列表，顺序与请求 ModuleList 一致，最多 8 个。
+        :rtype: list of ModifyShareQuotaModuleResult
+        """
+        return self._ModuleResults
+
+    @ModuleResults.setter
+    def ModuleResults(self, ModuleResults):
+        self._ModuleResults = ModuleResults
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Result = params.get("Result")
+        self._Msg = params.get("Msg")
+        if params.get("ModuleResults") is not None:
+            self._ModuleResults = []
+            for item in params.get("ModuleResults"):
+                obj = ModifyShareQuotaModuleResult()
+                obj._deserialize(item)
+                self._ModuleResults.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -193737,6 +212056,124 @@ class PortViewPortRisk(AbstractModel):
         self._Nick = params.get("Nick")
         self._Uin = params.get("Uin")
         self._Service = params.get("Service")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PostPayResourceInfo(AbstractModel):
+    r"""后付费资源信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Module: 后付费模块
+枚举值：
+COS_AUDIT_POST：对象存储异常检测后付费
+SKILL_SCAN_POST：Skill 安全检测后付费
+CONTAINER_POST：容器安全弹性扩容后付费
+CWP_POST：主机安全弹性扩容后付费
+        :type Module: str
+        :param _Status: 后付费资源状态
+枚举值：
+NOT_OPENED：未开通
+NORMAL：正常
+ISOLATED：隔离
+        :type Status: str
+        :param _ResourceId: 后付费资源 ID。未开通时为空字符串。
+        :type ResourceId: str
+        :param _BeginTime: 资源开始时间。无资源或开始时间为空时返回 1970-01-01T00:00:00Z。
+参数格式：YYYY-MM-DDTHH:mm:ssZ（ISO8601格式）
+        :type BeginTime: str
+        :param _InquireKeys: 该资源当前已开通的计费项，正常与隔离状态均返回；未开通时为空数组。
+后付费购买不限制计费项，是否生效取决于是否包含与预付费配置对应的预期项，可据此判断是否需要变配。
+        :type InquireKeys: list of str
+        """
+        self._Module = None
+        self._Status = None
+        self._ResourceId = None
+        self._BeginTime = None
+        self._InquireKeys = None
+
+    @property
+    def Module(self):
+        r"""后付费模块
+枚举值：
+COS_AUDIT_POST：对象存储异常检测后付费
+SKILL_SCAN_POST：Skill 安全检测后付费
+CONTAINER_POST：容器安全弹性扩容后付费
+CWP_POST：主机安全弹性扩容后付费
+        :rtype: str
+        """
+        return self._Module
+
+    @Module.setter
+    def Module(self, Module):
+        self._Module = Module
+
+    @property
+    def Status(self):
+        r"""后付费资源状态
+枚举值：
+NOT_OPENED：未开通
+NORMAL：正常
+ISOLATED：隔离
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def ResourceId(self):
+        r"""后付费资源 ID。未开通时为空字符串。
+        :rtype: str
+        """
+        return self._ResourceId
+
+    @ResourceId.setter
+    def ResourceId(self, ResourceId):
+        self._ResourceId = ResourceId
+
+    @property
+    def BeginTime(self):
+        r"""资源开始时间。无资源或开始时间为空时返回 1970-01-01T00:00:00Z。
+参数格式：YYYY-MM-DDTHH:mm:ssZ（ISO8601格式）
+        :rtype: str
+        """
+        return self._BeginTime
+
+    @BeginTime.setter
+    def BeginTime(self, BeginTime):
+        self._BeginTime = BeginTime
+
+    @property
+    def InquireKeys(self):
+        r"""该资源当前已开通的计费项，正常与隔离状态均返回；未开通时为空数组。
+后付费购买不限制计费项，是否生效取决于是否包含与预付费配置对应的预期项，可据此判断是否需要变配。
+        :rtype: list of str
+        """
+        return self._InquireKeys
+
+    @InquireKeys.setter
+    def InquireKeys(self, InquireKeys):
+        self._InquireKeys = InquireKeys
+
+
+    def _deserialize(self, params):
+        self._Module = params.get("Module")
+        self._Status = params.get("Status")
+        self._ResourceId = params.get("ResourceId")
+        self._BeginTime = params.get("BeginTime")
+        self._InquireKeys = params.get("InquireKeys")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -203080,6 +221517,197 @@ low：低危
         
 
 
+class ShareQuotaAppInfo(AbstractModel):
+    r"""账号信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AppID: 账号 AppID。
+        :type AppID: int
+        :param _Uin: 账号 UIN。
+        :type Uin: str
+        :param _NickName: 账号昵称。多云账号优先返回账号自填的标识名。
+        :type NickName: str
+        :param _CloudType: 账号所属云类型
+枚举值：
+0：腾讯云
+1：亚马逊云
+2：微软云
+3：谷歌云
+4：阿里云
+5：华为云
+        :type CloudType: int
+        """
+        self._AppID = None
+        self._Uin = None
+        self._NickName = None
+        self._CloudType = None
+
+    @property
+    def AppID(self):
+        r"""账号 AppID。
+        :rtype: int
+        """
+        return self._AppID
+
+    @AppID.setter
+    def AppID(self, AppID):
+        self._AppID = AppID
+
+    @property
+    def Uin(self):
+        r"""账号 UIN。
+        :rtype: str
+        """
+        return self._Uin
+
+    @Uin.setter
+    def Uin(self, Uin):
+        self._Uin = Uin
+
+    @property
+    def NickName(self):
+        r"""账号昵称。多云账号优先返回账号自填的标识名。
+        :rtype: str
+        """
+        return self._NickName
+
+    @NickName.setter
+    def NickName(self, NickName):
+        self._NickName = NickName
+
+    @property
+    def CloudType(self):
+        r"""账号所属云类型
+枚举值：
+0：腾讯云
+1：亚马逊云
+2：微软云
+3：谷歌云
+4：阿里云
+5：华为云
+        :rtype: int
+        """
+        return self._CloudType
+
+    @CloudType.setter
+    def CloudType(self, CloudType):
+        self._CloudType = CloudType
+
+
+    def _deserialize(self, params):
+        self._AppID = params.get("AppID")
+        self._Uin = params.get("Uin")
+        self._NickName = params.get("NickName")
+        self._CloudType = params.get("CloudType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ShareQuotaModuleInfo(AbstractModel):
+    r"""计费模块的共享配额信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Module: <p>计费模块<br>枚举值：<br>AKSK：云API异常监测<br>DNS：DNS威胁监测<br>SDL：日志分析<br>DSPM：数据安全态势管理<br>CSPM：云安全态势管理<br>CWP：主机安全<br>IMAGE_SCAN：容器镜像扫描<br>CONTAINER：容器安全<br>NET_SCAN：网络漏洞扫描</p>
+        :type Module: str
+        :param _HasOrder: <p>该模块是否有有效订单。true 表示有有效订单、可共享，false 表示无有效订单、不可共享。</p>
+        :type HasOrder: bool
+        :param _SharedAppIDList: <p>该模块当前已共享的账号 AppID 列表。最多为组织成员数，不支持重复；无有效订单时返回空数组。</p>
+        :type SharedAppIDList: list of int
+        :param _ShareableAppIDList: <p>该模块可共享给目标账号集合的 AppID 列表。最多为组织成员数，已排除操作者自身、已自行购买该模块配额的账号、已被其他账号共享该模块配额的账号；操作者无有效订单时返回空数组。</p>
+        :type ShareableAppIDList: list of int
+        :param _NonShareableReason: <p>不能共享原因。仅当目标账号为单个成员时返回，可共享时为空字符串；不可共享时取值与 ModifyShareQuota 接口的剔除原因一致：<br>SELF：目标账号为操作者自身<br>SELF_BOUGHT：目标账号已自行购买该模块配额<br>SHARED_BY_OTHER：目标账号已被其他账号共享该模块配额<br>NO_ORDER：操作者无该模块有效订单<br>目标账号为多个成员时恒为空字符串，可共享账号请通过 ShareableAppIDList 判断。</p>
+        :type NonShareableReason: str
+        """
+        self._Module = None
+        self._HasOrder = None
+        self._SharedAppIDList = None
+        self._ShareableAppIDList = None
+        self._NonShareableReason = None
+
+    @property
+    def Module(self):
+        r"""<p>计费模块<br>枚举值：<br>AKSK：云API异常监测<br>DNS：DNS威胁监测<br>SDL：日志分析<br>DSPM：数据安全态势管理<br>CSPM：云安全态势管理<br>CWP：主机安全<br>IMAGE_SCAN：容器镜像扫描<br>CONTAINER：容器安全<br>NET_SCAN：网络漏洞扫描</p>
+        :rtype: str
+        """
+        return self._Module
+
+    @Module.setter
+    def Module(self, Module):
+        self._Module = Module
+
+    @property
+    def HasOrder(self):
+        r"""<p>该模块是否有有效订单。true 表示有有效订单、可共享，false 表示无有效订单、不可共享。</p>
+        :rtype: bool
+        """
+        return self._HasOrder
+
+    @HasOrder.setter
+    def HasOrder(self, HasOrder):
+        self._HasOrder = HasOrder
+
+    @property
+    def SharedAppIDList(self):
+        r"""<p>该模块当前已共享的账号 AppID 列表。最多为组织成员数，不支持重复；无有效订单时返回空数组。</p>
+        :rtype: list of int
+        """
+        return self._SharedAppIDList
+
+    @SharedAppIDList.setter
+    def SharedAppIDList(self, SharedAppIDList):
+        self._SharedAppIDList = SharedAppIDList
+
+    @property
+    def ShareableAppIDList(self):
+        r"""<p>该模块可共享给目标账号集合的 AppID 列表。最多为组织成员数，已排除操作者自身、已自行购买该模块配额的账号、已被其他账号共享该模块配额的账号；操作者无有效订单时返回空数组。</p>
+        :rtype: list of int
+        """
+        return self._ShareableAppIDList
+
+    @ShareableAppIDList.setter
+    def ShareableAppIDList(self, ShareableAppIDList):
+        self._ShareableAppIDList = ShareableAppIDList
+
+    @property
+    def NonShareableReason(self):
+        r"""<p>不能共享原因。仅当目标账号为单个成员时返回，可共享时为空字符串；不可共享时取值与 ModifyShareQuota 接口的剔除原因一致：<br>SELF：目标账号为操作者自身<br>SELF_BOUGHT：目标账号已自行购买该模块配额<br>SHARED_BY_OTHER：目标账号已被其他账号共享该模块配额<br>NO_ORDER：操作者无该模块有效订单<br>目标账号为多个成员时恒为空字符串，可共享账号请通过 ShareableAppIDList 判断。</p>
+        :rtype: str
+        """
+        return self._NonShareableReason
+
+    @NonShareableReason.setter
+    def NonShareableReason(self, NonShareableReason):
+        self._NonShareableReason = NonShareableReason
+
+
+    def _deserialize(self, params):
+        self._Module = params.get("Module")
+        self._HasOrder = params.get("HasOrder")
+        self._SharedAppIDList = params.get("SharedAppIDList")
+        self._ShareableAppIDList = params.get("ShareableAppIDList")
+        self._NonShareableReason = params.get("NonShareableReason")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class SkillCapabilityTag(AbstractModel):
     r"""Skill 能力标签
 
@@ -204183,6 +222811,67 @@ class SkillState(AbstractModel):
         self._SkillInstallStatus = params.get("SkillInstallStatus")
         self._SkillInstallTime = params.get("SkillInstallTime")
         self._SkillInstallResult = params.get("SkillInstallResult")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SkippedAppInfo(AbstractModel):
+    r"""被剔除的账号及剔除原因
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AppID: 账号 AppID。
+        :type AppID: int
+        :param _Reason: 剔除原因
+枚举值：
+SELF：共享账号包含操作者自身
+NOT_MANAGED：该账号不在当前订单账号的可管理范围内
+SELF_BOUGHT：该账号已自行购买本模块配额
+SHARED_BY_OTHER：该账号已被其他账号共享本模块配额
+        :type Reason: str
+        """
+        self._AppID = None
+        self._Reason = None
+
+    @property
+    def AppID(self):
+        r"""账号 AppID。
+        :rtype: int
+        """
+        return self._AppID
+
+    @AppID.setter
+    def AppID(self, AppID):
+        self._AppID = AppID
+
+    @property
+    def Reason(self):
+        r"""剔除原因
+枚举值：
+SELF：共享账号包含操作者自身
+NOT_MANAGED：该账号不在当前订单账号的可管理范围内
+SELF_BOUGHT：该账号已自行购买本模块配额
+SHARED_BY_OTHER：该账号已被其他账号共享本模块配额
+        :rtype: str
+        """
+        return self._Reason
+
+    @Reason.setter
+    def Reason(self, Reason):
+        self._Reason = Reason
+
+
+    def _deserialize(self, params):
+        self._AppID = params.get("AppID")
+        self._Reason = params.get("Reason")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -205454,6 +224143,100 @@ class StopImageRegistryScanTaskRequest(AbstractModel):
 
 class StopImageRegistryScanTaskResponse(AbstractModel):
     r"""StopImageRegistryScanTask返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class StopLocalImageScanTaskRequest(AbstractModel):
+    r"""StopLocalImageScanTask请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MemberId: <p>集团账号的成员id</p>
+        :type MemberId: list of str
+        :param _ImageId: <p>镜像id</p>
+        :type ImageId: list of str
+        :param _TaskId: <p>扫描任务id</p>
+        :type TaskId: int
+        """
+        self._MemberId = None
+        self._ImageId = None
+        self._TaskId = None
+
+    @property
+    def MemberId(self):
+        r"""<p>集团账号的成员id</p>
+        :rtype: list of str
+        """
+        return self._MemberId
+
+    @MemberId.setter
+    def MemberId(self, MemberId):
+        self._MemberId = MemberId
+
+    @property
+    def ImageId(self):
+        r"""<p>镜像id</p>
+        :rtype: list of str
+        """
+        return self._ImageId
+
+    @ImageId.setter
+    def ImageId(self, ImageId):
+        self._ImageId = ImageId
+
+    @property
+    def TaskId(self):
+        r"""<p>扫描任务id</p>
+        :rtype: int
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+
+    def _deserialize(self, params):
+        self._MemberId = params.get("MemberId")
+        self._ImageId = params.get("ImageId")
+        self._TaskId = params.get("TaskId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class StopLocalImageScanTaskResponse(AbstractModel):
+    r"""StopLocalImageScanTask返回参数结构体
 
     """
 
@@ -213943,6 +232726,270 @@ class UserDspmInfo(AbstractModel):
         
 
 
+class UserImageScanInfo(AbstractModel):
+    r"""账号的容器镜像扫描配额信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AppID: 账号 AppID。
+        :type AppID: int
+        :param _Uin: 账号 UIN。账号不在集团成员中时为空字符串。
+        :type Uin: str
+        :param _NickName: 账号昵称。账号不在集团成员中时为空字符串。
+        :type NickName: str
+        :param _ImageScanNum: 所属订单的容器镜像扫描配额，单位：次。正式订单为购买量，试用订单为试用发放量。无配额时为 0。
+        :type ImageScanNum: int
+        :param _UsedCount: 所属订单在当前计费周期内已使用的配额，单位：次。按计费周期重置。无配额时为 0。
+        :type UsedCount: int
+        :param _TrialStatus: 所属订单是否为试用订单
+枚举值：
+0：非试用（正式、隔离订单或无订单）
+1：试用中
+试用订单与正式订单的配额字段口径相同，前端据此区分试用中的账号。
+        :type TrialStatus: int
+        :param _IsShared: 是否被其他账号共享容器镜像扫描配额
+枚举值：
+1：被共享
+2：未被共享
+账号已自行购买时恒为 2。
+        :type IsShared: int
+        :param _IsSelfBuy: 是否自行购买容器镜像扫描配额（包含正式、隔离、试用中的订单）
+枚举值：
+1：自行购买
+2：未自行购买
+        :type IsSelfBuy: int
+        :param _ShareFromAppID: 配额所属订单的账号 AppID。自行购买时为账号自身，被共享时为共享来源账号，无配额时为 0。
+        :type ShareFromAppID: int
+        :param _ShareFromNickName: ShareFromAppID 对应账号的昵称。无配额或该账号不在集团成员中时为空字符串。
+        :type ShareFromNickName: str
+        :param _Role: 账号在集团中的角色
+枚举值：
+admin：管理员
+delegatedAdmin：委派管理员
+member：普通成员
+账号不在集团成员中时为空字符串。
+        :type Role: str
+        :param _Department: 账号所属部门名称。未设置部门时为空字符串。
+        :type Department: str
+        :param _CloudType: 账号所属云类型
+枚举值：
+0：腾讯云
+1：亚马逊云
+2：微软云
+3：谷歌云
+4：阿里云
+5：华为云
+6：腾讯私有云
+        :type CloudType: int
+        """
+        self._AppID = None
+        self._Uin = None
+        self._NickName = None
+        self._ImageScanNum = None
+        self._UsedCount = None
+        self._TrialStatus = None
+        self._IsShared = None
+        self._IsSelfBuy = None
+        self._ShareFromAppID = None
+        self._ShareFromNickName = None
+        self._Role = None
+        self._Department = None
+        self._CloudType = None
+
+    @property
+    def AppID(self):
+        r"""账号 AppID。
+        :rtype: int
+        """
+        return self._AppID
+
+    @AppID.setter
+    def AppID(self, AppID):
+        self._AppID = AppID
+
+    @property
+    def Uin(self):
+        r"""账号 UIN。账号不在集团成员中时为空字符串。
+        :rtype: str
+        """
+        return self._Uin
+
+    @Uin.setter
+    def Uin(self, Uin):
+        self._Uin = Uin
+
+    @property
+    def NickName(self):
+        r"""账号昵称。账号不在集团成员中时为空字符串。
+        :rtype: str
+        """
+        return self._NickName
+
+    @NickName.setter
+    def NickName(self, NickName):
+        self._NickName = NickName
+
+    @property
+    def ImageScanNum(self):
+        r"""所属订单的容器镜像扫描配额，单位：次。正式订单为购买量，试用订单为试用发放量。无配额时为 0。
+        :rtype: int
+        """
+        return self._ImageScanNum
+
+    @ImageScanNum.setter
+    def ImageScanNum(self, ImageScanNum):
+        self._ImageScanNum = ImageScanNum
+
+    @property
+    def UsedCount(self):
+        r"""所属订单在当前计费周期内已使用的配额，单位：次。按计费周期重置。无配额时为 0。
+        :rtype: int
+        """
+        return self._UsedCount
+
+    @UsedCount.setter
+    def UsedCount(self, UsedCount):
+        self._UsedCount = UsedCount
+
+    @property
+    def TrialStatus(self):
+        r"""所属订单是否为试用订单
+枚举值：
+0：非试用（正式、隔离订单或无订单）
+1：试用中
+试用订单与正式订单的配额字段口径相同，前端据此区分试用中的账号。
+        :rtype: int
+        """
+        return self._TrialStatus
+
+    @TrialStatus.setter
+    def TrialStatus(self, TrialStatus):
+        self._TrialStatus = TrialStatus
+
+    @property
+    def IsShared(self):
+        r"""是否被其他账号共享容器镜像扫描配额
+枚举值：
+1：被共享
+2：未被共享
+账号已自行购买时恒为 2。
+        :rtype: int
+        """
+        return self._IsShared
+
+    @IsShared.setter
+    def IsShared(self, IsShared):
+        self._IsShared = IsShared
+
+    @property
+    def IsSelfBuy(self):
+        r"""是否自行购买容器镜像扫描配额（包含正式、隔离、试用中的订单）
+枚举值：
+1：自行购买
+2：未自行购买
+        :rtype: int
+        """
+        return self._IsSelfBuy
+
+    @IsSelfBuy.setter
+    def IsSelfBuy(self, IsSelfBuy):
+        self._IsSelfBuy = IsSelfBuy
+
+    @property
+    def ShareFromAppID(self):
+        r"""配额所属订单的账号 AppID。自行购买时为账号自身，被共享时为共享来源账号，无配额时为 0。
+        :rtype: int
+        """
+        return self._ShareFromAppID
+
+    @ShareFromAppID.setter
+    def ShareFromAppID(self, ShareFromAppID):
+        self._ShareFromAppID = ShareFromAppID
+
+    @property
+    def ShareFromNickName(self):
+        r"""ShareFromAppID 对应账号的昵称。无配额或该账号不在集团成员中时为空字符串。
+        :rtype: str
+        """
+        return self._ShareFromNickName
+
+    @ShareFromNickName.setter
+    def ShareFromNickName(self, ShareFromNickName):
+        self._ShareFromNickName = ShareFromNickName
+
+    @property
+    def Role(self):
+        r"""账号在集团中的角色
+枚举值：
+admin：管理员
+delegatedAdmin：委派管理员
+member：普通成员
+账号不在集团成员中时为空字符串。
+        :rtype: str
+        """
+        return self._Role
+
+    @Role.setter
+    def Role(self, Role):
+        self._Role = Role
+
+    @property
+    def Department(self):
+        r"""账号所属部门名称。未设置部门时为空字符串。
+        :rtype: str
+        """
+        return self._Department
+
+    @Department.setter
+    def Department(self, Department):
+        self._Department = Department
+
+    @property
+    def CloudType(self):
+        r"""账号所属云类型
+枚举值：
+0：腾讯云
+1：亚马逊云
+2：微软云
+3：谷歌云
+4：阿里云
+5：华为云
+6：腾讯私有云
+        :rtype: int
+        """
+        return self._CloudType
+
+    @CloudType.setter
+    def CloudType(self, CloudType):
+        self._CloudType = CloudType
+
+
+    def _deserialize(self, params):
+        self._AppID = params.get("AppID")
+        self._Uin = params.get("Uin")
+        self._NickName = params.get("NickName")
+        self._ImageScanNum = params.get("ImageScanNum")
+        self._UsedCount = params.get("UsedCount")
+        self._TrialStatus = params.get("TrialStatus")
+        self._IsShared = params.get("IsShared")
+        self._IsSelfBuy = params.get("IsSelfBuy")
+        self._ShareFromAppID = params.get("ShareFromAppID")
+        self._ShareFromNickName = params.get("ShareFromNickName")
+        self._Role = params.get("Role")
+        self._Department = params.get("Department")
+        self._CloudType = params.get("CloudType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class UserItem(AbstractModel):
     r"""用户信息
 
@@ -214134,6 +233181,232 @@ class UserItem(AbstractModel):
         self._ShareFromAppID = params.get("ShareFromAppID")
         self._ShareFromUser = params.get("ShareFromUser")
         self._IsTrialOrder = params.get("IsTrialOrder")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class UserNetScanInfo(AbstractModel):
+    r"""账号的网络风险扫描配额信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AppID: 账号 AppID。
+        :type AppID: int
+        :param _Uin: 账号 UIN。账号不在集团成员中时为空字符串。
+        :type Uin: str
+        :param _NickName: 账号昵称。账号不在集团成员中时为空字符串。
+        :type NickName: str
+        :param _NetScanNum: 所属订单的网络风险扫描配额，单位：次。试用订单为试用配额。无配额时为 0。
+        :type NetScanNum: int
+        :param _UsedCount: 所属订单在当前计费周期内已使用的配额，单位：次。按计费周期重置，包含共享账号的消耗。无配额时为 0。
+        :type UsedCount: int
+        :param _IsShared: 是否被其他账号共享网络风险扫描配额
+枚举值：
+1：被共享
+2：未被共享
+账号已自行购买时恒为 2。
+        :type IsShared: int
+        :param _IsSelfBuy: 是否自行购买网络风险扫描配额（包含正式、隔离、试用中的订单）
+枚举值：
+1：自行购买
+2：未自行购买
+        :type IsSelfBuy: int
+        :param _ShareFromAppID: 配额所属订单的账号 AppID。自行购买时为账号自身，被共享时为共享来源账号，无配额时为 0。
+        :type ShareFromAppID: int
+        :param _Role: 账号在集团中的角色
+枚举值：
+admin：管理员
+delegatedAdmin：委派管理员
+member：普通成员
+账号不在集团成员中时为空字符串。
+        :type Role: str
+        :param _Department: 账号所属部门名称。未设置部门时为空字符串。
+        :type Department: str
+        :param _CloudType: 账号所属云类型
+枚举值：
+0：腾讯云
+1：亚马逊云
+2：微软云
+3：谷歌云
+4：阿里云
+5：华为云
+6：腾讯私有云
+        :type CloudType: int
+        """
+        self._AppID = None
+        self._Uin = None
+        self._NickName = None
+        self._NetScanNum = None
+        self._UsedCount = None
+        self._IsShared = None
+        self._IsSelfBuy = None
+        self._ShareFromAppID = None
+        self._Role = None
+        self._Department = None
+        self._CloudType = None
+
+    @property
+    def AppID(self):
+        r"""账号 AppID。
+        :rtype: int
+        """
+        return self._AppID
+
+    @AppID.setter
+    def AppID(self, AppID):
+        self._AppID = AppID
+
+    @property
+    def Uin(self):
+        r"""账号 UIN。账号不在集团成员中时为空字符串。
+        :rtype: str
+        """
+        return self._Uin
+
+    @Uin.setter
+    def Uin(self, Uin):
+        self._Uin = Uin
+
+    @property
+    def NickName(self):
+        r"""账号昵称。账号不在集团成员中时为空字符串。
+        :rtype: str
+        """
+        return self._NickName
+
+    @NickName.setter
+    def NickName(self, NickName):
+        self._NickName = NickName
+
+    @property
+    def NetScanNum(self):
+        r"""所属订单的网络风险扫描配额，单位：次。试用订单为试用配额。无配额时为 0。
+        :rtype: int
+        """
+        return self._NetScanNum
+
+    @NetScanNum.setter
+    def NetScanNum(self, NetScanNum):
+        self._NetScanNum = NetScanNum
+
+    @property
+    def UsedCount(self):
+        r"""所属订单在当前计费周期内已使用的配额，单位：次。按计费周期重置，包含共享账号的消耗。无配额时为 0。
+        :rtype: int
+        """
+        return self._UsedCount
+
+    @UsedCount.setter
+    def UsedCount(self, UsedCount):
+        self._UsedCount = UsedCount
+
+    @property
+    def IsShared(self):
+        r"""是否被其他账号共享网络风险扫描配额
+枚举值：
+1：被共享
+2：未被共享
+账号已自行购买时恒为 2。
+        :rtype: int
+        """
+        return self._IsShared
+
+    @IsShared.setter
+    def IsShared(self, IsShared):
+        self._IsShared = IsShared
+
+    @property
+    def IsSelfBuy(self):
+        r"""是否自行购买网络风险扫描配额（包含正式、隔离、试用中的订单）
+枚举值：
+1：自行购买
+2：未自行购买
+        :rtype: int
+        """
+        return self._IsSelfBuy
+
+    @IsSelfBuy.setter
+    def IsSelfBuy(self, IsSelfBuy):
+        self._IsSelfBuy = IsSelfBuy
+
+    @property
+    def ShareFromAppID(self):
+        r"""配额所属订单的账号 AppID。自行购买时为账号自身，被共享时为共享来源账号，无配额时为 0。
+        :rtype: int
+        """
+        return self._ShareFromAppID
+
+    @ShareFromAppID.setter
+    def ShareFromAppID(self, ShareFromAppID):
+        self._ShareFromAppID = ShareFromAppID
+
+    @property
+    def Role(self):
+        r"""账号在集团中的角色
+枚举值：
+admin：管理员
+delegatedAdmin：委派管理员
+member：普通成员
+账号不在集团成员中时为空字符串。
+        :rtype: str
+        """
+        return self._Role
+
+    @Role.setter
+    def Role(self, Role):
+        self._Role = Role
+
+    @property
+    def Department(self):
+        r"""账号所属部门名称。未设置部门时为空字符串。
+        :rtype: str
+        """
+        return self._Department
+
+    @Department.setter
+    def Department(self, Department):
+        self._Department = Department
+
+    @property
+    def CloudType(self):
+        r"""账号所属云类型
+枚举值：
+0：腾讯云
+1：亚马逊云
+2：微软云
+3：谷歌云
+4：阿里云
+5：华为云
+6：腾讯私有云
+        :rtype: int
+        """
+        return self._CloudType
+
+    @CloudType.setter
+    def CloudType(self, CloudType):
+        self._CloudType = CloudType
+
+
+    def _deserialize(self, params):
+        self._AppID = params.get("AppID")
+        self._Uin = params.get("Uin")
+        self._NickName = params.get("NickName")
+        self._NetScanNum = params.get("NetScanNum")
+        self._UsedCount = params.get("UsedCount")
+        self._IsShared = params.get("IsShared")
+        self._IsSelfBuy = params.get("IsSelfBuy")
+        self._ShareFromAppID = params.get("ShareFromAppID")
+        self._Role = params.get("Role")
+        self._Department = params.get("Department")
+        self._CloudType = params.get("CloudType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

@@ -6347,10 +6347,16 @@ class AiAnalysisTaskReelOutput(AbstractModel):
         r"""
         :param _VideoPath: <p>解说视频路径。</p>
         :type VideoPath: str
+        :param _VideoFileId: <p>解说视频FileId。</p>
+        :type VideoFileId: str
         :param _VideoPaths: <p>解说视频路径列表。</p><p><strong>注意</strong>：</p><ol><li>当返回一个文件时，<code>VideoPath</code>返回一个文件路径，<code>VideoPaths</code>也会填充同样路径的一个元素。</li><li>当返回多个文件时，<code>VideoPath</code>返回为空字符串，<code>VideoPaths</code>返回多文件路径列表。</li></ol>
         :type VideoPaths: list of str
+        :param _VideoFileIds: <p>解说视频FileId列表。</p><p><strong>注意</strong>：</p><ol><li>当返回一个文件时，<code>VideoFileId</code>返回一个文件FileId，<code>VideoFileIds</code>也会填充同样FileId的一个元素。</li><li>当返回多个文件时，<code>VideoFileId</code>返回为空字符串，<code>VideoFileIds</code>返回多文件FileId列表。</li></ol>
+        :type VideoFileIds: list of str
         :param _ScriptPath: <p>脚本文件路径</p>
         :type ScriptPath: str
+        :param _ScriptFileId: <p>脚本文件FileId。</p>
+        :type ScriptFileId: str
         :param _ScriptPaths: <p>多个脚本文件路径</p>
         :type ScriptPaths: list of str
         :param _OutputStorage: <p>解说视频存储位置。</p>
@@ -6361,8 +6367,11 @@ class AiAnalysisTaskReelOutput(AbstractModel):
         :type OutputSubtitlePaths: list of str
         """
         self._VideoPath = None
+        self._VideoFileId = None
         self._VideoPaths = None
+        self._VideoFileIds = None
         self._ScriptPath = None
+        self._ScriptFileId = None
         self._ScriptPaths = None
         self._OutputStorage = None
         self._OutputSubtitlePath = None
@@ -6380,6 +6389,17 @@ class AiAnalysisTaskReelOutput(AbstractModel):
         self._VideoPath = VideoPath
 
     @property
+    def VideoFileId(self):
+        r"""<p>解说视频FileId。</p>
+        :rtype: str
+        """
+        return self._VideoFileId
+
+    @VideoFileId.setter
+    def VideoFileId(self, VideoFileId):
+        self._VideoFileId = VideoFileId
+
+    @property
     def VideoPaths(self):
         r"""<p>解说视频路径列表。</p><p><strong>注意</strong>：</p><ol><li>当返回一个文件时，<code>VideoPath</code>返回一个文件路径，<code>VideoPaths</code>也会填充同样路径的一个元素。</li><li>当返回多个文件时，<code>VideoPath</code>返回为空字符串，<code>VideoPaths</code>返回多文件路径列表。</li></ol>
         :rtype: list of str
@@ -6391,6 +6411,17 @@ class AiAnalysisTaskReelOutput(AbstractModel):
         self._VideoPaths = VideoPaths
 
     @property
+    def VideoFileIds(self):
+        r"""<p>解说视频FileId列表。</p><p><strong>注意</strong>：</p><ol><li>当返回一个文件时，<code>VideoFileId</code>返回一个文件FileId，<code>VideoFileIds</code>也会填充同样FileId的一个元素。</li><li>当返回多个文件时，<code>VideoFileId</code>返回为空字符串，<code>VideoFileIds</code>返回多文件FileId列表。</li></ol>
+        :rtype: list of str
+        """
+        return self._VideoFileIds
+
+    @VideoFileIds.setter
+    def VideoFileIds(self, VideoFileIds):
+        self._VideoFileIds = VideoFileIds
+
+    @property
     def ScriptPath(self):
         r"""<p>脚本文件路径</p>
         :rtype: str
@@ -6400,6 +6431,17 @@ class AiAnalysisTaskReelOutput(AbstractModel):
     @ScriptPath.setter
     def ScriptPath(self, ScriptPath):
         self._ScriptPath = ScriptPath
+
+    @property
+    def ScriptFileId(self):
+        r"""<p>脚本文件FileId。</p>
+        :rtype: str
+        """
+        return self._ScriptFileId
+
+    @ScriptFileId.setter
+    def ScriptFileId(self, ScriptFileId):
+        self._ScriptFileId = ScriptFileId
 
     @property
     def ScriptPaths(self):
@@ -6448,8 +6490,11 @@ class AiAnalysisTaskReelOutput(AbstractModel):
 
     def _deserialize(self, params):
         self._VideoPath = params.get("VideoPath")
+        self._VideoFileId = params.get("VideoFileId")
         self._VideoPaths = params.get("VideoPaths")
+        self._VideoFileIds = params.get("VideoFileIds")
         self._ScriptPath = params.get("ScriptPath")
+        self._ScriptFileId = params.get("ScriptFileId")
         self._ScriptPaths = params.get("ScriptPaths")
         if params.get("OutputStorage") is not None:
             self._OutputStorage = TaskOutputStorage()
@@ -14858,19 +14903,17 @@ class AigcImageInfo(AbstractModel):
 
 
 class AigcStoreCosParam(AbstractModel):
-    r"""Aigc结果文件上传COS时，需传入的信息。 需创建并授权MPS_QcsRole角色。
+    r"""Aigc结果文件上传COS时，需传入的信息。需创建并授权MPS_QcsRole角色。
 
     """
 
     def __init__(self):
         r"""
-        :param _CosBucketName: 存储至 cos 的 bucket 桶名称。需要cos存储时，该值必填。 示例值：bucket。
+        :param _CosBucketName: 存储至 COS 的 bucket 桶名称（含 appid 后缀）。需要转存至客户 COS 时必填。示例值：bucket-1250000000。
         :type CosBucketName: str
-        :param _CosBucketRegion: 存储至 cos 的 bucket 区域。与bucket所属区域相同，上传cos时必填。 示例值：ap-guangzhou
+        :param _CosBucketRegion: 存储至 COS 的 bucket 区域，需与 bucket 所属区域一致。需要转存至客户 COS 时必填。示例值：ap-guangzhou。
         :type CosBucketRegion: str
-        :param _CosBucketPath: 存储至 cos 的 bucket 路径。
-可选。
-示例值：my_file
+        :param _CosBucketPath: 存储至 COS 的 bucket 路径前缀，可选。为空时按任务 ID 命名；以 / 结尾时作为目录前缀；否则作为文件名前缀。示例值：my_file。
         :type CosBucketPath: str
         """
         self._CosBucketName = None
@@ -14879,7 +14922,7 @@ class AigcStoreCosParam(AbstractModel):
 
     @property
     def CosBucketName(self):
-        r"""存储至 cos 的 bucket 桶名称。需要cos存储时，该值必填。 示例值：bucket。
+        r"""存储至 COS 的 bucket 桶名称（含 appid 后缀）。需要转存至客户 COS 时必填。示例值：bucket-1250000000。
         :rtype: str
         """
         return self._CosBucketName
@@ -14890,7 +14933,7 @@ class AigcStoreCosParam(AbstractModel):
 
     @property
     def CosBucketRegion(self):
-        r"""存储至 cos 的 bucket 区域。与bucket所属区域相同，上传cos时必填。 示例值：ap-guangzhou
+        r"""存储至 COS 的 bucket 区域，需与 bucket 所属区域一致。需要转存至客户 COS 时必填。示例值：ap-guangzhou。
         :rtype: str
         """
         return self._CosBucketRegion
@@ -14901,9 +14944,7 @@ class AigcStoreCosParam(AbstractModel):
 
     @property
     def CosBucketPath(self):
-        r"""存储至 cos 的 bucket 路径。
-可选。
-示例值：my_file
+        r"""存储至 COS 的 bucket 路径前缀，可选。为空时按任务 ID 命名；以 / 结尾时作为目录前缀；否则作为文件名前缀。示例值：my_file。
         :rtype: str
         """
         return self._CosBucketPath
@@ -53835,6 +53876,72 @@ class FailOverOption(AbstractModel):
         
 
 
+class File3D(AbstractModel):
+    r"""Query 返回的单个产物文件
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Type: <p>文件类型</p><p>枚举值：</p><ul><li>OBJ： 3D 通用交换格式（Wavefront OBJ）</li><li>OBJ_ZIP： OBJ 打包 ZIP（内含 obj、mtl 与贴图）</li><li>GLB： glTF 2.0 二进制</li><li>FBX： Autodesk FBX，仅 Submit 指定 ResultFormat=FBX 时返回</li></ul>
+        :type Type: str
+        :param _Url: <p>文件下载 URL（临时签名，TTL 一般 24h）。若 Submit 传了 StoreCosParam 或默认转存成功，会改写为转存后的 COS URL。</p>
+        :type Url: str
+        :param _PreviewImageUrl: <p>预览图 URL（若有）。OBJ / GLB 主产物会携带；FBX / OBJ_ZIP 不携带。转存后同样会改写为 COS URL。</p>
+        :type PreviewImageUrl: str
+        """
+        self._Type = None
+        self._Url = None
+        self._PreviewImageUrl = None
+
+    @property
+    def Type(self):
+        r"""<p>文件类型</p><p>枚举值：</p><ul><li>OBJ： 3D 通用交换格式（Wavefront OBJ）</li><li>OBJ_ZIP： OBJ 打包 ZIP（内含 obj、mtl 与贴图）</li><li>GLB： glTF 2.0 二进制</li><li>FBX： Autodesk FBX，仅 Submit 指定 ResultFormat=FBX 时返回</li></ul>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def Url(self):
+        r"""<p>文件下载 URL（临时签名，TTL 一般 24h）。若 Submit 传了 StoreCosParam 或默认转存成功，会改写为转存后的 COS URL。</p>
+        :rtype: str
+        """
+        return self._Url
+
+    @Url.setter
+    def Url(self, Url):
+        self._Url = Url
+
+    @property
+    def PreviewImageUrl(self):
+        r"""<p>预览图 URL（若有）。OBJ / GLB 主产物会携带；FBX / OBJ_ZIP 不携带。转存后同样会改写为 COS URL。</p>
+        :rtype: str
+        """
+        return self._PreviewImageUrl
+
+    @PreviewImageUrl.setter
+    def PreviewImageUrl(self, PreviewImageUrl):
+        self._PreviewImageUrl = PreviewImageUrl
+
+
+    def _deserialize(self, params):
+        self._Type = params.get("Type")
+        self._Url = params.get("Url")
+        self._PreviewImageUrl = params.get("PreviewImageUrl")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class FissionTaskInfo(AbstractModel):
     r"""商品裂变任务信息
 
@@ -66957,6 +67064,8 @@ class MediaTranscodeItem(AbstractModel):
         r"""
         :param _OutputStorage: <p>转码后文件的目标存储。</p>
         :type OutputStorage: :class:`tencentcloud.mps.v20190612.models.TaskOutputStorage`
+        :param _FileId: <p>vod结果Fileld</p>
+        :type FileId: str
         :param _Path: <p>转码后的视频文件路径。</p>
         :type Path: str
         :param _Definition: <p>转码规格 ID，参见<a href="https://cloud.tencent.com/document/product/862/37042">转码参数模板</a>。</p>
@@ -66986,6 +67095,7 @@ class MediaTranscodeItem(AbstractModel):
         :type Usage: :class:`tencentcloud.mps.v20190612.models.MediaUsageItem`
         """
         self._OutputStorage = None
+        self._FileId = None
         self._Path = None
         self._Definition = None
         self._Bitrate = None
@@ -67010,6 +67120,17 @@ class MediaTranscodeItem(AbstractModel):
     @OutputStorage.setter
     def OutputStorage(self, OutputStorage):
         self._OutputStorage = OutputStorage
+
+    @property
+    def FileId(self):
+        r"""<p>vod结果Fileld</p>
+        :rtype: str
+        """
+        return self._FileId
+
+    @FileId.setter
+    def FileId(self, FileId):
+        self._FileId = FileId
 
     @property
     def Path(self):
@@ -67160,6 +67281,7 @@ class MediaTranscodeItem(AbstractModel):
         if params.get("OutputStorage") is not None:
             self._OutputStorage = TaskOutputStorage()
             self._OutputStorage._deserialize(params.get("OutputStorage"))
+        self._FileId = params.get("FileId")
         self._Path = params.get("Path")
         self._Definition = params.get("Definition")
         self._Bitrate = params.get("Bitrate")
@@ -80257,6 +80379,305 @@ class QualityControlTemplate(AbstractModel):
         
 
 
+class QueryHunyuan3DTaskRequest(AbstractModel):
+    r"""QueryHunyuan3DTask请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: <p>任务 ID（SubmitHunyuan3DTask 返回的 TaskId）。必填；为空时返回 ResourceNotFound.TaskId。</p>
+        :type TaskId: str
+        """
+        self._TaskId = None
+
+    @property
+    def TaskId(self):
+        r"""<p>任务 ID（SubmitHunyuan3DTask 返回的 TaskId）。必填；为空时返回 ResourceNotFound.TaskId。</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class QueryHunyuan3DTaskResponse(AbstractModel):
+    r"""QueryHunyuan3DTask返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Status: <p>任务状态</p><p>枚举值：</p><ul><li>WAIT： 已排队，等待执行</li><li>RUN： 正在执行</li><li>DONE： 已成功完成，ResultFile3Ds 有值</li><li>FAIL： 已失败，ErrorCode / ErrorMessage 有值</li></ul>
+        :type Status: str
+        :param _Progress: <p>任务进度百分比，范围 0 至 100。WAIT 排队阶段可能不返回；RUN 为当前进度；DONE 固定为 100；FAIL 时可能为 0。</p>
+        :type Progress: int
+        :param _ErrorCode: <p>仅 Status=FAIL 时有值，字符串错误码（如 InternalError.ModelInference）。任务执行失败使用平铺 ErrorCode / ErrorMessage，不使用 Response.Error。</p>
+        :type ErrorCode: str
+        :param _ErrorMessage: <p>仅 Status=FAIL 时有值，详细失败文案。</p>
+        :type ErrorMessage: str
+        :param _ResultFile3Ds: <p>仅 Status=DONE 时有值，产物文件列表。可能包含 GLB、OBJ、OBJ_ZIP；Submit 指定 ResultFormat=FBX 时额外包含 FBX；纯几何模型通常只返回 GLB。传了 StoreCosParam 时 URL 会改写为转存后的 COS URL。</p>
+        :type ResultFile3Ds: list of File3D
+        :param _TaskId: <p>任务 ID（与 SubmitHunyuan3DTask 返回的 TaskId 一致）。</p>
+        :type TaskId: str
+        :param _TaskType: <p>任务类型</p><p>枚举值：</p><ul><li>text_to_3d： 文生3D</li><li>image_to_3d： 图生3D</li><li>multiview_to_3d： 多视图生3D</li><li>mesh_to_texture： 网格生纹理</li><li>mesh_to_geometry： 网格生几何</li></ul><p>按 Submit 输入推导，优先级 MeshUrl &gt; MultiViewImages &gt; ImageUrl &gt; Prompt：MeshUrl 对应 mesh_to_texture / mesh_to_geometry，MultiViewImages 对应 multiview_to_3d，ImageUrl 对应 image_to_3d，Prompt 对应 text_to_3d。</p>
+        :type TaskType: str
+        :param _Prompt: <p>文生场景下输入的 Prompt；非文生场景不返回。</p>
+        :type Prompt: str
+        :param _RefImage: <p>单图场景下输入的图片 URL（ImageUrl）；非单图场景不返回。</p>
+        :type RefImage: str
+        :param _MultiViewImages: <p>多视角场景下输入的图片列表（结构同 Submit 的 MultiViewImages）；非多视角场景不返回。</p>
+        :type MultiViewImages: list of ViewImage
+        :param _CreateTime: <p>任务创建时间，UTC RFC3339 格式（如 2026-09-15T03:56:40Z）。</p>
+        :type CreateTime: str
+        :param _UpdateTime: <p>任务更新时间，UTC RFC3339 格式（如 2026-09-15T04:00:14Z）。</p>
+        :type UpdateTime: str
+        :param _FaceCount: <p>提交任务的目标面数回显；未传时按 500000 回显。</p>
+        :type FaceCount: int
+        :param _GenerateType: <p>实际生效的生成类型（未传时为 Normal；传了 MeshUrl 时强制为 Texture）。</p><p>枚举值：</p><ul><li>Normal： 生成完整 3D 资产（几何 + 纹理）</li><li>Geometry： 只生成几何体（无纹理，输出速度更快）</li><li>Texture： 只生成纹理（需要传 MeshUrl）</li></ul>
+        :type GenerateType: str
+        :param _QueuePosition: <p>仅任务处于本地排队且尚未下发时返回；数值越小越靠前，0 表示队首、即将被调度。未返回表示任务已下发或位置未知（可稍后重试查询）。</p>
+        :type QueuePosition: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Status = None
+        self._Progress = None
+        self._ErrorCode = None
+        self._ErrorMessage = None
+        self._ResultFile3Ds = None
+        self._TaskId = None
+        self._TaskType = None
+        self._Prompt = None
+        self._RefImage = None
+        self._MultiViewImages = None
+        self._CreateTime = None
+        self._UpdateTime = None
+        self._FaceCount = None
+        self._GenerateType = None
+        self._QueuePosition = None
+        self._RequestId = None
+
+    @property
+    def Status(self):
+        r"""<p>任务状态</p><p>枚举值：</p><ul><li>WAIT： 已排队，等待执行</li><li>RUN： 正在执行</li><li>DONE： 已成功完成，ResultFile3Ds 有值</li><li>FAIL： 已失败，ErrorCode / ErrorMessage 有值</li></ul>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Progress(self):
+        r"""<p>任务进度百分比，范围 0 至 100。WAIT 排队阶段可能不返回；RUN 为当前进度；DONE 固定为 100；FAIL 时可能为 0。</p>
+        :rtype: int
+        """
+        return self._Progress
+
+    @Progress.setter
+    def Progress(self, Progress):
+        self._Progress = Progress
+
+    @property
+    def ErrorCode(self):
+        r"""<p>仅 Status=FAIL 时有值，字符串错误码（如 InternalError.ModelInference）。任务执行失败使用平铺 ErrorCode / ErrorMessage，不使用 Response.Error。</p>
+        :rtype: str
+        """
+        return self._ErrorCode
+
+    @ErrorCode.setter
+    def ErrorCode(self, ErrorCode):
+        self._ErrorCode = ErrorCode
+
+    @property
+    def ErrorMessage(self):
+        r"""<p>仅 Status=FAIL 时有值，详细失败文案。</p>
+        :rtype: str
+        """
+        return self._ErrorMessage
+
+    @ErrorMessage.setter
+    def ErrorMessage(self, ErrorMessage):
+        self._ErrorMessage = ErrorMessage
+
+    @property
+    def ResultFile3Ds(self):
+        r"""<p>仅 Status=DONE 时有值，产物文件列表。可能包含 GLB、OBJ、OBJ_ZIP；Submit 指定 ResultFormat=FBX 时额外包含 FBX；纯几何模型通常只返回 GLB。传了 StoreCosParam 时 URL 会改写为转存后的 COS URL。</p>
+        :rtype: list of File3D
+        """
+        return self._ResultFile3Ds
+
+    @ResultFile3Ds.setter
+    def ResultFile3Ds(self, ResultFile3Ds):
+        self._ResultFile3Ds = ResultFile3Ds
+
+    @property
+    def TaskId(self):
+        r"""<p>任务 ID（与 SubmitHunyuan3DTask 返回的 TaskId 一致）。</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def TaskType(self):
+        r"""<p>任务类型</p><p>枚举值：</p><ul><li>text_to_3d： 文生3D</li><li>image_to_3d： 图生3D</li><li>multiview_to_3d： 多视图生3D</li><li>mesh_to_texture： 网格生纹理</li><li>mesh_to_geometry： 网格生几何</li></ul><p>按 Submit 输入推导，优先级 MeshUrl &gt; MultiViewImages &gt; ImageUrl &gt; Prompt：MeshUrl 对应 mesh_to_texture / mesh_to_geometry，MultiViewImages 对应 multiview_to_3d，ImageUrl 对应 image_to_3d，Prompt 对应 text_to_3d。</p>
+        :rtype: str
+        """
+        return self._TaskType
+
+    @TaskType.setter
+    def TaskType(self, TaskType):
+        self._TaskType = TaskType
+
+    @property
+    def Prompt(self):
+        r"""<p>文生场景下输入的 Prompt；非文生场景不返回。</p>
+        :rtype: str
+        """
+        return self._Prompt
+
+    @Prompt.setter
+    def Prompt(self, Prompt):
+        self._Prompt = Prompt
+
+    @property
+    def RefImage(self):
+        r"""<p>单图场景下输入的图片 URL（ImageUrl）；非单图场景不返回。</p>
+        :rtype: str
+        """
+        return self._RefImage
+
+    @RefImage.setter
+    def RefImage(self, RefImage):
+        self._RefImage = RefImage
+
+    @property
+    def MultiViewImages(self):
+        r"""<p>多视角场景下输入的图片列表（结构同 Submit 的 MultiViewImages）；非多视角场景不返回。</p>
+        :rtype: list of ViewImage
+        """
+        return self._MultiViewImages
+
+    @MultiViewImages.setter
+    def MultiViewImages(self, MultiViewImages):
+        self._MultiViewImages = MultiViewImages
+
+    @property
+    def CreateTime(self):
+        r"""<p>任务创建时间，UTC RFC3339 格式（如 2026-09-15T03:56:40Z）。</p>
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def UpdateTime(self):
+        r"""<p>任务更新时间，UTC RFC3339 格式（如 2026-09-15T04:00:14Z）。</p>
+        :rtype: str
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+    @property
+    def FaceCount(self):
+        r"""<p>提交任务的目标面数回显；未传时按 500000 回显。</p>
+        :rtype: int
+        """
+        return self._FaceCount
+
+    @FaceCount.setter
+    def FaceCount(self, FaceCount):
+        self._FaceCount = FaceCount
+
+    @property
+    def GenerateType(self):
+        r"""<p>实际生效的生成类型（未传时为 Normal；传了 MeshUrl 时强制为 Texture）。</p><p>枚举值：</p><ul><li>Normal： 生成完整 3D 资产（几何 + 纹理）</li><li>Geometry： 只生成几何体（无纹理，输出速度更快）</li><li>Texture： 只生成纹理（需要传 MeshUrl）</li></ul>
+        :rtype: str
+        """
+        return self._GenerateType
+
+    @GenerateType.setter
+    def GenerateType(self, GenerateType):
+        self._GenerateType = GenerateType
+
+    @property
+    def QueuePosition(self):
+        r"""<p>仅任务处于本地排队且尚未下发时返回；数值越小越靠前，0 表示队首、即将被调度。未返回表示任务已下发或位置未知（可稍后重试查询）。</p>
+        :rtype: int
+        """
+        return self._QueuePosition
+
+    @QueuePosition.setter
+    def QueuePosition(self, QueuePosition):
+        self._QueuePosition = QueuePosition
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Status = params.get("Status")
+        self._Progress = params.get("Progress")
+        self._ErrorCode = params.get("ErrorCode")
+        self._ErrorMessage = params.get("ErrorMessage")
+        if params.get("ResultFile3Ds") is not None:
+            self._ResultFile3Ds = []
+            for item in params.get("ResultFile3Ds"):
+                obj = File3D()
+                obj._deserialize(item)
+                self._ResultFile3Ds.append(obj)
+        self._TaskId = params.get("TaskId")
+        self._TaskType = params.get("TaskType")
+        self._Prompt = params.get("Prompt")
+        self._RefImage = params.get("RefImage")
+        if params.get("MultiViewImages") is not None:
+            self._MultiViewImages = []
+            for item in params.get("MultiViewImages"):
+                obj = ViewImage()
+                obj._deserialize(item)
+                self._MultiViewImages.append(obj)
+        self._CreateTime = params.get("CreateTime")
+        self._UpdateTime = params.get("UpdateTime")
+        self._FaceCount = params.get("FaceCount")
+        self._GenerateType = params.get("GenerateType")
+        self._QueuePosition = params.get("QueuePosition")
+        self._RequestId = params.get("RequestId")
+
+
 class QueryProjectRequest(AbstractModel):
     r"""QueryProject请求参数结构体
 
@@ -90849,6 +91270,392 @@ class StreamUrlDetail(AbstractModel):
         
 
 
+class SubmitHunyuan3DTaskRequest(AbstractModel):
+    r"""SubmitHunyuan3DTask请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ModelVersion: <p>指定模型版本号，决定按意图路由到的下游模型。未传时默认 3.1。</p><p>枚举值：</p><ul><li>3.1： 混元 v3.1 系列（兼容旧请求）</li><li>3.6： 混元 v3.6 旗舰版，支持 1000 至 2000000 面，纹理支持 2k/4k/8k（默认 4k）</li><li>3.6-flash： 混元 v3.6 极速版，支持 1000 至 2000000 面，纹理支持 2k/4k（默认 2k），生成速度约为旗舰版 1/3</li></ul><p>兼容带 v 前缀的写法（如 v3.6-flash）。</p>
+        :type ModelVersion: str
+        :param _Prompt: <p>文生 3D 的提示词。输入维度为 Prompt 时必填，适用于 text2gen（GenerateType 为 Normal 或未传）与 text2geometry（GenerateType=Geometry）场景；建议单次聚焦单一主体。</p>
+        :type Prompt: str
+        :param _ImageUrl: <p>图生 3D 的参考图片 URL（http/https）。适用于 image2gen / image2geometry，以及配合 MeshUrl 的 image2texture（图生纹理）。支持 jpeg / jpg / png / webp，要求分辨率大于 128x128、大小小于 10MB。不支持 Base64；与 Prompt 同时传入时按 ImageUrl 处理，与 MultiViewImages 同时传入时以 MultiViewImages 为准。</p>
+        :type ImageUrl: str
+        :param _MultiViewImages: <p>多视角图生 3D 的视角图片数组。适用于 views2gen / views2geometry / views2texture。数量要求 2 至 8 张，必须包含 front 视角，且除 front 外至少提供 1 个其他视角；同一 ViewType 不允许重复；每项必须提供 ViewImageUrl。图片要求同 ImageUrl：jpeg / jpg / png / webp，分辨率大于 128x128，大小小于 10MB。与 ImageUrl 同时传入时以 MultiViewImages 为准。</p>
+        :type MultiViewImages: list of ViewImage
+        :param _GenerateType: <p>生成类型，默认 Normal。与输入维度组合路由到下游模型：</p><ul><li>Normal： 生成完整 3D 资产（几何 + 纹理）；Prompt 对应 text2gen，ImageUrl 对应 image2gen，MultiViewImages 对应 views2gen</li><li>Geometry： 只生成几何体（无纹理）；Prompt 对应 text2geometry，ImageUrl 对应 image2geometry，MultiViewImages 对应 views2geometry</li><li>Texture： 只生成纹理，需同时提供 MeshUrl；ImageUrl 对应 image2texture，MultiViewImages 对应 views2texture</li></ul><p>传了 MeshUrl 时最终生效值强制为 Texture。网关仅校验该字段枚举，传入 Normal / Geometry / Texture 之外的值返回 InvalidParameter.InvalidGenerateType。</p>
+        :type GenerateType: str
+        :param _MeshUrl: <p>已有 3D 模型的 URL，仅支持 .glb / .obj 后缀；其他后缀不会下发。</p><p>传了 MeshUrl 后最终生效 GenerateType 强制为 Texture，并需同时提供 ImageUrl（路由到 image2texture）或 MultiViewImages（路由到 views2texture）。</p>
+        :type MeshUrl: str
+        :param _EnablePBR: <p>是否输出 PBR 材质（基于物理的渲染）。默认 false。适用于 Normal（gen）与 Texture 场景；Geometry 场景不涉及纹理。</p>
+        :type EnablePBR: bool
+        :param _FaceCount: <p>生成的目标面数（建议值）。仅 Normal / Geometry 场景生效，Texture 场景忽略。配合 FaceStrictMode=true 可按目标面数强制生成。</p><p>取值范围与默认值随 ModelVersion 不同：</p><ul><li>3.1： 取值范围 [3000, 1500000]，默认 500000</li><li>3.6 / 3.6-flash： 取值范围 [1000, 2000000]，默认 2000000</li></ul><p>Query 回显该字段时，未传按 500000 回显。</p>
+        :type FaceCount: int
+        :param _KeepUV: <p>是否保留已有模型的 UV 展开。默认 false。仅 Texture 场景（配合 MeshUrl，image2texture / views2texture）支持。</p>
+        :type KeepUV: bool
+        :param _ResultFormat: <p>除默认返回的 OBJ / GLB 外附加输出的格式。当前仅支持 FBX（映射下游 enable_fbx_url=true），其他值不会下发。仅 Normal（gen）模型支持；Geometry / Texture 场景不生效。</p>
+        :type ResultFormat: str
+        :param _Seed: <p>随机种子，取值范围 [1, 4294967295]；传 0 或不传时随机。适用于 Normal / Geometry 场景；Texture 场景不生效。</p>
+        :type Seed: int
+        :param _Style: <p>文生 3D 的纹理风格，默认空串（不带风格）。可选值：qinghuaci、china_style、sculpture、cartoon、cyberpunk。仅文生场景（text2gen / text2geometry）生效。</p>
+        :type Style: str
+        :param _FaceStrictMode: <p>是否按 FaceCount 强制生成面数：true 严格按目标面数生成，false 由模型按几何误差调整面数。默认 false。适用于 3.6 / 3.6-flash 的 Normal（gen）与 Geometry 场景；3.1 与 Texture 场景不生效。</p>
+        :type FaceStrictMode: bool
+        :param _SeamLess: <p>纹理贴图偏好：true 优先减少接缝，false 优先保留细节。默认 false。适用于 3.6 / 3.6-flash 的 Normal（gen）与 Texture 场景；Geometry 场景不生效。</p>
+        :type SeamLess: bool
+        :param _TexRes: <p>纹理贴图分辨率。可选值：2k、4k、8k。</p><ul><li>3.6： 支持 2k / 4k / 8k，默认 4k</li><li>3.6-flash： 支持 2k / 4k，默认 2k（不支持 8k）</li></ul><p>仅 3.6 / 3.6-flash 的 Normal（gen）与 Texture 场景支持；Geometry 场景不生效。</p>
+        :type TexRes: str
+        :param _TexFmt: <p>纹理贴图格式。可选值：png、jpeg、jpg、webp。默认 jpeg。仅 3.6 / 3.6-flash 的 Normal（gen）与 Texture 场景支持；Geometry 场景不生效。</p>
+        :type TexFmt: str
+        :param _BakeLighting: <p>是否将输入图中的光照效果烘焙到贴图：true 保留原图光影，false 去除光照生成固有色贴图。默认 false。仅 3.6 / 3.6-flash 的 Normal（gen）与 Texture 场景支持；Geometry 场景不生效。</p>
+        :type BakeLighting: bool
+        :param _AoStrength: <p>AO（环境光遮蔽）强度，取值范围 [0, 1]，默认 0。支持范围：3.6 为 views2gen（Normal）与 views2texture；3.6-flash 为 text2gen / image2gen / views2gen（Normal）与 image2texture / views2texture。Geometry 及其他模型不生效。</p>
+        :type AoStrength: float
+        :param _AddRma: <p>是否额外输出 RMA 贴图。默认 false。仅 3.6 / 3.6-flash 的 image2texture / views2texture 支持；其他模型不生效。</p>
+        :type AddRma: bool
+        :param _Footnote: <p>业务自定义水印内容，生成在图片右下角。去除换行与空格后最多 16 个字符。支持 3.6 / 3.6-flash 的 gen（Normal）、text2geometry 及 image2texture / views2texture；image2geometry / views2geometry 不支持。</p>
+        :type Footnote: str
+        :param _StoreCosParam: <p>客户自有 COS 存储桶转存参数。传入后 Query 返回的模型文件与预览图 URL 会转存到指定桶并改写为桶内 URL；不传则使用服务端默认桶转存。需提前创建并授权对应角色。</p>
+        :type StoreCosParam: :class:`tencentcloud.mps.v20190612.models.AigcStoreCosParam`
+        """
+        self._ModelVersion = None
+        self._Prompt = None
+        self._ImageUrl = None
+        self._MultiViewImages = None
+        self._GenerateType = None
+        self._MeshUrl = None
+        self._EnablePBR = None
+        self._FaceCount = None
+        self._KeepUV = None
+        self._ResultFormat = None
+        self._Seed = None
+        self._Style = None
+        self._FaceStrictMode = None
+        self._SeamLess = None
+        self._TexRes = None
+        self._TexFmt = None
+        self._BakeLighting = None
+        self._AoStrength = None
+        self._AddRma = None
+        self._Footnote = None
+        self._StoreCosParam = None
+
+    @property
+    def ModelVersion(self):
+        r"""<p>指定模型版本号，决定按意图路由到的下游模型。未传时默认 3.1。</p><p>枚举值：</p><ul><li>3.1： 混元 v3.1 系列（兼容旧请求）</li><li>3.6： 混元 v3.6 旗舰版，支持 1000 至 2000000 面，纹理支持 2k/4k/8k（默认 4k）</li><li>3.6-flash： 混元 v3.6 极速版，支持 1000 至 2000000 面，纹理支持 2k/4k（默认 2k），生成速度约为旗舰版 1/3</li></ul><p>兼容带 v 前缀的写法（如 v3.6-flash）。</p>
+        :rtype: str
+        """
+        return self._ModelVersion
+
+    @ModelVersion.setter
+    def ModelVersion(self, ModelVersion):
+        self._ModelVersion = ModelVersion
+
+    @property
+    def Prompt(self):
+        r"""<p>文生 3D 的提示词。输入维度为 Prompt 时必填，适用于 text2gen（GenerateType 为 Normal 或未传）与 text2geometry（GenerateType=Geometry）场景；建议单次聚焦单一主体。</p>
+        :rtype: str
+        """
+        return self._Prompt
+
+    @Prompt.setter
+    def Prompt(self, Prompt):
+        self._Prompt = Prompt
+
+    @property
+    def ImageUrl(self):
+        r"""<p>图生 3D 的参考图片 URL（http/https）。适用于 image2gen / image2geometry，以及配合 MeshUrl 的 image2texture（图生纹理）。支持 jpeg / jpg / png / webp，要求分辨率大于 128x128、大小小于 10MB。不支持 Base64；与 Prompt 同时传入时按 ImageUrl 处理，与 MultiViewImages 同时传入时以 MultiViewImages 为准。</p>
+        :rtype: str
+        """
+        return self._ImageUrl
+
+    @ImageUrl.setter
+    def ImageUrl(self, ImageUrl):
+        self._ImageUrl = ImageUrl
+
+    @property
+    def MultiViewImages(self):
+        r"""<p>多视角图生 3D 的视角图片数组。适用于 views2gen / views2geometry / views2texture。数量要求 2 至 8 张，必须包含 front 视角，且除 front 外至少提供 1 个其他视角；同一 ViewType 不允许重复；每项必须提供 ViewImageUrl。图片要求同 ImageUrl：jpeg / jpg / png / webp，分辨率大于 128x128，大小小于 10MB。与 ImageUrl 同时传入时以 MultiViewImages 为准。</p>
+        :rtype: list of ViewImage
+        """
+        return self._MultiViewImages
+
+    @MultiViewImages.setter
+    def MultiViewImages(self, MultiViewImages):
+        self._MultiViewImages = MultiViewImages
+
+    @property
+    def GenerateType(self):
+        r"""<p>生成类型，默认 Normal。与输入维度组合路由到下游模型：</p><ul><li>Normal： 生成完整 3D 资产（几何 + 纹理）；Prompt 对应 text2gen，ImageUrl 对应 image2gen，MultiViewImages 对应 views2gen</li><li>Geometry： 只生成几何体（无纹理）；Prompt 对应 text2geometry，ImageUrl 对应 image2geometry，MultiViewImages 对应 views2geometry</li><li>Texture： 只生成纹理，需同时提供 MeshUrl；ImageUrl 对应 image2texture，MultiViewImages 对应 views2texture</li></ul><p>传了 MeshUrl 时最终生效值强制为 Texture。网关仅校验该字段枚举，传入 Normal / Geometry / Texture 之外的值返回 InvalidParameter.InvalidGenerateType。</p>
+        :rtype: str
+        """
+        return self._GenerateType
+
+    @GenerateType.setter
+    def GenerateType(self, GenerateType):
+        self._GenerateType = GenerateType
+
+    @property
+    def MeshUrl(self):
+        r"""<p>已有 3D 模型的 URL，仅支持 .glb / .obj 后缀；其他后缀不会下发。</p><p>传了 MeshUrl 后最终生效 GenerateType 强制为 Texture，并需同时提供 ImageUrl（路由到 image2texture）或 MultiViewImages（路由到 views2texture）。</p>
+        :rtype: str
+        """
+        return self._MeshUrl
+
+    @MeshUrl.setter
+    def MeshUrl(self, MeshUrl):
+        self._MeshUrl = MeshUrl
+
+    @property
+    def EnablePBR(self):
+        r"""<p>是否输出 PBR 材质（基于物理的渲染）。默认 false。适用于 Normal（gen）与 Texture 场景；Geometry 场景不涉及纹理。</p>
+        :rtype: bool
+        """
+        return self._EnablePBR
+
+    @EnablePBR.setter
+    def EnablePBR(self, EnablePBR):
+        self._EnablePBR = EnablePBR
+
+    @property
+    def FaceCount(self):
+        r"""<p>生成的目标面数（建议值）。仅 Normal / Geometry 场景生效，Texture 场景忽略。配合 FaceStrictMode=true 可按目标面数强制生成。</p><p>取值范围与默认值随 ModelVersion 不同：</p><ul><li>3.1： 取值范围 [3000, 1500000]，默认 500000</li><li>3.6 / 3.6-flash： 取值范围 [1000, 2000000]，默认 2000000</li></ul><p>Query 回显该字段时，未传按 500000 回显。</p>
+        :rtype: int
+        """
+        return self._FaceCount
+
+    @FaceCount.setter
+    def FaceCount(self, FaceCount):
+        self._FaceCount = FaceCount
+
+    @property
+    def KeepUV(self):
+        r"""<p>是否保留已有模型的 UV 展开。默认 false。仅 Texture 场景（配合 MeshUrl，image2texture / views2texture）支持。</p>
+        :rtype: bool
+        """
+        return self._KeepUV
+
+    @KeepUV.setter
+    def KeepUV(self, KeepUV):
+        self._KeepUV = KeepUV
+
+    @property
+    def ResultFormat(self):
+        r"""<p>除默认返回的 OBJ / GLB 外附加输出的格式。当前仅支持 FBX（映射下游 enable_fbx_url=true），其他值不会下发。仅 Normal（gen）模型支持；Geometry / Texture 场景不生效。</p>
+        :rtype: str
+        """
+        return self._ResultFormat
+
+    @ResultFormat.setter
+    def ResultFormat(self, ResultFormat):
+        self._ResultFormat = ResultFormat
+
+    @property
+    def Seed(self):
+        r"""<p>随机种子，取值范围 [1, 4294967295]；传 0 或不传时随机。适用于 Normal / Geometry 场景；Texture 场景不生效。</p>
+        :rtype: int
+        """
+        return self._Seed
+
+    @Seed.setter
+    def Seed(self, Seed):
+        self._Seed = Seed
+
+    @property
+    def Style(self):
+        r"""<p>文生 3D 的纹理风格，默认空串（不带风格）。可选值：qinghuaci、china_style、sculpture、cartoon、cyberpunk。仅文生场景（text2gen / text2geometry）生效。</p>
+        :rtype: str
+        """
+        return self._Style
+
+    @Style.setter
+    def Style(self, Style):
+        self._Style = Style
+
+    @property
+    def FaceStrictMode(self):
+        r"""<p>是否按 FaceCount 强制生成面数：true 严格按目标面数生成，false 由模型按几何误差调整面数。默认 false。适用于 3.6 / 3.6-flash 的 Normal（gen）与 Geometry 场景；3.1 与 Texture 场景不生效。</p>
+        :rtype: bool
+        """
+        return self._FaceStrictMode
+
+    @FaceStrictMode.setter
+    def FaceStrictMode(self, FaceStrictMode):
+        self._FaceStrictMode = FaceStrictMode
+
+    @property
+    def SeamLess(self):
+        r"""<p>纹理贴图偏好：true 优先减少接缝，false 优先保留细节。默认 false。适用于 3.6 / 3.6-flash 的 Normal（gen）与 Texture 场景；Geometry 场景不生效。</p>
+        :rtype: bool
+        """
+        return self._SeamLess
+
+    @SeamLess.setter
+    def SeamLess(self, SeamLess):
+        self._SeamLess = SeamLess
+
+    @property
+    def TexRes(self):
+        r"""<p>纹理贴图分辨率。可选值：2k、4k、8k。</p><ul><li>3.6： 支持 2k / 4k / 8k，默认 4k</li><li>3.6-flash： 支持 2k / 4k，默认 2k（不支持 8k）</li></ul><p>仅 3.6 / 3.6-flash 的 Normal（gen）与 Texture 场景支持；Geometry 场景不生效。</p>
+        :rtype: str
+        """
+        return self._TexRes
+
+    @TexRes.setter
+    def TexRes(self, TexRes):
+        self._TexRes = TexRes
+
+    @property
+    def TexFmt(self):
+        r"""<p>纹理贴图格式。可选值：png、jpeg、jpg、webp。默认 jpeg。仅 3.6 / 3.6-flash 的 Normal（gen）与 Texture 场景支持；Geometry 场景不生效。</p>
+        :rtype: str
+        """
+        return self._TexFmt
+
+    @TexFmt.setter
+    def TexFmt(self, TexFmt):
+        self._TexFmt = TexFmt
+
+    @property
+    def BakeLighting(self):
+        r"""<p>是否将输入图中的光照效果烘焙到贴图：true 保留原图光影，false 去除光照生成固有色贴图。默认 false。仅 3.6 / 3.6-flash 的 Normal（gen）与 Texture 场景支持；Geometry 场景不生效。</p>
+        :rtype: bool
+        """
+        return self._BakeLighting
+
+    @BakeLighting.setter
+    def BakeLighting(self, BakeLighting):
+        self._BakeLighting = BakeLighting
+
+    @property
+    def AoStrength(self):
+        r"""<p>AO（环境光遮蔽）强度，取值范围 [0, 1]，默认 0。支持范围：3.6 为 views2gen（Normal）与 views2texture；3.6-flash 为 text2gen / image2gen / views2gen（Normal）与 image2texture / views2texture。Geometry 及其他模型不生效。</p>
+        :rtype: float
+        """
+        return self._AoStrength
+
+    @AoStrength.setter
+    def AoStrength(self, AoStrength):
+        self._AoStrength = AoStrength
+
+    @property
+    def AddRma(self):
+        r"""<p>是否额外输出 RMA 贴图。默认 false。仅 3.6 / 3.6-flash 的 image2texture / views2texture 支持；其他模型不生效。</p>
+        :rtype: bool
+        """
+        return self._AddRma
+
+    @AddRma.setter
+    def AddRma(self, AddRma):
+        self._AddRma = AddRma
+
+    @property
+    def Footnote(self):
+        r"""<p>业务自定义水印内容，生成在图片右下角。去除换行与空格后最多 16 个字符。支持 3.6 / 3.6-flash 的 gen（Normal）、text2geometry 及 image2texture / views2texture；image2geometry / views2geometry 不支持。</p>
+        :rtype: str
+        """
+        return self._Footnote
+
+    @Footnote.setter
+    def Footnote(self, Footnote):
+        self._Footnote = Footnote
+
+    @property
+    def StoreCosParam(self):
+        r"""<p>客户自有 COS 存储桶转存参数。传入后 Query 返回的模型文件与预览图 URL 会转存到指定桶并改写为桶内 URL；不传则使用服务端默认桶转存。需提前创建并授权对应角色。</p>
+        :rtype: :class:`tencentcloud.mps.v20190612.models.AigcStoreCosParam`
+        """
+        return self._StoreCosParam
+
+    @StoreCosParam.setter
+    def StoreCosParam(self, StoreCosParam):
+        self._StoreCosParam = StoreCosParam
+
+
+    def _deserialize(self, params):
+        self._ModelVersion = params.get("ModelVersion")
+        self._Prompt = params.get("Prompt")
+        self._ImageUrl = params.get("ImageUrl")
+        if params.get("MultiViewImages") is not None:
+            self._MultiViewImages = []
+            for item in params.get("MultiViewImages"):
+                obj = ViewImage()
+                obj._deserialize(item)
+                self._MultiViewImages.append(obj)
+        self._GenerateType = params.get("GenerateType")
+        self._MeshUrl = params.get("MeshUrl")
+        self._EnablePBR = params.get("EnablePBR")
+        self._FaceCount = params.get("FaceCount")
+        self._KeepUV = params.get("KeepUV")
+        self._ResultFormat = params.get("ResultFormat")
+        self._Seed = params.get("Seed")
+        self._Style = params.get("Style")
+        self._FaceStrictMode = params.get("FaceStrictMode")
+        self._SeamLess = params.get("SeamLess")
+        self._TexRes = params.get("TexRes")
+        self._TexFmt = params.get("TexFmt")
+        self._BakeLighting = params.get("BakeLighting")
+        self._AoStrength = params.get("AoStrength")
+        self._AddRma = params.get("AddRma")
+        self._Footnote = params.get("Footnote")
+        if params.get("StoreCosParam") is not None:
+            self._StoreCosParam = AigcStoreCosParam()
+            self._StoreCosParam._deserialize(params.get("StoreCosParam"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SubmitHunyuan3DTaskResponse(AbstractModel):
+    r"""SubmitHunyuan3DTask返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: <p>任务 ID，用于调用 QueryHunyuan3DTask 查询任务结果。</p>
+        :type TaskId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TaskId = None
+        self._RequestId = None
+
+    @property
+    def TaskId(self):
+        r"""<p>任务 ID，用于调用 QueryHunyuan3DTask 查询任务结果。</p>
+        :rtype: str
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._RequestId = params.get("RequestId")
+
+
 class SubtitleArea(AbstractModel):
     r"""自动探测硬字幕区域中，表示字幕区域坐标的数据结构。同时包含置信度。
 
@@ -91784,12 +92591,15 @@ class SubtitleResult(AbstractModel):
         :type SubtitleEmbedPath: str
         :param _SubtitleFileId: <p>字幕文件FileId。</p>
         :type SubtitleFileId: str
+        :param _SubtitleEmbedFileId: <p>字幕压制视频FileId。</p>
+        :type SubtitleEmbedFileId: str
         """
         self._Language = None
         self._Status = None
         self._Path = None
         self._SubtitleEmbedPath = None
         self._SubtitleFileId = None
+        self._SubtitleEmbedFileId = None
 
     @property
     def Language(self):
@@ -91846,6 +92656,17 @@ class SubtitleResult(AbstractModel):
     def SubtitleFileId(self, SubtitleFileId):
         self._SubtitleFileId = SubtitleFileId
 
+    @property
+    def SubtitleEmbedFileId(self):
+        r"""<p>字幕压制视频FileId。</p>
+        :rtype: str
+        """
+        return self._SubtitleEmbedFileId
+
+    @SubtitleEmbedFileId.setter
+    def SubtitleEmbedFileId(self, SubtitleEmbedFileId):
+        self._SubtitleEmbedFileId = SubtitleEmbedFileId
+
 
     def _deserialize(self, params):
         self._Language = params.get("Language")
@@ -91853,6 +92674,7 @@ class SubtitleResult(AbstractModel):
         self._Path = params.get("Path")
         self._SubtitleEmbedPath = params.get("SubtitleEmbedPath")
         self._SubtitleFileId = params.get("SubtitleFileId")
+        self._SubtitleEmbedFileId = params.get("SubtitleEmbedFileId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -92434,6 +93256,8 @@ class SubtitleTransResultItem(AbstractModel):
         :type SubtitleEmbedPath: str
         :param _SubtitleFileId: <p>字幕文件FileId。</p>
         :type SubtitleFileId: str
+        :param _SubtitleEmbedFileId: <p>翻译字幕压制视频FileId</p>
+        :type SubtitleEmbedFileId: str
         """
         self._Status = None
         self._TransSrc = None
@@ -92441,6 +93265,7 @@ class SubtitleTransResultItem(AbstractModel):
         self._Path = None
         self._SubtitleEmbedPath = None
         self._SubtitleFileId = None
+        self._SubtitleEmbedFileId = None
 
     @property
     def Status(self):
@@ -92508,6 +93333,17 @@ class SubtitleTransResultItem(AbstractModel):
     def SubtitleFileId(self, SubtitleFileId):
         self._SubtitleFileId = SubtitleFileId
 
+    @property
+    def SubtitleEmbedFileId(self):
+        r"""<p>翻译字幕压制视频FileId</p>
+        :rtype: str
+        """
+        return self._SubtitleEmbedFileId
+
+    @SubtitleEmbedFileId.setter
+    def SubtitleEmbedFileId(self, SubtitleEmbedFileId):
+        self._SubtitleEmbedFileId = SubtitleEmbedFileId
+
 
     def _deserialize(self, params):
         self._Status = params.get("Status")
@@ -92516,6 +93352,7 @@ class SubtitleTransResultItem(AbstractModel):
         self._Path = params.get("Path")
         self._SubtitleEmbedPath = params.get("SubtitleEmbedPath")
         self._SubtitleFileId = params.get("SubtitleFileId")
+        self._SubtitleEmbedFileId = params.get("SubtitleEmbedFileId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -93478,7 +94315,7 @@ class TaskOutputStorage(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Type: <p>媒体处理输出对象存储位置的类型，支持：</p><li>COS：COS存储</li><li>AWS-S3：AWS 存储，只适用于AWS任务，且要求同区域</li><li> VOD：点播专业版 </li>
+        :param _Type: <p>媒体处理输出对象存储位置的类型，支持：</p><li>COS：COS存储</li><li>AWS-S3：AWS 存储，只适用于AWS任务，且要求同区域</li><li> VOD：点播存储 </li>
         :type Type: str
         :param _CosOutputStorage: <p>当 Type 为 COS 时有效，则该项为必填，表示媒体处理 COS 输出位置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
@@ -93486,7 +94323,7 @@ class TaskOutputStorage(AbstractModel):
         :param _S3OutputStorage: <p>当 Type 为 AWS-S3 时有效，则该项为必填，表示媒体处理 AWS S3 输出位置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type S3OutputStorage: :class:`tencentcloud.mps.v20190612.models.S3OutputStorage`
-        :param _VODOutputStorage: <p>当 Type 为 VOD 时有效，则该项为必填，表示媒体处理 点播专业版 输出位置。</p>
+        :param _VODOutputStorage: <p>当 Type 为 VOD 时有效，则该项为必填，表示媒体处理点播存储输出位置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type VODOutputStorage: :class:`tencentcloud.mps.v20190612.models.VODOutputStorage`
         """
@@ -93497,7 +94334,7 @@ class TaskOutputStorage(AbstractModel):
 
     @property
     def Type(self):
-        r"""<p>媒体处理输出对象存储位置的类型，支持：</p><li>COS：COS存储</li><li>AWS-S3：AWS 存储，只适用于AWS任务，且要求同区域</li><li> VOD：点播专业版 </li>
+        r"""<p>媒体处理输出对象存储位置的类型，支持：</p><li>COS：COS存储</li><li>AWS-S3：AWS 存储，只适用于AWS任务，且要求同区域</li><li> VOD：点播存储 </li>
         :rtype: str
         """
         return self._Type
@@ -93532,7 +94369,7 @@ class TaskOutputStorage(AbstractModel):
 
     @property
     def VODOutputStorage(self):
-        r"""<p>当 Type 为 VOD 时有效，则该项为必填，表示媒体处理 点播专业版 输出位置。</p>
+        r"""<p>当 Type 为 VOD 时有效，则该项为必填，表示媒体处理点播存储输出位置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.mps.v20190612.models.VODOutputStorage`
         """
@@ -98541,11 +99378,14 @@ class VODOutputStorage(AbstractModel):
         :type SubAppId: int
         :param _VodBasic: <p>任务输出是否使用VOD标准版。<br>注意：不填表示使用VOD专业版。</p><p>枚举值：</p><ul><li>0： 不使用VOD标准版</li><li>1： 使用VOD标准版</li></ul>
         :type VodBasic: int
+        :param _AccessRegion: <p>vod区域。<br>注意：对vod区域没有特殊要求的可以不填</p>
+        :type AccessRegion: str
         """
         self._Bucket = None
         self._Region = None
         self._SubAppId = None
         self._VodBasic = None
+        self._AccessRegion = None
 
     @property
     def Bucket(self):
@@ -98591,12 +99431,24 @@ class VODOutputStorage(AbstractModel):
     def VodBasic(self, VodBasic):
         self._VodBasic = VodBasic
 
+    @property
+    def AccessRegion(self):
+        r"""<p>vod区域。<br>注意：对vod区域没有特殊要求的可以不填</p>
+        :rtype: str
+        """
+        return self._AccessRegion
+
+    @AccessRegion.setter
+    def AccessRegion(self, AccessRegion):
+        self._AccessRegion = AccessRegion
+
 
     def _deserialize(self, params):
         self._Bucket = params.get("Bucket")
         self._Region = params.get("Region")
         self._SubAppId = params.get("SubAppId")
         self._VodBasic = params.get("VodBasic")
+        self._AccessRegion = params.get("AccessRegion")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -100654,6 +101506,61 @@ low_compress：画质优先：优先保证画质，压缩出来的文件体积�
         self._ScenarioBased = params.get("ScenarioBased")
         self._SceneType = params.get("SceneType")
         self._CompressType = params.get("CompressType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ViewImage(AbstractModel):
+    r"""多视角图生 3D 场景下，MultiViewImages 数组中的单个视角。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ViewType: <p>视角类型</p><p>枚举值：</p><ul><li>front： 正视图（必填）</li><li>back： 背视图</li><li>left： 左视图</li><li>right： 右视图</li><li>top： 顶视图</li><li>bottom： 底视图</li><li>left_front： 左前 45 度</li><li>right_front： 右前 45 度</li></ul><p>MultiViewImages 数组长度 2 至 8；必须包含 front 视角；除 front 外至少提供 1 个其他视角；同一 ViewType 不允许重复；每项必须提供 ViewImageUrl。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ViewType: str
+        :param _ViewImageUrl: <p>图片 URL（http/https）。支持 jpeg / jpg / png / webp，要求分辨率大于 128x128、大小小于 10MB；不支持 Base64。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ViewImageUrl: str
+        """
+        self._ViewType = None
+        self._ViewImageUrl = None
+
+    @property
+    def ViewType(self):
+        r"""<p>视角类型</p><p>枚举值：</p><ul><li>front： 正视图（必填）</li><li>back： 背视图</li><li>left： 左视图</li><li>right： 右视图</li><li>top： 顶视图</li><li>bottom： 底视图</li><li>left_front： 左前 45 度</li><li>right_front： 右前 45 度</li></ul><p>MultiViewImages 数组长度 2 至 8；必须包含 front 视角；除 front 外至少提供 1 个其他视角；同一 ViewType 不允许重复；每项必须提供 ViewImageUrl。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ViewType
+
+    @ViewType.setter
+    def ViewType(self, ViewType):
+        self._ViewType = ViewType
+
+    @property
+    def ViewImageUrl(self):
+        r"""<p>图片 URL（http/https）。支持 jpeg / jpg / png / webp，要求分辨率大于 128x128、大小小于 10MB；不支持 Base64。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ViewImageUrl
+
+    @ViewImageUrl.setter
+    def ViewImageUrl(self, ViewImageUrl):
+        self._ViewImageUrl = ViewImageUrl
+
+
+    def _deserialize(self, params):
+        self._ViewType = params.get("ViewType")
+        self._ViewImageUrl = params.get("ViewImageUrl")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

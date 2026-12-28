@@ -4852,6 +4852,24 @@ class CwpClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeRaspAutoOpenConfig(
+            self,
+            request: models.DescribeRaspAutoOpenConfigRequest,
+            opts: Dict = None,
+    ) -> models.DescribeRaspAutoOpenConfigResponse:
+        """
+        查询新增资产自动开启应用防护配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeRaspAutoOpenConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeRaspAutoOpenConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeRaspEventCWP(
             self,
             request: models.DescribeRaspEventCWPRequest,
@@ -8717,6 +8735,24 @@ class CwpClient(AbstractClient):
         kwargs["action"] = "ModifyRansomDefenseStrategyStatus"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyRansomDefenseStrategyStatusResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyRaspAutoOpenConfig(
+            self,
+            request: models.ModifyRaspAutoOpenConfigRequest,
+            opts: Dict = None,
+    ) -> models.ModifyRaspAutoOpenConfigResponse:
+        """
+        新增或修改新增资产自动开启应用防护的开关与防护配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyRaspAutoOpenConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyRaspAutoOpenConfigResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

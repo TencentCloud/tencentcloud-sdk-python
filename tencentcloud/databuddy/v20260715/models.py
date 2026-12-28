@@ -877,6 +877,151 @@ class AnalysisAgentHealth(AbstractModel):
         
 
 
+class AnalysisAgentModelChange(AbstractModel):
+    r"""分析智能体单个真实模型的变更。ModelId 去掉 custom-local: 前缀后不得重复。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ModelId: 当前编辑者目录中的完整模型 ID，不能是 Auto。
+        :type ModelId: str
+        :param _Enabled: 未传保留原状态；允许禁用全部真实模型。
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Enabled: bool
+        :param _DefaultEffort: 未传保留原覆盖；空串清除覆盖；非空须为模型支持的强度档位。
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DefaultEffort: str
+        """
+        self._ModelId = None
+        self._Enabled = None
+        self._DefaultEffort = None
+
+    @property
+    def ModelId(self):
+        r"""当前编辑者目录中的完整模型 ID，不能是 Auto。
+        :rtype: str
+        """
+        return self._ModelId
+
+    @ModelId.setter
+    def ModelId(self, ModelId):
+        self._ModelId = ModelId
+
+    @property
+    def Enabled(self):
+        r"""未传保留原状态；允许禁用全部真实模型。
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._Enabled
+
+    @Enabled.setter
+    def Enabled(self, Enabled):
+        self._Enabled = Enabled
+
+    @property
+    def DefaultEffort(self):
+        r"""未传保留原覆盖；空串清除覆盖；非空须为模型支持的强度档位。
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DefaultEffort
+
+    @DefaultEffort.setter
+    def DefaultEffort(self, DefaultEffort):
+        self._DefaultEffort = DefaultEffort
+
+
+    def _deserialize(self, params):
+        self._ModelId = params.get("ModelId")
+        self._Enabled = params.get("Enabled")
+        self._DefaultEffort = params.get("DefaultEffort")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AnalysisAgentModelPolicyPatch(AbstractModel):
+    r"""分析智能体模型策略增量，V1 / V2 共用。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ExpectedRevision: 必填：ListAgentModels 编辑视图返回的 PolicyRevision，初始为 0。
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ExpectedRevision: str
+        :param _DefaultModelId: 未传保留原默认（若本次禁用它则改为 Auto）；空串或 Auto 模型 ID 表示显式选择 Auto。
+注意：此字段可能返回 null，表示取不到有效值。
+        :type DefaultModelId: str
+        :param _Changes: 只提交有变动的模型；未提交的模型配置不变。
+        :type Changes: list of AnalysisAgentModelChange
+        """
+        self._ExpectedRevision = None
+        self._DefaultModelId = None
+        self._Changes = None
+
+    @property
+    def ExpectedRevision(self):
+        r"""必填：ListAgentModels 编辑视图返回的 PolicyRevision，初始为 0。
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ExpectedRevision
+
+    @ExpectedRevision.setter
+    def ExpectedRevision(self, ExpectedRevision):
+        self._ExpectedRevision = ExpectedRevision
+
+    @property
+    def DefaultModelId(self):
+        r"""未传保留原默认（若本次禁用它则改为 Auto）；空串或 Auto 模型 ID 表示显式选择 Auto。
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._DefaultModelId
+
+    @DefaultModelId.setter
+    def DefaultModelId(self, DefaultModelId):
+        self._DefaultModelId = DefaultModelId
+
+    @property
+    def Changes(self):
+        r"""只提交有变动的模型；未提交的模型配置不变。
+        :rtype: list of AnalysisAgentModelChange
+        """
+        return self._Changes
+
+    @Changes.setter
+    def Changes(self, Changes):
+        self._Changes = Changes
+
+
+    def _deserialize(self, params):
+        self._ExpectedRevision = params.get("ExpectedRevision")
+        self._DefaultModelId = params.get("DefaultModelId")
+        if params.get("Changes") is not None:
+            self._Changes = []
+            for item in params.get("Changes"):
+                obj = AnalysisAgentModelChange()
+                obj._deserialize(item)
+                self._Changes.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class AnalysisSpaceListItem(AbstractModel):
     r"""分析空间列表项（精简视图；详情请调 GetAnalysisSpace）
 
@@ -7178,6 +7323,8 @@ class CreateScheduledTaskRequest(AbstractModel):
         :type Prompts: list of ScheduledTaskPromptBlock
         :param _Tags: <p>模板 Tags，英文逗号分隔，整体最多 256 字符；不传表示无标签。</p>
         :type Tags: str
+        :param _TimeZone: <p>调度时区（IANA，如 Asia/Shanghai）。不传时使用部署地域默认时区；与 Timezone 同传时必须同值。</p>
+        :type TimeZone: str
         """
         self._WorkspaceId = None
         self._Name = None
@@ -7197,6 +7344,7 @@ class CreateScheduledTaskRequest(AbstractModel):
         self._AlarmChannels = None
         self._Prompts = None
         self._Tags = None
+        self._TimeZone = None
 
     @property
     def WorkspaceId(self):
@@ -7343,6 +7491,8 @@ class CreateScheduledTaskRequest(AbstractModel):
 
     @property
     def Timezone(self):
+        warnings.warn("parameter `Timezone` is deprecated", DeprecationWarning) 
+
         r"""<p>标准时区，如 <code>Asia/Shanghai</code></p>
         :rtype: str
         """
@@ -7350,6 +7500,8 @@ class CreateScheduledTaskRequest(AbstractModel):
 
     @Timezone.setter
     def Timezone(self, Timezone):
+        warnings.warn("parameter `Timezone` is deprecated", DeprecationWarning) 
+
         self._Timezone = Timezone
 
     @property
@@ -7396,6 +7548,17 @@ class CreateScheduledTaskRequest(AbstractModel):
     def Tags(self, Tags):
         self._Tags = Tags
 
+    @property
+    def TimeZone(self):
+        r"""<p>调度时区（IANA，如 Asia/Shanghai）。不传时使用部署地域默认时区；与 Timezone 同传时必须同值。</p>
+        :rtype: str
+        """
+        return self._TimeZone
+
+    @TimeZone.setter
+    def TimeZone(self, TimeZone):
+        self._TimeZone = TimeZone
+
 
     def _deserialize(self, params):
         self._WorkspaceId = params.get("WorkspaceId")
@@ -7426,6 +7589,7 @@ class CreateScheduledTaskRequest(AbstractModel):
                 obj._deserialize(item)
                 self._Prompts.append(obj)
         self._Tags = params.get("Tags")
+        self._TimeZone = params.get("TimeZone")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -11762,11 +11926,17 @@ class DeleteViewRequest(AbstractModel):
         :type ViewName: str
         :param _WorkspaceId: 调用时所在workspace唯一id
         :type WorkspaceId: str
+        :param _ConnectionId: 数据源连接ID，可选（融合版新增字段）；分析版 catalog 不支持删除视图，传入非空（或 CatalogSource=CONNECTION）时返回 CATALOG_SOURCE_NOT_SUPPORTED。
+        :type ConnectionId: str
+        :param _CatalogSource: 数据目录来源，可选（Setats 融合新增字段）；取值参考 CatalogSourceEnum；仅 METALAKE 支持删除视图，其它取值一律返回不支持错误。
+        :type CatalogSource: str
         """
         self._CatalogName = None
         self._SchemaName = None
         self._ViewName = None
         self._WorkspaceId = None
+        self._ConnectionId = None
+        self._CatalogSource = None
 
     @property
     def CatalogName(self):
@@ -11812,12 +11982,36 @@ class DeleteViewRequest(AbstractModel):
     def WorkspaceId(self, WorkspaceId):
         self._WorkspaceId = WorkspaceId
 
+    @property
+    def ConnectionId(self):
+        r"""数据源连接ID，可选（融合版新增字段）；分析版 catalog 不支持删除视图，传入非空（或 CatalogSource=CONNECTION）时返回 CATALOG_SOURCE_NOT_SUPPORTED。
+        :rtype: str
+        """
+        return self._ConnectionId
+
+    @ConnectionId.setter
+    def ConnectionId(self, ConnectionId):
+        self._ConnectionId = ConnectionId
+
+    @property
+    def CatalogSource(self):
+        r"""数据目录来源，可选（Setats 融合新增字段）；取值参考 CatalogSourceEnum；仅 METALAKE 支持删除视图，其它取值一律返回不支持错误。
+        :rtype: str
+        """
+        return self._CatalogSource
+
+    @CatalogSource.setter
+    def CatalogSource(self, CatalogSource):
+        self._CatalogSource = CatalogSource
+
 
     def _deserialize(self, params):
         self._CatalogName = params.get("CatalogName")
         self._SchemaName = params.get("SchemaName")
         self._ViewName = params.get("ViewName")
         self._WorkspaceId = params.get("WorkspaceId")
+        self._ConnectionId = params.get("ConnectionId")
+        self._CatalogSource = params.get("CatalogSource")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -19952,12 +20146,18 @@ class GetViewRequest(AbstractModel):
         :type WorkspaceId: str
         :param _FetchOption: <p>数据获取选项，可选，控制是否返回权限信息及按权限过滤</p>
         :type FetchOption: :class:`tencentcloud.databuddy.v20260715.models.FetchOption`
+        :param _ConnectionId: 数据源连接ID，可选（融合版新增字段）；非空 → 走分析版路径（CONNECTION），从直连数据源实时查询 view 详情；空 / 缺省 → 由 CatalogSource 决定路由，未传 CatalogSource 时默认走专业版 TCLake（METALAKE）路径
+        :type ConnectionId: str
+        :param _CatalogSource: 数据目录来源，可选（Setats 融合新增字段）；取值参考 CatalogSourceEnum：METALAKE / CONNECTION / SETATS；路由优先级：显式非空 CatalogSource > 非空 ConnectionId（视为 CONNECTION）> 默认 METALAKE；说明：CatalogSource 非空时，ConnectionId 将被忽略，仅当 CatalogSource 为空且 ConnectionId 非空时才按 CONNECTION 兜底路由。
+        :type CatalogSource: str
         """
         self._CatalogName = None
         self._SchemaName = None
         self._ViewName = None
         self._WorkspaceId = None
         self._FetchOption = None
+        self._ConnectionId = None
+        self._CatalogSource = None
 
     @property
     def CatalogName(self):
@@ -20014,6 +20214,28 @@ class GetViewRequest(AbstractModel):
     def FetchOption(self, FetchOption):
         self._FetchOption = FetchOption
 
+    @property
+    def ConnectionId(self):
+        r"""数据源连接ID，可选（融合版新增字段）；非空 → 走分析版路径（CONNECTION），从直连数据源实时查询 view 详情；空 / 缺省 → 由 CatalogSource 决定路由，未传 CatalogSource 时默认走专业版 TCLake（METALAKE）路径
+        :rtype: str
+        """
+        return self._ConnectionId
+
+    @ConnectionId.setter
+    def ConnectionId(self, ConnectionId):
+        self._ConnectionId = ConnectionId
+
+    @property
+    def CatalogSource(self):
+        r"""数据目录来源，可选（Setats 融合新增字段）；取值参考 CatalogSourceEnum：METALAKE / CONNECTION / SETATS；路由优先级：显式非空 CatalogSource > 非空 ConnectionId（视为 CONNECTION）> 默认 METALAKE；说明：CatalogSource 非空时，ConnectionId 将被忽略，仅当 CatalogSource 为空且 ConnectionId 非空时才按 CONNECTION 兜底路由。
+        :rtype: str
+        """
+        return self._CatalogSource
+
+    @CatalogSource.setter
+    def CatalogSource(self, CatalogSource):
+        self._CatalogSource = CatalogSource
+
 
     def _deserialize(self, params):
         self._CatalogName = params.get("CatalogName")
@@ -20023,6 +20245,8 @@ class GetViewRequest(AbstractModel):
         if params.get("FetchOption") is not None:
             self._FetchOption = FetchOption()
             self._FetchOption._deserialize(params.get("FetchOption"))
+        self._ConnectionId = params.get("ConnectionId")
+        self._CatalogSource = params.get("CatalogSource")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -38731,6 +38955,8 @@ class ScheduledTaskDetail(AbstractModel):
         :type Prompts: list of ScheduledTaskPromptBlock
         :param _Tags: <p>任务标签，英文逗号分隔；无标签时为空。</p>
         :type Tags: str
+        :param _TimeZone: <p>实际生效的调度时区（IANA，如 Asia/Shanghai）。兼容期内与 Timezone 返回同值。</p>
+        :type TimeZone: str
         """
         self._ScheduledTaskId = None
         self._Name = None
@@ -38755,6 +38981,7 @@ class ScheduledTaskDetail(AbstractModel):
         self._AlarmChannels = None
         self._Prompts = None
         self._Tags = None
+        self._TimeZone = None
 
     @property
     def ScheduledTaskId(self):
@@ -38956,6 +39183,8 @@ class ScheduledTaskDetail(AbstractModel):
 
     @property
     def Timezone(self):
+        warnings.warn("parameter `Timezone` is deprecated", DeprecationWarning) 
+
         r"""<p>标准时区</p>
         :rtype: str
         """
@@ -38963,6 +39192,8 @@ class ScheduledTaskDetail(AbstractModel):
 
     @Timezone.setter
     def Timezone(self, Timezone):
+        warnings.warn("parameter `Timezone` is deprecated", DeprecationWarning) 
+
         self._Timezone = Timezone
 
     @property
@@ -39009,6 +39240,17 @@ class ScheduledTaskDetail(AbstractModel):
     def Tags(self, Tags):
         self._Tags = Tags
 
+    @property
+    def TimeZone(self):
+        r"""<p>实际生效的调度时区（IANA，如 Asia/Shanghai）。兼容期内与 Timezone 返回同值。</p>
+        :rtype: str
+        """
+        return self._TimeZone
+
+    @TimeZone.setter
+    def TimeZone(self, TimeZone):
+        self._TimeZone = TimeZone
+
 
     def _deserialize(self, params):
         self._ScheduledTaskId = params.get("ScheduledTaskId")
@@ -39039,6 +39281,7 @@ class ScheduledTaskDetail(AbstractModel):
                 obj._deserialize(item)
                 self._Prompts.append(obj)
         self._Tags = params.get("Tags")
+        self._TimeZone = params.get("TimeZone")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -45209,6 +45452,8 @@ class UpdateAnalysisSpaceRequest(AbstractModel):
         :type Avatar: str
         :param _ReportStyle: <p>分析报告偏好（可选）：TRACEABLE=分析溯源，PRESENTATION=汇报与分享；未传表示不修改。</p>
         :type ReportStyle: str
+        :param _ModelPolicyPatch: <p>未传不修改模型策略。提交时须携带版本及至少一项变更。</p>
+        :type ModelPolicyPatch: :class:`tencentcloud.databuddy.v20260715.models.AnalysisAgentModelPolicyPatch`
         """
         self._AnalysisSpaceId = None
         self._WorkspaceId = None
@@ -45222,6 +45467,7 @@ class UpdateAnalysisSpaceRequest(AbstractModel):
         self._ShowSql = None
         self._Avatar = None
         self._ReportStyle = None
+        self._ModelPolicyPatch = None
 
     @property
     def AnalysisSpaceId(self):
@@ -45355,6 +45601,17 @@ class UpdateAnalysisSpaceRequest(AbstractModel):
     def ReportStyle(self, ReportStyle):
         self._ReportStyle = ReportStyle
 
+    @property
+    def ModelPolicyPatch(self):
+        r"""<p>未传不修改模型策略。提交时须携带版本及至少一项变更。</p>
+        :rtype: :class:`tencentcloud.databuddy.v20260715.models.AnalysisAgentModelPolicyPatch`
+        """
+        return self._ModelPolicyPatch
+
+    @ModelPolicyPatch.setter
+    def ModelPolicyPatch(self, ModelPolicyPatch):
+        self._ModelPolicyPatch = ModelPolicyPatch
+
 
     def _deserialize(self, params):
         self._AnalysisSpaceId = params.get("AnalysisSpaceId")
@@ -45369,6 +45626,9 @@ class UpdateAnalysisSpaceRequest(AbstractModel):
         self._ShowSql = params.get("ShowSql")
         self._Avatar = params.get("Avatar")
         self._ReportStyle = params.get("ReportStyle")
+        if params.get("ModelPolicyPatch") is not None:
+            self._ModelPolicyPatch = AnalysisAgentModelPolicyPatch()
+            self._ModelPolicyPatch._deserialize(params.get("ModelPolicyPatch"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -45433,8 +45693,12 @@ class UpdateAnalysisSpaceRsp(AbstractModel):
         r"""
         :param _AnalysisSpaceId: 已更新的分析空间唯一标识，与请求中的 AnalysisSpaceId 一致。
         :type AnalysisSpaceId: str
+        :param _PolicyRevision: 仅提交模型策略时返回更新后的版本。
+注意：此字段可能返回 null，表示取不到有效值。
+        :type PolicyRevision: str
         """
         self._AnalysisSpaceId = None
+        self._PolicyRevision = None
 
     @property
     def AnalysisSpaceId(self):
@@ -45447,9 +45711,22 @@ class UpdateAnalysisSpaceRsp(AbstractModel):
     def AnalysisSpaceId(self, AnalysisSpaceId):
         self._AnalysisSpaceId = AnalysisSpaceId
 
+    @property
+    def PolicyRevision(self):
+        r"""仅提交模型策略时返回更新后的版本。
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._PolicyRevision
+
+    @PolicyRevision.setter
+    def PolicyRevision(self, PolicyRevision):
+        self._PolicyRevision = PolicyRevision
+
 
     def _deserialize(self, params):
         self._AnalysisSpaceId = params.get("AnalysisSpaceId")
+        self._PolicyRevision = params.get("PolicyRevision")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -47719,6 +47996,10 @@ class UpdateScheduledTaskRequest(AbstractModel):
         :type Prompts: list of ScheduledTaskPromptBlock
         :param _AnalysisSpaceId: <p>分析空间 ID（不传=保持原值；传空串=解除绑定，数据分析任务解除后执行时默认使用隐藏智能体；非空=改为该分析空间，须为当前工作空间下存在的分析空间）</p>
         :type AnalysisSpaceId: str
+        :param _TimeZone: <p>调度时区（IANA，如 Asia/Shanghai）。不传保持原值，空串恢复部署地域默认时区；与 Timezone 同传时必须同值。</p>
+        :type TimeZone: str
+        :param _Tags: <p>任务标签（英文逗号分隔，最多 256 字符，不含控制字符；不传保留，空串清空，非空覆盖）。</p>
+        :type Tags: str
         """
         self._WorkspaceId = None
         self._ScheduledTaskId = None
@@ -47728,6 +48009,8 @@ class UpdateScheduledTaskRequest(AbstractModel):
         self._AlarmChannels = None
         self._Prompts = None
         self._AnalysisSpaceId = None
+        self._TimeZone = None
+        self._Tags = None
 
     @property
     def WorkspaceId(self):
@@ -47764,6 +48047,8 @@ class UpdateScheduledTaskRequest(AbstractModel):
 
     @property
     def Timezone(self):
+        warnings.warn("parameter `Timezone` is deprecated", DeprecationWarning) 
+
         r"""<p>标准时区</p>
         :rtype: str
         """
@@ -47771,6 +48056,8 @@ class UpdateScheduledTaskRequest(AbstractModel):
 
     @Timezone.setter
     def Timezone(self, Timezone):
+        warnings.warn("parameter `Timezone` is deprecated", DeprecationWarning) 
+
         self._Timezone = Timezone
 
     @property
@@ -47817,6 +48104,28 @@ class UpdateScheduledTaskRequest(AbstractModel):
     def AnalysisSpaceId(self, AnalysisSpaceId):
         self._AnalysisSpaceId = AnalysisSpaceId
 
+    @property
+    def TimeZone(self):
+        r"""<p>调度时区（IANA，如 Asia/Shanghai）。不传保持原值，空串恢复部署地域默认时区；与 Timezone 同传时必须同值。</p>
+        :rtype: str
+        """
+        return self._TimeZone
+
+    @TimeZone.setter
+    def TimeZone(self, TimeZone):
+        self._TimeZone = TimeZone
+
+    @property
+    def Tags(self):
+        r"""<p>任务标签（英文逗号分隔，最多 256 字符，不含控制字符；不传保留，空串清空，非空覆盖）。</p>
+        :rtype: str
+        """
+        return self._Tags
+
+    @Tags.setter
+    def Tags(self, Tags):
+        self._Tags = Tags
+
 
     def _deserialize(self, params):
         self._WorkspaceId = params.get("WorkspaceId")
@@ -47837,6 +48146,8 @@ class UpdateScheduledTaskRequest(AbstractModel):
                 obj._deserialize(item)
                 self._Prompts.append(obj)
         self._AnalysisSpaceId = params.get("AnalysisSpaceId")
+        self._TimeZone = params.get("TimeZone")
+        self._Tags = params.get("Tags")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -49133,6 +49444,10 @@ class UpdateViewRequest(AbstractModel):
         :type NewName: str
         :param _NewComment: 新描述，可选，为空表示不修改注释
         :type NewComment: str
+        :param _ConnectionId: 数据源连接ID，可选（融合版新增字段）
+        :type ConnectionId: str
+        :param _CatalogSource: 数据目录来源，可选（Setats 融合新增字段）；取值参考 CatalogSourceEnum：METALAKE / CONNECTION / SETATS；路由优先级：显式非空 CatalogSource > 非空 ConnectionId（视为 CONNECTION）> 默认 METALAKE；行为说明：METALAKE 下发 tcLake 引擎（支持改视图名+描述）；CONNECTION 外接直连数据源不支持修改视图，一律返回 CATALOG_SOURCE_NOT_SUPPORTED；SETATS 待支持。
+        :type CatalogSource: str
         """
         self._CatalogName = None
         self._SchemaName = None
@@ -49140,6 +49455,8 @@ class UpdateViewRequest(AbstractModel):
         self._WorkspaceId = None
         self._NewName = None
         self._NewComment = None
+        self._ConnectionId = None
+        self._CatalogSource = None
 
     @property
     def CatalogName(self):
@@ -49207,6 +49524,28 @@ class UpdateViewRequest(AbstractModel):
     def NewComment(self, NewComment):
         self._NewComment = NewComment
 
+    @property
+    def ConnectionId(self):
+        r"""数据源连接ID，可选（融合版新增字段）
+        :rtype: str
+        """
+        return self._ConnectionId
+
+    @ConnectionId.setter
+    def ConnectionId(self, ConnectionId):
+        self._ConnectionId = ConnectionId
+
+    @property
+    def CatalogSource(self):
+        r"""数据目录来源，可选（Setats 融合新增字段）；取值参考 CatalogSourceEnum：METALAKE / CONNECTION / SETATS；路由优先级：显式非空 CatalogSource > 非空 ConnectionId（视为 CONNECTION）> 默认 METALAKE；行为说明：METALAKE 下发 tcLake 引擎（支持改视图名+描述）；CONNECTION 外接直连数据源不支持修改视图，一律返回 CATALOG_SOURCE_NOT_SUPPORTED；SETATS 待支持。
+        :rtype: str
+        """
+        return self._CatalogSource
+
+    @CatalogSource.setter
+    def CatalogSource(self, CatalogSource):
+        self._CatalogSource = CatalogSource
+
 
     def _deserialize(self, params):
         self._CatalogName = params.get("CatalogName")
@@ -49215,6 +49554,8 @@ class UpdateViewRequest(AbstractModel):
         self._WorkspaceId = params.get("WorkspaceId")
         self._NewName = params.get("NewName")
         self._NewComment = params.get("NewComment")
+        self._ConnectionId = params.get("ConnectionId")
+        self._CatalogSource = params.get("CatalogSource")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -54839,6 +55180,10 @@ class WorkspaceUserInfo(AbstractModel):
         :type IsAdmin: bool
         :param _Tags: <p>合并后标签（用户直绑 + 用户组继承）</p>
         :type Tags: list of UserTagInfo
+        :param _PhoneNum: <p>CAM用户绑定的手机号</p>
+        :type PhoneNum: str
+        :param _Email: <p>CAM用户绑定的邮箱地址</p>
+        :type Email: str
         """
         self._UserUin = None
         self._UserName = None
@@ -54851,6 +55196,8 @@ class WorkspaceUserInfo(AbstractModel):
         self._UserTag = None
         self._IsAdmin = None
         self._Tags = None
+        self._PhoneNum = None
+        self._Email = None
 
     @property
     def UserUin(self):
@@ -54973,6 +55320,28 @@ class WorkspaceUserInfo(AbstractModel):
     def Tags(self, Tags):
         self._Tags = Tags
 
+    @property
+    def PhoneNum(self):
+        r"""<p>CAM用户绑定的手机号</p>
+        :rtype: str
+        """
+        return self._PhoneNum
+
+    @PhoneNum.setter
+    def PhoneNum(self, PhoneNum):
+        self._PhoneNum = PhoneNum
+
+    @property
+    def Email(self):
+        r"""<p>CAM用户绑定的邮箱地址</p>
+        :rtype: str
+        """
+        return self._Email
+
+    @Email.setter
+    def Email(self, Email):
+        self._Email = Email
+
 
     def _deserialize(self, params):
         self._UserUin = params.get("UserUin")
@@ -54996,6 +55365,8 @@ class WorkspaceUserInfo(AbstractModel):
                 obj = UserTagInfo()
                 obj._deserialize(item)
                 self._Tags.append(obj)
+        self._PhoneNum = params.get("PhoneNum")
+        self._Email = params.get("Email")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

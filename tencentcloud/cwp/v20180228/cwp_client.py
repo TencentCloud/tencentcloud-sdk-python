@@ -6193,6 +6193,29 @@ class CwpClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeRaspAutoOpenConfig(self, request):
+        r"""查询新增资产自动开启应用防护配置
+
+        :param request: Request instance for DescribeRaspAutoOpenConfig.
+        :type request: :class:`tencentcloud.cwp.v20180228.models.DescribeRaspAutoOpenConfigRequest`
+        :rtype: :class:`tencentcloud.cwp.v20180228.models.DescribeRaspAutoOpenConfigResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeRaspAutoOpenConfig", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeRaspAutoOpenConfigResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeRaspEventCWP(self, request):
         r"""应用防护事件列表接口
 
@@ -11129,6 +11152,29 @@ class CwpClient(AbstractClient):
             body = self.call("ModifyRansomDefenseStrategyStatus", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyRansomDefenseStrategyStatusResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyRaspAutoOpenConfig(self, request):
+        r"""新增或修改新增资产自动开启应用防护的开关与防护配置
+
+        :param request: Request instance for ModifyRaspAutoOpenConfig.
+        :type request: :class:`tencentcloud.cwp.v20180228.models.ModifyRaspAutoOpenConfigRequest`
+        :rtype: :class:`tencentcloud.cwp.v20180228.models.ModifyRaspAutoOpenConfigResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyRaspAutoOpenConfig", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyRaspAutoOpenConfigResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

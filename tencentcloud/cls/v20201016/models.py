@@ -375,11 +375,11 @@ class AdvanceFilterRuleInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Key: 过滤字段
+        :param _Key: 用于过滤日志的字段名。自建 Kubernetes 采集配置中不能为空，且仅允许字母、数字及 _、.、/、@、-。
         :type Key: str
-        :param _Rule: 过滤规则，0:等于，1:字段存在，2:字段不存在
+        :param _Rule: 过滤规则：0 表示等于，1 表示字段存在，2 表示字段不存在。自建 Kubernetes 采集配置还支持 3，表示不等于。
         :type Rule: int
-        :param _Value: 过滤值
+        :param _Value: 过滤匹配值。自建 Kubernetes 采集配置中，Rule 为 0（等于）或 3（不等于）时按此值匹配，允许空字符串；Rule 为 1 或 2 时按字段是否存在过滤，无需传入 Value。
         :type Value: str
         """
         self._Key = None
@@ -388,7 +388,7 @@ class AdvanceFilterRuleInfo(AbstractModel):
 
     @property
     def Key(self):
-        r"""过滤字段
+        r"""用于过滤日志的字段名。自建 Kubernetes 采集配置中不能为空，且仅允许字母、数字及 _、.、/、@、-。
         :rtype: str
         """
         return self._Key
@@ -399,7 +399,7 @@ class AdvanceFilterRuleInfo(AbstractModel):
 
     @property
     def Rule(self):
-        r"""过滤规则，0:等于，1:字段存在，2:字段不存在
+        r"""过滤规则：0 表示等于，1 表示字段存在，2 表示字段不存在。自建 Kubernetes 采集配置还支持 3，表示不等于。
         :rtype: int
         """
         return self._Rule
@@ -410,7 +410,7 @@ class AdvanceFilterRuleInfo(AbstractModel):
 
     @property
     def Value(self):
-        r"""过滤值
+        r"""过滤匹配值。自建 Kubernetes 采集配置中，Rule 为 0（等于）或 3（不等于）时按此值匹配，允许空字符串；Rule 为 1 或 2 时按字段是否存在过滤，无需传入 Value。
         :rtype: str
         """
         return self._Value
@@ -5116,22 +5116,22 @@ class CollectConfig(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Name: 指定采集类型的采集配置名称信息。
-<li>当CollectInfo中Type为0：表示元数据配置，name为元数据名称。
-目前支持"container_id"，"container_name"，"image_name"，"namespace"，"pod_uid"，"pod_name"，"pod_ip"。
-</li>
-<li>当CollectInfo中Type为1：指定pod label，name为指定pod label名称。</li>
+        :param _Name: 采集项名称，不能为空。
+- Type=0：Pod 元数据名称，如 container_id、container_name、image_name、namespace、pod_uid、pod_name、pod_ip、cluster_id。
+- Type=1：Pod Label Key。
+- Type=2：节点元数据名称，仅支持 node_zone（可用区）、node_region（地域）、node_instance_type（实例机型）。
+- Type=3：Node Label Key，例如 topology.kubernetes.io/zone。格式为 name 或 prefix/name；可选的 DNS 子域名前缀最长 253 个字符，名称为 1～63 个字符。
         :type Name: str
         """
         self._Name = None
 
     @property
     def Name(self):
-        r"""指定采集类型的采集配置名称信息。
-<li>当CollectInfo中Type为0：表示元数据配置，name为元数据名称。
-目前支持"container_id"，"container_name"，"image_name"，"namespace"，"pod_uid"，"pod_name"，"pod_ip"。
-</li>
-<li>当CollectInfo中Type为1：指定pod label，name为指定pod label名称。</li>
+        r"""采集项名称，不能为空。
+- Type=0：Pod 元数据名称，如 container_id、container_name、image_name、namespace、pod_uid、pod_name、pod_ip、cluster_id。
+- Type=1：Pod Label Key。
+- Type=2：节点元数据名称，仅支持 node_zone（可用区）、node_region（地域）、node_instance_type（实例机型）。
+- Type=3：Node Label Key，例如 topology.kubernetes.io/zone。格式为 name 或 prefix/name；可选的 DNS 子域名前缀最长 253 个字符，名称为 1～63 个字符。
         :rtype: str
         """
         return self._Name
@@ -5160,13 +5160,13 @@ class CollectInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Type: 采集类型，必填字段。
-<li>0：元数据配置。</li>
-<li>1：指定Pod Label。</li>
+        :param _Type: 采集类型，必填。同一采集配置中每种类型最多出现一次。0：Pod 元数据；1：Pod Label；2：节点元数据；3：指定 Node Label。2 和 3 仅适用于容器标准输出（container_stdout）和容器文件（container_file）采集，不支持主机文件（host_file）采集。
         :type Type: int
-        :param _CollectConfigs: 指定采集类型的采集配置信息。
-<li>当Type为0时，CollectConfigs不允许为空。</li>
-<li>当Type为1时，CollectConfigs为空时，表示选择所有Pod Label；否则CollectConfigs为指定Pod Label。</li>
+        :param _CollectConfigs: 该类型要采集的配置项，同一类型中的 Name 不可重复。
+- Type=0：指定 Pod 元数据，列表不能为空。
+- Type=1：空列表表示选择所有 Pod Label；按名称指定时最多 10 个。
+- Type=2：选择 1～3 项节点元数据。
+- Type=3：指定 1～30 个 Node Label Key，不支持以空列表表示选择全部。
         :type CollectConfigs: list of CollectConfig
         """
         self._Type = None
@@ -5174,9 +5174,7 @@ class CollectInfo(AbstractModel):
 
     @property
     def Type(self):
-        r"""采集类型，必填字段。
-<li>0：元数据配置。</li>
-<li>1：指定Pod Label。</li>
+        r"""采集类型，必填。同一采集配置中每种类型最多出现一次。0：Pod 元数据；1：Pod Label；2：节点元数据；3：指定 Node Label。2 和 3 仅适用于容器标准输出（container_stdout）和容器文件（container_file）采集，不支持主机文件（host_file）采集。
         :rtype: int
         """
         return self._Type
@@ -5187,9 +5185,11 @@ class CollectInfo(AbstractModel):
 
     @property
     def CollectConfigs(self):
-        r"""指定采集类型的采集配置信息。
-<li>当Type为0时，CollectConfigs不允许为空。</li>
-<li>当Type为1时，CollectConfigs为空时，表示选择所有Pod Label；否则CollectConfigs为指定Pod Label。</li>
+        r"""该类型要采集的配置项，同一类型中的 Name 不可重复。
+- Type=0：指定 Pod 元数据，列表不能为空。
+- Type=1：空列表表示选择所有 Pod Label；按名称指定时最多 10 个。
+- Type=2：选择 1～3 项节点元数据。
+- Type=3：指定 1～30 个 Node Label Key，不支持以空列表表示选择全部。
         :rtype: list of CollectConfig
         """
         return self._CollectConfigs
@@ -7734,6 +7734,8 @@ class ContainerStdoutInfo(AbstractModel):
         r"""
         :param _AllContainers: 是否所有容器
         :type AllContainers: bool
+        :param _ContainerSource: 选择采集的容器标准流，仅在采集配置 Type 为 container_stdout 时可设置。all：同时采集标准输出和标准错误；stdout：仅采集标准输出；stderr：仅采集标准错误。未配置时按 all 采集，查询时不返回此字段。
+        :type ContainerSource: str
         :param _Container: container为空表所有的，不为空采集指定的容器
         :type Container: str
         :param _Namespace: namespace可以多个，用分隔号分割,例如A,B；为空或者没有这个字段，表示所有namespace
@@ -7754,6 +7756,7 @@ class ContainerStdoutInfo(AbstractModel):
         :type CustomLabels: list of str
         """
         self._AllContainers = None
+        self._ContainerSource = None
         self._Container = None
         self._Namespace = None
         self._IncludeLabels = None
@@ -7772,6 +7775,17 @@ class ContainerStdoutInfo(AbstractModel):
     @AllContainers.setter
     def AllContainers(self, AllContainers):
         self._AllContainers = AllContainers
+
+    @property
+    def ContainerSource(self):
+        r"""选择采集的容器标准流，仅在采集配置 Type 为 container_stdout 时可设置。all：同时采集标准输出和标准错误；stdout：仅采集标准输出；stderr：仅采集标准错误。未配置时按 all 采集，查询时不返回此字段。
+        :rtype: str
+        """
+        return self._ContainerSource
+
+    @ContainerSource.setter
+    def ContainerSource(self, ContainerSource):
+        self._ContainerSource = ContainerSource
 
     @property
     def Container(self):
@@ -7857,6 +7871,7 @@ class ContainerStdoutInfo(AbstractModel):
 
     def _deserialize(self, params):
         self._AllContainers = params.get("AllContainers")
+        self._ContainerSource = params.get("ContainerSource")
         self._Container = params.get("Container")
         self._Namespace = params.get("Namespace")
         self._IncludeLabels = params.get("IncludeLabels")
@@ -37410,6 +37425,10 @@ class ExtractRuleInfo(AbstractModel):
         :type KeysDelimiter: list of str
         :param _KeysFlag: <p>字段标志位数组（长度 = keys.length），<code>0</code> = 普通字段，<code>1</code> = 包含子字段需二次拆分</p>
         :type KeysFlag: list of int
+        :param _SampleRate: <p>默认抽样比例</p><p>取值范围：[0.01, 100]</p><p>最多两位小数</p>
+        :type SampleRate: float
+        :param _SampleRules: <p>抽样规则</p>
+        :type SampleRules: list of SampleRuleInfo
         """
         self._TimeKey = None
         self._TimeFormat = None
@@ -37437,6 +37456,8 @@ class ExtractRuleInfo(AbstractModel):
         self._UseJournalTime = None
         self._KeysDelimiter = None
         self._KeysFlag = None
+        self._SampleRate = None
+        self._SampleRules = None
 
     @property
     def TimeKey(self):
@@ -37730,6 +37751,28 @@ class ExtractRuleInfo(AbstractModel):
     def KeysFlag(self, KeysFlag):
         self._KeysFlag = KeysFlag
 
+    @property
+    def SampleRate(self):
+        r"""<p>默认抽样比例</p><p>取值范围：[0.01, 100]</p><p>最多两位小数</p>
+        :rtype: float
+        """
+        return self._SampleRate
+
+    @SampleRate.setter
+    def SampleRate(self, SampleRate):
+        self._SampleRate = SampleRate
+
+    @property
+    def SampleRules(self):
+        r"""<p>抽样规则</p>
+        :rtype: list of SampleRuleInfo
+        """
+        return self._SampleRules
+
+    @SampleRules.setter
+    def SampleRules(self, SampleRules):
+        self._SampleRules = SampleRules
+
 
     def _deserialize(self, params):
         self._TimeKey = params.get("TimeKey")
@@ -37778,6 +37821,13 @@ class ExtractRuleInfo(AbstractModel):
         self._UseJournalTime = params.get("UseJournalTime")
         self._KeysDelimiter = params.get("KeysDelimiter")
         self._KeysFlag = params.get("KeysFlag")
+        self._SampleRate = params.get("SampleRate")
+        if params.get("SampleRules") is not None:
+            self._SampleRules = []
+            for item in params.get("SampleRules"):
+                obj = SampleRuleInfo()
+                obj._deserialize(item)
+                self._SampleRules.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -44454,9 +44504,7 @@ class ModifyConfigExtraRequest(AbstractModel):
 - 目前只支持label_k8s，用于标记自建k8s集群使用的采集配置
 - 详情参考 [ ContainerFileInfo](https://cloud.tencent.com/document/api/614/56471#ContainerFileInfo) 文档
         :type ContainerFile: :class:`tencentcloud.cls.v20201016.models.ContainerFileInfo`
-        :param _ContainerStdout: 自建k8s-容器标准输出信息，包括容器、命名空间等，
-
-- 详情参考 [ContainerStdoutInfo]( https://cloud.tencent.com/document/api/614/56471#ContainerStdoutInfo) 文档
+        :param _ContainerStdout: 自建 Kubernetes 容器标准输出配置。不传此对象则保留原配置；传入时整体替换，须同时提供需要保留的容器选择条件。详见 [ContainerStdoutInfo](https://cloud.tencent.com/document/api/614/56471#ContainerStdoutInfo)。
         :type ContainerStdout: :class:`tencentcloud.cls.v20201016.models.ContainerStdoutInfo`
         :param _LogType: 采集的日志类型，默认为minimalist_log。支持以下类型：
 - json_log代表：JSON-文件日志（详见[使用 JSON 提取模式采集日志](https://cloud.tencent.com/document/product/614/17419)）；
@@ -44471,7 +44519,7 @@ class ModifyConfigExtraRequest(AbstractModel):
 - stdout-docker-json：用于docker容器采集场景
 - stdout-containerd：用于containerd容器采集场景
         :type LogFormat: str
-        :param _ExtractRule: 提取规则，如果设置了ExtractRule，则必须设置LogType。
+        :param _ExtractRule: 日志提取规则。不传则保留原规则；传入时整体替换，包括其中的 AdvanceFilterRules。要清除高级过滤，可在新的提取规则中省略 AdvanceFilterRules 或传入空数组；请保留当前日志类型要求的其他提取字段。未同时传入 LogType 时，按配置已有的日志类型校验。
         :type ExtractRule: :class:`tencentcloud.cls.v20201016.models.ExtractRuleInfo`
         :param _ExcludePaths: 采集黑名单路径列表
         :type ExcludePaths: list of ExcludePathInfo
@@ -44588,9 +44636,7 @@ class ModifyConfigExtraRequest(AbstractModel):
 
     @property
     def ContainerStdout(self):
-        r"""自建k8s-容器标准输出信息，包括容器、命名空间等，
-
-- 详情参考 [ContainerStdoutInfo]( https://cloud.tencent.com/document/api/614/56471#ContainerStdoutInfo) 文档
+        r"""自建 Kubernetes 容器标准输出配置。不传此对象则保留原配置；传入时整体替换，须同时提供需要保留的容器选择条件。详见 [ContainerStdoutInfo](https://cloud.tencent.com/document/api/614/56471#ContainerStdoutInfo)。
         :rtype: :class:`tencentcloud.cls.v20201016.models.ContainerStdoutInfo`
         """
         return self._ContainerStdout
@@ -44636,7 +44682,7 @@ class ModifyConfigExtraRequest(AbstractModel):
 
     @property
     def ExtractRule(self):
-        r"""提取规则，如果设置了ExtractRule，则必须设置LogType。
+        r"""日志提取规则。不传则保留原规则；传入时整体替换，包括其中的 AdvanceFilterRules。要清除高级过滤，可在新的提取规则中省略 AdvanceFilterRules 或传入空数组；请保留当前日志类型要求的其他提取字段。未同时传入 LogType 时，按配置已有的日志类型校验。
         :rtype: :class:`tencentcloud.cls.v20201016.models.ExtractRuleInfo`
         """
         return self._ExtractRule
@@ -57720,6 +57766,72 @@ class S3RechargeInfo(AbstractModel):
         self._UpdateTime = params.get("UpdateTime")
         self._SQSEnabled = params.get("SQSEnabled")
         self._SQSUrl = params.get("SQSUrl")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SampleRuleInfo(AbstractModel):
+    r"""采集抽样规则
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Key: <p>参与匹配的字段名。日志中不存在该字段时视为不命中，继续匹配下一条规则。</p><p>入参限制：长度小于128，且不能为空字符串</p><p>全文类日志固定填  <code>__CONTENT__</code> 。</p>
+        :type Key: str
+        :param _Rule: <p>匹配正则。</p><p>入参限制：长度小于256，不能为空字符串</p>
+        :type Rule: str
+        :param _Rate: <p>命中本规则时的上报比例</p><p>取值范围：[0.01, 100]</p><p>最多两位小数</p>
+        :type Rate: float
+        """
+        self._Key = None
+        self._Rule = None
+        self._Rate = None
+
+    @property
+    def Key(self):
+        r"""<p>参与匹配的字段名。日志中不存在该字段时视为不命中，继续匹配下一条规则。</p><p>入参限制：长度小于128，且不能为空字符串</p><p>全文类日志固定填  <code>__CONTENT__</code> 。</p>
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def Rule(self):
+        r"""<p>匹配正则。</p><p>入参限制：长度小于256，不能为空字符串</p>
+        :rtype: str
+        """
+        return self._Rule
+
+    @Rule.setter
+    def Rule(self, Rule):
+        self._Rule = Rule
+
+    @property
+    def Rate(self):
+        r"""<p>命中本规则时的上报比例</p><p>取值范围：[0.01, 100]</p><p>最多两位小数</p>
+        :rtype: float
+        """
+        return self._Rate
+
+    @Rate.setter
+    def Rate(self, Rate):
+        self._Rate = Rate
+
+
+    def _deserialize(self, params):
+        self._Key = params.get("Key")
+        self._Rule = params.get("Rule")
+        self._Rate = params.get("Rate")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

@@ -30407,11 +30407,14 @@ class DescribeDataSourceListRequest(AbstractModel):
         :type OrderFields: list of OrderField
         :param _Filters: <p>可选过滤条件，Filter可选配置(参考): &quot;Name&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;数据源名称&quot; }, &quot;Type&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;类型&quot; }, &quot;ClusterId&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;集群id&quot; }, &quot;CategoryId&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;分类，项目或空间id&quot; }</p>
         :type Filters: list of Filter
+        :param _ProjectId: <p>项目ID</p>
+        :type ProjectId: str
         """
         self._PageNumber = None
         self._PageSize = None
         self._OrderFields = None
         self._Filters = None
+        self._ProjectId = None
 
     @property
     def PageNumber(self):
@@ -30457,6 +30460,17 @@ class DescribeDataSourceListRequest(AbstractModel):
     def Filters(self, Filters):
         self._Filters = Filters
 
+    @property
+    def ProjectId(self):
+        r"""<p>项目ID</p>
+        :rtype: str
+        """
+        return self._ProjectId
+
+    @ProjectId.setter
+    def ProjectId(self, ProjectId):
+        self._ProjectId = ProjectId
+
 
     def _deserialize(self, params):
         self._PageNumber = params.get("PageNumber")
@@ -30473,6 +30487,7 @@ class DescribeDataSourceListRequest(AbstractModel):
                 obj = Filter()
                 obj._deserialize(item)
                 self._Filters.append(obj)
+        self._ProjectId = params.get("ProjectId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

@@ -5097,6 +5097,29 @@ class MpsClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def QueryHunyuan3DTask(self, request):
+        r"""查询混元 3D 任务结果。传入 SubmitHunyuan3DTask 返回的 TaskId 轮询任务状态：WAIT（排队或等待）、RUN（执行中）、DONE（成功，ResultFile3Ds 有值）、FAIL（失败，ErrorCode / ErrorMessage 有值）。任务执行失败走平铺 ErrorCode / ErrorMessage；接口调用本身的错误（如 TaskId 不存在）走 Response.Error 错误信封。
+
+        :param request: Request instance for QueryHunyuan3DTask.
+        :type request: :class:`tencentcloud.mps.v20190612.models.QueryHunyuan3DTaskRequest`
+        :rtype: :class:`tencentcloud.mps.v20190612.models.QueryHunyuan3DTaskResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("QueryHunyuan3DTask", params, headers=headers)
+            response = json.loads(body)
+            model = models.QueryHunyuan3DTaskResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def QueryProject(self, request):
         r"""剧集项目查询
 
@@ -5272,6 +5295,29 @@ class MpsClient(AbstractClient):
             body = self.call("StopStreamPackageLinearAssemblyChannel", params, headers=headers)
             response = json.loads(body)
             model = models.StopStreamPackageLinearAssemblyChannelResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def SubmitHunyuan3DTask(self, request):
+        r"""提交混元 3D 任务。支持 ModelVersion=3.1 / 3.6 / 3.6-flash，并按输入维度（Prompt / ImageUrl / MultiViewImages）与 GenerateType 路由到 8 类下游模型。任务异步执行，成功后返回 TaskId，请调用 QueryHunyuan3DTask 轮询结果。参数合法性主要由下游模型校验，网关仅校验 GenerateType 枚举与请求格式；不适用的参数可能被忽略或导致下游返回错误。
+
+        :param request: Request instance for SubmitHunyuan3DTask.
+        :type request: :class:`tencentcloud.mps.v20190612.models.SubmitHunyuan3DTaskRequest`
+        :rtype: :class:`tencentcloud.mps.v20190612.models.SubmitHunyuan3DTaskResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("SubmitHunyuan3DTask", params, headers=headers)
+            response = json.loads(body)
+            model = models.SubmitHunyuan3DTaskResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

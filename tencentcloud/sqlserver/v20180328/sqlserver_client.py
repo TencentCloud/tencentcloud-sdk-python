@@ -1682,6 +1682,52 @@ class SqlserverClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeLoginEventHistory(self, request):
+        r"""本接口（DescribeLoginEventHistory）用于查询实例在指定时间窗口内的账号登录事件历史明细，支持按账号、事件类型过滤、分页与排序。时间窗口跨度需 < 14 天。
+
+        :param request: Request instance for DescribeLoginEventHistory.
+        :type request: :class:`tencentcloud.sqlserver.v20180328.models.DescribeLoginEventHistoryRequest`
+        :rtype: :class:`tencentcloud.sqlserver.v20180328.models.DescribeLoginEventHistoryResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeLoginEventHistory", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeLoginEventHistoryResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeLoginEventStatistics(self, request):
+        r"""本接口（DescribeLoginEventStatistics）用于查询实例在指定时间窗口内的账号登录事件统计信息，返回两类结果集：OverallSet（整体概览，通常 1 行，不受分页影响）与 PerLoginSet（按账号聚合，分页后 ≤ PageSize 行），并返回 PerLoginEventSet 符合条件的总行数 TotalCount 便于前端分页。
+
+        :param request: Request instance for DescribeLoginEventStatistics.
+        :type request: :class:`tencentcloud.sqlserver.v20180328.models.DescribeLoginEventStatisticsRequest`
+        :rtype: :class:`tencentcloud.sqlserver.v20180328.models.DescribeLoginEventStatisticsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeLoginEventStatistics", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeLoginEventStatisticsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeLogs(self, request):
         r"""查询日志
 
@@ -2625,6 +2671,29 @@ class SqlserverClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifyDBInstancePasswordPolicy(self, request):
+        r"""为实例开启密码增强：下发 Windows 密码策略并将 SQL Server 登录的 CHECK_POLICY 置为 ON，主实例与其全部只读副本一并开启。
+
+        :param request: Request instance for ModifyDBInstancePasswordPolicy.
+        :type request: :class:`tencentcloud.sqlserver.v20180328.models.ModifyDBInstancePasswordPolicyRequest`
+        :rtype: :class:`tencentcloud.sqlserver.v20180328.models.ModifyDBInstancePasswordPolicyResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyDBInstancePasswordPolicy", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyDBInstancePasswordPolicyResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyDBInstanceProject(self, request):
         r"""本接口（ModifyDBInstanceProject）用于修改数据库实例所属项目。
 
@@ -2986,6 +3055,29 @@ class SqlserverClient(AbstractClient):
             body = self.call("ModifyLog", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyLogResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyLoginStatus(self, request):
+        r"""修改账号锁定状态
+
+        :param request: Request instance for ModifyLoginStatus.
+        :type request: :class:`tencentcloud.sqlserver.v20180328.models.ModifyLoginStatusRequest`
+        :rtype: :class:`tencentcloud.sqlserver.v20180328.models.ModifyLoginStatusResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyLoginStatus", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyLoginStatusResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

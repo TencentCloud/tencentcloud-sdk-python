@@ -4321,9 +4321,9 @@ class ClusterInternalLB(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Enabled: 是否开启内网访问LB
+        :param _Enabled: <p>是否开启内网访问LB</p>
         :type Enabled: bool
-        :param _SubnetId: 内网访问LB关联的子网Id
+        :param _SubnetId: <p>内网访问LB关联的子网Id</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type SubnetId: str
         """
@@ -4332,7 +4332,7 @@ class ClusterInternalLB(AbstractModel):
 
     @property
     def Enabled(self):
-        r"""是否开启内网访问LB
+        r"""<p>是否开启内网访问LB</p>
         :rtype: bool
         """
         return self._Enabled
@@ -4343,7 +4343,7 @@ class ClusterInternalLB(AbstractModel):
 
     @property
     def SubnetId(self):
-        r"""内网访问LB关联的子网Id
+        r"""<p>内网访问LB关联的子网Id</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -5006,26 +5006,26 @@ class ClusterPublicLB(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Enabled: 是否开启公网访问LB
+        :param _Enabled: <p>是否开启公网访问LB</p>
         :type Enabled: bool
-        :param _AllowFromCidrs: 允许访问的来源CIDR列表
+        :param _AllowFromCidrs: <p>允许访问的来源CIDR列表</p>
         :type AllowFromCidrs: list of str
-        :param _SecurityPolicies: 安全策略放通单个IP或CIDR(例如: "192.168.1.0/24",默认为拒绝所有)
-        :type SecurityPolicies: list of str
-        :param _ExtraParam: 外网访问相关的扩展参数，格式为json
+        :param _ExtraParam: <p>外网访问相关的扩展参数，格式为json</p>
         :type ExtraParam: str
-        :param _SecurityGroup: 新内外网功能，需要传递安全组
+        :param _SecurityGroup: <p>新内外网功能，需要传递安全组</p>
         :type SecurityGroup: str
+        :param _SecurityPolicies: <p>安全策略放通单个IP或CIDR(例如: &quot;192.168.1.0/24&quot;,默认为拒绝所有)</p>
+        :type SecurityPolicies: list of str
         """
         self._Enabled = None
         self._AllowFromCidrs = None
-        self._SecurityPolicies = None
         self._ExtraParam = None
         self._SecurityGroup = None
+        self._SecurityPolicies = None
 
     @property
     def Enabled(self):
-        r"""是否开启公网访问LB
+        r"""<p>是否开启公网访问LB</p>
         :rtype: bool
         """
         return self._Enabled
@@ -5036,7 +5036,7 @@ class ClusterPublicLB(AbstractModel):
 
     @property
     def AllowFromCidrs(self):
-        r"""允许访问的来源CIDR列表
+        r"""<p>允许访问的来源CIDR列表</p>
         :rtype: list of str
         """
         return self._AllowFromCidrs
@@ -5046,19 +5046,8 @@ class ClusterPublicLB(AbstractModel):
         self._AllowFromCidrs = AllowFromCidrs
 
     @property
-    def SecurityPolicies(self):
-        r"""安全策略放通单个IP或CIDR(例如: "192.168.1.0/24",默认为拒绝所有)
-        :rtype: list of str
-        """
-        return self._SecurityPolicies
-
-    @SecurityPolicies.setter
-    def SecurityPolicies(self, SecurityPolicies):
-        self._SecurityPolicies = SecurityPolicies
-
-    @property
     def ExtraParam(self):
-        r"""外网访问相关的扩展参数，格式为json
+        r"""<p>外网访问相关的扩展参数，格式为json</p>
         :rtype: str
         """
         return self._ExtraParam
@@ -5069,7 +5058,7 @@ class ClusterPublicLB(AbstractModel):
 
     @property
     def SecurityGroup(self):
-        r"""新内外网功能，需要传递安全组
+        r"""<p>新内外网功能，需要传递安全组</p>
         :rtype: str
         """
         return self._SecurityGroup
@@ -5078,13 +5067,24 @@ class ClusterPublicLB(AbstractModel):
     def SecurityGroup(self, SecurityGroup):
         self._SecurityGroup = SecurityGroup
 
+    @property
+    def SecurityPolicies(self):
+        r"""<p>安全策略放通单个IP或CIDR(例如: &quot;192.168.1.0/24&quot;,默认为拒绝所有)</p>
+        :rtype: list of str
+        """
+        return self._SecurityPolicies
+
+    @SecurityPolicies.setter
+    def SecurityPolicies(self, SecurityPolicies):
+        self._SecurityPolicies = SecurityPolicies
+
 
     def _deserialize(self, params):
         self._Enabled = params.get("Enabled")
         self._AllowFromCidrs = params.get("AllowFromCidrs")
-        self._SecurityPolicies = params.get("SecurityPolicies")
         self._ExtraParam = params.get("ExtraParam")
         self._SecurityGroup = params.get("SecurityGroup")
+        self._SecurityPolicies = params.get("SecurityPolicies")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -17139,9 +17139,9 @@ class DescribeClusterKubeconfigRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ClusterId: 集群ID
+        :param _ClusterId: <p>集群ID</p>
         :type ClusterId: str
-        :param _IsExtranet: 默认false 获取内网，是否获取外网访问的kubeconfig
+        :param _IsExtranet: <p>默认false 获取内网，是否获取外网访问的kubeconfig</p>
         :type IsExtranet: bool
         """
         self._ClusterId = None
@@ -17149,7 +17149,7 @@ class DescribeClusterKubeconfigRequest(AbstractModel):
 
     @property
     def ClusterId(self):
-        r"""集群ID
+        r"""<p>集群ID</p>
         :rtype: str
         """
         return self._ClusterId
@@ -17160,7 +17160,7 @@ class DescribeClusterKubeconfigRequest(AbstractModel):
 
     @property
     def IsExtranet(self):
-        r"""默认false 获取内网，是否获取外网访问的kubeconfig
+        r"""<p>默认false 获取内网，是否获取外网访问的kubeconfig</p>
         :rtype: bool
         """
         return self._IsExtranet
@@ -17190,7 +17190,7 @@ class DescribeClusterKubeconfigResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Kubeconfig: 子账户kubeconfig文件，可用于直接访问集群kube-apiserver（入参IsExtranet为false，返回内网访问的kubeconfig，没开内网的情况下server会是一个默认域名；入参IsExtranet为true，返回外网的kubeconfig，没开外网的情况下server会是一个默认域名。默认域名默认不可达，需要自行处理）
+        :param _Kubeconfig: <p>子账户kubeconfig文件，可用于直接访问集群kube-apiserver（入参IsExtranet为false，返回内网访问的kubeconfig，没开内网的情况下server会是一个默认域名；入参IsExtranet为true，返回外网的kubeconfig，没开外网的情况下server会是一个默认域名。默认域名默认不可达，需要自行处理）</p>
         :type Kubeconfig: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -17200,7 +17200,7 @@ class DescribeClusterKubeconfigResponse(AbstractModel):
 
     @property
     def Kubeconfig(self):
-        r"""子账户kubeconfig文件，可用于直接访问集群kube-apiserver（入参IsExtranet为false，返回内网访问的kubeconfig，没开内网的情况下server会是一个默认域名；入参IsExtranet为true，返回外网的kubeconfig，没开外网的情况下server会是一个默认域名。默认域名默认不可达，需要自行处理）
+        r"""<p>子账户kubeconfig文件，可用于直接访问集群kube-apiserver（入参IsExtranet为false，返回内网访问的kubeconfig，没开内网的情况下server会是一个默认域名；入参IsExtranet为true，返回外网的kubeconfig，没开外网的情况下server会是一个默认域名。默认域名默认不可达，需要自行处理）</p>
         :rtype: str
         """
         return self._Kubeconfig
@@ -53732,6 +53732,70 @@ class SwitchInfo(AbstractModel):
         if len(memeber_set) > 0:
             warnings.warn("%s fileds are useless." % ",".join(memeber_set))
         
+
+
+class SyncClusterSecurityGroupVpcCIDRsRequest(AbstractModel):
+    r"""SyncClusterSecurityGroupVpcCIDRs请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ClusterId: <p>集群ID</p>
+        :type ClusterId: str
+        """
+        self._ClusterId = None
+
+    @property
+    def ClusterId(self):
+        r"""<p>集群ID</p>
+        :rtype: str
+        """
+        return self._ClusterId
+
+    @ClusterId.setter
+    def ClusterId(self, ClusterId):
+        self._ClusterId = ClusterId
+
+
+    def _deserialize(self, params):
+        self._ClusterId = params.get("ClusterId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class SyncClusterSecurityGroupVpcCIDRsResponse(AbstractModel):
+    r"""SyncClusterSecurityGroupVpcCIDRs返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
 
 
 class SyncPrometheusTempRequest(AbstractModel):

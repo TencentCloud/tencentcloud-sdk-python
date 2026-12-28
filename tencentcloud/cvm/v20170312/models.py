@@ -19614,33 +19614,23 @@ class PurchaseResourcePoolPacksRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Zone: 实例资源池预扣包所在可用区。形如：ap-guangzhou-6。可通过[DescribeZones](https://cloud.tencent.com/document/product/213/15707)接口获取可用区列表。
+        :param _Zone: <p>实例资源池预扣包所在可用区。形如：ap-guangzhou-6。可通过<a href="https://cloud.tencent.com/document/product/213/15707">DescribeZones</a>接口获取可用区列表。</p>
         :type Zone: str
-        :param _InstanceType: 实例资源池预扣包的规格，仅支持半整机/整机规格。形如：SA9.96XLARGE1152（SA9半整机）。
+        :param _InstanceType: <p>实例资源池预扣包的规格，仅支持半整机/整机规格。形如：SA9.96XLARGE1152（SA9半整机）。</p>
         :type InstanceType: str
-        :param _InstanceCount: 实例资源池预扣包的数量。1个数量代表1个半整机/整机资源池。取值范围：1-100。
+        :param _InstanceCount: <p>实例资源池预扣包的数量。1个数量代表1个半整机/整机资源池。取值范围：1-100。</p>
         :type InstanceCount: int
-        :param _Period: 实例资源池预扣包的时长，单位：月。取值范围：1-60。
+        :param _Period: <p>实例资源池预扣包的时长，单位：月。取值范围：1-60。</p>
         :type Period: int
-        :param _ResourcePoolPackType: 实例资源池类型。取值范围：
-<li>EXCLUSIVE：独享（默认值）</li>
-<li>SHARED：共享</li>
-注意：第一期仅支持EXCLUSIVE类型。
+        :param _ResourcePoolPackType: <p>实例资源池类型。取值范围：</p><li>EXCLUSIVE：独享（默认值）</li><li>SHARED：共享</li>注意：第一期仅支持EXCLUSIVE类型。
         :type ResourcePoolPackType: str
-        :param _AutoPlacement: 自动放置开关，默认开启（true）。
-<li>开启：在不指定实例资源池创建实例时，系统会在开启了该能力的实例资源池里寻找合适的池子创建实例。</li>
-<li>关闭：在不指定实例资源池创建实例时，系统不会在该池子里创建实例，只有在指定实例资源池创建实例时，指定了该池子的ID，才允许在池子内创建实例。</li>
+        :param _AutoPlacement: <p>自动放置开关，默认开启（true）。</p><li>开启：在不指定实例资源池创建实例时，系统会在开启了该能力的实例资源池里寻找合适的池子创建实例。</li><li>关闭：在不指定实例资源池创建实例时，系统不会在该池子里创建实例，只有在指定实例资源池创建实例时，指定了该池子的ID，才允许在池子内创建实例。</li>
         :type AutoPlacement: bool
-        :param _DedicatedResourcePoolPackName: 实例资源池的名称。长度限制：1-60个字符，支持中文、英文、数字、连接线"-"、下划线"_"。
+        :param _DedicatedResourcePoolPackName: <p>实例资源池的名称。长度限制：1-60个字符，支持中文、英文、数字、连接线&quot;-&quot;、下划线&quot;_&quot;。</p>
         :type DedicatedResourcePoolPackName: str
-        :param _RenewFlag: 自动续费标识。取值范围：
-<li>NOTIFY_AND_AUTO_RENEW：通知过期且自动续费</li>
-<li>NOTIFY_AND_MANUAL_RENEW：通知过期不自动续费（默认值）</li>
-<li>DISABLE_NOTIFY_AND_MANUAL_RENEW：不通知过期不自动续费</li>
+        :param _RenewFlag: <p>自动续费标识。取值范围：</p><li>NOTIFY_AND_AUTO_RENEW：通知过期且自动续费</li><li>NOTIFY_AND_MANUAL_RENEW：通知过期不自动续费（默认值）</li><li>DISABLE_NOTIFY_AND_MANUAL_RENEW：不通知过期不自动续费</li>
         :type RenewFlag: str
-        :param _DryRun: 试运行，用于校验请求参数是否正确。默认为false。
-<li>true：发送检查请求，不会创建实例资源池。检查项包括是否填写了必需参数，请求格式，业务限制等。如果检查不通过，则返回对应错误码；如果检查通过，则返回RequestId。</li>
-<li>false（默认值）：发送正常请求，通过检查后直接创建实例资源池。</li>
+        :param _DryRun: <p>试运行，用于校验请求参数是否正确。默认为false。</p><li>true：发送检查请求，不会创建实例资源池。检查项包括是否填写了必需参数，请求格式，业务限制等。如果检查不通过，则返回对应错误码；如果检查通过，则返回RequestId。</li><li>false（默认值）：发送正常请求，通过检查后直接创建实例资源池。</li>
         :type DryRun: bool
         """
         self._Zone = None
@@ -19655,7 +19645,7 @@ class PurchaseResourcePoolPacksRequest(AbstractModel):
 
     @property
     def Zone(self):
-        r"""实例资源池预扣包所在可用区。形如：ap-guangzhou-6。可通过[DescribeZones](https://cloud.tencent.com/document/product/213/15707)接口获取可用区列表。
+        r"""<p>实例资源池预扣包所在可用区。形如：ap-guangzhou-6。可通过<a href="https://cloud.tencent.com/document/product/213/15707">DescribeZones</a>接口获取可用区列表。</p>
         :rtype: str
         """
         return self._Zone
@@ -19666,7 +19656,7 @@ class PurchaseResourcePoolPacksRequest(AbstractModel):
 
     @property
     def InstanceType(self):
-        r"""实例资源池预扣包的规格，仅支持半整机/整机规格。形如：SA9.96XLARGE1152（SA9半整机）。
+        r"""<p>实例资源池预扣包的规格，仅支持半整机/整机规格。形如：SA9.96XLARGE1152（SA9半整机）。</p>
         :rtype: str
         """
         return self._InstanceType
@@ -19677,7 +19667,7 @@ class PurchaseResourcePoolPacksRequest(AbstractModel):
 
     @property
     def InstanceCount(self):
-        r"""实例资源池预扣包的数量。1个数量代表1个半整机/整机资源池。取值范围：1-100。
+        r"""<p>实例资源池预扣包的数量。1个数量代表1个半整机/整机资源池。取值范围：1-100。</p>
         :rtype: int
         """
         return self._InstanceCount
@@ -19688,7 +19678,7 @@ class PurchaseResourcePoolPacksRequest(AbstractModel):
 
     @property
     def Period(self):
-        r"""实例资源池预扣包的时长，单位：月。取值范围：1-60。
+        r"""<p>实例资源池预扣包的时长，单位：月。取值范围：1-60。</p>
         :rtype: int
         """
         return self._Period
@@ -19699,10 +19689,7 @@ class PurchaseResourcePoolPacksRequest(AbstractModel):
 
     @property
     def ResourcePoolPackType(self):
-        r"""实例资源池类型。取值范围：
-<li>EXCLUSIVE：独享（默认值）</li>
-<li>SHARED：共享</li>
-注意：第一期仅支持EXCLUSIVE类型。
+        r"""<p>实例资源池类型。取值范围：</p><li>EXCLUSIVE：独享（默认值）</li><li>SHARED：共享</li>注意：第一期仅支持EXCLUSIVE类型。
         :rtype: str
         """
         return self._ResourcePoolPackType
@@ -19713,9 +19700,7 @@ class PurchaseResourcePoolPacksRequest(AbstractModel):
 
     @property
     def AutoPlacement(self):
-        r"""自动放置开关，默认开启（true）。
-<li>开启：在不指定实例资源池创建实例时，系统会在开启了该能力的实例资源池里寻找合适的池子创建实例。</li>
-<li>关闭：在不指定实例资源池创建实例时，系统不会在该池子里创建实例，只有在指定实例资源池创建实例时，指定了该池子的ID，才允许在池子内创建实例。</li>
+        r"""<p>自动放置开关，默认开启（true）。</p><li>开启：在不指定实例资源池创建实例时，系统会在开启了该能力的实例资源池里寻找合适的池子创建实例。</li><li>关闭：在不指定实例资源池创建实例时，系统不会在该池子里创建实例，只有在指定实例资源池创建实例时，指定了该池子的ID，才允许在池子内创建实例。</li>
         :rtype: bool
         """
         return self._AutoPlacement
@@ -19726,7 +19711,7 @@ class PurchaseResourcePoolPacksRequest(AbstractModel):
 
     @property
     def DedicatedResourcePoolPackName(self):
-        r"""实例资源池的名称。长度限制：1-60个字符，支持中文、英文、数字、连接线"-"、下划线"_"。
+        r"""<p>实例资源池的名称。长度限制：1-60个字符，支持中文、英文、数字、连接线&quot;-&quot;、下划线&quot;_&quot;。</p>
         :rtype: str
         """
         return self._DedicatedResourcePoolPackName
@@ -19737,10 +19722,7 @@ class PurchaseResourcePoolPacksRequest(AbstractModel):
 
     @property
     def RenewFlag(self):
-        r"""自动续费标识。取值范围：
-<li>NOTIFY_AND_AUTO_RENEW：通知过期且自动续费</li>
-<li>NOTIFY_AND_MANUAL_RENEW：通知过期不自动续费（默认值）</li>
-<li>DISABLE_NOTIFY_AND_MANUAL_RENEW：不通知过期不自动续费</li>
+        r"""<p>自动续费标识。取值范围：</p><li>NOTIFY_AND_AUTO_RENEW：通知过期且自动续费</li><li>NOTIFY_AND_MANUAL_RENEW：通知过期不自动续费（默认值）</li><li>DISABLE_NOTIFY_AND_MANUAL_RENEW：不通知过期不自动续费</li>
         :rtype: str
         """
         return self._RenewFlag
@@ -19751,9 +19733,7 @@ class PurchaseResourcePoolPacksRequest(AbstractModel):
 
     @property
     def DryRun(self):
-        r"""试运行，用于校验请求参数是否正确。默认为false。
-<li>true：发送检查请求，不会创建实例资源池。检查项包括是否填写了必需参数，请求格式，业务限制等。如果检查不通过，则返回对应错误码；如果检查通过，则返回RequestId。</li>
-<li>false（默认值）：发送正常请求，通过检查后直接创建实例资源池。</li>
+        r"""<p>试运行，用于校验请求参数是否正确。默认为false。</p><li>true：发送检查请求，不会创建实例资源池。检查项包括是否填写了必需参数，请求格式，业务限制等。如果检查不通过，则返回对应错误码；如果检查通过，则返回RequestId。</li><li>false（默认值）：发送正常请求，通过检查后直接创建实例资源池。</li>
         :rtype: bool
         """
         return self._DryRun
@@ -19790,7 +19770,7 @@ class PurchaseResourcePoolPacksResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DedicatedResourcePackIdSet: 创建的实例资源池ID列表。形如：rpp-39kj2fsb。
+        :param _DedicatedResourcePackIdSet: <p>创建的实例资源池ID列表。形如：rpp-39kj2fsb。</p>
         :type DedicatedResourcePackIdSet: list of str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -19800,7 +19780,7 @@ class PurchaseResourcePoolPacksResponse(AbstractModel):
 
     @property
     def DedicatedResourcePackIdSet(self):
-        r"""创建的实例资源池ID列表。形如：rpp-39kj2fsb。
+        r"""<p>创建的实例资源池ID列表。形如：rpp-39kj2fsb。</p>
         :rtype: list of str
         """
         return self._DedicatedResourcePackIdSet
@@ -21685,42 +21665,40 @@ class ResourcePoolPack(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DedicatedResourcePackId: 实例资源池ID。形如：rpp-rn99mzt2。
+        :param _DedicatedResourcePackId: <p>实例资源池ID。形如：rpp-rn99mzt2。</p>
         :type DedicatedResourcePackId: str
-        :param _DedicatedResourcePackName: 实例资源池的名称。
+        :param _DedicatedResourcePackName: <p>实例资源池的名称。</p>
         :type DedicatedResourcePackName: str
-        :param _Zone: 实例资源池预扣包所在可用区。形如：ap-guangzhou-6。
-返回项：<a href="https://cloud.tencent.com/document/product/213/6091">可用区列表</a>
+        :param _Zone: <p>实例资源池预扣包所在可用区。形如：ap-guangzhou-6。<br>返回项：<a href="https://cloud.tencent.com/document/product/213/6091">可用区列表</a></p>
         :type Zone: str
-        :param _InstanceType: 实例资源池预扣包的规格，仅支持半整机/整机规格。形如：SA9.96XLARGE1152（SA9半整机）。
+        :param _InstanceType: <p>实例资源池预扣包的规格，仅支持半整机/整机规格。形如：SA9.96XLARGE1152（SA9半整机）。</p>
         :type InstanceType: str
-        :param _InstanceFamily: 实例资源池预扣包的实例类型。形如：SA9。
+        :param _InstanceFamily: <p>实例资源池预扣包的实例类型。形如：SA9。</p>
         :type InstanceFamily: str
-        :param _ResourcePoolPackType: 实例资源池类型。
-返回项：EXCLUSIVE (独享) | SHARED (共享)。
+        :param _ResourcePoolPackType: <p>实例资源池类型。<br>返回项：EXCLUSIVE (独享) | SHARED (共享)。</p>
         :type ResourcePoolPackType: str
-        :param _Status: 实例资源池状态。
-返回项：CREATING (创建中) | ACTIVE (运行中) | FAILED (创建失败) | RETIRED (已过期)。
+        :param _Status: <p>实例资源池状态。<br>返回项：CREATING (创建中) | ACTIVE (运行中) | FAILED (创建失败) | RETIRED (已过期)。</p>
         :type Status: str
-        :param _TotalCapacity: 实例资源池总容量。
+        :param _TotalCapacity: <p>实例资源池总容量。</p>
         :type TotalCapacity: :class:`tencentcloud.cvm.v20170312.models.ResourceCount`
-        :param _AvailableCapacity: 实例资源池剩余容量。
+        :param _AvailableCapacity: <p>实例资源池剩余容量。</p>
         :type AvailableCapacity: :class:`tencentcloud.cvm.v20170312.models.ResourceCount`
-        :param _HostIp: 底层物理机IP（已加密）。
+        :param _HostIp: <p>底层物理机IP（已加密）。</p>
         :type HostIp: str
-        :param _RackId: 机架ID（已加密）。
+        :param _RackId: <p>机架ID（已加密）。</p>
         :type RackId: str
-        :param _SwitchId: 交换机ID（已加密）。
+        :param _SwitchId: <p>交换机ID（已加密）。</p>
         :type SwitchId: str
-        :param _AutoPlacement: 自动放置开关状态。开启则在不指定实例资源池创建实例时，系统会在开启了该能力的实例资源池里寻找合适的池子创建实例。关闭则在不指定实例资源池创建实例时，系统不会在该池子里创建实例，只有在指定实例资源池创建实例时，指定了该池子的ID，才允许在池子内创建实例。
+        :param _AutoPlacement: <p>自动放置开关状态。开启则在不指定实例资源池创建实例时，系统会在开启了该能力的实例资源池里寻找合适的池子创建实例。关闭则在不指定实例资源池创建实例时，系统不会在该池子里创建实例，只有在指定实例资源池创建实例时，指定了该池子的ID，才允许在池子内创建实例。</p>
         :type AutoPlacement: bool
-        :param _RenewFlag: 自动续费标识。
-返回项：NOTIFY_AND_AUTO_RENEW (通知且自动续费) | NOTIFY_AND_MANUAL_RENEW (通知不自动续费) | DISABLE_NOTIFY_AND_MANUAL_RENEW (不通知不自动续费)。
+        :param _RenewFlag: <p>自动续费标识。<br>返回项：NOTIFY_AND_AUTO_RENEW (通知且自动续费) | NOTIFY_AND_MANUAL_RENEW (通知不自动续费) | DISABLE_NOTIFY_AND_MANUAL_RENEW (不通知不自动续费)。</p>
         :type RenewFlag: str
-        :param _StartTime: 实例资源池预扣包创建时间。按照`ISO8601`标准表示，并且使用`UTC`时间。格式为：`YYYY-MM-DDThh:mm:ssZ`。
+        :param _StartTime: <p>实例资源池预扣包创建时间。按照<code>ISO8601</code>标准表示，并且使用<code>UTC</code>时间。格式为：<code>YYYY-MM-DDThh:mm:ssZ</code>。</p>
         :type StartTime: str
-        :param _EndTime: 实例资源池到期时间。按照`ISO8601`标准表示，并且使用`UTC`时间。格式为：`YYYY-MM-DDThh:mm:ssZ`。
+        :param _EndTime: <p>实例资源池到期时间。按照<code>ISO8601</code>标准表示，并且使用<code>UTC</code>时间。格式为：<code>YYYY-MM-DDThh:mm:ssZ</code>。</p>
         :type EndTime: str
+        :param _PhysicalMachineId: <p>专有预扣资源实例的物理机ID。</p><p>参数格式：pm-6prezzv7。</p>
+        :type PhysicalMachineId: str
         """
         self._DedicatedResourcePackId = None
         self._DedicatedResourcePackName = None
@@ -21738,10 +21716,11 @@ class ResourcePoolPack(AbstractModel):
         self._RenewFlag = None
         self._StartTime = None
         self._EndTime = None
+        self._PhysicalMachineId = None
 
     @property
     def DedicatedResourcePackId(self):
-        r"""实例资源池ID。形如：rpp-rn99mzt2。
+        r"""<p>实例资源池ID。形如：rpp-rn99mzt2。</p>
         :rtype: str
         """
         return self._DedicatedResourcePackId
@@ -21752,7 +21731,7 @@ class ResourcePoolPack(AbstractModel):
 
     @property
     def DedicatedResourcePackName(self):
-        r"""实例资源池的名称。
+        r"""<p>实例资源池的名称。</p>
         :rtype: str
         """
         return self._DedicatedResourcePackName
@@ -21763,8 +21742,7 @@ class ResourcePoolPack(AbstractModel):
 
     @property
     def Zone(self):
-        r"""实例资源池预扣包所在可用区。形如：ap-guangzhou-6。
-返回项：<a href="https://cloud.tencent.com/document/product/213/6091">可用区列表</a>
+        r"""<p>实例资源池预扣包所在可用区。形如：ap-guangzhou-6。<br>返回项：<a href="https://cloud.tencent.com/document/product/213/6091">可用区列表</a></p>
         :rtype: str
         """
         return self._Zone
@@ -21775,7 +21753,7 @@ class ResourcePoolPack(AbstractModel):
 
     @property
     def InstanceType(self):
-        r"""实例资源池预扣包的规格，仅支持半整机/整机规格。形如：SA9.96XLARGE1152（SA9半整机）。
+        r"""<p>实例资源池预扣包的规格，仅支持半整机/整机规格。形如：SA9.96XLARGE1152（SA9半整机）。</p>
         :rtype: str
         """
         return self._InstanceType
@@ -21786,7 +21764,7 @@ class ResourcePoolPack(AbstractModel):
 
     @property
     def InstanceFamily(self):
-        r"""实例资源池预扣包的实例类型。形如：SA9。
+        r"""<p>实例资源池预扣包的实例类型。形如：SA9。</p>
         :rtype: str
         """
         return self._InstanceFamily
@@ -21797,8 +21775,7 @@ class ResourcePoolPack(AbstractModel):
 
     @property
     def ResourcePoolPackType(self):
-        r"""实例资源池类型。
-返回项：EXCLUSIVE (独享) | SHARED (共享)。
+        r"""<p>实例资源池类型。<br>返回项：EXCLUSIVE (独享) | SHARED (共享)。</p>
         :rtype: str
         """
         return self._ResourcePoolPackType
@@ -21809,8 +21786,7 @@ class ResourcePoolPack(AbstractModel):
 
     @property
     def Status(self):
-        r"""实例资源池状态。
-返回项：CREATING (创建中) | ACTIVE (运行中) | FAILED (创建失败) | RETIRED (已过期)。
+        r"""<p>实例资源池状态。<br>返回项：CREATING (创建中) | ACTIVE (运行中) | FAILED (创建失败) | RETIRED (已过期)。</p>
         :rtype: str
         """
         return self._Status
@@ -21821,7 +21797,7 @@ class ResourcePoolPack(AbstractModel):
 
     @property
     def TotalCapacity(self):
-        r"""实例资源池总容量。
+        r"""<p>实例资源池总容量。</p>
         :rtype: :class:`tencentcloud.cvm.v20170312.models.ResourceCount`
         """
         return self._TotalCapacity
@@ -21832,7 +21808,7 @@ class ResourcePoolPack(AbstractModel):
 
     @property
     def AvailableCapacity(self):
-        r"""实例资源池剩余容量。
+        r"""<p>实例资源池剩余容量。</p>
         :rtype: :class:`tencentcloud.cvm.v20170312.models.ResourceCount`
         """
         return self._AvailableCapacity
@@ -21843,7 +21819,7 @@ class ResourcePoolPack(AbstractModel):
 
     @property
     def HostIp(self):
-        r"""底层物理机IP（已加密）。
+        r"""<p>底层物理机IP（已加密）。</p>
         :rtype: str
         """
         return self._HostIp
@@ -21854,7 +21830,7 @@ class ResourcePoolPack(AbstractModel):
 
     @property
     def RackId(self):
-        r"""机架ID（已加密）。
+        r"""<p>机架ID（已加密）。</p>
         :rtype: str
         """
         return self._RackId
@@ -21865,7 +21841,7 @@ class ResourcePoolPack(AbstractModel):
 
     @property
     def SwitchId(self):
-        r"""交换机ID（已加密）。
+        r"""<p>交换机ID（已加密）。</p>
         :rtype: str
         """
         return self._SwitchId
@@ -21876,7 +21852,7 @@ class ResourcePoolPack(AbstractModel):
 
     @property
     def AutoPlacement(self):
-        r"""自动放置开关状态。开启则在不指定实例资源池创建实例时，系统会在开启了该能力的实例资源池里寻找合适的池子创建实例。关闭则在不指定实例资源池创建实例时，系统不会在该池子里创建实例，只有在指定实例资源池创建实例时，指定了该池子的ID，才允许在池子内创建实例。
+        r"""<p>自动放置开关状态。开启则在不指定实例资源池创建实例时，系统会在开启了该能力的实例资源池里寻找合适的池子创建实例。关闭则在不指定实例资源池创建实例时，系统不会在该池子里创建实例，只有在指定实例资源池创建实例时，指定了该池子的ID，才允许在池子内创建实例。</p>
         :rtype: bool
         """
         return self._AutoPlacement
@@ -21887,8 +21863,7 @@ class ResourcePoolPack(AbstractModel):
 
     @property
     def RenewFlag(self):
-        r"""自动续费标识。
-返回项：NOTIFY_AND_AUTO_RENEW (通知且自动续费) | NOTIFY_AND_MANUAL_RENEW (通知不自动续费) | DISABLE_NOTIFY_AND_MANUAL_RENEW (不通知不自动续费)。
+        r"""<p>自动续费标识。<br>返回项：NOTIFY_AND_AUTO_RENEW (通知且自动续费) | NOTIFY_AND_MANUAL_RENEW (通知不自动续费) | DISABLE_NOTIFY_AND_MANUAL_RENEW (不通知不自动续费)。</p>
         :rtype: str
         """
         return self._RenewFlag
@@ -21899,7 +21874,7 @@ class ResourcePoolPack(AbstractModel):
 
     @property
     def StartTime(self):
-        r"""实例资源池预扣包创建时间。按照`ISO8601`标准表示，并且使用`UTC`时间。格式为：`YYYY-MM-DDThh:mm:ssZ`。
+        r"""<p>实例资源池预扣包创建时间。按照<code>ISO8601</code>标准表示，并且使用<code>UTC</code>时间。格式为：<code>YYYY-MM-DDThh:mm:ssZ</code>。</p>
         :rtype: str
         """
         return self._StartTime
@@ -21910,7 +21885,7 @@ class ResourcePoolPack(AbstractModel):
 
     @property
     def EndTime(self):
-        r"""实例资源池到期时间。按照`ISO8601`标准表示，并且使用`UTC`时间。格式为：`YYYY-MM-DDThh:mm:ssZ`。
+        r"""<p>实例资源池到期时间。按照<code>ISO8601</code>标准表示，并且使用<code>UTC</code>时间。格式为：<code>YYYY-MM-DDThh:mm:ssZ</code>。</p>
         :rtype: str
         """
         return self._EndTime
@@ -21918,6 +21893,17 @@ class ResourcePoolPack(AbstractModel):
     @EndTime.setter
     def EndTime(self, EndTime):
         self._EndTime = EndTime
+
+    @property
+    def PhysicalMachineId(self):
+        r"""<p>专有预扣资源实例的物理机ID。</p><p>参数格式：pm-6prezzv7。</p>
+        :rtype: str
+        """
+        return self._PhysicalMachineId
+
+    @PhysicalMachineId.setter
+    def PhysicalMachineId(self, PhysicalMachineId):
+        self._PhysicalMachineId = PhysicalMachineId
 
 
     def _deserialize(self, params):
@@ -21941,6 +21927,7 @@ class ResourcePoolPack(AbstractModel):
         self._RenewFlag = params.get("RenewFlag")
         self._StartTime = params.get("StartTime")
         self._EndTime = params.get("EndTime")
+        self._PhysicalMachineId = params.get("PhysicalMachineId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -23898,14 +23885,17 @@ class TerminateResourcePoolPacksRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DedicatedResourcePackIds: 实例资源池ID列表，支持批量销毁。形如：rpp-6rk3550n。每次请求的实例的上限为100。
+        :param _DedicatedResourcePackIds: <p>实例资源池ID列表，支持批量销毁。形如：rpp-6rk3550n。每次请求的实例的上限为100。</p><p>入参限制：入参DedicatedResourcePackIds和PhysicalMachineIds至少指定其中一个</p>
         :type DedicatedResourcePackIds: list of str
+        :param _PhysicalMachineIds: <p>专有预扣资源实例所在的物理机ID列表，每次请求的实例的上限为50。</p><p>参数格式：pm-6prezzv7</p><p>入参限制：入参DedicatedResourcePackIds和PhysicalMachineIds至少指定其中一个</p>
+        :type PhysicalMachineIds: list of str
         """
         self._DedicatedResourcePackIds = None
+        self._PhysicalMachineIds = None
 
     @property
     def DedicatedResourcePackIds(self):
-        r"""实例资源池ID列表，支持批量销毁。形如：rpp-6rk3550n。每次请求的实例的上限为100。
+        r"""<p>实例资源池ID列表，支持批量销毁。形如：rpp-6rk3550n。每次请求的实例的上限为100。</p><p>入参限制：入参DedicatedResourcePackIds和PhysicalMachineIds至少指定其中一个</p>
         :rtype: list of str
         """
         return self._DedicatedResourcePackIds
@@ -23914,9 +23904,21 @@ class TerminateResourcePoolPacksRequest(AbstractModel):
     def DedicatedResourcePackIds(self, DedicatedResourcePackIds):
         self._DedicatedResourcePackIds = DedicatedResourcePackIds
 
+    @property
+    def PhysicalMachineIds(self):
+        r"""<p>专有预扣资源实例所在的物理机ID列表，每次请求的实例的上限为50。</p><p>参数格式：pm-6prezzv7</p><p>入参限制：入参DedicatedResourcePackIds和PhysicalMachineIds至少指定其中一个</p>
+        :rtype: list of str
+        """
+        return self._PhysicalMachineIds
+
+    @PhysicalMachineIds.setter
+    def PhysicalMachineIds(self, PhysicalMachineIds):
+        self._PhysicalMachineIds = PhysicalMachineIds
+
 
     def _deserialize(self, params):
         self._DedicatedResourcePackIds = params.get("DedicatedResourcePackIds")
+        self._PhysicalMachineIds = params.get("PhysicalMachineIds")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

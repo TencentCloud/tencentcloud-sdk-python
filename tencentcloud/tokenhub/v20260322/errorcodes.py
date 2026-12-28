@@ -14,6 +14,9 @@
 # limitations under the License.
 
 
+# FailedOperation.CamPolicyQueryFailed
+FAILEDOPERATION_CAMPOLICYQUERYFAILED = 'FailedOperation.CamPolicyQueryFailed'
+
 # FailedOperation.CreateInstanceFailed
 FAILEDOPERATION_CREATEINSTANCEFAILED = 'FailedOperation.CreateInstanceFailed'
 
@@ -28,6 +31,9 @@ FAILEDOPERATION_ENDPOINTNOTFOUND = 'FailedOperation.EndpointNotFound'
 
 # FailedOperation.EndpointNotHealthy
 FAILEDOPERATION_ENDPOINTNOTHEALTHY = 'FailedOperation.EndpointNotHealthy'
+
+# FailedOperation.FailedOperation
+FAILEDOPERATION_FAILEDOPERATION = 'FailedOperation.FailedOperation'
 
 # FailedOperation.FreeQuotaExhausted
 FAILEDOPERATION_FREEQUOTAEXHAUSTED = 'FailedOperation.FreeQuotaExhausted'
@@ -55,6 +61,9 @@ INTERNALERROR_BARADERROR = 'InternalError.BaradError'
 
 # InternalError.InternalError
 INTERNALERROR_INTERNALERROR = 'InternalError.InternalError'
+
+# InvalidParameter.ChargeDetailMismatch
+INVALIDPARAMETER_CHARGEDETAILMISMATCH = 'InvalidParameter.ChargeDetailMismatch'
 
 # InvalidParameter.InvalidParameter
 INVALIDPARAMETER_INVALIDPARAMETER = 'InvalidParameter.InvalidParameter'
@@ -98,6 +107,9 @@ INVALIDPARAMETER_TPMPREQUOTAMODIFYNOTSUPPORTED = 'InvalidParameter.TPMPreQuotaMo
 # InvalidParameter.TooManyObjects
 INVALIDPARAMETER_TOOMANYOBJECTS = 'InvalidParameter.TooManyObjects'
 
+# InvalidParameter.WorkspaceTpmExceeded
+INVALIDPARAMETER_WORKSPACETPMEXCEEDED = 'InvalidParameter.WorkspaceTpmExceeded'
+
 # InvalidParameterValue.EndpointNameTooLong
 INVALIDPARAMETERVALUE_ENDPOINTNAMETOOLONG = 'InvalidParameterValue.EndpointNameTooLong'
 
@@ -116,8 +128,17 @@ MISSINGPARAMETER_MISSINGPARAMETER = 'MissingParameter.MissingParameter'
 # 操作被拒绝。
 OPERATIONDENIED = 'OperationDenied'
 
+# OperationDenied.AICCNotSupported
+OPERATIONDENIED_AICCNOTSUPPORTED = 'OperationDenied.AICCNotSupported'
+
+# OperationDenied.AccountUnverified
+OPERATIONDENIED_ACCOUNTUNVERIFIED = 'OperationDenied.AccountUnverified'
+
 # 账号余额不足
 OPERATIONDENIED_INSUFFICIENTBALANCE = 'OperationDenied.InsufficientBalance'
+
+# OperationDenied.NoFreePackage
+OPERATIONDENIED_NOFREEPACKAGE = 'OperationDenied.NoFreePackage'
 
 # OperationDenied.OperationDenied
 OPERATIONDENIED_OPERATIONDENIED = 'OperationDenied.OperationDenied'
@@ -125,8 +146,23 @@ OPERATIONDENIED_OPERATIONDENIED = 'OperationDenied.OperationDenied'
 # 配额超限
 OPERATIONDENIED_QUOTALIMITEXCEEDED = 'OperationDenied.QuotaLimitExceeded'
 
+# OperationDenied.WorkspaceModelNotInScope
+OPERATIONDENIED_WORKSPACEMODELNOTINSCOPE = 'OperationDenied.WorkspaceModelNotInScope'
+
+# OperationDenied.WorkspaceNotMember
+OPERATIONDENIED_WORKSPACENOTMEMBER = 'OperationDenied.WorkspaceNotMember'
+
+# OperationDenied.WorkspaceRoleInsufficient
+OPERATIONDENIED_WORKSPACEROLEINSUFFICIENT = 'OperationDenied.WorkspaceRoleInsufficient'
+
+# OperationDenied.WorkspaceRootOnly
+OPERATIONDENIED_WORKSPACEROOTONLY = 'OperationDenied.WorkspaceRootOnly'
+
 # 资源不存在。
 RESOURCENOTFOUND = 'ResourceNotFound'
+
+# ResourceNotFound.ApiKeyNotFound
+RESOURCENOTFOUND_APIKEYNOTFOUND = 'ResourceNotFound.ApiKeyNotFound'
 
 # ResourceNotFound.EndpointNotFound
 RESOURCENOTFOUND_ENDPOINTNOTFOUND = 'ResourceNotFound.EndpointNotFound'
@@ -139,6 +175,9 @@ RESOURCENOTFOUND_MODELNOTFOUND = 'ResourceNotFound.ModelNotFound'
 
 # ResourceNotFound.ResourceNotFound
 RESOURCENOTFOUND_RESOURCENOTFOUND = 'ResourceNotFound.ResourceNotFound'
+
+# ResourceNotFound.WorkspaceNotFound
+RESOURCENOTFOUND_WORKSPACENOTFOUND = 'ResourceNotFound.WorkspaceNotFound'
 
 # UnauthorizedOperation.UnauthorizedOperation
 UNAUTHORIZEDOPERATION_UNAUTHORIZEDOPERATION = 'UnauthorizedOperation.UnauthorizedOperation'

@@ -25,6 +25,24 @@ class DbdcClient(AbstractClient):
     _endpoint = 'dbdc.tencentcloudapi.com'
     _service = 'dbdc'
 
+    async def AddDBCustomClusterContainerSubnets(
+            self,
+            request: models.AddDBCustomClusterContainerSubnetsRequest,
+            opts: Dict = None,
+    ) -> models.AddDBCustomClusterContainerSubnetsResponse:
+        """
+        该接口（AddDBCustomClusterContainerSubnets）用于增加 DB Custom 集群的容器子网。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "AddDBCustomClusterContainerSubnets"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.AddDBCustomClusterContainerSubnetsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def AddNodesToDBCustomCluster(
             self,
             request: models.AddNodesToDBCustomClusterRequest,
@@ -146,6 +164,60 @@ class DbdcClient(AbstractClient):
         kwargs["action"] = "DeleteDBCustomNodesDisasterRecoverGroup"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DeleteDBCustomNodesDisasterRecoverGroupResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeDBCustomAddons(
+            self,
+            request: models.DescribeDBCustomAddonsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeDBCustomAddonsResponse:
+        """
+        该接口（DescribeDBCustomAddons）用于查询 DB Custom 支持的组件列表。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeDBCustomAddons"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeDBCustomAddonsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeDBCustomClusterAddonConfig(
+            self,
+            request: models.DescribeDBCustomClusterAddonConfigRequest,
+            opts: Dict = None,
+    ) -> models.DescribeDBCustomClusterAddonConfigResponse:
+        """
+        该接口（DescribeDBCustomClusterAddonConfig）用于查询 DB Custom 集群中组件的配置。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeDBCustomClusterAddonConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeDBCustomClusterAddonConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeDBCustomClusterAddons(
+            self,
+            request: models.DescribeDBCustomClusterAddonsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeDBCustomClusterAddonsResponse:
+        """
+        该接口（DescribeDBCustomClusterAddons）用于查询 DB Custom 集群的组件列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeDBCustomClusterAddons"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeDBCustomClusterAddonsResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -578,6 +650,24 @@ class DbdcClient(AbstractClient):
         kwargs["action"] = "IsolateDBCustomNode"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.IsolateDBCustomNodeResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyDBCustomClusterAddon(
+            self,
+            request: models.ModifyDBCustomClusterAddonRequest,
+            opts: Dict = None,
+    ) -> models.ModifyDBCustomClusterAddonResponse:
+        """
+        该接口（ModifyDBCustomClusterAddon）用于修改 DB Custom 集群中组件的配置。包括：开启/关闭集群中的某个组件，或者修改组件的运行配置。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyDBCustomClusterAddon"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyDBCustomClusterAddonResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

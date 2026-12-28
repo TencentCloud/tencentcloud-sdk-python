@@ -9410,7 +9410,7 @@ class ConfigGroupVersionInfo(AbstractModel):
         :type VersionNumber: str
         :param _SourceVersion: <p>配置组版本所基于的来源版本 ID，在创建配置组版本时进行指定来源版本 ID，新版本将在该来源版本的配置基础上派生创建。</p><p>参数格式：ver-2kplomhisdcb</p><p>取值参考：</p><ul><li><a href="https://cloud.tencent.com/document/api/1552/101867">CreateConfigGroupVersion</a> 返回值 <code>VersionId</code></li><li><a href="https://cloud.tencent.com/document/api/1552/101864">DescribeConfigGroupVersions</a> 返回值 <code>ConfigGroupVersionInfos</code></li></ul>
         :type SourceVersion: str
-        :param _GroupType: <p>版本归属的配置组类型。</p><p>枚举值：</p><ul><li>l7_acceleration： 七层加速配置组</li><li>edge_functions： 边缘函数配置组</li><li>web_security： Web 防护配置组</li></ul>
+        :param _GroupType: <p>版本归属的配置组类型。</p><p>枚举值：</p><ul><li>l7_acceleration： 七层加速配置组</li><li>edge_functions： 原边缘函数触发规则配置组，已废弃，现使用 edge_function_triggers。</li><li>web_security： Web 防护配置组</li><li>edge_function_lists： 边缘函数代码配置组</li><li>edge_function_triggers： 边缘函数触发规则配置组</li></ul>
         :type GroupType: str
         :param _GroupId: <p>版本归属的配置组 ID。</p><p>参数格式：cg-2kplomhisdcb</p>
         :type GroupId: str
@@ -9465,7 +9465,7 @@ class ConfigGroupVersionInfo(AbstractModel):
 
     @property
     def GroupType(self):
-        r"""<p>版本归属的配置组类型。</p><p>枚举值：</p><ul><li>l7_acceleration： 七层加速配置组</li><li>edge_functions： 边缘函数配置组</li><li>web_security： Web 防护配置组</li></ul>
+        r"""<p>版本归属的配置组类型。</p><p>枚举值：</p><ul><li>l7_acceleration： 七层加速配置组</li><li>edge_functions： 原边缘函数触发规则配置组，已废弃，现使用 edge_function_triggers。</li><li>web_security： Web 防护配置组</li><li>edge_function_lists： 边缘函数代码配置组</li><li>edge_function_triggers： 边缘函数触发规则配置组</li></ul>
         :rtype: str
         """
         return self._GroupType
@@ -9545,9 +9545,9 @@ class ConfigGroupWorkModeInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ConfigGroupType: 配置组类型，可选项如下：<li>l7_acceleration: 七层加速配置组；</li><li>edge_functions: 边缘函数配置组。</li><li>web_security: Web 防护配置组。</li>
+        :param _ConfigGroupType: <p>配置组类型。</p><p>枚举值：</p><ul><li>l7_acceleration： 七层加速配置组</li><li>edge_functions： 原边缘函数触发规则配置组，已废弃，请使用 edge_function_triggers。</li><li>web_security： Web 防护配置组</li><li>edge_function_lists： 边缘函数代码配置组</li><li>edge_function_triggers： 边缘函数触发规则配置组</li></ul>
         :type ConfigGroupType: str
-        :param _WorkMode: 工作模式，可选项如下：<li>immediate_effect: 即时生效模式；</li><li>version_control: 版本管理模式。</li>
+        :param _WorkMode: <p>工作模式，可选项如下：<li>immediate_effect: 即时生效模式；</li><li>version_control: 版本管理模式。</li></p>
         :type WorkMode: str
         """
         self._ConfigGroupType = None
@@ -9555,7 +9555,7 @@ class ConfigGroupWorkModeInfo(AbstractModel):
 
     @property
     def ConfigGroupType(self):
-        r"""配置组类型，可选项如下：<li>l7_acceleration: 七层加速配置组；</li><li>edge_functions: 边缘函数配置组。</li><li>web_security: Web 防护配置组。</li>
+        r"""<p>配置组类型。</p><p>枚举值：</p><ul><li>l7_acceleration： 七层加速配置组</li><li>edge_functions： 原边缘函数触发规则配置组，已废弃，请使用 edge_function_triggers。</li><li>web_security： Web 防护配置组</li><li>edge_function_lists： 边缘函数代码配置组</li><li>edge_function_triggers： 边缘函数触发规则配置组</li></ul>
         :rtype: str
         """
         return self._ConfigGroupType
@@ -9566,7 +9566,7 @@ class ConfigGroupWorkModeInfo(AbstractModel):
 
     @property
     def WorkMode(self):
-        r"""工作模式，可选项如下：<li>immediate_effect: 即时生效模式；</li><li>version_control: 版本管理模式。</li>
+        r"""<p>工作模式，可选项如下：<li>immediate_effect: 即时生效模式；</li><li>version_control: 版本管理模式。</li></p>
         :rtype: str
         """
         return self._WorkMode
@@ -10900,7 +10900,7 @@ class CreateConfigGroupVersionRequest(AbstractModel):
         :type ZoneId: str
         :param _GroupId: <p>待新建版本的配置组 ID。您可以通过查询环境信息接口（DescribeEnvironments）获取完整的环境信息，环境信息中包含了每个配置组类型的配置组 ID。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1552/101862">DescribeEnvironments</a> 返回值 <code>EnvInfos</code></p>
         :type GroupId: str
-        :param _Content: <p>待导入的配置内容。要求采用 JSON 格式，按照 UTF-8 方式进行编码。配置文件内容可参考下方示例和 <a href="https://cloud.tencent.com/document/product/1552/125342">配置组语法说明</a>。</p>
+        :param _Content: <p>待提交的版本配置内容。要求采用 JSON 格式，按照 UTF-8 方式进行编码。配置文件内容可参考下方示例和 <a href="https://cloud.tencent.com/document/product/1552/125342">配置组语法说明</a>。注意：当 InputType 为 Content（或不传）时本参数必填，且配置内容大小不能超过 10 MB；当 InputType 为 UploadId 时本参数不能传入。</p>
         :type Content: str
         :param _Description: <p>版本描述，可输入最大长度为 50 个字符，可以通过本字段填写该版本的使用场景等。</p>
         :type Description: str
@@ -10937,7 +10937,7 @@ class CreateConfigGroupVersionRequest(AbstractModel):
 
     @property
     def Content(self):
-        r"""<p>待导入的配置内容。要求采用 JSON 格式，按照 UTF-8 方式进行编码。配置文件内容可参考下方示例和 <a href="https://cloud.tencent.com/document/product/1552/125342">配置组语法说明</a>。</p>
+        r"""<p>待提交的版本配置内容。要求采用 JSON 格式，按照 UTF-8 方式进行编码。配置文件内容可参考下方示例和 <a href="https://cloud.tencent.com/document/product/1552/125342">配置组语法说明</a>。注意：当 InputType 为 Content（或不传）时本参数必填，且配置内容大小不能超过 10 MB；当 InputType 为 UploadId 时本参数不能传入。</p>
         :rtype: str
         """
         return self._Content
@@ -22897,9 +22897,9 @@ class DescribeConfigGroupVersionDetailRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: 站点 ID。
+        :param _ZoneId: <p>站点 ID。</p>
         :type ZoneId: str
-        :param _VersionId: 版本 ID。
+        :param _VersionId: <p>版本 ID。VersionId 在创建版本接口（CreateConfigGroupVersion）的出参中会返回。也可通过查询配置组版本列表接口（DescribeConfigGroupVersions）获取。</p>
         :type VersionId: str
         """
         self._ZoneId = None
@@ -22907,7 +22907,7 @@ class DescribeConfigGroupVersionDetailRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""站点 ID。
+        r"""<p>站点 ID。</p>
         :rtype: str
         """
         return self._ZoneId
@@ -22918,7 +22918,7 @@ class DescribeConfigGroupVersionDetailRequest(AbstractModel):
 
     @property
     def VersionId(self):
-        r"""版本 ID。
+        r"""<p>版本 ID。VersionId 在创建版本接口（CreateConfigGroupVersion）的出参中会返回。也可通过查询配置组版本列表接口（DescribeConfigGroupVersions）获取。</p>
         :rtype: str
         """
         return self._VersionId
@@ -22948,9 +22948,9 @@ class DescribeConfigGroupVersionDetailResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ConfigGroupVersionInfo: 版本信息。
+        :param _ConfigGroupVersionInfo: <p>版本信息。</p>
         :type ConfigGroupVersionInfo: :class:`tencentcloud.teo.v20220901.models.ConfigGroupVersionInfo`
-        :param _Content: 版本文件的内容。以 JSON 格式返回。
+        :param _Content: <p>版本文件的内容，仅当版本文件大小不超过 10 MB 时返回；超过 10 MB 时本参数为空，请通过出参 ContentDownloadUrl 返回的下载链接获取。以 JSON 格式返回，详情可参考 <a href="https://cloud.tencent.com/document/product/1552/125342">配置组语法说明</a>。</p>
         :type Content: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -22961,7 +22961,7 @@ class DescribeConfigGroupVersionDetailResponse(AbstractModel):
 
     @property
     def ConfigGroupVersionInfo(self):
-        r"""版本信息。
+        r"""<p>版本信息。</p>
         :rtype: :class:`tencentcloud.teo.v20220901.models.ConfigGroupVersionInfo`
         """
         return self._ConfigGroupVersionInfo
@@ -22972,7 +22972,7 @@ class DescribeConfigGroupVersionDetailResponse(AbstractModel):
 
     @property
     def Content(self):
-        r"""版本文件的内容。以 JSON 格式返回。
+        r"""<p>版本文件的内容，仅当版本文件大小不超过 10 MB 时返回；超过 10 MB 时本参数为空，请通过出参 ContentDownloadUrl 返回的下载链接获取。以 JSON 格式返回，详情可参考 <a href="https://cloud.tencent.com/document/product/1552/125342">配置组语法说明</a>。</p>
         :rtype: str
         """
         return self._Content
@@ -27668,6 +27668,200 @@ class DescribeInferenceServiceDeploymentRecordsResponse(AbstractModel):
                 obj = InferenceServiceDeploymentRecord()
                 obj._deserialize(item)
                 self._RecordSet.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeInferenceServiceInstancesRequest(AbstractModel):
+    r"""DescribeInferenceServiceInstances请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>站点 ID。</p>
+        :type ZoneId: str
+        :param _ServiceId: <p>推理服务 ID。</p>
+        :type ServiceId: str
+        :param _Filters: <p>过滤条件，多个条件为且关系，Filters.Values 的上限为 20。不填写该参数时，返回当前推理服务下符合其他查询条件的所有实例。</p><p>入参限制：<br>Filter.Name：过滤条件名称。当前支持以下取值：</p><ul><li>Status：按状态过滤。</li></ul>
+        :type Filters: list of Filter
+        :param _SortBy: <p>排序字段。</p><p>枚举值：</p><ul><li>CreateTime： 实例创建时间。</li></ul><p>默认值：CreateTime</p>
+        :type SortBy: str
+        :param _SortOrder: <p>排序方式。</p><p>枚举值：</p><ul><li>Asc： 升序方式；</li><li>Desc： 降序方式。</li></ul><p>默认值：Desc。</p>
+        :type SortOrder: str
+        :param _Offset: <p>分页查询偏移量。</p><p>默认值：0。</p>
+        :type Offset: int
+        :param _Limit: <p>分页查询限制数目。</p><p>默认值：20。</p><p>最大值：1000。</p>
+        :type Limit: int
+        """
+        self._ZoneId = None
+        self._ServiceId = None
+        self._Filters = None
+        self._SortBy = None
+        self._SortOrder = None
+        self._Offset = None
+        self._Limit = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>站点 ID。</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def ServiceId(self):
+        r"""<p>推理服务 ID。</p>
+        :rtype: str
+        """
+        return self._ServiceId
+
+    @ServiceId.setter
+    def ServiceId(self, ServiceId):
+        self._ServiceId = ServiceId
+
+    @property
+    def Filters(self):
+        r"""<p>过滤条件，多个条件为且关系，Filters.Values 的上限为 20。不填写该参数时，返回当前推理服务下符合其他查询条件的所有实例。</p><p>入参限制：<br>Filter.Name：过滤条件名称。当前支持以下取值：</p><ul><li>Status：按状态过滤。</li></ul>
+        :rtype: list of Filter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def SortBy(self):
+        r"""<p>排序字段。</p><p>枚举值：</p><ul><li>CreateTime： 实例创建时间。</li></ul><p>默认值：CreateTime</p>
+        :rtype: str
+        """
+        return self._SortBy
+
+    @SortBy.setter
+    def SortBy(self, SortBy):
+        self._SortBy = SortBy
+
+    @property
+    def SortOrder(self):
+        r"""<p>排序方式。</p><p>枚举值：</p><ul><li>Asc： 升序方式；</li><li>Desc： 降序方式。</li></ul><p>默认值：Desc。</p>
+        :rtype: str
+        """
+        return self._SortOrder
+
+    @SortOrder.setter
+    def SortOrder(self, SortOrder):
+        self._SortOrder = SortOrder
+
+    @property
+    def Offset(self):
+        r"""<p>分页查询偏移量。</p><p>默认值：0。</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""<p>分页查询限制数目。</p><p>默认值：20。</p><p>最大值：1000。</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._ServiceId = params.get("ServiceId")
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = Filter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._SortBy = params.get("SortBy")
+        self._SortOrder = params.get("SortOrder")
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeInferenceServiceInstancesResponse(AbstractModel):
+    r"""DescribeInferenceServiceInstances返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>符合当前查询条件的实例总数。</p>
+        :type TotalCount: int
+        :param _Instances: <p>推理服务的实例列表。</p>
+        :type Instances: list of InferenceServiceInstance
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._Instances = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>符合当前查询条件的实例总数。</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def Instances(self):
+        r"""<p>推理服务的实例列表。</p>
+        :rtype: list of InferenceServiceInstance
+        """
+        return self._Instances
+
+    @Instances.setter
+    def Instances(self, Instances):
+        self._Instances = Instances
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("Instances") is not None:
+            self._Instances = []
+            for item in params.get("Instances"):
+                obj = InferenceServiceInstance()
+                obj._deserialize(item)
+                self._Instances.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -39423,9 +39617,9 @@ class ExportZoneConfigRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ZoneId: 站点 ID。
+        :param _ZoneId: <p>站点 ID。</p>
         :type ZoneId: str
-        :param _Types: 导出配置项的类型列表，不填表示导出所有类型的配置，当前支持的取值有：<li>L7AccelerationConfig：表示导出七层加速配置，对应控制台「站点加速-全局加速配置」和「站点加速-规则引擎」。</li><li>WebSecurity：表示导出 Web 防护配置。</li><li> AccelerationDomain：表示导出加速域名配置，对应控制台「域名服务-域名管理」和「域名服务-共享 CNAME 管理」。</li><li> Origin：表示导出源站配置，对应控制台「源站配置-源站组」和「源站配置-负载均衡」。</li> 需注意：后续支持导出的类型会随着迭代增加，导出所有类型时需要注意导出文件大小，建议使用时指定需要导出的配置类型，以便控制请求响应包负载大小。
+        :param _Types: <p>导出配置项的类型列表，不填表示导出所有类型的配置，当前支持的取值有：<li>L7AccelerationConfig：表示导出七层加速配置，对应控制台「站点加速-全局加速配置」和「站点加速-规则引擎」。</li><li>WebSecurity：表示导出 Web 防护配置。</li><li>AccelerationDomain：表示导出加速域名配置，对应控制台「域名服务-域名管理」和「域名服务-共享 CNAME 管理」。</li><li>Origin：表示导出源站配置，对应控制台「源站配置-源站组」和「源站配置-负载均衡」。</li> 需注意：后续支持导出的类型会随着迭代增加，导出所有类型时需要注意导出文件大小，建议使用时指定需要导出的配置类型，以便控制请求响应包负载大小。</p>
         :type Types: list of str
         """
         self._ZoneId = None
@@ -39433,7 +39627,7 @@ class ExportZoneConfigRequest(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""站点 ID。
+        r"""<p>站点 ID。</p>
         :rtype: str
         """
         return self._ZoneId
@@ -39444,7 +39638,7 @@ class ExportZoneConfigRequest(AbstractModel):
 
     @property
     def Types(self):
-        r"""导出配置项的类型列表，不填表示导出所有类型的配置，当前支持的取值有：<li>L7AccelerationConfig：表示导出七层加速配置，对应控制台「站点加速-全局加速配置」和「站点加速-规则引擎」。</li><li>WebSecurity：表示导出 Web 防护配置。</li><li> AccelerationDomain：表示导出加速域名配置，对应控制台「域名服务-域名管理」和「域名服务-共享 CNAME 管理」。</li><li> Origin：表示导出源站配置，对应控制台「源站配置-源站组」和「源站配置-负载均衡」。</li> 需注意：后续支持导出的类型会随着迭代增加，导出所有类型时需要注意导出文件大小，建议使用时指定需要导出的配置类型，以便控制请求响应包负载大小。
+        r"""<p>导出配置项的类型列表，不填表示导出所有类型的配置，当前支持的取值有：<li>L7AccelerationConfig：表示导出七层加速配置，对应控制台「站点加速-全局加速配置」和「站点加速-规则引擎」。</li><li>WebSecurity：表示导出 Web 防护配置。</li><li>AccelerationDomain：表示导出加速域名配置，对应控制台「域名服务-域名管理」和「域名服务-共享 CNAME 管理」。</li><li>Origin：表示导出源站配置，对应控制台「源站配置-源站组」和「源站配置-负载均衡」。</li> 需注意：后续支持导出的类型会随着迭代增加，导出所有类型时需要注意导出文件大小，建议使用时指定需要导出的配置类型，以便控制请求响应包负载大小。</p>
         :rtype: list of str
         """
         return self._Types
@@ -39474,7 +39668,7 @@ class ExportZoneConfigResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Content: 导出的配置的具体内容。以 JSON 格式返回，按照 UTF-8 方式进行编码。配置内容可参考下方示例。
+        :param _Content: <p>导出的配置内容，仅当导出配置文件大小不超过 10 MB 时返回；超过 10 MB 时本参数为空，请通过出参 ContentDownloadUrl 返回的下载链接获取。以 JSON 格式返回，按照 UTF-8 方式进行编码，配置内容可参考下方示例。</p>
         :type Content: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -39484,7 +39678,7 @@ class ExportZoneConfigResponse(AbstractModel):
 
     @property
     def Content(self):
-        r"""导出的配置的具体内容。以 JSON 格式返回，按照 UTF-8 方式进行编码。配置内容可参考下方示例。
+        r"""<p>导出的配置内容，仅当导出配置文件大小不超过 10 MB 时返回；超过 10 MB 时本参数为空，请通过出参 ContentDownloadUrl 返回的下载链接获取。以 JSON 格式返回，按照 UTF-8 方式进行编码，配置内容可参考下方示例。</p>
         :rtype: str
         """
         return self._Content
@@ -43688,7 +43882,7 @@ class ImportZoneConfigRequest(AbstractModel):
         r"""
         :param _ZoneId: <p>站点 ID。</p>
         :type ZoneId: str
-        :param _Content: <p>待导入的配置内容。要求采用 JSON 格式，按照 UTF-8 方式进行编码。配置内容可通过站点配置导出接口（ExportZoneConfig）获取。您可以单独导入「站点加速-全局加速配置」或「站点加速-规则引擎」，传入对应的字段即可，详情可以参考下方示例。<br>注意：ExportZoneConfig 导出的 AccelerationDomain（加速域名配置）、Origin（源站配置）暂不支持通过本接口导入，若 Content 中包含上述配置内容，将导致导入失败。</p>
+        :param _Content: <p>待导入的配置内容，适用于快速导入的场景。要求采用 JSON 格式，按照 UTF-8 方式进行编码。配置内容可通过站点配置导出接口（ExportZoneConfig）获取。您可以单独导入「站点加速-全局加速配置」、「站点加速-规则引擎」或「站点加速-规则引擎-站点级自定义变量」，传入对应的字段即可，详情可以参考下方示例。注意：ExportZoneConfig 导出的 AccelerationDomain（加速域名配置）、Origin（源站配置）暂不支持通过本接口导入，若 Content 中包含上述配置内容，将导致导入失败。「站点加速-规则引擎-站点级自定义变量」对应字段 ZoneCustomVariables。Content 中未包含该字段时，将清空站点上已有的站点级自定义变量；该字段已传入，且 CustomVariables、CustomVariableOperations 均为空列表时，同样清空。版本管理发布或回滚到未包含该字段的版本时，也会清空站点级自定义变量，效果与回滚到当时未配置该项的版本一致。若 Content 已包含该字段，但上述两个子字段未同时给出，将导致导入失败。<br>注意：InputType 为 Content（或不传）时本参数必填，且不能超过 10 MB；为 UploadId 时不能传入</p>
         :type Content: str
         """
         self._ZoneId = None
@@ -43707,7 +43901,7 @@ class ImportZoneConfigRequest(AbstractModel):
 
     @property
     def Content(self):
-        r"""<p>待导入的配置内容。要求采用 JSON 格式，按照 UTF-8 方式进行编码。配置内容可通过站点配置导出接口（ExportZoneConfig）获取。您可以单独导入「站点加速-全局加速配置」或「站点加速-规则引擎」，传入对应的字段即可，详情可以参考下方示例。<br>注意：ExportZoneConfig 导出的 AccelerationDomain（加速域名配置）、Origin（源站配置）暂不支持通过本接口导入，若 Content 中包含上述配置内容，将导致导入失败。</p>
+        r"""<p>待导入的配置内容，适用于快速导入的场景。要求采用 JSON 格式，按照 UTF-8 方式进行编码。配置内容可通过站点配置导出接口（ExportZoneConfig）获取。您可以单独导入「站点加速-全局加速配置」、「站点加速-规则引擎」或「站点加速-规则引擎-站点级自定义变量」，传入对应的字段即可，详情可以参考下方示例。注意：ExportZoneConfig 导出的 AccelerationDomain（加速域名配置）、Origin（源站配置）暂不支持通过本接口导入，若 Content 中包含上述配置内容，将导致导入失败。「站点加速-规则引擎-站点级自定义变量」对应字段 ZoneCustomVariables。Content 中未包含该字段时，将清空站点上已有的站点级自定义变量；该字段已传入，且 CustomVariables、CustomVariableOperations 均为空列表时，同样清空。版本管理发布或回滚到未包含该字段的版本时，也会清空站点级自定义变量，效果与回滚到当时未配置该项的版本一致。若 Content 已包含该字段，但上述两个子字段未同时给出，将导致导入失败。<br>注意：InputType 为 Content（或不传）时本参数必填，且不能超过 10 MB；为 UploadId 时不能传入</p>
         :rtype: str
         """
         return self._Content
@@ -46252,6 +46446,72 @@ class InferenceServiceDeploymentRecord(AbstractModel):
             self._InferenceServiceConfig._deserialize(params.get("InferenceServiceConfig"))
         self._CreateTime = params.get("CreateTime")
         self._ActiveStatus = params.get("ActiveStatus")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class InferenceServiceInstance(AbstractModel):
+    r"""推理服务的实例信息。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InstanceId: <p>实例 ID。</p>
+        :type InstanceId: str
+        :param _Status: <p>实例状态。</p><p>枚举值：</p><ul><li>Pending： 等待中；</li><li>Running： 运行中；</li><li>Succeeded： 成功结束；</li><li>Failed： 失败结束；</li><li>Unknown： 未知状态。</li></ul>
+        :type Status: str
+        :param _CreateTime: <p>创建时间。</p>
+        :type CreateTime: str
+        """
+        self._InstanceId = None
+        self._Status = None
+        self._CreateTime = None
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例 ID。</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def Status(self):
+        r"""<p>实例状态。</p><p>枚举值：</p><ul><li>Pending： 等待中；</li><li>Running： 运行中；</li><li>Succeeded： 成功结束；</li><li>Failed： 失败结束；</li><li>Unknown： 未知状态。</li></ul>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def CreateTime(self):
+        r"""<p>创建时间。</p>
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        self._Status = params.get("Status")
+        self._CreateTime = params.get("CreateTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

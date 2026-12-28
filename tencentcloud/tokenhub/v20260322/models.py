@@ -2235,15 +2235,15 @@ class DescribeApiKeyListRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Platform: 平台类型。当前支持填值：maas
+        :param _Platform: <p>平台类型。当前支持填值：maas</p>
         :type Platform: str
-        :param _Limit: 返回数量，默认为 20，最大值为 100。
+        :param _Limit: <p>返回数量，默认为 20，最大值为 100。</p>
         :type Limit: int
-        :param _Offset: 偏移量，默认为 0。
+        :param _Offset: <p>偏移量，默认为 0。</p>
         :type Offset: int
-        :param _Filters: 过滤条件列表。支持的过滤字段：apikeyId（API 密钥 ID）、apiKeyName（名称）、platform（平台类型）、status（状态）、bindType（绑定类型）。
+        :param _Filters: <p>过滤条件列表。支持的过滤字段：apikeyId（API 密钥 ID）、apiKeyName（名称）、platform（平台类型）、status（状态）、bindType（绑定类型）。</p>
         :type Filters: list of RequestFilter
-        :param _Sorts: 排序条件列表。支持的排序字段：apiKeyName
+        :param _Sorts: <p>排序条件列表。支持的排序字段：apiKeyName</p>
         :type Sorts: list of RequestSort
         """
         self._Platform = None
@@ -2254,7 +2254,7 @@ class DescribeApiKeyListRequest(AbstractModel):
 
     @property
     def Platform(self):
-        r"""平台类型。当前支持填值：maas
+        r"""<p>平台类型。当前支持填值：maas</p>
         :rtype: str
         """
         return self._Platform
@@ -2265,7 +2265,7 @@ class DescribeApiKeyListRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""返回数量，默认为 20，最大值为 100。
+        r"""<p>返回数量，默认为 20，最大值为 100。</p>
         :rtype: int
         """
         return self._Limit
@@ -2276,7 +2276,7 @@ class DescribeApiKeyListRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""偏移量，默认为 0。
+        r"""<p>偏移量，默认为 0。</p>
         :rtype: int
         """
         return self._Offset
@@ -2287,7 +2287,7 @@ class DescribeApiKeyListRequest(AbstractModel):
 
     @property
     def Filters(self):
-        r"""过滤条件列表。支持的过滤字段：apikeyId（API 密钥 ID）、apiKeyName（名称）、platform（平台类型）、status（状态）、bindType（绑定类型）。
+        r"""<p>过滤条件列表。支持的过滤字段：apikeyId（API 密钥 ID）、apiKeyName（名称）、platform（平台类型）、status（状态）、bindType（绑定类型）。</p>
         :rtype: list of RequestFilter
         """
         return self._Filters
@@ -2298,7 +2298,7 @@ class DescribeApiKeyListRequest(AbstractModel):
 
     @property
     def Sorts(self):
-        r"""排序条件列表。支持的排序字段：apiKeyName
+        r"""<p>排序条件列表。支持的排序字段：apiKeyName</p>
         :rtype: list of RequestSort
         """
         return self._Sorts
@@ -2341,9 +2341,9 @@ class DescribeApiKeyListResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ApiKeySet: API 密钥列表。
+        :param _ApiKeySet: <p>API 密钥列表。</p>
         :type ApiKeySet: list of ApiKeyDetail
-        :param _TotalCount: 符合条件的 API 密钥总数。
+        :param _TotalCount: <p>符合条件的 API 密钥总数。</p>
         :type TotalCount: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -2354,7 +2354,7 @@ class DescribeApiKeyListResponse(AbstractModel):
 
     @property
     def ApiKeySet(self):
-        r"""API 密钥列表。
+        r"""<p>API 密钥列表。</p>
         :rtype: list of ApiKeyDetail
         """
         return self._ApiKeySet
@@ -2365,7 +2365,7 @@ class DescribeApiKeyListResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""符合条件的 API 密钥总数。
+        r"""<p>符合条件的 API 密钥总数。</p>
         :rtype: int
         """
         return self._TotalCount
@@ -2404,11 +2404,11 @@ class DescribeApiKeyRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Platform: 平台类型。当前支持填值：maas
+        :param _Platform: <p>平台类型。当前支持填值：maas</p>
         :type Platform: str
-        :param _ApiKeyId: API 密钥 ID，与 ApiKey 至少需传入其一，优先使用 ApiKeyId。
+        :param _ApiKeyId: <p>API 密钥 ID，与 ApiKey 至少需传入其一，优先使用 ApiKeyId。</p>
         :type ApiKeyId: str
-        :param _ApiKey: API 密钥明文，与 ApiKeyId 至少需传入其一。
+        :param _ApiKey: <p>API 密钥明文，与 ApiKeyId 至少需传入其一。</p>
         :type ApiKey: str
         """
         self._Platform = None
@@ -2417,7 +2417,7 @@ class DescribeApiKeyRequest(AbstractModel):
 
     @property
     def Platform(self):
-        r"""平台类型。当前支持填值：maas
+        r"""<p>平台类型。当前支持填值：maas</p>
         :rtype: str
         """
         return self._Platform
@@ -2428,7 +2428,7 @@ class DescribeApiKeyRequest(AbstractModel):
 
     @property
     def ApiKeyId(self):
-        r"""API 密钥 ID，与 ApiKey 至少需传入其一，优先使用 ApiKeyId。
+        r"""<p>API 密钥 ID，与 ApiKey 至少需传入其一，优先使用 ApiKeyId。</p>
         :rtype: str
         """
         return self._ApiKeyId
@@ -2439,7 +2439,7 @@ class DescribeApiKeyRequest(AbstractModel):
 
     @property
     def ApiKey(self):
-        r"""API 密钥明文，与 ApiKeyId 至少需传入其一。
+        r"""<p>API 密钥明文，与 ApiKeyId 至少需传入其一。</p>
         :rtype: str
         """
         return self._ApiKey
@@ -2470,41 +2470,41 @@ class DescribeApiKeyResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ApiKeyId: API 密钥 ID。
+        :param _ApiKeyId: <p>API 密钥 ID。</p>
         :type ApiKeyId: str
-        :param _Name: 名称。
+        :param _Name: <p>名称。</p>
         :type Name: str
-        :param _ApiKey: API 密钥值（明文）。
+        :param _ApiKey: <p>API 密钥值（明文）。</p>
         :type ApiKey: str
-        :param _Remark: 备注。
+        :param _Remark: <p>备注。</p>
         :type Remark: str
-        :param _Platform: 平台类型。枚举：maas
+        :param _Platform: <p>平台类型。枚举：maas</p>
         :type Platform: str
-        :param _Uin: 主账号。
+        :param _Uin: <p>主账号。</p>
         :type Uin: str
-        :param _SubUin: 子账号。
+        :param _SubUin: <p>子账号。</p>
         :type SubUin: str
-        :param _Status: 状态。取值：enable（启用）、disable（禁用）。
+        :param _Status: <p>状态。取值：enable（启用）、disable（禁用）。</p>
         :type Status: str
-        :param _BindType: 绑定类型。取值：all（全部模型和接入点）、model_all_endpoint_custom（全部模型+自定义接入点）、model_custom_endpoint_all（自定义模型+全部接入点）、model_custom_endpoint_custom（自定义模型+自定义接入点）。
+        :param _BindType: <p>绑定类型。取值：all（全部模型和接入点）、model_all_endpoint_custom（全部模型+自定义接入点）、model_custom_endpoint_all（自定义模型+全部接入点）、model_custom_endpoint_custom（自定义模型+自定义接入点）。</p>
         :type BindType: str
-        :param _CreateTime: 创建时间。格式：YYYY-MM-DD HH:mm:ss。
+        :param _CreateTime: <p>创建时间。格式：YYYY-MM-DD HH:mm:ss。</p>
         :type CreateTime: str
-        :param _UpdateTime: 更新时间。格式：YYYY-MM-DD HH:mm:ss。
+        :param _UpdateTime: <p>更新时间。格式：YYYY-MM-DD HH:mm:ss。</p>
         :type UpdateTime: str
-        :param _AppId: 应用 ID。
+        :param _AppId: <p>应用 ID。</p>
         :type AppId: str
-        :param _Editable: 是否可编辑。true 表示可编辑，false 表示不可编辑。
+        :param _Editable: <p>是否可编辑。true 表示可编辑，false 表示不可编辑。</p>
         :type Editable: bool
-        :param _BindingItems: 绑定资源列表，区分 endpoint 和 model 类型。
+        :param _BindingItems: <p>绑定资源列表，区分 endpoint 和 model 类型。</p>
         :type BindingItems: list of BindingItem
-        :param _IpWhitelist: IP 白名单列表。支持 IPv4和 CIDR 格式。空数组表示不限制 IP。
+        :param _IpWhitelist: <p>IP 白名单列表。支持 IPv4和 CIDR 格式。空数组表示不限制 IP。</p>
         :type IpWhitelist: list of str
-        :param _Creator: 当Platform为maas时该字段为空
+        :param _Creator: <p>当Platform为maas时该字段为空</p>
         :type Creator: str
-        :param _QuotaSet: Token 限额多维度信息。未配置限额时不返回该字段。
+        :param _QuotaSet: <p>Token 限额多维度信息。未配置限额时不返回该字段。</p>
         :type QuotaSet: list of QuotaInfo
-        :param _QuotaStatus: Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽
+        :param _QuotaStatus: <p>Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽</p>
         :type QuotaStatus: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -2531,7 +2531,7 @@ class DescribeApiKeyResponse(AbstractModel):
 
     @property
     def ApiKeyId(self):
-        r"""API 密钥 ID。
+        r"""<p>API 密钥 ID。</p>
         :rtype: str
         """
         return self._ApiKeyId
@@ -2542,7 +2542,7 @@ class DescribeApiKeyResponse(AbstractModel):
 
     @property
     def Name(self):
-        r"""名称。
+        r"""<p>名称。</p>
         :rtype: str
         """
         return self._Name
@@ -2553,7 +2553,7 @@ class DescribeApiKeyResponse(AbstractModel):
 
     @property
     def ApiKey(self):
-        r"""API 密钥值（明文）。
+        r"""<p>API 密钥值（明文）。</p>
         :rtype: str
         """
         return self._ApiKey
@@ -2564,7 +2564,7 @@ class DescribeApiKeyResponse(AbstractModel):
 
     @property
     def Remark(self):
-        r"""备注。
+        r"""<p>备注。</p>
         :rtype: str
         """
         return self._Remark
@@ -2575,7 +2575,7 @@ class DescribeApiKeyResponse(AbstractModel):
 
     @property
     def Platform(self):
-        r"""平台类型。枚举：maas
+        r"""<p>平台类型。枚举：maas</p>
         :rtype: str
         """
         return self._Platform
@@ -2586,7 +2586,7 @@ class DescribeApiKeyResponse(AbstractModel):
 
     @property
     def Uin(self):
-        r"""主账号。
+        r"""<p>主账号。</p>
         :rtype: str
         """
         return self._Uin
@@ -2597,7 +2597,7 @@ class DescribeApiKeyResponse(AbstractModel):
 
     @property
     def SubUin(self):
-        r"""子账号。
+        r"""<p>子账号。</p>
         :rtype: str
         """
         return self._SubUin
@@ -2608,7 +2608,7 @@ class DescribeApiKeyResponse(AbstractModel):
 
     @property
     def Status(self):
-        r"""状态。取值：enable（启用）、disable（禁用）。
+        r"""<p>状态。取值：enable（启用）、disable（禁用）。</p>
         :rtype: str
         """
         return self._Status
@@ -2619,7 +2619,7 @@ class DescribeApiKeyResponse(AbstractModel):
 
     @property
     def BindType(self):
-        r"""绑定类型。取值：all（全部模型和接入点）、model_all_endpoint_custom（全部模型+自定义接入点）、model_custom_endpoint_all（自定义模型+全部接入点）、model_custom_endpoint_custom（自定义模型+自定义接入点）。
+        r"""<p>绑定类型。取值：all（全部模型和接入点）、model_all_endpoint_custom（全部模型+自定义接入点）、model_custom_endpoint_all（自定义模型+全部接入点）、model_custom_endpoint_custom（自定义模型+自定义接入点）。</p>
         :rtype: str
         """
         return self._BindType
@@ -2630,7 +2630,7 @@ class DescribeApiKeyResponse(AbstractModel):
 
     @property
     def CreateTime(self):
-        r"""创建时间。格式：YYYY-MM-DD HH:mm:ss。
+        r"""<p>创建时间。格式：YYYY-MM-DD HH:mm:ss。</p>
         :rtype: str
         """
         return self._CreateTime
@@ -2641,7 +2641,7 @@ class DescribeApiKeyResponse(AbstractModel):
 
     @property
     def UpdateTime(self):
-        r"""更新时间。格式：YYYY-MM-DD HH:mm:ss。
+        r"""<p>更新时间。格式：YYYY-MM-DD HH:mm:ss。</p>
         :rtype: str
         """
         return self._UpdateTime
@@ -2652,7 +2652,7 @@ class DescribeApiKeyResponse(AbstractModel):
 
     @property
     def AppId(self):
-        r"""应用 ID。
+        r"""<p>应用 ID。</p>
         :rtype: str
         """
         return self._AppId
@@ -2663,7 +2663,7 @@ class DescribeApiKeyResponse(AbstractModel):
 
     @property
     def Editable(self):
-        r"""是否可编辑。true 表示可编辑，false 表示不可编辑。
+        r"""<p>是否可编辑。true 表示可编辑，false 表示不可编辑。</p>
         :rtype: bool
         """
         return self._Editable
@@ -2674,7 +2674,7 @@ class DescribeApiKeyResponse(AbstractModel):
 
     @property
     def BindingItems(self):
-        r"""绑定资源列表，区分 endpoint 和 model 类型。
+        r"""<p>绑定资源列表，区分 endpoint 和 model 类型。</p>
         :rtype: list of BindingItem
         """
         return self._BindingItems
@@ -2685,7 +2685,7 @@ class DescribeApiKeyResponse(AbstractModel):
 
     @property
     def IpWhitelist(self):
-        r"""IP 白名单列表。支持 IPv4和 CIDR 格式。空数组表示不限制 IP。
+        r"""<p>IP 白名单列表。支持 IPv4和 CIDR 格式。空数组表示不限制 IP。</p>
         :rtype: list of str
         """
         return self._IpWhitelist
@@ -2696,7 +2696,7 @@ class DescribeApiKeyResponse(AbstractModel):
 
     @property
     def Creator(self):
-        r"""当Platform为maas时该字段为空
+        r"""<p>当Platform为maas时该字段为空</p>
         :rtype: str
         """
         return self._Creator
@@ -2707,7 +2707,7 @@ class DescribeApiKeyResponse(AbstractModel):
 
     @property
     def QuotaSet(self):
-        r"""Token 限额多维度信息。未配置限额时不返回该字段。
+        r"""<p>Token 限额多维度信息。未配置限额时不返回该字段。</p>
         :rtype: list of QuotaInfo
         """
         return self._QuotaSet
@@ -2718,7 +2718,7 @@ class DescribeApiKeyResponse(AbstractModel):
 
     @property
     def QuotaStatus(self):
-        r"""Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽
+        r"""<p>Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽</p>
         :rtype: str
         """
         return self._QuotaStatus

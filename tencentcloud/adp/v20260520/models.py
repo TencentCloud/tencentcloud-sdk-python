@@ -28016,11 +28016,11 @@ class DescribeSkillDetailRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SkillId: skillID
+        :param _SkillId: <p>skillID</p>
         :type SkillId: str
-        :param _SpaceId: 空间ID
+        :param _SpaceId: <p>空间ID</p>
         :type SpaceId: str
-        :param _VersionFilterList: 版本过滤条件(多个Filter之间为AND关系,同一Filter的多个Values为OR关系): - Perspective: 视角枚举,字符串单值,Values 长度必须为 1,多值视为非法;仅作用于详情返回的 version_list 裁剪,不决定接口本身可见性;不传默认 USER (USER=使用者视角,version_list 仅返回已上线版本 / EDITOR=编辑者视角,version_list 返回全部存活版本 / ALL=全量视角,同 EDITOR)
+        :param _VersionFilterList: <p>版本过滤条件(多个Filter之间为AND关系,同一Filter的多个Values为OR关系): - Perspective: 视角枚举,字符串单值,Values 长度必须为 1,多值视为非法;仅作用于详情返回的 version_list 裁剪,不决定接口本身可见性;不传默认 USER (USER=使用者视角,version_list 仅返回已上线版本 / EDITOR=编辑者视角,version_list 返回全部存活版本 / ALL=全量视角,同 EDITOR)</p>
         :type VersionFilterList: list of Filter
         """
         self._SkillId = None
@@ -28029,7 +28029,7 @@ class DescribeSkillDetailRequest(AbstractModel):
 
     @property
     def SkillId(self):
-        r"""skillID
+        r"""<p>skillID</p>
         :rtype: str
         """
         return self._SkillId
@@ -28040,7 +28040,7 @@ class DescribeSkillDetailRequest(AbstractModel):
 
     @property
     def SpaceId(self):
-        r"""空间ID
+        r"""<p>空间ID</p>
         :rtype: str
         """
         return self._SpaceId
@@ -28051,7 +28051,7 @@ class DescribeSkillDetailRequest(AbstractModel):
 
     @property
     def VersionFilterList(self):
-        r"""版本过滤条件(多个Filter之间为AND关系,同一Filter的多个Values为OR关系): - Perspective: 视角枚举,字符串单值,Values 长度必须为 1,多值视为非法;仅作用于详情返回的 version_list 裁剪,不决定接口本身可见性;不传默认 USER (USER=使用者视角,version_list 仅返回已上线版本 / EDITOR=编辑者视角,version_list 返回全部存活版本 / ALL=全量视角,同 EDITOR)
+        r"""<p>版本过滤条件(多个Filter之间为AND关系,同一Filter的多个Values为OR关系): - Perspective: 视角枚举,字符串单值,Values 长度必须为 1,多值视为非法;仅作用于详情返回的 version_list 裁剪,不决定接口本身可见性;不传默认 USER (USER=使用者视角,version_list 仅返回已上线版本 / EDITOR=编辑者视角,version_list 返回全部存活版本 / ALL=全量视角,同 EDITOR)</p>
         :rtype: list of Filter
         """
         return self._VersionFilterList
@@ -28087,7 +28087,7 @@ class DescribeSkillDetailResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SkillDetail: skill详情
+        :param _SkillDetail: <p>skill详情</p>
         :type SkillDetail: :class:`tencentcloud.adp.v20260520.models.SkillDetail`
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -28097,7 +28097,7 @@ class DescribeSkillDetailResponse(AbstractModel):
 
     @property
     def SkillDetail(self):
-        r"""skill详情
+        r"""<p>skill详情</p>
         :rtype: :class:`tencentcloud.adp.v20260520.models.SkillDetail`
         """
         return self._SkillDetail
@@ -42058,32 +42058,32 @@ class Plugin(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Config: 插件配置
+        :param _Config: <p>插件配置</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Config: :class:`tencentcloud.adp.v20260520.models.PluginConfig`
-        :param _CreateTime: 创建时间，unix时间戳
+        :param _CreateTime: <p>创建时间，unix时间戳</p>
         :type CreateTime: str
-        :param _Operation: 插件运营管理信息
+        :param _Operation: <p>插件运营管理信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Operation: :class:`tencentcloud.adp.v20260520.models.PluginOperation`
-        :param _PluginId: 插件id
+        :param _PluginId: <p>插件id</p>
         :type PluginId: str
-        :param _PluginVersion: 插件版本号
+        :param _PluginVersion: <p>插件版本号</p>
         :type PluginVersion: int
-        :param _Profile: 插件基础信息
+        :param _Profile: <p>插件基础信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Profile: :class:`tencentcloud.adp.v20260520.models.PluginProfile`
-        :param _Statistics: 插件统计信息
+        :param _Statistics: <p>插件统计信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Statistics: :class:`tencentcloud.adp.v20260520.models.PluginStatistics`
         :param _Status: <p>插件状态，1:可用，2:不可用 </p><p>枚举值：</p><ul><li>1： 可用</li><li>2： 不可用</li></ul>
         :type Status: int
-        :param _ToolList: 工具列表
+        :param _ToolList: <p>工具列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ToolList: list of Tool
-        :param _UpdateTime: 更新时间，Unix时间戳
+        :param _UpdateTime: <p>更新时间，Unix时间戳</p>
         :type UpdateTime: str
-        :param _UserState: 用户维度的插件状态信息
+        :param _UserState: <p>用户维度的插件状态信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type UserState: :class:`tencentcloud.adp.v20260520.models.PluginUserState`
         """
@@ -42101,7 +42101,7 @@ class Plugin(AbstractModel):
 
     @property
     def Config(self):
-        r"""插件配置
+        r"""<p>插件配置</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.adp.v20260520.models.PluginConfig`
         """
@@ -42113,7 +42113,7 @@ class Plugin(AbstractModel):
 
     @property
     def CreateTime(self):
-        r"""创建时间，unix时间戳
+        r"""<p>创建时间，unix时间戳</p>
         :rtype: str
         """
         return self._CreateTime
@@ -42124,7 +42124,7 @@ class Plugin(AbstractModel):
 
     @property
     def Operation(self):
-        r"""插件运营管理信息
+        r"""<p>插件运营管理信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.adp.v20260520.models.PluginOperation`
         """
@@ -42136,7 +42136,7 @@ class Plugin(AbstractModel):
 
     @property
     def PluginId(self):
-        r"""插件id
+        r"""<p>插件id</p>
         :rtype: str
         """
         return self._PluginId
@@ -42147,7 +42147,7 @@ class Plugin(AbstractModel):
 
     @property
     def PluginVersion(self):
-        r"""插件版本号
+        r"""<p>插件版本号</p>
         :rtype: int
         """
         return self._PluginVersion
@@ -42158,7 +42158,7 @@ class Plugin(AbstractModel):
 
     @property
     def Profile(self):
-        r"""插件基础信息
+        r"""<p>插件基础信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.adp.v20260520.models.PluginProfile`
         """
@@ -42170,7 +42170,7 @@ class Plugin(AbstractModel):
 
     @property
     def Statistics(self):
-        r"""插件统计信息
+        r"""<p>插件统计信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.adp.v20260520.models.PluginStatistics`
         """
@@ -42193,7 +42193,7 @@ class Plugin(AbstractModel):
 
     @property
     def ToolList(self):
-        r"""工具列表
+        r"""<p>工具列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of Tool
         """
@@ -42205,7 +42205,7 @@ class Plugin(AbstractModel):
 
     @property
     def UpdateTime(self):
-        r"""更新时间，Unix时间戳
+        r"""<p>更新时间，Unix时间戳</p>
         :rtype: str
         """
         return self._UpdateTime
@@ -42216,7 +42216,7 @@ class Plugin(AbstractModel):
 
     @property
     def UserState(self):
-        r"""用户维度的插件状态信息
+        r"""<p>用户维度的插件状态信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.adp.v20260520.models.PluginUserState`
         """

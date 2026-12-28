@@ -1120,6 +1120,8 @@ class AsyncTextToSpeechRequest(AbstractModel):
         :type AlignmentMode: int
         :param _LanguageCode: <p>需要合成的语言，默认为空，表示自动识别</p><p>枚举值：</p><ul><li>zh： 中文</li><li>en： 英文</li><li>ja： 日语</li><li>ko： 韩语</li><li>yue： 粤语</li><li>ms： 马来语</li><li>ar： 阿拉伯语</li><li>id： 印尼语</li><li>th： 泰语</li><li>vi： 越南语</li></ul>
         :type LanguageCode: str
+        :param _TextNormMode: <p>文本归一化模式，0表示快速的规则归一化，1表示LLM+规则的归一化，更准确，但会增加一定的延迟</p><p>默认值：0</p>
+        :type TextNormMode: int
         """
         self._Text = None
         self._Voice = None
@@ -1130,6 +1132,7 @@ class AsyncTextToSpeechRequest(AbstractModel):
         self._PronunciationDict = None
         self._AlignmentMode = None
         self._LanguageCode = None
+        self._TextNormMode = None
 
     @property
     def Text(self):
@@ -1230,6 +1233,17 @@ class AsyncTextToSpeechRequest(AbstractModel):
     def LanguageCode(self, LanguageCode):
         self._LanguageCode = LanguageCode
 
+    @property
+    def TextNormMode(self):
+        r"""<p>文本归一化模式，0表示快速的规则归一化，1表示LLM+规则的归一化，更准确，但会增加一定的延迟</p><p>默认值：0</p>
+        :rtype: int
+        """
+        return self._TextNormMode
+
+    @TextNormMode.setter
+    def TextNormMode(self, TextNormMode):
+        self._TextNormMode = TextNormMode
+
 
     def _deserialize(self, params):
         self._Text = params.get("Text")
@@ -1255,6 +1269,7 @@ class AsyncTextToSpeechRequest(AbstractModel):
                 self._PronunciationDict.append(obj)
         self._AlignmentMode = params.get("AlignmentMode")
         self._LanguageCode = params.get("LanguageCode")
+        self._TextNormMode = params.get("TextNormMode")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -22454,6 +22469,8 @@ class TextToSpeechRequest(AbstractModel):
         :type PronunciationDict: list of PronunciationDict
         :param _AlignmentMode: <p>字幕级别</p><p>枚举值：</p><ul><li>0： 无字幕</li><li>1： 句子级别字幕</li><li>2： 词级别字幕，目前只有flow_01_ex支持词级别字幕</li></ul><p>默认值：0</p>
         :type AlignmentMode: int
+        :param _TextNormMode: <p>文本归一化模式，0表示快速的规则归一化，1表示LLM+规则的归一化，更准确，但会增加一定的延迟</p><p>默认值：0</p>
+        :type TextNormMode: int
         :param _ExtraParams: <p>json字符串，用于拓展用法</p>
         :type ExtraParams: str
         """
@@ -22466,6 +22483,7 @@ class TextToSpeechRequest(AbstractModel):
         self._Language = None
         self._PronunciationDict = None
         self._AlignmentMode = None
+        self._TextNormMode = None
         self._ExtraParams = None
 
     @property
@@ -22572,6 +22590,17 @@ class TextToSpeechRequest(AbstractModel):
         self._AlignmentMode = AlignmentMode
 
     @property
+    def TextNormMode(self):
+        r"""<p>文本归一化模式，0表示快速的规则归一化，1表示LLM+规则的归一化，更准确，但会增加一定的延迟</p><p>默认值：0</p>
+        :rtype: int
+        """
+        return self._TextNormMode
+
+    @TextNormMode.setter
+    def TextNormMode(self, TextNormMode):
+        self._TextNormMode = TextNormMode
+
+    @property
     def ExtraParams(self):
         r"""<p>json字符串，用于拓展用法</p>
         :rtype: str
@@ -22602,6 +22631,7 @@ class TextToSpeechRequest(AbstractModel):
                 obj._deserialize(item)
                 self._PronunciationDict.append(obj)
         self._AlignmentMode = params.get("AlignmentMode")
+        self._TextNormMode = params.get("TextNormMode")
         self._ExtraParams = params.get("ExtraParams")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
@@ -22731,6 +22761,8 @@ class TextToSpeechSSERequest(AbstractModel):
         :type PronunciationDict: list of PronunciationDict
         :param _AlignmentMode: <p>字幕级别</p><p>枚举值：</p><ul><li>0： 无字幕</li><li>1： 句子级别字幕</li><li>2： 词级别字幕，目前只有flow_01_ex支持</li></ul><p>默认值：0</p>
         :type AlignmentMode: int
+        :param _TextNormMode: <p>文本归一化模式，0表示快速的规则归一化，1表示LLM+规则的归一化，更准确，但会增加一定的延迟</p><p>默认值：0</p>
+        :type TextNormMode: int
         :param _ExtraParams: <p>json字符串，用于拓展用法</p>
         :type ExtraParams: str
         """
@@ -22743,6 +22775,7 @@ class TextToSpeechSSERequest(AbstractModel):
         self._Language = None
         self._PronunciationDict = None
         self._AlignmentMode = None
+        self._TextNormMode = None
         self._ExtraParams = None
 
     @property
@@ -22849,6 +22882,17 @@ class TextToSpeechSSERequest(AbstractModel):
         self._AlignmentMode = AlignmentMode
 
     @property
+    def TextNormMode(self):
+        r"""<p>文本归一化模式，0表示快速的规则归一化，1表示LLM+规则的归一化，更准确，但会增加一定的延迟</p><p>默认值：0</p>
+        :rtype: int
+        """
+        return self._TextNormMode
+
+    @TextNormMode.setter
+    def TextNormMode(self, TextNormMode):
+        self._TextNormMode = TextNormMode
+
+    @property
     def ExtraParams(self):
         r"""<p>json字符串，用于拓展用法</p>
         :rtype: str
@@ -22879,6 +22923,7 @@ class TextToSpeechSSERequest(AbstractModel):
                 obj._deserialize(item)
                 self._PronunciationDict.append(obj)
         self._AlignmentMode = params.get("AlignmentMode")
+        self._TextNormMode = params.get("TextNormMode")
         self._ExtraParams = params.get("ExtraParams")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():

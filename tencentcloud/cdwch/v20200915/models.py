@@ -6433,38 +6433,40 @@ class InstanceNode(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Ip: IP地址
+        :param _Ip: <p>IP地址</p>
         :type Ip: str
-        :param _Spec: 机型，如 S1
+        :param _Spec: <p>机型，如 S1</p>
         :type Spec: str
-        :param _Core: cpu核数
+        :param _Core: <p>cpu核数</p>
         :type Core: int
-        :param _Memory: 内存大小
+        :param _Memory: <p>内存大小</p>
         :type Memory: int
-        :param _DiskType: 磁盘类型
+        :param _DiskType: <p>磁盘类型</p>
         :type DiskType: str
-        :param _DiskSize: 磁盘大小
+        :param _DiskSize: <p>磁盘大小</p>
         :type DiskSize: int
-        :param _Cluster: 所属clickhouse cluster名称
+        :param _Cluster: <p>所属clickhouse cluster名称</p>
         :type Cluster: str
-        :param _NodeGroups: 节点所属的分组信息
+        :param _NodeGroups: <p>节点所属的分组信息</p>
         :type NodeGroups: list of GroupInfo
-        :param _Rip: VPC IP
+        :param _Rip: <p>VPC IP</p>
         :type Rip: str
-        :param _IsCHProxy: ture的时候表示该节点上部署了chPROXY进程
+        :param _IsCHProxy: <p>ture的时候表示该节点上部署了chPROXY进程</p>
         :type IsCHProxy: bool
-        :param _Status: 节点状态
+        :param _Status: <p>节点状态</p>
         :type Status: str
-        :param _UUID: 节点uuid
+        :param _UUID: <p>节点uuid</p>
         :type UUID: str
-        :param _Zone: 区
+        :param _Zone: <p>区</p>
         :type Zone: str
-        :param _ZoneDesc: 去描述
+        :param _ZoneDesc: <p>去描述</p>
         :type ZoneDesc: str
-        :param _RealResourceId: 真实资源id
+        :param _RealResourceId: <p>真实资源id</p>
         :type RealResourceId: str
-        :param _SubnetId: 子网信息
+        :param _SubnetId: <p>子网信息</p>
         :type SubnetId: str
+        :param _DirectIP: <p>私有链接的直连ip</p>
+        :type DirectIP: str
         """
         self._Ip = None
         self._Spec = None
@@ -6482,10 +6484,11 @@ class InstanceNode(AbstractModel):
         self._ZoneDesc = None
         self._RealResourceId = None
         self._SubnetId = None
+        self._DirectIP = None
 
     @property
     def Ip(self):
-        r"""IP地址
+        r"""<p>IP地址</p>
         :rtype: str
         """
         return self._Ip
@@ -6496,7 +6499,7 @@ class InstanceNode(AbstractModel):
 
     @property
     def Spec(self):
-        r"""机型，如 S1
+        r"""<p>机型，如 S1</p>
         :rtype: str
         """
         return self._Spec
@@ -6507,7 +6510,7 @@ class InstanceNode(AbstractModel):
 
     @property
     def Core(self):
-        r"""cpu核数
+        r"""<p>cpu核数</p>
         :rtype: int
         """
         return self._Core
@@ -6518,7 +6521,7 @@ class InstanceNode(AbstractModel):
 
     @property
     def Memory(self):
-        r"""内存大小
+        r"""<p>内存大小</p>
         :rtype: int
         """
         return self._Memory
@@ -6529,7 +6532,7 @@ class InstanceNode(AbstractModel):
 
     @property
     def DiskType(self):
-        r"""磁盘类型
+        r"""<p>磁盘类型</p>
         :rtype: str
         """
         return self._DiskType
@@ -6540,7 +6543,7 @@ class InstanceNode(AbstractModel):
 
     @property
     def DiskSize(self):
-        r"""磁盘大小
+        r"""<p>磁盘大小</p>
         :rtype: int
         """
         return self._DiskSize
@@ -6551,7 +6554,7 @@ class InstanceNode(AbstractModel):
 
     @property
     def Cluster(self):
-        r"""所属clickhouse cluster名称
+        r"""<p>所属clickhouse cluster名称</p>
         :rtype: str
         """
         return self._Cluster
@@ -6562,7 +6565,7 @@ class InstanceNode(AbstractModel):
 
     @property
     def NodeGroups(self):
-        r"""节点所属的分组信息
+        r"""<p>节点所属的分组信息</p>
         :rtype: list of GroupInfo
         """
         return self._NodeGroups
@@ -6573,7 +6576,7 @@ class InstanceNode(AbstractModel):
 
     @property
     def Rip(self):
-        r"""VPC IP
+        r"""<p>VPC IP</p>
         :rtype: str
         """
         return self._Rip
@@ -6584,7 +6587,7 @@ class InstanceNode(AbstractModel):
 
     @property
     def IsCHProxy(self):
-        r"""ture的时候表示该节点上部署了chPROXY进程
+        r"""<p>ture的时候表示该节点上部署了chPROXY进程</p>
         :rtype: bool
         """
         return self._IsCHProxy
@@ -6595,7 +6598,7 @@ class InstanceNode(AbstractModel):
 
     @property
     def Status(self):
-        r"""节点状态
+        r"""<p>节点状态</p>
         :rtype: str
         """
         return self._Status
@@ -6606,7 +6609,7 @@ class InstanceNode(AbstractModel):
 
     @property
     def UUID(self):
-        r"""节点uuid
+        r"""<p>节点uuid</p>
         :rtype: str
         """
         return self._UUID
@@ -6617,7 +6620,7 @@ class InstanceNode(AbstractModel):
 
     @property
     def Zone(self):
-        r"""区
+        r"""<p>区</p>
         :rtype: str
         """
         return self._Zone
@@ -6628,7 +6631,7 @@ class InstanceNode(AbstractModel):
 
     @property
     def ZoneDesc(self):
-        r"""去描述
+        r"""<p>去描述</p>
         :rtype: str
         """
         return self._ZoneDesc
@@ -6639,7 +6642,7 @@ class InstanceNode(AbstractModel):
 
     @property
     def RealResourceId(self):
-        r"""真实资源id
+        r"""<p>真实资源id</p>
         :rtype: str
         """
         return self._RealResourceId
@@ -6650,7 +6653,7 @@ class InstanceNode(AbstractModel):
 
     @property
     def SubnetId(self):
-        r"""子网信息
+        r"""<p>子网信息</p>
         :rtype: str
         """
         return self._SubnetId
@@ -6658,6 +6661,17 @@ class InstanceNode(AbstractModel):
     @SubnetId.setter
     def SubnetId(self, SubnetId):
         self._SubnetId = SubnetId
+
+    @property
+    def DirectIP(self):
+        r"""<p>私有链接的直连ip</p>
+        :rtype: str
+        """
+        return self._DirectIP
+
+    @DirectIP.setter
+    def DirectIP(self, DirectIP):
+        self._DirectIP = DirectIP
 
 
     def _deserialize(self, params):
@@ -6682,6 +6696,7 @@ class InstanceNode(AbstractModel):
         self._ZoneDesc = params.get("ZoneDesc")
         self._RealResourceId = params.get("RealResourceId")
         self._SubnetId = params.get("SubnetId")
+        self._DirectIP = params.get("DirectIP")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

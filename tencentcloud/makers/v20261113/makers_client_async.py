@@ -961,6 +961,24 @@ class MakersClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyDomainHttpConfig(
+            self,
+            request: models.ModifyDomainHttpConfigRequest,
+            opts: Dict = None,
+    ) -> models.ModifyDomainHttpConfigResponse:
+        """
+        修改域名的 HTTP 配置，包括 IPv6、HTTP/2、OCSP 装订、强制 HTTPS 跳转与 HSTS。未传的配置项保持原值。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyDomainHttpConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyDomainHttpConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyEnvironment(
             self,
             request: models.ModifyEnvironmentRequest,

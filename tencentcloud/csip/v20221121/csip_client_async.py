@@ -151,6 +151,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def BatchModifyImageBuildRiskWhitelist(
+            self,
+            request: models.BatchModifyImageBuildRiskWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.BatchModifyImageBuildRiskWhitelistResponse:
+        """
+        批量修改容器镜像构建指令风险白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "BatchModifyImageBuildRiskWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.BatchModifyImageBuildRiskWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def BatchModifyImageRegistryTimedScanTaskConfig(
             self,
             request: models.BatchModifyImageRegistryTimedScanTaskConfigRequest,
@@ -164,6 +182,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "BatchModifyImageRegistryTimedScanTaskConfig"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.BatchModifyImageRegistryTimedScanTaskConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def BatchModifyImageSensitiveFileWhitelist(
+            self,
+            request: models.BatchModifyImageSensitiveFileWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.BatchModifyImageSensitiveFileWhitelistResponse:
+        """
+        批量修改容器镜像敏感文件白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "BatchModifyImageSensitiveFileWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.BatchModifyImageSensitiveFileWhitelistResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -218,6 +254,96 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "BatchModifyImageVulWhitelist"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.BatchModifyImageVulWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def BatchModifyLocalImageBuildRiskWhitelist(
+            self,
+            request: models.BatchModifyLocalImageBuildRiskWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.BatchModifyLocalImageBuildRiskWhitelistResponse:
+        """
+        批量修改本地镜像构建指令风险白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "BatchModifyLocalImageBuildRiskWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.BatchModifyLocalImageBuildRiskWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def BatchModifyLocalImageSensitiveFileWhitelist(
+            self,
+            request: models.BatchModifyLocalImageSensitiveFileWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.BatchModifyLocalImageSensitiveFileWhitelistResponse:
+        """
+        批量修改本地镜像敏感文件白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "BatchModifyLocalImageSensitiveFileWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.BatchModifyLocalImageSensitiveFileWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def BatchModifyLocalImageTimedScanTaskConfig(
+            self,
+            request: models.BatchModifyLocalImageTimedScanTaskConfigRequest,
+            opts: Dict = None,
+    ) -> models.BatchModifyLocalImageTimedScanTaskConfigResponse:
+        """
+        批量修改本地镜像定时扫描任务配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "BatchModifyLocalImageTimedScanTaskConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.BatchModifyLocalImageTimedScanTaskConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def BatchModifyLocalImageVirusWhitelist(
+            self,
+            request: models.BatchModifyLocalImageVirusWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.BatchModifyLocalImageVirusWhitelistResponse:
+        """
+        批量修改本地镜像木马白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "BatchModifyLocalImageVirusWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.BatchModifyLocalImageVirusWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def BatchModifyLocalImageVulWhitelist(
+            self,
+            request: models.BatchModifyLocalImageVulWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.BatchModifyLocalImageVulWhitelistResponse:
+        """
+        批量修改本地镜像漏洞白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "BatchModifyLocalImageVulWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.BatchModifyLocalImageVulWhitelistResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -1539,6 +1665,78 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CreateImageAssociatedSuperNodeListExportJob(
+            self,
+            request: models.CreateImageAssociatedSuperNodeListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateImageAssociatedSuperNodeListExportJobResponse:
+        """
+        创建镜像关联超级节点导出任务
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateImageAssociatedSuperNodeListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateImageAssociatedSuperNodeListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateImageBuildRiskListExportJob(
+            self,
+            request: models.CreateImageBuildRiskListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateImageBuildRiskListExportJobResponse:
+        """
+        创建镜像构建指令风险导出任务
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateImageBuildRiskListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateImageBuildRiskListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateImageBuildRiskWhitelist(
+            self,
+            request: models.CreateImageBuildRiskWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.CreateImageBuildRiskWhitelistResponse:
+        """
+        创建容器镜像构建指令风险白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateImageBuildRiskWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateImageBuildRiskWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateImageCICDAccessToken(
+            self,
+            request: models.CreateImageCICDAccessTokenRequest,
+            opts: Dict = None,
+    ) -> models.CreateImageCICDAccessTokenResponse:
+        """
+        创建镜像扫描CICD访问Token
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateImageCICDAccessToken"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateImageCICDAccessTokenResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreateImageComponentListExportJob(
             self,
             request: models.CreateImageComponentListExportJobRequest,
@@ -1642,6 +1840,42 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "CreateImageRegistryTimedScanTaskConfig"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.CreateImageRegistryTimedScanTaskConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateImageSensitiveFileListExportJob(
+            self,
+            request: models.CreateImageSensitiveFileListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateImageSensitiveFileListExportJobResponse:
+        """
+        创建镜像敏感文件列表导出任务
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateImageSensitiveFileListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateImageSensitiveFileListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateImageSensitiveFileWhitelist(
+            self,
+            request: models.CreateImageSensitiveFileWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.CreateImageSensitiveFileWhitelistResponse:
+        """
+        创建容器镜像敏感文件白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateImageSensitiveFileWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateImageSensitiveFileWhitelistResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -1768,6 +2002,366 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "CreateImageVulWhitelist"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.CreateImageVulWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageAssetComponentListExportJob(
+            self,
+            request: models.CreateLocalImageAssetComponentListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageAssetComponentListExportJobResponse:
+        """
+        创建本地镜像资产中组件列表导出任务
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageAssetComponentListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageAssetComponentListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageAssetComponentRelatedImageListExportJob(
+            self,
+            request: models.CreateLocalImageAssetComponentRelatedImageListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageAssetComponentRelatedImageListExportJobResponse:
+        """
+        创建本地镜像组件关联镜像列表导出任务
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageAssetComponentRelatedImageListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageAssetComponentRelatedImageListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageAssetListExportJob(
+            self,
+            request: models.CreateLocalImageAssetListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageAssetListExportJobResponse:
+        """
+        创建本地镜像资产列表导出任务
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageAssetListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageAssetListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageAssociatedClusterListExportJob(
+            self,
+            request: models.CreateLocalImageAssociatedClusterListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageAssociatedClusterListExportJobResponse:
+        """
+        创建本地镜像关联集群信息导出任务
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageAssociatedClusterListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageAssociatedClusterListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageAssociatedContainerListExportJob(
+            self,
+            request: models.CreateLocalImageAssociatedContainerListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageAssociatedContainerListExportJobResponse:
+        """
+        创建本地镜像关联容器资产导出任务
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageAssociatedContainerListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageAssociatedContainerListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageAssociatedHostListExportJob(
+            self,
+            request: models.CreateLocalImageAssociatedHostListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageAssociatedHostListExportJobResponse:
+        """
+        创建本地镜像关联主机资产列表导出任务
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageAssociatedHostListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageAssociatedHostListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageAssociatedSuperNodeListExportJob(
+            self,
+            request: models.CreateLocalImageAssociatedSuperNodeListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageAssociatedSuperNodeListExportJobResponse:
+        """
+        创建本地镜像关联超级节点导出任务
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageAssociatedSuperNodeListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageAssociatedSuperNodeListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageBuildRiskListExportJob(
+            self,
+            request: models.CreateLocalImageBuildRiskListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageBuildRiskListExportJobResponse:
+        """
+        创建本地镜像构建指令风险列表导出任务
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageBuildRiskListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageBuildRiskListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageBuildRiskWhitelist(
+            self,
+            request: models.CreateLocalImageBuildRiskWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageBuildRiskWhitelistResponse:
+        """
+        创建本地镜像构建指令风险白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageBuildRiskWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageBuildRiskWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageComponentListExportJob(
+            self,
+            request: models.CreateLocalImageComponentListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageComponentListExportJobResponse:
+        """
+        创建本地镜像组件列表导出任务
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageComponentListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageComponentListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageScanTask(
+            self,
+            request: models.CreateLocalImageScanTaskRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageScanTaskResponse:
+        """
+        创建本地镜像扫描任务
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageScanTask"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageScanTaskResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageSensitiveFileListExportJob(
+            self,
+            request: models.CreateLocalImageSensitiveFileListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageSensitiveFileListExportJobResponse:
+        """
+        创建本地镜像敏感文件列表导出任务
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageSensitiveFileListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageSensitiveFileListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageSensitiveFileWhitelist(
+            self,
+            request: models.CreateLocalImageSensitiveFileWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageSensitiveFileWhitelistResponse:
+        """
+        创建本地镜像敏感文件白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageSensitiveFileWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageSensitiveFileWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageSyncTask(
+            self,
+            request: models.CreateLocalImageSyncTaskRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageSyncTaskResponse:
+        """
+        创建本地镜像同步任务
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageSyncTask"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageSyncTaskResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageTimedScanTaskConfig(
+            self,
+            request: models.CreateLocalImageTimedScanTaskConfigRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageTimedScanTaskConfigResponse:
+        """
+        创建本地镜像扫描任务配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageTimedScanTaskConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageTimedScanTaskConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageVirusListExportJob(
+            self,
+            request: models.CreateLocalImageVirusListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageVirusListExportJobResponse:
+        """
+        创建本地镜像木马病毒列表导出任务
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageVirusListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageVirusListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageVirusWhitelist(
+            self,
+            request: models.CreateLocalImageVirusWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageVirusWhitelistResponse:
+        """
+        创建本地镜像木马白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageVirusWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageVirusWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageVulListExportJob(
+            self,
+            request: models.CreateLocalImageVulListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageVulListExportJobResponse:
+        """
+        创建本地镜像漏洞列表导出任务
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageVulListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageVulListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageVulSummaryListExportJob(
+            self,
+            request: models.CreateLocalImageVulSummaryListExportJobRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageVulSummaryListExportJobResponse:
+        """
+        创建本地镜像漏洞概览列表导出任务
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageVulSummaryListExportJob"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageVulSummaryListExportJobResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateLocalImageVulWhitelist(
+            self,
+            request: models.CreateLocalImageVulWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.CreateLocalImageVulWhitelistResponse:
+        """
+        创建本地镜像漏洞白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateLocalImageVulWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateLocalImageVulWhitelistResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -2711,6 +3305,42 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeleteImageBuildRiskWhitelist(
+            self,
+            request: models.DeleteImageBuildRiskWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.DeleteImageBuildRiskWhitelistResponse:
+        """
+        删除容器镜像构建指令风险白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteImageBuildRiskWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteImageBuildRiskWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteImageCICDAccessToken(
+            self,
+            request: models.DeleteImageCICDAccessTokenRequest,
+            opts: Dict = None,
+    ) -> models.DeleteImageCICDAccessTokenResponse:
+        """
+        删除镜像扫描CICD访问token
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteImageCICDAccessToken"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteImageCICDAccessTokenResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DeleteImageRegistry(
             self,
             request: models.DeleteImageRegistryRequest,
@@ -2765,6 +3395,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeleteImageSensitiveFileWhitelist(
+            self,
+            request: models.DeleteImageSensitiveFileWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.DeleteImageSensitiveFileWhitelistResponse:
+        """
+        删除容器镜像敏感文件白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteImageSensitiveFileWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteImageSensitiveFileWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DeleteImageSensitiveWhitelist(
             self,
             request: models.DeleteImageSensitiveWhitelistRequest,
@@ -2814,6 +3462,114 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DeleteImageVulWhitelist"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DeleteImageVulWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteLocalImageBuildRiskWhitelist(
+            self,
+            request: models.DeleteLocalImageBuildRiskWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.DeleteLocalImageBuildRiskWhitelistResponse:
+        """
+        删除本地镜像构建指令风险白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteLocalImageBuildRiskWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteLocalImageBuildRiskWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteLocalImageScanTask(
+            self,
+            request: models.DeleteLocalImageScanTaskRequest,
+            opts: Dict = None,
+    ) -> models.DeleteLocalImageScanTaskResponse:
+        """
+        删除本地镜像扫描任务
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteLocalImageScanTask"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteLocalImageScanTaskResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteLocalImageSensitiveFileWhitelist(
+            self,
+            request: models.DeleteLocalImageSensitiveFileWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.DeleteLocalImageSensitiveFileWhitelistResponse:
+        """
+        删除本地镜像敏感文件白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteLocalImageSensitiveFileWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteLocalImageSensitiveFileWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteLocalImageTimedScanTaskConfig(
+            self,
+            request: models.DeleteLocalImageTimedScanTaskConfigRequest,
+            opts: Dict = None,
+    ) -> models.DeleteLocalImageTimedScanTaskConfigResponse:
+        """
+        删除本地镜像定时扫描任务配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteLocalImageTimedScanTaskConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteLocalImageTimedScanTaskConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteLocalImageVirusWhitelist(
+            self,
+            request: models.DeleteLocalImageVirusWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.DeleteLocalImageVirusWhitelistResponse:
+        """
+        删除本地镜像木马白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteLocalImageVirusWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteLocalImageVirusWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteLocalImageVulWhitelist(
+            self,
+            request: models.DeleteLocalImageVulWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.DeleteLocalImageVulWhitelistResponse:
+        """
+        删除本地镜像漏洞白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteLocalImageVulWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteLocalImageVulWhitelistResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -5536,6 +6292,33 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeClusterDefendQuotaInfo(
+            self,
+            request: models.DescribeClusterDefendQuotaInfoRequest,
+            opts: Dict = None,
+    ) -> models.DescribeClusterDefendQuotaInfoResponse:
+        """
+        查询集群防护额度信息，用于开启容器防护前展示各账号可用的主机旗舰版授权与容器防护核数。
+
+        按额度来源分组返回：共用同一主机旗舰版授权池与同一容器防护核数池的账号归为一组，每组返回两类额度的订单账号、购买量、用量、剩余量及共享账号列表。
+
+        补充说明：
+        1. 账号自身有有效订单时使用自身订单额度，否则使用共享给该账号的订单额度；主机旗舰版授权与容器防护核数分别共享，同一账号的两类额度可能来自不同订单账号；
+        2. 用量为订单账号与全部共享账号的合计，与开启集群防护时的额度校验口径一致；
+        3. 两类额度均无有效订单的账号各自单独成组，HasOrder 返回 false；
+        4. AppIDList 中存在当前账号无权访问的账号时，返回 InvalidParameter 错误；
+        5. 两类额度分别回显订单弹性扩容是否开启（ElasticEnabled），与计费方式无关（主机取自动扩容总开关，容器取容器弹性扩容开关），true 仅表示订单已开启该开关，超额部分是否可继续使用及是否按量计费还取决于订单状态、到期时间与后付费资源开通情况，由开启防护的额度校验与计费链路判定。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeClusterDefendQuotaInfo"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeClusterDefendQuotaInfoResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeClusterDetail(
             self,
             request: models.DescribeClusterDetailRequest,
@@ -8111,6 +8894,24 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeHostImageList(
+            self,
+            request: models.DescribeHostImageListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeHostImageListResponse:
+        """
+        查询本地镜像列表，返回镜像基础信息和关联容器/主机统计。ClusterCaMD5 为空时查全量镜像（不富化风险信息），不为空时按集群过滤并富化扫描状态+漏洞/木马/敏感信息计数+扫描时间。Filter 支持 4 类过滤：Host / ImageId / ImageName / HasRunningContainer。排序字段白名单：CreateTime / ContainerCount / HostCount / ImageName。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeHostImageList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeHostImageListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeHostKBRiskList(
             self,
             request: models.DescribeHostKBRiskListRequest,
@@ -8381,6 +9182,96 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeImageAssociatedSuperNodeList(
+            self,
+            request: models.DescribeImageAssociatedSuperNodeListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeImageAssociatedSuperNodeListResponse:
+        """
+        查询镜像关联超级节点
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeImageAssociatedSuperNodeList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeImageAssociatedSuperNodeListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeImageBuildRiskDetail(
+            self,
+            request: models.DescribeImageBuildRiskDetailRequest,
+            opts: Dict = None,
+    ) -> models.DescribeImageBuildRiskDetailResponse:
+        """
+        查询镜像构建指令风险详情
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeImageBuildRiskDetail"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeImageBuildRiskDetailResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeImageBuildRiskList(
+            self,
+            request: models.DescribeImageBuildRiskListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeImageBuildRiskListResponse:
+        """
+        查询镜像构建指令风险列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeImageBuildRiskList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeImageBuildRiskListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeImageBuildRiskWhitelist(
+            self,
+            request: models.DescribeImageBuildRiskWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.DescribeImageBuildRiskWhitelistResponse:
+        """
+        查询容器镜像构建指令风险白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeImageBuildRiskWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeImageBuildRiskWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeImageCICDAccessTokenList(
+            self,
+            request: models.DescribeImageCICDAccessTokenListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeImageCICDAccessTokenListResponse:
+        """
+        查询镜像扫描CICD访问token列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeImageCICDAccessTokenList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeImageCICDAccessTokenListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeImageComponentList(
             self,
             request: models.DescribeImageComponentListRequest,
@@ -8592,6 +9483,78 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeImageRegistryTimedScanTaskPreview"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeImageRegistryTimedScanTaskPreviewResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeImageSensitiveFileCategoryList(
+            self,
+            request: models.DescribeImageSensitiveFileCategoryListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeImageSensitiveFileCategoryListResponse:
+        """
+        查询镜像敏感文件分类列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeImageSensitiveFileCategoryList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeImageSensitiveFileCategoryListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeImageSensitiveFileDetail(
+            self,
+            request: models.DescribeImageSensitiveFileDetailRequest,
+            opts: Dict = None,
+    ) -> models.DescribeImageSensitiveFileDetailResponse:
+        """
+        查询镜像敏感文件详情
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeImageSensitiveFileDetail"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeImageSensitiveFileDetailResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeImageSensitiveFileList(
+            self,
+            request: models.DescribeImageSensitiveFileListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeImageSensitiveFileListResponse:
+        """
+        查询镜像敏感文件列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeImageSensitiveFileList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeImageSensitiveFileListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeImageSensitiveFileWhitelist(
+            self,
+            request: models.DescribeImageSensitiveFileWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.DescribeImageSensitiveFileWhitelistResponse:
+        """
+        查询容器镜像敏感文件白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeImageSensitiveFileWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeImageSensitiveFileWhitelistResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -8921,6 +9884,492 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeLocalImageAssetComponentList(
+            self,
+            request: models.DescribeLocalImageAssetComponentListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageAssetComponentListResponse:
+        """
+        查询本地镜像资产中组件列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageAssetComponentList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageAssetComponentListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLocalImageAssetComponentRelatedImageList(
+            self,
+            request: models.DescribeLocalImageAssetComponentRelatedImageListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageAssetComponentRelatedImageListResponse:
+        """
+        查询本地镜像组件关联镜像列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageAssetComponentRelatedImageList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageAssetComponentRelatedImageListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLocalImageAssetDetail(
+            self,
+            request: models.DescribeLocalImageAssetDetailRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageAssetDetailResponse:
+        """
+        查询本地镜像资产详情
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageAssetDetail"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageAssetDetailResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLocalImageAssetList(
+            self,
+            request: models.DescribeLocalImageAssetListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageAssetListResponse:
+        """
+        查询本地镜像资产列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageAssetList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageAssetListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLocalImageAssetOverview(
+            self,
+            request: models.DescribeLocalImageAssetOverviewRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageAssetOverviewResponse:
+        """
+        查询本地镜像资产总览
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageAssetOverview"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageAssetOverviewResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLocalImageAssociatedAssetCount(
+            self,
+            request: models.DescribeLocalImageAssociatedAssetCountRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageAssociatedAssetCountResponse:
+        """
+        查询本地镜像关联资产数
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageAssociatedAssetCount"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageAssociatedAssetCountResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLocalImageAssociatedClusterList(
+            self,
+            request: models.DescribeLocalImageAssociatedClusterListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageAssociatedClusterListResponse:
+        """
+        查询本地镜像关联集群信息
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageAssociatedClusterList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageAssociatedClusterListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLocalImageAssociatedContainerList(
+            self,
+            request: models.DescribeLocalImageAssociatedContainerListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageAssociatedContainerListResponse:
+        """
+        查询本地镜像关联容器资产
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageAssociatedContainerList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageAssociatedContainerListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLocalImageAssociatedHostList(
+            self,
+            request: models.DescribeLocalImageAssociatedHostListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageAssociatedHostListResponse:
+        """
+        查询本地镜像关联主机资产列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageAssociatedHostList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageAssociatedHostListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLocalImageAssociatedSuperNodeList(
+            self,
+            request: models.DescribeLocalImageAssociatedSuperNodeListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageAssociatedSuperNodeListResponse:
+        """
+        查询本地镜像关联超级节点
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageAssociatedSuperNodeList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageAssociatedSuperNodeListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLocalImageBuildRiskList(
+            self,
+            request: models.DescribeLocalImageBuildRiskListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageBuildRiskListResponse:
+        """
+        查询本地镜像构建指令风险列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageBuildRiskList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageBuildRiskListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLocalImageBuildRiskWhitelist(
+            self,
+            request: models.DescribeLocalImageBuildRiskWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageBuildRiskWhitelistResponse:
+        """
+        查询本地镜像构建指令风险白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageBuildRiskWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageBuildRiskWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLocalImageComponentList(
+            self,
+            request: models.DescribeLocalImageComponentListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageComponentListResponse:
+        """
+        查询本地镜像组件列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageComponentList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageComponentListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLocalImageLastSyncTime(
+            self,
+            request: models.DescribeLocalImageLastSyncTimeRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageLastSyncTimeResponse:
+        """
+        查询本地镜像最后同步时间
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageLastSyncTime"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageLastSyncTimeResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLocalImageLayerList(
+            self,
+            request: models.DescribeLocalImageLayerListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageLayerListResponse:
+        """
+        查询本地镜像层信息列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageLayerList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageLayerListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLocalImageScanSubTaskList(
+            self,
+            request: models.DescribeLocalImageScanSubTaskListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageScanSubTaskListResponse:
+        """
+        查询本地镜像扫描子任务信息
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageScanSubTaskList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageScanSubTaskListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLocalImageScanTaskList(
+            self,
+            request: models.DescribeLocalImageScanTaskListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageScanTaskListResponse:
+        """
+        查询本地镜像扫描任务列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageScanTaskList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageScanTaskListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLocalImageSensitiveFileDetail(
+            self,
+            request: models.DescribeLocalImageSensitiveFileDetailRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageSensitiveFileDetailResponse:
+        """
+        查询本地镜像敏感文件详情
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageSensitiveFileDetail"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageSensitiveFileDetailResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLocalImageSensitiveFileList(
+            self,
+            request: models.DescribeLocalImageSensitiveFileListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageSensitiveFileListResponse:
+        """
+        查询本地镜像敏感文件列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageSensitiveFileList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageSensitiveFileListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLocalImageSensitiveFileWhitelist(
+            self,
+            request: models.DescribeLocalImageSensitiveFileWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageSensitiveFileWhitelistResponse:
+        """
+        查询本地镜像敏感文件白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageSensitiveFileWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageSensitiveFileWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLocalImageTimedScanTaskConfig(
+            self,
+            request: models.DescribeLocalImageTimedScanTaskConfigRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageTimedScanTaskConfigResponse:
+        """
+        查看本地镜像定时扫描任务配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageTimedScanTaskConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageTimedScanTaskConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLocalImageTimedScanTaskPreview(
+            self,
+            request: models.DescribeLocalImageTimedScanTaskPreviewRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageTimedScanTaskPreviewResponse:
+        """
+        查询本地镜像定时扫描任务预览
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageTimedScanTaskPreview"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageTimedScanTaskPreviewResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLocalImageVirusList(
+            self,
+            request: models.DescribeLocalImageVirusListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageVirusListResponse:
+        """
+        查询本地镜像木马病毒列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageVirusList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageVirusListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLocalImageVirusWhitelist(
+            self,
+            request: models.DescribeLocalImageVirusWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageVirusWhitelistResponse:
+        """
+        查询本地镜像木马白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageVirusWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageVirusWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLocalImageVulList(
+            self,
+            request: models.DescribeLocalImageVulListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageVulListResponse:
+        """
+        查询本地镜像漏洞列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageVulList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageVulListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLocalImageVulSummaryList(
+            self,
+            request: models.DescribeLocalImageVulSummaryListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageVulSummaryListResponse:
+        """
+        查询本地镜像漏洞概览列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageVulSummaryList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageVulSummaryListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLocalImageVulWhitelist(
+            self,
+            request: models.DescribeLocalImageVulWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLocalImageVulWhitelistResponse:
+        """
+        查询本地镜像漏洞白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLocalImageVulWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLocalImageVulWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeLogAnalysisAccessAutoSyncConfig(
             self,
             request: models.DescribeLogAnalysisAccessAutoSyncConfigRequest,
@@ -9132,6 +10581,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeLogAnalysisPayInfo"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeLogAnalysisPayInfoResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLogAnalysisSearch(
+            self,
+            request: models.DescribeLogAnalysisSearchRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLogAnalysisSearchResponse:
+        """
+        日志分析检索接口v3
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLogAnalysisSearch"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLogAnalysisSearchResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -9788,6 +11255,26 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribePortScanTaskCount"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribePortScanTaskCountResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribePostPayStatus(
+            self,
+            request: models.DescribePostPayStatusRequest,
+            opts: Dict = None,
+    ) -> models.DescribePostPayStatusResponse:
+        """
+        批量查询当前账号各后付费模块的资源状态。仅查询当前账号，不使用成员选择器，也不查询预付费额度、业务开关或用量。
+
+        每个模块返回最新的正常或隔离资源，已销毁的资源视为未开通。请求中的重复模块自动去重，返回顺序与首次出现的顺序一致。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribePostPayStatus"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribePostPayStatusResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -10837,6 +12324,33 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeShareQuotaInfo(
+            self,
+            request: models.DescribeShareQuotaInfoRequest,
+            opts: Dict = None,
+    ) -> models.DescribeShareQuotaInfoResponse:
+        """
+        查询当前账号各计费模块的共享配额信息，用于「编辑共享配额」弹窗回显。
+
+        返回各模块当前已共享的账号列表、可共享给所选账号的账号集合、所选账号的账号信息，以及单账号场景下该账号不能共享的原因。配额数值（总量、已用量）请调用 DescribeCSCPayInfo 查询。
+
+        补充说明：
+        1. 仅管理员或委派管理员可调用，普通成员调用返回参数错误；
+        2. 目标账号集合取公共参数 MemberId 转换后的集团成员账号（未传 MemberId 时退化为当前登录账号自身），用于计算各模块可共享账号集合，需在组织成员范围内；
+        3. 可共享账号已排除操作者自身、已自行购买该模块配额的账号、已被其他账号共享该模块配额的账号；
+        4. 操作者无有效订单的模块，HasOrder 返回 false，该模块不可共享（前端置灰），且不计算可共享账号集合；
+        5. 目标账号为单个成员时，NonShareableReason 返回该账号不能共享到对应模块的原因（NO_ORDER/SELF/SELF_BOUGHT/SHARED_BY_OTHER），可共享时为空字符串；目标账号为多个成员时不返回逐账号原因，该字段为空字符串。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeShareQuotaInfo"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeShareQuotaInfoResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeSkillScanAlertDetail(
             self,
             request: models.DescribeSkillScanAlertDetailRequest,
@@ -10922,6 +12436,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeSkillScanTaskList"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeSkillScanTaskListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeSkillScanUsageStat(
+            self,
+            request: models.DescribeSkillScanUsageStatRequest,
+            opts: Dict = None,
+    ) -> models.DescribeSkillScanUsageStatResponse:
+        """
+        统计指定时间段内 Skill 扫描任务的用量总和，返回总消耗次数、预付费消耗次数与后付费消耗次数。默认统计本月数据，可通过 StartTime / EndTime 指定时间范围。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeSkillScanUsageStat"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeSkillScanUsageStatResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -11233,6 +12765,34 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeUserImageScanInfoList(
+            self,
+            request: models.DescribeUserImageScanInfoListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeUserImageScanInfoListResponse:
+        """
+        查询集团成员账号的容器镜像扫描配额信息，用于多账号配额列表展示。
+
+        返回各账号的配额来源（自行购买或被共享）、所属订单的配额和已使用量，以及账号信息。
+
+        补充说明：
+        1. 目标账号取公共参数 MemberId 转换后的集团成员账号，未传 MemberId 时为当前登录账号自身；重复的成员会去重，结果按 AppID 升序返回；
+        2. 账号自行购买了容器镜像扫描（包含正式、隔离、试用中的订单）时按自行购买返回；未自行购买但被其他账号共享时按被共享返回；两者都没有时配额字段为 0；
+        3. 容器镜像扫描配额按订单统一计算，不按账号拆分：ImageScanNum、UsedCount 均为账号所属订单的值，被共享账号返回共享来源订单的值，同一订单下的账号返回相同数值；
+        4. 订单剩余可扫描次数 = ImageScanNum - UsedCount，试用中的订单与正式订单口径相同；
+        5. TrialStatus 表示账号所属订单是否试用中：0 非试用（正式、隔离订单或无订单）、1 试用中；试用订单与正式订单的配额字段口径相同，前端据此区分试用中的账号；
+        6. 账号信息获取失败时 Uin、NickName、Role、Department 返回空字符串、CloudType 返回 0，配额信息仍正常返回。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeUserImageScanInfoList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeUserImageScanInfoListResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeUserInfo(
             self,
             request: models.DescribeUserInfoRequest,
@@ -11246,6 +12806,33 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "DescribeUserInfo"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeUserInfoResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeUserNetScanInfoList(
+            self,
+            request: models.DescribeUserNetScanInfoListRequest,
+            opts: Dict = None,
+    ) -> models.DescribeUserNetScanInfoListResponse:
+        """
+        查询集团成员账号的网络风险扫描配额信息，用于多账号配额列表展示。
+
+        返回各账号的配额来源（自行购买或被共享）、所属订单的配额和本周期已使用量，以及账号信息。
+
+        补充说明：
+        1. 目标账号取公共参数 MemberId 转换后的集团成员账号，未传 MemberId 时为当前登录账号自身；重复的成员会去重，结果按 AppID 升序返回；
+        2. 账号自行购买了网络风险扫描（包含正式、隔离、试用中的订单）时按自行购买返回；未自行购买但被其他账号共享时按被共享返回；两者都没有时配额字段为 0；
+        3. 网络风险扫描配额按订单统一计算，不按账号拆分：NetScanNum、UsedCount 均为账号所属订单的值，被共享账号返回共享来源订单的值，同一订单下的账号返回相同数值；
+        4. 试用订单的试用配额同样通过 NetScanNum 返回，订单剩余可扫描次数 = NetScanNum - UsedCount；
+        5. 账号信息获取失败时 Uin、NickName、Role、Department 返回空字符串、CloudType 返回 0，配额信息仍正常返回。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeUserNetScanInfoList"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeUserNetScanInfoListResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -13369,6 +14956,42 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyImageBuildRiskWhitelist(
+            self,
+            request: models.ModifyImageBuildRiskWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.ModifyImageBuildRiskWhitelistResponse:
+        """
+        修改容器镜像构建指令风险白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyImageBuildRiskWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyImageBuildRiskWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyImageCICDAccessToken(
+            self,
+            request: models.ModifyImageCICDAccessTokenRequest,
+            opts: Dict = None,
+    ) -> models.ModifyImageCICDAccessTokenResponse:
+        """
+        修改镜像扫描CICD访问Token
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyImageCICDAccessToken"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyImageCICDAccessTokenResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyImageRegistry(
             self,
             request: models.ModifyImageRegistryRequest,
@@ -13400,6 +15023,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "ModifyImageRegistryTimedScanTaskConfig"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyImageRegistryTimedScanTaskConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyImageSensitiveFileWhitelist(
+            self,
+            request: models.ModifyImageSensitiveFileWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.ModifyImageSensitiveFileWhitelistResponse:
+        """
+        修改容器镜像敏感文件白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyImageSensitiveFileWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyImageSensitiveFileWhitelistResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -13454,6 +15095,96 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "ModifyImageVulWhitelist"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyImageVulWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyLocalImageBuildRiskWhitelist(
+            self,
+            request: models.ModifyLocalImageBuildRiskWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.ModifyLocalImageBuildRiskWhitelistResponse:
+        """
+        修改本地镜像构建指令风险白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyLocalImageBuildRiskWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyLocalImageBuildRiskWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyLocalImageSensitiveFileWhitelist(
+            self,
+            request: models.ModifyLocalImageSensitiveFileWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.ModifyLocalImageSensitiveFileWhitelistResponse:
+        """
+        修改本地镜像敏感文件白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyLocalImageSensitiveFileWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyLocalImageSensitiveFileWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyLocalImageTimedScanTaskConfig(
+            self,
+            request: models.ModifyLocalImageTimedScanTaskConfigRequest,
+            opts: Dict = None,
+    ) -> models.ModifyLocalImageTimedScanTaskConfigResponse:
+        """
+        修改本地镜像定时扫描任务配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyLocalImageTimedScanTaskConfig"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyLocalImageTimedScanTaskConfigResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyLocalImageVirusWhitelist(
+            self,
+            request: models.ModifyLocalImageVirusWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.ModifyLocalImageVirusWhitelistResponse:
+        """
+        修改本地镜像木马白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyLocalImageVirusWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyLocalImageVirusWhitelistResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyLocalImageVulWhitelist(
+            self,
+            request: models.ModifyLocalImageVulWhitelistRequest,
+            opts: Dict = None,
+    ) -> models.ModifyLocalImageVulWhitelistResponse:
+        """
+        修改本地镜像漏洞白名单
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyLocalImageVulWhitelist"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyLocalImageVulWhitelistResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -14362,6 +16093,38 @@ class CsipClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyShareQuota(
+            self,
+            request: models.ModifyShareQuotaRequest,
+            opts: Dict = None,
+    ) -> models.ModifyShareQuotaResponse:
+        """
+        修改当前账号各计费模块的共享账号列表，用于「编辑共享配额」弹窗提交。
+
+        按模块全量替换共享账号集合：传入某个模块最终的共享账号列表，不在列表中的账号将取消共享；传入空数组表示关闭该模块的共享。
+
+        补充说明：
+        1. 仅管理员或委派管理员可调用，普通成员调用返回参数错误；
+        2. 共享账号需在组织成员范围内且可由订单账号管理，不要求在本次 MemberId 所选列表中，重复账号自动去重，同一模块不可重复传入；
+        3. 不可管理账号及冲突账号自动剔除且不阻断请求，剔除原因如下：
+        SELF：共享账号包含操作者自身
+        NOT_MANAGED：该账号不在当前订单账号的可管理范围内
+        SELF_BOUGHT：该账号已自行购买本模块配额
+        SHARED_BY_OTHER：该账号已被其他账号共享本模块配额
+        4. 各模块独立处理，单个模块失败不影响其他模块，可通过 ModuleResults 的 Status 与 Msg 判断各模块结果；
+        5. 传入的账号被全部剔除时仍执行全量替换（共享列表会被置空），ModuleResults 对应项 Msg 返回 all shared appids skipped；
+        6. 仅支持上述统一共享模块。请求包含 COS_AUDIT 或其他不支持的模块时整体返回参数错误，不写入任何模块；COS 审计共享请通过 ModifyCosAuditMonitorAccount 接口维护。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyShareQuota"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyShareQuotaResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyShareUserAK(
             self,
             request: models.ModifyShareUserAKRequest,
@@ -14897,6 +16660,24 @@ class CsipClient(AbstractClient):
         kwargs["action"] = "StopImageRegistryScanTask"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.StopImageRegistryScanTaskResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def StopLocalImageScanTask(
+            self,
+            request: models.StopLocalImageScanTaskRequest,
+            opts: Dict = None,
+    ) -> models.StopLocalImageScanTaskResponse:
+        """
+        停止本地镜像扫描任务
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "StopLocalImageScanTask"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.StopLocalImageScanTaskResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

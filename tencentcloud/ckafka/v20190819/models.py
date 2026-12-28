@@ -12882,12 +12882,15 @@ class DescribeConnectResourcesRequest(AbstractModel):
         :type Limit: int
         :param _ResourceRegion: <p>连接源的关键字查询, 根据地域查询本地域内连接管理列表中的连接(仅支持包含region输入的连接源)</p>
         :type ResourceRegion: str
+        :param _SelfBuilt: <p>自建连接过滤标识 true:过滤自建连接 false:不过滤自建连接</p>
+        :type SelfBuilt: bool
         """
         self._Type = None
         self._SearchWord = None
         self._Offset = None
         self._Limit = None
         self._ResourceRegion = None
+        self._SelfBuilt = None
 
     @property
     def Type(self):
@@ -12944,6 +12947,17 @@ class DescribeConnectResourcesRequest(AbstractModel):
     def ResourceRegion(self, ResourceRegion):
         self._ResourceRegion = ResourceRegion
 
+    @property
+    def SelfBuilt(self):
+        r"""<p>自建连接过滤标识 true:过滤自建连接 false:不过滤自建连接</p>
+        :rtype: bool
+        """
+        return self._SelfBuilt
+
+    @SelfBuilt.setter
+    def SelfBuilt(self, SelfBuilt):
+        self._SelfBuilt = SelfBuilt
+
 
     def _deserialize(self, params):
         self._Type = params.get("Type")
@@ -12951,6 +12965,7 @@ class DescribeConnectResourcesRequest(AbstractModel):
         self._Offset = params.get("Offset")
         self._Limit = params.get("Limit")
         self._ResourceRegion = params.get("ResourceRegion")
+        self._SelfBuilt = params.get("SelfBuilt")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -26753,11 +26768,11 @@ class ModifyDatahubTaskRequest(AbstractModel):
         :type TaskName: str
         :param _Description: <p>任务描述信息</p>
         :type Description: str
-        :param _TasksMax: <p>任务并发上限</p>
+        :param _TasksMax: <p>任务并发上限，数据同步限流生效值，内网约一个并发20MB/s</p>
         :type TasksMax: int
-        :param _SyncThrottleLimit: <p>数据同步限流值上限</p>单位：MB/s
+        :param _SyncThrottleLimit: <p>数据同步限流值上限,根据TasksMax参数预估参考值，可不传，实际不生效，内网约为一个并发20MB/s</p><p>单位：MB/s</p>
         :type SyncThrottleLimit: int
-        :param _AutoExpandFlag: <p>开启自动扩容</p>枚举值：<ul><li> true： 自动扩容</li><li> false： 手动扩容</li></ul>
+        :param _AutoExpandFlag: <p>开启自动扩容</p><p>枚举值：</p><ul><li>true： 自动扩容</li><li>false： 手动扩容</li></ul>
         :type AutoExpandFlag: bool
         """
         self._TaskId = None
@@ -26802,7 +26817,7 @@ class ModifyDatahubTaskRequest(AbstractModel):
 
     @property
     def TasksMax(self):
-        r"""<p>任务并发上限</p>
+        r"""<p>任务并发上限，数据同步限流生效值，内网约一个并发20MB/s</p>
         :rtype: int
         """
         return self._TasksMax
@@ -26813,7 +26828,7 @@ class ModifyDatahubTaskRequest(AbstractModel):
 
     @property
     def SyncThrottleLimit(self):
-        r"""<p>数据同步限流值上限</p>单位：MB/s
+        r"""<p>数据同步限流值上限,根据TasksMax参数预估参考值，可不传，实际不生效，内网约为一个并发20MB/s</p><p>单位：MB/s</p>
         :rtype: int
         """
         return self._SyncThrottleLimit
@@ -26824,7 +26839,7 @@ class ModifyDatahubTaskRequest(AbstractModel):
 
     @property
     def AutoExpandFlag(self):
-        r"""<p>开启自动扩容</p>枚举值：<ul><li> true： 自动扩容</li><li> false： 手动扩容</li></ul>
+        r"""<p>开启自动扩容</p><p>枚举值：</p><ul><li>true： 自动扩容</li><li>false： 手动扩容</li></ul>
         :rtype: bool
         """
         return self._AutoExpandFlag

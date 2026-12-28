@@ -31375,23 +31375,23 @@ class SlowLogInfoItem(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Timestamp: 慢日志开始时间，格式: "yyyy-MM-dd HH:mm:ss"
+        :param _Timestamp: <p>慢日志记录时间，当product=mysql时，如果数据库版本&lt;=8.0.14 记录的是慢sql完成时间，否则记录的是开始执行时间，格式: &quot;yyyy-MM-dd HH:mm:ss&quot;</p>
         :type Timestamp: str
-        :param _SqlText: sql语句
+        :param _SqlText: <p>sql语句</p>
         :type SqlText: str
-        :param _Database: 数据库
+        :param _Database: <p>数据库</p>
         :type Database: str
-        :param _UserName: User来源
+        :param _UserName: <p>User来源</p>
         :type UserName: str
-        :param _UserHost: IP来源
+        :param _UserHost: <p>IP来源</p>
         :type UserHost: str
-        :param _QueryTime: 执行时间,单位秒
+        :param _QueryTime: <p>执行时间,单位秒</p>
         :type QueryTime: float
-        :param _LockTime: 锁时间,单位秒
+        :param _LockTime: <p>锁时间,单位秒</p>
         :type LockTime: float
-        :param _RowsExamined: 扫描行数
+        :param _RowsExamined: <p>扫描行数</p>
         :type RowsExamined: int
-        :param _RowsSent: 返回行数
+        :param _RowsSent: <p>返回行数</p>
         :type RowsSent: int
         :param _InstanceId: 
         :type InstanceId: str
@@ -31415,7 +31415,7 @@ class SlowLogInfoItem(AbstractModel):
 
     @property
     def Timestamp(self):
-        r"""慢日志开始时间，格式: "yyyy-MM-dd HH:mm:ss"
+        r"""<p>慢日志记录时间，当product=mysql时，如果数据库版本&lt;=8.0.14 记录的是慢sql完成时间，否则记录的是开始执行时间，格式: &quot;yyyy-MM-dd HH:mm:ss&quot;</p>
         :rtype: str
         """
         return self._Timestamp
@@ -31426,7 +31426,7 @@ class SlowLogInfoItem(AbstractModel):
 
     @property
     def SqlText(self):
-        r"""sql语句
+        r"""<p>sql语句</p>
         :rtype: str
         """
         return self._SqlText
@@ -31437,7 +31437,7 @@ class SlowLogInfoItem(AbstractModel):
 
     @property
     def Database(self):
-        r"""数据库
+        r"""<p>数据库</p>
         :rtype: str
         """
         return self._Database
@@ -31448,7 +31448,7 @@ class SlowLogInfoItem(AbstractModel):
 
     @property
     def UserName(self):
-        r"""User来源
+        r"""<p>User来源</p>
         :rtype: str
         """
         return self._UserName
@@ -31459,7 +31459,7 @@ class SlowLogInfoItem(AbstractModel):
 
     @property
     def UserHost(self):
-        r"""IP来源
+        r"""<p>IP来源</p>
         :rtype: str
         """
         return self._UserHost
@@ -31470,7 +31470,7 @@ class SlowLogInfoItem(AbstractModel):
 
     @property
     def QueryTime(self):
-        r"""执行时间,单位秒
+        r"""<p>执行时间,单位秒</p>
         :rtype: float
         """
         return self._QueryTime
@@ -31481,7 +31481,7 @@ class SlowLogInfoItem(AbstractModel):
 
     @property
     def LockTime(self):
-        r"""锁时间,单位秒
+        r"""<p>锁时间,单位秒</p>
         :rtype: float
         """
         return self._LockTime
@@ -31492,7 +31492,7 @@ class SlowLogInfoItem(AbstractModel):
 
     @property
     def RowsExamined(self):
-        r"""扫描行数
+        r"""<p>扫描行数</p>
         :rtype: int
         """
         return self._RowsExamined
@@ -31503,7 +31503,7 @@ class SlowLogInfoItem(AbstractModel):
 
     @property
     def RowsSent(self):
-        r"""返回行数
+        r"""<p>返回行数</p>
         :rtype: int
         """
         return self._RowsSent

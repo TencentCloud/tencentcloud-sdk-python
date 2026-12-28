@@ -8390,19 +8390,19 @@ class CreateAvatarEditingLiveRequest(AbstractModel):
         :type PublishCdnUrl: str
         :param _Model: <p>实时编辑模型</p><p>枚举值：</p><ul><li>V-avatar-s2： avatar-s2</li><li>V-avatar-s3： avatar-s3</li></ul><p>默认值：V-avatar-s2</p>
         :type Model: str
-        :param _ImageUrls: <p>编辑所需要的源图片</p>
-        :type ImageUrls: list of str
+        :param _Images: <p>编辑场景的原素材</p>
+        :type Images: list of str
         :param _Prompt: <p>想编辑的内容提示词</p>
         :type Prompt: str
         :param _Enhance: <p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>
-        :type Enhance: str
+        :type Enhance: bool
         """
         self._ChannelId = None
         self._ImageUrl = None
         self._EditingType = None
         self._PublishCdnUrl = None
         self._Model = None
-        self._ImageUrls = None
+        self._Images = None
         self._Prompt = None
         self._Enhance = None
 
@@ -8462,15 +8462,15 @@ class CreateAvatarEditingLiveRequest(AbstractModel):
         self._Model = Model
 
     @property
-    def ImageUrls(self):
-        r"""<p>编辑所需要的源图片</p>
+    def Images(self):
+        r"""<p>编辑场景的原素材</p>
         :rtype: list of str
         """
-        return self._ImageUrls
+        return self._Images
 
-    @ImageUrls.setter
-    def ImageUrls(self, ImageUrls):
-        self._ImageUrls = ImageUrls
+    @Images.setter
+    def Images(self, Images):
+        self._Images = Images
 
     @property
     def Prompt(self):
@@ -8486,7 +8486,7 @@ class CreateAvatarEditingLiveRequest(AbstractModel):
     @property
     def Enhance(self):
         r"""<p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>
-        :rtype: str
+        :rtype: bool
         """
         return self._Enhance
 
@@ -8501,7 +8501,7 @@ class CreateAvatarEditingLiveRequest(AbstractModel):
         self._EditingType = params.get("EditingType")
         self._PublishCdnUrl = params.get("PublishCdnUrl")
         self._Model = params.get("Model")
-        self._ImageUrls = params.get("ImageUrls")
+        self._Images = params.get("Images")
         self._Prompt = params.get("Prompt")
         self._Enhance = params.get("Enhance")
         memeber_set = set(params.keys())
@@ -53487,17 +53487,17 @@ class SwitchAvatarEditingSceneRequest(AbstractModel):
         :type Model: str
         :param _Prompt: <p>想编辑的内容提示词</p>
         :type Prompt: str
-        :param _ImageUrls: <p>编辑所需要的源图片</p>
-        :type ImageUrls: list of str
+        :param _Images: <p>编辑场景时的素材</p>
+        :type Images: list of str
         :param _Enhance: <p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>
-        :type Enhance: str
+        :type Enhance: bool
         """
         self._ChannelId = None
         self._EditingType = None
         self._ImageUrl = None
         self._Model = None
         self._Prompt = None
-        self._ImageUrls = None
+        self._Images = None
         self._Enhance = None
 
     @property
@@ -53556,20 +53556,20 @@ class SwitchAvatarEditingSceneRequest(AbstractModel):
         self._Prompt = Prompt
 
     @property
-    def ImageUrls(self):
-        r"""<p>编辑所需要的源图片</p>
+    def Images(self):
+        r"""<p>编辑场景时的素材</p>
         :rtype: list of str
         """
-        return self._ImageUrls
+        return self._Images
 
-    @ImageUrls.setter
-    def ImageUrls(self, ImageUrls):
-        self._ImageUrls = ImageUrls
+    @Images.setter
+    def Images(self, Images):
+        self._Images = Images
 
     @property
     def Enhance(self):
         r"""<p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>
-        :rtype: str
+        :rtype: bool
         """
         return self._Enhance
 
@@ -53584,7 +53584,7 @@ class SwitchAvatarEditingSceneRequest(AbstractModel):
         self._ImageUrl = params.get("ImageUrl")
         self._Model = params.get("Model")
         self._Prompt = params.get("Prompt")
-        self._ImageUrls = params.get("ImageUrls")
+        self._Images = params.get("Images")
         self._Enhance = params.get("Enhance")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():

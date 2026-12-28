@@ -445,157 +445,151 @@ class AllocationDetail(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TreeNodeUniqKey: 分账单元唯一标识
+        :param _TreeNodeUniqKey: <p>分账单元唯一标识</p>
         :type TreeNodeUniqKey: str
-        :param _TreeNodeUniqKeyName: 分账单元名称
+        :param _TreeNodeUniqKeyName: <p>分账单元名称</p>
         :type TreeNodeUniqKeyName: str
-        :param _BillDate: 日期：结算日期
+        :param _BillDate: <p>日期：结算日期</p>
         :type BillDate: str
-        :param _PayerUin: 支付者 UIN：支付者的账号 ID，账号 ID 是用户在腾讯云的唯一账号标识
+        :param _PayerUin: <p>支付者 UIN：支付者的账号 ID，账号 ID 是用户在腾讯云的唯一账号标识</p>
         :type PayerUin: str
-        :param _OwnerUin: 使用者 UIN：实际使用资源的账号 ID
+        :param _OwnerUin: <p>使用者 UIN：实际使用资源的账号 ID</p>
         :type OwnerUin: str
-        :param _OperateUin: 操作者 UIN：操作者账号 ID（预付费资源下单或后付费操作开通资源账号的ID或者角色 ID）
+        :param _OperateUin: <p>操作者 UIN：操作者账号 ID（预付费资源下单或后付费操作开通资源账号的ID或者角色 ID）</p>
         :type OperateUin: str
-        :param _BusinessCode: 产品编码
+        :param _BusinessCode: <p>产品编码</p>
         :type BusinessCode: str
-        :param _BusinessCodeName: 产品名称：用户所采购的各类云产品
+        :param _BusinessCodeName: <p>产品名称：用户所采购的各类云产品</p>
         :type BusinessCodeName: str
-        :param _PayMode: 计费模式编码
+        :param _PayMode: <p>计费模式编码</p>
         :type PayMode: str
-        :param _PayModeName: 计费模式：资源的计费模式，区分为包年包月和按量计费
+        :param _PayModeName: <p>计费模式：资源的计费模式，区分为包年包月和按量计费</p>
         :type PayModeName: str
-        :param _ProjectId: 项目ID
+        :param _ProjectId: <p>项目ID</p>
         :type ProjectId: int
-        :param _ProjectName: 项目名称：资源归属的项目，用户在控制台给资源自主分配项目，未分配则是默认项目
+        :param _ProjectName: <p>项目名称：资源归属的项目，用户在控制台给资源自主分配项目，未分配则是默认项目</p>
         :type ProjectName: str
-        :param _RegionId: 地域ID
+        :param _RegionId: <p>地域ID</p>
         :type RegionId: int
-        :param _RegionName: 地域名称：资源所属地域
+        :param _RegionName: <p>地域名称：资源所属地域</p>
         :type RegionName: str
-        :param _ZoneId: 可用区ID
+        :param _ZoneId: <p>可用区ID</p>
         :type ZoneId: int
-        :param _ZoneName: 可用区：资源所属可用区
+        :param _ZoneName: <p>可用区：资源所属可用区</p>
         :type ZoneName: str
-        :param _ResourceId: 资源ID：不同产品因资源形态不同，资源内容不完全相同，如云服务器 CVM 为对应的实例 ID； 若该产品被分拆，则展示产品分拆后的分拆项 ID，如 COS 桶 ID，CDN 域名
+        :param _ResourceId: <p>资源ID：不同产品因资源形态不同，资源内容不完全相同，如云服务器 CVM 为对应的实例 ID； 若该产品被分拆，则展示产品分拆后的分拆项 ID，如 COS 桶 ID，CDN 域名</p>
         :type ResourceId: str
-        :param _ResourceName: 实例名称：用户在控制台为资源设置的名称，如未设置默认为空；若该产品被分拆，则展示分拆产品分拆后的分拆项资源别名
+        :param _ResourceName: <p>实例名称：用户在控制台为资源设置的名称，如未设置默认为空；若该产品被分拆，则展示分拆产品分拆后的分拆项资源别名</p>
         :type ResourceName: str
-        :param _InstanceType: 实例类型编码
+        :param _InstanceType: <p>实例类型编码</p>
         :type InstanceType: str
-        :param _InstanceTypeName: 实例类型：购买的产品服务对应的实例类型，包括资源包、RI、SP、竞价实例。常规实例默认展示“-”
+        :param _InstanceTypeName: <p>实例类型：购买的产品服务对应的实例类型，包括资源包、RI、SP、竞价实例。常规实例默认展示“-”</p>
         :type InstanceTypeName: str
-        :param _SplitItemId: 分拆项 ID：涉及分拆产品的分拆后的分拆项 ID，如 COS 桶 ID，CDN 域名
+        :param _SplitItemId: <p>分拆项 ID：涉及分拆产品的分拆后的分拆项 ID，如 COS 桶 ID，CDN 域名</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type SplitItemId: str
-        :param _SplitItemName: 分拆项名称：涉及分拆产品的分拆后的分拆项
+        :param _SplitItemName: <p>分拆项名称：涉及分拆产品的分拆后的分拆项</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type SplitItemName: str
-        :param _ProductCode: 子产品编码
+        :param _ProductCode: <p>子产品编码</p>
         :type ProductCode: str
-        :param _ProductCodeName: 子产品名称：用户采购的具体产品细分类型
+        :param _ProductCodeName: <p>子产品名称：用户采购的具体产品细分类型</p>
         :type ProductCodeName: str
-        :param _ActionType: 交易类型编码
+        :param _ActionType: <p>交易类型编码</p>
         :type ActionType: str
-        :param _ActionTypeName: 交易类型：明细交易类型
+        :param _ActionTypeName: <p>交易类型：明细交易类型</p>
         :type ActionTypeName: str
-        :param _OrderId: 订单 ID：包年包月计费模式下订购的订单号
-
+        :param _OrderId: <p>订单 ID：包年包月计费模式下订购的订单号</p>
         :type OrderId: str
-        :param _BillId: 交易 ID：结算扣费单号
+        :param _BillId: <p>交易 ID：结算扣费单号</p>
         :type BillId: str
-        :param _PayTime: 扣费时间：结算扣费时间
+        :param _PayTime: <p>扣费时间：结算扣费时间</p>
         :type PayTime: str
-        :param _FeeBeginTime: 开始使用时间：产品服务开始使用时间
+        :param _FeeBeginTime: <p>开始使用时间：产品服务开始使用时间</p>
         :type FeeBeginTime: str
-        :param _FeeEndTime: 结束使用时间：产品服务结束使用时间
+        :param _FeeEndTime: <p>结束使用时间：产品服务结束使用时间</p>
         :type FeeEndTime: str
-        :param _ComponentCode: 组件类型编码
+        :param _ComponentCode: <p>组件类型编码</p>
         :type ComponentCode: str
-        :param _ComponentCodeName: 组件类型：用户购买的产品或服务对应的组件大类
+        :param _ComponentCodeName: <p>组件类型：用户购买的产品或服务对应的组件大类</p>
         :type ComponentCodeName: str
-        :param _SinglePrice: 组件刊例价：组件的官网原始单价（如客户享受一口价/合同价则默认不展示）
+        :param _SinglePrice: <p>组件刊例价：组件的官网原始单价（如客户享受一口价/合同价则默认不展示）</p>
         :type SinglePrice: str
-        :param _ContractPrice: 组件单价：组件的折后单价，组件单价 = 刊例价 * 折扣
+        :param _ContractPrice: <p>组件单价：组件的折后单价，组件单价 = 刊例价 * 折扣</p>
         :type ContractPrice: str
-        :param _SinglePriceUnit: 组件价格单位：组件价格的单位，单位构成：元/用量单位/时长单位
+        :param _SinglePriceUnit: <p>组件价格单位：组件价格的单位，单位构成：元/用量单位/时长单位</p>
         :type SinglePriceUnit: str
-        :param _UsedAmount: 组件用量：该组件实际结算用量，组件用量=组件原始用量-抵扣用量（含资源包）
+        :param _UsedAmount: <p>组件用量：该组件实际结算用量，组件用量=组件原始用量-抵扣用量（含资源包）</p>
         :type UsedAmount: str
-        :param _UsedAmountUnit: 组件用量单位：组件用量对应的单位
+        :param _UsedAmountUnit: <p>组件用量单位：组件用量对应的单位</p>
         :type UsedAmountUnit: str
-        :param _TimeSpan: 使用时长：资源使用的时长，组件用量=组件原始使用时长-抵扣时长（含资源包）
+        :param _TimeSpan: <p>使用时长：资源使用的时长，组件用量=组件原始使用时长-抵扣时长（含资源包）</p>
         :type TimeSpan: str
-        :param _TimeUnit: 时长单位：资源使用时长的单位
+        :param _TimeUnit: <p>时长单位：资源使用时长的单位</p>
         :type TimeUnit: str
-        :param _ReserveDetail: 备注属性（实例配置）：其他备注信息，如预留实例的预留实例类型和交易类型、CCN 产品的两端地域信息
+        :param _ReserveDetail: <p>备注属性（实例配置）：其他备注信息，如预留实例的预留实例类型和交易类型、CCN 产品的两端地域信息</p>
         :type ReserveDetail: str
-        :param _SplitRatio: 分拆项用量/时长占比：分拆项用量（时长）占比，分拆项用量（时长）/ 拆分前合计用量（时长）
+        :param _SplitRatio: <p>分拆项用量/时长占比：分拆项用量（时长）占比，分拆项用量（时长）/ 拆分前合计用量（时长）</p>
         :type SplitRatio: str
-        :param _TotalCost: 组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式
+        :param _TotalCost: <p>组件原价，单位为元</p><p>组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式，单位为元</p>
         :type TotalCost: str
-        :param _RITimeSpan: 预留实例抵扣时长：本产品或服务使用预留实例抵扣的使用时长
+        :param _RITimeSpan: <p>预留实例抵扣时长：本产品或服务使用预留实例抵扣的使用时长</p>
         :type RITimeSpan: str
-        :param _RICost: 预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额
+        :param _RICost: <p>预留实例抵扣原价，单位为元</p><p>预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额，单位为元</p>
         :type RICost: str
-        :param _SPCost: 节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率
+        :param _SPCost: <p>节省计划抵扣原价，单位为元</p><p>节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率，单位为元</p>
         :type SPCost: str
-        :param _Discount: 折扣率：本资源享受的折扣率（如客户享受一口价/合同价则默认不展示，退费场景也默认不展示）
+        :param _Discount: <p>折扣率：本资源享受的折扣率（如客户享受一口价/合同价则默认不展示，退费场景也默认不展示）</p>
         :type Discount: str
-        :param _BlendedDiscount: 混合折扣率：综合各类折扣抵扣信息后的最终折扣率，混合折扣率=优惠后总价/原价
+        :param _BlendedDiscount: <p>混合折扣率：综合各类折扣抵扣信息后的最终折扣率，混合折扣率=优惠后总价/原价</p>
         :type BlendedDiscount: str
-        :param _RealTotalCost: 优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率
+        :param _RealTotalCost: <p>优惠后总价，单位为元</p><p>优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率，单位为元</p>
         :type RealTotalCost: str
-        :param _CashPayAmount: 现金账户支出(元)：通过现金账户支付的金额
+        :param _CashPayAmount: <p>现金账户支出(元)：通过现金账户支付的金额</p>
         :type CashPayAmount: str
-        :param _VoucherPayAmount: 代金券支出(元)：使用各类优惠券（如代金券、现金券等）支付的金额
+        :param _VoucherPayAmount: <p>代金券支出(元)：使用各类优惠券（如代金券、现金券等）支付的金额</p>
         :type VoucherPayAmount: str
-        :param _IncentivePayAmount: 赠送账户支出(元)：使用赠送金支付的金额
+        :param _IncentivePayAmount: <p>赠送账户支出(元)：使用赠送金支付的金额</p>
         :type IncentivePayAmount: str
-        :param _TransferPayAmount: 分成账户支出(元)：通过分成金账户支付的金额
+        :param _TransferPayAmount: <p>分成账户支出(元)：通过分成金账户支付的金额</p>
         :type TransferPayAmount: str
-        :param _Tag: 分账标签：资源绑定的标签
+        :param _Tag: <p>分账标签：资源绑定的标签</p>
         :type Tag: list of BillTag
-        :param _RegionType: 国内国际编码
+        :param _RegionType: <p>国内国际编码</p>
         :type RegionType: str
-        :param _RegionTypeName: 国内国际：资源所属区域类型（国内、国际）
+        :param _RegionTypeName: <p>国内国际：资源所属区域类型（国内、国际）</p>
         :type RegionTypeName: str
-        :param _ItemCode: 组件名称编码
+        :param _ItemCode: <p>组件名称编码</p>
         :type ItemCode: str
-        :param _ItemCodeName: 组件名称：用户购买的产品或服务，所包含的具体组件
+        :param _ItemCodeName: <p>组件名称：用户购买的产品或服务，所包含的具体组件</p>
         :type ItemCodeName: str
-        :param _AssociatedOrder: 关联单据ID：和本笔交易关联单据ID，如退费订单对应的原新购订单等
+        :param _AssociatedOrder: <p>关联单据ID：和本笔交易关联单据ID，如退费订单对应的原新购订单等</p>
         :type AssociatedOrder: str
-        :param _PriceInfo: 价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息
+        :param _PriceInfo: <p>价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息</p>
         :type PriceInfo: list of str
-        :param _Formula: 计算规则说明：特殊交易类型计费结算的详细计算说明，如退费及变配
+        :param _Formula: <p>计算规则说明：特殊交易类型计费结算的详细计算说明，如退费及变配</p>
         :type Formula: str
-        :param _FormulaUrl: 计费规则：各产品详细的计费规则官网说明链接
+        :param _FormulaUrl: <p>计费规则：各产品详细的计费规则官网说明链接</p>
         :type FormulaUrl: str
-        :param _RealTotalMeasure: 原始用量/时长：组件被资源包抵扣前的原始用量
-（目前仅实时音视频、弹性微服务、云呼叫中心及专属可用区产品支持该信息外显，其他产品尚在接入中）
+        :param _RealTotalMeasure: <p>原始用量/时长：组件被资源包抵扣前的原始用量<br>（目前仅实时音视频、弹性微服务、云呼叫中心及专属可用区产品支持该信息外显，其他产品尚在接入中）</p>
         :type RealTotalMeasure: str
-        :param _DeductedMeasure: 抵扣用量/时长（含资源包）：组件被资源包抵扣的用量
-（目前仅实时音视频、弹性微服务、云呼叫中心及专属可用区产品支持该信息外显，其他产品尚在接入中）
+        :param _DeductedMeasure: <p>抵扣用量/时长（含资源包）：组件被资源包抵扣的用量<br>（目前仅实时音视频、弹性微服务、云呼叫中心及专属可用区产品支持该信息外显，其他产品尚在接入中）</p>
         :type DeductedMeasure: str
-        :param _ComponentConfig: 配置描述：资源配置规格信息
+        :param _ComponentConfig: <p>配置描述：资源配置规格信息</p>
         :type ComponentConfig: str
-        :param _AllocationType: 费用归集类型：费用来源类型，分摊、归集、未分配
-0 - 分摊
-1 - 归集
-2 - 未分配
+        :param _AllocationType: <p>费用归集类型：费用来源类型，分摊、归集、未分配<br>0 - 分摊<br>1 - 归集<br>2 - 未分配</p>
         :type AllocationType: int
-        :param _DiscountObject: 当前消费项的优惠对象，例如：官网折扣、用户折扣、活动折扣。
+        :param _DiscountObject: <p>当前消费项的优惠对象，例如：官网折扣、用户折扣、活动折扣。</p>
         :type DiscountObject: str
-        :param _DiscountType: 当前消费项的优惠类型，例如：折扣、合同价。
+        :param _DiscountType: <p>当前消费项的优惠类型，例如：折扣、合同价。</p>
         :type DiscountType: str
-        :param _DiscountContent: 对优惠类型的补充描述，例如：商务折扣8折，则优惠类型为“折扣”，优惠内容为“0.8”。
+        :param _DiscountContent: <p>对优惠类型的补充描述，例如：商务折扣8折，则优惠类型为“折扣”，优惠内容为“0.8”。</p>
         :type DiscountContent: str
-        :param _SPDeduction: SPDeduction
+        :param _SPDeduction: <p>节省计划抵扣金额，单位为元</p><p>节省计划抵扣金额：本产品或服务使用节省计划包抵扣的面值金额，单位为元</p>
         :type SPDeduction: str
-        :param _SPDeductionRate: SPDeduction
+        :param _SPDeductionRate: <p>节省计划抵扣率</p><p>节省计划抵扣率：节省计划包抵扣面值占节省计划抵扣组件原价的比例</p>
         :type SPDeductionRate: str
-        :param _BillMonth: 账单月
+        :param _BillMonth: <p>账单月</p>
         :type BillMonth: str
         """
         self._TreeNodeUniqKey = None
@@ -673,7 +667,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def TreeNodeUniqKey(self):
-        r"""分账单元唯一标识
+        r"""<p>分账单元唯一标识</p>
         :rtype: str
         """
         return self._TreeNodeUniqKey
@@ -684,7 +678,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def TreeNodeUniqKeyName(self):
-        r"""分账单元名称
+        r"""<p>分账单元名称</p>
         :rtype: str
         """
         return self._TreeNodeUniqKeyName
@@ -695,7 +689,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def BillDate(self):
-        r"""日期：结算日期
+        r"""<p>日期：结算日期</p>
         :rtype: str
         """
         return self._BillDate
@@ -706,7 +700,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def PayerUin(self):
-        r"""支付者 UIN：支付者的账号 ID，账号 ID 是用户在腾讯云的唯一账号标识
+        r"""<p>支付者 UIN：支付者的账号 ID，账号 ID 是用户在腾讯云的唯一账号标识</p>
         :rtype: str
         """
         return self._PayerUin
@@ -717,7 +711,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def OwnerUin(self):
-        r"""使用者 UIN：实际使用资源的账号 ID
+        r"""<p>使用者 UIN：实际使用资源的账号 ID</p>
         :rtype: str
         """
         return self._OwnerUin
@@ -728,7 +722,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def OperateUin(self):
-        r"""操作者 UIN：操作者账号 ID（预付费资源下单或后付费操作开通资源账号的ID或者角色 ID）
+        r"""<p>操作者 UIN：操作者账号 ID（预付费资源下单或后付费操作开通资源账号的ID或者角色 ID）</p>
         :rtype: str
         """
         return self._OperateUin
@@ -739,7 +733,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def BusinessCode(self):
-        r"""产品编码
+        r"""<p>产品编码</p>
         :rtype: str
         """
         return self._BusinessCode
@@ -750,7 +744,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def BusinessCodeName(self):
-        r"""产品名称：用户所采购的各类云产品
+        r"""<p>产品名称：用户所采购的各类云产品</p>
         :rtype: str
         """
         return self._BusinessCodeName
@@ -761,7 +755,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def PayMode(self):
-        r"""计费模式编码
+        r"""<p>计费模式编码</p>
         :rtype: str
         """
         return self._PayMode
@@ -772,7 +766,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def PayModeName(self):
-        r"""计费模式：资源的计费模式，区分为包年包月和按量计费
+        r"""<p>计费模式：资源的计费模式，区分为包年包月和按量计费</p>
         :rtype: str
         """
         return self._PayModeName
@@ -783,7 +777,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def ProjectId(self):
-        r"""项目ID
+        r"""<p>项目ID</p>
         :rtype: int
         """
         return self._ProjectId
@@ -794,7 +788,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def ProjectName(self):
-        r"""项目名称：资源归属的项目，用户在控制台给资源自主分配项目，未分配则是默认项目
+        r"""<p>项目名称：资源归属的项目，用户在控制台给资源自主分配项目，未分配则是默认项目</p>
         :rtype: str
         """
         return self._ProjectName
@@ -805,7 +799,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def RegionId(self):
-        r"""地域ID
+        r"""<p>地域ID</p>
         :rtype: int
         """
         return self._RegionId
@@ -816,7 +810,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def RegionName(self):
-        r"""地域名称：资源所属地域
+        r"""<p>地域名称：资源所属地域</p>
         :rtype: str
         """
         return self._RegionName
@@ -827,7 +821,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""可用区ID
+        r"""<p>可用区ID</p>
         :rtype: int
         """
         return self._ZoneId
@@ -838,7 +832,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def ZoneName(self):
-        r"""可用区：资源所属可用区
+        r"""<p>可用区：资源所属可用区</p>
         :rtype: str
         """
         return self._ZoneName
@@ -849,7 +843,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def ResourceId(self):
-        r"""资源ID：不同产品因资源形态不同，资源内容不完全相同，如云服务器 CVM 为对应的实例 ID； 若该产品被分拆，则展示产品分拆后的分拆项 ID，如 COS 桶 ID，CDN 域名
+        r"""<p>资源ID：不同产品因资源形态不同，资源内容不完全相同，如云服务器 CVM 为对应的实例 ID； 若该产品被分拆，则展示产品分拆后的分拆项 ID，如 COS 桶 ID，CDN 域名</p>
         :rtype: str
         """
         return self._ResourceId
@@ -860,7 +854,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def ResourceName(self):
-        r"""实例名称：用户在控制台为资源设置的名称，如未设置默认为空；若该产品被分拆，则展示分拆产品分拆后的分拆项资源别名
+        r"""<p>实例名称：用户在控制台为资源设置的名称，如未设置默认为空；若该产品被分拆，则展示分拆产品分拆后的分拆项资源别名</p>
         :rtype: str
         """
         return self._ResourceName
@@ -871,7 +865,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def InstanceType(self):
-        r"""实例类型编码
+        r"""<p>实例类型编码</p>
         :rtype: str
         """
         return self._InstanceType
@@ -882,7 +876,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def InstanceTypeName(self):
-        r"""实例类型：购买的产品服务对应的实例类型，包括资源包、RI、SP、竞价实例。常规实例默认展示“-”
+        r"""<p>实例类型：购买的产品服务对应的实例类型，包括资源包、RI、SP、竞价实例。常规实例默认展示“-”</p>
         :rtype: str
         """
         return self._InstanceTypeName
@@ -895,7 +889,7 @@ class AllocationDetail(AbstractModel):
     def SplitItemId(self):
         warnings.warn("parameter `SplitItemId` is deprecated", DeprecationWarning) 
 
-        r"""分拆项 ID：涉及分拆产品的分拆后的分拆项 ID，如 COS 桶 ID，CDN 域名
+        r"""<p>分拆项 ID：涉及分拆产品的分拆后的分拆项 ID，如 COS 桶 ID，CDN 域名</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -911,7 +905,7 @@ class AllocationDetail(AbstractModel):
     def SplitItemName(self):
         warnings.warn("parameter `SplitItemName` is deprecated", DeprecationWarning) 
 
-        r"""分拆项名称：涉及分拆产品的分拆后的分拆项
+        r"""<p>分拆项名称：涉及分拆产品的分拆后的分拆项</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -925,7 +919,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def ProductCode(self):
-        r"""子产品编码
+        r"""<p>子产品编码</p>
         :rtype: str
         """
         return self._ProductCode
@@ -936,7 +930,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def ProductCodeName(self):
-        r"""子产品名称：用户采购的具体产品细分类型
+        r"""<p>子产品名称：用户采购的具体产品细分类型</p>
         :rtype: str
         """
         return self._ProductCodeName
@@ -947,7 +941,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def ActionType(self):
-        r"""交易类型编码
+        r"""<p>交易类型编码</p>
         :rtype: str
         """
         return self._ActionType
@@ -958,7 +952,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def ActionTypeName(self):
-        r"""交易类型：明细交易类型
+        r"""<p>交易类型：明细交易类型</p>
         :rtype: str
         """
         return self._ActionTypeName
@@ -969,8 +963,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def OrderId(self):
-        r"""订单 ID：包年包月计费模式下订购的订单号
-
+        r"""<p>订单 ID：包年包月计费模式下订购的订单号</p>
         :rtype: str
         """
         return self._OrderId
@@ -981,7 +974,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def BillId(self):
-        r"""交易 ID：结算扣费单号
+        r"""<p>交易 ID：结算扣费单号</p>
         :rtype: str
         """
         return self._BillId
@@ -992,7 +985,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def PayTime(self):
-        r"""扣费时间：结算扣费时间
+        r"""<p>扣费时间：结算扣费时间</p>
         :rtype: str
         """
         return self._PayTime
@@ -1003,7 +996,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def FeeBeginTime(self):
-        r"""开始使用时间：产品服务开始使用时间
+        r"""<p>开始使用时间：产品服务开始使用时间</p>
         :rtype: str
         """
         return self._FeeBeginTime
@@ -1014,7 +1007,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def FeeEndTime(self):
-        r"""结束使用时间：产品服务结束使用时间
+        r"""<p>结束使用时间：产品服务结束使用时间</p>
         :rtype: str
         """
         return self._FeeEndTime
@@ -1025,7 +1018,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def ComponentCode(self):
-        r"""组件类型编码
+        r"""<p>组件类型编码</p>
         :rtype: str
         """
         return self._ComponentCode
@@ -1036,7 +1029,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def ComponentCodeName(self):
-        r"""组件类型：用户购买的产品或服务对应的组件大类
+        r"""<p>组件类型：用户购买的产品或服务对应的组件大类</p>
         :rtype: str
         """
         return self._ComponentCodeName
@@ -1047,7 +1040,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def SinglePrice(self):
-        r"""组件刊例价：组件的官网原始单价（如客户享受一口价/合同价则默认不展示）
+        r"""<p>组件刊例价：组件的官网原始单价（如客户享受一口价/合同价则默认不展示）</p>
         :rtype: str
         """
         return self._SinglePrice
@@ -1058,7 +1051,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def ContractPrice(self):
-        r"""组件单价：组件的折后单价，组件单价 = 刊例价 * 折扣
+        r"""<p>组件单价：组件的折后单价，组件单价 = 刊例价 * 折扣</p>
         :rtype: str
         """
         return self._ContractPrice
@@ -1069,7 +1062,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def SinglePriceUnit(self):
-        r"""组件价格单位：组件价格的单位，单位构成：元/用量单位/时长单位
+        r"""<p>组件价格单位：组件价格的单位，单位构成：元/用量单位/时长单位</p>
         :rtype: str
         """
         return self._SinglePriceUnit
@@ -1080,7 +1073,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def UsedAmount(self):
-        r"""组件用量：该组件实际结算用量，组件用量=组件原始用量-抵扣用量（含资源包）
+        r"""<p>组件用量：该组件实际结算用量，组件用量=组件原始用量-抵扣用量（含资源包）</p>
         :rtype: str
         """
         return self._UsedAmount
@@ -1091,7 +1084,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def UsedAmountUnit(self):
-        r"""组件用量单位：组件用量对应的单位
+        r"""<p>组件用量单位：组件用量对应的单位</p>
         :rtype: str
         """
         return self._UsedAmountUnit
@@ -1102,7 +1095,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def TimeSpan(self):
-        r"""使用时长：资源使用的时长，组件用量=组件原始使用时长-抵扣时长（含资源包）
+        r"""<p>使用时长：资源使用的时长，组件用量=组件原始使用时长-抵扣时长（含资源包）</p>
         :rtype: str
         """
         return self._TimeSpan
@@ -1113,7 +1106,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def TimeUnit(self):
-        r"""时长单位：资源使用时长的单位
+        r"""<p>时长单位：资源使用时长的单位</p>
         :rtype: str
         """
         return self._TimeUnit
@@ -1124,7 +1117,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def ReserveDetail(self):
-        r"""备注属性（实例配置）：其他备注信息，如预留实例的预留实例类型和交易类型、CCN 产品的两端地域信息
+        r"""<p>备注属性（实例配置）：其他备注信息，如预留实例的预留实例类型和交易类型、CCN 产品的两端地域信息</p>
         :rtype: str
         """
         return self._ReserveDetail
@@ -1135,7 +1128,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def SplitRatio(self):
-        r"""分拆项用量/时长占比：分拆项用量（时长）占比，分拆项用量（时长）/ 拆分前合计用量（时长）
+        r"""<p>分拆项用量/时长占比：分拆项用量（时长）占比，分拆项用量（时长）/ 拆分前合计用量（时长）</p>
         :rtype: str
         """
         return self._SplitRatio
@@ -1146,7 +1139,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def TotalCost(self):
-        r"""组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式
+        r"""<p>组件原价，单位为元</p><p>组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式，单位为元</p>
         :rtype: str
         """
         return self._TotalCost
@@ -1157,7 +1150,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def RITimeSpan(self):
-        r"""预留实例抵扣时长：本产品或服务使用预留实例抵扣的使用时长
+        r"""<p>预留实例抵扣时长：本产品或服务使用预留实例抵扣的使用时长</p>
         :rtype: str
         """
         return self._RITimeSpan
@@ -1168,7 +1161,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def RICost(self):
-        r"""预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额
+        r"""<p>预留实例抵扣原价，单位为元</p><p>预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额，单位为元</p>
         :rtype: str
         """
         return self._RICost
@@ -1179,7 +1172,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def SPCost(self):
-        r"""节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率
+        r"""<p>节省计划抵扣原价，单位为元</p><p>节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率，单位为元</p>
         :rtype: str
         """
         return self._SPCost
@@ -1190,7 +1183,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def Discount(self):
-        r"""折扣率：本资源享受的折扣率（如客户享受一口价/合同价则默认不展示，退费场景也默认不展示）
+        r"""<p>折扣率：本资源享受的折扣率（如客户享受一口价/合同价则默认不展示，退费场景也默认不展示）</p>
         :rtype: str
         """
         return self._Discount
@@ -1201,7 +1194,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def BlendedDiscount(self):
-        r"""混合折扣率：综合各类折扣抵扣信息后的最终折扣率，混合折扣率=优惠后总价/原价
+        r"""<p>混合折扣率：综合各类折扣抵扣信息后的最终折扣率，混合折扣率=优惠后总价/原价</p>
         :rtype: str
         """
         return self._BlendedDiscount
@@ -1212,7 +1205,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def RealTotalCost(self):
-        r"""优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率
+        r"""<p>优惠后总价，单位为元</p><p>优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率，单位为元</p>
         :rtype: str
         """
         return self._RealTotalCost
@@ -1223,7 +1216,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def CashPayAmount(self):
-        r"""现金账户支出(元)：通过现金账户支付的金额
+        r"""<p>现金账户支出(元)：通过现金账户支付的金额</p>
         :rtype: str
         """
         return self._CashPayAmount
@@ -1234,7 +1227,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def VoucherPayAmount(self):
-        r"""代金券支出(元)：使用各类优惠券（如代金券、现金券等）支付的金额
+        r"""<p>代金券支出(元)：使用各类优惠券（如代金券、现金券等）支付的金额</p>
         :rtype: str
         """
         return self._VoucherPayAmount
@@ -1245,7 +1238,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def IncentivePayAmount(self):
-        r"""赠送账户支出(元)：使用赠送金支付的金额
+        r"""<p>赠送账户支出(元)：使用赠送金支付的金额</p>
         :rtype: str
         """
         return self._IncentivePayAmount
@@ -1256,7 +1249,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def TransferPayAmount(self):
-        r"""分成账户支出(元)：通过分成金账户支付的金额
+        r"""<p>分成账户支出(元)：通过分成金账户支付的金额</p>
         :rtype: str
         """
         return self._TransferPayAmount
@@ -1267,7 +1260,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def Tag(self):
-        r"""分账标签：资源绑定的标签
+        r"""<p>分账标签：资源绑定的标签</p>
         :rtype: list of BillTag
         """
         return self._Tag
@@ -1278,7 +1271,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def RegionType(self):
-        r"""国内国际编码
+        r"""<p>国内国际编码</p>
         :rtype: str
         """
         return self._RegionType
@@ -1289,7 +1282,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def RegionTypeName(self):
-        r"""国内国际：资源所属区域类型（国内、国际）
+        r"""<p>国内国际：资源所属区域类型（国内、国际）</p>
         :rtype: str
         """
         return self._RegionTypeName
@@ -1300,7 +1293,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def ItemCode(self):
-        r"""组件名称编码
+        r"""<p>组件名称编码</p>
         :rtype: str
         """
         return self._ItemCode
@@ -1311,7 +1304,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def ItemCodeName(self):
-        r"""组件名称：用户购买的产品或服务，所包含的具体组件
+        r"""<p>组件名称：用户购买的产品或服务，所包含的具体组件</p>
         :rtype: str
         """
         return self._ItemCodeName
@@ -1322,7 +1315,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def AssociatedOrder(self):
-        r"""关联单据ID：和本笔交易关联单据ID，如退费订单对应的原新购订单等
+        r"""<p>关联单据ID：和本笔交易关联单据ID，如退费订单对应的原新购订单等</p>
         :rtype: str
         """
         return self._AssociatedOrder
@@ -1333,7 +1326,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def PriceInfo(self):
-        r"""价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息
+        r"""<p>价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息</p>
         :rtype: list of str
         """
         return self._PriceInfo
@@ -1344,7 +1337,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def Formula(self):
-        r"""计算规则说明：特殊交易类型计费结算的详细计算说明，如退费及变配
+        r"""<p>计算规则说明：特殊交易类型计费结算的详细计算说明，如退费及变配</p>
         :rtype: str
         """
         return self._Formula
@@ -1355,7 +1348,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def FormulaUrl(self):
-        r"""计费规则：各产品详细的计费规则官网说明链接
+        r"""<p>计费规则：各产品详细的计费规则官网说明链接</p>
         :rtype: str
         """
         return self._FormulaUrl
@@ -1366,8 +1359,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def RealTotalMeasure(self):
-        r"""原始用量/时长：组件被资源包抵扣前的原始用量
-（目前仅实时音视频、弹性微服务、云呼叫中心及专属可用区产品支持该信息外显，其他产品尚在接入中）
+        r"""<p>原始用量/时长：组件被资源包抵扣前的原始用量<br>（目前仅实时音视频、弹性微服务、云呼叫中心及专属可用区产品支持该信息外显，其他产品尚在接入中）</p>
         :rtype: str
         """
         return self._RealTotalMeasure
@@ -1378,8 +1370,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def DeductedMeasure(self):
-        r"""抵扣用量/时长（含资源包）：组件被资源包抵扣的用量
-（目前仅实时音视频、弹性微服务、云呼叫中心及专属可用区产品支持该信息外显，其他产品尚在接入中）
+        r"""<p>抵扣用量/时长（含资源包）：组件被资源包抵扣的用量<br>（目前仅实时音视频、弹性微服务、云呼叫中心及专属可用区产品支持该信息外显，其他产品尚在接入中）</p>
         :rtype: str
         """
         return self._DeductedMeasure
@@ -1390,7 +1381,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def ComponentConfig(self):
-        r"""配置描述：资源配置规格信息
+        r"""<p>配置描述：资源配置规格信息</p>
         :rtype: str
         """
         return self._ComponentConfig
@@ -1401,10 +1392,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def AllocationType(self):
-        r"""费用归集类型：费用来源类型，分摊、归集、未分配
-0 - 分摊
-1 - 归集
-2 - 未分配
+        r"""<p>费用归集类型：费用来源类型，分摊、归集、未分配<br>0 - 分摊<br>1 - 归集<br>2 - 未分配</p>
         :rtype: int
         """
         return self._AllocationType
@@ -1415,7 +1403,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def DiscountObject(self):
-        r"""当前消费项的优惠对象，例如：官网折扣、用户折扣、活动折扣。
+        r"""<p>当前消费项的优惠对象，例如：官网折扣、用户折扣、活动折扣。</p>
         :rtype: str
         """
         return self._DiscountObject
@@ -1426,7 +1414,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def DiscountType(self):
-        r"""当前消费项的优惠类型，例如：折扣、合同价。
+        r"""<p>当前消费项的优惠类型，例如：折扣、合同价。</p>
         :rtype: str
         """
         return self._DiscountType
@@ -1437,7 +1425,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def DiscountContent(self):
-        r"""对优惠类型的补充描述，例如：商务折扣8折，则优惠类型为“折扣”，优惠内容为“0.8”。
+        r"""<p>对优惠类型的补充描述，例如：商务折扣8折，则优惠类型为“折扣”，优惠内容为“0.8”。</p>
         :rtype: str
         """
         return self._DiscountContent
@@ -1448,7 +1436,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def SPDeduction(self):
-        r"""SPDeduction
+        r"""<p>节省计划抵扣金额，单位为元</p><p>节省计划抵扣金额：本产品或服务使用节省计划包抵扣的面值金额，单位为元</p>
         :rtype: str
         """
         return self._SPDeduction
@@ -1459,7 +1447,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def SPDeductionRate(self):
-        r"""SPDeduction
+        r"""<p>节省计划抵扣率</p><p>节省计划抵扣率：节省计划包抵扣面值占节省计划抵扣组件原价的比例</p>
         :rtype: str
         """
         return self._SPDeductionRate
@@ -1470,7 +1458,7 @@ class AllocationDetail(AbstractModel):
 
     @property
     def BillMonth(self):
-        r"""账单月
+        r"""<p>账单月</p>
         :rtype: str
         """
         return self._BillMonth
@@ -14801,14 +14789,14 @@ class CreateAllocationTagRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TagKey: 用户分账标签键
+        :param _TagKey: <p>用户分账标签键</p>
         :type TagKey: list of str
         """
         self._TagKey = None
 
     @property
     def TagKey(self):
-        r"""用户分账标签键
+        r"""<p>用户分账标签键</p>
         :rtype: list of str
         """
         return self._TagKey

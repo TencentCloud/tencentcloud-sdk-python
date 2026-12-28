@@ -13465,6 +13465,10 @@ class BashEventsInfoNew(AbstractModel):
         :type FileAccessTime: str
         :param _BashType: <p>高危命令事件类型</p><p>枚举值：</p><ul><li>filemon： 文件监控事件</li><li>connect： 外联行为事件</li><li>process： 进程启动事件</li></ul>
         :type BashType: str
+        :param _LargeCmd: <p>完整版执行命令</p>
+        :type LargeCmd: str
+        :param _LargeCmdDecoded: <p>完整版执行命令(解码后)</p>
+        :type LargeCmdDecoded: str
         """
         self._Id = None
         self._Uuid = None
@@ -13507,6 +13511,8 @@ class BashEventsInfoNew(AbstractModel):
         self._FilePermission = None
         self._FileAccessTime = None
         self._BashType = None
+        self._LargeCmd = None
+        self._LargeCmdDecoded = None
 
     @property
     def Id(self):
@@ -13959,6 +13965,28 @@ class BashEventsInfoNew(AbstractModel):
     def BashType(self, BashType):
         self._BashType = BashType
 
+    @property
+    def LargeCmd(self):
+        r"""<p>完整版执行命令</p>
+        :rtype: str
+        """
+        return self._LargeCmd
+
+    @LargeCmd.setter
+    def LargeCmd(self, LargeCmd):
+        self._LargeCmd = LargeCmd
+
+    @property
+    def LargeCmdDecoded(self):
+        r"""<p>完整版执行命令(解码后)</p>
+        :rtype: str
+        """
+        return self._LargeCmdDecoded
+
+    @LargeCmdDecoded.setter
+    def LargeCmdDecoded(self, LargeCmdDecoded):
+        self._LargeCmdDecoded = LargeCmdDecoded
+
 
     def _deserialize(self, params):
         self._Id = params.get("Id")
@@ -14002,6 +14030,8 @@ class BashEventsInfoNew(AbstractModel):
         self._FilePermission = params.get("FilePermission")
         self._FileAccessTime = params.get("FileAccessTime")
         self._BashType = params.get("BashType")
+        self._LargeCmd = params.get("LargeCmd")
+        self._LargeCmdDecoded = params.get("LargeCmdDecoded")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -51609,6 +51639,87 @@ class DescribeRansomDefenseTrendResponse(AbstractModel):
         self._EventCount = params.get("EventCount")
         self._IndustryCount = params.get("IndustryCount")
         self._CompanyCount = params.get("CompanyCount")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeRaspAutoOpenConfigRequest(AbstractModel):
+    r"""DescribeRaspAutoOpenConfig请求参数结构体
+
+    """
+
+
+class DescribeRaspAutoOpenConfigResponse(AbstractModel):
+    r"""DescribeRaspAutoOpenConfig返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _HostSwitch: <p>主机资产自动开启 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+        :type HostSwitch: int
+        :param _ContainerSwitch: <p>容器资产(容器主机节点+超级节点)自动开启 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+        :type ContainerSwitch: int
+        :param _Config: <p>防护配置，未配置时为默认配置</p>
+        :type Config: :class:`tencentcloud.cwp.v20180228.models.RaspAutoOpenProtectionConfig`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._HostSwitch = None
+        self._ContainerSwitch = None
+        self._Config = None
+        self._RequestId = None
+
+    @property
+    def HostSwitch(self):
+        r"""<p>主机资产自动开启 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+        :rtype: int
+        """
+        return self._HostSwitch
+
+    @HostSwitch.setter
+    def HostSwitch(self, HostSwitch):
+        self._HostSwitch = HostSwitch
+
+    @property
+    def ContainerSwitch(self):
+        r"""<p>容器资产(容器主机节点+超级节点)自动开启 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+        :rtype: int
+        """
+        return self._ContainerSwitch
+
+    @ContainerSwitch.setter
+    def ContainerSwitch(self, ContainerSwitch):
+        self._ContainerSwitch = ContainerSwitch
+
+    @property
+    def Config(self):
+        r"""<p>防护配置，未配置时为默认配置</p>
+        :rtype: :class:`tencentcloud.cwp.v20180228.models.RaspAutoOpenProtectionConfig`
+        """
+        return self._Config
+
+    @Config.setter
+    def Config(self, Config):
+        self._Config = Config
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._HostSwitch = params.get("HostSwitch")
+        self._ContainerSwitch = params.get("ContainerSwitch")
+        if params.get("Config") is not None:
+            self._Config = RaspAutoOpenProtectionConfig()
+            self._Config._deserialize(params.get("Config"))
         self._RequestId = params.get("RequestId")
 
 
@@ -89236,6 +89347,102 @@ class ModifyRansomDefenseStrategyStatusResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class ModifyRaspAutoOpenConfigRequest(AbstractModel):
+    r"""ModifyRaspAutoOpenConfig请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _HostSwitch: <p>主机资产自动开启 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul><p>默认值：0</p>
+        :type HostSwitch: int
+        :param _ContainerSwitch: <p>容器资产自动开启 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul><p>默认值：0</p>
+        :type ContainerSwitch: int
+        :param _Config: <p>防护配置</p>
+        :type Config: :class:`tencentcloud.cwp.v20180228.models.RaspAutoOpenProtectionConfig`
+        """
+        self._HostSwitch = None
+        self._ContainerSwitch = None
+        self._Config = None
+
+    @property
+    def HostSwitch(self):
+        r"""<p>主机资产自动开启 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul><p>默认值：0</p>
+        :rtype: int
+        """
+        return self._HostSwitch
+
+    @HostSwitch.setter
+    def HostSwitch(self, HostSwitch):
+        self._HostSwitch = HostSwitch
+
+    @property
+    def ContainerSwitch(self):
+        r"""<p>容器资产自动开启 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul><p>默认值：0</p>
+        :rtype: int
+        """
+        return self._ContainerSwitch
+
+    @ContainerSwitch.setter
+    def ContainerSwitch(self, ContainerSwitch):
+        self._ContainerSwitch = ContainerSwitch
+
+    @property
+    def Config(self):
+        r"""<p>防护配置</p>
+        :rtype: :class:`tencentcloud.cwp.v20180228.models.RaspAutoOpenProtectionConfig`
+        """
+        return self._Config
+
+    @Config.setter
+    def Config(self, Config):
+        self._Config = Config
+
+
+    def _deserialize(self, params):
+        self._HostSwitch = params.get("HostSwitch")
+        self._ContainerSwitch = params.get("ContainerSwitch")
+        if params.get("Config") is not None:
+            self._Config = RaspAutoOpenProtectionConfig()
+            self._Config._deserialize(params.get("Config"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyRaspAutoOpenConfigResponse(AbstractModel):
+    r"""ModifyRaspAutoOpenConfig返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class ModifyRaspMaxCpuRequest(AbstractModel):
     r"""ModifyRaspMaxCpu请求参数结构体
 
@@ -97525,6 +97732,147 @@ class RaspAttackTypeListItem(AbstractModel):
         self._AttackTypeName = params.get("AttackTypeName")
         self._AttackTypeID = params.get("AttackTypeID")
         self._Source = params.get("Source")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class RaspAutoOpenProtectionConfig(AbstractModel):
+    r"""新增资产自动开启应用防护时使用的防护配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _VulDefEnable: <p>应用攻击防护 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+        :type VulDefEnable: int
+        :param _VulDefMode: <p>检测模式 0:标准 1:重保</p><p>枚举值：</p><ul><li>0： 标准</li><li>1： 重保</li></ul>
+        :type VulDefMode: int
+        :param _VulDefAction: <p>拦截动作 0:仅告警 1:全量拦截 2:仅拦截标准模式告警</p><p>枚举值：</p><ul><li>0： 仅告警</li><li>1： 全量拦截</li><li>2： 仅拦截标准模式告警</li></ul>
+        :type VulDefAction: int
+        :param _MemShellDefEnable: <p>内存马扫描 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+        :type MemShellDefEnable: int
+        :param _SafeInject: <p>更多防护 0:不注入会重启的进程 1:注入</p><p>枚举值：</p><ul><li>0： 不注入会重启的进程</li><li>1： 注入</li></ul>
+        :type SafeInject: int
+        :param _PerformanceLimitCpu: <p>CPU阈值百分比 可配区间50-95</p><p>取值范围：[50, 95]</p><p>默认值：90</p>
+        :type PerformanceLimitCpu: int
+        :param _PerformanceLimitMem: <p>内存阈值百分比 可配区间50-95</p><p>取值范围：[50, 95]</p><p>默认值：90</p>
+        :type PerformanceLimitMem: int
+        :param _PerformanceLimitMemAmount: <p>剩余内存阈值，单位MB，取值100-1024</p><p>取值范围：[100, 1024]</p><p>单位：MB</p><p>默认值：500</p>
+        :type PerformanceLimitMemAmount: int
+        """
+        self._VulDefEnable = None
+        self._VulDefMode = None
+        self._VulDefAction = None
+        self._MemShellDefEnable = None
+        self._SafeInject = None
+        self._PerformanceLimitCpu = None
+        self._PerformanceLimitMem = None
+        self._PerformanceLimitMemAmount = None
+
+    @property
+    def VulDefEnable(self):
+        r"""<p>应用攻击防护 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+        :rtype: int
+        """
+        return self._VulDefEnable
+
+    @VulDefEnable.setter
+    def VulDefEnable(self, VulDefEnable):
+        self._VulDefEnable = VulDefEnable
+
+    @property
+    def VulDefMode(self):
+        r"""<p>检测模式 0:标准 1:重保</p><p>枚举值：</p><ul><li>0： 标准</li><li>1： 重保</li></ul>
+        :rtype: int
+        """
+        return self._VulDefMode
+
+    @VulDefMode.setter
+    def VulDefMode(self, VulDefMode):
+        self._VulDefMode = VulDefMode
+
+    @property
+    def VulDefAction(self):
+        r"""<p>拦截动作 0:仅告警 1:全量拦截 2:仅拦截标准模式告警</p><p>枚举值：</p><ul><li>0： 仅告警</li><li>1： 全量拦截</li><li>2： 仅拦截标准模式告警</li></ul>
+        :rtype: int
+        """
+        return self._VulDefAction
+
+    @VulDefAction.setter
+    def VulDefAction(self, VulDefAction):
+        self._VulDefAction = VulDefAction
+
+    @property
+    def MemShellDefEnable(self):
+        r"""<p>内存马扫描 0:关闭 1:开启</p><p>枚举值：</p><ul><li>0： 关闭</li><li>1： 开启</li></ul>
+        :rtype: int
+        """
+        return self._MemShellDefEnable
+
+    @MemShellDefEnable.setter
+    def MemShellDefEnable(self, MemShellDefEnable):
+        self._MemShellDefEnable = MemShellDefEnable
+
+    @property
+    def SafeInject(self):
+        r"""<p>更多防护 0:不注入会重启的进程 1:注入</p><p>枚举值：</p><ul><li>0： 不注入会重启的进程</li><li>1： 注入</li></ul>
+        :rtype: int
+        """
+        return self._SafeInject
+
+    @SafeInject.setter
+    def SafeInject(self, SafeInject):
+        self._SafeInject = SafeInject
+
+    @property
+    def PerformanceLimitCpu(self):
+        r"""<p>CPU阈值百分比 可配区间50-95</p><p>取值范围：[50, 95]</p><p>默认值：90</p>
+        :rtype: int
+        """
+        return self._PerformanceLimitCpu
+
+    @PerformanceLimitCpu.setter
+    def PerformanceLimitCpu(self, PerformanceLimitCpu):
+        self._PerformanceLimitCpu = PerformanceLimitCpu
+
+    @property
+    def PerformanceLimitMem(self):
+        r"""<p>内存阈值百分比 可配区间50-95</p><p>取值范围：[50, 95]</p><p>默认值：90</p>
+        :rtype: int
+        """
+        return self._PerformanceLimitMem
+
+    @PerformanceLimitMem.setter
+    def PerformanceLimitMem(self, PerformanceLimitMem):
+        self._PerformanceLimitMem = PerformanceLimitMem
+
+    @property
+    def PerformanceLimitMemAmount(self):
+        r"""<p>剩余内存阈值，单位MB，取值100-1024</p><p>取值范围：[100, 1024]</p><p>单位：MB</p><p>默认值：500</p>
+        :rtype: int
+        """
+        return self._PerformanceLimitMemAmount
+
+    @PerformanceLimitMemAmount.setter
+    def PerformanceLimitMemAmount(self, PerformanceLimitMemAmount):
+        self._PerformanceLimitMemAmount = PerformanceLimitMemAmount
+
+
+    def _deserialize(self, params):
+        self._VulDefEnable = params.get("VulDefEnable")
+        self._VulDefMode = params.get("VulDefMode")
+        self._VulDefAction = params.get("VulDefAction")
+        self._MemShellDefEnable = params.get("MemShellDefEnable")
+        self._SafeInject = params.get("SafeInject")
+        self._PerformanceLimitCpu = params.get("PerformanceLimitCpu")
+        self._PerformanceLimitMem = params.get("PerformanceLimitMem")
+        self._PerformanceLimitMemAmount = params.get("PerformanceLimitMemAmount")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

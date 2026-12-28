@@ -9344,6 +9344,87 @@ class ConnectionStateTimeouts(AbstractModel):
         
 
 
+class ConnectionTrackingSpecification(AbstractModel):
+    r"""弹性网卡连接跟踪超时时间配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TcpEstablishedTimeout: <p>TCP ESTABLISHED 状态的连接跟踪超时时间，单位：秒。取值范围 [60, 432000]，默认值 1200。</p>
+        :type TcpEstablishedTimeout: int
+        :param _TcpTimeWaitTimeout: <p>TCP TIME_WAIT 状态的连接跟踪超时时间，单位：秒。取值范围 [10, 120]，默认值 60。</p>
+        :type TcpTimeWaitTimeout: int
+        :param _TcpClosedTimeout: <p>TCP CLOSE 状态的连接跟踪超时时间，单位：秒。取值范围 [3, 30]，默认值 10。</p>
+        :type TcpClosedTimeout: int
+        :param _UdpTimeout: <p>UDP的连接跟踪超时时间，单位：秒。取值范围 [10, 180]，默认值 180。</p>
+        :type UdpTimeout: int
+        """
+        self._TcpEstablishedTimeout = None
+        self._TcpTimeWaitTimeout = None
+        self._TcpClosedTimeout = None
+        self._UdpTimeout = None
+
+    @property
+    def TcpEstablishedTimeout(self):
+        r"""<p>TCP ESTABLISHED 状态的连接跟踪超时时间，单位：秒。取值范围 [60, 432000]，默认值 1200。</p>
+        :rtype: int
+        """
+        return self._TcpEstablishedTimeout
+
+    @TcpEstablishedTimeout.setter
+    def TcpEstablishedTimeout(self, TcpEstablishedTimeout):
+        self._TcpEstablishedTimeout = TcpEstablishedTimeout
+
+    @property
+    def TcpTimeWaitTimeout(self):
+        r"""<p>TCP TIME_WAIT 状态的连接跟踪超时时间，单位：秒。取值范围 [10, 120]，默认值 60。</p>
+        :rtype: int
+        """
+        return self._TcpTimeWaitTimeout
+
+    @TcpTimeWaitTimeout.setter
+    def TcpTimeWaitTimeout(self, TcpTimeWaitTimeout):
+        self._TcpTimeWaitTimeout = TcpTimeWaitTimeout
+
+    @property
+    def TcpClosedTimeout(self):
+        r"""<p>TCP CLOSE 状态的连接跟踪超时时间，单位：秒。取值范围 [3, 30]，默认值 10。</p>
+        :rtype: int
+        """
+        return self._TcpClosedTimeout
+
+    @TcpClosedTimeout.setter
+    def TcpClosedTimeout(self, TcpClosedTimeout):
+        self._TcpClosedTimeout = TcpClosedTimeout
+
+    @property
+    def UdpTimeout(self):
+        r"""<p>UDP的连接跟踪超时时间，单位：秒。取值范围 [10, 180]，默认值 180。</p>
+        :rtype: int
+        """
+        return self._UdpTimeout
+
+    @UdpTimeout.setter
+    def UdpTimeout(self, UdpTimeout):
+        self._UdpTimeout = UdpTimeout
+
+
+    def _deserialize(self, params):
+        self._TcpEstablishedTimeout = params.get("TcpEstablishedTimeout")
+        self._TcpTimeWaitTimeout = params.get("TcpTimeWaitTimeout")
+        self._TcpClosedTimeout = params.get("TcpClosedTimeout")
+        self._UdpTimeout = params.get("UdpTimeout")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class CreateAddressTemplateGroupRequest(AbstractModel):
     r"""CreateAddressTemplateGroup请求参数结构体
 
@@ -16832,26 +16913,11 @@ class CreateTrafficPackagesRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TrafficAmount: 流量包规格。可选值:
-<li>10: 10GB流量，有效期一个月</li>
-<li>50: 50GB流量，有效期一个月</li>
-<li>512: 512GB流量，有效期一个月</li>
-<li>1024: 1TB流量，有效期一个月</li>
-<li>5120: 5TB流量，有效期一个月</li>
-<li>51200: 50TB流量，有效期一个月</li>
-<li>60: 60GB流量，有效期半年</li>
-<li>300: 300GB流量，有效期半年</li>
-<li>3072: 3TB流量，有效期半年</li>
-<li>6144: 6TB流量，有效期半年</li>
-<li>30720: 30TB流量，有效期半年</li>
-<li>61440: 60TB流量，有效期半年</li>
-<li>307200: 300TB流量，有效期半年</li>
+        :param _TrafficAmount: <p>流量包规格。可选值:</p><li>10: 10GB流量，有效期一个月</li><li>50: 50GB流量，有效期一个月</li><li>512: 512GB流量，有效期一个月</li><li>1024: 1TB流量，有效期一个月</li><li>5120: 5TB流量，有效期一个月</li><li>51200: 50TB流量，有效期一个月</li><li>60: 60GB流量，有效期半年</li><li>300: 300GB流量，有效期半年</li><li>3072: 3TB流量，有效期半年</li><li>6144: 6TB流量，有效期半年</li><li>30720: 30TB流量，有效期半年</li><li>61440: 60TB流量，有效期半年</li><li>307200: 300TB流量，有效期半年</li>
         :type TrafficAmount: int
-        :param _TrafficPackageCount: 流量包数量，可选范围 1~20。
+        :param _TrafficPackageCount: <p>流量包数量，可选范围 1~20。</p>
         :type TrafficPackageCount: int
-        :param _DeductType: 抵扣类型，默认为 FULL_TIME，可选值: 
-<li>FULL_TIME: 全时流量包</li>
-<li>IDLE_TIME: 闲时流量包</li>
+        :param _DeductType: <p>抵扣类型，默认为 FULL_TIME，可选值: </p><li>FULL_TIME: 全时流量包</li><li>IDLE_TIME: 闲时流量包</li>
         :type DeductType: str
         """
         self._TrafficAmount = None
@@ -16860,20 +16926,7 @@ class CreateTrafficPackagesRequest(AbstractModel):
 
     @property
     def TrafficAmount(self):
-        r"""流量包规格。可选值:
-<li>10: 10GB流量，有效期一个月</li>
-<li>50: 50GB流量，有效期一个月</li>
-<li>512: 512GB流量，有效期一个月</li>
-<li>1024: 1TB流量，有效期一个月</li>
-<li>5120: 5TB流量，有效期一个月</li>
-<li>51200: 50TB流量，有效期一个月</li>
-<li>60: 60GB流量，有效期半年</li>
-<li>300: 300GB流量，有效期半年</li>
-<li>3072: 3TB流量，有效期半年</li>
-<li>6144: 6TB流量，有效期半年</li>
-<li>30720: 30TB流量，有效期半年</li>
-<li>61440: 60TB流量，有效期半年</li>
-<li>307200: 300TB流量，有效期半年</li>
+        r"""<p>流量包规格。可选值:</p><li>10: 10GB流量，有效期一个月</li><li>50: 50GB流量，有效期一个月</li><li>512: 512GB流量，有效期一个月</li><li>1024: 1TB流量，有效期一个月</li><li>5120: 5TB流量，有效期一个月</li><li>51200: 50TB流量，有效期一个月</li><li>60: 60GB流量，有效期半年</li><li>300: 300GB流量，有效期半年</li><li>3072: 3TB流量，有效期半年</li><li>6144: 6TB流量，有效期半年</li><li>30720: 30TB流量，有效期半年</li><li>61440: 60TB流量，有效期半年</li><li>307200: 300TB流量，有效期半年</li>
         :rtype: int
         """
         return self._TrafficAmount
@@ -16884,7 +16937,7 @@ class CreateTrafficPackagesRequest(AbstractModel):
 
     @property
     def TrafficPackageCount(self):
-        r"""流量包数量，可选范围 1~20。
+        r"""<p>流量包数量，可选范围 1~20。</p>
         :rtype: int
         """
         return self._TrafficPackageCount
@@ -16895,9 +16948,7 @@ class CreateTrafficPackagesRequest(AbstractModel):
 
     @property
     def DeductType(self):
-        r"""抵扣类型，默认为 FULL_TIME，可选值: 
-<li>FULL_TIME: 全时流量包</li>
-<li>IDLE_TIME: 闲时流量包</li>
+        r"""<p>抵扣类型，默认为 FULL_TIME，可选值: </p><li>FULL_TIME: 全时流量包</li><li>IDLE_TIME: 闲时流量包</li>
         :rtype: str
         """
         return self._DeductType
@@ -16928,7 +16979,7 @@ class CreateTrafficPackagesResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TrafficPackageSet: 创建的流量包ID列表。
+        :param _TrafficPackageSet: <p>创建的流量包ID列表。</p>
         :type TrafficPackageSet: list of str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -16938,7 +16989,7 @@ class CreateTrafficPackagesResponse(AbstractModel):
 
     @property
     def TrafficPackageSet(self):
-        r"""创建的流量包ID列表。
+        r"""<p>创建的流量包ID列表。</p>
         :rtype: list of str
         """
         return self._TrafficPackageSet
@@ -28116,43 +28167,43 @@ class DescribeCrossBorderComplianceRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ServiceProvider: （精确匹配）服务商，可选值：`UNICOM`。
+        :param _ServiceProvider: <p>（精确匹配）服务商，可选值：<code>UNICOM</code>。</p>
         :type ServiceProvider: str
-        :param _ComplianceId: （精确匹配）合规化审批单`ID`。
+        :param _ComplianceId: <p>（精确匹配）合规化审批单<code>ID</code>。</p>
         :type ComplianceId: int
-        :param _Company: （模糊查询）公司名称。
+        :param _Company: <p>（模糊查询）公司名称。</p>
         :type Company: str
-        :param _UniformSocialCreditCode: （精确匹配）统一社会信用代码。
+        :param _UniformSocialCreditCode: <p>（精确匹配）统一社会信用代码。</p>
         :type UniformSocialCreditCode: str
-        :param _LegalPerson: （模糊查询）法定代表人。
+        :param _LegalPerson: <p>（模糊查询）法定代表人。</p>
         :type LegalPerson: str
-        :param _LegalPersonId: （精确查询）法人身份证号。
+        :param _LegalPersonId: <p>（精确查询）法人身份证号。</p>
         :type LegalPersonId: str
-        :param _IssuingAuthority: （模糊查询）发证机关。
+        :param _IssuingAuthority: <p>（模糊查询）发证机关。</p>
         :type IssuingAuthority: str
-        :param _BusinessAddress: （模糊查询）营业执照住所。
+        :param _BusinessAddress: <p>（模糊查询）营业执照住所。</p>
         :type BusinessAddress: str
-        :param _PostCode: （精确匹配）邮编。
+        :param _PostCode: <p>（精确匹配）邮编。</p>
         :type PostCode: int
-        :param _Manager: （模糊查询）经办人。
+        :param _Manager: <p>（模糊查询）经办人。</p>
         :type Manager: str
-        :param _ManagerId: （精确查询）经办人身份证号。
+        :param _ManagerId: <p>（精确查询）经办人身份证号。</p>
         :type ManagerId: str
-        :param _ManagerAddress: （模糊查询）经办人身份证地址。
+        :param _ManagerAddress: <p>（模糊查询）经办人身份证地址。</p>
         :type ManagerAddress: str
-        :param _ManagerTelephone: （精确匹配）经办人联系电话。
+        :param _ManagerTelephone: <p>（精确匹配）经办人联系电话。</p>
         :type ManagerTelephone: str
-        :param _Email: （精确匹配）电子邮箱。
+        :param _Email: <p>（精确匹配）电子邮箱。</p>
         :type Email: str
-        :param _ServiceStartDate: （精确匹配）服务开始日期，如：`2020-07-28`。
+        :param _ServiceStartDate: <p>（精确匹配）服务开始日期，如：<code>2020-07-28</code>。</p>
         :type ServiceStartDate: str
-        :param _ServiceEndDate: （精确匹配）服务结束日期，如：`2021-07-28`。
+        :param _ServiceEndDate: <p>（精确匹配）服务结束日期，如：<code>2021-07-28</code>。</p>
         :type ServiceEndDate: str
-        :param _State: （精确匹配）状态。待审批：`PENDING`，通过：`APPROVED `，拒绝：`DENY`。
+        :param _State: <p>（精确匹配）状态。待审批：<code>PENDING</code>，通过：<code>APPROVED</code>，拒绝：<code>DENY</code>。</p>
         :type State: str
-        :param _Offset: 偏移量
+        :param _Offset: <p>偏移量</p>
         :type Offset: int
-        :param _Limit: 返回数量
+        :param _Limit: <p>返回数量</p>
         :type Limit: int
         """
         self._ServiceProvider = None
@@ -28177,7 +28228,7 @@ class DescribeCrossBorderComplianceRequest(AbstractModel):
 
     @property
     def ServiceProvider(self):
-        r"""（精确匹配）服务商，可选值：`UNICOM`。
+        r"""<p>（精确匹配）服务商，可选值：<code>UNICOM</code>。</p>
         :rtype: str
         """
         return self._ServiceProvider
@@ -28188,7 +28239,7 @@ class DescribeCrossBorderComplianceRequest(AbstractModel):
 
     @property
     def ComplianceId(self):
-        r"""（精确匹配）合规化审批单`ID`。
+        r"""<p>（精确匹配）合规化审批单<code>ID</code>。</p>
         :rtype: int
         """
         return self._ComplianceId
@@ -28199,7 +28250,7 @@ class DescribeCrossBorderComplianceRequest(AbstractModel):
 
     @property
     def Company(self):
-        r"""（模糊查询）公司名称。
+        r"""<p>（模糊查询）公司名称。</p>
         :rtype: str
         """
         return self._Company
@@ -28210,7 +28261,7 @@ class DescribeCrossBorderComplianceRequest(AbstractModel):
 
     @property
     def UniformSocialCreditCode(self):
-        r"""（精确匹配）统一社会信用代码。
+        r"""<p>（精确匹配）统一社会信用代码。</p>
         :rtype: str
         """
         return self._UniformSocialCreditCode
@@ -28221,7 +28272,7 @@ class DescribeCrossBorderComplianceRequest(AbstractModel):
 
     @property
     def LegalPerson(self):
-        r"""（模糊查询）法定代表人。
+        r"""<p>（模糊查询）法定代表人。</p>
         :rtype: str
         """
         return self._LegalPerson
@@ -28232,7 +28283,7 @@ class DescribeCrossBorderComplianceRequest(AbstractModel):
 
     @property
     def LegalPersonId(self):
-        r"""（精确查询）法人身份证号。
+        r"""<p>（精确查询）法人身份证号。</p>
         :rtype: str
         """
         return self._LegalPersonId
@@ -28243,7 +28294,7 @@ class DescribeCrossBorderComplianceRequest(AbstractModel):
 
     @property
     def IssuingAuthority(self):
-        r"""（模糊查询）发证机关。
+        r"""<p>（模糊查询）发证机关。</p>
         :rtype: str
         """
         return self._IssuingAuthority
@@ -28254,7 +28305,7 @@ class DescribeCrossBorderComplianceRequest(AbstractModel):
 
     @property
     def BusinessAddress(self):
-        r"""（模糊查询）营业执照住所。
+        r"""<p>（模糊查询）营业执照住所。</p>
         :rtype: str
         """
         return self._BusinessAddress
@@ -28265,7 +28316,7 @@ class DescribeCrossBorderComplianceRequest(AbstractModel):
 
     @property
     def PostCode(self):
-        r"""（精确匹配）邮编。
+        r"""<p>（精确匹配）邮编。</p>
         :rtype: int
         """
         return self._PostCode
@@ -28276,7 +28327,7 @@ class DescribeCrossBorderComplianceRequest(AbstractModel):
 
     @property
     def Manager(self):
-        r"""（模糊查询）经办人。
+        r"""<p>（模糊查询）经办人。</p>
         :rtype: str
         """
         return self._Manager
@@ -28287,7 +28338,7 @@ class DescribeCrossBorderComplianceRequest(AbstractModel):
 
     @property
     def ManagerId(self):
-        r"""（精确查询）经办人身份证号。
+        r"""<p>（精确查询）经办人身份证号。</p>
         :rtype: str
         """
         return self._ManagerId
@@ -28298,7 +28349,7 @@ class DescribeCrossBorderComplianceRequest(AbstractModel):
 
     @property
     def ManagerAddress(self):
-        r"""（模糊查询）经办人身份证地址。
+        r"""<p>（模糊查询）经办人身份证地址。</p>
         :rtype: str
         """
         return self._ManagerAddress
@@ -28309,7 +28360,7 @@ class DescribeCrossBorderComplianceRequest(AbstractModel):
 
     @property
     def ManagerTelephone(self):
-        r"""（精确匹配）经办人联系电话。
+        r"""<p>（精确匹配）经办人联系电话。</p>
         :rtype: str
         """
         return self._ManagerTelephone
@@ -28320,7 +28371,7 @@ class DescribeCrossBorderComplianceRequest(AbstractModel):
 
     @property
     def Email(self):
-        r"""（精确匹配）电子邮箱。
+        r"""<p>（精确匹配）电子邮箱。</p>
         :rtype: str
         """
         return self._Email
@@ -28331,7 +28382,7 @@ class DescribeCrossBorderComplianceRequest(AbstractModel):
 
     @property
     def ServiceStartDate(self):
-        r"""（精确匹配）服务开始日期，如：`2020-07-28`。
+        r"""<p>（精确匹配）服务开始日期，如：<code>2020-07-28</code>。</p>
         :rtype: str
         """
         return self._ServiceStartDate
@@ -28342,7 +28393,7 @@ class DescribeCrossBorderComplianceRequest(AbstractModel):
 
     @property
     def ServiceEndDate(self):
-        r"""（精确匹配）服务结束日期，如：`2021-07-28`。
+        r"""<p>（精确匹配）服务结束日期，如：<code>2021-07-28</code>。</p>
         :rtype: str
         """
         return self._ServiceEndDate
@@ -28353,7 +28404,7 @@ class DescribeCrossBorderComplianceRequest(AbstractModel):
 
     @property
     def State(self):
-        r"""（精确匹配）状态。待审批：`PENDING`，通过：`APPROVED `，拒绝：`DENY`。
+        r"""<p>（精确匹配）状态。待审批：<code>PENDING</code>，通过：<code>APPROVED</code>，拒绝：<code>DENY</code>。</p>
         :rtype: str
         """
         return self._State
@@ -28364,7 +28415,7 @@ class DescribeCrossBorderComplianceRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""偏移量
+        r"""<p>偏移量</p>
         :rtype: int
         """
         return self._Offset
@@ -28375,7 +28426,7 @@ class DescribeCrossBorderComplianceRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""返回数量
+        r"""<p>返回数量</p>
         :rtype: int
         """
         return self._Limit
@@ -28422,9 +28473,9 @@ class DescribeCrossBorderComplianceResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CrossBorderComplianceSet: 合规化审批单列表。
+        :param _CrossBorderComplianceSet: <p>合规化审批单列表。</p>
         :type CrossBorderComplianceSet: list of CrossBorderCompliance
-        :param _TotalCount: 合规化审批单总数。
+        :param _TotalCount: <p>合规化审批单总数。</p>
         :type TotalCount: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -28435,7 +28486,7 @@ class DescribeCrossBorderComplianceResponse(AbstractModel):
 
     @property
     def CrossBorderComplianceSet(self):
-        r"""合规化审批单列表。
+        r"""<p>合规化审批单列表。</p>
         :rtype: list of CrossBorderCompliance
         """
         return self._CrossBorderComplianceSet
@@ -28446,7 +28497,7 @@ class DescribeCrossBorderComplianceResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""合规化审批单总数。
+        r"""<p>合规化审批单总数。</p>
         :rtype: int
         """
         return self._TotalCount
@@ -56325,29 +56376,29 @@ class ModifyNetworkInterfaceAttributeRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _NetworkInterfaceId: 弹性网卡实例ID，例如：eni-pxir56ns。可通过[DescribeNetworkInterfaces](https://cloud.tencent.com/document/product/215/15817)接口获取。
-
+        :param _NetworkInterfaceId: <p>弹性网卡实例ID，例如：eni-pxir56ns。可通过<a href="https://cloud.tencent.com/document/product/215/15817">DescribeNetworkInterfaces</a>接口获取。</p>
         :type NetworkInterfaceId: str
-        :param _NetworkInterfaceName: 弹性网卡名称，最大长度不能超过60个字节。
+        :param _NetworkInterfaceName: <p>弹性网卡名称，最大长度不能超过60个字节。</p>
         :type NetworkInterfaceName: str
-        :param _NetworkInterfaceDescription: 弹性网卡描述，可任意命名，但不得超过60个字符。
+        :param _NetworkInterfaceDescription: <p>弹性网卡描述，可任意命名，但不得超过60个字符。</p>
         :type NetworkInterfaceDescription: str
-        :param _SecurityGroupIds: 指定绑定的安全组，例如:['sg-1dd51d']。可通过[DescribeSecurityGroups](https://cloud.tencent.com/document/product/215/15808)接口获取。
-
+        :param _SecurityGroupIds: <p>指定绑定的安全组，例如:[&#39;sg-1dd51d&#39;]。可通过<a href="https://cloud.tencent.com/document/product/215/15808">DescribeSecurityGroups</a>接口获取。</p>
         :type SecurityGroupIds: list of str
-        :param _TrunkingFlag: 网卡trunking模式设置，Enable-开启，Disable--关闭，默认关闭。
+        :param _TrunkingFlag: <p>网卡trunking模式设置，Enable-开启，Disable--关闭，默认关闭。</p>
         :type TrunkingFlag: str
+        :param _ConnectionTrackingSpecification: <p>连接跟踪超时时间配置，单位：秒。</p><p>只修改结构体内填写的字段，未填写的字段保持原值不变。</p>
+        :type ConnectionTrackingSpecification: :class:`tencentcloud.vpc.v20170312.models.ConnectionTrackingSpecification`
         """
         self._NetworkInterfaceId = None
         self._NetworkInterfaceName = None
         self._NetworkInterfaceDescription = None
         self._SecurityGroupIds = None
         self._TrunkingFlag = None
+        self._ConnectionTrackingSpecification = None
 
     @property
     def NetworkInterfaceId(self):
-        r"""弹性网卡实例ID，例如：eni-pxir56ns。可通过[DescribeNetworkInterfaces](https://cloud.tencent.com/document/product/215/15817)接口获取。
-
+        r"""<p>弹性网卡实例ID，例如：eni-pxir56ns。可通过<a href="https://cloud.tencent.com/document/product/215/15817">DescribeNetworkInterfaces</a>接口获取。</p>
         :rtype: str
         """
         return self._NetworkInterfaceId
@@ -56358,7 +56409,7 @@ class ModifyNetworkInterfaceAttributeRequest(AbstractModel):
 
     @property
     def NetworkInterfaceName(self):
-        r"""弹性网卡名称，最大长度不能超过60个字节。
+        r"""<p>弹性网卡名称，最大长度不能超过60个字节。</p>
         :rtype: str
         """
         return self._NetworkInterfaceName
@@ -56369,7 +56420,7 @@ class ModifyNetworkInterfaceAttributeRequest(AbstractModel):
 
     @property
     def NetworkInterfaceDescription(self):
-        r"""弹性网卡描述，可任意命名，但不得超过60个字符。
+        r"""<p>弹性网卡描述，可任意命名，但不得超过60个字符。</p>
         :rtype: str
         """
         return self._NetworkInterfaceDescription
@@ -56380,8 +56431,7 @@ class ModifyNetworkInterfaceAttributeRequest(AbstractModel):
 
     @property
     def SecurityGroupIds(self):
-        r"""指定绑定的安全组，例如:['sg-1dd51d']。可通过[DescribeSecurityGroups](https://cloud.tencent.com/document/product/215/15808)接口获取。
-
+        r"""<p>指定绑定的安全组，例如:[&#39;sg-1dd51d&#39;]。可通过<a href="https://cloud.tencent.com/document/product/215/15808">DescribeSecurityGroups</a>接口获取。</p>
         :rtype: list of str
         """
         return self._SecurityGroupIds
@@ -56392,7 +56442,7 @@ class ModifyNetworkInterfaceAttributeRequest(AbstractModel):
 
     @property
     def TrunkingFlag(self):
-        r"""网卡trunking模式设置，Enable-开启，Disable--关闭，默认关闭。
+        r"""<p>网卡trunking模式设置，Enable-开启，Disable--关闭，默认关闭。</p>
         :rtype: str
         """
         return self._TrunkingFlag
@@ -56401,6 +56451,17 @@ class ModifyNetworkInterfaceAttributeRequest(AbstractModel):
     def TrunkingFlag(self, TrunkingFlag):
         self._TrunkingFlag = TrunkingFlag
 
+    @property
+    def ConnectionTrackingSpecification(self):
+        r"""<p>连接跟踪超时时间配置，单位：秒。</p><p>只修改结构体内填写的字段，未填写的字段保持原值不变。</p>
+        :rtype: :class:`tencentcloud.vpc.v20170312.models.ConnectionTrackingSpecification`
+        """
+        return self._ConnectionTrackingSpecification
+
+    @ConnectionTrackingSpecification.setter
+    def ConnectionTrackingSpecification(self, ConnectionTrackingSpecification):
+        self._ConnectionTrackingSpecification = ConnectionTrackingSpecification
+
 
     def _deserialize(self, params):
         self._NetworkInterfaceId = params.get("NetworkInterfaceId")
@@ -56408,6 +56469,9 @@ class ModifyNetworkInterfaceAttributeRequest(AbstractModel):
         self._NetworkInterfaceDescription = params.get("NetworkInterfaceDescription")
         self._SecurityGroupIds = params.get("SecurityGroupIds")
         self._TrunkingFlag = params.get("TrunkingFlag")
+        if params.get("ConnectionTrackingSpecification") is not None:
+            self._ConnectionTrackingSpecification = ConnectionTrackingSpecification()
+            self._ConnectionTrackingSpecification._deserialize(params.get("ConnectionTrackingSpecification"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -73509,25 +73573,25 @@ class TrafficPackage(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TrafficPackageId: 流量包唯一ID
+        :param _TrafficPackageId: <p>流量包唯一ID</p>
         :type TrafficPackageId: str
-        :param _TrafficPackageName: 流量包名称
+        :param _TrafficPackageName: <p>流量包名称</p>
         :type TrafficPackageName: str
-        :param _TotalAmount: 流量包总量，单位GB
+        :param _TotalAmount: <p>流量包总量，单位GB</p>
         :type TotalAmount: float
-        :param _RemainingAmount: 流量包剩余量，单位GB
+        :param _RemainingAmount: <p>流量包剩余量，单位GB</p>
         :type RemainingAmount: float
-        :param _Status: 流量包状态，可能的值有: AVAILABLE-可用状态， EXPIRED-已过期， EXHAUSTED-已用完， REFUNDED-已退还， DELETED-已删除
+        :param _Status: <p>流量包状态，可能的值有: AVAILABLE-可用状态， EXPIRED-已过期， EXHAUSTED-已用完， REFUNDED-已退还， DELETED-已删除</p>
         :type Status: str
-        :param _CreatedTime: 流量包创建时间
+        :param _CreatedTime: <p>流量包创建时间</p>
         :type CreatedTime: str
-        :param _Deadline: 流量包截止时间
+        :param _Deadline: <p>流量包截止时间</p>
         :type Deadline: str
-        :param _UsedAmount: 已使用的流量，单位GB
+        :param _UsedAmount: <p>已使用的流量，单位GB</p>
         :type UsedAmount: float
-        :param _TagSet: 流量包标签
+        :param _TagSet: <p>流量包标签</p>
         :type TagSet: list of Tag
-        :param _DeductType: 区分闲时流量包与全时流量包
+        :param _DeductType: <p>区分闲时流量包与全时流量包</p>
         :type DeductType: str
         """
         self._TrafficPackageId = None
@@ -73543,7 +73607,7 @@ class TrafficPackage(AbstractModel):
 
     @property
     def TrafficPackageId(self):
-        r"""流量包唯一ID
+        r"""<p>流量包唯一ID</p>
         :rtype: str
         """
         return self._TrafficPackageId
@@ -73554,7 +73618,7 @@ class TrafficPackage(AbstractModel):
 
     @property
     def TrafficPackageName(self):
-        r"""流量包名称
+        r"""<p>流量包名称</p>
         :rtype: str
         """
         return self._TrafficPackageName
@@ -73565,7 +73629,7 @@ class TrafficPackage(AbstractModel):
 
     @property
     def TotalAmount(self):
-        r"""流量包总量，单位GB
+        r"""<p>流量包总量，单位GB</p>
         :rtype: float
         """
         return self._TotalAmount
@@ -73576,7 +73640,7 @@ class TrafficPackage(AbstractModel):
 
     @property
     def RemainingAmount(self):
-        r"""流量包剩余量，单位GB
+        r"""<p>流量包剩余量，单位GB</p>
         :rtype: float
         """
         return self._RemainingAmount
@@ -73587,7 +73651,7 @@ class TrafficPackage(AbstractModel):
 
     @property
     def Status(self):
-        r"""流量包状态，可能的值有: AVAILABLE-可用状态， EXPIRED-已过期， EXHAUSTED-已用完， REFUNDED-已退还， DELETED-已删除
+        r"""<p>流量包状态，可能的值有: AVAILABLE-可用状态， EXPIRED-已过期， EXHAUSTED-已用完， REFUNDED-已退还， DELETED-已删除</p>
         :rtype: str
         """
         return self._Status
@@ -73598,7 +73662,7 @@ class TrafficPackage(AbstractModel):
 
     @property
     def CreatedTime(self):
-        r"""流量包创建时间
+        r"""<p>流量包创建时间</p>
         :rtype: str
         """
         return self._CreatedTime
@@ -73609,7 +73673,7 @@ class TrafficPackage(AbstractModel):
 
     @property
     def Deadline(self):
-        r"""流量包截止时间
+        r"""<p>流量包截止时间</p>
         :rtype: str
         """
         return self._Deadline
@@ -73620,7 +73684,7 @@ class TrafficPackage(AbstractModel):
 
     @property
     def UsedAmount(self):
-        r"""已使用的流量，单位GB
+        r"""<p>已使用的流量，单位GB</p>
         :rtype: float
         """
         return self._UsedAmount
@@ -73631,7 +73695,7 @@ class TrafficPackage(AbstractModel):
 
     @property
     def TagSet(self):
-        r"""流量包标签
+        r"""<p>流量包标签</p>
         :rtype: list of Tag
         """
         return self._TagSet
@@ -73642,7 +73706,7 @@ class TrafficPackage(AbstractModel):
 
     @property
     def DeductType(self):
-        r"""区分闲时流量包与全时流量包
+        r"""<p>区分闲时流量包与全时流量包</p>
         :rtype: str
         """
         return self._DeductType

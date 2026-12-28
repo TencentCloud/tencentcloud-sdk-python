@@ -367,6 +367,11 @@ class TeoClient(AbstractClient):
     def CreateConfigGroupVersion(self, request):
         r"""在版本管理模式下，用于创建指定配置组的新版本。
 
+        配置内容有两种提交方式，请根据待提交版本配置的大小通过 InputType 参数指定：
+
+        - InputType 为 Content（或不传）：仅适用于不超过 10 MB 的配置，通过本接口的 Content 参数直接提交版本配置。
+        - InputType 为 UploadId：适用于不超过 20 MB 的配置，一般在配置文件大小超过 10 MB 时使用。需先调用创建站点大配置文件上传链接接口（CreateLargeContentUpload）获取临时上传链接（UploadUrl）和上传编号（UploadId），并参考该接口出参 UploadUrl 的上传指引完成配置文件上传；上传完成后，将该接口返回的 UploadId 传入本接口的 UploadId 参数以完成创建指定配置组的新版本。
+
         :param request: Request instance for CreateConfigGroupVersion.
         :type request: :class:`tencentcloud.teo.v20220901.models.CreateConfigGroupVersionRequest`
         :rtype: :class:`tencentcloud.teo.v20220901.models.CreateConfigGroupVersionResponse`
@@ -2190,7 +2195,12 @@ class TeoClient(AbstractClient):
 
 
     def DescribeConfigGroupVersionDetail(self, request):
-        r"""在版本管理模式下，用于获取版本的详细信息，包括版本 ID、描述、状态、创建时间、所属配置组信息以及版本配置文件的内容。版本管理功能内测中，当前仅白名单开放。
+        r"""在版本管理模式下，用于获取版本的详细信息，包括版本 ID、描述、状态、创建时间、所属配置组信息以及版本配置文件的内容。
+
+        版本配置文件的内容根据文件大小采用以下两种返回方式：
+
+        - 不超过 10 MB：同时返回 Content（版本文件的内容）和 ContentDownloadUrl（版本文件的下载链接）参数，您可以通过任一参数获取版本配置文件的内容。
+        - 超过 10 MB：仅返回 ContentDownloadUrl 参数，Content 为空。您可以通过 ContentDownloadUrl 返回的下载链接获取版本配置文件，具体下载方式请参考出参 ContentDownloadUrl 的参数描述。
 
         :param request: Request instance for DescribeConfigGroupVersionDetail.
         :type request: :class:`tencentcloud.teo.v20220901.models.DescribeConfigGroupVersionDetailRequest`
@@ -2894,6 +2904,29 @@ class TeoClient(AbstractClient):
             body = self.call("DescribeInferenceServiceDeploymentRecords", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeInferenceServiceDeploymentRecordsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeInferenceServiceInstances(self, request):
+        r"""用于查询指定推理服务的实例列表，常用于查看推理服务的部署实例及其运行状态。
+
+        :param request: Request instance for DescribeInferenceServiceInstances.
+        :type request: :class:`tencentcloud.teo.v20220901.models.DescribeInferenceServiceInstancesRequest`
+        :rtype: :class:`tencentcloud.teo.v20220901.models.DescribeInferenceServiceInstancesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeInferenceServiceInstances", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeInferenceServiceInstancesResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -4410,7 +4443,11 @@ class TeoClient(AbstractClient):
 
 
     def ExportZoneConfig(self, request):
-        r"""导出站点配置接口，本接口支持用户根据需要的配置项进行配置导出，导出的配置用于导入站点配置接口（ImportZoneConfig）进行配置导入。
+        r"""导出站点配置接口，本接口支持用户根据需要的配置项进行配置导出，导出的配置用于导入站点配置接口（[ImportZoneConfig](https://cloud.tencent.com/document/product/1552/113229)）进行配置导入。
+
+        导出的配置内容根据配置文件大小采用以下两种返回方式：
+        - 不超过 10 MB：同时返回 Content（导出的配置内容）和 ContentDownloadUrl（配置文件下载链接）参数，您可以通过任一参数获取导出的配置内容。
+        - 超过 10 MB：仅返回 ContentDownloadUrl 参数，Content 为空。您可以通过 ContentDownloadUrl 返回的下载链接获取配置文件，具体下载方式请参考出参 ContentDownloadUrl 的参数描述。
 
         :param request: Request instance for ExportZoneConfig.
         :type request: :class:`tencentcloud.teo.v20220901.models.ExportZoneConfigRequest`
@@ -4480,7 +4517,12 @@ class TeoClient(AbstractClient):
 
 
     def ImportZoneConfig(self, request):
-        r"""导入站点配置接口，本接口支持站点配置文件的快速导入，发起导入后接口会返回对应的任务 ID（TaskId），用户需通过查询站点配置导入结果接口（DescribeZoneConfigImportResult）获取本次导入任务执行的结果。
+        r"""导入站点配置接口，本接口支持站点配置文件的快速导入，发起导入后接口会返回对应的任务 ID（TaskId），用户需通过查询站点配置导入结果接口（[DescribeZoneConfigImportResult](https://cloud.tencent.com/document/product/1552/113231)）获取本次导入任务执行的结果。
+
+        配置内容支持以下两种提交方式，请根据待导入配置内容的大小通过 InputType 参数指定：
+
+        - InputType 为 Content（或不传）：仅适用于不超过 10 MB 的配置，通过本接口的 Content 参数直接提交待导入的配置内容。
+        - InputType 为 UploadId：适用于不超过 20 MB 的配置，一般在配置文件大小超过 10 MB 时使用。需先调用创建站点大配置文件上传链接接口（CreateLargeContentUpload）获取临时上传链接（UploadUrl）和上传编号（UploadId），并参考该接口出参 UploadUrl 的上传指引完成配置文件上传；上传完成后，将该接口返回的 UploadId 传入本接口的 UploadId 参数以完成配置的导入。
 
         :param request: Request instance for ImportZoneConfig.
         :type request: :class:`tencentcloud.teo.v20220901.models.ImportZoneConfigRequest`

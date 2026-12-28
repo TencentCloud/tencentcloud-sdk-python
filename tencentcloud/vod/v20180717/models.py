@@ -11183,10 +11183,13 @@ class AigcAudioReferenceAudioInfo(AbstractModel):
         :type FileId: str
         :param _Url: <p>音频文件 URL，需要外网可访问。当 Type 取值为 Url 时，本参数有效。</p>
         :type Url: str
+        :param _ReferenceType: <p>参考类型。</p><p>枚举值：</p><ul><li>reference： 参考音乐控制音乐生成。</li><li>vocal： 参考音色控制音乐生成。</li><li>melody： 参考旋律控制音乐生成。</li></ul>
+        :type ReferenceType: str
         """
         self._Type = None
         self._FileId = None
         self._Url = None
+        self._ReferenceType = None
 
     @property
     def Type(self):
@@ -11221,6 +11224,84 @@ class AigcAudioReferenceAudioInfo(AbstractModel):
     def Url(self, Url):
         self._Url = Url
 
+    @property
+    def ReferenceType(self):
+        r"""<p>参考类型。</p><p>枚举值：</p><ul><li>reference： 参考音乐控制音乐生成。</li><li>vocal： 参考音色控制音乐生成。</li><li>melody： 参考旋律控制音乐生成。</li></ul>
+        :rtype: str
+        """
+        return self._ReferenceType
+
+    @ReferenceType.setter
+    def ReferenceType(self, ReferenceType):
+        self._ReferenceType = ReferenceType
+
+
+    def _deserialize(self, params):
+        self._Type = params.get("Type")
+        self._FileId = params.get("FileId")
+        self._Url = params.get("Url")
+        self._ReferenceType = params.get("ReferenceType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AigcAudioReferenceImageInfo(AbstractModel):
+    r"""用于AIGC音频生成的参考图片素材。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Type: <p>输入的视频文件类型。取值有： <li>File：点播媒体文件；</li> <li>Url：可访问的 Url；</li></p>
+        :type Type: str
+        :param _FileId: <p>视频文件的媒体文件 ID，即该文件在云点播上的全局唯一标识符，在上传成功后由云点播后台分配。可以在 <a href="/document/product/266/7830">视频上传完成事件通知</a> 或 <a href="https://console.cloud.tencent.com/vod/media">云点播控制台</a> 获取该字段。当 Type 取值为 File 时，本参数有效。</p>
+        :type FileId: str
+        :param _Url: <p>参考图片URL，需要外网可访问。当 Type 取值为 Url 时，本参数有效。</p>
+        :type Url: str
+        """
+        self._Type = None
+        self._FileId = None
+        self._Url = None
+
+    @property
+    def Type(self):
+        r"""<p>输入的视频文件类型。取值有： <li>File：点播媒体文件；</li> <li>Url：可访问的 Url；</li></p>
+        :rtype: str
+        """
+        return self._Type
+
+    @Type.setter
+    def Type(self, Type):
+        self._Type = Type
+
+    @property
+    def FileId(self):
+        r"""<p>视频文件的媒体文件 ID，即该文件在云点播上的全局唯一标识符，在上传成功后由云点播后台分配。可以在 <a href="/document/product/266/7830">视频上传完成事件通知</a> 或 <a href="https://console.cloud.tencent.com/vod/media">云点播控制台</a> 获取该字段。当 Type 取值为 File 时，本参数有效。</p>
+        :rtype: str
+        """
+        return self._FileId
+
+    @FileId.setter
+    def FileId(self, FileId):
+        self._FileId = FileId
+
+    @property
+    def Url(self):
+        r"""<p>参考图片URL，需要外网可访问。当 Type 取值为 Url 时，本参数有效。</p>
+        :rtype: str
+        """
+        return self._Url
+
+    @Url.setter
+    def Url(self, Url):
+        self._Url = Url
+
 
     def _deserialize(self, params):
         self._Type = params.get("Type")
@@ -11237,7 +11318,7 @@ class AigcAudioReferenceAudioInfo(AbstractModel):
 
 
 class AigcAudioReferenceVideoInfo(AbstractModel):
-    r"""用于AIGC视频生成的参考视频素材。
+    r"""用于AIGC音频生成的参考视频素材。
 
     """
 
@@ -11466,6 +11547,8 @@ class AigcAudioTaskInput(AbstractModel):
         :type NegativePrompt: str
         :param _AudioInfos: <p>参考音频信息</p>
         :type AudioInfos: list of AigcAudioReferenceAudioInfo
+        :param _ImageInfos: <p>参考图片信息。</p>
+        :type ImageInfos: list of AigcAudioReferenceImageInfo
         :param _VideoInfos: <p>参考视频信息</p>
         :type VideoInfos: list of AigcAudioReferenceVideoInfo
         :param _EnhancePrompt: <p>是否自动优化提示词。开启时将自动优化传入的Prompt，以提升生成质量。取值有： <li>Enabled：开启；</li> <li>Disabled：关闭；</li></p>
@@ -11481,6 +11564,7 @@ class AigcAudioTaskInput(AbstractModel):
         self._Prompt = None
         self._NegativePrompt = None
         self._AudioInfos = None
+        self._ImageInfos = None
         self._VideoInfos = None
         self._EnhancePrompt = None
         self._OutputConfig = None
@@ -11553,6 +11637,17 @@ class AigcAudioTaskInput(AbstractModel):
         self._AudioInfos = AudioInfos
 
     @property
+    def ImageInfos(self):
+        r"""<p>参考图片信息。</p>
+        :rtype: list of AigcAudioReferenceImageInfo
+        """
+        return self._ImageInfos
+
+    @ImageInfos.setter
+    def ImageInfos(self, ImageInfos):
+        self._ImageInfos = ImageInfos
+
+    @property
     def VideoInfos(self):
         r"""<p>参考视频信息</p>
         :rtype: list of AigcAudioReferenceVideoInfo
@@ -11609,6 +11704,12 @@ class AigcAudioTaskInput(AbstractModel):
                 obj = AigcAudioReferenceAudioInfo()
                 obj._deserialize(item)
                 self._AudioInfos.append(obj)
+        if params.get("ImageInfos") is not None:
+            self._ImageInfos = []
+            for item in params.get("ImageInfos"):
+                obj = AigcAudioReferenceImageInfo()
+                obj._deserialize(item)
+                self._ImageInfos.append(obj)
         if params.get("VideoInfos") is not None:
             self._VideoInfos = []
             for item in params.get("VideoInfos"):
@@ -27048,6 +27149,8 @@ class CreateAigcAudioTaskRequest(AbstractModel):
         :type Prompt: str
         :param _VideoInfos: <p>参考视频信息</p>
         :type VideoInfos: list of AigcAudioReferenceVideoInfo
+        :param _ImageInfos: <p>参考图片信息</p>
+        :type ImageInfos: list of AigcAudioReferenceImageInfo
         :param _AudioInfos: <p>传入参考音频信息。</p><p>比如传入音频生成音乐时需要传入。</p>
         :type AudioInfos: list of AigcAudioReferenceAudioInfo
         :param _OutputConfig: <p>输出参数</p>
@@ -27061,6 +27164,7 @@ class CreateAigcAudioTaskRequest(AbstractModel):
         self._SceneType = None
         self._Prompt = None
         self._VideoInfos = None
+        self._ImageInfos = None
         self._AudioInfos = None
         self._OutputConfig = None
         self._AdditionalParameters = None
@@ -27132,6 +27236,17 @@ class CreateAigcAudioTaskRequest(AbstractModel):
         self._VideoInfos = VideoInfos
 
     @property
+    def ImageInfos(self):
+        r"""<p>参考图片信息</p>
+        :rtype: list of AigcAudioReferenceImageInfo
+        """
+        return self._ImageInfos
+
+    @ImageInfos.setter
+    def ImageInfos(self, ImageInfos):
+        self._ImageInfos = ImageInfos
+
+    @property
     def AudioInfos(self):
         r"""<p>传入参考音频信息。</p><p>比如传入音频生成音乐时需要传入。</p>
         :rtype: list of AigcAudioReferenceAudioInfo
@@ -27177,6 +27292,12 @@ class CreateAigcAudioTaskRequest(AbstractModel):
                 obj = AigcAudioReferenceVideoInfo()
                 obj._deserialize(item)
                 self._VideoInfos.append(obj)
+        if params.get("ImageInfos") is not None:
+            self._ImageInfos = []
+            for item in params.get("ImageInfos"):
+                obj = AigcAudioReferenceImageInfo()
+                obj._deserialize(item)
+                self._ImageInfos.append(obj)
         if params.get("AudioInfos") is not None:
             self._AudioInfos = []
             for item in params.get("AudioInfos"):

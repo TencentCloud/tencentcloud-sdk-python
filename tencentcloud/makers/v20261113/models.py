@@ -11799,10 +11799,10 @@ class ForceRedirectConfig(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Switch: <p>on 或 off</p>
+        :param _Switch: on 或 off
 注意：此字段可能返回 null，表示取不到有效值。
         :type Switch: str
-        :param _RedirectStatusCode: <p>301、302、307、308</p>
+        :param _RedirectStatusCode: 301、302、307、308
 注意：此字段可能返回 null，表示取不到有效值。
         :type RedirectStatusCode: int
         """
@@ -11811,7 +11811,7 @@ class ForceRedirectConfig(AbstractModel):
 
     @property
     def Switch(self):
-        r"""<p>on 或 off</p>
+        r"""on 或 off
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -11823,7 +11823,7 @@ class ForceRedirectConfig(AbstractModel):
 
     @property
     def RedirectStatusCode(self):
-        r"""<p>301、302、307、308</p>
+        r"""301、302、307、308
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -11931,16 +11931,16 @@ class HstsConfig(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Switch: <p>on 或 off</p>
+        :param _Switch: on 或 off
 注意：此字段可能返回 null，表示取不到有效值。
         :type Switch: str
-        :param _MaxAge: <p>有效期，秒</p>
+        :param _MaxAge: 有效期，秒
 注意：此字段可能返回 null，表示取不到有效值。
         :type MaxAge: int
-        :param _IncludeSubDomains: <p>on 或 off</p>
+        :param _IncludeSubDomains: on 或 off
 注意：此字段可能返回 null，表示取不到有效值。
         :type IncludeSubDomains: str
-        :param _Preload: <p>on 或 off</p>
+        :param _Preload: on 或 off
 注意：此字段可能返回 null，表示取不到有效值。
         :type Preload: str
         """
@@ -11951,7 +11951,7 @@ class HstsConfig(AbstractModel):
 
     @property
     def Switch(self):
-        r"""<p>on 或 off</p>
+        r"""on 或 off
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -11963,7 +11963,7 @@ class HstsConfig(AbstractModel):
 
     @property
     def MaxAge(self):
-        r"""<p>有效期，秒</p>
+        r"""有效期，秒
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -11975,7 +11975,7 @@ class HstsConfig(AbstractModel):
 
     @property
     def IncludeSubDomains(self):
-        r"""<p>on 或 off</p>
+        r"""on 或 off
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -11987,7 +11987,7 @@ class HstsConfig(AbstractModel):
 
     @property
     def Preload(self):
-        r"""<p>on 或 off</p>
+        r"""on 或 off
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -12564,6 +12564,170 @@ class ModifyDatabaseBindingResponse(AbstractModel):
         self._DatabaseId = params.get("DatabaseId")
         self._ProjectId = params.get("ProjectId")
         self._Alias = params.get("Alias")
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyDomainHttpConfigRequest(AbstractModel):
+    r"""ModifyDomainHttpConfig请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>Makers 站点 ID</p>
+        :type ZoneId: str
+        :param _Domain: <p>要修改 HTTP 配置的域名</p>
+        :type Domain: str
+        :param _Ipv6: <p>IPv6 开关</p>
+        :type Ipv6: :class:`tencentcloud.makers.v20261113.models.SwitchConfig`
+        :param _Http2: <p>HTTP/2 开关</p>
+        :type Http2: :class:`tencentcloud.makers.v20261113.models.SwitchConfig`
+        :param _OcspStapling: <p>OCSP 装订开关</p>
+        :type OcspStapling: :class:`tencentcloud.makers.v20261113.models.SwitchConfig`
+        :param _ForceRedirect: <p>强制 HTTPS 跳转</p>
+        :type ForceRedirect: :class:`tencentcloud.makers.v20261113.models.ForceRedirectConfig`
+        :param _Hsts: <p>HSTS 配置</p>
+        :type Hsts: :class:`tencentcloud.makers.v20261113.models.HstsConfig`
+        """
+        self._ZoneId = None
+        self._Domain = None
+        self._Ipv6 = None
+        self._Http2 = None
+        self._OcspStapling = None
+        self._ForceRedirect = None
+        self._Hsts = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>Makers 站点 ID</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def Domain(self):
+        r"""<p>要修改 HTTP 配置的域名</p>
+        :rtype: str
+        """
+        return self._Domain
+
+    @Domain.setter
+    def Domain(self, Domain):
+        self._Domain = Domain
+
+    @property
+    def Ipv6(self):
+        r"""<p>IPv6 开关</p>
+        :rtype: :class:`tencentcloud.makers.v20261113.models.SwitchConfig`
+        """
+        return self._Ipv6
+
+    @Ipv6.setter
+    def Ipv6(self, Ipv6):
+        self._Ipv6 = Ipv6
+
+    @property
+    def Http2(self):
+        r"""<p>HTTP/2 开关</p>
+        :rtype: :class:`tencentcloud.makers.v20261113.models.SwitchConfig`
+        """
+        return self._Http2
+
+    @Http2.setter
+    def Http2(self, Http2):
+        self._Http2 = Http2
+
+    @property
+    def OcspStapling(self):
+        r"""<p>OCSP 装订开关</p>
+        :rtype: :class:`tencentcloud.makers.v20261113.models.SwitchConfig`
+        """
+        return self._OcspStapling
+
+    @OcspStapling.setter
+    def OcspStapling(self, OcspStapling):
+        self._OcspStapling = OcspStapling
+
+    @property
+    def ForceRedirect(self):
+        r"""<p>强制 HTTPS 跳转</p>
+        :rtype: :class:`tencentcloud.makers.v20261113.models.ForceRedirectConfig`
+        """
+        return self._ForceRedirect
+
+    @ForceRedirect.setter
+    def ForceRedirect(self, ForceRedirect):
+        self._ForceRedirect = ForceRedirect
+
+    @property
+    def Hsts(self):
+        r"""<p>HSTS 配置</p>
+        :rtype: :class:`tencentcloud.makers.v20261113.models.HstsConfig`
+        """
+        return self._Hsts
+
+    @Hsts.setter
+    def Hsts(self, Hsts):
+        self._Hsts = Hsts
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        self._Domain = params.get("Domain")
+        if params.get("Ipv6") is not None:
+            self._Ipv6 = SwitchConfig()
+            self._Ipv6._deserialize(params.get("Ipv6"))
+        if params.get("Http2") is not None:
+            self._Http2 = SwitchConfig()
+            self._Http2._deserialize(params.get("Http2"))
+        if params.get("OcspStapling") is not None:
+            self._OcspStapling = SwitchConfig()
+            self._OcspStapling._deserialize(params.get("OcspStapling"))
+        if params.get("ForceRedirect") is not None:
+            self._ForceRedirect = ForceRedirectConfig()
+            self._ForceRedirect._deserialize(params.get("ForceRedirect"))
+        if params.get("Hsts") is not None:
+            self._Hsts = HstsConfig()
+            self._Hsts._deserialize(params.get("Hsts"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyDomainHttpConfigResponse(AbstractModel):
+    r"""ModifyDomainHttpConfig返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
         self._RequestId = params.get("RequestId")
 
 
@@ -15305,7 +15469,7 @@ class SwitchConfig(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Switch: <p>on 或 off</p>
+        :param _Switch: on 或 off
 注意：此字段可能返回 null，表示取不到有效值。
         :type Switch: str
         """
@@ -15313,7 +15477,7 @@ class SwitchConfig(AbstractModel):
 
     @property
     def Switch(self):
-        r"""<p>on 或 off</p>
+        r"""on 或 off
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """

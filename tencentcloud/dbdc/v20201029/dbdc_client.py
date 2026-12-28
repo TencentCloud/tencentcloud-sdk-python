@@ -26,6 +26,29 @@ class DbdcClient(AbstractClient):
     _service = 'dbdc'
 
 
+    def AddDBCustomClusterContainerSubnets(self, request):
+        r"""该接口（AddDBCustomClusterContainerSubnets）用于增加 DB Custom 集群的容器子网。
+
+        :param request: Request instance for AddDBCustomClusterContainerSubnets.
+        :type request: :class:`tencentcloud.dbdc.v20201029.models.AddDBCustomClusterContainerSubnetsRequest`
+        :rtype: :class:`tencentcloud.dbdc.v20201029.models.AddDBCustomClusterContainerSubnetsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("AddDBCustomClusterContainerSubnets", params, headers=headers)
+            response = json.loads(body)
+            model = models.AddDBCustomClusterContainerSubnetsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def AddNodesToDBCustomCluster(self, request):
         r"""该接口（AddNodesToDBCustomCluster）用于为 DB Custom 集群添加已存在的节点。
 
@@ -178,6 +201,75 @@ class DbdcClient(AbstractClient):
             body = self.call("DeleteDBCustomNodesDisasterRecoverGroup", params, headers=headers)
             response = json.loads(body)
             model = models.DeleteDBCustomNodesDisasterRecoverGroupResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeDBCustomAddons(self, request):
+        r"""该接口（DescribeDBCustomAddons）用于查询 DB Custom 支持的组件列表。
+
+        :param request: Request instance for DescribeDBCustomAddons.
+        :type request: :class:`tencentcloud.dbdc.v20201029.models.DescribeDBCustomAddonsRequest`
+        :rtype: :class:`tencentcloud.dbdc.v20201029.models.DescribeDBCustomAddonsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeDBCustomAddons", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeDBCustomAddonsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeDBCustomClusterAddonConfig(self, request):
+        r"""该接口（DescribeDBCustomClusterAddonConfig）用于查询 DB Custom 集群中组件的配置。
+
+        :param request: Request instance for DescribeDBCustomClusterAddonConfig.
+        :type request: :class:`tencentcloud.dbdc.v20201029.models.DescribeDBCustomClusterAddonConfigRequest`
+        :rtype: :class:`tencentcloud.dbdc.v20201029.models.DescribeDBCustomClusterAddonConfigResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeDBCustomClusterAddonConfig", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeDBCustomClusterAddonConfigResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeDBCustomClusterAddons(self, request):
+        r"""该接口（DescribeDBCustomClusterAddons）用于查询 DB Custom 集群的组件列表
+
+        :param request: Request instance for DescribeDBCustomClusterAddons.
+        :type request: :class:`tencentcloud.dbdc.v20201029.models.DescribeDBCustomClusterAddonsRequest`
+        :rtype: :class:`tencentcloud.dbdc.v20201029.models.DescribeDBCustomClusterAddonsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeDBCustomClusterAddons", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeDBCustomClusterAddonsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -730,6 +822,29 @@ class DbdcClient(AbstractClient):
             body = self.call("IsolateDBCustomNode", params, headers=headers)
             response = json.loads(body)
             model = models.IsolateDBCustomNodeResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyDBCustomClusterAddon(self, request):
+        r"""该接口（ModifyDBCustomClusterAddon）用于修改 DB Custom 集群中组件的配置。包括：开启/关闭集群中的某个组件，或者修改组件的运行配置。
+
+        :param request: Request instance for ModifyDBCustomClusterAddon.
+        :type request: :class:`tencentcloud.dbdc.v20201029.models.ModifyDBCustomClusterAddonRequest`
+        :rtype: :class:`tencentcloud.dbdc.v20201029.models.ModifyDBCustomClusterAddonResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyDBCustomClusterAddon", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyDBCustomClusterAddonResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

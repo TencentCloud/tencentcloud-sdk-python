@@ -19845,6 +19845,8 @@ class DynamicInstanceForm(AbstractModel):
         :param _COSVolumes: <p>cos存储卷列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type COSVolumes: list of COSVolume
+        :param _ExistingPVCVolumes: <p>已存在的存储卷</p>
+        :type ExistingPVCVolumes: list of ExistingPVCVolume
         :param _VolumeMounts: <p>挂载卷列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type VolumeMounts: list of VolumeMount
@@ -19883,6 +19885,7 @@ class DynamicInstanceForm(AbstractModel):
         self._CBSVolumes = None
         self._CFSVolumes = None
         self._COSVolumes = None
+        self._ExistingPVCVolumes = None
         self._VolumeMounts = None
         self._Labels = None
         self._Tolerations = None
@@ -20001,6 +20004,17 @@ class DynamicInstanceForm(AbstractModel):
     @COSVolumes.setter
     def COSVolumes(self, COSVolumes):
         self._COSVolumes = COSVolumes
+
+    @property
+    def ExistingPVCVolumes(self):
+        r"""<p>已存在的存储卷</p>
+        :rtype: list of ExistingPVCVolume
+        """
+        return self._ExistingPVCVolumes
+
+    @ExistingPVCVolumes.setter
+    def ExistingPVCVolumes(self, ExistingPVCVolumes):
+        self._ExistingPVCVolumes = ExistingPVCVolumes
 
     @property
     def VolumeMounts(self):
@@ -20153,6 +20167,12 @@ class DynamicInstanceForm(AbstractModel):
                 obj = COSVolume()
                 obj._deserialize(item)
                 self._COSVolumes.append(obj)
+        if params.get("ExistingPVCVolumes") is not None:
+            self._ExistingPVCVolumes = []
+            for item in params.get("ExistingPVCVolumes"):
+                obj = ExistingPVCVolume()
+                obj._deserialize(item)
+                self._ExistingPVCVolumes.append(obj)
         if params.get("VolumeMounts") is not None:
             self._VolumeMounts = []
             for item in params.get("VolumeMounts"):
@@ -20286,6 +20306,10 @@ class DynamicInstanceGroup(AbstractModel):
         :type PreStartCommand: str
         :param _RayStartParams: <p>Ray启动前指令</p>
         :type RayStartParams: str
+        :param _PodGpuCore: <p>gpu算力</p>
+        :type PodGpuCore: int
+        :param _PodGpuMemory: <p>显存</p>
+        :type PodGpuMemory: int
         """
         self._GroupType = None
         self._GroupName = None
@@ -20311,6 +20335,8 @@ class DynamicInstanceGroup(AbstractModel):
         self._GooseFSVolumes = None
         self._PreStartCommand = None
         self._RayStartParams = None
+        self._PodGpuCore = None
+        self._PodGpuMemory = None
 
     @property
     def GroupType(self):
@@ -20597,6 +20623,28 @@ class DynamicInstanceGroup(AbstractModel):
     def RayStartParams(self, RayStartParams):
         self._RayStartParams = RayStartParams
 
+    @property
+    def PodGpuCore(self):
+        r"""<p>gpu算力</p>
+        :rtype: int
+        """
+        return self._PodGpuCore
+
+    @PodGpuCore.setter
+    def PodGpuCore(self, PodGpuCore):
+        self._PodGpuCore = PodGpuCore
+
+    @property
+    def PodGpuMemory(self):
+        r"""<p>显存</p>
+        :rtype: int
+        """
+        return self._PodGpuMemory
+
+    @PodGpuMemory.setter
+    def PodGpuMemory(self, PodGpuMemory):
+        self._PodGpuMemory = PodGpuMemory
+
 
     def _deserialize(self, params):
         self._GroupType = params.get("GroupType")
@@ -20668,6 +20716,8 @@ class DynamicInstanceGroup(AbstractModel):
                 self._GooseFSVolumes.append(obj)
         self._PreStartCommand = params.get("PreStartCommand")
         self._RayStartParams = params.get("RayStartParams")
+        self._PodGpuCore = params.get("PodGpuCore")
+        self._PodGpuMemory = params.get("PodGpuMemory")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -20721,6 +20771,12 @@ class DynamicInstanceGroupSpec(AbstractModel):
         :type PreStartCommand: str
         :param _RayStartParams: <p>RayStart启动参数</p>
         :type RayStartParams: str
+        :param _GpuCore: <p>gpu算力</p>
+        :type GpuCore: int
+        :param _GpuMemory: <p>显存</p>
+        :type GpuMemory: int
+        :param _GpuShareScheme: <p>类型</p>
+        :type GpuShareScheme: str
         """
         self._Name = None
         self._PodCount = None
@@ -20740,6 +20796,9 @@ class DynamicInstanceGroupSpec(AbstractModel):
         self._PersistentVolume = None
         self._PreStartCommand = None
         self._RayStartParams = None
+        self._GpuCore = None
+        self._GpuMemory = None
+        self._GpuShareScheme = None
 
     @property
     def Name(self):
@@ -20939,6 +20998,39 @@ class DynamicInstanceGroupSpec(AbstractModel):
     def RayStartParams(self, RayStartParams):
         self._RayStartParams = RayStartParams
 
+    @property
+    def GpuCore(self):
+        r"""<p>gpu算力</p>
+        :rtype: int
+        """
+        return self._GpuCore
+
+    @GpuCore.setter
+    def GpuCore(self, GpuCore):
+        self._GpuCore = GpuCore
+
+    @property
+    def GpuMemory(self):
+        r"""<p>显存</p>
+        :rtype: int
+        """
+        return self._GpuMemory
+
+    @GpuMemory.setter
+    def GpuMemory(self, GpuMemory):
+        self._GpuMemory = GpuMemory
+
+    @property
+    def GpuShareScheme(self):
+        r"""<p>类型</p>
+        :rtype: str
+        """
+        return self._GpuShareScheme
+
+    @GpuShareScheme.setter
+    def GpuShareScheme(self, GpuShareScheme):
+        self._GpuShareScheme = GpuShareScheme
+
 
     def _deserialize(self, params):
         self._Name = params.get("Name")
@@ -20976,6 +21068,9 @@ class DynamicInstanceGroupSpec(AbstractModel):
             self._PersistentVolume._deserialize(params.get("PersistentVolume"))
         self._PreStartCommand = params.get("PreStartCommand")
         self._RayStartParams = params.get("RayStartParams")
+        self._GpuCore = params.get("GpuCore")
+        self._GpuMemory = params.get("GpuMemory")
+        self._GpuShareScheme = params.get("GpuShareScheme")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -22639,6 +22734,57 @@ class Execution(AbstractModel):
     def _deserialize(self, params):
         self._JobType = params.get("JobType")
         self._Args = params.get("Args")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ExistingPVCVolume(AbstractModel):
+    r"""已有PVC存储卷
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _VolumeName: <p>k8s存储名</p>
+        :type VolumeName: str
+        :param _PVCName: <p>pvc名</p>
+        :type PVCName: str
+        """
+        self._VolumeName = None
+        self._PVCName = None
+
+    @property
+    def VolumeName(self):
+        r"""<p>k8s存储名</p>
+        :rtype: str
+        """
+        return self._VolumeName
+
+    @VolumeName.setter
+    def VolumeName(self, VolumeName):
+        self._VolumeName = VolumeName
+
+    @property
+    def PVCName(self):
+        r"""<p>pvc名</p>
+        :rtype: str
+        """
+        return self._PVCName
+
+    @PVCName.setter
+    def PVCName(self, PVCName):
+        self._PVCName = PVCName
+
+
+    def _deserialize(self, params):
+        self._VolumeName = params.get("VolumeName")
+        self._PVCName = params.get("PVCName")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -24831,6 +24977,8 @@ class ImageInfoV2(AbstractModel):
 
     @property
     def Username(self):
+        warnings.warn("parameter `Username` is deprecated", DeprecationWarning) 
+
         r"""<p>用户名</p>
         :rtype: str
         """
@@ -24838,6 +24986,8 @@ class ImageInfoV2(AbstractModel):
 
     @Username.setter
     def Username(self, Username):
+        warnings.warn("parameter `Username` is deprecated", DeprecationWarning) 
+
         self._Username = Username
 
     @property
@@ -27477,6 +27627,14 @@ class InstallSoftwareRequest(AbstractModel):
         :type CheckServiceDeployInfo: bool
         :param _MetaDBGroupInfo: <p>自定义metadb信息</p>
         :type MetaDBGroupInfo: list of CustomMetaDBInfo
+        :param _LogCollectionServices: <p>应开启日志采集的组件全集</p>
+        :type LogCollectionServices: list of str
+        :param _MetricsCollectionServices: <p>应开启指标采集的组件全集</p>
+        :type MetricsCollectionServices: list of str
+        :param _PrometheusInstanceId: <p>prometheus实例ID</p>
+        :type PrometheusInstanceId: str
+        :param _LogStoreID: <p>日志存储store ID</p>
+        :type LogStoreID: str
         """
         self._InstanceId = None
         self._SoftInfo = None
@@ -27493,6 +27651,10 @@ class InstallSoftwareRequest(AbstractModel):
         self._ContainerExtraConf = None
         self._CheckServiceDeployInfo = None
         self._MetaDBGroupInfo = None
+        self._LogCollectionServices = None
+        self._MetricsCollectionServices = None
+        self._PrometheusInstanceId = None
+        self._LogStoreID = None
 
     @property
     def InstanceId(self):
@@ -27659,6 +27821,50 @@ class InstallSoftwareRequest(AbstractModel):
     def MetaDBGroupInfo(self, MetaDBGroupInfo):
         self._MetaDBGroupInfo = MetaDBGroupInfo
 
+    @property
+    def LogCollectionServices(self):
+        r"""<p>应开启日志采集的组件全集</p>
+        :rtype: list of str
+        """
+        return self._LogCollectionServices
+
+    @LogCollectionServices.setter
+    def LogCollectionServices(self, LogCollectionServices):
+        self._LogCollectionServices = LogCollectionServices
+
+    @property
+    def MetricsCollectionServices(self):
+        r"""<p>应开启指标采集的组件全集</p>
+        :rtype: list of str
+        """
+        return self._MetricsCollectionServices
+
+    @MetricsCollectionServices.setter
+    def MetricsCollectionServices(self, MetricsCollectionServices):
+        self._MetricsCollectionServices = MetricsCollectionServices
+
+    @property
+    def PrometheusInstanceId(self):
+        r"""<p>prometheus实例ID</p>
+        :rtype: str
+        """
+        return self._PrometheusInstanceId
+
+    @PrometheusInstanceId.setter
+    def PrometheusInstanceId(self, PrometheusInstanceId):
+        self._PrometheusInstanceId = PrometheusInstanceId
+
+    @property
+    def LogStoreID(self):
+        r"""<p>日志存储store ID</p>
+        :rtype: str
+        """
+        return self._LogStoreID
+
+    @LogStoreID.setter
+    def LogStoreID(self, LogStoreID):
+        self._LogStoreID = LogStoreID
+
 
     def _deserialize(self, params):
         self._InstanceId = params.get("InstanceId")
@@ -27705,6 +27911,10 @@ class InstallSoftwareRequest(AbstractModel):
                 obj = CustomMetaDBInfo()
                 obj._deserialize(item)
                 self._MetaDBGroupInfo.append(obj)
+        self._LogCollectionServices = params.get("LogCollectionServices")
+        self._MetricsCollectionServices = params.get("MetricsCollectionServices")
+        self._PrometheusInstanceId = params.get("PrometheusInstanceId")
+        self._LogStoreID = params.get("LogStoreID")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -29889,6 +30099,8 @@ class ModifyDynamicInstanceForm(AbstractModel):
         :type CFSVolumes: list of CFSVolume
         :param _COSVolumes: <p>cos存储卷列表</p>
         :type COSVolumes: list of COSVolume
+        :param _ExistingPVCVolumes: <p>已存在的存储卷</p>
+        :type ExistingPVCVolumes: list of ExistingPVCVolume
         :param _VolumeMounts: <p>挂载卷列表</p>
         :type VolumeMounts: list of VolumeMount
         :param _Labels: <p>pod标签</p>
@@ -29920,6 +30132,7 @@ class ModifyDynamicInstanceForm(AbstractModel):
         self._CBSVolumes = None
         self._CFSVolumes = None
         self._COSVolumes = None
+        self._ExistingPVCVolumes = None
         self._VolumeMounts = None
         self._Labels = None
         self._Tolerations = None
@@ -29998,6 +30211,17 @@ class ModifyDynamicInstanceForm(AbstractModel):
     @COSVolumes.setter
     def COSVolumes(self, COSVolumes):
         self._COSVolumes = COSVolumes
+
+    @property
+    def ExistingPVCVolumes(self):
+        r"""<p>已存在的存储卷</p>
+        :rtype: list of ExistingPVCVolume
+        """
+        return self._ExistingPVCVolumes
+
+    @ExistingPVCVolumes.setter
+    def ExistingPVCVolumes(self, ExistingPVCVolumes):
+        self._ExistingPVCVolumes = ExistingPVCVolumes
 
     @property
     def VolumeMounts(self):
@@ -30156,6 +30380,12 @@ class ModifyDynamicInstanceForm(AbstractModel):
                 obj = COSVolume()
                 obj._deserialize(item)
                 self._COSVolumes.append(obj)
+        if params.get("ExistingPVCVolumes") is not None:
+            self._ExistingPVCVolumes = []
+            for item in params.get("ExistingPVCVolumes"):
+                obj = ExistingPVCVolume()
+                obj._deserialize(item)
+                self._ExistingPVCVolumes.append(obj)
         if params.get("VolumeMounts") is not None:
             self._VolumeMounts = []
             for item in params.get("VolumeMounts"):
@@ -36998,6 +37228,8 @@ class PersistentVolume(AbstractModel):
         :type CFSVolumes: list of CFSVolume
         :param _COSVolumes: <p>cos 存储卷</p>
         :type COSVolumes: list of COSVolume
+        :param _ExistingPVCVolumes: <p>已存在的存储卷</p>
+        :type ExistingPVCVolumes: list of ExistingPVCVolume
         :param _StorageVolumeName: <p>存储卷名称（yaml 提交的没有存储卷的类型）</p>
         :type StorageVolumeName: list of str
         :param _VolumeMounts: <p>存储卷列表</p>
@@ -37012,6 +37244,7 @@ class PersistentVolume(AbstractModel):
         self._CBSVolumes = None
         self._CFSVolumes = None
         self._COSVolumes = None
+        self._ExistingPVCVolumes = None
         self._StorageVolumeName = None
         self._VolumeMounts = None
         self._StorageVolumeDetail = None
@@ -37050,6 +37283,17 @@ class PersistentVolume(AbstractModel):
     @COSVolumes.setter
     def COSVolumes(self, COSVolumes):
         self._COSVolumes = COSVolumes
+
+    @property
+    def ExistingPVCVolumes(self):
+        r"""<p>已存在的存储卷</p>
+        :rtype: list of ExistingPVCVolume
+        """
+        return self._ExistingPVCVolumes
+
+    @ExistingPVCVolumes.setter
+    def ExistingPVCVolumes(self, ExistingPVCVolumes):
+        self._ExistingPVCVolumes = ExistingPVCVolumes
 
     @property
     def StorageVolumeName(self):
@@ -37126,6 +37370,12 @@ class PersistentVolume(AbstractModel):
                 obj = COSVolume()
                 obj._deserialize(item)
                 self._COSVolumes.append(obj)
+        if params.get("ExistingPVCVolumes") is not None:
+            self._ExistingPVCVolumes = []
+            for item in params.get("ExistingPVCVolumes"):
+                obj = ExistingPVCVolume()
+                obj._deserialize(item)
+                self._ExistingPVCVolumes.append(obj)
         self._StorageVolumeName = params.get("StorageVolumeName")
         if params.get("VolumeMounts") is not None:
             self._VolumeMounts = []

@@ -18,6 +18,100 @@ import warnings
 from tencentcloud.common.abstract_model import AbstractModel
 
 
+class AddDBCustomClusterContainerSubnetsRequest(AbstractModel):
+    r"""AddDBCustomClusterContainerSubnets请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ClusterId: <p>集群ID</p><p>参数格式：dbcc-vduu0jih</p>
+        :type ClusterId: str
+        :param _SubnetIds: <p>集群容器子网</p><p>参数格式：subnet-clk8il4i</p>
+        :type SubnetIds: list of str
+        """
+        self._ClusterId = None
+        self._SubnetIds = None
+
+    @property
+    def ClusterId(self):
+        r"""<p>集群ID</p><p>参数格式：dbcc-vduu0jih</p>
+        :rtype: str
+        """
+        return self._ClusterId
+
+    @ClusterId.setter
+    def ClusterId(self, ClusterId):
+        self._ClusterId = ClusterId
+
+    @property
+    def SubnetIds(self):
+        r"""<p>集群容器子网</p><p>参数格式：subnet-clk8il4i</p>
+        :rtype: list of str
+        """
+        return self._SubnetIds
+
+    @SubnetIds.setter
+    def SubnetIds(self, SubnetIds):
+        self._SubnetIds = SubnetIds
+
+
+    def _deserialize(self, params):
+        self._ClusterId = params.get("ClusterId")
+        self._SubnetIds = params.get("SubnetIds")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AddDBCustomClusterContainerSubnetsResponse(AbstractModel):
+    r"""AddDBCustomClusterContainerSubnets返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: <p>本次添加容器子网的任务ID</p>
+        :type TaskId: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TaskId = None
+        self._RequestId = None
+
+    @property
+    def TaskId(self):
+        r"""<p>本次添加容器子网的任务ID</p>
+        :rtype: int
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._RequestId = params.get("RequestId")
+
+
 class AddNodesToDBCustomClusterRequest(AbstractModel):
     r"""AddNodesToDBCustomCluster请求参数结构体
 
@@ -442,6 +536,8 @@ class CreateDBCustomClusterRequest(AbstractModel):
         :type ClusterDescription: str
         :param _Tags: <p>集群标签</p>
         :type Tags: list of Tag
+        :param _Addons: <p>组件配置</p>
+        :type Addons: list of DBCustomAddonSpec
         :param _ClientToken: <p>客户端Token</p>
         :type ClientToken: str
         :param _DryRun: <p>试运行开关，true 时只执行参数校验，不发起创建流程，默认 false</p>
@@ -454,6 +550,7 @@ class CreateDBCustomClusterRequest(AbstractModel):
         self._ApiServerNetwork = None
         self._ClusterDescription = None
         self._Tags = None
+        self._Addons = None
         self._ClientToken = None
         self._DryRun = None
         self._DeletionProtection = None
@@ -514,6 +611,17 @@ class CreateDBCustomClusterRequest(AbstractModel):
         self._Tags = Tags
 
     @property
+    def Addons(self):
+        r"""<p>组件配置</p>
+        :rtype: list of DBCustomAddonSpec
+        """
+        return self._Addons
+
+    @Addons.setter
+    def Addons(self, Addons):
+        self._Addons = Addons
+
+    @property
     def ClientToken(self):
         r"""<p>客户端Token</p>
         :rtype: str
@@ -562,6 +670,12 @@ class CreateDBCustomClusterRequest(AbstractModel):
                 obj = Tag()
                 obj._deserialize(item)
                 self._Tags.append(obj)
+        if params.get("Addons") is not None:
+            self._Addons = []
+            for item in params.get("Addons"):
+                obj = DBCustomAddonSpec()
+                obj._deserialize(item)
+                self._Addons.append(obj)
         self._ClientToken = params.get("ClientToken")
         self._DryRun = params.get("DryRun")
         self._DeletionProtection = params.get("DeletionProtection")
@@ -1335,6 +1449,153 @@ class CreateDBCustomNodesResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DBCustomAddon(AbstractModel):
+    r"""DB Custom 组件信息。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AddonName: <p>组件名称</p>
+        :type AddonName: str
+        :param _DisplayName: <p>组件展示名称</p>
+        :type DisplayName: str
+        :param _Version: <p>组件版本</p>
+        :type Version: str
+        :param _Description: <p>组件描述</p>
+        :type Description: str
+        :param _DefaultEnabled: <p>是否默认启用</p><p>枚举值：</p><ul><li>true： 默认启用</li><li>false： 默认不启用</li></ul>
+        :type DefaultEnabled: bool
+        """
+        self._AddonName = None
+        self._DisplayName = None
+        self._Version = None
+        self._Description = None
+        self._DefaultEnabled = None
+
+    @property
+    def AddonName(self):
+        r"""<p>组件名称</p>
+        :rtype: str
+        """
+        return self._AddonName
+
+    @AddonName.setter
+    def AddonName(self, AddonName):
+        self._AddonName = AddonName
+
+    @property
+    def DisplayName(self):
+        r"""<p>组件展示名称</p>
+        :rtype: str
+        """
+        return self._DisplayName
+
+    @DisplayName.setter
+    def DisplayName(self, DisplayName):
+        self._DisplayName = DisplayName
+
+    @property
+    def Version(self):
+        r"""<p>组件版本</p>
+        :rtype: str
+        """
+        return self._Version
+
+    @Version.setter
+    def Version(self, Version):
+        self._Version = Version
+
+    @property
+    def Description(self):
+        r"""<p>组件描述</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def DefaultEnabled(self):
+        r"""<p>是否默认启用</p><p>枚举值：</p><ul><li>true： 默认启用</li><li>false： 默认不启用</li></ul>
+        :rtype: bool
+        """
+        return self._DefaultEnabled
+
+    @DefaultEnabled.setter
+    def DefaultEnabled(self, DefaultEnabled):
+        self._DefaultEnabled = DefaultEnabled
+
+
+    def _deserialize(self, params):
+        self._AddonName = params.get("AddonName")
+        self._DisplayName = params.get("DisplayName")
+        self._Version = params.get("Version")
+        self._Description = params.get("Description")
+        self._DefaultEnabled = params.get("DefaultEnabled")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DBCustomAddonSpec(AbstractModel):
+    r"""创建 DB Custom 集群时的组件配置参数
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AddonName: <p>组件名称</p>
+        :type AddonName: str
+        :param _Enabled: <p>启用状态</p><p>枚举值：</p><ul><li>true： 启用</li><li>false： 不启用</li></ul>
+        :type Enabled: bool
+        """
+        self._AddonName = None
+        self._Enabled = None
+
+    @property
+    def AddonName(self):
+        r"""<p>组件名称</p>
+        :rtype: str
+        """
+        return self._AddonName
+
+    @AddonName.setter
+    def AddonName(self, AddonName):
+        self._AddonName = AddonName
+
+    @property
+    def Enabled(self):
+        r"""<p>启用状态</p><p>枚举值：</p><ul><li>true： 启用</li><li>false： 不启用</li></ul>
+        :rtype: bool
+        """
+        return self._Enabled
+
+    @Enabled.setter
+    def Enabled(self, Enabled):
+        self._Enabled = Enabled
+
+
+    def _deserialize(self, params):
+        self._AddonName = params.get("AddonName")
+        self._Enabled = params.get("Enabled")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class DBCustomCluster(AbstractModel):
     r"""DB Custom 集群信息。
 
@@ -1518,6 +1779,117 @@ class DBCustomCluster(AbstractModel):
                 obj._deserialize(item)
                 self._Tags.append(obj)
         self._DeletionProtection = params.get("DeletionProtection")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DBCustomClusterAddon(AbstractModel):
+    r"""DB Custom 集群的组件信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AddonName: <p>组件名称</p>
+        :type AddonName: str
+        :param _DisplayName: <p>展示名称</p>
+        :type DisplayName: str
+        :param _Version: <p>组件版本</p>
+        :type Version: str
+        :param _Description: <p>组件描述</p>
+        :type Description: str
+        :param _Enabled: <p>启用状态</p><p>枚举值：</p><ul><li>true： 已启用</li><li>false： 未启用</li></ul>
+        :type Enabled: bool
+        :param _Applied: <p>下发状态</p><p>枚举值：</p><ul><li>true： 已下发至集群</li><li>false： 还未下发至集群</li></ul>
+        :type Applied: bool
+        """
+        self._AddonName = None
+        self._DisplayName = None
+        self._Version = None
+        self._Description = None
+        self._Enabled = None
+        self._Applied = None
+
+    @property
+    def AddonName(self):
+        r"""<p>组件名称</p>
+        :rtype: str
+        """
+        return self._AddonName
+
+    @AddonName.setter
+    def AddonName(self, AddonName):
+        self._AddonName = AddonName
+
+    @property
+    def DisplayName(self):
+        r"""<p>展示名称</p>
+        :rtype: str
+        """
+        return self._DisplayName
+
+    @DisplayName.setter
+    def DisplayName(self, DisplayName):
+        self._DisplayName = DisplayName
+
+    @property
+    def Version(self):
+        r"""<p>组件版本</p>
+        :rtype: str
+        """
+        return self._Version
+
+    @Version.setter
+    def Version(self, Version):
+        self._Version = Version
+
+    @property
+    def Description(self):
+        r"""<p>组件描述</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+    @property
+    def Enabled(self):
+        r"""<p>启用状态</p><p>枚举值：</p><ul><li>true： 已启用</li><li>false： 未启用</li></ul>
+        :rtype: bool
+        """
+        return self._Enabled
+
+    @Enabled.setter
+    def Enabled(self, Enabled):
+        self._Enabled = Enabled
+
+    @property
+    def Applied(self):
+        r"""<p>下发状态</p><p>枚举值：</p><ul><li>true： 已下发至集群</li><li>false： 还未下发至集群</li></ul>
+        :rtype: bool
+        """
+        return self._Applied
+
+    @Applied.setter
+    def Applied(self, Applied):
+        self._Applied = Applied
+
+
+    def _deserialize(self, params):
+        self._AddonName = params.get("AddonName")
+        self._DisplayName = params.get("DisplayName")
+        self._Version = params.get("Version")
+        self._Description = params.get("Description")
+        self._Enabled = params.get("Enabled")
+        self._Applied = params.get("Applied")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -2062,6 +2434,8 @@ class DBCustomNode(AbstractModel):
         :type OsName: str
         :param _ImageId: <p>节点的操作系统镜像ID</p>
         :type ImageId: str
+        :param _ImageType: <p>镜像类型</p><p>枚举值：</p><ul><li>PUBLIC_IMAGE： 公共镜像</li><li>PRIVATE_IMAGE： 私有镜像</li></ul>
+        :type ImageType: str
         :param _VpcId: <p>节点SSH Endpoint 所属的VPC ID</p>
         :type VpcId: str
         :param _SubnetId: <p>节点SSH Endpoint 所属的VPC 子网ID</p>
@@ -2114,6 +2488,7 @@ class DBCustomNode(AbstractModel):
         self._DataDisks = None
         self._OsName = None
         self._ImageId = None
+        self._ImageType = None
         self._VpcId = None
         self._SubnetId = None
         self._Status = None
@@ -2277,6 +2652,17 @@ class DBCustomNode(AbstractModel):
     @ImageId.setter
     def ImageId(self, ImageId):
         self._ImageId = ImageId
+
+    @property
+    def ImageType(self):
+        r"""<p>镜像类型</p><p>枚举值：</p><ul><li>PUBLIC_IMAGE： 公共镜像</li><li>PRIVATE_IMAGE： 私有镜像</li></ul>
+        :rtype: str
+        """
+        return self._ImageType
+
+    @ImageType.setter
+    def ImageType(self, ImageType):
+        self._ImageType = ImageType
 
     @property
     def VpcId(self):
@@ -2500,6 +2886,7 @@ class DBCustomNode(AbstractModel):
                 self._DataDisks.append(obj)
         self._OsName = params.get("OsName")
         self._ImageId = params.get("ImageId")
+        self._ImageType = params.get("ImageType")
         self._VpcId = params.get("VpcId")
         self._SubnetId = params.get("SubnetId")
         self._Status = params.get("Status")
@@ -3325,6 +3712,302 @@ class DeleteDBCustomNodesDisasterRecoverGroupResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._TaskId = params.get("TaskId")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeDBCustomAddonsRequest(AbstractModel):
+    r"""DescribeDBCustomAddons请求参数结构体
+
+    """
+
+
+class DescribeDBCustomAddonsResponse(AbstractModel):
+    r"""DescribeDBCustomAddons返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AddonSet: <p>DB Custom 支持的组件列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AddonSet: list of DBCustomAddon
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._AddonSet = None
+        self._RequestId = None
+
+    @property
+    def AddonSet(self):
+        r"""<p>DB Custom 支持的组件列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of DBCustomAddon
+        """
+        return self._AddonSet
+
+    @AddonSet.setter
+    def AddonSet(self, AddonSet):
+        self._AddonSet = AddonSet
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("AddonSet") is not None:
+            self._AddonSet = []
+            for item in params.get("AddonSet"):
+                obj = DBCustomAddon()
+                obj._deserialize(item)
+                self._AddonSet.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeDBCustomClusterAddonConfigRequest(AbstractModel):
+    r"""DescribeDBCustomClusterAddonConfig请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ClusterId: <p>集群 ID</p>
+        :type ClusterId: str
+        :param _AddonName: <p>组件名称</p>
+        :type AddonName: str
+        """
+        self._ClusterId = None
+        self._AddonName = None
+
+    @property
+    def ClusterId(self):
+        r"""<p>集群 ID</p>
+        :rtype: str
+        """
+        return self._ClusterId
+
+    @ClusterId.setter
+    def ClusterId(self, ClusterId):
+        self._ClusterId = ClusterId
+
+    @property
+    def AddonName(self):
+        r"""<p>组件名称</p>
+        :rtype: str
+        """
+        return self._AddonName
+
+    @AddonName.setter
+    def AddonName(self, AddonName):
+        self._AddonName = AddonName
+
+
+    def _deserialize(self, params):
+        self._ClusterId = params.get("ClusterId")
+        self._AddonName = params.get("AddonName")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeDBCustomClusterAddonConfigResponse(AbstractModel):
+    r"""DescribeDBCustomClusterAddonConfig返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AddonName: <p>组件名称</p>
+        :type AddonName: str
+        :param _AddonConfig: <p>组件配置</p>
+        :type AddonConfig: str
+        :param _Version: <p>组件版本号</p>
+        :type Version: str
+        :param _Enabled: <p>组件启用状态</p><p>枚举值：</p><ul><li>true： 已启用</li><li>false： 未启用</li></ul>
+        :type Enabled: bool
+        :param _Applied: <p>配置下发状态</p><p>枚举值：</p><ul><li>true： 已下发</li><li>false： 下发中</li></ul>
+        :type Applied: bool
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._AddonName = None
+        self._AddonConfig = None
+        self._Version = None
+        self._Enabled = None
+        self._Applied = None
+        self._RequestId = None
+
+    @property
+    def AddonName(self):
+        r"""<p>组件名称</p>
+        :rtype: str
+        """
+        return self._AddonName
+
+    @AddonName.setter
+    def AddonName(self, AddonName):
+        self._AddonName = AddonName
+
+    @property
+    def AddonConfig(self):
+        r"""<p>组件配置</p>
+        :rtype: str
+        """
+        return self._AddonConfig
+
+    @AddonConfig.setter
+    def AddonConfig(self, AddonConfig):
+        self._AddonConfig = AddonConfig
+
+    @property
+    def Version(self):
+        r"""<p>组件版本号</p>
+        :rtype: str
+        """
+        return self._Version
+
+    @Version.setter
+    def Version(self, Version):
+        self._Version = Version
+
+    @property
+    def Enabled(self):
+        r"""<p>组件启用状态</p><p>枚举值：</p><ul><li>true： 已启用</li><li>false： 未启用</li></ul>
+        :rtype: bool
+        """
+        return self._Enabled
+
+    @Enabled.setter
+    def Enabled(self, Enabled):
+        self._Enabled = Enabled
+
+    @property
+    def Applied(self):
+        r"""<p>配置下发状态</p><p>枚举值：</p><ul><li>true： 已下发</li><li>false： 下发中</li></ul>
+        :rtype: bool
+        """
+        return self._Applied
+
+    @Applied.setter
+    def Applied(self, Applied):
+        self._Applied = Applied
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._AddonName = params.get("AddonName")
+        self._AddonConfig = params.get("AddonConfig")
+        self._Version = params.get("Version")
+        self._Enabled = params.get("Enabled")
+        self._Applied = params.get("Applied")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeDBCustomClusterAddonsRequest(AbstractModel):
+    r"""DescribeDBCustomClusterAddons请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ClusterId: <p>集群 ID</p>
+        :type ClusterId: str
+        """
+        self._ClusterId = None
+
+    @property
+    def ClusterId(self):
+        r"""<p>集群 ID</p>
+        :rtype: str
+        """
+        return self._ClusterId
+
+    @ClusterId.setter
+    def ClusterId(self, ClusterId):
+        self._ClusterId = ClusterId
+
+
+    def _deserialize(self, params):
+        self._ClusterId = params.get("ClusterId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeDBCustomClusterAddonsResponse(AbstractModel):
+    r"""DescribeDBCustomClusterAddons返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AddonSet: <p>组件列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type AddonSet: list of DBCustomClusterAddon
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._AddonSet = None
+        self._RequestId = None
+
+    @property
+    def AddonSet(self):
+        r"""<p>组件列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of DBCustomClusterAddon
+        """
+        return self._AddonSet
+
+    @AddonSet.setter
+    def AddonSet(self, AddonSet):
+        self._AddonSet = AddonSet
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("AddonSet") is not None:
+            self._AddonSet = []
+            for item in params.get("AddonSet"):
+                obj = DBCustomClusterAddon()
+                obj._deserialize(item)
+                self._AddonSet.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -8729,6 +9412,130 @@ class MetaResource(AbstractModel):
         if len(memeber_set) > 0:
             warnings.warn("%s fileds are useless." % ",".join(memeber_set))
         
+
+
+class ModifyDBCustomClusterAddonRequest(AbstractModel):
+    r"""ModifyDBCustomClusterAddon请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ClusterId: <p>集群 ID</p>
+        :type ClusterId: str
+        :param _AddonName: <p>组件名称</p>
+        :type AddonName: str
+        :param _Enabled: <p>启用或禁用组件功能</p><p>枚举值：</p><ul><li>true： 启用</li><li>false： 禁用</li></ul>
+        :type Enabled: bool
+        :param _AddonConfig: <p>组件配置</p><p>需要填写完整的 Json 文本，如果需要清空规则，则直接传 &quot;{}&quot;。</p>
+        :type AddonConfig: str
+        """
+        self._ClusterId = None
+        self._AddonName = None
+        self._Enabled = None
+        self._AddonConfig = None
+
+    @property
+    def ClusterId(self):
+        r"""<p>集群 ID</p>
+        :rtype: str
+        """
+        return self._ClusterId
+
+    @ClusterId.setter
+    def ClusterId(self, ClusterId):
+        self._ClusterId = ClusterId
+
+    @property
+    def AddonName(self):
+        r"""<p>组件名称</p>
+        :rtype: str
+        """
+        return self._AddonName
+
+    @AddonName.setter
+    def AddonName(self, AddonName):
+        self._AddonName = AddonName
+
+    @property
+    def Enabled(self):
+        r"""<p>启用或禁用组件功能</p><p>枚举值：</p><ul><li>true： 启用</li><li>false： 禁用</li></ul>
+        :rtype: bool
+        """
+        return self._Enabled
+
+    @Enabled.setter
+    def Enabled(self, Enabled):
+        self._Enabled = Enabled
+
+    @property
+    def AddonConfig(self):
+        r"""<p>组件配置</p><p>需要填写完整的 Json 文本，如果需要清空规则，则直接传 &quot;{}&quot;。</p>
+        :rtype: str
+        """
+        return self._AddonConfig
+
+    @AddonConfig.setter
+    def AddonConfig(self, AddonConfig):
+        self._AddonConfig = AddonConfig
+
+
+    def _deserialize(self, params):
+        self._ClusterId = params.get("ClusterId")
+        self._AddonName = params.get("AddonName")
+        self._Enabled = params.get("Enabled")
+        self._AddonConfig = params.get("AddonConfig")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyDBCustomClusterAddonResponse(AbstractModel):
+    r"""ModifyDBCustomClusterAddon返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TaskId: <p>任务 ID</p>
+        :type TaskId: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TaskId = None
+        self._RequestId = None
+
+    @property
+    def TaskId(self):
+        r"""<p>任务 ID</p>
+        :rtype: int
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TaskId = params.get("TaskId")
+        self._RequestId = params.get("RequestId")
 
 
 class ModifyDBCustomClusterAttributesRequest(AbstractModel):

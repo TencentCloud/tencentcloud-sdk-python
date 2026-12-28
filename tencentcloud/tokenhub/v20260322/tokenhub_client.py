@@ -52,7 +52,7 @@ class TokenhubClient(AbstractClient):
 
 
     def CreateEndpoint(self, request):
-        r"""创建推理服务，并可指定所属企业空间。不传 WorkspaceId 时，推理服务会创建在账号默认空间。
+        r"""<p>创建推理服务，并可指定所属企业空间。不传 WorkspaceId 时，推理服务会创建在账号默认空间。</p>
 
         :param request: Request instance for CreateEndpoint.
         :type request: :class:`tencentcloud.tokenhub.v20260322.models.CreateEndpointRequest`
@@ -232,9 +232,7 @@ class TokenhubClient(AbstractClient):
 
 
     def DeleteEndpoint(self, request):
-        r"""删除推理服务。
-
-        删除指定的推理服务端点，操作不可逆。调用接口后，若通过 DescribeEndpoint 接口查询不到对应的端点，则表示删除成功。
+        r"""<p>删除推理服务。 删除指定的推理服务端点，操作不可逆。调用接口后，若通过 DescribeEndpoint 接口查询不到对应的端点，则表示删除成功。</p>
 
         :param request: Request instance for DeleteEndpoint.
         :type request: :class:`tencentcloud.tokenhub.v20260322.models.DeleteEndpointRequest`
@@ -355,9 +353,9 @@ class TokenhubClient(AbstractClient):
 
 
     def DescribeApiKeyList(self, request):
-        r"""查询 API 密钥列表。
+        r"""<p>查询 API 密钥列表。
 
-        查询当前用户的 API 密钥列表，密钥值脱敏展示。支持分页、过滤和排序。
+        查询当前用户的 API 密钥列表，密钥值脱敏展示。支持分页、过滤和排序。</p>
 
         :param request: Request instance for DescribeApiKeyList.
         :type request: :class:`tencentcloud.tokenhub.v20260322.models.DescribeApiKeyListRequest`
@@ -482,7 +480,7 @@ class TokenhubClient(AbstractClient):
     def DescribeModelEndpointList(self, request):
         r"""查询模型接入点列表。
 
-        以模型为基准展示所有在线文本类型模型的接入点概览，支持按状态、计费方式、创建来源等条件筛选，使用 Offset/Limit 分页。
+        以模型为基准展示所有在线文本类型模型的接入点概览，支持按状态、计费方式、创建来源等条件筛选，使用 Offset/Limit 分页。支持按 Scope、WorkspaceId 控制查询范围。
 
         :param request: Request instance for DescribeModelEndpointList.
         :type request: :class:`tencentcloud.tokenhub.v20260322.models.DescribeModelEndpointListRequest`
@@ -505,9 +503,9 @@ class TokenhubClient(AbstractClient):
 
 
     def DescribeModelList(self, request):
-        r"""查询模型列表。
+        r"""<p>查询模型列表。
 
-        支持按模型 ID、模型名称等条件筛选，支持分页和排序。
+        支持按模型 ID、模型名称等条件筛选，支持分页和排序。</p>
 
         :param request: Request instance for DescribeModelList.
         :type request: :class:`tencentcloud.tokenhub.v20260322.models.DescribeModelListRequest`
@@ -728,7 +726,7 @@ class TokenhubClient(AbstractClient):
 
 
     def DescribeUsageRankList(self, request):
-        r"""查询用量排行列表。
+        r"""<p>查询用量排行列表。
 
         指标族（MetricType）
         - `tokens`（默认）：Token 用量统计。支持 Dimension = apikey / endpoint / model。
@@ -742,7 +740,7 @@ class TokenhubClient(AbstractClient):
         - MetricType 字段用于切换指标族，响应回显 MetricType 与 MetricKeys。
         - TotalStats：时间窗内全部对象的整段聚合值。
         - PageStats：当前翻页内对象的整段聚合值。
-        - TopList：按MetricKeys[0]降序的对象列表，含整段聚合值与逐时间点曲线。
+        - TopList：按MetricKeys[0]降序的对象列表，含整段聚合值与逐时间点曲线。</p>
 
         :param request: Request instance for DescribeUsageRankList.
         :type request: :class:`tencentcloud.tokenhub.v20260322.models.DescribeUsageRankListRequest`
@@ -838,14 +836,14 @@ class TokenhubClient(AbstractClient):
 
 
     def ModifyEndpoint(self, request):
-        r"""修改推理服务。
+        r"""<p>修改推理服务。
 
         修改推理服务的属性，支持修改服务名称、QPM/TPM 限流上限、TPM 包续费设置、智能路由开关和手动重试 TPM 购买。
 
         注意事项：
         - 不支持通过本接口切换计费类型（ChargeType），计费类型仅可在创建推理服务（CreateEndpoint）时指定。
         - 不支持通过本接口修改 TPM 预付费保障包的 quota（TpmInputLimit/TpmOutputLimit/TimeSpan），这些值仅可在创建推理服务时指定。
-        - 当 RetryTPMPurchase 为 true 时，系统会异步重试 TPM 包购买，调用后需轮询推理服务状态确认结果。
+        - 当 RetryTPMPurchase 为 true 时，系统会异步重试 TPM 包购买，调用后需轮询推理服务状态确认结果。</p>
 
         :param request: Request instance for ModifyEndpoint.
         :type request: :class:`tencentcloud.tokenhub.v20260322.models.ModifyEndpointRequest`

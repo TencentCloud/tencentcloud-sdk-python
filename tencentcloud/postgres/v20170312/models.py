@@ -4341,6 +4341,10 @@ class CreateInstancesRequest(AbstractModel):
         :type DeletionProtection: bool
         :param _StorageType: <p>实例存储类型，可选值：PHYSICAL_LOCAL_SSD：物理机本地ssd硬盘 CLOUD_PREMIUM：高性能云硬盘 CLOUD_SSD：ssd云硬盘 CLOUD_HSSD：增强型ssd云硬盘</p>
         :type StorageType: str
+        :param _TemplateId: <p>自定义参数模板 ID（长度 0~64）</p>
+        :type TemplateId: str
+        :param _DryRun: <p>此次请求是否只执行预检</p>
+        :type DryRun: bool
         """
         self._SpecCode = None
         self._Storage = None
@@ -4375,6 +4379,8 @@ class CreateInstancesRequest(AbstractModel):
         self._NeedSupportIpv6 = None
         self._DeletionProtection = None
         self._StorageType = None
+        self._TemplateId = None
+        self._DryRun = None
 
     @property
     def SpecCode(self):
@@ -4739,6 +4745,28 @@ class CreateInstancesRequest(AbstractModel):
     def StorageType(self, StorageType):
         self._StorageType = StorageType
 
+    @property
+    def TemplateId(self):
+        r"""<p>自定义参数模板 ID（长度 0~64）</p>
+        :rtype: str
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+    @property
+    def DryRun(self):
+        r"""<p>此次请求是否只执行预检</p>
+        :rtype: bool
+        """
+        return self._DryRun
+
+    @DryRun.setter
+    def DryRun(self, DryRun):
+        self._DryRun = DryRun
+
 
     def _deserialize(self, params):
         self._SpecCode = params.get("SpecCode")
@@ -4784,6 +4812,8 @@ class CreateInstancesRequest(AbstractModel):
         self._NeedSupportIpv6 = params.get("NeedSupportIpv6")
         self._DeletionProtection = params.get("DeletionProtection")
         self._StorageType = params.get("StorageType")
+        self._TemplateId = params.get("TemplateId")
+        self._DryRun = params.get("DryRun")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -4874,23 +4904,32 @@ class CreateParameterTemplateRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TemplateName: 模板名称，长度为1～60个字符，仅支持数字,英文大小写字母、中文以及特殊字符_-./()（）[]+=：:@
+        :param _TemplateName: <p>模板名称，长度为1～60个字符，仅支持数字,英文大小写字母、中文以及特殊字符_-./()（）[]+=：:@</p>
         :type TemplateName: str
-        :param _DBMajorVersion: 数据库大版本号，例如：11，12，13。可通过[DescribeDBVersions](https://cloud.tencent.com/document/api/409/89018)接口获取
+        :param _DBMajorVersion: <p>数据库大版本号，例如：11，12，13。可通过<a href="https://cloud.tencent.com/document/api/409/89018">DescribeDBVersions</a>接口获取</p>
         :type DBMajorVersion: str
-        :param _DBEngine: 数据库引擎，例如：postgresql，mssql_compatible
+        :param _DBEngine: <p>数据库引擎，例如：postgresql，mssql_compatible</p>
         :type DBEngine: str
-        :param _TemplateDescription: 参数模板描述，长度为0～60个字符，仅支持数字,英文大小写字母、中文以及特殊字符_-./()（）[]+=：:@
+        :param _TemplateDescription: <p>参数模板描述，长度为0～60个字符，仅支持数字,英文大小写字母、中文以及特殊字符_-./()（）[]+=：:@</p>
         :type TemplateDescription: str
+        :param _SourceTemplateId: <p>复制已有模板时传入源模板 ID。与 <code>SourceInstanceId</code> 互斥，可同时传 <code>ParamList</code> 覆盖源模板中的同名参数。</p>
+        :type SourceTemplateId: str
+        :param _SourceInstanceId: <p>从实例另存为模板时传入源实例 ID，并传入公共参数 <code>Region</code>。支持物理机本地盘实例。与 <code>SourceTemplateId</code> 互斥。</p>
+        :type SourceInstanceId: str
+        :param _ParamList: <p>创建模板时指定的参数列表。复制模板或从实例另存时，列表中的参数会覆盖来源中的同名参数。每项用 Name 指定参数名，用 ExpectedValue 指定固定值。对于支持公式的参数，也可传入带花括号的公式，或传入空字符串使用平台默认公式。</p>
+        :type ParamList: list of ParamEntry
         """
         self._TemplateName = None
         self._DBMajorVersion = None
         self._DBEngine = None
         self._TemplateDescription = None
+        self._SourceTemplateId = None
+        self._SourceInstanceId = None
+        self._ParamList = None
 
     @property
     def TemplateName(self):
-        r"""模板名称，长度为1～60个字符，仅支持数字,英文大小写字母、中文以及特殊字符_-./()（）[]+=：:@
+        r"""<p>模板名称，长度为1～60个字符，仅支持数字,英文大小写字母、中文以及特殊字符_-./()（）[]+=：:@</p>
         :rtype: str
         """
         return self._TemplateName
@@ -4901,7 +4940,7 @@ class CreateParameterTemplateRequest(AbstractModel):
 
     @property
     def DBMajorVersion(self):
-        r"""数据库大版本号，例如：11，12，13。可通过[DescribeDBVersions](https://cloud.tencent.com/document/api/409/89018)接口获取
+        r"""<p>数据库大版本号，例如：11，12，13。可通过<a href="https://cloud.tencent.com/document/api/409/89018">DescribeDBVersions</a>接口获取</p>
         :rtype: str
         """
         return self._DBMajorVersion
@@ -4912,7 +4951,7 @@ class CreateParameterTemplateRequest(AbstractModel):
 
     @property
     def DBEngine(self):
-        r"""数据库引擎，例如：postgresql，mssql_compatible
+        r"""<p>数据库引擎，例如：postgresql，mssql_compatible</p>
         :rtype: str
         """
         return self._DBEngine
@@ -4923,7 +4962,7 @@ class CreateParameterTemplateRequest(AbstractModel):
 
     @property
     def TemplateDescription(self):
-        r"""参数模板描述，长度为0～60个字符，仅支持数字,英文大小写字母、中文以及特殊字符_-./()（）[]+=：:@
+        r"""<p>参数模板描述，长度为0～60个字符，仅支持数字,英文大小写字母、中文以及特殊字符_-./()（）[]+=：:@</p>
         :rtype: str
         """
         return self._TemplateDescription
@@ -4932,12 +4971,53 @@ class CreateParameterTemplateRequest(AbstractModel):
     def TemplateDescription(self, TemplateDescription):
         self._TemplateDescription = TemplateDescription
 
+    @property
+    def SourceTemplateId(self):
+        r"""<p>复制已有模板时传入源模板 ID。与 <code>SourceInstanceId</code> 互斥，可同时传 <code>ParamList</code> 覆盖源模板中的同名参数。</p>
+        :rtype: str
+        """
+        return self._SourceTemplateId
+
+    @SourceTemplateId.setter
+    def SourceTemplateId(self, SourceTemplateId):
+        self._SourceTemplateId = SourceTemplateId
+
+    @property
+    def SourceInstanceId(self):
+        r"""<p>从实例另存为模板时传入源实例 ID，并传入公共参数 <code>Region</code>。支持物理机本地盘实例。与 <code>SourceTemplateId</code> 互斥。</p>
+        :rtype: str
+        """
+        return self._SourceInstanceId
+
+    @SourceInstanceId.setter
+    def SourceInstanceId(self, SourceInstanceId):
+        self._SourceInstanceId = SourceInstanceId
+
+    @property
+    def ParamList(self):
+        r"""<p>创建模板时指定的参数列表。复制模板或从实例另存时，列表中的参数会覆盖来源中的同名参数。每项用 Name 指定参数名，用 ExpectedValue 指定固定值。对于支持公式的参数，也可传入带花括号的公式，或传入空字符串使用平台默认公式。</p>
+        :rtype: list of ParamEntry
+        """
+        return self._ParamList
+
+    @ParamList.setter
+    def ParamList(self, ParamList):
+        self._ParamList = ParamList
+
 
     def _deserialize(self, params):
         self._TemplateName = params.get("TemplateName")
         self._DBMajorVersion = params.get("DBMajorVersion")
         self._DBEngine = params.get("DBEngine")
         self._TemplateDescription = params.get("TemplateDescription")
+        self._SourceTemplateId = params.get("SourceTemplateId")
+        self._SourceInstanceId = params.get("SourceInstanceId")
+        if params.get("ParamList") is not None:
+            self._ParamList = []
+            for item in params.get("ParamList"):
+                obj = ParamEntry()
+                obj._deserialize(item)
+                self._ParamList.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -4955,7 +5035,7 @@ class CreateParameterTemplateResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TemplateId: 参数模板ID，用于唯一确认参数模板
+        :param _TemplateId: <p>参数模板ID，用于唯一确认参数模板</p>
         :type TemplateId: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -4965,7 +5045,7 @@ class CreateParameterTemplateResponse(AbstractModel):
 
     @property
     def TemplateId(self):
-        r"""参数模板ID，用于唯一确认参数模板
+        r"""<p>参数模板ID，用于唯一确认参数模板</p>
         :rtype: str
         """
         return self._TemplateId
@@ -21546,52 +21626,59 @@ class ParamInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ID: 参数ID
+        :param _ID: <p>参数ID</p>
         :type ID: int
-        :param _Name: 参数名
+        :param _Name: <p>参数名</p>
         :type Name: str
-        :param _ParamValueType: 参数值类型：integer（整型）、real（浮点型）、bool（布尔型）、enum（枚举类型）、mutil_enum（枚举类型、支持多选）。
-当参数类型为integer（整型）、real（浮点型）时，参数的取值范围根据返回值的Max、Min确定； 
-当参数类型为bool（布尔型）时，参数设置值取值范围是true | false； 
-当参数类型为enum（枚举类型）、mutil_enum（多枚举类型）时，参数的取值范围由返回值中的EnumValue确定。
+        :param _ParamValueType: <p>参数值类型：integer（整型）、real（浮点型）、bool（布尔型）、enum（枚举类型）、mutil_enum（枚举类型、支持多选）。<br>当参数类型为integer（整型）、real（浮点型）时，参数的取值范围根据返回值的Max、Min确定；<br>当参数类型为bool（布尔型）时，参数设置值取值范围是true | false；<br>当参数类型为enum（枚举类型）、mutil_enum（多枚举类型）时，参数的取值范围由返回值中的EnumValue确定。</p>
         :type ParamValueType: str
-        :param _Unit: 参数值 单位。参数没有单位时，该字段返回空
+        :param _Unit: <p>参数值 单位。参数没有单位时，该字段返回空</p>
         :type Unit: str
-        :param _DefaultValue: 参数默认值。以字符串形式返回
+        :param _DefaultValue: <p>参数默认值。以字符串形式返回</p>
         :type DefaultValue: str
-        :param _CurrentValue: 参数当前运行值。以字符串形式返回
+        :param _CurrentValue: <p>查询实例参数时返回当前运行值，公式表达式见 Func。查询模板时，固定值参数返回配置值，使用平台默认公式的参数返回空字符串，使用自定义公式的参数返回完整表达式。</p>
         :type CurrentValue: str
-        :param _Max: 数值类型（integer、real）参数，取值下界
+        :param _Max: <p>数值类型参数允许的最大值。适用于 integer 和 real 类型。</p>
         :type Max: float
-        :param _EnumValue: 枚举类型参数，取值范围
+        :param _EnumValue: <p>枚举类型参数的可选值列表。示例为 wal_level 参数的可选值。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type EnumValue: list of str
-        :param _Min: 数值类型（integer、real）参数，取值上界
+        :param _Min: <p>数值类型参数允许的最小值。适用于 integer 和 real 类型。</p>
         :type Min: float
-        :param _ParamDescriptionCH: 参数中文描述
+        :param _ParamDescriptionCH: <p>参数中文描述</p>
         :type ParamDescriptionCH: str
-        :param _ParamDescriptionEN: 参数英文描述
+        :param _ParamDescriptionEN: <p>参数英文描述</p>
         :type ParamDescriptionEN: str
-        :param _NeedReboot: 参数修改，是否重启生效。（true为需要，false为不需要）
+        :param _NeedReboot: <p>参数修改，是否重启生效。（true为需要，false为不需要）</p>
         :type NeedReboot: bool
-        :param _ClassificationCN: 参数中文分类
+        :param _ClassificationCN: <p>参数中文分类</p>
         :type ClassificationCN: str
-        :param _ClassificationEN: 参数英文分类
+        :param _ClassificationEN: <p>参数英文分类</p>
         :type ClassificationEN: str
-        :param _SpecRelated: 是否和规格相关。（true为相关，false为不想关）
+        :param _SpecRelated: <p>参数是否与实例规格相关。true 表示相关，false 表示无关。</p>
         :type SpecRelated: bool
-        :param _Advanced: 是否为重点参数。（true为重点参数，修改是需要重点关注，可能会影响实例性能）
+        :param _Advanced: <p>是否为重点参数。（true为重点参数，修改是需要重点关注，可能会影响实例性能）</p>
         :type Advanced: bool
-        :param _LastModifyTime: 参数最后一次修改时间
+        :param _LastModifyTime: <p>参数最后一次修改时间</p>
         :type LastModifyTime: str
-        :param _StandbyRelated: 参数主备制约，0：无主备制约关系，1:备机参数值需比主机大，2:主机参数值需比备机大
+        :param _StandbyRelated: <p>参数主备制约，0：无主备制约关系，1:备机参数值需比主机大，2:主机参数值需比备机大</p>
         :type StandbyRelated: int
-        :param _VersionRelationSet: 参数版本关联信息，内容为相应内核版本下的参数详细信息
+        :param _VersionRelationSet: <p>参数版本关联信息，内容为相应内核版本下的参数详细信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type VersionRelationSet: list of ParamVersionRelation
-        :param _SpecRelationSet: 参数规格关联信息，内容为相应规格下的参数详细信息
+        :param _SpecRelationSet: <p>参数规格关联信息，内容为相应规格下的参数详细信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type SpecRelationSet: list of ParamSpecRelation
+        :param _SupportFunc: <p>该参数是否支持公式。<code>true</code> 表示支持公式。</p>
+        :type SupportFunc: bool
+        :param _IsFunc: <p>该参数当前是否使用公式。<code>true</code> 表示当前使用公式。</p>
+        :type IsFunc: bool
+        :param _FuncPattern: <p>公式模板。%d 表示可调整的系数，分数的分子和分母各占一个 %d。仅在参数支持公式时返回。</p>
+        :type FuncPattern: str
+        :param _Func: <p>当前使用的公式。采用公式模式且存在当前公式时返回。</p>
+        :type Func: str
+        :param _FuncPatternArgs: <p>平台默认公式的完整表达式，包含默认系数。仅在参数支持公式时返回。</p>
+        :type FuncPatternArgs: str
         """
         self._ID = None
         self._Name = None
@@ -21613,10 +21700,15 @@ class ParamInfo(AbstractModel):
         self._StandbyRelated = None
         self._VersionRelationSet = None
         self._SpecRelationSet = None
+        self._SupportFunc = None
+        self._IsFunc = None
+        self._FuncPattern = None
+        self._Func = None
+        self._FuncPatternArgs = None
 
     @property
     def ID(self):
-        r"""参数ID
+        r"""<p>参数ID</p>
         :rtype: int
         """
         return self._ID
@@ -21627,7 +21719,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def Name(self):
-        r"""参数名
+        r"""<p>参数名</p>
         :rtype: str
         """
         return self._Name
@@ -21638,10 +21730,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def ParamValueType(self):
-        r"""参数值类型：integer（整型）、real（浮点型）、bool（布尔型）、enum（枚举类型）、mutil_enum（枚举类型、支持多选）。
-当参数类型为integer（整型）、real（浮点型）时，参数的取值范围根据返回值的Max、Min确定； 
-当参数类型为bool（布尔型）时，参数设置值取值范围是true | false； 
-当参数类型为enum（枚举类型）、mutil_enum（多枚举类型）时，参数的取值范围由返回值中的EnumValue确定。
+        r"""<p>参数值类型：integer（整型）、real（浮点型）、bool（布尔型）、enum（枚举类型）、mutil_enum（枚举类型、支持多选）。<br>当参数类型为integer（整型）、real（浮点型）时，参数的取值范围根据返回值的Max、Min确定；<br>当参数类型为bool（布尔型）时，参数设置值取值范围是true | false；<br>当参数类型为enum（枚举类型）、mutil_enum（多枚举类型）时，参数的取值范围由返回值中的EnumValue确定。</p>
         :rtype: str
         """
         return self._ParamValueType
@@ -21652,7 +21741,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def Unit(self):
-        r"""参数值 单位。参数没有单位时，该字段返回空
+        r"""<p>参数值 单位。参数没有单位时，该字段返回空</p>
         :rtype: str
         """
         return self._Unit
@@ -21663,7 +21752,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def DefaultValue(self):
-        r"""参数默认值。以字符串形式返回
+        r"""<p>参数默认值。以字符串形式返回</p>
         :rtype: str
         """
         return self._DefaultValue
@@ -21674,7 +21763,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def CurrentValue(self):
-        r"""参数当前运行值。以字符串形式返回
+        r"""<p>查询实例参数时返回当前运行值，公式表达式见 Func。查询模板时，固定值参数返回配置值，使用平台默认公式的参数返回空字符串，使用自定义公式的参数返回完整表达式。</p>
         :rtype: str
         """
         return self._CurrentValue
@@ -21685,7 +21774,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def Max(self):
-        r"""数值类型（integer、real）参数，取值下界
+        r"""<p>数值类型参数允许的最大值。适用于 integer 和 real 类型。</p>
         :rtype: float
         """
         return self._Max
@@ -21696,7 +21785,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def EnumValue(self):
-        r"""枚举类型参数，取值范围
+        r"""<p>枚举类型参数的可选值列表。示例为 wal_level 参数的可选值。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of str
         """
@@ -21708,7 +21797,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def Min(self):
-        r"""数值类型（integer、real）参数，取值上界
+        r"""<p>数值类型参数允许的最小值。适用于 integer 和 real 类型。</p>
         :rtype: float
         """
         return self._Min
@@ -21719,7 +21808,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def ParamDescriptionCH(self):
-        r"""参数中文描述
+        r"""<p>参数中文描述</p>
         :rtype: str
         """
         return self._ParamDescriptionCH
@@ -21730,7 +21819,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def ParamDescriptionEN(self):
-        r"""参数英文描述
+        r"""<p>参数英文描述</p>
         :rtype: str
         """
         return self._ParamDescriptionEN
@@ -21741,7 +21830,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def NeedReboot(self):
-        r"""参数修改，是否重启生效。（true为需要，false为不需要）
+        r"""<p>参数修改，是否重启生效。（true为需要，false为不需要）</p>
         :rtype: bool
         """
         return self._NeedReboot
@@ -21752,7 +21841,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def ClassificationCN(self):
-        r"""参数中文分类
+        r"""<p>参数中文分类</p>
         :rtype: str
         """
         return self._ClassificationCN
@@ -21763,7 +21852,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def ClassificationEN(self):
-        r"""参数英文分类
+        r"""<p>参数英文分类</p>
         :rtype: str
         """
         return self._ClassificationEN
@@ -21774,7 +21863,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def SpecRelated(self):
-        r"""是否和规格相关。（true为相关，false为不想关）
+        r"""<p>参数是否与实例规格相关。true 表示相关，false 表示无关。</p>
         :rtype: bool
         """
         return self._SpecRelated
@@ -21785,7 +21874,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def Advanced(self):
-        r"""是否为重点参数。（true为重点参数，修改是需要重点关注，可能会影响实例性能）
+        r"""<p>是否为重点参数。（true为重点参数，修改是需要重点关注，可能会影响实例性能）</p>
         :rtype: bool
         """
         return self._Advanced
@@ -21796,7 +21885,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def LastModifyTime(self):
-        r"""参数最后一次修改时间
+        r"""<p>参数最后一次修改时间</p>
         :rtype: str
         """
         return self._LastModifyTime
@@ -21807,7 +21896,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def StandbyRelated(self):
-        r"""参数主备制约，0：无主备制约关系，1:备机参数值需比主机大，2:主机参数值需比备机大
+        r"""<p>参数主备制约，0：无主备制约关系，1:备机参数值需比主机大，2:主机参数值需比备机大</p>
         :rtype: int
         """
         return self._StandbyRelated
@@ -21818,7 +21907,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def VersionRelationSet(self):
-        r"""参数版本关联信息，内容为相应内核版本下的参数详细信息
+        r"""<p>参数版本关联信息，内容为相应内核版本下的参数详细信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of ParamVersionRelation
         """
@@ -21830,7 +21919,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def SpecRelationSet(self):
-        r"""参数规格关联信息，内容为相应规格下的参数详细信息
+        r"""<p>参数规格关联信息，内容为相应规格下的参数详细信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of ParamSpecRelation
         """
@@ -21839,6 +21928,61 @@ class ParamInfo(AbstractModel):
     @SpecRelationSet.setter
     def SpecRelationSet(self, SpecRelationSet):
         self._SpecRelationSet = SpecRelationSet
+
+    @property
+    def SupportFunc(self):
+        r"""<p>该参数是否支持公式。<code>true</code> 表示支持公式。</p>
+        :rtype: bool
+        """
+        return self._SupportFunc
+
+    @SupportFunc.setter
+    def SupportFunc(self, SupportFunc):
+        self._SupportFunc = SupportFunc
+
+    @property
+    def IsFunc(self):
+        r"""<p>该参数当前是否使用公式。<code>true</code> 表示当前使用公式。</p>
+        :rtype: bool
+        """
+        return self._IsFunc
+
+    @IsFunc.setter
+    def IsFunc(self, IsFunc):
+        self._IsFunc = IsFunc
+
+    @property
+    def FuncPattern(self):
+        r"""<p>公式模板。%d 表示可调整的系数，分数的分子和分母各占一个 %d。仅在参数支持公式时返回。</p>
+        :rtype: str
+        """
+        return self._FuncPattern
+
+    @FuncPattern.setter
+    def FuncPattern(self, FuncPattern):
+        self._FuncPattern = FuncPattern
+
+    @property
+    def Func(self):
+        r"""<p>当前使用的公式。采用公式模式且存在当前公式时返回。</p>
+        :rtype: str
+        """
+        return self._Func
+
+    @Func.setter
+    def Func(self, Func):
+        self._Func = Func
+
+    @property
+    def FuncPatternArgs(self):
+        r"""<p>平台默认公式的完整表达式，包含默认系数。仅在参数支持公式时返回。</p>
+        :rtype: str
+        """
+        return self._FuncPatternArgs
+
+    @FuncPatternArgs.setter
+    def FuncPatternArgs(self, FuncPatternArgs):
+        self._FuncPatternArgs = FuncPatternArgs
 
 
     def _deserialize(self, params):
@@ -21872,6 +22016,11 @@ class ParamInfo(AbstractModel):
                 obj = ParamSpecRelation()
                 obj._deserialize(item)
                 self._SpecRelationSet.append(obj)
+        self._SupportFunc = params.get("SupportFunc")
+        self._IsFunc = params.get("IsFunc")
+        self._FuncPattern = params.get("FuncPattern")
+        self._Func = params.get("Func")
+        self._FuncPatternArgs = params.get("FuncPatternArgs")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

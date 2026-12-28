@@ -216,7 +216,7 @@ class CheckStep(AbstractModel):
         :type StepId: str
         :param _StepName: 步骤名称
         :type StepName: str
-        :param _StepStatus: 此检查步骤的结果，pass(校验通过)、failed(校验失败)、notStarted(校验还未开始进行)、blocked(检验阻塞)、warning(校验有告警，但仍通过)
+        :param _StepStatus: <p>检查步骤结果</p><p>枚举值：</p><ul><li>pass： 校验通过</li><li>failed： 校验失败</li><li>warning： 校验有告警，但仍通过</li><li>notStarted： 校验还未开始进行</li><li>blocked： 检验阻塞</li><li>error： 执行出错</li><li>skipped： 已跳过</li><li>running： 执行中</li></ul>
         :type StepStatus: str
         :param _StepMessage: 此检查步骤的错误消息
         :type StepMessage: str
@@ -268,7 +268,7 @@ class CheckStep(AbstractModel):
 
     @property
     def StepStatus(self):
-        r"""此检查步骤的结果，pass(校验通过)、failed(校验失败)、notStarted(校验还未开始进行)、blocked(检验阻塞)、warning(校验有告警，但仍通过)
+        r"""<p>检查步骤结果</p><p>枚举值：</p><ul><li>pass： 校验通过</li><li>failed： 校验失败</li><li>warning： 校验有告警，但仍通过</li><li>notStarted： 校验还未开始进行</li><li>blocked： 检验阻塞</li><li>error： 执行出错</li><li>skipped： 已跳过</li><li>running： 执行中</li></ul>
         :rtype: str
         """
         return self._StepStatus
@@ -2121,6 +2121,8 @@ class ConfigureSubscribeJobRequest(AbstractModel):
         :type ConsumerVpcId: str
         :param _ConsumerSubnetId: <p>subnet id</p>
         :type ConsumerSubnetId: str
+        :param _ConsumerSecurityGroupIds: <p>消费接入点安全组 ids</p>
+        :type ConsumerSecurityGroupIds: list of str
         """
         self._SubscribeId = None
         self._SubscribeMode = None
@@ -2133,6 +2135,7 @@ class ConfigureSubscribeJobRequest(AbstractModel):
         self._ExtraAttr = None
         self._ConsumerVpcId = None
         self._ConsumerSubnetId = None
+        self._ConsumerSecurityGroupIds = None
 
     @property
     def SubscribeId(self):
@@ -2255,6 +2258,17 @@ class ConfigureSubscribeJobRequest(AbstractModel):
     def ConsumerSubnetId(self, ConsumerSubnetId):
         self._ConsumerSubnetId = ConsumerSubnetId
 
+    @property
+    def ConsumerSecurityGroupIds(self):
+        r"""<p>消费接入点安全组 ids</p>
+        :rtype: list of str
+        """
+        return self._ConsumerSecurityGroupIds
+
+    @ConsumerSecurityGroupIds.setter
+    def ConsumerSecurityGroupIds(self, ConsumerSecurityGroupIds):
+        self._ConsumerSecurityGroupIds = ConsumerSecurityGroupIds
+
 
     def _deserialize(self, params):
         self._SubscribeId = params.get("SubscribeId")
@@ -2290,6 +2304,7 @@ class ConfigureSubscribeJobRequest(AbstractModel):
                 self._ExtraAttr.append(obj)
         self._ConsumerVpcId = params.get("ConsumerVpcId")
         self._ConsumerSubnetId = params.get("ConsumerSubnetId")
+        self._ConsumerSecurityGroupIds = params.get("ConsumerSecurityGroupIds")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -8984,7 +8999,7 @@ class DescribeSubscribeDetailResponse(AbstractModel):
         :type InstanceId: str
         :param _InstanceStatus: <p>订阅的云数据库实例状态，只有订阅云数据库该值才有意义。可能值为：running, isolated, offline</p>
         :type InstanceStatus: str
-        :param _Status: <p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p>
+        :param _Status: <p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng</p>
         :type Status: str
         :param _SubsStatus: <p>订阅任务状态，可能值为：未启动notStarted, 校验中checking, 校验不通过checkNotPass, 校验通过checkPass, 启动中starting, 运行中running, 异常出错error</p>
         :type SubsStatus: str
@@ -9060,6 +9075,8 @@ class DescribeSubscribeDetailResponse(AbstractModel):
         :param _HasUnpaidOrder: <p>是否存在有效期内的未支付订单</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type HasUnpaidOrder: bool
+        :param _ConsumerSecurityGroupIds: <p>消费接入点安全组 ids</p>
+        :type ConsumerSecurityGroupIds: list of str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -9102,6 +9119,7 @@ class DescribeSubscribeDetailResponse(AbstractModel):
         self._PurchaseMode = None
         self._PendingPaymentExpireTime = None
         self._HasUnpaidOrder = None
+        self._ConsumerSecurityGroupIds = None
         self._RequestId = None
 
     @property
@@ -9161,7 +9179,7 @@ class DescribeSubscribeDetailResponse(AbstractModel):
 
     @property
     def Status(self):
-        r"""<p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p>
+        r"""<p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng</p>
         :rtype: str
         """
         return self._Status
@@ -9542,6 +9560,17 @@ class DescribeSubscribeDetailResponse(AbstractModel):
         self._HasUnpaidOrder = HasUnpaidOrder
 
     @property
+    def ConsumerSecurityGroupIds(self):
+        r"""<p>消费接入点安全组 ids</p>
+        :rtype: list of str
+        """
+        return self._ConsumerSecurityGroupIds
+
+    @ConsumerSecurityGroupIds.setter
+    def ConsumerSecurityGroupIds(self, ConsumerSecurityGroupIds):
+        self._ConsumerSecurityGroupIds = ConsumerSecurityGroupIds
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -9625,6 +9654,7 @@ class DescribeSubscribeDetailResponse(AbstractModel):
         self._PurchaseMode = params.get("PurchaseMode")
         self._PendingPaymentExpireTime = params.get("PendingPaymentExpireTime")
         self._HasUnpaidOrder = params.get("HasUnpaidOrder")
+        self._ConsumerSecurityGroupIds = params.get("ConsumerSecurityGroupIds")
         self._RequestId = params.get("RequestId")
 
 
@@ -11324,7 +11354,7 @@ class DetailCheckItem(AbstractModel):
         :type CheckItemName: str
         :param _Description: 检查项详细内容
         :type Description: str
-        :param _CheckResult: pass(通过)，failed(失败), warning(校验有警告，但仍通过)
+        :param _CheckResult: <p>检查项结果</p><p>枚举值：</p><ul><li>pass： 通过</li><li>failed： 失败</li><li>warning： 校验有警告，但仍通过</li><li>error： 执行出错</li><li>skipped： 已跳过</li><li>notStarted： 未执行</li></ul>
         :type CheckResult: str
         :param _FailureReason: 检查项失败原因
         :type FailureReason: str
@@ -11336,6 +11366,12 @@ class DetailCheckItem(AbstractModel):
         :type HelpDoc: list of str
         :param _SkipInfo: 跳过风险文案
         :type SkipInfo: str
+        :param _CheckItemId: <p>检查项 ID</p>
+        :type CheckItemId: int
+        :param _CheckItemType: <p>conductor 检查类型</p>
+        :type CheckItemType: str
+        :param _Skippable: <p>是否允许跳过</p><p>仅 true 时输出</p>
+        :type Skippable: bool
         """
         self._CheckItemName = None
         self._Description = None
@@ -11345,6 +11381,9 @@ class DetailCheckItem(AbstractModel):
         self._ErrorLog = None
         self._HelpDoc = None
         self._SkipInfo = None
+        self._CheckItemId = None
+        self._CheckItemType = None
+        self._Skippable = None
 
     @property
     def CheckItemName(self):
@@ -11370,7 +11409,7 @@ class DetailCheckItem(AbstractModel):
 
     @property
     def CheckResult(self):
-        r"""pass(通过)，failed(失败), warning(校验有警告，但仍通过)
+        r"""<p>检查项结果</p><p>枚举值：</p><ul><li>pass： 通过</li><li>failed： 失败</li><li>warning： 校验有警告，但仍通过</li><li>error： 执行出错</li><li>skipped： 已跳过</li><li>notStarted： 未执行</li></ul>
         :rtype: str
         """
         return self._CheckResult
@@ -11434,6 +11473,39 @@ class DetailCheckItem(AbstractModel):
     def SkipInfo(self, SkipInfo):
         self._SkipInfo = SkipInfo
 
+    @property
+    def CheckItemId(self):
+        r"""<p>检查项 ID</p>
+        :rtype: int
+        """
+        return self._CheckItemId
+
+    @CheckItemId.setter
+    def CheckItemId(self, CheckItemId):
+        self._CheckItemId = CheckItemId
+
+    @property
+    def CheckItemType(self):
+        r"""<p>conductor 检查类型</p>
+        :rtype: str
+        """
+        return self._CheckItemType
+
+    @CheckItemType.setter
+    def CheckItemType(self, CheckItemType):
+        self._CheckItemType = CheckItemType
+
+    @property
+    def Skippable(self):
+        r"""<p>是否允许跳过</p><p>仅 true 时输出</p>
+        :rtype: bool
+        """
+        return self._Skippable
+
+    @Skippable.setter
+    def Skippable(self, Skippable):
+        self._Skippable = Skippable
+
 
     def _deserialize(self, params):
         self._CheckItemName = params.get("CheckItemName")
@@ -11444,6 +11516,9 @@ class DetailCheckItem(AbstractModel):
         self._ErrorLog = params.get("ErrorLog")
         self._HelpDoc = params.get("HelpDoc")
         self._SkipInfo = params.get("SkipInfo")
+        self._CheckItemId = params.get("CheckItemId")
+        self._CheckItemType = params.get("CheckItemType")
+        self._Skippable = params.get("Skippable")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -13843,26 +13918,35 @@ class IncCompareAbstractInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _StartPosition: 增量起始位点
+        :param _StartPosition: <p>增量起始位点</p>
         :type StartPosition: str
-        :param _CurrentPosition: 增量当前位点
+        :param _CurrentPosition: <p>增量当前位点</p>
         :type CurrentPosition: str
-        :param _CheckedRecord: 已校验行数
+        :param _CheckedRecord: <p>已校验行数</p>
         :type CheckedRecord: int
-        :param _DiffRecord: 不一致行数
+        :param _DiffRecord: <p>不一致行数</p>
         :type DiffRecord: int
-        :param _DiffTable: 不一致表的数量
+        :param _DiffTable: <p>不一致表的数量</p>
         :type DiffTable: int
+        :param _StartPositionTime: <p>时间范围增量校验起始时间，Unix 秒级时间戳</p><p>单位：秒</p>
+        :type StartPositionTime: int
+        :param _CurrentPositionTime: <p>时间范围增量校验当前进度时间，Unix 秒级时间戳</p><p>单位：秒</p>
+        :type CurrentPositionTime: int
+        :param _UnavailableRecord: <p>跳过校验记录数：无主键表等场景未校验的记录数</p>
+        :type UnavailableRecord: int
         """
         self._StartPosition = None
         self._CurrentPosition = None
         self._CheckedRecord = None
         self._DiffRecord = None
         self._DiffTable = None
+        self._StartPositionTime = None
+        self._CurrentPositionTime = None
+        self._UnavailableRecord = None
 
     @property
     def StartPosition(self):
-        r"""增量起始位点
+        r"""<p>增量起始位点</p>
         :rtype: str
         """
         return self._StartPosition
@@ -13873,7 +13957,7 @@ class IncCompareAbstractInfo(AbstractModel):
 
     @property
     def CurrentPosition(self):
-        r"""增量当前位点
+        r"""<p>增量当前位点</p>
         :rtype: str
         """
         return self._CurrentPosition
@@ -13884,7 +13968,7 @@ class IncCompareAbstractInfo(AbstractModel):
 
     @property
     def CheckedRecord(self):
-        r"""已校验行数
+        r"""<p>已校验行数</p>
         :rtype: int
         """
         return self._CheckedRecord
@@ -13895,7 +13979,7 @@ class IncCompareAbstractInfo(AbstractModel):
 
     @property
     def DiffRecord(self):
-        r"""不一致行数
+        r"""<p>不一致行数</p>
         :rtype: int
         """
         return self._DiffRecord
@@ -13906,7 +13990,7 @@ class IncCompareAbstractInfo(AbstractModel):
 
     @property
     def DiffTable(self):
-        r"""不一致表的数量
+        r"""<p>不一致表的数量</p>
         :rtype: int
         """
         return self._DiffTable
@@ -13915,6 +13999,39 @@ class IncCompareAbstractInfo(AbstractModel):
     def DiffTable(self, DiffTable):
         self._DiffTable = DiffTable
 
+    @property
+    def StartPositionTime(self):
+        r"""<p>时间范围增量校验起始时间，Unix 秒级时间戳</p><p>单位：秒</p>
+        :rtype: int
+        """
+        return self._StartPositionTime
+
+    @StartPositionTime.setter
+    def StartPositionTime(self, StartPositionTime):
+        self._StartPositionTime = StartPositionTime
+
+    @property
+    def CurrentPositionTime(self):
+        r"""<p>时间范围增量校验当前进度时间，Unix 秒级时间戳</p><p>单位：秒</p>
+        :rtype: int
+        """
+        return self._CurrentPositionTime
+
+    @CurrentPositionTime.setter
+    def CurrentPositionTime(self, CurrentPositionTime):
+        self._CurrentPositionTime = CurrentPositionTime
+
+    @property
+    def UnavailableRecord(self):
+        r"""<p>跳过校验记录数：无主键表等场景未校验的记录数</p>
+        :rtype: int
+        """
+        return self._UnavailableRecord
+
+    @UnavailableRecord.setter
+    def UnavailableRecord(self, UnavailableRecord):
+        self._UnavailableRecord = UnavailableRecord
+
 
     def _deserialize(self, params):
         self._StartPosition = params.get("StartPosition")
@@ -13922,6 +14039,9 @@ class IncCompareAbstractInfo(AbstractModel):
         self._CheckedRecord = params.get("CheckedRecord")
         self._DiffRecord = params.get("DiffRecord")
         self._DiffTable = params.get("DiffTable")
+        self._StartPositionTime = params.get("StartPositionTime")
+        self._CurrentPositionTime = params.get("CurrentPositionTime")
+        self._UnavailableRecord = params.get("UnavailableRecord")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -18213,10 +18333,25 @@ class ProcessStepTip(AbstractModel):
         :type Solution: str
         :param _HelpDoc: <p>文档提示</p>
         :type HelpDoc: str
+        :param _CheckItemId: <p>检查项 ID</p>
+        :type CheckItemId: int
+        :param _CheckItemName: <p>检查项名称</p>
+        :type CheckItemName: str
+        :param _CheckItemType: <p>conductor 检查类型</p>
+        :type CheckItemType: str
+        :param _Status: <p>检查项状态</p>
+        :type Status: str
+        :param _Skippable: <p>是否允许跳过</p>
+        :type Skippable: bool
         """
         self._Message = None
         self._Solution = None
         self._HelpDoc = None
+        self._CheckItemId = None
+        self._CheckItemName = None
+        self._CheckItemType = None
+        self._Status = None
+        self._Skippable = None
 
     @property
     def Message(self):
@@ -18251,11 +18386,71 @@ class ProcessStepTip(AbstractModel):
     def HelpDoc(self, HelpDoc):
         self._HelpDoc = HelpDoc
 
+    @property
+    def CheckItemId(self):
+        r"""<p>检查项 ID</p>
+        :rtype: int
+        """
+        return self._CheckItemId
+
+    @CheckItemId.setter
+    def CheckItemId(self, CheckItemId):
+        self._CheckItemId = CheckItemId
+
+    @property
+    def CheckItemName(self):
+        r"""<p>检查项名称</p>
+        :rtype: str
+        """
+        return self._CheckItemName
+
+    @CheckItemName.setter
+    def CheckItemName(self, CheckItemName):
+        self._CheckItemName = CheckItemName
+
+    @property
+    def CheckItemType(self):
+        r"""<p>conductor 检查类型</p>
+        :rtype: str
+        """
+        return self._CheckItemType
+
+    @CheckItemType.setter
+    def CheckItemType(self, CheckItemType):
+        self._CheckItemType = CheckItemType
+
+    @property
+    def Status(self):
+        r"""<p>检查项状态</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Skippable(self):
+        r"""<p>是否允许跳过</p>
+        :rtype: bool
+        """
+        return self._Skippable
+
+    @Skippable.setter
+    def Skippable(self, Skippable):
+        self._Skippable = Skippable
+
 
     def _deserialize(self, params):
         self._Message = params.get("Message")
         self._Solution = params.get("Solution")
         self._HelpDoc = params.get("HelpDoc")
+        self._CheckItemId = params.get("CheckItemId")
+        self._CheckItemName = params.get("CheckItemName")
+        self._CheckItemType = params.get("CheckItemType")
+        self._Status = params.get("Status")
+        self._Skippable = params.get("Skippable")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -18468,17 +18663,17 @@ class RateLimitOption(AbstractModel):
         :type HasUserSetRateLimit: str
         :param _DefaultDumpBps: <p>默认的全量导出BPS，目前仅支持mongodb链路，单位MB/s</p>
         :type DefaultDumpBps: int
-        :param _CurrentSinkerRps: <p>增量导入RPS，目前仅支持mongodb链路</p>
+        :param _CurrentSinkerRps: <p>增量导入RPS，目前仅支持mongodb链路，注意：如果不设置或设置为0则表示保持当前值</p>
         :type CurrentSinkerRps: int
         :param _DefaultSinkerRps: <p>默认的增量导入RPS，目前仅支持mongodb链路</p>
         :type DefaultSinkerRps: int
-        :param _CurrentLoadBps: <p>当前导入BPS，暂时只有redis在用，单位MB/s</p>
+        :param _CurrentLoadBps: <p>当前导入BPS，暂时只有redis在用，单位MB/s，注意：如果不设置或设置为0则表示保持当前值</p>
         :type CurrentLoadBps: int
-        :param _CurrentDstShardCount: <p>目标库分片数，暂时只有redis在用</p>
+        :param _CurrentDstShardCount: <p>目标库分片数，暂时只有redis在用，注意：如果不设置或设置为0则表示保持当前值</p>
         :type CurrentDstShardCount: int
-        :param _CurrentDumpBps: <p>全量导出BPS，目前仅支持mongodb链路，单位MB/s</p>
+        :param _CurrentDumpBps: <p>全量导出BPS，目前仅支持mongodb链路，单位MB/s，注意：如果不设置或设置为0则表示保持当前值</p>
         :type CurrentDumpBps: int
-        :param _CurrentSinkerBps: <p>增量导入BPS，目前仅支持mongodb链路，单位MB/s</p>
+        :param _CurrentSinkerBps: <p>增量导入BPS，目前仅支持mongodb链路，单位MB/s，注意：如果不设置或设置为0则表示保持当前值</p>
         :type CurrentSinkerBps: int
         :param _DefaultSinkerBps: <p>默认的增量导入BPS，目前仅支持mongodb链路，单位MB/s</p>
         :type DefaultSinkerBps: int
@@ -18637,7 +18832,7 @@ class RateLimitOption(AbstractModel):
 
     @property
     def CurrentSinkerRps(self):
-        r"""<p>增量导入RPS，目前仅支持mongodb链路</p>
+        r"""<p>增量导入RPS，目前仅支持mongodb链路，注意：如果不设置或设置为0则表示保持当前值</p>
         :rtype: int
         """
         return self._CurrentSinkerRps
@@ -18659,7 +18854,7 @@ class RateLimitOption(AbstractModel):
 
     @property
     def CurrentLoadBps(self):
-        r"""<p>当前导入BPS，暂时只有redis在用，单位MB/s</p>
+        r"""<p>当前导入BPS，暂时只有redis在用，单位MB/s，注意：如果不设置或设置为0则表示保持当前值</p>
         :rtype: int
         """
         return self._CurrentLoadBps
@@ -18670,7 +18865,7 @@ class RateLimitOption(AbstractModel):
 
     @property
     def CurrentDstShardCount(self):
-        r"""<p>目标库分片数，暂时只有redis在用</p>
+        r"""<p>目标库分片数，暂时只有redis在用，注意：如果不设置或设置为0则表示保持当前值</p>
         :rtype: int
         """
         return self._CurrentDstShardCount
@@ -18681,7 +18876,7 @@ class RateLimitOption(AbstractModel):
 
     @property
     def CurrentDumpBps(self):
-        r"""<p>全量导出BPS，目前仅支持mongodb链路，单位MB/s</p>
+        r"""<p>全量导出BPS，目前仅支持mongodb链路，单位MB/s，注意：如果不设置或设置为0则表示保持当前值</p>
         :rtype: int
         """
         return self._CurrentDumpBps
@@ -18692,7 +18887,7 @@ class RateLimitOption(AbstractModel):
 
     @property
     def CurrentSinkerBps(self):
-        r"""<p>增量导入BPS，目前仅支持mongodb链路，单位MB/s</p>
+        r"""<p>增量导入BPS，目前仅支持mongodb链路，单位MB/s，注意：如果不设置或设置为0则表示保持当前值</p>
         :rtype: int
         """
         return self._CurrentSinkerBps

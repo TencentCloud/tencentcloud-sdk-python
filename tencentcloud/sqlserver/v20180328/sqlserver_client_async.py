@@ -1321,6 +1321,42 @@ class SqlserverClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeLoginEventHistory(
+            self,
+            request: models.DescribeLoginEventHistoryRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLoginEventHistoryResponse:
+        """
+        本接口（DescribeLoginEventHistory）用于查询实例在指定时间窗口内的账号登录事件历史明细，支持按账号、事件类型过滤、分页与排序。时间窗口跨度需 < 14 天。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLoginEventHistory"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLoginEventHistoryResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeLoginEventStatistics(
+            self,
+            request: models.DescribeLoginEventStatisticsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeLoginEventStatisticsResponse:
+        """
+        本接口（DescribeLoginEventStatistics）用于查询实例在指定时间窗口内的账号登录事件统计信息，返回两类结果集：OverallSet（整体概览，通常 1 行，不受分页影响）与 PerLoginSet（按账号聚合，分页后 ≤ PageSize 行），并返回 PerLoginEventSet 符合条件的总行数 TotalCount 便于前端分页。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeLoginEventStatistics"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeLoginEventStatisticsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeLogs(
             self,
             request: models.DescribeLogsRequest,
@@ -2059,6 +2095,24 @@ class SqlserverClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifyDBInstancePasswordPolicy(
+            self,
+            request: models.ModifyDBInstancePasswordPolicyRequest,
+            opts: Dict = None,
+    ) -> models.ModifyDBInstancePasswordPolicyResponse:
+        """
+        为实例开启密码增强：下发 Windows 密码策略并将 SQL Server 登录的 CHECK_POLICY 置为 ON，主实例与其全部只读副本一并开启。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyDBInstancePasswordPolicy"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyDBInstancePasswordPolicyResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifyDBInstanceProject(
             self,
             request: models.ModifyDBInstanceProjectRequest,
@@ -2344,6 +2398,24 @@ class SqlserverClient(AbstractClient):
         kwargs["action"] = "ModifyLog"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyLogResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyLoginStatus(
+            self,
+            request: models.ModifyLoginStatusRequest,
+            opts: Dict = None,
+    ) -> models.ModifyLoginStatusResponse:
+        """
+        修改账号锁定状态
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyLoginStatus"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyLoginStatusResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

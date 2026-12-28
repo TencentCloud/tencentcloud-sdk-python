@@ -6614,6 +6614,8 @@ class DBInstance(AbstractModel):
         :param _ThroughputPerformance: <p>额外IO吞吐量</p><p>单位：MB/s</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ThroughputPerformance: int
+        :param _PasswordPolicyStatus: <p>是否开启强密码策略</p><p>枚举值：</p><ul><li>0： 未开启</li><li>1： 开启中</li><li>2： 已开启</li><li>3： 开启失败</li></ul>
+        :type PasswordPolicyStatus: int
         """
         self._InstanceId = None
         self._Name = None
@@ -6671,6 +6673,7 @@ class DBInstance(AbstractModel):
         self._Style = None
         self._MultiSlaveZones = None
         self._ThroughputPerformance = None
+        self._PasswordPolicyStatus = None
 
     @property
     def InstanceId(self):
@@ -7290,6 +7293,17 @@ class DBInstance(AbstractModel):
     def ThroughputPerformance(self, ThroughputPerformance):
         self._ThroughputPerformance = ThroughputPerformance
 
+    @property
+    def PasswordPolicyStatus(self):
+        r"""<p>是否开启强密码策略</p><p>枚举值：</p><ul><li>0： 未开启</li><li>1： 开启中</li><li>2： 已开启</li><li>3： 开启失败</li></ul>
+        :rtype: int
+        """
+        return self._PasswordPolicyStatus
+
+    @PasswordPolicyStatus.setter
+    def PasswordPolicyStatus(self, PasswordPolicyStatus):
+        self._PasswordPolicyStatus = PasswordPolicyStatus
+
 
     def _deserialize(self, params):
         self._InstanceId = params.get("InstanceId")
@@ -7360,6 +7374,7 @@ class DBInstance(AbstractModel):
                 obj._deserialize(item)
                 self._MultiSlaveZones.append(obj)
         self._ThroughputPerformance = params.get("ThroughputPerformance")
+        self._PasswordPolicyStatus = params.get("PasswordPolicyStatus")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -12588,14 +12603,14 @@ class DescribeDBInstancesAttributeRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 实例ID
+        :param _InstanceId: <p>实例ID</p>
         :type InstanceId: str
         """
         self._InstanceId = None
 
     @property
     def InstanceId(self):
-        r"""实例ID
+        r"""<p>实例ID</p>
         :rtype: str
         """
         return self._InstanceId
@@ -12624,43 +12639,45 @@ class DescribeDBInstancesAttributeResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 实例ID
+        :param _InstanceId: <p>实例ID</p>
         :type InstanceId: str
-        :param _RegularBackupEnable: 定期备份状态 enable-开启，disable-关闭
+        :param _RegularBackupEnable: <p>定期备份状态 enable-开启，disable-关闭</p>
         :type RegularBackupEnable: str
-        :param _RegularBackupSaveDays: 定期备份保留天数 [90 - 3650]天
+        :param _RegularBackupSaveDays: <p>定期备份保留天数 [90 - 3650]天</p>
         :type RegularBackupSaveDays: int
-        :param _RegularBackupStrategy: 定期备份策略 years-每年，quarters-每季度，months-每月
+        :param _RegularBackupStrategy: <p>定期备份策略 years-每年，quarters-每季度，months-每月</p>
         :type RegularBackupStrategy: str
-        :param _RegularBackupCounts: 定期备份保留个数
+        :param _RegularBackupCounts: <p>定期备份保留个数</p>
         :type RegularBackupCounts: int
-        :param _RegularBackupStartTime: 定期备份开始日期，格式-YYYY-MM-DD 默认当前日期
+        :param _RegularBackupStartTime: <p>定期备份开始日期，格式-YYYY-MM-DD 默认当前日期</p>
         :type RegularBackupStartTime: str
-        :param _BlockedThreshold: 阻塞进程阈值，单位毫秒
+        :param _BlockedThreshold: <p>阻塞进程阈值，单位毫秒</p>
         :type BlockedThreshold: int
-        :param _EventSaveDays: 慢SQL、阻塞、死锁扩展事件文件保留时长
+        :param _EventSaveDays: <p>慢SQL、阻塞、死锁扩展事件文件保留时长</p>
         :type EventSaveDays: int
-        :param _TDEConfig: TDE透明数据加密配置
+        :param _TDEConfig: <p>TDE透明数据加密配置</p>
         :type TDEConfig: :class:`tencentcloud.sqlserver.v20180328.models.TDEConfigAttribute`
-        :param _SSLConfig: SSL加密
+        :param _SSLConfig: <p>SSL加密</p>
         :type SSLConfig: :class:`tencentcloud.sqlserver.v20180328.models.SSLConfig`
-        :param _DrReadableInfo: 双节点备机只读信息
+        :param _DrReadableInfo: <p>双节点备机只读信息</p>
         :type DrReadableInfo: :class:`tencentcloud.sqlserver.v20180328.models.DrReadableInfo`
-        :param _OldVipList: 等待回收的IP列表
+        :param _OldVipList: <p>等待回收的IP列表</p>
         :type OldVipList: list of OldVip
-        :param _XEventStatus: 操作日志采集状态，enable-采集中，disable-不可用，renew_doing-配置开启或关闭中
+        :param _XEventStatus: <p>操作日志采集状态，enable-采集中，disable-不可用，renew_doing-配置开启或关闭中</p>
         :type XEventStatus: str
-        :param _MultiDrReadableInfo: 多节点备机只读信息
+        :param _MultiDrReadableInfo: <p>多节点备机只读信息</p>
         :type MultiDrReadableInfo: list of DrReadableInfo
-        :param _IsDiskEncryptFlag: 是否开启磁盘加密，1-开启，0-未开启
+        :param _IsDiskEncryptFlag: <p>是否开启磁盘加密，1-开启，0-未开启</p>
         :type IsDiskEncryptFlag: int
-        :param _IsSafetyLimited: 是否安全限制部分功能，0-没有限制，1-有限制。限制的功能有：修改可用区、迁移变配、DTS数据迁移等
+        :param _IsSafetyLimited: <p>是否安全限制部分功能，0-没有限制，1-有限制。限制的功能有：修改可用区、迁移变配、DTS数据迁移等</p>
         :type IsSafetyLimited: int
-        :param _IsSupportSA: 是否支持创建SA权限账号，0-不支持，1-支持
+        :param _IsSupportSA: <p>是否支持创建SA权限账号，0-不支持，1-支持</p>
         :type IsSupportSA: int
-        :param _SlowLogThreshold: 慢SQL阈值，单位毫秒
+        :param _SlowLogThreshold: <p>慢SQL阈值，单位毫秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type SlowLogThreshold: int
+        :param _PasswordPolicyStatus: <p>密码复杂度增强状态</p><p>枚举值：</p><ul><li>0： 未开启</li><li>1： 开启中</li><li>2： 已开启</li><li>3： 开启失败</li></ul>
+        :type PasswordPolicyStatus: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -12682,11 +12699,12 @@ class DescribeDBInstancesAttributeResponse(AbstractModel):
         self._IsSafetyLimited = None
         self._IsSupportSA = None
         self._SlowLogThreshold = None
+        self._PasswordPolicyStatus = None
         self._RequestId = None
 
     @property
     def InstanceId(self):
-        r"""实例ID
+        r"""<p>实例ID</p>
         :rtype: str
         """
         return self._InstanceId
@@ -12697,7 +12715,7 @@ class DescribeDBInstancesAttributeResponse(AbstractModel):
 
     @property
     def RegularBackupEnable(self):
-        r"""定期备份状态 enable-开启，disable-关闭
+        r"""<p>定期备份状态 enable-开启，disable-关闭</p>
         :rtype: str
         """
         return self._RegularBackupEnable
@@ -12708,7 +12726,7 @@ class DescribeDBInstancesAttributeResponse(AbstractModel):
 
     @property
     def RegularBackupSaveDays(self):
-        r"""定期备份保留天数 [90 - 3650]天
+        r"""<p>定期备份保留天数 [90 - 3650]天</p>
         :rtype: int
         """
         return self._RegularBackupSaveDays
@@ -12719,7 +12737,7 @@ class DescribeDBInstancesAttributeResponse(AbstractModel):
 
     @property
     def RegularBackupStrategy(self):
-        r"""定期备份策略 years-每年，quarters-每季度，months-每月
+        r"""<p>定期备份策略 years-每年，quarters-每季度，months-每月</p>
         :rtype: str
         """
         return self._RegularBackupStrategy
@@ -12730,7 +12748,7 @@ class DescribeDBInstancesAttributeResponse(AbstractModel):
 
     @property
     def RegularBackupCounts(self):
-        r"""定期备份保留个数
+        r"""<p>定期备份保留个数</p>
         :rtype: int
         """
         return self._RegularBackupCounts
@@ -12741,7 +12759,7 @@ class DescribeDBInstancesAttributeResponse(AbstractModel):
 
     @property
     def RegularBackupStartTime(self):
-        r"""定期备份开始日期，格式-YYYY-MM-DD 默认当前日期
+        r"""<p>定期备份开始日期，格式-YYYY-MM-DD 默认当前日期</p>
         :rtype: str
         """
         return self._RegularBackupStartTime
@@ -12752,7 +12770,7 @@ class DescribeDBInstancesAttributeResponse(AbstractModel):
 
     @property
     def BlockedThreshold(self):
-        r"""阻塞进程阈值，单位毫秒
+        r"""<p>阻塞进程阈值，单位毫秒</p>
         :rtype: int
         """
         return self._BlockedThreshold
@@ -12763,7 +12781,7 @@ class DescribeDBInstancesAttributeResponse(AbstractModel):
 
     @property
     def EventSaveDays(self):
-        r"""慢SQL、阻塞、死锁扩展事件文件保留时长
+        r"""<p>慢SQL、阻塞、死锁扩展事件文件保留时长</p>
         :rtype: int
         """
         return self._EventSaveDays
@@ -12774,7 +12792,7 @@ class DescribeDBInstancesAttributeResponse(AbstractModel):
 
     @property
     def TDEConfig(self):
-        r"""TDE透明数据加密配置
+        r"""<p>TDE透明数据加密配置</p>
         :rtype: :class:`tencentcloud.sqlserver.v20180328.models.TDEConfigAttribute`
         """
         return self._TDEConfig
@@ -12785,7 +12803,7 @@ class DescribeDBInstancesAttributeResponse(AbstractModel):
 
     @property
     def SSLConfig(self):
-        r"""SSL加密
+        r"""<p>SSL加密</p>
         :rtype: :class:`tencentcloud.sqlserver.v20180328.models.SSLConfig`
         """
         return self._SSLConfig
@@ -12796,7 +12814,7 @@ class DescribeDBInstancesAttributeResponse(AbstractModel):
 
     @property
     def DrReadableInfo(self):
-        r"""双节点备机只读信息
+        r"""<p>双节点备机只读信息</p>
         :rtype: :class:`tencentcloud.sqlserver.v20180328.models.DrReadableInfo`
         """
         return self._DrReadableInfo
@@ -12807,7 +12825,7 @@ class DescribeDBInstancesAttributeResponse(AbstractModel):
 
     @property
     def OldVipList(self):
-        r"""等待回收的IP列表
+        r"""<p>等待回收的IP列表</p>
         :rtype: list of OldVip
         """
         return self._OldVipList
@@ -12818,7 +12836,7 @@ class DescribeDBInstancesAttributeResponse(AbstractModel):
 
     @property
     def XEventStatus(self):
-        r"""操作日志采集状态，enable-采集中，disable-不可用，renew_doing-配置开启或关闭中
+        r"""<p>操作日志采集状态，enable-采集中，disable-不可用，renew_doing-配置开启或关闭中</p>
         :rtype: str
         """
         return self._XEventStatus
@@ -12829,7 +12847,7 @@ class DescribeDBInstancesAttributeResponse(AbstractModel):
 
     @property
     def MultiDrReadableInfo(self):
-        r"""多节点备机只读信息
+        r"""<p>多节点备机只读信息</p>
         :rtype: list of DrReadableInfo
         """
         return self._MultiDrReadableInfo
@@ -12840,7 +12858,7 @@ class DescribeDBInstancesAttributeResponse(AbstractModel):
 
     @property
     def IsDiskEncryptFlag(self):
-        r"""是否开启磁盘加密，1-开启，0-未开启
+        r"""<p>是否开启磁盘加密，1-开启，0-未开启</p>
         :rtype: int
         """
         return self._IsDiskEncryptFlag
@@ -12851,7 +12869,7 @@ class DescribeDBInstancesAttributeResponse(AbstractModel):
 
     @property
     def IsSafetyLimited(self):
-        r"""是否安全限制部分功能，0-没有限制，1-有限制。限制的功能有：修改可用区、迁移变配、DTS数据迁移等
+        r"""<p>是否安全限制部分功能，0-没有限制，1-有限制。限制的功能有：修改可用区、迁移变配、DTS数据迁移等</p>
         :rtype: int
         """
         return self._IsSafetyLimited
@@ -12862,7 +12880,7 @@ class DescribeDBInstancesAttributeResponse(AbstractModel):
 
     @property
     def IsSupportSA(self):
-        r"""是否支持创建SA权限账号，0-不支持，1-支持
+        r"""<p>是否支持创建SA权限账号，0-不支持，1-支持</p>
         :rtype: int
         """
         return self._IsSupportSA
@@ -12873,7 +12891,7 @@ class DescribeDBInstancesAttributeResponse(AbstractModel):
 
     @property
     def SlowLogThreshold(self):
-        r"""慢SQL阈值，单位毫秒
+        r"""<p>慢SQL阈值，单位毫秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: int
         """
@@ -12882,6 +12900,17 @@ class DescribeDBInstancesAttributeResponse(AbstractModel):
     @SlowLogThreshold.setter
     def SlowLogThreshold(self, SlowLogThreshold):
         self._SlowLogThreshold = SlowLogThreshold
+
+    @property
+    def PasswordPolicyStatus(self):
+        r"""<p>密码复杂度增强状态</p><p>枚举值：</p><ul><li>0： 未开启</li><li>1： 开启中</li><li>2： 已开启</li><li>3： 开启失败</li></ul>
+        :rtype: int
+        """
+        return self._PasswordPolicyStatus
+
+    @PasswordPolicyStatus.setter
+    def PasswordPolicyStatus(self, PasswordPolicyStatus):
+        self._PasswordPolicyStatus = PasswordPolicyStatus
 
     @property
     def RequestId(self):
@@ -12930,6 +12959,7 @@ class DescribeDBInstancesAttributeResponse(AbstractModel):
         self._IsSafetyLimited = params.get("IsSafetyLimited")
         self._IsSupportSA = params.get("IsSupportSA")
         self._SlowLogThreshold = params.get("SlowLogThreshold")
+        self._PasswordPolicyStatus = params.get("PasswordPolicyStatus")
         self._RequestId = params.get("RequestId")
 
 
@@ -16276,6 +16306,479 @@ class DescribeLogInstanceListResponse(AbstractModel):
                 obj = LogInstance()
                 obj._deserialize(item)
                 self._Items.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLoginEventHistoryRequest(AbstractModel):
+    r"""DescribeLoginEventHistory请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InstanceId: 实例ID，形如 mssql-xxxxxxxx
+        :type InstanceId: str
+        :param _LoginName: 账号名精确匹配；空=全部账号
+        :type LoginName: str
+        :param _ActionId: 事件代码过滤：LGIS-登录成功 / LGIF-登录失败 / LGO-登出；空=全部
+        :type ActionId: str
+        :param _StartTime: 开始时间（北京时间，格式 YYYY-MM-DD HH:mm:ss）
+        :type StartTime: str
+        :param _EndTime: 结束时间（北京时间，格式 YYYY-MM-DD HH:mm:ss），与 StartTime 跨度需 < 14 天
+        :type EndTime: str
+        :param _PageIndex: 页码，取值 [1, 100]，默认 1
+        :type PageIndex: int
+        :param _PageSize: 每页大小，取值 [1, 200]，默认 20
+        :type PageSize: int
+        :param _SortColumn: 排序列，当前仅支持 EventTimeLocal，默认 EventTimeLocal
+        :type SortColumn: str
+        :param _SortDirection: 排序方向（asc-升序，desc-降序），默认 desc
+        :type SortDirection: str
+        """
+        self._InstanceId = None
+        self._LoginName = None
+        self._ActionId = None
+        self._StartTime = None
+        self._EndTime = None
+        self._PageIndex = None
+        self._PageSize = None
+        self._SortColumn = None
+        self._SortDirection = None
+
+    @property
+    def InstanceId(self):
+        r"""实例ID，形如 mssql-xxxxxxxx
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def LoginName(self):
+        r"""账号名精确匹配；空=全部账号
+        :rtype: str
+        """
+        return self._LoginName
+
+    @LoginName.setter
+    def LoginName(self, LoginName):
+        self._LoginName = LoginName
+
+    @property
+    def ActionId(self):
+        r"""事件代码过滤：LGIS-登录成功 / LGIF-登录失败 / LGO-登出；空=全部
+        :rtype: str
+        """
+        return self._ActionId
+
+    @ActionId.setter
+    def ActionId(self, ActionId):
+        self._ActionId = ActionId
+
+    @property
+    def StartTime(self):
+        r"""开始时间（北京时间，格式 YYYY-MM-DD HH:mm:ss）
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""结束时间（北京时间，格式 YYYY-MM-DD HH:mm:ss），与 StartTime 跨度需 < 14 天
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def PageIndex(self):
+        r"""页码，取值 [1, 100]，默认 1
+        :rtype: int
+        """
+        return self._PageIndex
+
+    @PageIndex.setter
+    def PageIndex(self, PageIndex):
+        self._PageIndex = PageIndex
+
+    @property
+    def PageSize(self):
+        r"""每页大小，取值 [1, 200]，默认 20
+        :rtype: int
+        """
+        return self._PageSize
+
+    @PageSize.setter
+    def PageSize(self, PageSize):
+        self._PageSize = PageSize
+
+    @property
+    def SortColumn(self):
+        r"""排序列，当前仅支持 EventTimeLocal，默认 EventTimeLocal
+        :rtype: str
+        """
+        return self._SortColumn
+
+    @SortColumn.setter
+    def SortColumn(self, SortColumn):
+        self._SortColumn = SortColumn
+
+    @property
+    def SortDirection(self):
+        r"""排序方向（asc-升序，desc-降序），默认 desc
+        :rtype: str
+        """
+        return self._SortDirection
+
+    @SortDirection.setter
+    def SortDirection(self, SortDirection):
+        self._SortDirection = SortDirection
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        self._LoginName = params.get("LoginName")
+        self._ActionId = params.get("ActionId")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._PageIndex = params.get("PageIndex")
+        self._PageSize = params.get("PageSize")
+        self._SortColumn = params.get("SortColumn")
+        self._SortDirection = params.get("SortDirection")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLoginEventHistoryResponse(AbstractModel):
+    r"""DescribeLoginEventHistory返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InstanceId: 实例ID
+        :type InstanceId: str
+        :param _TotalCount: 查询窗口内符合条件的总记录数（用于前端分页）
+        :type TotalCount: int
+        :param _EventHistorySet: 当前页明细列表（≤ PageSize 行）
+        :type EventHistorySet: list of LoginEventRecord
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._InstanceId = None
+        self._TotalCount = None
+        self._EventHistorySet = None
+        self._RequestId = None
+
+    @property
+    def InstanceId(self):
+        r"""实例ID
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def TotalCount(self):
+        r"""查询窗口内符合条件的总记录数（用于前端分页）
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def EventHistorySet(self):
+        r"""当前页明细列表（≤ PageSize 行）
+        :rtype: list of LoginEventRecord
+        """
+        return self._EventHistorySet
+
+    @EventHistorySet.setter
+    def EventHistorySet(self, EventHistorySet):
+        self._EventHistorySet = EventHistorySet
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        self._TotalCount = params.get("TotalCount")
+        if params.get("EventHistorySet") is not None:
+            self._EventHistorySet = []
+            for item in params.get("EventHistorySet"):
+                obj = LoginEventRecord()
+                obj._deserialize(item)
+                self._EventHistorySet.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeLoginEventStatisticsRequest(AbstractModel):
+    r"""DescribeLoginEventStatistics请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InstanceId: 实例ID，形如 mssql-xxxxxxxx
+        :type InstanceId: str
+        :param _LoginName: 账号名精确匹配；空=全部账号
+        :type LoginName: str
+        :param _StartTime: 开始时间（北京时间，格式 YYYY-MM-DD HH:mm:ss）；空=最近 7 天
+        :type StartTime: str
+        :param _EndTime: 结束时间（北京时间，格式 YYYY-MM-DD HH:mm:ss）；空=当前时间
+        :type EndTime: str
+        :param _PageIndex: PerLoginEventSet 分页页码，取值 [1, 100]，默认 1
+        :type PageIndex: int
+        :param _PageSize: PerLoginEventSet 每页大小，取值 [1, 200]，默认 20
+        :type PageSize: int
+        :param _SortColumn: PerLoginEventSet 排序列，当前仅支持 LoginName，默认 LoginName
+        :type SortColumn: str
+        :param _SortDirection: PerLoginEventSet 排序方向（asc-升序，desc-降序），默认 asc
+        :type SortDirection: str
+        """
+        self._InstanceId = None
+        self._LoginName = None
+        self._StartTime = None
+        self._EndTime = None
+        self._PageIndex = None
+        self._PageSize = None
+        self._SortColumn = None
+        self._SortDirection = None
+
+    @property
+    def InstanceId(self):
+        r"""实例ID，形如 mssql-xxxxxxxx
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def LoginName(self):
+        r"""账号名精确匹配；空=全部账号
+        :rtype: str
+        """
+        return self._LoginName
+
+    @LoginName.setter
+    def LoginName(self, LoginName):
+        self._LoginName = LoginName
+
+    @property
+    def StartTime(self):
+        r"""开始时间（北京时间，格式 YYYY-MM-DD HH:mm:ss）；空=最近 7 天
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""结束时间（北京时间，格式 YYYY-MM-DD HH:mm:ss）；空=当前时间
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def PageIndex(self):
+        r"""PerLoginEventSet 分页页码，取值 [1, 100]，默认 1
+        :rtype: int
+        """
+        return self._PageIndex
+
+    @PageIndex.setter
+    def PageIndex(self, PageIndex):
+        self._PageIndex = PageIndex
+
+    @property
+    def PageSize(self):
+        r"""PerLoginEventSet 每页大小，取值 [1, 200]，默认 20
+        :rtype: int
+        """
+        return self._PageSize
+
+    @PageSize.setter
+    def PageSize(self, PageSize):
+        self._PageSize = PageSize
+
+    @property
+    def SortColumn(self):
+        r"""PerLoginEventSet 排序列，当前仅支持 LoginName，默认 LoginName
+        :rtype: str
+        """
+        return self._SortColumn
+
+    @SortColumn.setter
+    def SortColumn(self, SortColumn):
+        self._SortColumn = SortColumn
+
+    @property
+    def SortDirection(self):
+        r"""PerLoginEventSet 排序方向（asc-升序，desc-降序），默认 asc
+        :rtype: str
+        """
+        return self._SortDirection
+
+    @SortDirection.setter
+    def SortDirection(self, SortDirection):
+        self._SortDirection = SortDirection
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        self._LoginName = params.get("LoginName")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._PageIndex = params.get("PageIndex")
+        self._PageSize = params.get("PageSize")
+        self._SortColumn = params.get("SortColumn")
+        self._SortDirection = params.get("SortDirection")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeLoginEventStatisticsResponse(AbstractModel):
+    r"""DescribeLoginEventStatistics返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InstanceId: 实例ID
+        :type InstanceId: str
+        :param _TotalCount: PerLoginEventSet 符合条件的总行数（用于前端分页）
+        :type TotalCount: int
+        :param _OverallEventSet: 整体概览结果集（通常 1 行，不受分页影响）
+        :type OverallEventSet: list of LoginEventOverall
+        :param _PerLoginEventSet: 账号维度聚合结果集（当前页 ≤ PageSize 行）
+        :type PerLoginEventSet: list of LoginEventPerLogin
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._InstanceId = None
+        self._TotalCount = None
+        self._OverallEventSet = None
+        self._PerLoginEventSet = None
+        self._RequestId = None
+
+    @property
+    def InstanceId(self):
+        r"""实例ID
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def TotalCount(self):
+        r"""PerLoginEventSet 符合条件的总行数（用于前端分页）
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def OverallEventSet(self):
+        r"""整体概览结果集（通常 1 行，不受分页影响）
+        :rtype: list of LoginEventOverall
+        """
+        return self._OverallEventSet
+
+    @OverallEventSet.setter
+    def OverallEventSet(self, OverallEventSet):
+        self._OverallEventSet = OverallEventSet
+
+    @property
+    def PerLoginEventSet(self):
+        r"""账号维度聚合结果集（当前页 ≤ PageSize 行）
+        :rtype: list of LoginEventPerLogin
+        """
+        return self._PerLoginEventSet
+
+    @PerLoginEventSet.setter
+    def PerLoginEventSet(self, PerLoginEventSet):
+        self._PerLoginEventSet = PerLoginEventSet
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        self._TotalCount = params.get("TotalCount")
+        if params.get("OverallEventSet") is not None:
+            self._OverallEventSet = []
+            for item in params.get("OverallEventSet"):
+                obj = LoginEventOverall()
+                obj._deserialize(item)
+                self._OverallEventSet.append(obj)
+        if params.get("PerLoginEventSet") is not None:
+            self._PerLoginEventSet = []
+            for item in params.get("PerLoginEventSet"):
+                obj = LoginEventPerLogin()
+                obj._deserialize(item)
+                self._PerLoginEventSet.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -23977,6 +24480,519 @@ class LogResult(AbstractModel):
         
 
 
+class LoginEventOverall(AbstractModel):
+    r"""账号登录事件整体概览（通常 1 行，不受分页影响）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _LoginName: <p>账号名，ALL 表示全部账号聚合</p>
+        :type LoginName: str
+        :param _LoginFailedCount: <p>登录失败次数（LGIF）</p>
+        :type LoginFailedCount: int
+        :param _LoginSuccessCount: <p>登录成功次数（LGIS）</p>
+        :type LoginSuccessCount: int
+        :param _LoginCount: <p>登录总次数（LGIF + LGIS）</p>
+        :type LoginCount: int
+        :param _LogoutCount: <p>登出次数（LGO）</p>
+        :type LogoutCount: int
+        :param _LoginFailedPercentage: <p>登录失败率（固定 2 位小数，如 12.34）</p>
+        :type LoginFailedPercentage: float
+        :param _LoginSuccessPercentage: <p>登录成功率（固定 2 位小数，如 87.66）</p>
+        :type LoginSuccessPercentage: float
+        :param _DistinctIpCount: <p>独立来源 IP 数</p>
+        :type DistinctIpCount: int
+        :param _DistinctHostCount: <p>独立主机名数</p>
+        :type DistinctHostCount: int
+        """
+        self._LoginName = None
+        self._LoginFailedCount = None
+        self._LoginSuccessCount = None
+        self._LoginCount = None
+        self._LogoutCount = None
+        self._LoginFailedPercentage = None
+        self._LoginSuccessPercentage = None
+        self._DistinctIpCount = None
+        self._DistinctHostCount = None
+
+    @property
+    def LoginName(self):
+        r"""<p>账号名，ALL 表示全部账号聚合</p>
+        :rtype: str
+        """
+        return self._LoginName
+
+    @LoginName.setter
+    def LoginName(self, LoginName):
+        self._LoginName = LoginName
+
+    @property
+    def LoginFailedCount(self):
+        r"""<p>登录失败次数（LGIF）</p>
+        :rtype: int
+        """
+        return self._LoginFailedCount
+
+    @LoginFailedCount.setter
+    def LoginFailedCount(self, LoginFailedCount):
+        self._LoginFailedCount = LoginFailedCount
+
+    @property
+    def LoginSuccessCount(self):
+        r"""<p>登录成功次数（LGIS）</p>
+        :rtype: int
+        """
+        return self._LoginSuccessCount
+
+    @LoginSuccessCount.setter
+    def LoginSuccessCount(self, LoginSuccessCount):
+        self._LoginSuccessCount = LoginSuccessCount
+
+    @property
+    def LoginCount(self):
+        r"""<p>登录总次数（LGIF + LGIS）</p>
+        :rtype: int
+        """
+        return self._LoginCount
+
+    @LoginCount.setter
+    def LoginCount(self, LoginCount):
+        self._LoginCount = LoginCount
+
+    @property
+    def LogoutCount(self):
+        r"""<p>登出次数（LGO）</p>
+        :rtype: int
+        """
+        return self._LogoutCount
+
+    @LogoutCount.setter
+    def LogoutCount(self, LogoutCount):
+        self._LogoutCount = LogoutCount
+
+    @property
+    def LoginFailedPercentage(self):
+        r"""<p>登录失败率（固定 2 位小数，如 12.34）</p>
+        :rtype: float
+        """
+        return self._LoginFailedPercentage
+
+    @LoginFailedPercentage.setter
+    def LoginFailedPercentage(self, LoginFailedPercentage):
+        self._LoginFailedPercentage = LoginFailedPercentage
+
+    @property
+    def LoginSuccessPercentage(self):
+        r"""<p>登录成功率（固定 2 位小数，如 87.66）</p>
+        :rtype: float
+        """
+        return self._LoginSuccessPercentage
+
+    @LoginSuccessPercentage.setter
+    def LoginSuccessPercentage(self, LoginSuccessPercentage):
+        self._LoginSuccessPercentage = LoginSuccessPercentage
+
+    @property
+    def DistinctIpCount(self):
+        r"""<p>独立来源 IP 数</p>
+        :rtype: int
+        """
+        return self._DistinctIpCount
+
+    @DistinctIpCount.setter
+    def DistinctIpCount(self, DistinctIpCount):
+        self._DistinctIpCount = DistinctIpCount
+
+    @property
+    def DistinctHostCount(self):
+        r"""<p>独立主机名数</p>
+        :rtype: int
+        """
+        return self._DistinctHostCount
+
+    @DistinctHostCount.setter
+    def DistinctHostCount(self, DistinctHostCount):
+        self._DistinctHostCount = DistinctHostCount
+
+
+    def _deserialize(self, params):
+        self._LoginName = params.get("LoginName")
+        self._LoginFailedCount = params.get("LoginFailedCount")
+        self._LoginSuccessCount = params.get("LoginSuccessCount")
+        self._LoginCount = params.get("LoginCount")
+        self._LogoutCount = params.get("LogoutCount")
+        self._LoginFailedPercentage = params.get("LoginFailedPercentage")
+        self._LoginSuccessPercentage = params.get("LoginSuccessPercentage")
+        self._DistinctIpCount = params.get("DistinctIpCount")
+        self._DistinctHostCount = params.get("DistinctHostCount")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LoginEventPerLogin(AbstractModel):
+    r"""账号登录事件按账号聚合（分页后 ≤ PageSize 行）
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _LoginName: <p>账号名</p>
+        :type LoginName: str
+        :param _LoginFailedCount: <p>登录失败次数</p>
+        :type LoginFailedCount: int
+        :param _LoginSuccessCount: <p>登录成功次数</p>
+        :type LoginSuccessCount: int
+        :param _LoginCount: <p>登录总次数</p>
+        :type LoginCount: int
+        :param _LogoutCount: <p>登出次数</p>
+        :type LogoutCount: int
+        :param _DistinctIpCount: <p>独立来源 IP 数</p>
+        :type DistinctIpCount: int
+        :param _DistinctHostCount: <p>独立主机名数</p>
+        :type DistinctHostCount: int
+        :param _LoginFailedPercentage: <p>登录失败率（固定 2 位小数）</p>
+        :type LoginFailedPercentage: float
+        :param _LoginSuccessPercentage: <p>登录成功率（固定 2 位小数）</p>
+        :type LoginSuccessPercentage: float
+        :param _LastLoginSuccessTimeUtc: <p>最后一次登录成功时间（UTC，YYYY-MM-DD HH:mm:ss.fff），无成功登录返回空字符串</p>
+        :type LastLoginSuccessTimeUtc: str
+        :param _LastLoginSuccessTimeLocal: <p>最后一次登录成功时间（北京时间，YYYY-MM-DD HH:mm:ss.fff），无成功登录返回空字符串</p>
+        :type LastLoginSuccessTimeLocal: str
+        """
+        self._LoginName = None
+        self._LoginFailedCount = None
+        self._LoginSuccessCount = None
+        self._LoginCount = None
+        self._LogoutCount = None
+        self._DistinctIpCount = None
+        self._DistinctHostCount = None
+        self._LoginFailedPercentage = None
+        self._LoginSuccessPercentage = None
+        self._LastLoginSuccessTimeUtc = None
+        self._LastLoginSuccessTimeLocal = None
+
+    @property
+    def LoginName(self):
+        r"""<p>账号名</p>
+        :rtype: str
+        """
+        return self._LoginName
+
+    @LoginName.setter
+    def LoginName(self, LoginName):
+        self._LoginName = LoginName
+
+    @property
+    def LoginFailedCount(self):
+        r"""<p>登录失败次数</p>
+        :rtype: int
+        """
+        return self._LoginFailedCount
+
+    @LoginFailedCount.setter
+    def LoginFailedCount(self, LoginFailedCount):
+        self._LoginFailedCount = LoginFailedCount
+
+    @property
+    def LoginSuccessCount(self):
+        r"""<p>登录成功次数</p>
+        :rtype: int
+        """
+        return self._LoginSuccessCount
+
+    @LoginSuccessCount.setter
+    def LoginSuccessCount(self, LoginSuccessCount):
+        self._LoginSuccessCount = LoginSuccessCount
+
+    @property
+    def LoginCount(self):
+        r"""<p>登录总次数</p>
+        :rtype: int
+        """
+        return self._LoginCount
+
+    @LoginCount.setter
+    def LoginCount(self, LoginCount):
+        self._LoginCount = LoginCount
+
+    @property
+    def LogoutCount(self):
+        r"""<p>登出次数</p>
+        :rtype: int
+        """
+        return self._LogoutCount
+
+    @LogoutCount.setter
+    def LogoutCount(self, LogoutCount):
+        self._LogoutCount = LogoutCount
+
+    @property
+    def DistinctIpCount(self):
+        r"""<p>独立来源 IP 数</p>
+        :rtype: int
+        """
+        return self._DistinctIpCount
+
+    @DistinctIpCount.setter
+    def DistinctIpCount(self, DistinctIpCount):
+        self._DistinctIpCount = DistinctIpCount
+
+    @property
+    def DistinctHostCount(self):
+        r"""<p>独立主机名数</p>
+        :rtype: int
+        """
+        return self._DistinctHostCount
+
+    @DistinctHostCount.setter
+    def DistinctHostCount(self, DistinctHostCount):
+        self._DistinctHostCount = DistinctHostCount
+
+    @property
+    def LoginFailedPercentage(self):
+        r"""<p>登录失败率（固定 2 位小数）</p>
+        :rtype: float
+        """
+        return self._LoginFailedPercentage
+
+    @LoginFailedPercentage.setter
+    def LoginFailedPercentage(self, LoginFailedPercentage):
+        self._LoginFailedPercentage = LoginFailedPercentage
+
+    @property
+    def LoginSuccessPercentage(self):
+        r"""<p>登录成功率（固定 2 位小数）</p>
+        :rtype: float
+        """
+        return self._LoginSuccessPercentage
+
+    @LoginSuccessPercentage.setter
+    def LoginSuccessPercentage(self, LoginSuccessPercentage):
+        self._LoginSuccessPercentage = LoginSuccessPercentage
+
+    @property
+    def LastLoginSuccessTimeUtc(self):
+        r"""<p>最后一次登录成功时间（UTC，YYYY-MM-DD HH:mm:ss.fff），无成功登录返回空字符串</p>
+        :rtype: str
+        """
+        return self._LastLoginSuccessTimeUtc
+
+    @LastLoginSuccessTimeUtc.setter
+    def LastLoginSuccessTimeUtc(self, LastLoginSuccessTimeUtc):
+        self._LastLoginSuccessTimeUtc = LastLoginSuccessTimeUtc
+
+    @property
+    def LastLoginSuccessTimeLocal(self):
+        r"""<p>最后一次登录成功时间（北京时间，YYYY-MM-DD HH:mm:ss.fff），无成功登录返回空字符串</p>
+        :rtype: str
+        """
+        return self._LastLoginSuccessTimeLocal
+
+    @LastLoginSuccessTimeLocal.setter
+    def LastLoginSuccessTimeLocal(self, LastLoginSuccessTimeLocal):
+        self._LastLoginSuccessTimeLocal = LastLoginSuccessTimeLocal
+
+
+    def _deserialize(self, params):
+        self._LoginName = params.get("LoginName")
+        self._LoginFailedCount = params.get("LoginFailedCount")
+        self._LoginSuccessCount = params.get("LoginSuccessCount")
+        self._LoginCount = params.get("LoginCount")
+        self._LogoutCount = params.get("LogoutCount")
+        self._DistinctIpCount = params.get("DistinctIpCount")
+        self._DistinctHostCount = params.get("DistinctHostCount")
+        self._LoginFailedPercentage = params.get("LoginFailedPercentage")
+        self._LoginSuccessPercentage = params.get("LoginSuccessPercentage")
+        self._LastLoginSuccessTimeUtc = params.get("LastLoginSuccessTimeUtc")
+        self._LastLoginSuccessTimeLocal = params.get("LastLoginSuccessTimeLocal")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LoginEventRecord(AbstractModel):
+    r"""账号登录事件单条明细
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _LoginName: <p>账号名</p>
+        :type LoginName: str
+        :param _ActionId: <p>事件代码：LGIS-登录成功 / LGIF-登录失败 / LGO-登出</p>
+        :type ActionId: str
+        :param _ActionIdDesc: <p>事件代码的可读描述，如 LOGIN SUCCEEDED / LOGIN FAILED / LOGOUT</p>
+        :type ActionIdDesc: str
+        :param _EventTimeUtc: <p>事件发生时间（UTC，格式 YYYY-MM-DD HH:mm:ss.fff）</p>
+        :type EventTimeUtc: str
+        :param _EventTimeLocal: <p>事件发生时间（北京时间，格式 YYYY-MM-DD HH:mm:ss.fff）</p>
+        :type EventTimeLocal: str
+        :param _SessionId: <p>SQL Server 会话 ID</p>
+        :type SessionId: int
+        :param _HostName: <p>客户端主机名（SQL Server 2014 版本可能为空）</p>
+        :type HostName: str
+        :param _ClientIp: <p>客户端来源 IP</p>
+        :type ClientIp: str
+        :param _ApplicationName: <p>客户端应用名（SQL Server 2014 版本可能为空）</p>
+        :type ApplicationName: str
+        :param _Succeeded: <p>是否成功：1-成功，0-失败</p>
+        :type Succeeded: int
+        """
+        self._LoginName = None
+        self._ActionId = None
+        self._ActionIdDesc = None
+        self._EventTimeUtc = None
+        self._EventTimeLocal = None
+        self._SessionId = None
+        self._HostName = None
+        self._ClientIp = None
+        self._ApplicationName = None
+        self._Succeeded = None
+
+    @property
+    def LoginName(self):
+        r"""<p>账号名</p>
+        :rtype: str
+        """
+        return self._LoginName
+
+    @LoginName.setter
+    def LoginName(self, LoginName):
+        self._LoginName = LoginName
+
+    @property
+    def ActionId(self):
+        r"""<p>事件代码：LGIS-登录成功 / LGIF-登录失败 / LGO-登出</p>
+        :rtype: str
+        """
+        return self._ActionId
+
+    @ActionId.setter
+    def ActionId(self, ActionId):
+        self._ActionId = ActionId
+
+    @property
+    def ActionIdDesc(self):
+        r"""<p>事件代码的可读描述，如 LOGIN SUCCEEDED / LOGIN FAILED / LOGOUT</p>
+        :rtype: str
+        """
+        return self._ActionIdDesc
+
+    @ActionIdDesc.setter
+    def ActionIdDesc(self, ActionIdDesc):
+        self._ActionIdDesc = ActionIdDesc
+
+    @property
+    def EventTimeUtc(self):
+        r"""<p>事件发生时间（UTC，格式 YYYY-MM-DD HH:mm:ss.fff）</p>
+        :rtype: str
+        """
+        return self._EventTimeUtc
+
+    @EventTimeUtc.setter
+    def EventTimeUtc(self, EventTimeUtc):
+        self._EventTimeUtc = EventTimeUtc
+
+    @property
+    def EventTimeLocal(self):
+        r"""<p>事件发生时间（北京时间，格式 YYYY-MM-DD HH:mm:ss.fff）</p>
+        :rtype: str
+        """
+        return self._EventTimeLocal
+
+    @EventTimeLocal.setter
+    def EventTimeLocal(self, EventTimeLocal):
+        self._EventTimeLocal = EventTimeLocal
+
+    @property
+    def SessionId(self):
+        r"""<p>SQL Server 会话 ID</p>
+        :rtype: int
+        """
+        return self._SessionId
+
+    @SessionId.setter
+    def SessionId(self, SessionId):
+        self._SessionId = SessionId
+
+    @property
+    def HostName(self):
+        r"""<p>客户端主机名（SQL Server 2014 版本可能为空）</p>
+        :rtype: str
+        """
+        return self._HostName
+
+    @HostName.setter
+    def HostName(self, HostName):
+        self._HostName = HostName
+
+    @property
+    def ClientIp(self):
+        r"""<p>客户端来源 IP</p>
+        :rtype: str
+        """
+        return self._ClientIp
+
+    @ClientIp.setter
+    def ClientIp(self, ClientIp):
+        self._ClientIp = ClientIp
+
+    @property
+    def ApplicationName(self):
+        r"""<p>客户端应用名（SQL Server 2014 版本可能为空）</p>
+        :rtype: str
+        """
+        return self._ApplicationName
+
+    @ApplicationName.setter
+    def ApplicationName(self, ApplicationName):
+        self._ApplicationName = ApplicationName
+
+    @property
+    def Succeeded(self):
+        r"""<p>是否成功：1-成功，0-失败</p>
+        :rtype: int
+        """
+        return self._Succeeded
+
+    @Succeeded.setter
+    def Succeeded(self, Succeeded):
+        self._Succeeded = Succeeded
+
+
+    def _deserialize(self, params):
+        self._LoginName = params.get("LoginName")
+        self._ActionId = params.get("ActionId")
+        self._ActionIdDesc = params.get("ActionIdDesc")
+        self._EventTimeUtc = params.get("EventTimeUtc")
+        self._EventTimeLocal = params.get("EventTimeLocal")
+        self._SessionId = params.get("SessionId")
+        self._HostName = params.get("HostName")
+        self._ClientIp = params.get("ClientIp")
+        self._ApplicationName = params.get("ApplicationName")
+        self._Succeeded = params.get("Succeeded")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class MigrateDB(AbstractModel):
     r"""需要迁移的DB列表
 
@@ -26431,6 +27447,55 @@ class ModifyDBInstanceNoteResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class ModifyDBInstancePasswordPolicyRequest(AbstractModel):
+    r"""ModifyDBInstancePasswordPolicy请求参数结构体
+
+    """
+
+
+class ModifyDBInstancePasswordPolicyResponse(AbstractModel):
+    r"""ModifyDBInstancePasswordPolicy返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _FlowId: <p>流程id</p>
+        :type FlowId: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._FlowId = None
+        self._RequestId = None
+
+    @property
+    def FlowId(self):
+        r"""<p>流程id</p>
+        :rtype: int
+        """
+        return self._FlowId
+
+    @FlowId.setter
+    def FlowId(self, FlowId):
+        self._FlowId = FlowId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._FlowId = params.get("FlowId")
+        self._RequestId = params.get("RequestId")
+
+
 class ModifyDBInstanceProjectRequest(AbstractModel):
     r"""ModifyDBInstanceProject请求参数结构体
 
@@ -28241,6 +29306,100 @@ class ModifyLogRequest(AbstractModel):
 
 class ModifyLogResponse(AbstractModel):
     r"""ModifyLog返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyLoginStatusRequest(AbstractModel):
+    r"""ModifyLoginStatus请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InstanceId: <p>实例ID</p>
+        :type InstanceId: str
+        :param _AccountSet: <p>账号名列表，批量操作</p>
+        :type AccountSet: list of str
+        :param _LoginStatus: <p>操作类型：disable / enable</p><p>枚举值：</p><ul><li>禁用： disable </li><li>启用： enable</li></ul>
+        :type LoginStatus: str
+        """
+        self._InstanceId = None
+        self._AccountSet = None
+        self._LoginStatus = None
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例ID</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def AccountSet(self):
+        r"""<p>账号名列表，批量操作</p>
+        :rtype: list of str
+        """
+        return self._AccountSet
+
+    @AccountSet.setter
+    def AccountSet(self, AccountSet):
+        self._AccountSet = AccountSet
+
+    @property
+    def LoginStatus(self):
+        r"""<p>操作类型：disable / enable</p><p>枚举值：</p><ul><li>禁用： disable </li><li>启用： enable</li></ul>
+        :rtype: str
+        """
+        return self._LoginStatus
+
+    @LoginStatus.setter
+    def LoginStatus(self, LoginStatus):
+        self._LoginStatus = LoginStatus
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        self._AccountSet = params.get("AccountSet")
+        self._LoginStatus = params.get("LoginStatus")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyLoginStatusResponse(AbstractModel):
+    r"""ModifyLoginStatus返回参数结构体
 
     """
 
@@ -32406,24 +33565,29 @@ class SSLConfig(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Encryption: SSL加密状态，
-enable-已开启
-disable-未开启
-enable_doing-开启中
-disable_doing-关闭中
-renew_doing-更新中
-wait_doing-等待维护时间内执行
+        :param _Encryption: <p>SSL加密状态，<br>enable-已开启<br>disable-未开启<br>enable_doing-开启中<br>disable_doing-关闭中<br>renew_doing-更新中<br>wait_doing-等待维护时间内执行</p>
         :type Encryption: str
-        :param _SSLValidityPeriod: SSL证书有效期，时间格式 YYYY-MM-DD HH:MM:SS
+        :param _SSLValidityPeriod: <p>SSL证书有效期，时间格式 YYYY-MM-DD HH:MM:SS</p>
         :type SSLValidityPeriod: str
-        :param _SSLValidity: SSL证书有效性，0-无效，1-有效
+        :param _SSLValidity: <p>SSL证书有效性，0-无效，1-有效</p>
         :type SSLValidity: int
-        :param _IsKMS: 是否是KMS的CMK证书
+        :param _IsKMS: <p>是否是KMS的CMK证书</p>
         :type IsKMS: int
-        :param _CMKId: KMS中购买的用户主密钥ID（CMK）
+        :param _CMKId: <p>KMS中购买的用户主密钥ID（CMK）</p>
         :type CMKId: str
-        :param _CMKRegion: CMK所属的地域，不同地域的CMK数据不互通
+        :param _CMKRegion: <p>CMK所属的地域，不同地域的CMK数据不互通</p>
         :type CMKRegion: str
+        :param _CertificateSource: <p>SSL证书来源（云端/自定义）</p>
+        :type CertificateSource: str
+        :param _CertificateName: <p>自定义SSL证书ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CertificateName: str
+        :param _SubjectAltName: <p>自定义SSL证书中携带的SAN信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type SubjectAltName: list of str
+        :param _CertBeginTime: <p>自定义SSL证书生效日期</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CertBeginTime: str
         """
         self._Encryption = None
         self._SSLValidityPeriod = None
@@ -32431,16 +33595,14 @@ wait_doing-等待维护时间内执行
         self._IsKMS = None
         self._CMKId = None
         self._CMKRegion = None
+        self._CertificateSource = None
+        self._CertificateName = None
+        self._SubjectAltName = None
+        self._CertBeginTime = None
 
     @property
     def Encryption(self):
-        r"""SSL加密状态，
-enable-已开启
-disable-未开启
-enable_doing-开启中
-disable_doing-关闭中
-renew_doing-更新中
-wait_doing-等待维护时间内执行
+        r"""<p>SSL加密状态，<br>enable-已开启<br>disable-未开启<br>enable_doing-开启中<br>disable_doing-关闭中<br>renew_doing-更新中<br>wait_doing-等待维护时间内执行</p>
         :rtype: str
         """
         return self._Encryption
@@ -32451,7 +33613,7 @@ wait_doing-等待维护时间内执行
 
     @property
     def SSLValidityPeriod(self):
-        r"""SSL证书有效期，时间格式 YYYY-MM-DD HH:MM:SS
+        r"""<p>SSL证书有效期，时间格式 YYYY-MM-DD HH:MM:SS</p>
         :rtype: str
         """
         return self._SSLValidityPeriod
@@ -32462,7 +33624,7 @@ wait_doing-等待维护时间内执行
 
     @property
     def SSLValidity(self):
-        r"""SSL证书有效性，0-无效，1-有效
+        r"""<p>SSL证书有效性，0-无效，1-有效</p>
         :rtype: int
         """
         return self._SSLValidity
@@ -32473,7 +33635,7 @@ wait_doing-等待维护时间内执行
 
     @property
     def IsKMS(self):
-        r"""是否是KMS的CMK证书
+        r"""<p>是否是KMS的CMK证书</p>
         :rtype: int
         """
         return self._IsKMS
@@ -32484,7 +33646,7 @@ wait_doing-等待维护时间内执行
 
     @property
     def CMKId(self):
-        r"""KMS中购买的用户主密钥ID（CMK）
+        r"""<p>KMS中购买的用户主密钥ID（CMK）</p>
         :rtype: str
         """
         return self._CMKId
@@ -32495,7 +33657,7 @@ wait_doing-等待维护时间内执行
 
     @property
     def CMKRegion(self):
-        r"""CMK所属的地域，不同地域的CMK数据不互通
+        r"""<p>CMK所属的地域，不同地域的CMK数据不互通</p>
         :rtype: str
         """
         return self._CMKRegion
@@ -32503,6 +33665,53 @@ wait_doing-等待维护时间内执行
     @CMKRegion.setter
     def CMKRegion(self, CMKRegion):
         self._CMKRegion = CMKRegion
+
+    @property
+    def CertificateSource(self):
+        r"""<p>SSL证书来源（云端/自定义）</p>
+        :rtype: str
+        """
+        return self._CertificateSource
+
+    @CertificateSource.setter
+    def CertificateSource(self, CertificateSource):
+        self._CertificateSource = CertificateSource
+
+    @property
+    def CertificateName(self):
+        r"""<p>自定义SSL证书ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CertificateName
+
+    @CertificateName.setter
+    def CertificateName(self, CertificateName):
+        self._CertificateName = CertificateName
+
+    @property
+    def SubjectAltName(self):
+        r"""<p>自定义SSL证书中携带的SAN信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of str
+        """
+        return self._SubjectAltName
+
+    @SubjectAltName.setter
+    def SubjectAltName(self, SubjectAltName):
+        self._SubjectAltName = SubjectAltName
+
+    @property
+    def CertBeginTime(self):
+        r"""<p>自定义SSL证书生效日期</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CertBeginTime
+
+    @CertBeginTime.setter
+    def CertBeginTime(self, CertBeginTime):
+        self._CertBeginTime = CertBeginTime
 
 
     def _deserialize(self, params):
@@ -32512,6 +33721,10 @@ wait_doing-等待维护时间内执行
         self._IsKMS = params.get("IsKMS")
         self._CMKId = params.get("CMKId")
         self._CMKRegion = params.get("CMKRegion")
+        self._CertificateSource = params.get("CertificateSource")
+        self._CertificateName = params.get("CertificateName")
+        self._SubjectAltName = params.get("SubjectAltName")
+        self._CertBeginTime = params.get("CertBeginTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

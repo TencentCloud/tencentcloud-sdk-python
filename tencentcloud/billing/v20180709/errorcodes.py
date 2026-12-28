@@ -38,6 +38,9 @@ FAILEDOPERATION_DISTRIBUTEERROR = 'FailedOperation.DistributeError'
 # 由于传参数问题，导致询价失败
 FAILEDOPERATION_GETPRICEPARAMERROR = 'FailedOperation.GetPriceParamError'
 
+# 已支付成功
+FAILEDOPERATION_HASPAYSUCCESS = 'FailedOperation.HasPaySuccess'
+
 # appId不符。
 FAILEDOPERATION_INVALIDAPPID = 'FailedOperation.InvalidAppId'
 
@@ -67,6 +70,9 @@ FAILEDOPERATION_PAYPRICEERROR = 'FailedOperation.PayPriceError'
 
 # 支付成功但发货失败，请联系腾讯云工作人员处理。
 FAILEDOPERATION_PAYSUCCDELIVERFAILED = 'FailedOperation.PaySuccDeliverFailed'
+
+# 合并支付的订单的ownerUin,payMode,payer等信息可能不一致，请用户检查后拆单重新支付
+FAILEDOPERATION_PAYTOGETHERFIELDMISMATCH = 'FailedOperation.PayTogetherFieldMismatch'
 
 # 获取数据条数失败。
 FAILEDOPERATION_QUERYCOUNTFAILED = 'FailedOperation.QueryCountFailed'

@@ -443,7 +443,7 @@ class LiveClient(AbstractClient):
 
 
     def CreateAvatarEditingLive(self, request):
-        r"""调用该接口，用于创建数字人直播间。
+        r"""调用该接口，用于创建实时编辑。
 
         :param request: Request instance for CreateAvatarEditingLive.
         :type request: :class:`tencentcloud.live.v20180801.models.CreateAvatarEditingLiveRequest`
@@ -2486,7 +2486,7 @@ class LiveClient(AbstractClient):
 
 
     def DescribeAvatarEditingLive(self, request):
-        r"""调用该接口，查询数字人直播间信息列表。
+        r"""调用该接口，查询实时编辑视频流状态。
 
         :param request: Request instance for DescribeAvatarEditingLive.
         :type request: :class:`tencentcloud.live.v20180801.models.DescribeAvatarEditingLiveRequest`
@@ -6329,7 +6329,7 @@ class LiveClient(AbstractClient):
 
 
     def StopAvatarEditingLive(self, request):
-        r"""调用该接口，用于停止数字人直播间。
+        r"""调用该接口，用于停止实时编辑。
 
         :param request: Request instance for StopAvatarEditingLive.
         :type request: :class:`tencentcloud.live.v20180801.models.StopAvatarEditingLiveRequest`
@@ -6583,7 +6583,7 @@ class LiveClient(AbstractClient):
 
 
     def SwitchAvatarEditingScene(self, request):
-        r"""调用该接口，用于临时驱动数字人播报。
+        r"""调用该接口，用于切换实时编辑场景。
 
         :param request: Request instance for SwitchAvatarEditingScene.
         :type request: :class:`tencentcloud.live.v20180801.models.SwitchAvatarEditingSceneRequest`

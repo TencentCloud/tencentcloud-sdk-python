@@ -967,11 +967,14 @@ class AssessDeviceRiskPremiumRsp(AbstractModel):
         :param _Environment: <p>IP环境基础信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Environment: :class:`tencentcloud.rce.v20260130.models.Environment`
+        :param _ExtraInfo: <p>额外信息</p>
+        :type ExtraInfo: list of Cust
         """
         self._Decision = None
         self._Score = None
         self._Device = None
         self._Environment = None
+        self._ExtraInfo = None
 
     @property
     def Decision(self):
@@ -1018,6 +1021,17 @@ class AssessDeviceRiskPremiumRsp(AbstractModel):
     def Environment(self, Environment):
         self._Environment = Environment
 
+    @property
+    def ExtraInfo(self):
+        r"""<p>额外信息</p>
+        :rtype: list of Cust
+        """
+        return self._ExtraInfo
+
+    @ExtraInfo.setter
+    def ExtraInfo(self, ExtraInfo):
+        self._ExtraInfo = ExtraInfo
+
 
     def _deserialize(self, params):
         if params.get("Decision") is not None:
@@ -1032,6 +1046,12 @@ class AssessDeviceRiskPremiumRsp(AbstractModel):
         if params.get("Environment") is not None:
             self._Environment = Environment()
             self._Environment._deserialize(params.get("Environment"))
+        if params.get("ExtraInfo") is not None:
+            self._ExtraInfo = []
+            for item in params.get("ExtraInfo"):
+                obj = Cust()
+                obj._deserialize(item)
+                self._ExtraInfo.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -1152,10 +1172,13 @@ class AssessDeviceRiskRsp(AbstractModel):
         :param _Environment: <p>IP环境基础信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Environment: :class:`tencentcloud.rce.v20260130.models.Environment`
+        :param _ExtraInfo: <p>额外信息</p>
+        :type ExtraInfo: list of Cust
         """
         self._Score = None
         self._Device = None
         self._Environment = None
+        self._ExtraInfo = None
 
     @property
     def Score(self):
@@ -1191,6 +1214,17 @@ class AssessDeviceRiskRsp(AbstractModel):
     def Environment(self, Environment):
         self._Environment = Environment
 
+    @property
+    def ExtraInfo(self):
+        r"""<p>额外信息</p>
+        :rtype: list of Cust
+        """
+        return self._ExtraInfo
+
+    @ExtraInfo.setter
+    def ExtraInfo(self, ExtraInfo):
+        self._ExtraInfo = ExtraInfo
+
 
     def _deserialize(self, params):
         if params.get("Score") is not None:
@@ -1202,6 +1236,12 @@ class AssessDeviceRiskRsp(AbstractModel):
         if params.get("Environment") is not None:
             self._Environment = Environment()
             self._Environment._deserialize(params.get("Environment"))
+        if params.get("ExtraInfo") is not None:
+            self._ExtraInfo = []
+            for item in params.get("ExtraInfo"):
+                obj = Cust()
+                obj._deserialize(item)
+                self._ExtraInfo.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

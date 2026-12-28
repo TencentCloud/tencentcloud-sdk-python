@@ -5947,6 +5947,29 @@ class TkeClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def SyncClusterSecurityGroupVpcCIDRs(self, request):
+        r"""修改独占CLB绑定的自定义安全组
+
+        :param request: Request instance for SyncClusterSecurityGroupVpcCIDRs.
+        :type request: :class:`tencentcloud.tke.v20180525.models.SyncClusterSecurityGroupVpcCIDRsRequest`
+        :rtype: :class:`tencentcloud.tke.v20180525.models.SyncClusterSecurityGroupVpcCIDRsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("SyncClusterSecurityGroupVpcCIDRs", params, headers=headers)
+            response = json.loads(body)
+            model = models.SyncClusterSecurityGroupVpcCIDRsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def SyncPrometheusTemp(self, request):
         r"""同步模板到实例或者集群，针对V2版本实例
 

@@ -1222,6 +1222,29 @@ class MakersClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifyDomainHttpConfig(self, request):
+        r"""修改域名的 HTTP 配置，包括 IPv6、HTTP/2、OCSP 装订、强制 HTTPS 跳转与 HSTS。未传的配置项保持原值。
+
+        :param request: Request instance for ModifyDomainHttpConfig.
+        :type request: :class:`tencentcloud.makers.v20261113.models.ModifyDomainHttpConfigRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.ModifyDomainHttpConfigResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyDomainHttpConfig", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyDomainHttpConfigResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifyEnvironment(self, request):
         r"""修改项目环境的名称、关联分支、自动部署开关或环境专属环境变量，通过 ProjectId + Slug 定位环境，Slug 不可修改。内置环境（Production、Preview）不允许修改名称；Production 始终自动部署，AutoDeploy 对其不生效。传入 EnvVars 时全量替换该环境下可见的环境变量。
 
