@@ -29,7 +29,7 @@ from typing import Dict, Type, Union, List, Callable, Awaitable, Optional
 import httpx
 
 import tencentcloud
-from tencentcloud.common.abstract_client import logger, urlparse, urlencode
+from tencentcloud.common.abstract_client import _response_media_type, logger, urlparse, urlencode
 from tencentcloud.common.abstract_model import AbstractModel
 from tencentcloud.common.circuit_breaker import CircuitBreaker
 from tencentcloud.common.credential import Credential
@@ -229,8 +229,7 @@ class AbstractClient(object):
 
             await check_err(resp)
 
-            content_type = resp.headers["Content-Type"]
-            if content_type == "text/event-stream":
+            if _response_media_type(resp) == "text/event-stream":
                 return deserialize_sse(resp)
 
             return await deserialize_json(resp)
@@ -241,7 +240,7 @@ class AbstractClient(object):
                     logger.debug("GetResponse: %s", await ResponsePrettyFormatter(resp, format_body=True).astr())
                 raise TencentCloudSDKException("ServerNetworkError", await resp.aread())
 
-            ct = resp.headers.get('Content-Type')
+            ct = _response_media_type(resp)
             if ct not in ('text/plain', _json_content):
                 return
 
