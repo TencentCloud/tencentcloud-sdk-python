@@ -407,6 +407,8 @@ class AccessSourceSetting(AbstractModel):
         r"""
         :param _SourceType: <p>来源类型</p><p>枚举值：</p><ul><li>PUBLIC： 公网请求</li><li>VPC： VPC 请求</li></ul>
         :type SourceType: str
+        :param _SourceNetworkType: <p>来源网络类型</p><p>枚举值：</p><ul><li>PUBLIC： 公网请求</li><li>VPC： VPC请求</li></ul>
+        :type SourceNetworkType: str
         :param _Action: <p>来源请求状态</p><p>枚举值：</p><ul><li>OPEN： 放通</li><li>CLOSE： 拦截</li></ul>
         :type Action: str
         :param _WOAAuth: <p>是否开启 WOA 鉴权</p><p>枚举值：</p><ul><li>FORCE_AUTH： 强制鉴权</li><li>NO_AUTH： 不鉴权</li></ul><p>默认值：NO_AUTH</p><p>仅 SourceType = WOA 且 Action= OPEN 时生效</p>
@@ -417,6 +419,7 @@ class AccessSourceSetting(AbstractModel):
         :type VPCWhiteList: :class:`tencentcloud.tcb.v20180608.models.VPCWhiteListConfig`
         """
         self._SourceType = None
+        self._SourceNetworkType = None
         self._Action = None
         self._WOAAuth = None
         self._AuthToken = None
@@ -432,6 +435,17 @@ class AccessSourceSetting(AbstractModel):
     @SourceType.setter
     def SourceType(self, SourceType):
         self._SourceType = SourceType
+
+    @property
+    def SourceNetworkType(self):
+        r"""<p>来源网络类型</p><p>枚举值：</p><ul><li>PUBLIC： 公网请求</li><li>VPC： VPC请求</li></ul>
+        :rtype: str
+        """
+        return self._SourceNetworkType
+
+    @SourceNetworkType.setter
+    def SourceNetworkType(self, SourceNetworkType):
+        self._SourceNetworkType = SourceNetworkType
 
     @property
     def Action(self):
@@ -480,6 +494,7 @@ class AccessSourceSetting(AbstractModel):
 
     def _deserialize(self, params):
         self._SourceType = params.get("SourceType")
+        self._SourceNetworkType = params.get("SourceNetworkType")
         self._Action = params.get("Action")
         self._WOAAuth = params.get("WOAAuth")
         self._AuthToken = params.get("AuthToken")
@@ -32173,11 +32188,14 @@ class ModifyEnvAccessControlRequest(AbstractModel):
         r"""
         :param _EnvId: <p>环境id</p>
         :type EnvId: str
-        :param _Sources: <p>本次要设置的来源集合</p><p>入参限制：SourceType = PUBLIC 时，标识操作公网开关SourceType = VPC 时，通过配置 VPCWhiteList，开启/关闭 VPC 白名单</p>
+        :param _Sources: <p>本次要设置的来源集合</p><p>入参限制：SourceType = PUBLIC 时，开启/关闭公网访问；SourceType = VPC 时，通过配置 VPCWhiteList，开启/关闭 VPC 白名单</p>
         :type Sources: list of AccessSourceSetting
+        :param _SourceNetworks: <p>本次要设置的来源网络集合</p><p>入参限制：SourceNetworkType = PUBLIC 时，开启/关闭公网访问；SourceNetworkType = VPC 时，通过配置 VPCWhiteList，开启/关闭 VPC 白名单</p>
+        :type SourceNetworks: list of AccessSourceSetting
         """
         self._EnvId = None
         self._Sources = None
+        self._SourceNetworks = None
 
     @property
     def EnvId(self):
@@ -32192,7 +32210,7 @@ class ModifyEnvAccessControlRequest(AbstractModel):
 
     @property
     def Sources(self):
-        r"""<p>本次要设置的来源集合</p><p>入参限制：SourceType = PUBLIC 时，标识操作公网开关SourceType = VPC 时，通过配置 VPCWhiteList，开启/关闭 VPC 白名单</p>
+        r"""<p>本次要设置的来源集合</p><p>入参限制：SourceType = PUBLIC 时，开启/关闭公网访问；SourceType = VPC 时，通过配置 VPCWhiteList，开启/关闭 VPC 白名单</p>
         :rtype: list of AccessSourceSetting
         """
         return self._Sources
@@ -32200,6 +32218,17 @@ class ModifyEnvAccessControlRequest(AbstractModel):
     @Sources.setter
     def Sources(self, Sources):
         self._Sources = Sources
+
+    @property
+    def SourceNetworks(self):
+        r"""<p>本次要设置的来源网络集合</p><p>入参限制：SourceNetworkType = PUBLIC 时，开启/关闭公网访问；SourceNetworkType = VPC 时，通过配置 VPCWhiteList，开启/关闭 VPC 白名单</p>
+        :rtype: list of AccessSourceSetting
+        """
+        return self._SourceNetworks
+
+    @SourceNetworks.setter
+    def SourceNetworks(self, SourceNetworks):
+        self._SourceNetworks = SourceNetworks
 
 
     def _deserialize(self, params):
@@ -32210,6 +32239,12 @@ class ModifyEnvAccessControlRequest(AbstractModel):
                 obj = AccessSourceSetting()
                 obj._deserialize(item)
                 self._Sources.append(obj)
+        if params.get("SourceNetworks") is not None:
+            self._SourceNetworks = []
+            for item in params.get("SourceNetworks"):
+                obj = AccessSourceSetting()
+                obj._deserialize(item)
+                self._SourceNetworks.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

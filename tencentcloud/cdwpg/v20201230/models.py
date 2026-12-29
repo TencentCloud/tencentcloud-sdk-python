@@ -3474,71 +3474,74 @@ class InstanceInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ID: ID值
+        :param _ID: <p>ID值</p>
         :type ID: int
-        :param _InstanceType: 内核版本类型
+        :param _Id: <p>Id</p>
+        :type Id: int
+        :param _InstanceType: <p>内核版本类型</p>
         :type InstanceType: str
-        :param _InstanceName: 集群名字
+        :param _InstanceName: <p>集群名字</p>
         :type InstanceName: str
-        :param _Status: 集群状态
+        :param _Status: <p>集群状态</p>
         :type Status: str
-        :param _StatusDesc: 集群状态详情
+        :param _StatusDesc: <p>集群状态详情</p>
         :type StatusDesc: str
-        :param _InstanceStateInfo: 集群状态信息
+        :param _InstanceStateInfo: <p>集群状态信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type InstanceStateInfo: :class:`tencentcloud.cdwpg.v20201230.models.InstanceStateInfo`
-        :param _InstanceID: 集群id
+        :param _InstanceID: <p>集群id</p>
         :type InstanceID: str
-        :param _CreateTime: 创建时间
+        :param _CreateTime: <p>创建时间</p>
         :type CreateTime: str
-        :param _Region: 地域
+        :param _Region: <p>地域</p>
         :type Region: str
-        :param _Zone: 地区
+        :param _Zone: <p>地区</p>
         :type Zone: str
-        :param _RegionDesc: 地域详情
+        :param _RegionDesc: <p>地域详情</p>
         :type RegionDesc: str
-        :param _ZoneDesc: 地区详情
+        :param _ZoneDesc: <p>地区详情</p>
         :type ZoneDesc: str
-        :param _Tags: 标签
+        :param _Tags: <p>标签</p>
         :type Tags: list of Tag
-        :param _Version: 内核版本
+        :param _Version: <p>内核版本</p>
         :type Version: str
-        :param _Charset: 字符集
+        :param _Charset: <p>字符集</p>
         :type Charset: str
-        :param _CNNodes: CN节点列表
+        :param _CNNodes: <p>CN节点列表</p>
         :type CNNodes: list of InstanceNodeGroup
-        :param _DNNodes: DN节点列表
+        :param _DNNodes: <p>DN节点列表</p>
         :type DNNodes: list of InstanceNodeGroup
-        :param _RegionId: 地域id
+        :param _RegionId: <p>地域id</p>
         :type RegionId: int
-        :param _ZoneId: 地区id
+        :param _ZoneId: <p>地区id</p>
         :type ZoneId: int
-        :param _VpcId: 私有网络
+        :param _VpcId: <p>私有网络</p>
         :type VpcId: str
-        :param _SubnetId: 子网
+        :param _SubnetId: <p>子网</p>
         :type SubnetId: str
-        :param _ExpireTime: 过期时间
+        :param _ExpireTime: <p>过期时间</p>
         :type ExpireTime: str
-        :param _PayMode: 计费方式
+        :param _PayMode: <p>计费方式</p>
         :type PayMode: str
-        :param _RenewFlag: 自动续费
+        :param _RenewFlag: <p>自动续费</p>
         :type RenewFlag: bool
-        :param _InstanceId: 集群id
+        :param _InstanceId: <p>集群id</p>
         :type InstanceId: str
-        :param _AccessDetails: 访问信息
+        :param _AccessDetails: <p>访问信息</p>
         :type AccessDetails: list of AccessInfo
-        :param _IsAz: 集群是否跨az，为0不跨az；为1跨az
+        :param _IsAz: <p>集群是否跨az，为0不跨az；为1跨az</p>
         :type IsAz: int
-        :param _SecondaryZone: 备可用区
+        :param _SecondaryZone: <p>备可用区</p>
         :type SecondaryZone: str
-        :param _SecondarySubnet: 备子网
+        :param _SecondarySubnet: <p>备子网</p>
         :type SecondarySubnet: str
-        :param _AccessInfo: 访问信息
+        :param _AccessInfo: <p>访问信息</p>
         :type AccessInfo: str
-        :param _GTMNodes: GTM节点信息
+        :param _GTMNodes: <p>GTM节点信息</p>
         :type GTMNodes: list of InstanceNodeGroup
         """
         self._ID = None
+        self._Id = None
         self._InstanceType = None
         self._InstanceName = None
         self._Status = None
@@ -3572,18 +3575,33 @@ class InstanceInfo(AbstractModel):
 
     @property
     def ID(self):
-        r"""ID值
+        warnings.warn("parameter `ID` is deprecated", DeprecationWarning) 
+
+        r"""<p>ID值</p>
         :rtype: int
         """
         return self._ID
 
     @ID.setter
     def ID(self, ID):
+        warnings.warn("parameter `ID` is deprecated", DeprecationWarning) 
+
         self._ID = ID
 
     @property
+    def Id(self):
+        r"""<p>Id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
     def InstanceType(self):
-        r"""内核版本类型
+        r"""<p>内核版本类型</p>
         :rtype: str
         """
         return self._InstanceType
@@ -3594,7 +3612,7 @@ class InstanceInfo(AbstractModel):
 
     @property
     def InstanceName(self):
-        r"""集群名字
+        r"""<p>集群名字</p>
         :rtype: str
         """
         return self._InstanceName
@@ -3605,7 +3623,7 @@ class InstanceInfo(AbstractModel):
 
     @property
     def Status(self):
-        r"""集群状态
+        r"""<p>集群状态</p>
         :rtype: str
         """
         return self._Status
@@ -3616,7 +3634,7 @@ class InstanceInfo(AbstractModel):
 
     @property
     def StatusDesc(self):
-        r"""集群状态详情
+        r"""<p>集群状态详情</p>
         :rtype: str
         """
         return self._StatusDesc
@@ -3627,7 +3645,7 @@ class InstanceInfo(AbstractModel):
 
     @property
     def InstanceStateInfo(self):
-        r"""集群状态信息
+        r"""<p>集群状态信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.cdwpg.v20201230.models.InstanceStateInfo`
         """
@@ -3639,18 +3657,22 @@ class InstanceInfo(AbstractModel):
 
     @property
     def InstanceID(self):
-        r"""集群id
+        warnings.warn("parameter `InstanceID` is deprecated", DeprecationWarning) 
+
+        r"""<p>集群id</p>
         :rtype: str
         """
         return self._InstanceID
 
     @InstanceID.setter
     def InstanceID(self, InstanceID):
+        warnings.warn("parameter `InstanceID` is deprecated", DeprecationWarning) 
+
         self._InstanceID = InstanceID
 
     @property
     def CreateTime(self):
-        r"""创建时间
+        r"""<p>创建时间</p>
         :rtype: str
         """
         return self._CreateTime
@@ -3661,7 +3683,7 @@ class InstanceInfo(AbstractModel):
 
     @property
     def Region(self):
-        r"""地域
+        r"""<p>地域</p>
         :rtype: str
         """
         return self._Region
@@ -3672,7 +3694,7 @@ class InstanceInfo(AbstractModel):
 
     @property
     def Zone(self):
-        r"""地区
+        r"""<p>地区</p>
         :rtype: str
         """
         return self._Zone
@@ -3683,7 +3705,7 @@ class InstanceInfo(AbstractModel):
 
     @property
     def RegionDesc(self):
-        r"""地域详情
+        r"""<p>地域详情</p>
         :rtype: str
         """
         return self._RegionDesc
@@ -3694,7 +3716,7 @@ class InstanceInfo(AbstractModel):
 
     @property
     def ZoneDesc(self):
-        r"""地区详情
+        r"""<p>地区详情</p>
         :rtype: str
         """
         return self._ZoneDesc
@@ -3705,7 +3727,7 @@ class InstanceInfo(AbstractModel):
 
     @property
     def Tags(self):
-        r"""标签
+        r"""<p>标签</p>
         :rtype: list of Tag
         """
         return self._Tags
@@ -3716,7 +3738,7 @@ class InstanceInfo(AbstractModel):
 
     @property
     def Version(self):
-        r"""内核版本
+        r"""<p>内核版本</p>
         :rtype: str
         """
         return self._Version
@@ -3727,7 +3749,7 @@ class InstanceInfo(AbstractModel):
 
     @property
     def Charset(self):
-        r"""字符集
+        r"""<p>字符集</p>
         :rtype: str
         """
         return self._Charset
@@ -3738,7 +3760,7 @@ class InstanceInfo(AbstractModel):
 
     @property
     def CNNodes(self):
-        r"""CN节点列表
+        r"""<p>CN节点列表</p>
         :rtype: list of InstanceNodeGroup
         """
         return self._CNNodes
@@ -3749,7 +3771,7 @@ class InstanceInfo(AbstractModel):
 
     @property
     def DNNodes(self):
-        r"""DN节点列表
+        r"""<p>DN节点列表</p>
         :rtype: list of InstanceNodeGroup
         """
         return self._DNNodes
@@ -3760,7 +3782,7 @@ class InstanceInfo(AbstractModel):
 
     @property
     def RegionId(self):
-        r"""地域id
+        r"""<p>地域id</p>
         :rtype: int
         """
         return self._RegionId
@@ -3771,7 +3793,7 @@ class InstanceInfo(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""地区id
+        r"""<p>地区id</p>
         :rtype: int
         """
         return self._ZoneId
@@ -3782,7 +3804,7 @@ class InstanceInfo(AbstractModel):
 
     @property
     def VpcId(self):
-        r"""私有网络
+        r"""<p>私有网络</p>
         :rtype: str
         """
         return self._VpcId
@@ -3793,7 +3815,7 @@ class InstanceInfo(AbstractModel):
 
     @property
     def SubnetId(self):
-        r"""子网
+        r"""<p>子网</p>
         :rtype: str
         """
         return self._SubnetId
@@ -3804,7 +3826,7 @@ class InstanceInfo(AbstractModel):
 
     @property
     def ExpireTime(self):
-        r"""过期时间
+        r"""<p>过期时间</p>
         :rtype: str
         """
         return self._ExpireTime
@@ -3815,7 +3837,7 @@ class InstanceInfo(AbstractModel):
 
     @property
     def PayMode(self):
-        r"""计费方式
+        r"""<p>计费方式</p>
         :rtype: str
         """
         return self._PayMode
@@ -3826,7 +3848,7 @@ class InstanceInfo(AbstractModel):
 
     @property
     def RenewFlag(self):
-        r"""自动续费
+        r"""<p>自动续费</p>
         :rtype: bool
         """
         return self._RenewFlag
@@ -3837,7 +3859,7 @@ class InstanceInfo(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""集群id
+        r"""<p>集群id</p>
         :rtype: str
         """
         return self._InstanceId
@@ -3848,7 +3870,7 @@ class InstanceInfo(AbstractModel):
 
     @property
     def AccessDetails(self):
-        r"""访问信息
+        r"""<p>访问信息</p>
         :rtype: list of AccessInfo
         """
         return self._AccessDetails
@@ -3859,7 +3881,7 @@ class InstanceInfo(AbstractModel):
 
     @property
     def IsAz(self):
-        r"""集群是否跨az，为0不跨az；为1跨az
+        r"""<p>集群是否跨az，为0不跨az；为1跨az</p>
         :rtype: int
         """
         return self._IsAz
@@ -3870,7 +3892,7 @@ class InstanceInfo(AbstractModel):
 
     @property
     def SecondaryZone(self):
-        r"""备可用区
+        r"""<p>备可用区</p>
         :rtype: str
         """
         return self._SecondaryZone
@@ -3881,7 +3903,7 @@ class InstanceInfo(AbstractModel):
 
     @property
     def SecondarySubnet(self):
-        r"""备子网
+        r"""<p>备子网</p>
         :rtype: str
         """
         return self._SecondarySubnet
@@ -3892,7 +3914,7 @@ class InstanceInfo(AbstractModel):
 
     @property
     def AccessInfo(self):
-        r"""访问信息
+        r"""<p>访问信息</p>
         :rtype: str
         """
         return self._AccessInfo
@@ -3903,7 +3925,7 @@ class InstanceInfo(AbstractModel):
 
     @property
     def GTMNodes(self):
-        r"""GTM节点信息
+        r"""<p>GTM节点信息</p>
         :rtype: list of InstanceNodeGroup
         """
         return self._GTMNodes
@@ -3915,6 +3937,7 @@ class InstanceInfo(AbstractModel):
 
     def _deserialize(self, params):
         self._ID = params.get("ID")
+        self._Id = params.get("Id")
         self._InstanceType = params.get("InstanceType")
         self._InstanceName = params.get("InstanceName")
         self._Status = params.get("Status")
@@ -4444,42 +4467,45 @@ class InstanceSimpleInfoNew(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ID: ID
+        :param _ID: <p>ID</p>
         :type ID: int
-        :param _InstanceId: 集群Id
+        :param _Id: <p>Id</p>
+        :type Id: int
+        :param _InstanceId: <p>集群Id</p>
         :type InstanceId: str
-        :param _InstanceName: 集群名字
+        :param _InstanceName: <p>集群名字</p>
         :type InstanceName: str
-        :param _Version: 内核版本
+        :param _Version: <p>内核版本</p>
         :type Version: str
-        :param _Region: 地域
+        :param _Region: <p>地域</p>
         :type Region: str
-        :param _RegionId: 地域Id
+        :param _RegionId: <p>地域Id</p>
         :type RegionId: int
-        :param _RegionDesc: 地域详情
+        :param _RegionDesc: <p>地域详情</p>
         :type RegionDesc: str
-        :param _Zone: 地区
+        :param _Zone: <p>地区</p>
         :type Zone: str
-        :param _ZoneId: 地区id
+        :param _ZoneId: <p>地区id</p>
         :type ZoneId: int
-        :param _ZoneDesc: 地区详情
+        :param _ZoneDesc: <p>地区详情</p>
         :type ZoneDesc: str
-        :param _VpcId: 私有网络
+        :param _VpcId: <p>私有网络</p>
         :type VpcId: str
-        :param _SubnetId: 子网
+        :param _SubnetId: <p>子网</p>
         :type SubnetId: str
-        :param _CreateTime: 开始时间
+        :param _CreateTime: <p>开始时间</p>
         :type CreateTime: str
-        :param _ExpireTime: 过期时间
+        :param _ExpireTime: <p>过期时间</p>
         :type ExpireTime: str
-        :param _AccessInfo: 访问地址
+        :param _AccessInfo: <p>访问地址</p>
         :type AccessInfo: str
-        :param _PayMode: 计费方式
+        :param _PayMode: <p>计费方式</p>
         :type PayMode: str
-        :param _RenewFlag: 自动续费
+        :param _RenewFlag: <p>自动续费</p>
         :type RenewFlag: bool
         """
         self._ID = None
+        self._Id = None
         self._InstanceId = None
         self._InstanceName = None
         self._Version = None
@@ -4499,18 +4525,33 @@ class InstanceSimpleInfoNew(AbstractModel):
 
     @property
     def ID(self):
-        r"""ID
+        warnings.warn("parameter `ID` is deprecated", DeprecationWarning) 
+
+        r"""<p>ID</p>
         :rtype: int
         """
         return self._ID
 
     @ID.setter
     def ID(self, ID):
+        warnings.warn("parameter `ID` is deprecated", DeprecationWarning) 
+
         self._ID = ID
 
     @property
+    def Id(self):
+        r"""<p>Id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
     def InstanceId(self):
-        r"""集群Id
+        r"""<p>集群Id</p>
         :rtype: str
         """
         return self._InstanceId
@@ -4521,7 +4562,7 @@ class InstanceSimpleInfoNew(AbstractModel):
 
     @property
     def InstanceName(self):
-        r"""集群名字
+        r"""<p>集群名字</p>
         :rtype: str
         """
         return self._InstanceName
@@ -4532,7 +4573,7 @@ class InstanceSimpleInfoNew(AbstractModel):
 
     @property
     def Version(self):
-        r"""内核版本
+        r"""<p>内核版本</p>
         :rtype: str
         """
         return self._Version
@@ -4543,7 +4584,7 @@ class InstanceSimpleInfoNew(AbstractModel):
 
     @property
     def Region(self):
-        r"""地域
+        r"""<p>地域</p>
         :rtype: str
         """
         return self._Region
@@ -4554,7 +4595,7 @@ class InstanceSimpleInfoNew(AbstractModel):
 
     @property
     def RegionId(self):
-        r"""地域Id
+        r"""<p>地域Id</p>
         :rtype: int
         """
         return self._RegionId
@@ -4565,7 +4606,7 @@ class InstanceSimpleInfoNew(AbstractModel):
 
     @property
     def RegionDesc(self):
-        r"""地域详情
+        r"""<p>地域详情</p>
         :rtype: str
         """
         return self._RegionDesc
@@ -4576,7 +4617,7 @@ class InstanceSimpleInfoNew(AbstractModel):
 
     @property
     def Zone(self):
-        r"""地区
+        r"""<p>地区</p>
         :rtype: str
         """
         return self._Zone
@@ -4587,7 +4628,7 @@ class InstanceSimpleInfoNew(AbstractModel):
 
     @property
     def ZoneId(self):
-        r"""地区id
+        r"""<p>地区id</p>
         :rtype: int
         """
         return self._ZoneId
@@ -4598,7 +4639,7 @@ class InstanceSimpleInfoNew(AbstractModel):
 
     @property
     def ZoneDesc(self):
-        r"""地区详情
+        r"""<p>地区详情</p>
         :rtype: str
         """
         return self._ZoneDesc
@@ -4609,7 +4650,7 @@ class InstanceSimpleInfoNew(AbstractModel):
 
     @property
     def VpcId(self):
-        r"""私有网络
+        r"""<p>私有网络</p>
         :rtype: str
         """
         return self._VpcId
@@ -4620,7 +4661,7 @@ class InstanceSimpleInfoNew(AbstractModel):
 
     @property
     def SubnetId(self):
-        r"""子网
+        r"""<p>子网</p>
         :rtype: str
         """
         return self._SubnetId
@@ -4631,7 +4672,7 @@ class InstanceSimpleInfoNew(AbstractModel):
 
     @property
     def CreateTime(self):
-        r"""开始时间
+        r"""<p>开始时间</p>
         :rtype: str
         """
         return self._CreateTime
@@ -4642,7 +4683,7 @@ class InstanceSimpleInfoNew(AbstractModel):
 
     @property
     def ExpireTime(self):
-        r"""过期时间
+        r"""<p>过期时间</p>
         :rtype: str
         """
         return self._ExpireTime
@@ -4653,7 +4694,7 @@ class InstanceSimpleInfoNew(AbstractModel):
 
     @property
     def AccessInfo(self):
-        r"""访问地址
+        r"""<p>访问地址</p>
         :rtype: str
         """
         return self._AccessInfo
@@ -4664,7 +4705,7 @@ class InstanceSimpleInfoNew(AbstractModel):
 
     @property
     def PayMode(self):
-        r"""计费方式
+        r"""<p>计费方式</p>
         :rtype: str
         """
         return self._PayMode
@@ -4675,7 +4716,7 @@ class InstanceSimpleInfoNew(AbstractModel):
 
     @property
     def RenewFlag(self):
-        r"""自动续费
+        r"""<p>自动续费</p>
         :rtype: bool
         """
         return self._RenewFlag
@@ -4687,6 +4728,7 @@ class InstanceSimpleInfoNew(AbstractModel):
 
     def _deserialize(self, params):
         self._ID = params.get("ID")
+        self._Id = params.get("Id")
         self._InstanceId = params.get("InstanceId")
         self._InstanceName = params.get("InstanceName")
         self._Version = params.get("Version")
@@ -6726,47 +6768,56 @@ class SimpleInstanceInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ID: ID
+        :param _ID: <p>ID</p>
         :type ID: int
-        :param _InstanceId: 集群Id
+        :param _Id: <p>Id</p>
+        :type Id: int
+        :param _InstanceId: <p>集群Id</p>
         :type InstanceId: str
-        :param _InstanceName: 集群名字
+        :param _InstanceName: <p>集群名字</p>
         :type InstanceName: str
-        :param _Version: 内核版本
+        :param _Version: <p>内核版本</p>
         :type Version: str
-        :param _Region: 地域
+        :param _Region: <p>地域</p>
         :type Region: str
-        :param _Zone: 地区
+        :param _Zone: <p>地区</p>
         :type Zone: str
-        :param _UserVPCID: 私有网络
+        :param _UserVPCID: <p>私有网络</p>
         :type UserVPCID: str
-        :param _UserSubnetID: 子网
+        :param _UserVPCId: <p>私有网络</p>
+        :type UserVPCId: str
+        :param _UserSubnetID: <p>子网</p>
         :type UserSubnetID: str
-        :param _CreateTime: 开始时间
+        :param _UserSubnetId: <p>子网</p>
+        :type UserSubnetId: str
+        :param _CreateTime: <p>开始时间</p>
         :type CreateTime: str
-        :param _ExpireTime: 到期时间
+        :param _ExpireTime: <p>到期时间</p>
         :type ExpireTime: str
-        :param _AccessInfo: 访问地址
+        :param _AccessInfo: <p>访问地址</p>
         :type AccessInfo: str
-        :param _RenewFlag: 自动续费开关，0为不自动续费，1为自动续费
+        :param _RenewFlag: <p>自动续费开关，0为不自动续费，1为自动续费</p>
         :type RenewFlag: int
-        :param _ChargeProperties: 计费方式
+        :param _ChargeProperties: <p>计费方式</p>
         :type ChargeProperties: :class:`tencentcloud.cdwpg.v20201230.models.ChargeProperties`
-        :param _Resources: 资源集合
+        :param _Resources: <p>资源集合</p>
         :type Resources: list of ResourceInfo
-        :param _Tags: 标签列表
+        :param _Tags: <p>标签列表</p>
         :type Tags: list of Tag
-        :param _Status: 集群状态
+        :param _Status: <p>集群状态</p>
         :type Status: int
         """
         self._ID = None
+        self._Id = None
         self._InstanceId = None
         self._InstanceName = None
         self._Version = None
         self._Region = None
         self._Zone = None
         self._UserVPCID = None
+        self._UserVPCId = None
         self._UserSubnetID = None
+        self._UserSubnetId = None
         self._CreateTime = None
         self._ExpireTime = None
         self._AccessInfo = None
@@ -6778,18 +6829,33 @@ class SimpleInstanceInfo(AbstractModel):
 
     @property
     def ID(self):
-        r"""ID
+        warnings.warn("parameter `ID` is deprecated", DeprecationWarning) 
+
+        r"""<p>ID</p>
         :rtype: int
         """
         return self._ID
 
     @ID.setter
     def ID(self, ID):
+        warnings.warn("parameter `ID` is deprecated", DeprecationWarning) 
+
         self._ID = ID
 
     @property
+    def Id(self):
+        r"""<p>Id</p>
+        :rtype: int
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
     def InstanceId(self):
-        r"""集群Id
+        r"""<p>集群Id</p>
         :rtype: str
         """
         return self._InstanceId
@@ -6800,7 +6866,7 @@ class SimpleInstanceInfo(AbstractModel):
 
     @property
     def InstanceName(self):
-        r"""集群名字
+        r"""<p>集群名字</p>
         :rtype: str
         """
         return self._InstanceName
@@ -6811,7 +6877,7 @@ class SimpleInstanceInfo(AbstractModel):
 
     @property
     def Version(self):
-        r"""内核版本
+        r"""<p>内核版本</p>
         :rtype: str
         """
         return self._Version
@@ -6822,7 +6888,7 @@ class SimpleInstanceInfo(AbstractModel):
 
     @property
     def Region(self):
-        r"""地域
+        r"""<p>地域</p>
         :rtype: str
         """
         return self._Region
@@ -6833,7 +6899,7 @@ class SimpleInstanceInfo(AbstractModel):
 
     @property
     def Zone(self):
-        r"""地区
+        r"""<p>地区</p>
         :rtype: str
         """
         return self._Zone
@@ -6844,29 +6910,59 @@ class SimpleInstanceInfo(AbstractModel):
 
     @property
     def UserVPCID(self):
-        r"""私有网络
+        warnings.warn("parameter `UserVPCID` is deprecated", DeprecationWarning) 
+
+        r"""<p>私有网络</p>
         :rtype: str
         """
         return self._UserVPCID
 
     @UserVPCID.setter
     def UserVPCID(self, UserVPCID):
+        warnings.warn("parameter `UserVPCID` is deprecated", DeprecationWarning) 
+
         self._UserVPCID = UserVPCID
 
     @property
+    def UserVPCId(self):
+        r"""<p>私有网络</p>
+        :rtype: str
+        """
+        return self._UserVPCId
+
+    @UserVPCId.setter
+    def UserVPCId(self, UserVPCId):
+        self._UserVPCId = UserVPCId
+
+    @property
     def UserSubnetID(self):
-        r"""子网
+        warnings.warn("parameter `UserSubnetID` is deprecated", DeprecationWarning) 
+
+        r"""<p>子网</p>
         :rtype: str
         """
         return self._UserSubnetID
 
     @UserSubnetID.setter
     def UserSubnetID(self, UserSubnetID):
+        warnings.warn("parameter `UserSubnetID` is deprecated", DeprecationWarning) 
+
         self._UserSubnetID = UserSubnetID
 
     @property
+    def UserSubnetId(self):
+        r"""<p>子网</p>
+        :rtype: str
+        """
+        return self._UserSubnetId
+
+    @UserSubnetId.setter
+    def UserSubnetId(self, UserSubnetId):
+        self._UserSubnetId = UserSubnetId
+
+    @property
     def CreateTime(self):
-        r"""开始时间
+        r"""<p>开始时间</p>
         :rtype: str
         """
         return self._CreateTime
@@ -6877,7 +6973,7 @@ class SimpleInstanceInfo(AbstractModel):
 
     @property
     def ExpireTime(self):
-        r"""到期时间
+        r"""<p>到期时间</p>
         :rtype: str
         """
         return self._ExpireTime
@@ -6888,7 +6984,7 @@ class SimpleInstanceInfo(AbstractModel):
 
     @property
     def AccessInfo(self):
-        r"""访问地址
+        r"""<p>访问地址</p>
         :rtype: str
         """
         return self._AccessInfo
@@ -6899,7 +6995,7 @@ class SimpleInstanceInfo(AbstractModel):
 
     @property
     def RenewFlag(self):
-        r"""自动续费开关，0为不自动续费，1为自动续费
+        r"""<p>自动续费开关，0为不自动续费，1为自动续费</p>
         :rtype: int
         """
         return self._RenewFlag
@@ -6910,7 +7006,7 @@ class SimpleInstanceInfo(AbstractModel):
 
     @property
     def ChargeProperties(self):
-        r"""计费方式
+        r"""<p>计费方式</p>
         :rtype: :class:`tencentcloud.cdwpg.v20201230.models.ChargeProperties`
         """
         return self._ChargeProperties
@@ -6921,7 +7017,7 @@ class SimpleInstanceInfo(AbstractModel):
 
     @property
     def Resources(self):
-        r"""资源集合
+        r"""<p>资源集合</p>
         :rtype: list of ResourceInfo
         """
         return self._Resources
@@ -6932,7 +7028,7 @@ class SimpleInstanceInfo(AbstractModel):
 
     @property
     def Tags(self):
-        r"""标签列表
+        r"""<p>标签列表</p>
         :rtype: list of Tag
         """
         return self._Tags
@@ -6943,7 +7039,7 @@ class SimpleInstanceInfo(AbstractModel):
 
     @property
     def Status(self):
-        r"""集群状态
+        r"""<p>集群状态</p>
         :rtype: int
         """
         return self._Status
@@ -6955,13 +7051,16 @@ class SimpleInstanceInfo(AbstractModel):
 
     def _deserialize(self, params):
         self._ID = params.get("ID")
+        self._Id = params.get("Id")
         self._InstanceId = params.get("InstanceId")
         self._InstanceName = params.get("InstanceName")
         self._Version = params.get("Version")
         self._Region = params.get("Region")
         self._Zone = params.get("Zone")
         self._UserVPCID = params.get("UserVPCID")
+        self._UserVPCId = params.get("UserVPCId")
         self._UserSubnetID = params.get("UserSubnetID")
+        self._UserSubnetId = params.get("UserSubnetId")
         self._CreateTime = params.get("CreateTime")
         self._ExpireTime = params.get("ExpireTime")
         self._AccessInfo = params.get("AccessInfo")

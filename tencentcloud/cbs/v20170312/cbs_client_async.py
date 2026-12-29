@@ -348,6 +348,24 @@ class CbsClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeleteDiskSecurityConfigurations(
+            self,
+            request: models.DeleteDiskSecurityConfigurationsRequest,
+            opts: Dict = None,
+    ) -> models.DeleteDiskSecurityConfigurationsResponse:
+        """
+        本接口(DeleteDiskSecurityConfigurations)用于删除用户云盘安全配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteDiskSecurityConfigurations"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteDiskSecurityConfigurationsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DeleteSnapshotGroup(
             self,
             request: models.DeleteSnapshotGroupRequest,
@@ -480,6 +498,24 @@ class CbsClient(AbstractClient):
         kwargs["action"] = "DescribeDiskConfigQuota"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeDiskConfigQuotaResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeDiskSecurityConfigurations(
+            self,
+            request: models.DescribeDiskSecurityConfigurationsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeDiskSecurityConfigurationsResponse:
+        """
+        本接口(DescribeDiskSecurityConfigurations)用来查询用户云硬盘安全配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeDiskSecurityConfigurations"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeDiskSecurityConfigurationsResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -965,6 +1001,24 @@ class CbsClient(AbstractClient):
         kwargs["action"] = "ModifyDiskExtraPerformance"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyDiskExtraPerformanceResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyDiskSecurityConfigurations(
+            self,
+            request: models.ModifyDiskSecurityConfigurationsRequest,
+            opts: Dict = None,
+    ) -> models.ModifyDiskSecurityConfigurationsResponse:
+        """
+        本接口(ModifyDiskSecurityConfigurations)用于修改云硬盘安全配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyDiskSecurityConfigurations"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyDiskSecurityConfigurationsResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

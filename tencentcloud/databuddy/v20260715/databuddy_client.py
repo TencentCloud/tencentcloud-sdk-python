@@ -1685,7 +1685,7 @@ class DatabuddyClient(AbstractClient):
 
 
     def KillWorkflowRun(self, request):
-        r"""终止工作流的运行
+        r"""终止工作流的运行。WorkflowRunIds、KillAllRuns、OnlyKillPendingRuns 三者至少指定一项；同时指定时，按 WorkflowRunIds、KillAllRuns、OnlyKillPendingRuns 的顺序只取第一个生效
 
         :param request: Request instance for KillWorkflowRun.
         :type request: :class:`tencentcloud.databuddy.v20260715.models.KillWorkflowRunRequest`

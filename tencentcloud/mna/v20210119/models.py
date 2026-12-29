@@ -6474,11 +6474,11 @@ class GetHardwareListRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PageNumber: 页码
+        :param _PageNumber: <p>页码</p>
         :type PageNumber: int
-        :param _PageSize: 页面设备数量
+        :param _PageSize: <p>页面设备数量</p>
         :type PageSize: int
-        :param _Keyword: 关键字
+        :param _Keyword: <p>关键字</p>
         :type Keyword: str
         """
         self._PageNumber = None
@@ -6487,7 +6487,7 @@ class GetHardwareListRequest(AbstractModel):
 
     @property
     def PageNumber(self):
-        r"""页码
+        r"""<p>页码</p>
         :rtype: int
         """
         return self._PageNumber
@@ -6498,7 +6498,7 @@ class GetHardwareListRequest(AbstractModel):
 
     @property
     def PageSize(self):
-        r"""页面设备数量
+        r"""<p>页面设备数量</p>
         :rtype: int
         """
         return self._PageSize
@@ -6509,7 +6509,7 @@ class GetHardwareListRequest(AbstractModel):
 
     @property
     def Keyword(self):
-        r"""关键字
+        r"""<p>关键字</p>
         :rtype: str
         """
         return self._Keyword
@@ -6540,11 +6540,11 @@ class GetHardwareListResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _HardwareInfos: 硬件信息列表
+        :param _HardwareInfos: <p>硬件信息列表</p>
         :type HardwareInfos: list of HardwareInfo
-        :param _Length: 硬件总数
+        :param _Length: <p>硬件总数</p>
         :type Length: int
-        :param _TotalPage: 总页数
+        :param _TotalPage: <p>总页数</p>
         :type TotalPage: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -6556,7 +6556,7 @@ class GetHardwareListResponse(AbstractModel):
 
     @property
     def HardwareInfos(self):
-        r"""硬件信息列表
+        r"""<p>硬件信息列表</p>
         :rtype: list of HardwareInfo
         """
         return self._HardwareInfos
@@ -6567,7 +6567,7 @@ class GetHardwareListResponse(AbstractModel):
 
     @property
     def Length(self):
-        r"""硬件总数
+        r"""<p>硬件总数</p>
         :rtype: int
         """
         return self._Length
@@ -6578,7 +6578,7 @@ class GetHardwareListResponse(AbstractModel):
 
     @property
     def TotalPage(self):
-        r"""总页数
+        r"""<p>总页数</p>
         :rtype: int
         """
         return self._TotalPage
@@ -8399,39 +8399,44 @@ class HardwareInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DeviceId: 设备ID
+        :param _DeviceId: <p>设备ID</p>
         :type DeviceId: str
-        :param _DeviceName: 设备名称
+        :param _DeviceName: <p>设备名称</p>
         :type DeviceName: str
-        :param _ActiveTime: 激活时间
+        :param _ActiveTime: <p>激活时间</p>
         :type ActiveTime: str
-        :param _LastOnlineTime: 最后在线时间
+        :param _LastOnlineTime: <p>最后在线时间</p>
         :type LastOnlineTime: str
-        :param _Description: 备注
+        :param _Description: <p>备注</p>
         :type Description: str
-        :param _VendorDescription: 厂商备注
+        :param _VendorDescription: <p>厂商备注</p>
         :type VendorDescription: str
-        :param _LicenseChargingMode: license计费模式： 1，租户月付费 2，厂商月付费 3，license永久授权
-注：后续将废弃此参数，新接入请使用LicensePayMode和Payer
+        :param _LicenseChargingMode: <p>license计费模式： 1，租户月付费 2，厂商月付费 3，license永久授权<br>注：后续将废弃此参数，新接入请使用LicensePayMode和Payer</p>
         :type LicenseChargingMode: int
-        :param _CreateTime: 创建时间
+        :param _CreateTime: <p>创建时间</p>
         :type CreateTime: str
-        :param _SN: 硬件序列号
+        :param _SN: <p>硬件序列号</p>
         :type SN: str
-        :param _LicensePayMode: license授权有效期 
-0：月度授权 
-1：永久授权
+        :param _LicensePayMode: <p>license授权有效期<br>0：月度授权<br>1：永久授权</p>
         :type LicensePayMode: int
-        :param _Payer: 付费方 
-0：客户付费 
-1：厂商付费
+        :param _Payer: <p>付费方<br>0：客户付费<br>1：厂商付费</p>
         :type Payer: int
-        :param _GroupId: 设备分组ID
+        :param _GroupId: <p>设备分组ID</p>
         :type GroupId: str
-        :param _GroupName: 设备分组名称
+        :param _GroupName: <p>设备分组名称</p>
         :type GroupName: str
-        :param _FlowTrunc: 设备无流量包处理方式，0: 按量付费，1: 截断加速	
+        :param _FlowTrunc: <p>设备无流量包处理方式，0: 按量付费，1: 截断加速</p>
         :type FlowTrunc: int
+        :param _HardwareId: <p>厂商设备ID</p>
+        :type HardwareId: str
+        :param _AccessScope: <p>接入环境</p><p>枚举值：</p><ul><li>0： 公有云网关</li><li>1： 自有网关</li></ul>
+        :type AccessScope: int
+        :param _AllowedClusterIds: <p>生效的可接入自有网关集群 ID 列表</p>
+        :type AllowedClusterIds: list of str
+        :param _AccessClustersSource: <p>可接入集群配置来源</p>
+        :type AccessClustersSource: str
+        :param _AllowedRegions: <p>可接入网关地域</p>
+        :type AllowedRegions: list of str
         """
         self._DeviceId = None
         self._DeviceName = None
@@ -8447,10 +8452,15 @@ class HardwareInfo(AbstractModel):
         self._GroupId = None
         self._GroupName = None
         self._FlowTrunc = None
+        self._HardwareId = None
+        self._AccessScope = None
+        self._AllowedClusterIds = None
+        self._AccessClustersSource = None
+        self._AllowedRegions = None
 
     @property
     def DeviceId(self):
-        r"""设备ID
+        r"""<p>设备ID</p>
         :rtype: str
         """
         return self._DeviceId
@@ -8461,7 +8471,7 @@ class HardwareInfo(AbstractModel):
 
     @property
     def DeviceName(self):
-        r"""设备名称
+        r"""<p>设备名称</p>
         :rtype: str
         """
         return self._DeviceName
@@ -8472,7 +8482,7 @@ class HardwareInfo(AbstractModel):
 
     @property
     def ActiveTime(self):
-        r"""激活时间
+        r"""<p>激活时间</p>
         :rtype: str
         """
         return self._ActiveTime
@@ -8483,7 +8493,7 @@ class HardwareInfo(AbstractModel):
 
     @property
     def LastOnlineTime(self):
-        r"""最后在线时间
+        r"""<p>最后在线时间</p>
         :rtype: str
         """
         return self._LastOnlineTime
@@ -8494,7 +8504,7 @@ class HardwareInfo(AbstractModel):
 
     @property
     def Description(self):
-        r"""备注
+        r"""<p>备注</p>
         :rtype: str
         """
         return self._Description
@@ -8505,7 +8515,7 @@ class HardwareInfo(AbstractModel):
 
     @property
     def VendorDescription(self):
-        r"""厂商备注
+        r"""<p>厂商备注</p>
         :rtype: str
         """
         return self._VendorDescription
@@ -8516,8 +8526,7 @@ class HardwareInfo(AbstractModel):
 
     @property
     def LicenseChargingMode(self):
-        r"""license计费模式： 1，租户月付费 2，厂商月付费 3，license永久授权
-注：后续将废弃此参数，新接入请使用LicensePayMode和Payer
+        r"""<p>license计费模式： 1，租户月付费 2，厂商月付费 3，license永久授权<br>注：后续将废弃此参数，新接入请使用LicensePayMode和Payer</p>
         :rtype: int
         """
         return self._LicenseChargingMode
@@ -8528,7 +8537,7 @@ class HardwareInfo(AbstractModel):
 
     @property
     def CreateTime(self):
-        r"""创建时间
+        r"""<p>创建时间</p>
         :rtype: str
         """
         return self._CreateTime
@@ -8539,7 +8548,7 @@ class HardwareInfo(AbstractModel):
 
     @property
     def SN(self):
-        r"""硬件序列号
+        r"""<p>硬件序列号</p>
         :rtype: str
         """
         return self._SN
@@ -8550,9 +8559,7 @@ class HardwareInfo(AbstractModel):
 
     @property
     def LicensePayMode(self):
-        r"""license授权有效期 
-0：月度授权 
-1：永久授权
+        r"""<p>license授权有效期<br>0：月度授权<br>1：永久授权</p>
         :rtype: int
         """
         return self._LicensePayMode
@@ -8563,9 +8570,7 @@ class HardwareInfo(AbstractModel):
 
     @property
     def Payer(self):
-        r"""付费方 
-0：客户付费 
-1：厂商付费
+        r"""<p>付费方<br>0：客户付费<br>1：厂商付费</p>
         :rtype: int
         """
         return self._Payer
@@ -8576,7 +8581,7 @@ class HardwareInfo(AbstractModel):
 
     @property
     def GroupId(self):
-        r"""设备分组ID
+        r"""<p>设备分组ID</p>
         :rtype: str
         """
         return self._GroupId
@@ -8587,7 +8592,7 @@ class HardwareInfo(AbstractModel):
 
     @property
     def GroupName(self):
-        r"""设备分组名称
+        r"""<p>设备分组名称</p>
         :rtype: str
         """
         return self._GroupName
@@ -8598,7 +8603,7 @@ class HardwareInfo(AbstractModel):
 
     @property
     def FlowTrunc(self):
-        r"""设备无流量包处理方式，0: 按量付费，1: 截断加速	
+        r"""<p>设备无流量包处理方式，0: 按量付费，1: 截断加速</p>
         :rtype: int
         """
         return self._FlowTrunc
@@ -8606,6 +8611,61 @@ class HardwareInfo(AbstractModel):
     @FlowTrunc.setter
     def FlowTrunc(self, FlowTrunc):
         self._FlowTrunc = FlowTrunc
+
+    @property
+    def HardwareId(self):
+        r"""<p>厂商设备ID</p>
+        :rtype: str
+        """
+        return self._HardwareId
+
+    @HardwareId.setter
+    def HardwareId(self, HardwareId):
+        self._HardwareId = HardwareId
+
+    @property
+    def AccessScope(self):
+        r"""<p>接入环境</p><p>枚举值：</p><ul><li>0： 公有云网关</li><li>1： 自有网关</li></ul>
+        :rtype: int
+        """
+        return self._AccessScope
+
+    @AccessScope.setter
+    def AccessScope(self, AccessScope):
+        self._AccessScope = AccessScope
+
+    @property
+    def AllowedClusterIds(self):
+        r"""<p>生效的可接入自有网关集群 ID 列表</p>
+        :rtype: list of str
+        """
+        return self._AllowedClusterIds
+
+    @AllowedClusterIds.setter
+    def AllowedClusterIds(self, AllowedClusterIds):
+        self._AllowedClusterIds = AllowedClusterIds
+
+    @property
+    def AccessClustersSource(self):
+        r"""<p>可接入集群配置来源</p>
+        :rtype: str
+        """
+        return self._AccessClustersSource
+
+    @AccessClustersSource.setter
+    def AccessClustersSource(self, AccessClustersSource):
+        self._AccessClustersSource = AccessClustersSource
+
+    @property
+    def AllowedRegions(self):
+        r"""<p>可接入网关地域</p>
+        :rtype: list of str
+        """
+        return self._AllowedRegions
+
+    @AllowedRegions.setter
+    def AllowedRegions(self, AllowedRegions):
+        self._AllowedRegions = AllowedRegions
 
 
     def _deserialize(self, params):
@@ -8623,6 +8683,11 @@ class HardwareInfo(AbstractModel):
         self._GroupId = params.get("GroupId")
         self._GroupName = params.get("GroupName")
         self._FlowTrunc = params.get("FlowTrunc")
+        self._HardwareId = params.get("HardwareId")
+        self._AccessScope = params.get("AccessScope")
+        self._AllowedClusterIds = params.get("AllowedClusterIds")
+        self._AccessClustersSource = params.get("AccessClustersSource")
+        self._AllowedRegions = params.get("AllowedRegions")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

@@ -28320,11 +28320,11 @@ class DescribeDomainDetailsSaasRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Domain: 域名
+        :param _Domain: <p>域名</p>
         :type Domain: str
-        :param _DomainId: 域名id
+        :param _DomainId: <p>域名id</p>
         :type DomainId: str
-        :param _InstanceId: 实例id
+        :param _InstanceId: <p>实例id</p>
         :type InstanceId: str
         """
         self._Domain = None
@@ -28333,7 +28333,7 @@ class DescribeDomainDetailsSaasRequest(AbstractModel):
 
     @property
     def Domain(self):
-        r"""域名
+        r"""<p>域名</p>
         :rtype: str
         """
         return self._Domain
@@ -28344,7 +28344,7 @@ class DescribeDomainDetailsSaasRequest(AbstractModel):
 
     @property
     def DomainId(self):
-        r"""域名id
+        r"""<p>域名id</p>
         :rtype: str
         """
         return self._DomainId
@@ -28355,7 +28355,7 @@ class DescribeDomainDetailsSaasRequest(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""实例id
+        r"""<p>实例id</p>
         :rtype: str
         """
         return self._InstanceId
@@ -28386,7 +28386,7 @@ class DescribeDomainDetailsSaasResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DomainsPartInfo: 域名详情
+        :param _DomainsPartInfo: <p>域名详情</p>
         :type DomainsPartInfo: :class:`tencentcloud.waf.v20180125.models.DomainsPartInfo`
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -28396,7 +28396,7 @@ class DescribeDomainDetailsSaasResponse(AbstractModel):
 
     @property
     def DomainsPartInfo(self):
-        r"""域名详情
+        r"""<p>域名详情</p>
         :rtype: :class:`tencentcloud.waf.v20180125.models.DomainsPartInfo`
         """
         return self._DomainsPartInfo

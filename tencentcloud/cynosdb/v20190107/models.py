@@ -2898,31 +2898,31 @@ class AuditLogFilter(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Host: 客户端地址。
+        :param _Host: <p>客户端地址。</p>
         :type Host: list of str
-        :param _User: 用户名。
+        :param _User: <p>用户名。</p>
         :type User: list of str
-        :param _DBName: 数据库名称。
+        :param _DBName: <p>数据库名称。</p>
         :type DBName: list of str
-        :param _TableName: 表名称。
+        :param _TableName: <p>表名称。</p>
         :type TableName: list of str
-        :param _PolicyName: 审计策略名称。
+        :param _PolicyName: <p>审计策略名称。</p>
         :type PolicyName: list of str
-        :param _Sql: SQL 语句。支持模糊匹配。
+        :param _Sql: <p>SQL 语句。支持模糊匹配。</p>
         :type Sql: str
-        :param _SqlType: SQL 类型。目前支持："SELECT", "INSERT", "UPDATE", "DELETE", "CREATE", "DROP", "ALTER", "SET", "REPLACE", "EXECUTE"。
+        :param _SqlType: <p>SQL 类型。目前支持：&quot;SELECT&quot;, &quot;INSERT&quot;, &quot;UPDATE&quot;, &quot;DELETE&quot;, &quot;CREATE&quot;, &quot;DROP&quot;, &quot;ALTER&quot;, &quot;SET&quot;, &quot;REPLACE&quot;, &quot;EXECUTE&quot;。</p>
         :type SqlType: str
-        :param _ExecTime: 执行时间。单位为：ms。表示筛选执行时间大于该值的审计日志。
+        :param _ExecTime: <p>执行时间。单位为：ms。表示筛选执行时间大于该值的审计日志。</p>
         :type ExecTime: int
-        :param _AffectRows: 影响行数。表示筛选影响行数大于该值的审计日志。
+        :param _AffectRows: <p>影响行数。表示筛选影响行数大于该值的审计日志。</p>
         :type AffectRows: int
-        :param _SqlTypes: SQL 类型。支持多个类型同时查询。目前支持："SELECT", "INSERT", "UPDATE", "DELETE", "CREATE", "DROP", "ALTER", "SET", "REPLACE", "EXECUTE"。
+        :param _SqlTypes: <p>SQL 类型。支持多个类型同时查询。目前支持：&quot;SELECT&quot;, &quot;INSERT&quot;, &quot;UPDATE&quot;, &quot;DELETE&quot;, &quot;CREATE&quot;, &quot;DROP&quot;, &quot;ALTER&quot;, &quot;SET&quot;, &quot;REPLACE&quot;, &quot;EXECUTE&quot;。</p>
         :type SqlTypes: list of str
-        :param _Sqls: SQL 语句。支持传递多个sql语句。
+        :param _Sqls: <p>SQL 语句。支持传递多个sql语句。</p>
         :type Sqls: list of str
-        :param _SentRows: 返回行数。
+        :param _SentRows: <p>返回行数。</p>
         :type SentRows: int
-        :param _ThreadId: 线程ID。
+        :param _ThreadId: <p>线程ID。</p>
         :type ThreadId: list of str
         """
         self._Host = None
@@ -2941,7 +2941,7 @@ class AuditLogFilter(AbstractModel):
 
     @property
     def Host(self):
-        r"""客户端地址。
+        r"""<p>客户端地址。</p>
         :rtype: list of str
         """
         return self._Host
@@ -2952,7 +2952,7 @@ class AuditLogFilter(AbstractModel):
 
     @property
     def User(self):
-        r"""用户名。
+        r"""<p>用户名。</p>
         :rtype: list of str
         """
         return self._User
@@ -2963,7 +2963,7 @@ class AuditLogFilter(AbstractModel):
 
     @property
     def DBName(self):
-        r"""数据库名称。
+        r"""<p>数据库名称。</p>
         :rtype: list of str
         """
         return self._DBName
@@ -2974,7 +2974,7 @@ class AuditLogFilter(AbstractModel):
 
     @property
     def TableName(self):
-        r"""表名称。
+        r"""<p>表名称。</p>
         :rtype: list of str
         """
         return self._TableName
@@ -2985,7 +2985,7 @@ class AuditLogFilter(AbstractModel):
 
     @property
     def PolicyName(self):
-        r"""审计策略名称。
+        r"""<p>审计策略名称。</p>
         :rtype: list of str
         """
         return self._PolicyName
@@ -2996,7 +2996,7 @@ class AuditLogFilter(AbstractModel):
 
     @property
     def Sql(self):
-        r"""SQL 语句。支持模糊匹配。
+        r"""<p>SQL 语句。支持模糊匹配。</p>
         :rtype: str
         """
         return self._Sql
@@ -3007,7 +3007,7 @@ class AuditLogFilter(AbstractModel):
 
     @property
     def SqlType(self):
-        r"""SQL 类型。目前支持："SELECT", "INSERT", "UPDATE", "DELETE", "CREATE", "DROP", "ALTER", "SET", "REPLACE", "EXECUTE"。
+        r"""<p>SQL 类型。目前支持：&quot;SELECT&quot;, &quot;INSERT&quot;, &quot;UPDATE&quot;, &quot;DELETE&quot;, &quot;CREATE&quot;, &quot;DROP&quot;, &quot;ALTER&quot;, &quot;SET&quot;, &quot;REPLACE&quot;, &quot;EXECUTE&quot;。</p>
         :rtype: str
         """
         return self._SqlType
@@ -3018,7 +3018,7 @@ class AuditLogFilter(AbstractModel):
 
     @property
     def ExecTime(self):
-        r"""执行时间。单位为：ms。表示筛选执行时间大于该值的审计日志。
+        r"""<p>执行时间。单位为：ms。表示筛选执行时间大于该值的审计日志。</p>
         :rtype: int
         """
         return self._ExecTime
@@ -3029,7 +3029,7 @@ class AuditLogFilter(AbstractModel):
 
     @property
     def AffectRows(self):
-        r"""影响行数。表示筛选影响行数大于该值的审计日志。
+        r"""<p>影响行数。表示筛选影响行数大于该值的审计日志。</p>
         :rtype: int
         """
         return self._AffectRows
@@ -3040,7 +3040,7 @@ class AuditLogFilter(AbstractModel):
 
     @property
     def SqlTypes(self):
-        r"""SQL 类型。支持多个类型同时查询。目前支持："SELECT", "INSERT", "UPDATE", "DELETE", "CREATE", "DROP", "ALTER", "SET", "REPLACE", "EXECUTE"。
+        r"""<p>SQL 类型。支持多个类型同时查询。目前支持：&quot;SELECT&quot;, &quot;INSERT&quot;, &quot;UPDATE&quot;, &quot;DELETE&quot;, &quot;CREATE&quot;, &quot;DROP&quot;, &quot;ALTER&quot;, &quot;SET&quot;, &quot;REPLACE&quot;, &quot;EXECUTE&quot;。</p>
         :rtype: list of str
         """
         return self._SqlTypes
@@ -3051,7 +3051,7 @@ class AuditLogFilter(AbstractModel):
 
     @property
     def Sqls(self):
-        r"""SQL 语句。支持传递多个sql语句。
+        r"""<p>SQL 语句。支持传递多个sql语句。</p>
         :rtype: list of str
         """
         return self._Sqls
@@ -3062,7 +3062,7 @@ class AuditLogFilter(AbstractModel):
 
     @property
     def SentRows(self):
-        r"""返回行数。
+        r"""<p>返回行数。</p>
         :rtype: int
         """
         return self._SentRows
@@ -3073,7 +3073,7 @@ class AuditLogFilter(AbstractModel):
 
     @property
     def ThreadId(self):
-        r"""线程ID。
+        r"""<p>线程ID。</p>
         :rtype: list of str
         """
         return self._ThreadId
@@ -20828,27 +20828,23 @@ class DescribeAuditLogsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 实例 ID。
+        :param _InstanceId: <p>实例 ID。</p>
         :type InstanceId: str
-        :param _StartTime: 开始时间，格式为："2017-07-12 10:29:20"。
+        :param _StartTime: <p>开始时间，格式为：&quot;2017-07-12 10:29:20&quot;。</p>
         :type StartTime: str
-        :param _EndTime: 结束时间，格式为："2017-07-12 10:29:20"。
+        :param _EndTime: <p>结束时间，格式为：&quot;2017-07-12 10:29:20&quot;。</p>
         :type EndTime: str
-        :param _Order: 排序方式。支持值包括："ASC" - 升序，"DESC" - 降序。
+        :param _Order: <p>排序方式。支持值包括：&quot;ASC&quot; - 升序，&quot;DESC&quot; - 降序。</p>
         :type Order: str
-        :param _OrderBy: 排序字段。支持值包括：
-"timestamp" - 时间戳；
-"affectRows" - 影响行数；
-"execTime" - 执行时间。
+        :param _OrderBy: <p>排序字段。支持值包括：<br>&quot;timestamp&quot; - 时间戳；<br>&quot;affectRows&quot; - 影响行数；<br>&quot;execTime&quot; - 执行时间。</p>
         :type OrderBy: str
-        :param _Filter: 已废弃。
+        :param _Filter: <p>已废弃。</p>
         :type Filter: :class:`tencentcloud.cynosdb.v20190107.models.AuditLogFilter`
-        :param _Limit: 分页参数，单次返回的数据条数。默认值为100，最大值为100。
+        :param _Limit: <p>分页参数，单次返回的数据条数。默认值为100，最大值为100。</p>
         :type Limit: int
-        :param _Offset: 分页偏移量。
-说明：Limit 和 Offset 的取值之和需小于等于65536。
+        :param _Offset: <p>分页偏移量。<br>说明：Limit 和 Offset 的取值之和需小于等于65536。</p>
         :type Offset: int
-        :param _LogFilter: 过滤条件。多个值之前是且的关系。
+        :param _LogFilter: <p>过滤条件。多个值之间是且的关系。</p>
         :type LogFilter: list of InstanceAuditLogFilter
         """
         self._InstanceId = None
@@ -20863,7 +20859,7 @@ class DescribeAuditLogsRequest(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""实例 ID。
+        r"""<p>实例 ID。</p>
         :rtype: str
         """
         return self._InstanceId
@@ -20874,7 +20870,7 @@ class DescribeAuditLogsRequest(AbstractModel):
 
     @property
     def StartTime(self):
-        r"""开始时间，格式为："2017-07-12 10:29:20"。
+        r"""<p>开始时间，格式为：&quot;2017-07-12 10:29:20&quot;。</p>
         :rtype: str
         """
         return self._StartTime
@@ -20885,7 +20881,7 @@ class DescribeAuditLogsRequest(AbstractModel):
 
     @property
     def EndTime(self):
-        r"""结束时间，格式为："2017-07-12 10:29:20"。
+        r"""<p>结束时间，格式为：&quot;2017-07-12 10:29:20&quot;。</p>
         :rtype: str
         """
         return self._EndTime
@@ -20896,7 +20892,7 @@ class DescribeAuditLogsRequest(AbstractModel):
 
     @property
     def Order(self):
-        r"""排序方式。支持值包括："ASC" - 升序，"DESC" - 降序。
+        r"""<p>排序方式。支持值包括：&quot;ASC&quot; - 升序，&quot;DESC&quot; - 降序。</p>
         :rtype: str
         """
         return self._Order
@@ -20907,10 +20903,7 @@ class DescribeAuditLogsRequest(AbstractModel):
 
     @property
     def OrderBy(self):
-        r"""排序字段。支持值包括：
-"timestamp" - 时间戳；
-"affectRows" - 影响行数；
-"execTime" - 执行时间。
+        r"""<p>排序字段。支持值包括：<br>&quot;timestamp&quot; - 时间戳；<br>&quot;affectRows&quot; - 影响行数；<br>&quot;execTime&quot; - 执行时间。</p>
         :rtype: str
         """
         return self._OrderBy
@@ -20923,7 +20916,7 @@ class DescribeAuditLogsRequest(AbstractModel):
     def Filter(self):
         warnings.warn("parameter `Filter` is deprecated", DeprecationWarning) 
 
-        r"""已废弃。
+        r"""<p>已废弃。</p>
         :rtype: :class:`tencentcloud.cynosdb.v20190107.models.AuditLogFilter`
         """
         return self._Filter
@@ -20936,7 +20929,7 @@ class DescribeAuditLogsRequest(AbstractModel):
 
     @property
     def Limit(self):
-        r"""分页参数，单次返回的数据条数。默认值为100，最大值为100。
+        r"""<p>分页参数，单次返回的数据条数。默认值为100，最大值为100。</p>
         :rtype: int
         """
         return self._Limit
@@ -20947,8 +20940,7 @@ class DescribeAuditLogsRequest(AbstractModel):
 
     @property
     def Offset(self):
-        r"""分页偏移量。
-说明：Limit 和 Offset 的取值之和需小于等于65536。
+        r"""<p>分页偏移量。<br>说明：Limit 和 Offset 的取值之和需小于等于65536。</p>
         :rtype: int
         """
         return self._Offset
@@ -20959,7 +20951,7 @@ class DescribeAuditLogsRequest(AbstractModel):
 
     @property
     def LogFilter(self):
-        r"""过滤条件。多个值之前是且的关系。
+        r"""<p>过滤条件。多个值之间是且的关系。</p>
         :rtype: list of InstanceAuditLogFilter
         """
         return self._LogFilter
@@ -21003,9 +20995,9 @@ class DescribeAuditLogsResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalCount: 符合条件的审计日志条数。
+        :param _TotalCount: <p>符合条件的审计日志条数。</p>
         :type TotalCount: int
-        :param _Items: 审计日志详情。
+        :param _Items: <p>审计日志详情。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Items: list of AuditLog
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -21017,7 +21009,7 @@ class DescribeAuditLogsResponse(AbstractModel):
 
     @property
     def TotalCount(self):
-        r"""符合条件的审计日志条数。
+        r"""<p>符合条件的审计日志条数。</p>
         :rtype: int
         """
         return self._TotalCount
@@ -21028,7 +21020,7 @@ class DescribeAuditLogsResponse(AbstractModel):
 
     @property
     def Items(self):
-        r"""审计日志详情。
+        r"""<p>审计日志详情。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of AuditLog
         """
@@ -37555,26 +37547,11 @@ class InstanceAuditLogFilter(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Type: 过滤项。目前支持以下搜索条件：
-
-包含、不包含、包含（分词维度）、不包含（分词维度）: sql - SQL详情；alarmLevel - 告警等级；ruleTemplateId - 规则模板Id
-
-等于、不等于、包含、不包含： host - 客户端地址； user - 用户名； dbName - 数据库名称；
-
-等于、不等于： sqlType - SQL类型； errCode - 错误码； threadId - 线程ID；
-
-范围搜索（时间类型统一为微秒）： execTime - 执行时间； lockWaitTime - 执行时间； ioWaitTime - IO等待时间； trxLivingTime - 事务持续时间； cpuTime - cpu时间； checkRows - 扫描行数； affectRows - 影响行数； sentRows - 返回行数。
+        :param _Type: <p>过滤项。目前支持以下搜索条件：</p><p>包含、不包含、包含（分词维度）、不包含（分词维度）: sql - SQL详情；alarmLevel - 告警等级；ruleTemplateId - 规则模板Id</p><p>等于、不等于、包含、不包含： host - 客户端地址； user - 用户名； dbName - 数据库名称；</p><p>等于、不等于： sqlType - SQL类型； errCode - 错误码； threadId - 线程ID；</p><p>范围搜索（时间类型统一为微秒）： execTime - 执行时间； lockWaitTime - 执行时间； ioWaitTime - IO等待时间； trxLivingTime - 事务持续时间； cpuTime - cpu时间； checkRows - 扫描行数； affectRows - 影响行数； sentRows - 返回行数。</p>
         :type Type: str
-        :param _Compare: 过滤条件。支持以下条件：
-WINC-包含（分词维度），
-WEXC-不包含（分词维度）,
-INC - 包含,
-EXC - 不包含,
-EQS - 等于,
-NEQ - 不等于,
-RA - 范围。
+        :param _Compare: <p>过滤条件。支持以下条件：<br>WINC-包含（分词维度），<br>WEXC-不包含（分词维度）,<br>INC - 包含,<br>EXC - 不包含,<br>EQS - 等于,<br>NEQ - 不等于,<br>RA - 范围。</p>
         :type Compare: str
-        :param _Value: 过滤的值。反向查询时，多个值之前是且的关系，正向查询多个值是或的关系。
+        :param _Value: <p>过滤的值。反向查询时，多个值之间是且的关系；正向查询时，多个值之间是或的关系。</p>
         :type Value: list of str
         """
         self._Type = None
@@ -37583,15 +37560,7 @@ RA - 范围。
 
     @property
     def Type(self):
-        r"""过滤项。目前支持以下搜索条件：
-
-包含、不包含、包含（分词维度）、不包含（分词维度）: sql - SQL详情；alarmLevel - 告警等级；ruleTemplateId - 规则模板Id
-
-等于、不等于、包含、不包含： host - 客户端地址； user - 用户名； dbName - 数据库名称；
-
-等于、不等于： sqlType - SQL类型； errCode - 错误码； threadId - 线程ID；
-
-范围搜索（时间类型统一为微秒）： execTime - 执行时间； lockWaitTime - 执行时间； ioWaitTime - IO等待时间； trxLivingTime - 事务持续时间； cpuTime - cpu时间； checkRows - 扫描行数； affectRows - 影响行数； sentRows - 返回行数。
+        r"""<p>过滤项。目前支持以下搜索条件：</p><p>包含、不包含、包含（分词维度）、不包含（分词维度）: sql - SQL详情；alarmLevel - 告警等级；ruleTemplateId - 规则模板Id</p><p>等于、不等于、包含、不包含： host - 客户端地址； user - 用户名； dbName - 数据库名称；</p><p>等于、不等于： sqlType - SQL类型； errCode - 错误码； threadId - 线程ID；</p><p>范围搜索（时间类型统一为微秒）： execTime - 执行时间； lockWaitTime - 执行时间； ioWaitTime - IO等待时间； trxLivingTime - 事务持续时间； cpuTime - cpu时间； checkRows - 扫描行数； affectRows - 影响行数； sentRows - 返回行数。</p>
         :rtype: str
         """
         return self._Type
@@ -37602,14 +37571,7 @@ RA - 范围。
 
     @property
     def Compare(self):
-        r"""过滤条件。支持以下条件：
-WINC-包含（分词维度），
-WEXC-不包含（分词维度）,
-INC - 包含,
-EXC - 不包含,
-EQS - 等于,
-NEQ - 不等于,
-RA - 范围。
+        r"""<p>过滤条件。支持以下条件：<br>WINC-包含（分词维度），<br>WEXC-不包含（分词维度）,<br>INC - 包含,<br>EXC - 不包含,<br>EQS - 等于,<br>NEQ - 不等于,<br>RA - 范围。</p>
         :rtype: str
         """
         return self._Compare
@@ -37620,7 +37582,7 @@ RA - 范围。
 
     @property
     def Value(self):
-        r"""过滤的值。反向查询时，多个值之前是且的关系，正向查询多个值是或的关系。
+        r"""<p>过滤的值。反向查询时，多个值之间是且的关系；正向查询时，多个值之间是或的关系。</p>
         :rtype: list of str
         """
         return self._Value
@@ -42245,11 +42207,11 @@ class LogFilter(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Type: 过滤项。
+        :param _Type: <p>过滤项。</p>
         :type Type: str
-        :param _Compare: 过滤条件。支持以下条件： WINC-包含（分词维度）， WEXC-不包含（分词维度）, INC - 包含, EXC - 不包含, EQS - 等于, NEQ - 不等于, RA - 范围。
+        :param _Compare: <p>过滤条件。支持以下条件： WINC-包含（分词维度）， WEXC-不包含（分词维度）, INC - 包含, EXC - 不包含, EQS - 等于, NEQ - 不等于, RA - 范围。</p>
         :type Compare: str
-        :param _Value: 过滤的值。反向查询时，多个值之前是且的关系，正向查询多个值是或的关系
+        :param _Value: <p>过滤的值。反向查询时，多个值之间是且的关系；正向查询时，多个值之间是或的关系。</p>
         :type Value: list of str
         """
         self._Type = None
@@ -42258,7 +42220,7 @@ class LogFilter(AbstractModel):
 
     @property
     def Type(self):
-        r"""过滤项。
+        r"""<p>过滤项。</p>
         :rtype: str
         """
         return self._Type
@@ -42269,7 +42231,7 @@ class LogFilter(AbstractModel):
 
     @property
     def Compare(self):
-        r"""过滤条件。支持以下条件： WINC-包含（分词维度）， WEXC-不包含（分词维度）, INC - 包含, EXC - 不包含, EQS - 等于, NEQ - 不等于, RA - 范围。
+        r"""<p>过滤条件。支持以下条件： WINC-包含（分词维度）， WEXC-不包含（分词维度）, INC - 包含, EXC - 不包含, EQS - 等于, NEQ - 不等于, RA - 范围。</p>
         :rtype: str
         """
         return self._Compare
@@ -42280,7 +42242,7 @@ class LogFilter(AbstractModel):
 
     @property
     def Value(self):
-        r"""过滤的值。反向查询时，多个值之前是且的关系，正向查询多个值是或的关系
+        r"""<p>过滤的值。反向查询时，多个值之间是且的关系；正向查询时，多个值之间是或的关系。</p>
         :rtype: list of str
         """
         return self._Value

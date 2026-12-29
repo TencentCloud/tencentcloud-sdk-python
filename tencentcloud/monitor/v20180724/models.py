@@ -10079,24 +10079,16 @@ class DeleteGrafanaNotificationChannelRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ChannelIDs: <p>通道 ID 数组。例如：nchannel-abcd1234，通过 DescribeGrafanaChannels 获取</p>
-        :type ChannelIDs: list of str
         :param _InstanceId: <p>Grafana 实例 ID，例如：grafana-abcdefgh</p>
         :type InstanceId: str
+        :param _ChannelIDs: <p>通道 ID 数组</p><p>通过 DescribeGrafanaChannels 获取</p>
+        :type ChannelIDs: list of str
+        :param _ChannelIds: <p>通道 ID 数组</p><p>通过 DescribeGrafanaChannels 获取</p>
+        :type ChannelIds: list of str
         """
-        self._ChannelIDs = None
         self._InstanceId = None
-
-    @property
-    def ChannelIDs(self):
-        r"""<p>通道 ID 数组。例如：nchannel-abcd1234，通过 DescribeGrafanaChannels 获取</p>
-        :rtype: list of str
-        """
-        return self._ChannelIDs
-
-    @ChannelIDs.setter
-    def ChannelIDs(self, ChannelIDs):
-        self._ChannelIDs = ChannelIDs
+        self._ChannelIDs = None
+        self._ChannelIds = None
 
     @property
     def InstanceId(self):
@@ -10109,10 +10101,37 @@ class DeleteGrafanaNotificationChannelRequest(AbstractModel):
     def InstanceId(self, InstanceId):
         self._InstanceId = InstanceId
 
+    @property
+    def ChannelIDs(self):
+        warnings.warn("parameter `ChannelIDs` is deprecated", DeprecationWarning) 
+
+        r"""<p>通道 ID 数组</p><p>通过 DescribeGrafanaChannels 获取</p>
+        :rtype: list of str
+        """
+        return self._ChannelIDs
+
+    @ChannelIDs.setter
+    def ChannelIDs(self, ChannelIDs):
+        warnings.warn("parameter `ChannelIDs` is deprecated", DeprecationWarning) 
+
+        self._ChannelIDs = ChannelIDs
+
+    @property
+    def ChannelIds(self):
+        r"""<p>通道 ID 数组</p><p>通过 DescribeGrafanaChannels 获取</p>
+        :rtype: list of str
+        """
+        return self._ChannelIds
+
+    @ChannelIds.setter
+    def ChannelIds(self, ChannelIds):
+        self._ChannelIds = ChannelIds
+
 
     def _deserialize(self, params):
-        self._ChannelIDs = params.get("ChannelIDs")
         self._InstanceId = params.get("InstanceId")
+        self._ChannelIDs = params.get("ChannelIDs")
+        self._ChannelIds = params.get("ChannelIds")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -17366,6 +17385,8 @@ class DescribeGrafanaNotificationChannelsRequest(AbstractModel):
         :type ChannelName: str
         :param _ChannelIDs: <p>告警通道 ID，例如：nchannel-abcd1234</p>
         :type ChannelIDs: list of str
+        :param _ChannelIds: <p>告警通道 ID</p>
+        :type ChannelIds: list of str
         :param _ChannelState: <p>告警通道状态</p>
         :type ChannelState: int
         """
@@ -17374,6 +17395,7 @@ class DescribeGrafanaNotificationChannelsRequest(AbstractModel):
         self._Limit = None
         self._ChannelName = None
         self._ChannelIDs = None
+        self._ChannelIds = None
         self._ChannelState = None
 
     @property
@@ -17422,6 +17444,8 @@ class DescribeGrafanaNotificationChannelsRequest(AbstractModel):
 
     @property
     def ChannelIDs(self):
+        warnings.warn("parameter `ChannelIDs` is deprecated", DeprecationWarning) 
+
         r"""<p>告警通道 ID，例如：nchannel-abcd1234</p>
         :rtype: list of str
         """
@@ -17429,7 +17453,20 @@ class DescribeGrafanaNotificationChannelsRequest(AbstractModel):
 
     @ChannelIDs.setter
     def ChannelIDs(self, ChannelIDs):
+        warnings.warn("parameter `ChannelIDs` is deprecated", DeprecationWarning) 
+
         self._ChannelIDs = ChannelIDs
+
+    @property
+    def ChannelIds(self):
+        r"""<p>告警通道 ID</p>
+        :rtype: list of str
+        """
+        return self._ChannelIds
+
+    @ChannelIds.setter
+    def ChannelIds(self, ChannelIds):
+        self._ChannelIds = ChannelIds
 
     @property
     def ChannelState(self):
@@ -17449,6 +17486,7 @@ class DescribeGrafanaNotificationChannelsRequest(AbstractModel):
         self._Limit = params.get("Limit")
         self._ChannelName = params.get("ChannelName")
         self._ChannelIDs = params.get("ChannelIDs")
+        self._ChannelIds = params.get("ChannelIds")
         self._ChannelState = params.get("ChannelState")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
@@ -29935,6 +29973,12 @@ class IntegrationConfiguration(AbstractModel):
         :type InstanceDesc: str
         :param _GrafanaDashboardURL: <p>dashboard 的 URL</p>
         :type GrafanaDashboardURL: str
+        :param _MonitorName: <p>Target名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MonitorName: str
+        :param _MonitorType: <p>监控类型。值包括 PodMonitor、ServiceMonitor、Probe、RawJob</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type MonitorType: str
         """
         self._Name = None
         self._Kind = None
@@ -29943,6 +29987,8 @@ class IntegrationConfiguration(AbstractModel):
         self._Category = None
         self._InstanceDesc = None
         self._GrafanaDashboardURL = None
+        self._MonitorName = None
+        self._MonitorType = None
 
     @property
     def Name(self):
@@ -30021,6 +30067,30 @@ class IntegrationConfiguration(AbstractModel):
     def GrafanaDashboardURL(self, GrafanaDashboardURL):
         self._GrafanaDashboardURL = GrafanaDashboardURL
 
+    @property
+    def MonitorName(self):
+        r"""<p>Target名</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._MonitorName
+
+    @MonitorName.setter
+    def MonitorName(self, MonitorName):
+        self._MonitorName = MonitorName
+
+    @property
+    def MonitorType(self):
+        r"""<p>监控类型。值包括 PodMonitor、ServiceMonitor、Probe、RawJob</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._MonitorType
+
+    @MonitorType.setter
+    def MonitorType(self, MonitorType):
+        self._MonitorType = MonitorType
+
 
     def _deserialize(self, params):
         self._Name = params.get("Name")
@@ -30030,6 +30100,8 @@ class IntegrationConfiguration(AbstractModel):
         self._Category = params.get("Category")
         self._InstanceDesc = params.get("InstanceDesc")
         self._GrafanaDashboardURL = params.get("GrafanaDashboardURL")
+        self._MonitorName = params.get("MonitorName")
+        self._MonitorType = params.get("MonitorType")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

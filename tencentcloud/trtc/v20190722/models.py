@@ -4543,8 +4543,10 @@ class CreateVoiceConversationRequest(AbstractModel):
         :type S2SConfig: :class:`tencentcloud.trtc.v20190722.models.VoiceConversationS2SConfig`
         :param _STTConfig: <p>语音识别配置。<strong>仅 <code>Cascade</code> 模式必填</strong>；<code>S2S</code> 模式忽略。</p>
         :type STTConfig: :class:`tencentcloud.trtc.v20190722.models.VoiceConversationSTTConfig`
-        :param _LLMConfig: <p>大模型配置。<strong>仅 <code>Cascade</code> 模式必填</strong>；<code>S2S</code> 模式忽略。</p>
+        :param _LLMConfig: <p>大模型配置。<strong>仅 <code>Cascade</code> 模式需要填写</strong>；<code>S2S</code> 模式忽略。<br>该参数和ADPConfig互斥，只能填写一个。</p>
         :type LLMConfig: :class:`tencentcloud.trtc.v20190722.models.VoiceConversationLLMConfig`
+        :param _ADPConfig: <p>腾讯云智能体开发平台（ADP）对话端专用配置。<strong>仅 <code>Cascade</code> 模式需要填写</strong>；<code>S2S</code> 模式忽略。<br>该参数和LLMConfig互斥，只能填写一个。</p>
+        :type ADPConfig: :class:`tencentcloud.trtc.v20190722.models.VoiceConversationADPConfig`
         :param _TTSConfig: <p>语音合成配置。<strong>仅 <code>Cascade</code> 模式必填</strong>；<code>S2S</code> 模式忽略。</p>
         :type TTSConfig: :class:`tencentcloud.trtc.v20190722.models.VoiceConversationTTSConfig`
         :param _DialogConfig: <p>对话控制配置，<code>S2S</code> 模式不支持填写该参数。</p>
@@ -4560,6 +4562,7 @@ class CreateVoiceConversationRequest(AbstractModel):
         self._S2SConfig = None
         self._STTConfig = None
         self._LLMConfig = None
+        self._ADPConfig = None
         self._TTSConfig = None
         self._DialogConfig = None
         self._VisionConfig = None
@@ -4643,7 +4646,7 @@ class CreateVoiceConversationRequest(AbstractModel):
 
     @property
     def LLMConfig(self):
-        r"""<p>大模型配置。<strong>仅 <code>Cascade</code> 模式必填</strong>；<code>S2S</code> 模式忽略。</p>
+        r"""<p>大模型配置。<strong>仅 <code>Cascade</code> 模式需要填写</strong>；<code>S2S</code> 模式忽略。<br>该参数和ADPConfig互斥，只能填写一个。</p>
         :rtype: :class:`tencentcloud.trtc.v20190722.models.VoiceConversationLLMConfig`
         """
         return self._LLMConfig
@@ -4651,6 +4654,17 @@ class CreateVoiceConversationRequest(AbstractModel):
     @LLMConfig.setter
     def LLMConfig(self, LLMConfig):
         self._LLMConfig = LLMConfig
+
+    @property
+    def ADPConfig(self):
+        r"""<p>腾讯云智能体开发平台（ADP）对话端专用配置。<strong>仅 <code>Cascade</code> 模式需要填写</strong>；<code>S2S</code> 模式忽略。<br>该参数和LLMConfig互斥，只能填写一个。</p>
+        :rtype: :class:`tencentcloud.trtc.v20190722.models.VoiceConversationADPConfig`
+        """
+        return self._ADPConfig
+
+    @ADPConfig.setter
+    def ADPConfig(self, ADPConfig):
+        self._ADPConfig = ADPConfig
 
     @property
     def TTSConfig(self):
@@ -4703,6 +4717,9 @@ class CreateVoiceConversationRequest(AbstractModel):
         if params.get("LLMConfig") is not None:
             self._LLMConfig = VoiceConversationLLMConfig()
             self._LLMConfig._deserialize(params.get("LLMConfig"))
+        if params.get("ADPConfig") is not None:
+            self._ADPConfig = VoiceConversationADPConfig()
+            self._ADPConfig._deserialize(params.get("ADPConfig"))
         if params.get("TTSConfig") is not None:
             self._TTSConfig = VoiceConversationTTSConfig()
             self._TTSConfig._deserialize(params.get("TTSConfig"))
@@ -16064,8 +16081,10 @@ class ModifyVoiceConversationRequest(AbstractModel):
         :type TaskId: str
         :param _SequenceNumber: <p>需要保证同一个任务，每次更新请求中的SequenceNumber递增，防止请求乱序。</p>
         :type SequenceNumber: int
-        :param _LLMConfig: <p>大模型配置。<strong>仅 <code>Cascade</code> 模式生效</strong>；<code>S2S</code> 模式报错。</p>
+        :param _LLMConfig: <p>大模型配置。<strong>仅 <code>Cascade</code> 模式生效</strong>；<code>S2S</code> 模式报错。<br>该参数和ADPConfig互斥，只能填写一个。</p>
         :type LLMConfig: :class:`tencentcloud.trtc.v20190722.models.VoiceConversationLLMConfig`
+        :param _ADPConfig: <p>腾讯云智能体开发平台（ADP）对话端专用配置。<strong>仅 <code>Cascade</code> 模式需要填写</strong>；<code>S2S</code> 模式报错。<br>该参数和LLMConfig互斥，只能填写一个。</p>
+        :type ADPConfig: :class:`tencentcloud.trtc.v20190722.models.VoiceConversationADPConfig`
         :param _S2SConfig: <p>端到端语音大模型配置。仅 <strong><code>S2S</code> 模式</strong>生效；<code>Cascade</code> 报错。</p>
         :type S2SConfig: :class:`tencentcloud.trtc.v20190722.models.VoiceConversationS2SConfig`
         :param _DialogConfig: <p>对话控制配置。<strong>仅 <code>Cascade</code> 模式生效</strong>。</p>
@@ -16075,6 +16094,7 @@ class ModifyVoiceConversationRequest(AbstractModel):
         self._TaskId = None
         self._SequenceNumber = None
         self._LLMConfig = None
+        self._ADPConfig = None
         self._S2SConfig = None
         self._DialogConfig = None
 
@@ -16113,7 +16133,7 @@ class ModifyVoiceConversationRequest(AbstractModel):
 
     @property
     def LLMConfig(self):
-        r"""<p>大模型配置。<strong>仅 <code>Cascade</code> 模式生效</strong>；<code>S2S</code> 模式报错。</p>
+        r"""<p>大模型配置。<strong>仅 <code>Cascade</code> 模式生效</strong>；<code>S2S</code> 模式报错。<br>该参数和ADPConfig互斥，只能填写一个。</p>
         :rtype: :class:`tencentcloud.trtc.v20190722.models.VoiceConversationLLMConfig`
         """
         return self._LLMConfig
@@ -16121,6 +16141,17 @@ class ModifyVoiceConversationRequest(AbstractModel):
     @LLMConfig.setter
     def LLMConfig(self, LLMConfig):
         self._LLMConfig = LLMConfig
+
+    @property
+    def ADPConfig(self):
+        r"""<p>腾讯云智能体开发平台（ADP）对话端专用配置。<strong>仅 <code>Cascade</code> 模式需要填写</strong>；<code>S2S</code> 模式报错。<br>该参数和LLMConfig互斥，只能填写一个。</p>
+        :rtype: :class:`tencentcloud.trtc.v20190722.models.VoiceConversationADPConfig`
+        """
+        return self._ADPConfig
+
+    @ADPConfig.setter
+    def ADPConfig(self, ADPConfig):
+        self._ADPConfig = ADPConfig
 
     @property
     def S2SConfig(self):
@@ -16152,6 +16183,9 @@ class ModifyVoiceConversationRequest(AbstractModel):
         if params.get("LLMConfig") is not None:
             self._LLMConfig = VoiceConversationLLMConfig()
             self._LLMConfig._deserialize(params.get("LLMConfig"))
+        if params.get("ADPConfig") is not None:
+            self._ADPConfig = VoiceConversationADPConfig()
+            self._ADPConfig._deserialize(params.get("ADPConfig"))
         if params.get("S2SConfig") is not None:
             self._S2SConfig = VoiceConversationS2SConfig()
             self._S2SConfig._deserialize(params.get("S2SConfig"))
@@ -25891,6 +25925,228 @@ class VoiceCloneResponse(AbstractModel):
         self._VoiceId = params.get("VoiceId")
         self._PreviewUrl = params.get("PreviewUrl")
         self._RequestId = params.get("RequestId")
+
+
+class VoiceConversationADPConfig(AbstractModel):
+    r"""腾讯云智能体开发平台（ADP）对话端专用配置。
+    详见 https://cloud.tencent.com/document/product/1759/129202 。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _AppKey: <p>ADP 应用密钥 AppKey。</p>
+        :type AppKey: str
+        :param _Url: <p>ADP 对话端请求地址。</p>
+        :type Url: str
+        :param _ModelName: <p>支持在对话的过程中传入指定模型， 同一个 ConversationId 下传入不同的模型名称可以保持上下文之间的关联。<br>空=跟随应用配置。</p>
+        :type ModelName: str
+        :param _SystemRole: <p>角色指令（提示词）, 为空时使用应用配置默认设定，填写时取当前值。</p>
+        :type SystemRole: str
+        :param _UserId: <p>用户 ID（外部输入，建议唯一，标识当前接入会话的用户，在应用中作为 API 参数 VisitorBizId 的值，可以在应用中被引用）。</p>
+        :type UserId: str
+        :param _UserName: <p>用户名（外部输入，在应用中作为 API 参数 VisitorUserAccount 的值，可以在应用中被引用）。</p>
+        :type UserName: str
+        :param _ConversationId: <p>会话 ID，用于标识一个会话（外部系统提供，建议不同的用户端会话传入不同的ConversationId，否则同一个应用下的不同用户的消息记录会串掉）。</p>
+        :type ConversationId: str
+        :param _SearchNetwork: <p>是否开启联网搜索。<br>取值范围：<br>空字符串：跟随应用配置<br>enable：打开联网搜索<br>disable：关闭联网搜索</p>
+        :type SearchNetwork: str
+        :param _WorkflowStatus: <p>是否开启工作流。<br>取值范围：<br>空字符串：跟随应用配置（页面无配置工作流开关的入口，默认是开启）<br>enable：开启工作流<br>disable：关闭工作流</p>
+        :type WorkflowStatus: str
+        :param _Stream: <p>是否开启流式传输。<br>取值范围：<br>空字符串：跟随应用配置<br>enable：流式传输<br>disable：非流式传输</p>
+        :type Stream: str
+        :param _StreamingThrottle: <p>流式回复频率控制：控制应用回包频率。该值表示应用每积攒多少字符向调用方回包一次，值越小回包越频繁（体验上越流畅，但流量开销也越大）。当不传值或者为 0 时以系统配置为准。<br>业务限制最大值1000，建议最大值100。<br>注意：<br>该设置项也不会加快大模型输出的时间，只是改变了向调用方回包的频率。因此如果设置很大，则会出现很长时间没有回包的现象。</p>
+        :type StreamingThrottle: int
+        :param _EnableMultiIntent: <p>是否开启多意图。默认false。</p>
+        :type EnableMultiIntent: bool
+        :param _CustomVariables: <p>自定义变量信息。<br>注意：<br>自定义变量对应的是应用配置中的 API 参数，如果应用配置中的参数名称是 API.xxx，在请求中的格式就是：&quot;xxx&quot;:&quot;value&quot;。</p>
+        :type CustomVariables: list of KeyValueItem
+        """
+        self._AppKey = None
+        self._Url = None
+        self._ModelName = None
+        self._SystemRole = None
+        self._UserId = None
+        self._UserName = None
+        self._ConversationId = None
+        self._SearchNetwork = None
+        self._WorkflowStatus = None
+        self._Stream = None
+        self._StreamingThrottle = None
+        self._EnableMultiIntent = None
+        self._CustomVariables = None
+
+    @property
+    def AppKey(self):
+        r"""<p>ADP 应用密钥 AppKey。</p>
+        :rtype: str
+        """
+        return self._AppKey
+
+    @AppKey.setter
+    def AppKey(self, AppKey):
+        self._AppKey = AppKey
+
+    @property
+    def Url(self):
+        r"""<p>ADP 对话端请求地址。</p>
+        :rtype: str
+        """
+        return self._Url
+
+    @Url.setter
+    def Url(self, Url):
+        self._Url = Url
+
+    @property
+    def ModelName(self):
+        r"""<p>支持在对话的过程中传入指定模型， 同一个 ConversationId 下传入不同的模型名称可以保持上下文之间的关联。<br>空=跟随应用配置。</p>
+        :rtype: str
+        """
+        return self._ModelName
+
+    @ModelName.setter
+    def ModelName(self, ModelName):
+        self._ModelName = ModelName
+
+    @property
+    def SystemRole(self):
+        r"""<p>角色指令（提示词）, 为空时使用应用配置默认设定，填写时取当前值。</p>
+        :rtype: str
+        """
+        return self._SystemRole
+
+    @SystemRole.setter
+    def SystemRole(self, SystemRole):
+        self._SystemRole = SystemRole
+
+    @property
+    def UserId(self):
+        r"""<p>用户 ID（外部输入，建议唯一，标识当前接入会话的用户，在应用中作为 API 参数 VisitorBizId 的值，可以在应用中被引用）。</p>
+        :rtype: str
+        """
+        return self._UserId
+
+    @UserId.setter
+    def UserId(self, UserId):
+        self._UserId = UserId
+
+    @property
+    def UserName(self):
+        r"""<p>用户名（外部输入，在应用中作为 API 参数 VisitorUserAccount 的值，可以在应用中被引用）。</p>
+        :rtype: str
+        """
+        return self._UserName
+
+    @UserName.setter
+    def UserName(self, UserName):
+        self._UserName = UserName
+
+    @property
+    def ConversationId(self):
+        r"""<p>会话 ID，用于标识一个会话（外部系统提供，建议不同的用户端会话传入不同的ConversationId，否则同一个应用下的不同用户的消息记录会串掉）。</p>
+        :rtype: str
+        """
+        return self._ConversationId
+
+    @ConversationId.setter
+    def ConversationId(self, ConversationId):
+        self._ConversationId = ConversationId
+
+    @property
+    def SearchNetwork(self):
+        r"""<p>是否开启联网搜索。<br>取值范围：<br>空字符串：跟随应用配置<br>enable：打开联网搜索<br>disable：关闭联网搜索</p>
+        :rtype: str
+        """
+        return self._SearchNetwork
+
+    @SearchNetwork.setter
+    def SearchNetwork(self, SearchNetwork):
+        self._SearchNetwork = SearchNetwork
+
+    @property
+    def WorkflowStatus(self):
+        r"""<p>是否开启工作流。<br>取值范围：<br>空字符串：跟随应用配置（页面无配置工作流开关的入口，默认是开启）<br>enable：开启工作流<br>disable：关闭工作流</p>
+        :rtype: str
+        """
+        return self._WorkflowStatus
+
+    @WorkflowStatus.setter
+    def WorkflowStatus(self, WorkflowStatus):
+        self._WorkflowStatus = WorkflowStatus
+
+    @property
+    def Stream(self):
+        r"""<p>是否开启流式传输。<br>取值范围：<br>空字符串：跟随应用配置<br>enable：流式传输<br>disable：非流式传输</p>
+        :rtype: str
+        """
+        return self._Stream
+
+    @Stream.setter
+    def Stream(self, Stream):
+        self._Stream = Stream
+
+    @property
+    def StreamingThrottle(self):
+        r"""<p>流式回复频率控制：控制应用回包频率。该值表示应用每积攒多少字符向调用方回包一次，值越小回包越频繁（体验上越流畅，但流量开销也越大）。当不传值或者为 0 时以系统配置为准。<br>业务限制最大值1000，建议最大值100。<br>注意：<br>该设置项也不会加快大模型输出的时间，只是改变了向调用方回包的频率。因此如果设置很大，则会出现很长时间没有回包的现象。</p>
+        :rtype: int
+        """
+        return self._StreamingThrottle
+
+    @StreamingThrottle.setter
+    def StreamingThrottle(self, StreamingThrottle):
+        self._StreamingThrottle = StreamingThrottle
+
+    @property
+    def EnableMultiIntent(self):
+        r"""<p>是否开启多意图。默认false。</p>
+        :rtype: bool
+        """
+        return self._EnableMultiIntent
+
+    @EnableMultiIntent.setter
+    def EnableMultiIntent(self, EnableMultiIntent):
+        self._EnableMultiIntent = EnableMultiIntent
+
+    @property
+    def CustomVariables(self):
+        r"""<p>自定义变量信息。<br>注意：<br>自定义变量对应的是应用配置中的 API 参数，如果应用配置中的参数名称是 API.xxx，在请求中的格式就是：&quot;xxx&quot;:&quot;value&quot;。</p>
+        :rtype: list of KeyValueItem
+        """
+        return self._CustomVariables
+
+    @CustomVariables.setter
+    def CustomVariables(self, CustomVariables):
+        self._CustomVariables = CustomVariables
+
+
+    def _deserialize(self, params):
+        self._AppKey = params.get("AppKey")
+        self._Url = params.get("Url")
+        self._ModelName = params.get("ModelName")
+        self._SystemRole = params.get("SystemRole")
+        self._UserId = params.get("UserId")
+        self._UserName = params.get("UserName")
+        self._ConversationId = params.get("ConversationId")
+        self._SearchNetwork = params.get("SearchNetwork")
+        self._WorkflowStatus = params.get("WorkflowStatus")
+        self._Stream = params.get("Stream")
+        self._StreamingThrottle = params.get("StreamingThrottle")
+        self._EnableMultiIntent = params.get("EnableMultiIntent")
+        if params.get("CustomVariables") is not None:
+            self._CustomVariables = []
+            for item in params.get("CustomVariables"):
+                obj = KeyValueItem()
+                obj._deserialize(item)
+                self._CustomVariables.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
 
 
 class VoiceConversationConfig(AbstractModel):

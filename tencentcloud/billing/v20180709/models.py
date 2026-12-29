@@ -31,15 +31,15 @@ class ActionSummaryOverviewItem(AbstractModel):
         :type ActionTypeName: str
         :param _RealTotalCostRatio: 费用所占百分比，两位小数
         :type RealTotalCostRatio: str
-        :param _RealTotalCost: 优惠后总价
+        :param _RealTotalCost: <p>优惠后总价，单位：元</p>
         :type RealTotalCost: str
-        :param _CashPayAmount: 现金账户支出：通过现金账户支付的金额
+        :param _CashPayAmount: <p>现金账户支出：通过现金账户支付的金额，单位：元</p>
         :type CashPayAmount: str
-        :param _IncentivePayAmount: 赠送账户支出：使用赠送金支付的金额
+        :param _IncentivePayAmount: <p>赠送账户支出：使用赠送金支付的金额，单位：元</p>
         :type IncentivePayAmount: str
-        :param _VoucherPayAmount: 优惠券支出：使用各类优惠券（如代金券、现金券等）支付的金额
+        :param _VoucherPayAmount: <p>优惠券支出：使用各类优惠券（如代金券、现金券等）支付的金额，单位：元</p>
         :type VoucherPayAmount: str
-        :param _TransferPayAmount: 分成金账户支出：通过分成金账户支付的金额
+        :param _TransferPayAmount: <p>分成金账户支出：通过分成金账户支付的金额，单位：元</p>
         :type TransferPayAmount: str
         :param _BillMonth: 账单月份，格式2019-08
         :type BillMonth: str
@@ -92,7 +92,7 @@ class ActionSummaryOverviewItem(AbstractModel):
 
     @property
     def RealTotalCost(self):
-        r"""优惠后总价
+        r"""<p>优惠后总价，单位：元</p>
         :rtype: str
         """
         return self._RealTotalCost
@@ -103,7 +103,7 @@ class ActionSummaryOverviewItem(AbstractModel):
 
     @property
     def CashPayAmount(self):
-        r"""现金账户支出：通过现金账户支付的金额
+        r"""<p>现金账户支出：通过现金账户支付的金额，单位：元</p>
         :rtype: str
         """
         return self._CashPayAmount
@@ -114,7 +114,7 @@ class ActionSummaryOverviewItem(AbstractModel):
 
     @property
     def IncentivePayAmount(self):
-        r"""赠送账户支出：使用赠送金支付的金额
+        r"""<p>赠送账户支出：使用赠送金支付的金额，单位：元</p>
         :rtype: str
         """
         return self._IncentivePayAmount
@@ -125,7 +125,7 @@ class ActionSummaryOverviewItem(AbstractModel):
 
     @property
     def VoucherPayAmount(self):
-        r"""优惠券支出：使用各类优惠券（如代金券、现金券等）支付的金额
+        r"""<p>优惠券支出：使用各类优惠券（如代金券、现金券等）支付的金额，单位：元</p>
         :rtype: str
         """
         return self._VoucherPayAmount
@@ -136,7 +136,7 @@ class ActionSummaryOverviewItem(AbstractModel):
 
     @property
     def TransferPayAmount(self):
-        r"""分成金账户支出：通过分成金账户支付的金额
+        r"""<p>分成金账户支出：通过分成金账户支付的金额，单位：元</p>
         :rtype: str
         """
         return self._TransferPayAmount
@@ -209,7 +209,7 @@ class AdjustInfoDetail(AbstractModel):
         :type AdjustNum: str
         :param _AdjustCompletionTime: 异常调整完成时间，格式：yyyy-MM-dd HH:mm:ss
         :type AdjustCompletionTime: str
-        :param _AdjustAmount: 调整金额
+        :param _AdjustAmount: <p>调整金额</p><p>单位：元</p>
         :type AdjustAmount: float
         """
         self._PayerUin = None
@@ -279,7 +279,7 @@ class AdjustInfoDetail(AbstractModel):
 
     @property
     def AdjustAmount(self):
-        r"""调整金额
+        r"""<p>调整金额</p><p>单位：元</p>
         :rtype: float
         """
         return self._AdjustAmount
@@ -317,7 +317,7 @@ class AllocationAverageData(AbstractModel):
         :type BeginMonth: str
         :param _EndMonth: 结束月份
         :type EndMonth: str
-        :param _RealTotalCost: 合计费用(折后总额)平均值
+        :param _RealTotalCost: <p>优惠后总价，单位为元</p><p>合计费用(折后总额)平均值</p>
         :type RealTotalCost: str
         """
         self._BeginMonth = None
@@ -348,7 +348,7 @@ class AllocationAverageData(AbstractModel):
 
     @property
     def RealTotalCost(self):
-        r"""合计费用(折后总额)平均值
+        r"""<p>优惠后总价，单位为元</p><p>合计费用(折后总额)平均值</p>
         :rtype: str
         """
         return self._RealTotalCost
@@ -383,7 +383,7 @@ class AllocationBillTrendDetail(AbstractModel):
         :type Month: str
         :param _Name: 账单月份展示名称
         :type Name: str
-        :param _RealTotalCost: 合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)
+        :param _RealTotalCost: <p>优惠后总价，单位为元</p><p>合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)</p>
         :type RealTotalCost: str
         """
         self._Month = None
@@ -414,7 +414,7 @@ class AllocationBillTrendDetail(AbstractModel):
 
     @property
     def RealTotalCost(self):
-        r"""合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)
+        r"""<p>优惠后总价，单位为元</p><p>合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)</p>
         :rtype: str
         """
         return self._RealTotalCost
@@ -1563,7 +1563,7 @@ class AllocationMonthOverviewDetail(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _GatherCashPayAmount: 归集费用(现金)：基于归集规则直接归集到分账单元的现金
+        :param _GatherCashPayAmount: <p>归集现金支付金额，单位为元</p><p>归集费用(现金)：基于归集规则直接归集到分账单元的现金</p>
         :type GatherCashPayAmount: str
         :param _GatherVoucherPayAmount: 归集费用(优惠券)：基于归集规则直接归集到分账单元的资源优惠券
         :type GatherVoucherPayAmount: str
@@ -1585,13 +1585,13 @@ class AllocationMonthOverviewDetail(AbstractModel):
         :type TotalVoucherPayAmount: str
         :param _TotalIncentivePayAmount: 合计费用(赠送金)：分账单元总费用，归集费用(赠送金) + 分摊费用(赠送金)
         :type TotalIncentivePayAmount: str
-        :param _TotalTransferPayAmount: 合计费用(分成金)：分账单元总费用，归集费用(分成金)+分摊费用(分成金)
+        :param _TotalTransferPayAmount: <p>转账支付总额，单位为元</p><p>合计费用(分成金)：分账单元总费用，归集费用(分成金)+分摊费用(分成金)</p>
         :type TotalTransferPayAmount: str
-        :param _GatherRealCost: 归集费用(折后总额)：基于归集规则直接归集到分账单元的资源优惠后总价
+        :param _GatherRealCost: <p>归集实际成本，单位为元</p><p>归集费用(折后总额)：基于归集规则直接归集到分账单元的资源优惠后总价</p>
         :type GatherRealCost: str
-        :param _AllocateRealCost: 分摊费用(折后总额)：基于分摊规则分摊到分账单元的资源优惠后总价
+        :param _AllocateRealCost: <p>分摊实际成本，单位为元</p><p>分摊费用(折后总额)：基于分摊规则分摊到分账单元的资源优惠后总价</p>
         :type AllocateRealCost: str
-        :param _RealTotalCost: 合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)
+        :param _RealTotalCost: <p>优惠后总价，单位为元</p><p>合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)</p>
         :type RealTotalCost: str
         :param _Ratio: 占比(折后总额)：本分账单元合计费用(折后总额)/合计费用(折后总额)*100%
         :type Ratio: str
@@ -1624,7 +1624,7 @@ none - 平稳
 
     @property
     def GatherCashPayAmount(self):
-        r"""归集费用(现金)：基于归集规则直接归集到分账单元的现金
+        r"""<p>归集现金支付金额，单位为元</p><p>归集费用(现金)：基于归集规则直接归集到分账单元的现金</p>
         :rtype: str
         """
         return self._GatherCashPayAmount
@@ -1745,7 +1745,7 @@ none - 平稳
 
     @property
     def TotalTransferPayAmount(self):
-        r"""合计费用(分成金)：分账单元总费用，归集费用(分成金)+分摊费用(分成金)
+        r"""<p>转账支付总额，单位为元</p><p>合计费用(分成金)：分账单元总费用，归集费用(分成金)+分摊费用(分成金)</p>
         :rtype: str
         """
         return self._TotalTransferPayAmount
@@ -1756,7 +1756,7 @@ none - 平稳
 
     @property
     def GatherRealCost(self):
-        r"""归集费用(折后总额)：基于归集规则直接归集到分账单元的资源优惠后总价
+        r"""<p>归集实际成本，单位为元</p><p>归集费用(折后总额)：基于归集规则直接归集到分账单元的资源优惠后总价</p>
         :rtype: str
         """
         return self._GatherRealCost
@@ -1767,7 +1767,7 @@ none - 平稳
 
     @property
     def AllocateRealCost(self):
-        r"""分摊费用(折后总额)：基于分摊规则分摊到分账单元的资源优惠后总价
+        r"""<p>分摊实际成本，单位为元</p><p>分摊费用(折后总额)：基于分摊规则分摊到分账单元的资源优惠后总价</p>
         :rtype: str
         """
         return self._AllocateRealCost
@@ -1778,7 +1778,7 @@ none - 平稳
 
     @property
     def RealTotalCost(self):
-        r"""合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)
+        r"""<p>优惠后总价，单位为元</p><p>合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)</p>
         :rtype: str
         """
         return self._RealTotalCost
@@ -1882,19 +1882,19 @@ class AllocationOverviewDetail(AbstractModel):
         :type AllocateIncentivePayAmount: str
         :param _AllocateTransferPayAmount: 分摊费用(分成金)：基于分摊规则分摊到分账单元的资源分成金
         :type AllocateTransferPayAmount: str
-        :param _TotalCashPayAmount: 合计费用(现金)：分账单元总费用，归集费用(现金) + 分摊费用(现金)
+        :param _TotalCashPayAmount: <p>现金支付总额，单位为元</p><p>合计费用(现金)：分账单元总费用，归集费用(现金) + 分摊费用(现金)</p>
         :type TotalCashPayAmount: str
-        :param _TotalVoucherPayAmount: 合计费用(优惠券)：分账单元总费用，归集费用(优惠券) + 分摊费用(优惠券)
+        :param _TotalVoucherPayAmount: <p>代金券支付总额，单位为元</p><p>合计费用(优惠券)：分账单元总费用，归集费用(优惠券) + 分摊费用(优惠券)</p>
         :type TotalVoucherPayAmount: str
         :param _TotalIncentivePayAmount: 合计费用(赠送金)：分账单元总费用，归集费用(赠送金) + 分摊费用(赠送金)
         :type TotalIncentivePayAmount: str
         :param _TotalTransferPayAmount: 合计费用(分成金)：分账单元总费用，归集费用(分成金)+分摊费用(分成金)
         :type TotalTransferPayAmount: str
-        :param _GatherRealCost: 归集费用(折后总额)：基于归集规则直接归集到分账单元的资源优惠后总价
+        :param _GatherRealCost: <p>归集实际成本，单位为元</p><p>归集费用(折后总额)：基于归集规则直接归集到分账单元的资源优惠后总价</p>
         :type GatherRealCost: str
-        :param _AllocateRealCost: 分摊费用(折后总额)：基于分摊规则分摊到分账单元的资源优惠后总价
+        :param _AllocateRealCost: <p>分摊实际成本，单位为元</p><p>分摊费用(折后总额)：基于分摊规则分摊到分账单元的资源优惠后总价</p>
         :type AllocateRealCost: str
-        :param _RealTotalCost: 合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)
+        :param _RealTotalCost: <p>优惠后总价，单位为元</p><p>合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)</p>
         :type RealTotalCost: str
         :param _Ratio: 占比(折后总额)：本分账单元合计费用(折后总额)/合计费用(折后总额)*100%
         :type Ratio: str
@@ -2051,7 +2051,7 @@ none - 平稳
 
     @property
     def TotalCashPayAmount(self):
-        r"""合计费用(现金)：分账单元总费用，归集费用(现金) + 分摊费用(现金)
+        r"""<p>现金支付总额，单位为元</p><p>合计费用(现金)：分账单元总费用，归集费用(现金) + 分摊费用(现金)</p>
         :rtype: str
         """
         return self._TotalCashPayAmount
@@ -2062,7 +2062,7 @@ none - 平稳
 
     @property
     def TotalVoucherPayAmount(self):
-        r"""合计费用(优惠券)：分账单元总费用，归集费用(优惠券) + 分摊费用(优惠券)
+        r"""<p>代金券支付总额，单位为元</p><p>合计费用(优惠券)：分账单元总费用，归集费用(优惠券) + 分摊费用(优惠券)</p>
         :rtype: str
         """
         return self._TotalVoucherPayAmount
@@ -2095,7 +2095,7 @@ none - 平稳
 
     @property
     def GatherRealCost(self):
-        r"""归集费用(折后总额)：基于归集规则直接归集到分账单元的资源优惠后总价
+        r"""<p>归集实际成本，单位为元</p><p>归集费用(折后总额)：基于归集规则直接归集到分账单元的资源优惠后总价</p>
         :rtype: str
         """
         return self._GatherRealCost
@@ -2106,7 +2106,7 @@ none - 平稳
 
     @property
     def AllocateRealCost(self):
-        r"""分摊费用(折后总额)：基于分摊规则分摊到分账单元的资源优惠后总价
+        r"""<p>分摊实际成本，单位为元</p><p>分摊费用(折后总额)：基于分摊规则分摊到分账单元的资源优惠后总价</p>
         :rtype: str
         """
         return self._AllocateRealCost
@@ -2117,7 +2117,7 @@ none - 平稳
 
     @property
     def RealTotalCost(self):
-        r"""合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)
+        r"""<p>优惠后总价，单位为元</p><p>合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)</p>
         :rtype: str
         """
         return self._RealTotalCost
@@ -2328,19 +2328,19 @@ class AllocationOverviewTotal(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _RealTotalCost: 总费用：现金费用合计+分成金费用合计+赠送金费用合计+优惠券费用合计
+        :param _RealTotalCost: <p>优惠后总价，单位为元</p><p>总费用：现金费用合计+分成金费用合计+赠送金费用合计+优惠券费用合计</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type RealTotalCost: str
-        :param _CashPayAmount: 现金： 现金费用合计
+        :param _CashPayAmount: <p>现金支付金额，单位为元</p><p>现金： 现金费用合计</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type CashPayAmount: str
-        :param _IncentivePayAmount: 赠送金：赠送金费用合计
+        :param _IncentivePayAmount: <p>激励支付金额，单位为元</p><p>赠送金：赠送金费用合计</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type IncentivePayAmount: str
-        :param _VoucherPayAmount: 优惠券：优惠券费用合计
+        :param _VoucherPayAmount: <p>代金券支付金额，单位为元</p><p>优惠券：优惠券费用合计</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type VoucherPayAmount: str
-        :param _TransferPayAmount: 分成金：分成金费用合计
+        :param _TransferPayAmount: <p>分成金支付金额，单位为元</p><p>分成金：分成金费用合计</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type TransferPayAmount: str
         """
@@ -2352,7 +2352,7 @@ class AllocationOverviewTotal(AbstractModel):
 
     @property
     def RealTotalCost(self):
-        r"""总费用：现金费用合计+分成金费用合计+赠送金费用合计+优惠券费用合计
+        r"""<p>优惠后总价，单位为元</p><p>总费用：现金费用合计+分成金费用合计+赠送金费用合计+优惠券费用合计</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -2364,7 +2364,7 @@ class AllocationOverviewTotal(AbstractModel):
 
     @property
     def CashPayAmount(self):
-        r"""现金： 现金费用合计
+        r"""<p>现金支付金额，单位为元</p><p>现金： 现金费用合计</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -2376,7 +2376,7 @@ class AllocationOverviewTotal(AbstractModel):
 
     @property
     def IncentivePayAmount(self):
-        r"""赠送金：赠送金费用合计
+        r"""<p>激励支付金额，单位为元</p><p>赠送金：赠送金费用合计</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -2388,7 +2388,7 @@ class AllocationOverviewTotal(AbstractModel):
 
     @property
     def VoucherPayAmount(self):
-        r"""优惠券：优惠券费用合计
+        r"""<p>代金券支付金额，单位为元</p><p>优惠券：优惠券费用合计</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -2400,7 +2400,7 @@ class AllocationOverviewTotal(AbstractModel):
 
     @property
     def TransferPayAmount(self):
-        r"""分成金：分成金费用合计
+        r"""<p>分成金支付金额，单位为元</p><p>分成金：分成金费用合计</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -2551,10 +2551,7 @@ payMode - 计费模式,
 instanceType - 实例类型,
 actionType - 交易类型
         :type RuleKey: str
-        :param _Operator: 分账维度规则
-枚举值：
-in - 是
-not in - 不是
+        :param _Operator: <p>操作符</p><p>分账维度规则<br>枚举值：<br>in - 是<br>not in - 不是</p>
         :type Operator: str
         :param _RuleValue: 分账维度值，例如当RuleKey为businessCode时，["p_cbs","p_sqlserver"]表示产品一层是"p_cbs","p_sqlserver"的费用
         :type RuleValue: list of str
@@ -2597,10 +2594,7 @@ actionType - 交易类型
 
     @property
     def Operator(self):
-        r"""分账维度规则
-枚举值：
-in - 是
-not in - 不是
+        r"""<p>操作符</p><p>分账维度规则<br>枚举值：<br>in - 是<br>not in - 不是</p>
         :rtype: str
         """
         return self._Operator
@@ -2948,7 +2942,7 @@ class AllocationSummaryByBusiness(AbstractModel):
         :type GatherRealCost: str
         :param _AllocateRealCost: 分摊费用(折后总额)：基于分摊规则分摊到分账单元的资源优惠后总价
         :type AllocateRealCost: str
-        :param _RealTotalCost: 合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)
+        :param _RealTotalCost: <p>优惠后总价，单位为元</p><p>合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)</p>
         :type RealTotalCost: str
         :param _Ratio: 占比(折后总额)：本分账单元合计费用(折后总额)/合计费用(折后总额)*100%
         :type Ratio: str
@@ -2963,11 +2957,11 @@ none - 平稳
         :type BusinessCode: str
         :param _BusinessCodeName: 产品名称：用户所采购的各类云产品
         :type BusinessCodeName: str
-        :param _TotalCost: 组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式
+        :param _TotalCost: <p>组件原价，单位为元</p><p>组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式</p>
         :type TotalCost: str
-        :param _RICost: 预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额
+        :param _RICost: <p>预留实例抵扣原价，单位为元</p><p>预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额</p>
         :type RICost: str
-        :param _SPCost: 节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率
+        :param _SPCost: <p>节省计划抵扣原价，单位为元</p><p>节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率</p>
         :type SPCost: str
         :param _CashPayAmount: 现金账户支出(元)：通过现金账户支付的金额
         :type CashPayAmount: str
@@ -2978,7 +2972,7 @@ none - 平稳
         :type IncentivePayAmount: str
         :param _TransferPayAmount: 分成账户支出(元)：通过分成金账户支付的金额
         :type TransferPayAmount: str
-        :param _AllocationRealTotalCost: 优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率
+        :param _AllocationRealTotalCost: <p>分摊后实际总价，单位为元</p><p>优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率</p>
         :type AllocationRealTotalCost: str
         """
         self._TreeNodeUniqKey = None
@@ -3202,7 +3196,7 @@ none - 平稳
 
     @property
     def RealTotalCost(self):
-        r"""合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)
+        r"""<p>优惠后总价，单位为元</p><p>合计费用(折后总额)：分账单元总费用，归集费用(折后总额) + 分摊费用(折后总额)</p>
         :rtype: str
         """
         return self._RealTotalCost
@@ -3271,7 +3265,7 @@ none - 平稳
 
     @property
     def TotalCost(self):
-        r"""组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式
+        r"""<p>组件原价，单位为元</p><p>组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式</p>
         :rtype: str
         """
         return self._TotalCost
@@ -3282,7 +3276,7 @@ none - 平稳
 
     @property
     def RICost(self):
-        r"""预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额
+        r"""<p>预留实例抵扣原价，单位为元</p><p>预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额</p>
         :rtype: str
         """
         return self._RICost
@@ -3293,7 +3287,7 @@ none - 平稳
 
     @property
     def SPCost(self):
-        r"""节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率
+        r"""<p>节省计划抵扣原价，单位为元</p><p>节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率</p>
         :rtype: str
         """
         return self._SPCost
@@ -3349,7 +3343,7 @@ none - 平稳
 
     @property
     def AllocationRealTotalCost(self):
-        r"""优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率
+        r"""<p>分摊后实际总价，单位为元</p><p>优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率</p>
         :rtype: str
         """
         return self._AllocationRealTotalCost
@@ -3463,13 +3457,13 @@ class AllocationSummaryByItem(AbstractModel):
 1 - 归集
 -1 - 未分配
         :type AllocationType: int
-        :param _TotalCost: 组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式
+        :param _TotalCost: <p>组件原价，单位为元</p><p>组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式</p>
         :type TotalCost: str
         :param _RiTimeSpan: 预留实例抵扣时长：本产品或服务使用预留实例抵扣的使用时长
         :type RiTimeSpan: str
-        :param _RiCost: 预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额
+        :param _RiCost: <p>预留实例抵扣原价，单位为元</p><p>预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额</p>
         :type RiCost: str
-        :param _RealTotalCost: 优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率
+        :param _RealTotalCost: <p>优惠后总价，单位为元</p><p>优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率</p>
         :type RealTotalCost: str
         :param _CashPayAmount: 现金账户支出(元)：通过现金账户支付的金额
         :type CashPayAmount: str
@@ -3497,7 +3491,7 @@ class AllocationSummaryByItem(AbstractModel):
         :type FeeBeginTime: str
         :param _FeeEndTime: 结束使用时间：产品服务结束使用时间
         :type FeeEndTime: str
-        :param _SPCost: 节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率
+        :param _SPCost: <p>节省计划抵扣原价，单位为元</p><p>节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率</p>
         :type SPCost: str
         :param _RegionType: 国内国际编码
         :type RegionType: str
@@ -3529,7 +3523,7 @@ class AllocationSummaryByItem(AbstractModel):
         :type Discount: str
         :param _BlendedDiscount: 混合折扣率：综合各类折扣抵扣信息后的最终折扣率，混合折扣率=优惠后总价/原价
         :type BlendedDiscount: str
-        :param _PriceInfo: 价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息
+        :param _PriceInfo: <p>价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息</p>
         :type PriceInfo: list of str
         :param _Formula: 计算规则说明：特殊交易类型计费结算的详细计算说明，如退费及变配
         :type Formula: str
@@ -3537,11 +3531,11 @@ class AllocationSummaryByItem(AbstractModel):
         :type FormulaUrl: str
         :param _ComponentConfig: 配置描述：资源配置规格信息
         :type ComponentConfig: str
-        :param _SPDeduction: SPDeduction
+        :param _SPDeduction: <p>节省计划抵扣金额</p>
         :type SPDeduction: str
         :param _SPDeductionRate: 节省计划抵扣率：节省计划可用余额额度范围内，节省计划对于此组件打的折扣率
         :type SPDeductionRate: str
-        :param _AssociatedOrder: AssociatedOrder
+        :param _AssociatedOrder: <p>关联单据ID</p>
         :type AssociatedOrder: str
         :param _DiscountObject: 当前消费项的优惠对象，例如：官网折扣、用户折扣、活动折扣。
         :type DiscountObject: str
@@ -3912,7 +3906,7 @@ class AllocationSummaryByItem(AbstractModel):
 
     @property
     def TotalCost(self):
-        r"""组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式
+        r"""<p>组件原价，单位为元</p><p>组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式</p>
         :rtype: str
         """
         return self._TotalCost
@@ -3934,7 +3928,7 @@ class AllocationSummaryByItem(AbstractModel):
 
     @property
     def RiCost(self):
-        r"""预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额
+        r"""<p>预留实例抵扣原价，单位为元</p><p>预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额</p>
         :rtype: str
         """
         return self._RiCost
@@ -3945,7 +3939,7 @@ class AllocationSummaryByItem(AbstractModel):
 
     @property
     def RealTotalCost(self):
-        r"""优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率
+        r"""<p>优惠后总价，单位为元</p><p>优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率</p>
         :rtype: str
         """
         return self._RealTotalCost
@@ -4098,7 +4092,7 @@ class AllocationSummaryByItem(AbstractModel):
 
     @property
     def SPCost(self):
-        r"""节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率
+        r"""<p>节省计划抵扣原价，单位为元</p><p>节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率</p>
         :rtype: str
         """
         return self._SPCost
@@ -4265,7 +4259,7 @@ class AllocationSummaryByItem(AbstractModel):
 
     @property
     def PriceInfo(self):
-        r"""价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息
+        r"""<p>价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息</p>
         :rtype: list of str
         """
         return self._PriceInfo
@@ -4309,7 +4303,7 @@ class AllocationSummaryByItem(AbstractModel):
 
     @property
     def SPDeduction(self):
-        r"""SPDeduction
+        r"""<p>节省计划抵扣金额</p>
         :rtype: str
         """
         return self._SPDeduction
@@ -4331,7 +4325,7 @@ class AllocationSummaryByItem(AbstractModel):
 
     @property
     def AssociatedOrder(self):
-        r"""AssociatedOrder
+        r"""<p>关联单据ID</p>
         :rtype: str
         """
         return self._AssociatedOrder
@@ -4531,13 +4525,13 @@ class AllocationSummaryByResource(AbstractModel):
 1 - 归集 
 -1 -  未分配
         :type AllocationType: int
-        :param _TotalCost: 组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式
+        :param _TotalCost: <p>组件原价，单位为元</p><p>组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式</p>
         :type TotalCost: str
         :param _RiTimeSpan: 预留实例抵扣时长：本产品或服务使用预留实例抵扣的使用时长
         :type RiTimeSpan: str
-        :param _RiCost: 预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额
+        :param _RiCost: <p>预留实例抵扣原价，单位为元</p><p>预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额</p>
         :type RiCost: str
-        :param _RealTotalCost: 优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率
+        :param _RealTotalCost: <p>优惠后总价，单位为元</p><p>优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率</p>
         :type RealTotalCost: str
         :param _CashPayAmount: 现金账户支出(元)：通过现金账户支付的金额
         :type CashPayAmount: str
@@ -4557,7 +4551,7 @@ class AllocationSummaryByResource(AbstractModel):
         :type FeeBeginTime: str
         :param _FeeEndTime: 结束使用时间：产品服务结束使用时间
         :type FeeEndTime: str
-        :param _SPCost: 节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率
+        :param _SPCost: <p>节省计划抵扣原价，单位为元</p><p>节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率</p>
         :type SPCost: str
         :param _RegionType: 国内国际编码
         :type RegionType: str
@@ -4565,7 +4559,7 @@ class AllocationSummaryByResource(AbstractModel):
         :type RegionTypeName: str
         :param _ComponentConfig: 配置描述：对应资源下各组件名称及用量（如组件为用量累加型计费则为合计用量）
         :type ComponentConfig: str
-        :param _SPDeduction: SPDeduction
+        :param _SPDeduction: <p>节省计划抵扣金额</p>
         :type SPDeduction: str
         :param _BillMonth: 账单月
         :type BillMonth: str
@@ -4906,7 +4900,7 @@ class AllocationSummaryByResource(AbstractModel):
 
     @property
     def TotalCost(self):
-        r"""组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式
+        r"""<p>组件原价，单位为元</p><p>组件原价：原价 = 组件刊例价 * 组件用量 * 使用时长（如客户享受一口价/合同价则默认不展示，退费类场景也默认不展示），指定价模式</p>
         :rtype: str
         """
         return self._TotalCost
@@ -4928,7 +4922,7 @@ class AllocationSummaryByResource(AbstractModel):
 
     @property
     def RiCost(self):
-        r"""预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额
+        r"""<p>预留实例抵扣原价，单位为元</p><p>预留实例抵扣原价：本产品或服务使用预留实例抵扣的组件原价金额</p>
         :rtype: str
         """
         return self._RiCost
@@ -4939,7 +4933,7 @@ class AllocationSummaryByResource(AbstractModel):
 
     @property
     def RealTotalCost(self):
-        r"""优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率
+        r"""<p>优惠后总价，单位为元</p><p>优惠后总价：优惠后总价 =（原价 - 预留实例抵扣原价 - 节省计划抵扣原价）* 折扣率</p>
         :rtype: str
         """
         return self._RealTotalCost
@@ -5048,7 +5042,7 @@ class AllocationSummaryByResource(AbstractModel):
 
     @property
     def SPCost(self):
-        r"""节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率
+        r"""<p>节省计划抵扣原价，单位为元</p><p>节省计划抵扣原价：节省计划抵扣原价 = 节省计划包抵扣面值 / 节省计划抵扣率</p>
         :rtype: str
         """
         return self._SPCost
@@ -5092,7 +5086,7 @@ class AllocationSummaryByResource(AbstractModel):
 
     @property
     def SPDeduction(self):
-        r"""SPDeduction
+        r"""<p>节省计划抵扣金额</p>
         :rtype: str
         """
         return self._SPDeduction
@@ -5266,7 +5260,7 @@ class AllocationTreeNode(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TreeNodeUniqKey: 分账单元唯一标识
+        :param _TreeNodeUniqKey: <p>分账单元唯一标识</p>
         :type TreeNodeUniqKey: str
         :param _TreeNodeUniqKeyName: 分账单元名称
         :type TreeNodeUniqKeyName: str
@@ -5276,7 +5270,7 @@ class AllocationTreeNode(AbstractModel):
 
     @property
     def TreeNodeUniqKey(self):
-        r"""分账单元唯一标识
+        r"""<p>分账单元唯一标识</p>
         :rtype: str
         """
         return self._TreeNodeUniqKey
@@ -5708,9 +5702,9 @@ class AnalyseConditions(AbstractModel):
         :type ProductCodes: str
         :param _ComponentCode: <p>组件类型代码</p>
         :type ComponentCode: str
-        :param _ZoneIds: <p>可用区ID：资源所属可用区ID</p>
+        :param _ZoneIds: <p>可用区ID:资源所属可用区 ID</p><p>可通过控制台「地域与可用区」页面获取</p>
         :type ZoneIds: str
-        :param _RegionIds: <p>地域ID:资源所属地域ID</p>
+        :param _RegionIds: <p>地域 ID:资源所属地域 ID</p><p>可通过查询接口DescribeBillDetail的RegionId字段获取或控制台「地域与可用区」页面获取</p>
         :type RegionIds: str
         :param _ProjectIds: <p>项目ID:资源所属项目ID</p>
         :type ProjectIds: str
@@ -5778,7 +5772,7 @@ class AnalyseConditions(AbstractModel):
 
     @property
     def ZoneIds(self):
-        r"""<p>可用区ID：资源所属可用区ID</p>
+        r"""<p>可用区ID:资源所属可用区 ID</p><p>可通过控制台「地域与可用区」页面获取</p>
         :rtype: str
         """
         return self._ZoneIds
@@ -5789,7 +5783,7 @@ class AnalyseConditions(AbstractModel):
 
     @property
     def RegionIds(self):
-        r"""<p>地域ID:资源所属地域ID</p>
+        r"""<p>地域 ID:资源所属地域 ID</p><p>可通过查询接口DescribeBillDetail的RegionId字段获取或控制台「地域与可用区」页面获取</p>
         :rtype: str
         """
         return self._RegionIds
@@ -6185,7 +6179,7 @@ class AnalyseProjectDetail(AbstractModel):
         r"""
         :param _ProjectId: 项目id
         :type ProjectId: str
-        :param _ProjectName: 默认项目
+        :param _ProjectName: <p>项目名称</p>
         :type ProjectName: str
         """
         self._ProjectId = None
@@ -6204,7 +6198,7 @@ class AnalyseProjectDetail(AbstractModel):
 
     @property
     def ProjectName(self):
-        r"""默认项目
+        r"""<p>项目名称</p>
         :rtype: str
         """
         return self._ProjectName
@@ -10203,7 +10197,7 @@ class BudgetExtend(AbstractModel):
         r"""
         :param _BudgetName: 预算名称
         :type BudgetName: str
-        :param _BudgetQuota: 预算额度
+        :param _BudgetQuota: <p>预算额度，单位：元</p>
         :type BudgetQuota: str
         :param _CycleType: DAY 天，MONTH 月度，QUARTER 季度 ，YEAR 年度
         :type CycleType: str
@@ -10211,9 +10205,9 @@ class BudgetExtend(AbstractModel):
         :type BillType: str
         :param _FeeType: COST 原价，REAL_COST 实际费用，CASH 现金，INCENTIVE 赠送金，VOUCHER 代金券，TRANSFER 分成金，TAX 税，AMOUNT_BEFORE_TAX 现金支付(税前)
         :type FeeType: str
-        :param _PeriodBegin: 有效期起始时间 2025-01-01
+        :param _PeriodBegin: <p>有效期起始时间</p><p>周期为天时格式为 2025-01-01；周期为月时格式为 2025-01</p>
         :type PeriodBegin: str
-        :param _PeriodEnd: 有效期结束时间  2025-12-01
+        :param _PeriodEnd: <p>有效期结束时间</p><p>周期为天时格式为 2025-12-01；周期为月时格式为 2025-12</p>
         :type PeriodEnd: str
         :param _Dimensions: COST，USAGE，RI，SP
         :type Dimensions: str
@@ -10250,13 +10244,13 @@ class BudgetExtend(AbstractModel):
 FORECAST_HAS_DATA(设置了预测,且有预测数据)
 注意：此字段可能返回 null，表示取不到有效值。
         :type HasForecast: str
-        :param _ForecastCost: 预测费用
+        :param _ForecastCost: <p>预测费用，单位：元</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type ForecastCost: str
         :param _ForecastProgress: 预测进度
 注意：此字段可能返回 null，表示取不到有效值。
         :type ForecastProgress: str
-        :param _RealCost: 实际费用
+        :param _RealCost: <p>实际费用，单位：元</p>
         :type RealCost: str
         :param _BudgetSendInfoForm: 自定义发送
         :type BudgetSendInfoForm: list of BudgetSendInfoDto
@@ -10322,7 +10316,7 @@ ACTIVATED 待生效
 
     @property
     def BudgetQuota(self):
-        r"""预算额度
+        r"""<p>预算额度，单位：元</p>
         :rtype: str
         """
         return self._BudgetQuota
@@ -10366,7 +10360,7 @@ ACTIVATED 待生效
 
     @property
     def PeriodBegin(self):
-        r"""有效期起始时间 2025-01-01
+        r"""<p>有效期起始时间</p><p>周期为天时格式为 2025-01-01；周期为月时格式为 2025-01</p>
         :rtype: str
         """
         return self._PeriodBegin
@@ -10377,7 +10371,7 @@ ACTIVATED 待生效
 
     @property
     def PeriodEnd(self):
-        r"""有效期结束时间  2025-12-01
+        r"""<p>有效期结束时间</p><p>周期为天时格式为 2025-12-01；周期为月时格式为 2025-12</p>
         :rtype: str
         """
         return self._PeriodEnd
@@ -10558,7 +10552,7 @@ FORECAST_HAS_DATA(设置了预测,且有预测数据)
 
     @property
     def ForecastCost(self):
-        r"""预测费用
+        r"""<p>预测费用，单位：元</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -10582,7 +10576,7 @@ FORECAST_HAS_DATA(设置了预测,且有预测数据)
 
     @property
     def RealCost(self):
-        r"""实际费用
+        r"""<p>实际费用，单位：元</p>
         :rtype: str
         """
         return self._RealCost
@@ -11113,7 +11107,7 @@ class BudgetRemindRecordList(AbstractModel):
         :param _Orders: 排序字段信息，允许前端传入的时候，注意 SQL 注入问题，可以使用 SqlInjectionUtils.check(...) 检查文本
 注意：此字段可能返回 null，表示取不到有效值。
         :type Orders: list of OrderDto
-        :param _CountId: xml 自定义 count 查询的 statementId 也可以不用指定在分页 statementId 后面加上 _mpCount 例如分页 selectPageById 指定 count 的查询 statementId 设置为 selectPageById_mpCount 即可默认找到该 SQL 执行
+        :param _CountId: <p>分页查询计数标识</p><p>用于预算提醒历史列表分页统计总记录数，由分页组件自动生成，业务侧无需传入</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type CountId: str
         :param _Size: 分页大小
@@ -11184,7 +11178,7 @@ class BudgetRemindRecordList(AbstractModel):
 
     @property
     def CountId(self):
-        r"""xml 自定义 count 查询的 statementId 也可以不用指定在分页 statementId 后面加上 _mpCount 例如分页 selectPageById 指定 count 的查询 statementId 设置为 selectPageById_mpCount 即可默认找到该 SQL 执行
+        r"""<p>分页查询计数标识</p><p>用于预算提醒历史列表分页统计总记录数，由分页组件自动生成，业务侧无需传入</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -11445,11 +11439,7 @@ class BudgetSendInfoDto(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _WeekDays: 通知周期,逗号隔开。
-枚举值:
-周一:1,
-周二:2,
-周天:7
+        :param _WeekDays: <p>通知周期，使用数字表示星期几（1-7），多个用逗号隔开</p><p>枚举值：</p><ul><li>1： 周一</li><li>2： 周二</li><li>3： 周三</li><li>4： 周四</li><li>5： 周五</li><li>6： 周六</li><li>7： 周日</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
         :type WeekDays: list of int non-negative
         :param _ReceiverType: 接收类型。
@@ -11479,7 +11469,7 @@ QYWX 企业微信;
         :param _StartTime: 发送开始窗口HH:mm:ss
 注意：此字段可能返回 null，表示取不到有效值。
         :type StartTime: str
-        :param _Id: id
+        :param _Id: <p>预算提醒配置记录 ID（唯一标识）</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Id: str
         :param _ReceiverIds: 用户id,用户组id
@@ -11497,11 +11487,7 @@ QYWX 企业微信;
 
     @property
     def WeekDays(self):
-        r"""通知周期,逗号隔开。
-枚举值:
-周一:1,
-周二:2,
-周天:7
+        r"""<p>通知周期，使用数字表示星期几（1-7），多个用逗号隔开</p><p>枚举值：</p><ul><li>1： 周一</li><li>2： 周二</li><li>3： 周三</li><li>4： 周四</li><li>5： 周五</li><li>6： 周六</li><li>7： 周日</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of int non-negative
         """
@@ -11585,7 +11571,7 @@ QYWX 企业微信;
 
     @property
     def Id(self):
-        r"""id
+        r"""<p>预算提醒配置记录 ID（唯一标识）</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -11639,7 +11625,7 @@ FORECAST 预测金额
         :type WarnType: str
         :param _CalType: PERCENTAGE 预算金额的百分比，ABS 固定值
         :type CalType: str
-        :param _ThresholdValue: 阈值（大于等于0）
+        :param _ThresholdValue: <p>阈值（大于等于0），CalType 为 PERCENTAGE 时为百分比，CalType 为 ABS 时单位为元</p>
         :type ThresholdValue: str
         """
         self._WarnType = None
@@ -11671,7 +11657,7 @@ FORECAST 预测金额
 
     @property
     def ThresholdValue(self):
-        r"""阈值（大于等于0）
+        r"""<p>阈值（大于等于0），CalType 为 PERCENTAGE 时为百分比，CalType 为 ABS 时单位为元</p>
         :rtype: str
         """
         return self._ThresholdValue
@@ -12992,21 +12978,21 @@ class ConsumptionRegionSummaryDataItem(AbstractModel):
         :type RegionId: str
         :param _RegionName: <p>地域名称</p>
         :type RegionName: str
-        :param _RealTotalCost: <p>折后总价</p>
+        :param _RealTotalCost: <p>折后总价，单位：元</p>
         :type RealTotalCost: str
         :param _Trend: <p>趋势</p>
         :type Trend: :class:`tencentcloud.billing.v20180709.models.ConsumptionSummaryTrend`
         :param _Business: <p>产品消费详情</p>
         :type Business: list of ConsumptionBusinessSummaryDataItem
-        :param _CashPayAmount: <p>现金</p>
+        :param _CashPayAmount: <p>现金，单位：元</p>
         :type CashPayAmount: str
-        :param _VoucherPayAmount: <p>代金券</p>
+        :param _VoucherPayAmount: <p>代金券，单位：元</p>
         :type VoucherPayAmount: str
-        :param _IncentivePayAmount: <p>赠送金</p>
+        :param _IncentivePayAmount: <p>赠送金，单位：元</p>
         :type IncentivePayAmount: str
-        :param _TransferPayAmount: <p>分成金</p>
+        :param _TransferPayAmount: <p>分成金，单位：元</p>
         :type TransferPayAmount: str
-        :param _LeftRealTotalCost: <p>待分摊金额</p><p>剩余待分摊的折后总金额</p>
+        :param _LeftRealTotalCost: <p>待分摊金额，单位：元</p><p>剩余待分摊的折后总金额</p>
         :type LeftRealTotalCost: str
         """
         self._RegionId = None
@@ -13044,7 +13030,7 @@ class ConsumptionRegionSummaryDataItem(AbstractModel):
 
     @property
     def RealTotalCost(self):
-        r"""<p>折后总价</p>
+        r"""<p>折后总价，单位：元</p>
         :rtype: str
         """
         return self._RealTotalCost
@@ -13077,7 +13063,7 @@ class ConsumptionRegionSummaryDataItem(AbstractModel):
 
     @property
     def CashPayAmount(self):
-        r"""<p>现金</p>
+        r"""<p>现金，单位：元</p>
         :rtype: str
         """
         return self._CashPayAmount
@@ -13088,7 +13074,7 @@ class ConsumptionRegionSummaryDataItem(AbstractModel):
 
     @property
     def VoucherPayAmount(self):
-        r"""<p>代金券</p>
+        r"""<p>代金券，单位：元</p>
         :rtype: str
         """
         return self._VoucherPayAmount
@@ -13099,7 +13085,7 @@ class ConsumptionRegionSummaryDataItem(AbstractModel):
 
     @property
     def IncentivePayAmount(self):
-        r"""<p>赠送金</p>
+        r"""<p>赠送金，单位：元</p>
         :rtype: str
         """
         return self._IncentivePayAmount
@@ -13110,7 +13096,7 @@ class ConsumptionRegionSummaryDataItem(AbstractModel):
 
     @property
     def TransferPayAmount(self):
-        r"""<p>分成金</p>
+        r"""<p>分成金，单位：元</p>
         :rtype: str
         """
         return self._TransferPayAmount
@@ -13121,7 +13107,7 @@ class ConsumptionRegionSummaryDataItem(AbstractModel):
 
     @property
     def LeftRealTotalCost(self):
-        r"""<p>待分摊金额</p><p>剩余待分摊的折后总金额</p>
+        r"""<p>待分摊金额，单位：元</p><p>剩余待分摊的折后总金额</p>
         :rtype: str
         """
         return self._LeftRealTotalCost
@@ -13271,9 +13257,9 @@ class ConsumptionResourceSummaryDataItem(AbstractModel):
         :type ResourceId: str
         :param _ResourceName: <p>资源名称</p>
         :type ResourceName: str
-        :param _RealTotalCost: <p>折后总价</p>
+        :param _RealTotalCost: <p>折后总价，单位：元</p>
         :type RealTotalCost: str
-        :param _CashPayAmount: <p>现金花费</p>
+        :param _CashPayAmount: <p>现金花费，单位：元</p>
         :type CashPayAmount: str
         :param _ProjectId: <p>项目ID</p>
         :type ProjectId: str
@@ -13293,7 +13279,7 @@ class ConsumptionResourceSummaryDataItem(AbstractModel):
         :type BusinessCodeName: str
         :param _ConsumptionTypeName: <p>消耗类型</p>
         :type ConsumptionTypeName: str
-        :param _RealCost: <p>折前价</p>
+        :param _RealCost: <p>折前价，单位：元</p>
         :type RealCost: str
         :param _FeeBeginTime: <p>费用起始时间</p>
         :type FeeBeginTime: str
@@ -13301,15 +13287,15 @@ class ConsumptionResourceSummaryDataItem(AbstractModel):
         :type FeeEndTime: str
         :param _DayDiff: <p>天数</p>
         :type DayDiff: str
-        :param _DailyTotalCost: <p>每日消耗</p>
+        :param _DailyTotalCost: <p>每日消耗，单位：元</p>
         :type DailyTotalCost: str
         :param _OrderId: <p>订单号</p>
         :type OrderId: str
-        :param _VoucherPayAmount: <p>代金券</p>
+        :param _VoucherPayAmount: <p>代金券，单位：元</p>
         :type VoucherPayAmount: str
-        :param _IncentivePayAmount: <p>赠送金</p>
+        :param _IncentivePayAmount: <p>赠送金，单位：元</p>
         :type IncentivePayAmount: str
-        :param _TransferPayAmount: <p>分成金</p>
+        :param _TransferPayAmount: <p>分成金，单位：元</p>
         :type TransferPayAmount: str
         :param _PayerUin: <p>支付者UIN：支付者的账号 ID，账号 ID 是用户在腾讯云的唯一账号标识</p>
         :type PayerUin: str
@@ -13347,7 +13333,7 @@ class ConsumptionResourceSummaryDataItem(AbstractModel):
         :type ComponentConfig: str
         :param _Tags: <p>标签信息</p>
         :type Tags: str
-        :param _LeftRealTotalCost: <p>待分摊金额</p><p>剩余待分摊的折后总金额</p>
+        :param _LeftRealTotalCost: <p>待分摊金额，单位：元</p><p>剩余待分摊的折后总金额</p>
         :type LeftRealTotalCost: str
         """
         self._ResourceId = None
@@ -13416,7 +13402,7 @@ class ConsumptionResourceSummaryDataItem(AbstractModel):
 
     @property
     def RealTotalCost(self):
-        r"""<p>折后总价</p>
+        r"""<p>折后总价，单位：元</p>
         :rtype: str
         """
         return self._RealTotalCost
@@ -13427,7 +13413,7 @@ class ConsumptionResourceSummaryDataItem(AbstractModel):
 
     @property
     def CashPayAmount(self):
-        r"""<p>现金花费</p>
+        r"""<p>现金花费，单位：元</p>
         :rtype: str
         """
         return self._CashPayAmount
@@ -13537,7 +13523,7 @@ class ConsumptionResourceSummaryDataItem(AbstractModel):
 
     @property
     def RealCost(self):
-        r"""<p>折前价</p>
+        r"""<p>折前价，单位：元</p>
         :rtype: str
         """
         return self._RealCost
@@ -13581,7 +13567,7 @@ class ConsumptionResourceSummaryDataItem(AbstractModel):
 
     @property
     def DailyTotalCost(self):
-        r"""<p>每日消耗</p>
+        r"""<p>每日消耗，单位：元</p>
         :rtype: str
         """
         return self._DailyTotalCost
@@ -13603,7 +13589,7 @@ class ConsumptionResourceSummaryDataItem(AbstractModel):
 
     @property
     def VoucherPayAmount(self):
-        r"""<p>代金券</p>
+        r"""<p>代金券，单位：元</p>
         :rtype: str
         """
         return self._VoucherPayAmount
@@ -13614,7 +13600,7 @@ class ConsumptionResourceSummaryDataItem(AbstractModel):
 
     @property
     def IncentivePayAmount(self):
-        r"""<p>赠送金</p>
+        r"""<p>赠送金，单位：元</p>
         :rtype: str
         """
         return self._IncentivePayAmount
@@ -13625,7 +13611,7 @@ class ConsumptionResourceSummaryDataItem(AbstractModel):
 
     @property
     def TransferPayAmount(self):
-        r"""<p>分成金</p>
+        r"""<p>分成金，单位：元</p>
         :rtype: str
         """
         return self._TransferPayAmount
@@ -13834,7 +13820,7 @@ class ConsumptionResourceSummaryDataItem(AbstractModel):
 
     @property
     def LeftRealTotalCost(self):
-        r"""<p>待分摊金额</p><p>剩余待分摊的折后总金额</p>
+        r"""<p>待分摊金额，单位：元</p><p>剩余待分摊的折后总金额</p>
         :rtype: str
         """
         return self._LeftRealTotalCost
@@ -13903,14 +13889,14 @@ class ConsumptionSummaryTotal(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _RealTotalCost: 折后总价
+        :param _RealTotalCost: <p>折后总价，单位：元</p>
         :type RealTotalCost: str
         """
         self._RealTotalCost = None
 
     @property
     def RealTotalCost(self):
-        r"""折后总价
+        r"""<p>折后总价，单位：元</p>
         :rtype: str
         """
         return self._RealTotalCost
@@ -13941,7 +13927,7 @@ class ConsumptionSummaryTrend(AbstractModel):
         r"""
         :param _Type: 趋势类型，upward上升/downward下降/none无
         :type Type: str
-        :param _Value: 趋势值，Type为none是该字段值为null
+        :param _Value: <p>环比变化率，单位：%（百分比），取绝对值并保留两位小数</p><p>趋势值，Type为none时该字段值为null</p>
         :type Value: str
         """
         self._Type = None
@@ -13960,7 +13946,7 @@ class ConsumptionSummaryTrend(AbstractModel):
 
     @property
     def Value(self):
-        r"""趋势值，Type为none是该字段值为null
+        r"""<p>环比变化率，单位：%（百分比），取绝对值并保留两位小数</p><p>趋势值，Type为none时该字段值为null</p>
         :rtype: str
         """
         return self._Value
@@ -14128,17 +14114,17 @@ class CostComponentSet(AbstractModel):
         :type UsedAmount: str
         :param _UsedAmountUnit: <p>用量单位</p>
         :type UsedAmountUnit: str
-        :param _Cost: <p>原价</p>
+        :param _Cost: <p>原价，单位：元</p>
         :type Cost: str
         :param _Discount: <p>折扣</p>
         :type Discount: str
-        :param _RealCost: <p>折后价</p>
+        :param _RealCost: <p>折后价，单位：元</p>
         :type RealCost: str
-        :param _VoucherPayAmount: <p>代金券支付金额</p>
+        :param _VoucherPayAmount: <p>代金券支付金额，单位：元</p>
         :type VoucherPayAmount: str
-        :param _CashPayAmount: <p>现金支付金额</p>
+        :param _CashPayAmount: <p>现金支付金额，单位：元</p>
         :type CashPayAmount: str
-        :param _IncentivePayAmount: <p>赠送金支付金额</p>
+        :param _IncentivePayAmount: <p>赠送金支付金额，单位：元</p>
         :type IncentivePayAmount: str
         :param _ComponentCode: <p>组件类型code</p>
         :type ComponentCode: str
@@ -14228,7 +14214,7 @@ class CostComponentSet(AbstractModel):
 
     @property
     def Cost(self):
-        r"""<p>原价</p>
+        r"""<p>原价，单位：元</p>
         :rtype: str
         """
         return self._Cost
@@ -14250,7 +14236,7 @@ class CostComponentSet(AbstractModel):
 
     @property
     def RealCost(self):
-        r"""<p>折后价</p>
+        r"""<p>折后价，单位：元</p>
         :rtype: str
         """
         return self._RealCost
@@ -14261,7 +14247,7 @@ class CostComponentSet(AbstractModel):
 
     @property
     def VoucherPayAmount(self):
-        r"""<p>代金券支付金额</p>
+        r"""<p>代金券支付金额，单位：元</p>
         :rtype: str
         """
         return self._VoucherPayAmount
@@ -14272,7 +14258,7 @@ class CostComponentSet(AbstractModel):
 
     @property
     def CashPayAmount(self):
-        r"""<p>现金支付金额</p>
+        r"""<p>现金支付金额，单位：元</p>
         :rtype: str
         """
         return self._CashPayAmount
@@ -14283,7 +14269,7 @@ class CostComponentSet(AbstractModel):
 
     @property
     def IncentivePayAmount(self):
-        r"""<p>赠送金支付金额</p>
+        r"""<p>赠送金支付金额，单位：元</p>
         :rtype: str
         """
         return self._IncentivePayAmount
@@ -15196,7 +15182,7 @@ class CreateBudgetResponse(AbstractModel):
         r"""
         :param _Data: 创建预算返回信息
         :type Data: :class:`tencentcloud.billing.v20180709.models.BudgetInfoApiResponse`
-        :param _Message: create success
+        :param _Message: <p>创建预算结果信息提示</p><p>创建成功时返回 create success；创建失败时返回对应错误信息</p>
         :type Message: str
         :param _Code: 返回码
         :type Code: int
@@ -15221,7 +15207,7 @@ class CreateBudgetResponse(AbstractModel):
 
     @property
     def Message(self):
-        r"""create success
+        r"""<p>创建预算结果信息提示</p><p>创建成功时返回 create success；创建失败时返回对应错误信息</p>
         :rtype: str
         """
         return self._Message
@@ -19343,9 +19329,9 @@ class DescribeAllocationSummaryByItemRequest(AbstractModel):
         :type ActionTypes: list of str
         :param _ProductCodes: <p>子产品编码，用作筛选</p>
         :type ProductCodes: list of str
-        :param _RegionIds: <p>地域ID，用作筛选</p>
+        :param _RegionIds: <p>地域ID，用作筛选。可通过 DescribeAllocationBillConditions 接口返回的 Region 地域筛选列表获取，或在控制台地域列表查看</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/104185">DescribeAllocationBillConditions</a></p>
         :type RegionIds: list of str
-        :param _ZoneIds: <p>可用区ID，用作筛选</p>
+        :param _ZoneIds: <p>可用区ID，用作筛选。可通过 DescribeAllocationBillConditions 接口返回的 Zone 可用区筛选列表获取，或在控制台可用区列表查看</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/104185">DescribeAllocationBillConditions</a></p>
         :type ZoneIds: list of str
         :param _InstanceTypes: <p>实例类型编码，用作筛选</p>
         :type InstanceTypes: list of str
@@ -19542,7 +19528,7 @@ class DescribeAllocationSummaryByItemRequest(AbstractModel):
 
     @property
     def RegionIds(self):
-        r"""<p>地域ID，用作筛选</p>
+        r"""<p>地域ID，用作筛选。可通过 DescribeAllocationBillConditions 接口返回的 Region 地域筛选列表获取，或在控制台地域列表查看</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/104185">DescribeAllocationBillConditions</a></p>
         :rtype: list of str
         """
         return self._RegionIds
@@ -19553,7 +19539,7 @@ class DescribeAllocationSummaryByItemRequest(AbstractModel):
 
     @property
     def ZoneIds(self):
-        r"""<p>可用区ID，用作筛选</p>
+        r"""<p>可用区ID，用作筛选。可通过 DescribeAllocationBillConditions 接口返回的 Zone 可用区筛选列表获取，或在控制台可用区列表查看</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/104185">DescribeAllocationBillConditions</a></p>
         :rtype: list of str
         """
         return self._ZoneIds
@@ -19789,9 +19775,9 @@ class DescribeAllocationSummaryByResourceRequest(AbstractModel):
         :type ActionTypes: list of str
         :param _ProductCodes: <p>子产品编码，用作筛选</p>
         :type ProductCodes: list of str
-        :param _RegionIds: <p>地域ID，用作筛选</p>
+        :param _RegionIds: <p>地域ID，用作筛选。可通过 DescribeAllocationBillConditions 接口返回的 Region 地域筛选列表获取，或在控制台地域列表查看</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/104185">DescribeAllocationBillConditions</a></p>
         :type RegionIds: list of str
-        :param _ZoneIds: <p>可用区ID，用作筛选</p>
+        :param _ZoneIds: <p>可用区ID，用作筛选。可通过 DescribeAllocationBillConditions 接口返回的 Zone 可用区筛选列表获取，或在控制台可用区列表查看</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/104185">DescribeAllocationBillConditions</a></p>
         :type ZoneIds: list of str
         :param _InstanceTypes: <p>实例类型编码，用作筛选</p>
         :type InstanceTypes: list of str
@@ -19982,7 +19968,7 @@ class DescribeAllocationSummaryByResourceRequest(AbstractModel):
 
     @property
     def RegionIds(self):
-        r"""<p>地域ID，用作筛选</p>
+        r"""<p>地域ID，用作筛选。可通过 DescribeAllocationBillConditions 接口返回的 Region 地域筛选列表获取，或在控制台地域列表查看</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/104185">DescribeAllocationBillConditions</a></p>
         :rtype: list of str
         """
         return self._RegionIds
@@ -19993,7 +19979,7 @@ class DescribeAllocationSummaryByResourceRequest(AbstractModel):
 
     @property
     def ZoneIds(self):
-        r"""<p>可用区ID，用作筛选</p>
+        r"""<p>可用区ID，用作筛选。可通过 DescribeAllocationBillConditions 接口返回的 Zone 可用区筛选列表获取，或在控制台可用区列表查看</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/104185">DescribeAllocationBillConditions</a></p>
         :rtype: list of str
         """
         return self._ZoneIds
@@ -24054,13 +24040,13 @@ class DescribeCostDetailRequest(AbstractModel):
         :type ProductCode: str
         :param _PayMode: <p>付费模式 prePay/postPay</p>
         :type PayMode: str
-        :param _ResourceId: <p>查询指定资源信息</p>
+        :param _ResourceId: <p>资源ID，用于查询指定资源信息</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/41006">DescribeCostSummaryByResource</a></p><p>可通过 DescribeCostSummaryByResource 接口返回的 Data.ResourceId 获取，或在控制台资源页查看</p>
         :type ResourceId: str
         :param _BusinessCode: <p>产品名称代码</p>
         :type BusinessCode: str
         :param _ProjectId: <p>项目ID:资源所属项目ID</p>
         :type ProjectId: str
-        :param _RegionId: <p>地域ID</p>
+        :param _RegionId: <p>地域ID</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/41007">DescribeCostSummaryByRegion</a></p><p>可通过 DescribeCostSummaryByRegion 接口返回的 Data.RegionId 获取，或在控制台地域列表查看</p>
         :type RegionId: str
         """
         self._Limit = None
@@ -24166,7 +24152,7 @@ class DescribeCostDetailRequest(AbstractModel):
 
     @property
     def ResourceId(self):
-        r"""<p>查询指定资源信息</p>
+        r"""<p>资源ID，用于查询指定资源信息</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/41006">DescribeCostSummaryByResource</a></p><p>可通过 DescribeCostSummaryByResource 接口返回的 Data.ResourceId 获取，或在控制台资源页查看</p>
         :rtype: str
         """
         return self._ResourceId
@@ -24199,7 +24185,7 @@ class DescribeCostDetailRequest(AbstractModel):
 
     @property
     def RegionId(self):
-        r"""<p>地域ID</p>
+        r"""<p>地域ID</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/555/41007">DescribeCostSummaryByRegion</a></p><p>可通过 DescribeCostSummaryByRegion 接口返回的 Data.RegionId 获取，或在控制台地域列表查看</p>
         :rtype: str
         """
         return self._RegionId
@@ -25513,9 +25499,9 @@ class DescribeCostSummaryByTagRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _BeginTime: 目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2025-12，EndTime 为 2025-12，查询结果是 2025 年 12 月数据。
+        :param _BeginTime: <p>周期开始时间</p><p>参数格式：yyyy-mm-dd hh:ii:ss</p><p>需传入时分秒，目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据（传入的时分秒不参与范围裁剪），例如 BeginTime为2025-12-01 00:00:00，EndTime 为 2025-12-31 23:59:59，查询结果是 2025 年 12 月数据。</p>
         :type BeginTime: str
-        :param _EndTime: 目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2025-12，EndTime 为 2025-12，查询结果是 2025 年 12 月数据。
+        :param _EndTime: <p>周期结束时间</p><p>参数格式：yyyy-mm-dd hh:ii:ss</p><p>需传入时分秒，目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据（传入的时分秒不参与范围裁剪），例如 BeginTime为2025-12-01 00:00:00，EndTime 为 2025-12-31 23:59:59，查询结果是 2025 年 12 月数据。</p>
         :type EndTime: str
         :param _TagKey: 分账标签键，用户自定义
         :type TagKey: str
@@ -25526,7 +25512,7 @@ class DescribeCostSummaryByTagRequest(AbstractModel):
 
     @property
     def BeginTime(self):
-        r"""目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2025-12，EndTime 为 2025-12，查询结果是 2025 年 12 月数据。
+        r"""<p>周期开始时间</p><p>参数格式：yyyy-mm-dd hh:ii:ss</p><p>需传入时分秒，目前必须和EndTime相同月份，不支持跨月查询，且查询结果是整月数据（传入的时分秒不参与范围裁剪），例如 BeginTime为2025-12-01 00:00:00，EndTime 为 2025-12-31 23:59:59，查询结果是 2025 年 12 月数据。</p>
         :rtype: str
         """
         return self._BeginTime
@@ -25537,7 +25523,7 @@ class DescribeCostSummaryByTagRequest(AbstractModel):
 
     @property
     def EndTime(self):
-        r"""目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据，例如 BeginTime为2025-12，EndTime 为 2025-12，查询结果是 2025 年 12 月数据。
+        r"""<p>周期结束时间</p><p>参数格式：yyyy-mm-dd hh:ii:ss</p><p>需传入时分秒，目前必须和BeginTime为相同月份，不支持跨月查询，且查询结果是整月数据（传入的时分秒不参与范围裁剪），例如 BeginTime为2025-12-01 00:00:00，EndTime 为 2025-12-31 23:59:59，查询结果是 2025 年 12 月数据。</p>
         :rtype: str
         """
         return self._EndTime
@@ -26027,7 +26013,7 @@ class DescribeDosageDetail(AbstractModel):
         :type DeductValue: float
         :param _RemainValue: 抵扣余量
         :type RemainValue: float
-        :param _SdkAppId: sdkAppId
+        :param _SdkAppId: <p>应用/资源实例 ID</p>
         :type SdkAppId: str
         :param _AttrStr: 其他信息
         :type AttrStr: list of JsonObject
@@ -26245,7 +26231,7 @@ class DescribeDosageDetail(AbstractModel):
 
     @property
     def SdkAppId(self):
-        r"""sdkAppId
+        r"""<p>应用/资源实例 ID</p>
         :rtype: str
         """
         return self._SdkAppId
@@ -28081,7 +28067,7 @@ class DescribeVoucherInfoRequest(AbstractModel):
         :type Limit: int
         :param _Offset: <p>第多少页，默认是1</p>
         :type Offset: int
-        :param _Status: <p>券状态：待使用：unUsed，已使用：xa0used，已发货：delivered，已作废：xa0cancel，已过期：overdue</p>
+        :param _Status: <p>券状态：待使用：unUsed，已使用：used，已发货：delivered，已作废：cancel，已过期：overdue</p>
         :type Status: str
         :param _VoucherId: <p>代金券id</p>
         :type VoucherId: str
@@ -28175,7 +28161,7 @@ class DescribeVoucherInfoRequest(AbstractModel):
 
     @property
     def Status(self):
-        r"""<p>券状态：待使用：unUsed，已使用：xa0used，已发货：delivered，已作废：xa0cancel，已过期：overdue</p>
+        r"""<p>券状态：待使用：unUsed，已使用：used，已发货：delivered，已作废：cancel，已过期：overdue</p>
         :rtype: str
         """
         return self._Status
@@ -28763,7 +28749,7 @@ class DetailSet(AbstractModel):
         r"""
         :param _Domain: 域名
         :type Domain: str
-        :param _DetailPoints: 使用数据明细
+        :param _DetailPoints: <p>使用数据明细</p>
         :type DetailPoints: list of DetailPoint
         :param _InstanceID: 实例ID
         :type InstanceID: str
@@ -28785,7 +28771,7 @@ class DetailSet(AbstractModel):
 
     @property
     def DetailPoints(self):
-        r"""使用数据明细
+        r"""<p>使用数据明细</p>
         :rtype: list of DetailPoint
         """
         return self._DetailPoints
@@ -28866,7 +28852,7 @@ class DistributionBillDetail(AbstractModel):
         :type OwnerUin: str
         :param _OperateUin: 操作者UIN：操作者账号 ID（预付费资源下单或后付费操作开通资源账号的 ID 或者角色 ID ）
         :type OperateUin: str
-        :param _Tags: 标签信息
+        :param _Tags: <p>标签信息</p>
         :type Tags: list of BillTagInfo
         :param _BusinessCode: 产品编码
         :type BusinessCode: str
@@ -28878,7 +28864,7 @@ class DistributionBillDetail(AbstractModel):
         :type RegionId: str
         :param _ProjectId: 项目ID
         :type ProjectId: int
-        :param _PriceInfo: 价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息
+        :param _PriceInfo: <p>价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息</p>
         :type PriceInfo: list of str
         :param _AssociatedOrder: 关联交易单据ID：和本笔交易关联单据 ID，如，冲销订单，记录原订单、重结订单，退费单记录对应的原购买订单号
         :type AssociatedOrder: :class:`tencentcloud.billing.v20180709.models.BillDetailAssociatedOrder`
@@ -29110,7 +29096,7 @@ class DistributionBillDetail(AbstractModel):
 
     @property
     def Tags(self):
-        r"""标签信息
+        r"""<p>标签信息</p>
         :rtype: list of BillTagInfo
         """
         return self._Tags
@@ -29176,7 +29162,7 @@ class DistributionBillDetail(AbstractModel):
 
     @property
     def PriceInfo(self):
-        r"""价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息
+        r"""<p>价格属性：该组件除单价、时长外的其他影响折扣定价的属性信息</p>
         :rtype: list of str
         """
         return self._PriceInfo
@@ -30487,9 +30473,7 @@ class ModifyBudgetRequest(AbstractModel):
         :type PeriodEnd: str
         :param _PlanType: FIX 固定值，CYCLE 不同值
         :type PlanType: str
-        :param _BudgetQuota: 预算值额度 
-预算计划类型固定预算时设为定值；
-预算计划类型为CYCLE(计划预算)时传[{"dateDesc":"2025-07","quota":"1000"},{"dateDesc":"2025-08","quota":"2000"}]；
+        :param _BudgetQuota: <p>预算值额度，单位：元</p><p>预算计划类型固定预算时设为定值；预算计划类型为CYCLE(计划预算)时传[{&quot;dateDesc&quot;:&quot;2025-07&quot;,&quot;quota&quot;:&quot;1000&quot;},{&quot;dateDesc&quot;:&quot;2025-08&quot;,&quot;quota&quot;:&quot;2000&quot;}]</p>
         :type BudgetQuota: str
         :param _BillType: BILL  系统账单，CONSUMPTION  消耗账单
         :type BillType: str
@@ -30586,9 +30570,7 @@ class ModifyBudgetRequest(AbstractModel):
 
     @property
     def BudgetQuota(self):
-        r"""预算值额度 
-预算计划类型固定预算时设为定值；
-预算计划类型为CYCLE(计划预算)时传[{"dateDesc":"2025-07","quota":"1000"},{"dateDesc":"2025-08","quota":"2000"}]；
+        r"""<p>预算值额度，单位：元</p><p>预算计划类型固定预算时设为定值；预算计划类型为CYCLE(计划预算)时传[{&quot;dateDesc&quot;:&quot;2025-07&quot;,&quot;quota&quot;:&quot;1000&quot;},{&quot;dateDesc&quot;:&quot;2025-08&quot;,&quot;quota&quot;:&quot;2000&quot;}]</p>
         :rtype: str
         """
         return self._BudgetQuota
@@ -30709,7 +30691,7 @@ class ModifyBudgetResponse(AbstractModel):
         r"""
         :param _Data: 更新预算返回信息
         :type Data: :class:`tencentcloud.billing.v20180709.models.BudgetInfoApiResponse`
-        :param _Message: update success
+        :param _Message: <p>更新预算结果信息提示</p><p>成功时返回 update success</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Message: str
         :param _Code: 返回码
@@ -30735,7 +30717,7 @@ class ModifyBudgetResponse(AbstractModel):
 
     @property
     def Message(self):
-        r"""update success
+        r"""<p>更新预算结果信息提示</p><p>成功时返回 update success</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -32891,10 +32873,10 @@ class TagsForm(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TagKey: key
+        :param _TagKey: <p>分账标签键</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type TagKey: str
-        :param _TagValue: value
+        :param _TagValue: <p>分账标签值列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type TagValue: list of str
         """
@@ -32903,7 +32885,7 @@ class TagsForm(AbstractModel):
 
     @property
     def TagKey(self):
-        r"""key
+        r"""<p>分账标签键</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -32915,7 +32897,7 @@ class TagsForm(AbstractModel):
 
     @property
     def TagValue(self):
-        r"""value
+        r"""<p>分账标签值列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of str
         """
@@ -32946,13 +32928,13 @@ class UinTempAmountModel(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Uin: 用户uin
+        :param _Uin: <p>用户uin</p>
         :type Uin: str
-        :param _TempAmount: 临时额度
+        :param _TempAmount: <p>临时额度</p><p>单位：分</p>
         :type TempAmount: float
-        :param _StartTime: 开始时间
+        :param _StartTime: <p>开始时间</p>
         :type StartTime: str
-        :param _EndTime: 结束时间
+        :param _EndTime: <p>结束时间</p>
         :type EndTime: str
         """
         self._Uin = None
@@ -32962,7 +32944,7 @@ class UinTempAmountModel(AbstractModel):
 
     @property
     def Uin(self):
-        r"""用户uin
+        r"""<p>用户uin</p>
         :rtype: str
         """
         return self._Uin
@@ -32973,7 +32955,7 @@ class UinTempAmountModel(AbstractModel):
 
     @property
     def TempAmount(self):
-        r"""临时额度
+        r"""<p>临时额度</p><p>单位：分</p>
         :rtype: float
         """
         return self._TempAmount
@@ -32984,7 +32966,7 @@ class UinTempAmountModel(AbstractModel):
 
     @property
     def StartTime(self):
-        r"""开始时间
+        r"""<p>开始时间</p>
         :rtype: str
         """
         return self._StartTime
@@ -32995,7 +32977,7 @@ class UinTempAmountModel(AbstractModel):
 
     @property
     def EndTime(self):
-        r"""结束时间
+        r"""<p>结束时间</p>
         :rtype: str
         """
         return self._EndTime

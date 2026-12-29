@@ -704,6 +704,9 @@ class AgentVersionItem(AbstractModel):
         :param _Description: <p>版本发布说明；未填写时不下发该字段</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Description: str
+        :param _Operator: <p>版本发布人标识</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Operator: str
         """
         self._VersionId = None
         self._VersionName = None
@@ -715,6 +718,7 @@ class AgentVersionItem(AbstractModel):
         self._CreatedTime = None
         self._ModifiedTime = None
         self._Description = None
+        self._Operator = None
 
     @property
     def VersionId(self):
@@ -836,6 +840,18 @@ class AgentVersionItem(AbstractModel):
     def Description(self, Description):
         self._Description = Description
 
+    @property
+    def Operator(self):
+        r"""<p>版本发布人标识</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Operator
+
+    @Operator.setter
+    def Operator(self, Operator):
+        self._Operator = Operator
+
 
     def _deserialize(self, params):
         self._VersionId = params.get("VersionId")
@@ -848,6 +864,7 @@ class AgentVersionItem(AbstractModel):
         self._CreatedTime = params.get("CreatedTime")
         self._ModifiedTime = params.get("ModifiedTime")
         self._Description = params.get("Description")
+        self._Operator = params.get("Operator")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

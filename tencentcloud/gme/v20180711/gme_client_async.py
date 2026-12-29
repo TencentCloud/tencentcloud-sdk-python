@@ -43,36 +43,6 @@ class GmeClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
-    async def CreateAgeDetectTask(
-            self,
-            request: models.CreateAgeDetectTaskRequest,
-            opts: Dict = None,
-    ) -> models.CreateAgeDetectTaskResponse:
-        """
-        目前该功能底层能力已不具备，不对外提供，目前需要下线，走预下线流程。
-
-        用于创建年龄语音识别任务的接口，请求频率10次/秒。该接口目前通过白名单开放试用，如有需求，请提交工单申请。
-        </br>
-        <h4><b>接口功能说明：</b></h4>
-        <li>支持对语音文件进行检测，判断是否为未成年人。</li>
-        <li>支持批量提交检测子任务。检测子任务列表最多支持100个。</li>
-        </br>
-        <h4><b>音频文件限制说明：</b></h4>
-        <li>音频文件大小限制：10 M</li>
-        <li>音频文件时长限制：3分钟</li>
-        <li>音频文件格式支持的类型：.wav、.m4a、.amr、.mp3、.aac、.wma、.ogg</li>
-        </br>
-        """
-        
-        kwargs = {}
-        kwargs["action"] = "CreateAgeDetectTask"
-        kwargs["params"] = request._serialize()
-        kwargs["resp_cls"] = models.CreateAgeDetectTaskResponse
-        kwargs["headers"] = request.headers
-        kwargs["opts"] = opts or {}
-        
-        return await self.call_and_deserialize(**kwargs)
-        
     async def CreateApp(
             self,
             request: models.CreateAppRequest,
@@ -230,26 +200,6 @@ class GmeClient(AbstractClient):
         kwargs["action"] = "DescribeAIConversation"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeAIConversationResponse
-        kwargs["headers"] = request.headers
-        kwargs["opts"] = opts or {}
-        
-        return await self.call_and_deserialize(**kwargs)
-        
-    async def DescribeAgeDetectTask(
-            self,
-            request: models.DescribeAgeDetectTaskRequest,
-            opts: Dict = None,
-    ) -> models.DescribeAgeDetectTaskResponse:
-        """
-        目前该功能底层能力已不具备，不对外提供，目前需要下线，走预下线流程。
-
-        查询年龄语音识别任务结果，请求频率10次/秒。该接口目前通过白名单开放试用，如有需求，请提交工单申请。
-        """
-        
-        kwargs = {}
-        kwargs["action"] = "DescribeAgeDetectTask"
-        kwargs["params"] = request._serialize()
-        kwargs["resp_cls"] = models.DescribeAgeDetectTaskResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

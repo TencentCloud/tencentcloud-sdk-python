@@ -419,6 +419,11 @@ def test_import_cmq_v20190304():
     from tencentcloud.cmq.v20190304 import models
 
 
+def test_import_cmr_v20180317():
+    from tencentcloud.cmr.v20180317 import cmr_client
+    from tencentcloud.cmr.v20180317 import models
+
+
 def test_import_cms_v20190321():
     from tencentcloud.cms.v20190321 import cms_client
     from tencentcloud.cms.v20190321 import models

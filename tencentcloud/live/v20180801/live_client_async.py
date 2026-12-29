@@ -947,6 +947,42 @@ class LiveClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CreateManagedEditingLive(
+            self,
+            request: models.CreateManagedEditingLiveRequest,
+            opts: Dict = None,
+    ) -> models.CreateManagedEditingLiveResponse:
+        """
+        调用该接口，用于创建托管实时编辑。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateManagedEditingLive"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateManagedEditingLiveResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def CreateManagedRealtimeSession(
+            self,
+            request: models.CreateManagedRealtimeSessionRequest,
+            opts: Dict = None,
+    ) -> models.CreateManagedRealtimeSessionResponse:
+        """
+        调用该接口，用于创建托管实时会话。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateManagedRealtimeSession"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateManagedRealtimeSessionResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreatePullStreamConfig(
             self,
             request: models.CreatePullStreamConfigRequest,
@@ -1977,6 +2013,24 @@ class LiveClient(AbstractClient):
         kwargs["action"] = "DescribeAvatarEditingLive"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeAvatarEditingLiveResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeAvatarEditingSwitchResult(
+            self,
+            request: models.DescribeAvatarEditingSwitchResultRequest,
+            opts: Dict = None,
+    ) -> models.DescribeAvatarEditingSwitchResultResponse:
+        """
+        调用该接口，查询切换实时编辑场景后结果。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeAvatarEditingSwitchResult"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeAvatarEditingSwitchResultResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -4136,6 +4190,24 @@ class LiveClient(AbstractClient):
         kwargs["action"] = "EnableOptimalSwitching"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.EnableOptimalSwitchingResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def EnhanceAvatarEditingPrompt(
+            self,
+            request: models.EnhanceAvatarEditingPromptRequest,
+            opts: Dict = None,
+    ) -> models.EnhanceAvatarEditingPromptResponse:
+        """
+        调用该接口，用于增强实时编辑提示词。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "EnhanceAvatarEditingPrompt"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.EnhanceAvatarEditingPromptResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

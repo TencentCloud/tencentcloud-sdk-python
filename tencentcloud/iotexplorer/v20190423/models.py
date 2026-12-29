@@ -11136,11 +11136,11 @@ class DeleteDeviceRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ProductId: 产品ID。
+        :param _ProductId: <p>产品ID。</p>
         :type ProductId: str
-        :param _DeviceName: 设备名称。
+        :param _DeviceName: <p>设备名称。</p>
         :type DeviceName: str
-        :param _ForceDelete: 是否删除绑定设备
+        :param _ForceDelete: <p>是否删除绑定设备</p>
         :type ForceDelete: bool
         """
         self._ProductId = None
@@ -11149,7 +11149,7 @@ class DeleteDeviceRequest(AbstractModel):
 
     @property
     def ProductId(self):
-        r"""产品ID。
+        r"""<p>产品ID。</p>
         :rtype: str
         """
         return self._ProductId
@@ -11160,7 +11160,7 @@ class DeleteDeviceRequest(AbstractModel):
 
     @property
     def DeviceName(self):
-        r"""设备名称。
+        r"""<p>设备名称。</p>
         :rtype: str
         """
         return self._DeviceName
@@ -11171,7 +11171,7 @@ class DeleteDeviceRequest(AbstractModel):
 
     @property
     def ForceDelete(self):
-        r"""是否删除绑定设备
+        r"""<p>是否删除绑定设备</p>
         :rtype: bool
         """
         return self._ForceDelete
@@ -11202,9 +11202,9 @@ class DeleteDeviceResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ResultCode: 删除的结果代码
+        :param _ResultCode: <p>删除的结果代码</p>
         :type ResultCode: str
-        :param _ResultMessage: 删除的结果信息
+        :param _ResultMessage: <p>删除的结果信息</p>
         :type ResultMessage: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -11215,7 +11215,7 @@ class DeleteDeviceResponse(AbstractModel):
 
     @property
     def ResultCode(self):
-        r"""删除的结果代码
+        r"""<p>删除的结果代码</p>
         :rtype: str
         """
         return self._ResultCode
@@ -11226,7 +11226,7 @@ class DeleteDeviceResponse(AbstractModel):
 
     @property
     def ResultMessage(self):
-        r"""删除的结果信息
+        r"""<p>删除的结果信息</p>
         :rtype: str
         """
         return self._ResultMessage
@@ -11339,14 +11339,14 @@ class DeleteDevicesRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DevicesItems: 多个设备标识
+        :param _DevicesItems: <p>多个设备标识</p>
         :type DevicesItems: list of DevicesItem
         """
         self._DevicesItems = None
 
     @property
     def DevicesItems(self):
-        r"""多个设备标识
+        r"""<p>多个设备标识</p>
         :rtype: list of DevicesItem
         """
         return self._DevicesItems
@@ -11380,9 +11380,9 @@ class DeleteDevicesResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ResultCode: 删除的结果代码
+        :param _ResultCode: <p>删除的结果代码</p>
         :type ResultCode: str
-        :param _ResultMessage: 删除的结果信息
+        :param _ResultMessage: <p>删除的结果信息</p>
         :type ResultMessage: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -11393,7 +11393,7 @@ class DeleteDevicesResponse(AbstractModel):
 
     @property
     def ResultCode(self):
-        r"""删除的结果代码
+        r"""<p>删除的结果代码</p>
         :rtype: str
         """
         return self._ResultCode
@@ -11404,7 +11404,7 @@ class DeleteDevicesResponse(AbstractModel):
 
     @property
     def ResultMessage(self):
-        r"""删除的结果信息
+        r"""<p>删除的结果信息</p>
         :rtype: str
         """
         return self._ResultMessage

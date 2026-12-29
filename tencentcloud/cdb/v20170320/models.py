@@ -27355,6 +27355,56 @@ class LockAccountRequest(AbstractModel):
 
     """
 
+    def __init__(self):
+        r"""
+        :param _InstanceId: <p>实例ID，格式如：cdb-c1nl9rpv</p>
+        :type InstanceId: str
+        :param _Accounts: <p>待锁定的账号列表，支持批量操作</p>
+        :type Accounts: list of Account
+        """
+        self._InstanceId = None
+        self._Accounts = None
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例ID，格式如：cdb-c1nl9rpv</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def Accounts(self):
+        r"""<p>待锁定的账号列表，支持批量操作</p>
+        :rtype: list of Account
+        """
+        return self._Accounts
+
+    @Accounts.setter
+    def Accounts(self, Accounts):
+        self._Accounts = Accounts
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        if params.get("Accounts") is not None:
+            self._Accounts = []
+            for item in params.get("Accounts"):
+                obj = Account()
+                obj._deserialize(item)
+                self._Accounts.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
 
 class LockAccountResponse(AbstractModel):
     r"""LockAccount返回参数结构体
@@ -40493,6 +40543,56 @@ class UnlockAccountRequest(AbstractModel):
     r"""UnlockAccount请求参数结构体
 
     """
+
+    def __init__(self):
+        r"""
+        :param _InstanceId: <p>实例ID，格式如：cdb-c1nl9rpv</p>
+        :type InstanceId: str
+        :param _Accounts: <p>待解锁的账号列表，支持批量操作</p>
+        :type Accounts: list of Account
+        """
+        self._InstanceId = None
+        self._Accounts = None
+
+    @property
+    def InstanceId(self):
+        r"""<p>实例ID，格式如：cdb-c1nl9rpv</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def Accounts(self):
+        r"""<p>待解锁的账号列表，支持批量操作</p>
+        :rtype: list of Account
+        """
+        return self._Accounts
+
+    @Accounts.setter
+    def Accounts(self, Accounts):
+        self._Accounts = Accounts
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        if params.get("Accounts") is not None:
+            self._Accounts = []
+            for item in params.get("Accounts"):
+                obj = Account()
+                obj._deserialize(item)
+                self._Accounts.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
 
 
 class UnlockAccountResponse(AbstractModel):

@@ -9915,11 +9915,14 @@ class CreateApiKeyRequest(AbstractModel):
         :type WorkloadId: str
         :param _PublicKey: <p>lab 公钥</p>
         :type PublicKey: str
+        :param _Scope: <p>Key 用途。可选值 serve、ssh、dashboard、proxy。不传时按 serve 处理，但不能显式传 null 或空串</p>
+        :type Scope: str
         """
         self._Name = None
         self._ServiceId = None
         self._WorkloadId = None
         self._PublicKey = None
+        self._Scope = None
 
     @property
     def Name(self):
@@ -9965,12 +9968,24 @@ class CreateApiKeyRequest(AbstractModel):
     def PublicKey(self, PublicKey):
         self._PublicKey = PublicKey
 
+    @property
+    def Scope(self):
+        r"""<p>Key 用途。可选值 serve、ssh、dashboard、proxy。不传时按 serve 处理，但不能显式传 null 或空串</p>
+        :rtype: str
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
 
     def _deserialize(self, params):
         self._Name = params.get("Name")
         self._ServiceId = params.get("ServiceId")
         self._WorkloadId = params.get("WorkloadId")
         self._PublicKey = params.get("PublicKey")
+        self._Scope = params.get("Scope")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -10022,6 +10037,8 @@ class CreateApiKeyResponse(AbstractModel):
         :type User: str
         :param _DashboardUrl: <p>访问地址</p>
         :type DashboardUrl: str
+        :param _Scope: <p>Key 用途。可选值 serve、ssh、dashboard、proxy。不传时按 serve 处理，但不能显式传 null 或空串</p>
+        :type Scope: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -10042,6 +10059,7 @@ class CreateApiKeyResponse(AbstractModel):
         self._HostKey = None
         self._User = None
         self._DashboardUrl = None
+        self._Scope = None
         self._RequestId = None
 
     @property
@@ -10232,6 +10250,17 @@ class CreateApiKeyResponse(AbstractModel):
         self._DashboardUrl = DashboardUrl
 
     @property
+    def Scope(self):
+        r"""<p>Key 用途。可选值 serve、ssh、dashboard、proxy。不传时按 serve 处理，但不能显式传 null 或空串</p>
+        :rtype: str
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -10261,6 +10290,7 @@ class CreateApiKeyResponse(AbstractModel):
         self._HostKey = params.get("HostKey")
         self._User = params.get("User")
         self._DashboardUrl = params.get("DashboardUrl")
+        self._Scope = params.get("Scope")
         self._RequestId = params.get("RequestId")
 
 

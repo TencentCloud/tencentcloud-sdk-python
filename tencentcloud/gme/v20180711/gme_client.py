@@ -49,41 +49,6 @@ class GmeClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
-    def CreateAgeDetectTask(self, request):
-        r"""目前该功能底层能力已不具备，不对外提供，目前需要下线，走预下线流程。
-
-        用于创建年龄语音识别任务的接口，请求频率10次/秒。该接口目前通过白名单开放试用，如有需求，请提交工单申请。
-        </br>
-        <h4><b>接口功能说明：</b></h4>
-        <li>支持对语音文件进行检测，判断是否为未成年人。</li>
-        <li>支持批量提交检测子任务。检测子任务列表最多支持100个。</li>
-        </br>
-        <h4><b>音频文件限制说明：</b></h4>
-        <li>音频文件大小限制：10 M</li>
-        <li>音频文件时长限制：3分钟</li>
-        <li>音频文件格式支持的类型：.wav、.m4a、.amr、.mp3、.aac、.wma、.ogg</li>
-        </br>
-
-        :param request: Request instance for CreateAgeDetectTask.
-        :type request: :class:`tencentcloud.gme.v20180711.models.CreateAgeDetectTaskRequest`
-        :rtype: :class:`tencentcloud.gme.v20180711.models.CreateAgeDetectTaskResponse`
-
-        """
-        try:
-            params = request._serialize()
-            headers = request.headers
-            body = self.call("CreateAgeDetectTask", params, headers=headers)
-            response = json.loads(body)
-            model = models.CreateAgeDetectTaskResponse()
-            model._deserialize(response["Response"])
-            return model
-        except Exception as e:
-            if isinstance(e, TencentCloudSDKException):
-                raise
-            else:
-                raise TencentCloudSDKException(type(e).__name__, str(e))
-
-
     def CreateApp(self, request):
         r"""本接口(CreateApp)用于创建一个GME应用。
 
@@ -282,31 +247,6 @@ class GmeClient(AbstractClient):
             body = self.call("DescribeAIConversation", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeAIConversationResponse()
-            model._deserialize(response["Response"])
-            return model
-        except Exception as e:
-            if isinstance(e, TencentCloudSDKException):
-                raise
-            else:
-                raise TencentCloudSDKException(type(e).__name__, str(e))
-
-
-    def DescribeAgeDetectTask(self, request):
-        r"""目前该功能底层能力已不具备，不对外提供，目前需要下线，走预下线流程。
-
-        查询年龄语音识别任务结果，请求频率10次/秒。该接口目前通过白名单开放试用，如有需求，请提交工单申请。
-
-        :param request: Request instance for DescribeAgeDetectTask.
-        :type request: :class:`tencentcloud.gme.v20180711.models.DescribeAgeDetectTaskRequest`
-        :rtype: :class:`tencentcloud.gme.v20180711.models.DescribeAgeDetectTaskResponse`
-
-        """
-        try:
-            params = request._serialize()
-            headers = request.headers
-            body = self.call("DescribeAgeDetectTask", params, headers=headers)
-            response = json.loads(body)
-            model = models.DescribeAgeDetectTaskResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

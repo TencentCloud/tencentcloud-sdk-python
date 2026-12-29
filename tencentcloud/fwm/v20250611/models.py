@@ -25,22 +25,24 @@ class Account(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _AppId: 租户appid
+        :param _AppId: <p>租户appid</p>
         :type AppId: str
-        :param _Uin: 租户uin
+        :param _Uin: <p>租户uin</p>
         :type Uin: str
-        :param _RemainQuota: 剩余可用额度
+        :param _RemainQuota: <p>剩余可用额度</p>
         :type RemainQuota: int
-        :param _Nickname: 租户名称
+        :param _Nickname: <p>租户名称</p>
         :type Nickname: str
-        :param _DispatchRuleNum: 下发规则数
+        :param _DispatchRuleNum: <p>下发规则数</p>
         :type DispatchRuleNum: int
-        :param _OriginRuleNum: 产品已有规则数
+        :param _OriginRuleNum: <p>产品已有规则数</p>
         :type OriginRuleNum: int
-        :param _TotalQuota: 总额度
+        :param _TotalQuota: <p>总额度</p>
         :type TotalQuota: int
-        :param _MemberId: 成员Id
+        :param _MemberId: <p>成员Id</p>
         :type MemberId: str
+        :param _Member: <p>成员信息</p>
+        :type Member: :class:`tencentcloud.fwm.v20250611.models.MemberInfo`
         """
         self._AppId = None
         self._Uin = None
@@ -50,10 +52,11 @@ class Account(AbstractModel):
         self._OriginRuleNum = None
         self._TotalQuota = None
         self._MemberId = None
+        self._Member = None
 
     @property
     def AppId(self):
-        r"""租户appid
+        r"""<p>租户appid</p>
         :rtype: str
         """
         return self._AppId
@@ -64,7 +67,7 @@ class Account(AbstractModel):
 
     @property
     def Uin(self):
-        r"""租户uin
+        r"""<p>租户uin</p>
         :rtype: str
         """
         return self._Uin
@@ -75,7 +78,7 @@ class Account(AbstractModel):
 
     @property
     def RemainQuota(self):
-        r"""剩余可用额度
+        r"""<p>剩余可用额度</p>
         :rtype: int
         """
         return self._RemainQuota
@@ -86,7 +89,7 @@ class Account(AbstractModel):
 
     @property
     def Nickname(self):
-        r"""租户名称
+        r"""<p>租户名称</p>
         :rtype: str
         """
         return self._Nickname
@@ -97,7 +100,7 @@ class Account(AbstractModel):
 
     @property
     def DispatchRuleNum(self):
-        r"""下发规则数
+        r"""<p>下发规则数</p>
         :rtype: int
         """
         return self._DispatchRuleNum
@@ -108,7 +111,7 @@ class Account(AbstractModel):
 
     @property
     def OriginRuleNum(self):
-        r"""产品已有规则数
+        r"""<p>产品已有规则数</p>
         :rtype: int
         """
         return self._OriginRuleNum
@@ -119,7 +122,7 @@ class Account(AbstractModel):
 
     @property
     def TotalQuota(self):
-        r"""总额度
+        r"""<p>总额度</p>
         :rtype: int
         """
         return self._TotalQuota
@@ -130,7 +133,7 @@ class Account(AbstractModel):
 
     @property
     def MemberId(self):
-        r"""成员Id
+        r"""<p>成员Id</p>
         :rtype: str
         """
         return self._MemberId
@@ -138,6 +141,17 @@ class Account(AbstractModel):
     @MemberId.setter
     def MemberId(self, MemberId):
         self._MemberId = MemberId
+
+    @property
+    def Member(self):
+        r"""<p>成员信息</p>
+        :rtype: :class:`tencentcloud.fwm.v20250611.models.MemberInfo`
+        """
+        return self._Member
+
+    @Member.setter
+    def Member(self, Member):
+        self._Member = Member
 
 
     def _deserialize(self, params):
@@ -149,6 +163,9 @@ class Account(AbstractModel):
         self._OriginRuleNum = params.get("OriginRuleNum")
         self._TotalQuota = params.get("TotalQuota")
         self._MemberId = params.get("MemberId")
+        if params.get("Member") is not None:
+            self._Member = MemberInfo()
+            self._Member._deserialize(params.get("Member"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -3620,12 +3637,15 @@ class DescribeEdgeAclRulesResponse(AbstractModel):
         :type Rules: list of EdgeAclRuleResp
         :param _AllTotalCount: 不过滤的总数
         :type AllTotalCount: int
+        :param _OccupiedBitmap: 已占用优先级位图，Base64 编码。解码后第 N 位（bit 0 起）为 1 表示优先级 N+1 已被占用：第 1 字节的 bit0 对应优先级 1，bit7 对应优先级 8，第 2 字节的 bit0 对应优先级 9，依此类推。长度 = ceil(最大优先级 / 8) 字节，超出位图长度的优先级视为空闲；空串表示该作用域下没有规则。该字段供前端在用户输入优先级时即时提示冲突。系统自动分配模式下同样返回，前端可忽略。作用域：互联网边界/NAT 边界按「规则组+方向」，VPC 边界/企业安全组按「规则组」。
+        :type OccupiedBitmap: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
         self._TotalCount = None
         self._Rules = None
         self._AllTotalCount = None
+        self._OccupiedBitmap = None
         self._RequestId = None
 
     @property
@@ -3662,6 +3682,17 @@ class DescribeEdgeAclRulesResponse(AbstractModel):
         self._AllTotalCount = AllTotalCount
 
     @property
+    def OccupiedBitmap(self):
+        r"""已占用优先级位图，Base64 编码。解码后第 N 位（bit 0 起）为 1 表示优先级 N+1 已被占用：第 1 字节的 bit0 对应优先级 1，bit7 对应优先级 8，第 2 字节的 bit0 对应优先级 9，依此类推。长度 = ceil(最大优先级 / 8) 字节，超出位图长度的优先级视为空闲；空串表示该作用域下没有规则。该字段供前端在用户输入优先级时即时提示冲突。系统自动分配模式下同样返回，前端可忽略。作用域：互联网边界/NAT 边界按「规则组+方向」，VPC 边界/企业安全组按「规则组」。
+        :rtype: str
+        """
+        return self._OccupiedBitmap
+
+    @OccupiedBitmap.setter
+    def OccupiedBitmap(self, OccupiedBitmap):
+        self._OccupiedBitmap = OccupiedBitmap
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -3682,6 +3713,7 @@ class DescribeEdgeAclRulesResponse(AbstractModel):
                 obj._deserialize(item)
                 self._Rules.append(obj)
         self._AllTotalCount = params.get("AllTotalCount")
+        self._OccupiedBitmap = params.get("OccupiedBitmap")
         self._RequestId = params.get("RequestId")
 
 
@@ -3829,12 +3861,15 @@ class DescribeNatAclRulesResponse(AbstractModel):
         :type TotalCount: int
         :param _AllTotalCount: 不过滤的总数
         :type AllTotalCount: int
+        :param _OccupiedBitmap: 已占用优先级位图，Base64 编码。解码后第 N 位（bit 0 起）为 1 表示优先级 N+1 已被占用：第 1 字节的 bit0 对应优先级 1，bit7 对应优先级 8，第 2 字节的 bit0 对应优先级 9，依此类推。长度 = ceil(最大优先级 / 8) 字节，超出位图长度的优先级视为空闲；空串表示该作用域下没有规则。该字段供前端在用户输入优先级时即时提示冲突。系统自动分配模式下同样返回，前端可忽略。作用域：互联网边界/NAT 边界按「规则组+方向」，VPC 边界/企业安全组按「规则组」。
+        :type OccupiedBitmap: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
         self._Rules = None
         self._TotalCount = None
         self._AllTotalCount = None
+        self._OccupiedBitmap = None
         self._RequestId = None
 
     @property
@@ -3871,6 +3906,17 @@ class DescribeNatAclRulesResponse(AbstractModel):
         self._AllTotalCount = AllTotalCount
 
     @property
+    def OccupiedBitmap(self):
+        r"""已占用优先级位图，Base64 编码。解码后第 N 位（bit 0 起）为 1 表示优先级 N+1 已被占用：第 1 字节的 bit0 对应优先级 1，bit7 对应优先级 8，第 2 字节的 bit0 对应优先级 9，依此类推。长度 = ceil(最大优先级 / 8) 字节，超出位图长度的优先级视为空闲；空串表示该作用域下没有规则。该字段供前端在用户输入优先级时即时提示冲突。系统自动分配模式下同样返回，前端可忽略。作用域：互联网边界/NAT 边界按「规则组+方向」，VPC 边界/企业安全组按「规则组」。
+        :rtype: str
+        """
+        return self._OccupiedBitmap
+
+    @OccupiedBitmap.setter
+    def OccupiedBitmap(self, OccupiedBitmap):
+        self._OccupiedBitmap = OccupiedBitmap
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -3891,6 +3937,7 @@ class DescribeNatAclRulesResponse(AbstractModel):
                 self._Rules.append(obj)
         self._TotalCount = params.get("TotalCount")
         self._AllTotalCount = params.get("AllTotalCount")
+        self._OccupiedBitmap = params.get("OccupiedBitmap")
         self._RequestId = params.get("RequestId")
 
 
@@ -4006,11 +4053,14 @@ class DescribeOrganMembersResponse(AbstractModel):
         :type TotalCount: int
         :param _Members: <p>集团成员列表</p>
         :type Members: list of OrganMemberItem
+        :param _WafSharerCandidates: <p>共享者列表</p>
+        :type WafSharerCandidates: list of MemberInfo
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
         self._TotalCount = None
         self._Members = None
+        self._WafSharerCandidates = None
         self._RequestId = None
 
     @property
@@ -4036,6 +4086,17 @@ class DescribeOrganMembersResponse(AbstractModel):
         self._Members = Members
 
     @property
+    def WafSharerCandidates(self):
+        r"""<p>共享者列表</p>
+        :rtype: list of MemberInfo
+        """
+        return self._WafSharerCandidates
+
+    @WafSharerCandidates.setter
+    def WafSharerCandidates(self, WafSharerCandidates):
+        self._WafSharerCandidates = WafSharerCandidates
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -4055,6 +4116,12 @@ class DescribeOrganMembersResponse(AbstractModel):
                 obj = OrganMemberItem()
                 obj._deserialize(item)
                 self._Members.append(obj)
+        if params.get("WafSharerCandidates") is not None:
+            self._WafSharerCandidates = []
+            for item in params.get("WafSharerCandidates"):
+                obj = MemberInfo()
+                obj._deserialize(item)
+                self._WafSharerCandidates.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -5206,12 +5273,15 @@ class DescribeSecurityGroupRulesResponse(AbstractModel):
         :type TotalCount: int
         :param _AllTotalCount: 不过滤的规则总数
         :type AllTotalCount: int
+        :param _OccupiedBitmap: 已占用优先级位图，Base64 编码。解码后第 N 位（bit 0 起）为 1 表示优先级 N+1 已被占用：第 1 字节的 bit0 对应优先级 1，bit7 对应优先级 8，第 2 字节的 bit0 对应优先级 9，依此类推。长度 = ceil(最大优先级 / 8) 字节，超出位图长度的优先级视为空闲；空串表示该作用域下没有规则。该字段供前端在用户输入优先级时即时提示冲突。系统自动分配模式下同样返回，前端可忽略。作用域：互联网边界/NAT 边界按「规则组+方向」，VPC 边界/企业安全组按「规则组」。
+        :type OccupiedBitmap: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
         self._Rules = None
         self._TotalCount = None
         self._AllTotalCount = None
+        self._OccupiedBitmap = None
         self._RequestId = None
 
     @property
@@ -5248,6 +5318,17 @@ class DescribeSecurityGroupRulesResponse(AbstractModel):
         self._AllTotalCount = AllTotalCount
 
     @property
+    def OccupiedBitmap(self):
+        r"""已占用优先级位图，Base64 编码。解码后第 N 位（bit 0 起）为 1 表示优先级 N+1 已被占用：第 1 字节的 bit0 对应优先级 1，bit7 对应优先级 8，第 2 字节的 bit0 对应优先级 9，依此类推。长度 = ceil(最大优先级 / 8) 字节，超出位图长度的优先级视为空闲；空串表示该作用域下没有规则。该字段供前端在用户输入优先级时即时提示冲突。系统自动分配模式下同样返回，前端可忽略。作用域：互联网边界/NAT 边界按「规则组+方向」，VPC 边界/企业安全组按「规则组」。
+        :rtype: str
+        """
+        return self._OccupiedBitmap
+
+    @OccupiedBitmap.setter
+    def OccupiedBitmap(self, OccupiedBitmap):
+        self._OccupiedBitmap = OccupiedBitmap
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -5268,6 +5349,7 @@ class DescribeSecurityGroupRulesResponse(AbstractModel):
                 self._Rules.append(obj)
         self._TotalCount = params.get("TotalCount")
         self._AllTotalCount = params.get("AllTotalCount")
+        self._OccupiedBitmap = params.get("OccupiedBitmap")
         self._RequestId = params.get("RequestId")
 
 
@@ -5908,12 +5990,15 @@ class DescribeVpcAclRulesResponse(AbstractModel):
         :type TotalCount: int
         :param _AllTotalCount: 不过滤的总数
         :type AllTotalCount: int
+        :param _OccupiedBitmap: 已占用优先级位图，Base64 编码。解码后第 N 位（bit 0 起）为 1 表示优先级 N+1 已被占用：第 1 字节的 bit0 对应优先级 1，bit7 对应优先级 8，第 2 字节的 bit0 对应优先级 9，依此类推。长度 = ceil(最大优先级 / 8) 字节，超出位图长度的优先级视为空闲；空串表示该作用域下没有规则。该字段供前端在用户输入优先级时即时提示冲突。系统自动分配模式下同样返回，前端可忽略。作用域：互联网边界/NAT 边界按「规则组+方向」，VPC 边界/企业安全组按「规则组」。
+        :type OccupiedBitmap: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
         self._Rules = None
         self._TotalCount = None
         self._AllTotalCount = None
+        self._OccupiedBitmap = None
         self._RequestId = None
 
     @property
@@ -5950,6 +6035,17 @@ class DescribeVpcAclRulesResponse(AbstractModel):
         self._AllTotalCount = AllTotalCount
 
     @property
+    def OccupiedBitmap(self):
+        r"""已占用优先级位图，Base64 编码。解码后第 N 位（bit 0 起）为 1 表示优先级 N+1 已被占用：第 1 字节的 bit0 对应优先级 1，bit7 对应优先级 8，第 2 字节的 bit0 对应优先级 9，依此类推。长度 = ceil(最大优先级 / 8) 字节，超出位图长度的优先级视为空闲；空串表示该作用域下没有规则。该字段供前端在用户输入优先级时即时提示冲突。系统自动分配模式下同样返回，前端可忽略。作用域：互联网边界/NAT 边界按「规则组+方向」，VPC 边界/企业安全组按「规则组」。
+        :rtype: str
+        """
+        return self._OccupiedBitmap
+
+    @OccupiedBitmap.setter
+    def OccupiedBitmap(self, OccupiedBitmap):
+        self._OccupiedBitmap = OccupiedBitmap
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -5970,6 +6066,7 @@ class DescribeVpcAclRulesResponse(AbstractModel):
                 self._Rules.append(obj)
         self._TotalCount = params.get("TotalCount")
         self._AllTotalCount = params.get("AllTotalCount")
+        self._OccupiedBitmap = params.get("OccupiedBitmap")
         self._RequestId = params.get("RequestId")
 
 
@@ -9131,6 +9228,18 @@ class OrganMemberItem(AbstractModel):
         :type IsCfwPostPay: int
         :param _SgFreeClaimed: <p>企业安全组免费额度领取态：0-未领用，1-已领用（永久领取态）</p>
         :type SgFreeClaimed: int
+        :param _WafPayStatus: <p>waf 购买状态</p><p>枚举值：</p><ul><li>1： 已购买</li><li>0： 未购买</li></ul>
+        :type WafPayStatus: int
+        :param _WafShareRole: <p>waf 角色</p>
+        :type WafShareRole: str
+        :param _WafSharer: <p>共享者信息</p>
+        :type WafSharer: :class:`tencentcloud.fwm.v20250611.models.MemberInfo`
+        :param _WafSharedUsers: <p>作为共享者时使用者列表</p>
+        :type WafSharedUsers: list of MemberInfo
+        :param _WafShareTaskPending: <p>该成员是否有进行中的 WAF 共享任务：0-无，1-有。为 1 时前端显示处理中并在变 0 后停止轮询</p><p>枚举值：</p><ul><li>0： 无</li><li>1： 有</li></ul>
+        :type WafShareTaskPending: int
+        :param _WafPendingUsers: <p>设置waf共享使用者中的用户列表</p>
+        :type WafPendingUsers: list of MemberInfo
         """
         self._MemberId = None
         self._AppId = None
@@ -9155,6 +9264,12 @@ class OrganMemberItem(AbstractModel):
         self._SgManaged = None
         self._IsCfwPostPay = None
         self._SgFreeClaimed = None
+        self._WafPayStatus = None
+        self._WafShareRole = None
+        self._WafSharer = None
+        self._WafSharedUsers = None
+        self._WafShareTaskPending = None
+        self._WafPendingUsers = None
 
     @property
     def MemberId(self):
@@ -9425,6 +9540,72 @@ class OrganMemberItem(AbstractModel):
     def SgFreeClaimed(self, SgFreeClaimed):
         self._SgFreeClaimed = SgFreeClaimed
 
+    @property
+    def WafPayStatus(self):
+        r"""<p>waf 购买状态</p><p>枚举值：</p><ul><li>1： 已购买</li><li>0： 未购买</li></ul>
+        :rtype: int
+        """
+        return self._WafPayStatus
+
+    @WafPayStatus.setter
+    def WafPayStatus(self, WafPayStatus):
+        self._WafPayStatus = WafPayStatus
+
+    @property
+    def WafShareRole(self):
+        r"""<p>waf 角色</p>
+        :rtype: str
+        """
+        return self._WafShareRole
+
+    @WafShareRole.setter
+    def WafShareRole(self, WafShareRole):
+        self._WafShareRole = WafShareRole
+
+    @property
+    def WafSharer(self):
+        r"""<p>共享者信息</p>
+        :rtype: :class:`tencentcloud.fwm.v20250611.models.MemberInfo`
+        """
+        return self._WafSharer
+
+    @WafSharer.setter
+    def WafSharer(self, WafSharer):
+        self._WafSharer = WafSharer
+
+    @property
+    def WafSharedUsers(self):
+        r"""<p>作为共享者时使用者列表</p>
+        :rtype: list of MemberInfo
+        """
+        return self._WafSharedUsers
+
+    @WafSharedUsers.setter
+    def WafSharedUsers(self, WafSharedUsers):
+        self._WafSharedUsers = WafSharedUsers
+
+    @property
+    def WafShareTaskPending(self):
+        r"""<p>该成员是否有进行中的 WAF 共享任务：0-无，1-有。为 1 时前端显示处理中并在变 0 后停止轮询</p><p>枚举值：</p><ul><li>0： 无</li><li>1： 有</li></ul>
+        :rtype: int
+        """
+        return self._WafShareTaskPending
+
+    @WafShareTaskPending.setter
+    def WafShareTaskPending(self, WafShareTaskPending):
+        self._WafShareTaskPending = WafShareTaskPending
+
+    @property
+    def WafPendingUsers(self):
+        r"""<p>设置waf共享使用者中的用户列表</p>
+        :rtype: list of MemberInfo
+        """
+        return self._WafPendingUsers
+
+    @WafPendingUsers.setter
+    def WafPendingUsers(self, WafPendingUsers):
+        self._WafPendingUsers = WafPendingUsers
+
 
     def _deserialize(self, params):
         self._MemberId = params.get("MemberId")
@@ -9452,6 +9633,24 @@ class OrganMemberItem(AbstractModel):
         self._SgManaged = params.get("SgManaged")
         self._IsCfwPostPay = params.get("IsCfwPostPay")
         self._SgFreeClaimed = params.get("SgFreeClaimed")
+        self._WafPayStatus = params.get("WafPayStatus")
+        self._WafShareRole = params.get("WafShareRole")
+        if params.get("WafSharer") is not None:
+            self._WafSharer = MemberInfo()
+            self._WafSharer._deserialize(params.get("WafSharer"))
+        if params.get("WafSharedUsers") is not None:
+            self._WafSharedUsers = []
+            for item in params.get("WafSharedUsers"):
+                obj = MemberInfo()
+                obj._deserialize(item)
+                self._WafSharedUsers.append(obj)
+        self._WafShareTaskPending = params.get("WafShareTaskPending")
+        if params.get("WafPendingUsers") is not None:
+            self._WafPendingUsers = []
+            for item in params.get("WafPendingUsers"):
+                obj = MemberInfo()
+                obj._deserialize(item)
+                self._WafPendingUsers.append(obj)
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -9967,23 +10166,26 @@ class ReceiveAccount(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Uin: 租户 uin
+        :param _Uin: <p>租户 uin</p>
         :type Uin: str
-        :param _Nickname: 租户名称
+        :param _Nickname: <p>租户名称</p>
         :type Nickname: str
-        :param _ReceiverType: 0=账号uin，1=账号组
+        :param _ReceiverType: <p>0=账号uin，1=账号组</p>
         :type ReceiverType: int
-        :param _Members: 只有ReceiverType 是 1 时 才返回账号列表
+        :param _Members: <p>只有ReceiverType 是 1 时 才返回账号列表</p>
         :type Members: list of MemberInfo
+        :param _AppId: <p>用户Id</p>
+        :type AppId: str
         """
         self._Uin = None
         self._Nickname = None
         self._ReceiverType = None
         self._Members = None
+        self._AppId = None
 
     @property
     def Uin(self):
-        r"""租户 uin
+        r"""<p>租户 uin</p>
         :rtype: str
         """
         return self._Uin
@@ -9994,7 +10196,7 @@ class ReceiveAccount(AbstractModel):
 
     @property
     def Nickname(self):
-        r"""租户名称
+        r"""<p>租户名称</p>
         :rtype: str
         """
         return self._Nickname
@@ -10005,7 +10207,7 @@ class ReceiveAccount(AbstractModel):
 
     @property
     def ReceiverType(self):
-        r"""0=账号uin，1=账号组
+        r"""<p>0=账号uin，1=账号组</p>
         :rtype: int
         """
         return self._ReceiverType
@@ -10016,7 +10218,7 @@ class ReceiveAccount(AbstractModel):
 
     @property
     def Members(self):
-        r"""只有ReceiverType 是 1 时 才返回账号列表
+        r"""<p>只有ReceiverType 是 1 时 才返回账号列表</p>
         :rtype: list of MemberInfo
         """
         return self._Members
@@ -10024,6 +10226,17 @@ class ReceiveAccount(AbstractModel):
     @Members.setter
     def Members(self, Members):
         self._Members = Members
+
+    @property
+    def AppId(self):
+        r"""<p>用户Id</p>
+        :rtype: str
+        """
+        return self._AppId
+
+    @AppId.setter
+    def AppId(self, AppId):
+        self._AppId = AppId
 
 
     def _deserialize(self, params):
@@ -10036,6 +10249,7 @@ class ReceiveAccount(AbstractModel):
                 obj = MemberInfo()
                 obj._deserialize(item)
                 self._Members.append(obj)
+        self._AppId = params.get("AppId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

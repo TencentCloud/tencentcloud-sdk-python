@@ -429,6 +429,29 @@ class CbsClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DeleteDiskSecurityConfigurations(self, request):
+        r"""本接口(DeleteDiskSecurityConfigurations)用于删除用户云盘安全配置
+
+        :param request: Request instance for DeleteDiskSecurityConfigurations.
+        :type request: :class:`tencentcloud.cbs.v20170312.models.DeleteDiskSecurityConfigurationsRequest`
+        :rtype: :class:`tencentcloud.cbs.v20170312.models.DeleteDiskSecurityConfigurationsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteDiskSecurityConfigurations", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteDiskSecurityConfigurationsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DeleteSnapshotGroup(self, request):
         r"""本接口（DeleteSnapshotGroup）用于删除快照组，一次调用仅支持删除一个快照组。
         * 默认会删除快照组内的所有快照；
@@ -592,6 +615,29 @@ class CbsClient(AbstractClient):
             body = self.call("DescribeDiskConfigQuota", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeDiskConfigQuotaResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeDiskSecurityConfigurations(self, request):
+        r"""本接口(DescribeDiskSecurityConfigurations)用来查询用户云硬盘安全配置
+
+        :param request: Request instance for DescribeDiskSecurityConfigurations.
+        :type request: :class:`tencentcloud.cbs.v20170312.models.DescribeDiskSecurityConfigurationsRequest`
+        :rtype: :class:`tencentcloud.cbs.v20170312.models.DescribeDiskSecurityConfigurationsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeDiskSecurityConfigurations", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeDiskSecurityConfigurationsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -1202,6 +1248,29 @@ class CbsClient(AbstractClient):
             body = self.call("ModifyDiskExtraPerformance", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyDiskExtraPerformanceResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyDiskSecurityConfigurations(self, request):
+        r"""本接口(ModifyDiskSecurityConfigurations)用于修改云硬盘安全配置
+
+        :param request: Request instance for ModifyDiskSecurityConfigurations.
+        :type request: :class:`tencentcloud.cbs.v20170312.models.ModifyDiskSecurityConfigurationsRequest`
+        :rtype: :class:`tencentcloud.cbs.v20170312.models.ModifyDiskSecurityConfigurationsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyDiskSecurityConfigurations", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyDiskSecurityConfigurationsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

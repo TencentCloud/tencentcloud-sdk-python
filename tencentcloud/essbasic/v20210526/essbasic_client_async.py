@@ -1541,6 +1541,29 @@ class EssbasicClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CreateBatchSignPinsUrl(
+            self,
+            request: models.CreateBatchSignPinsUrlRequest,
+            opts: Dict = None,
+    ) -> models.CreateBatchSignPinsUrlResponse:
+        """
+        通过此接口，可以创建小程序的批量设置员工授权pin码链接，企业员工可通过此链接跳转至小程序进行批量设置pin码。请确保生成链接时，该员工已经**加入**对应企业。
+
+        注意事项：
+        - 使用此接口生成链接，需要贵企业先开通 <font color="red">企业授权签署</font>功能。您可以在 <b>【腾讯电子签网页端控制台】->【更多】->【高级签署能力】</b>中找到该功能。
+        - OrganizationOpenIds中的企业需要在**同一个应用**下。
+        - 一次最多可以对**50**个企业设置pin码。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateBatchSignPinsUrl"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateBatchSignPinsUrlResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreateChannelFlowEvidenceReport(
             self,
             request: models.CreateChannelFlowEvidenceReportRequest,

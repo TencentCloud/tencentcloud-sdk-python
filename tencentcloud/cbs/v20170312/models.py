@@ -2955,6 +2955,85 @@ class DeleteDiskBackupsResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DeleteDiskSecurityConfigurationsRequest(AbstractModel):
+    r"""DeleteDiskSecurityConfigurations请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BindAutoSnapshotPolicy: 是否删除BindAutoSnapshotPolicy项配置， 为true时，删除
+        :type BindAutoSnapshotPolicy: bool
+        :param _BackupDeleteDisk: 是否删除BackupDeleteDisk项配置， 为true时，删除
+        :type BackupDeleteDisk: bool
+        """
+        self._BindAutoSnapshotPolicy = None
+        self._BackupDeleteDisk = None
+
+    @property
+    def BindAutoSnapshotPolicy(self):
+        r"""是否删除BindAutoSnapshotPolicy项配置， 为true时，删除
+        :rtype: bool
+        """
+        return self._BindAutoSnapshotPolicy
+
+    @BindAutoSnapshotPolicy.setter
+    def BindAutoSnapshotPolicy(self, BindAutoSnapshotPolicy):
+        self._BindAutoSnapshotPolicy = BindAutoSnapshotPolicy
+
+    @property
+    def BackupDeleteDisk(self):
+        r"""是否删除BackupDeleteDisk项配置， 为true时，删除
+        :rtype: bool
+        """
+        return self._BackupDeleteDisk
+
+    @BackupDeleteDisk.setter
+    def BackupDeleteDisk(self, BackupDeleteDisk):
+        self._BackupDeleteDisk = BackupDeleteDisk
+
+
+    def _deserialize(self, params):
+        self._BindAutoSnapshotPolicy = params.get("BindAutoSnapshotPolicy")
+        self._BackupDeleteDisk = params.get("BackupDeleteDisk")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteDiskSecurityConfigurationsResponse(AbstractModel):
+    r"""DeleteDiskSecurityConfigurations返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class DeleteSnapshotGroupRequest(AbstractModel):
     r"""DeleteSnapshotGroup请求参数结构体
 
@@ -3876,6 +3955,70 @@ class DescribeDiskConfigQuotaResponse(AbstractModel):
                 obj = DiskConfig()
                 obj._deserialize(item)
                 self._DiskConfigSet.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeDiskSecurityConfigurationsRequest(AbstractModel):
+    r"""DescribeDiskSecurityConfigurations请求参数结构体
+
+    """
+
+
+class DescribeDiskSecurityConfigurationsResponse(AbstractModel):
+    r"""DescribeDiskSecurityConfigurations返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BindAutoSnapshotPolicy: 默认绑定定期快照策略的可用区集合
+        :type BindAutoSnapshotPolicy: list of str
+        :param _BackupDeleteDisk: 默认执行被动销毁时快照备份的可用区集合
+        :type BackupDeleteDisk: list of str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._BindAutoSnapshotPolicy = None
+        self._BackupDeleteDisk = None
+        self._RequestId = None
+
+    @property
+    def BindAutoSnapshotPolicy(self):
+        r"""默认绑定定期快照策略的可用区集合
+        :rtype: list of str
+        """
+        return self._BindAutoSnapshotPolicy
+
+    @BindAutoSnapshotPolicy.setter
+    def BindAutoSnapshotPolicy(self, BindAutoSnapshotPolicy):
+        self._BindAutoSnapshotPolicy = BindAutoSnapshotPolicy
+
+    @property
+    def BackupDeleteDisk(self):
+        r"""默认执行被动销毁时快照备份的可用区集合
+        :rtype: list of str
+        """
+        return self._BackupDeleteDisk
+
+    @BackupDeleteDisk.setter
+    def BackupDeleteDisk(self, BackupDeleteDisk):
+        self._BackupDeleteDisk = BackupDeleteDisk
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._BindAutoSnapshotPolicy = params.get("BindAutoSnapshotPolicy")
+        self._BackupDeleteDisk = params.get("BackupDeleteDisk")
         self._RequestId = params.get("RequestId")
 
 
@@ -8159,6 +8302,85 @@ class ModifyDiskExtraPerformanceRequest(AbstractModel):
 
 class ModifyDiskExtraPerformanceResponse(AbstractModel):
     r"""ModifyDiskExtraPerformance返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyDiskSecurityConfigurationsRequest(AbstractModel):
+    r"""ModifyDiskSecurityConfigurations请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BindAutoSnapshotPolicy: <p>默认绑定定期快照策略的可用区集合</p>
+        :type BindAutoSnapshotPolicy: list of str
+        :param _BackupDeleteDisk: <p>默认执行被动销毁时快照备份的可用区集合</p>
+        :type BackupDeleteDisk: list of str
+        """
+        self._BindAutoSnapshotPolicy = None
+        self._BackupDeleteDisk = None
+
+    @property
+    def BindAutoSnapshotPolicy(self):
+        r"""<p>默认绑定定期快照策略的可用区集合</p>
+        :rtype: list of str
+        """
+        return self._BindAutoSnapshotPolicy
+
+    @BindAutoSnapshotPolicy.setter
+    def BindAutoSnapshotPolicy(self, BindAutoSnapshotPolicy):
+        self._BindAutoSnapshotPolicy = BindAutoSnapshotPolicy
+
+    @property
+    def BackupDeleteDisk(self):
+        r"""<p>默认执行被动销毁时快照备份的可用区集合</p>
+        :rtype: list of str
+        """
+        return self._BackupDeleteDisk
+
+    @BackupDeleteDisk.setter
+    def BackupDeleteDisk(self, BackupDeleteDisk):
+        self._BackupDeleteDisk = BackupDeleteDisk
+
+
+    def _deserialize(self, params):
+        self._BindAutoSnapshotPolicy = params.get("BindAutoSnapshotPolicy")
+        self._BackupDeleteDisk = params.get("BackupDeleteDisk")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyDiskSecurityConfigurationsResponse(AbstractModel):
+    r"""ModifyDiskSecurityConfigurations返回参数结构体
 
     """
 

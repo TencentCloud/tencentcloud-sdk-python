@@ -29,7 +29,7 @@ class CreateSavingPlanOrderRequest(AbstractModel):
         :type RegionId: int
         :param _ZoneId: <p>区域编码</p>
         :type ZoneId: int
-        :param _PrePayType: <p>预付费类型</p><p>枚举值：</p><ul><li>1： 全预费</li><li>2： 部分预付</li><li>3： 不预付</li></ul>
+        :param _PrePayType: <p>预付费类型</p><p>枚举值：</p><ul><li>1： 全预付</li><li>2： 部分预付</li><li>3： 不预付</li></ul>
         :type PrePayType: str
         :param _TimeSpan: <p>时长</p>
         :type TimeSpan: int
@@ -43,7 +43,7 @@ class CreateSavingPlanOrderRequest(AbstractModel):
         :type SpecifyEffectTime: str
         :param _ClientToken: <p>可重入ID</p>
         :type ClientToken: str
-        :param _CommitmentPeriod: <p>节省计划结算类型</p><p>枚举值：</p><ul><li>1： 小时结算包</li><li>2： 日结算包</li><li>3： 月结算包</li></ul><p>默认值：1</p><p>不填写是默认是小时结算包</p>
+        :param _CommitmentPeriod: <p>节省计划结算类型</p><p>枚举值：</p><ul><li>1： 小时结算包</li><li>2： 日结算包</li><li>3： 月结算包</li></ul><p>默认值：1</p><p>不填写时默认为小时结算包</p>
         :type CommitmentPeriod: int
         """
         self._RegionId = None
@@ -81,7 +81,7 @@ class CreateSavingPlanOrderRequest(AbstractModel):
 
     @property
     def PrePayType(self):
-        r"""<p>预付费类型</p><p>枚举值：</p><ul><li>1： 全预费</li><li>2： 部分预付</li><li>3： 不预付</li></ul>
+        r"""<p>预付费类型</p><p>枚举值：</p><ul><li>1： 全预付</li><li>2： 部分预付</li><li>3： 不预付</li></ul>
         :rtype: str
         """
         return self._PrePayType
@@ -158,7 +158,7 @@ class CreateSavingPlanOrderRequest(AbstractModel):
 
     @property
     def CommitmentPeriod(self):
-        r"""<p>节省计划结算类型</p><p>枚举值：</p><ul><li>1： 小时结算包</li><li>2： 日结算包</li><li>3： 月结算包</li></ul><p>默认值：1</p><p>不填写是默认是小时结算包</p>
+        r"""<p>节省计划结算类型</p><p>枚举值：</p><ul><li>1： 小时结算包</li><li>2： 日结算包</li><li>3： 月结算包</li></ul><p>默认值：1</p><p>不填写时默认为小时结算包</p>
         :rtype: int
         """
         return self._CommitmentPeriod
@@ -1042,13 +1042,13 @@ class SavingPlanCoverageDetail(AbstractModel):
         :type StartDate: str
         :param _EndDate: <p>费用结束日期，格式yyyy-MM-dd，目前与StartDate相等</p>
         :type EndDate: str
-        :param _SpCoveredAmount: <p>节省计划覆盖金额（即节省计划支付金额）</p>
+        :param _SpCoveredAmount: <p>节省计划覆盖金额（即节省计划支付金额）</p><p>单位：元</p>
         :type SpCoveredAmount: float
-        :param _SpUncoveredAmount: <p>节省计划未覆盖金额（即优惠后总价）</p>
+        :param _SpUncoveredAmount: <p>节省计划未覆盖金额（即优惠后总价）</p><p>单位：元</p>
         :type SpUncoveredAmount: float
-        :param _TotalRealAmount: <p>总支出（即节省计划未覆盖金额 + 节省计划覆盖金额）</p>
+        :param _TotalRealAmount: <p>总支出（即节省计划未覆盖金额 + 节省计划覆盖金额）</p><p>单位：元</p>
         :type TotalRealAmount: float
-        :param _ExpectedAmount: <p>按量计费预期金额（即折前价 * 折扣）</p>
+        :param _ExpectedAmount: <p>按量计费预期金额（即折前价 * 折扣）</p><p>单位：元</p>
         :type ExpectedAmount: float
         :param _SpCoverage: <p>覆盖率结果，取值为百分比值，取值范围[0,100]</p>
         :type SpCoverage: float
@@ -1157,7 +1157,7 @@ class SavingPlanCoverageDetail(AbstractModel):
 
     @property
     def SpCoveredAmount(self):
-        r"""<p>节省计划覆盖金额（即节省计划支付金额）</p>
+        r"""<p>节省计划覆盖金额（即节省计划支付金额）</p><p>单位：元</p>
         :rtype: float
         """
         return self._SpCoveredAmount
@@ -1168,7 +1168,7 @@ class SavingPlanCoverageDetail(AbstractModel):
 
     @property
     def SpUncoveredAmount(self):
-        r"""<p>节省计划未覆盖金额（即优惠后总价）</p>
+        r"""<p>节省计划未覆盖金额（即优惠后总价）</p><p>单位：元</p>
         :rtype: float
         """
         return self._SpUncoveredAmount
@@ -1179,7 +1179,7 @@ class SavingPlanCoverageDetail(AbstractModel):
 
     @property
     def TotalRealAmount(self):
-        r"""<p>总支出（即节省计划未覆盖金额 + 节省计划覆盖金额）</p>
+        r"""<p>总支出（即节省计划未覆盖金额 + 节省计划覆盖金额）</p><p>单位：元</p>
         :rtype: float
         """
         return self._TotalRealAmount
@@ -1190,7 +1190,7 @@ class SavingPlanCoverageDetail(AbstractModel):
 
     @property
     def ExpectedAmount(self):
-        r"""<p>按量计费预期金额（即折前价 * 折扣）</p>
+        r"""<p>按量计费预期金额（即折前价 * 折扣）</p><p>单位：元</p>
         :rtype: float
         """
         return self._ExpectedAmount
@@ -1938,7 +1938,7 @@ class SavingPlanUsageDetail(AbstractModel):
         :type PromiseAmount: str
         :param _NetSavings: <p>累计净节省金额（单位：元）</p>
         :type NetSavings: str
-        :param _UtilizationRate: <p>使用率</p>
+        :param _UtilizationRate: <p>使用率</p><p>单位：%</p><p>取值范围为[0, 100]，保留两位小数</p>
         :type UtilizationRate: float
         :param _LossAmount: <p>累计流失金额（单位：元）</p>
         :type LossAmount: str
@@ -2029,7 +2029,7 @@ class SavingPlanUsageDetail(AbstractModel):
 
     @property
     def UtilizationRate(self):
-        r"""<p>使用率</p>
+        r"""<p>使用率</p><p>单位：%</p><p>取值范围为[0, 100]，保留两位小数</p>
         :rtype: float
         """
         return self._UtilizationRate

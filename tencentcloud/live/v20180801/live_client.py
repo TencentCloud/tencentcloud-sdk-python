@@ -1193,6 +1193,52 @@ class LiveClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateManagedEditingLive(self, request):
+        r"""调用该接口，用于创建托管实时编辑。
+
+        :param request: Request instance for CreateManagedEditingLive.
+        :type request: :class:`tencentcloud.live.v20180801.models.CreateManagedEditingLiveRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.CreateManagedEditingLiveResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateManagedEditingLive", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateManagedEditingLiveResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def CreateManagedRealtimeSession(self, request):
+        r"""调用该接口，用于创建托管实时会话。
+
+        :param request: Request instance for CreateManagedRealtimeSession.
+        :type request: :class:`tencentcloud.live.v20180801.models.CreateManagedRealtimeSessionRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.CreateManagedRealtimeSessionResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateManagedRealtimeSession", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateManagedRealtimeSessionResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreatePullStreamConfig(self, request):
         r"""创建临时拉流转推任务，目前限制添加10条任务。
         该接口已下线,请使用新接口 CreateLivePullStreamTask。
@@ -2499,6 +2545,29 @@ class LiveClient(AbstractClient):
             body = self.call("DescribeAvatarEditingLive", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeAvatarEditingLiveResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeAvatarEditingSwitchResult(self, request):
+        r"""调用该接口，查询切换实时编辑场景后结果。
+
+        :param request: Request instance for DescribeAvatarEditingSwitchResult.
+        :type request: :class:`tencentcloud.live.v20180801.models.DescribeAvatarEditingSwitchResultRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.DescribeAvatarEditingSwitchResultResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeAvatarEditingSwitchResult", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeAvatarEditingSwitchResultResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -5243,6 +5312,29 @@ class LiveClient(AbstractClient):
             body = self.call("EnableOptimalSwitching", params, headers=headers)
             response = json.loads(body)
             model = models.EnableOptimalSwitchingResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def EnhanceAvatarEditingPrompt(self, request):
+        r"""调用该接口，用于增强实时编辑提示词。
+
+        :param request: Request instance for EnhanceAvatarEditingPrompt.
+        :type request: :class:`tencentcloud.live.v20180801.models.EnhanceAvatarEditingPromptRequest`
+        :rtype: :class:`tencentcloud.live.v20180801.models.EnhanceAvatarEditingPromptResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("EnhanceAvatarEditingPrompt", params, headers=headers)
+            response = json.loads(body)
+            model = models.EnhanceAvatarEditingPromptResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

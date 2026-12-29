@@ -14442,6 +14442,483 @@ class CreateLiveWatermarkRuleResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class CreateManagedEditingLiveRequest(AbstractModel):
+    r"""CreateManagedEditingLive请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ChannelId: <p>通道ID，这里是待编辑的直播流的源ID</p>
+        :type ChannelId: str
+        :param _ImageUrl: <p>各种编辑场景的参考图</p>
+        :type ImageUrl: str
+        :param _EditingType: <p>支持的编辑类型</p><p>枚举值：</p><ul><li>style_transfer： 整体风格迁移</li><li>virtual_tryon： 虚拟试穿</li><li>subject_replacement： 主体替换</li><li>background_replacement： 背景替换</li></ul><p>默认值：style_transfer</p>
+        :type EditingType: str
+        :param _RtmpUrls: <p>编辑后的结果转推的目的地址</p><p>可以为空，最多支持五个</p>
+        :type RtmpUrls: list of str
+        :param _Model: <p>实时编辑模型</p><p>枚举值：</p><ul><li>V-avatar-s2： avatar-s2</li><li>V-avatar-s3： avatar-s3</li></ul><p>默认值：V-avatar-s2</p>
+        :type Model: str
+        :param _Prompt: <p>待编辑的内容提示词</p><p>仅V-avatar-s3支持</p>
+        :type Prompt: str
+        :param _Images: <p>编辑所需要的源图片</p><p>仅V-avatar-s3使用</p>
+        :type Images: list of str
+        :param _Enhance: <p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>
+        :type Enhance: bool
+        :param _Resolution: <p>生成编辑视频的分辨率</p><p>枚举值：</p><ul><li>540p： 仅V-avatar-s2支持</li><li>720p： V-avatar-s2/s3均支持</li><li>1080p： V-avatar-s2/s3均支持</li></ul>
+        :type Resolution: str
+        """
+        self._ChannelId = None
+        self._ImageUrl = None
+        self._EditingType = None
+        self._RtmpUrls = None
+        self._Model = None
+        self._Prompt = None
+        self._Images = None
+        self._Enhance = None
+        self._Resolution = None
+
+    @property
+    def ChannelId(self):
+        r"""<p>通道ID，这里是待编辑的直播流的源ID</p>
+        :rtype: str
+        """
+        return self._ChannelId
+
+    @ChannelId.setter
+    def ChannelId(self, ChannelId):
+        self._ChannelId = ChannelId
+
+    @property
+    def ImageUrl(self):
+        r"""<p>各种编辑场景的参考图</p>
+        :rtype: str
+        """
+        return self._ImageUrl
+
+    @ImageUrl.setter
+    def ImageUrl(self, ImageUrl):
+        self._ImageUrl = ImageUrl
+
+    @property
+    def EditingType(self):
+        r"""<p>支持的编辑类型</p><p>枚举值：</p><ul><li>style_transfer： 整体风格迁移</li><li>virtual_tryon： 虚拟试穿</li><li>subject_replacement： 主体替换</li><li>background_replacement： 背景替换</li></ul><p>默认值：style_transfer</p>
+        :rtype: str
+        """
+        return self._EditingType
+
+    @EditingType.setter
+    def EditingType(self, EditingType):
+        self._EditingType = EditingType
+
+    @property
+    def RtmpUrls(self):
+        r"""<p>编辑后的结果转推的目的地址</p><p>可以为空，最多支持五个</p>
+        :rtype: list of str
+        """
+        return self._RtmpUrls
+
+    @RtmpUrls.setter
+    def RtmpUrls(self, RtmpUrls):
+        self._RtmpUrls = RtmpUrls
+
+    @property
+    def Model(self):
+        r"""<p>实时编辑模型</p><p>枚举值：</p><ul><li>V-avatar-s2： avatar-s2</li><li>V-avatar-s3： avatar-s3</li></ul><p>默认值：V-avatar-s2</p>
+        :rtype: str
+        """
+        return self._Model
+
+    @Model.setter
+    def Model(self, Model):
+        self._Model = Model
+
+    @property
+    def Prompt(self):
+        r"""<p>待编辑的内容提示词</p><p>仅V-avatar-s3支持</p>
+        :rtype: str
+        """
+        return self._Prompt
+
+    @Prompt.setter
+    def Prompt(self, Prompt):
+        self._Prompt = Prompt
+
+    @property
+    def Images(self):
+        r"""<p>编辑所需要的源图片</p><p>仅V-avatar-s3使用</p>
+        :rtype: list of str
+        """
+        return self._Images
+
+    @Images.setter
+    def Images(self, Images):
+        self._Images = Images
+
+    @property
+    def Enhance(self):
+        r"""<p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>
+        :rtype: bool
+        """
+        return self._Enhance
+
+    @Enhance.setter
+    def Enhance(self, Enhance):
+        self._Enhance = Enhance
+
+    @property
+    def Resolution(self):
+        r"""<p>生成编辑视频的分辨率</p><p>枚举值：</p><ul><li>540p： 仅V-avatar-s2支持</li><li>720p： V-avatar-s2/s3均支持</li><li>1080p： V-avatar-s2/s3均支持</li></ul>
+        :rtype: str
+        """
+        return self._Resolution
+
+    @Resolution.setter
+    def Resolution(self, Resolution):
+        self._Resolution = Resolution
+
+
+    def _deserialize(self, params):
+        self._ChannelId = params.get("ChannelId")
+        self._ImageUrl = params.get("ImageUrl")
+        self._EditingType = params.get("EditingType")
+        self._RtmpUrls = params.get("RtmpUrls")
+        self._Model = params.get("Model")
+        self._Prompt = params.get("Prompt")
+        self._Images = params.get("Images")
+        self._Enhance = params.get("Enhance")
+        self._Resolution = params.get("Resolution")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateManagedEditingLiveResponse(AbstractModel):
+    r"""CreateManagedEditingLive返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _LiveId: <p>实时编辑会话ID</p>
+        :type LiveId: str
+        :param _Status: <p>实时编辑会话的状态</p><p>枚举值：</p><ul><li>waiting： 等待中</li><li>on_live： 直播中</li><li>ending： 结束中</li><li>ended： 已结束</li><li>prepared： 准备中</li></ul>
+        :type Status: str
+        :param _ChannelId: <p>通道ID，这里是待编辑的直播流的源ID</p>
+        :type ChannelId: str
+        :param _Model: <p>当前使用的模型</p>
+        :type Model: str
+        :param _Rtc: <p>返回的托管rtc房间信息</p>
+        :type Rtc: :class:`tencentcloud.live.v20180801.models.LiveAvatarRtcInfo`
+        :param _RenderUid: <p>渲染端进入RTC 房间时用的用户 ID</p><p>编辑好的视频就是用这个身份发布出来的。要看编辑结果，订阅这个用户的流就行。</p>
+        :type RenderUid: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._LiveId = None
+        self._Status = None
+        self._ChannelId = None
+        self._Model = None
+        self._Rtc = None
+        self._RenderUid = None
+        self._RequestId = None
+
+    @property
+    def LiveId(self):
+        r"""<p>实时编辑会话ID</p>
+        :rtype: str
+        """
+        return self._LiveId
+
+    @LiveId.setter
+    def LiveId(self, LiveId):
+        self._LiveId = LiveId
+
+    @property
+    def Status(self):
+        r"""<p>实时编辑会话的状态</p><p>枚举值：</p><ul><li>waiting： 等待中</li><li>on_live： 直播中</li><li>ending： 结束中</li><li>ended： 已结束</li><li>prepared： 准备中</li></ul>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def ChannelId(self):
+        r"""<p>通道ID，这里是待编辑的直播流的源ID</p>
+        :rtype: str
+        """
+        return self._ChannelId
+
+    @ChannelId.setter
+    def ChannelId(self, ChannelId):
+        self._ChannelId = ChannelId
+
+    @property
+    def Model(self):
+        r"""<p>当前使用的模型</p>
+        :rtype: str
+        """
+        return self._Model
+
+    @Model.setter
+    def Model(self, Model):
+        self._Model = Model
+
+    @property
+    def Rtc(self):
+        r"""<p>返回的托管rtc房间信息</p>
+        :rtype: :class:`tencentcloud.live.v20180801.models.LiveAvatarRtcInfo`
+        """
+        return self._Rtc
+
+    @Rtc.setter
+    def Rtc(self, Rtc):
+        self._Rtc = Rtc
+
+    @property
+    def RenderUid(self):
+        r"""<p>渲染端进入RTC 房间时用的用户 ID</p><p>编辑好的视频就是用这个身份发布出来的。要看编辑结果，订阅这个用户的流就行。</p>
+        :rtype: str
+        """
+        return self._RenderUid
+
+    @RenderUid.setter
+    def RenderUid(self, RenderUid):
+        self._RenderUid = RenderUid
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._LiveId = params.get("LiveId")
+        self._Status = params.get("Status")
+        self._ChannelId = params.get("ChannelId")
+        self._Model = params.get("Model")
+        if params.get("Rtc") is not None:
+            self._Rtc = LiveAvatarRtcInfo()
+            self._Rtc._deserialize(params.get("Rtc"))
+        self._RenderUid = params.get("RenderUid")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateManagedRealtimeSessionRequest(AbstractModel):
+    r"""CreateManagedRealtimeSession请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ChannelId: <p>通道ID，这里是待编辑的直播流的源ID</p>
+        :type ChannelId: str
+        :param _ImageUrl: <p>各种编辑场景的参考图</p>
+        :type ImageUrl: str
+        :param _Persona: <p>数字人的人设</p><p>只指导数字人表现，最多 5 万字</p>
+        :type Persona: str
+        :param _IdleMotionEnabled: <p>待机动作：不传则沿用平台默认</p><p>枚举值：</p><ul><li>true： 开启</li><li>false： 关闭</li></ul><p>默认值：true</p>
+        :type IdleMotionEnabled: str
+        :param _Resolution: <p>输出的分辨率</p><p>枚举值：</p><ul><li>720p： 默认</li><li>1080p： 1080p</li></ul>
+        :type Resolution: str
+        :param _RtmpUrls: <p>实时会话视频转推的目的地址</p><p>可以为空，最多支持五个</p>
+        :type RtmpUrls: list of str
+        """
+        self._ChannelId = None
+        self._ImageUrl = None
+        self._Persona = None
+        self._IdleMotionEnabled = None
+        self._Resolution = None
+        self._RtmpUrls = None
+
+    @property
+    def ChannelId(self):
+        r"""<p>通道ID，这里是待编辑的直播流的源ID</p>
+        :rtype: str
+        """
+        return self._ChannelId
+
+    @ChannelId.setter
+    def ChannelId(self, ChannelId):
+        self._ChannelId = ChannelId
+
+    @property
+    def ImageUrl(self):
+        r"""<p>各种编辑场景的参考图</p>
+        :rtype: str
+        """
+        return self._ImageUrl
+
+    @ImageUrl.setter
+    def ImageUrl(self, ImageUrl):
+        self._ImageUrl = ImageUrl
+
+    @property
+    def Persona(self):
+        r"""<p>数字人的人设</p><p>只指导数字人表现，最多 5 万字</p>
+        :rtype: str
+        """
+        return self._Persona
+
+    @Persona.setter
+    def Persona(self, Persona):
+        self._Persona = Persona
+
+    @property
+    def IdleMotionEnabled(self):
+        r"""<p>待机动作：不传则沿用平台默认</p><p>枚举值：</p><ul><li>true： 开启</li><li>false： 关闭</li></ul><p>默认值：true</p>
+        :rtype: str
+        """
+        return self._IdleMotionEnabled
+
+    @IdleMotionEnabled.setter
+    def IdleMotionEnabled(self, IdleMotionEnabled):
+        self._IdleMotionEnabled = IdleMotionEnabled
+
+    @property
+    def Resolution(self):
+        r"""<p>输出的分辨率</p><p>枚举值：</p><ul><li>720p： 默认</li><li>1080p： 1080p</li></ul>
+        :rtype: str
+        """
+        return self._Resolution
+
+    @Resolution.setter
+    def Resolution(self, Resolution):
+        self._Resolution = Resolution
+
+    @property
+    def RtmpUrls(self):
+        r"""<p>实时会话视频转推的目的地址</p><p>可以为空，最多支持五个</p>
+        :rtype: list of str
+        """
+        return self._RtmpUrls
+
+    @RtmpUrls.setter
+    def RtmpUrls(self, RtmpUrls):
+        self._RtmpUrls = RtmpUrls
+
+
+    def _deserialize(self, params):
+        self._ChannelId = params.get("ChannelId")
+        self._ImageUrl = params.get("ImageUrl")
+        self._Persona = params.get("Persona")
+        self._IdleMotionEnabled = params.get("IdleMotionEnabled")
+        self._Resolution = params.get("Resolution")
+        self._RtmpUrls = params.get("RtmpUrls")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateManagedRealtimeSessionResponse(AbstractModel):
+    r"""CreateManagedRealtimeSession返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _LiveId: <p>实时会话ID</p>
+        :type LiveId: str
+        :param _Status: <p>实时会话的状态</p><p>枚举值：</p><ul><li>waiting： 等待中</li><li>on_live： 直播中</li><li>ending： 结束中</li><li>ended： 已结束</li><li>prepared： 准备中</li></ul>
+        :type Status: str
+        :param _ChannelId: <p>频道ID，这里是实时会话的频道ID</p>
+        :type ChannelId: str
+        :param _Rtc: <p>返回的托管rtc房间信息</p>
+        :type Rtc: :class:`tencentcloud.live.v20180801.models.LiveAvatarRtcInfo`
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._LiveId = None
+        self._Status = None
+        self._ChannelId = None
+        self._Rtc = None
+        self._RequestId = None
+
+    @property
+    def LiveId(self):
+        r"""<p>实时会话ID</p>
+        :rtype: str
+        """
+        return self._LiveId
+
+    @LiveId.setter
+    def LiveId(self, LiveId):
+        self._LiveId = LiveId
+
+    @property
+    def Status(self):
+        r"""<p>实时会话的状态</p><p>枚举值：</p><ul><li>waiting： 等待中</li><li>on_live： 直播中</li><li>ending： 结束中</li><li>ended： 已结束</li><li>prepared： 准备中</li></ul>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def ChannelId(self):
+        r"""<p>频道ID，这里是实时会话的频道ID</p>
+        :rtype: str
+        """
+        return self._ChannelId
+
+    @ChannelId.setter
+    def ChannelId(self, ChannelId):
+        self._ChannelId = ChannelId
+
+    @property
+    def Rtc(self):
+        r"""<p>返回的托管rtc房间信息</p>
+        :rtype: :class:`tencentcloud.live.v20180801.models.LiveAvatarRtcInfo`
+        """
+        return self._Rtc
+
+    @Rtc.setter
+    def Rtc(self, Rtc):
+        self._Rtc = Rtc
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._LiveId = params.get("LiveId")
+        self._Status = params.get("Status")
+        self._ChannelId = params.get("ChannelId")
+        if params.get("Rtc") is not None:
+            self._Rtc = LiveAvatarRtcInfo()
+            self._Rtc._deserialize(params.get("Rtc"))
+        self._RequestId = params.get("RequestId")
+
+
 class CreatePullStreamConfigRequest(AbstractModel):
     r"""CreatePullStreamConfig请求参数结构体
 
@@ -20245,6 +20722,235 @@ class DescribeAvatarEditingLiveResponse(AbstractModel):
         self._StartTime = params.get("StartTime")
         self._EndTime = params.get("EndTime")
         self._TraceId = params.get("TraceId")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeAvatarEditingSwitchResultRequest(AbstractModel):
+    r"""DescribeAvatarEditingSwitchResult请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ChannelId: <p>通道ID，通常是待编辑的直播流的源ID</p>
+        :type ChannelId: str
+        :param _SwitchId: <p>编辑ID</p><p>调用SwitchAvatarEditingScene接口返回的ID</p>
+        :type SwitchId: str
+        """
+        self._ChannelId = None
+        self._SwitchId = None
+
+    @property
+    def ChannelId(self):
+        r"""<p>通道ID，通常是待编辑的直播流的源ID</p>
+        :rtype: str
+        """
+        return self._ChannelId
+
+    @ChannelId.setter
+    def ChannelId(self, ChannelId):
+        self._ChannelId = ChannelId
+
+    @property
+    def SwitchId(self):
+        r"""<p>编辑ID</p><p>调用SwitchAvatarEditingScene接口返回的ID</p>
+        :rtype: str
+        """
+        return self._SwitchId
+
+    @SwitchId.setter
+    def SwitchId(self, SwitchId):
+        self._SwitchId = SwitchId
+
+
+    def _deserialize(self, params):
+        self._ChannelId = params.get("ChannelId")
+        self._SwitchId = params.get("SwitchId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAvatarEditingSwitchResultResponse(AbstractModel):
+    r"""DescribeAvatarEditingSwitchResult返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ChannelId: <p>通道ID，通常是待编辑的直播流的源ID</p>
+        :type ChannelId: str
+        :param _LiveId: <p>实时编辑会话ID</p>
+        :type LiveId: str
+        :param _Status: <p>实时会话流的状态</p><p>枚举值：</p><ul><li>pending： 已受理</li><li>success： 成功</li><li>failed： 失败</li><li>timeout： 超时</li><li>not_found： 无该 SwitchId</li></ul>
+        :type Status: str
+        :param _Code: <p>业务失败码</p><p>为空，表示成功</p>
+        :type Code: str
+        :param _Message: <p>失败原因</p><p>成功时为空</p>
+        :type Message: str
+        :param _SeqId: <p>该连接上发出的信令ID</p>
+        :type SeqId: str
+        :param _ConnId: <p>该连接版本号</p>
+        :type ConnId: str
+        :param _SubmitTime: <p>提交时间</p>
+        :type SubmitTime: str
+        :param _FinishTime: <p>任务完成的时间</p>
+        :type FinishTime: str
+        :param _SwitchId: <p>生成的编辑 ID</p>
+        :type SwitchId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ChannelId = None
+        self._LiveId = None
+        self._Status = None
+        self._Code = None
+        self._Message = None
+        self._SeqId = None
+        self._ConnId = None
+        self._SubmitTime = None
+        self._FinishTime = None
+        self._SwitchId = None
+        self._RequestId = None
+
+    @property
+    def ChannelId(self):
+        r"""<p>通道ID，通常是待编辑的直播流的源ID</p>
+        :rtype: str
+        """
+        return self._ChannelId
+
+    @ChannelId.setter
+    def ChannelId(self, ChannelId):
+        self._ChannelId = ChannelId
+
+    @property
+    def LiveId(self):
+        r"""<p>实时编辑会话ID</p>
+        :rtype: str
+        """
+        return self._LiveId
+
+    @LiveId.setter
+    def LiveId(self, LiveId):
+        self._LiveId = LiveId
+
+    @property
+    def Status(self):
+        r"""<p>实时会话流的状态</p><p>枚举值：</p><ul><li>pending： 已受理</li><li>success： 成功</li><li>failed： 失败</li><li>timeout： 超时</li><li>not_found： 无该 SwitchId</li></ul>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def Code(self):
+        r"""<p>业务失败码</p><p>为空，表示成功</p>
+        :rtype: str
+        """
+        return self._Code
+
+    @Code.setter
+    def Code(self, Code):
+        self._Code = Code
+
+    @property
+    def Message(self):
+        r"""<p>失败原因</p><p>成功时为空</p>
+        :rtype: str
+        """
+        return self._Message
+
+    @Message.setter
+    def Message(self, Message):
+        self._Message = Message
+
+    @property
+    def SeqId(self):
+        r"""<p>该连接上发出的信令ID</p>
+        :rtype: str
+        """
+        return self._SeqId
+
+    @SeqId.setter
+    def SeqId(self, SeqId):
+        self._SeqId = SeqId
+
+    @property
+    def ConnId(self):
+        r"""<p>该连接版本号</p>
+        :rtype: str
+        """
+        return self._ConnId
+
+    @ConnId.setter
+    def ConnId(self, ConnId):
+        self._ConnId = ConnId
+
+    @property
+    def SubmitTime(self):
+        r"""<p>提交时间</p>
+        :rtype: str
+        """
+        return self._SubmitTime
+
+    @SubmitTime.setter
+    def SubmitTime(self, SubmitTime):
+        self._SubmitTime = SubmitTime
+
+    @property
+    def FinishTime(self):
+        r"""<p>任务完成的时间</p>
+        :rtype: str
+        """
+        return self._FinishTime
+
+    @FinishTime.setter
+    def FinishTime(self, FinishTime):
+        self._FinishTime = FinishTime
+
+    @property
+    def SwitchId(self):
+        r"""<p>生成的编辑 ID</p>
+        :rtype: str
+        """
+        return self._SwitchId
+
+    @SwitchId.setter
+    def SwitchId(self, SwitchId):
+        self._SwitchId = SwitchId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._ChannelId = params.get("ChannelId")
+        self._LiveId = params.get("LiveId")
+        self._Status = params.get("Status")
+        self._Code = params.get("Code")
+        self._Message = params.get("Message")
+        self._SeqId = params.get("SeqId")
+        self._ConnId = params.get("ConnId")
+        self._SubmitTime = params.get("SubmitTime")
+        self._FinishTime = params.get("FinishTime")
+        self._SwitchId = params.get("SwitchId")
         self._RequestId = params.get("RequestId")
 
 
@@ -36505,6 +37211,115 @@ class EnableOptimalSwitchingResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class EnhanceAvatarEditingPromptRequest(AbstractModel):
+    r"""EnhanceAvatarEditingPrompt请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ChannelId: <p>通道ID，这里是待编辑的直播流的源ID</p>
+        :type ChannelId: str
+        :param _Prompt: <p>用户写的原始、口语化的编辑要求（自然语言），不是增强后的结果</p>
+        :type Prompt: str
+        :param _ImageUrls: <p>需要提示词增强的图片</p><p>最大只能支持两张</p>
+        :type ImageUrls: list of str
+        """
+        self._ChannelId = None
+        self._Prompt = None
+        self._ImageUrls = None
+
+    @property
+    def ChannelId(self):
+        r"""<p>通道ID，这里是待编辑的直播流的源ID</p>
+        :rtype: str
+        """
+        return self._ChannelId
+
+    @ChannelId.setter
+    def ChannelId(self, ChannelId):
+        self._ChannelId = ChannelId
+
+    @property
+    def Prompt(self):
+        r"""<p>用户写的原始、口语化的编辑要求（自然语言），不是增强后的结果</p>
+        :rtype: str
+        """
+        return self._Prompt
+
+    @Prompt.setter
+    def Prompt(self, Prompt):
+        self._Prompt = Prompt
+
+    @property
+    def ImageUrls(self):
+        r"""<p>需要提示词增强的图片</p><p>最大只能支持两张</p>
+        :rtype: list of str
+        """
+        return self._ImageUrls
+
+    @ImageUrls.setter
+    def ImageUrls(self, ImageUrls):
+        self._ImageUrls = ImageUrls
+
+
+    def _deserialize(self, params):
+        self._ChannelId = params.get("ChannelId")
+        self._Prompt = params.get("Prompt")
+        self._ImageUrls = params.get("ImageUrls")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class EnhanceAvatarEditingPromptResponse(AbstractModel):
+    r"""EnhanceAvatarEditingPrompt返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Prompt: <p>平台做一次同步「改写/扩写」，产出一段可直接用于实时编辑的完整指令。</p><p>使用该提示词，创建以及切换都不再需要提示词增强，Enhance可以置为false</p>
+        :type Prompt: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Prompt = None
+        self._RequestId = None
+
+    @property
+    def Prompt(self):
+        r"""<p>平台做一次同步「改写/扩写」，产出一段可直接用于实时编辑的完整指令。</p><p>使用该提示词，创建以及切换都不再需要提示词增强，Enhance可以置为false</p>
+        :rtype: str
+        """
+        return self._Prompt
+
+    @Prompt.setter
+    def Prompt(self, Prompt):
+        self._Prompt = Prompt
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Prompt = params.get("Prompt")
+        self._RequestId = params.get("RequestId")
+
+
 class FlvSpecialParam(AbstractModel):
     r"""flv格式特殊配置
 
@@ -38143,6 +38958,117 @@ class LiveAvatarMaterials(AbstractModel):
         self._ImageId = params.get("ImageId")
         self._Kind = params.get("Kind")
         self._UserText = params.get("UserText")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class LiveAvatarRtcInfo(AbstractModel):
+    r"""实时数字人RTC信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Provider: <p>RTC供应商</p><p>trtc / artc / agora / volcengine</p>
+        :type Provider: str
+        :param _AppId: <p>RTC 应用 ID</p>
+        :type AppId: str
+        :param _ChannelId: <p>RTC 频道 ID（房间号）</p>
+        :type ChannelId: str
+        :param _UserId: <p>结果流用户 ID</p>
+        :type UserId: str
+        :param _Token: <p>与 user_id 匹配的鉴权凭证</p>
+        :type Token: str
+        :param _TokenExpireAt: <p>秒级 Unix 过期时间</p>
+        :type TokenExpireAt: str
+        """
+        self._Provider = None
+        self._AppId = None
+        self._ChannelId = None
+        self._UserId = None
+        self._Token = None
+        self._TokenExpireAt = None
+
+    @property
+    def Provider(self):
+        r"""<p>RTC供应商</p><p>trtc / artc / agora / volcengine</p>
+        :rtype: str
+        """
+        return self._Provider
+
+    @Provider.setter
+    def Provider(self, Provider):
+        self._Provider = Provider
+
+    @property
+    def AppId(self):
+        r"""<p>RTC 应用 ID</p>
+        :rtype: str
+        """
+        return self._AppId
+
+    @AppId.setter
+    def AppId(self, AppId):
+        self._AppId = AppId
+
+    @property
+    def ChannelId(self):
+        r"""<p>RTC 频道 ID（房间号）</p>
+        :rtype: str
+        """
+        return self._ChannelId
+
+    @ChannelId.setter
+    def ChannelId(self, ChannelId):
+        self._ChannelId = ChannelId
+
+    @property
+    def UserId(self):
+        r"""<p>结果流用户 ID</p>
+        :rtype: str
+        """
+        return self._UserId
+
+    @UserId.setter
+    def UserId(self, UserId):
+        self._UserId = UserId
+
+    @property
+    def Token(self):
+        r"""<p>与 user_id 匹配的鉴权凭证</p>
+        :rtype: str
+        """
+        return self._Token
+
+    @Token.setter
+    def Token(self, Token):
+        self._Token = Token
+
+    @property
+    def TokenExpireAt(self):
+        r"""<p>秒级 Unix 过期时间</p>
+        :rtype: str
+        """
+        return self._TokenExpireAt
+
+    @TokenExpireAt.setter
+    def TokenExpireAt(self, TokenExpireAt):
+        self._TokenExpireAt = TokenExpireAt
+
+
+    def _deserialize(self, params):
+        self._Provider = params.get("Provider")
+        self._AppId = params.get("AppId")
+        self._ChannelId = params.get("ChannelId")
+        self._UserId = params.get("UserId")
+        self._Token = params.get("Token")
+        self._TokenExpireAt = params.get("TokenExpireAt")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

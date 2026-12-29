@@ -5085,23 +5085,26 @@ class DescribeUserSAMLConfigResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SAMLMetadata: SAML元数据文档
+        :param _SAMLMetadata: <p>SAML元数据文档</p>
         :type SAMLMetadata: str
-        :param _Status: 状态：0:未设置，11:已开启，2:已禁用
+        :param _Status: <p>状态：0:未设置，11:已开启，2:已禁用</p>
         :type Status: int
-        :param _AuxiliaryDomain: 辅助域名
+        :param _AuxiliaryDomain: <p>辅助域名</p>
         :type AuxiliaryDomain: str
+        :param _Certificates: <p>SAML身份提供商的 X.509 证书概要信息</p>
+        :type Certificates: list of IdPMetadataCertificate
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
         self._SAMLMetadata = None
         self._Status = None
         self._AuxiliaryDomain = None
+        self._Certificates = None
         self._RequestId = None
 
     @property
     def SAMLMetadata(self):
-        r"""SAML元数据文档
+        r"""<p>SAML元数据文档</p>
         :rtype: str
         """
         return self._SAMLMetadata
@@ -5112,7 +5115,7 @@ class DescribeUserSAMLConfigResponse(AbstractModel):
 
     @property
     def Status(self):
-        r"""状态：0:未设置，11:已开启，2:已禁用
+        r"""<p>状态：0:未设置，11:已开启，2:已禁用</p>
         :rtype: int
         """
         return self._Status
@@ -5123,7 +5126,7 @@ class DescribeUserSAMLConfigResponse(AbstractModel):
 
     @property
     def AuxiliaryDomain(self):
-        r"""辅助域名
+        r"""<p>辅助域名</p>
         :rtype: str
         """
         return self._AuxiliaryDomain
@@ -5131,6 +5134,17 @@ class DescribeUserSAMLConfigResponse(AbstractModel):
     @AuxiliaryDomain.setter
     def AuxiliaryDomain(self, AuxiliaryDomain):
         self._AuxiliaryDomain = AuxiliaryDomain
+
+    @property
+    def Certificates(self):
+        r"""<p>SAML身份提供商的 X.509 证书概要信息</p>
+        :rtype: list of IdPMetadataCertificate
+        """
+        return self._Certificates
+
+    @Certificates.setter
+    def Certificates(self, Certificates):
+        self._Certificates = Certificates
 
     @property
     def RequestId(self):
@@ -5148,6 +5162,12 @@ class DescribeUserSAMLConfigResponse(AbstractModel):
         self._SAMLMetadata = params.get("SAMLMetadata")
         self._Status = params.get("Status")
         self._AuxiliaryDomain = params.get("AuxiliaryDomain")
+        if params.get("Certificates") is not None:
+            self._Certificates = []
+            for item in params.get("Certificates"):
+                obj = IdPMetadataCertificate()
+                obj._deserialize(item)
+                self._Certificates.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -6468,14 +6488,14 @@ class GetSAMLProviderRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Name: SAML身份提供商名称
+        :param _Name: <p>SAML身份提供商名称</p>
         :type Name: str
         """
         self._Name = None
 
     @property
     def Name(self):
-        r"""SAML身份提供商名称
+        r"""<p>SAML身份提供商名称</p>
         :rtype: str
         """
         return self._Name
@@ -6504,16 +6524,18 @@ class GetSAMLProviderResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Name: SAML身份提供商名称
+        :param _Name: <p>SAML身份提供商名称</p>
         :type Name: str
-        :param _Description: SAML身份提供商描述
+        :param _Description: <p>SAML身份提供商描述</p>
         :type Description: str
-        :param _CreateTime: SAML身份提供商创建时间
+        :param _CreateTime: <p>SAML身份提供商创建时间</p>
         :type CreateTime: str
-        :param _ModifyTime: SAML身份提供商上次修改时间
+        :param _ModifyTime: <p>SAML身份提供商上次修改时间</p>
         :type ModifyTime: str
-        :param _SAMLMetadata: SAML身份提供商元数据文档
+        :param _SAMLMetadata: <p>SAML身份提供商元数据文档</p>
         :type SAMLMetadata: str
+        :param _Certificates: <p>SAML身份提供商的 X.509 证书概要信息</p>
+        :type Certificates: list of IdPMetadataCertificate
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -6522,11 +6544,12 @@ class GetSAMLProviderResponse(AbstractModel):
         self._CreateTime = None
         self._ModifyTime = None
         self._SAMLMetadata = None
+        self._Certificates = None
         self._RequestId = None
 
     @property
     def Name(self):
-        r"""SAML身份提供商名称
+        r"""<p>SAML身份提供商名称</p>
         :rtype: str
         """
         return self._Name
@@ -6537,7 +6560,7 @@ class GetSAMLProviderResponse(AbstractModel):
 
     @property
     def Description(self):
-        r"""SAML身份提供商描述
+        r"""<p>SAML身份提供商描述</p>
         :rtype: str
         """
         return self._Description
@@ -6548,7 +6571,7 @@ class GetSAMLProviderResponse(AbstractModel):
 
     @property
     def CreateTime(self):
-        r"""SAML身份提供商创建时间
+        r"""<p>SAML身份提供商创建时间</p>
         :rtype: str
         """
         return self._CreateTime
@@ -6559,7 +6582,7 @@ class GetSAMLProviderResponse(AbstractModel):
 
     @property
     def ModifyTime(self):
-        r"""SAML身份提供商上次修改时间
+        r"""<p>SAML身份提供商上次修改时间</p>
         :rtype: str
         """
         return self._ModifyTime
@@ -6570,7 +6593,7 @@ class GetSAMLProviderResponse(AbstractModel):
 
     @property
     def SAMLMetadata(self):
-        r"""SAML身份提供商元数据文档
+        r"""<p>SAML身份提供商元数据文档</p>
         :rtype: str
         """
         return self._SAMLMetadata
@@ -6578,6 +6601,17 @@ class GetSAMLProviderResponse(AbstractModel):
     @SAMLMetadata.setter
     def SAMLMetadata(self, SAMLMetadata):
         self._SAMLMetadata = SAMLMetadata
+
+    @property
+    def Certificates(self):
+        r"""<p>SAML身份提供商的 X.509 证书概要信息</p>
+        :rtype: list of IdPMetadataCertificate
+        """
+        return self._Certificates
+
+    @Certificates.setter
+    def Certificates(self, Certificates):
+        self._Certificates = Certificates
 
     @property
     def RequestId(self):
@@ -6597,6 +6631,12 @@ class GetSAMLProviderResponse(AbstractModel):
         self._CreateTime = params.get("CreateTime")
         self._ModifyTime = params.get("ModifyTime")
         self._SAMLMetadata = params.get("SAMLMetadata")
+        if params.get("Certificates") is not None:
+            self._Certificates = []
+            for item in params.get("Certificates"):
+                obj = IdPMetadataCertificate()
+                obj._deserialize(item)
+                self._Certificates.append(obj)
         self._RequestId = params.get("RequestId")
 
 
@@ -7410,31 +7450,33 @@ class GroupMemberInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Uid: 子用户 Uid。
+        :param _Uid: <p>子用户 Uid。</p>
         :type Uid: int
-        :param _Uin: 子用户 Uin。
+        :param _Uin: <p>子用户 Uin。</p>
         :type Uin: int
-        :param _Name: 子用户名称。
+        :param _Name: <p>子用户名称。</p>
         :type Name: str
-        :param _PhoneNum: 手机号。
+        :param _PhoneNum: <p>手机号。</p>
         :type PhoneNum: str
-        :param _CountryCode: 手机区域代码。
+        :param _CountryCode: <p>手机区域代码。</p>
         :type CountryCode: str
-        :param _PhoneFlag: 是否已验证手机。0-未验证  1-验证
+        :param _PhoneFlag: <p>是否已验证手机。0-未验证  1-验证</p>
         :type PhoneFlag: int
-        :param _Email: 邮箱地址。
+        :param _Email: <p>邮箱地址。</p>
         :type Email: str
-        :param _EmailFlag: 是否已验证邮箱。0-未验证  1-验证
+        :param _EmailFlag: <p>是否已验证邮箱。0-未验证  1-验证</p>
         :type EmailFlag: int
-        :param _UserType: 用户类型。1-全局协作者 2-项目协作者 3-消息接收者
+        :param _UserType: <p>用户类型。1-全局协作者 2-项目协作者 3-消息接收者</p>
         :type UserType: int
-        :param _CreateTime: 创建时间。
+        :param _CreateTime: <p>创建时间。</p>
         :type CreateTime: str
-        :param _IsReceiverOwner: 是否为主消息接收人。0-否 1-是
+        :param _IsReceiverOwner: <p>是否为主消息接收人。0-否 1-是</p>
         :type IsReceiverOwner: int
-        :param _Remark: 昵称
+        :param _Remark: <p>昵称</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Remark: str
+        :param _JoinTime: <p>用户组员添加时间。</p>
+        :type JoinTime: str
         """
         self._Uid = None
         self._Uin = None
@@ -7448,10 +7490,11 @@ class GroupMemberInfo(AbstractModel):
         self._CreateTime = None
         self._IsReceiverOwner = None
         self._Remark = None
+        self._JoinTime = None
 
     @property
     def Uid(self):
-        r"""子用户 Uid。
+        r"""<p>子用户 Uid。</p>
         :rtype: int
         """
         return self._Uid
@@ -7462,7 +7505,7 @@ class GroupMemberInfo(AbstractModel):
 
     @property
     def Uin(self):
-        r"""子用户 Uin。
+        r"""<p>子用户 Uin。</p>
         :rtype: int
         """
         return self._Uin
@@ -7473,7 +7516,7 @@ class GroupMemberInfo(AbstractModel):
 
     @property
     def Name(self):
-        r"""子用户名称。
+        r"""<p>子用户名称。</p>
         :rtype: str
         """
         return self._Name
@@ -7484,7 +7527,7 @@ class GroupMemberInfo(AbstractModel):
 
     @property
     def PhoneNum(self):
-        r"""手机号。
+        r"""<p>手机号。</p>
         :rtype: str
         """
         return self._PhoneNum
@@ -7495,7 +7538,7 @@ class GroupMemberInfo(AbstractModel):
 
     @property
     def CountryCode(self):
-        r"""手机区域代码。
+        r"""<p>手机区域代码。</p>
         :rtype: str
         """
         return self._CountryCode
@@ -7506,7 +7549,7 @@ class GroupMemberInfo(AbstractModel):
 
     @property
     def PhoneFlag(self):
-        r"""是否已验证手机。0-未验证  1-验证
+        r"""<p>是否已验证手机。0-未验证  1-验证</p>
         :rtype: int
         """
         return self._PhoneFlag
@@ -7517,7 +7560,7 @@ class GroupMemberInfo(AbstractModel):
 
     @property
     def Email(self):
-        r"""邮箱地址。
+        r"""<p>邮箱地址。</p>
         :rtype: str
         """
         return self._Email
@@ -7528,7 +7571,7 @@ class GroupMemberInfo(AbstractModel):
 
     @property
     def EmailFlag(self):
-        r"""是否已验证邮箱。0-未验证  1-验证
+        r"""<p>是否已验证邮箱。0-未验证  1-验证</p>
         :rtype: int
         """
         return self._EmailFlag
@@ -7539,7 +7582,7 @@ class GroupMemberInfo(AbstractModel):
 
     @property
     def UserType(self):
-        r"""用户类型。1-全局协作者 2-项目协作者 3-消息接收者
+        r"""<p>用户类型。1-全局协作者 2-项目协作者 3-消息接收者</p>
         :rtype: int
         """
         return self._UserType
@@ -7550,7 +7593,7 @@ class GroupMemberInfo(AbstractModel):
 
     @property
     def CreateTime(self):
-        r"""创建时间。
+        r"""<p>创建时间。</p>
         :rtype: str
         """
         return self._CreateTime
@@ -7561,7 +7604,7 @@ class GroupMemberInfo(AbstractModel):
 
     @property
     def IsReceiverOwner(self):
-        r"""是否为主消息接收人。0-否 1-是
+        r"""<p>是否为主消息接收人。0-否 1-是</p>
         :rtype: int
         """
         return self._IsReceiverOwner
@@ -7572,7 +7615,7 @@ class GroupMemberInfo(AbstractModel):
 
     @property
     def Remark(self):
-        r"""昵称
+        r"""<p>昵称</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: str
         """
@@ -7581,6 +7624,17 @@ class GroupMemberInfo(AbstractModel):
     @Remark.setter
     def Remark(self, Remark):
         self._Remark = Remark
+
+    @property
+    def JoinTime(self):
+        r"""<p>用户组员添加时间。</p>
+        :rtype: str
+        """
+        return self._JoinTime
+
+    @JoinTime.setter
+    def JoinTime(self, JoinTime):
+        self._JoinTime = JoinTime
 
 
     def _deserialize(self, params):
@@ -7596,6 +7650,73 @@ class GroupMemberInfo(AbstractModel):
         self._CreateTime = params.get("CreateTime")
         self._IsReceiverOwner = params.get("IsReceiverOwner")
         self._Remark = params.get("Remark")
+        self._JoinTime = params.get("JoinTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class IdPMetadataCertificate(AbstractModel):
+    r"""SAML身份提供商的 X.509 证书概要信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Fingerprint: <p>证书的 SHA-256 指纹。</p>
+        :type Fingerprint: str
+        :param _NotBefore: <p>证书生效时间，格式为 YYYY-MM-DD HH:mm:ss。</p>
+        :type NotBefore: str
+        :param _NotAfter: <p>证书过期时间，格式为 YYYY-MM-DD HH:mm:ss。</p>
+        :type NotAfter: str
+        """
+        self._Fingerprint = None
+        self._NotBefore = None
+        self._NotAfter = None
+
+    @property
+    def Fingerprint(self):
+        r"""<p>证书的 SHA-256 指纹。</p>
+        :rtype: str
+        """
+        return self._Fingerprint
+
+    @Fingerprint.setter
+    def Fingerprint(self, Fingerprint):
+        self._Fingerprint = Fingerprint
+
+    @property
+    def NotBefore(self):
+        r"""<p>证书生效时间，格式为 YYYY-MM-DD HH:mm:ss。</p>
+        :rtype: str
+        """
+        return self._NotBefore
+
+    @NotBefore.setter
+    def NotBefore(self, NotBefore):
+        self._NotBefore = NotBefore
+
+    @property
+    def NotAfter(self):
+        r"""<p>证书过期时间，格式为 YYYY-MM-DD HH:mm:ss。</p>
+        :rtype: str
+        """
+        return self._NotAfter
+
+    @NotAfter.setter
+    def NotAfter(self, NotAfter):
+        self._NotAfter = NotAfter
+
+
+    def _deserialize(self, params):
+        self._Fingerprint = params.get("Fingerprint")
+        self._NotBefore = params.get("NotBefore")
+        self._NotAfter = params.get("NotAfter")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

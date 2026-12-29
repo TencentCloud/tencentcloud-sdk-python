@@ -862,6 +862,8 @@ class AirflowGitCredentialInput(AbstractModel):
 
     @property
     def Username(self):
+        warnings.warn("parameter `Username` is deprecated", DeprecationWarning) 
+
         r"""<p>用户名</p>
         :rtype: str
         """
@@ -869,6 +871,8 @@ class AirflowGitCredentialInput(AbstractModel):
 
     @Username.setter
     def Username(self, Username):
+        warnings.warn("parameter `Username` is deprecated", DeprecationWarning) 
+
         self._Username = Username
 
     @property
@@ -6092,6 +6096,8 @@ class CreateCloudInstanceRequest(AbstractModel):
         :type ProductId: int
         :param _ClientToken: <p>客户端token，唯一随机标识，时效5分钟，需要调用者指定 防止客户端重新创建资源，小于等于64个字符，例如 a9a90aa6fae36063280<br>示例值：a9a90aa6fae36063280</p>
         :type ClientToken: str
+        :param _TCLakeApplicationRole: <p>访问TCLake所使用的角色</p>
+        :type TCLakeApplicationRole: str
         :param _VPCSettings: <p>私有网络相关信息配置。通过该参数可以指定私有网络的ID，子网ID等信息。</p>
         :type VPCSettings: :class:`tencentcloud.emr.v20190103.models.VPCSettings`
         :param _CloudResources: <p>所有组件角色及其对应的Pod资源请求信息</p>
@@ -6132,6 +6138,12 @@ class CreateCloudInstanceRequest(AbstractModel):
         :type AirflowGitCredential: :class:`tencentcloud.emr.v20190103.models.AirflowGitCredentialInput`
         :param _SgIds: <p>多安全组绑定</p>
         :type SgIds: list of str
+        :param _PrometheusInstanceId: <p>Prometheus实例ID</p>
+        :type PrometheusInstanceId: str
+        :param _MetricsCollectionServices: <p>开启指标采集的服务</p>
+        :type MetricsCollectionServices: list of str
+        :param _LogCollectionServices: <p>开启日志采集的服务</p>
+        :type LogCollectionServices: list of str
         """
         self._InstanceName = None
         self._ClusterClass = None
@@ -6141,6 +6153,7 @@ class CreateCloudInstanceRequest(AbstractModel):
         self._EksClusterId = None
         self._ProductId = None
         self._ClientToken = None
+        self._TCLakeApplicationRole = None
         self._VPCSettings = None
         self._CloudResources = None
         self._SgId = None
@@ -6161,6 +6174,9 @@ class CreateCloudInstanceRequest(AbstractModel):
         self._AirflowDagSource = None
         self._AirflowGitCredential = None
         self._SgIds = None
+        self._PrometheusInstanceId = None
+        self._MetricsCollectionServices = None
+        self._LogCollectionServices = None
 
     @property
     def InstanceName(self):
@@ -6249,6 +6265,17 @@ class CreateCloudInstanceRequest(AbstractModel):
     @ClientToken.setter
     def ClientToken(self, ClientToken):
         self._ClientToken = ClientToken
+
+    @property
+    def TCLakeApplicationRole(self):
+        r"""<p>访问TCLake所使用的角色</p>
+        :rtype: str
+        """
+        return self._TCLakeApplicationRole
+
+    @TCLakeApplicationRole.setter
+    def TCLakeApplicationRole(self, TCLakeApplicationRole):
+        self._TCLakeApplicationRole = TCLakeApplicationRole
 
     @property
     def VPCSettings(self):
@@ -6470,6 +6497,39 @@ class CreateCloudInstanceRequest(AbstractModel):
     def SgIds(self, SgIds):
         self._SgIds = SgIds
 
+    @property
+    def PrometheusInstanceId(self):
+        r"""<p>Prometheus实例ID</p>
+        :rtype: str
+        """
+        return self._PrometheusInstanceId
+
+    @PrometheusInstanceId.setter
+    def PrometheusInstanceId(self, PrometheusInstanceId):
+        self._PrometheusInstanceId = PrometheusInstanceId
+
+    @property
+    def MetricsCollectionServices(self):
+        r"""<p>开启指标采集的服务</p>
+        :rtype: list of str
+        """
+        return self._MetricsCollectionServices
+
+    @MetricsCollectionServices.setter
+    def MetricsCollectionServices(self, MetricsCollectionServices):
+        self._MetricsCollectionServices = MetricsCollectionServices
+
+    @property
+    def LogCollectionServices(self):
+        r"""<p>开启日志采集的服务</p>
+        :rtype: list of str
+        """
+        return self._LogCollectionServices
+
+    @LogCollectionServices.setter
+    def LogCollectionServices(self, LogCollectionServices):
+        self._LogCollectionServices = LogCollectionServices
+
 
     def _deserialize(self, params):
         self._InstanceName = params.get("InstanceName")
@@ -6480,6 +6540,7 @@ class CreateCloudInstanceRequest(AbstractModel):
         self._EksClusterId = params.get("EksClusterId")
         self._ProductId = params.get("ProductId")
         self._ClientToken = params.get("ClientToken")
+        self._TCLakeApplicationRole = params.get("TCLakeApplicationRole")
         if params.get("VPCSettings") is not None:
             self._VPCSettings = VPCSettings()
             self._VPCSettings._deserialize(params.get("VPCSettings"))
@@ -6529,6 +6590,9 @@ class CreateCloudInstanceRequest(AbstractModel):
             self._AirflowGitCredential = AirflowGitCredentialInput()
             self._AirflowGitCredential._deserialize(params.get("AirflowGitCredential"))
         self._SgIds = params.get("SgIds")
+        self._PrometheusInstanceId = params.get("PrometheusInstanceId")
+        self._MetricsCollectionServices = params.get("MetricsCollectionServices")
+        self._LogCollectionServices = params.get("LogCollectionServices")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

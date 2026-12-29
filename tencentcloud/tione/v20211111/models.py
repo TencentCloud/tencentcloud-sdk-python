@@ -6739,11 +6739,20 @@ class CosPathInfo(AbstractModel):
         :type Paths: list of str
         :param _MountParams: <p>COSFS 自定义挂载参数，用于覆盖 cosfs2 默认配置。</p>
         :type MountParams: str
+        :param _Zone: <p>COS 高性能桶（Rapid Bucket）所在可用区</p>
+        :type Zone: str
+        :param _VpcId: <p>COS 高性能桶所在私有网络 ID</p>
+        :type VpcId: str
+        :param _SubnetId: <p>COS 高性能桶所在子网 ID</p>
+        :type SubnetId: str
         """
         self._Bucket = None
         self._Region = None
         self._Paths = None
         self._MountParams = None
+        self._Zone = None
+        self._VpcId = None
+        self._SubnetId = None
 
     @property
     def Bucket(self):
@@ -6792,12 +6801,48 @@ class CosPathInfo(AbstractModel):
     def MountParams(self, MountParams):
         self._MountParams = MountParams
 
+    @property
+    def Zone(self):
+        r"""<p>COS 高性能桶（Rapid Bucket）所在可用区</p>
+        :rtype: str
+        """
+        return self._Zone
+
+    @Zone.setter
+    def Zone(self, Zone):
+        self._Zone = Zone
+
+    @property
+    def VpcId(self):
+        r"""<p>COS 高性能桶所在私有网络 ID</p>
+        :rtype: str
+        """
+        return self._VpcId
+
+    @VpcId.setter
+    def VpcId(self, VpcId):
+        self._VpcId = VpcId
+
+    @property
+    def SubnetId(self):
+        r"""<p>COS 高性能桶所在子网 ID</p>
+        :rtype: str
+        """
+        return self._SubnetId
+
+    @SubnetId.setter
+    def SubnetId(self, SubnetId):
+        self._SubnetId = SubnetId
+
 
     def _deserialize(self, params):
         self._Bucket = params.get("Bucket")
         self._Region = params.get("Region")
         self._Paths = params.get("Paths")
         self._MountParams = params.get("MountParams")
+        self._Zone = params.get("Zone")
+        self._VpcId = params.get("VpcId")
+        self._SubnetId = params.get("SubnetId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -48763,8 +48808,22 @@ class ModifyNotebookRequest(AbstractModel):
         :type SSHConfig: :class:`tencentcloud.tione.v20211111.models.SSHConfig`
         :param _Envs: <p>自定义环境变量</p>
         :type Envs: list of EnvVar
+        :param _ExposePortConfig: <p>暴露容器端口配置</p>
+        :type ExposePortConfig: :class:`tencentcloud.tione.v20211111.models.ExposePortConfig`
+        :param _SystemDiskConfig: <p>系统盘信息</p>
+        :type SystemDiskConfig: :class:`tencentcloud.tione.v20211111.models.SystemDiskConfig`
         :param _Description: <p>描述</p>
         :type Description: str
+        :param _IsaacSimConfig: <p>Isaac Sim GUI 配置</p>
+        :type IsaacSimConfig: :class:`tencentcloud.tione.v20211111.models.IsaacSimConfig`
+        :param _WorkerConfig: <p>开发机 worker 配置</p>
+        :type WorkerConfig: :class:`tencentcloud.tione.v20211111.models.WorkerConfig`
+        :param _ResourceSupplyAttribute: <p>资源供应属性</p>
+        :type ResourceSupplyAttribute: :class:`tencentcloud.tione.v20211111.models.ResourceSupplyAttribute`
+        :param _Queues: <p>队列ID</p>
+        :type Queues: list of str
+        :param _SchedulePolicy: <p>开发机调度策略</p>
+        :type SchedulePolicy: :class:`tencentcloud.tione.v20211111.models.NotebookSchedulePolicy`
         """
         self._Id = None
         self._Name = None
@@ -48792,7 +48851,14 @@ class ModifyNotebookRequest(AbstractModel):
         self._ImageType = None
         self._SSHConfig = None
         self._Envs = None
+        self._ExposePortConfig = None
+        self._SystemDiskConfig = None
         self._Description = None
+        self._IsaacSimConfig = None
+        self._WorkerConfig = None
+        self._ResourceSupplyAttribute = None
+        self._Queues = None
+        self._SchedulePolicy = None
 
     @property
     def Id(self):
@@ -49081,6 +49147,28 @@ class ModifyNotebookRequest(AbstractModel):
         self._Envs = Envs
 
     @property
+    def ExposePortConfig(self):
+        r"""<p>暴露容器端口配置</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ExposePortConfig`
+        """
+        return self._ExposePortConfig
+
+    @ExposePortConfig.setter
+    def ExposePortConfig(self, ExposePortConfig):
+        self._ExposePortConfig = ExposePortConfig
+
+    @property
+    def SystemDiskConfig(self):
+        r"""<p>系统盘信息</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.SystemDiskConfig`
+        """
+        return self._SystemDiskConfig
+
+    @SystemDiskConfig.setter
+    def SystemDiskConfig(self, SystemDiskConfig):
+        self._SystemDiskConfig = SystemDiskConfig
+
+    @property
     def Description(self):
         r"""<p>描述</p>
         :rtype: str
@@ -49090,6 +49178,61 @@ class ModifyNotebookRequest(AbstractModel):
     @Description.setter
     def Description(self, Description):
         self._Description = Description
+
+    @property
+    def IsaacSimConfig(self):
+        r"""<p>Isaac Sim GUI 配置</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.IsaacSimConfig`
+        """
+        return self._IsaacSimConfig
+
+    @IsaacSimConfig.setter
+    def IsaacSimConfig(self, IsaacSimConfig):
+        self._IsaacSimConfig = IsaacSimConfig
+
+    @property
+    def WorkerConfig(self):
+        r"""<p>开发机 worker 配置</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.WorkerConfig`
+        """
+        return self._WorkerConfig
+
+    @WorkerConfig.setter
+    def WorkerConfig(self, WorkerConfig):
+        self._WorkerConfig = WorkerConfig
+
+    @property
+    def ResourceSupplyAttribute(self):
+        r"""<p>资源供应属性</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ResourceSupplyAttribute`
+        """
+        return self._ResourceSupplyAttribute
+
+    @ResourceSupplyAttribute.setter
+    def ResourceSupplyAttribute(self, ResourceSupplyAttribute):
+        self._ResourceSupplyAttribute = ResourceSupplyAttribute
+
+    @property
+    def Queues(self):
+        r"""<p>队列ID</p>
+        :rtype: list of str
+        """
+        return self._Queues
+
+    @Queues.setter
+    def Queues(self, Queues):
+        self._Queues = Queues
+
+    @property
+    def SchedulePolicy(self):
+        r"""<p>开发机调度策略</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.NotebookSchedulePolicy`
+        """
+        return self._SchedulePolicy
+
+    @SchedulePolicy.setter
+    def SchedulePolicy(self, SchedulePolicy):
+        self._SchedulePolicy = SchedulePolicy
 
 
     def _deserialize(self, params):
@@ -49144,7 +49287,26 @@ class ModifyNotebookRequest(AbstractModel):
                 obj = EnvVar()
                 obj._deserialize(item)
                 self._Envs.append(obj)
+        if params.get("ExposePortConfig") is not None:
+            self._ExposePortConfig = ExposePortConfig()
+            self._ExposePortConfig._deserialize(params.get("ExposePortConfig"))
+        if params.get("SystemDiskConfig") is not None:
+            self._SystemDiskConfig = SystemDiskConfig()
+            self._SystemDiskConfig._deserialize(params.get("SystemDiskConfig"))
         self._Description = params.get("Description")
+        if params.get("IsaacSimConfig") is not None:
+            self._IsaacSimConfig = IsaacSimConfig()
+            self._IsaacSimConfig._deserialize(params.get("IsaacSimConfig"))
+        if params.get("WorkerConfig") is not None:
+            self._WorkerConfig = WorkerConfig()
+            self._WorkerConfig._deserialize(params.get("WorkerConfig"))
+        if params.get("ResourceSupplyAttribute") is not None:
+            self._ResourceSupplyAttribute = ResourceSupplyAttribute()
+            self._ResourceSupplyAttribute._deserialize(params.get("ResourceSupplyAttribute"))
+        self._Queues = params.get("Queues")
+        if params.get("SchedulePolicy") is not None:
+            self._SchedulePolicy = NotebookSchedulePolicy()
+            self._SchedulePolicy._deserialize(params.get("SchedulePolicy"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -51850,6 +52012,9 @@ class NotebookDetail(AbstractModel):
         :param _VolumeSourceGooseFS: <p>GooseFS存储配置</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type VolumeSourceGooseFS: :class:`tencentcloud.tione.v20211111.models.GooseFS`
+        :param _Warnings: <p>告警信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Warnings: list of Warning
         :param _SubUin: <p>子用户ID</p>
         :type SubUin: str
         :param _ResourceGroupInstanceId: <p>调度节点ID</p>
@@ -51861,11 +52026,38 @@ class NotebookDetail(AbstractModel):
         :param _AppId: <p>Appid</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type AppId: str
+        :param _Envs: <p>自定义环境变量</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Envs: list of EnvVar
+        :param _ExposePortConfig: <p>自定义端口暴露</p>
+        :type ExposePortConfig: :class:`tencentcloud.tione.v20211111.models.ExposePortConfig`
+        :param _SystemDiskConfig: <p>系统盘信息</p>
+        :type SystemDiskConfig: :class:`tencentcloud.tione.v20211111.models.SystemDiskConfig`
+        :param _TiProjectId: <p>项目ID</p>
+        :type TiProjectId: str
         :param _Description: <p>描述</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Description: str
+        :param _IsaacSimConfig: <p>Isaac Sim GUI 配置</p>
+        :type IsaacSimConfig: :class:`tencentcloud.tione.v20211111.models.IsaacSimConfig`
+        :param _RunRecords: <p>运行记录列表</p>
+        :type RunRecords: list of NotebookRunRecord
         :param _LatestOperatorInfo: <p>最后操作者信息</p>
         :type LatestOperatorInfo: :class:`tencentcloud.tione.v20211111.models.OperatorInfo`
+        :param _WorkerConfig: <p>Worker配置</p>
+        :type WorkerConfig: :class:`tencentcloud.tione.v20211111.models.WorkerConfig`
+        :param _HasWorkerInstance: <p>是否有 worker 实例</p>
+        :type HasWorkerInstance: bool
+        :param _FailureTitle: <p>错误标题说明</p>
+        :type FailureTitle: str
+        :param _FailureInstanceIds: <p>发生错误的实例 ID</p>
+        :type FailureInstanceIds: list of str
+        :param _SchedulePolicy: <p>开发机调度策略</p>
+        :type SchedulePolicy: :class:`tencentcloud.tione.v20211111.models.NotebookSchedulePolicy`
+        :param _StartScheduleTime: <p>开始排队时间</p>
+        :type StartScheduleTime: str
+        :param _ResourceSupplyAttribute: <p>资源供应属性</p>
+        :type ResourceSupplyAttribute: :class:`tencentcloud.tione.v20211111.models.ResourceSupplyAttribute`
         """
         self._Id = None
         self._Name = None
@@ -51906,13 +52098,27 @@ class NotebookDetail(AbstractModel):
         self._ImageType = None
         self._SSHConfig = None
         self._VolumeSourceGooseFS = None
+        self._Warnings = None
         self._SubUin = None
         self._ResourceGroupInstanceId = None
         self._SubUinName = None
         self._JobCreateTime = None
         self._AppId = None
+        self._Envs = None
+        self._ExposePortConfig = None
+        self._SystemDiskConfig = None
+        self._TiProjectId = None
         self._Description = None
+        self._IsaacSimConfig = None
+        self._RunRecords = None
         self._LatestOperatorInfo = None
+        self._WorkerConfig = None
+        self._HasWorkerInstance = None
+        self._FailureTitle = None
+        self._FailureInstanceIds = None
+        self._SchedulePolicy = None
+        self._StartScheduleTime = None
+        self._ResourceSupplyAttribute = None
 
     @property
     def Id(self):
@@ -52370,6 +52576,18 @@ class NotebookDetail(AbstractModel):
         self._VolumeSourceGooseFS = VolumeSourceGooseFS
 
     @property
+    def Warnings(self):
+        r"""<p>告警信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of Warning
+        """
+        return self._Warnings
+
+    @Warnings.setter
+    def Warnings(self, Warnings):
+        self._Warnings = Warnings
+
+    @property
     def SubUin(self):
         r"""<p>子用户ID</p>
         :rtype: str
@@ -52426,6 +52644,51 @@ class NotebookDetail(AbstractModel):
         self._AppId = AppId
 
     @property
+    def Envs(self):
+        r"""<p>自定义环境变量</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of EnvVar
+        """
+        return self._Envs
+
+    @Envs.setter
+    def Envs(self, Envs):
+        self._Envs = Envs
+
+    @property
+    def ExposePortConfig(self):
+        r"""<p>自定义端口暴露</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ExposePortConfig`
+        """
+        return self._ExposePortConfig
+
+    @ExposePortConfig.setter
+    def ExposePortConfig(self, ExposePortConfig):
+        self._ExposePortConfig = ExposePortConfig
+
+    @property
+    def SystemDiskConfig(self):
+        r"""<p>系统盘信息</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.SystemDiskConfig`
+        """
+        return self._SystemDiskConfig
+
+    @SystemDiskConfig.setter
+    def SystemDiskConfig(self, SystemDiskConfig):
+        self._SystemDiskConfig = SystemDiskConfig
+
+    @property
+    def TiProjectId(self):
+        r"""<p>项目ID</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+    @property
     def Description(self):
         r"""<p>描述</p>
 注意：此字段可能返回 null，表示取不到有效值。
@@ -52438,6 +52701,28 @@ class NotebookDetail(AbstractModel):
         self._Description = Description
 
     @property
+    def IsaacSimConfig(self):
+        r"""<p>Isaac Sim GUI 配置</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.IsaacSimConfig`
+        """
+        return self._IsaacSimConfig
+
+    @IsaacSimConfig.setter
+    def IsaacSimConfig(self, IsaacSimConfig):
+        self._IsaacSimConfig = IsaacSimConfig
+
+    @property
+    def RunRecords(self):
+        r"""<p>运行记录列表</p>
+        :rtype: list of NotebookRunRecord
+        """
+        return self._RunRecords
+
+    @RunRecords.setter
+    def RunRecords(self, RunRecords):
+        self._RunRecords = RunRecords
+
+    @property
     def LatestOperatorInfo(self):
         r"""<p>最后操作者信息</p>
         :rtype: :class:`tencentcloud.tione.v20211111.models.OperatorInfo`
@@ -52447,6 +52732,83 @@ class NotebookDetail(AbstractModel):
     @LatestOperatorInfo.setter
     def LatestOperatorInfo(self, LatestOperatorInfo):
         self._LatestOperatorInfo = LatestOperatorInfo
+
+    @property
+    def WorkerConfig(self):
+        r"""<p>Worker配置</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.WorkerConfig`
+        """
+        return self._WorkerConfig
+
+    @WorkerConfig.setter
+    def WorkerConfig(self, WorkerConfig):
+        self._WorkerConfig = WorkerConfig
+
+    @property
+    def HasWorkerInstance(self):
+        r"""<p>是否有 worker 实例</p>
+        :rtype: bool
+        """
+        return self._HasWorkerInstance
+
+    @HasWorkerInstance.setter
+    def HasWorkerInstance(self, HasWorkerInstance):
+        self._HasWorkerInstance = HasWorkerInstance
+
+    @property
+    def FailureTitle(self):
+        r"""<p>错误标题说明</p>
+        :rtype: str
+        """
+        return self._FailureTitle
+
+    @FailureTitle.setter
+    def FailureTitle(self, FailureTitle):
+        self._FailureTitle = FailureTitle
+
+    @property
+    def FailureInstanceIds(self):
+        r"""<p>发生错误的实例 ID</p>
+        :rtype: list of str
+        """
+        return self._FailureInstanceIds
+
+    @FailureInstanceIds.setter
+    def FailureInstanceIds(self, FailureInstanceIds):
+        self._FailureInstanceIds = FailureInstanceIds
+
+    @property
+    def SchedulePolicy(self):
+        r"""<p>开发机调度策略</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.NotebookSchedulePolicy`
+        """
+        return self._SchedulePolicy
+
+    @SchedulePolicy.setter
+    def SchedulePolicy(self, SchedulePolicy):
+        self._SchedulePolicy = SchedulePolicy
+
+    @property
+    def StartScheduleTime(self):
+        r"""<p>开始排队时间</p>
+        :rtype: str
+        """
+        return self._StartScheduleTime
+
+    @StartScheduleTime.setter
+    def StartScheduleTime(self, StartScheduleTime):
+        self._StartScheduleTime = StartScheduleTime
+
+    @property
+    def ResourceSupplyAttribute(self):
+        r"""<p>资源供应属性</p>
+        :rtype: :class:`tencentcloud.tione.v20211111.models.ResourceSupplyAttribute`
+        """
+        return self._ResourceSupplyAttribute
+
+    @ResourceSupplyAttribute.setter
+    def ResourceSupplyAttribute(self, ResourceSupplyAttribute):
+        self._ResourceSupplyAttribute = ResourceSupplyAttribute
 
 
     def _deserialize(self, params):
@@ -52511,15 +52873,211 @@ class NotebookDetail(AbstractModel):
         if params.get("VolumeSourceGooseFS") is not None:
             self._VolumeSourceGooseFS = GooseFS()
             self._VolumeSourceGooseFS._deserialize(params.get("VolumeSourceGooseFS"))
+        if params.get("Warnings") is not None:
+            self._Warnings = []
+            for item in params.get("Warnings"):
+                obj = Warning()
+                obj._deserialize(item)
+                self._Warnings.append(obj)
         self._SubUin = params.get("SubUin")
         self._ResourceGroupInstanceId = params.get("ResourceGroupInstanceId")
         self._SubUinName = params.get("SubUinName")
         self._JobCreateTime = params.get("JobCreateTime")
         self._AppId = params.get("AppId")
+        if params.get("Envs") is not None:
+            self._Envs = []
+            for item in params.get("Envs"):
+                obj = EnvVar()
+                obj._deserialize(item)
+                self._Envs.append(obj)
+        if params.get("ExposePortConfig") is not None:
+            self._ExposePortConfig = ExposePortConfig()
+            self._ExposePortConfig._deserialize(params.get("ExposePortConfig"))
+        if params.get("SystemDiskConfig") is not None:
+            self._SystemDiskConfig = SystemDiskConfig()
+            self._SystemDiskConfig._deserialize(params.get("SystemDiskConfig"))
+        self._TiProjectId = params.get("TiProjectId")
         self._Description = params.get("Description")
+        if params.get("IsaacSimConfig") is not None:
+            self._IsaacSimConfig = IsaacSimConfig()
+            self._IsaacSimConfig._deserialize(params.get("IsaacSimConfig"))
+        if params.get("RunRecords") is not None:
+            self._RunRecords = []
+            for item in params.get("RunRecords"):
+                obj = NotebookRunRecord()
+                obj._deserialize(item)
+                self._RunRecords.append(obj)
         if params.get("LatestOperatorInfo") is not None:
             self._LatestOperatorInfo = OperatorInfo()
             self._LatestOperatorInfo._deserialize(params.get("LatestOperatorInfo"))
+        if params.get("WorkerConfig") is not None:
+            self._WorkerConfig = WorkerConfig()
+            self._WorkerConfig._deserialize(params.get("WorkerConfig"))
+        self._HasWorkerInstance = params.get("HasWorkerInstance")
+        self._FailureTitle = params.get("FailureTitle")
+        self._FailureInstanceIds = params.get("FailureInstanceIds")
+        if params.get("SchedulePolicy") is not None:
+            self._SchedulePolicy = NotebookSchedulePolicy()
+            self._SchedulePolicy._deserialize(params.get("SchedulePolicy"))
+        self._StartScheduleTime = params.get("StartScheduleTime")
+        if params.get("ResourceSupplyAttribute") is not None:
+            self._ResourceSupplyAttribute = ResourceSupplyAttribute()
+            self._ResourceSupplyAttribute._deserialize(params.get("ResourceSupplyAttribute"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class NotebookRunRecord(AbstractModel):
+    r"""开发机单次运行记录
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _InstanceId: <p>执行ID (Job 实例ID)</p>
+        :type InstanceId: str
+        :param _StartTime: <p>运行开始时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type StartTime: str
+        :param _EndTime: <p>结束时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type EndTime: str
+        :param _StopReason: <p>停止原因</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type StopReason: str
+        :param _Status: <p>Job 状态</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Status: str
+        """
+        self._InstanceId = None
+        self._StartTime = None
+        self._EndTime = None
+        self._StopReason = None
+        self._Status = None
+
+    @property
+    def InstanceId(self):
+        r"""<p>执行ID (Job 实例ID)</p>
+        :rtype: str
+        """
+        return self._InstanceId
+
+    @InstanceId.setter
+    def InstanceId(self, InstanceId):
+        self._InstanceId = InstanceId
+
+    @property
+    def StartTime(self):
+        r"""<p>运行开始时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._StartTime
+
+    @StartTime.setter
+    def StartTime(self, StartTime):
+        self._StartTime = StartTime
+
+    @property
+    def EndTime(self):
+        r"""<p>结束时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._EndTime
+
+    @EndTime.setter
+    def EndTime(self, EndTime):
+        self._EndTime = EndTime
+
+    @property
+    def StopReason(self):
+        r"""<p>停止原因</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._StopReason
+
+    @StopReason.setter
+    def StopReason(self, StopReason):
+        self._StopReason = StopReason
+
+    @property
+    def Status(self):
+        r"""<p>Job 状态</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+
+    def _deserialize(self, params):
+        self._InstanceId = params.get("InstanceId")
+        self._StartTime = params.get("StartTime")
+        self._EndTime = params.get("EndTime")
+        self._StopReason = params.get("StopReason")
+        self._Status = params.get("Status")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class NotebookSchedulePolicy(AbstractModel):
+    r"""开发机调度策略
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _PriorityClass: <p>优先级，取值 p0~p9，p0 最高。只在 EnableQueue=true 时生效；不传就用资源组的默认优先级</p>
+        :type PriorityClass: str
+        :param _EnableQueue: <p>资源组资源不足时是否排队。true：进入排队中（Pending）等待调度；false：直接失败。只支持包年包月，默认 false</p>
+        :type EnableQueue: bool
+        """
+        self._PriorityClass = None
+        self._EnableQueue = None
+
+    @property
+    def PriorityClass(self):
+        r"""<p>优先级，取值 p0~p9，p0 最高。只在 EnableQueue=true 时生效；不传就用资源组的默认优先级</p>
+        :rtype: str
+        """
+        return self._PriorityClass
+
+    @PriorityClass.setter
+    def PriorityClass(self, PriorityClass):
+        self._PriorityClass = PriorityClass
+
+    @property
+    def EnableQueue(self):
+        r"""<p>资源组资源不足时是否排队。true：进入排队中（Pending）等待调度；false：直接失败。只支持包年包月，默认 false</p>
+        :rtype: bool
+        """
+        return self._EnableQueue
+
+    @EnableQueue.setter
+    def EnableQueue(self, EnableQueue):
+        self._EnableQueue = EnableQueue
+
+
+    def _deserialize(self, params):
+        self._PriorityClass = params.get("PriorityClass")
+        self._EnableQueue = params.get("EnableQueue")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -61714,6 +62272,13 @@ class SSHConfig(AbstractModel):
         :param _PodSSHInfo: <p>POD访问信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type PodSSHInfo: :class:`tencentcloud.tione.v20211111.models.PodSSHInfo`
+        :param _VpcSSHInfoList: <p>VPC内访问信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type VpcSSHInfoList: list of VpcSSHInfo
+        :param _SSHUserName: <p>SSH登陆时系统用户名称</p>
+        :type SSHUserName: str
+        :param _IP: <p>共享网关SSH登陆IP</p>
+        :type IP: str
         :param _UserCredentialIdList: <p>SSH凭证列表</p>
         :type UserCredentialIdList: list of str
         :param _DisableSharedPublicAccess: <p>是否关闭 SSH 共享公网访问。仅在 SSHConfig.Enable=true 时生效。false 或未传表示使用共享公网入口；true 表示只开启任务 SSH，不申请共享公网入口。</p><p>默认值：false</p>
@@ -61725,6 +62290,9 @@ class SSHConfig(AbstractModel):
         self._LoginCommand = None
         self._IsAddressChanged = None
         self._PodSSHInfo = None
+        self._VpcSSHInfoList = None
+        self._SSHUserName = None
+        self._IP = None
         self._UserCredentialIdList = None
         self._DisableSharedPublicAccess = None
 
@@ -61801,6 +62369,40 @@ class SSHConfig(AbstractModel):
         self._PodSSHInfo = PodSSHInfo
 
     @property
+    def VpcSSHInfoList(self):
+        r"""<p>VPC内访问信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of VpcSSHInfo
+        """
+        return self._VpcSSHInfoList
+
+    @VpcSSHInfoList.setter
+    def VpcSSHInfoList(self, VpcSSHInfoList):
+        self._VpcSSHInfoList = VpcSSHInfoList
+
+    @property
+    def SSHUserName(self):
+        r"""<p>SSH登陆时系统用户名称</p>
+        :rtype: str
+        """
+        return self._SSHUserName
+
+    @SSHUserName.setter
+    def SSHUserName(self, SSHUserName):
+        self._SSHUserName = SSHUserName
+
+    @property
+    def IP(self):
+        r"""<p>共享网关SSH登陆IP</p>
+        :rtype: str
+        """
+        return self._IP
+
+    @IP.setter
+    def IP(self, IP):
+        self._IP = IP
+
+    @property
     def UserCredentialIdList(self):
         r"""<p>SSH凭证列表</p>
         :rtype: list of str
@@ -61832,6 +62434,14 @@ class SSHConfig(AbstractModel):
         if params.get("PodSSHInfo") is not None:
             self._PodSSHInfo = PodSSHInfo()
             self._PodSSHInfo._deserialize(params.get("PodSSHInfo"))
+        if params.get("VpcSSHInfoList") is not None:
+            self._VpcSSHInfoList = []
+            for item in params.get("VpcSSHInfoList"):
+                obj = VpcSSHInfo()
+                obj._deserialize(item)
+                self._VpcSSHInfoList.append(obj)
+        self._SSHUserName = params.get("SSHUserName")
+        self._IP = params.get("IP")
         self._UserCredentialIdList = params.get("UserCredentialIdList")
         self._DisableSharedPublicAccess = params.get("DisableSharedPublicAccess")
         memeber_set = set(params.keys())
@@ -72651,6 +73261,117 @@ class VolumeMount(AbstractModel):
         
 
 
+class VpcSSHInfo(AbstractModel):
+    r"""Notebook SSH配置私有连接详细信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _VpcId: vpc id
+        :type VpcId: str
+        :param _SubnetId: 子网Id
+        :type SubnetId: str
+        :param _MappingDomain: 用户自定义映射域名
+        :type MappingDomain: str
+        :param _PrivateLinkVip: 终端节点VIP
+        :type PrivateLinkVip: str
+        :param _Port: SSH端口
+        :type Port: int
+        :param _LoginCommand: ssh访问命令
+        :type LoginCommand: str
+        """
+        self._VpcId = None
+        self._SubnetId = None
+        self._MappingDomain = None
+        self._PrivateLinkVip = None
+        self._Port = None
+        self._LoginCommand = None
+
+    @property
+    def VpcId(self):
+        r"""vpc id
+        :rtype: str
+        """
+        return self._VpcId
+
+    @VpcId.setter
+    def VpcId(self, VpcId):
+        self._VpcId = VpcId
+
+    @property
+    def SubnetId(self):
+        r"""子网Id
+        :rtype: str
+        """
+        return self._SubnetId
+
+    @SubnetId.setter
+    def SubnetId(self, SubnetId):
+        self._SubnetId = SubnetId
+
+    @property
+    def MappingDomain(self):
+        r"""用户自定义映射域名
+        :rtype: str
+        """
+        return self._MappingDomain
+
+    @MappingDomain.setter
+    def MappingDomain(self, MappingDomain):
+        self._MappingDomain = MappingDomain
+
+    @property
+    def PrivateLinkVip(self):
+        r"""终端节点VIP
+        :rtype: str
+        """
+        return self._PrivateLinkVip
+
+    @PrivateLinkVip.setter
+    def PrivateLinkVip(self, PrivateLinkVip):
+        self._PrivateLinkVip = PrivateLinkVip
+
+    @property
+    def Port(self):
+        r"""SSH端口
+        :rtype: int
+        """
+        return self._Port
+
+    @Port.setter
+    def Port(self, Port):
+        self._Port = Port
+
+    @property
+    def LoginCommand(self):
+        r"""ssh访问命令
+        :rtype: str
+        """
+        return self._LoginCommand
+
+    @LoginCommand.setter
+    def LoginCommand(self, LoginCommand):
+        self._LoginCommand = LoginCommand
+
+
+    def _deserialize(self, params):
+        self._VpcId = params.get("VpcId")
+        self._SubnetId = params.get("SubnetId")
+        self._MappingDomain = params.get("MappingDomain")
+        self._PrivateLinkVip = params.get("PrivateLinkVip")
+        self._Port = params.get("Port")
+        self._LoginCommand = params.get("LoginCommand")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class WarmupConfig(AbstractModel):
     r"""模型评测预热配置
 
@@ -72779,6 +73500,61 @@ class WarmupDataset(AbstractModel):
         if params.get("EvaluationSet") is not None:
             self._EvaluationSet = EvaluationSet()
             self._EvaluationSet._deserialize(params.get("EvaluationSet"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class Warning(AbstractModel):
+    r"""任务生命周期中的非致命错误信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Reason: <p>warning原因</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Reason: str
+        :param _Message: <p>warning详细信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Message: str
+        """
+        self._Reason = None
+        self._Message = None
+
+    @property
+    def Reason(self):
+        r"""<p>warning原因</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Reason
+
+    @Reason.setter
+    def Reason(self, Reason):
+        self._Reason = Reason
+
+    @property
+    def Message(self):
+        r"""<p>warning详细信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Message
+
+    @Message.setter
+    def Message(self, Message):
+        self._Message = Message
+
+
+    def _deserialize(self, params):
+        self._Reason = params.get("Reason")
+        self._Message = params.get("Message")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

@@ -10386,6 +10386,16 @@ class InstanceInfo(AbstractModel):
         :type TimeZone: str
         :param _CacheDiskType: <p>缓存盘介质：任一计算组为单副本SSD即ELASTIC_REMOTE_SSD（不支持变配多可用区部署等），否则为默认计算组介质；非存算分离为空</p>
         :type CacheDiskType: str
+        :param _SslFingerprint: <p>SSL指纹</p>
+        :type SslFingerprint: str
+        :param _SslExpireTime: <p>SSL过期时间</p>
+        :type SslExpireTime: str
+        :param _SslCertSource: <p>SSL证书来源</p>
+        :type SslCertSource: str
+        :param _KernelUpgradeInfo: <p>内核升级信息</p>
+        :type KernelUpgradeInfo: :class:`tencentcloud.cdwdoris.v20211228.models.KernelUpgradeInfo`
+        :param _RangerDorisEnabled: <p>集群是否开启内表 Ranger 鉴权</p>
+        :type RangerDorisEnabled: bool
         """
         self._InstanceId = None
         self._InstanceName = None
@@ -10451,6 +10461,11 @@ class InstanceInfo(AbstractModel):
         self._EnableSqlConv = None
         self._TimeZone = None
         self._CacheDiskType = None
+        self._SslFingerprint = None
+        self._SslExpireTime = None
+        self._SslCertSource = None
+        self._KernelUpgradeInfo = None
+        self._RangerDorisEnabled = None
 
     @property
     def InstanceId(self):
@@ -11161,6 +11176,61 @@ class InstanceInfo(AbstractModel):
     def CacheDiskType(self, CacheDiskType):
         self._CacheDiskType = CacheDiskType
 
+    @property
+    def SslFingerprint(self):
+        r"""<p>SSL指纹</p>
+        :rtype: str
+        """
+        return self._SslFingerprint
+
+    @SslFingerprint.setter
+    def SslFingerprint(self, SslFingerprint):
+        self._SslFingerprint = SslFingerprint
+
+    @property
+    def SslExpireTime(self):
+        r"""<p>SSL过期时间</p>
+        :rtype: str
+        """
+        return self._SslExpireTime
+
+    @SslExpireTime.setter
+    def SslExpireTime(self, SslExpireTime):
+        self._SslExpireTime = SslExpireTime
+
+    @property
+    def SslCertSource(self):
+        r"""<p>SSL证书来源</p>
+        :rtype: str
+        """
+        return self._SslCertSource
+
+    @SslCertSource.setter
+    def SslCertSource(self, SslCertSource):
+        self._SslCertSource = SslCertSource
+
+    @property
+    def KernelUpgradeInfo(self):
+        r"""<p>内核升级信息</p>
+        :rtype: :class:`tencentcloud.cdwdoris.v20211228.models.KernelUpgradeInfo`
+        """
+        return self._KernelUpgradeInfo
+
+    @KernelUpgradeInfo.setter
+    def KernelUpgradeInfo(self, KernelUpgradeInfo):
+        self._KernelUpgradeInfo = KernelUpgradeInfo
+
+    @property
+    def RangerDorisEnabled(self):
+        r"""<p>集群是否开启内表 Ranger 鉴权</p>
+        :rtype: bool
+        """
+        return self._RangerDorisEnabled
+
+    @RangerDorisEnabled.setter
+    def RangerDorisEnabled(self, RangerDorisEnabled):
+        self._RangerDorisEnabled = RangerDorisEnabled
+
 
     def _deserialize(self, params):
         self._InstanceId = params.get("InstanceId")
@@ -11240,6 +11310,13 @@ class InstanceInfo(AbstractModel):
         self._EnableSqlConv = params.get("EnableSqlConv")
         self._TimeZone = params.get("TimeZone")
         self._CacheDiskType = params.get("CacheDiskType")
+        self._SslFingerprint = params.get("SslFingerprint")
+        self._SslExpireTime = params.get("SslExpireTime")
+        self._SslCertSource = params.get("SslCertSource")
+        if params.get("KernelUpgradeInfo") is not None:
+            self._KernelUpgradeInfo = KernelUpgradeInfo()
+            self._KernelUpgradeInfo._deserialize(params.get("KernelUpgradeInfo"))
+        self._RangerDorisEnabled = params.get("RangerDorisEnabled")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -11687,6 +11764,117 @@ class InstanceOperation(AbstractModel):
         self._JobId = params.get("JobId")
         self._OperationDetail = params.get("OperationDetail")
         self._ComputerGroupId = params.get("ComputerGroupId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class KernelUpgradeInfo(AbstractModel):
+    r"""实例可升级的内核版本信息及预约升级信息。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TargetVersion: <p>目标内核版本号</p>
+        :type TargetVersion: str
+        :param _TargetBuildVersion: <p>目标内核完整构建版本号</p>
+        :type TargetBuildVersion: str
+        :param _UpgradeContent: <p>内核版本升级内容说明</p>
+        :type UpgradeContent: str
+        :param _RiskNotice: <p>升级风险提示</p>
+        :type RiskNotice: str
+        :param _TaskId: <p>待执行的预约升级任务 ID</p>
+        :type TaskId: int
+        :param _ExecuteTime: <p>预约升级时间，格式为 YYYY-MM-DD HH:mm:ss</p>
+        :type ExecuteTime: str
+        """
+        self._TargetVersion = None
+        self._TargetBuildVersion = None
+        self._UpgradeContent = None
+        self._RiskNotice = None
+        self._TaskId = None
+        self._ExecuteTime = None
+
+    @property
+    def TargetVersion(self):
+        r"""<p>目标内核版本号</p>
+        :rtype: str
+        """
+        return self._TargetVersion
+
+    @TargetVersion.setter
+    def TargetVersion(self, TargetVersion):
+        self._TargetVersion = TargetVersion
+
+    @property
+    def TargetBuildVersion(self):
+        r"""<p>目标内核完整构建版本号</p>
+        :rtype: str
+        """
+        return self._TargetBuildVersion
+
+    @TargetBuildVersion.setter
+    def TargetBuildVersion(self, TargetBuildVersion):
+        self._TargetBuildVersion = TargetBuildVersion
+
+    @property
+    def UpgradeContent(self):
+        r"""<p>内核版本升级内容说明</p>
+        :rtype: str
+        """
+        return self._UpgradeContent
+
+    @UpgradeContent.setter
+    def UpgradeContent(self, UpgradeContent):
+        self._UpgradeContent = UpgradeContent
+
+    @property
+    def RiskNotice(self):
+        r"""<p>升级风险提示</p>
+        :rtype: str
+        """
+        return self._RiskNotice
+
+    @RiskNotice.setter
+    def RiskNotice(self, RiskNotice):
+        self._RiskNotice = RiskNotice
+
+    @property
+    def TaskId(self):
+        r"""<p>待执行的预约升级任务 ID</p>
+        :rtype: int
+        """
+        return self._TaskId
+
+    @TaskId.setter
+    def TaskId(self, TaskId):
+        self._TaskId = TaskId
+
+    @property
+    def ExecuteTime(self):
+        r"""<p>预约升级时间，格式为 YYYY-MM-DD HH:mm:ss</p>
+        :rtype: str
+        """
+        return self._ExecuteTime
+
+    @ExecuteTime.setter
+    def ExecuteTime(self, ExecuteTime):
+        self._ExecuteTime = ExecuteTime
+
+
+    def _deserialize(self, params):
+        self._TargetVersion = params.get("TargetVersion")
+        self._TargetBuildVersion = params.get("TargetBuildVersion")
+        self._UpgradeContent = params.get("UpgradeContent")
+        self._RiskNotice = params.get("RiskNotice")
+        self._TaskId = params.get("TaskId")
+        self._ExecuteTime = params.get("ExecuteTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -15154,20 +15342,23 @@ class RestartClusterForConfigsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 集群ID，例如cdwch-xxxx
+        :param _InstanceId: <p>集群ID，例如cdwch-xxxx</p>
         :type InstanceId: str
-        :param _ConfigName: 配置文件名称
+        :param _ConfigName: <p>配置文件名称</p>
         :type ConfigName: str
-        :param _OperationType: grace_restart为优雅滚动重启 不填默认立刻重启
+        :param _OperationType: <p>grace_restart为优雅滚动重启 不填默认立刻重启</p>
         :type OperationType: str
+        :param _GracefulWaitingTime: <p>滚动重启摘流等待时间，支持60、120、180秒，默认60秒</p>
+        :type GracefulWaitingTime: int
         """
         self._InstanceId = None
         self._ConfigName = None
         self._OperationType = None
+        self._GracefulWaitingTime = None
 
     @property
     def InstanceId(self):
-        r"""集群ID，例如cdwch-xxxx
+        r"""<p>集群ID，例如cdwch-xxxx</p>
         :rtype: str
         """
         return self._InstanceId
@@ -15178,7 +15369,7 @@ class RestartClusterForConfigsRequest(AbstractModel):
 
     @property
     def ConfigName(self):
-        r"""配置文件名称
+        r"""<p>配置文件名称</p>
         :rtype: str
         """
         return self._ConfigName
@@ -15189,7 +15380,7 @@ class RestartClusterForConfigsRequest(AbstractModel):
 
     @property
     def OperationType(self):
-        r"""grace_restart为优雅滚动重启 不填默认立刻重启
+        r"""<p>grace_restart为优雅滚动重启 不填默认立刻重启</p>
         :rtype: str
         """
         return self._OperationType
@@ -15198,11 +15389,23 @@ class RestartClusterForConfigsRequest(AbstractModel):
     def OperationType(self, OperationType):
         self._OperationType = OperationType
 
+    @property
+    def GracefulWaitingTime(self):
+        r"""<p>滚动重启摘流等待时间，支持60、120、180秒，默认60秒</p>
+        :rtype: int
+        """
+        return self._GracefulWaitingTime
+
+    @GracefulWaitingTime.setter
+    def GracefulWaitingTime(self, GracefulWaitingTime):
+        self._GracefulWaitingTime = GracefulWaitingTime
+
 
     def _deserialize(self, params):
         self._InstanceId = params.get("InstanceId")
         self._ConfigName = params.get("ConfigName")
         self._OperationType = params.get("OperationType")
+        self._GracefulWaitingTime = params.get("GracefulWaitingTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -15220,9 +15423,9 @@ class RestartClusterForConfigsResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FlowId: 流程相关信息
+        :param _FlowId: <p>流程相关信息</p>
         :type FlowId: int
-        :param _ErrorMsg: 错误信息
+        :param _ErrorMsg: <p>错误信息</p>
         :type ErrorMsg: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -15233,7 +15436,7 @@ class RestartClusterForConfigsResponse(AbstractModel):
 
     @property
     def FlowId(self):
-        r"""流程相关信息
+        r"""<p>流程相关信息</p>
         :rtype: int
         """
         return self._FlowId
@@ -15244,7 +15447,7 @@ class RestartClusterForConfigsResponse(AbstractModel):
 
     @property
     def ErrorMsg(self):
-        r"""错误信息
+        r"""<p>错误信息</p>
         :rtype: str
         """
         return self._ErrorMsg
@@ -15278,26 +15481,29 @@ class RestartClusterForNodeRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _InstanceId: 集群ID，例如cdwch-xxxx
+        :param _InstanceId: <p>集群ID，例如cdwch-xxxx</p>
         :type InstanceId: str
-        :param _ConfigName: 配置文件名称
+        :param _ConfigName: <p>配置文件名称</p>
         :type ConfigName: str
-        :param _BatchSize: 每次重启的批次
+        :param _BatchSize: <p>每次重启的批次</p>
         :type BatchSize: int
-        :param _NodeList: 重启节点
+        :param _NodeList: <p>重启节点</p>
         :type NodeList: list of str
-        :param _RollingRestart: false表示非滚动重启，true表示滚动重启
+        :param _RollingRestart: <p>false表示非滚动重启，true表示滚动重启</p>
         :type RollingRestart: bool
+        :param _GracefulWaitingTime: <p>滚动重启摘流等待时间，支持60、120、180秒，默认60秒</p>
+        :type GracefulWaitingTime: int
         """
         self._InstanceId = None
         self._ConfigName = None
         self._BatchSize = None
         self._NodeList = None
         self._RollingRestart = None
+        self._GracefulWaitingTime = None
 
     @property
     def InstanceId(self):
-        r"""集群ID，例如cdwch-xxxx
+        r"""<p>集群ID，例如cdwch-xxxx</p>
         :rtype: str
         """
         return self._InstanceId
@@ -15308,7 +15514,7 @@ class RestartClusterForNodeRequest(AbstractModel):
 
     @property
     def ConfigName(self):
-        r"""配置文件名称
+        r"""<p>配置文件名称</p>
         :rtype: str
         """
         return self._ConfigName
@@ -15319,7 +15525,7 @@ class RestartClusterForNodeRequest(AbstractModel):
 
     @property
     def BatchSize(self):
-        r"""每次重启的批次
+        r"""<p>每次重启的批次</p>
         :rtype: int
         """
         return self._BatchSize
@@ -15330,7 +15536,7 @@ class RestartClusterForNodeRequest(AbstractModel):
 
     @property
     def NodeList(self):
-        r"""重启节点
+        r"""<p>重启节点</p>
         :rtype: list of str
         """
         return self._NodeList
@@ -15341,7 +15547,7 @@ class RestartClusterForNodeRequest(AbstractModel):
 
     @property
     def RollingRestart(self):
-        r"""false表示非滚动重启，true表示滚动重启
+        r"""<p>false表示非滚动重启，true表示滚动重启</p>
         :rtype: bool
         """
         return self._RollingRestart
@@ -15350,6 +15556,17 @@ class RestartClusterForNodeRequest(AbstractModel):
     def RollingRestart(self, RollingRestart):
         self._RollingRestart = RollingRestart
 
+    @property
+    def GracefulWaitingTime(self):
+        r"""<p>滚动重启摘流等待时间，支持60、120、180秒，默认60秒</p>
+        :rtype: int
+        """
+        return self._GracefulWaitingTime
+
+    @GracefulWaitingTime.setter
+    def GracefulWaitingTime(self, GracefulWaitingTime):
+        self._GracefulWaitingTime = GracefulWaitingTime
+
 
     def _deserialize(self, params):
         self._InstanceId = params.get("InstanceId")
@@ -15357,6 +15574,7 @@ class RestartClusterForNodeRequest(AbstractModel):
         self._BatchSize = params.get("BatchSize")
         self._NodeList = params.get("NodeList")
         self._RollingRestart = params.get("RollingRestart")
+        self._GracefulWaitingTime = params.get("GracefulWaitingTime")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -15374,9 +15592,9 @@ class RestartClusterForNodeResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FlowId: 流程相关信息
+        :param _FlowId: <p>流程相关信息</p>
         :type FlowId: int
-        :param _ErrorMsg: 错误信息
+        :param _ErrorMsg: <p>错误信息</p>
         :type ErrorMsg: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -15387,7 +15605,7 @@ class RestartClusterForNodeResponse(AbstractModel):
 
     @property
     def FlowId(self):
-        r"""流程相关信息
+        r"""<p>流程相关信息</p>
         :rtype: int
         """
         return self._FlowId
@@ -15398,7 +15616,7 @@ class RestartClusterForNodeResponse(AbstractModel):
 
     @property
     def ErrorMsg(self):
-        r"""错误信息
+        r"""<p>错误信息</p>
         :rtype: str
         """
         return self._ErrorMsg

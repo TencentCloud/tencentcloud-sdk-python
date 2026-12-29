@@ -562,6 +562,33 @@ class EssClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateBatchSignPinsUrl(self, request):
+        r"""通过此接口，可以创建小程序的批量设置员工授权pin码链接，企业员工可通过此链接跳转至小程序进行批量设置pin码。请确保生成链接时，该员工已经**加入**对应企业。
+
+        注意事项：
+        - 使用此接口生成链接，需要贵企业先开通 <font color="red">企业授权签署</font>功能。您可以在 <b>【腾讯电子签网页端控制台】->【更多】->【高级签署能力】</b>中找到该功能。
+        - 一次最多可以对**50**个企业设置pin码。
+
+        :param request: Request instance for CreateBatchSignPinsUrl.
+        :type request: :class:`tencentcloud.ess.v20201111.models.CreateBatchSignPinsUrlRequest`
+        :rtype: :class:`tencentcloud.ess.v20201111.models.CreateBatchSignPinsUrlResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateBatchSignPinsUrl", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateBatchSignPinsUrlResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateBatchSignUrl(self, request):
         r"""通过此接口，可以创建小程序批量签署链接，个人/企业员工可通过此链接跳转至小程序进行批量签署。请确保生成链接时的身份信息与签署合同参与方的信息保持一致。
 

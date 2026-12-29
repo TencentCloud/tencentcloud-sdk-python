@@ -96,7 +96,7 @@ class SvpClient(AbstractClient):
 
 
     def DescribeSavingPlanOverview(self, request):
-        r"""查用当前用户明细节省计划总览查询时段内的使用情况
+        r"""查询当前用户在指定时段内的节省计划总览明细数据
 
         :param request: Request instance for DescribeSavingPlanOverview.
         :type request: :class:`tencentcloud.svp.v20240125.models.DescribeSavingPlanOverviewRequest`
@@ -119,7 +119,7 @@ class SvpClient(AbstractClient):
 
 
     def DescribeSavingPlanUsage(self, request):
-        r"""查用当前用户明细节省计划查询时段内的使用情况
+        r"""查询当前用户在指定时段内的节省计划使用率明细数据
 
         :param request: Request instance for DescribeSavingPlanUsage.
         :type request: :class:`tencentcloud.svp.v20240125.models.DescribeSavingPlanUsageRequest`

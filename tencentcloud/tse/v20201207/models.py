@@ -7429,53 +7429,71 @@ class CloudNativeAPIGatewayConfig(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ConsoleType: 控制台类型。
+        :param _ConsoleType: <p>控制台类型。</p>
         :type ConsoleType: str
-        :param _HttpUrl: HTTP链接地址。
+        :param _HttpUrl: <p>HTTP链接地址。</p>
         :type HttpUrl: str
-        :param _HttpsUrl: HTTPS链接地址。
+        :param _HttpsUrl: <p>HTTPS链接地址。</p>
         :type HttpsUrl: str
-        :param _NetType: 网络类型, Open|Internal。
+        :param _NetType: <p>网络类型, Open|Internal。</p>
         :type NetType: str
-        :param _AdminUser: 管理员用户名。
+        :param _AdminUser: <p>管理员用户名。</p>
         :type AdminUser: str
-        :param _AdminPassword: 管理员密码。
+        :param _AdminPassword: <p>管理员密码。</p>
         :type AdminPassword: str
-        :param _Status: 网络状态, Open|Closed|Updating
+        :param _Status: <p>网络状态, Open|Closed|Updating</p>
         :type Status: str
-        :param _AccessControl: 网络访问策略
+        :param _AccessControl: <p>网络访问策略</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type AccessControl: :class:`tencentcloud.tse.v20201207.models.NetworkAccessControl`
-        :param _SubnetId: 内网子网 ID
+        :param _SubnetId: <p>内网子网 ID</p>
         :type SubnetId: str
-        :param _VpcId: 内网VPC ID
+        :param _VpcId: <p>内网VPC ID</p>
         :type VpcId: str
-        :param _Description: 负载均衡的描述
+        :param _Description: <p>负载均衡的描述</p>
         :type Description: str
-        :param _SlaType: 负载均衡的规格类型
+        :param _SlaType: <p>负载均衡的规格类型</p>
         :type SlaType: str
-        :param _SlaName: clb规格名称
+        :param _SlaName: <p>clb规格名称</p>
         :type SlaName: str
-        :param _Vip: clb vip
+        :param _Vip: <p>clb vip</p>
         :type Vip: str
-        :param _InternetMaxBandwidthOut: 带宽
+        :param _InternetMaxBandwidthOut: <p>带宽</p>
         :type InternetMaxBandwidthOut: int
-        :param _MultiZoneFlag: 是否多可用区
+        :param _MultiZoneFlag: <p>是否多可用区</p>
         :type MultiZoneFlag: bool
-        :param _MasterZoneId: 主可用区
+        :param _MasterZoneId: <p>主可用区</p>
         :type MasterZoneId: str
-        :param _SlaveZoneId: 备可用区
+        :param _SlaveZoneId: <p>备可用区</p>
         :type SlaveZoneId: str
-        :param _MasterZoneName: 主可用区名称
+        :param _MasterZoneName: <p>主可用区名称</p>
         :type MasterZoneName: str
-        :param _SlaveZoneName: 备可用区名称
+        :param _SlaveZoneName: <p>备可用区名称</p>
         :type SlaveZoneName: str
-        :param _NetworkId: 网络 id
+        :param _NetworkId: <p>网络 id</p>
         :type NetworkId: str
-        :param _IPV6FullChain: 是否为新 ipv6 CLB
+        :param _IPV6FullChain: <p>是否为新 ipv6 CLB</p>
         :type IPV6FullChain: bool
-        :param _CustomizedConfigContent: 负载均衡个性化配置内容
+        :param _CustomizedConfigContent: <p>负载均衡个性化配置内容</p>
         :type CustomizedConfigContent: str
+        :param _ForceHTTPSRedirect: <p>是否开启了HTTPS强制跳转</p>
+        :type ForceHTTPSRedirect: bool
+        :param _ForceHTTPSRedirectTaskStatus: <p>HTTPS强制跳转任务的状态</p><p>枚举值：</p><ul><li>Finished： 任务完成</li><li>Updating： 任务更新中</li><li>Failed： 任务失败</li></ul>
+        :type ForceHTTPSRedirectTaskStatus: str
+        :param _ForceHTTPSRedirectConfigurable: <p>能否配置HTTPS强制跳转</p>
+        :type ForceHTTPSRedirectConfigurable: bool
+        :param _CloudFirewallEndPointId: <p>云防火墙终端节点 ID，空表示未绑定。只在公网 IPv4 上回显 ACL，不查询 CLB。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CloudFirewallEndPointId: str
+        :param _CloudFirewallEndPointServiceId: <p>云防火墙终端节点服务 ID，空表示未绑定。只在公网 IPv4 上回显 ACL，不查询 CLB。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CloudFirewallEndPointServiceId: str
+        :param _LoadBalancerType: <p>内网 CLB 类型：L4 / L7（ResolveAclLoadBalancerType 权威口径）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LoadBalancerType: str
+        :param _LoadBalancerTypeEditable: <p>是否可切换类型（云梯=false、状态非 Open=false）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type LoadBalancerTypeEditable: bool
         """
         self._ConsoleType = None
         self._HttpUrl = None
@@ -7500,10 +7518,17 @@ class CloudNativeAPIGatewayConfig(AbstractModel):
         self._NetworkId = None
         self._IPV6FullChain = None
         self._CustomizedConfigContent = None
+        self._ForceHTTPSRedirect = None
+        self._ForceHTTPSRedirectTaskStatus = None
+        self._ForceHTTPSRedirectConfigurable = None
+        self._CloudFirewallEndPointId = None
+        self._CloudFirewallEndPointServiceId = None
+        self._LoadBalancerType = None
+        self._LoadBalancerTypeEditable = None
 
     @property
     def ConsoleType(self):
-        r"""控制台类型。
+        r"""<p>控制台类型。</p>
         :rtype: str
         """
         return self._ConsoleType
@@ -7514,7 +7539,7 @@ class CloudNativeAPIGatewayConfig(AbstractModel):
 
     @property
     def HttpUrl(self):
-        r"""HTTP链接地址。
+        r"""<p>HTTP链接地址。</p>
         :rtype: str
         """
         return self._HttpUrl
@@ -7525,7 +7550,7 @@ class CloudNativeAPIGatewayConfig(AbstractModel):
 
     @property
     def HttpsUrl(self):
-        r"""HTTPS链接地址。
+        r"""<p>HTTPS链接地址。</p>
         :rtype: str
         """
         return self._HttpsUrl
@@ -7536,7 +7561,7 @@ class CloudNativeAPIGatewayConfig(AbstractModel):
 
     @property
     def NetType(self):
-        r"""网络类型, Open|Internal。
+        r"""<p>网络类型, Open|Internal。</p>
         :rtype: str
         """
         return self._NetType
@@ -7547,7 +7572,7 @@ class CloudNativeAPIGatewayConfig(AbstractModel):
 
     @property
     def AdminUser(self):
-        r"""管理员用户名。
+        r"""<p>管理员用户名。</p>
         :rtype: str
         """
         return self._AdminUser
@@ -7558,7 +7583,7 @@ class CloudNativeAPIGatewayConfig(AbstractModel):
 
     @property
     def AdminPassword(self):
-        r"""管理员密码。
+        r"""<p>管理员密码。</p>
         :rtype: str
         """
         return self._AdminPassword
@@ -7569,7 +7594,7 @@ class CloudNativeAPIGatewayConfig(AbstractModel):
 
     @property
     def Status(self):
-        r"""网络状态, Open|Closed|Updating
+        r"""<p>网络状态, Open|Closed|Updating</p>
         :rtype: str
         """
         return self._Status
@@ -7580,7 +7605,7 @@ class CloudNativeAPIGatewayConfig(AbstractModel):
 
     @property
     def AccessControl(self):
-        r"""网络访问策略
+        r"""<p>网络访问策略</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: :class:`tencentcloud.tse.v20201207.models.NetworkAccessControl`
         """
@@ -7592,7 +7617,7 @@ class CloudNativeAPIGatewayConfig(AbstractModel):
 
     @property
     def SubnetId(self):
-        r"""内网子网 ID
+        r"""<p>内网子网 ID</p>
         :rtype: str
         """
         return self._SubnetId
@@ -7603,7 +7628,7 @@ class CloudNativeAPIGatewayConfig(AbstractModel):
 
     @property
     def VpcId(self):
-        r"""内网VPC ID
+        r"""<p>内网VPC ID</p>
         :rtype: str
         """
         return self._VpcId
@@ -7614,7 +7639,7 @@ class CloudNativeAPIGatewayConfig(AbstractModel):
 
     @property
     def Description(self):
-        r"""负载均衡的描述
+        r"""<p>负载均衡的描述</p>
         :rtype: str
         """
         return self._Description
@@ -7625,7 +7650,7 @@ class CloudNativeAPIGatewayConfig(AbstractModel):
 
     @property
     def SlaType(self):
-        r"""负载均衡的规格类型
+        r"""<p>负载均衡的规格类型</p>
         :rtype: str
         """
         return self._SlaType
@@ -7636,7 +7661,7 @@ class CloudNativeAPIGatewayConfig(AbstractModel):
 
     @property
     def SlaName(self):
-        r"""clb规格名称
+        r"""<p>clb规格名称</p>
         :rtype: str
         """
         return self._SlaName
@@ -7647,7 +7672,7 @@ class CloudNativeAPIGatewayConfig(AbstractModel):
 
     @property
     def Vip(self):
-        r"""clb vip
+        r"""<p>clb vip</p>
         :rtype: str
         """
         return self._Vip
@@ -7658,7 +7683,7 @@ class CloudNativeAPIGatewayConfig(AbstractModel):
 
     @property
     def InternetMaxBandwidthOut(self):
-        r"""带宽
+        r"""<p>带宽</p>
         :rtype: int
         """
         return self._InternetMaxBandwidthOut
@@ -7669,7 +7694,7 @@ class CloudNativeAPIGatewayConfig(AbstractModel):
 
     @property
     def MultiZoneFlag(self):
-        r"""是否多可用区
+        r"""<p>是否多可用区</p>
         :rtype: bool
         """
         return self._MultiZoneFlag
@@ -7680,7 +7705,7 @@ class CloudNativeAPIGatewayConfig(AbstractModel):
 
     @property
     def MasterZoneId(self):
-        r"""主可用区
+        r"""<p>主可用区</p>
         :rtype: str
         """
         return self._MasterZoneId
@@ -7691,7 +7716,7 @@ class CloudNativeAPIGatewayConfig(AbstractModel):
 
     @property
     def SlaveZoneId(self):
-        r"""备可用区
+        r"""<p>备可用区</p>
         :rtype: str
         """
         return self._SlaveZoneId
@@ -7702,7 +7727,7 @@ class CloudNativeAPIGatewayConfig(AbstractModel):
 
     @property
     def MasterZoneName(self):
-        r"""主可用区名称
+        r"""<p>主可用区名称</p>
         :rtype: str
         """
         return self._MasterZoneName
@@ -7713,7 +7738,7 @@ class CloudNativeAPIGatewayConfig(AbstractModel):
 
     @property
     def SlaveZoneName(self):
-        r"""备可用区名称
+        r"""<p>备可用区名称</p>
         :rtype: str
         """
         return self._SlaveZoneName
@@ -7724,7 +7749,7 @@ class CloudNativeAPIGatewayConfig(AbstractModel):
 
     @property
     def NetworkId(self):
-        r"""网络 id
+        r"""<p>网络 id</p>
         :rtype: str
         """
         return self._NetworkId
@@ -7735,7 +7760,7 @@ class CloudNativeAPIGatewayConfig(AbstractModel):
 
     @property
     def IPV6FullChain(self):
-        r"""是否为新 ipv6 CLB
+        r"""<p>是否为新 ipv6 CLB</p>
         :rtype: bool
         """
         return self._IPV6FullChain
@@ -7746,7 +7771,7 @@ class CloudNativeAPIGatewayConfig(AbstractModel):
 
     @property
     def CustomizedConfigContent(self):
-        r"""负载均衡个性化配置内容
+        r"""<p>负载均衡个性化配置内容</p>
         :rtype: str
         """
         return self._CustomizedConfigContent
@@ -7754,6 +7779,87 @@ class CloudNativeAPIGatewayConfig(AbstractModel):
     @CustomizedConfigContent.setter
     def CustomizedConfigContent(self, CustomizedConfigContent):
         self._CustomizedConfigContent = CustomizedConfigContent
+
+    @property
+    def ForceHTTPSRedirect(self):
+        r"""<p>是否开启了HTTPS强制跳转</p>
+        :rtype: bool
+        """
+        return self._ForceHTTPSRedirect
+
+    @ForceHTTPSRedirect.setter
+    def ForceHTTPSRedirect(self, ForceHTTPSRedirect):
+        self._ForceHTTPSRedirect = ForceHTTPSRedirect
+
+    @property
+    def ForceHTTPSRedirectTaskStatus(self):
+        r"""<p>HTTPS强制跳转任务的状态</p><p>枚举值：</p><ul><li>Finished： 任务完成</li><li>Updating： 任务更新中</li><li>Failed： 任务失败</li></ul>
+        :rtype: str
+        """
+        return self._ForceHTTPSRedirectTaskStatus
+
+    @ForceHTTPSRedirectTaskStatus.setter
+    def ForceHTTPSRedirectTaskStatus(self, ForceHTTPSRedirectTaskStatus):
+        self._ForceHTTPSRedirectTaskStatus = ForceHTTPSRedirectTaskStatus
+
+    @property
+    def ForceHTTPSRedirectConfigurable(self):
+        r"""<p>能否配置HTTPS强制跳转</p>
+        :rtype: bool
+        """
+        return self._ForceHTTPSRedirectConfigurable
+
+    @ForceHTTPSRedirectConfigurable.setter
+    def ForceHTTPSRedirectConfigurable(self, ForceHTTPSRedirectConfigurable):
+        self._ForceHTTPSRedirectConfigurable = ForceHTTPSRedirectConfigurable
+
+    @property
+    def CloudFirewallEndPointId(self):
+        r"""<p>云防火墙终端节点 ID，空表示未绑定。只在公网 IPv4 上回显 ACL，不查询 CLB。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CloudFirewallEndPointId
+
+    @CloudFirewallEndPointId.setter
+    def CloudFirewallEndPointId(self, CloudFirewallEndPointId):
+        self._CloudFirewallEndPointId = CloudFirewallEndPointId
+
+    @property
+    def CloudFirewallEndPointServiceId(self):
+        r"""<p>云防火墙终端节点服务 ID，空表示未绑定。只在公网 IPv4 上回显 ACL，不查询 CLB。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CloudFirewallEndPointServiceId
+
+    @CloudFirewallEndPointServiceId.setter
+    def CloudFirewallEndPointServiceId(self, CloudFirewallEndPointServiceId):
+        self._CloudFirewallEndPointServiceId = CloudFirewallEndPointServiceId
+
+    @property
+    def LoadBalancerType(self):
+        r"""<p>内网 CLB 类型：L4 / L7（ResolveAclLoadBalancerType 权威口径）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._LoadBalancerType
+
+    @LoadBalancerType.setter
+    def LoadBalancerType(self, LoadBalancerType):
+        self._LoadBalancerType = LoadBalancerType
+
+    @property
+    def LoadBalancerTypeEditable(self):
+        r"""<p>是否可切换类型（云梯=false、状态非 Open=false）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: bool
+        """
+        return self._LoadBalancerTypeEditable
+
+    @LoadBalancerTypeEditable.setter
+    def LoadBalancerTypeEditable(self, LoadBalancerTypeEditable):
+        self._LoadBalancerTypeEditable = LoadBalancerTypeEditable
 
 
     def _deserialize(self, params):
@@ -7782,6 +7888,13 @@ class CloudNativeAPIGatewayConfig(AbstractModel):
         self._NetworkId = params.get("NetworkId")
         self._IPV6FullChain = params.get("IPV6FullChain")
         self._CustomizedConfigContent = params.get("CustomizedConfigContent")
+        self._ForceHTTPSRedirect = params.get("ForceHTTPSRedirect")
+        self._ForceHTTPSRedirectTaskStatus = params.get("ForceHTTPSRedirectTaskStatus")
+        self._ForceHTTPSRedirectConfigurable = params.get("ForceHTTPSRedirectConfigurable")
+        self._CloudFirewallEndPointId = params.get("CloudFirewallEndPointId")
+        self._CloudFirewallEndPointServiceId = params.get("CloudFirewallEndPointServiceId")
+        self._LoadBalancerType = params.get("LoadBalancerType")
+        self._LoadBalancerTypeEditable = params.get("LoadBalancerTypeEditable")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -41274,6 +41387,89 @@ class GovernanceServiceInput(AbstractModel):
         
 
 
+class HostCertStatus(AbstractModel):
+    r"""路由 Host 维度证书状态
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Host: <p>域名</p>
+        :type Host: str
+        :param _Status: <p>证书状态</p>
+        :type Status: str
+        :param _CertId: <p>证书 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CertId: str
+        :param _CertSource: <p>证书来源：ssl=可跳 / native=不可跳</p>
+        :type CertSource: str
+        """
+        self._Host = None
+        self._Status = None
+        self._CertId = None
+        self._CertSource = None
+
+    @property
+    def Host(self):
+        r"""<p>域名</p>
+        :rtype: str
+        """
+        return self._Host
+
+    @Host.setter
+    def Host(self, Host):
+        self._Host = Host
+
+    @property
+    def Status(self):
+        r"""<p>证书状态</p>
+        :rtype: str
+        """
+        return self._Status
+
+    @Status.setter
+    def Status(self, Status):
+        self._Status = Status
+
+    @property
+    def CertId(self):
+        r"""<p>证书 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CertId
+
+    @CertId.setter
+    def CertId(self, CertId):
+        self._CertId = CertId
+
+    @property
+    def CertSource(self):
+        r"""<p>证书来源：ssl=可跳 / native=不可跳</p>
+        :rtype: str
+        """
+        return self._CertSource
+
+    @CertSource.setter
+    def CertSource(self, CertSource):
+        self._CertSource = CertSource
+
+
+    def _deserialize(self, params):
+        self._Host = params.get("Host")
+        self._Status = params.get("Status")
+        self._CertId = params.get("CertId")
+        self._CertSource = params.get("CertSource")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class InstancePort(AbstractModel):
     r"""实例监听端口信息
 
@@ -42191,24 +42387,24 @@ class KongRoutePreview(AbstractModel):
         :type ID: str
         :param _Name: <p>服务名字</p>
         :type Name: str
-        :param _Methods: <p>无</p>
+        :param _Methods: <p>HTTP 方法列表。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Methods: list of str
-        :param _Paths: <p>无</p>
+        :param _Paths: <p>路径列表。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Paths: list of str
-        :param _Hosts: <p>无</p>
+        :param _Hosts: <p>域名列表。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Hosts: list of str
-        :param _Protocols: <p>无</p>
+        :param _Protocols: <p>协议列表。</p>
         :type Protocols: list of str
-        :param _PreserveHost: <p>无</p>
+        :param _PreserveHost: <p>是否保留 Host 头。</p>
         :type PreserveHost: bool
-        :param _HttpsRedirectStatusCode: <p>无</p>
+        :param _HttpsRedirectStatusCode: <p>HTTPS 重定向状态码。</p>
         :type HttpsRedirectStatusCode: int
-        :param _StripPath: <p>无</p>
+        :param _StripPath: <p>是否去除匹配的路径前缀。</p>
         :type StripPath: bool
-        :param _CreatedTime: <p>无</p>
+        :param _CreatedTime: <p>创建时间。</p>
         :type CreatedTime: str
         :param _ForceHttps: <p>是否开启了强制HTTPS</p>
 注意：此字段可能返回 null，表示取不到有效值。
@@ -42219,7 +42415,7 @@ class KongRoutePreview(AbstractModel):
         :type ServiceID: str
         :param _DestinationPorts: <p>目的端口</p>
         :type DestinationPorts: list of int non-negative
-        :param _Headers: <p>路由的Headers</p>
+        :param _Headers: <p>路由匹配的 Headers 键值列表</p>
         :type Headers: list of KVMapping
         :param _RequestBuffering: <p>是否缓存请求body，默认true</p>
         :type RequestBuffering: bool
@@ -42238,6 +42434,11 @@ class KongRoutePreview(AbstractModel):
         :type Timeout: int
         :param _TimeoutSource: <p>路由超时配置的来源。</p>
         :type TimeoutSource: str
+        :param _HostCerts: <p>路由各 Host 的证书状态列表</p>
+        :type HostCerts: list of HostCertStatus
+        :param _BreakerBadge: <p>熔断标识：路由 route/inherited，服务 service；空串/缺失=无标识</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BreakerBadge: str
         """
         self._ID = None
         self._Name = None
@@ -42262,6 +42463,8 @@ class KongRoutePreview(AbstractModel):
         self._Tags = None
         self._Timeout = None
         self._TimeoutSource = None
+        self._HostCerts = None
+        self._BreakerBadge = None
 
     @property
     def ID(self):
@@ -42287,7 +42490,7 @@ class KongRoutePreview(AbstractModel):
 
     @property
     def Methods(self):
-        r"""<p>无</p>
+        r"""<p>HTTP 方法列表。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of str
         """
@@ -42299,7 +42502,7 @@ class KongRoutePreview(AbstractModel):
 
     @property
     def Paths(self):
-        r"""<p>无</p>
+        r"""<p>路径列表。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of str
         """
@@ -42311,7 +42514,7 @@ class KongRoutePreview(AbstractModel):
 
     @property
     def Hosts(self):
-        r"""<p>无</p>
+        r"""<p>域名列表。</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of str
         """
@@ -42323,7 +42526,7 @@ class KongRoutePreview(AbstractModel):
 
     @property
     def Protocols(self):
-        r"""<p>无</p>
+        r"""<p>协议列表。</p>
         :rtype: list of str
         """
         return self._Protocols
@@ -42334,7 +42537,7 @@ class KongRoutePreview(AbstractModel):
 
     @property
     def PreserveHost(self):
-        r"""<p>无</p>
+        r"""<p>是否保留 Host 头。</p>
         :rtype: bool
         """
         return self._PreserveHost
@@ -42345,7 +42548,7 @@ class KongRoutePreview(AbstractModel):
 
     @property
     def HttpsRedirectStatusCode(self):
-        r"""<p>无</p>
+        r"""<p>HTTPS 重定向状态码。</p>
         :rtype: int
         """
         return self._HttpsRedirectStatusCode
@@ -42356,7 +42559,7 @@ class KongRoutePreview(AbstractModel):
 
     @property
     def StripPath(self):
-        r"""<p>无</p>
+        r"""<p>是否去除匹配的路径前缀。</p>
         :rtype: bool
         """
         return self._StripPath
@@ -42367,7 +42570,7 @@ class KongRoutePreview(AbstractModel):
 
     @property
     def CreatedTime(self):
-        r"""<p>无</p>
+        r"""<p>创建时间。</p>
         :rtype: str
         """
         return self._CreatedTime
@@ -42427,7 +42630,7 @@ class KongRoutePreview(AbstractModel):
 
     @property
     def Headers(self):
-        r"""<p>路由的Headers</p>
+        r"""<p>路由匹配的 Headers 键值列表</p>
         :rtype: list of KVMapping
         """
         return self._Headers
@@ -42525,6 +42728,29 @@ class KongRoutePreview(AbstractModel):
     def TimeoutSource(self, TimeoutSource):
         self._TimeoutSource = TimeoutSource
 
+    @property
+    def HostCerts(self):
+        r"""<p>路由各 Host 的证书状态列表</p>
+        :rtype: list of HostCertStatus
+        """
+        return self._HostCerts
+
+    @HostCerts.setter
+    def HostCerts(self, HostCerts):
+        self._HostCerts = HostCerts
+
+    @property
+    def BreakerBadge(self):
+        r"""<p>熔断标识：路由 route/inherited，服务 service；空串/缺失=无标识</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._BreakerBadge
+
+    @BreakerBadge.setter
+    def BreakerBadge(self, BreakerBadge):
+        self._BreakerBadge = BreakerBadge
+
 
     def _deserialize(self, params):
         self._ID = params.get("ID")
@@ -42565,6 +42791,13 @@ class KongRoutePreview(AbstractModel):
                 self._Tags.append(obj)
         self._Timeout = params.get("Timeout")
         self._TimeoutSource = params.get("TimeoutSource")
+        if params.get("HostCerts") is not None:
+            self._HostCerts = []
+            for item in params.get("HostCerts"):
+                obj = HostCertStatus()
+                obj._deserialize(item)
+                self._HostCerts.append(obj)
+        self._BreakerBadge = params.get("BreakerBadge")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -42951,6 +43184,12 @@ class KongServicePreview(AbstractModel):
         :param _Path: <p>请求路径</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Path: str
+        :param _BreakerBadge: <p>该服务是否有服务级熔断策略。service=有，前端显示 [熔断]；空字符串=无，不显示</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type BreakerBadge: str
+        :param _FallbackTargetBadge: <p>该服务是否被别的熔断策略当作降级目标。referenced=被至少一个策略引用，前端显示 [降级目标]；空字符串=没有被引用，不显示</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type FallbackTargetBadge: str
         """
         self._ID = None
         self._Name = None
@@ -42960,6 +43199,8 @@ class KongServicePreview(AbstractModel):
         self._CreatedTime = None
         self._Editable = None
         self._Path = None
+        self._BreakerBadge = None
+        self._FallbackTargetBadge = None
 
     @property
     def ID(self):
@@ -43050,6 +43291,30 @@ class KongServicePreview(AbstractModel):
     def Path(self, Path):
         self._Path = Path
 
+    @property
+    def BreakerBadge(self):
+        r"""<p>该服务是否有服务级熔断策略。service=有，前端显示 [熔断]；空字符串=无，不显示</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._BreakerBadge
+
+    @BreakerBadge.setter
+    def BreakerBadge(self, BreakerBadge):
+        self._BreakerBadge = BreakerBadge
+
+    @property
+    def FallbackTargetBadge(self):
+        r"""<p>该服务是否被别的熔断策略当作降级目标。referenced=被至少一个策略引用，前端显示 [降级目标]；空字符串=没有被引用，不显示</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._FallbackTargetBadge
+
+    @FallbackTargetBadge.setter
+    def FallbackTargetBadge(self, FallbackTargetBadge):
+        self._FallbackTargetBadge = FallbackTargetBadge
+
 
     def _deserialize(self, params):
         self._ID = params.get("ID")
@@ -43062,6 +43327,8 @@ class KongServicePreview(AbstractModel):
         self._CreatedTime = params.get("CreatedTime")
         self._Editable = params.get("Editable")
         self._Path = params.get("Path")
+        self._BreakerBadge = params.get("BreakerBadge")
+        self._FallbackTargetBadge = params.get("FallbackTargetBadge")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -43343,7 +43610,7 @@ class KongTarget(AbstractModel):
         :type Weight: int
         :param _CreatedTime: <p>创建时间</p>
         :type CreatedTime: str
-        :param _CvmInstanceId: <p>CVM实例ID</p>
+        :param _CvmInstanceId: <p>Target 对应的 CVM 实例 ID。查询时由网关按 Target IP 在当前 VPC 反查得到；非 CVM 后端为空。</p>
         :type CvmInstanceId: str
         :param _CvmInstanceName: <p>CVM实例名称</p>
         :type CvmInstanceName: str
@@ -43413,7 +43680,7 @@ class KongTarget(AbstractModel):
 
     @property
     def CvmInstanceId(self):
-        r"""<p>CVM实例ID</p>
+        r"""<p>Target 对应的 CVM 实例 ID。查询时由网关按 Target IP 在当前 VPC 反查得到；非 CVM 后端为空。</p>
         :rtype: str
         """
         return self._CvmInstanceId
@@ -43506,52 +43773,62 @@ class KongUpstreamInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Host: IP或域名
+        :param _Host: <p>IP或域名</p>
         :type Host: str
-        :param _Port: 端口
+        :param _Port: <p>端口</p>
         :type Port: int
-        :param _SourceID: 服务来源ID
+        :param _SourceID: <p>服务来源 ID。可通过 DescribeNativeGatewayServiceSources（查询网关服务来源实例列表）获取，或在控制台查看。</p>
         :type SourceID: str
-        :param _Namespace: 命名空间
+        :param _Namespace: <p>命名空间</p>
         :type Namespace: str
-        :param _ServiceName: 服务（注册中心或Kubernetes中的服务）名字
+        :param _ServiceName: <p>服务（注册中心或Kubernetes中的服务）名字</p>
         :type ServiceName: str
-        :param _Targets: 服务后端类型是IPList时提供
+        :param _Targets: <p>服务后端类型是IPList时提供</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type Targets: list of KongTarget
-        :param _SourceType: 服务来源类型
+        :param _SourceType: <p>服务来源类型</p>
         :type SourceType: str
-        :param _ScfType: SCF函数类型
+        :param _ScfType: <p>SCF函数类型</p>
         :type ScfType: str
-        :param _ScfNamespace: SCF函数命名空间
+        :param _ScfNamespace: <p>SCF函数命名空间</p>
         :type ScfNamespace: str
-        :param _ScfLambdaName: SCF函数名
+        :param _ScfLambdaName: <p>SCF函数名</p>
         :type ScfLambdaName: str
-        :param _ScfLambdaQualifier: SCF函数版本
+        :param _ScfLambdaQualifier: <p>SCF函数版本</p>
         :type ScfLambdaQualifier: str
-        :param _SlowStart: 冷启动时间，单位秒
+        :param _SlowStart: <p>冷启动时间，单位秒</p>
         :type SlowStart: int
-        :param _Algorithm: 负载均衡算法，默认为 round-robin，还支持 least-connections，consisten_hashing
+        :param _Algorithm: <p>负载均衡算法，默认为 round-robin，还支持 least-connections、consistent-hashing</p>
         :type Algorithm: str
-        :param _AutoScalingGroupID: CVM弹性伸缩组ID
+        :param _HashOn: <p>一致性哈希依据。取值 ip、header、cookie。仅 Algorithm 为 consistent-hashing 时有效</p>
+        :type HashOn: str
+        :param _HashOnHeader: <p>HashOn 为 header 时的请求 Header 名称，字符为数字、大小写字母、下划线和连字符</p>
+        :type HashOnHeader: str
+        :param _HashOnCookie: <p>HashOn 为 cookie 时的 Cookie 名称，字符为数字、大小写字母、下划线和连字符</p>
+        :type HashOnCookie: str
+        :param _HashOnCookiePath: <p>HashOn 为 cookie 时的 Cookie 路径。不传时为 /，必须以 / 开头</p>
+        :type HashOnCookiePath: str
+        :param _Slots: <p>一致性哈希的槽位数，范围 10 到 2147483647。仅 Algorithm 为 consistent-hashing 时有效</p>
+        :type Slots: int
+        :param _AutoScalingGroupID: <p>CVM 弹性伸缩组 ID，仅 UpstreamType 为 IPList 时有效。可通过弹性伸缩控制台或 DescribeAutoScalingGroups 获取，且伸缩组 VPC 须与网关 VPC 一致。</p>
         :type AutoScalingGroupID: str
-        :param _AutoScalingCvmPort: CVM弹性伸缩组端口
+        :param _AutoScalingCvmPort: <p>CVM弹性伸缩组端口</p>
         :type AutoScalingCvmPort: int
-        :param _AutoScalingTatCmdStatus: CVM弹性伸缩组使用的CVM TAT命令状态
+        :param _AutoScalingTatCmdStatus: <p>CVM弹性伸缩组使用的CVM TAT命令状态</p>
         :type AutoScalingTatCmdStatus: str
-        :param _AutoScalingHookStatus: CVM弹性伸缩组生命周期挂钩状态
+        :param _AutoScalingHookStatus: <p>CVM弹性伸缩组生命周期挂钩状态</p>
         :type AutoScalingHookStatus: str
-        :param _SourceName: 服务来源的名字
+        :param _SourceName: <p>服务来源的名字</p>
         :type SourceName: str
-        :param _RealSourceType: 精确的服务来源类型，新建服务来源时候传入的类型
+        :param _RealSourceType: <p>精确的服务来源类型，新建服务来源时候传入的类型</p>
         :type RealSourceType: str
-        :param _HealthStatus: upstream健康状态HEALTHY（健康）, UNHEALTHY（异常）, HEALTHCHECKS_OFF（未开启）和NONE（不支持健康检查）
+        :param _HealthStatus: <p>upstream健康状态HEALTHY（健康）, UNHEALTHY（异常）, HEALTHCHECKS_OFF（未开启）和NONE（不支持健康检查）</p>
         :type HealthStatus: str
-        :param _ScfCamAuthEnable: 云函数是否开启CAM鉴权，不填时默认为开启(true)
+        :param _ScfCamAuthEnable: <p>云函数是否开启CAM鉴权，不填时默认为开启(true)</p>
         :type ScfCamAuthEnable: bool
-        :param _ScfIsBase64Encoded: 云函数是否开启Base64编码，默认为false
+        :param _ScfIsBase64Encoded: <p>云函数是否开启Base64编码，默认为false</p>
         :type ScfIsBase64Encoded: bool
-        :param _ScfIsIntegratedResponse: 云函数是否开启响应集成，默认为false
+        :param _ScfIsIntegratedResponse: <p>云函数是否开启响应集成，默认为false</p>
         :type ScfIsIntegratedResponse: bool
         """
         self._Host = None
@@ -43567,6 +43844,11 @@ class KongUpstreamInfo(AbstractModel):
         self._ScfLambdaQualifier = None
         self._SlowStart = None
         self._Algorithm = None
+        self._HashOn = None
+        self._HashOnHeader = None
+        self._HashOnCookie = None
+        self._HashOnCookiePath = None
+        self._Slots = None
         self._AutoScalingGroupID = None
         self._AutoScalingCvmPort = None
         self._AutoScalingTatCmdStatus = None
@@ -43580,7 +43862,7 @@ class KongUpstreamInfo(AbstractModel):
 
     @property
     def Host(self):
-        r"""IP或域名
+        r"""<p>IP或域名</p>
         :rtype: str
         """
         return self._Host
@@ -43591,7 +43873,7 @@ class KongUpstreamInfo(AbstractModel):
 
     @property
     def Port(self):
-        r"""端口
+        r"""<p>端口</p>
         :rtype: int
         """
         return self._Port
@@ -43602,7 +43884,7 @@ class KongUpstreamInfo(AbstractModel):
 
     @property
     def SourceID(self):
-        r"""服务来源ID
+        r"""<p>服务来源 ID。可通过 DescribeNativeGatewayServiceSources（查询网关服务来源实例列表）获取，或在控制台查看。</p>
         :rtype: str
         """
         return self._SourceID
@@ -43613,7 +43895,7 @@ class KongUpstreamInfo(AbstractModel):
 
     @property
     def Namespace(self):
-        r"""命名空间
+        r"""<p>命名空间</p>
         :rtype: str
         """
         return self._Namespace
@@ -43624,7 +43906,7 @@ class KongUpstreamInfo(AbstractModel):
 
     @property
     def ServiceName(self):
-        r"""服务（注册中心或Kubernetes中的服务）名字
+        r"""<p>服务（注册中心或Kubernetes中的服务）名字</p>
         :rtype: str
         """
         return self._ServiceName
@@ -43635,7 +43917,7 @@ class KongUpstreamInfo(AbstractModel):
 
     @property
     def Targets(self):
-        r"""服务后端类型是IPList时提供
+        r"""<p>服务后端类型是IPList时提供</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of KongTarget
         """
@@ -43647,7 +43929,7 @@ class KongUpstreamInfo(AbstractModel):
 
     @property
     def SourceType(self):
-        r"""服务来源类型
+        r"""<p>服务来源类型</p>
         :rtype: str
         """
         return self._SourceType
@@ -43658,7 +43940,7 @@ class KongUpstreamInfo(AbstractModel):
 
     @property
     def ScfType(self):
-        r"""SCF函数类型
+        r"""<p>SCF函数类型</p>
         :rtype: str
         """
         return self._ScfType
@@ -43669,7 +43951,7 @@ class KongUpstreamInfo(AbstractModel):
 
     @property
     def ScfNamespace(self):
-        r"""SCF函数命名空间
+        r"""<p>SCF函数命名空间</p>
         :rtype: str
         """
         return self._ScfNamespace
@@ -43680,7 +43962,7 @@ class KongUpstreamInfo(AbstractModel):
 
     @property
     def ScfLambdaName(self):
-        r"""SCF函数名
+        r"""<p>SCF函数名</p>
         :rtype: str
         """
         return self._ScfLambdaName
@@ -43691,7 +43973,7 @@ class KongUpstreamInfo(AbstractModel):
 
     @property
     def ScfLambdaQualifier(self):
-        r"""SCF函数版本
+        r"""<p>SCF函数版本</p>
         :rtype: str
         """
         return self._ScfLambdaQualifier
@@ -43702,7 +43984,7 @@ class KongUpstreamInfo(AbstractModel):
 
     @property
     def SlowStart(self):
-        r"""冷启动时间，单位秒
+        r"""<p>冷启动时间，单位秒</p>
         :rtype: int
         """
         return self._SlowStart
@@ -43713,7 +43995,7 @@ class KongUpstreamInfo(AbstractModel):
 
     @property
     def Algorithm(self):
-        r"""负载均衡算法，默认为 round-robin，还支持 least-connections，consisten_hashing
+        r"""<p>负载均衡算法，默认为 round-robin，还支持 least-connections、consistent-hashing</p>
         :rtype: str
         """
         return self._Algorithm
@@ -43723,8 +44005,63 @@ class KongUpstreamInfo(AbstractModel):
         self._Algorithm = Algorithm
 
     @property
+    def HashOn(self):
+        r"""<p>一致性哈希依据。取值 ip、header、cookie。仅 Algorithm 为 consistent-hashing 时有效</p>
+        :rtype: str
+        """
+        return self._HashOn
+
+    @HashOn.setter
+    def HashOn(self, HashOn):
+        self._HashOn = HashOn
+
+    @property
+    def HashOnHeader(self):
+        r"""<p>HashOn 为 header 时的请求 Header 名称，字符为数字、大小写字母、下划线和连字符</p>
+        :rtype: str
+        """
+        return self._HashOnHeader
+
+    @HashOnHeader.setter
+    def HashOnHeader(self, HashOnHeader):
+        self._HashOnHeader = HashOnHeader
+
+    @property
+    def HashOnCookie(self):
+        r"""<p>HashOn 为 cookie 时的 Cookie 名称，字符为数字、大小写字母、下划线和连字符</p>
+        :rtype: str
+        """
+        return self._HashOnCookie
+
+    @HashOnCookie.setter
+    def HashOnCookie(self, HashOnCookie):
+        self._HashOnCookie = HashOnCookie
+
+    @property
+    def HashOnCookiePath(self):
+        r"""<p>HashOn 为 cookie 时的 Cookie 路径。不传时为 /，必须以 / 开头</p>
+        :rtype: str
+        """
+        return self._HashOnCookiePath
+
+    @HashOnCookiePath.setter
+    def HashOnCookiePath(self, HashOnCookiePath):
+        self._HashOnCookiePath = HashOnCookiePath
+
+    @property
+    def Slots(self):
+        r"""<p>一致性哈希的槽位数，范围 10 到 2147483647。仅 Algorithm 为 consistent-hashing 时有效</p>
+        :rtype: int
+        """
+        return self._Slots
+
+    @Slots.setter
+    def Slots(self, Slots):
+        self._Slots = Slots
+
+    @property
     def AutoScalingGroupID(self):
-        r"""CVM弹性伸缩组ID
+        r"""<p>CVM 弹性伸缩组 ID，仅 UpstreamType 为 IPList 时有效。可通过弹性伸缩控制台或 DescribeAutoScalingGroups 获取，且伸缩组 VPC 须与网关 VPC 一致。</p>
         :rtype: str
         """
         return self._AutoScalingGroupID
@@ -43735,7 +44072,7 @@ class KongUpstreamInfo(AbstractModel):
 
     @property
     def AutoScalingCvmPort(self):
-        r"""CVM弹性伸缩组端口
+        r"""<p>CVM弹性伸缩组端口</p>
         :rtype: int
         """
         return self._AutoScalingCvmPort
@@ -43746,7 +44083,7 @@ class KongUpstreamInfo(AbstractModel):
 
     @property
     def AutoScalingTatCmdStatus(self):
-        r"""CVM弹性伸缩组使用的CVM TAT命令状态
+        r"""<p>CVM弹性伸缩组使用的CVM TAT命令状态</p>
         :rtype: str
         """
         return self._AutoScalingTatCmdStatus
@@ -43757,7 +44094,7 @@ class KongUpstreamInfo(AbstractModel):
 
     @property
     def AutoScalingHookStatus(self):
-        r"""CVM弹性伸缩组生命周期挂钩状态
+        r"""<p>CVM弹性伸缩组生命周期挂钩状态</p>
         :rtype: str
         """
         return self._AutoScalingHookStatus
@@ -43768,7 +44105,7 @@ class KongUpstreamInfo(AbstractModel):
 
     @property
     def SourceName(self):
-        r"""服务来源的名字
+        r"""<p>服务来源的名字</p>
         :rtype: str
         """
         return self._SourceName
@@ -43779,7 +44116,7 @@ class KongUpstreamInfo(AbstractModel):
 
     @property
     def RealSourceType(self):
-        r"""精确的服务来源类型，新建服务来源时候传入的类型
+        r"""<p>精确的服务来源类型，新建服务来源时候传入的类型</p>
         :rtype: str
         """
         return self._RealSourceType
@@ -43790,7 +44127,7 @@ class KongUpstreamInfo(AbstractModel):
 
     @property
     def HealthStatus(self):
-        r"""upstream健康状态HEALTHY（健康）, UNHEALTHY（异常）, HEALTHCHECKS_OFF（未开启）和NONE（不支持健康检查）
+        r"""<p>upstream健康状态HEALTHY（健康）, UNHEALTHY（异常）, HEALTHCHECKS_OFF（未开启）和NONE（不支持健康检查）</p>
         :rtype: str
         """
         return self._HealthStatus
@@ -43801,7 +44138,7 @@ class KongUpstreamInfo(AbstractModel):
 
     @property
     def ScfCamAuthEnable(self):
-        r"""云函数是否开启CAM鉴权，不填时默认为开启(true)
+        r"""<p>云函数是否开启CAM鉴权，不填时默认为开启(true)</p>
         :rtype: bool
         """
         return self._ScfCamAuthEnable
@@ -43812,7 +44149,7 @@ class KongUpstreamInfo(AbstractModel):
 
     @property
     def ScfIsBase64Encoded(self):
-        r"""云函数是否开启Base64编码，默认为false
+        r"""<p>云函数是否开启Base64编码，默认为false</p>
         :rtype: bool
         """
         return self._ScfIsBase64Encoded
@@ -43823,7 +44160,7 @@ class KongUpstreamInfo(AbstractModel):
 
     @property
     def ScfIsIntegratedResponse(self):
-        r"""云函数是否开启响应集成，默认为false
+        r"""<p>云函数是否开启响应集成，默认为false</p>
         :rtype: bool
         """
         return self._ScfIsIntegratedResponse
@@ -43852,6 +44189,11 @@ class KongUpstreamInfo(AbstractModel):
         self._ScfLambdaQualifier = params.get("ScfLambdaQualifier")
         self._SlowStart = params.get("SlowStart")
         self._Algorithm = params.get("Algorithm")
+        self._HashOn = params.get("HashOn")
+        self._HashOnHeader = params.get("HashOnHeader")
+        self._HashOnCookie = params.get("HashOnCookie")
+        self._HashOnCookiePath = params.get("HashOnCookiePath")
+        self._Slots = params.get("Slots")
         self._AutoScalingGroupID = params.get("AutoScalingGroupID")
         self._AutoScalingCvmPort = params.get("AutoScalingCvmPort")
         self._AutoScalingTatCmdStatus = params.get("AutoScalingTatCmdStatus")

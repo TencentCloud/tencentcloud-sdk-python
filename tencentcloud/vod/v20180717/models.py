@@ -872,7 +872,7 @@ class AdaptiveDynamicStreamingTaskInput(AbstractModel):
         :type SubtitleInfoSet: list of SubtitleInfoInput
         :param _DrmInfo: <p>第三方DRM加密信息。暂不支持任务流的方式使用第三方DRM信息发起任务。</p>
         :type DrmInfo: :class:`tencentcloud.vod.v20180717.models.ThirdPartyDrmInfo`
-        :param _OutputObjectPath: <p>输出文件的保存路径。</p><p>需要设置OutputAsIndependentMedia=ON<br>需要与 <a href="https://cloud.tencent.com/document/product/266/126825">FileID + Path 模式</a>的应用配合使用</p>
+        :param _OutputObjectPath: <p>输出文件的保存路径。可以使用以下变量名：</p><ul><li><code>{inputName}</code>: 源对象文件名，不含扩展名</li><li><code>{inputFormat}</code>: 源对象文件扩展名，不含 <code>.</code></li><li><code>{format}</code>: 产物扩展名，不含 <code>.</code></li><li><code>{definition}</code>:此子任务使用的处理模板 ID</li><li><code>{inputFileId}</code>: 源媒资的 FileId</li></ul><p>需要设置OutputAsIndependentMedia=ON<br>需要与 <a href="https://cloud.tencent.com/document/product/266/126825">FileID + Path 模式</a>的应用配合使用</p>
         :type OutputObjectPath: str
         """
         self._Definition = None
@@ -975,7 +975,7 @@ class AdaptiveDynamicStreamingTaskInput(AbstractModel):
 
     @property
     def OutputObjectPath(self):
-        r"""<p>输出文件的保存路径。</p><p>需要设置OutputAsIndependentMedia=ON<br>需要与 <a href="https://cloud.tencent.com/document/product/266/126825">FileID + Path 模式</a>的应用配合使用</p>
+        r"""<p>输出文件的保存路径。可以使用以下变量名：</p><ul><li><code>{inputName}</code>: 源对象文件名，不含扩展名</li><li><code>{inputFormat}</code>: 源对象文件扩展名，不含 <code>.</code></li><li><code>{format}</code>: 产物扩展名，不含 <code>.</code></li><li><code>{definition}</code>:此子任务使用的处理模板 ID</li><li><code>{inputFileId}</code>: 源媒资的 FileId</li></ul><p>需要设置OutputAsIndependentMedia=ON<br>需要与 <a href="https://cloud.tencent.com/document/product/266/126825">FileID + Path 模式</a>的应用配合使用</p>
         :rtype: str
         """
         return self._OutputObjectPath
@@ -12584,6 +12584,8 @@ class AigcHunyuan3DTaskInput(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _ModelVersion: <p>指定模型版本。</p><p>枚举值：</p><ul><li>3.1： 混元 v3.1 系列。</li><li>3.6： 混元 v3.6 旗舰版，支持 1000 至 2000000 面，纹理支持 2k/4k/8k（默认 4k）。</li><li>3.6-flash： 混元 v3.6 极速版，支持 1000 至 2000000 面，纹理支持 2k/4k（默认 2k），生成速度约为旗舰版 1/3。</li></ul><p>默认值：3.1</p>
+        :type ModelVersion: str
         :param _ImageInfos: <p>生成 3D 的参考图片信息。</p>
         :type ImageInfos: list of AigcHunyuan3DReferenceImageInfo
         :param _MultiViewImageInfos: <p>用于生成 3D 模型的多视角图片信息。</p><p>数组长度必须在2-8之间，且必须包含 front 视角。</p>
@@ -12608,7 +12610,24 @@ class AigcHunyuan3DTaskInput(AbstractModel):
         :type Style: str
         :param _OutputConfig: <p>任务的输出媒体文件配置。</p>
         :type OutputConfig: :class:`tencentcloud.vod.v20180717.models.AigcHunyuan3DOutputConfig`
+        :param _FaceStrictMode: <p>是否按 FaceCount 强制生成面数。</p><p>枚举值：</p><ul><li>Enabled： 强制。</li><li>Disabled： 不强制。</li></ul><p>默认值：Disabled</p><p>支持范围：3.6 / 3.6-flash 的 Normal（text2gen / image2gen / views2gen）与 Geometry（text2geometry / image2geometry / views2geometry）场景；3.1 与 Texture 场景不生效。</p>
+        :type FaceStrictMode: str
+        :param _SeamLess: <p>纹理贴图偏好，是否优先减少接缝。</p><p>枚举值：</p><ul><li>Enabled： 优先减少接缝。</li><li>Disabled： 优先保留细节。</li></ul><p>默认值：Disabled</p><p>支持范围：3.6 / 3.6-flash 的 Normal（text2gen / image2gen / views2gen）与 Texture（image2texture / views2texture）场景；Geometry 场景不生效。</p>
+        :type SeamLess: str
+        :param _TexRes: <p>纹理贴图分辨率，可选值：2k、4k、8k。支持范围：3.6 支持 2k/4k/8k，默认 4k；3.6-flash 支持 2k/4k，默认 2k，不支持 8k。仅 3.6 / 3.6-flash 的 Normal 与 Texture 场景支持；Geometry 场景不生效。</p>
+        :type TexRes: str
+        :param _TexFmt: <p>纹理贴图格式，可选值：png、jpeg、jpg、webp，默认 jpeg。支持范围：仅 3.6 / 3.6-flash 的 Normal 与 Texture 场景支持；Geometry 场景不生效。</p>
+        :type TexFmt: str
+        :param _BakeLighting: <p>是否将输入图中的光照效果烘焙到贴图。</p><p>枚举值：</p><ul><li>Enabled： 保留原图光影。</li><li>Disabled： 去除光照生成固有色贴图。</li></ul><p>默认值：Disabled</p><p>支持范围：仅 3.6 / 3.6-flash 的 Normal 与 Texture 场景支持；Geometry 场景不生效。</p>
+        :type BakeLighting: str
+        :param _AoStrength: <p>AO（环境光遮蔽）强度。</p><p>取值范围：[0, 1]</p><p>默认值：0</p><p>支持范围：3.6 为 views2gen（Normal）与 views2texture；3.6-flash 为 text2gen / image2gen / views2gen（Normal）与 image2texture / views2texture。Geometry 及其他模型不生效。</p>
+        :type AoStrength: float
+        :param _AddRma: <p>是否额外输出 RMA 贴图。</p><p>枚举值：</p><ul><li>Enabled： 输出。</li><li>Disabled： 不输出。</li></ul><p>默认值：Disabled</p><p>支持范围：仅 3.6 / 3.6-flash 的 image2texture / views2texture 支持；其他模型不生效。</p>
+        :type AddRma: str
+        :param _Footnote: <p>业务自定义水印内容，生成在图片右下角。去除换行和空格后最多 16 个字符。支持范围：3.6 / 3.6-flash 的 gen（Normal：text2gen / image2gen / views2gen）、text2geometry 及 image2texture / views2texture；image2geometry / views2geometry 不支持。</p>
+        :type Footnote: str
         """
+        self._ModelVersion = None
         self._ImageInfos = None
         self._MultiViewImageInfos = None
         self._Prompt = None
@@ -12621,6 +12640,25 @@ class AigcHunyuan3DTaskInput(AbstractModel):
         self._Seed = None
         self._Style = None
         self._OutputConfig = None
+        self._FaceStrictMode = None
+        self._SeamLess = None
+        self._TexRes = None
+        self._TexFmt = None
+        self._BakeLighting = None
+        self._AoStrength = None
+        self._AddRma = None
+        self._Footnote = None
+
+    @property
+    def ModelVersion(self):
+        r"""<p>指定模型版本。</p><p>枚举值：</p><ul><li>3.1： 混元 v3.1 系列。</li><li>3.6： 混元 v3.6 旗舰版，支持 1000 至 2000000 面，纹理支持 2k/4k/8k（默认 4k）。</li><li>3.6-flash： 混元 v3.6 极速版，支持 1000 至 2000000 面，纹理支持 2k/4k（默认 2k），生成速度约为旗舰版 1/3。</li></ul><p>默认值：3.1</p>
+        :rtype: str
+        """
+        return self._ModelVersion
+
+    @ModelVersion.setter
+    def ModelVersion(self, ModelVersion):
+        self._ModelVersion = ModelVersion
 
     @property
     def ImageInfos(self):
@@ -12754,8 +12792,97 @@ class AigcHunyuan3DTaskInput(AbstractModel):
     def OutputConfig(self, OutputConfig):
         self._OutputConfig = OutputConfig
 
+    @property
+    def FaceStrictMode(self):
+        r"""<p>是否按 FaceCount 强制生成面数。</p><p>枚举值：</p><ul><li>Enabled： 强制。</li><li>Disabled： 不强制。</li></ul><p>默认值：Disabled</p><p>支持范围：3.6 / 3.6-flash 的 Normal（text2gen / image2gen / views2gen）与 Geometry（text2geometry / image2geometry / views2geometry）场景；3.1 与 Texture 场景不生效。</p>
+        :rtype: str
+        """
+        return self._FaceStrictMode
+
+    @FaceStrictMode.setter
+    def FaceStrictMode(self, FaceStrictMode):
+        self._FaceStrictMode = FaceStrictMode
+
+    @property
+    def SeamLess(self):
+        r"""<p>纹理贴图偏好，是否优先减少接缝。</p><p>枚举值：</p><ul><li>Enabled： 优先减少接缝。</li><li>Disabled： 优先保留细节。</li></ul><p>默认值：Disabled</p><p>支持范围：3.6 / 3.6-flash 的 Normal（text2gen / image2gen / views2gen）与 Texture（image2texture / views2texture）场景；Geometry 场景不生效。</p>
+        :rtype: str
+        """
+        return self._SeamLess
+
+    @SeamLess.setter
+    def SeamLess(self, SeamLess):
+        self._SeamLess = SeamLess
+
+    @property
+    def TexRes(self):
+        r"""<p>纹理贴图分辨率，可选值：2k、4k、8k。支持范围：3.6 支持 2k/4k/8k，默认 4k；3.6-flash 支持 2k/4k，默认 2k，不支持 8k。仅 3.6 / 3.6-flash 的 Normal 与 Texture 场景支持；Geometry 场景不生效。</p>
+        :rtype: str
+        """
+        return self._TexRes
+
+    @TexRes.setter
+    def TexRes(self, TexRes):
+        self._TexRes = TexRes
+
+    @property
+    def TexFmt(self):
+        r"""<p>纹理贴图格式，可选值：png、jpeg、jpg、webp，默认 jpeg。支持范围：仅 3.6 / 3.6-flash 的 Normal 与 Texture 场景支持；Geometry 场景不生效。</p>
+        :rtype: str
+        """
+        return self._TexFmt
+
+    @TexFmt.setter
+    def TexFmt(self, TexFmt):
+        self._TexFmt = TexFmt
+
+    @property
+    def BakeLighting(self):
+        r"""<p>是否将输入图中的光照效果烘焙到贴图。</p><p>枚举值：</p><ul><li>Enabled： 保留原图光影。</li><li>Disabled： 去除光照生成固有色贴图。</li></ul><p>默认值：Disabled</p><p>支持范围：仅 3.6 / 3.6-flash 的 Normal 与 Texture 场景支持；Geometry 场景不生效。</p>
+        :rtype: str
+        """
+        return self._BakeLighting
+
+    @BakeLighting.setter
+    def BakeLighting(self, BakeLighting):
+        self._BakeLighting = BakeLighting
+
+    @property
+    def AoStrength(self):
+        r"""<p>AO（环境光遮蔽）强度。</p><p>取值范围：[0, 1]</p><p>默认值：0</p><p>支持范围：3.6 为 views2gen（Normal）与 views2texture；3.6-flash 为 text2gen / image2gen / views2gen（Normal）与 image2texture / views2texture。Geometry 及其他模型不生效。</p>
+        :rtype: float
+        """
+        return self._AoStrength
+
+    @AoStrength.setter
+    def AoStrength(self, AoStrength):
+        self._AoStrength = AoStrength
+
+    @property
+    def AddRma(self):
+        r"""<p>是否额外输出 RMA 贴图。</p><p>枚举值：</p><ul><li>Enabled： 输出。</li><li>Disabled： 不输出。</li></ul><p>默认值：Disabled</p><p>支持范围：仅 3.6 / 3.6-flash 的 image2texture / views2texture 支持；其他模型不生效。</p>
+        :rtype: str
+        """
+        return self._AddRma
+
+    @AddRma.setter
+    def AddRma(self, AddRma):
+        self._AddRma = AddRma
+
+    @property
+    def Footnote(self):
+        r"""<p>业务自定义水印内容，生成在图片右下角。去除换行和空格后最多 16 个字符。支持范围：3.6 / 3.6-flash 的 gen（Normal：text2gen / image2gen / views2gen）、text2geometry 及 image2texture / views2texture；image2geometry / views2geometry 不支持。</p>
+        :rtype: str
+        """
+        return self._Footnote
+
+    @Footnote.setter
+    def Footnote(self, Footnote):
+        self._Footnote = Footnote
+
 
     def _deserialize(self, params):
+        self._ModelVersion = params.get("ModelVersion")
         if params.get("ImageInfos") is not None:
             self._ImageInfos = []
             for item in params.get("ImageInfos"):
@@ -12785,6 +12912,14 @@ class AigcHunyuan3DTaskInput(AbstractModel):
         if params.get("OutputConfig") is not None:
             self._OutputConfig = AigcHunyuan3DOutputConfig()
             self._OutputConfig._deserialize(params.get("OutputConfig"))
+        self._FaceStrictMode = params.get("FaceStrictMode")
+        self._SeamLess = params.get("SeamLess")
+        self._TexRes = params.get("TexRes")
+        self._TexFmt = params.get("TexFmt")
+        self._BakeLighting = params.get("BakeLighting")
+        self._AoStrength = params.get("AoStrength")
+        self._AddRma = params.get("AddRma")
+        self._Footnote = params.get("Footnote")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -27975,6 +28110,8 @@ class CreateAigcHunyuan3DTaskRequest(AbstractModel):
         r"""
         :param _SubAppId: <p><b>点播<a href="/document/product/266/14574">应用</a> ID。从2023年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</b></p>
         :type SubAppId: int
+        :param _ModelVersion: <p>指定模型版本。</p><p>枚举值：</p><ul><li>3.1： 混元 v3.1 系列</li><li>3.6： 混元 v3.6 旗舰版，支持 1000 至 2000000 面，纹理支持 2k/4k/8k（默认 4k）</li><li>3.6-flash： 混元 v3.6 极速版，支持 1000 至 2000000 面，纹理支持 2k/4k（默认 2k），生成速度约为旗舰版 1/3。</li></ul><p>默认值：3.1</p>
+        :type ModelVersion: str
         :param _ImageInfos: <p>生成 3D 模型的参考图片信息。</p><p>入参限制：数组长度最大为1。</p><p>ImageInfos、MultiViewImageInfos、Prompt 三个入参各自互斥，有且只能填写一个。</p>
         :type ImageInfos: list of AigcHunyuan3DReferenceImageInfo
         :param _MultiViewImageInfos: <p>用于生成 3D 模型的多视角图片信息。</p><p>入参限制：数组长度必须在2-8之间，且必须包含 front 视角。</p><p>ImageInfos、MultiViewImageInfos、Prompt 三个入参各自互斥，有且只能填写一个。</p>
@@ -27997,6 +28134,22 @@ class CreateAigcHunyuan3DTaskRequest(AbstractModel):
         :type Seed: int
         :param _Style: <p>风格控制词。</p>
         :type Style: str
+        :param _FaceStrictMode: <p>是否按 FaceCount 强制生成面数。</p><p>枚举值：</p><ul><li>Enabled： 强制。</li><li>Disabled： 不强制。</li></ul><p>默认值：Disabled</p><p>支持范围：3.6 / 3.6-flash 的 Normal（text2gen / image2gen / views2gen）与 Geometry（text2geometry / image2geometry / views2geometry）场景；3.1 与 Texture 场景不生效。</p>
+        :type FaceStrictMode: str
+        :param _SeamLess: <p>纹理贴图偏好，是否优先减少接缝。</p><p>枚举值：</p><ul><li>Enabled： 优先减少接缝。</li><li>Disabled： 优先保留细节。</li></ul><p>默认值：Disabled</p><p>支持范围：3.6 / 3.6-flash 的 Normal（text2gen / image2gen / views2gen）与 Texture（image2texture / views2texture）场景；Geometry 场景不生效。</p>
+        :type SeamLess: str
+        :param _TexRes: <p>纹理贴图分辨率，可选值：2k、4k、8k。支持范围：3.6 支持 2k/4k/8k，默认 4k；3.6-flash 支持 2k/4k，默认 2k，不支持 8k。仅 3.6 / 3.6-flash 的 Normal 与 Texture 场景支持；Geometry 场景不生效。</p>
+        :type TexRes: str
+        :param _TexFmt: <p>纹理贴图格式，可选值：png、jpeg、jpg、webp，默认 jpeg。支持范围：仅 3.6 / 3.6-flash 的 Normal 与 Texture 场景支持；Geometry 场景不生效。</p>
+        :type TexFmt: str
+        :param _BakeLighting: <p>是否将输入图中的光照效果烘焙到贴图。</p><p>枚举值：</p><ul><li>Enabled： 保留原图光影。</li><li>Disabled： 去除光照生成固有色贴图。</li></ul><p>默认值：Disabled</p><p>支持范围：仅 3.6 / 3.6-flash 的 Normal 与 Texture 场景支持；Geometry 场景不生效。</p>
+        :type BakeLighting: str
+        :param _AoStrength: <p>AO（环境光遮蔽）强度。</p><p>取值范围：[0, 1]</p><p>默认值：0</p><p>支持范围：3.6 为 views2gen（Normal）与 views2texture；3.6-flash 为 text2gen / image2gen / views2gen（Normal）与 image2texture / views2texture。Geometry 及其他模型不生效。</p>
+        :type AoStrength: float
+        :param _AddRma: <p>是否额外输出 RMA 贴图。</p><p>枚举值：</p><ul><li>Enabled： 输出。</li><li>Disabled： 不输出。</li></ul><p>默认值：Disabled</p><p>支持范围：仅 3.6 / 3.6-flash 的 image2texture / views2texture 支持；其他模型不生效。</p>
+        :type AddRma: str
+        :param _Footnote: <p>业务自定义水印内容，生成在图片右下角。去除换行和空格后最多 16 个字符。支持范围：3.6 / 3.6-flash 的 gen（Normal：text2gen / image2gen / views2gen）、text2geometry 及 image2texture / views2texture；image2geometry / views2geometry 不支持。</p>
+        :type Footnote: str
         :param _OutputConfig: <p>任务的输出媒体文件配置。</p>
         :type OutputConfig: :class:`tencentcloud.vod.v20180717.models.AigcHunyuan3DOutputConfig`
         :param _SessionId: <p>用于去重的识别码，如果三天内曾有过相同的识别码的请求，则本次的请求会返回错误。最长 50 个字符，不带或者带空字符串表示不做去重。</p>
@@ -28007,6 +28160,7 @@ class CreateAigcHunyuan3DTaskRequest(AbstractModel):
         :type TasksPriority: int
         """
         self._SubAppId = None
+        self._ModelVersion = None
         self._ImageInfos = None
         self._MultiViewImageInfos = None
         self._Prompt = None
@@ -28018,6 +28172,14 @@ class CreateAigcHunyuan3DTaskRequest(AbstractModel):
         self._ResultFormat = None
         self._Seed = None
         self._Style = None
+        self._FaceStrictMode = None
+        self._SeamLess = None
+        self._TexRes = None
+        self._TexFmt = None
+        self._BakeLighting = None
+        self._AoStrength = None
+        self._AddRma = None
+        self._Footnote = None
         self._OutputConfig = None
         self._SessionId = None
         self._SessionContext = None
@@ -28033,6 +28195,17 @@ class CreateAigcHunyuan3DTaskRequest(AbstractModel):
     @SubAppId.setter
     def SubAppId(self, SubAppId):
         self._SubAppId = SubAppId
+
+    @property
+    def ModelVersion(self):
+        r"""<p>指定模型版本。</p><p>枚举值：</p><ul><li>3.1： 混元 v3.1 系列</li><li>3.6： 混元 v3.6 旗舰版，支持 1000 至 2000000 面，纹理支持 2k/4k/8k（默认 4k）</li><li>3.6-flash： 混元 v3.6 极速版，支持 1000 至 2000000 面，纹理支持 2k/4k（默认 2k），生成速度约为旗舰版 1/3。</li></ul><p>默认值：3.1</p>
+        :rtype: str
+        """
+        return self._ModelVersion
+
+    @ModelVersion.setter
+    def ModelVersion(self, ModelVersion):
+        self._ModelVersion = ModelVersion
 
     @property
     def ImageInfos(self):
@@ -28156,6 +28329,94 @@ class CreateAigcHunyuan3DTaskRequest(AbstractModel):
         self._Style = Style
 
     @property
+    def FaceStrictMode(self):
+        r"""<p>是否按 FaceCount 强制生成面数。</p><p>枚举值：</p><ul><li>Enabled： 强制。</li><li>Disabled： 不强制。</li></ul><p>默认值：Disabled</p><p>支持范围：3.6 / 3.6-flash 的 Normal（text2gen / image2gen / views2gen）与 Geometry（text2geometry / image2geometry / views2geometry）场景；3.1 与 Texture 场景不生效。</p>
+        :rtype: str
+        """
+        return self._FaceStrictMode
+
+    @FaceStrictMode.setter
+    def FaceStrictMode(self, FaceStrictMode):
+        self._FaceStrictMode = FaceStrictMode
+
+    @property
+    def SeamLess(self):
+        r"""<p>纹理贴图偏好，是否优先减少接缝。</p><p>枚举值：</p><ul><li>Enabled： 优先减少接缝。</li><li>Disabled： 优先保留细节。</li></ul><p>默认值：Disabled</p><p>支持范围：3.6 / 3.6-flash 的 Normal（text2gen / image2gen / views2gen）与 Texture（image2texture / views2texture）场景；Geometry 场景不生效。</p>
+        :rtype: str
+        """
+        return self._SeamLess
+
+    @SeamLess.setter
+    def SeamLess(self, SeamLess):
+        self._SeamLess = SeamLess
+
+    @property
+    def TexRes(self):
+        r"""<p>纹理贴图分辨率，可选值：2k、4k、8k。支持范围：3.6 支持 2k/4k/8k，默认 4k；3.6-flash 支持 2k/4k，默认 2k，不支持 8k。仅 3.6 / 3.6-flash 的 Normal 与 Texture 场景支持；Geometry 场景不生效。</p>
+        :rtype: str
+        """
+        return self._TexRes
+
+    @TexRes.setter
+    def TexRes(self, TexRes):
+        self._TexRes = TexRes
+
+    @property
+    def TexFmt(self):
+        r"""<p>纹理贴图格式，可选值：png、jpeg、jpg、webp，默认 jpeg。支持范围：仅 3.6 / 3.6-flash 的 Normal 与 Texture 场景支持；Geometry 场景不生效。</p>
+        :rtype: str
+        """
+        return self._TexFmt
+
+    @TexFmt.setter
+    def TexFmt(self, TexFmt):
+        self._TexFmt = TexFmt
+
+    @property
+    def BakeLighting(self):
+        r"""<p>是否将输入图中的光照效果烘焙到贴图。</p><p>枚举值：</p><ul><li>Enabled： 保留原图光影。</li><li>Disabled： 去除光照生成固有色贴图。</li></ul><p>默认值：Disabled</p><p>支持范围：仅 3.6 / 3.6-flash 的 Normal 与 Texture 场景支持；Geometry 场景不生效。</p>
+        :rtype: str
+        """
+        return self._BakeLighting
+
+    @BakeLighting.setter
+    def BakeLighting(self, BakeLighting):
+        self._BakeLighting = BakeLighting
+
+    @property
+    def AoStrength(self):
+        r"""<p>AO（环境光遮蔽）强度。</p><p>取值范围：[0, 1]</p><p>默认值：0</p><p>支持范围：3.6 为 views2gen（Normal）与 views2texture；3.6-flash 为 text2gen / image2gen / views2gen（Normal）与 image2texture / views2texture。Geometry 及其他模型不生效。</p>
+        :rtype: float
+        """
+        return self._AoStrength
+
+    @AoStrength.setter
+    def AoStrength(self, AoStrength):
+        self._AoStrength = AoStrength
+
+    @property
+    def AddRma(self):
+        r"""<p>是否额外输出 RMA 贴图。</p><p>枚举值：</p><ul><li>Enabled： 输出。</li><li>Disabled： 不输出。</li></ul><p>默认值：Disabled</p><p>支持范围：仅 3.6 / 3.6-flash 的 image2texture / views2texture 支持；其他模型不生效。</p>
+        :rtype: str
+        """
+        return self._AddRma
+
+    @AddRma.setter
+    def AddRma(self, AddRma):
+        self._AddRma = AddRma
+
+    @property
+    def Footnote(self):
+        r"""<p>业务自定义水印内容，生成在图片右下角。去除换行和空格后最多 16 个字符。支持范围：3.6 / 3.6-flash 的 gen（Normal：text2gen / image2gen / views2gen）、text2geometry 及 image2texture / views2texture；image2geometry / views2geometry 不支持。</p>
+        :rtype: str
+        """
+        return self._Footnote
+
+    @Footnote.setter
+    def Footnote(self, Footnote):
+        self._Footnote = Footnote
+
+    @property
     def OutputConfig(self):
         r"""<p>任务的输出媒体文件配置。</p>
         :rtype: :class:`tencentcloud.vod.v20180717.models.AigcHunyuan3DOutputConfig`
@@ -28202,6 +28463,7 @@ class CreateAigcHunyuan3DTaskRequest(AbstractModel):
 
     def _deserialize(self, params):
         self._SubAppId = params.get("SubAppId")
+        self._ModelVersion = params.get("ModelVersion")
         if params.get("ImageInfos") is not None:
             self._ImageInfos = []
             for item in params.get("ImageInfos"):
@@ -28228,6 +28490,14 @@ class CreateAigcHunyuan3DTaskRequest(AbstractModel):
         self._ResultFormat = params.get("ResultFormat")
         self._Seed = params.get("Seed")
         self._Style = params.get("Style")
+        self._FaceStrictMode = params.get("FaceStrictMode")
+        self._SeamLess = params.get("SeamLess")
+        self._TexRes = params.get("TexRes")
+        self._TexFmt = params.get("TexFmt")
+        self._BakeLighting = params.get("BakeLighting")
+        self._AoStrength = params.get("AoStrength")
+        self._AddRma = params.get("AddRma")
+        self._Footnote = params.get("Footnote")
         if params.get("OutputConfig") is not None:
             self._OutputConfig = AigcHunyuan3DOutputConfig()
             self._OutputConfig._deserialize(params.get("OutputConfig"))
@@ -41507,84 +41777,26 @@ class DescribeCDNStatDetailsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Metric: 查询指标，取值有：
-<li>Traffic：流量，单位为 Byte。</li>
-<li>Bandwidth：带宽，单位为 Bps。</li>
-<li>Requests：请求数。</li>
-<li>QUICRequests：QUIC 请求数。</li>
-<li>IpVisit：IP 访问数。</li>
+        :param _Metric: <p>查询指标，取值有：</p><li>Traffic：流量，单位为 Byte。</li><li>Bandwidth：带宽，单位为 Bps。</li><li>Requests：请求数。</li><li>QUICRequests：QUIC 请求数。</li><li>IpVisit：IP 访问数。</li>
         :type Metric: str
-        :param _StartTime: 起始时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+        :param _StartTime: <p>起始时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
         :type StartTime: str
-        :param _EndTime: 结束时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+        :param _EndTime: <p>结束时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
         :type EndTime: str
-        :param _SubAppId: <b>点播[应用](/document/product/266/14574) ID。从2023年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</b>
+        :param _SubAppId: <p><b>点播<a href="/document/product/266/14574">应用</a> ID。从2023年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</b></p>
         :type SubAppId: int
-        :param _DomainNames: 域名列表。一次最多查询20个域名的数据。默认返回所有域名叠加的用量数据。
+        :param _DomainNames: <p>域名列表。一次最多查询20个域名的数据。默认返回所有域名叠加的用量数据。</p>
         :type DomainNames: list of str
-        :param _Area: 服务区域，取值有：
-<li>Chinese Mainland：中国大陆。 </li>
-<li>Asia Pacific Region 1：亚太一区，包括中国香港、中国澳门、新加坡、越南、泰国。 </li>
-<li>Asia Pacific Region 2：亚太二区，包括中国台湾、日本、马来西亚、印度尼西亚、韩国。 </li>
-<li>Asia Pacific Region 3：亚太三区，包括菲律宾、印度、澳大利亚和亚太其它国家和地区。 </li>
-<li>Middle East：中东。 </li>
-<li>Europe：欧洲。</li>
-<li>North America：北美。</li>
-<li>South America：南美。</li>
-<li>Africa：非洲。</li>
-默认为中国大陆。
+        :param _Area: <p>服务区域，取值有：</p><li>Chinese Mainland：中国大陆。 </li><li>Asia Pacific Region 1：亚太一区，包括中国香港、中国澳门、新加坡、越南、泰国。 </li><li>Asia Pacific Region 2：亚太二区，包括中国台湾、日本、马来西亚、印度尼西亚、韩国。 </li><li>Asia Pacific Region 3：亚太三区，包括菲律宾、印度、澳大利亚和亚太其它国家和地区。 </li><li>Middle East：中东。 </li><li>Europe：欧洲。</li><li>North America：北美。</li><li>South America：南美。</li><li>Africa：非洲。</li>默认为中国大陆。
         :type Area: str
-        :param _Districts: 用户所在地区，Area 为 Chinese Mainland 时，取值为以下地区信息，当 Area 为其它值时， 忽略 Districts 参数。
-<li>Beijing：北京。</li>
-<li>Inner Mongolia：内蒙古。</li>
-<li>Shanxi：山西。</li>
-<li>Hebei：河北。</li>
-<li>Tianjin：天津。</li>
-<li>Ningxia：宁夏。</li>
-<li>Shaanxi：陕西。</li>
-<li>Gansu：甘肃。</li>
-<li>Qinghai：青海。</li>
-<li>Xinjiang：新疆。</li>
-<li>Heilongjiang：黑龙江。</li>
-<li>Jilin：吉林。</li>
-<li>Liaoning：辽宁。</li>
-<li>Fujian：福建。</li>
-<li>Jiangsu：江苏。</li>
-<li>Anhui：安徽。</li>
-<li>Shandong：山东。</li>
-<li>Shanghai：上海。</li>
-<li>Zhejiang：浙江。</li>
-<li>Henan：河南。</li>
-<li>Hubei：湖北。</li>
-<li>Jiangxi：江西。</li>
-<li>Hunan：湖南。</li>
-<li>Guizhou：贵州。</li>
-<li>Yunnan：云南。</li>
-<li>Chongqing：重庆。</li>
-<li>Sichuan：四川。</li>
-<li>Xizang：西藏。</li>
-<li>Guangdong：广东。</li>
-<li>Guangxi：广西。</li>
-<li>Hainan：海南。</li>
-<li>Hong Kong, Macao and Taiwan：港澳台。</li>
-<li>Outside Chinese Mainland：海外。</li>
-<li>Other：其他 。</li>
+        :param _Districts: <p>用户所在地区，Area 为 Chinese Mainland 时，取值为以下地区信息，当 Area 为其它值时， 忽略 Districts 参数。</p><li>Beijing：北京。</li><li>Inner Mongolia：内蒙古。</li><li>Shanxi：山西。</li><li>Hebei：河北。</li><li>Tianjin：天津。</li><li>Ningxia：宁夏。</li><li>Shaanxi：陕西。</li><li>Gansu：甘肃。</li><li>Qinghai：青海。</li><li>Xinjiang：新疆。</li><li>Heilongjiang：黑龙江。</li><li>Jilin：吉林。</li><li>Liaoning：辽宁。</li><li>Fujian：福建。</li><li>Jiangsu：江苏。</li><li>Anhui：安徽。</li><li>Shandong：山东。</li><li>Shanghai：上海。</li><li>Zhejiang：浙江。</li><li>Henan：河南。</li><li>Hubei：湖北。</li><li>Jiangxi：江西。</li><li>Hunan：湖南。</li><li>Guizhou：贵州。</li><li>Yunnan：云南。</li><li>Chongqing：重庆。</li><li>Sichuan：四川。</li><li>Xizang：西藏。</li><li>Guangdong：广东。</li><li>Guangxi：广西。</li><li>Hainan：海南。</li><li>Hong Kong, Macao and Taiwan：港澳台。</li><li>Outside Chinese Mainland：海外。</li><li>Other：其他 。</li>
         :type Districts: list of str
-        :param _Isps: 用户所属运营商信息，Area 为 Chinese Mainland 时，取值为以下运营商信息。当 Area 为其它值时忽略 Isps 参数。
-<li>China Telecom：中国电信。 </li>
-<li>China Unicom：中国联通。 </li>
-<li>CERNET：教育网。</li>
-<li>Great Wall Broadband Network：长城宽带。</li>
-<li>China Mobile：中国移动。</li>
-<li>China Mobile Tietong：中国铁通。</li>
-<li>ISPs outside Chinese Mainland：海外运营商。</li>
-<li>Other ISPs：其他运营商。</li>
+        :param _Isps: <p>用户所属运营商信息，Area 为 Chinese Mainland 时，取值为以下运营商信息。当 Area 为其它值时忽略 Isps 参数。</p><li>China Telecom：中国电信。 </li><li>China Unicom：中国联通。 </li><li>CERNET：教育网。</li><li>Great Wall Broadband Network：长城宽带。</li><li>China Mobile：中国移动。</li><li>China Mobile Tietong：中国铁通。</li><li>ISPs outside Chinese Mainland：海外运营商。</li><li>Other ISPs：其他运营商。</li>
         :type Isps: list of str
-        :param _DataInterval: 每条数据的时间粒度，单位：分钟，取值有：
-<li>5：5 分钟粒度，返回指定查询时间内5分钟粒度的明细数据。</li>
-<li>1440：天粒度，返回指定查询时间内1天粒度的数据。起始时间和结束时间跨度大于24小时，只支持天粒度的数据。</li>
-当 StartTime 和 EndTime 时间跨度大于24小时时，DataInterval 默认为 1440。
+        :param _DataInterval: <p>每条数据的时间粒度，单位：分钟，取值有：</p><li>5：5 分钟粒度，返回指定查询时间内5分钟粒度的明细数据。</li><li>1440：天粒度，返回指定查询时间内1天粒度的数据。起始时间和结束时间跨度大于24小时，只支持天粒度的数据。</li>当 StartTime 和 EndTime 时间跨度大于24小时时，DataInterval 默认为 1440。
         :type DataInterval: int
+        :param _SubAppIds: <p>点播子应用ID列表。</p>
+        :type SubAppIds: list of int non-negative
         """
         self._Metric = None
         self._StartTime = None
@@ -41595,15 +41807,11 @@ class DescribeCDNStatDetailsRequest(AbstractModel):
         self._Districts = None
         self._Isps = None
         self._DataInterval = None
+        self._SubAppIds = None
 
     @property
     def Metric(self):
-        r"""查询指标，取值有：
-<li>Traffic：流量，单位为 Byte。</li>
-<li>Bandwidth：带宽，单位为 Bps。</li>
-<li>Requests：请求数。</li>
-<li>QUICRequests：QUIC 请求数。</li>
-<li>IpVisit：IP 访问数。</li>
+        r"""<p>查询指标，取值有：</p><li>Traffic：流量，单位为 Byte。</li><li>Bandwidth：带宽，单位为 Bps。</li><li>Requests：请求数。</li><li>QUICRequests：QUIC 请求数。</li><li>IpVisit：IP 访问数。</li>
         :rtype: str
         """
         return self._Metric
@@ -41614,7 +41822,7 @@ class DescribeCDNStatDetailsRequest(AbstractModel):
 
     @property
     def StartTime(self):
-        r"""起始时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+        r"""<p>起始时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
         :rtype: str
         """
         return self._StartTime
@@ -41625,7 +41833,7 @@ class DescribeCDNStatDetailsRequest(AbstractModel):
 
     @property
     def EndTime(self):
-        r"""结束时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+        r"""<p>结束时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
         :rtype: str
         """
         return self._EndTime
@@ -41636,7 +41844,7 @@ class DescribeCDNStatDetailsRequest(AbstractModel):
 
     @property
     def SubAppId(self):
-        r"""<b>点播[应用](/document/product/266/14574) ID。从2023年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</b>
+        r"""<p><b>点播<a href="/document/product/266/14574">应用</a> ID。从2023年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</b></p>
         :rtype: int
         """
         return self._SubAppId
@@ -41647,7 +41855,7 @@ class DescribeCDNStatDetailsRequest(AbstractModel):
 
     @property
     def DomainNames(self):
-        r"""域名列表。一次最多查询20个域名的数据。默认返回所有域名叠加的用量数据。
+        r"""<p>域名列表。一次最多查询20个域名的数据。默认返回所有域名叠加的用量数据。</p>
         :rtype: list of str
         """
         return self._DomainNames
@@ -41658,17 +41866,7 @@ class DescribeCDNStatDetailsRequest(AbstractModel):
 
     @property
     def Area(self):
-        r"""服务区域，取值有：
-<li>Chinese Mainland：中国大陆。 </li>
-<li>Asia Pacific Region 1：亚太一区，包括中国香港、中国澳门、新加坡、越南、泰国。 </li>
-<li>Asia Pacific Region 2：亚太二区，包括中国台湾、日本、马来西亚、印度尼西亚、韩国。 </li>
-<li>Asia Pacific Region 3：亚太三区，包括菲律宾、印度、澳大利亚和亚太其它国家和地区。 </li>
-<li>Middle East：中东。 </li>
-<li>Europe：欧洲。</li>
-<li>North America：北美。</li>
-<li>South America：南美。</li>
-<li>Africa：非洲。</li>
-默认为中国大陆。
+        r"""<p>服务区域，取值有：</p><li>Chinese Mainland：中国大陆。 </li><li>Asia Pacific Region 1：亚太一区，包括中国香港、中国澳门、新加坡、越南、泰国。 </li><li>Asia Pacific Region 2：亚太二区，包括中国台湾、日本、马来西亚、印度尼西亚、韩国。 </li><li>Asia Pacific Region 3：亚太三区，包括菲律宾、印度、澳大利亚和亚太其它国家和地区。 </li><li>Middle East：中东。 </li><li>Europe：欧洲。</li><li>North America：北美。</li><li>South America：南美。</li><li>Africa：非洲。</li>默认为中国大陆。
         :rtype: str
         """
         return self._Area
@@ -41679,41 +41877,7 @@ class DescribeCDNStatDetailsRequest(AbstractModel):
 
     @property
     def Districts(self):
-        r"""用户所在地区，Area 为 Chinese Mainland 时，取值为以下地区信息，当 Area 为其它值时， 忽略 Districts 参数。
-<li>Beijing：北京。</li>
-<li>Inner Mongolia：内蒙古。</li>
-<li>Shanxi：山西。</li>
-<li>Hebei：河北。</li>
-<li>Tianjin：天津。</li>
-<li>Ningxia：宁夏。</li>
-<li>Shaanxi：陕西。</li>
-<li>Gansu：甘肃。</li>
-<li>Qinghai：青海。</li>
-<li>Xinjiang：新疆。</li>
-<li>Heilongjiang：黑龙江。</li>
-<li>Jilin：吉林。</li>
-<li>Liaoning：辽宁。</li>
-<li>Fujian：福建。</li>
-<li>Jiangsu：江苏。</li>
-<li>Anhui：安徽。</li>
-<li>Shandong：山东。</li>
-<li>Shanghai：上海。</li>
-<li>Zhejiang：浙江。</li>
-<li>Henan：河南。</li>
-<li>Hubei：湖北。</li>
-<li>Jiangxi：江西。</li>
-<li>Hunan：湖南。</li>
-<li>Guizhou：贵州。</li>
-<li>Yunnan：云南。</li>
-<li>Chongqing：重庆。</li>
-<li>Sichuan：四川。</li>
-<li>Xizang：西藏。</li>
-<li>Guangdong：广东。</li>
-<li>Guangxi：广西。</li>
-<li>Hainan：海南。</li>
-<li>Hong Kong, Macao and Taiwan：港澳台。</li>
-<li>Outside Chinese Mainland：海外。</li>
-<li>Other：其他 。</li>
+        r"""<p>用户所在地区，Area 为 Chinese Mainland 时，取值为以下地区信息，当 Area 为其它值时， 忽略 Districts 参数。</p><li>Beijing：北京。</li><li>Inner Mongolia：内蒙古。</li><li>Shanxi：山西。</li><li>Hebei：河北。</li><li>Tianjin：天津。</li><li>Ningxia：宁夏。</li><li>Shaanxi：陕西。</li><li>Gansu：甘肃。</li><li>Qinghai：青海。</li><li>Xinjiang：新疆。</li><li>Heilongjiang：黑龙江。</li><li>Jilin：吉林。</li><li>Liaoning：辽宁。</li><li>Fujian：福建。</li><li>Jiangsu：江苏。</li><li>Anhui：安徽。</li><li>Shandong：山东。</li><li>Shanghai：上海。</li><li>Zhejiang：浙江。</li><li>Henan：河南。</li><li>Hubei：湖北。</li><li>Jiangxi：江西。</li><li>Hunan：湖南。</li><li>Guizhou：贵州。</li><li>Yunnan：云南。</li><li>Chongqing：重庆。</li><li>Sichuan：四川。</li><li>Xizang：西藏。</li><li>Guangdong：广东。</li><li>Guangxi：广西。</li><li>Hainan：海南。</li><li>Hong Kong, Macao and Taiwan：港澳台。</li><li>Outside Chinese Mainland：海外。</li><li>Other：其他 。</li>
         :rtype: list of str
         """
         return self._Districts
@@ -41724,15 +41888,7 @@ class DescribeCDNStatDetailsRequest(AbstractModel):
 
     @property
     def Isps(self):
-        r"""用户所属运营商信息，Area 为 Chinese Mainland 时，取值为以下运营商信息。当 Area 为其它值时忽略 Isps 参数。
-<li>China Telecom：中国电信。 </li>
-<li>China Unicom：中国联通。 </li>
-<li>CERNET：教育网。</li>
-<li>Great Wall Broadband Network：长城宽带。</li>
-<li>China Mobile：中国移动。</li>
-<li>China Mobile Tietong：中国铁通。</li>
-<li>ISPs outside Chinese Mainland：海外运营商。</li>
-<li>Other ISPs：其他运营商。</li>
+        r"""<p>用户所属运营商信息，Area 为 Chinese Mainland 时，取值为以下运营商信息。当 Area 为其它值时忽略 Isps 参数。</p><li>China Telecom：中国电信。 </li><li>China Unicom：中国联通。 </li><li>CERNET：教育网。</li><li>Great Wall Broadband Network：长城宽带。</li><li>China Mobile：中国移动。</li><li>China Mobile Tietong：中国铁通。</li><li>ISPs outside Chinese Mainland：海外运营商。</li><li>Other ISPs：其他运营商。</li>
         :rtype: list of str
         """
         return self._Isps
@@ -41743,10 +41899,7 @@ class DescribeCDNStatDetailsRequest(AbstractModel):
 
     @property
     def DataInterval(self):
-        r"""每条数据的时间粒度，单位：分钟，取值有：
-<li>5：5 分钟粒度，返回指定查询时间内5分钟粒度的明细数据。</li>
-<li>1440：天粒度，返回指定查询时间内1天粒度的数据。起始时间和结束时间跨度大于24小时，只支持天粒度的数据。</li>
-当 StartTime 和 EndTime 时间跨度大于24小时时，DataInterval 默认为 1440。
+        r"""<p>每条数据的时间粒度，单位：分钟，取值有：</p><li>5：5 分钟粒度，返回指定查询时间内5分钟粒度的明细数据。</li><li>1440：天粒度，返回指定查询时间内1天粒度的数据。起始时间和结束时间跨度大于24小时，只支持天粒度的数据。</li>当 StartTime 和 EndTime 时间跨度大于24小时时，DataInterval 默认为 1440。
         :rtype: int
         """
         return self._DataInterval
@@ -41754,6 +41907,17 @@ class DescribeCDNStatDetailsRequest(AbstractModel):
     @DataInterval.setter
     def DataInterval(self, DataInterval):
         self._DataInterval = DataInterval
+
+    @property
+    def SubAppIds(self):
+        r"""<p>点播子应用ID列表。</p>
+        :rtype: list of int non-negative
+        """
+        return self._SubAppIds
+
+    @SubAppIds.setter
+    def SubAppIds(self, SubAppIds):
+        self._SubAppIds = SubAppIds
 
 
     def _deserialize(self, params):
@@ -41766,6 +41930,7 @@ class DescribeCDNStatDetailsRequest(AbstractModel):
         self._Districts = params.get("Districts")
         self._Isps = params.get("Isps")
         self._DataInterval = params.get("DataInterval")
+        self._SubAppIds = params.get("SubAppIds")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -41783,9 +41948,9 @@ class DescribeCDNStatDetailsResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DataInterval: 每条数据的时间粒度，单位：分钟。
+        :param _DataInterval: <p>每条数据的时间粒度，单位：分钟。</p>
         :type DataInterval: int
-        :param _Data: CDN 用量数据。
+        :param _Data: <p>CDN 用量数据。</p>
         :type Data: list of StatDataItem
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -41796,7 +41961,7 @@ class DescribeCDNStatDetailsResponse(AbstractModel):
 
     @property
     def DataInterval(self):
-        r"""每条数据的时间粒度，单位：分钟。
+        r"""<p>每条数据的时间粒度，单位：分钟。</p>
         :rtype: int
         """
         return self._DataInterval
@@ -41807,7 +41972,7 @@ class DescribeCDNStatDetailsResponse(AbstractModel):
 
     @property
     def Data(self):
-        r"""CDN 用量数据。
+        r"""<p>CDN 用量数据。</p>
         :rtype: list of StatDataItem
         """
         return self._Data
@@ -41846,24 +42011,20 @@ class DescribeCDNUsageDataRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _StartTime: 起始日期，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+        :param _StartTime: <p>起始日期，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
         :type StartTime: str
-        :param _EndTime: 结束日期，需大于开始日期，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+        :param _EndTime: <p>结束日期，需大于开始日期，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
         :type EndTime: str
-        :param _DataType: CDN 统计数据类型，有效值：
-<li>Flux：流量，单位为 byte。</li>
-<li>Bandwidth：带宽，单位为 bps。</li>
+        :param _DataType: <p>CDN 统计数据类型，有效值：</p><li>Flux：流量，单位为 byte。</li><li>Bandwidth：带宽，单位为 bps。</li>
         :type DataType: str
-        :param _SubAppId: <b>点播[应用](/document/product/266/14574) ID。从2023年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</b>
+        :param _SubAppId: <p><b>点播<a href="/document/product/266/14574">应用</a> ID。从2023年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</b></p>
         :type SubAppId: int
-        :param _DataInterval: 用量数据的时间粒度，单位：分钟，取值有：
-<li>5：5 分钟粒度，返回指定查询时间内5分钟粒度的明细数据。</li>
-<li>60：小时粒度，返回指定查询时间内1小时粒度的数据。</li>
-<li>1440：天粒度，返回指定查询时间内1天粒度的数据。</li>
-默认值为1440，返回天粒度的数据。
+        :param _DataInterval: <p>用量数据的时间粒度，单位：分钟，取值有：</p><li>5：5 分钟粒度，返回指定查询时间内5分钟粒度的明细数据。</li><li>60：小时粒度，返回指定查询时间内1小时粒度的数据。</li><li>1440：天粒度，返回指定查询时间内1天粒度的数据。</li>默认值为1440，返回天粒度的数据。
         :type DataInterval: int
-        :param _DomainNames: 域名列表。一次最多查询20个域名的用量数据。可以指定多个域名，查询这些域名叠加的用量数据。默认返回所有域名叠加的用量数据。
+        :param _DomainNames: <p>域名列表。一次最多查询20个域名的用量数据。可以指定多个域名，查询这些域名叠加的用量数据。默认返回所有域名叠加的用量数据。</p>
         :type DomainNames: list of str
+        :param _SubAppIds: <p>点播子应用ID列表。</p>
+        :type SubAppIds: list of int non-negative
         """
         self._StartTime = None
         self._EndTime = None
@@ -41871,10 +42032,11 @@ class DescribeCDNUsageDataRequest(AbstractModel):
         self._SubAppId = None
         self._DataInterval = None
         self._DomainNames = None
+        self._SubAppIds = None
 
     @property
     def StartTime(self):
-        r"""起始日期，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+        r"""<p>起始日期，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
         :rtype: str
         """
         return self._StartTime
@@ -41885,7 +42047,7 @@ class DescribeCDNUsageDataRequest(AbstractModel):
 
     @property
     def EndTime(self):
-        r"""结束日期，需大于开始日期，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+        r"""<p>结束日期，需大于开始日期，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
         :rtype: str
         """
         return self._EndTime
@@ -41896,9 +42058,7 @@ class DescribeCDNUsageDataRequest(AbstractModel):
 
     @property
     def DataType(self):
-        r"""CDN 统计数据类型，有效值：
-<li>Flux：流量，单位为 byte。</li>
-<li>Bandwidth：带宽，单位为 bps。</li>
+        r"""<p>CDN 统计数据类型，有效值：</p><li>Flux：流量，单位为 byte。</li><li>Bandwidth：带宽，单位为 bps。</li>
         :rtype: str
         """
         return self._DataType
@@ -41909,7 +42069,7 @@ class DescribeCDNUsageDataRequest(AbstractModel):
 
     @property
     def SubAppId(self):
-        r"""<b>点播[应用](/document/product/266/14574) ID。从2023年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</b>
+        r"""<p><b>点播<a href="/document/product/266/14574">应用</a> ID。从2023年12月25日起开通点播的客户，如访问点播应用中的资源（无论是默认应用还是新创建的应用），必须将该字段填写为应用 ID。</b></p>
         :rtype: int
         """
         return self._SubAppId
@@ -41920,11 +42080,7 @@ class DescribeCDNUsageDataRequest(AbstractModel):
 
     @property
     def DataInterval(self):
-        r"""用量数据的时间粒度，单位：分钟，取值有：
-<li>5：5 分钟粒度，返回指定查询时间内5分钟粒度的明细数据。</li>
-<li>60：小时粒度，返回指定查询时间内1小时粒度的数据。</li>
-<li>1440：天粒度，返回指定查询时间内1天粒度的数据。</li>
-默认值为1440，返回天粒度的数据。
+        r"""<p>用量数据的时间粒度，单位：分钟，取值有：</p><li>5：5 分钟粒度，返回指定查询时间内5分钟粒度的明细数据。</li><li>60：小时粒度，返回指定查询时间内1小时粒度的数据。</li><li>1440：天粒度，返回指定查询时间内1天粒度的数据。</li>默认值为1440，返回天粒度的数据。
         :rtype: int
         """
         return self._DataInterval
@@ -41935,7 +42091,7 @@ class DescribeCDNUsageDataRequest(AbstractModel):
 
     @property
     def DomainNames(self):
-        r"""域名列表。一次最多查询20个域名的用量数据。可以指定多个域名，查询这些域名叠加的用量数据。默认返回所有域名叠加的用量数据。
+        r"""<p>域名列表。一次最多查询20个域名的用量数据。可以指定多个域名，查询这些域名叠加的用量数据。默认返回所有域名叠加的用量数据。</p>
         :rtype: list of str
         """
         return self._DomainNames
@@ -41943,6 +42099,17 @@ class DescribeCDNUsageDataRequest(AbstractModel):
     @DomainNames.setter
     def DomainNames(self, DomainNames):
         self._DomainNames = DomainNames
+
+    @property
+    def SubAppIds(self):
+        r"""<p>点播子应用ID列表。</p>
+        :rtype: list of int non-negative
+        """
+        return self._SubAppIds
+
+    @SubAppIds.setter
+    def SubAppIds(self, SubAppIds):
+        self._SubAppIds = SubAppIds
 
 
     def _deserialize(self, params):
@@ -41952,6 +42119,7 @@ class DescribeCDNUsageDataRequest(AbstractModel):
         self._SubAppId = params.get("SubAppId")
         self._DataInterval = params.get("DataInterval")
         self._DomainNames = params.get("DomainNames")
+        self._SubAppIds = params.get("SubAppIds")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -41969,9 +42137,9 @@ class DescribeCDNUsageDataResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DataInterval: 时间粒度，单位：分钟。
+        :param _DataInterval: <p>时间粒度，单位：分钟。</p>
         :type DataInterval: int
-        :param _Data: CDN 统计数据。
+        :param _Data: <p>CDN 统计数据。</p>
         :type Data: list of StatDataItem
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -41982,7 +42150,7 @@ class DescribeCDNUsageDataResponse(AbstractModel):
 
     @property
     def DataInterval(self):
-        r"""时间粒度，单位：分钟。
+        r"""<p>时间粒度，单位：分钟。</p>
         :rtype: int
         """
         return self._DataInterval
@@ -41993,7 +42161,7 @@ class DescribeCDNUsageDataResponse(AbstractModel):
 
     @property
     def Data(self):
-        r"""CDN 统计数据。
+        r"""<p>CDN 统计数据。</p>
         :rtype: list of StatDataItem
         """
         return self._Data
@@ -104157,7 +104325,7 @@ class TranscodeTaskInput(AbstractModel):
         :type OverrideParameter: :class:`tencentcloud.vod.v20180717.models.OverrideTranscodeParameter`
         :param _SubtitleInfoSet: <p>字幕压制信息列表。最大可支持 2 个。</p>
         :type SubtitleInfoSet: list of SubtitleInfoInput
-        :param _OutputObjectPath: <p>输出文件的保存路径。</p><p>需要设置OutputAsIndependentMedia=ON<br>需要与 <a href="https://cloud.tencent.com/document/product/266/126825">FileID + Path 模式</a>的应用配合使用</p>
+        :param _OutputObjectPath: <p>输出文件的保存路径。可以使用以下变量名：</p><ul><li><code>{inputName}</code>: 源对象文件名，不含扩展名</li><li><code>{inputFormat}</code>: 源对象文件扩展名，不含 <code>.</code></li><li><code>{format}</code>: 产物扩展名，不含 <code>.</code></li><li><code>{definition}</code>:此子任务使用的处理模板 ID</li><li><code>{inputFileId}</code>: 源媒资的 FileId</li></ul><p>需要设置OutputAsIndependentMedia=ON<br>需要与 <a href="https://cloud.tencent.com/document/product/266/126825">FileID + Path 模式</a>的应用配合使用</p>
         :type OutputObjectPath: str
         """
         self._Definition = None
@@ -104296,7 +104464,7 @@ class TranscodeTaskInput(AbstractModel):
 
     @property
     def OutputObjectPath(self):
-        r"""<p>输出文件的保存路径。</p><p>需要设置OutputAsIndependentMedia=ON<br>需要与 <a href="https://cloud.tencent.com/document/product/266/126825">FileID + Path 模式</a>的应用配合使用</p>
+        r"""<p>输出文件的保存路径。可以使用以下变量名：</p><ul><li><code>{inputName}</code>: 源对象文件名，不含扩展名</li><li><code>{inputFormat}</code>: 源对象文件扩展名，不含 <code>.</code></li><li><code>{format}</code>: 产物扩展名，不含 <code>.</code></li><li><code>{definition}</code>:此子任务使用的处理模板 ID</li><li><code>{inputFileId}</code>: 源媒资的 FileId</li></ul><p>需要设置OutputAsIndependentMedia=ON<br>需要与 <a href="https://cloud.tencent.com/document/product/266/126825">FileID + Path 模式</a>的应用配合使用</p>
         :rtype: str
         """
         return self._OutputObjectPath
