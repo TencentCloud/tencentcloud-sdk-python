@@ -19821,7 +19821,7 @@ class DescribeSqlExplainV2Request(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Product: <p>服务产品类型。取值：mysql（云数据库 MySQL）、cynosdb（TDSQL-C MySQL 版）、dcdb（TDSQL MySQL 版）、mariadb（TDSQL MariaDB 版）。</p>
+        :param _Product: <p>服务产品类型。取值：mysql（云数据库 MySQL）、cynosdb（TDSQL-C MySQL 版）、dcdb（TDSQL MySQL 版）、mariadb（TDSQL MariaDB 版）、tdstore、 sqlserver。</p>
         :type Product: str
         :param _SqlText: <p>待分析的 SQL 语句。仅支持单条 SELECT 语句；若以 EXPLAIN 开头会自动剥离 EXPLAIN 前缀后分析。最大 4096 字符。</p>
         :type SqlText: str
@@ -19843,7 +19843,7 @@ class DescribeSqlExplainV2Request(AbstractModel):
 
     @property
     def Product(self):
-        r"""<p>服务产品类型。取值：mysql（云数据库 MySQL）、cynosdb（TDSQL-C MySQL 版）、dcdb（TDSQL MySQL 版）、mariadb（TDSQL MariaDB 版）。</p>
+        r"""<p>服务产品类型。取值：mysql（云数据库 MySQL）、cynosdb（TDSQL-C MySQL 版）、dcdb（TDSQL MySQL 版）、mariadb（TDSQL MariaDB 版）、tdstore、 sqlserver。</p>
         :rtype: str
         """
         return self._Product

@@ -2544,6 +2544,62 @@ class BackupResourceInfo(AbstractModel):
         
 
 
+class BackupSourceDeniedAction(AbstractModel):
+    r"""数据源操作掩码
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BackupSourceId: <p>数据源ID</p>
+        :type BackupSourceId: str
+        :param _DeniedActions: <p>操作掩码列表</p>
+        :type DeniedActions: list of DeniedAction
+        """
+        self._BackupSourceId = None
+        self._DeniedActions = None
+
+    @property
+    def BackupSourceId(self):
+        r"""<p>数据源ID</p>
+        :rtype: str
+        """
+        return self._BackupSourceId
+
+    @BackupSourceId.setter
+    def BackupSourceId(self, BackupSourceId):
+        self._BackupSourceId = BackupSourceId
+
+    @property
+    def DeniedActions(self):
+        r"""<p>操作掩码列表</p>
+        :rtype: list of DeniedAction
+        """
+        return self._DeniedActions
+
+    @DeniedActions.setter
+    def DeniedActions(self, DeniedActions):
+        self._DeniedActions = DeniedActions
+
+
+    def _deserialize(self, params):
+        self._BackupSourceId = params.get("BackupSourceId")
+        if params.get("DeniedActions") is not None:
+            self._DeniedActions = []
+            for item in params.get("DeniedActions"):
+                obj = DeniedAction()
+                obj._deserialize(item)
+                self._DeniedActions.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class BackupVault(AbstractModel):
     r"""备份库信息
 
@@ -5250,6 +5306,162 @@ class CreateFileBackupResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class CreateFileBackupSourceRequest(AbstractModel):
+    r"""CreateFileBackupSource请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ResourceType: <p>资源类型（值域=BrcProductType）：云上仅 CFS_AGENT；云下 LOCAL_CVM_AGENT / LOCAL_CFS_AGENT / LOCAL_COS_AGENT。本接口不支持 CVM_AGENT/COS_AGENT。</p><p>枚举值：</p><ul><li>CFS_AGENT： 文件系统备份</li><li>LOCAL_CVM_AGENT： 云下本地虚拟机/物理机备份</li><li>LOCAL_CFS_AGENT： 云下本地NAS备份</li><li>LOCAL_COS_AGENT： 云下/第三方对象存储备份</li></ul>
+        :type ResourceType: str
+        :param _ResourceId: <p>云上资源 ID：ResourceType=CFS_AGENT 时必填，为 CFS 文件系统 ID（cfs-xxx）；云下资源（LOCAL_*_AGENT）无需传入</p>
+        :type ResourceId: str
+        :param _BackupSourceName: <p>备份源名称，最长128个字符</p>
+        :type BackupSourceName: str
+        :param _VpcId: <p>备份代理与资源网络打通所用 VPC ID：云上 CFS_AGENT 作为网络锚点（可选，缺省经挂载点解析）；云下为代理部署 VPC</p>
+        :type VpcId: str
+        :param _SubnetId: <p>备份代理与资源网络打通所用子网 ID：云上 CFS_AGENT 作为网络锚点（可选，缺省经挂载点解析）；云下为代理部署子网</p>
+        :type SubnetId: str
+        :param _FileStorageConfig: <p>云下 NAS 连接配置，ResourceType=LOCAL_CFS_AGENT 时必填；云上 CFS_AGENT 可选，不传则后端自动解析挂载，传入则以自定义挂载命令覆盖挂载段</p>
+        :type FileStorageConfig: :class:`tencentcloud.bdrc.v20260330.models.FileStorageConfig`
+        """
+        self._ResourceType = None
+        self._ResourceId = None
+        self._BackupSourceName = None
+        self._VpcId = None
+        self._SubnetId = None
+        self._FileStorageConfig = None
+
+    @property
+    def ResourceType(self):
+        r"""<p>资源类型（值域=BrcProductType）：云上仅 CFS_AGENT；云下 LOCAL_CVM_AGENT / LOCAL_CFS_AGENT / LOCAL_COS_AGENT。本接口不支持 CVM_AGENT/COS_AGENT。</p><p>枚举值：</p><ul><li>CFS_AGENT： 文件系统备份</li><li>LOCAL_CVM_AGENT： 云下本地虚拟机/物理机备份</li><li>LOCAL_CFS_AGENT： 云下本地NAS备份</li><li>LOCAL_COS_AGENT： 云下/第三方对象存储备份</li></ul>
+        :rtype: str
+        """
+        return self._ResourceType
+
+    @ResourceType.setter
+    def ResourceType(self, ResourceType):
+        self._ResourceType = ResourceType
+
+    @property
+    def ResourceId(self):
+        r"""<p>云上资源 ID：ResourceType=CFS_AGENT 时必填，为 CFS 文件系统 ID（cfs-xxx）；云下资源（LOCAL_*_AGENT）无需传入</p>
+        :rtype: str
+        """
+        return self._ResourceId
+
+    @ResourceId.setter
+    def ResourceId(self, ResourceId):
+        self._ResourceId = ResourceId
+
+    @property
+    def BackupSourceName(self):
+        r"""<p>备份源名称，最长128个字符</p>
+        :rtype: str
+        """
+        return self._BackupSourceName
+
+    @BackupSourceName.setter
+    def BackupSourceName(self, BackupSourceName):
+        self._BackupSourceName = BackupSourceName
+
+    @property
+    def VpcId(self):
+        r"""<p>备份代理与资源网络打通所用 VPC ID：云上 CFS_AGENT 作为网络锚点（可选，缺省经挂载点解析）；云下为代理部署 VPC</p>
+        :rtype: str
+        """
+        return self._VpcId
+
+    @VpcId.setter
+    def VpcId(self, VpcId):
+        self._VpcId = VpcId
+
+    @property
+    def SubnetId(self):
+        r"""<p>备份代理与资源网络打通所用子网 ID：云上 CFS_AGENT 作为网络锚点（可选，缺省经挂载点解析）；云下为代理部署子网</p>
+        :rtype: str
+        """
+        return self._SubnetId
+
+    @SubnetId.setter
+    def SubnetId(self, SubnetId):
+        self._SubnetId = SubnetId
+
+    @property
+    def FileStorageConfig(self):
+        r"""<p>云下 NAS 连接配置，ResourceType=LOCAL_CFS_AGENT 时必填；云上 CFS_AGENT 可选，不传则后端自动解析挂载，传入则以自定义挂载命令覆盖挂载段</p>
+        :rtype: :class:`tencentcloud.bdrc.v20260330.models.FileStorageConfig`
+        """
+        return self._FileStorageConfig
+
+    @FileStorageConfig.setter
+    def FileStorageConfig(self, FileStorageConfig):
+        self._FileStorageConfig = FileStorageConfig
+
+
+    def _deserialize(self, params):
+        self._ResourceType = params.get("ResourceType")
+        self._ResourceId = params.get("ResourceId")
+        self._BackupSourceName = params.get("BackupSourceName")
+        self._VpcId = params.get("VpcId")
+        self._SubnetId = params.get("SubnetId")
+        if params.get("FileStorageConfig") is not None:
+            self._FileStorageConfig = FileStorageConfig()
+            self._FileStorageConfig._deserialize(params.get("FileStorageConfig"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateFileBackupSourceResponse(AbstractModel):
+    r"""CreateFileBackupSource返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BackupSourceId: <p>备份源 ID（bs-xxx）</p>
+        :type BackupSourceId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._BackupSourceId = None
+        self._RequestId = None
+
+    @property
+    def BackupSourceId(self):
+        r"""<p>备份源 ID（bs-xxx）</p>
+        :rtype: str
+        """
+        return self._BackupSourceId
+
+    @BackupSourceId.setter
+    def BackupSourceId(self, BackupSourceId):
+        self._BackupSourceId = BackupSourceId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._BackupSourceId = params.get("BackupSourceId")
+        self._RequestId = params.get("RequestId")
+
+
 class CreateFileRestoreTaskRequest(AbstractModel):
     r"""CreateFileRestoreTask请求参数结构体
 
@@ -7112,6 +7324,70 @@ class DeleteFileBackupPlansRequest(AbstractModel):
 
 class DeleteFileBackupPlansResponse(AbstractModel):
     r"""DeleteFileBackupPlans返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DeleteFileBackupSourcesRequest(AbstractModel):
+    r"""DeleteFileBackupSources请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BackupSourceIds: <p>备份源 ID 列表（bs-xxx/cfs-xxx/ins-xxx），单次最多 100 个</p>
+        :type BackupSourceIds: list of str
+        """
+        self._BackupSourceIds = None
+
+    @property
+    def BackupSourceIds(self):
+        r"""<p>备份源 ID 列表（bs-xxx/cfs-xxx/ins-xxx），单次最多 100 个</p>
+        :rtype: list of str
+        """
+        return self._BackupSourceIds
+
+    @BackupSourceIds.setter
+    def BackupSourceIds(self, BackupSourceIds):
+        self._BackupSourceIds = BackupSourceIds
+
+
+    def _deserialize(self, params):
+        self._BackupSourceIds = params.get("BackupSourceIds")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteFileBackupSourcesResponse(AbstractModel):
+    r"""DeleteFileBackupSources返回参数结构体
 
     """
 
@@ -10818,6 +11094,254 @@ class DescribeFileBackupPlansResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribeFileBackupSourcesDeniedActionsRequest(AbstractModel):
+    r"""DescribeFileBackupSourcesDeniedActions请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BackupSourceIds: <p>数据源ID</p>
+        :type BackupSourceIds: list of str
+        """
+        self._BackupSourceIds = None
+
+    @property
+    def BackupSourceIds(self):
+        r"""<p>数据源ID</p>
+        :rtype: list of str
+        """
+        return self._BackupSourceIds
+
+    @BackupSourceIds.setter
+    def BackupSourceIds(self, BackupSourceIds):
+        self._BackupSourceIds = BackupSourceIds
+
+
+    def _deserialize(self, params):
+        self._BackupSourceIds = params.get("BackupSourceIds")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeFileBackupSourcesDeniedActionsResponse(AbstractModel):
+    r"""DescribeFileBackupSourcesDeniedActions返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BackupSourceDeniedActionSet: <p>数据源操作掩码</p>
+        :type BackupSourceDeniedActionSet: list of BackupSourceDeniedAction
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._BackupSourceDeniedActionSet = None
+        self._RequestId = None
+
+    @property
+    def BackupSourceDeniedActionSet(self):
+        r"""<p>数据源操作掩码</p>
+        :rtype: list of BackupSourceDeniedAction
+        """
+        return self._BackupSourceDeniedActionSet
+
+    @BackupSourceDeniedActionSet.setter
+    def BackupSourceDeniedActionSet(self, BackupSourceDeniedActionSet):
+        self._BackupSourceDeniedActionSet = BackupSourceDeniedActionSet
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("BackupSourceDeniedActionSet") is not None:
+            self._BackupSourceDeniedActionSet = []
+            for item in params.get("BackupSourceDeniedActionSet"):
+                obj = BackupSourceDeniedAction()
+                obj._deserialize(item)
+                self._BackupSourceDeniedActionSet.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeFileBackupSourcesRequest(AbstractModel):
+    r"""DescribeFileBackupSources请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Filters: <p>过滤条件容器。支持 Name：backup-source-id（bs-xxx 视图ID 单查详情模式，非 bs- 前缀 PARAM_ERROR，凭证字段一律为空）/ cloud-resource-id（腾讯云资源 ID 精确过滤，如cfs-xxx，命中注册行 cloudResourceId 列）/ resource-type（CFS_AGENT / LOCAL_CVM_AGENT / LOCAL_CFS_AGENT / LOCAL_COS_AGENT，非法值 PARAM_ERROR）/backup-type（备份类型大类综合过滤，CVM/CFS/COS，映 resource-type 组合：CFS→CFS_AGENT+LOCAL_CFS_AGENT与 resource-type 同传取交集，非法值 PARAM_ERROR）/backup-source-name（资源名称模糊匹配，与出 BackupSourceName 对齐；多关键词 OR，每个关键词 LIK 模糊匹配）；非法 Name 一律 PARAM_ERROR。</p><p>说明：单个过滤条件的 Values 数量上限为 100，超出将返回 InvalidParameterValue.LimitExceeded。</p>
+        :type Filters: list of FilterModel
+        :param _Offset: <p>偏移量，默认0</p>
+        :type Offset: int
+        :param _Limit: <p>返回数量，默认20，最大100</p>
+        :type Limit: int
+        :param _Order: <p>排序方式</p><p>枚举值：</p><ul><li>ASC： 升序排序</li><li>DESC： 降序排序</li></ul><p>默认值：DESC</p>
+        :type Order: str
+        :param _OrderField: <p>排序字段</p><p>枚举值：</p><ul><li>CREATE_TIME： 创建时间</li></ul><p>默认值：CREATE_TIME</p>
+        :type OrderField: str
+        """
+        self._Filters = None
+        self._Offset = None
+        self._Limit = None
+        self._Order = None
+        self._OrderField = None
+
+    @property
+    def Filters(self):
+        r"""<p>过滤条件容器。支持 Name：backup-source-id（bs-xxx 视图ID 单查详情模式，非 bs- 前缀 PARAM_ERROR，凭证字段一律为空）/ cloud-resource-id（腾讯云资源 ID 精确过滤，如cfs-xxx，命中注册行 cloudResourceId 列）/ resource-type（CFS_AGENT / LOCAL_CVM_AGENT / LOCAL_CFS_AGENT / LOCAL_COS_AGENT，非法值 PARAM_ERROR）/backup-type（备份类型大类综合过滤，CVM/CFS/COS，映 resource-type 组合：CFS→CFS_AGENT+LOCAL_CFS_AGENT与 resource-type 同传取交集，非法值 PARAM_ERROR）/backup-source-name（资源名称模糊匹配，与出 BackupSourceName 对齐；多关键词 OR，每个关键词 LIK 模糊匹配）；非法 Name 一律 PARAM_ERROR。</p><p>说明：单个过滤条件的 Values 数量上限为 100，超出将返回 InvalidParameterValue.LimitExceeded。</p>
+        :rtype: list of FilterModel
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Offset(self):
+        r"""<p>偏移量，默认0</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""<p>返回数量，默认20，最大100</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def Order(self):
+        r"""<p>排序方式</p><p>枚举值：</p><ul><li>ASC： 升序排序</li><li>DESC： 降序排序</li></ul><p>默认值：DESC</p>
+        :rtype: str
+        """
+        return self._Order
+
+    @Order.setter
+    def Order(self, Order):
+        self._Order = Order
+
+    @property
+    def OrderField(self):
+        r"""<p>排序字段</p><p>枚举值：</p><ul><li>CREATE_TIME： 创建时间</li></ul><p>默认值：CREATE_TIME</p>
+        :rtype: str
+        """
+        return self._OrderField
+
+    @OrderField.setter
+    def OrderField(self, OrderField):
+        self._OrderField = OrderField
+
+
+    def _deserialize(self, params):
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = FilterModel()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        self._Order = params.get("Order")
+        self._OrderField = params.get("OrderField")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeFileBackupSourcesResponse(AbstractModel):
+    r"""DescribeFileBackupSources返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>符合条件的总数量。</p>
+        :type TotalCount: int
+        :param _BackupSourceSet: <p>数据源详情</p>
+        :type BackupSourceSet: list of FileBackupSource
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._BackupSourceSet = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>符合条件的总数量。</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def BackupSourceSet(self):
+        r"""<p>数据源详情</p>
+        :rtype: list of FileBackupSource
+        """
+        return self._BackupSourceSet
+
+    @BackupSourceSet.setter
+    def BackupSourceSet(self, BackupSourceSet):
+        self._BackupSourceSet = BackupSourceSet
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("BackupSourceSet") is not None:
+            self._BackupSourceSet = []
+            for item in params.get("BackupSourceSet"):
+                obj = FileBackupSource()
+                obj._deserialize(item)
+                self._BackupSourceSet.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
 class DescribeFileBackupsDeniedActionsRequest(AbstractModel):
     r"""DescribeFileBackupsDeniedActions请求参数结构体
 
@@ -13720,6 +14244,179 @@ class FileBackupOverview(AbstractModel):
         
 
 
+class FileBackupSource(AbstractModel):
+    r"""备份源/恢复目标详情
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BackupSourceId: <p>数据源ID</p>
+        :type BackupSourceId: str
+        :param _BackupSourceName: <p>数据源名称</p>
+        :type BackupSourceName: str
+        :param _ResourceType: <p>数据源类型</p><p>枚举值：</p><ul><li>CFS_AGENT： 腾讯云文件存储</li><li>LOCAL_CVM_AGENT： 本地服务器文件（云下虚拟机/物理机）</li><li>LOCAL_CFS_AGENT： 非腾讯云文件存储（云下本地 NAS）</li><li>LOCAL_COS_AGENT： 云下/第三方对象存储</li></ul>
+        :type ResourceType: str
+        :param _AgentStatus: <p>备份客户端状态。仅本地服务器文件（LOCAL_CVM_AGENT）场景有值，其余资源类型为空串。</p><p>枚举值：</p><ul><li>online： 已安装在线</li><li>offline： 已安装离线</li><li>uninstalled： 未安装</li><li>installing： 安装中</li><li>unknown： 未知（agent_status 缺失时兜底）</li></ul>
+        :type AgentStatus: str
+        :param _BackupCount: <p>备份点数量</p>
+        :type BackupCount: int
+        :param _LatestBackupTime: <p>最近备份时间</p>
+        :type LatestBackupTime: str
+        :param _MediaConfig: <p>数据源注册信息</p>
+        :type MediaConfig: :class:`tencentcloud.bdrc.v20260330.models.MediaConfig`
+        :param _CloudResourceId: <p>数据源对应的腾讯云资源ID</p>
+        :type CloudResourceId: str
+        :param _CreatedTime: <p>创建时间</p>
+        :type CreatedTime: str
+        :param _ProductType: <p>数据源对应的产品类型。CFS 资源返回文件系统存储类型；非 CFS 资源无存储类型，返回资源类型标识（resourceType）。</p><p>枚举值：</p><ul><li>SD： CFS标准型</li><li>HP： CFS性能型</li><li>TB： CFS Turbo标准型</li><li>TP： CFS Turbo性能型</li><li>THP： CFS Turbo吞吐型</li><li>CFS_AGENT： 腾讯云文件存储（非 CFS 存储类型时返回）</li><li>LOCAL_CVM_AGENT： 本地服务器（非 CFS 时返回）</li><li>LOCAL_CFS_AGENT： 非腾讯云文件存储（非 CFS 时返回）</li><li>LOCAL_COS_AGENT： 云下/第三方对象存储（非 CFS 时返回）</li></ul>
+        :type ProductType: str
+        """
+        self._BackupSourceId = None
+        self._BackupSourceName = None
+        self._ResourceType = None
+        self._AgentStatus = None
+        self._BackupCount = None
+        self._LatestBackupTime = None
+        self._MediaConfig = None
+        self._CloudResourceId = None
+        self._CreatedTime = None
+        self._ProductType = None
+
+    @property
+    def BackupSourceId(self):
+        r"""<p>数据源ID</p>
+        :rtype: str
+        """
+        return self._BackupSourceId
+
+    @BackupSourceId.setter
+    def BackupSourceId(self, BackupSourceId):
+        self._BackupSourceId = BackupSourceId
+
+    @property
+    def BackupSourceName(self):
+        r"""<p>数据源名称</p>
+        :rtype: str
+        """
+        return self._BackupSourceName
+
+    @BackupSourceName.setter
+    def BackupSourceName(self, BackupSourceName):
+        self._BackupSourceName = BackupSourceName
+
+    @property
+    def ResourceType(self):
+        r"""<p>数据源类型</p><p>枚举值：</p><ul><li>CFS_AGENT： 腾讯云文件存储</li><li>LOCAL_CVM_AGENT： 本地服务器文件（云下虚拟机/物理机）</li><li>LOCAL_CFS_AGENT： 非腾讯云文件存储（云下本地 NAS）</li><li>LOCAL_COS_AGENT： 云下/第三方对象存储</li></ul>
+        :rtype: str
+        """
+        return self._ResourceType
+
+    @ResourceType.setter
+    def ResourceType(self, ResourceType):
+        self._ResourceType = ResourceType
+
+    @property
+    def AgentStatus(self):
+        r"""<p>备份客户端状态。仅本地服务器文件（LOCAL_CVM_AGENT）场景有值，其余资源类型为空串。</p><p>枚举值：</p><ul><li>online： 已安装在线</li><li>offline： 已安装离线</li><li>uninstalled： 未安装</li><li>installing： 安装中</li><li>unknown： 未知（agent_status 缺失时兜底）</li></ul>
+        :rtype: str
+        """
+        return self._AgentStatus
+
+    @AgentStatus.setter
+    def AgentStatus(self, AgentStatus):
+        self._AgentStatus = AgentStatus
+
+    @property
+    def BackupCount(self):
+        r"""<p>备份点数量</p>
+        :rtype: int
+        """
+        return self._BackupCount
+
+    @BackupCount.setter
+    def BackupCount(self, BackupCount):
+        self._BackupCount = BackupCount
+
+    @property
+    def LatestBackupTime(self):
+        r"""<p>最近备份时间</p>
+        :rtype: str
+        """
+        return self._LatestBackupTime
+
+    @LatestBackupTime.setter
+    def LatestBackupTime(self, LatestBackupTime):
+        self._LatestBackupTime = LatestBackupTime
+
+    @property
+    def MediaConfig(self):
+        r"""<p>数据源注册信息</p>
+        :rtype: :class:`tencentcloud.bdrc.v20260330.models.MediaConfig`
+        """
+        return self._MediaConfig
+
+    @MediaConfig.setter
+    def MediaConfig(self, MediaConfig):
+        self._MediaConfig = MediaConfig
+
+    @property
+    def CloudResourceId(self):
+        r"""<p>数据源对应的腾讯云资源ID</p>
+        :rtype: str
+        """
+        return self._CloudResourceId
+
+    @CloudResourceId.setter
+    def CloudResourceId(self, CloudResourceId):
+        self._CloudResourceId = CloudResourceId
+
+    @property
+    def CreatedTime(self):
+        r"""<p>创建时间</p>
+        :rtype: str
+        """
+        return self._CreatedTime
+
+    @CreatedTime.setter
+    def CreatedTime(self, CreatedTime):
+        self._CreatedTime = CreatedTime
+
+    @property
+    def ProductType(self):
+        r"""<p>数据源对应的产品类型。CFS 资源返回文件系统存储类型；非 CFS 资源无存储类型，返回资源类型标识（resourceType）。</p><p>枚举值：</p><ul><li>SD： CFS标准型</li><li>HP： CFS性能型</li><li>TB： CFS Turbo标准型</li><li>TP： CFS Turbo性能型</li><li>THP： CFS Turbo吞吐型</li><li>CFS_AGENT： 腾讯云文件存储（非 CFS 存储类型时返回）</li><li>LOCAL_CVM_AGENT： 本地服务器（非 CFS 时返回）</li><li>LOCAL_CFS_AGENT： 非腾讯云文件存储（非 CFS 时返回）</li><li>LOCAL_COS_AGENT： 云下/第三方对象存储（非 CFS 时返回）</li></ul>
+        :rtype: str
+        """
+        return self._ProductType
+
+    @ProductType.setter
+    def ProductType(self, ProductType):
+        self._ProductType = ProductType
+
+
+    def _deserialize(self, params):
+        self._BackupSourceId = params.get("BackupSourceId")
+        self._BackupSourceName = params.get("BackupSourceName")
+        self._ResourceType = params.get("ResourceType")
+        self._AgentStatus = params.get("AgentStatus")
+        self._BackupCount = params.get("BackupCount")
+        self._LatestBackupTime = params.get("LatestBackupTime")
+        if params.get("MediaConfig") is not None:
+            self._MediaConfig = MediaConfig()
+            self._MediaConfig._deserialize(params.get("MediaConfig"))
+        self._CloudResourceId = params.get("CloudResourceId")
+        self._CreatedTime = params.get("CreatedTime")
+        self._ProductType = params.get("ProductType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class FileInfo(AbstractModel):
     r"""文件信息
 
@@ -13806,6 +14503,42 @@ class FileInfo(AbstractModel):
         self._ModifyTime = params.get("ModifyTime")
         self._ChangeTime = params.get("ChangeTime")
         self._Type = params.get("Type")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class FileStorageConfig(AbstractModel):
+    r"""云下NAS存储备份连接配置
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _MountCommand: <p>挂载云下 NAS 的自定义命令（敏感信息，加密存储；LOCAL_CFS_AGENT 的资源定位键）</p>
+        :type MountCommand: str
+        """
+        self._MountCommand = None
+
+    @property
+    def MountCommand(self):
+        r"""<p>挂载云下 NAS 的自定义命令（敏感信息，加密存储；LOCAL_CFS_AGENT 的资源定位键）</p>
+        :rtype: str
+        """
+        return self._MountCommand
+
+    @MountCommand.setter
+    def MountCommand(self, MountCommand):
+        self._MountCommand = MountCommand
+
+
+    def _deserialize(self, params):
+        self._MountCommand = params.get("MountCommand")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -14341,6 +15074,153 @@ class LoginSettings(AbstractModel):
         self._Password = params.get("Password")
         self._KeyIds = params.get("KeyIds")
         self._KeepImageLogin = params.get("KeepImageLogin")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class MediaConfig(AbstractModel):
+    r"""数据源配置信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _VpcId: <p>所属 VPC ID。云上 CFS 介质为注册期解析的挂载点网络归属，云下介质为注册时落库值。</p>
+        :type VpcId: str
+        :param _SubnetId: <p>所属子网 ID。云上 CFS 介质为注册期解析的挂载点网络归属，云下介质为注册时落库值。</p>
+        :type SubnetId: str
+        :param _MountCommand: <p>挂载命令。仅云下 NAS（LOCAL_CFS_AGENT）类型回显完整挂载命令，其余类型为空串。</p><p>默认值：&quot;&quot;</p>
+        :type MountCommand: str
+        :param _Zone: <p>可用区。</p>
+        :type Zone: str
+        :param _OccupiedSubnetIps: <p>该子网已被占用的 IP 列表（由 VpcId、SubnetId 反查得到的跨租户 ENI 占用 IP）。</p>
+        :type OccupiedSubnetIps: list of str
+        :param _Scenario: <p>CFS 文件系统场景；AgentSandbox 标识 AgentCFS，其余值或空串表示普通 TurboFS。</p><p>参数格式：AgentSandbox</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type Scenario: str
+        :param _NetworkInterface: <p>挂载点网络形态；CCN 标识挂载点位于 CFS 大账号网络，VPC 或空串表示租户网络。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type NetworkInterface: str
+        :param _CcnId: <p>CCN 挂载点关联的云联网 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :type CcnId: str
+        """
+        self._VpcId = None
+        self._SubnetId = None
+        self._MountCommand = None
+        self._Zone = None
+        self._OccupiedSubnetIps = None
+        self._Scenario = None
+        self._NetworkInterface = None
+        self._CcnId = None
+
+    @property
+    def VpcId(self):
+        r"""<p>所属 VPC ID。云上 CFS 介质为注册期解析的挂载点网络归属，云下介质为注册时落库值。</p>
+        :rtype: str
+        """
+        return self._VpcId
+
+    @VpcId.setter
+    def VpcId(self, VpcId):
+        self._VpcId = VpcId
+
+    @property
+    def SubnetId(self):
+        r"""<p>所属子网 ID。云上 CFS 介质为注册期解析的挂载点网络归属，云下介质为注册时落库值。</p>
+        :rtype: str
+        """
+        return self._SubnetId
+
+    @SubnetId.setter
+    def SubnetId(self, SubnetId):
+        self._SubnetId = SubnetId
+
+    @property
+    def MountCommand(self):
+        r"""<p>挂载命令。仅云下 NAS（LOCAL_CFS_AGENT）类型回显完整挂载命令，其余类型为空串。</p><p>默认值：&quot;&quot;</p>
+        :rtype: str
+        """
+        return self._MountCommand
+
+    @MountCommand.setter
+    def MountCommand(self, MountCommand):
+        self._MountCommand = MountCommand
+
+    @property
+    def Zone(self):
+        r"""<p>可用区。</p>
+        :rtype: str
+        """
+        return self._Zone
+
+    @Zone.setter
+    def Zone(self, Zone):
+        self._Zone = Zone
+
+    @property
+    def OccupiedSubnetIps(self):
+        r"""<p>该子网已被占用的 IP 列表（由 VpcId、SubnetId 反查得到的跨租户 ENI 占用 IP）。</p>
+        :rtype: list of str
+        """
+        return self._OccupiedSubnetIps
+
+    @OccupiedSubnetIps.setter
+    def OccupiedSubnetIps(self, OccupiedSubnetIps):
+        self._OccupiedSubnetIps = OccupiedSubnetIps
+
+    @property
+    def Scenario(self):
+        r"""<p>CFS 文件系统场景；AgentSandbox 标识 AgentCFS，其余值或空串表示普通 TurboFS。</p><p>参数格式：AgentSandbox</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._Scenario
+
+    @Scenario.setter
+    def Scenario(self, Scenario):
+        self._Scenario = Scenario
+
+    @property
+    def NetworkInterface(self):
+        r"""<p>挂载点网络形态；CCN 标识挂载点位于 CFS 大账号网络，VPC 或空串表示租户网络。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._NetworkInterface
+
+    @NetworkInterface.setter
+    def NetworkInterface(self, NetworkInterface):
+        self._NetworkInterface = NetworkInterface
+
+    @property
+    def CcnId(self):
+        r"""<p>CCN 挂载点关联的云联网 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._CcnId
+
+    @CcnId.setter
+    def CcnId(self, CcnId):
+        self._CcnId = CcnId
+
+
+    def _deserialize(self, params):
+        self._VpcId = params.get("VpcId")
+        self._SubnetId = params.get("SubnetId")
+        self._MountCommand = params.get("MountCommand")
+        self._Zone = params.get("Zone")
+        self._OccupiedSubnetIps = params.get("OccupiedSubnetIps")
+        self._Scenario = params.get("Scenario")
+        self._NetworkInterface = params.get("NetworkInterface")
+        self._CcnId = params.get("CcnId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -15424,6 +16304,102 @@ class ModifyFileBackupPlanRequest(AbstractModel):
 
 class ModifyFileBackupPlanResponse(AbstractModel):
     r"""ModifyFileBackupPlan返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyFileBackupSourceRequest(AbstractModel):
+    r"""ModifyFileBackupSource请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _BackupSourceId: <p>备份源 ID（bs-xxx/cfs-xxx/ins-xxx）</p>
+        :type BackupSourceId: str
+        :param _BackupSourceName: <p>备份源新名称，最长128个字符；与 FileStorageConfig 至少传入其一</p>
+        :type BackupSourceName: str
+        :param _FileStorageConfig: <p>新的云下 NAS 连接配置（结构体，覆盖式更新）；对 LOCAL_CFS_AGENT 与云上 CFS_AGENT 均生效</p>
+        :type FileStorageConfig: :class:`tencentcloud.bdrc.v20260330.models.FileStorageConfig`
+        """
+        self._BackupSourceId = None
+        self._BackupSourceName = None
+        self._FileStorageConfig = None
+
+    @property
+    def BackupSourceId(self):
+        r"""<p>备份源 ID（bs-xxx/cfs-xxx/ins-xxx）</p>
+        :rtype: str
+        """
+        return self._BackupSourceId
+
+    @BackupSourceId.setter
+    def BackupSourceId(self, BackupSourceId):
+        self._BackupSourceId = BackupSourceId
+
+    @property
+    def BackupSourceName(self):
+        r"""<p>备份源新名称，最长128个字符；与 FileStorageConfig 至少传入其一</p>
+        :rtype: str
+        """
+        return self._BackupSourceName
+
+    @BackupSourceName.setter
+    def BackupSourceName(self, BackupSourceName):
+        self._BackupSourceName = BackupSourceName
+
+    @property
+    def FileStorageConfig(self):
+        r"""<p>新的云下 NAS 连接配置（结构体，覆盖式更新）；对 LOCAL_CFS_AGENT 与云上 CFS_AGENT 均生效</p>
+        :rtype: :class:`tencentcloud.bdrc.v20260330.models.FileStorageConfig`
+        """
+        return self._FileStorageConfig
+
+    @FileStorageConfig.setter
+    def FileStorageConfig(self, FileStorageConfig):
+        self._FileStorageConfig = FileStorageConfig
+
+
+    def _deserialize(self, params):
+        self._BackupSourceId = params.get("BackupSourceId")
+        self._BackupSourceName = params.get("BackupSourceName")
+        if params.get("FileStorageConfig") is not None:
+            self._FileStorageConfig = FileStorageConfig()
+            self._FileStorageConfig._deserialize(params.get("FileStorageConfig"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyFileBackupSourceResponse(AbstractModel):
+    r"""ModifyFileBackupSource返回参数结构体
 
     """
 

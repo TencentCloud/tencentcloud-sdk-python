@@ -91,25 +91,44 @@ class AIOptimizerTaskData(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TemplateID: <p>模板ID</p>
+        :param _TemplateID: <p>模板id</p>
         :type TemplateID: str
+        :param _TemplateId: <p>模板id</p>
+        :type TemplateId: str
         """
         self._TemplateID = None
+        self._TemplateId = None
 
     @property
     def TemplateID(self):
-        r"""<p>模板ID</p>
+        warnings.warn("parameter `TemplateID` is deprecated", DeprecationWarning) 
+
+        r"""<p>模板id</p>
         :rtype: str
         """
         return self._TemplateID
 
     @TemplateID.setter
     def TemplateID(self, TemplateID):
+        warnings.warn("parameter `TemplateID` is deprecated", DeprecationWarning) 
+
         self._TemplateID = TemplateID
+
+    @property
+    def TemplateId(self):
+        r"""<p>模板id</p>
+        :rtype: str
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
 
 
     def _deserialize(self, params):
         self._TemplateID = params.get("TemplateID")
+        self._TemplateId = params.get("TemplateId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -2273,11 +2292,11 @@ class AuditInstanceFilters(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Name: 过滤条件值。支持InstanceId-实例ID，InstanceName-实例名称，ProjectId-项目ID，TagKey-标签键，Tag-标签（以竖线分割，例：Tagkey|Tagvalue）。
+        :param _Name: <p>过滤条件值。支持InstanceId-实例ID，InstanceName-实例名称，ProjectId-项目ID，TagKey-标签键，Tag-标签（以竖线分割，例：Tagkey|Tagvalue）。</p>
         :type Name: str
-        :param _ExactMatch: true表示精确查找，false表示模糊匹配。
+        :param _ExactMatch: <p>true表示精确查找，false表示模糊匹配。</p>
         :type ExactMatch: bool
-        :param _Values: 筛选值
+        :param _Values: <p>筛选值</p>
         :type Values: list of str
         """
         self._Name = None
@@ -2286,7 +2305,7 @@ class AuditInstanceFilters(AbstractModel):
 
     @property
     def Name(self):
-        r"""过滤条件值。支持InstanceId-实例ID，InstanceName-实例名称，ProjectId-项目ID，TagKey-标签键，Tag-标签（以竖线分割，例：Tagkey|Tagvalue）。
+        r"""<p>过滤条件值。支持InstanceId-实例ID，InstanceName-实例名称，ProjectId-项目ID，TagKey-标签键，Tag-标签（以竖线分割，例：Tagkey|Tagvalue）。</p>
         :rtype: str
         """
         return self._Name
@@ -2297,7 +2316,7 @@ class AuditInstanceFilters(AbstractModel):
 
     @property
     def ExactMatch(self):
-        r"""true表示精确查找，false表示模糊匹配。
+        r"""<p>true表示精确查找，false表示模糊匹配。</p>
         :rtype: bool
         """
         return self._ExactMatch
@@ -2308,7 +2327,7 @@ class AuditInstanceFilters(AbstractModel):
 
     @property
     def Values(self):
-        r"""筛选值
+        r"""<p>筛选值</p>
         :rtype: list of str
         """
         return self._Values
@@ -3155,25 +3174,25 @@ class AuditRuleTemplateInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _RuleTemplateId: 规则模板ID。
+        :param _RuleTemplateId: <p>规则模板ID。</p>
         :type RuleTemplateId: str
-        :param _RuleTemplateName: 规则模板名称。
+        :param _RuleTemplateName: <p>规则模板名称。</p>
         :type RuleTemplateName: str
-        :param _RuleFilters: 规则模板的过滤条件
+        :param _RuleFilters: <p>规则模板的过滤条件</p>
         :type RuleFilters: list of RuleFilters
-        :param _Description: 规则模板描述。
+        :param _Description: <p>规则模板描述。</p>
         :type Description: str
-        :param _CreateAt: 规则模板创建时间。
+        :param _CreateAt: <p>规则模板创建时间。</p>
         :type CreateAt: str
-        :param _UpdateAt: 规则模板修改时间。
+        :param _UpdateAt: <p>规则模板修改时间。</p>
         :type UpdateAt: str
-        :param _AlarmLevel: 告警等级。1-低风险，2-中风险，3-高风险。
+        :param _AlarmLevel: <p>告警等级。1-低风险，2-中风险，3-高风险。</p>
         :type AlarmLevel: int
-        :param _AlarmPolicy: 告警策略。0-不告警，1-告警。
+        :param _AlarmPolicy: <p>告警策略。0-不告警，1-告警。</p>
         :type AlarmPolicy: int
-        :param _Status: 模板状态。0-无任务 ，1-修改中。
+        :param _Status: <p>模板状态。0-无任务 ，1-修改中。</p>
         :type Status: int
-        :param _AffectedInstances: 规则模板应用在哪些在实例。
+        :param _AffectedInstances: <p>规则模板应用在哪些实例。</p>
         :type AffectedInstances: list of str
         """
         self._RuleTemplateId = None
@@ -3189,7 +3208,7 @@ class AuditRuleTemplateInfo(AbstractModel):
 
     @property
     def RuleTemplateId(self):
-        r"""规则模板ID。
+        r"""<p>规则模板ID。</p>
         :rtype: str
         """
         return self._RuleTemplateId
@@ -3200,7 +3219,7 @@ class AuditRuleTemplateInfo(AbstractModel):
 
     @property
     def RuleTemplateName(self):
-        r"""规则模板名称。
+        r"""<p>规则模板名称。</p>
         :rtype: str
         """
         return self._RuleTemplateName
@@ -3211,7 +3230,7 @@ class AuditRuleTemplateInfo(AbstractModel):
 
     @property
     def RuleFilters(self):
-        r"""规则模板的过滤条件
+        r"""<p>规则模板的过滤条件</p>
         :rtype: list of RuleFilters
         """
         return self._RuleFilters
@@ -3222,7 +3241,7 @@ class AuditRuleTemplateInfo(AbstractModel):
 
     @property
     def Description(self):
-        r"""规则模板描述。
+        r"""<p>规则模板描述。</p>
         :rtype: str
         """
         return self._Description
@@ -3233,7 +3252,7 @@ class AuditRuleTemplateInfo(AbstractModel):
 
     @property
     def CreateAt(self):
-        r"""规则模板创建时间。
+        r"""<p>规则模板创建时间。</p>
         :rtype: str
         """
         return self._CreateAt
@@ -3244,7 +3263,7 @@ class AuditRuleTemplateInfo(AbstractModel):
 
     @property
     def UpdateAt(self):
-        r"""规则模板修改时间。
+        r"""<p>规则模板修改时间。</p>
         :rtype: str
         """
         return self._UpdateAt
@@ -3255,7 +3274,7 @@ class AuditRuleTemplateInfo(AbstractModel):
 
     @property
     def AlarmLevel(self):
-        r"""告警等级。1-低风险，2-中风险，3-高风险。
+        r"""<p>告警等级。1-低风险，2-中风险，3-高风险。</p>
         :rtype: int
         """
         return self._AlarmLevel
@@ -3266,7 +3285,7 @@ class AuditRuleTemplateInfo(AbstractModel):
 
     @property
     def AlarmPolicy(self):
-        r"""告警策略。0-不告警，1-告警。
+        r"""<p>告警策略。0-不告警，1-告警。</p>
         :rtype: int
         """
         return self._AlarmPolicy
@@ -3277,7 +3296,7 @@ class AuditRuleTemplateInfo(AbstractModel):
 
     @property
     def Status(self):
-        r"""模板状态。0-无任务 ，1-修改中。
+        r"""<p>模板状态。0-无任务 ，1-修改中。</p>
         :rtype: int
         """
         return self._Status
@@ -3288,7 +3307,7 @@ class AuditRuleTemplateInfo(AbstractModel):
 
     @property
     def AffectedInstances(self):
-        r"""规则模板应用在哪些在实例。
+        r"""<p>规则模板应用在哪些实例。</p>
         :rtype: list of str
         """
         return self._AffectedInstances
@@ -3521,7 +3540,7 @@ class BackupConfigInfo(AbstractModel):
         :type BackupIntervalTime: int
         :param _ReserveDuration: <p>表示保留备份时长, 单位秒，超过该时间将被清理, 七天表示为3600247=604800，最大为158112000</p>
         :type ReserveDuration: int
-        :param _CrossRegionsEnable: <p>跨地域备份开启<br>yes-开启<br>no-关闭</p>
+        :param _CrossRegionsEnable: <p>跨地域备份开启情况。</p><p>枚举值：</p><ul><li>ON： 开启</li><li>OFF： 关闭</li></ul>
         :type CrossRegionsEnable: str
         :param _CrossRegions: <p>跨地域备份地域</p>
 注意：此字段可能返回 null，表示取不到有效值。
@@ -3614,7 +3633,7 @@ class BackupConfigInfo(AbstractModel):
 
     @property
     def CrossRegionsEnable(self):
-        r"""<p>跨地域备份开启<br>yes-开启<br>no-关闭</p>
+        r"""<p>跨地域备份开启情况。</p><p>枚举值：</p><ul><li>ON： 开启</li><li>OFF： 关闭</li></ul>
         :rtype: str
         """
         return self._CrossRegionsEnable
@@ -4057,15 +4076,15 @@ class BackupLimitRestriction(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _LimitType: 限制类型
+        :param _LimitType: <p>限制类型</p>
         :type LimitType: str
-        :param _VpcComparisonSymbol: 该参数仅支持 In， 表示 LimitVpc 指定的vpc可以下载。默认为In
+        :param _VpcComparisonSymbol: <p>该参数仅支持 In， 表示 LimitVpc 指定的vpc可以下载。默认为In</p>
         :type VpcComparisonSymbol: str
-        :param _IpComparisonSymbol: In: 指定的ip可以下载； NotIn: 指定的ip不可以下载
+        :param _IpComparisonSymbol: <p>In: 指定的ip可以下载； NotIn: 指定的ip不可以下载</p>
         :type IpComparisonSymbol: str
-        :param _LimitVpcs: 限制下载的vpc设置
+        :param _LimitVpcs: <p>限制下载的vpc设置</p>
         :type LimitVpcs: list of BackupLimitVpcItem
-        :param _LimitIps: 限制下载的ip设置
+        :param _LimitIps: <p>限制下载的ip设置</p>
         :type LimitIps: list of str
         """
         self._LimitType = None
@@ -4076,7 +4095,7 @@ class BackupLimitRestriction(AbstractModel):
 
     @property
     def LimitType(self):
-        r"""限制类型
+        r"""<p>限制类型</p>
         :rtype: str
         """
         return self._LimitType
@@ -4087,7 +4106,7 @@ class BackupLimitRestriction(AbstractModel):
 
     @property
     def VpcComparisonSymbol(self):
-        r"""该参数仅支持 In， 表示 LimitVpc 指定的vpc可以下载。默认为In
+        r"""<p>该参数仅支持 In， 表示 LimitVpc 指定的vpc可以下载。默认为In</p>
         :rtype: str
         """
         return self._VpcComparisonSymbol
@@ -4098,7 +4117,7 @@ class BackupLimitRestriction(AbstractModel):
 
     @property
     def IpComparisonSymbol(self):
-        r"""In: 指定的ip可以下载； NotIn: 指定的ip不可以下载
+        r"""<p>In: 指定的ip可以下载； NotIn: 指定的ip不可以下载</p>
         :rtype: str
         """
         return self._IpComparisonSymbol
@@ -4109,7 +4128,7 @@ class BackupLimitRestriction(AbstractModel):
 
     @property
     def LimitVpcs(self):
-        r"""限制下载的vpc设置
+        r"""<p>限制下载的vpc设置</p>
         :rtype: list of BackupLimitVpcItem
         """
         return self._LimitVpcs
@@ -4120,7 +4139,7 @@ class BackupLimitRestriction(AbstractModel):
 
     @property
     def LimitIps(self):
-        r"""限制下载的ip设置
+        r"""<p>限制下载的ip设置</p>
         :rtype: list of str
         """
         return self._LimitIps
@@ -9103,19 +9122,19 @@ class ClusterSlaveData(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _OldMasterZone: 旧主可用区
+        :param _OldMasterZone: <p>旧主可用区</p>
         :type OldMasterZone: str
-        :param _OldSlaveZone: 旧从可用区
+        :param _OldSlaveZone: <p>旧从可用区</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type OldSlaveZone: list of str
-        :param _NewMasterZone: 新主可用区
+        :param _NewMasterZone: <p>新主可用区</p>
         :type NewMasterZone: str
-        :param _NewSlaveZone: 新从可用区
+        :param _NewSlaveZone: <p>新从可用区</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :type NewSlaveZone: list of str
-        :param _NewSlaveZoneAttr: 新从可用区属性
+        :param _NewSlaveZoneAttr: <p>新从可用区属性</p>
         :type NewSlaveZoneAttr: list of SlaveZoneAttrItem
-        :param _OldSlaveZoneAttr: 旧可用区属性
+        :param _OldSlaveZoneAttr: <p>旧可用区属性</p>
         :type OldSlaveZoneAttr: list of SlaveZoneAttrItem
         """
         self._OldMasterZone = None
@@ -9127,7 +9146,7 @@ class ClusterSlaveData(AbstractModel):
 
     @property
     def OldMasterZone(self):
-        r"""旧主可用区
+        r"""<p>旧主可用区</p>
         :rtype: str
         """
         return self._OldMasterZone
@@ -9138,7 +9157,7 @@ class ClusterSlaveData(AbstractModel):
 
     @property
     def OldSlaveZone(self):
-        r"""旧从可用区
+        r"""<p>旧从可用区</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of str
         """
@@ -9150,7 +9169,7 @@ class ClusterSlaveData(AbstractModel):
 
     @property
     def NewMasterZone(self):
-        r"""新主可用区
+        r"""<p>新主可用区</p>
         :rtype: str
         """
         return self._NewMasterZone
@@ -9161,7 +9180,7 @@ class ClusterSlaveData(AbstractModel):
 
     @property
     def NewSlaveZone(self):
-        r"""新从可用区
+        r"""<p>新从可用区</p>
 注意：此字段可能返回 null，表示取不到有效值。
         :rtype: list of str
         """
@@ -9173,7 +9192,7 @@ class ClusterSlaveData(AbstractModel):
 
     @property
     def NewSlaveZoneAttr(self):
-        r"""新从可用区属性
+        r"""<p>新从可用区属性</p>
         :rtype: list of SlaveZoneAttrItem
         """
         return self._NewSlaveZoneAttr
@@ -9184,7 +9203,7 @@ class ClusterSlaveData(AbstractModel):
 
     @property
     def OldSlaveZoneAttr(self):
-        r"""旧可用区属性
+        r"""<p>旧可用区属性</p>
         :rtype: list of SlaveZoneAttrItem
         """
         return self._OldSlaveZoneAttr
@@ -16058,6 +16077,8 @@ class CynosdbInstance(AbstractModel):
         :type RealZone: str
         :param _ServerlessQuotaInfo: <p>实例Serverless弹性信息</p>
         :type ServerlessQuotaInfo: :class:`tencentcloud.cynosdb.v20190107.models.InstanceServerlessQuotaInfo`
+        :param _ServerlessGroupId: <p>横弹组ID</p>
+        :type ServerlessGroupId: str
         """
         self._Uin = None
         self._AppId = None
@@ -16120,6 +16141,7 @@ class CynosdbInstance(AbstractModel):
         self._GdnId = None
         self._RealZone = None
         self._ServerlessQuotaInfo = None
+        self._ServerlessGroupId = None
 
     @property
     def Uin(self):
@@ -16795,6 +16817,17 @@ class CynosdbInstance(AbstractModel):
     def ServerlessQuotaInfo(self, ServerlessQuotaInfo):
         self._ServerlessQuotaInfo = ServerlessQuotaInfo
 
+    @property
+    def ServerlessGroupId(self):
+        r"""<p>横弹组ID</p>
+        :rtype: str
+        """
+        return self._ServerlessGroupId
+
+    @ServerlessGroupId.setter
+    def ServerlessGroupId(self, ServerlessGroupId):
+        self._ServerlessGroupId = ServerlessGroupId
+
 
     def _deserialize(self, params):
         self._Uin = params.get("Uin")
@@ -16882,6 +16915,7 @@ class CynosdbInstance(AbstractModel):
         if params.get("ServerlessQuotaInfo") is not None:
             self._ServerlessQuotaInfo = InstanceServerlessQuotaInfo()
             self._ServerlessQuotaInfo._deserialize(params.get("ServerlessQuotaInfo"))
+        self._ServerlessGroupId = params.get("ServerlessGroupId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -16979,6 +17013,8 @@ class CynosdbInstanceDetail(AbstractModel):
         :type StorageVersion: str
         :param _ServerlessQuotaInfo: <p>实例Serverless弹性信息</p>
         :type ServerlessQuotaInfo: :class:`tencentcloud.cynosdb.v20190107.models.InstanceServerlessQuotaInfo`
+        :param _ServerlessGroupId: <p>横弹组ID</p>
+        :type ServerlessGroupId: str
         """
         self._Uin = None
         self._AppId = None
@@ -17020,6 +17056,7 @@ class CynosdbInstanceDetail(AbstractModel):
         self._SlaveZones = None
         self._StorageVersion = None
         self._ServerlessQuotaInfo = None
+        self._ServerlessGroupId = None
 
     @property
     def Uin(self):
@@ -17461,6 +17498,17 @@ class CynosdbInstanceDetail(AbstractModel):
     def ServerlessQuotaInfo(self, ServerlessQuotaInfo):
         self._ServerlessQuotaInfo = ServerlessQuotaInfo
 
+    @property
+    def ServerlessGroupId(self):
+        r"""<p>横弹组ID</p>
+        :rtype: str
+        """
+        return self._ServerlessGroupId
+
+    @ServerlessGroupId.setter
+    def ServerlessGroupId(self, ServerlessGroupId):
+        self._ServerlessGroupId = ServerlessGroupId
+
 
     def _deserialize(self, params):
         self._Uin = params.get("Uin")
@@ -17505,6 +17553,7 @@ class CynosdbInstanceDetail(AbstractModel):
         if params.get("ServerlessQuotaInfo") is not None:
             self._ServerlessQuotaInfo = InstanceServerlessQuotaInfo()
             self._ServerlessQuotaInfo._deserialize(params.get("ServerlessQuotaInfo"))
+        self._ServerlessGroupId = params.get("ServerlessGroupId")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -38685,39 +38734,39 @@ class InstanceSet(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DbMode: 数据库模式
+        :param _DbMode: <p>数据库模式</p>
         :type DbMode: str
-        :param _InstanceCpu: cpu核数
+        :param _InstanceCpu: <p>cpu核数</p>
         :type InstanceCpu: int
-        :param _InstanceDeviceType: 实例类型
+        :param _InstanceDeviceType: <p>实例类型</p>
         :type InstanceDeviceType: str
-        :param _InstanceId: 实例ID
+        :param _InstanceId: <p>实例ID</p>
         :type InstanceId: str
-        :param _InstanceMemory: 内存
+        :param _InstanceMemory: <p>内存</p>
         :type InstanceMemory: int
-        :param _InstanceName: 实例名称
+        :param _InstanceName: <p>实例名称</p>
         :type InstanceName: str
-        :param _InstanceRole: 实例角色
+        :param _InstanceRole: <p>实例角色</p>
         :type InstanceRole: str
-        :param _InstanceStatus: 实例状态
+        :param _InstanceStatus: <p>实例状态</p>
         :type InstanceStatus: str
-        :param _InstanceStatusDesc: 状态描述
+        :param _InstanceStatusDesc: <p>状态描述</p>
         :type InstanceStatusDesc: str
-        :param _InstanceStorage: 硬盘
+        :param _InstanceStorage: <p>硬盘</p>
         :type InstanceStorage: int
-        :param _InstanceStorageType: 硬盘类型
+        :param _InstanceStorageType: <p>硬盘类型</p>
         :type InstanceStorageType: str
-        :param _InstanceType: 引擎类型
+        :param _InstanceType: <p>引擎类型</p>
         :type InstanceType: str
-        :param _MaintainDuration: 持续的时间
+        :param _MaintainDuration: <p>持续的时间</p>
         :type MaintainDuration: int
-        :param _MaintainStartTime: 执行开始时间(距离0点的秒数)
+        :param _MaintainStartTime: <p>执行开始时间(距离0点的秒数)</p>
         :type MaintainStartTime: int
-        :param _MaintainWeekDays: 可以执行的时间，枚举值：["Mon","Tue","Wed","Thu","Fri", "Sat", "Sun"]
+        :param _MaintainWeekDays: <p>可以执行的时间，枚举值：[&quot;Mon&quot;,&quot;Tue&quot;,&quot;Wed&quot;,&quot;Thu&quot;,&quot;Fri&quot;, &quot;Sat&quot;, &quot;Sun&quot;]</p>
         :type MaintainWeekDays: list of str
-        :param _NodeList: 节点列表
+        :param _NodeList: <p>节点列表</p>
         :type NodeList: list of str
-        :param _InstanceTasks: 实例任务
+        :param _InstanceTasks: <p>实例任务</p>
         :type InstanceTasks: list of ObjectTask
         """
         self._DbMode = None
@@ -38740,7 +38789,7 @@ class InstanceSet(AbstractModel):
 
     @property
     def DbMode(self):
-        r"""数据库模式
+        r"""<p>数据库模式</p>
         :rtype: str
         """
         return self._DbMode
@@ -38751,7 +38800,7 @@ class InstanceSet(AbstractModel):
 
     @property
     def InstanceCpu(self):
-        r"""cpu核数
+        r"""<p>cpu核数</p>
         :rtype: int
         """
         return self._InstanceCpu
@@ -38762,7 +38811,7 @@ class InstanceSet(AbstractModel):
 
     @property
     def InstanceDeviceType(self):
-        r"""实例类型
+        r"""<p>实例类型</p>
         :rtype: str
         """
         return self._InstanceDeviceType
@@ -38773,7 +38822,7 @@ class InstanceSet(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""实例ID
+        r"""<p>实例ID</p>
         :rtype: str
         """
         return self._InstanceId
@@ -38784,7 +38833,7 @@ class InstanceSet(AbstractModel):
 
     @property
     def InstanceMemory(self):
-        r"""内存
+        r"""<p>内存</p>
         :rtype: int
         """
         return self._InstanceMemory
@@ -38795,7 +38844,7 @@ class InstanceSet(AbstractModel):
 
     @property
     def InstanceName(self):
-        r"""实例名称
+        r"""<p>实例名称</p>
         :rtype: str
         """
         return self._InstanceName
@@ -38806,7 +38855,7 @@ class InstanceSet(AbstractModel):
 
     @property
     def InstanceRole(self):
-        r"""实例角色
+        r"""<p>实例角色</p>
         :rtype: str
         """
         return self._InstanceRole
@@ -38817,7 +38866,7 @@ class InstanceSet(AbstractModel):
 
     @property
     def InstanceStatus(self):
-        r"""实例状态
+        r"""<p>实例状态</p>
         :rtype: str
         """
         return self._InstanceStatus
@@ -38828,7 +38877,7 @@ class InstanceSet(AbstractModel):
 
     @property
     def InstanceStatusDesc(self):
-        r"""状态描述
+        r"""<p>状态描述</p>
         :rtype: str
         """
         return self._InstanceStatusDesc
@@ -38839,7 +38888,7 @@ class InstanceSet(AbstractModel):
 
     @property
     def InstanceStorage(self):
-        r"""硬盘
+        r"""<p>硬盘</p>
         :rtype: int
         """
         return self._InstanceStorage
@@ -38850,7 +38899,7 @@ class InstanceSet(AbstractModel):
 
     @property
     def InstanceStorageType(self):
-        r"""硬盘类型
+        r"""<p>硬盘类型</p>
         :rtype: str
         """
         return self._InstanceStorageType
@@ -38861,7 +38910,7 @@ class InstanceSet(AbstractModel):
 
     @property
     def InstanceType(self):
-        r"""引擎类型
+        r"""<p>引擎类型</p>
         :rtype: str
         """
         return self._InstanceType
@@ -38872,7 +38921,7 @@ class InstanceSet(AbstractModel):
 
     @property
     def MaintainDuration(self):
-        r"""持续的时间
+        r"""<p>持续的时间</p>
         :rtype: int
         """
         return self._MaintainDuration
@@ -38883,7 +38932,7 @@ class InstanceSet(AbstractModel):
 
     @property
     def MaintainStartTime(self):
-        r"""执行开始时间(距离0点的秒数)
+        r"""<p>执行开始时间(距离0点的秒数)</p>
         :rtype: int
         """
         return self._MaintainStartTime
@@ -38894,7 +38943,7 @@ class InstanceSet(AbstractModel):
 
     @property
     def MaintainWeekDays(self):
-        r"""可以执行的时间，枚举值：["Mon","Tue","Wed","Thu","Fri", "Sat", "Sun"]
+        r"""<p>可以执行的时间，枚举值：[&quot;Mon&quot;,&quot;Tue&quot;,&quot;Wed&quot;,&quot;Thu&quot;,&quot;Fri&quot;, &quot;Sat&quot;, &quot;Sun&quot;]</p>
         :rtype: list of str
         """
         return self._MaintainWeekDays
@@ -38905,7 +38954,7 @@ class InstanceSet(AbstractModel):
 
     @property
     def NodeList(self):
-        r"""节点列表
+        r"""<p>节点列表</p>
         :rtype: list of str
         """
         return self._NodeList
@@ -38916,7 +38965,7 @@ class InstanceSet(AbstractModel):
 
     @property
     def InstanceTasks(self):
-        r"""实例任务
+        r"""<p>实例任务</p>
         :rtype: list of ObjectTask
         """
         return self._InstanceTasks
@@ -39258,15 +39307,15 @@ class IntegrateInstanceInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Cpu: 实例cpu
+        :param _Cpu: <p>实例cpu</p>
         :type Cpu: int
-        :param _Memory: 实例内存
+        :param _Memory: <p>实例内存</p>
         :type Memory: int
-        :param _InstanceType: 实例类型 rw/ro
+        :param _InstanceType: <p>实例类型 rw/ro</p>
         :type InstanceType: str
-        :param _InstanceCount: 实例个数,范围[1,15]
+        :param _InstanceCount: <p>实例个数,范围[1,15]</p>
         :type InstanceCount: int
-        :param _DeviceType: 实例机器类型 common-公通用型,exclusive-独享型
+        :param _DeviceType: <p>实例机器类型。</p><p>枚举值：</p><ul><li>common： 通用型</li><li>exclusive： 独享型</li></ul>
         :type DeviceType: str
         """
         self._Cpu = None
@@ -39277,7 +39326,7 @@ class IntegrateInstanceInfo(AbstractModel):
 
     @property
     def Cpu(self):
-        r"""实例cpu
+        r"""<p>实例cpu</p>
         :rtype: int
         """
         return self._Cpu
@@ -39288,7 +39337,7 @@ class IntegrateInstanceInfo(AbstractModel):
 
     @property
     def Memory(self):
-        r"""实例内存
+        r"""<p>实例内存</p>
         :rtype: int
         """
         return self._Memory
@@ -39299,7 +39348,7 @@ class IntegrateInstanceInfo(AbstractModel):
 
     @property
     def InstanceType(self):
-        r"""实例类型 rw/ro
+        r"""<p>实例类型 rw/ro</p>
         :rtype: str
         """
         return self._InstanceType
@@ -39310,7 +39359,7 @@ class IntegrateInstanceInfo(AbstractModel):
 
     @property
     def InstanceCount(self):
-        r"""实例个数,范围[1,15]
+        r"""<p>实例个数,范围[1,15]</p>
         :rtype: int
         """
         return self._InstanceCount
@@ -39321,7 +39370,7 @@ class IntegrateInstanceInfo(AbstractModel):
 
     @property
     def DeviceType(self):
-        r"""实例机器类型 common-公通用型,exclusive-独享型
+        r"""<p>实例机器类型。</p><p>枚举值：</p><ul><li>common： 通用型</li><li>exclusive： 独享型</li></ul>
         :rtype: str
         """
         return self._DeviceType
@@ -41217,35 +41266,35 @@ class LibraDBClusterSrcInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _SrcInstanceType: 源端类型
+        :param _SrcInstanceType: <p>源端类型</p>
         :type SrcInstanceType: str
-        :param _AccessType: 网络类型
+        :param _AccessType: <p>网络类型</p>
         :type AccessType: str
-        :param _SrcInstanceId: 源端实例ID
+        :param _SrcInstanceId: <p>源端实例ID</p>
         :type SrcInstanceId: str
-        :param _SrcClusterId: 源端集群ID
+        :param _SrcClusterId: <p>源端集群ID</p>
         :type SrcClusterId: str
-        :param _IP: 地址
+        :param _IP: <p>地址</p>
         :type IP: str
-        :param _Port: 端口
+        :param _Port: <p>端口</p>
         :type Port: str
-        :param _User: 用户名
+        :param _User: <p>用户名</p>
         :type User: str
-        :param _Password: 密码
+        :param _Password: <p>密码</p>
         :type Password: str
-        :param _SqlMode: 源端sql_mode
+        :param _SqlMode: <p>源端sql_mode</p>
         :type SqlMode: str
-        :param _SrcAppId: 源端应用id
+        :param _SrcAppId: <p>源端应用id</p>
         :type SrcAppId: int
-        :param _SrcUin: 源端账号
+        :param _SrcUin: <p>源端账号</p>
         :type SrcUin: str
-        :param _SrcSubAccountUin: 源端子账号
+        :param _SrcSubAccountUin: <p>源端子账号</p>
         :type SrcSubAccountUin: str
-        :param _AccountMode: 账号
+        :param _AccountMode: <p>账号</p>
         :type AccountMode: str
-        :param _Region: 源端实例地域
+        :param _Region: <p>源端实例地域</p>
         :type Region: str
-        :param _Operation: 对源端实例的操作
+        :param _Operation: <p>对源端实例的操作</p>
         :type Operation: str
         """
         self._SrcInstanceType = None
@@ -41266,7 +41315,7 @@ class LibraDBClusterSrcInfo(AbstractModel):
 
     @property
     def SrcInstanceType(self):
-        r"""源端类型
+        r"""<p>源端类型</p>
         :rtype: str
         """
         return self._SrcInstanceType
@@ -41277,7 +41326,7 @@ class LibraDBClusterSrcInfo(AbstractModel):
 
     @property
     def AccessType(self):
-        r"""网络类型
+        r"""<p>网络类型</p>
         :rtype: str
         """
         return self._AccessType
@@ -41288,7 +41337,7 @@ class LibraDBClusterSrcInfo(AbstractModel):
 
     @property
     def SrcInstanceId(self):
-        r"""源端实例ID
+        r"""<p>源端实例ID</p>
         :rtype: str
         """
         return self._SrcInstanceId
@@ -41299,7 +41348,7 @@ class LibraDBClusterSrcInfo(AbstractModel):
 
     @property
     def SrcClusterId(self):
-        r"""源端集群ID
+        r"""<p>源端集群ID</p>
         :rtype: str
         """
         return self._SrcClusterId
@@ -41310,7 +41359,7 @@ class LibraDBClusterSrcInfo(AbstractModel):
 
     @property
     def IP(self):
-        r"""地址
+        r"""<p>地址</p>
         :rtype: str
         """
         return self._IP
@@ -41321,7 +41370,7 @@ class LibraDBClusterSrcInfo(AbstractModel):
 
     @property
     def Port(self):
-        r"""端口
+        r"""<p>端口</p>
         :rtype: str
         """
         return self._Port
@@ -41332,7 +41381,7 @@ class LibraDBClusterSrcInfo(AbstractModel):
 
     @property
     def User(self):
-        r"""用户名
+        r"""<p>用户名</p>
         :rtype: str
         """
         return self._User
@@ -41343,7 +41392,7 @@ class LibraDBClusterSrcInfo(AbstractModel):
 
     @property
     def Password(self):
-        r"""密码
+        r"""<p>密码</p>
         :rtype: str
         """
         return self._Password
@@ -41354,7 +41403,7 @@ class LibraDBClusterSrcInfo(AbstractModel):
 
     @property
     def SqlMode(self):
-        r"""源端sql_mode
+        r"""<p>源端sql_mode</p>
         :rtype: str
         """
         return self._SqlMode
@@ -41365,7 +41414,7 @@ class LibraDBClusterSrcInfo(AbstractModel):
 
     @property
     def SrcAppId(self):
-        r"""源端应用id
+        r"""<p>源端应用id</p>
         :rtype: int
         """
         return self._SrcAppId
@@ -41376,7 +41425,7 @@ class LibraDBClusterSrcInfo(AbstractModel):
 
     @property
     def SrcUin(self):
-        r"""源端账号
+        r"""<p>源端账号</p>
         :rtype: str
         """
         return self._SrcUin
@@ -41387,7 +41436,7 @@ class LibraDBClusterSrcInfo(AbstractModel):
 
     @property
     def SrcSubAccountUin(self):
-        r"""源端子账号
+        r"""<p>源端子账号</p>
         :rtype: str
         """
         return self._SrcSubAccountUin
@@ -41398,7 +41447,7 @@ class LibraDBClusterSrcInfo(AbstractModel):
 
     @property
     def AccountMode(self):
-        r"""账号
+        r"""<p>账号</p>
         :rtype: str
         """
         return self._AccountMode
@@ -41409,7 +41458,7 @@ class LibraDBClusterSrcInfo(AbstractModel):
 
     @property
     def Region(self):
-        r"""源端实例地域
+        r"""<p>源端实例地域</p>
         :rtype: str
         """
         return self._Region
@@ -41420,7 +41469,7 @@ class LibraDBClusterSrcInfo(AbstractModel):
 
     @property
     def Operation(self):
-        r"""对源端实例的操作
+        r"""<p>对源端实例的操作</p>
         :rtype: str
         """
         return self._Operation
@@ -41463,27 +41512,27 @@ class LibraDBInstanceInitInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Cpu: cpu
+        :param _Cpu: <p>cpu</p>
         :type Cpu: int
-        :param _Memory: 内存
+        :param _Memory: <p>内存</p>
         :type Memory: int
-        :param _StorageSize: 硬盘
+        :param _StorageSize: <p>硬盘</p>
         :type StorageSize: int
-        :param _StorageType: 存储类型
+        :param _StorageType: <p>存储类型</p>
         :type StorageType: str
-        :param _InstanceType: 实例类型
+        :param _InstanceType: <p>实例类型</p>
         :type InstanceType: str
-        :param _LibraDBVersion: 实例版本
+        :param _LibraDBVersion: <p>实例版本</p>
         :type LibraDBVersion: str
-        :param _InstanceCount: 实例数量
+        :param _InstanceCount: <p>实例数量</p>
         :type InstanceCount: int
-        :param _VpcId: vpc id
+        :param _VpcId: <p>vpc id</p>
         :type VpcId: str
-        :param _SubnetId: subnet id
+        :param _SubnetId: <p>subnet id</p>
         :type SubnetId: str
-        :param _Port: 端口
+        :param _Port: <p>端口</p>
         :type Port: int
-        :param _ReplicasNum: 购买实例副本数
+        :param _ReplicasNum: <p>购买实例副本数</p>
         :type ReplicasNum: int
         """
         self._Cpu = None
@@ -41500,7 +41549,7 @@ class LibraDBInstanceInitInfo(AbstractModel):
 
     @property
     def Cpu(self):
-        r"""cpu
+        r"""<p>cpu</p>
         :rtype: int
         """
         return self._Cpu
@@ -41511,7 +41560,7 @@ class LibraDBInstanceInitInfo(AbstractModel):
 
     @property
     def Memory(self):
-        r"""内存
+        r"""<p>内存</p>
         :rtype: int
         """
         return self._Memory
@@ -41522,7 +41571,7 @@ class LibraDBInstanceInitInfo(AbstractModel):
 
     @property
     def StorageSize(self):
-        r"""硬盘
+        r"""<p>硬盘</p>
         :rtype: int
         """
         return self._StorageSize
@@ -41533,7 +41582,7 @@ class LibraDBInstanceInitInfo(AbstractModel):
 
     @property
     def StorageType(self):
-        r"""存储类型
+        r"""<p>存储类型</p>
         :rtype: str
         """
         return self._StorageType
@@ -41544,7 +41593,7 @@ class LibraDBInstanceInitInfo(AbstractModel):
 
     @property
     def InstanceType(self):
-        r"""实例类型
+        r"""<p>实例类型</p>
         :rtype: str
         """
         return self._InstanceType
@@ -41555,7 +41604,7 @@ class LibraDBInstanceInitInfo(AbstractModel):
 
     @property
     def LibraDBVersion(self):
-        r"""实例版本
+        r"""<p>实例版本</p>
         :rtype: str
         """
         return self._LibraDBVersion
@@ -41566,7 +41615,7 @@ class LibraDBInstanceInitInfo(AbstractModel):
 
     @property
     def InstanceCount(self):
-        r"""实例数量
+        r"""<p>实例数量</p>
         :rtype: int
         """
         return self._InstanceCount
@@ -41577,7 +41626,7 @@ class LibraDBInstanceInitInfo(AbstractModel):
 
     @property
     def VpcId(self):
-        r"""vpc id
+        r"""<p>vpc id</p>
         :rtype: str
         """
         return self._VpcId
@@ -41588,7 +41637,7 @@ class LibraDBInstanceInitInfo(AbstractModel):
 
     @property
     def SubnetId(self):
-        r"""subnet id
+        r"""<p>subnet id</p>
         :rtype: str
         """
         return self._SubnetId
@@ -41599,7 +41648,7 @@ class LibraDBInstanceInitInfo(AbstractModel):
 
     @property
     def Port(self):
-        r"""端口
+        r"""<p>端口</p>
         :rtype: int
         """
         return self._Port
@@ -41610,7 +41659,7 @@ class LibraDBInstanceInitInfo(AbstractModel):
 
     @property
     def ReplicasNum(self):
-        r"""购买实例副本数
+        r"""<p>购买实例副本数</p>
         :rtype: int
         """
         return self._ReplicasNum
@@ -41841,51 +41890,51 @@ class LibraInstanceSet(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _DbMode: 数据库模式
+        :param _DbMode: <p>数据库模式</p>
         :type DbMode: str
-        :param _InstanceCpu: cpu核数
+        :param _InstanceCpu: <p>cpu核数</p>
         :type InstanceCpu: int
-        :param _InstanceDeviceType: 实例类型
+        :param _InstanceDeviceType: <p>实例类型</p>
         :type InstanceDeviceType: str
-        :param _InstanceGroupId: 组id
+        :param _InstanceGroupId: <p>组id</p>
         :type InstanceGroupId: str
-        :param _InstanceId: 实例id
+        :param _InstanceId: <p>实例id</p>
         :type InstanceId: str
-        :param _InstanceMemory: 内存
+        :param _InstanceMemory: <p>内存</p>
         :type InstanceMemory: int
-        :param _InstanceName: 实例名称
+        :param _InstanceName: <p>实例名称</p>
         :type InstanceName: str
-        :param _InstancePayMode: 付费模式
+        :param _InstancePayMode: <p>付费模式</p>
         :type InstancePayMode: int
-        :param _InstancePeriodEndTime: 付费结束时间
+        :param _InstancePeriodEndTime: <p>付费结束时间</p>
         :type InstancePeriodEndTime: str
-        :param _InstanceRole: 实例角色
+        :param _InstanceRole: <p>实例角色</p>
         :type InstanceRole: str
-        :param _InstanceStatus: 实例状态
+        :param _InstanceStatus: <p>实例状态</p>
         :type InstanceStatus: str
-        :param _InstanceStatusDesc: 实例状态描述
+        :param _InstanceStatusDesc: <p>实例状态描述</p>
         :type InstanceStatusDesc: str
-        :param _NetType: 网络类型
+        :param _NetType: <p>网络类型</p>
         :type NetType: str
-        :param _UniqSubnetId: 子网id
+        :param _UniqSubnetId: <p>子网id</p>
         :type UniqSubnetId: str
-        :param _UniqVpcId: vpcid
+        :param _UniqVpcId: <p>vpcid</p>
         :type UniqVpcId: str
-        :param _Vip: 虚拟ip
+        :param _Vip: <p>虚拟ip</p>
         :type Vip: str
-        :param _Vport: 虚拟端口
+        :param _Vport: <p>虚拟端口</p>
         :type Vport: int
-        :param _WanDomain: 外网区域
+        :param _WanDomain: <p>外网区域</p>
         :type WanDomain: str
-        :param _WanIP: 外网ip
+        :param _WanIP: <p>外网ip</p>
         :type WanIP: str
-        :param _WanPort: 外网port
+        :param _WanPort: <p>外网port</p>
         :type WanPort: int
-        :param _WanStatus: 外网状态
+        :param _WanStatus: <p>外网状态</p>
         :type WanStatus: str
-        :param _InstanceStorage: 硬盘
+        :param _InstanceStorage: <p>硬盘</p>
         :type InstanceStorage: int
-        :param _InstanceStorageType: 硬盘类型
+        :param _InstanceStorageType: <p>硬盘类型</p>
         :type InstanceStorageType: str
         """
         self._DbMode = None
@@ -41914,7 +41963,7 @@ class LibraInstanceSet(AbstractModel):
 
     @property
     def DbMode(self):
-        r"""数据库模式
+        r"""<p>数据库模式</p>
         :rtype: str
         """
         return self._DbMode
@@ -41925,7 +41974,7 @@ class LibraInstanceSet(AbstractModel):
 
     @property
     def InstanceCpu(self):
-        r"""cpu核数
+        r"""<p>cpu核数</p>
         :rtype: int
         """
         return self._InstanceCpu
@@ -41936,7 +41985,7 @@ class LibraInstanceSet(AbstractModel):
 
     @property
     def InstanceDeviceType(self):
-        r"""实例类型
+        r"""<p>实例类型</p>
         :rtype: str
         """
         return self._InstanceDeviceType
@@ -41947,7 +41996,7 @@ class LibraInstanceSet(AbstractModel):
 
     @property
     def InstanceGroupId(self):
-        r"""组id
+        r"""<p>组id</p>
         :rtype: str
         """
         return self._InstanceGroupId
@@ -41958,7 +42007,7 @@ class LibraInstanceSet(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""实例id
+        r"""<p>实例id</p>
         :rtype: str
         """
         return self._InstanceId
@@ -41969,7 +42018,7 @@ class LibraInstanceSet(AbstractModel):
 
     @property
     def InstanceMemory(self):
-        r"""内存
+        r"""<p>内存</p>
         :rtype: int
         """
         return self._InstanceMemory
@@ -41980,7 +42029,7 @@ class LibraInstanceSet(AbstractModel):
 
     @property
     def InstanceName(self):
-        r"""实例名称
+        r"""<p>实例名称</p>
         :rtype: str
         """
         return self._InstanceName
@@ -41991,7 +42040,7 @@ class LibraInstanceSet(AbstractModel):
 
     @property
     def InstancePayMode(self):
-        r"""付费模式
+        r"""<p>付费模式</p>
         :rtype: int
         """
         return self._InstancePayMode
@@ -42002,7 +42051,7 @@ class LibraInstanceSet(AbstractModel):
 
     @property
     def InstancePeriodEndTime(self):
-        r"""付费结束时间
+        r"""<p>付费结束时间</p>
         :rtype: str
         """
         return self._InstancePeriodEndTime
@@ -42013,7 +42062,7 @@ class LibraInstanceSet(AbstractModel):
 
     @property
     def InstanceRole(self):
-        r"""实例角色
+        r"""<p>实例角色</p>
         :rtype: str
         """
         return self._InstanceRole
@@ -42024,7 +42073,7 @@ class LibraInstanceSet(AbstractModel):
 
     @property
     def InstanceStatus(self):
-        r"""实例状态
+        r"""<p>实例状态</p>
         :rtype: str
         """
         return self._InstanceStatus
@@ -42035,7 +42084,7 @@ class LibraInstanceSet(AbstractModel):
 
     @property
     def InstanceStatusDesc(self):
-        r"""实例状态描述
+        r"""<p>实例状态描述</p>
         :rtype: str
         """
         return self._InstanceStatusDesc
@@ -42046,7 +42095,7 @@ class LibraInstanceSet(AbstractModel):
 
     @property
     def NetType(self):
-        r"""网络类型
+        r"""<p>网络类型</p>
         :rtype: str
         """
         return self._NetType
@@ -42057,7 +42106,7 @@ class LibraInstanceSet(AbstractModel):
 
     @property
     def UniqSubnetId(self):
-        r"""子网id
+        r"""<p>子网id</p>
         :rtype: str
         """
         return self._UniqSubnetId
@@ -42068,7 +42117,7 @@ class LibraInstanceSet(AbstractModel):
 
     @property
     def UniqVpcId(self):
-        r"""vpcid
+        r"""<p>vpcid</p>
         :rtype: str
         """
         return self._UniqVpcId
@@ -42079,7 +42128,7 @@ class LibraInstanceSet(AbstractModel):
 
     @property
     def Vip(self):
-        r"""虚拟ip
+        r"""<p>虚拟ip</p>
         :rtype: str
         """
         return self._Vip
@@ -42090,7 +42139,7 @@ class LibraInstanceSet(AbstractModel):
 
     @property
     def Vport(self):
-        r"""虚拟端口
+        r"""<p>虚拟端口</p>
         :rtype: int
         """
         return self._Vport
@@ -42101,7 +42150,7 @@ class LibraInstanceSet(AbstractModel):
 
     @property
     def WanDomain(self):
-        r"""外网区域
+        r"""<p>外网区域</p>
         :rtype: str
         """
         return self._WanDomain
@@ -42112,7 +42161,7 @@ class LibraInstanceSet(AbstractModel):
 
     @property
     def WanIP(self):
-        r"""外网ip
+        r"""<p>外网ip</p>
         :rtype: str
         """
         return self._WanIP
@@ -42123,7 +42172,7 @@ class LibraInstanceSet(AbstractModel):
 
     @property
     def WanPort(self):
-        r"""外网port
+        r"""<p>外网port</p>
         :rtype: int
         """
         return self._WanPort
@@ -42134,7 +42183,7 @@ class LibraInstanceSet(AbstractModel):
 
     @property
     def WanStatus(self):
-        r"""外网状态
+        r"""<p>外网状态</p>
         :rtype: str
         """
         return self._WanStatus
@@ -42145,7 +42194,7 @@ class LibraInstanceSet(AbstractModel):
 
     @property
     def InstanceStorage(self):
-        r"""硬盘
+        r"""<p>硬盘</p>
         :rtype: int
         """
         return self._InstanceStorage
@@ -42156,7 +42205,7 @@ class LibraInstanceSet(AbstractModel):
 
     @property
     def InstanceStorageType(self):
-        r"""硬盘类型
+        r"""<p>硬盘类型</p>
         :rtype: str
         """
         return self._InstanceStorageType
@@ -52127,37 +52176,37 @@ class ParamInfo(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _CurrentValue: 当前值
+        :param _CurrentValue: <p>当前值</p>
         :type CurrentValue: str
-        :param _Default: 默认值
+        :param _Default: <p>默认值</p>
         :type Default: str
-        :param _EnumValue: 参数为enum/string/bool时，可选值列表
+        :param _EnumValue: <p>参数为enum/string/bool时，可选值列表</p>
         :type EnumValue: list of str
-        :param _Max: 参数类型为float/integer时的最大值
+        :param _Max: <p>参数类型为float/integer时的最大值</p>
         :type Max: str
-        :param _Min: 参数类型为float/integer时的最小值
+        :param _Min: <p>参数类型为float/integer时的最小值</p>
         :type Min: str
-        :param _ParamName: 参数名称
+        :param _ParamName: <p>参数名称</p>
         :type ParamName: str
-        :param _NeedReboot: 是否需要重启生效
+        :param _NeedReboot: <p>修改参数后，是否需要重启数据库以使参数生效。</p><p>枚举值：</p><ul><li>0： 不需要重启</li><li>1： 需要重启</li></ul>
         :type NeedReboot: int
-        :param _ParamType: 参数类型：integer/float/string/enum/bool
+        :param _ParamType: <p>参数类型：integer/float/string/enum/bool</p>
         :type ParamType: str
-        :param _MatchType: 匹配类型，multiVal, regex在参数类型是string时使用
+        :param _MatchType: <p>匹配类型，multiVal, regex在参数类型是string时使用</p>
         :type MatchType: str
-        :param _MatchValue: 匹配目标值，当multiVal时，各个key用;分割
+        :param _MatchValue: <p>匹配目标值，当multiVal时，各个key用;分割</p>
         :type MatchValue: str
-        :param _Description: 参数描述
+        :param _Description: <p>参数描述</p>
         :type Description: str
-        :param _IsGlobal: 是否为全局参数
+        :param _IsGlobal: <p>是否为全局参数</p>
         :type IsGlobal: int
-        :param _ModifiableInfo: 参数是否可修改
+        :param _ModifiableInfo: <p>参数是否可修改</p>
         :type ModifiableInfo: :class:`tencentcloud.cynosdb.v20190107.models.ModifiableInfo`
-        :param _IsFunc: 是否为函数
+        :param _IsFunc: <p>是否为函数</p>
         :type IsFunc: bool
-        :param _Func: 函数
+        :param _Func: <p>函数</p>
         :type Func: str
-        :param _FuncPattern: 支持公式的参数的默认公式样式
+        :param _FuncPattern: <p>支持公式的参数的默认公式样式</p>
         :type FuncPattern: str
         """
         self._CurrentValue = None
@@ -52179,7 +52228,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def CurrentValue(self):
-        r"""当前值
+        r"""<p>当前值</p>
         :rtype: str
         """
         return self._CurrentValue
@@ -52190,7 +52239,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def Default(self):
-        r"""默认值
+        r"""<p>默认值</p>
         :rtype: str
         """
         return self._Default
@@ -52201,7 +52250,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def EnumValue(self):
-        r"""参数为enum/string/bool时，可选值列表
+        r"""<p>参数为enum/string/bool时，可选值列表</p>
         :rtype: list of str
         """
         return self._EnumValue
@@ -52212,7 +52261,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def Max(self):
-        r"""参数类型为float/integer时的最大值
+        r"""<p>参数类型为float/integer时的最大值</p>
         :rtype: str
         """
         return self._Max
@@ -52223,7 +52272,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def Min(self):
-        r"""参数类型为float/integer时的最小值
+        r"""<p>参数类型为float/integer时的最小值</p>
         :rtype: str
         """
         return self._Min
@@ -52234,7 +52283,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def ParamName(self):
-        r"""参数名称
+        r"""<p>参数名称</p>
         :rtype: str
         """
         return self._ParamName
@@ -52245,7 +52294,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def NeedReboot(self):
-        r"""是否需要重启生效
+        r"""<p>修改参数后，是否需要重启数据库以使参数生效。</p><p>枚举值：</p><ul><li>0： 不需要重启</li><li>1： 需要重启</li></ul>
         :rtype: int
         """
         return self._NeedReboot
@@ -52256,7 +52305,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def ParamType(self):
-        r"""参数类型：integer/float/string/enum/bool
+        r"""<p>参数类型：integer/float/string/enum/bool</p>
         :rtype: str
         """
         return self._ParamType
@@ -52267,7 +52316,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def MatchType(self):
-        r"""匹配类型，multiVal, regex在参数类型是string时使用
+        r"""<p>匹配类型，multiVal, regex在参数类型是string时使用</p>
         :rtype: str
         """
         return self._MatchType
@@ -52278,7 +52327,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def MatchValue(self):
-        r"""匹配目标值，当multiVal时，各个key用;分割
+        r"""<p>匹配目标值，当multiVal时，各个key用;分割</p>
         :rtype: str
         """
         return self._MatchValue
@@ -52289,7 +52338,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def Description(self):
-        r"""参数描述
+        r"""<p>参数描述</p>
         :rtype: str
         """
         return self._Description
@@ -52300,7 +52349,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def IsGlobal(self):
-        r"""是否为全局参数
+        r"""<p>是否为全局参数</p>
         :rtype: int
         """
         return self._IsGlobal
@@ -52311,7 +52360,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def ModifiableInfo(self):
-        r"""参数是否可修改
+        r"""<p>参数是否可修改</p>
         :rtype: :class:`tencentcloud.cynosdb.v20190107.models.ModifiableInfo`
         """
         return self._ModifiableInfo
@@ -52322,7 +52371,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def IsFunc(self):
-        r"""是否为函数
+        r"""<p>是否为函数</p>
         :rtype: bool
         """
         return self._IsFunc
@@ -52333,7 +52382,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def Func(self):
-        r"""函数
+        r"""<p>函数</p>
         :rtype: str
         """
         return self._Func
@@ -52344,7 +52393,7 @@ class ParamInfo(AbstractModel):
 
     @property
     def FuncPattern(self):
-        r"""支持公式的参数的默认公式样式
+        r"""<p>支持公式的参数的默认公式样式</p>
         :rtype: str
         """
         return self._FuncPattern
@@ -52988,21 +53037,21 @@ class PolicyRule(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Action: 策略，ACCEPT或者DROP
+        :param _Action: <p>策略，ACCEPT或者DROP</p>
         :type Action: str
-        :param _CidrIp: 来源Ip或Ip段，例如192.168.0.0/16
+        :param _CidrIp: <p>来源Ip或Ip段，例如192.168.0.0/16</p>
         :type CidrIp: str
-        :param _PortRange: 端口
+        :param _PortRange: <p>端口</p>
         :type PortRange: str
-        :param _IpProtocol: 网络协议，支持udp、tcp等
+        :param _IpProtocol: <p>网络协议，支持udp、tcp等</p>
         :type IpProtocol: str
-        :param _ServiceModule: 协议端口ID或者协议端口组ID。
+        :param _ServiceModule: <p>协议端口ID或者协议端口组ID。</p>
         :type ServiceModule: str
-        :param _AddressModule: IP地址ID或者ID地址组ID。
+        :param _AddressModule: <p>IP地址ID或者IP地址组ID。</p>
         :type AddressModule: str
-        :param _Id: id
+        :param _Id: <p>id</p>
         :type Id: str
-        :param _Desc: 描述
+        :param _Desc: <p>描述</p>
         :type Desc: str
         """
         self._Action = None
@@ -53016,7 +53065,7 @@ class PolicyRule(AbstractModel):
 
     @property
     def Action(self):
-        r"""策略，ACCEPT或者DROP
+        r"""<p>策略，ACCEPT或者DROP</p>
         :rtype: str
         """
         return self._Action
@@ -53027,7 +53076,7 @@ class PolicyRule(AbstractModel):
 
     @property
     def CidrIp(self):
-        r"""来源Ip或Ip段，例如192.168.0.0/16
+        r"""<p>来源Ip或Ip段，例如192.168.0.0/16</p>
         :rtype: str
         """
         return self._CidrIp
@@ -53038,7 +53087,7 @@ class PolicyRule(AbstractModel):
 
     @property
     def PortRange(self):
-        r"""端口
+        r"""<p>端口</p>
         :rtype: str
         """
         return self._PortRange
@@ -53049,7 +53098,7 @@ class PolicyRule(AbstractModel):
 
     @property
     def IpProtocol(self):
-        r"""网络协议，支持udp、tcp等
+        r"""<p>网络协议，支持udp、tcp等</p>
         :rtype: str
         """
         return self._IpProtocol
@@ -53060,7 +53109,7 @@ class PolicyRule(AbstractModel):
 
     @property
     def ServiceModule(self):
-        r"""协议端口ID或者协议端口组ID。
+        r"""<p>协议端口ID或者协议端口组ID。</p>
         :rtype: str
         """
         return self._ServiceModule
@@ -53071,7 +53120,7 @@ class PolicyRule(AbstractModel):
 
     @property
     def AddressModule(self):
-        r"""IP地址ID或者ID地址组ID。
+        r"""<p>IP地址ID或者IP地址组ID。</p>
         :rtype: str
         """
         return self._AddressModule
@@ -53082,7 +53131,7 @@ class PolicyRule(AbstractModel):
 
     @property
     def Id(self):
-        r"""id
+        r"""<p>id</p>
         :rtype: str
         """
         return self._Id
@@ -53093,7 +53142,7 @@ class PolicyRule(AbstractModel):
 
     @property
     def Desc(self):
-        r"""描述
+        r"""<p>描述</p>
         :rtype: str
         """
         return self._Desc
@@ -53622,9 +53671,9 @@ class ProxyEndPointItem(AbstractModel):
         :type LoadBalanceMode: str
         :param _OpenConnectionPool: <p>是否开启连接池</p><p>枚举值：</p><ul><li>yes： 打开</li><li>no： 不打开</li></ul>
         :type OpenConnectionPool: str
-        :param _ConnectionPoolType: <p>连接池类型</p><p>枚举值：</p><ul><li>SessionConnectionPool： 会话级连接池</li><li>TransactionConnectionPool： 事物级连接池</li></ul>
+        :param _ConnectionPoolType: <p>连接池类型</p><p>枚举值：</p><ul><li>SessionConnectionPool： 会话级连接池</li><li>TransactionConnectionPool： 事务级连接池</li></ul>
         :type ConnectionPoolType: str
-        :param _ConnectionPoolTimeOut: <p>连接池阀值</p>
+        :param _ConnectionPoolTimeOut: <p>连接池阈值</p>
         :type ConnectionPoolTimeOut: int
         """
         self._UniqueVpcId = None
@@ -53812,7 +53861,7 @@ class ProxyEndPointItem(AbstractModel):
 
     @property
     def ConnectionPoolType(self):
-        r"""<p>连接池类型</p><p>枚举值：</p><ul><li>SessionConnectionPool： 会话级连接池</li><li>TransactionConnectionPool： 事物级连接池</li></ul>
+        r"""<p>连接池类型</p><p>枚举值：</p><ul><li>SessionConnectionPool： 会话级连接池</li><li>TransactionConnectionPool： 事务级连接池</li></ul>
         :rtype: str
         """
         return self._ConnectionPoolType
@@ -53823,7 +53872,7 @@ class ProxyEndPointItem(AbstractModel):
 
     @property
     def ConnectionPoolTimeOut(self):
-        r"""<p>连接池阀值</p>
+        r"""<p>连接池阈值</p>
         :rtype: int
         """
         return self._ConnectionPoolTimeOut
@@ -53891,6 +53940,8 @@ class ProxyGroup(AbstractModel):
         :type AppId: int
         :param _OpenRw: <p>读写节点开通数据库代理</p>
         :type OpenRw: str
+        :param _ServerlessGroupId: <p>横弹组ID</p>
+        :type ServerlessGroupId: str
         :param _CreateTime: <p>创建时间</p>
         :type CreateTime: str
         :param _UpdateTime: <p>更新时间</p>
@@ -53905,6 +53956,7 @@ class ProxyGroup(AbstractModel):
         self._ClusterId = None
         self._AppId = None
         self._OpenRw = None
+        self._ServerlessGroupId = None
         self._CreateTime = None
         self._UpdateTime = None
 
@@ -54008,6 +54060,17 @@ class ProxyGroup(AbstractModel):
         self._OpenRw = OpenRw
 
     @property
+    def ServerlessGroupId(self):
+        r"""<p>横弹组ID</p>
+        :rtype: str
+        """
+        return self._ServerlessGroupId
+
+    @ServerlessGroupId.setter
+    def ServerlessGroupId(self, ServerlessGroupId):
+        self._ServerlessGroupId = ServerlessGroupId
+
+    @property
     def CreateTime(self):
         r"""<p>创建时间</p>
         :rtype: str
@@ -54040,6 +54103,7 @@ class ProxyGroup(AbstractModel):
         self._ClusterId = params.get("ClusterId")
         self._AppId = params.get("AppId")
         self._OpenRw = params.get("OpenRw")
+        self._ServerlessGroupId = params.get("ServerlessGroupId")
         self._CreateTime = params.get("CreateTime")
         self._UpdateTime = params.get("UpdateTime")
         memeber_set = set(params.keys())
@@ -54207,7 +54271,7 @@ class ProxyGroupRwInfo(AbstractModel):
         :type AutoAddRo: str
         :param _InstanceWeights: <p>实例权重数组</p>
         :type InstanceWeights: list of ProxyInstanceWeight
-        :param _OpenRw: <p>是否开通读写节点，yse-是，no-否</p>
+        :param _OpenRw: <p>是否开通读写节点</p><p>枚举值：</p><ul><li>yes： 是</li><li>no： 否</li></ul>
         :type OpenRw: str
         :param _RwType: <p>读写属性，可选值：READWRITE,READONLY</p>
         :type RwType: str
@@ -54307,7 +54371,7 @@ class ProxyGroupRwInfo(AbstractModel):
 
     @property
     def OpenRw(self):
-        r"""<p>是否开通读写节点，yse-是，no-否</p>
+        r"""<p>是否开通读写节点</p><p>枚举值：</p><ul><li>yes： 是</li><li>no： 否</li></ul>
         :rtype: str
         """
         return self._OpenRw
@@ -58970,11 +59034,11 @@ class RuleFilters(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Type: 审计规则过滤条件的参数名称。可选值：host – 客户端 IP；user – 数据库账户；dbName – 数据库名称；sqlType-SQL类型；sql-sql语句；affectRows -影响行数；sentRows-返回行数；checkRows-扫描行数；execTime-执行时间。
+        :param _Type: <p>审计规则过滤条件的参数名称。可选值：host – 客户端 IP；user – 数据库账户；dbName – 数据库名称；sqlType-SQL类型；sql-sql语句；affectRows -影响行数；sentRows-返回行数；checkRows-扫描行数；execTime-执行时间。</p>
         :type Type: str
-        :param _Compare: 审计规则过滤条件的匹配类型。可选值：INC – 包含；EXC – 不包含；EQS – 等于；NEQ – 不等于；REG-正则；GT-大于；LT-小于。
+        :param _Compare: <p>审计规则过滤条件的匹配类型。可选值：INC – 包含；EXC – 不包含；EQS – 等于；NEQ – 不等于；REG-正则；GT-大于；LT-小于。</p>
         :type Compare: str
-        :param _Value: 审计规则过滤条件的匹配值。
+        :param _Value: <p>审计规则过滤条件的匹配值。</p>
         :type Value: list of str
         """
         self._Type = None
@@ -58983,7 +59047,7 @@ class RuleFilters(AbstractModel):
 
     @property
     def Type(self):
-        r"""审计规则过滤条件的参数名称。可选值：host – 客户端 IP；user – 数据库账户；dbName – 数据库名称；sqlType-SQL类型；sql-sql语句；affectRows -影响行数；sentRows-返回行数；checkRows-扫描行数；execTime-执行时间。
+        r"""<p>审计规则过滤条件的参数名称。可选值：host – 客户端 IP；user – 数据库账户；dbName – 数据库名称；sqlType-SQL类型；sql-sql语句；affectRows -影响行数；sentRows-返回行数；checkRows-扫描行数；execTime-执行时间。</p>
         :rtype: str
         """
         return self._Type
@@ -58994,7 +59058,7 @@ class RuleFilters(AbstractModel):
 
     @property
     def Compare(self):
-        r"""审计规则过滤条件的匹配类型。可选值：INC – 包含；EXC – 不包含；EQS – 等于；NEQ – 不等于；REG-正则；GT-大于；LT-小于。
+        r"""<p>审计规则过滤条件的匹配类型。可选值：INC – 包含；EXC – 不包含；EQS – 等于；NEQ – 不等于；REG-正则；GT-大于；LT-小于。</p>
         :rtype: str
         """
         return self._Compare
@@ -59005,7 +59069,7 @@ class RuleFilters(AbstractModel):
 
     @property
     def Value(self):
-        r"""审计规则过滤条件的匹配值。
+        r"""<p>审计规则过滤条件的匹配值。</p>
         :rtype: list of str
         """
         return self._Value
@@ -61125,21 +61189,21 @@ class SnapshotBackupConfig(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _BackupCustomAutoTime: 系统自动时间
+        :param _BackupCustomAutoTime: <p>系统自动时间</p>
         :type BackupCustomAutoTime: bool
-        :param _BackupTimeBeg: 表示全备开始时间，[0-24*3600]， 如0:00, 1:00, 2:00 分别为 0，3600， 7200
+        :param _BackupTimeBeg: <p>表示全备开始时间，[0-24*3600]， 如0:00, 1:00, 2:00 分别为 0，3600， 7200</p>
         :type BackupTimeBeg: int
-        :param _BackupTimeEnd: 表示全备结束时间，[0-24*3600]， 如0:00, 1:00, 2:00 分别为 0，3600， 7200
+        :param _BackupTimeEnd: <p>表示全备结束时间，[0-24*3600]， 如0:00, 1:00, 2:00 分别为 0，3600， 7200</p>
         :type BackupTimeEnd: int
-        :param _BackupWeekDays: 该参数目前不支持修改，无需填写。备份频率，长度为7的数组，分别对应周日到周六的备份方式，full-全量备份，increment-增量备份
+        :param _BackupWeekDays: <p>该参数目前不支持修改，无需填写。备份频率，长度为7的数组，分别对应周日到周六的备份方式，full-全量备份，increment-增量备份</p>
         :type BackupWeekDays: list of str
-        :param _BackupIntervalTime: 间隔时间
+        :param _BackupIntervalTime: <p>间隔时间</p>
         :type BackupIntervalTime: int
-        :param _ReserveDuration: 表示保留备份时长, 单位秒，超过该时间将被清理, 七天表示为3600247=604800，最大为158112000
+        :param _ReserveDuration: <p>表示保留备份时长, 单位秒，超过该时间将被清理, 七天表示为3600247=604800，最大为158112000</p>
         :type ReserveDuration: int
-        :param _BackupTriggerStrategy: 自动数据备份触发策略，periodically:自动周期备份,frequent:高频备份
+        :param _BackupTriggerStrategy: <p>自动数据备份触发策略，periodically:自动周期备份,frequent:高频备份</p>
         :type BackupTriggerStrategy: str
-        :param _AutoCopyVaults: 保险箱信息
+        :param _AutoCopyVaults: <p>保险箱信息</p>
         :type AutoCopyVaults: list of CreateBackupVaultItem
         """
         self._BackupCustomAutoTime = None
@@ -61153,7 +61217,7 @@ class SnapshotBackupConfig(AbstractModel):
 
     @property
     def BackupCustomAutoTime(self):
-        r"""系统自动时间
+        r"""<p>系统自动时间</p>
         :rtype: bool
         """
         return self._BackupCustomAutoTime
@@ -61164,7 +61228,7 @@ class SnapshotBackupConfig(AbstractModel):
 
     @property
     def BackupTimeBeg(self):
-        r"""表示全备开始时间，[0-24*3600]， 如0:00, 1:00, 2:00 分别为 0，3600， 7200
+        r"""<p>表示全备开始时间，[0-24*3600]， 如0:00, 1:00, 2:00 分别为 0，3600， 7200</p>
         :rtype: int
         """
         return self._BackupTimeBeg
@@ -61175,7 +61239,7 @@ class SnapshotBackupConfig(AbstractModel):
 
     @property
     def BackupTimeEnd(self):
-        r"""表示全备结束时间，[0-24*3600]， 如0:00, 1:00, 2:00 分别为 0，3600， 7200
+        r"""<p>表示全备结束时间，[0-24*3600]， 如0:00, 1:00, 2:00 分别为 0，3600， 7200</p>
         :rtype: int
         """
         return self._BackupTimeEnd
@@ -61186,7 +61250,7 @@ class SnapshotBackupConfig(AbstractModel):
 
     @property
     def BackupWeekDays(self):
-        r"""该参数目前不支持修改，无需填写。备份频率，长度为7的数组，分别对应周日到周六的备份方式，full-全量备份，increment-增量备份
+        r"""<p>该参数目前不支持修改，无需填写。备份频率，长度为7的数组，分别对应周日到周六的备份方式，full-全量备份，increment-增量备份</p>
         :rtype: list of str
         """
         return self._BackupWeekDays
@@ -61197,7 +61261,7 @@ class SnapshotBackupConfig(AbstractModel):
 
     @property
     def BackupIntervalTime(self):
-        r"""间隔时间
+        r"""<p>间隔时间</p>
         :rtype: int
         """
         return self._BackupIntervalTime
@@ -61208,7 +61272,7 @@ class SnapshotBackupConfig(AbstractModel):
 
     @property
     def ReserveDuration(self):
-        r"""表示保留备份时长, 单位秒，超过该时间将被清理, 七天表示为3600247=604800，最大为158112000
+        r"""<p>表示保留备份时长, 单位秒，超过该时间将被清理, 七天表示为3600247=604800，最大为158112000</p>
         :rtype: int
         """
         return self._ReserveDuration
@@ -61219,7 +61283,7 @@ class SnapshotBackupConfig(AbstractModel):
 
     @property
     def BackupTriggerStrategy(self):
-        r"""自动数据备份触发策略，periodically:自动周期备份,frequent:高频备份
+        r"""<p>自动数据备份触发策略，periodically:自动周期备份,frequent:高频备份</p>
         :rtype: str
         """
         return self._BackupTriggerStrategy
@@ -61230,7 +61294,7 @@ class SnapshotBackupConfig(AbstractModel):
 
     @property
     def AutoCopyVaults(self):
-        r"""保险箱信息
+        r"""<p>保险箱信息</p>
         :rtype: list of CreateBackupVaultItem
         """
         return self._AutoCopyVaults
@@ -62835,23 +62899,23 @@ class TradePrice(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _TotalPrice: 预付费模式下资源总价，不包含优惠，单位:分
+        :param _TotalPrice: <p>预付费模式下资源总价，不包含优惠，单位:分</p>
         :type TotalPrice: int
-        :param _Discount: 总的折扣，100表示100%不打折
+        :param _Discount: <p>总的折扣，100表示100%不打折</p>
         :type Discount: float
-        :param _TotalPriceDiscount: 预付费模式下的优惠后总价, 单位: 分,例如用户享有折扣 =TotalPrice × Discount
+        :param _TotalPriceDiscount: <p>预付费模式下的优惠后总价, 单位: 分,例如用户享有折扣 =TotalPrice × Discount</p>
         :type TotalPriceDiscount: int
-        :param _UnitPrice: 后付费模式下的单位资源价格，不包含优惠，单位:分
+        :param _UnitPrice: <p>后付费模式下的单位资源价格，不包含优惠，单位:分</p>
         :type UnitPrice: int
-        :param _UnitPriceDiscount: 优惠后后付费模式下的单位资源价格, 单位: 分,例如用户享有折扣=UnitPricet × Discount
+        :param _UnitPriceDiscount: <p>优惠后，后付费模式下的单位资源价格, 单位: 分,例如用户享有折扣=UnitPrice × Discount</p>
         :type UnitPriceDiscount: int
-        :param _ChargeUnit: 计费价格单位
+        :param _ChargeUnit: <p>计费价格单位</p>
         :type ChargeUnit: str
-        :param _UnitPriceHighPrecision: 高精度下不包含优惠价格
+        :param _UnitPriceHighPrecision: <p>高精度下不包含优惠价格</p>
         :type UnitPriceHighPrecision: str
-        :param _UnitPriceDiscountHighPrecision: 高精度下优惠后价格
+        :param _UnitPriceDiscountHighPrecision: <p>高精度下优惠后价格</p>
         :type UnitPriceDiscountHighPrecision: str
-        :param _AmountUnit: 货币单位
+        :param _AmountUnit: <p>货币单位</p>
         :type AmountUnit: str
         """
         self._TotalPrice = None
@@ -62866,7 +62930,7 @@ class TradePrice(AbstractModel):
 
     @property
     def TotalPrice(self):
-        r"""预付费模式下资源总价，不包含优惠，单位:分
+        r"""<p>预付费模式下资源总价，不包含优惠，单位:分</p>
         :rtype: int
         """
         return self._TotalPrice
@@ -62877,7 +62941,7 @@ class TradePrice(AbstractModel):
 
     @property
     def Discount(self):
-        r"""总的折扣，100表示100%不打折
+        r"""<p>总的折扣，100表示100%不打折</p>
         :rtype: float
         """
         return self._Discount
@@ -62888,7 +62952,7 @@ class TradePrice(AbstractModel):
 
     @property
     def TotalPriceDiscount(self):
-        r"""预付费模式下的优惠后总价, 单位: 分,例如用户享有折扣 =TotalPrice × Discount
+        r"""<p>预付费模式下的优惠后总价, 单位: 分,例如用户享有折扣 =TotalPrice × Discount</p>
         :rtype: int
         """
         return self._TotalPriceDiscount
@@ -62899,7 +62963,7 @@ class TradePrice(AbstractModel):
 
     @property
     def UnitPrice(self):
-        r"""后付费模式下的单位资源价格，不包含优惠，单位:分
+        r"""<p>后付费模式下的单位资源价格，不包含优惠，单位:分</p>
         :rtype: int
         """
         return self._UnitPrice
@@ -62910,7 +62974,7 @@ class TradePrice(AbstractModel):
 
     @property
     def UnitPriceDiscount(self):
-        r"""优惠后后付费模式下的单位资源价格, 单位: 分,例如用户享有折扣=UnitPricet × Discount
+        r"""<p>优惠后，后付费模式下的单位资源价格, 单位: 分,例如用户享有折扣=UnitPrice × Discount</p>
         :rtype: int
         """
         return self._UnitPriceDiscount
@@ -62921,7 +62985,7 @@ class TradePrice(AbstractModel):
 
     @property
     def ChargeUnit(self):
-        r"""计费价格单位
+        r"""<p>计费价格单位</p>
         :rtype: str
         """
         return self._ChargeUnit
@@ -62932,7 +62996,7 @@ class TradePrice(AbstractModel):
 
     @property
     def UnitPriceHighPrecision(self):
-        r"""高精度下不包含优惠价格
+        r"""<p>高精度下不包含优惠价格</p>
         :rtype: str
         """
         return self._UnitPriceHighPrecision
@@ -62943,7 +63007,7 @@ class TradePrice(AbstractModel):
 
     @property
     def UnitPriceDiscountHighPrecision(self):
-        r"""高精度下优惠后价格
+        r"""<p>高精度下优惠后价格</p>
         :rtype: str
         """
         return self._UnitPriceDiscountHighPrecision
@@ -62954,7 +63018,7 @@ class TradePrice(AbstractModel):
 
     @property
     def AmountUnit(self):
-        r"""货币单位
+        r"""<p>货币单位</p>
         :rtype: str
         """
         return self._AmountUnit

@@ -256,6 +256,29 @@ class BdrcClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def CreateFileBackupSource(self, request):
+        r"""本接口用于创建备份数据源实例
+
+        :param request: Request instance for CreateFileBackupSource.
+        :type request: :class:`tencentcloud.bdrc.v20260330.models.CreateFileBackupSourceRequest`
+        :rtype: :class:`tencentcloud.bdrc.v20260330.models.CreateFileBackupSourceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("CreateFileBackupSource", params, headers=headers)
+            response = json.loads(body)
+            model = models.CreateFileBackupSourceResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def CreateFileRestoreTask(self, request):
         r"""创建恢复任务。
 
@@ -546,6 +569,29 @@ class BdrcClient(AbstractClient):
             body = self.call("DeleteFileBackupPlans", params, headers=headers)
             response = json.loads(body)
             model = models.DeleteFileBackupPlansResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DeleteFileBackupSources(self, request):
+        r"""删除已注册的数据源
+
+        :param request: Request instance for DeleteFileBackupSources.
+        :type request: :class:`tencentcloud.bdrc.v20260330.models.DeleteFileBackupSourcesRequest`
+        :rtype: :class:`tencentcloud.bdrc.v20260330.models.DeleteFileBackupSourcesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteFileBackupSources", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteFileBackupSourcesResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:
@@ -1130,6 +1176,52 @@ class BdrcClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribeFileBackupSources(self, request):
+        r"""查询数据源列表
+
+        :param request: Request instance for DescribeFileBackupSources.
+        :type request: :class:`tencentcloud.bdrc.v20260330.models.DescribeFileBackupSourcesRequest`
+        :rtype: :class:`tencentcloud.bdrc.v20260330.models.DescribeFileBackupSourcesResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeFileBackupSources", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeFileBackupSourcesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribeFileBackupSourcesDeniedActions(self, request):
+        r"""本接口用来查询数据源操作掩码
+
+        :param request: Request instance for DescribeFileBackupSourcesDeniedActions.
+        :type request: :class:`tencentcloud.bdrc.v20260330.models.DescribeFileBackupSourcesDeniedActionsRequest`
+        :rtype: :class:`tencentcloud.bdrc.v20260330.models.DescribeFileBackupSourcesDeniedActionsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribeFileBackupSourcesDeniedActions", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribeFileBackupSourcesDeniedActionsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribeFileBackups(self, request):
         r"""本接口用来浏览已有备份点详情
 
@@ -1535,6 +1627,29 @@ class BdrcClient(AbstractClient):
             body = self.call("ModifyFileBackupPlan", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyFileBackupPlanResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyFileBackupSource(self, request):
+        r"""本接口用于修改已注册的数据源配置
+
+        :param request: Request instance for ModifyFileBackupSource.
+        :type request: :class:`tencentcloud.bdrc.v20260330.models.ModifyFileBackupSourceRequest`
+        :rtype: :class:`tencentcloud.bdrc.v20260330.models.ModifyFileBackupSourceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyFileBackupSource", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyFileBackupSourceResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

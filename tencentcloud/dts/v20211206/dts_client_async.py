@@ -1114,6 +1114,24 @@ class DtsClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def ModifySyncEndpointInfos(
+            self,
+            request: models.ModifySyncEndpointInfosRequest,
+            opts: Dict = None,
+    ) -> models.ModifySyncEndpointInfosResponse:
+        """
+        在任务运行启动后，如果需要修改源库或者目标库的地址，可通过该接口进行修改，修改后任务会重启。
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifySyncEndpointInfos"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifySyncEndpointInfosResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def ModifySyncJobConfig(
             self,
             request: models.ModifySyncJobConfigRequest,

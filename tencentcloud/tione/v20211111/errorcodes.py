@@ -188,6 +188,9 @@ FAILEDOPERATION_RELEASESSHPORTFAILED = 'FailedOperation.ReleaseSSHPortFailed'
 # 存储库有绑定的实例，请先删除绑定的实例。
 FAILEDOPERATION_REPOBINDBYINSTANCE = 'FailedOperation.RepoBindByInstance'
 
+# 资源正占用着。
+FAILEDOPERATION_RESOURCEINUSING = 'FailedOperation.ResourceInUsing'
+
 # 查询第三方机房信息失败
 FAILEDOPERATION_SERVERROOMQUERYFAILED = 'FailedOperation.ServerRoomQueryFailed'
 

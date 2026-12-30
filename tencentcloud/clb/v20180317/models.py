@@ -38207,24 +38207,17 @@ class SetCustomizedConfigForLoadBalancerRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _OperationType: 操作类型。
-- ADD：创建
-- DELETE：删除
-- UPDATE：修改
-- BIND：绑定
-- UNBIND：解绑
+        :param _OperationType: <p>操作类型</p><p>枚举值：</p><ul><li>ADD： 创建</li><li>DELETE： 删除</li><li>UPDATE： 修改</li><li>BIND： 绑定</li><li>UNBIND： 解绑</li><li>REPLACE： 替换</li></ul>
         :type OperationType: str
-        :param _UconfigId: 个性化配置ID。除了创建个性化配置外，必传此字段，如：pz-1234abcd
+        :param _UconfigId: <p>个性化配置ID。除了创建个性化配置外，必传此字段，如：pz-1234abcd</p>
         :type UconfigId: str
-        :param _ConfigContent: 个性化配置内容。创建个性化配置或修改个性化配置的内容时，必传此字段。
-具体限制查看 [七层个性化配置](https://cloud.tencent.com/document/product/214/15171)
+        :param _ConfigContent: <p>个性化配置内容。创建个性化配置或修改个性化配置的内容时，必传此字段。<br>具体限制查看 <a href="https://cloud.tencent.com/document/product/214/15171">七层个性化配置</a></p>
         :type ConfigContent: str
-        :param _ConfigName: 个性化配置名称。创建个性化配置或修改个性化配置的名字时，必传此字段。
+        :param _ConfigName: <p>个性化配置名称。创建个性化配置或修改个性化配置的名字时，必传此字段。</p>
         :type ConfigName: str
-        :param _LoadBalancerIds: 负载均衡实例ID。绑定解绑时，必传此字段。
-可以通过 [DescribeLoadBalancers](https://cloud.tencent.com/document/product/1108/48459) 接口查询。
+        :param _LoadBalancerIds: <p>负载均衡实例ID。绑定解绑时，必传此字段。<br>可以通过 <a href="https://cloud.tencent.com/document/product/1108/48459">DescribeLoadBalancers</a> 接口查询。</p>
         :type LoadBalancerIds: list of str
-        :param _Tags: 标签
+        :param _Tags: <p>标签</p>
         :type Tags: list of TagInfo
         """
         self._OperationType = None
@@ -38236,12 +38229,7 @@ class SetCustomizedConfigForLoadBalancerRequest(AbstractModel):
 
     @property
     def OperationType(self):
-        r"""操作类型。
-- ADD：创建
-- DELETE：删除
-- UPDATE：修改
-- BIND：绑定
-- UNBIND：解绑
+        r"""<p>操作类型</p><p>枚举值：</p><ul><li>ADD： 创建</li><li>DELETE： 删除</li><li>UPDATE： 修改</li><li>BIND： 绑定</li><li>UNBIND： 解绑</li><li>REPLACE： 替换</li></ul>
         :rtype: str
         """
         return self._OperationType
@@ -38252,7 +38240,7 @@ class SetCustomizedConfigForLoadBalancerRequest(AbstractModel):
 
     @property
     def UconfigId(self):
-        r"""个性化配置ID。除了创建个性化配置外，必传此字段，如：pz-1234abcd
+        r"""<p>个性化配置ID。除了创建个性化配置外，必传此字段，如：pz-1234abcd</p>
         :rtype: str
         """
         return self._UconfigId
@@ -38263,8 +38251,7 @@ class SetCustomizedConfigForLoadBalancerRequest(AbstractModel):
 
     @property
     def ConfigContent(self):
-        r"""个性化配置内容。创建个性化配置或修改个性化配置的内容时，必传此字段。
-具体限制查看 [七层个性化配置](https://cloud.tencent.com/document/product/214/15171)
+        r"""<p>个性化配置内容。创建个性化配置或修改个性化配置的内容时，必传此字段。<br>具体限制查看 <a href="https://cloud.tencent.com/document/product/214/15171">七层个性化配置</a></p>
         :rtype: str
         """
         return self._ConfigContent
@@ -38275,7 +38262,7 @@ class SetCustomizedConfigForLoadBalancerRequest(AbstractModel):
 
     @property
     def ConfigName(self):
-        r"""个性化配置名称。创建个性化配置或修改个性化配置的名字时，必传此字段。
+        r"""<p>个性化配置名称。创建个性化配置或修改个性化配置的名字时，必传此字段。</p>
         :rtype: str
         """
         return self._ConfigName
@@ -38286,8 +38273,7 @@ class SetCustomizedConfigForLoadBalancerRequest(AbstractModel):
 
     @property
     def LoadBalancerIds(self):
-        r"""负载均衡实例ID。绑定解绑时，必传此字段。
-可以通过 [DescribeLoadBalancers](https://cloud.tencent.com/document/product/1108/48459) 接口查询。
+        r"""<p>负载均衡实例ID。绑定解绑时，必传此字段。<br>可以通过 <a href="https://cloud.tencent.com/document/product/1108/48459">DescribeLoadBalancers</a> 接口查询。</p>
         :rtype: list of str
         """
         return self._LoadBalancerIds
@@ -38298,7 +38284,7 @@ class SetCustomizedConfigForLoadBalancerRequest(AbstractModel):
 
     @property
     def Tags(self):
-        r"""标签
+        r"""<p>标签</p>
         :rtype: list of TagInfo
         """
         return self._Tags
@@ -38337,7 +38323,7 @@ class SetCustomizedConfigForLoadBalancerResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _ConfigId: 个性化配置ID，如：pz-1234abcd
+        :param _ConfigId: <p>个性化配置ID，如：pz-1234abcd</p>
         :type ConfigId: str
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -38347,7 +38333,7 @@ class SetCustomizedConfigForLoadBalancerResponse(AbstractModel):
 
     @property
     def ConfigId(self):
-        r"""个性化配置ID，如：pz-1234abcd
+        r"""<p>个性化配置ID，如：pz-1234abcd</p>
         :rtype: str
         """
         return self._ConfigId

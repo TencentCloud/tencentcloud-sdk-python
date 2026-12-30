@@ -4749,31 +4749,17 @@ class ChannelCreateFlowGroupByFilesRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FlowFileInfos: 合同组中每个合同签署流程的信息，合同组中最少包含2个合同，不能超过50个合同。
+        :param _FlowFileInfos: <p>合同组中每个合同签署流程的信息，合同组中最少包含2个合同，不能超过<font color="red">20</font>个合同。</p>
         :type FlowFileInfos: list of FlowFileInfo
-        :param _FlowGroupName: 合同组的名称（可自定义此名称），长度不能超过200，只能由中文、字母、数字和下划线组成。
+        :param _FlowGroupName: <p>合同组的名称（可自定义此名称），长度不能超过200，只能由中文、字母、数字和下划线组成。</p>
         :type FlowGroupName: str
-        :param _Agent: 合同的发起企业和发起人信息，<a href="https://qcloudimg.tencent-cloud.cn/raw/b69f8aad306c40b7b78d096e39b2edbb.png" target="_blank">点击查看合同发起企业和人展示的位置</a>
-
-此接口下面信息必填。
-<ul>
-<li>渠道应用标识: <a href="https://qcloudimg.tencent-cloud.cn/raw/a71872de3d540d55451e3e73a2ad1a6e.png" target="_blank">Agent.AppId</a></li>
-<li>第三方平台子客企业标识: Agent.ProxyOrganizationOpenId（合同的发起企业）</li>
-<li>第三方平台子客企业中的员工标识: Agent.ProxyOperator.OpenId （合同的发起人）</li>
-</ul>
-
-合同的发起企业和发起人必需已经完成实名，并加入企业
+        :param _Agent: <p>合同的发起企业和发起人信息，<a href="https://qcloudimg.tencent-cloud.cn/raw/b69f8aad306c40b7b78d096e39b2edbb.png" target="_blank">点击查看合同发起企业和人展示的位置</a></p><p>此接口下面信息必填。</p><ul><li>渠道应用标识: <a href="https://qcloudimg.tencent-cloud.cn/raw/a71872de3d540d55451e3e73a2ad1a6e.png" target="_blank">Agent.AppId</a></li><li>第三方平台子客企业标识: Agent.ProxyOrganizationOpenId（合同的发起企业）</li><li>第三方平台子客企业中的员工标识: Agent.ProxyOperator.OpenId （合同的发起人）</li></ul><p>合同的发起企业和发起人必需已经完成实名，并加入企业</p>
         :type Agent: :class:`tencentcloud.essbasic.v20210526.models.Agent`
-        :param _ApproverVerifyType: 合同组中签署人校验和认证的方式：
-<ul><li>**VerifyCheck**：人脸识别（默认）</li>
-<li>**MobileCheck**：手机号验证</li></ul>
-注意：
-`1. MobileCheck 方式，未实名的个人/自然人签署方无需进行人脸识别实名认证即可查看合同（但签署合同时仍然需要人脸实名），企业签署方需经过人脸认证。`
-`2. 合同组的校验和认证的方式会优先使用，会覆盖合同组中单个合同和合同签署方认证方式的限制配置。`
+        :param _ApproverVerifyType: <p>合同组中签署人校验和认证的方式：</p><ul><li>**VerifyCheck**：人脸识别（默认）</li><li>**MobileCheck**：手机号验证</li></ul>注意：<code>1. MobileCheck 方式，未实名的个人/自然人签署方无需进行人脸识别实名认证即可查看合同（但签署合同时仍然需要人脸实名），企业签署方需经过人脸认证。</code><code>2. 合同组的校验和认证的方式会优先使用，会覆盖合同组中单个合同和合同签署方认证方式的限制配置。</code>
         :type ApproverVerifyType: str
-        :param _FlowGroupOptions: 合同组的签署配置项信息，例如在合同组签署过程中，是否需要对每个子合同进行独立的意愿确认。
+        :param _FlowGroupOptions: <p>合同组的签署配置项信息，例如在合同组签署过程中，是否需要对每个子合同进行独立的意愿确认。</p>
         :type FlowGroupOptions: :class:`tencentcloud.essbasic.v20210526.models.FlowGroupOptions`
-        :param _Operator: 操作者的信息，此参数不用传
+        :param _Operator: <p>操作者的信息，此参数不用传</p>
         :type Operator: :class:`tencentcloud.essbasic.v20210526.models.UserInfo`
         """
         self._FlowFileInfos = None
@@ -4785,7 +4771,7 @@ class ChannelCreateFlowGroupByFilesRequest(AbstractModel):
 
     @property
     def FlowFileInfos(self):
-        r"""合同组中每个合同签署流程的信息，合同组中最少包含2个合同，不能超过50个合同。
+        r"""<p>合同组中每个合同签署流程的信息，合同组中最少包含2个合同，不能超过<font color="red">20</font>个合同。</p>
         :rtype: list of FlowFileInfo
         """
         return self._FlowFileInfos
@@ -4796,7 +4782,7 @@ class ChannelCreateFlowGroupByFilesRequest(AbstractModel):
 
     @property
     def FlowGroupName(self):
-        r"""合同组的名称（可自定义此名称），长度不能超过200，只能由中文、字母、数字和下划线组成。
+        r"""<p>合同组的名称（可自定义此名称），长度不能超过200，只能由中文、字母、数字和下划线组成。</p>
         :rtype: str
         """
         return self._FlowGroupName
@@ -4807,16 +4793,7 @@ class ChannelCreateFlowGroupByFilesRequest(AbstractModel):
 
     @property
     def Agent(self):
-        r"""合同的发起企业和发起人信息，<a href="https://qcloudimg.tencent-cloud.cn/raw/b69f8aad306c40b7b78d096e39b2edbb.png" target="_blank">点击查看合同发起企业和人展示的位置</a>
-
-此接口下面信息必填。
-<ul>
-<li>渠道应用标识: <a href="https://qcloudimg.tencent-cloud.cn/raw/a71872de3d540d55451e3e73a2ad1a6e.png" target="_blank">Agent.AppId</a></li>
-<li>第三方平台子客企业标识: Agent.ProxyOrganizationOpenId（合同的发起企业）</li>
-<li>第三方平台子客企业中的员工标识: Agent.ProxyOperator.OpenId （合同的发起人）</li>
-</ul>
-
-合同的发起企业和发起人必需已经完成实名，并加入企业
+        r"""<p>合同的发起企业和发起人信息，<a href="https://qcloudimg.tencent-cloud.cn/raw/b69f8aad306c40b7b78d096e39b2edbb.png" target="_blank">点击查看合同发起企业和人展示的位置</a></p><p>此接口下面信息必填。</p><ul><li>渠道应用标识: <a href="https://qcloudimg.tencent-cloud.cn/raw/a71872de3d540d55451e3e73a2ad1a6e.png" target="_blank">Agent.AppId</a></li><li>第三方平台子客企业标识: Agent.ProxyOrganizationOpenId（合同的发起企业）</li><li>第三方平台子客企业中的员工标识: Agent.ProxyOperator.OpenId （合同的发起人）</li></ul><p>合同的发起企业和发起人必需已经完成实名，并加入企业</p>
         :rtype: :class:`tencentcloud.essbasic.v20210526.models.Agent`
         """
         return self._Agent
@@ -4827,12 +4804,7 @@ class ChannelCreateFlowGroupByFilesRequest(AbstractModel):
 
     @property
     def ApproverVerifyType(self):
-        r"""合同组中签署人校验和认证的方式：
-<ul><li>**VerifyCheck**：人脸识别（默认）</li>
-<li>**MobileCheck**：手机号验证</li></ul>
-注意：
-`1. MobileCheck 方式，未实名的个人/自然人签署方无需进行人脸识别实名认证即可查看合同（但签署合同时仍然需要人脸实名），企业签署方需经过人脸认证。`
-`2. 合同组的校验和认证的方式会优先使用，会覆盖合同组中单个合同和合同签署方认证方式的限制配置。`
+        r"""<p>合同组中签署人校验和认证的方式：</p><ul><li>**VerifyCheck**：人脸识别（默认）</li><li>**MobileCheck**：手机号验证</li></ul>注意：<code>1. MobileCheck 方式，未实名的个人/自然人签署方无需进行人脸识别实名认证即可查看合同（但签署合同时仍然需要人脸实名），企业签署方需经过人脸认证。</code><code>2. 合同组的校验和认证的方式会优先使用，会覆盖合同组中单个合同和合同签署方认证方式的限制配置。</code>
         :rtype: str
         """
         return self._ApproverVerifyType
@@ -4843,7 +4815,7 @@ class ChannelCreateFlowGroupByFilesRequest(AbstractModel):
 
     @property
     def FlowGroupOptions(self):
-        r"""合同组的签署配置项信息，例如在合同组签署过程中，是否需要对每个子合同进行独立的意愿确认。
+        r"""<p>合同组的签署配置项信息，例如在合同组签署过程中，是否需要对每个子合同进行独立的意愿确认。</p>
         :rtype: :class:`tencentcloud.essbasic.v20210526.models.FlowGroupOptions`
         """
         return self._FlowGroupOptions
@@ -4856,7 +4828,7 @@ class ChannelCreateFlowGroupByFilesRequest(AbstractModel):
     def Operator(self):
         warnings.warn("parameter `Operator` is deprecated", DeprecationWarning) 
 
-        r"""操作者的信息，此参数不用传
+        r"""<p>操作者的信息，此参数不用传</p>
         :rtype: :class:`tencentcloud.essbasic.v20210526.models.UserInfo`
         """
         return self._Operator
@@ -4903,15 +4875,11 @@ class ChannelCreateFlowGroupByFilesResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _FlowGroupId: 合同组ID，为32位字符串。
-建议开发者妥善保存此合同组ID，以便于顺利进行后续操作。
+        :param _FlowGroupId: <p>合同组ID，为32位字符串。<br>建议开发者妥善保存此合同组ID，以便于顺利进行后续操作。</p>
         :type FlowGroupId: str
-        :param _FlowIds: 合同组中每个合同流程ID，每个ID均为32位字符串。
-
-注:
-`此数组的顺序和入参中的FlowGroupInfos顺序一致`
+        :param _FlowIds: <p>合同组中每个合同流程ID，每个ID均为32位字符串。</p><p>注:<br><code>此数组的顺序和入参中的FlowGroupInfos顺序一致</code></p>
         :type FlowIds: list of str
-        :param _Approvers: 合同组签署方信息。
+        :param _Approvers: <p>合同组签署方信息。</p>
         :type Approvers: list of FlowGroupApprovers
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -4923,8 +4891,7 @@ class ChannelCreateFlowGroupByFilesResponse(AbstractModel):
 
     @property
     def FlowGroupId(self):
-        r"""合同组ID，为32位字符串。
-建议开发者妥善保存此合同组ID，以便于顺利进行后续操作。
+        r"""<p>合同组ID，为32位字符串。<br>建议开发者妥善保存此合同组ID，以便于顺利进行后续操作。</p>
         :rtype: str
         """
         return self._FlowGroupId
@@ -4935,10 +4902,7 @@ class ChannelCreateFlowGroupByFilesResponse(AbstractModel):
 
     @property
     def FlowIds(self):
-        r"""合同组中每个合同流程ID，每个ID均为32位字符串。
-
-注:
-`此数组的顺序和入参中的FlowGroupInfos顺序一致`
+        r"""<p>合同组中每个合同流程ID，每个ID均为32位字符串。</p><p>注:<br><code>此数组的顺序和入参中的FlowGroupInfos顺序一致</code></p>
         :rtype: list of str
         """
         return self._FlowIds
@@ -4949,7 +4913,7 @@ class ChannelCreateFlowGroupByFilesResponse(AbstractModel):
 
     @property
     def Approvers(self):
-        r"""合同组签署方信息。
+        r"""<p>合同组签署方信息。</p>
         :rtype: list of FlowGroupApprovers
         """
         return self._Approvers
@@ -4991,7 +4955,7 @@ class ChannelCreateFlowGroupByTemplatesRequest(AbstractModel):
         r"""
         :param _Agent: <p>合同的发起企业和发起人信息，<a href="https://qcloudimg.tencent-cloud.cn/raw/b69f8aad306c40b7b78d096e39b2edbb.png" target="_blank">点击查看合同发起企业和人展示的位置</a></p><p>此接口下面信息必填。</p><ul><li>渠道应用标识:  <a href="https://qcloudimg.tencent-cloud.cn/raw/a71872de3d540d55451e3e73a2ad1a6e.png" target="_blank">Agent.AppId</a></li><li>第三方平台子客企业标识: Agent.ProxyOrganizationOpenId（合同的发起企业）</li><li>第三方平台子客企业中的员工标识: Agent.ProxyOperator.OpenId （合同的发起人）</li></ul><p>合同的发起企业和发起人必需已经完成实名，并加入企业</p>
         :type Agent: :class:`tencentcloud.essbasic.v20210526.models.Agent`
-        :param _FlowInfos: <p>合同组中每个合同签署流程的信息，合同组中最少包含2个合同，不能超过50个合同。</p>
+        :param _FlowInfos: <p>合同组中每个合同签署流程的信息，合同组中最少包含2个合同，不能超过<font color="red">20</font>个合同。</p>
         :type FlowInfos: list of FlowInfo
         :param _FlowGroupName: <p>合同组的名称（可自定义此名称），长度不能超过200，只能由中文、字母、数字和下划线组成。</p>
         :type FlowGroupName: str
@@ -5013,7 +4977,7 @@ class ChannelCreateFlowGroupByTemplatesRequest(AbstractModel):
 
     @property
     def FlowInfos(self):
-        r"""<p>合同组中每个合同签署流程的信息，合同组中最少包含2个合同，不能超过50个合同。</p>
+        r"""<p>合同组中每个合同签署流程的信息，合同组中最少包含2个合同，不能超过<font color="red">20</font>个合同。</p>
         :rtype: list of FlowInfo
         """
         return self._FlowInfos
@@ -6368,7 +6332,7 @@ class ChannelCreatePrepareFlowGroupRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _BaseFlowInfos: <p>合同组中每个合同签署流程的信息，合同组中最少包含2个合同，不能超过50个合同。</p>
+        :param _BaseFlowInfos: <p>合同组中每个合同签署流程的信息，合同组中最少包含2个合同，不能超过<font color="red">20</font>个合同。</p>
         :type BaseFlowInfos: list of BaseFlowInfo
         :param _FlowGroupName: <p>合同组的名称（可自定义此名称），长度不能超过200，只能由中文、字母、数字和下划线组成。</p>
         :type FlowGroupName: str
@@ -6393,7 +6357,7 @@ class ChannelCreatePrepareFlowGroupRequest(AbstractModel):
 
     @property
     def BaseFlowInfos(self):
-        r"""<p>合同组中每个合同签署流程的信息，合同组中最少包含2个合同，不能超过50个合同。</p>
+        r"""<p>合同组中每个合同签署流程的信息，合同组中最少包含2个合同，不能超过<font color="red">20</font>个合同。</p>
         :rtype: list of BaseFlowInfo
         """
         return self._BaseFlowInfos
@@ -23334,7 +23298,7 @@ class FlowGroupOptions(AbstractModel):
         :type PreviewAfterStart: bool
         :param _SignComponentLimits: <p><br>在调用<a href="https://qian.tencent.com/developers/partnerApis/embedPages/ChannelCreatePrepareFlowGroup">获取发起合同组嵌入链接</a>创建合同时,可通过此参数限制在界面上拖拽签署控件后，可选那几种印章类型或签名类型。</p><p>注：仅在<strong>嵌入式文件</strong>发起场景下生效。</p>
         :type SignComponentLimits: list of EmbedSignComponentLimit
-        :param _HideOperationSteps: <p>隐藏操作步骤: 具体的控件类型如下</p><ul><li>2 : 补充文件内容</li><li>4 : 发起前合同信息与设置确认</li></ul>注：仅对新版页面生效
+        :param _HideOperationSteps: <p>隐藏操作步骤: 具体的枚举类型如下</p><ul><li>2 : 补充文件内容</li><li>4 : 发起前合同信息与设置确认</li></ul>注：仅对新版页面生效
         :type HideOperationSteps: list of int non-negative
         """
         self._SelfOrganizationApproverSignEach = None
@@ -23473,7 +23437,7 @@ class FlowGroupOptions(AbstractModel):
 
     @property
     def HideOperationSteps(self):
-        r"""<p>隐藏操作步骤: 具体的控件类型如下</p><ul><li>2 : 补充文件内容</li><li>4 : 发起前合同信息与设置确认</li></ul>注：仅对新版页面生效
+        r"""<p>隐藏操作步骤: 具体的枚举类型如下</p><ul><li>2 : 补充文件内容</li><li>4 : 发起前合同信息与设置确认</li></ul>注：仅对新版页面生效
         :rtype: list of int non-negative
         """
         return self._HideOperationSteps

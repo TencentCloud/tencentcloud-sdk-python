@@ -9133,6 +9133,134 @@ class DescribeKVRecordResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DescribePlatformMiddlewareEnvsRequest(AbstractModel):
+    r"""DescribePlatformMiddlewareEnvs请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: 站点 ID，须显式指定，至少包含一个非空白字符。
+        :type ZoneId: str
+        """
+        self._ZoneId = None
+
+    @property
+    def ZoneId(self):
+        r"""站点 ID，须显式指定，至少包含一个非空白字符。
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribePlatformMiddlewareEnvsResponse(AbstractModel):
+    r"""DescribePlatformMiddlewareEnvs返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class DescribePlatformMiddlewareKvBindsRequest(AbstractModel):
+    r"""DescribePlatformMiddlewareKvBinds请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: 站点 ID，须显式指定，至少包含一个非空白字符。
+        :type ZoneId: str
+        """
+        self._ZoneId = None
+
+    @property
+    def ZoneId(self):
+        r"""站点 ID，须显式指定，至少包含一个非空白字符。
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribePlatformMiddlewareKvBindsResponse(AbstractModel):
+    r"""DescribePlatformMiddlewareKvBinds返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class DescribePlatformMiddlewareRequest(AbstractModel):
     r"""DescribePlatformMiddleware请求参数结构体
 
@@ -13061,6 +13189,194 @@ class ModifyEventSubscriptionsResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class ModifyPlatformMiddlewareEnvsRequest(AbstractModel):
+    r"""ModifyPlatformMiddlewareEnvs请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: 站点 ID，须显式指定，至少包含一个非空白字符。
+        :type ZoneId: str
+        :param _Envs: 完整目标环境变量列表，最多 64 项；传空数组清空全部变量。
+        :type Envs: list of PlatformMiddlewareEnvItem
+        """
+        self._ZoneId = None
+        self._Envs = None
+
+    @property
+    def ZoneId(self):
+        r"""站点 ID，须显式指定，至少包含一个非空白字符。
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def Envs(self):
+        r"""完整目标环境变量列表，最多 64 项；传空数组清空全部变量。
+        :rtype: list of PlatformMiddlewareEnvItem
+        """
+        return self._Envs
+
+    @Envs.setter
+    def Envs(self, Envs):
+        self._Envs = Envs
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        if params.get("Envs") is not None:
+            self._Envs = []
+            for item in params.get("Envs"):
+                obj = PlatformMiddlewareEnvItem()
+                obj._deserialize(item)
+                self._Envs.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyPlatformMiddlewareEnvsResponse(AbstractModel):
+    r"""ModifyPlatformMiddlewareEnvs返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyPlatformMiddlewareKvBindsRequest(AbstractModel):
+    r"""ModifyPlatformMiddlewareKvBinds请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ZoneId: <p>站点 ID，须显式指定，至少包含一个非空白字符。</p>
+        :type ZoneId: str
+        :param _Binds: <p>完整目标绑定列表；传空数组清空全部绑定。</p>
+        :type Binds: list of PlatformMiddlewareKvBindItem
+        """
+        self._ZoneId = None
+        self._Binds = None
+
+    @property
+    def ZoneId(self):
+        r"""<p>站点 ID，须显式指定，至少包含一个非空白字符。</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def Binds(self):
+        r"""<p>完整目标绑定列表；传空数组清空全部绑定。</p>
+        :rtype: list of PlatformMiddlewareKvBindItem
+        """
+        return self._Binds
+
+    @Binds.setter
+    def Binds(self, Binds):
+        self._Binds = Binds
+
+
+    def _deserialize(self, params):
+        self._ZoneId = params.get("ZoneId")
+        if params.get("Binds") is not None:
+            self._Binds = []
+            for item in params.get("Binds"):
+                obj = PlatformMiddlewareKvBindItem()
+                obj._deserialize(item)
+                self._Binds.append(obj)
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyPlatformMiddlewareKvBindsResponse(AbstractModel):
+    r"""ModifyPlatformMiddlewareKvBinds返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Binds: <p>完整绑定列表。</p>
+        :type Binds: list of PlatformMiddlewareKvBind
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Binds = None
+        self._RequestId = None
+
+    @property
+    def Binds(self):
+        r"""<p>完整绑定列表。</p>
+        :rtype: list of PlatformMiddlewareKvBind
+        """
+        return self._Binds
+
+    @Binds.setter
+    def Binds(self, Binds):
+        self._Binds = Binds
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("Binds") is not None:
+            self._Binds = []
+            for item in params.get("Binds"):
+                obj = PlatformMiddlewareKvBind()
+                obj._deserialize(item)
+                self._Binds.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
 class ModifyPlatformMiddlewareRequest(AbstractModel):
     r"""ModifyPlatformMiddleware请求参数结构体
 
@@ -13792,6 +14108,264 @@ class OwnershipVerification(AbstractModel):
         if params.get("NsVerification") is not None:
             self._NsVerification = NsVerification()
             self._NsVerification._deserialize(params.get("NsVerification"))
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PlatformMiddlewareEnvItem(AbstractModel):
+    r"""平台请求中间件环境变量的保存项
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Key: <p>变量名，1–63 位字母、数字、下划线，且不能以数字开头。</p>
+        :type Key: str
+        :param _Value: <p>变量值。明文必填且非空；加密变量新建时必填，更新时可省略或留空以沿用原密文。单个值最多 5 KB（UTF-8 字节）。</p>
+        :type Value: str
+        :param _IsSecret: <p>是否加密存储。创建后不可修改，需删除后按新类型重建。</p>
+        :type IsSecret: bool
+        :param _SourceKey: <p>加密变量改名时填原来的变量名，用于沿用原密文。</p>
+        :type SourceKey: str
+        """
+        self._Key = None
+        self._Value = None
+        self._IsSecret = None
+        self._SourceKey = None
+
+    @property
+    def Key(self):
+        r"""<p>变量名，1–63 位字母、数字、下划线，且不能以数字开头。</p>
+        :rtype: str
+        """
+        return self._Key
+
+    @Key.setter
+    def Key(self, Key):
+        self._Key = Key
+
+    @property
+    def Value(self):
+        r"""<p>变量值。明文必填且非空；加密变量新建时必填，更新时可省略或留空以沿用原密文。单个值最多 5 KB（UTF-8 字节）。</p>
+        :rtype: str
+        """
+        return self._Value
+
+    @Value.setter
+    def Value(self, Value):
+        self._Value = Value
+
+    @property
+    def IsSecret(self):
+        r"""<p>是否加密存储。创建后不可修改，需删除后按新类型重建。</p>
+        :rtype: bool
+        """
+        return self._IsSecret
+
+    @IsSecret.setter
+    def IsSecret(self, IsSecret):
+        self._IsSecret = IsSecret
+
+    @property
+    def SourceKey(self):
+        r"""<p>加密变量改名时填原来的变量名，用于沿用原密文。</p>
+        :rtype: str
+        """
+        return self._SourceKey
+
+    @SourceKey.setter
+    def SourceKey(self, SourceKey):
+        self._SourceKey = SourceKey
+
+
+    def _deserialize(self, params):
+        self._Key = params.get("Key")
+        self._Value = params.get("Value")
+        self._IsSecret = params.get("IsSecret")
+        self._SourceKey = params.get("SourceKey")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PlatformMiddlewareKvBind(AbstractModel):
+    r"""平台请求中间件的 KV 命名空间绑定
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Id: <p>绑定记录 ID。</p>
+        :type Id: str
+        :param _ZoneId: <p>所属站点 ID。</p>
+        :type ZoneId: str
+        :param _NamespaceId: <p>命名空间 ID，与其它 KV 接口里的 OeKvNsId 相同。</p>
+        :type NamespaceId: str
+        :param _VarName: <p>脚本里使用的全局变量名。</p>
+        :type VarName: str
+        :param _Namespace: <p>命名空间名称。</p>
+        :type Namespace: str
+        :param _CreatedOn: <p>创建时间。</p>
+        :type CreatedOn: str
+        :param _ModifiedOn: <p>最近修改时间。</p>
+        :type ModifiedOn: str
+        """
+        self._Id = None
+        self._ZoneId = None
+        self._NamespaceId = None
+        self._VarName = None
+        self._Namespace = None
+        self._CreatedOn = None
+        self._ModifiedOn = None
+
+    @property
+    def Id(self):
+        r"""<p>绑定记录 ID。</p>
+        :rtype: str
+        """
+        return self._Id
+
+    @Id.setter
+    def Id(self, Id):
+        self._Id = Id
+
+    @property
+    def ZoneId(self):
+        r"""<p>所属站点 ID。</p>
+        :rtype: str
+        """
+        return self._ZoneId
+
+    @ZoneId.setter
+    def ZoneId(self, ZoneId):
+        self._ZoneId = ZoneId
+
+    @property
+    def NamespaceId(self):
+        r"""<p>命名空间 ID，与其它 KV 接口里的 OeKvNsId 相同。</p>
+        :rtype: str
+        """
+        return self._NamespaceId
+
+    @NamespaceId.setter
+    def NamespaceId(self, NamespaceId):
+        self._NamespaceId = NamespaceId
+
+    @property
+    def VarName(self):
+        r"""<p>脚本里使用的全局变量名。</p>
+        :rtype: str
+        """
+        return self._VarName
+
+    @VarName.setter
+    def VarName(self, VarName):
+        self._VarName = VarName
+
+    @property
+    def Namespace(self):
+        r"""<p>命名空间名称。</p>
+        :rtype: str
+        """
+        return self._Namespace
+
+    @Namespace.setter
+    def Namespace(self, Namespace):
+        self._Namespace = Namespace
+
+    @property
+    def CreatedOn(self):
+        r"""<p>创建时间。</p>
+        :rtype: str
+        """
+        return self._CreatedOn
+
+    @CreatedOn.setter
+    def CreatedOn(self, CreatedOn):
+        self._CreatedOn = CreatedOn
+
+    @property
+    def ModifiedOn(self):
+        r"""<p>最近修改时间。</p>
+        :rtype: str
+        """
+        return self._ModifiedOn
+
+    @ModifiedOn.setter
+    def ModifiedOn(self, ModifiedOn):
+        self._ModifiedOn = ModifiedOn
+
+
+    def _deserialize(self, params):
+        self._Id = params.get("Id")
+        self._ZoneId = params.get("ZoneId")
+        self._NamespaceId = params.get("NamespaceId")
+        self._VarName = params.get("VarName")
+        self._Namespace = params.get("Namespace")
+        self._CreatedOn = params.get("CreatedOn")
+        self._ModifiedOn = params.get("ModifiedOn")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class PlatformMiddlewareKvBindItem(AbstractModel):
+    r"""平台请求中间件 KV 绑定的保存项
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _NamespaceId: <p>本站点 KV 命名空间 ID，用于指定请求中间件 KV 绑定关联的命名空间。</p>
+        :type NamespaceId: str
+        :param _VarName: <p>脚本里使用的全局变量名，不能为 MAKERS_KV_CACHE。</p>
+        :type VarName: str
+        """
+        self._NamespaceId = None
+        self._VarName = None
+
+    @property
+    def NamespaceId(self):
+        r"""<p>本站点 KV 命名空间 ID，用于指定请求中间件 KV 绑定关联的命名空间。</p>
+        :rtype: str
+        """
+        return self._NamespaceId
+
+    @NamespaceId.setter
+    def NamespaceId(self, NamespaceId):
+        self._NamespaceId = NamespaceId
+
+    @property
+    def VarName(self):
+        r"""<p>脚本里使用的全局变量名，不能为 MAKERS_KV_CACHE。</p>
+        :rtype: str
+        """
+        return self._VarName
+
+    @VarName.setter
+    def VarName(self, VarName):
+        self._VarName = VarName
+
+
+    def _deserialize(self, params):
+        self._NamespaceId = params.get("NamespaceId")
+        self._VarName = params.get("VarName")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

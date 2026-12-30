@@ -12481,8 +12481,6 @@ class CreateLiveSmartEraseTemplateRequest(AbstractModel):
         :type AudioBizType: str
         :param _AudioTextBizType: <p>天御音频文本审核策略BizType  ShortAudio 。</p><p>取值为DescribeAuditTemplates返回的SceneInfos下BizInfos里面的对应的StrategyType为&quot;Text&quot;的BizType值</p>
         :type AudioTextBizType: str
-        :param _DisplayMode: <p>展示模式，取值 1:延时稳态展示; 3.实时动态展示。默认1 。</p>
-        :type DisplayMode: int
         :param _DisplayDelayTime: <p>字幕延迟展示时间,单位毫秒。默认10000。</p>
         :type DisplayDelayTime: int
         :param _PrivacyProtection: <p>隐私保护可选的类型名，包括人脸模糊、车牌模糊</p><p>枚举值：</p><ul><li>blur face： 人脸模糊</li><li>blur license plate： 车牌模糊</li><li>blur face|blur license plate： 复选</li></ul>
@@ -12497,7 +12495,6 @@ class CreateLiveSmartEraseTemplateRequest(AbstractModel):
         self._ImageBizType = None
         self._AudioBizType = None
         self._AudioTextBizType = None
-        self._DisplayMode = None
         self._DisplayDelayTime = None
         self._PrivacyProtection = None
         self._AudioErasureMode = None
@@ -12580,17 +12577,6 @@ class CreateLiveSmartEraseTemplateRequest(AbstractModel):
         self._AudioTextBizType = AudioTextBizType
 
     @property
-    def DisplayMode(self):
-        r"""<p>展示模式，取值 1:延时稳态展示; 3.实时动态展示。默认1 。</p>
-        :rtype: int
-        """
-        return self._DisplayMode
-
-    @DisplayMode.setter
-    def DisplayMode(self, DisplayMode):
-        self._DisplayMode = DisplayMode
-
-    @property
     def DisplayDelayTime(self):
         r"""<p>字幕延迟展示时间,单位毫秒。默认10000。</p>
         :rtype: int
@@ -12632,7 +12618,6 @@ class CreateLiveSmartEraseTemplateRequest(AbstractModel):
         self._ImageBizType = params.get("ImageBizType")
         self._AudioBizType = params.get("AudioBizType")
         self._AudioTextBizType = params.get("AudioTextBizType")
-        self._DisplayMode = params.get("DisplayMode")
         self._DisplayDelayTime = params.get("DisplayDelayTime")
         self._PrivacyProtection = params.get("PrivacyProtection")
         self._AudioErasureMode = params.get("AudioErasureMode")
@@ -43627,8 +43612,6 @@ class ModifyLiveSmartEraseTemplateRequest(AbstractModel):
         :type AudioBizType: str
         :param _AudioTextBizType: <p>天御音频文本审核策略BizType ShortAudio</p><p>取值为DescribeAuditTemplates返回的SceneInfos下BizInfos里面的对应的StrategyType为&quot;Text&quot;的BizType值</p>
         :type AudioTextBizType: str
-        :param _DisplayMode: <p>展示模式，取值 1:延时稳态展示; 3.实时动态展示。默认1 。</p>
-        :type DisplayMode: int
         :param _DisplayDelayTime: <p>字幕延迟展示时间,单位毫秒。默认10000。</p>
         :type DisplayDelayTime: int
         :param _PrivacyProtection: <p>擦除类型选择“隐私保护”后，该项可见</p><p>枚举值：</p><ul><li>blur face： 人脸模糊</li><li>license plate： 车牌模糊</li></ul>
@@ -43644,7 +43627,6 @@ class ModifyLiveSmartEraseTemplateRequest(AbstractModel):
         self._ImageBizType = None
         self._AudioBizType = None
         self._AudioTextBizType = None
-        self._DisplayMode = None
         self._DisplayDelayTime = None
         self._PrivacyProtection = None
         self._AudioErasureMode = None
@@ -43738,17 +43720,6 @@ class ModifyLiveSmartEraseTemplateRequest(AbstractModel):
         self._AudioTextBizType = AudioTextBizType
 
     @property
-    def DisplayMode(self):
-        r"""<p>展示模式，取值 1:延时稳态展示; 3.实时动态展示。默认1 。</p>
-        :rtype: int
-        """
-        return self._DisplayMode
-
-    @DisplayMode.setter
-    def DisplayMode(self, DisplayMode):
-        self._DisplayMode = DisplayMode
-
-    @property
     def DisplayDelayTime(self):
         r"""<p>字幕延迟展示时间,单位毫秒。默认10000。</p>
         :rtype: int
@@ -43791,7 +43762,6 @@ class ModifyLiveSmartEraseTemplateRequest(AbstractModel):
         self._ImageBizType = params.get("ImageBizType")
         self._AudioBizType = params.get("AudioBizType")
         self._AudioTextBizType = params.get("AudioTextBizType")
-        self._DisplayMode = params.get("DisplayMode")
         self._DisplayDelayTime = params.get("DisplayDelayTime")
         self._PrivacyProtection = params.get("PrivacyProtection")
         self._AudioErasureMode = params.get("AudioErasureMode")

@@ -969,6 +969,52 @@ class MakersClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DescribePlatformMiddlewareEnvs(self, request):
+        r"""查询指定工作空间（站点）下平台请求中间件的环境变量列表，按创建时间倒序。加密变量的 Value 固定返回空字符串；环境变量注入到 fetch(request, env, ctx) 的 env 上，最多 64 个。
+
+        :param request: Request instance for DescribePlatformMiddlewareEnvs.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribePlatformMiddlewareEnvsRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribePlatformMiddlewareEnvsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribePlatformMiddlewareEnvs", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribePlatformMiddlewareEnvsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DescribePlatformMiddlewareKvBinds(self, request):
+        r"""查询指定工作空间（站点）下平台请求中间件的 KV 命名空间绑定列表。绑定变量名会以 js_binding 注入运行时成为全局变量，供中间件脚本调用 KV 方法；NamespaceId 即其它 KV 接口里的 OeKvNsId。
+
+        :param request: Request instance for DescribePlatformMiddlewareKvBinds.
+        :type request: :class:`tencentcloud.makers.v20261113.models.DescribePlatformMiddlewareKvBindsRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.DescribePlatformMiddlewareKvBindsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DescribePlatformMiddlewareKvBinds", params, headers=headers)
+            response = json.loads(body)
+            model = models.DescribePlatformMiddlewareKvBindsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DescribePlatformMiddlewareToken(self, request):
         r"""查询平台中间件上传Token。
 
@@ -1312,6 +1358,52 @@ class MakersClient(AbstractClient):
             body = self.call("ModifyPlatformMiddleware", params, headers=headers)
             response = json.loads(body)
             model = models.ModifyPlatformMiddlewareResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyPlatformMiddlewareEnvs(self, request):
+        r"""按完整目标列表全量覆盖本站点平台请求中间件的环境变量，最多 64 项；漏传的变量会被删除。保存成功后若中间件已发布，会从 COS 重读原文并重新编译下发 js_mod，不刷新泛域名。成功时返回与查询接口相同的 Envs 结构。
+
+        :param request: Request instance for ModifyPlatformMiddlewareEnvs.
+        :type request: :class:`tencentcloud.makers.v20261113.models.ModifyPlatformMiddlewareEnvsRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.ModifyPlatformMiddlewareEnvsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyPlatformMiddlewareEnvs", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyPlatformMiddlewareEnvsResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def ModifyPlatformMiddlewareKvBinds(self, request):
+        r"""按完整目标列表全量覆盖本站点平台请求中间件的 KV 绑定，并刷新本站点全部平台泛域名；传空数组清空全部绑定。一个命名空间在同一站点只能绑定一次，变量名也不能重复。
+
+        :param request: Request instance for ModifyPlatformMiddlewareKvBinds.
+        :type request: :class:`tencentcloud.makers.v20261113.models.ModifyPlatformMiddlewareKvBindsRequest`
+        :rtype: :class:`tencentcloud.makers.v20261113.models.ModifyPlatformMiddlewareKvBindsResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifyPlatformMiddlewareKvBinds", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifyPlatformMiddlewareKvBindsResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

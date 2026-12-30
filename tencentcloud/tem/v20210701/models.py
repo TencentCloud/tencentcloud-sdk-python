@@ -602,9 +602,9 @@ class CreateApplicationRequest(AbstractModel):
         :type Description: str
         :param _UseDefaultImageService: 是否使用默认镜像服务 1-是，0-否
         :type UseDefaultImageService: int
-        :param _RepoType: 如果是绑定仓库，绑定的仓库类型，0-个人版，1-企业版
+        :param _RepoType: 如果是绑定仓库，绑定的仓库类型，0-个人版，1-企业版，2-公共仓库，3-CUSTOM_REGISTRY
         :type RepoType: int
-        :param _InstanceId: 企业版镜像服务的实例id
+        :param _InstanceId: 企业版镜像服务实例 ID，可在容器镜像服务 TCR 控制台实例列表中查看，或通过 TCR 实例列表接口获取
         :type InstanceId: str
         :param _RepoServer: 绑定镜像服务器地址
         :type RepoServer: str
@@ -617,6 +617,10 @@ class CreateApplicationRequest(AbstractModel):
         :param _CodingLanguage: 编程语言 
 - JAVA
 - OTHER
+- GO
+- PYTHON
+- NODE
+- C/C++
         :type CodingLanguage: str
         :param _DeployMode: 部署方式 
 - IMAGE
@@ -680,7 +684,7 @@ class CreateApplicationRequest(AbstractModel):
 
     @property
     def RepoType(self):
-        r"""如果是绑定仓库，绑定的仓库类型，0-个人版，1-企业版
+        r"""如果是绑定仓库，绑定的仓库类型，0-个人版，1-企业版，2-公共仓库，3-CUSTOM_REGISTRY
         :rtype: int
         """
         return self._RepoType
@@ -691,7 +695,7 @@ class CreateApplicationRequest(AbstractModel):
 
     @property
     def InstanceId(self):
-        r"""企业版镜像服务的实例id
+        r"""企业版镜像服务实例 ID，可在容器镜像服务 TCR 控制台实例列表中查看，或通过 TCR 实例列表接口获取
         :rtype: str
         """
         return self._InstanceId
@@ -749,6 +753,10 @@ class CreateApplicationRequest(AbstractModel):
         r"""编程语言 
 - JAVA
 - OTHER
+- GO
+- PYTHON
+- NODE
+- C/C++
         :rtype: str
         """
         return self._CodingLanguage
@@ -1291,7 +1299,7 @@ class CreateEnvironmentRequest(AbstractModel):
         :type Vpc: str
         :param _SubnetIds: 子网列表
         :type SubnetIds: list of str
-        :param _K8sVersion: K8s version
+        :param _K8sVersion: Kubernetes 版本号，如 1.16.9
         :type K8sVersion: str
         :param _SourceChannel: 来源渠道
         :type SourceChannel: int
@@ -1307,9 +1315,9 @@ class CreateEnvironmentRequest(AbstractModel):
         :type SetupVpc: bool
         :param _SetupPrometheus: 是否创建 Prometheus 实例。默认值：false
         :type SetupPrometheus: bool
-        :param _PrometheusId: prometheus 实例 id
+        :param _PrometheusId: Prometheus 实例 ID，可在 Prometheus 控制台实例列表中查看，或通过 Prometheus 实例列表接口获取
         :type PrometheusId: str
-        :param _ApmId: apm id
+        :param _ApmId: APM 实例 ID，可在 APM 控制台实例列表中查看，或通过 APM 实例列表接口获取
         :type ApmId: str
         """
         self._EnvironmentName = None
@@ -1373,7 +1381,7 @@ class CreateEnvironmentRequest(AbstractModel):
 
     @property
     def K8sVersion(self):
-        r"""K8s version
+        r"""Kubernetes 版本号，如 1.16.9
         :rtype: str
         """
         return self._K8sVersion
@@ -1461,7 +1469,7 @@ class CreateEnvironmentRequest(AbstractModel):
 
     @property
     def PrometheusId(self):
-        r"""prometheus 实例 id
+        r"""Prometheus 实例 ID，可在 Prometheus 控制台实例列表中查看，或通过 Prometheus 实例列表接口获取
         :rtype: str
         """
         return self._PrometheusId
@@ -1472,7 +1480,7 @@ class CreateEnvironmentRequest(AbstractModel):
 
     @property
     def ApmId(self):
-        r"""apm id
+        r"""APM 实例 ID，可在 APM 控制台实例列表中查看，或通过 APM 实例列表接口获取
         :rtype: str
         """
         return self._ApmId
@@ -1570,9 +1578,9 @@ class CreateLogConfigRequest(AbstractModel):
         :type InputType: str
         :param _ApplicationId: 应用 ID
         :type ApplicationId: str
-        :param _LogsetId: 日志集 ID
+        :param _LogsetId: 日志集 ID，可在日志服务 CLS 控制台日志集页面查看，或通过查询日志集接口获取
         :type LogsetId: str
-        :param _TopicId: 日志主题 ID
+        :param _TopicId: 日志主题 ID，可在日志服务 CLS 控制台日志主题页面查看，或通过查询日志主题接口获取
         :type TopicId: str
         :param _LogType: 日志提取模式，minimalist_log 为单行全文；multiline_log 为多行全文；json_log 为 json格式；fullregex_log 为单行正则；multiline_fullregex_log 为多行正则
         :type LogType: str
@@ -1582,7 +1590,7 @@ class CreateLogConfigRequest(AbstractModel):
         :type LogPath: str
         :param _FilePattern: 收集文件名模式，当 InputType=container_file 时生效
         :type FilePattern: str
-        :param _ExtractRule: 导出规则
+        :param _ExtractRule: 日志提取规则
         :type ExtractRule: :class:`tencentcloud.tem.v20210701.models.LogConfigExtractRule`
         """
         self._EnvironmentId = None
@@ -1643,7 +1651,7 @@ class CreateLogConfigRequest(AbstractModel):
 
     @property
     def LogsetId(self):
-        r"""日志集 ID
+        r"""日志集 ID，可在日志服务 CLS 控制台日志集页面查看，或通过查询日志集接口获取
         :rtype: str
         """
         return self._LogsetId
@@ -1654,7 +1662,7 @@ class CreateLogConfigRequest(AbstractModel):
 
     @property
     def TopicId(self):
-        r"""日志主题 ID
+        r"""日志主题 ID，可在日志服务 CLS 控制台日志主题页面查看，或通过查询日志主题接口获取
         :rtype: str
         """
         return self._TopicId
@@ -1709,7 +1717,7 @@ class CreateLogConfigRequest(AbstractModel):
 
     @property
     def ExtractRule(self):
-        r"""导出规则
+        r"""日志提取规则
         :rtype: :class:`tencentcloud.tem.v20210701.models.LogConfigExtractRule`
         """
         return self._ExtractRule
@@ -1795,9 +1803,9 @@ class CreateResourceRequest(AbstractModel):
         r"""
         :param _EnvironmentId: 环境 Id
         :type EnvironmentId: str
-        :param _ResourceType: 资源类型，目前支持文件系统：CFS；注册中心：TSE_SRE
+        :param _ResourceType: 资源类型，目前支持文件系统：CFS；注册中心：nacos
         :type ResourceType: str
-        :param _ResourceId: 资源 Id
+        :param _ResourceId: 资源 ID，可通过对应云产品的资源列表接口查询，或在对应的云产品控制台查看
         :type ResourceId: str
         :param _SourceChannel: 来源渠道
         :type SourceChannel: int
@@ -1826,7 +1834,7 @@ class CreateResourceRequest(AbstractModel):
 
     @property
     def ResourceType(self):
-        r"""资源类型，目前支持文件系统：CFS；注册中心：TSE_SRE
+        r"""资源类型，目前支持文件系统：CFS；注册中心：nacos
         :rtype: str
         """
         return self._ResourceType
@@ -1837,7 +1845,7 @@ class CreateResourceRequest(AbstractModel):
 
     @property
     def ResourceId(self):
-        r"""资源 Id
+        r"""资源 ID，可通过对应云产品的资源列表接口查询，或在对应的云产品控制台查看
         :rtype: str
         """
         return self._ResourceId
@@ -2058,7 +2066,7 @@ class CronHorizontalAutoscalerSchedule(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _StartAt: 触发事件，小时分钟，用:分割
+        :param _StartAt: 触发时间，小时分钟，用:分割
 例如
 00:00（零点零分触发）
         :type StartAt: str
@@ -2070,7 +2078,7 @@ class CronHorizontalAutoscalerSchedule(AbstractModel):
 
     @property
     def StartAt(self):
-        r"""触发事件，小时分钟，用:分割
+        r"""触发时间，小时分钟，用:分割
 例如
 00:00（零点零分触发）
         :rtype: str
@@ -2655,7 +2663,7 @@ class DeployApplicationRequest(AbstractModel):
 - KONA:11：使用 kona jdk 11。
 - OPEN:11：使用 open jdk 11。
         :type JdkVersion: str
-        :param _SecurityGroupIds: 安全组ID s
+        :param _SecurityGroupIds: 安全组 ID 列表，可在私有网络控制台安全组页面查看，或通过查询安全组列表接口获取
         :type SecurityGroupIds: list of str
         :param _LogOutputConf: 日志输出配置
         :type LogOutputConf: :class:`tencentcloud.tem.v20210701.models.LogOutputConf`
@@ -2713,7 +2721,7 @@ class DeployApplicationRequest(AbstractModel):
         :param _EnableMetrics: 1：开始自动metrics采集（open-telemetry）；
 0：关闭metrics采集；
         :type EnableMetrics: int
-        :param _TcrInstanceId: 镜像部署时，选择的tcr实例id
+        :param _TcrInstanceId: 镜像部署时选择的 TCR 实例 ID，可在容器镜像服务 TCR 控制台实例列表中查看，或通过 TCR 实例列表接口获取
         :type TcrInstanceId: str
         :param _RepoServer: 镜像部署时，选择的镜像服务器地址
         :type RepoServer: str
@@ -2973,7 +2981,7 @@ class DeployApplicationRequest(AbstractModel):
 
     @property
     def SecurityGroupIds(self):
-        r"""安全组ID s
+        r"""安全组 ID 列表，可在私有网络控制台安全组页面查看，或通过查询安全组列表接口获取
         :rtype: list of str
         """
         return self._SecurityGroupIds
@@ -3256,7 +3264,7 @@ class DeployApplicationRequest(AbstractModel):
 
     @property
     def TcrInstanceId(self):
-        r"""镜像部署时，选择的tcr实例id
+        r"""镜像部署时选择的 TCR 实例 ID，可在容器镜像服务 TCR 控制台实例列表中查看，或通过 TCR 实例列表接口获取
         :rtype: str
         """
         return self._TcrInstanceId
@@ -3623,7 +3631,7 @@ class DeployServicePodDetail(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _PodId: pod Id
+        :param _PodId: Pod ID
         :type PodId: str
         :param _PodStatus: pod状态
         :type PodStatus: list of str
@@ -3648,7 +3656,7 @@ class DeployServicePodDetail(AbstractModel):
 
     @property
     def PodId(self):
-        r"""pod Id
+        r"""Pod ID
         :rtype: str
         """
         return self._PodId
@@ -3755,7 +3763,7 @@ class DeployStrategyConf(AbstractModel):
         :type BetaBatchNum: int
         :param _DeployStrategyType: 分批策略：0-全自动，1-全手动，2-beta分批，beta批一定是手动的，3-首次发布
         :type DeployStrategyType: int
-        :param _BatchInterval: 每批暂停间隔
+        :param _BatchInterval: 每批暂停间隔，单位：秒
         :type BatchInterval: int
         :param _MinAvailable: 最小可用实例数
         :type MinAvailable: int
@@ -3804,7 +3812,7 @@ class DeployStrategyConf(AbstractModel):
 
     @property
     def BatchInterval(self):
-        r"""每批暂停间隔
+        r"""每批暂停间隔，单位：秒
         :rtype: int
         """
         return self._BatchInterval
@@ -4262,7 +4270,7 @@ class DescribeApplicationServiceListRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _EnvironmentId: namespace id
+        :param _EnvironmentId: 环境 ID
         :type EnvironmentId: str
         :param _ApplicationId: 服务ID
         :type ApplicationId: str
@@ -4275,7 +4283,7 @@ class DescribeApplicationServiceListRequest(AbstractModel):
 
     @property
     def EnvironmentId(self):
-        r"""namespace id
+        r"""环境 ID
         :rtype: str
         """
         return self._EnvironmentId
@@ -6632,7 +6640,7 @@ class EksService(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Name: service name
+        :param _Name: 服务名称
         :type Name: str
         :param _Ports: 可用端口
         :type Ports: list of int
@@ -6651,9 +6659,9 @@ class EksService(AbstractModel):
 - VPC（vpc内访问）
 - CLUSTER（集群内访问）
         :type Type: str
-        :param _SubnetId: 子网ID，只在类型为vpc访问时才有值
+        :param _SubnetId: 子网 ID，只在类型为 vpc 访问时才有值，可在私有网络控制台子网页查看，或通过查询子网列表接口获取
         :type SubnetId: str
-        :param _LoadBalanceId: 负载均衡ID，只在外网访问和vpc内访问才有值，默认自动创建
+        :param _LoadBalanceId: 负载均衡实例 ID，只在外网访问和 vpc 内访问时才有值（默认自动创建），可在负载均衡 CLB 控制台实例页面查看，或通过查询负载均衡实例列表接口获取
         :type LoadBalanceId: str
         :param _PortMappings: 端口映射
         :type PortMappings: list of PortMapping
@@ -6691,7 +6699,7 @@ class EksService(AbstractModel):
 
     @property
     def Name(self):
-        r"""service name
+        r"""服务名称
         :rtype: str
         """
         return self._Name
@@ -6782,7 +6790,7 @@ class EksService(AbstractModel):
 
     @property
     def SubnetId(self):
-        r"""子网ID，只在类型为vpc访问时才有值
+        r"""子网 ID，只在类型为 vpc 访问时才有值，可在私有网络控制台子网页查看，或通过查询子网列表接口获取
         :rtype: str
         """
         return self._SubnetId
@@ -6793,7 +6801,7 @@ class EksService(AbstractModel):
 
     @property
     def LoadBalanceId(self):
-        r"""负载均衡ID，只在外网访问和vpc内访问才有值，默认自动创建
+        r"""负载均衡实例 ID，只在外网访问和 vpc 内访问时才有值（默认自动创建），可在负载均衡 CLB 控制台实例页面查看，或通过查询负载均衡实例列表接口获取
         :rtype: str
         """
         return self._LoadBalanceId
@@ -7107,7 +7115,7 @@ class EsInfo(AbstractModel):
         :type MaxAliveInstances: int
         :param _EsStrategy: 弹性策略,1:cpu，2:内存
         :type EsStrategy: int
-        :param _Threshold: 弹性扩缩容条件值
+        :param _Threshold: 弹性扩缩容条件值，单位：%
         :type Threshold: int
         :param _VersionId: 版本Id
         :type VersionId: str
@@ -7153,7 +7161,7 @@ class EsInfo(AbstractModel):
 
     @property
     def Threshold(self):
-        r"""弹性扩缩容条件值
+        r"""弹性扩缩容条件值，单位：%
         :rtype: int
         """
         return self._Threshold
@@ -7329,7 +7337,7 @@ class HealthCheckConfig(AbstractModel):
         :type Path: str
         :param _Exec: 仅当健康检查类型为 Exec 时有效，表示执行的脚本内容
         :type Exec: str
-        :param _Port: 仅当健康检查类型为 HttpGet\TcpSocket 时有效，表示请求路径
+        :param _Port: 仅当健康检查类型为 HttpGet\TcpSocket 时有效，表示请求端口
         :type Port: int
         :param _InitialDelaySeconds: 检查延迟开始时间，单位为秒，默认为 0
         :type InitialDelaySeconds: int
@@ -7393,7 +7401,7 @@ class HealthCheckConfig(AbstractModel):
 
     @property
     def Port(self):
-        r"""仅当健康检查类型为 HttpGet\TcpSocket 时有效，表示请求路径
+        r"""仅当健康检查类型为 HttpGet\TcpSocket 时有效，表示请求端口
         :rtype: int
         """
         return self._Port
@@ -7603,13 +7611,13 @@ class IngressInfo(AbstractModel):
         r"""
         :param _EnvironmentId: 环境ID
         :type EnvironmentId: str
-        :param _AddressIPVersion: ip version
+        :param _AddressIPVersion: IP 地址版本，如 IPV4、IPV6
         :type AddressIPVersion: str
-        :param _IngressName: ingress name
+        :param _IngressName: Ingress 名称
         :type IngressName: str
         :param _Rules: rules 配置
         :type Rules: list of IngressRule
-        :param _ClbId: clb ID
+        :param _ClbId: 负载均衡实例 ID，可在负载均衡 CLB 控制台实例页面查看，或通过查询负载均衡实例列表接口获取
         :type ClbId: str
         :param _ClusterNamespace: 环境namespace
         :type ClusterNamespace: str
@@ -7658,7 +7666,7 @@ class IngressInfo(AbstractModel):
 
     @property
     def AddressIPVersion(self):
-        r"""ip version
+        r"""IP 地址版本，如 IPV4、IPV6
         :rtype: str
         """
         return self._AddressIPVersion
@@ -7669,7 +7677,7 @@ class IngressInfo(AbstractModel):
 
     @property
     def IngressName(self):
-        r"""ingress name
+        r"""Ingress 名称
         :rtype: str
         """
         return self._IngressName
@@ -7691,7 +7699,7 @@ class IngressInfo(AbstractModel):
 
     @property
     def ClbId(self):
-        r"""clb ID
+        r"""负载均衡实例 ID，可在负载均衡 CLB 控制台实例页面查看，或通过查询负载均衡实例列表接口获取
         :rtype: str
         """
         return self._ClbId
@@ -7833,7 +7841,7 @@ class IngressRule(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Http: ingress rule value
+        :param _Http: HTTP 转发规则取值配置
         :type Http: :class:`tencentcloud.tem.v20210701.models.IngressRuleValue`
         :param _Host: host 地址
         :type Host: str
@@ -7846,7 +7854,7 @@ class IngressRule(AbstractModel):
 
     @property
     def Http(self):
-        r"""ingress rule value
+        r"""HTTP 转发规则取值配置
         :rtype: :class:`tencentcloud.tem.v20210701.models.IngressRuleValue`
         """
         return self._Http
@@ -8050,7 +8058,7 @@ class IngressTls(AbstractModel):
         :type Hosts: list of str
         :param _SecretName: secret name，如使用证书，则填空字符串
         :type SecretName: str
-        :param _CertificateId: SSL Certificate Id
+        :param _CertificateId: SSL 证书 ID，可在 SSL 证书控制台证书管理页面查看，或通过 SSL 证书列表接口获取
         :type CertificateId: str
         """
         self._Hosts = None
@@ -8081,7 +8089,7 @@ class IngressTls(AbstractModel):
 
     @property
     def CertificateId(self):
-        r"""SSL Certificate Id
+        r"""SSL 证书 ID，可在 SSL 证书控制台证书管理页面查看，或通过 SSL 证书列表接口获取
         :rtype: str
         """
         return self._CertificateId
@@ -8116,9 +8124,9 @@ class LogConfig(AbstractModel):
         :type Name: str
         :param _InputType: 收集类型，container_stdout 为标准输出；container_file 为文件；
         :type InputType: str
-        :param _LogsetId: 日志集 ID
+        :param _LogsetId: 日志集 ID，可在日志服务 CLS 控制台日志集页面查看，或通过查询日志集接口获取
         :type LogsetId: str
-        :param _TopicId: 日志主题 ID
+        :param _TopicId: 日志主题 ID，可在日志服务 CLS 控制台日志主题页面查看，或通过查询日志主题接口获取
         :type TopicId: str
         :param _LogType: 日志提取模式，minimalist_log 为单行全文；multiline_log 为多行全文；  fullregex_log 为单行正则； multiline_fullregex_log 为多行正则； json_log 为 json；
         :type LogType: str
@@ -8177,7 +8185,7 @@ class LogConfig(AbstractModel):
 
     @property
     def LogsetId(self):
-        r"""日志集 ID
+        r"""日志集 ID，可在日志服务 CLS 控制台日志集页面查看，或通过查询日志集接口获取
         :rtype: str
         """
         return self._LogsetId
@@ -8188,7 +8196,7 @@ class LogConfig(AbstractModel):
 
     @property
     def TopicId(self):
-        r"""日志主题 ID
+        r"""日志主题 ID，可在日志服务 CLS 控制台日志主题页面查看，或通过查询日志主题接口获取
         :rtype: str
         """
         return self._TopicId
@@ -8348,7 +8356,7 @@ class LogConfigExtractRule(AbstractModel):
         :type UnMatchUpload: str
         :param _UnMatchedKey: 解析失败日志的键名称
         :type UnMatchedKey: str
-        :param _Backtracking: tracking
+        :param _Backtracking: 回溯解析行数
         :type Backtracking: str
         :param _Delimiter: 分隔符
         :type Delimiter: str
@@ -8466,7 +8474,7 @@ class LogConfigExtractRule(AbstractModel):
 
     @property
     def Backtracking(self):
-        r"""tracking
+        r"""回溯解析行数
         :rtype: str
         """
         return self._Backtracking
@@ -8576,9 +8584,9 @@ class LogOutputConf(AbstractModel):
         :type OutputType: str
         :param _ClsLogsetName: cls日志集
         :type ClsLogsetName: str
-        :param _ClsLogTopicId: cls日志主题
+        :param _ClsLogTopicId: 日志服务 CLS 日志主题 ID，可在 CLS 控制台日志主题页面查看，或通过查询日志主题接口获取
         :type ClsLogTopicId: str
-        :param _ClsLogsetId: cls日志集id
+        :param _ClsLogsetId: 日志服务 CLS 日志集 ID，可在 CLS 控制台日志集页面查看，或通过查询日志集接口获取
         :type ClsLogsetId: str
         :param _ClsLogTopicName: cls日志名称
         :type ClsLogTopicName: str
@@ -8613,7 +8621,7 @@ class LogOutputConf(AbstractModel):
 
     @property
     def ClsLogTopicId(self):
-        r"""cls日志主题
+        r"""日志服务 CLS 日志主题 ID，可在 CLS 控制台日志主题页面查看，或通过查询日志主题接口获取
         :rtype: str
         """
         return self._ClsLogTopicId
@@ -8624,7 +8632,7 @@ class LogOutputConf(AbstractModel):
 
     @property
     def ClsLogsetId(self):
-        r"""cls日志集id
+        r"""日志服务 CLS 日志集 ID，可在 CLS 控制台日志集页面查看，或通过查询日志集接口获取
         :rtype: str
         """
         return self._ClsLogsetId
@@ -10321,7 +10329,7 @@ class NamespaceStatusInfo(AbstractModel):
         :type EnvironmentId: str
         :param _EnvironmentName: 命名空间名称
         :type EnvironmentName: str
-        :param _ClusterId: TCB envId | EKS clusterId
+        :param _ClusterId: 集群 ID（TCB 环境 ID 或 EKS 集群 ID），可在容器服务控制台集群列表中查看，或通过查询集群列表接口获取
         :type ClusterId: str
         :param _ClusterStatus: 环境状态
         :type ClusterStatus: str
@@ -10363,7 +10371,7 @@ class NamespaceStatusInfo(AbstractModel):
 
     @property
     def ClusterId(self):
-        r"""TCB envId | EKS clusterId
+        r"""集群 ID（TCB 环境 ID 或 EKS 集群 ID），可在容器服务控制台集群列表中查看，或通过查询集群列表接口获取
         :rtype: str
         """
         return self._ClusterId
@@ -10440,7 +10448,7 @@ class NodeInfo(AbstractModel):
         :type Name: str
         :param _Zone: node可用区
         :type Zone: str
-        :param _SubnetId: node子网ID
+        :param _SubnetId: 节点子网 ID，可在私有网络控制台子网页查看，或通过查询子网列表接口获取
         :type SubnetId: str
         :param _AvailableIpCount: 可用IP数
         :type AvailableIpCount: str
@@ -10477,7 +10485,7 @@ class NodeInfo(AbstractModel):
 
     @property
     def SubnetId(self):
-        r"""node子网ID
+        r"""节点子网 ID，可在私有网络控制台子网页查看，或通过查询子网列表接口获取
         :rtype: str
         """
         return self._SubnetId
@@ -10534,7 +10542,7 @@ class Pair(AbstractModel):
         r"""
         :param _Key: 键
         :type Key: str
-        :param _Value: 值
+        :param _Value: 值。请勿在此填入真实口令、Token 等凭据明文。
         :type Value: str
         :param _Type: 类型，default 为自定义，reserved 为系统变量，referenced 为引用配置项
         :type Type: str
@@ -10562,7 +10570,7 @@ class Pair(AbstractModel):
 
     @property
     def Value(self):
-        r"""值
+        r"""值。请勿在此填入真实口令、Token 等凭据明文。
         :rtype: str
         """
         return self._Value
@@ -11827,13 +11835,13 @@ class ServicePortMapping(AbstractModel):
         :type ServiceName: str
         :param _ClusterIp: 集群内访问vip
         :type ClusterIp: str
-        :param _ExternalIp: 集群外方位vip
+        :param _ExternalIp: 集群外访问vip
         :type ExternalIp: str
-        :param _SubnetId: 子网id
+        :param _SubnetId: 子网 ID，可在私有网络控制台子网页查看，或通过查询子网列表接口获取
         :type SubnetId: str
-        :param _VpcId: vpc id
+        :param _VpcId: 私有网络 VPC ID，可在私有网络控制台 VPC 页面查看，或通过查询私有网络列表接口获取
         :type VpcId: str
-        :param _LoadBalanceId: LoadBalance Id
+        :param _LoadBalanceId: 负载均衡实例 ID，可在负载均衡 CLB 控制台实例页面查看，或通过查询负载均衡实例列表接口获取
         :type LoadBalanceId: str
         :param _Yaml: yaml 内容
         :type Yaml: str
@@ -11891,7 +11899,7 @@ class ServicePortMapping(AbstractModel):
 
     @property
     def ExternalIp(self):
-        r"""集群外方位vip
+        r"""集群外访问vip
         :rtype: str
         """
         return self._ExternalIp
@@ -11902,7 +11910,7 @@ class ServicePortMapping(AbstractModel):
 
     @property
     def SubnetId(self):
-        r"""子网id
+        r"""子网 ID，可在私有网络控制台子网页查看，或通过查询子网列表接口获取
         :rtype: str
         """
         return self._SubnetId
@@ -11913,7 +11921,7 @@ class ServicePortMapping(AbstractModel):
 
     @property
     def VpcId(self):
-        r"""vpc id
+        r"""私有网络 VPC ID，可在私有网络控制台 VPC 页面查看，或通过查询私有网络列表接口获取
         :rtype: str
         """
         return self._VpcId
@@ -11924,7 +11932,7 @@ class ServicePortMapping(AbstractModel):
 
     @property
     def LoadBalanceId(self):
-        r"""LoadBalance Id
+        r"""负载均衡实例 ID，可在负载均衡 CLB 控制台实例页面查看，或通过查询负载均衡实例列表接口获取
         :rtype: str
         """
         return self._LoadBalanceId
@@ -12096,7 +12104,7 @@ class ServiceVersionBrief(AbstractModel):
         :type ExpectedInstances: int
         :param _DeployMode: 部署方式
         :type DeployMode: str
-        :param _BuildTaskId: 建构任务ID
+        :param _BuildTaskId: 构建任务ID
         :type BuildTaskId: str
         :param _EnvironmentId: 环境ID
         :type EnvironmentId: str
@@ -12240,7 +12248,7 @@ class ServiceVersionBrief(AbstractModel):
 
     @property
     def BuildTaskId(self):
-        r"""建构任务ID
+        r"""构建任务ID
         :rtype: str
         """
         return self._BuildTaskId
@@ -13179,7 +13187,7 @@ class TemNamespaceInfo(AbstractModel):
         :type ClusterStatus: str
         :param _EnableTswTraceService: 是否开启tsw
         :type EnableTswTraceService: bool
-        :param _Locked: 环境锁，1为上锁，0则为上锁
+        :param _Locked: 环境锁，1为上锁，0则为未上锁
         :type Locked: int
         :param _AppId: 用户AppId
         :type AppId: str
@@ -13402,7 +13410,7 @@ class TemNamespaceInfo(AbstractModel):
 
     @property
     def Locked(self):
-        r"""环境锁，1为上锁，0则为上锁
+        r"""环境锁，1为上锁，0则为未上锁
         :rtype: int
         """
         return self._Locked
@@ -13867,9 +13875,9 @@ class TemServiceVersionInfo(AbstractModel):
         :type JvmOpts: str
         :param _InitPodNum: 初始实例
         :type InitPodNum: int
-        :param _CpuSpec: cpu规格
+        :param _CpuSpec: cpu规格，单位：核
         :type CpuSpec: float
-        :param _MemorySpec: 内存规格
+        :param _MemorySpec: 内存规格，单位：GiB
         :type MemorySpec: float
         :param _ImgRepo: 镜像路径
         :type ImgRepo: str
@@ -14233,7 +14241,7 @@ class TemServiceVersionInfo(AbstractModel):
 
     @property
     def CpuSpec(self):
-        r"""cpu规格
+        r"""cpu规格，单位：核
         :rtype: float
         """
         return self._CpuSpec
@@ -14244,7 +14252,7 @@ class TemServiceVersionInfo(AbstractModel):
 
     @property
     def MemorySpec(self):
-        r"""内存规格
+        r"""内存规格，单位：GiB
         :rtype: float
         """
         return self._MemorySpec
@@ -15293,7 +15301,7 @@ class UseDefaultRepoParameters(AbstractModel):
         :type EnterpriseInstanceName: str
         :param _EnterpriseInstanceChargeType: 企业版收费类型  0 按量收费   1 包年包月
         :type EnterpriseInstanceChargeType: int
-        :param _EnterpriseInstanceType: 企业版规格：basic-基础班 ，standard-标准版，premium-高级版
+        :param _EnterpriseInstanceType: 企业版规格：basic-基础版，standard-标准版，premium-高级版
         :type EnterpriseInstanceType: str
         """
         self._EnterpriseInstanceName = None
@@ -15324,7 +15332,7 @@ class UseDefaultRepoParameters(AbstractModel):
 
     @property
     def EnterpriseInstanceType(self):
-        r"""企业版规格：basic-基础班 ，standard-标准版，premium-高级版
+        r"""企业版规格：basic-基础版，standard-标准版，premium-高级版
         :rtype: str
         """
         return self._EnterpriseInstanceType

@@ -212751,6 +212751,8 @@ class PublicAssetInfo(AbstractModel):
         :type CustomTags: list of CustomTag
         :param _AssetTypeIconURL: <p>资产类型图标</p>
         :type AssetTypeIconURL: str
+        :param _DNSCheckStatus: <p>DNS验证状态</p><p>枚举值：</p><ul><li>0： 不适用</li><li>1： 验证成功</li><li>2： 验证失败</li></ul>
+        :type DNSCheckStatus: int
         """
         self._AppID = None
         self._Provider = None
@@ -212779,6 +212781,7 @@ class PublicAssetInfo(AbstractModel):
         self._AssetRID = None
         self._CustomTags = None
         self._AssetTypeIconURL = None
+        self._DNSCheckStatus = None
 
     @property
     def AppID(self):
@@ -213077,6 +213080,17 @@ class PublicAssetInfo(AbstractModel):
     def AssetTypeIconURL(self, AssetTypeIconURL):
         self._AssetTypeIconURL = AssetTypeIconURL
 
+    @property
+    def DNSCheckStatus(self):
+        r"""<p>DNS验证状态</p><p>枚举值：</p><ul><li>0： 不适用</li><li>1： 验证成功</li><li>2： 验证失败</li></ul>
+        :rtype: int
+        """
+        return self._DNSCheckStatus
+
+    @DNSCheckStatus.setter
+    def DNSCheckStatus(self, DNSCheckStatus):
+        self._DNSCheckStatus = DNSCheckStatus
+
 
     def _deserialize(self, params):
         self._AppID = params.get("AppID")
@@ -213116,6 +213130,7 @@ class PublicAssetInfo(AbstractModel):
                 obj._deserialize(item)
                 self._CustomTags.append(obj)
         self._AssetTypeIconURL = params.get("AssetTypeIconURL")
+        self._DNSCheckStatus = params.get("DNSCheckStatus")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -233025,6 +233040,12 @@ class UserItem(AbstractModel):
         :type ShareFromUser: str
         :param _IsTrialOrder: <p>是否试用订单</p>
         :type IsTrialOrder: int
+        :param _IsExpireWithinOneMonth: <p>是否到期30天内</p>
+        :type IsExpireWithinOneMonth: int
+        :param _ManagerHasOrder: <p>多账号场景下管理者是否购买</p>
+        :type ManagerHasOrder: bool
+        :param _IsSelfBoughtExpired: <p>自购订单是否过期</p>
+        :type IsSelfBoughtExpired: bool
         """
         self._AppID = None
         self._AccountType = None
@@ -233038,6 +233059,9 @@ class UserItem(AbstractModel):
         self._ShareFromAppID = None
         self._ShareFromUser = None
         self._IsTrialOrder = None
+        self._IsExpireWithinOneMonth = None
+        self._ManagerHasOrder = None
+        self._IsSelfBoughtExpired = None
 
     @property
     def AppID(self):
@@ -233171,6 +233195,39 @@ class UserItem(AbstractModel):
     def IsTrialOrder(self, IsTrialOrder):
         self._IsTrialOrder = IsTrialOrder
 
+    @property
+    def IsExpireWithinOneMonth(self):
+        r"""<p>是否到期30天内</p>
+        :rtype: int
+        """
+        return self._IsExpireWithinOneMonth
+
+    @IsExpireWithinOneMonth.setter
+    def IsExpireWithinOneMonth(self, IsExpireWithinOneMonth):
+        self._IsExpireWithinOneMonth = IsExpireWithinOneMonth
+
+    @property
+    def ManagerHasOrder(self):
+        r"""<p>多账号场景下管理者是否购买</p>
+        :rtype: bool
+        """
+        return self._ManagerHasOrder
+
+    @ManagerHasOrder.setter
+    def ManagerHasOrder(self, ManagerHasOrder):
+        self._ManagerHasOrder = ManagerHasOrder
+
+    @property
+    def IsSelfBoughtExpired(self):
+        r"""<p>自购订单是否过期</p>
+        :rtype: bool
+        """
+        return self._IsSelfBoughtExpired
+
+    @IsSelfBoughtExpired.setter
+    def IsSelfBoughtExpired(self, IsSelfBoughtExpired):
+        self._IsSelfBoughtExpired = IsSelfBoughtExpired
+
 
     def _deserialize(self, params):
         self._AppID = params.get("AppID")
@@ -233185,6 +233242,9 @@ class UserItem(AbstractModel):
         self._ShareFromAppID = params.get("ShareFromAppID")
         self._ShareFromUser = params.get("ShareFromUser")
         self._IsTrialOrder = params.get("IsTrialOrder")
+        self._IsExpireWithinOneMonth = params.get("IsExpireWithinOneMonth")
+        self._ManagerHasOrder = params.get("ManagerHasOrder")
+        self._IsSelfBoughtExpired = params.get("IsSelfBoughtExpired")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

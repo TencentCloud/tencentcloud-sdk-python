@@ -799,6 +799,482 @@ class AccountStatsGroup(AbstractModel):
         
 
 
+class AclRuleGroupRef(AbstractModel):
+    r"""引用了某共享模板的规则组信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _GroupId: <p>规则组Id</p>
+        :type GroupId: str
+        :param _GroupName: <p>规则组名称</p>
+        :type GroupName: str
+        :param _Product: <p>所属产品</p>
+        :type Product: str
+        """
+        self._GroupId = None
+        self._GroupName = None
+        self._Product = None
+
+    @property
+    def GroupId(self):
+        r"""<p>规则组Id</p>
+        :rtype: str
+        """
+        return self._GroupId
+
+    @GroupId.setter
+    def GroupId(self, GroupId):
+        self._GroupId = GroupId
+
+    @property
+    def GroupName(self):
+        r"""<p>规则组名称</p>
+        :rtype: str
+        """
+        return self._GroupName
+
+    @GroupName.setter
+    def GroupName(self, GroupName):
+        self._GroupName = GroupName
+
+    @property
+    def Product(self):
+        r"""<p>所属产品</p>
+        :rtype: str
+        """
+        return self._Product
+
+    @Product.setter
+    def Product(self, Product):
+        self._Product = Product
+
+
+    def _deserialize(self, params):
+        self._GroupId = params.get("GroupId")
+        self._GroupName = params.get("GroupName")
+        self._Product = params.get("Product")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AclRuleRef(AbstractModel):
+    r"""引用了某共享模板的单条规则信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RuleId: <p>规则Id</p>
+        :type RuleId: str
+        :param _GroupId: <p>规则组Id</p>
+        :type GroupId: str
+        :param _GroupName: <p>规则组名称</p>
+        :type GroupName: str
+        :param _Product: <p>所属产品</p>
+        :type Product: str
+        :param _Description: <p>规则描述</p>
+        :type Description: str
+        """
+        self._RuleId = None
+        self._GroupId = None
+        self._GroupName = None
+        self._Product = None
+        self._Description = None
+
+    @property
+    def RuleId(self):
+        r"""<p>规则Id</p>
+        :rtype: str
+        """
+        return self._RuleId
+
+    @RuleId.setter
+    def RuleId(self, RuleId):
+        self._RuleId = RuleId
+
+    @property
+    def GroupId(self):
+        r"""<p>规则组Id</p>
+        :rtype: str
+        """
+        return self._GroupId
+
+    @GroupId.setter
+    def GroupId(self, GroupId):
+        self._GroupId = GroupId
+
+    @property
+    def GroupName(self):
+        r"""<p>规则组名称</p>
+        :rtype: str
+        """
+        return self._GroupName
+
+    @GroupName.setter
+    def GroupName(self, GroupName):
+        self._GroupName = GroupName
+
+    @property
+    def Product(self):
+        r"""<p>所属产品</p>
+        :rtype: str
+        """
+        return self._Product
+
+    @Product.setter
+    def Product(self, Product):
+        self._Product = Product
+
+    @property
+    def Description(self):
+        r"""<p>规则描述</p>
+        :rtype: str
+        """
+        return self._Description
+
+    @Description.setter
+    def Description(self, Description):
+        self._Description = Description
+
+
+    def _deserialize(self, params):
+        self._RuleId = params.get("RuleId")
+        self._GroupId = params.get("GroupId")
+        self._GroupName = params.get("GroupName")
+        self._Product = params.get("Product")
+        self._Description = params.get("Description")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AclTemplateInfo(AbstractModel):
+    r"""共享地址模板信息，用于列表页返回单条模板
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TemplateId: <p>模板Id</p>
+        :type TemplateId: str
+        :param _TemplateType: <p>模板类型</p><p>枚举值：</p><ul><li>1： IP模板</li><li>5： 域名模板</li><li>6： 端口模板</li></ul>
+        :type TemplateType: int
+        :param _Scope: <p>可使用范围: 1-边界防火墙, 2-企业安全组</p>
+        :type Scope: int
+        :param _TemplateName: <p>模板名称</p>
+        :type TemplateName: str
+        :param _TemplateContent: <p>模板内容</p>
+        :type TemplateContent: str
+        :param _Replicas: <p>模板副本列表</p>
+        :type Replicas: list of AclTemplateReplica
+        :param _ProtocolType: <p>协议类型(端口模板专用): TCP/UDP/ANY</p>
+        :type ProtocolType: str
+        :param _IpVersion: <p>IP版本(IP模板专用): 0-IPv4, 1-IPv6</p>
+        :type IpVersion: int
+        :param _TemplateDesc: <p>模板描述</p>
+        :type TemplateDesc: str
+        :param _ItemCount: <p>模板条目数量</p>
+        :type ItemCount: int
+        :param _RelatedRules: <p>关联规则</p>
+        :type RelatedRules: list of AclRuleRef
+        :param _RelatedRuleGroups: <p>关联规则组</p>
+        :type RelatedRuleGroups: list of AclRuleGroupRef
+        :param _CreateTime: <p>创建时间</p>
+        :type CreateTime: str
+        :param _UpdateTime: <p>更新时间</p>
+        :type UpdateTime: str
+        """
+        self._TemplateId = None
+        self._TemplateType = None
+        self._Scope = None
+        self._TemplateName = None
+        self._TemplateContent = None
+        self._Replicas = None
+        self._ProtocolType = None
+        self._IpVersion = None
+        self._TemplateDesc = None
+        self._ItemCount = None
+        self._RelatedRules = None
+        self._RelatedRuleGroups = None
+        self._CreateTime = None
+        self._UpdateTime = None
+
+    @property
+    def TemplateId(self):
+        r"""<p>模板Id</p>
+        :rtype: str
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+    @property
+    def TemplateType(self):
+        r"""<p>模板类型</p><p>枚举值：</p><ul><li>1： IP模板</li><li>5： 域名模板</li><li>6： 端口模板</li></ul>
+        :rtype: int
+        """
+        return self._TemplateType
+
+    @TemplateType.setter
+    def TemplateType(self, TemplateType):
+        self._TemplateType = TemplateType
+
+    @property
+    def Scope(self):
+        r"""<p>可使用范围: 1-边界防火墙, 2-企业安全组</p>
+        :rtype: int
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def TemplateName(self):
+        r"""<p>模板名称</p>
+        :rtype: str
+        """
+        return self._TemplateName
+
+    @TemplateName.setter
+    def TemplateName(self, TemplateName):
+        self._TemplateName = TemplateName
+
+    @property
+    def TemplateContent(self):
+        r"""<p>模板内容</p>
+        :rtype: str
+        """
+        return self._TemplateContent
+
+    @TemplateContent.setter
+    def TemplateContent(self, TemplateContent):
+        self._TemplateContent = TemplateContent
+
+    @property
+    def Replicas(self):
+        r"""<p>模板副本列表</p>
+        :rtype: list of AclTemplateReplica
+        """
+        return self._Replicas
+
+    @Replicas.setter
+    def Replicas(self, Replicas):
+        self._Replicas = Replicas
+
+    @property
+    def ProtocolType(self):
+        r"""<p>协议类型(端口模板专用): TCP/UDP/ANY</p>
+        :rtype: str
+        """
+        return self._ProtocolType
+
+    @ProtocolType.setter
+    def ProtocolType(self, ProtocolType):
+        self._ProtocolType = ProtocolType
+
+    @property
+    def IpVersion(self):
+        r"""<p>IP版本(IP模板专用): 0-IPv4, 1-IPv6</p>
+        :rtype: int
+        """
+        return self._IpVersion
+
+    @IpVersion.setter
+    def IpVersion(self, IpVersion):
+        self._IpVersion = IpVersion
+
+    @property
+    def TemplateDesc(self):
+        r"""<p>模板描述</p>
+        :rtype: str
+        """
+        return self._TemplateDesc
+
+    @TemplateDesc.setter
+    def TemplateDesc(self, TemplateDesc):
+        self._TemplateDesc = TemplateDesc
+
+    @property
+    def ItemCount(self):
+        r"""<p>模板条目数量</p>
+        :rtype: int
+        """
+        return self._ItemCount
+
+    @ItemCount.setter
+    def ItemCount(self, ItemCount):
+        self._ItemCount = ItemCount
+
+    @property
+    def RelatedRules(self):
+        r"""<p>关联规则</p>
+        :rtype: list of AclRuleRef
+        """
+        return self._RelatedRules
+
+    @RelatedRules.setter
+    def RelatedRules(self, RelatedRules):
+        self._RelatedRules = RelatedRules
+
+    @property
+    def RelatedRuleGroups(self):
+        r"""<p>关联规则组</p>
+        :rtype: list of AclRuleGroupRef
+        """
+        return self._RelatedRuleGroups
+
+    @RelatedRuleGroups.setter
+    def RelatedRuleGroups(self, RelatedRuleGroups):
+        self._RelatedRuleGroups = RelatedRuleGroups
+
+    @property
+    def CreateTime(self):
+        r"""<p>创建时间</p>
+        :rtype: str
+        """
+        return self._CreateTime
+
+    @CreateTime.setter
+    def CreateTime(self, CreateTime):
+        self._CreateTime = CreateTime
+
+    @property
+    def UpdateTime(self):
+        r"""<p>更新时间</p>
+        :rtype: str
+        """
+        return self._UpdateTime
+
+    @UpdateTime.setter
+    def UpdateTime(self, UpdateTime):
+        self._UpdateTime = UpdateTime
+
+
+    def _deserialize(self, params):
+        self._TemplateId = params.get("TemplateId")
+        self._TemplateType = params.get("TemplateType")
+        self._Scope = params.get("Scope")
+        self._TemplateName = params.get("TemplateName")
+        self._TemplateContent = params.get("TemplateContent")
+        if params.get("Replicas") is not None:
+            self._Replicas = []
+            for item in params.get("Replicas"):
+                obj = AclTemplateReplica()
+                obj._deserialize(item)
+                self._Replicas.append(obj)
+        self._ProtocolType = params.get("ProtocolType")
+        self._IpVersion = params.get("IpVersion")
+        self._TemplateDesc = params.get("TemplateDesc")
+        self._ItemCount = params.get("ItemCount")
+        if params.get("RelatedRules") is not None:
+            self._RelatedRules = []
+            for item in params.get("RelatedRules"):
+                obj = AclRuleRef()
+                obj._deserialize(item)
+                self._RelatedRules.append(obj)
+        if params.get("RelatedRuleGroups") is not None:
+            self._RelatedRuleGroups = []
+            for item in params.get("RelatedRuleGroups"):
+                obj = AclRuleGroupRef()
+                obj._deserialize(item)
+                self._RelatedRuleGroups.append(obj)
+        self._CreateTime = params.get("CreateTime")
+        self._UpdateTime = params.get("UpdateTime")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class AclTemplateReplica(AbstractModel):
+    r"""共享地址模板副本
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Member: <p>成员信息</p>
+        :type Member: :class:`tencentcloud.fwm.v20250611.models.MemberInfo`
+        :param _CfwUuid: <p>模板副本CFW侧uuid</p>
+        :type CfwUuid: str
+        :param _CfwTmplId: <p>模板副本CFW侧tmplId</p>
+        :type CfwTmplId: str
+        """
+        self._Member = None
+        self._CfwUuid = None
+        self._CfwTmplId = None
+
+    @property
+    def Member(self):
+        r"""<p>成员信息</p>
+        :rtype: :class:`tencentcloud.fwm.v20250611.models.MemberInfo`
+        """
+        return self._Member
+
+    @Member.setter
+    def Member(self, Member):
+        self._Member = Member
+
+    @property
+    def CfwUuid(self):
+        r"""<p>模板副本CFW侧uuid</p>
+        :rtype: str
+        """
+        return self._CfwUuid
+
+    @CfwUuid.setter
+    def CfwUuid(self, CfwUuid):
+        self._CfwUuid = CfwUuid
+
+    @property
+    def CfwTmplId(self):
+        r"""<p>模板副本CFW侧tmplId</p>
+        :rtype: str
+        """
+        return self._CfwTmplId
+
+    @CfwTmplId.setter
+    def CfwTmplId(self, CfwTmplId):
+        self._CfwTmplId = CfwTmplId
+
+
+    def _deserialize(self, params):
+        if params.get("Member") is not None:
+            self._Member = MemberInfo()
+            self._Member._deserialize(params.get("Member"))
+        self._CfwUuid = params.get("CfwUuid")
+        self._CfwTmplId = params.get("CfwTmplId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class AddressTemplateSpecification(AbstractModel):
     r"""安全组地址模板
 
@@ -1629,6 +2105,175 @@ class CreateAccountGroupResponse(AbstractModel):
 
     def _deserialize(self, params):
         self._GroupId = params.get("GroupId")
+        self._RequestId = params.get("RequestId")
+
+
+class CreateAclTemplateRequest(AbstractModel):
+    r"""CreateAclTemplate请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Scope: <p>可使用范围: 1-边界防火墙(互联网/VPC/NAT), 2-企业安全组。不传默认1</p>
+        :type Scope: int
+        :param _TemplateType: <p>模板类型 1-IP, 5-域名, 6-端口</p><p>枚举值：</p><ul><li>1： IP</li><li>5： 域名</li><li>6： 端口</li></ul>
+        :type TemplateType: int
+        :param _TemplateName: <p>模板名称</p>
+        :type TemplateName: str
+        :param _TemplateDesc: <p>模板描述</p>
+        :type TemplateDesc: str
+        :param _TemplateContent: <p>模板内容</p>
+        :type TemplateContent: str
+        :param _ProtocolType: <p>协议类型(端口模板专用): TCP/UDP/ANY。非端口模板留空</p>
+        :type ProtocolType: str
+        :param _IpVersion: <p>IP版本(IP模板专用): 0-IPv4, 1-IPv6。非IP模板留0</p>
+        :type IpVersion: int
+        """
+        self._Scope = None
+        self._TemplateType = None
+        self._TemplateName = None
+        self._TemplateDesc = None
+        self._TemplateContent = None
+        self._ProtocolType = None
+        self._IpVersion = None
+
+    @property
+    def Scope(self):
+        r"""<p>可使用范围: 1-边界防火墙(互联网/VPC/NAT), 2-企业安全组。不传默认1</p>
+        :rtype: int
+        """
+        return self._Scope
+
+    @Scope.setter
+    def Scope(self, Scope):
+        self._Scope = Scope
+
+    @property
+    def TemplateType(self):
+        r"""<p>模板类型 1-IP, 5-域名, 6-端口</p><p>枚举值：</p><ul><li>1： IP</li><li>5： 域名</li><li>6： 端口</li></ul>
+        :rtype: int
+        """
+        return self._TemplateType
+
+    @TemplateType.setter
+    def TemplateType(self, TemplateType):
+        self._TemplateType = TemplateType
+
+    @property
+    def TemplateName(self):
+        r"""<p>模板名称</p>
+        :rtype: str
+        """
+        return self._TemplateName
+
+    @TemplateName.setter
+    def TemplateName(self, TemplateName):
+        self._TemplateName = TemplateName
+
+    @property
+    def TemplateDesc(self):
+        r"""<p>模板描述</p>
+        :rtype: str
+        """
+        return self._TemplateDesc
+
+    @TemplateDesc.setter
+    def TemplateDesc(self, TemplateDesc):
+        self._TemplateDesc = TemplateDesc
+
+    @property
+    def TemplateContent(self):
+        r"""<p>模板内容</p>
+        :rtype: str
+        """
+        return self._TemplateContent
+
+    @TemplateContent.setter
+    def TemplateContent(self, TemplateContent):
+        self._TemplateContent = TemplateContent
+
+    @property
+    def ProtocolType(self):
+        r"""<p>协议类型(端口模板专用): TCP/UDP/ANY。非端口模板留空</p>
+        :rtype: str
+        """
+        return self._ProtocolType
+
+    @ProtocolType.setter
+    def ProtocolType(self, ProtocolType):
+        self._ProtocolType = ProtocolType
+
+    @property
+    def IpVersion(self):
+        r"""<p>IP版本(IP模板专用): 0-IPv4, 1-IPv6。非IP模板留0</p>
+        :rtype: int
+        """
+        return self._IpVersion
+
+    @IpVersion.setter
+    def IpVersion(self, IpVersion):
+        self._IpVersion = IpVersion
+
+
+    def _deserialize(self, params):
+        self._Scope = params.get("Scope")
+        self._TemplateType = params.get("TemplateType")
+        self._TemplateName = params.get("TemplateName")
+        self._TemplateDesc = params.get("TemplateDesc")
+        self._TemplateContent = params.get("TemplateContent")
+        self._ProtocolType = params.get("ProtocolType")
+        self._IpVersion = params.get("IpVersion")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class CreateAclTemplateResponse(AbstractModel):
+    r"""CreateAclTemplate返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TemplateId: <p>模板Id</p>
+        :type TemplateId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TemplateId = None
+        self._RequestId = None
+
+    @property
+    def TemplateId(self):
+        r"""<p>模板Id</p>
+        :rtype: str
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TemplateId = params.get("TemplateId")
         self._RequestId = params.get("RequestId")
 
 
@@ -2885,6 +3530,70 @@ class DeleteAccountGroupResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DeleteAclTemplateRequest(AbstractModel):
+    r"""DeleteAclTemplate请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TemplateId: <p>模板Id</p>
+        :type TemplateId: str
+        """
+        self._TemplateId = None
+
+    @property
+    def TemplateId(self):
+        r"""<p>模板Id</p>
+        :rtype: str
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+
+    def _deserialize(self, params):
+        self._TemplateId = params.get("TemplateId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteAclTemplateResponse(AbstractModel):
+    r"""DeleteAclTemplate返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class DeleteEdgeAclRuleRequest(AbstractModel):
     r"""DeleteEdgeAclRule请求参数结构体
 
@@ -3490,6 +4199,294 @@ class DescribeAccountGroupsResponse(AbstractModel):
                 obj = AccountGroup()
                 obj._deserialize(item)
                 self._AccountGroups.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeAclPriorityConfigRequest(AbstractModel):
+    r"""DescribeAclPriorityConfig请求参数结构体
+
+    """
+
+
+class DescribeAclPriorityConfigResponse(AbstractModel):
+    r"""DescribeAclPriorityConfig返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Mode: 优先级生成方式。auto=系统自动分配，序号始终保持 1..N 连续，插入冲突时自动让位、删除时自动收敛；manual=手动指定，序号由用户自行填写，仅要求同一规则组内唯一，可不连续
+        :type Mode: str
+        :param _IsDefault: 是否为系统默认值。true 表示该账号从未配置过，当前返回的是默认的 auto
+        :type IsDefault: bool
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Mode = None
+        self._IsDefault = None
+        self._RequestId = None
+
+    @property
+    def Mode(self):
+        r"""优先级生成方式。auto=系统自动分配，序号始终保持 1..N 连续，插入冲突时自动让位、删除时自动收敛；manual=手动指定，序号由用户自行填写，仅要求同一规则组内唯一，可不连续
+        :rtype: str
+        """
+        return self._Mode
+
+    @Mode.setter
+    def Mode(self, Mode):
+        self._Mode = Mode
+
+    @property
+    def IsDefault(self):
+        r"""是否为系统默认值。true 表示该账号从未配置过，当前返回的是默认的 auto
+        :rtype: bool
+        """
+        return self._IsDefault
+
+    @IsDefault.setter
+    def IsDefault(self, IsDefault):
+        self._IsDefault = IsDefault
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Mode = params.get("Mode")
+        self._IsDefault = params.get("IsDefault")
+        self._RequestId = params.get("RequestId")
+
+
+class DescribeAclTemplatesRequest(AbstractModel):
+    r"""DescribeAclTemplates请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Filters: <p>Filters 统一筛选条件，支持以下 Name：      </p><ul><li>&quot;Scope&quot;        Values=[&quot;1&quot;]          可使用范围: 1-边界防火墙, 2-企业安全组（不传=全部）       </li><li>&quot;TemplateType&quot; Values=[&quot;1&quot;]          模板类型: 1-IP, 5-域名, 6-端口（不传=全部）     </li><li>&quot;TemplateId&quot;   Values=[&quot;fwmipt-xxx&quot;] 模板ID（OperatorType=9 模糊 / 1,7 精确）     </li><li>&quot;TemplateName&quot; Values=[&quot;xxx&quot;]        模板名称（OperatorType=9 模糊 / 1,7 精确）     </li><li>&quot;TemplateDesc&quot; Values=[&quot;xxx&quot;]        模板描述（同上）     </li><li>&quot;Common&quot;       Values=[&quot;关键词&quot;]     名称/ID/描述 全局模糊   OperatorType: 1=等于, 7=in, 9=模糊匹配。</li><li>不传或空数组时返回该 admin 名下全部模板。</li></ul>
+        :type Filters: list of CommonFilter
+        :param _Offset: <p>分页偏移，默认0</p>
+        :type Offset: int
+        :param _Limit: <p>分页大小，默认20，最大100</p>
+        :type Limit: int
+        :param _Order: <p>排序顺序 ASC DESC</p>
+        :type Order: str
+        :param _By: <p>排序字段 CreateTime/UpadteTime/ReplicaCount</p>
+        :type By: str
+        """
+        self._Filters = None
+        self._Offset = None
+        self._Limit = None
+        self._Order = None
+        self._By = None
+
+    @property
+    def Filters(self):
+        r"""<p>Filters 统一筛选条件，支持以下 Name：      </p><ul><li>&quot;Scope&quot;        Values=[&quot;1&quot;]          可使用范围: 1-边界防火墙, 2-企业安全组（不传=全部）       </li><li>&quot;TemplateType&quot; Values=[&quot;1&quot;]          模板类型: 1-IP, 5-域名, 6-端口（不传=全部）     </li><li>&quot;TemplateId&quot;   Values=[&quot;fwmipt-xxx&quot;] 模板ID（OperatorType=9 模糊 / 1,7 精确）     </li><li>&quot;TemplateName&quot; Values=[&quot;xxx&quot;]        模板名称（OperatorType=9 模糊 / 1,7 精确）     </li><li>&quot;TemplateDesc&quot; Values=[&quot;xxx&quot;]        模板描述（同上）     </li><li>&quot;Common&quot;       Values=[&quot;关键词&quot;]     名称/ID/描述 全局模糊   OperatorType: 1=等于, 7=in, 9=模糊匹配。</li><li>不传或空数组时返回该 admin 名下全部模板。</li></ul>
+        :rtype: list of CommonFilter
+        """
+        return self._Filters
+
+    @Filters.setter
+    def Filters(self, Filters):
+        self._Filters = Filters
+
+    @property
+    def Offset(self):
+        r"""<p>分页偏移，默认0</p>
+        :rtype: int
+        """
+        return self._Offset
+
+    @Offset.setter
+    def Offset(self, Offset):
+        self._Offset = Offset
+
+    @property
+    def Limit(self):
+        r"""<p>分页大小，默认20，最大100</p>
+        :rtype: int
+        """
+        return self._Limit
+
+    @Limit.setter
+    def Limit(self, Limit):
+        self._Limit = Limit
+
+    @property
+    def Order(self):
+        r"""<p>排序顺序 ASC DESC</p>
+        :rtype: str
+        """
+        return self._Order
+
+    @Order.setter
+    def Order(self, Order):
+        self._Order = Order
+
+    @property
+    def By(self):
+        r"""<p>排序字段 CreateTime/UpadteTime/ReplicaCount</p>
+        :rtype: str
+        """
+        return self._By
+
+    @By.setter
+    def By(self, By):
+        self._By = By
+
+
+    def _deserialize(self, params):
+        if params.get("Filters") is not None:
+            self._Filters = []
+            for item in params.get("Filters"):
+                obj = CommonFilter()
+                obj._deserialize(item)
+                self._Filters.append(obj)
+        self._Offset = params.get("Offset")
+        self._Limit = params.get("Limit")
+        self._Order = params.get("Order")
+        self._By = params.get("By")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DescribeAclTemplatesResponse(AbstractModel):
+    r"""DescribeAclTemplates返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TotalCount: <p>总记录数</p>
+        :type TotalCount: int
+        :param _AclTemplates: <p>共享地址模板列表</p>
+        :type AclTemplates: list of AclTemplateInfo
+        :param _NameList: <p>模板名称列表</p>
+        :type NameList: list of str
+        :param _IpTemplateCount: <p>ip模板个数</p>
+        :type IpTemplateCount: int
+        :param _DomainTemplateCount: <p>域名模板个数</p>
+        :type DomainTemplateCount: int
+        :param _PortTemplateCount: <p>端口模板个数</p>
+        :type PortTemplateCount: int
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._TotalCount = None
+        self._AclTemplates = None
+        self._NameList = None
+        self._IpTemplateCount = None
+        self._DomainTemplateCount = None
+        self._PortTemplateCount = None
+        self._RequestId = None
+
+    @property
+    def TotalCount(self):
+        r"""<p>总记录数</p>
+        :rtype: int
+        """
+        return self._TotalCount
+
+    @TotalCount.setter
+    def TotalCount(self, TotalCount):
+        self._TotalCount = TotalCount
+
+    @property
+    def AclTemplates(self):
+        r"""<p>共享地址模板列表</p>
+        :rtype: list of AclTemplateInfo
+        """
+        return self._AclTemplates
+
+    @AclTemplates.setter
+    def AclTemplates(self, AclTemplates):
+        self._AclTemplates = AclTemplates
+
+    @property
+    def NameList(self):
+        r"""<p>模板名称列表</p>
+        :rtype: list of str
+        """
+        return self._NameList
+
+    @NameList.setter
+    def NameList(self, NameList):
+        self._NameList = NameList
+
+    @property
+    def IpTemplateCount(self):
+        r"""<p>ip模板个数</p>
+        :rtype: int
+        """
+        return self._IpTemplateCount
+
+    @IpTemplateCount.setter
+    def IpTemplateCount(self, IpTemplateCount):
+        self._IpTemplateCount = IpTemplateCount
+
+    @property
+    def DomainTemplateCount(self):
+        r"""<p>域名模板个数</p>
+        :rtype: int
+        """
+        return self._DomainTemplateCount
+
+    @DomainTemplateCount.setter
+    def DomainTemplateCount(self, DomainTemplateCount):
+        self._DomainTemplateCount = DomainTemplateCount
+
+    @property
+    def PortTemplateCount(self):
+        r"""<p>端口模板个数</p>
+        :rtype: int
+        """
+        return self._PortTemplateCount
+
+    @PortTemplateCount.setter
+    def PortTemplateCount(self, PortTemplateCount):
+        self._PortTemplateCount = PortTemplateCount
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._TotalCount = params.get("TotalCount")
+        if params.get("AclTemplates") is not None:
+            self._AclTemplates = []
+            for item in params.get("AclTemplates"):
+                obj = AclTemplateInfo()
+                obj._deserialize(item)
+                self._AclTemplates.append(obj)
+        self._NameList = params.get("NameList")
+        self._IpTemplateCount = params.get("IpTemplateCount")
+        self._DomainTemplateCount = params.get("DomainTemplateCount")
+        self._PortTemplateCount = params.get("PortTemplateCount")
         self._RequestId = params.get("RequestId")
 
 
@@ -7183,6 +8180,224 @@ class ModifyAccountGroupResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class ModifyAclPriorityConfigRequest(AbstractModel):
+    r"""ModifyAclPriorityConfig请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Mode: 优先级生成方式，必填。auto=系统自动分配；manual=手动指定。从 manual 切换为 auto 时，系统会异步将该账号下全部规则组的存量序号重排为 1..N
+        :type Mode: str
+        """
+        self._Mode = None
+
+    @property
+    def Mode(self):
+        r"""优先级生成方式，必填。auto=系统自动分配；manual=手动指定。从 manual 切换为 auto 时，系统会异步将该账号下全部规则组的存量序号重排为 1..N
+        :rtype: str
+        """
+        return self._Mode
+
+    @Mode.setter
+    def Mode(self, Mode):
+        self._Mode = Mode
+
+
+    def _deserialize(self, params):
+        self._Mode = params.get("Mode")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyAclPriorityConfigResponse(AbstractModel):
+    r"""ModifyAclPriorityConfig返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Mode: 修改后实际生效的优先级生成方式
+        :type Mode: str
+        :param _RenumberError: 重刷相关错误信息。为空串表示无错误；非空时可能为「任务已创建但入队失败，将自动重试」或具体错误原因。仅用于排查与提示，不影响配置本身是否生效
+        :type RenumberError: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._Mode = None
+        self._RenumberError = None
+        self._RequestId = None
+
+    @property
+    def Mode(self):
+        r"""修改后实际生效的优先级生成方式
+        :rtype: str
+        """
+        return self._Mode
+
+    @Mode.setter
+    def Mode(self, Mode):
+        self._Mode = Mode
+
+    @property
+    def RenumberError(self):
+        r"""重刷相关错误信息。为空串表示无错误；非空时可能为「任务已创建但入队失败，将自动重试」或具体错误原因。仅用于排查与提示，不影响配置本身是否生效
+        :rtype: str
+        """
+        return self._RenumberError
+
+    @RenumberError.setter
+    def RenumberError(self, RenumberError):
+        self._RenumberError = RenumberError
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._Mode = params.get("Mode")
+        self._RenumberError = params.get("RenumberError")
+        self._RequestId = params.get("RequestId")
+
+
+class ModifyAclTemplateRequest(AbstractModel):
+    r"""ModifyAclTemplate请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _TemplateId: <p>模板Id</p>
+        :type TemplateId: str
+        :param _TemplateName: <p>模板名称</p>
+        :type TemplateName: str
+        :param _TemplateDesc: <p>模板描述</p>
+        :type TemplateDesc: str
+        :param _TemplateContent: <p>模板内容</p>
+        :type TemplateContent: str
+        :param _ProtocolType: <p>协议类型(端口模板专用): TCP/UDP/ANY。非端口模板留空</p>
+        :type ProtocolType: str
+        """
+        self._TemplateId = None
+        self._TemplateName = None
+        self._TemplateDesc = None
+        self._TemplateContent = None
+        self._ProtocolType = None
+
+    @property
+    def TemplateId(self):
+        r"""<p>模板Id</p>
+        :rtype: str
+        """
+        return self._TemplateId
+
+    @TemplateId.setter
+    def TemplateId(self, TemplateId):
+        self._TemplateId = TemplateId
+
+    @property
+    def TemplateName(self):
+        r"""<p>模板名称</p>
+        :rtype: str
+        """
+        return self._TemplateName
+
+    @TemplateName.setter
+    def TemplateName(self, TemplateName):
+        self._TemplateName = TemplateName
+
+    @property
+    def TemplateDesc(self):
+        r"""<p>模板描述</p>
+        :rtype: str
+        """
+        return self._TemplateDesc
+
+    @TemplateDesc.setter
+    def TemplateDesc(self, TemplateDesc):
+        self._TemplateDesc = TemplateDesc
+
+    @property
+    def TemplateContent(self):
+        r"""<p>模板内容</p>
+        :rtype: str
+        """
+        return self._TemplateContent
+
+    @TemplateContent.setter
+    def TemplateContent(self, TemplateContent):
+        self._TemplateContent = TemplateContent
+
+    @property
+    def ProtocolType(self):
+        r"""<p>协议类型(端口模板专用): TCP/UDP/ANY。非端口模板留空</p>
+        :rtype: str
+        """
+        return self._ProtocolType
+
+    @ProtocolType.setter
+    def ProtocolType(self, ProtocolType):
+        self._ProtocolType = ProtocolType
+
+
+    def _deserialize(self, params):
+        self._TemplateId = params.get("TemplateId")
+        self._TemplateName = params.get("TemplateName")
+        self._TemplateDesc = params.get("TemplateDesc")
+        self._TemplateContent = params.get("TemplateContent")
+        self._ProtocolType = params.get("ProtocolType")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifyAclTemplateResponse(AbstractModel):
+    r"""ModifyAclTemplate返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
 class ModifyCfwManagedRequest(AbstractModel):
     r"""ModifyCfwManaged请求参数结构体
 
@@ -7929,6 +9144,90 @@ class ModifySecurityGroupRuleRequest(AbstractModel):
 
 class ModifySecurityGroupRuleResponse(AbstractModel):
     r"""ModifySecurityGroupRule返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._RequestId = None
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._RequestId = params.get("RequestId")
+
+
+class ModifySecurityGroupRuleSequenceRequest(AbstractModel):
+    r"""ModifySecurityGroupRuleSequence请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _Sequences: 优先级列表
+        :type Sequences: list of SequenceIndex
+        :param _GroupId: 规则组Id
+        :type GroupId: str
+        """
+        self._Sequences = None
+        self._GroupId = None
+
+    @property
+    def Sequences(self):
+        r"""优先级列表
+        :rtype: list of SequenceIndex
+        """
+        return self._Sequences
+
+    @Sequences.setter
+    def Sequences(self, Sequences):
+        self._Sequences = Sequences
+
+    @property
+    def GroupId(self):
+        r"""规则组Id
+        :rtype: str
+        """
+        return self._GroupId
+
+    @GroupId.setter
+    def GroupId(self, GroupId):
+        self._GroupId = GroupId
+
+
+    def _deserialize(self, params):
+        if params.get("Sequences") is not None:
+            self._Sequences = []
+            for item in params.get("Sequences"):
+                obj = SequenceIndex()
+                obj._deserialize(item)
+                self._Sequences.append(obj)
+        self._GroupId = params.get("GroupId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class ModifySecurityGroupRuleSequenceResponse(AbstractModel):
+    r"""ModifySecurityGroupRuleSequence返回参数结构体
 
     """
 

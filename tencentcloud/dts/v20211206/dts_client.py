@@ -1415,6 +1415,29 @@ class DtsClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def ModifySyncEndpointInfos(self, request):
+        r"""在任务运行启动后，如果需要修改源库或者目标库的地址，可通过该接口进行修改，修改后任务会重启。
+
+        :param request: Request instance for ModifySyncEndpointInfos.
+        :type request: :class:`tencentcloud.dts.v20211206.models.ModifySyncEndpointInfosRequest`
+        :rtype: :class:`tencentcloud.dts.v20211206.models.ModifySyncEndpointInfosResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("ModifySyncEndpointInfos", params, headers=headers)
+            response = json.loads(body)
+            model = models.ModifySyncEndpointInfosResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def ModifySyncJobConfig(self, request):
         r"""该接口支持在同步任务启动后修改任务的配置
         修改同步配置的完整流程：修改同步任务配置->创建修改同步任务配置的校验任务->查询修改配置的校验任务的结果->启动修改配置任务

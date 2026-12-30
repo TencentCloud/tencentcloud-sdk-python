@@ -16082,6 +16082,100 @@ class DeleteBaselineResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DeleteBillingResourceGroupRequest(AbstractModel):
+    r"""DeleteBillingResourceGroup请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ResourceGroupId: 资源组id
+        :type ResourceGroupId: str
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        """
+        self._ResourceGroupId = None
+        self._TiProjectId = None
+
+    @property
+    def ResourceGroupId(self):
+        r"""资源组id
+        :rtype: str
+        """
+        return self._ResourceGroupId
+
+    @ResourceGroupId.setter
+    def ResourceGroupId(self, ResourceGroupId):
+        self._ResourceGroupId = ResourceGroupId
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+
+    def _deserialize(self, params):
+        self._ResourceGroupId = params.get("ResourceGroupId")
+        self._TiProjectId = params.get("TiProjectId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DeleteBillingResourceGroupResponse(AbstractModel):
+    r"""DeleteBillingResourceGroup返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ResourceGroupId: 资源组id
+        :type ResourceGroupId: str
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._ResourceGroupId = None
+        self._RequestId = None
+
+    @property
+    def ResourceGroupId(self):
+        r"""资源组id
+        :rtype: str
+        """
+        return self._ResourceGroupId
+
+    @ResourceGroupId.setter
+    def ResourceGroupId(self, ResourceGroupId):
+        self._ResourceGroupId = ResourceGroupId
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        self._ResourceGroupId = params.get("ResourceGroupId")
+        self._RequestId = params.get("RequestId")
+
+
 class DeleteDataSourceRequest(AbstractModel):
     r"""DeleteDataSource请求参数结构体
 
@@ -35329,6 +35423,124 @@ class DescribeWorkspacesResponse(AbstractModel):
         self._RequestId = params.get("RequestId")
 
 
+class DestroyBillingResourceRequest(AbstractModel):
+    r"""DestroyBillingResource请求参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ResourceIds: 资源组节点id列表
+注意: 单次最多100个
+        :type ResourceIds: list of str
+        :param _ResourceGroupId: 资源组id
+        :type ResourceGroupId: str
+        :param _TiProjectId: <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :type TiProjectId: str
+        """
+        self._ResourceIds = None
+        self._ResourceGroupId = None
+        self._TiProjectId = None
+
+    @property
+    def ResourceIds(self):
+        r"""资源组节点id列表
+注意: 单次最多100个
+        :rtype: list of str
+        """
+        return self._ResourceIds
+
+    @ResourceIds.setter
+    def ResourceIds(self, ResourceIds):
+        self._ResourceIds = ResourceIds
+
+    @property
+    def ResourceGroupId(self):
+        r"""资源组id
+        :rtype: str
+        """
+        return self._ResourceGroupId
+
+    @ResourceGroupId.setter
+    def ResourceGroupId(self, ResourceGroupId):
+        self._ResourceGroupId = ResourceGroupId
+
+    @property
+    def TiProjectId(self):
+        r"""<p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
+        :rtype: str
+        """
+        return self._TiProjectId
+
+    @TiProjectId.setter
+    def TiProjectId(self, TiProjectId):
+        self._TiProjectId = TiProjectId
+
+
+    def _deserialize(self, params):
+        self._ResourceIds = params.get("ResourceIds")
+        self._ResourceGroupId = params.get("ResourceGroupId")
+        self._TiProjectId = params.get("TiProjectId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DestroyBillingResourceResponse(AbstractModel):
+    r"""DestroyBillingResource返回参数结构体
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _FailResources: 节点失败详情
+注意：此字段可能返回 null，表示取不到有效值。
+        :type FailResources: list of FailResource
+        :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :type RequestId: str
+        """
+        self._FailResources = None
+        self._RequestId = None
+
+    @property
+    def FailResources(self):
+        r"""节点失败详情
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: list of FailResource
+        """
+        return self._FailResources
+
+    @FailResources.setter
+    def FailResources(self, FailResources):
+        self._FailResources = FailResources
+
+    @property
+    def RequestId(self):
+        r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+        :rtype: str
+        """
+        return self._RequestId
+
+    @RequestId.setter
+    def RequestId(self, RequestId):
+        self._RequestId = RequestId
+
+
+    def _deserialize(self, params):
+        if params.get("FailResources") is not None:
+            self._FailResources = []
+            for item in params.get("FailResources"):
+                obj = FailResource()
+                obj._deserialize(item)
+                self._FailResources.append(obj)
+        self._RequestId = params.get("RequestId")
+
+
 class DetailedMetric(AbstractModel):
     r"""聚合指标所包含的数据集及其对应的评测指标
 
@@ -39678,6 +39890,61 @@ class ExternalNode(AbstractModel):
         self._Name = params.get("Name")
         self._AcceleratorType = params.get("AcceleratorType")
         self._EnableHugePages = params.get("EnableHugePages")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class FailResource(AbstractModel):
+    r"""错误资源信息
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _ResourceId: 资源组节点id
+注意：此字段可能返回 null，表示取不到有效值。
+        :type ResourceId: str
+        :param _FailMsg: 失败原因
+注意：此字段可能返回 null，表示取不到有效值。
+        :type FailMsg: str
+        """
+        self._ResourceId = None
+        self._FailMsg = None
+
+    @property
+    def ResourceId(self):
+        r"""资源组节点id
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._ResourceId
+
+    @ResourceId.setter
+    def ResourceId(self, ResourceId):
+        self._ResourceId = ResourceId
+
+    @property
+    def FailMsg(self):
+        r"""失败原因
+注意：此字段可能返回 null，表示取不到有效值。
+        :rtype: str
+        """
+        return self._FailMsg
+
+    @FailMsg.setter
+    def FailMsg(self, FailMsg):
+        self._FailMsg = FailMsg
+
+
+    def _deserialize(self, params):
+        self._ResourceId = params.get("ResourceId")
+        self._FailMsg = params.get("FailMsg")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

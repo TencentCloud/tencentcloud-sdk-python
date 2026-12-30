@@ -884,9 +884,12 @@ class Attachments(AbstractModel):
         :type CosKey: str
         :param _MimeType: <p>图片类型</p>
         :type MimeType: str
+        :param _FileName: <p>原始文件名</p>
+        :type FileName: str
         """
         self._CosKey = None
         self._MimeType = None
+        self._FileName = None
 
     @property
     def CosKey(self):
@@ -910,10 +913,22 @@ class Attachments(AbstractModel):
     def MimeType(self, MimeType):
         self._MimeType = MimeType
 
+    @property
+    def FileName(self):
+        r"""<p>原始文件名</p>
+        :rtype: str
+        """
+        return self._FileName
+
+    @FileName.setter
+    def FileName(self, FileName):
+        self._FileName = FileName
+
 
     def _deserialize(self, params):
         self._CosKey = params.get("CosKey")
         self._MimeType = params.get("MimeType")
+        self._FileName = params.get("FileName")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]

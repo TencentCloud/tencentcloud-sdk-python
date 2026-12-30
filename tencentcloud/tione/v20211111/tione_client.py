@@ -769,6 +769,29 @@ class TioneClient(AbstractClient):
                 raise TencentCloudSDKException(type(e).__name__, str(e))
 
 
+    def DeleteBillingResourceGroup(self, request):
+        r"""删除资源组，支持场景：资源组下节点不存在部署中，运行中，释放中状态
+
+        :param request: Request instance for DeleteBillingResourceGroup.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DeleteBillingResourceGroupRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DeleteBillingResourceGroupResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DeleteBillingResourceGroup", params, headers=headers)
+            response = json.loads(body)
+            model = models.DeleteBillingResourceGroupResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
     def DeleteDataSource(self, request):
         r"""删除数据源
 
@@ -4003,6 +4026,29 @@ class TioneClient(AbstractClient):
             body = self.call("DescribeWorkspaces", params, headers=headers)
             response = json.loads(body)
             model = models.DescribeWorkspacesResponse()
+            model._deserialize(response["Response"])
+            return model
+        except Exception as e:
+            if isinstance(e, TencentCloudSDKException):
+                raise
+            else:
+                raise TencentCloudSDKException(type(e).__name__, str(e))
+
+
+    def DestroyBillingResource(self, request):
+        r"""释放资源组节点; 适用场景：运行中和异常状态的节点
+
+        :param request: Request instance for DestroyBillingResource.
+        :type request: :class:`tencentcloud.tione.v20211111.models.DestroyBillingResourceRequest`
+        :rtype: :class:`tencentcloud.tione.v20211111.models.DestroyBillingResourceResponse`
+
+        """
+        try:
+            params = request._serialize()
+            headers = request.headers
+            body = self.call("DestroyBillingResource", params, headers=headers)
+            response = json.loads(body)
+            model = models.DestroyBillingResourceResponse()
             model._deserialize(response["Response"])
             return model
         except Exception as e:

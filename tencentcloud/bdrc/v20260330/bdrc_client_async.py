@@ -205,6 +205,24 @@ class BdrcClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def CreateFileBackupSource(
+            self,
+            request: models.CreateFileBackupSourceRequest,
+            opts: Dict = None,
+    ) -> models.CreateFileBackupSourceResponse:
+        """
+        本接口用于创建备份数据源实例
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "CreateFileBackupSource"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.CreateFileBackupSourceResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def CreateFileRestoreTask(
             self,
             request: models.CreateFileRestoreTaskRequest,
@@ -434,6 +452,24 @@ class BdrcClient(AbstractClient):
         kwargs["action"] = "DeleteFileBackupPlans"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DeleteFileBackupPlansResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DeleteFileBackupSources(
+            self,
+            request: models.DeleteFileBackupSourcesRequest,
+            opts: Dict = None,
+    ) -> models.DeleteFileBackupSourcesResponse:
+        """
+        删除已注册的数据源
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteFileBackupSources"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteFileBackupSourcesResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
@@ -889,6 +925,42 @@ class BdrcClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DescribeFileBackupSources(
+            self,
+            request: models.DescribeFileBackupSourcesRequest,
+            opts: Dict = None,
+    ) -> models.DescribeFileBackupSourcesResponse:
+        """
+        查询数据源列表
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeFileBackupSources"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeFileBackupSourcesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DescribeFileBackupSourcesDeniedActions(
+            self,
+            request: models.DescribeFileBackupSourcesDeniedActionsRequest,
+            opts: Dict = None,
+    ) -> models.DescribeFileBackupSourcesDeniedActionsResponse:
+        """
+        本接口用来查询数据源操作掩码
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DescribeFileBackupSourcesDeniedActions"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DescribeFileBackupSourcesDeniedActionsResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DescribeFileBackups(
             self,
             request: models.DescribeFileBackupsRequest,
@@ -1208,6 +1280,24 @@ class BdrcClient(AbstractClient):
         kwargs["action"] = "ModifyFileBackupPlan"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.ModifyFileBackupPlanResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def ModifyFileBackupSource(
+            self,
+            request: models.ModifyFileBackupSourceRequest,
+            opts: Dict = None,
+    ) -> models.ModifyFileBackupSourceResponse:
+        """
+        本接口用于修改已注册的数据源配置
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "ModifyFileBackupSource"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.ModifyFileBackupSourceResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         

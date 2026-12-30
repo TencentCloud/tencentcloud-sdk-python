@@ -30420,6 +30420,8 @@ class DescribeCloudNativeAPIGatewayRoutesRequest(AbstractModel):
         :type TagIds: list of int
         :param _TagFilters: <p>按标签 K:V 过滤路由（AND 语义，前端下拉直传场景），最多 10 个。与 TagIds 同时传时取交集</p>
         :type TagFilters: list of TagKVFilter
+        :param _RouteNameOrID: <p>按路由名称或路由 ID 模糊查询。</p>
+        :type RouteNameOrID: str
         """
         self._GatewayId = None
         self._Limit = None
@@ -30434,6 +30436,7 @@ class DescribeCloudNativeAPIGatewayRoutesRequest(AbstractModel):
         self._OrderType = None
         self._TagIds = None
         self._TagFilters = None
+        self._RouteNameOrID = None
 
     @property
     def GatewayId(self):
@@ -30578,6 +30581,17 @@ class DescribeCloudNativeAPIGatewayRoutesRequest(AbstractModel):
     def TagFilters(self, TagFilters):
         self._TagFilters = TagFilters
 
+    @property
+    def RouteNameOrID(self):
+        r"""<p>按路由名称或路由 ID 模糊查询。</p>
+        :rtype: str
+        """
+        return self._RouteNameOrID
+
+    @RouteNameOrID.setter
+    def RouteNameOrID(self, RouteNameOrID):
+        self._RouteNameOrID = RouteNameOrID
+
 
     def _deserialize(self, params):
         self._GatewayId = params.get("GatewayId")
@@ -30603,6 +30617,7 @@ class DescribeCloudNativeAPIGatewayRoutesRequest(AbstractModel):
                 obj = TagKVFilter()
                 obj._deserialize(item)
                 self._TagFilters.append(obj)
+        self._RouteNameOrID = params.get("RouteNameOrID")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -30620,7 +30635,7 @@ class DescribeCloudNativeAPIGatewayRoutesResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _Result: <p>无</p>
+        :param _Result: <p>云原生网关路由列表。</p>
         :type Result: :class:`tencentcloud.tse.v20201207.models.KongServiceRouteList`
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
@@ -30630,7 +30645,7 @@ class DescribeCloudNativeAPIGatewayRoutesResponse(AbstractModel):
 
     @property
     def Result(self):
-        r"""<p>无</p>
+        r"""<p>云原生网关路由列表。</p>
         :rtype: :class:`tencentcloud.tse.v20201207.models.KongServiceRouteList`
         """
         return self._Result
@@ -43434,7 +43449,7 @@ class KongServiceRouteList(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _RouteList: 无
+        :param _RouteList: 路由列表。
         :type RouteList: list of KongRoutePreview
         :param _TotalCount: 总数
         :type TotalCount: int
@@ -43444,7 +43459,7 @@ class KongServiceRouteList(AbstractModel):
 
     @property
     def RouteList(self):
-        r"""无
+        r"""路由列表。
         :rtype: list of KongRoutePreview
         """
         return self._RouteList

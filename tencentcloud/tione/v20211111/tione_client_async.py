@@ -608,6 +608,24 @@ class TioneClient(AbstractClient):
         
         return await self.call_and_deserialize(**kwargs)
         
+    async def DeleteBillingResourceGroup(
+            self,
+            request: models.DeleteBillingResourceGroupRequest,
+            opts: Dict = None,
+    ) -> models.DeleteBillingResourceGroupResponse:
+        """
+        删除资源组，支持场景：资源组下节点不存在部署中，运行中，释放中状态
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DeleteBillingResourceGroup"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DeleteBillingResourceGroupResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
     async def DeleteDataSource(
             self,
             request: models.DeleteDataSourceRequest,
@@ -3196,6 +3214,24 @@ class TioneClient(AbstractClient):
         kwargs["action"] = "DescribeWorkspaces"
         kwargs["params"] = request._serialize()
         kwargs["resp_cls"] = models.DescribeWorkspacesResponse
+        kwargs["headers"] = request.headers
+        kwargs["opts"] = opts or {}
+        
+        return await self.call_and_deserialize(**kwargs)
+        
+    async def DestroyBillingResource(
+            self,
+            request: models.DestroyBillingResourceRequest,
+            opts: Dict = None,
+    ) -> models.DestroyBillingResourceResponse:
+        """
+        释放资源组节点; 适用场景：运行中和异常状态的节点
+        """
+        
+        kwargs = {}
+        kwargs["action"] = "DestroyBillingResource"
+        kwargs["params"] = request._serialize()
+        kwargs["resp_cls"] = models.DestroyBillingResourceResponse
         kwargs["headers"] = request.headers
         kwargs["opts"] = opts or {}
         
