@@ -4749,11 +4749,11 @@ class DescribeTokenPlanPersonalPackageResponse(AbstractModel):
         :type PackageStatus: str
         :param _ResourceId: <p>计费资源ID</p>
         :type ResourceId: str
-        :param _TotalCredits: <p>总额度。</p>
+        :param _TotalCredits: <p>总额度，计量单位：积分（Credits）。</p>
         :type TotalCredits: str
-        :param _TotalUsed: <p>已使用额度。</p>
+        :param _TotalUsed: <p>已使用额度，计量单位：积分（Credits）。</p>
         :type TotalUsed: str
-        :param _CycleCredits: <p>单周期额度。</p>
+        :param _CycleCredits: <p>单周期额度，计量单位：积分（Credits）。</p>
         :type CycleCredits: str
         :param _TotalCycles: <p>总周期数。</p>
         :type TotalCycles: int
@@ -4775,6 +4775,10 @@ class DescribeTokenPlanPersonalPackageResponse(AbstractModel):
         :type InputToken: int
         :param _CacheToken: <p>缓存命中token数</p><p>单位：token</p>
         :type CacheToken: int
+        :param _CacheWrite5mToken: <p>写缓存（5 分钟 TTL）Token 用量</p>
+        :type CacheWrite5mToken: int
+        :param _CacheWrite1hToken: <p>写缓存（1 小时 TTL）Token 用量</p>
+        :type CacheWrite1hToken: int
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
@@ -4794,6 +4798,8 @@ class DescribeTokenPlanPersonalPackageResponse(AbstractModel):
         self._OutputToken = None
         self._InputToken = None
         self._CacheToken = None
+        self._CacheWrite5mToken = None
+        self._CacheWrite1hToken = None
         self._RequestId = None
 
     @property
@@ -4831,7 +4837,7 @@ class DescribeTokenPlanPersonalPackageResponse(AbstractModel):
 
     @property
     def TotalCredits(self):
-        r"""<p>总额度。</p>
+        r"""<p>总额度，计量单位：积分（Credits）。</p>
         :rtype: str
         """
         return self._TotalCredits
@@ -4842,7 +4848,7 @@ class DescribeTokenPlanPersonalPackageResponse(AbstractModel):
 
     @property
     def TotalUsed(self):
-        r"""<p>已使用额度。</p>
+        r"""<p>已使用额度，计量单位：积分（Credits）。</p>
         :rtype: str
         """
         return self._TotalUsed
@@ -4853,7 +4859,7 @@ class DescribeTokenPlanPersonalPackageResponse(AbstractModel):
 
     @property
     def CycleCredits(self):
-        r"""<p>单周期额度。</p>
+        r"""<p>单周期额度，计量单位：积分（Credits）。</p>
         :rtype: str
         """
         return self._CycleCredits
@@ -4973,6 +4979,28 @@ class DescribeTokenPlanPersonalPackageResponse(AbstractModel):
         self._CacheToken = CacheToken
 
     @property
+    def CacheWrite5mToken(self):
+        r"""<p>写缓存（5 分钟 TTL）Token 用量</p>
+        :rtype: int
+        """
+        return self._CacheWrite5mToken
+
+    @CacheWrite5mToken.setter
+    def CacheWrite5mToken(self, CacheWrite5mToken):
+        self._CacheWrite5mToken = CacheWrite5mToken
+
+    @property
+    def CacheWrite1hToken(self):
+        r"""<p>写缓存（1 小时 TTL）Token 用量</p>
+        :rtype: int
+        """
+        return self._CacheWrite1hToken
+
+    @CacheWrite1hToken.setter
+    def CacheWrite1hToken(self, CacheWrite1hToken):
+        self._CacheWrite1hToken = CacheWrite1hToken
+
+    @property
     def RequestId(self):
         r"""唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :rtype: str
@@ -5001,6 +5029,8 @@ class DescribeTokenPlanPersonalPackageResponse(AbstractModel):
         self._OutputToken = params.get("OutputToken")
         self._InputToken = params.get("InputToken")
         self._CacheToken = params.get("CacheToken")
+        self._CacheWrite5mToken = params.get("CacheWrite5mToken")
+        self._CacheWrite1hToken = params.get("CacheWrite1hToken")
         self._RequestId = params.get("RequestId")
 
 
@@ -5057,7 +5087,7 @@ class DescribeTokenPlanResponse(AbstractModel):
         :type Uin: str
         :param _Status: <p>状态。取值：enable（启用）、disable（停用）。</p>
         :type Status: str
-        :param _StopReason: <p>关停原因。取值：取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。</p>
+        :param _StopReason: <p>关停原因。取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。</p>
         :type StopReason: str
         :param _ApiKeyMax: <p>可创建APIKey 上限。</p>
         :type ApiKeyMax: int
@@ -5169,7 +5199,7 @@ class DescribeTokenPlanResponse(AbstractModel):
 
     @property
     def StopReason(self):
-        r"""<p>关停原因。取值：取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。</p>
+        r"""<p>关停原因。取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。</p>
         :rtype: str
         """
         return self._StopReason
@@ -6396,7 +6426,7 @@ class Model(AbstractModel):
         :type Description: str
         :param _Summary: <p>模型概要。</p>
         :type Summary: str
-        :param _ModelType: <p>模型类型。取值：Text（文本）、Vision（视觉）、Multimodal（多模态）、Speech（语音）、Embedding（向量）。</p><p>枚举值：</p><ul><li>Text： 语言模型</li><li>Vision： 视觉模型</li><li>Multimodal： 多模态模型</li></ul>
+        :param _ModelType: <p>模型类型。取值：Text（文本）、Vision（视觉）、Multimodal（多模态）、Speech（语音）、Embedding（向量）、Tool（多媒体工具）。</p><p>枚举值：</p><ul><li>Text： 语言模型</li><li>Vision： 视觉模型</li><li>Multimodal： 多模态模型</li><li>Speech： 语音模型</li><li>Embedding： 向量模型</li><li>Tool： 多媒体工具</li></ul>
         :type ModelType: str
         :param _Brand: <p>模型品牌。</p>
         :type Brand: str
@@ -6406,7 +6436,7 @@ class Model(AbstractModel):
         :type Provider: str
         :param _ProviderIntroduction: <p>markdown 原生内容的模型提供方详情</p>
         :type ProviderIntroduction: str
-        :param _Status: <p>模型状态。取值：online（上线）、offline（下线）。</p><p>枚举值：</p><ul><li>online ： 上线</li><li>pre-offline： 预下线</li><li>discontinued： 停止新购</li><li>maintenance： 维护中</li></ul>
+        :param _Status: <p>模型状态。取值：online（上线）、pre-offline（预下线）、discontinued（停止新购）、maintenance（维护中）、offline（已下线）</p><p>枚举值：</p><ul><li>online ： 上线</li><li>pre-offline： 预下线</li><li>discontinued： 停止新购</li><li>maintenance： 维护中</li><li>offline： 下线</li></ul>
         :type Status: str
         :param _Tags: <p>标签列表。</p>
         :type Tags: list of str
@@ -6517,7 +6547,7 @@ class Model(AbstractModel):
 
     @property
     def ModelType(self):
-        r"""<p>模型类型。取值：Text（文本）、Vision（视觉）、Multimodal（多模态）、Speech（语音）、Embedding（向量）。</p><p>枚举值：</p><ul><li>Text： 语言模型</li><li>Vision： 视觉模型</li><li>Multimodal： 多模态模型</li></ul>
+        r"""<p>模型类型。取值：Text（文本）、Vision（视觉）、Multimodal（多模态）、Speech（语音）、Embedding（向量）、Tool（多媒体工具）。</p><p>枚举值：</p><ul><li>Text： 语言模型</li><li>Vision： 视觉模型</li><li>Multimodal： 多模态模型</li><li>Speech： 语音模型</li><li>Embedding： 向量模型</li><li>Tool： 多媒体工具</li></ul>
         :rtype: str
         """
         return self._ModelType
@@ -6572,7 +6602,7 @@ class Model(AbstractModel):
 
     @property
     def Status(self):
-        r"""<p>模型状态。取值：online（上线）、offline（下线）。</p><p>枚举值：</p><ul><li>online ： 上线</li><li>pre-offline： 预下线</li><li>discontinued： 停止新购</li><li>maintenance： 维护中</li></ul>
+        r"""<p>模型状态。取值：online（上线）、pre-offline（预下线）、discontinued（停止新购）、maintenance（维护中）、offline（已下线）</p><p>枚举值：</p><ul><li>online ： 上线</li><li>pre-offline： 预下线</li><li>discontinued： 停止新购</li><li>maintenance： 维护中</li><li>offline： 下线</li></ul>
         :rtype: str
         """
         return self._Status

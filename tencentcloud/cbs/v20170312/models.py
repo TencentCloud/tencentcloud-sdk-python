@@ -2827,6 +2827,93 @@ class DedicatedClusterDiskStatistic(AbstractModel):
         
 
 
+class DefaultEncryption(AbstractModel):
+    r"""本次请求地域（公共参数 Region）的默认加密配置。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _KmsKeyId: 该地域保存的一段式密钥 ID，不代表密钥当前可用；关闭或云产品默认密钥时为空。
+        :type KmsKeyId: str
+        :param _State: 已保存默认加密为 ENABLED，未保存为 DISABLED。
+        :type State: str
+        """
+        self._KmsKeyId = None
+        self._State = None
+
+    @property
+    def KmsKeyId(self):
+        r"""该地域保存的一段式密钥 ID，不代表密钥当前可用；关闭或云产品默认密钥时为空。
+        :rtype: str
+        """
+        return self._KmsKeyId
+
+    @KmsKeyId.setter
+    def KmsKeyId(self, KmsKeyId):
+        self._KmsKeyId = KmsKeyId
+
+    @property
+    def State(self):
+        r"""已保存默认加密为 ENABLED，未保存为 DISABLED。
+        :rtype: str
+        """
+        return self._State
+
+    @State.setter
+    def State(self, State):
+        self._State = State
+
+
+    def _deserialize(self, params):
+        self._KmsKeyId = params.get("KmsKeyId")
+        self._State = params.get("State")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
+class DefaultEncryptionInput(AbstractModel):
+    r"""开启或更换当前地域的默认加密密钥。空串或空对象表示云产品默认密钥，非空为自定义密钥。
+
+    """
+
+    def __init__(self):
+        r"""
+        :param _KmsKeyId: <p>为空表示云产品默认密钥，非空为当前地域的自定义密钥 ID；</p>
+        :type KmsKeyId: str
+        """
+        self._KmsKeyId = None
+
+    @property
+    def KmsKeyId(self):
+        r"""<p>为空表示云产品默认密钥，非空为当前地域的自定义密钥 ID；</p>
+        :rtype: str
+        """
+        return self._KmsKeyId
+
+    @KmsKeyId.setter
+    def KmsKeyId(self, KmsKeyId):
+        self._KmsKeyId = KmsKeyId
+
+
+    def _deserialize(self, params):
+        self._KmsKeyId = params.get("KmsKeyId")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
+
 class DeleteAutoSnapshotPoliciesRequest(AbstractModel):
     r"""DeleteAutoSnapshotPolicies请求参数结构体
 
@@ -2962,17 +3049,20 @@ class DeleteDiskSecurityConfigurationsRequest(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _BindAutoSnapshotPolicy: 是否删除BindAutoSnapshotPolicy项配置， 为true时，删除
+        :param _BindAutoSnapshotPolicy: <p>是否删除BindAutoSnapshotPolicy项配置， 为true时，删除</p>
         :type BindAutoSnapshotPolicy: bool
-        :param _BackupDeleteDisk: 是否删除BackupDeleteDisk项配置， 为true时，删除
+        :param _BackupDeleteDisk: <p>是否删除BackupDeleteDisk项配置， 为true时，删除</p>
         :type BackupDeleteDisk: bool
+        :param _ConfigurationTypes: <p>需要额外关闭的配置类型列表。</p><p>枚举值：</p><ul><li>DEFAULT_ENCRYPTION： 关闭当前地域的默认加密配置</li></ul><p>不传或传空数组表示不关闭默认加密。包含 DEFAULT_ENCRYPTION 时不能同时传入 BindAutoSnapshotPolicy 或 BackupDeleteDisk，否则返回 InvalidParameter。</p>
+        :type ConfigurationTypes: list of str
         """
         self._BindAutoSnapshotPolicy = None
         self._BackupDeleteDisk = None
+        self._ConfigurationTypes = None
 
     @property
     def BindAutoSnapshotPolicy(self):
-        r"""是否删除BindAutoSnapshotPolicy项配置， 为true时，删除
+        r"""<p>是否删除BindAutoSnapshotPolicy项配置， 为true时，删除</p>
         :rtype: bool
         """
         return self._BindAutoSnapshotPolicy
@@ -2983,7 +3073,7 @@ class DeleteDiskSecurityConfigurationsRequest(AbstractModel):
 
     @property
     def BackupDeleteDisk(self):
-        r"""是否删除BackupDeleteDisk项配置， 为true时，删除
+        r"""<p>是否删除BackupDeleteDisk项配置， 为true时，删除</p>
         :rtype: bool
         """
         return self._BackupDeleteDisk
@@ -2992,10 +3082,22 @@ class DeleteDiskSecurityConfigurationsRequest(AbstractModel):
     def BackupDeleteDisk(self, BackupDeleteDisk):
         self._BackupDeleteDisk = BackupDeleteDisk
 
+    @property
+    def ConfigurationTypes(self):
+        r"""<p>需要额外关闭的配置类型列表。</p><p>枚举值：</p><ul><li>DEFAULT_ENCRYPTION： 关闭当前地域的默认加密配置</li></ul><p>不传或传空数组表示不关闭默认加密。包含 DEFAULT_ENCRYPTION 时不能同时传入 BindAutoSnapshotPolicy 或 BackupDeleteDisk，否则返回 InvalidParameter。</p>
+        :rtype: list of str
+        """
+        return self._ConfigurationTypes
+
+    @ConfigurationTypes.setter
+    def ConfigurationTypes(self, ConfigurationTypes):
+        self._ConfigurationTypes = ConfigurationTypes
+
 
     def _deserialize(self, params):
         self._BindAutoSnapshotPolicy = params.get("BindAutoSnapshotPolicy")
         self._BackupDeleteDisk = params.get("BackupDeleteDisk")
+        self._ConfigurationTypes = params.get("ConfigurationTypes")
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -3963,6 +4065,36 @@ class DescribeDiskSecurityConfigurationsRequest(AbstractModel):
 
     """
 
+    def __init__(self):
+        r"""
+        :param _ConfigurationTypes: <p>额外返回的配置类型列表；当前唯一合法值为 DEFAULT_ENCRYPTION。只选择额外返回的配置，不过滤两个旧列表。</p>
+        :type ConfigurationTypes: list of str
+        """
+        self._ConfigurationTypes = None
+
+    @property
+    def ConfigurationTypes(self):
+        r"""<p>额外返回的配置类型列表；当前唯一合法值为 DEFAULT_ENCRYPTION。只选择额外返回的配置，不过滤两个旧列表。</p>
+        :rtype: list of str
+        """
+        return self._ConfigurationTypes
+
+    @ConfigurationTypes.setter
+    def ConfigurationTypes(self, ConfigurationTypes):
+        self._ConfigurationTypes = ConfigurationTypes
+
+
+    def _deserialize(self, params):
+        self._ConfigurationTypes = params.get("ConfigurationTypes")
+        memeber_set = set(params.keys())
+        for name, value in vars(self).items():
+            property_name = name[1:]
+            if property_name in memeber_set:
+                memeber_set.remove(property_name)
+        if len(memeber_set) > 0:
+            warnings.warn("%s fileds are useless." % ",".join(memeber_set))
+        
+
 
 class DescribeDiskSecurityConfigurationsResponse(AbstractModel):
     r"""DescribeDiskSecurityConfigurations返回参数结构体
@@ -3971,20 +4103,23 @@ class DescribeDiskSecurityConfigurationsResponse(AbstractModel):
 
     def __init__(self):
         r"""
-        :param _BindAutoSnapshotPolicy: 默认绑定定期快照策略的可用区集合
+        :param _BindAutoSnapshotPolicy: <p>默认绑定定期快照策略的可用区集合</p>
         :type BindAutoSnapshotPolicy: list of str
-        :param _BackupDeleteDisk: 默认执行被动销毁时快照备份的可用区集合
+        :param _BackupDeleteDisk: <p>默认执行被动销毁时快照备份的可用区集合</p>
         :type BackupDeleteDisk: list of str
+        :param _DefaultEncryption: <p>当前请求地域的默认加密配置。ConfigurationTypes 包含 DEFAULT_ENCRYPTION、主账号命中白名单且成功读取地域配置时返回。未请求该配置、主账号未命中白名单或读取地域配置失败时，响应省略此字段，两个原有配置列表照常返回。只有明确返回 State=DISABLED 才表示本地域已关闭默认加密。已关闭时的返回示例：{&quot;State&quot;:&quot;DISABLED&quot;,&quot;KmsKeyId&quot;:&quot;&quot;}。</p>
+        :type DefaultEncryption: :class:`tencentcloud.cbs.v20170312.models.DefaultEncryption`
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
         self._BindAutoSnapshotPolicy = None
         self._BackupDeleteDisk = None
+        self._DefaultEncryption = None
         self._RequestId = None
 
     @property
     def BindAutoSnapshotPolicy(self):
-        r"""默认绑定定期快照策略的可用区集合
+        r"""<p>默认绑定定期快照策略的可用区集合</p>
         :rtype: list of str
         """
         return self._BindAutoSnapshotPolicy
@@ -3995,7 +4130,7 @@ class DescribeDiskSecurityConfigurationsResponse(AbstractModel):
 
     @property
     def BackupDeleteDisk(self):
-        r"""默认执行被动销毁时快照备份的可用区集合
+        r"""<p>默认执行被动销毁时快照备份的可用区集合</p>
         :rtype: list of str
         """
         return self._BackupDeleteDisk
@@ -4003,6 +4138,17 @@ class DescribeDiskSecurityConfigurationsResponse(AbstractModel):
     @BackupDeleteDisk.setter
     def BackupDeleteDisk(self, BackupDeleteDisk):
         self._BackupDeleteDisk = BackupDeleteDisk
+
+    @property
+    def DefaultEncryption(self):
+        r"""<p>当前请求地域的默认加密配置。ConfigurationTypes 包含 DEFAULT_ENCRYPTION、主账号命中白名单且成功读取地域配置时返回。未请求该配置、主账号未命中白名单或读取地域配置失败时，响应省略此字段，两个原有配置列表照常返回。只有明确返回 State=DISABLED 才表示本地域已关闭默认加密。已关闭时的返回示例：{&quot;State&quot;:&quot;DISABLED&quot;,&quot;KmsKeyId&quot;:&quot;&quot;}。</p>
+        :rtype: :class:`tencentcloud.cbs.v20170312.models.DefaultEncryption`
+        """
+        return self._DefaultEncryption
+
+    @DefaultEncryption.setter
+    def DefaultEncryption(self, DefaultEncryption):
+        self._DefaultEncryption = DefaultEncryption
 
     @property
     def RequestId(self):
@@ -4019,6 +4165,9 @@ class DescribeDiskSecurityConfigurationsResponse(AbstractModel):
     def _deserialize(self, params):
         self._BindAutoSnapshotPolicy = params.get("BindAutoSnapshotPolicy")
         self._BackupDeleteDisk = params.get("BackupDeleteDisk")
+        if params.get("DefaultEncryption") is not None:
+            self._DefaultEncryption = DefaultEncryption()
+            self._DefaultEncryption._deserialize(params.get("DefaultEncryption"))
         self._RequestId = params.get("RequestId")
 
 
@@ -8339,9 +8488,12 @@ class ModifyDiskSecurityConfigurationsRequest(AbstractModel):
         :type BindAutoSnapshotPolicy: list of str
         :param _BackupDeleteDisk: <p>默认执行被动销毁时快照备份的可用区集合</p>
         :type BackupDeleteDisk: list of str
+        :param _DefaultEncryption: <p>开启或更换当前地域的默认加密配置。省略 DefaultEncryption 时保留现有默认加密配置。传入空对象 {} 或将 KmsKeyId 设为空字符串时，使用云产品默认密钥。修改默认加密须单独请求：同时传入 BindAutoSnapshotPolicy 或 BackupDeleteDisk（即使为空数组）会返回 InvalidParameter，两类配置均不写入。当前地域未开放此功能或主账号未命中白名单时，返回 ResourceUnavailable.NotSupported。</p>
+        :type DefaultEncryption: :class:`tencentcloud.cbs.v20170312.models.DefaultEncryptionInput`
         """
         self._BindAutoSnapshotPolicy = None
         self._BackupDeleteDisk = None
+        self._DefaultEncryption = None
 
     @property
     def BindAutoSnapshotPolicy(self):
@@ -8365,10 +8517,24 @@ class ModifyDiskSecurityConfigurationsRequest(AbstractModel):
     def BackupDeleteDisk(self, BackupDeleteDisk):
         self._BackupDeleteDisk = BackupDeleteDisk
 
+    @property
+    def DefaultEncryption(self):
+        r"""<p>开启或更换当前地域的默认加密配置。省略 DefaultEncryption 时保留现有默认加密配置。传入空对象 {} 或将 KmsKeyId 设为空字符串时，使用云产品默认密钥。修改默认加密须单独请求：同时传入 BindAutoSnapshotPolicy 或 BackupDeleteDisk（即使为空数组）会返回 InvalidParameter，两类配置均不写入。当前地域未开放此功能或主账号未命中白名单时，返回 ResourceUnavailable.NotSupported。</p>
+        :rtype: :class:`tencentcloud.cbs.v20170312.models.DefaultEncryptionInput`
+        """
+        return self._DefaultEncryption
+
+    @DefaultEncryption.setter
+    def DefaultEncryption(self, DefaultEncryption):
+        self._DefaultEncryption = DefaultEncryption
+
 
     def _deserialize(self, params):
         self._BindAutoSnapshotPolicy = params.get("BindAutoSnapshotPolicy")
         self._BackupDeleteDisk = params.get("BackupDeleteDisk")
+        if params.get("DefaultEncryption") is not None:
+            self._DefaultEncryption = DefaultEncryptionInput()
+            self._DefaultEncryption._deserialize(params.get("DefaultEncryption"))
         memeber_set = set(params.keys())
         for name, value in vars(self).items():
             property_name = name[1:]
@@ -8386,10 +8552,24 @@ class ModifyDiskSecurityConfigurationsResponse(AbstractModel):
 
     def __init__(self):
         r"""
+        :param _DefaultEncryption: <p>仅修改默认加密时返回当前地域保存的配置。</p>
+        :type DefaultEncryption: :class:`tencentcloud.cbs.v20170312.models.DefaultEncryption`
         :param _RequestId: 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
         :type RequestId: str
         """
+        self._DefaultEncryption = None
         self._RequestId = None
+
+    @property
+    def DefaultEncryption(self):
+        r"""<p>仅修改默认加密时返回当前地域保存的配置。</p>
+        :rtype: :class:`tencentcloud.cbs.v20170312.models.DefaultEncryption`
+        """
+        return self._DefaultEncryption
+
+    @DefaultEncryption.setter
+    def DefaultEncryption(self, DefaultEncryption):
+        self._DefaultEncryption = DefaultEncryption
 
     @property
     def RequestId(self):
@@ -8404,6 +8584,9 @@ class ModifyDiskSecurityConfigurationsResponse(AbstractModel):
 
 
     def _deserialize(self, params):
+        if params.get("DefaultEncryption") is not None:
+            self._DefaultEncryption = DefaultEncryption()
+            self._DefaultEncryption._deserialize(params.get("DefaultEncryption"))
         self._RequestId = params.get("RequestId")
 
 
