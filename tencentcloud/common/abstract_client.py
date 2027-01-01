@@ -61,6 +61,10 @@ logger = logging.getLogger(LOGGER_NAME)
 logger.addHandler(EmptyHandler())
 
 
+def _response_media_type(resp):
+    return (resp.headers.get('Content-Type') or '').partition(';')[0].strip().lower()
+
+
 class AbstractClient(object):
     _requestPath = '/'
     _params = {}
@@ -359,7 +363,7 @@ class AbstractClient(object):
         return endpoint
 
     def _check_error(self, resp):
-        ct = resp.headers.get('Content-Type')
+        ct = _response_media_type(resp)
         if ct not in ('text/plain', _json_content):
             return
 
@@ -568,7 +572,7 @@ class AbstractClient(object):
         return self._process_response(retryer.send_request(_call_once), resp_type)
 
     def _process_response(self, resp, resp_type):
-        if resp.headers.get('Content-Type') == "text/event-stream":
+        if _response_media_type(resp) == "text/event-stream":
             logger.debug("GetResponse: %s", ResponsePrettyFormatter(resp, format_body=False))
             return self._process_response_sse(resp)
 
